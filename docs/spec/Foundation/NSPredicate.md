@@ -1,0 +1,435 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+# Foundation/NSPredicate
+
+Spec memo for `NSPredicate` and its two subclasses `NSComparisonPredicate` and
+`NSCompoundPredicate`, for `NSExpression` as far as the predicate format and the two subclasses
+need it, and for the six members of the collection classes that filter with a predicate
+(`filtered(using:)` / `filter(using:)` of `NSArray`, `NSMutableArray`, `NSSet`, `NSMutableSet`,
+`NSOrderedSet`, `NSMutableOrderedSet`). Every statement under "Documented behavior" is an
+own-words summary of the cited page; nothing is quoted. Statements marked [CL] come from Apple's
+official OSS (swift-corelibs-foundation) and say what that implementation does, which is not
+necessarily what iOS does; each such point is also an item under "Unspecified". No oracle run has
+answered this area yet: "Answers of the oracle run" and "Ended the process" are empty, and every
+open point is under "Unspecified" with the inputs that tell its answers apart.
+
+## Sources
+
+Fetched 2026-12-13, one page at a time, at least 1.05 s apart, as the page data the documentation
+site renders (`https://developer.apple.com/tutorials/data/documentation/<path>.json` for the page
+`https://developer.apple.com/documentation/<path>`).
+
+- [P] https://developer.apple.com/documentation/foundation/nspredicate and the pages of its
+  members: .../nspredicate/init(format:argumentarray:), .../init(format:arguments:),
+  .../init(format:_:), .../init(value:), .../init(block:), .../init(coder:),
+  .../withsubstitutionvariables(_:), .../evaluate(with:), .../evaluate(with:substitutionvariables:),
+  .../predicateformat, .../allowevaluation(), .../allowevaluation(validator:), .../init(_:),
+  .../init(frommetadataquerystring:)
+- [CP] https://developer.apple.com/documentation/foundation/nscomparisonpredicate and
+  .../init(leftexpression:rightexpression:modifier:type:options:),
+  .../init(leftexpression:rightexpression:customselector:), .../init(coder:),
+  .../predicateoperatortype, .../comparisonpredicatemodifier, .../leftexpression,
+  .../rightexpression, .../customselector, .../options-swift.property; the types .../modifier,
+  .../operator, .../options-swift.struct with the page of each constant and of `init(rawValue:)`
+- [KP] https://developer.apple.com/documentation/foundation/nscompoundpredicate and
+  .../init(type:subpredicates:), .../init(andpredicatewithsubpredicates:),
+  .../init(orpredicatewithsubpredicates:), .../init(notpredicatewithsubpredicate:),
+  .../init(coder:), .../compoundpredicatetype, .../subpredicates, .../logicaltype with its
+  constants and `init(rawValue:)`
+- [X] https://developer.apple.com/documentation/foundation/nsexpression (its overview has the
+  sections on aggregate, subquery, set and function expressions) and the pages of the 39 members
+  listed under "The declarations", among them .../nsexpression/init(forfunction:arguments:) (the
+  table of predefined functions) and .../init(forsubquery:usingiteratorvariable:predicate:) (the
+  subquery syntax); .../expressiontype-swift.enum with its constants and `init(rawValue:)`
+- [F] https://developer.apple.com/documentation/foundation/nsarray/filtered(using:),
+  .../nsmutablearray/filter(using:), .../nsset/filtered(using:), .../nsmutableset/filter(using:),
+  .../nsorderedset/filtered(using:), .../nsmutableorderedset/filter(using:)
+- [G] The Predicate Programming Guide (archived, on developer.apple.com):
+  [G-syn] https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/Predicates/Articles/pSyntax.html
+  (format string syntax), [G-bnf] .../Predicates/Articles/pBNF.html (grammar), [G-cre]
+  .../Predicates/Articles/pCreating.html (format strings, code, templates), [G-use]
+  .../Predicates/Articles/pUsing.html (evaluation, arrays, null values, regular expressions)
+- [CL] Apple's swift-corelibs-foundation at the tag `swift-6.4.3-RELEASE` (the tag of
+  `ThirdParty/swift-corelibs-foundation/VERSION`):
+  https://github.com/swiftlang/swift-corelibs-foundation/blob/swift-6.4.3-RELEASE/Sources/Foundation/NSPredicate.swift,
+  .../Sources/Foundation/NSComparisonPredicate.swift,
+  .../Sources/Foundation/NSCompoundPredicate.swift, .../Sources/Foundation/NSExpression.swift
+
+(`...` stands for the longest URL prefix given before it in the same item.) The pinned target is
+iOS 26.2; the availability in `api-docs` is what the pages state.
+
+Related memos: `docs/spec/Foundation/KVC.md` (key paths and the collection operators such as
+`@count`, `@sum` that a predicate's key path reaches through `value(forKeyPath:)`),
+`docs/spec/Foundation/NSRegularExpression.md` (the ICU syntax `MATCHES` uses),
+`docs/spec/Foundation/NSArray.md`, `NSSet.md`, `NSOrderedSet.md` (which left the filtering members
+to this area).
+
+## Scope
+
+### The declarations
+
+`api-docs/Foundation.json` holds 203 entries of the area; all are declared in
+`Sources/Foundation/Predicate/NSPredicate.swift` with `nashiUnimplemented` bodies.
+
+- `NSPredicate` (moved here from `Foundation/TypeIndex`), its nine conformances (`CVarArg`,
+  `CustomDebugStringConvertible`, `CustomStringConvertible`, `Equatable`, `Hashable`, `NSCoding`,
+  `NSCopying`, `NSObjectProtocol`, `NSSecureCoding`), eleven documented members
+  (`init(format:argumentArray:)`, `init(format:arguments:)`, `init(format:_:)`, `init(value:)`,
+  `init(block:)`, `init(coder:)`, `withSubstitutionVariables(_:)`, `evaluate(with:)`,
+  `evaluate(with:substitutionVariables:)`, `predicateFormat`, `allowEvaluation()`) and the three
+  protocol requirements it implements (`copy(with:)`, `encode(with:)`, `supportsSecureCoding`).
+- `NSComparisonPredicate` (moved here), its eleven conformances (those of `NSPredicate` plus
+  `Sendable`, `SendableMetatype`), its nine members, and its three nested types: the enumerations
+  `Modifier` (3 cases) and `Operator` (14 cases), each with `init?(rawValue: UInt)`, `rawValue` and
+  six conformances (`BitwiseCopyable`, `Equatable`, `Hashable`, `RawRepresentable`, `Sendable`,
+  `SendableMetatype`), and the option set `Options` (3 constants, `init(rawValue: UInt)`,
+  `rawValue`, eight conformances).
+- `NSCompoundPredicate` (moved here), its eleven conformances, seven members, and the enumeration
+  `LogicalType` (3 cases, the same shape as `Modifier`).
+- `NSExpression` (moved here), the nine conformances of `NSPredicate`, 37 documented members (both
+  `init(forKeyPath:)` overloads, the one taking a `String` and the generic one taking a Swift
+  `KeyPath`; `init(block:arguments:)` and `init(forBlock:arguments:)`, which the class page lists
+  separately with the same signature apart from the first label), the three protocol
+  requirements, and the enumeration `ExpressionType` (13 cases).
+- The six filtering members of [F].
+
+### Left out
+
+- `NSPredicate.init(_:)` (from a Swift `Predicate`, iOS 17) and `NSExpression.init(_:)` (from a
+  Swift `Expression`, iOS 18): conversions from the `Predicate` macro types, which belong with
+  those types, not with the format. Not declared.
+- `NSPredicate.allowEvaluation(validator:)` and the protocol `NSPredicateValidating`: the page
+  gives iOS 26.4, above the pinned iOS 26.2. Not declared.
+- `NSPredicate.init(fromMetadataQueryString:)`: macOS only. Not declared.
+- Spotlight's `ANYKEY` and the UTI operators `UTI-CONFORMS-TO` / `UTI-EQUALS` of [G-syn] are
+  declared only as far as `expressionForAnyKey()` and `ExpressionType.anyKey` go; their evaluation
+  is out of scope (Unspecified U9 records what a probe would ask).
+- Core Data's use of predicates (fetch requests, `FETCH`), Cocoa bindings, and the macOS
+  predicate editor.
+
+## Documented behavior
+
+### NSPredicate [P], [G-cre], [G-use]
+
+- D1. A predicate is a logical condition, mostly used to filter collections. One is made from a
+  format string (parsed by the class), directly from `NSComparisonPredicate`,
+  `NSCompoundPredicate` and `NSExpression` objects, or from a template holding variables that are
+  later replaced.
+- D2. `init(format:argumentArray:)`, `init(format:arguments:)` and `init(format:_:)` put the
+  arguments into the format in the order given and parse the result. `init(format:_:)` (iOS 8)
+  takes Swift `CVarArg` values; `init(format:arguments:)` takes a `CVaListPointer`;
+  `init(format:argumentArray:)` takes an optional array.
+- D3. `init(value:)` gives a predicate that always evaluates to the given Boolean.
+- D4. `init(block:)` gives a predicate that calls the block with the evaluated object and the
+  bindings dictionary and returns what the block returns.
+- D5. `evaluate(with:)` tells whether the object meets the predicate's conditions.
+  `evaluate(with:substitutionVariables:)` gives the same answer as calling
+  `withSubstitutionVariables(_:)` with the bindings and then `evaluate(with:)` on the result; the
+  bindings must hold every variable the predicate has.
+- D6. `withSubstitutionVariables(_:)` returns a copy with each variable replaced by its value in
+  the dictionary; the receiver is unchanged, so one template serves many substitutions. The
+  dictionary must hold every variable; to match null one passes `NSNull` (the guide shows the
+  result `date == <null>` for `date = $DATE` with `NSNull`).
+- D7. `predicateFormat` is a format string of the predicate. It need not equal the string the
+  predicate was made from and is not meant as a persistent form; an archive is (the class adopts
+  `NSCoding`).
+- D8. A predicate decoded with secure coding does not evaluate until `allowEvaluation()` is
+  called on it.
+- D9. Evaluation works on any object that supports key-value coding for the keys the predicate
+  names [G-use].
+- D10. Null: a comparison matches null only with null (`nil` or `NSNull`); a dictionary without
+  the key does not match `firstName like "Ben"` nor `birthday > <date>`; `firstName = nil` is true
+  both for an empty dictionary and for one mapping the key to `NSNull` [G-use].
+- D11. In a compound, the second clause is evaluated only when the first does not decide the
+  result (the guide's performance advice for `OR` relies on it) [G-use].
+
+### The format string [G-syn], [G-bnf], [G-cre]
+
+- S1. The parser ignores whitespace, treats keywords without regard to case, allows nested
+  parentheses, and does no semantic type checking. A `?` is not a token.
+- S2. printf-style specifiers are supported. `%@` substitutes an object value (a string, number,
+  date...) and a substituted string becomes a quoted string constant; `%K` substitutes a key path
+  (no quotes). A specifier or `$variable` inside single or double quotes is not substituted but
+  taken literally. `%@` stands for an expression only; using it for a whole predicate raises an
+  exception.
+- S3. Variables are `$NAME`. An assignment expression `$v := expression` exists in the grammar.
+- S4. Comparison operators: `=` and `==`; `>=` and `=>`; `<=` and `=<`; `>`; `<`; `!=` and `<>`;
+  `BETWEEN` with a two-element array of lower and upper bound, both inclusive
+  (`1 BETWEEN {0, 33}`).
+- S5. `TRUEPREDICATE` and `FALSEPREDICATE` always evaluate to true and false.
+- S6. Compounds: `AND` / `&&`, `OR` / `||`, `NOT` / `!`.
+- S7. String operators: `BEGINSWITH`, `CONTAINS`, `ENDSWITH`, `LIKE` (`?` one character, `*` zero
+  or more), `MATCHES` (an ICU regular expression; the guide's examples treat a match as a match of
+  the whole string), and the UTI operators. Comparison is case and diacritic sensitive by
+  default; `[c]`, `[d]`, `[cd]` after the operator make it insensitive. `[n]` marks normalized
+  strings ([CP] `normalized`: it supersedes the other two options and is a performance option).
+  The options page says the options apply to `LIKE` and to all the equality and comparison
+  operators.
+- S8. Aggregates: `ANY`/`SOME`, `ALL`, `NONE` (the same as `NOT (ANY ...)`) before a comparison;
+  `IN` (the left side is in the collection on the right; a dictionary's values are used);
+  `CONTAINS` and `IN` are aggregate operators or string operators by the types of their operands;
+  `array[index]`, `array[FIRST]`, `array[LAST]`, `array[SIZE]`, and for a dictionary
+  `dict[key]`.
+- S9. Literals: `FALSE`/`NO`, `TRUE`/`YES`, `NULL`/`NIL`, `SELF` (the evaluated object), strings
+  in single or double quotes (the two do not end each other: `"a'b'c"` is one string), literal
+  arrays `{a, b}`, integers, fixed point, exponent notation, and the prefixes `0x`, `0o`, `0b`.
+- S10. Identifiers: C identifiers that are not reserved words; `#word` escapes a reserved word;
+  `\ooo` (three octal digits), `\xhh`, `\uhhhh` escapes. The reserved words are those [G-syn] lists
+  (`AND`, `OR`, `IN`, `NOT`, `ALL`, `ANY`, `SOME`, `NONE`, `LIKE`, `CASEINSENSITIVE`, `CI`,
+  `MATCHES`, `CONTAINS`, `BEGINSWITH`, `ENDSWITH`, `BETWEEN`, `NULL`, `NIL`, `SELF`, `TRUE`, `YES`,
+  `FALSE`, `NO`, `FIRST`, `LAST`, `SIZE`, `ANYKEY`, `SUBQUERY`, `FETCH`, `CAST`, `TRUEPREDICATE`,
+  `FALSEPREDICATE`, `UTI-CONFORMS-TO`, `UTI-EQUALS`).
+- S11. Expressions [G-bnf]: binary `+ - * / **` and unary `-`; key paths `a.b`, `@name`
+  (collection operators such as `@count`, `@sum.items.price` [P]); function calls
+  `name(args...)` for `sum count min max average median mode stddev sqrt log ln exp floor ceiling
+  abs trunc random randomn now`; `FUNCTION(receiver, 'selectorName', args...)`;
+  `CAST(value, 'ClassName')`; `SUBQUERY(collection, $x, predicate)` whose result can be used with
+  `.@count` or `[size]`; `TERNARY` is not in the guide (the conditional expression of [X] is iOS 9).
+- S12. Parse errors raise an exception at run time; the guide's example is `SELF like[c] %@*`.
+  `SELF like[c] %@*%@` parses but gives a predicate whose evaluation fails, because each `%@`
+  becomes its own quoted string.
+
+### NSComparisonPredicate [CP]
+
+- C1. Made of a left expression, an operator, a right expression, a modifier and options; the
+  result is the operator applied to the values of the two expressions.
+- C2. `init(leftExpression:rightExpression:modifier:type:options:)` (options default to none);
+  `init(leftExpression:rightExpression:customSelector:)`, whose selector takes one argument and
+  returns a Boolean, is called on the left value with the right value as argument, and gives the
+  operator `.customSelector`.
+- C3. `comparisonPredicateModifier` defaults to `.direct`. `.all`: the left side must be a
+  collection; false at the first element that does not compare true, else true. `.any`: the left
+  side must be a collection; true at the first element that compares true, else false.
+- C4. Operators: `lessThan`, `lessThanOrEqualTo`, `greaterThan`, `greaterThanOrEqualTo`,
+  `equalTo`, `notEqualTo`, `matches` (full regular expression), `like` (a subset of `matches`, like
+  SQL `LIKE`), `beginsWith`, `endsWith`, `in` (for strings: the left is a substring of the right;
+  for collections: the left is an element of the right), `customSelector`, `contains` (the left
+  side must evaluate to a collection that holds the right), `between` (the right is an array of
+  lower and upper bound, inclusive, compared with `compare(_:)` or the class's equivalent).
+- C5. `customSelector` is nil when there is none; `leftExpression` and `rightExpression` have the
+  pages' "nil if none" note although the Swift type is not optional.
+
+### NSCompoundPredicate [KP]
+
+- K1. An `AND` or `OR` of zero or more predicates, or the `NOT` of one. `AND` of none is true, `OR`
+  of none is false; otherwise the result follows the subpredicates.
+- K2. `init(type:subpredicates:)`, `init(andPredicateWithSubpredicates:)`,
+  `init(orPredicateWithSubpredicates:)`, `init(notPredicateWithSubpredicate:)`; the subpredicate
+  array is copied.
+- K3. `subpredicates` is typed `[Any]`.
+
+### NSExpression [X]
+
+- X1. Expression kinds: constant value, evaluated object, variable (looked up in the bindings),
+  key path (evaluated with `value(forKeyPath:)`), function, union / intersect / minus of sets,
+  subquery, aggregate (a collection of expressions), any key, block, conditional (iOS 9).
+- X2. Reading a property that does not belong to the receiver's kind raises an exception (the
+  pages of `arguments`, `collection`, `constantValue`, `expressionType`, `function`, `keyPath`,
+  `left`, `right`, `operand`, `predicate`, `variable`, `true`, `false`).
+- X3. Set expressions: the left side must evaluate to an `NSSet`, the right side to any collection
+  (array, set or dictionary); they combine like the `NSSet` methods.
+- X4. `init(forFunction:arguments:)` takes one of the predefined function names, which are written
+  with their colons (`sum:`, `count:`, `min:`, `max:`, `average:`, `median:`, `mode:`, `stddev:`,
+  `add:to:`, `from:subtract:`, `multiply:by:`, `divide:by:`, `modulus:by:`, `sqrt:`, `log:`,
+  `ln:`, `raise:toPower:`, `exp:`, `ceiling:`, `abs:`, `trunc:`, `random`, `random:`, `now`,
+  `floor:`, `uppercase:`, `lowercase:`, `bitwiseAnd:with:`, `bitwiseOr:with:`, `bitwiseXor:with:`,
+  `leftshift:by:`, `rightshift:by:`, `onesComplement:`, `noindex:`); the aggregate ones take one
+  expression evaluating to an array, the arithmetic ones two expressions, the bitwise ones treat
+  numbers as `NSInteger`, `mode:` returns an array, `now` a date. An unknown name raises at once;
+  wrong arguments raise at evaluation.
+- X5. `init(forFunction:selectorName:arguments:)` calls the named method on the target's value with
+  the evaluated arguments; the methods take and return objects; `CAST` converts types.
+- X6. `init(forSubquery:usingIteratorVariable:predicate:)` keeps the elements of the collection for
+  which the predicate is true, binding each to the variable (which shadows a binding of the same
+  name and is restored afterwards).
+- X7. `init(block:arguments:)` calls the block with the evaluated object, the argument expressions
+  and the context dictionary.
+- X8. `expressionValue(with:context:)` evaluates the expression against the object; the context is
+  a mutable scratch dictionary valid only during the call.
+- X9. `init(expressionType:)` is the designated initializer. `allowEvaluation()` is the
+  counterpart of D8.
+
+### Filtering [F], [G-use]
+
+- L1. `NSArray.filtered(using:)` returns the elements for which the predicate is true, in the
+  receiver's order. `NSMutableArray.filter(using:)` keeps only those elements in place.
+- L2. `NSSet.filtered(using:)` returns the matching elements as a new set (`Set<AnyHashable>` in
+  Swift); `NSMutableSet.filter(using:)` removes the others. The page's example keeps `Two` and
+  `Three` of `One Two Three Four` for `SELF beginswith 'T'`.
+- L3. `NSOrderedSet.filtered(using:)` returns a new ordered set of the matching elements;
+  `NSMutableOrderedSet.filter(using:)` keeps only them.
+
+### What Apple's OSS does [CL]
+
+- CL1. swift-corelibs-foundation supports only the value and block predicates: the format
+  initializers, `withSubstitutionVariables(_:)`, `allowEvaluation()`, all of
+  `NSComparisonPredicate` and all of `NSExpression` are marked unavailable there and stop the
+  process if reached. Nothing of the format is answered by it.
+- CL2. Its `predicateFormat` is `TRUEPREDICATE` / `FALSEPREDICATE` for value predicates and
+  `BLOCKPREDICATE` for block predicates. Its `isEqual` is true for two value predicates of the
+  same value and false between distinct block predicates, even a copy.
+- CL3. Its `NSCompoundPredicate(type: .not, subpredicates: [])` stops the process; `NOT` evaluates
+  only the first subpredicate; `AND` and `OR` fold over the subpredicates.
+- CL4. Its enumerations take the raw values of declaration order (`Modifier` 0–2, `Operator`
+  `lessThan` 0 … `between` 12 with no `customSelector` case, `LogicalType` `not` 0, `and` 1, `or`
+  2, `ExpressionType` 0–12); its `Options` are `caseInsensitive` 1, `diacriticInsensitive` 2,
+  `normalized` 4.
+- CL5. Its filtering members evaluate each element once in enumeration order; `NSSet`'s result
+  converts each element to `AnyHashable`.
+
+## Unspecified: confirm with a probe
+
+Each item names the inputs whose records tell the answers apart. Where a probe would end the
+process, the item says so; such a probe records a value before the call and the bounding probes
+are the same call with the documented-valid input.
+
+### R. Raw values (domain recorded whole)
+
+- R1. `rawValue` of every case of `Modifier`, `Operator`, `LogicalType` and `ExpressionType`, and
+  of the three `Options`: no page gives them, [CL] gives ordinals (CL4) that need not be iOS's.
+  The domain is the 33 cases plus 3 options; record each `rawValue`. Also
+  `init(rawValue:)` for one value past each enum's largest recorded raw value and for
+  `UInt.max` (nil or a case).
+
+### P. The text of `predicateFormat` and `description` (domain recorded whole per construct)
+
+No rule generates the rendering; each construct below is its own datum, recorded as the string.
+
+- P1. Per operator: `a == 1`, `a = 1`, `a != 1`, `a <> 1`, `a < 1`, `a <= 1`, `a =< 1`, `a > 1`,
+  `a >= 1`, `a => 1`, `a BETWEEN {1, 2}`, `a IN {1, 2}`, `a CONTAINS 'x'`, `a BEGINSWITH 'x'`,
+  `a ENDSWITH 'x'`, `a LIKE 'x*'`, `a MATCHES 'x.*'`, each also with `[c]`, `[d]`, `[cd]`, `[n]`,
+  and keywords written in lower case.
+- P2. Modifiers: `ANY a.b == 1`, `SOME ...`, `ALL ...`, `NONE ...`.
+- P3. Compounds: `a == 1 AND b == 2`, `&&`, `OR`, `||`, `NOT a == 1`, `!(a == 1)`, nested
+  `(a == 1 OR b == 2) AND c == 3`, `a == 1 OR b == 2 AND c == 3` (shows the parse tree's grouping
+  and so the precedence of `AND` over `OR`); compound predicates built in code with 0, 1, 2 and 3
+  subpredicates of each type.
+- P4. Constants: `TRUEPREDICATE`, `FALSEPREDICATE`, `init(value:)` both ways, a block predicate.
+- P5. Values: strings with `"`, `'`, `\`, newline and non-ASCII; integers, negative numbers,
+  `1.5`, `9.2e-5`, `0x1F`, `0o17`, `0b101`; `YES`, `NO`, `TRUE`, `FALSE`, `nil`, `NULL`,
+  `NSNull`; an `NSDate` through `%@`; a Swift `Date`; an `NSArray`, `NSSet` and `NSDictionary`
+  through `%@`; `SELF`; `$VAR`; `%K` with `a.b`; `#and`.
+- P6. Expressions: `a + 1`, `-a`, `a ** 2`, `a * (b + c)`, `@count`, `a.@sum.b`, `a[FIRST]`,
+  `a[LAST]`, `a[SIZE]`, `a[2]`, `sum({1, 2})`, `FUNCTION(a, 'uppercaseString')`,
+  `CAST('0', 'NSDate')`, `SUBQUERY(a, $x, $x.b == 1).@count > 0`, `TERNARY(a == 1, 'x', 'y')`,
+  `$v := 2`.
+- P7. `description` and `debugDescription` of a predicate and of an expression: equal to
+  `predicateFormat` / to the expression's format, or something else; record for one predicate of
+  each of P1–P6 and for `NSExpression(forConstantValue: "x")`, `(forKeyPath: "a.b")`,
+  `(forVariable: "v")`, `expressionForEvaluatedObject()`, `(forFunction: "sum:", ...)`.
+- P8. `withSubstitutionVariables(["v": "x"])` of `a == $v` and of `a == $v AND b == $w` with
+  `["v": 1, "w": NSNull()]`: the resulting `predicateFormat`.
+
+### F. Parsing and arguments
+
+- F1. Which formats parse: the reserved-word spellings of S4–S10 in upper, lower and mixed case;
+  `?` outside quotes; `a == 1 AND`; `(a == 1`; `a == 'x`; `%@` standing for a whole predicate;
+  `SELF like[c] %@*`; `a ==[x] 'b'` (an unknown option letter); `a ==[dc] 'b'`. A format that
+  does not parse is documented to raise, which ends the process (see "Ended the process"): the
+  probe records `before` and then calls; the bounding probe is the same format corrected.
+- F2. Argument kinds of `init(format:_:)` from Swift: `%@` with `String`, `Int`, `Double`, `Bool`,
+  `NSNumber`, `[Int]`, `Date`, `nil` (`NSNull()`); `%d`, `%i`, `%ld`, `%u`, `%f`, `%lf`, `%x`
+  with `Int`, `Int32`, `UInt`, `Double`; `%K` with `String`; `%%`; `'%@'` in quotes. Record
+  `predicateFormat` and `evaluate(with:)` on a matching object. Fewer arguments than specifiers,
+  and more: record the result or that the process ended.
+- F3. `init(format:argumentArray:)` with `nil` and with an empty array for a format without
+  specifiers; the same predicates through `init(format:_:)` and through `argumentArray`: equal
+  `predicateFormat` or not.
+- F4. Numbers: the class of the constant (`NSNumber` objCType through
+  `(p as! NSComparisonPredicate).rightExpression.constantValue`) for `1`, `1.0`, `1e3`, `0x10`,
+  `-1`, `9999999999999999999`.
+- F5. Strings: escapes `\n`, `\t`, `\"`, `\'`, `\\`, `\101`, `\x41`, `A` inside quotes, and
+  outside quotes in identifiers.
+- F6. Parsed structure: for `a == 1`, the class of the result (`NSComparisonPredicate`),
+  `leftExpression.expressionType`, `keyPath`, `rightExpression.expressionType`,
+  `constantValue`, `predicateOperatorType`, `comparisonPredicateModifier`, `options.rawValue`;
+  for `a == 1 AND b == 2 AND c == 3` the number of subpredicates (flattened to 3, or nested 2);
+  for `NOT NOT a == 1`; for `TRUEPREDICATE` its class.
+- F7. `NSExpression(format:)` for `1 + 2`, `a.b`, `$v`, `SELF`, `{1, 2}`, `sum({1, 2, 3})`,
+  `now()`: `expressionType`, `function`, and `expressionValue(with: nil, context: nil)`.
+
+### E. Evaluation
+
+- E1. Numbers: `a == 1` against `a` = `1`, `1.0`, `true`, `"1"`; `a < 2` against `1`, `1.5`,
+  `"1"` (string against number: result or ended); `Int` vs `Double` vs `NSDecimalNumber` equality.
+- E2. Strings: `==`, `<`, `>` between `"a"`, `"B"`, `"b"`, `"é"`, `"e"`, with and without `[c]`,
+  `[d]`, `[cd]`; case folding of `"ß"`/`"SS"`, `"İ"`/`"i"`, `"Σ"`/`"ς"`; precomposed `"é"`
+  against decomposed `"e\u{301}"` with no option, `[d]` and `[n]`; `[n]` with mixed case.
+- E3. `LIKE`: `*` and `?` at start, middle, end, empty pattern, pattern `"*"` against `""`, a
+  literal `*` (`\\*` in the pattern), `?` against a character outside the BMP and against a
+  composed character sequence.
+- E4. `MATCHES`: anchored or not (`"abc" MATCHES "b"`), an invalid pattern `"("` (false or ended),
+  `[c]` on `MATCHES`, a number on the left.
+- E5. `BEGINSWITH`, `ENDSWITH`, `CONTAINS` with the empty string on either side; `CONTAINS` on an
+  array left side holding the right; `IN` with a string right side (substring), an array, a set,
+  a dictionary (values, not keys: `"k" IN {"k": "v"}` and `"v" IN ...`).
+- E6. `BETWEEN`: the two bounds inclusive; bounds given reversed `{2, 1}`; a non-array right side.
+- E7. Modifiers over `[1, 2, 3]` and over `[]`: `ANY a > 2`, `ALL a > 0`, `NONE a > 5`; over a
+  non-collection left side; nested `ANY a.b` over an array of dictionaries.
+- E8. Null (D10 confirmation and the gaps): `a == nil`, `a != nil`, `a < 5`, `a > 5`,
+  `a BEGINSWITH 'x'` against `[:]`, `["a": NSNull()]`, `["a": 1]`; `nil == nil`; `SELF == nil`
+  against `NSNull()`.
+- E9. Key paths: a missing key in a dictionary (nil); an undefined key on an `NSObject` subclass
+  (documented by KVC to raise, so ends the process; bound with a defined key); a Swift struct as
+  the evaluated object (bound with a class); `@count`, `@sum`, `@avg`, `@max` on arrays; `a.b` over
+  an array of dictionaries.
+- E10. Arithmetic: `a + 1 == 3`, `a / 0 == 0` (result or ended), `2 ** 10 == 1024`, `-a == -2`,
+  integer vs floating division `7 / 2 == 3.5`.
+- E11. Compounds: AND of none true, OR of none false (K1 confirmation), NOT of none (constructed
+  with `init(type: .not, subpredicates: [])`: result or ended, [CL] ends), NOT of two (which one
+  counts), short-circuit counted with block subpredicates (D11: does `false AND block` call the
+  block, does `true OR block`).
+- E12. Variables: `evaluate(with:)` of `a == $v` without bindings (ended or false);
+  `evaluate(with:substitutionVariables: ["v": 1])`; bindings missing `v`; a block predicate's
+  second argument under each method (nil, or the dictionary passed).
+- E13. `customSelector`: `NSComparisonPredicate(leftExpression: ..., customSelector:
+  #selector(NSString.hasPrefix(_:)))` evaluated on strings; its `predicateOperatorType`.
+- E14. Dates: `a > %@` with `Date` values on both sides of the bound and equal.
+- E15. `NSExpression` evaluation: `expressionValue` of each kind of X1 that has an initializer
+  here, with `context: nil` and with an `NSMutableDictionary`; the functions of X4 each with one
+  ordinary input (a datum per name: the domain recorded whole), `random`/`now` recorded only by
+  class; an unknown function name in `init(forFunction:arguments:)` (documented to raise at once,
+  ends the process; bounded by `sum:`); reading `keyPath` of a constant expression (X2: ends).
+
+### C. Identity, copying, coding
+
+- C1. `isEqual` and `hash` between two predicates parsed from the same format, from formats
+  differing only in spacing or keyword case, between a parsed and a built `NSComparisonPredicate`,
+  between two `init(value: true)`, between two block predicates and a block predicate and its
+  copy (CL2).
+- C2. `copy()` of each class: the same object or a new one (`===`).
+- C3. `supportsSecureCoding` of each class; a keyed archive round trip of `a == 1` (equal after);
+  `evaluate(with:)` on a securely decoded predicate before `allowEvaluation()` (D8: false, or
+  ended) and after.
+- C4. `subpredicates` of a compound made from an `NSMutableArray` mutated afterwards (K2 says
+  copied).
+
+### L. Filtering
+
+- L1. Order and count of evaluations: a block predicate recording each object it sees, over an
+  `NSArray` of 5, an `NSSet` of 5 (record the count only), an `NSOrderedSet` of 5; for the
+  mutable `filter(using:)` the same and the receiver's contents after.
+- L2. The element types in the results when the source is a Swift array bridged with `as NSArray`
+  (`[Any]` holding `String` / `Int` / `NSNumber`?), and `NSSet.filtered` on a set of `NSNumber`.
+- L3. Empty receivers; a predicate that matches all and none; the class of `filtered(using:)`'s
+  result for `NSOrderedSet` and `NSMutableOrderedSet` receivers.
+
+### U. Other
+
+- U9. `ANYKEY`, `UTI-CONFORMS-TO`, `UTI-EQUALS`: whether the format parses outside Spotlight and
+  what `evaluate(with:)` gives on a dictionary (`'public.png' UTI-CONFORMS-TO 'public.image'`).
+  Out of scope for the implementation until a probe shows an app-visible answer.
+
+## Answers of the oracle run
+
+None yet: no golden of this area exists.
+
+## Ended the process
+
+None recorded yet. The calls documented to raise (F1 unparsable formats, X2 wrong-kind
+accessors, X4 unknown function names, E9 undefined keys) are expected to end the probe's process;
+each such probe records a value before the call, and its bounding probe is the same call with
+the documented-valid input.
+
+## Not probed
+
+Everything above. No golden is cited, so this memo states no oracle answer.

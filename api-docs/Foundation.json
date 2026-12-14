@@ -59113,9 +59113,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nspredicate",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_NSPredicate",
-      "membersTranscribed": false
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/TypeIndex/compile_NSPredicate"
     },
     {
       "name": "NSExpression",
@@ -59132,9 +59131,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsexpression",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_NSExpression",
-      "membersTranscribed": false
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/TypeIndex/compile_NSExpression"
     },
     {
       "name": "NSComparisonPredicate",
@@ -59151,9 +59149,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nscomparisonpredicate",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_NSComparisonPredicate",
-      "membersTranscribed": false
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/TypeIndex/compile_NSComparisonPredicate"
     },
     {
       "name": "NSCompoundPredicate",
@@ -59170,9 +59167,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nscompoundpredicate",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_NSCompoundPredicate",
-      "membersTranscribed": false
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/TypeIndex/compile_NSCompoundPredicate"
     },
     {
       "name": "NSSortDescriptor",
@@ -130716,6 +130712,3599 @@
       "url": "https://developer.apple.com/documentation/foundation/nsstring/addingpercentencoding(withallowedcharacters:)",
       "area": "Foundation/CharacterSet",
       "compileProbe": "Foundation/CharacterSet/compile_nsstring_members"
+    },
+    {
+      "name": "NSPredicate:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension NSPredicate : CVarArg",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nspredicate",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_conforms_NSPredicate_CVarArg"
+    },
+    {
+      "name": "NSPredicate:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NSPredicate : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nspredicate",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_conforms_NSPredicate_CustomDebugStringConvertible"
+    },
+    {
+      "name": "NSPredicate:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NSPredicate : CustomStringConvertible",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nspredicate",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_conforms_NSPredicate_CustomStringConvertible"
+    },
+    {
+      "name": "NSPredicate:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NSPredicate : Equatable",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nspredicate",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_conforms_NSPredicate_Equatable"
+    },
+    {
+      "name": "NSPredicate:Hashable",
+      "kind": "conformance",
+      "declaration": "extension NSPredicate : Hashable",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nspredicate",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_conforms_NSPredicate_Hashable"
+    },
+    {
+      "name": "NSPredicate:NSCoding",
+      "kind": "conformance",
+      "declaration": "extension NSPredicate : NSCoding",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nspredicate",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_conforms_NSPredicate_NSCoding"
+    },
+    {
+      "name": "NSPredicate:NSCopying",
+      "kind": "conformance",
+      "declaration": "extension NSPredicate : NSCopying",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nspredicate",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_conforms_NSPredicate_NSCopying"
+    },
+    {
+      "name": "NSPredicate:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension NSPredicate : NSObjectProtocol",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nspredicate",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_conforms_NSPredicate_NSObjectProtocol"
+    },
+    {
+      "name": "NSPredicate:NSSecureCoding",
+      "kind": "conformance",
+      "declaration": "extension NSPredicate : NSSecureCoding",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nspredicate",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_conforms_NSPredicate_NSSecureCoding"
+    },
+    {
+      "name": "NSPredicate.init(format:argumentArray:)",
+      "kind": "init",
+      "declaration": "init(format predicateFormat: String, argumentArray arguments: [Any]?)",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nspredicate/init(format:argumentarray:)",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_predicate_init_format_argumentArray"
+    },
+    {
+      "name": "NSPredicate.init(format:arguments:)",
+      "kind": "init",
+      "declaration": "init(format predicateFormat: String, arguments argList: CVaListPointer)",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nspredicate/init(format:arguments:)",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_predicate_init_format_arguments"
+    },
+    {
+      "name": "NSPredicate.init(format:_:)",
+      "kind": "init",
+      "declaration": "convenience init(format predicateFormat: String, _ args: any CVarArg...)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nspredicate/init(format:_:)",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_predicate_init_format_variadic"
+    },
+    {
+      "name": "NSPredicate.init(value:)",
+      "kind": "init",
+      "declaration": "init(value: Bool)",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nspredicate/init(value:)",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_predicate_init_value"
+    },
+    {
+      "name": "NSPredicate.init(block:)",
+      "kind": "init",
+      "declaration": "init(block: @escaping (Any?, [String : Any]?) -> Bool)",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nspredicate/init(block:)",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_predicate_init_block"
+    },
+    {
+      "name": "NSPredicate.init(coder:)",
+      "kind": "init",
+      "declaration": "init?(coder: NSCoder)",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nspredicate/init(coder:)",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_predicate_init_coder"
+    },
+    {
+      "name": "NSPredicate.withSubstitutionVariables(_:)",
+      "kind": "method",
+      "declaration": "func withSubstitutionVariables(_ variables: [String : Any]) -> Self",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nspredicate/withsubstitutionvariables(_:)",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_withSubstitutionVariables"
+    },
+    {
+      "name": "NSPredicate.evaluate(with:)",
+      "kind": "method",
+      "declaration": "func evaluate(with object: Any?) -> Bool",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nspredicate/evaluate(with:)",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_evaluate_with"
+    },
+    {
+      "name": "NSPredicate.evaluate(with:substitutionVariables:)",
+      "kind": "method",
+      "declaration": "func evaluate(with object: Any?, substitutionVariables bindings: [String : Any]?) -> Bool",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nspredicate/evaluate(with:substitutionvariables:)",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_evaluate_with_substitutionVariables"
+    },
+    {
+      "name": "NSPredicate.predicateFormat",
+      "kind": "property",
+      "declaration": "var predicateFormat: String { get }",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nspredicate/predicateformat",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_predicateFormat"
+    },
+    {
+      "name": "NSPredicate.allowEvaluation()",
+      "kind": "method",
+      "declaration": "func allowEvaluation()",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nspredicate/allowevaluation()",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_predicate_allowEvaluation"
+    },
+    {
+      "name": "NSPredicate.copy(with:)",
+      "kind": "method",
+      "declaration": "func copy(with zone: NSZone? = nil) -> Any",
+      "requirementOf": "NSCopying",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscopying/copy(with:)",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_predicate_copy"
+    },
+    {
+      "name": "NSPredicate.encode(with:)",
+      "kind": "method",
+      "declaration": "func encode(with coder: NSCoder)",
+      "requirementOf": "NSCoding",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoding/encode(with:)",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_predicate_encode"
+    },
+    {
+      "name": "NSPredicate.supportsSecureCoding",
+      "kind": "property",
+      "declaration": "class var supportsSecureCoding: Bool { get }",
+      "requirementOf": "NSSecureCoding",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nssecurecoding/supportssecurecoding",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_predicate_supportsSecureCoding"
+    },
+    {
+      "name": "NSComparisonPredicate:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension NSComparisonPredicate : CVarArg",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscomparisonpredicate",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_conforms_NSComparisonPredicate_CVarArg"
+    },
+    {
+      "name": "NSComparisonPredicate:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NSComparisonPredicate : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscomparisonpredicate",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_conforms_NSComparisonPredicate_CustomDebugStringConvertible"
+    },
+    {
+      "name": "NSComparisonPredicate:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NSComparisonPredicate : CustomStringConvertible",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscomparisonpredicate",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_conforms_NSComparisonPredicate_CustomStringConvertible"
+    },
+    {
+      "name": "NSComparisonPredicate:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NSComparisonPredicate : Equatable",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscomparisonpredicate",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_conforms_NSComparisonPredicate_Equatable"
+    },
+    {
+      "name": "NSComparisonPredicate:Hashable",
+      "kind": "conformance",
+      "declaration": "extension NSComparisonPredicate : Hashable",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscomparisonpredicate",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_conforms_NSComparisonPredicate_Hashable"
+    },
+    {
+      "name": "NSComparisonPredicate:NSCoding",
+      "kind": "conformance",
+      "declaration": "extension NSComparisonPredicate : NSCoding",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscomparisonpredicate",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_conforms_NSComparisonPredicate_NSCoding"
+    },
+    {
+      "name": "NSComparisonPredicate:NSCopying",
+      "kind": "conformance",
+      "declaration": "extension NSComparisonPredicate : NSCopying",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscomparisonpredicate",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_conforms_NSComparisonPredicate_NSCopying"
+    },
+    {
+      "name": "NSComparisonPredicate:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension NSComparisonPredicate : NSObjectProtocol",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscomparisonpredicate",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_conforms_NSComparisonPredicate_NSObjectProtocol"
+    },
+    {
+      "name": "NSComparisonPredicate:NSSecureCoding",
+      "kind": "conformance",
+      "declaration": "extension NSComparisonPredicate : NSSecureCoding",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscomparisonpredicate",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_conforms_NSComparisonPredicate_NSSecureCoding"
+    },
+    {
+      "name": "NSComparisonPredicate:Sendable",
+      "kind": "conformance",
+      "declaration": "extension NSComparisonPredicate : Sendable",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscomparisonpredicate",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_conforms_NSComparisonPredicate_Sendable"
+    },
+    {
+      "name": "NSComparisonPredicate:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension NSComparisonPredicate : SendableMetatype",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscomparisonpredicate",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_conforms_NSComparisonPredicate_SendableMetatype"
+    },
+    {
+      "name": "NSComparisonPredicate.init(leftExpression:rightExpression:modifier:type:options:)",
+      "kind": "init",
+      "declaration": "init(leftExpression lhs: NSExpression, rightExpression rhs: NSExpression, modifier: NSComparisonPredicate.Modifier, type: NSComparisonPredicate.Operator, options: NSComparisonPredicate.Options = [])",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscomparisonpredicate/init(leftexpression:rightexpression:modifier:type:options:)",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_comparison_init_modifier_type_options"
+    },
+    {
+      "name": "NSComparisonPredicate.init(leftExpression:rightExpression:customSelector:)",
+      "kind": "init",
+      "declaration": "init(leftExpression lhs: NSExpression, rightExpression rhs: NSExpression, customSelector selector: Selector)",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscomparisonpredicate/init(leftexpression:rightexpression:customselector:)",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_comparison_init_customSelector"
+    },
+    {
+      "name": "NSComparisonPredicate.init(coder:)",
+      "kind": "init",
+      "declaration": "init?(coder: NSCoder)",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscomparisonpredicate/init(coder:)",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_comparison_init_coder"
+    },
+    {
+      "name": "NSComparisonPredicate.predicateOperatorType",
+      "kind": "property",
+      "declaration": "var predicateOperatorType: NSComparisonPredicate.Operator { get }",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscomparisonpredicate/predicateoperatortype",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_predicateOperatorType"
+    },
+    {
+      "name": "NSComparisonPredicate.comparisonPredicateModifier",
+      "kind": "property",
+      "declaration": "var comparisonPredicateModifier: NSComparisonPredicate.Modifier { get }",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscomparisonpredicate/comparisonpredicatemodifier",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_comparisonPredicateModifier"
+    },
+    {
+      "name": "NSComparisonPredicate.leftExpression",
+      "kind": "property",
+      "declaration": "var leftExpression: NSExpression { get }",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscomparisonpredicate/leftexpression",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_leftExpression"
+    },
+    {
+      "name": "NSComparisonPredicate.rightExpression",
+      "kind": "property",
+      "declaration": "var rightExpression: NSExpression { get }",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscomparisonpredicate/rightexpression",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_rightExpression"
+    },
+    {
+      "name": "NSComparisonPredicate.customSelector",
+      "kind": "property",
+      "declaration": "var customSelector: Selector? { get }",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscomparisonpredicate/customselector",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_customSelector"
+    },
+    {
+      "name": "NSComparisonPredicate.options",
+      "kind": "property",
+      "declaration": "var options: NSComparisonPredicate.Options { get }",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscomparisonpredicate/options-swift.property",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_comparison_options"
+    },
+    {
+      "name": "NSComparisonPredicate.Modifier",
+      "kind": "enum",
+      "declaration": "enum Modifier",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscomparisonpredicate/modifier",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_type_Modifier"
+    },
+    {
+      "name": "NSComparisonPredicate.Modifier:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension NSComparisonPredicate.Modifier : BitwiseCopyable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscomparisonpredicate/modifier",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_conforms_NSComparisonPredicate_Modifier_BitwiseCopyable"
+    },
+    {
+      "name": "NSComparisonPredicate.Modifier:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NSComparisonPredicate.Modifier : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscomparisonpredicate/modifier",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_conforms_NSComparisonPredicate_Modifier_Equatable"
+    },
+    {
+      "name": "NSComparisonPredicate.Modifier:Hashable",
+      "kind": "conformance",
+      "declaration": "extension NSComparisonPredicate.Modifier : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscomparisonpredicate/modifier",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_conforms_NSComparisonPredicate_Modifier_Hashable"
+    },
+    {
+      "name": "NSComparisonPredicate.Modifier:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension NSComparisonPredicate.Modifier : RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscomparisonpredicate/modifier",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_conforms_NSComparisonPredicate_Modifier_RawRepresentable"
+    },
+    {
+      "name": "NSComparisonPredicate.Modifier:Sendable",
+      "kind": "conformance",
+      "declaration": "extension NSComparisonPredicate.Modifier : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscomparisonpredicate/modifier",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_conforms_NSComparisonPredicate_Modifier_Sendable"
+    },
+    {
+      "name": "NSComparisonPredicate.Modifier:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension NSComparisonPredicate.Modifier : SendableMetatype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscomparisonpredicate/modifier",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_conforms_NSComparisonPredicate_Modifier_SendableMetatype"
+    },
+    {
+      "name": "NSComparisonPredicate.Modifier.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: UInt)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscomparisonpredicate/modifier/init(rawvalue:)",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_init_Modifier_rawValue"
+    },
+    {
+      "name": "NSComparisonPredicate.Modifier.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: UInt { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_Modifier_rawValue"
+    },
+    {
+      "name": "NSComparisonPredicate.Modifier.direct",
+      "kind": "case",
+      "declaration": "case direct",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscomparisonpredicate/modifier/direct",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_Modifier_direct"
+    },
+    {
+      "name": "NSComparisonPredicate.Modifier.all",
+      "kind": "case",
+      "declaration": "case all",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscomparisonpredicate/modifier/all",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_Modifier_all"
+    },
+    {
+      "name": "NSComparisonPredicate.Modifier.any",
+      "kind": "case",
+      "declaration": "case any",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscomparisonpredicate/modifier/any",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_Modifier_any"
+    },
+    {
+      "name": "NSComparisonPredicate.Operator",
+      "kind": "enum",
+      "declaration": "enum Operator",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscomparisonpredicate/operator",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_type_Operator"
+    },
+    {
+      "name": "NSComparisonPredicate.Operator:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension NSComparisonPredicate.Operator : BitwiseCopyable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscomparisonpredicate/operator",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_conforms_NSComparisonPredicate_Operator_BitwiseCopyable"
+    },
+    {
+      "name": "NSComparisonPredicate.Operator:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NSComparisonPredicate.Operator : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscomparisonpredicate/operator",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_conforms_NSComparisonPredicate_Operator_Equatable"
+    },
+    {
+      "name": "NSComparisonPredicate.Operator:Hashable",
+      "kind": "conformance",
+      "declaration": "extension NSComparisonPredicate.Operator : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscomparisonpredicate/operator",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_conforms_NSComparisonPredicate_Operator_Hashable"
+    },
+    {
+      "name": "NSComparisonPredicate.Operator:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension NSComparisonPredicate.Operator : RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscomparisonpredicate/operator",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_conforms_NSComparisonPredicate_Operator_RawRepresentable"
+    },
+    {
+      "name": "NSComparisonPredicate.Operator:Sendable",
+      "kind": "conformance",
+      "declaration": "extension NSComparisonPredicate.Operator : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscomparisonpredicate/operator",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_conforms_NSComparisonPredicate_Operator_Sendable"
+    },
+    {
+      "name": "NSComparisonPredicate.Operator:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension NSComparisonPredicate.Operator : SendableMetatype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscomparisonpredicate/operator",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_conforms_NSComparisonPredicate_Operator_SendableMetatype"
+    },
+    {
+      "name": "NSComparisonPredicate.Operator.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: UInt)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscomparisonpredicate/operator/init(rawvalue:)",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_init_Operator_rawValue"
+    },
+    {
+      "name": "NSComparisonPredicate.Operator.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: UInt { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_Operator_rawValue"
+    },
+    {
+      "name": "NSComparisonPredicate.Operator.lessThan",
+      "kind": "case",
+      "declaration": "case lessThan",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscomparisonpredicate/operator/lessthan",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_Operator_lessThan"
+    },
+    {
+      "name": "NSComparisonPredicate.Operator.lessThanOrEqualTo",
+      "kind": "case",
+      "declaration": "case lessThanOrEqualTo",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscomparisonpredicate/operator/lessthanorequalto",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_Operator_lessThanOrEqualTo"
+    },
+    {
+      "name": "NSComparisonPredicate.Operator.greaterThan",
+      "kind": "case",
+      "declaration": "case greaterThan",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscomparisonpredicate/operator/greaterthan",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_Operator_greaterThan"
+    },
+    {
+      "name": "NSComparisonPredicate.Operator.greaterThanOrEqualTo",
+      "kind": "case",
+      "declaration": "case greaterThanOrEqualTo",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscomparisonpredicate/operator/greaterthanorequalto",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_Operator_greaterThanOrEqualTo"
+    },
+    {
+      "name": "NSComparisonPredicate.Operator.equalTo",
+      "kind": "case",
+      "declaration": "case equalTo",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscomparisonpredicate/operator/equalto",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_Operator_equalTo"
+    },
+    {
+      "name": "NSComparisonPredicate.Operator.notEqualTo",
+      "kind": "case",
+      "declaration": "case notEqualTo",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscomparisonpredicate/operator/notequalto",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_Operator_notEqualTo"
+    },
+    {
+      "name": "NSComparisonPredicate.Operator.matches",
+      "kind": "case",
+      "declaration": "case matches",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscomparisonpredicate/operator/matches",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_Operator_matches"
+    },
+    {
+      "name": "NSComparisonPredicate.Operator.like",
+      "kind": "case",
+      "declaration": "case like",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscomparisonpredicate/operator/like",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_Operator_like"
+    },
+    {
+      "name": "NSComparisonPredicate.Operator.beginsWith",
+      "kind": "case",
+      "declaration": "case beginsWith",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscomparisonpredicate/operator/beginswith",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_Operator_beginsWith"
+    },
+    {
+      "name": "NSComparisonPredicate.Operator.endsWith",
+      "kind": "case",
+      "declaration": "case endsWith",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscomparisonpredicate/operator/endswith",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_Operator_endsWith"
+    },
+    {
+      "name": "NSComparisonPredicate.Operator.in",
+      "kind": "case",
+      "declaration": "case `in`",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscomparisonpredicate/operator/in",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_Operator_in"
+    },
+    {
+      "name": "NSComparisonPredicate.Operator.customSelector",
+      "kind": "case",
+      "declaration": "case customSelector",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscomparisonpredicate/operator/customselector",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_Operator_customSelector"
+    },
+    {
+      "name": "NSComparisonPredicate.Operator.contains",
+      "kind": "case",
+      "declaration": "case contains",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscomparisonpredicate/operator/contains",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_Operator_contains"
+    },
+    {
+      "name": "NSComparisonPredicate.Operator.between",
+      "kind": "case",
+      "declaration": "case between",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscomparisonpredicate/operator/between",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_Operator_between"
+    },
+    {
+      "name": "NSComparisonPredicate.Options",
+      "kind": "struct",
+      "declaration": "struct Options",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscomparisonpredicate/options-swift.struct",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_type_ComparisonOptions"
+    },
+    {
+      "name": "NSComparisonPredicate.Options:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension NSComparisonPredicate.Options : BitwiseCopyable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscomparisonpredicate/options-swift.struct",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_conforms_NSComparisonPredicate_Options_BitwiseCopyable"
+    },
+    {
+      "name": "NSComparisonPredicate.Options:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NSComparisonPredicate.Options : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscomparisonpredicate/options-swift.struct",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_conforms_NSComparisonPredicate_Options_Equatable"
+    },
+    {
+      "name": "NSComparisonPredicate.Options:ExpressibleByArrayLiteral",
+      "kind": "conformance",
+      "declaration": "extension NSComparisonPredicate.Options : ExpressibleByArrayLiteral",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscomparisonpredicate/options-swift.struct",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_conforms_NSComparisonPredicate_Options_ExpressibleByArrayLiteral"
+    },
+    {
+      "name": "NSComparisonPredicate.Options:OptionSet",
+      "kind": "conformance",
+      "declaration": "extension NSComparisonPredicate.Options : OptionSet",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscomparisonpredicate/options-swift.struct",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_conforms_NSComparisonPredicate_Options_OptionSet"
+    },
+    {
+      "name": "NSComparisonPredicate.Options:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension NSComparisonPredicate.Options : RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscomparisonpredicate/options-swift.struct",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_conforms_NSComparisonPredicate_Options_RawRepresentable"
+    },
+    {
+      "name": "NSComparisonPredicate.Options:Sendable",
+      "kind": "conformance",
+      "declaration": "extension NSComparisonPredicate.Options : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscomparisonpredicate/options-swift.struct",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_conforms_NSComparisonPredicate_Options_Sendable"
+    },
+    {
+      "name": "NSComparisonPredicate.Options:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension NSComparisonPredicate.Options : SendableMetatype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscomparisonpredicate/options-swift.struct",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_conforms_NSComparisonPredicate_Options_SendableMetatype"
+    },
+    {
+      "name": "NSComparisonPredicate.Options:SetAlgebra",
+      "kind": "conformance",
+      "declaration": "extension NSComparisonPredicate.Options : SetAlgebra",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscomparisonpredicate/options-swift.struct",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_conforms_NSComparisonPredicate_Options_SetAlgebra"
+    },
+    {
+      "name": "NSComparisonPredicate.Options.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: UInt)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscomparisonpredicate/options-swift.struct/init(rawvalue:)",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_init_ComparisonOptions_rawValue"
+    },
+    {
+      "name": "NSComparisonPredicate.Options.rawValue",
+      "kind": "property",
+      "declaration": "let rawValue: UInt",
+      "requirementOf": "RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_ComparisonOptions_rawValue"
+    },
+    {
+      "name": "NSComparisonPredicate.Options.caseInsensitive",
+      "kind": "property",
+      "declaration": "static var caseInsensitive: NSComparisonPredicate.Options { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscomparisonpredicate/options-swift.struct/caseinsensitive",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_ComparisonOptions_caseInsensitive"
+    },
+    {
+      "name": "NSComparisonPredicate.Options.diacriticInsensitive",
+      "kind": "property",
+      "declaration": "static var diacriticInsensitive: NSComparisonPredicate.Options { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscomparisonpredicate/options-swift.struct/diacriticinsensitive",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_ComparisonOptions_diacriticInsensitive"
+    },
+    {
+      "name": "NSComparisonPredicate.Options.normalized",
+      "kind": "property",
+      "declaration": "static var normalized: NSComparisonPredicate.Options { get }",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscomparisonpredicate/options-swift.struct/normalized",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_ComparisonOptions_normalized"
+    },
+    {
+      "name": "NSCompoundPredicate:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension NSCompoundPredicate : CVarArg",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscompoundpredicate",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_conforms_NSCompoundPredicate_CVarArg"
+    },
+    {
+      "name": "NSCompoundPredicate:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NSCompoundPredicate : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscompoundpredicate",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_conforms_NSCompoundPredicate_CustomDebugStringConvertible"
+    },
+    {
+      "name": "NSCompoundPredicate:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NSCompoundPredicate : CustomStringConvertible",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscompoundpredicate",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_conforms_NSCompoundPredicate_CustomStringConvertible"
+    },
+    {
+      "name": "NSCompoundPredicate:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NSCompoundPredicate : Equatable",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscompoundpredicate",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_conforms_NSCompoundPredicate_Equatable"
+    },
+    {
+      "name": "NSCompoundPredicate:Hashable",
+      "kind": "conformance",
+      "declaration": "extension NSCompoundPredicate : Hashable",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscompoundpredicate",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_conforms_NSCompoundPredicate_Hashable"
+    },
+    {
+      "name": "NSCompoundPredicate:NSCoding",
+      "kind": "conformance",
+      "declaration": "extension NSCompoundPredicate : NSCoding",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscompoundpredicate",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_conforms_NSCompoundPredicate_NSCoding"
+    },
+    {
+      "name": "NSCompoundPredicate:NSCopying",
+      "kind": "conformance",
+      "declaration": "extension NSCompoundPredicate : NSCopying",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscompoundpredicate",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_conforms_NSCompoundPredicate_NSCopying"
+    },
+    {
+      "name": "NSCompoundPredicate:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension NSCompoundPredicate : NSObjectProtocol",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscompoundpredicate",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_conforms_NSCompoundPredicate_NSObjectProtocol"
+    },
+    {
+      "name": "NSCompoundPredicate:NSSecureCoding",
+      "kind": "conformance",
+      "declaration": "extension NSCompoundPredicate : NSSecureCoding",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscompoundpredicate",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_conforms_NSCompoundPredicate_NSSecureCoding"
+    },
+    {
+      "name": "NSCompoundPredicate:Sendable",
+      "kind": "conformance",
+      "declaration": "extension NSCompoundPredicate : Sendable",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscompoundpredicate",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_conforms_NSCompoundPredicate_Sendable"
+    },
+    {
+      "name": "NSCompoundPredicate:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension NSCompoundPredicate : SendableMetatype",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscompoundpredicate",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_conforms_NSCompoundPredicate_SendableMetatype"
+    },
+    {
+      "name": "NSCompoundPredicate.init(type:subpredicates:)",
+      "kind": "init",
+      "declaration": "init(type: NSCompoundPredicate.LogicalType, subpredicates: [NSPredicate])",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscompoundpredicate/init(type:subpredicates:)",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_compound_init_type"
+    },
+    {
+      "name": "NSCompoundPredicate.init(andPredicateWithSubpredicates:)",
+      "kind": "init",
+      "declaration": "init(andPredicateWithSubpredicates subpredicates: [NSPredicate])",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscompoundpredicate/init(andpredicatewithsubpredicates:)",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_compound_init_and"
+    },
+    {
+      "name": "NSCompoundPredicate.init(orPredicateWithSubpredicates:)",
+      "kind": "init",
+      "declaration": "init(orPredicateWithSubpredicates subpredicates: [NSPredicate])",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscompoundpredicate/init(orpredicatewithsubpredicates:)",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_compound_init_or"
+    },
+    {
+      "name": "NSCompoundPredicate.init(notPredicateWithSubpredicate:)",
+      "kind": "init",
+      "declaration": "init(notPredicateWithSubpredicate predicate: NSPredicate)",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscompoundpredicate/init(notpredicatewithsubpredicate:)",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_compound_init_not"
+    },
+    {
+      "name": "NSCompoundPredicate.init(coder:)",
+      "kind": "init",
+      "declaration": "init?(coder: NSCoder)",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscompoundpredicate/init(coder:)",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_compound_init_coder"
+    },
+    {
+      "name": "NSCompoundPredicate.compoundPredicateType",
+      "kind": "property",
+      "declaration": "var compoundPredicateType: NSCompoundPredicate.LogicalType { get }",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscompoundpredicate/compoundpredicatetype",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_compoundPredicateType"
+    },
+    {
+      "name": "NSCompoundPredicate.subpredicates",
+      "kind": "property",
+      "declaration": "var subpredicates: [Any] { get }",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscompoundpredicate/subpredicates",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_subpredicates"
+    },
+    {
+      "name": "NSCompoundPredicate.LogicalType",
+      "kind": "enum",
+      "declaration": "enum LogicalType",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscompoundpredicate/logicaltype",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_type_LogicalType"
+    },
+    {
+      "name": "NSCompoundPredicate.LogicalType:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension NSCompoundPredicate.LogicalType : BitwiseCopyable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscompoundpredicate/logicaltype",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_conforms_NSCompoundPredicate_LogicalType_BitwiseCopyable"
+    },
+    {
+      "name": "NSCompoundPredicate.LogicalType:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NSCompoundPredicate.LogicalType : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscompoundpredicate/logicaltype",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_conforms_NSCompoundPredicate_LogicalType_Equatable"
+    },
+    {
+      "name": "NSCompoundPredicate.LogicalType:Hashable",
+      "kind": "conformance",
+      "declaration": "extension NSCompoundPredicate.LogicalType : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscompoundpredicate/logicaltype",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_conforms_NSCompoundPredicate_LogicalType_Hashable"
+    },
+    {
+      "name": "NSCompoundPredicate.LogicalType:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension NSCompoundPredicate.LogicalType : RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscompoundpredicate/logicaltype",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_conforms_NSCompoundPredicate_LogicalType_RawRepresentable"
+    },
+    {
+      "name": "NSCompoundPredicate.LogicalType:Sendable",
+      "kind": "conformance",
+      "declaration": "extension NSCompoundPredicate.LogicalType : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscompoundpredicate/logicaltype",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_conforms_NSCompoundPredicate_LogicalType_Sendable"
+    },
+    {
+      "name": "NSCompoundPredicate.LogicalType:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension NSCompoundPredicate.LogicalType : SendableMetatype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscompoundpredicate/logicaltype",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_conforms_NSCompoundPredicate_LogicalType_SendableMetatype"
+    },
+    {
+      "name": "NSCompoundPredicate.LogicalType.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: UInt)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscompoundpredicate/logicaltype/init(rawvalue:)",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_init_LogicalType_rawValue"
+    },
+    {
+      "name": "NSCompoundPredicate.LogicalType.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: UInt { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_LogicalType_rawValue"
+    },
+    {
+      "name": "NSCompoundPredicate.LogicalType.not",
+      "kind": "case",
+      "declaration": "case not",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscompoundpredicate/logicaltype/not",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_LogicalType_not"
+    },
+    {
+      "name": "NSCompoundPredicate.LogicalType.and",
+      "kind": "case",
+      "declaration": "case and",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscompoundpredicate/logicaltype/and",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_LogicalType_and"
+    },
+    {
+      "name": "NSCompoundPredicate.LogicalType.or",
+      "kind": "case",
+      "declaration": "case or",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscompoundpredicate/logicaltype/or",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_LogicalType_or"
+    },
+    {
+      "name": "NSExpression:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension NSExpression : CVarArg",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsexpression",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_conforms_NSExpression_CVarArg"
+    },
+    {
+      "name": "NSExpression:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NSExpression : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsexpression",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_conforms_NSExpression_CustomDebugStringConvertible"
+    },
+    {
+      "name": "NSExpression:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NSExpression : CustomStringConvertible",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsexpression",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_conforms_NSExpression_CustomStringConvertible"
+    },
+    {
+      "name": "NSExpression:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NSExpression : Equatable",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsexpression",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_conforms_NSExpression_Equatable"
+    },
+    {
+      "name": "NSExpression:Hashable",
+      "kind": "conformance",
+      "declaration": "extension NSExpression : Hashable",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsexpression",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_conforms_NSExpression_Hashable"
+    },
+    {
+      "name": "NSExpression:NSCoding",
+      "kind": "conformance",
+      "declaration": "extension NSExpression : NSCoding",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsexpression",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_conforms_NSExpression_NSCoding"
+    },
+    {
+      "name": "NSExpression:NSCopying",
+      "kind": "conformance",
+      "declaration": "extension NSExpression : NSCopying",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsexpression",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_conforms_NSExpression_NSCopying"
+    },
+    {
+      "name": "NSExpression:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension NSExpression : NSObjectProtocol",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsexpression",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_conforms_NSExpression_NSObjectProtocol"
+    },
+    {
+      "name": "NSExpression:NSSecureCoding",
+      "kind": "conformance",
+      "declaration": "extension NSExpression : NSSecureCoding",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsexpression",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_conforms_NSExpression_NSSecureCoding"
+    },
+    {
+      "name": "NSExpression.init(expressionType:)",
+      "kind": "init",
+      "declaration": "init(expressionType type: NSExpression.ExpressionType)",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsexpression/init(expressiontype:)",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_expression_init_expressionType"
+    },
+    {
+      "name": "NSExpression.init(format:argumentArray:)",
+      "kind": "init",
+      "declaration": "init(format expressionFormat: String, argumentArray arguments: [Any])",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsexpression/init(format:argumentarray:)",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_expression_init_format_argumentArray"
+    },
+    {
+      "name": "NSExpression.init(format:arguments:)",
+      "kind": "init",
+      "declaration": "init(format expressionFormat: String, arguments argList: CVaListPointer)",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsexpression/init(format:arguments:)",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_expression_init_format_arguments"
+    },
+    {
+      "name": "NSExpression.init(format:_:)",
+      "kind": "init",
+      "declaration": "convenience init(format expressionFormat: String, _ args: any CVarArg...)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsexpression/init(format:_:)",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_expression_init_format_variadic"
+    },
+    {
+      "name": "NSExpression.init(coder:)",
+      "kind": "init",
+      "declaration": "init?(coder: NSCoder)",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsexpression/init(coder:)",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_expression_init_coder"
+    },
+    {
+      "name": "NSExpression.init(forConstantValue:)",
+      "kind": "init",
+      "declaration": "init(forConstantValue obj: Any?)",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsexpression/init(forconstantvalue:)",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_init_forConstantValue"
+    },
+    {
+      "name": "NSExpression.expressionForEvaluatedObject()",
+      "kind": "method",
+      "declaration": "class func expressionForEvaluatedObject() -> NSExpression",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsexpression/expressionforevaluatedobject()",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_expressionForEvaluatedObject"
+    },
+    {
+      "name": "NSExpression.init(forKeyPath:)",
+      "kind": "init",
+      "declaration": "init(forKeyPath keyPath: String)",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsexpression/init(forkeypath:)-1aqf5",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_init_forKeyPath_string"
+    },
+    {
+      "name": "NSExpression.init(forKeyPath:)",
+      "kind": "init",
+      "declaration": "convenience init<Root, Value>(forKeyPath keyPath: KeyPath<Root, Value>)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsexpression/init(forkeypath:)-98by",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_init_forKeyPath_keyPath"
+    },
+    {
+      "name": "NSExpression.init(forVariable:)",
+      "kind": "init",
+      "declaration": "init(forVariable string: String)",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsexpression/init(forvariable:)",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_init_forVariable"
+    },
+    {
+      "name": "NSExpression.expressionForAnyKey()",
+      "kind": "method",
+      "declaration": "class func expressionForAnyKey() -> NSExpression",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsexpression/expressionforanykey()",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_expressionForAnyKey"
+    },
+    {
+      "name": "NSExpression.init(forAggregate:)",
+      "kind": "init",
+      "declaration": "init(forAggregate subexpressions: [NSExpression])",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsexpression/init(foraggregate:)",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_init_forAggregate"
+    },
+    {
+      "name": "NSExpression.init(forUnionSet:with:)",
+      "kind": "init",
+      "declaration": "init(forUnionSet left: NSExpression, with right: NSExpression)",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsexpression/init(forunionset:with:)",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_init_forUnionSet"
+    },
+    {
+      "name": "NSExpression.init(forIntersectSet:with:)",
+      "kind": "init",
+      "declaration": "init(forIntersectSet left: NSExpression, with right: NSExpression)",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsexpression/init(forintersectset:with:)",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_init_forIntersectSet"
+    },
+    {
+      "name": "NSExpression.init(forMinusSet:with:)",
+      "kind": "init",
+      "declaration": "init(forMinusSet left: NSExpression, with right: NSExpression)",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsexpression/init(forminusset:with:)",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_init_forMinusSet"
+    },
+    {
+      "name": "NSExpression.init(forSubquery:usingIteratorVariable:predicate:)",
+      "kind": "init",
+      "declaration": "init(forSubquery expression: NSExpression, usingIteratorVariable variable: String, predicate: NSPredicate)",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsexpression/init(forsubquery:usingiteratorvariable:predicate:)",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_init_forSubquery"
+    },
+    {
+      "name": "NSExpression.init(forConditional:trueExpression:falseExpression:)",
+      "kind": "init",
+      "declaration": "init(forConditional predicate: NSPredicate, trueExpression: NSExpression, falseExpression: NSExpression)",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsexpression/init(forconditional:trueexpression:falseexpression:)",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_init_forConditional"
+    },
+    {
+      "name": "NSExpression.init(block:arguments:)",
+      "kind": "init",
+      "declaration": "init(block: @escaping (Any?, [NSExpression], NSMutableDictionary?) -> Any, arguments: [NSExpression]?)",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsexpression/init(block:arguments:)",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_expression_init_block"
+    },
+    {
+      "name": "NSExpression.init(forBlock:arguments:)",
+      "kind": "init",
+      "declaration": "init(forBlock block: @escaping (Any?, [NSExpression], NSMutableDictionary?) -> Any, arguments: [NSExpression]?)",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsexpression/init(forblock:arguments:)",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_expression_init_forBlock"
+    },
+    {
+      "name": "NSExpression.init(forFunction:arguments:)",
+      "kind": "init",
+      "declaration": "init(forFunction name: String, arguments parameters: [Any])",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsexpression/init(forfunction:arguments:)",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_init_forFunction"
+    },
+    {
+      "name": "NSExpression.init(forFunction:selectorName:arguments:)",
+      "kind": "init",
+      "declaration": "init(forFunction target: NSExpression, selectorName name: String, arguments parameters: [Any]?)",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsexpression/init(forfunction:selectorname:arguments:)",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_init_forFunction_selectorName"
+    },
+    {
+      "name": "NSExpression.expressionType",
+      "kind": "property",
+      "declaration": "var expressionType: NSExpression.ExpressionType { get }",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsexpression/expressiontype-swift.property",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_expressionType"
+    },
+    {
+      "name": "NSExpression.constantValue",
+      "kind": "property",
+      "declaration": "var constantValue: Any? { get }",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsexpression/constantvalue",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_constantValue"
+    },
+    {
+      "name": "NSExpression.keyPath",
+      "kind": "property",
+      "declaration": "var keyPath: String { get }",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsexpression/keypath",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_keyPath"
+    },
+    {
+      "name": "NSExpression.function",
+      "kind": "property",
+      "declaration": "var function: String { get }",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsexpression/function",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_function"
+    },
+    {
+      "name": "NSExpression.variable",
+      "kind": "property",
+      "declaration": "var variable: String { get }",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsexpression/variable",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_variable"
+    },
+    {
+      "name": "NSExpression.operand",
+      "kind": "property",
+      "declaration": "@NSCopying var operand: NSExpression { get }",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsexpression/operand",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_operand"
+    },
+    {
+      "name": "NSExpression.arguments",
+      "kind": "property",
+      "declaration": "var arguments: [NSExpression]? { get }",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsexpression/arguments",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_arguments"
+    },
+    {
+      "name": "NSExpression.collection",
+      "kind": "property",
+      "declaration": "var collection: Any { get }",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsexpression/collection",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_collection"
+    },
+    {
+      "name": "NSExpression.predicate",
+      "kind": "property",
+      "declaration": "@NSCopying var predicate: NSPredicate { get }",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsexpression/predicate",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_predicate"
+    },
+    {
+      "name": "NSExpression.left",
+      "kind": "property",
+      "declaration": "@NSCopying var left: NSExpression { get }",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsexpression/left",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_left"
+    },
+    {
+      "name": "NSExpression.right",
+      "kind": "property",
+      "declaration": "@NSCopying var right: NSExpression { get }",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsexpression/right",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_right"
+    },
+    {
+      "name": "NSExpression.true",
+      "kind": "property",
+      "declaration": "@NSCopying var `true`: NSExpression { get }",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsexpression/true",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_true"
+    },
+    {
+      "name": "NSExpression.false",
+      "kind": "property",
+      "declaration": "@NSCopying var `false`: NSExpression { get }",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsexpression/false",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_false"
+    },
+    {
+      "name": "NSExpression.expressionBlock",
+      "kind": "property",
+      "declaration": "var expressionBlock: (Any?, [NSExpression], NSMutableDictionary?) -> Any { get }",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsexpression/expressionblock",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_expressionBlock"
+    },
+    {
+      "name": "NSExpression.expressionValue(with:context:)",
+      "kind": "method",
+      "declaration": "func expressionValue(with object: Any?, context: NSMutableDictionary?) -> Any?",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsexpression/expressionvalue(with:context:)",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_expressionValue"
+    },
+    {
+      "name": "NSExpression.allowEvaluation()",
+      "kind": "method",
+      "declaration": "func allowEvaluation()",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsexpression/allowevaluation()",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_expression_allowEvaluation"
+    },
+    {
+      "name": "NSExpression.copy(with:)",
+      "kind": "method",
+      "declaration": "func copy(with zone: NSZone? = nil) -> Any",
+      "requirementOf": "NSCopying",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscopying/copy(with:)",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_expression_copy"
+    },
+    {
+      "name": "NSExpression.encode(with:)",
+      "kind": "method",
+      "declaration": "func encode(with coder: NSCoder)",
+      "requirementOf": "NSCoding",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoding/encode(with:)",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_expression_encode"
+    },
+    {
+      "name": "NSExpression.supportsSecureCoding",
+      "kind": "property",
+      "declaration": "class var supportsSecureCoding: Bool { get }",
+      "requirementOf": "NSSecureCoding",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nssecurecoding/supportssecurecoding",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_expression_supportsSecureCoding"
+    },
+    {
+      "name": "NSExpression.ExpressionType",
+      "kind": "enum",
+      "declaration": "enum ExpressionType",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsexpression/expressiontype-swift.enum",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_type_ExpressionType"
+    },
+    {
+      "name": "NSExpression.ExpressionType:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension NSExpression.ExpressionType : BitwiseCopyable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsexpression/expressiontype-swift.enum",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_conforms_NSExpression_ExpressionType_BitwiseCopyable"
+    },
+    {
+      "name": "NSExpression.ExpressionType:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NSExpression.ExpressionType : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsexpression/expressiontype-swift.enum",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_conforms_NSExpression_ExpressionType_Equatable"
+    },
+    {
+      "name": "NSExpression.ExpressionType:Hashable",
+      "kind": "conformance",
+      "declaration": "extension NSExpression.ExpressionType : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsexpression/expressiontype-swift.enum",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_conforms_NSExpression_ExpressionType_Hashable"
+    },
+    {
+      "name": "NSExpression.ExpressionType:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension NSExpression.ExpressionType : RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsexpression/expressiontype-swift.enum",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_conforms_NSExpression_ExpressionType_RawRepresentable"
+    },
+    {
+      "name": "NSExpression.ExpressionType:Sendable",
+      "kind": "conformance",
+      "declaration": "extension NSExpression.ExpressionType : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsexpression/expressiontype-swift.enum",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_conforms_NSExpression_ExpressionType_Sendable"
+    },
+    {
+      "name": "NSExpression.ExpressionType:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension NSExpression.ExpressionType : SendableMetatype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsexpression/expressiontype-swift.enum",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_conforms_NSExpression_ExpressionType_SendableMetatype"
+    },
+    {
+      "name": "NSExpression.ExpressionType.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: UInt)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsexpression/expressiontype-swift.enum/init(rawvalue:)",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_init_ExpressionType_rawValue"
+    },
+    {
+      "name": "NSExpression.ExpressionType.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: UInt { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_ExpressionType_rawValue"
+    },
+    {
+      "name": "NSExpression.ExpressionType.constantValue",
+      "kind": "case",
+      "declaration": "case constantValue",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsexpression/expressiontype-swift.enum/constantvalue",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_ExpressionType_constantValue"
+    },
+    {
+      "name": "NSExpression.ExpressionType.evaluatedObject",
+      "kind": "case",
+      "declaration": "case evaluatedObject",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsexpression/expressiontype-swift.enum/evaluatedobject",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_ExpressionType_evaluatedObject"
+    },
+    {
+      "name": "NSExpression.ExpressionType.variable",
+      "kind": "case",
+      "declaration": "case variable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsexpression/expressiontype-swift.enum/variable",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_ExpressionType_variable"
+    },
+    {
+      "name": "NSExpression.ExpressionType.keyPath",
+      "kind": "case",
+      "declaration": "case keyPath",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsexpression/expressiontype-swift.enum/keypath",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_ExpressionType_keyPath"
+    },
+    {
+      "name": "NSExpression.ExpressionType.function",
+      "kind": "case",
+      "declaration": "case function",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsexpression/expressiontype-swift.enum/function",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_ExpressionType_function"
+    },
+    {
+      "name": "NSExpression.ExpressionType.unionSet",
+      "kind": "case",
+      "declaration": "case unionSet",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsexpression/expressiontype-swift.enum/unionset",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_ExpressionType_unionSet"
+    },
+    {
+      "name": "NSExpression.ExpressionType.intersectSet",
+      "kind": "case",
+      "declaration": "case intersectSet",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsexpression/expressiontype-swift.enum/intersectset",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_ExpressionType_intersectSet"
+    },
+    {
+      "name": "NSExpression.ExpressionType.minusSet",
+      "kind": "case",
+      "declaration": "case minusSet",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsexpression/expressiontype-swift.enum/minusset",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_ExpressionType_minusSet"
+    },
+    {
+      "name": "NSExpression.ExpressionType.subquery",
+      "kind": "case",
+      "declaration": "case subquery",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsexpression/expressiontype-swift.enum/subquery",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_ExpressionType_subquery"
+    },
+    {
+      "name": "NSExpression.ExpressionType.aggregate",
+      "kind": "case",
+      "declaration": "case aggregate",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsexpression/expressiontype-swift.enum/aggregate",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_ExpressionType_aggregate"
+    },
+    {
+      "name": "NSExpression.ExpressionType.anyKey",
+      "kind": "case",
+      "declaration": "case anyKey",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsexpression/expressiontype-swift.enum/anykey",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_ExpressionType_anyKey"
+    },
+    {
+      "name": "NSExpression.ExpressionType.block",
+      "kind": "case",
+      "declaration": "case block",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsexpression/expressiontype-swift.enum/block",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_ExpressionType_block"
+    },
+    {
+      "name": "NSExpression.ExpressionType.conditional",
+      "kind": "case",
+      "declaration": "case conditional",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsexpression/expressiontype-swift.enum/conditional",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_ExpressionType_conditional"
+    },
+    {
+      "name": "NSArray.filtered(using:)",
+      "kind": "method",
+      "declaration": "func filtered(using predicate: NSPredicate) -> [Any]",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsarray/filtered(using:)",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_NSArray_filtered"
+    },
+    {
+      "name": "NSMutableArray.filter(using:)",
+      "kind": "method",
+      "declaration": "func filter(using predicate: NSPredicate)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutablearray/filter(using:)",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_NSMutableArray_filter"
+    },
+    {
+      "name": "NSSet.filtered(using:)",
+      "kind": "method",
+      "declaration": "func filtered(using predicate: NSPredicate) -> Set<AnyHashable>",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsset/filtered(using:)",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_NSSet_filtered"
+    },
+    {
+      "name": "NSMutableSet.filter(using:)",
+      "kind": "method",
+      "declaration": "func filter(using predicate: NSPredicate)",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableset/filter(using:)",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_NSMutableSet_filter"
+    },
+    {
+      "name": "NSOrderedSet.filtered(using:)",
+      "kind": "method",
+      "declaration": "func filtered(using p: NSPredicate) -> NSOrderedSet",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsorderedset/filtered(using:)",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_NSOrderedSet_filtered"
+    },
+    {
+      "name": "NSMutableOrderedSet.filter(using:)",
+      "kind": "method",
+      "declaration": "func filter(using p: NSPredicate)",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableorderedset/filter(using:)",
+      "area": "Foundation/NSPredicate",
+      "compileProbe": "Foundation/NSPredicate/compile_NSMutableOrderedSet_filter"
     }
   ]
 }

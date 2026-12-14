@@ -253,10 +253,14 @@ version. Its URL is in `api-docs/Foundation.json`.
 - `ComparableComparator` (struct, iOS 15.0)
 - `ComparisonResult` (enum, iOS 2.0)
 - `KeyPathComparator` (struct, iOS 15.0)
-- `NSComparisonPredicate` (class, iOS 3.0)
-- `NSCompoundPredicate` (class, iOS 3.0)
-- `NSExpression` (class, iOS 3.0)
-- `NSPredicate` (class, iOS 3.0)
+- `NSComparisonPredicate` (class, iOS 3.0; its entry has since moved to
+  `Foundation/NSPredicate`)
+- `NSCompoundPredicate` (class, iOS 3.0; its entry has since moved to
+  `Foundation/NSPredicate`)
+- `NSExpression` (class, iOS 3.0; its entry has since moved to
+  `Foundation/NSPredicate`)
+- `NSPredicate` (class, iOS 3.0; its entry has since moved to
+  `Foundation/NSPredicate`)
 - `NSSortDescriptor` (class, iOS 2.0)
 - `Predicate` (struct, iOS 17.0)
 - `PredicateBindings` (struct, iOS 17.0)
