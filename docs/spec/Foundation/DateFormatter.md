@@ -648,22 +648,28 @@ Conformances of the class (no member pages under [DF])
   `debugDescription_matches_description`, `debugDescription_matches_string_reflecting`,
   `debugDescription_shape`.
 
-## Not probed
+## Coding observations pending oracle results
 
-- The keyed representation written by `encode(with:)` and read by `init(coder:)`. Inspect the
-  public property-list representation of archives of a fresh formatter and of a formatter with
-  explicit styles, pattern, locale, time zone, calendar, leniency and symbols. Record the root
-  class, field keys, value kinds and referenced values. Nashi writes its own versioned keyed
-  snapshot of the assigned settings.
-- The defaults and unrecorded settings retained by `encode(with:)` and `init(coder:)`. Round
-  trip a fresh formatter and one with a non-default behavior and context, assigned calendar week
-  rules, date overrides, relative formatting, calendar-date generation, and custom symbol
-  groups. Record the decoded properties, including all month entries and PM, and formatting
-  after changing the decoded formatter's locale. Round trip date overrides with nonfinite
-  intervals and record the outcome and decoded intervals, if any. The snapshot preserves
-  assigned values and leaves unset properties to the formatter's defaults.
-- Coder support outside the observed non-secure keyed round trips. Attempt a secure keyed archive
-  and a round trip with a non-keyed coder, recording acceptance, thrown errors or process exits.
+- `coding_keyed_archive_layout` reads the XML property list written by `NSKeyedArchiver`
+  for a fresh formatter and for a formatter with explicit styles, pattern, locale, time
+  zone, calendar, leniency and symbols. It records the root fields and follows references
+  to their entries, including the root class descriptor.
+- `coding_round_trip_settings` compares a decoded fresh formatter's environment-dependent
+  settings to the original. It also records decoded behavior, context, styles, pattern,
+  leniency, calendar and week rules, date overrides, relative formatting, calendar-date
+  generation, all month entries, and AM and PM for a configured formatter. It then formats
+  a fixed instant after changing locale, with relative formatting disabled.
+- `coding_round_trip_nonfinite_overrides` assigns NaN and both infinities to each of
+  `defaultDate`, `twoDigitStartDate`, and `gregorianStartDate` separately. It records
+  the encoding or decoding outcome and any interval read back.
+- `coding_secure_keyed_encode` attempts to write a secure archive.
+  `coding_secure_keyed_decode` enables secure decoding on an ordinary keyed archive so
+  it can attempt the read independently of secure encoding. `coding_unkeyed_encode` and
+  `coding_unkeyed_decode` exercise the two coding members with non-keyed `NSCoder`
+  subclasses. The separate probes let the oracle identify which call ended the process
+  if a call exits instead of returning.
+
+## Not probed
 
 - The text of `localizedString(from:dateStyle:timeStyle:)` and of a relative phrase such as the
   one for tomorrow: they depend on the current locale, time zone, and date (PROMPT.md §7.1).
@@ -733,6 +739,8 @@ a calendar that is not Gregorian (`coding_round_trip_non_gregorian_calendar`), a
 formatter with a time style (`doesRelativeDateFormatting_distant_date_with_both_styles`), and
 a weekday name under a capitalization context
 (`formattingContext_beginningOfSentence_weekday_fr_FR`).
+The keyed coding coverage also includes calendar week rules with different inputs from
+`coding_round_trip_settings`.
 
 Every probe that formats or parses assigns the formatter a locale, a Gregorian (or other named)
 calendar carrying that locale and time zone, and the time zone, in that order, so that no result
