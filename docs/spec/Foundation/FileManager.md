@@ -26,6 +26,7 @@ in our own words; pages are cited by URL and not quoted. The pinned oracle is iO
 | D-pkg | https://developer.apple.com/library/archive/documentation/CoreFoundation/Conceptual/CFBundles/DocumentPackages/DocumentPackages.html (archived, written for the Mac) |
 | D-uttype | https://developer.apple.com/documentation/uniformtypeidentifiers/defining-file-and-data-types-for-your-app |
 | D-uti | https://developer.apple.com/library/archive/documentation/Miscellaneous/Reference/UTIRef/Articles/System-DeclaredUniformTypeIdentifiers.html (archived, types of OS X 10.4, updated 2009-11-17) |
+| D-sysuti | https://developer.apple.com/documentation/uniformtypeidentifiers/system-declared-uniform-type-identifiers and the 133 type pages it lists under `https://developer.apple.com/documentation/uniformtypeidentifiers/uttype-swift.struct/<name>` (fetched 2026-12-14 in JSON form, one request per 1.1 s) |
 | SF-F | `S/SwiftFileManager.swift`: the public class, `FileAttributeKey`, `FileAttributeType`, `DirectoryEnumerationOptions` outside Apple's framework build |
 | SF-D | `S/SwiftFileManagerDelegate.swift`: the delegate protocol outside the framework build |
 
@@ -250,6 +251,54 @@ Packages and resource values
   [D-pkg], or by an exported or imported type declaration that has the extension and conforms to
   `com.apple.package` [D-uttype].
 
+## Documented package types
+
+This is the whole list that Apple's documentation of the system-declared types gives. [D-sysuti]
+is the current page. Each of its type pages names the type's identifier and the types it conforms
+to, but none of them names a filename extension. The archived table [D-uti] is the only Apple page
+read that pairs those identifiers with extensions. All 133 type pages that [D-sysuti] lists were
+read (every topic group except "Tag classes"). Of these, the following conform to `com.apple.package`
+(`UTType.package`, https://developer.apple.com/documentation/uniformtypeidentifiers/uttype-swift.struct/package),
+directly or through a type that does. The archived table adds more such types.
+
+| Type (Swift name) | Identifier | Conforms to the package type | Extension per [D-uti] | Page |
+| --- | --- | --- | --- | --- |
+| `applicationBundle` | `com.apple.application-bundle` | directly | `app` | …/uttype-swift.struct/applicationbundle |
+| `pluginBundle` | `com.apple.plugin` | directly | `plugin` | …/uttype-swift.struct/pluginbundle |
+| `rtfd` | `com.apple.rtfd` | directly | `rtfd` | …/uttype-swift.struct/rtfd |
+| `osaScriptBundle` | `com.apple.applescript.script-bundle` | directly | none given | …/uttype-swift.struct/osascriptbundle |
+| `systemPreferencesPane` | `com.apple.systempreference.prefpane` | directly | none given | …/uttype-swift.struct/systempreferencespane |
+| `xpcService` | `com.apple.xpc-service` | directly | none given | …/uttype-swift.struct/xpcservice |
+| `framework` | `com.apple.framework` | through `pluginBundle` | `framework` ([D-uti] has it conform to the bundle type only) | …/uttype-swift.struct/framework |
+| `spotlightImporter` | `com.apple.metadata-importer` | through `pluginBundle` | `mdimporter` | …/uttype-swift.struct/spotlightimporter |
+| `quickLookGenerator` | `com.apple.quicklook-generator` | through `pluginBundle` | none given | …/uttype-swift.struct/quicklookgenerator |
+| `applicationExtension` | `com.apple.application-and-system-extension` | through `xpcService` | none given | …/uttype-swift.struct/applicationextension |
+| (only in [D-uti]) | `com.apple.dashboard-widget` | directly | `wdgt` | [D-uti] |
+| (only in [D-uti]) | `com.apple.keynote.key` | directly | `key` | [D-uti] |
+| (only in [D-uti]) | `com.apple.keynote.kth` | directly | `kth` | [D-uti] |
+
+`…` stands for `https://developer.apple.com/documentation/uniformtypeidentifiers`. The bundle type
+(`com.apple.bundle`, extension `bundle` per [D-uti]) conforms to the directory type only, not to the
+package type. The same holds for `public.folder` and `public.volume`. `flatRTFD`, `webArchive`
+and `epub` conform to the data type, not to the package type.
+
+The documented extensions are therefore `app`, `plugin`, `rtfd`, `framework`, `mdimporter`,
+`wdgt`, `key` and `kth`, plus `bundle` as the documented non-package bundle extension. Every one of
+them, and the candidate names `scptd`, `prefPane`, `xpc`, `qlgenerator` and `appex` for the five
+types that have no documented extension, has a golden in the U27 and U20 suffix probes
+(`resource_values_package_suffixes*`, `enumerator_url_package_suffixes*`,
+`resource_values_is_package_key`). Those probes also record extensions that are on no list, for
+example `txt`. Where the documentation and a golden disagree (for `framework` the two pages already
+disagree with each other), the golden decides.
+Unspecified: confirm with a probe — for each of the five types without a documented extension,
+whether the candidate name is a package on the oracle (a probe tells `true` from `false` for each
+name; the goldens named above record it).
+
+The implementation holds exactly the classification those goldens record for these extensions
+(directory, last extension, case-insensitive as observed). This table bounds what the
+documentation offers, and the goldens settle each of its entries. An extension that is in neither
+the table nor a golden has no source (see "Package classification").
+
 ## Package classification
 
 The documented rule for `skipsPackageDescendants` and `isPackage` is based on
@@ -278,8 +327,8 @@ declarations have a documented source, the `Info.plist` entries of B24, so an
 implementation can read them once the target has the running app's bundle
 metadata; no probe of this area can check that reading on the oracle. For the
 system's declarations this memo knows of no list in the §2.1.4 sources that is
-complete. Neither URL resource values nor package-skipping enumeration can
-therefore be completed for every directory from probes: where no sourced
+complete beyond "Documented package types" above. Neither URL resource values nor
+package-skipping enumeration can therefore be completed for every directory from probes: where no sourced
 declaration decides an extension, the answer stays an unimplemented operation.
 
 Three review findings on this area stay open, since no probe or golden of this area supplies
