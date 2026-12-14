@@ -15,6 +15,7 @@ import subprocess
 NIGHTLY_PERIOD = 24 * 3600
 LOOKBACK = 7 * NIGHTLY_PERIOD
 SLOW_RATIO = 3
+FULL_OUTCOME = {"Land": "check-completed", "failure-origin": "0"}
 MIN_TIMING_SAMPLES = 5
 SHARED_RATIO = 1.5
 # harness/next-work.md, version 1.
@@ -177,9 +178,10 @@ def read_timing(path, now, live):
         if live:
             return None
         raise ValueError(f"{path}: empty run log")
-    for name, start in (("Land", land), ("failure-origin", origin)):
-        if start is not None:
-            finished.append((name, start, now if live else last, None))
+    if live:
+        for name, start in (("Land", land), ("failure-origin", origin)):
+            if start is not None:
+                finished.append((name, start, now, None))
     return first, now if live else last, finished
 
 
@@ -376,9 +378,10 @@ def detect(now, events, changes, nightlies, status, timings, work, load, results
                       stuck=work["stuck"], results=[row["n"] for row in results])
 
     completed = [row for row in timings if row["done"]]
-    for row in completed:
+    for row in timings:
+        outcome = row["outcome"] if row["done"] else FULL_OUTCOME[row["kind"]]
         peers = [sample for sample in completed if sample["kind"] == row["kind"]
-                 and sample["outcome"] == row["outcome"]
+                 and sample["outcome"] == outcome
                  and sample["run"] != row["run"] and sample["end"] <= row["start"]]
         if peers:
             distance = min(abs(sample["peers"] - row["peers"]) for sample in peers)

@@ -137,10 +137,11 @@ each source.
   `conformance/STATUS.json` commit on main. The dispatcher persists when it
   first observed the nightly due for that record. A new record or a
   `not due` verdict clears the timer.
-- `slow-Land` and `slow-failure-origin` compare completed intervals with
-  earlier completed intervals of the same kind and outcome. A Land with a
+- `slow-Land` and `slow-failure-origin` compare completed or in-progress
+  intervals with earlier completed intervals of the same kind and outcome. A Land with a
   complete check timing record is compared with other Lands that reached
-  that point. Failure-origin calls are grouped by command exit status. At
-  least five samples must share the nearest peer count, measured by other
+  that point. Failure-origin calls are grouped by command exit status. An
+  in-progress Land uses Lands with complete check timings, and an in-progress
+  failure-origin call uses calls that exited successfully. At least five samples must share the nearest peer count, measured by other
   runs overlapping the start. The alarm fires at three times their median
   duration. Evidence identifies the run log, interval and samples.

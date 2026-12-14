@@ -5124,11 +5124,13 @@ class DispatcherWatchTest(Scratch):
         busy = [row | dict(run=f"history/busy{i}", attempt=f"busy{i}", end=15, seconds=15, peers=7)
                 for i, row in enumerate(short)]
         current = dict(kind=kind, run="runs/current", attempt="current", start=30,
-                       end=30 + duration, done=True, outcome=outcome, seconds=duration, peers=1)
+                       end=30 + duration, done=False, outcome=None, seconds=duration, peers=1)
         return short, busy, current
 
     def test_slow_land_uses_five_timings_at_nearest_load(self):
         short, busy, current = self.timings("Land", 12)
+        refused = [row | dict(outcome="early", seconds=1, end=1) for row in short]
+        self.assertEqual(self.collect(timings=refused + [current]), {})
         self.assertEqual(self.collect(timings=short[1:] + busy + [current]), {})
         self.assertEqual(self.collect(timings=short + busy + [current | dict(seconds=11, end=41)]), {})
         self.assert_report(self.collect(timings=short + busy + [current]), "slow-Land:current",
@@ -5181,6 +5183,8 @@ class DispatcherWatchTest(Scratch):
         active = list(self.watch.timing_records(state / "history", {"one": {"dir": run, "alive": True}}, now, 0, {}))
         self.assertEqual([(row["kind"], row["seconds"], row["done"]) for row in active],
                          [("Land", 20, False), ("failure-origin", 10, False)])
+        self.assertEqual(list(self.watch.timing_records(
+            state / "history", {"one": {"dir": run, "alive": False}}, now, 0, {})), [])
         write(run / "log", log + f"{start}20Z shell end 10s exit 0 {command}\n{start}30Z result {{}}\n")
         history = state / "history"
         history.mkdir()
