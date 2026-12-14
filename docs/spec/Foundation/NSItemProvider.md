@@ -509,8 +509,18 @@ The probe names below are relative to Foundation/NSItemProvider.
 lists JPEG, HTML, PDF and RTF extensions and describes their ancestry. The target adds
 JPEG under image, HTML and RTF under text, PDF under data and composite content,
 composite content under content, and URL under data. TXT, PNG and JSON lookup and the
-dynamic filename encoding also have the U-T5 oracle observations above. The archived
-declarations are historical and their added rows have no iOS oracle verification here.
+dynamic filename encoding also have the U-T5 oracle observations above.
+
+The follow-up U-T5 probe `contents_identifiers_declared_extensions` records
+`public.jpeg` for JPG and JPEG, `public.html` for HTM and HTML, `com.adobe.pdf`
+for PDF and `public.rtf` for RTF. Each registration list starts with that type and
+ends with `public.file-url` and then `public.url`.
+
+The follow-up U-Q1 and U-Q3 probes `item_conformance_declared_types` and
+`open_in_place_conformance_declared_types` both record true for HTML and RTF
+queried as `public.text` and for URL queried as `public.data`. Each query uses
+a fresh provider with a single representation. These booleans establish
+conformance, which may be transitive.
 
 Neither the archived declarations nor the oracle answers supply a complete registry for
 the simulator. In particular, an initializer that receives a filename cannot distinguish an
@@ -534,13 +544,8 @@ recorded for the oracle's configured locale.
 
 Apple’s documentation for the string-based APIs describes registry lookups without
 defining a closed list of extensions, reverse mappings or ancestry pairs
-[InitURL][Has][HasRep][Can]. The public probe `contents_identifiers_declared_extensions`
-records the complete ordered registration lists for `a.jpg`, `a.jpeg`, `a.htm`, `a.html`,
-`a.pdf` and `a.rtf`. The public probes `item_conformance_declared_types` and
-`open_in_place_conformance_declared_types` each ask whether `public.html` and `public.rtf`
-conform to `public.text`, and whether `public.url` conforms to `public.data`. Each query
-uses a fresh provider with a single representation. Simulator answers for these probes
-are pending. The open registry domain still needs a declaration source.
+[InitURL][Has][HasRep][Can]. The complete registry still needs a declaration source.
+
 The activity probe establishes the binary plist signature and public round trip. It does not
 establish the plist schema or cross-platform interchange. The attributed-string payload
 signature alone does not establish its archive schema.
