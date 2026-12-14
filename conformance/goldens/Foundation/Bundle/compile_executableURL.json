@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Bundle/compile_executableURL",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c081f59ac6aa6b44cda651460d0f5fef155cd49f10686765e7852ecdbeab0356"
+}

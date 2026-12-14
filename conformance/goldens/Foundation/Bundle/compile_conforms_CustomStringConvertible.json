@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Bundle/compile_conforms_CustomStringConvertible",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a1854a915e4fc72f74106484a45cba9238a0be3decd79714088861fb49b1a605"
+}

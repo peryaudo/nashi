@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Bundle/info_missing",
+  "records": [
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "identifier",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "634bd5e2962539bf89363750268a3d8eef2f970b5e88618c2b3828f0637205dc"
+}

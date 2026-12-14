@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Bundle/preferred_exact_region",
+  "records": [
+    {
+      "key": "explicit",
+      "kind": "value",
+      "value": ["fr-CA", "fr"]
+    },
+    {
+      "key": "current",
+      "kind": "value",
+      "value": ["fr"]
+    },
+    {
+      "key": "nilPreferences",
+      "kind": "value",
+      "value": ["fr"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e93025e02e34c4cdec49e54bd5af083e7bb2fb1dc69a1cdf4da4a5206587f9f9"
+}

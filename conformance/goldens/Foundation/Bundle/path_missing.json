@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Bundle/path_missing",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "identifier",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "infoKeys",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "localizations",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "59c385dce9f8e0d48e8826eec22f0c70b6b28ba09bf2ae4efb8a26017000e06d"
+}

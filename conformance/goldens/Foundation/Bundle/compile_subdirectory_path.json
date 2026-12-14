@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Bundle/compile_subdirectory_path",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2059160fffb5f4d5a6b789827451026017a220c16c65253bcc9d638a01fc4b80"
+}

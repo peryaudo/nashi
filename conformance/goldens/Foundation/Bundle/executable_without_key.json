@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Bundle/executable_without_key",
+  "records": [
+    {
+      "key": "executablePath",
+      "kind": "value",
+      "value": "Sample.bundle/Sample"
+    },
+    {
+      "key": "executableURL",
+      "kind": "value",
+      "value": "Sample.bundle/Sample"
+    },
+    {
+      "key": "auxiliaryPath",
+      "kind": "value",
+      "value": "Sample.bundle/Sample"
+    },
+    {
+      "key": "auxiliaryURL",
+      "kind": "value",
+      "value": "Sample.bundle/Sample"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b369624b6808fc316f28c386c70caea568de825155f936b550b4ca68766cd8d0"
+}

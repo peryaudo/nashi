@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Bundle/compile_localized_urls",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6e258cad005ea2a90b639f8f95e369650ee5c96bf39a027acf77b91a0426b864"
+}

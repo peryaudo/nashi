@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/Bundle/resources_missing_extension",
+  "records": [
+    {
+      "key": "urls",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "urlsSorted",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "paths",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "pathsSorted",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "localizedURLs",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "localizedURLsSorted",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "localizedPaths",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "localizedPathsSorted",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "classURLs",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "classURLsSorted",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "classPaths",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "classPathsSorted",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4ee41d8f0a64828e932dfa71a76ef202ce6bedcdac289b4d8e057073593de097"
+}

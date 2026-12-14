@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/Bundle/resources_missing_subdirectory",
+  "records": [
+    {
+      "key": "urls",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "urlsSorted",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "paths",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "pathsSorted",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "localizedURLs",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "localizedURLsSorted",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "localizedPaths",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "localizedPathsSorted",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "classURLs",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "classURLsSorted",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "classPaths",
+      "kind": "value",
+      "value": ["Sample.bundle/a.txt"]
+    },
+    {
+      "key": "classPathsSorted",
+      "kind": "value",
+      "value": ["Sample.bundle/a.txt"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a38d5477d7e9601968cd2b6dc3bc3c8d1f5082d5ea915ad2943cbe4bf2ff9ed0"
+}

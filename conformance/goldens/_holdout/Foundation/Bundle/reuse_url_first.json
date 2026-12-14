@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Bundle/reuse_url_first",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cee264415e34d3106c5c5c2c481a93d3b9e90558353aa8db63a35d1a7eb6cb0e"
+}

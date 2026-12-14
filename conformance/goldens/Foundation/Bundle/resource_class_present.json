@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/Bundle/resource_class_present",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "Sample.bundle/a.txt"
+    },
+    {
+      "key": "url",
+      "kind": "value",
+      "value": "Sample.bundle/a.txt"
+    },
+    {
+      "key": "isFileURL",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "urlHasDirectoryMarker",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "urlMatchesPath",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "urlKeepsBundlePrefix",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "classURL",
+      "kind": "value",
+      "value": "Sample.bundle/a.txt"
+    },
+    {
+      "key": "classPath",
+      "kind": "value",
+      "value": "Sample.bundle/a.txt"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2ec6cb8c6b8511195a9cabe699d91c9119f6bcde4ddeb04c9179d117ab3dc4b3"
+}

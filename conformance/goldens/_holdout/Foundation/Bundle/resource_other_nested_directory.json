@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/Bundle/resource_other_nested_directory",
+  "records": [
+    {
+      "key": "topLevelPath",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "topLevelURL",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "Sample.bundle/assets/icons/logo.dat"
+    },
+    {
+      "key": "url",
+      "kind": "value",
+      "value": "Sample.bundle/assets/icons/logo.dat"
+    },
+    {
+      "key": "isFileURL",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "urlHasDirectoryMarker",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "urlMatchesPath",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "urlKeepsBundlePrefix",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e40f3ec4347b296bd464e3f237ddef8fd3b490efb742d51fe0d0219dc4552ddc"
+}

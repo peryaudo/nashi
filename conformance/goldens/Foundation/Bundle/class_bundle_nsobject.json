@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Bundle/class_bundle_nsobject",
+  "records": [
+    {
+      "key": "main",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "identifier",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "reused",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cd818babde05e2a68eb7b70fe53973fed820d28e75251db1d1284d88fec98d83"
+}

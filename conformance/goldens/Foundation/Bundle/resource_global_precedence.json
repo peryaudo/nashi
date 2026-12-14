@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/Bundle/resource_global_precedence",
+  "records": [
+    {
+      "key": "topLevelPath",
+      "kind": "value",
+      "value": "Sample.bundle/a.txt"
+    },
+    {
+      "key": "topLevelURL",
+      "kind": "value",
+      "value": "Sample.bundle/a.txt"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "Sample.bundle/a.txt"
+    },
+    {
+      "key": "url",
+      "kind": "value",
+      "value": "Sample.bundle/a.txt"
+    },
+    {
+      "key": "isFileURL",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "urlHasDirectoryMarker",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "urlMatchesPath",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "urlKeepsBundlePrefix",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a532f67b69d9c49d058f449b03a3dddd04f93527d898dd849bb30516da3f5261"
+}

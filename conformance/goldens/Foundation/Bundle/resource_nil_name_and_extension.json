@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/Bundle/resource_nil_name_and_extension",
+  "records": [
+    {
+      "key": "topLevelPath",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "topLevelURL",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "url",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "isFileURL",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "urlHasDirectoryMarker",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "urlMatchesPath",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "urlKeepsBundlePrefix",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "95c8e4dbd62d3c18124a8e07528b8e5dbad9466d42891fc7d35ccf12f60e242e"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Bundle/localizations_empty_development",
+  "records": [
+    {
+      "key": "localizations",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "sorted",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "preferred",
+      "kind": "value",
+      "value": ["en"]
+    },
+    {
+      "key": "development",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7b181525061750e6b2572549d3128e13282bc2283646757d05d73ae5a68758e7"
+}

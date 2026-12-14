@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Bundle/preferred_exact",
+  "records": [
+    {
+      "key": "explicit",
+      "kind": "value",
+      "value": ["fr"]
+    },
+    {
+      "key": "current",
+      "kind": "value",
+      "value": ["en"]
+    },
+    {
+      "key": "nilPreferences",
+      "kind": "value",
+      "value": ["en"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "98da771e40e402a12be34c1299bf3caec0c0fd3473e719daf5c80a0dbbb153eb"
+}

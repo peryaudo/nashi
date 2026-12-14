@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/Bundle/path_spelling_parent",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "Sample.bundle"
+    },
+    {
+      "key": "keepsInput",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "matchesStandardizedInput",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "matchesResolvedInput",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fileURLPath",
+      "kind": "value",
+      "value": "Sample.bundle"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b4d3a8e28edf9b10ef6e32772c019b0ac58641e8dab2bc93dcb90f4f518c8da5"
+}

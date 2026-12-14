@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Bundle/compile_privateFrameworksURL",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c9ae57fb8500245f44a1e79cd8d660a23c119d5958004c3ca708ea5f60e69f20"
+}

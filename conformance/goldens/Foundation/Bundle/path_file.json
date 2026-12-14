@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Bundle/path_file",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "identifier",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "infoKeys",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "localizations",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4735d761d895d308a41e7f88c8a36559822979405d34de4cb8a5b8038c640f2c"
+}

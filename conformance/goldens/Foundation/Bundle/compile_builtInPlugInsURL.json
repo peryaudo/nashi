@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Bundle/compile_builtInPlugInsURL",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "26a43591179c619c87033f0dd4b654f0835ffc5ba9822005d92b808c7831d3ca"
+}

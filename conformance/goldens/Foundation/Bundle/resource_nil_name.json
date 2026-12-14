@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/Bundle/resource_nil_name",
+  "records": [
+    {
+      "key": "topLevelPath",
+      "kind": "value",
+      "value": "Sample.bundle/b.txt"
+    },
+    {
+      "key": "topLevelURL",
+      "kind": "value",
+      "value": "Sample.bundle/b.txt"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "Sample.bundle/b.txt"
+    },
+    {
+      "key": "url",
+      "kind": "value",
+      "value": "Sample.bundle/b.txt"
+    },
+    {
+      "key": "isFileURL",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "urlHasDirectoryMarker",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "urlMatchesPath",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "urlKeepsBundlePrefix",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3d45ed90c45b89c9274c9bc395bad1412da0c30d32f2927b8d75fb9fe829c494"
+}

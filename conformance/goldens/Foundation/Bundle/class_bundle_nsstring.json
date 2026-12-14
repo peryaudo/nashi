@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Bundle/class_bundle_nsstring",
+  "records": [
+    {
+      "key": "main",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "identifier",
+      "kind": "value",
+      "value": "com.apple.Foundation"
+    },
+    {
+      "key": "reused",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "47edc93b9d68813d2c81ed9a61b1068e6c8dc8728bfa6091b24e06b28fc31774"
+}

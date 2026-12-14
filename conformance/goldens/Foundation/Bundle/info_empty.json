@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Bundle/info_empty",
+  "records": [
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "identifier",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b384fa31d018b50a7dbc0f5382e42074a578216636e72a37092038d8073c8c74"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Bundle/reuse_initializers",
+  "records": [
+    {
+      "key": "twoPaths",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pathAndURL",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "twoURLs",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6c6e18016f6d6e5c315b0fb30bc28efbd9eb02f8d113b729e6032c1c73df6b2b"
+}

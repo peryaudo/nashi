@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Bundle/main_identity",
+  "records": [
+    {
+      "key": "sameMain",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samePath",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameURL",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7237a183ce615a523312ab137dec3aebf3c212f6e1f5222dab493d9689268601"
+}

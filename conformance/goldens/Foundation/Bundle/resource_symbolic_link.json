@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/Bundle/resource_symbolic_link",
+  "records": [
+    {
+      "key": "topLevelPath",
+      "kind": "value",
+      "value": "Sample.bundle/link.txt"
+    },
+    {
+      "key": "topLevelURL",
+      "kind": "value",
+      "value": "Sample.bundle/link.txt"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "Sample.bundle/link.txt"
+    },
+    {
+      "key": "url",
+      "kind": "value",
+      "value": "Sample.bundle/link.txt"
+    },
+    {
+      "key": "isFileURL",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "urlHasDirectoryMarker",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "urlMatchesPath",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "urlKeepsBundlePrefix",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "71bf990d33fdf512e36b90f404ef25cc829cc9ad3d33332aa187e8661928cc68"
+}

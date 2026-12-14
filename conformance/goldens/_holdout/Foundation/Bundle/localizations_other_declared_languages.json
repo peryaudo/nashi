@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Bundle/localizations_other_declared_languages",
+  "records": [
+    {
+      "key": "localizations",
+      "kind": "value",
+      "value": ["pt", "ja", "de", "ja", "en", "es-419", "it", "Base"]
+    },
+    {
+      "key": "sorted",
+      "kind": "value",
+      "value": ["Base", "de", "en", "es-419", "it", "ja", "ja", "pt"]
+    },
+    {
+      "key": "preferred",
+      "kind": "value",
+      "value": ["en"]
+    },
+    {
+      "key": "development",
+      "kind": "value",
+      "value": "ja"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4603fc0f995cf9d38c03e134c4138072907e5af4d263b3f95c803d1952038399"
+}

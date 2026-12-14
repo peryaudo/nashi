@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Bundle/info_cache",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": "org.nashi.bundle.before"
+    },
+    {
+      "key": "sameObject",
+      "kind": "value",
+      "value": "org.nashi.bundle.before"
+    },
+    {
+      "key": "reopened",
+      "kind": "value",
+      "value": "org.nashi.bundle.before"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "49c04463e48889c6eeb07f4a3e3f0520ef41b4a43389fb926793ae6116caddcb"
+}

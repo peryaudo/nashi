@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Bundle/localizations_absent_development",
+  "records": [
+    {
+      "key": "localizations",
+      "kind": "value",
+      "value": ["ja", "fr"]
+    },
+    {
+      "key": "sorted",
+      "kind": "value",
+      "value": ["fr", "ja"]
+    },
+    {
+      "key": "preferred",
+      "kind": "value",
+      "value": ["ja"]
+    },
+    {
+      "key": "development",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ce3711f6ede6a3ce879fec05d6a76ae6c520109c550ef105559484c2bafff3b6"
+}

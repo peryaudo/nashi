@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Bundle/preferred_case",
+  "records": [
+    {
+      "key": "explicit",
+      "kind": "value",
+      "value": ["EN"]
+    },
+    {
+      "key": "current",
+      "kind": "value",
+      "value": ["EN"]
+    },
+    {
+      "key": "nilPreferences",
+      "kind": "value",
+      "value": ["EN"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3742050fcd474ae5181a5e54f0da8926bb69298f31f49b04a5ef07954f654cc6"
+}

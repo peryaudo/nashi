@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/Bundle/resource_missing_name",
+  "records": [
+    {
+      "key": "topLevelPath",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "topLevelURL",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "url",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "isFileURL",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "urlHasDirectoryMarker",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "urlMatchesPath",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "urlKeepsBundlePrefix",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "24072b42b3b98d43d207b6478cdfc5e68697ca6be7efc4845ff8233ab4ecd0c4"
+}

@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/Bundle/resource_subdirectory_leading_slash",
+  "records": [
+    {
+      "key": "topLevelPath",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "topLevelURL",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "Sample.bundle//sub/a.txt"
+    },
+    {
+      "key": "url",
+      "kind": "value",
+      "value": "Sample.bundle//sub/a.txt"
+    },
+    {
+      "key": "isFileURL",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "urlHasDirectoryMarker",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "urlMatchesPath",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "urlKeepsBundlePrefix",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b58bcc832c4f684eb8d6782000c3d8a09307994a81e00c3992d82143b32ee3a8"
+}

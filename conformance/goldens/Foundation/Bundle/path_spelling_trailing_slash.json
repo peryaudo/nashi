@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/Bundle/path_spelling_trailing_slash",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "Sample.bundle"
+    },
+    {
+      "key": "keepsInput",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "matchesStandardizedInput",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "matchesResolvedInput",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fileURLPath",
+      "kind": "value",
+      "value": "Sample.bundle"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "95aafe79def87e2b415c68a3dd3525be8629b386930088d8b3c3f91a81232a23"
+}

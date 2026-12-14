@@ -1,0 +1,108 @@
+{
+  "probe": "Foundation/Bundle/layout_main",
+  "records": [
+    {
+      "key": "bundleURLMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bundleIsFileURL",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "resource",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "resourceURLMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "resourceURLPresent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "executable",
+      "kind": "value",
+      "value": "/OracleHost"
+    },
+    {
+      "key": "executableURLMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "executableURLPresent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "privateFrameworks",
+      "kind": "value",
+      "value": "/Frameworks"
+    },
+    {
+      "key": "privateFrameworksURLMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "privateFrameworksURLPresent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sharedFrameworks",
+      "kind": "value",
+      "value": "/SharedFrameworks"
+    },
+    {
+      "key": "sharedFrameworksURLMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sharedFrameworksURLPresent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sharedSupport",
+      "kind": "value",
+      "value": "/SharedSupport"
+    },
+    {
+      "key": "sharedSupportURLMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sharedSupportURLPresent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "builtInPlugIns",
+      "kind": "value",
+      "value": "/PlugIns"
+    },
+    {
+      "key": "builtInPlugInsURLMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "builtInPlugInsURLPresent",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2ea60165ed671cca21d6591542bad3269a124c7f3fe600e8636b98f7fc563602"
+}

@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/Bundle/resource_slash_in_name",
+  "records": [
+    {
+      "key": "topLevelPath",
+      "kind": "value",
+      "value": "Sample.bundle/sub/a.txt"
+    },
+    {
+      "key": "topLevelURL",
+      "kind": "value",
+      "value": "Sample.bundle/sub/a.txt"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "Sample.bundle/sub/a.txt"
+    },
+    {
+      "key": "url",
+      "kind": "value",
+      "value": "Sample.bundle/sub/a.txt"
+    },
+    {
+      "key": "isFileURL",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "urlHasDirectoryMarker",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "urlMatchesPath",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "urlKeepsBundlePrefix",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "37a7b43b7d94738ea2f8cba84d59f6dc300adcc7b844c838f989dd3c4f16891f"
+}

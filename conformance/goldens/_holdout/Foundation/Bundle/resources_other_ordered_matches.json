@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/Bundle/resources_other_ordered_matches",
+  "records": [
+    {
+      "key": "urls",
+      "kind": "value",
+      "value": ["Sample.bundle/x.dat", "Sample.bundle/w.dat", "Sample.bundle/v.dat"]
+    },
+    {
+      "key": "urlsSorted",
+      "kind": "value",
+      "value": ["Sample.bundle/v.dat", "Sample.bundle/w.dat", "Sample.bundle/x.dat"]
+    },
+    {
+      "key": "paths",
+      "kind": "value",
+      "value": ["Sample.bundle/x.dat", "Sample.bundle/w.dat", "Sample.bundle/v.dat"]
+    },
+    {
+      "key": "pathsSorted",
+      "kind": "value",
+      "value": ["Sample.bundle/v.dat", "Sample.bundle/w.dat", "Sample.bundle/x.dat"]
+    },
+    {
+      "key": "localizedURLs",
+      "kind": "value",
+      "value": ["Sample.bundle/x.dat", "Sample.bundle/w.dat", "Sample.bundle/v.dat"]
+    },
+    {
+      "key": "localizedURLsSorted",
+      "kind": "value",
+      "value": ["Sample.bundle/v.dat", "Sample.bundle/w.dat", "Sample.bundle/x.dat"]
+    },
+    {
+      "key": "localizedPaths",
+      "kind": "value",
+      "value": ["Sample.bundle/x.dat", "Sample.bundle/w.dat", "Sample.bundle/v.dat"]
+    },
+    {
+      "key": "localizedPathsSorted",
+      "kind": "value",
+      "value": ["Sample.bundle/v.dat", "Sample.bundle/w.dat", "Sample.bundle/x.dat"]
+    },
+    {
+      "key": "classURLs",
+      "kind": "value",
+      "value": ["Sample.bundle/x.dat", "Sample.bundle/w.dat", "Sample.bundle/v.dat"]
+    },
+    {
+      "key": "classURLsSorted",
+      "kind": "value",
+      "value": ["Sample.bundle/v.dat", "Sample.bundle/w.dat", "Sample.bundle/x.dat"]
+    },
+    {
+      "key": "classPaths",
+      "kind": "value",
+      "value": ["Sample.bundle/x.dat", "Sample.bundle/w.dat", "Sample.bundle/v.dat"]
+    },
+    {
+      "key": "classPathsSorted",
+      "kind": "value",
+      "value": ["Sample.bundle/v.dat", "Sample.bundle/w.dat", "Sample.bundle/x.dat"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4a8da3b90066a0e2eb7e1427a6b8fba494d0f1f2c2fd6941eac03efc0af889e1"
+}

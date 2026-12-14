@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Bundle/info_plain",
+  "records": [
+    {
+      "key": "plain",
+      "kind": "value",
+      "value": "Plain"
+    },
+    {
+      "key": "object",
+      "kind": "value",
+      "value": "Plain"
+    },
+    {
+      "key": "missing",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "localizedKeys",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "localizedValue",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fcf159a95b05da7aa1ecafa430c9b269086b31a36ac8c4bbcf6e787666c8bf56"
+}

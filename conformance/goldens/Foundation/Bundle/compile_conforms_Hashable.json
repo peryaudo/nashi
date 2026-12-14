@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Bundle/compile_conforms_Hashable",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e8ce794bc6f918d45fe9d095b62d6cc087bca94fe4142871d6406abb6b2a7579"
+}

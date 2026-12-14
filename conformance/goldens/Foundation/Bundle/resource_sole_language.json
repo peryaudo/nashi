@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/Bundle/resource_sole_language",
+  "records": [
+    {
+      "key": "topLevelPath",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "topLevelURL",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "url",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "isFileURL",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "urlHasDirectoryMarker",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "urlMatchesPath",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "urlKeepsBundlePrefix",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5fbeb8b8a440e6f95405e5bce33d30f6fef93342c26e5dcb86d37fd17444371d"
+}

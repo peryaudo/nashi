@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Bundle/class_bundle_probe_class",
+  "records": [
+    {
+      "key": "main",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "identifier",
+      "kind": "value",
+      "value": "dev.nashi.OracleHost"
+    },
+    {
+      "key": "reused",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6167b6c084a16549258abd6f80e6c409d449acd251cb7c2d56142e837f43915a"
+}

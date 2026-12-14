@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Bundle/resource_localized_global_precedence",
+  "records": [
+    {
+      "key": "localizedPath",
+      "kind": "value",
+      "value": "Sample.bundle/a.txt"
+    },
+    {
+      "key": "localizedURL",
+      "kind": "value",
+      "value": "Sample.bundle/a.txt"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f40ba1143809ca79581c5505d95b867dfa1d288c5778f6a5b816753f3833a335"
+}

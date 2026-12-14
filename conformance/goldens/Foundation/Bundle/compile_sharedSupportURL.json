@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Bundle/compile_sharedSupportURL",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "288d12ed936ed66991cb0bf5144a579ed1176fd91af9c237e59d7ec1b8207474"
+}

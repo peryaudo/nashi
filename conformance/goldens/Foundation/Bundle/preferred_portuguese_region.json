@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Bundle/preferred_portuguese_region",
+  "records": [
+    {
+      "key": "explicit",
+      "kind": "value",
+      "value": ["pt"]
+    },
+    {
+      "key": "current",
+      "kind": "value",
+      "value": ["pt"]
+    },
+    {
+      "key": "nilPreferences",
+      "kind": "value",
+      "value": ["pt"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d5ef544b24b48ab3fdc1ce3a4080f35d6793b1138c28eed4693fd8f80fd9c9c8"
+}

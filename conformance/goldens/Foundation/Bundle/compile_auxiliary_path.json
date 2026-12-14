@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Bundle/compile_auxiliary_path",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f8f81f5f716d9c2cd9991ab4c6e268d4708fe444dcb926ab6e1f6bfd6722f0e3"
+}

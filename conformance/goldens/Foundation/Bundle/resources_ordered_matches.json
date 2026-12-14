@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/Bundle/resources_ordered_matches",
+  "records": [
+    {
+      "key": "urls",
+      "kind": "value",
+      "value": ["Sample.bundle/z.txt", "Sample.bundle/b.txt", "Sample.bundle/a.txt"]
+    },
+    {
+      "key": "urlsSorted",
+      "kind": "value",
+      "value": ["Sample.bundle/a.txt", "Sample.bundle/b.txt", "Sample.bundle/z.txt"]
+    },
+    {
+      "key": "paths",
+      "kind": "value",
+      "value": ["Sample.bundle/z.txt", "Sample.bundle/b.txt", "Sample.bundle/a.txt"]
+    },
+    {
+      "key": "pathsSorted",
+      "kind": "value",
+      "value": ["Sample.bundle/a.txt", "Sample.bundle/b.txt", "Sample.bundle/z.txt"]
+    },
+    {
+      "key": "localizedURLs",
+      "kind": "value",
+      "value": ["Sample.bundle/z.txt", "Sample.bundle/b.txt", "Sample.bundle/a.txt"]
+    },
+    {
+      "key": "localizedURLsSorted",
+      "kind": "value",
+      "value": ["Sample.bundle/a.txt", "Sample.bundle/b.txt", "Sample.bundle/z.txt"]
+    },
+    {
+      "key": "localizedPaths",
+      "kind": "value",
+      "value": ["Sample.bundle/z.txt", "Sample.bundle/b.txt", "Sample.bundle/a.txt"]
+    },
+    {
+      "key": "localizedPathsSorted",
+      "kind": "value",
+      "value": ["Sample.bundle/a.txt", "Sample.bundle/b.txt", "Sample.bundle/z.txt"]
+    },
+    {
+      "key": "classURLs",
+      "kind": "value",
+      "value": ["Sample.bundle/z.txt", "Sample.bundle/b.txt", "Sample.bundle/a.txt"]
+    },
+    {
+      "key": "classURLsSorted",
+      "kind": "value",
+      "value": ["Sample.bundle/a.txt", "Sample.bundle/b.txt", "Sample.bundle/z.txt"]
+    },
+    {
+      "key": "classPaths",
+      "kind": "value",
+      "value": ["Sample.bundle/z.txt", "Sample.bundle/b.txt", "Sample.bundle/a.txt"]
+    },
+    {
+      "key": "classPathsSorted",
+      "kind": "value",
+      "value": ["Sample.bundle/a.txt", "Sample.bundle/b.txt", "Sample.bundle/z.txt"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a141fb5d4853a4793c57aa3b4e4a1e8256fe735c72ddc9a604d87f75885c5961"
+}

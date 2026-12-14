@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Bundle/resource_localized_present",
+  "records": [
+    {
+      "key": "localizedPath",
+      "kind": "value",
+      "value": "Sample.bundle/fr.lproj/a.txt"
+    },
+    {
+      "key": "localizedURL",
+      "kind": "value",
+      "value": "Sample.bundle/fr.lproj/a.txt"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2b9d82daae761fa1971f99ab0024d1951bae3d62b55b1083e89890ae42ebcccb"
+}

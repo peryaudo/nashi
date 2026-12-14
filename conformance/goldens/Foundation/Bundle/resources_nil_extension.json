@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/Bundle/resources_nil_extension",
+  "records": [
+    {
+      "key": "urls",
+      "kind": "value",
+      "value": ["Sample.bundle/sub/deep", "Sample.bundle/sub/y.txt", "Sample.bundle/sub/x"]
+    },
+    {
+      "key": "urlsSorted",
+      "kind": "value",
+      "value": ["Sample.bundle/sub/deep", "Sample.bundle/sub/x", "Sample.bundle/sub/y.txt"]
+    },
+    {
+      "key": "paths",
+      "kind": "value",
+      "value": ["Sample.bundle/sub/deep", "Sample.bundle/sub/y.txt", "Sample.bundle/sub/x"]
+    },
+    {
+      "key": "pathsSorted",
+      "kind": "value",
+      "value": ["Sample.bundle/sub/deep", "Sample.bundle/sub/x", "Sample.bundle/sub/y.txt"]
+    },
+    {
+      "key": "localizedURLs",
+      "kind": "value",
+      "value": ["Sample.bundle/sub/deep", "Sample.bundle/sub/y.txt", "Sample.bundle/sub/x"]
+    },
+    {
+      "key": "localizedURLsSorted",
+      "kind": "value",
+      "value": ["Sample.bundle/sub/deep", "Sample.bundle/sub/x", "Sample.bundle/sub/y.txt"]
+    },
+    {
+      "key": "localizedPaths",
+      "kind": "value",
+      "value": ["Sample.bundle/sub/deep", "Sample.bundle/sub/y.txt", "Sample.bundle/sub/x"]
+    },
+    {
+      "key": "localizedPathsSorted",
+      "kind": "value",
+      "value": ["Sample.bundle/sub/deep", "Sample.bundle/sub/x", "Sample.bundle/sub/y.txt"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b14e8ca8c81c9683299677db2536404119924fb48d52ea2e2cb31b6a2b689c95"
+}

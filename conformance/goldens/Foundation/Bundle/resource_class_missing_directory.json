@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Bundle/resource_class_missing_directory",
+  "records": [
+    {
+      "key": "classURL",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "classPath",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "classURLs",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "classURLsSorted",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "classPaths",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "classPathsSorted",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ae1c1f0cb1d3aab5474b4337f7681e7eb0dc4141b551c938a15099658c1c9575"
+}

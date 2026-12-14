@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Bundle/preferred_other_exact_region",
+  "records": [
+    {
+      "key": "explicit",
+      "kind": "value",
+      "value": ["es-MX", "es"]
+    },
+    {
+      "key": "current",
+      "kind": "value",
+      "value": ["es"]
+    },
+    {
+      "key": "nilPreferences",
+      "kind": "value",
+      "value": ["es"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "052202ce241990868db9a7e99718abd275c0c1a7900c4dc4e969d395d8e2c697"
+}

@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/Bundle/resource_other_directory_entry",
+  "records": [
+    {
+      "key": "topLevelPath",
+      "kind": "value",
+      "value": "Sample.bundle/assets"
+    },
+    {
+      "key": "topLevelURL",
+      "kind": "value",
+      "value": "Sample.bundle/assets"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "Sample.bundle/assets"
+    },
+    {
+      "key": "url",
+      "kind": "value",
+      "value": "Sample.bundle/assets"
+    },
+    {
+      "key": "isFileURL",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "urlHasDirectoryMarker",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "urlMatchesPath",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "urlKeepsBundlePrefix",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "81c67365fe59629debef65a5888a9b41ea9f900cc2e93241c9c55481d4c63b02"
+}

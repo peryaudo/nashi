@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Bundle/info_localized_other_values",
+  "records": [
+    {
+      "key": "plain",
+      "kind": "value",
+      "value": "Plain"
+    },
+    {
+      "key": "object",
+      "kind": "value",
+      "value": "Welcome"
+    },
+    {
+      "key": "missing",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "localizedKeys",
+      "kind": "value",
+      "value": ["DisplayProbe", "LocalizedOnly"]
+    },
+    {
+      "key": "localizedValue",
+      "kind": "value",
+      "value": "Welcome"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2fb2ddfeb47fa08a602bfe2f75fc93b6fef87155bc0c1d748bfda77e440576f0"
+}

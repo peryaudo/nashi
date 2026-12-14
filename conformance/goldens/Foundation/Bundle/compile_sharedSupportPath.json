@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Bundle/compile_sharedSupportPath",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a8e7d1246b1fabf67a1de471c9003248114802fa74be81626c7b50e08c66e5b8"
+}

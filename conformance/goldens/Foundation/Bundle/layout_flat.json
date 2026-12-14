@@ -1,0 +1,128 @@
+{
+  "probe": "Foundation/Bundle/layout_flat",
+  "records": [
+    {
+      "key": "bundleURLMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bundleIsFileURL",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bundlePath",
+      "kind": "value",
+      "value": "Sample.bundle"
+    },
+    {
+      "key": "inputPathMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "identifier",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "infoMarker",
+      "kind": "value",
+      "value": "flat"
+    },
+    {
+      "key": "resource",
+      "kind": "value",
+      "value": "."
+    },
+    {
+      "key": "resourceURLMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "resourceURLPresent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "executable",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "executableURLMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "executableURLPresent",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "privateFrameworks",
+      "kind": "value",
+      "value": "Frameworks"
+    },
+    {
+      "key": "privateFrameworksURLMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "privateFrameworksURLPresent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sharedFrameworks",
+      "kind": "value",
+      "value": "SharedFrameworks"
+    },
+    {
+      "key": "sharedFrameworksURLMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sharedFrameworksURLPresent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sharedSupport",
+      "kind": "value",
+      "value": "SharedSupport"
+    },
+    {
+      "key": "sharedSupportURLMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sharedSupportURLPresent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "builtInPlugIns",
+      "kind": "value",
+      "value": "PlugIns"
+    },
+    {
+      "key": "builtInPlugInsURLMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "builtInPlugInsURLPresent",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b0ac4f92585a824d8e8da9924f763fe0c9edaeacfae1bf58ce58f57f930803ff"
+}

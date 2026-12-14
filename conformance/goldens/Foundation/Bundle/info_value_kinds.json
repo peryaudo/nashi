@@ -1,0 +1,90 @@
+{
+  "probe": "Foundation/Bundle/info_value_kinds",
+  "records": [
+    {
+      "key": "ArrayType",
+      "kind": "value",
+      "value": "__NSArrayM"
+    },
+    {
+      "key": "Array",
+      "kind": "value",
+      "value": ["one", "two"]
+    },
+    {
+      "key": "BooleanType",
+      "kind": "value",
+      "value": "__NSCFBoolean"
+    },
+    {
+      "key": "Boolean",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "DataType",
+      "kind": "value",
+      "value": "__NSCFData"
+    },
+    {
+      "key": "Data",
+      "kind": "value",
+      "value": [0, 3, 255]
+    },
+    {
+      "key": "DateType",
+      "kind": "value",
+      "value": "__NSTaggedDate"
+    },
+    {
+      "key": "Date",
+      "kind": "value",
+      "value": 120.0
+    },
+    {
+      "key": "DictionaryType",
+      "kind": "value",
+      "value": "__NSDictionaryM"
+    },
+    {
+      "key": "Dictionary",
+      "kind": "value",
+      "value": {
+        "field": "value"
+      }
+    },
+    {
+      "key": "IntegerType",
+      "kind": "value",
+      "value": "__NSCFNumber"
+    },
+    {
+      "key": "Integer",
+      "kind": "value",
+      "value": 17
+    },
+    {
+      "key": "RealType",
+      "kind": "value",
+      "value": "__NSCFNumber"
+    },
+    {
+      "key": "Real",
+      "kind": "value",
+      "value": 2.5
+    },
+    {
+      "key": "TextType",
+      "kind": "value",
+      "value": "NSTaggedPointerString"
+    },
+    {
+      "key": "Text",
+      "kind": "value",
+      "value": "sample"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cb81b20222ee9745d8a2feafab77a34456b390644837090313521d49552f413d"
+}

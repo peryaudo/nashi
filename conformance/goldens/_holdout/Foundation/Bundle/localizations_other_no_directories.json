@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Bundle/localizations_other_no_directories",
+  "records": [
+    {
+      "key": "localizations",
+      "kind": "value",
+      "value": ["ja"]
+    },
+    {
+      "key": "sorted",
+      "kind": "value",
+      "value": ["ja"]
+    },
+    {
+      "key": "preferred",
+      "kind": "value",
+      "value": ["ja"]
+    },
+    {
+      "key": "development",
+      "kind": "value",
+      "value": "ja"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0be5d15ae5152fd8627e90c6daf848e99aad37d960ca8a928bd6368526165581"
+}

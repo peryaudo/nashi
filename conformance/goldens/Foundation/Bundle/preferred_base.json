@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Bundle/preferred_base",
+  "records": [
+    {
+      "key": "explicit",
+      "kind": "value",
+      "value": ["Base"]
+    },
+    {
+      "key": "current",
+      "kind": "value",
+      "value": ["Base"]
+    },
+    {
+      "key": "nilPreferences",
+      "kind": "value",
+      "value": ["Base"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "394d5b37bb15c20679cb020ae2649cabc12e68ef098b84e9c4392c8d8fa35e6a"
+}

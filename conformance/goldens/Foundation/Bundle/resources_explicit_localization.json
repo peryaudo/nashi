@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/Bundle/resources_explicit_localization",
+  "records": [
+    {
+      "key": "urls",
+      "kind": "value",
+      "value": ["Sample.bundle/a.txt", "Sample.bundle/en.lproj/b.txt"]
+    },
+    {
+      "key": "urlsSorted",
+      "kind": "value",
+      "value": ["Sample.bundle/a.txt", "Sample.bundle/en.lproj/b.txt"]
+    },
+    {
+      "key": "paths",
+      "kind": "value",
+      "value": ["Sample.bundle/a.txt", "Sample.bundle/en.lproj/b.txt"]
+    },
+    {
+      "key": "pathsSorted",
+      "kind": "value",
+      "value": ["Sample.bundle/a.txt", "Sample.bundle/en.lproj/b.txt"]
+    },
+    {
+      "key": "localizedURLs",
+      "kind": "value",
+      "value": ["Sample.bundle/a.txt", "Sample.bundle/fr.lproj/c.txt"]
+    },
+    {
+      "key": "localizedURLsSorted",
+      "kind": "value",
+      "value": ["Sample.bundle/a.txt", "Sample.bundle/fr.lproj/c.txt"]
+    },
+    {
+      "key": "localizedPaths",
+      "kind": "value",
+      "value": ["Sample.bundle/a.txt", "Sample.bundle/fr.lproj/c.txt"]
+    },
+    {
+      "key": "localizedPathsSorted",
+      "kind": "value",
+      "value": ["Sample.bundle/a.txt", "Sample.bundle/fr.lproj/c.txt"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4009748a8aec7239972758baf5fadd93231681889bd12e3548edd2db1a01e5a2"
+}

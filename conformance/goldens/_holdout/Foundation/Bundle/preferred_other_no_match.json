@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Bundle/preferred_other_no_match",
+  "records": [
+    {
+      "key": "explicit",
+      "kind": "value",
+      "value": ["de"]
+    },
+    {
+      "key": "current",
+      "kind": "value",
+      "value": ["de"]
+    },
+    {
+      "key": "nilPreferences",
+      "kind": "value",
+      "value": ["de"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2cbe966520e1487abb260ab7f29c7264eacaf5132782855da610be22e6cb81d9"
+}

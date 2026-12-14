@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Bundle/compile_conforms_Equatable",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9a0cd17a81e78f210b7a9ced4283b4457bb9f2676dc88c6be59519c84af75aac"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Bundle/preferred_other_script",
+  "records": [
+    {
+      "key": "explicit",
+      "kind": "value",
+      "value": ["zh-Hans"]
+    },
+    {
+      "key": "current",
+      "kind": "value",
+      "value": ["zh-Hant"]
+    },
+    {
+      "key": "nilPreferences",
+      "kind": "value",
+      "value": ["zh-Hant"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "65eb3ffd01bc2554ccef0d69d84c9d47269a3b1de3f510da8d55d016f290bce0"
+}

@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/Bundle/resource_other_class_present",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "Sample.bundle/readme.dat"
+    },
+    {
+      "key": "url",
+      "kind": "value",
+      "value": "Sample.bundle/readme.dat"
+    },
+    {
+      "key": "isFileURL",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "urlHasDirectoryMarker",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "urlMatchesPath",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "urlKeepsBundlePrefix",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "classURL",
+      "kind": "value",
+      "value": "Sample.bundle/readme.dat"
+    },
+    {
+      "key": "classPath",
+      "kind": "value",
+      "value": "Sample.bundle/readme.dat"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "39413a9a4e221742f2dd0dd684d22ed7927382fd495a09b6876721e71197437a"
+}

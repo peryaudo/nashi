@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Bundle/preferred_no_match_reversed",
+  "records": [
+    {
+      "key": "explicit",
+      "kind": "value",
+      "value": ["en"]
+    },
+    {
+      "key": "current",
+      "kind": "value",
+      "value": ["en"]
+    },
+    {
+      "key": "nilPreferences",
+      "kind": "value",
+      "value": ["en"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "43027b7f2bc655df4355f22e9f3218200e0ceb3831338c6f2ca6dcbb591b824b"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Bundle/resource_other_explicit_localization",
+  "records": [
+    {
+      "key": "localizedPath",
+      "kind": "value",
+      "value": "Sample.bundle/ja.lproj/readme.dat"
+    },
+    {
+      "key": "localizedURL",
+      "kind": "value",
+      "value": "Sample.bundle/ja.lproj/readme.dat"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bd0e0ec7440a1a5d4c5c439cc94470c534aebf3ddcc52bf4400cad7c50a76e06"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Bundle/compile_conforms_CVarArg",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "64fd9ba003db83984c46a84e4475c4c456717920f69bc2d25f491f36274d3e05"
+}

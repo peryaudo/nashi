@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/Bundle/path_spelling_symlink",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "Sample.bundle"
+    },
+    {
+      "key": "keepsInput",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "matchesStandardizedInput",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "matchesResolvedInput",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fileURLPath",
+      "kind": "value",
+      "value": "Sample.bundle"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1054a5c86a69a07b41a5463f7a1ae8e513f01745208b5aee356365ef003a3522"
+}

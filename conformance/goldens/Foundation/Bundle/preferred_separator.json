@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Bundle/preferred_separator",
+  "records": [
+    {
+      "key": "explicit",
+      "kind": "value",
+      "value": ["en_GB", "en"]
+    },
+    {
+      "key": "current",
+      "kind": "value",
+      "value": ["en"]
+    },
+    {
+      "key": "nilPreferences",
+      "kind": "value",
+      "value": ["en"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5d78e12ba238c1474755f2c9827c7a8749f3f7f9ecad74dfee40b973bf46c4bc"
+}

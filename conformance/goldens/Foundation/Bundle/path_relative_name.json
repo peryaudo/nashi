@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Bundle/path_relative_name",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "identifier",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "infoKeys",
+      "kind": "value",
+      "value": ["CFBundleDevelopmentRegion"]
+    },
+    {
+      "key": "localizations",
+      "kind": "value",
+      "value": ["en"]
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "Sample.bundle"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3c6108d40c611f13dd84ea242b48852dfb855590f8ff00ee2402f6e32bf7be58"
+}

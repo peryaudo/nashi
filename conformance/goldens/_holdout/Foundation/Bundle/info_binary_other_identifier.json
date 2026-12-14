@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Bundle/info_binary_other_identifier",
+  "records": [
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["CFBundleIdentifier"]
+    },
+    {
+      "key": "identifier",
+      "kind": "value",
+      "value": "org.nashi.bundle.other"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "897ce5919bd40705fb8c6e7d64f33b2a8c3206330c520aa8009b8ecf0e7eecad"
+}

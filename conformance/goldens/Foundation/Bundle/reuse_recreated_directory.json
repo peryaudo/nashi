@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Bundle/reuse_recreated_directory",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "db7e5c405a3c605b91704a17683f4b99d423fd0e293b348fea22c15a0008ef10"
+}

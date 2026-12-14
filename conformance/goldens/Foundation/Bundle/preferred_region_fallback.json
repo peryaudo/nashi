@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Bundle/preferred_region_fallback",
+  "records": [
+    {
+      "key": "explicit",
+      "kind": "value",
+      "value": ["fr"]
+    },
+    {
+      "key": "current",
+      "kind": "value",
+      "value": ["fr"]
+    },
+    {
+      "key": "nilPreferences",
+      "kind": "value",
+      "value": ["fr"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5de2eef83d692f051319218bcedf384a4d948bee5e7b8405828ffb1dc766fd54"
+}

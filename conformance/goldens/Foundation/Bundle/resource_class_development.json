@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/Bundle/resource_class_development",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "Sample.bundle/fr.lproj/a.txt"
+    },
+    {
+      "key": "url",
+      "kind": "value",
+      "value": "Sample.bundle/fr.lproj/a.txt"
+    },
+    {
+      "key": "isFileURL",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "urlHasDirectoryMarker",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "urlMatchesPath",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "urlKeepsBundlePrefix",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "classURL",
+      "kind": "value",
+      "value": "Sample.bundle/fr.lproj/a.txt"
+    },
+    {
+      "key": "classPath",
+      "kind": "value",
+      "value": "Sample.bundle/fr.lproj/a.txt"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "485fec64e54393b038ec72dd98dea7026de62f75642e6dfc1cd39d06fa763f36"
+}

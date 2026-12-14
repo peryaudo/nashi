@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Bundle/url_without_directory_marker",
+  "records": [
+    {
+      "key": "inputSlash",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "outputSlash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "Sample.bundle"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0a2af9cf6975f593fb07d4b73bc2b6e20701d343fbe81231f2b21c77d5748198"
+}

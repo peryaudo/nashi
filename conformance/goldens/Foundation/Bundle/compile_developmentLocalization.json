@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Bundle/compile_developmentLocalization",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "25ab7547fcdc669ed3f3d05fc243a1cb96d1ac893c003dc4adafa0ae58186750"
+}

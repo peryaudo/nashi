@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Bundle/executable_missing",
+  "records": [
+    {
+      "key": "executablePath",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "executableURL",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "auxiliaryPath",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "auxiliaryURL",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6452de9272428555ec602fcdfed894e3008c0c799014bdc7716ae672a1be0d5d"
+}

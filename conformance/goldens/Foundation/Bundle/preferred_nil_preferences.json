@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Bundle/preferred_nil_preferences",
+  "records": [
+    {
+      "key": "explicit",
+      "kind": "value",
+      "value": ["en"]
+    },
+    {
+      "key": "current",
+      "kind": "value",
+      "value": ["en"]
+    },
+    {
+      "key": "nilPreferences",
+      "kind": "value",
+      "value": ["en"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d860ce2cdd2f570b3cdf40449009df8e2f47a2ba8d5031eebb1c719e290286c8"
+}

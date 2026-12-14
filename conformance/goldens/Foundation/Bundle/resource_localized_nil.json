@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Bundle/resource_localized_nil",
+  "records": [
+    {
+      "key": "localizedPath",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "localizedURL",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ce21c95c3a0db68e6df386206593aa8f2e423e035716746ebf715910c6cbb3a0"
+}

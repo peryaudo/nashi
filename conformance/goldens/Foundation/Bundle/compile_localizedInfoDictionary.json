@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Bundle/compile_localizedInfoDictionary",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f8c6eed9bfb4875287f3c0f7a93ee0ce336805a0400c40155e35afc7e7a6be1b"
+}

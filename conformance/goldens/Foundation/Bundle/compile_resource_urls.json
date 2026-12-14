@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Bundle/compile_resource_urls",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9f2e2c84059dc74f61aaaff66bcfc1904f6a4a122bbae6066d10d6c0ac56fd53"
+}

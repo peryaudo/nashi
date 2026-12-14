@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Bundle/compile_conforms_SendableMetatype",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "30d812a91e61ab46df647b75588d4a902d8b3ee4d597dfcb3be45af7ab852eff"
+}

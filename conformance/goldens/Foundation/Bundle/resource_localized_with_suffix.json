@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Bundle/resource_localized_with_suffix",
+  "records": [
+    {
+      "key": "localizedPath",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "localizedURL",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3655f13eed7d33cec73db97eee376a076267c0a8212cc9ddeac9797460b4132f"
+}

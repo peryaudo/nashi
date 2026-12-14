@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Bundle/info_localized",
+  "records": [
+    {
+      "key": "plain",
+      "kind": "value",
+      "value": "Plain"
+    },
+    {
+      "key": "object",
+      "kind": "value",
+      "value": "English"
+    },
+    {
+      "key": "missing",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "localizedKeys",
+      "kind": "value",
+      "value": ["DisplayProbe", "LocalizedOnly"]
+    },
+    {
+      "key": "localizedValue",
+      "kind": "value",
+      "value": "English"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a97756426da3839fa56bce56cab9394cd92290bc0b4eceb44f3ffe86b52fdcbe"
+}

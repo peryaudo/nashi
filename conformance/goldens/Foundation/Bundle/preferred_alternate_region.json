@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Bundle/preferred_alternate_region",
+  "records": [
+    {
+      "key": "explicit",
+      "kind": "value",
+      "value": ["en-GB", "en"]
+    },
+    {
+      "key": "current",
+      "kind": "value",
+      "value": ["en"]
+    },
+    {
+      "key": "nilPreferences",
+      "kind": "value",
+      "value": ["en"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7dc2c600d48511d6605ddb3a0d56117d1acd857d3936d1b4001935deea1754fe"
+}
