@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/URLSession/async_download_empty_resume_data",
+  "records": [
+    {
+      "key": "errorDomain",
+      "kind": "value",
+      "value": "NSURLErrorDomain"
+    },
+    {
+      "key": "errorCode",
+      "kind": "value",
+      "value": -1002
+    },
+    {
+      "key": "invalidated",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "taskCallbacks",
+      "kind": "value",
+      "value": ["create", "return"]
+    },
+    {
+      "key": "sessionCallbacks",
+      "kind": "value",
+      "value": ["return", "invalidate"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "954b1baf9346a502b398863412a89ff9c36d3037f32562414e625ecccf7cf8c9"
+}

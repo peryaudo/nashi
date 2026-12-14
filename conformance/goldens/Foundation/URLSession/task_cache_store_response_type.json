@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/URLSession/task_cache_store_response_type",
+  "records": [
+    {
+      "key": "taskState",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "plainRequest",
+      "kind": "value",
+      "value": "stored"
+    },
+    {
+      "key": "plainAsync",
+      "kind": "value",
+      "value": "stored"
+    },
+    {
+      "key": "plainCallback",
+      "kind": "value",
+      "value": "stored"
+    },
+    {
+      "key": "httpRequest",
+      "kind": "value",
+      "value": "stored"
+    },
+    {
+      "key": "httpAsync",
+      "kind": "value",
+      "value": "stored"
+    },
+    {
+      "key": "httpCallback",
+      "kind": "value",
+      "value": "stored"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8a1b9e0f8dd3f7806ab6b28af961c3e1ae50e5642a9cfd1a12f7cbdd8b412f67"
+}
