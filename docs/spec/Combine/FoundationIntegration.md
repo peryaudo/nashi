@@ -576,3 +576,17 @@ Probe names below are relative to `Combine/FoundationIntegration`.
   saturates positive infinity; use zero, a negative value, NaN, and both infinities to measure
   whether scheduling fires, waits, or traps.
 - URLSession.dataTaskPublisher is covered by the separate backlog item.
+
+## Target results
+
+`make conform FILTER=Combine/FoundationIntegration` reported 158 of 160 public probes
+passing on the Nashi target, with 9 of 9 regression cases passing.
+
+- `dispatch_receive_on` recorded no delivery after the run-loop turn. The scheduler
+  enqueues the work through libdispatch, and Nashi's main run loop does not yet drain
+  that queue. See X17 in `docs/spec/Foundation/RunLoop.md` and the corresponding entry
+  in `docs/known-gaps.md`.
+- `timer_description` compares a whole line that includes compiler-generated private
+  type spelling and a process-specific address. The oracle and target both log their
+  timer inner subscription types. A portable comparison needs stable parts of the
+  description and a new oracle result.
