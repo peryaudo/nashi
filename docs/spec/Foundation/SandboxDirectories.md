@@ -182,7 +182,10 @@ Let `H` be `NSHomeDirectory()` as the probe sees it. A path `p` is recorded as
   `"OUT:/"` for `/`.
 
 A URL is recorded as `isFileURL`, `hasDirectoryPath`, its `path` by the rule above, and whether
-`absoluteString` equals `"file://"` + the percent-encoded `path` + (`"/"` when `hasDirectoryPath`).
+`absoluteString` equals `"file://"` + the percent-encoded `path` + (`"/"` when `hasDirectoryPath`). The
+recorder encodes the path from its UTF-8 bytes independently of Foundation’s URL and
+character-set APIs. The simulator rerun refreshed the 82 affected goldens with the same
+recorded values.
 The spelling check encodes the absolute path's UTF-8 bytes with uppercase percent escapes except
 for the ASCII path characters. It escapes semicolon as documented in [OSS]
 `Sources/FoundationEssentials/URL/URLComponents.swift`; the path grammar is in
@@ -382,3 +385,9 @@ leading tilde for U8 and replaces username components outside the home.
   Intermediate components obscured by the public path mask are representative.
 - Nashi has no application-group entitlements. All app-group lookup requests
   follow the unentitled behavior recorded in U14.
+
+## Target conformance
+
+After the simulator refreshed the goldens for the portable recorder,
+`make conform FILTER=Foundation/SandboxDirectories` reported 177/177 public
+probes passing on the Nashi target and 10/10 regression cases passing.

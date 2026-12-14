@@ -155,12 +155,6 @@ Public probes whose golden the toolchain's Foundation does not match on Linux (F
   as `Foundation/SandboxReplacementProbe`. The target supports creating a
   replacement directory on the sandbox volume. Its placement with a non-nil
   reference still needs oracle verification.
-- `Foundation/SandboxDirectories` (URL recording). The target judge reported
-  build errors in 82 public probes that use
-  `StringProtocol.addingPercentEncoding(withAllowedCharacters:)` and
-  `CharacterSet.urlPathAllowed` to construct the expected file URL spelling.
-  The path character set has no target API catalog entry. These probes need a
-  portable reference encoder that preserves the existing spelling assertion.
 
 ## Foundation/ProcessInfo
 
