@@ -213,7 +213,9 @@ Storage policy (D-policy and its case pages)
   `stop_override` run the concrete implementations.
 - U9. Task-based initialization is deferred to N10 below.
 - U10. `description_base` and `description_subclass` record the normal NSObject address form
-  with `NSURLProtocol` and the module-qualified subclass name, respectively.
+  with `NSURLProtocol` and the module-qualified subclass name, respectively. The subclass
+  probe replaces its own module prefix with a placeholder and preserves the class name and
+  description format.
 - U11. `object_equality` records identity equality and stable hashing within the run.
 - U12. `raw_policy` records named cases at 0, 1 and 2. The failable initializer also succeeds
   for 3 and UInt.max and preserves each raw value. The documentation's failable signature
