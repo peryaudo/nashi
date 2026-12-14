@@ -881,6 +881,14 @@ https://developer.apple.com/documentation/foundation/nsstring/localizedcompare(_
   locale data of this area and stay judged by their goldens as recorded under
   "Oracle observations".
 
+The target's focused `Foundation/SortDescriptor` judge reported 195/198 PASS
+with the comparator source matching `main`. It flagged three failures protected
+by `conformance/PASSING.txt`: `bridge_localized_standard_width_ordering`,
+`string_standard_forced_ordering`, and `string_standard_width_ordering`. The
+unchanged comparator uses the locale identifier to open ICU's collator. U6 pins
+the target's current identifier to `en_US_POSIX`, where main's target cache
+previously supplied `en_001`.
+
 ## Not probed
 
 - Aliases and script defaults beyond U39 to U43: inputs of more than three letters that no

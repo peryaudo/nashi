@@ -823,10 +823,3 @@ limits before calling the legacy C canonicalizers. On valid input the C
 string ends at the first NUL (U44–U46, U48–U49).
 
 Files changed: `Sources/FoundationEssentials/Locale/Locale.swift`.
-
-### `currentLocaleCollation`
-
-`String+SortComparator.swift` uses regional collation for the POSIX current
-locale. The comparison results are recorded in `docs/spec/Foundation/SortDescriptor.md`.
-
-Files changed: `Sources/FoundationInternationalization/String/String+SortComparator.swift`.
