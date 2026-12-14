@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/URLProtocol/property_archive_secure_nested",
+  "records": [
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "decodeError",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 123.0
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [3, 1, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aa04af8013328257c15bee30ffdb52ec85af47e45f273204e68988d74a82f493"
+}

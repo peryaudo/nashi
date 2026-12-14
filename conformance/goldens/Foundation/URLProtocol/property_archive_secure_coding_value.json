@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/URLProtocol/property_archive_secure_coding_value",
+  "records": [
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "decodeError",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "present",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "payload",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d4d5e5bb6a41447254a19115b0f8c57dfe966a4f20a7ea969a5c954c44219286"
+}

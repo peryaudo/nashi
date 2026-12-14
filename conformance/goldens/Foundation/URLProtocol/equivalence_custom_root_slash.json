@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLProtocol/equivalence_custom_root_slash",
+  "records": [
+    {
+      "key": "equivalent",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b1a652f2a9ad0256cb1cc07880e368682c4be444bb3292481030cabcad5e7ac3"
+}

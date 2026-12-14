@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/URLProtocol/canonical_custom_scheme",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "url",
+      "kind": "value",
+      "value": "nashi-test://example.invalid/feed"
+    },
+    {
+      "key": "customHeader",
+      "kind": "value",
+      "value": "original"
+    },
+    {
+      "key": "accept",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "acceptEncoding",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "hasAcceptLanguage",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "usesPipelining",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "015da2cb1ef21920d3e0186489f896dff0cafec87225172d5dfe7741defb6cdb"
+}

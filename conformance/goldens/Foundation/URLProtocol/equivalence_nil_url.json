@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLProtocol/equivalence_nil_url",
+  "records": [
+    {
+      "key": "bothMissing",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "firstMissing",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "secondMissing",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "97ea597ddc377cf02083e8fb11dea53c925a317d9a25e25db0c9e76c02868650"
+}

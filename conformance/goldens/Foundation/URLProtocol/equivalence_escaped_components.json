@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLProtocol/equivalence_escaped_components",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "query",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "host",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6f78379856e996950880711d793aeb36098e571257d38a5b304e4ea0417cbe13"
+}
