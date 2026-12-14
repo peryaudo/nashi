@@ -31,7 +31,10 @@ An optional `forPlanner` object goes to the planner's inbox.
 ## Fuzz results
 
 A fuzz item uses the run and minimizer reports in [the differential fuzzer
-contract](../fuzz/minimize/README.md). Work reads the diff paths in report order
+contract](../fuzz/minimize/README.md). A successful run reporting zero diffs
+ends at Work. The flow parks the worktree and returns `landed` with the
+command result so the dispatcher closes the backlog line. For a run with
+diffs, Work reads the diff paths in report order
 and invokes the minimizer once per path, stopping after ten regression files
 are written or the list is exhausted. A case that no longer differs does not
 count toward the limit. The flow commits the reported regression paths before

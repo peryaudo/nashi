@@ -350,7 +350,11 @@ class Item(ItemStart):
             self.defect("the fuzz command gave an inconsistent summary")
         stats = self.planner["fuzz"] = dict(module=module, cases=cases, diffs=diffs, minimized=0, passed=None)
         if not diffs:
-            return
+            self.completed("Work")
+            parked = self.run(".", f"harness/item park {self.item}")
+            if not parked or parked["exit"] != 0:
+                self.defect("could not park the clean fuzz item's worktree")
+            self.finish("landed", "the fuzz run found zero diffs")
         regressions = []
         for path in paths:
             minimized = self.minimize_fuzz_diff(module, path)

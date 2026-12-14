@@ -5891,6 +5891,33 @@ echo '%s' > "$NASHI_RUN_DIR/result.json"
         self.assertEqual((meta["id"], meta["flow"], meta["pid"], meta["flowCommit"]),
                          (ITEM, "fix", started["pid"], commit))
 
+    def test_clean_fuzz_run_closes_the_item_line(self):
+        summary = dict(module="Foundation", cases=20, diffs=0, diff_files=[])
+        command = "sh clean-fuzz"
+        write(Path(self.root, "clean-fuzz"),
+              "#!/bin/sh\nset -e\nprintf 'run\\n' >> ../../.git/fuzz-runs\n"
+              f"printf '%s\\n' '{json.dumps(summary)}'\n")
+        write(Path(self.root, "BACKLOG.md"), f"# Backlog\n\n- [ ] fuzz {ITEM} -- Run `{command}`\n")
+        git(self.root, "add", "--", "clean-fuzz", "BACKLOG.md")
+        git(self.root, "commit", "-q", "-m", "queue a clean fuzz run")
+        before = git(self.root, "rev-parse", "main").strip()
+
+        result = self.flow("fix", dict(ARGS, kind="fuzz", goal=f"Run `{command}`"))
+        self.assertEqual(result["status"], "landed", result)
+        self.assertEqual(result["forPlanner"]["exit"], 0)
+        self.assertEqual(json.loads(result["forPlanner"]["result"]), summary)
+        self.assertEqual(Path(self.root, ".git/fuzz-runs").read_text().splitlines(), ["run"])
+        self.assertEqual(self.calls(), [])
+        self.assertEqual(git(self.root, "rev-parse", "main").strip(), before)
+        self.assertFalse(Path(self.root, ".worktrees/Foundation_Demo").exists())
+
+        dispatcher = self.load_script("tools/dispatch")
+        loop = dispatcher.Loop()
+        self.assertTrue(loop.record("Foundation_Demo", {"meta": {"flow": "fix", "id": ITEM}, "result": result}))
+        self.assertNotIn(ITEM, self.backlog())
+        notice, = loop.inbox()
+        self.assertEqual((notice["from"], notice["forPlanner"]), (ITEM, result["forPlanner"]))
+
     def test_a_stuck_item_is_parked_and_marked(self):
         self.scenario({"implementer": {"write": "conformance/PASSING.txt"}})
         self.start()

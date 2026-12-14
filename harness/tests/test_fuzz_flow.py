@@ -116,10 +116,15 @@ class FuzzFlowTests(unittest.TestCase):
         self.assert_landed(resumed, 3, 2, True)
         self.assertEqual(self.actions(resumed), [f"harness/land {ITEM}"])
 
-    def test_without_diffs_reviews_and_lands_without_repair(self):
-        run = FuzzSteps(0).run_fuzz()
+    def test_without_diffs_finishes_after_one_run(self):
+        steps = FuzzSteps(0)
+        run = steps.run_fuzz()
         self.assert_landed(run, 0, 0, None)
-        self.assertEqual(self.actions(run), [RUN, "nashi-reviewer", f"harness/land {ITEM}"])
+        self.assertEqual(self.actions(run), [RUN])
+        self.assertEqual(run["events"][-1], dict(type="nashi-runner", dir=".",
+                                                 command=f"harness/item park {ITEM}"))
+        self.assertEqual(steps.saved_work, run["result"]["forPlanner"])
+        self.assertEqual(run["result"]["forPlanner"]["result"], reply(steps.summary)["tail"])
 
     def test_bound_counts_written_cases_and_leaves_later_diffs_unused(self):
         run = FuzzSteps(15, stale=(0, 4), verdicts=(0,)).run_fuzz()
