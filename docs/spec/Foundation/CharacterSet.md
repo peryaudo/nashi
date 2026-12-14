@@ -289,22 +289,16 @@ entries, not as members.
 - Q19. `compile_openstep_unicode_reserved_base` records 62464 after conversion.
   `openstep_unicode_reserved_base_type` records the inferred type as Swift.Int.
 
-## Not probed
+## Probes awaiting oracle observations
 
-- After range removal clears every supplementary member of a string-created set,
-  record `hasMember(inPlane:)`, equality with an empty set, and the serialized
-  supplementary blocks. The current `isEmpty` observation does not identify how
-  the emptied storage participates in those operations.
-- Decode a bitmap containing only an empty supplementary block. Record `isEmpty`,
-  membership in that plane, and equality with an empty set. Imported zero blocks
-  participate in serialization and leave the membership bits empty.
-- Mutate the reference returned directly by a cast of a string-created value.
-  Record the value's membership and the identity and membership of the next cast.
-  The recorded mutation uses a mutable copy of that reference. The implementation
-  invalidates the cached bridge before the returned reference changes.
-- Decode a secondary builtin archive without a bitmap and one with both builtin
-  IDs present. Record success, the decoding error if any, and sampled membership.
-  The implementation accepts a secondary ID by itself and gives the primary ID precedence.
+- A probe removes U+1F600 through U+1F602 from a string-created set containing
+  the endpoints. It records low-16-bit BMP membership, plane-one membership,
+  equality with the empty set, and serialized bitmap blocks.
+- A bitmap probe loads a zeroed BMP block followed by a zeroed plane-one block
+  and records emptiness, plane membership, and equality with the empty set.
+- Two archive probes omit the bitmap and supply a secondary decimal-digit
+  builtin alone or alongside a conflicting primary letter builtin. They record
+  decode success, error domain and code, and samples that distinguish the sets.
 
 ## Probe coverage
 
@@ -352,6 +346,9 @@ The Q19 visibility probe compiled and recorded `NSOpenStepUnicodeReservedBase` a
   result and reference identity before mutating an explicit `mutableCopy()`.
   The mutable-source bridge probe separately records the result of mutating a
   reference obtained from a value initialized through a mutable source.
+  The repaired probe's golden records the same reference across all three casts.
+  Direct mutation ended the process before another cast or membership observation
+  could run, so there is no post-mutation state to record for that receiver.
 - Q5. The simulator ended while calling `NSCharacterSet(range:)` before the
   initializer returned an instance. The inputs were location `NSNotFound` with
   length 1, and U+10FFFF with length 2. A nonempty range must lie entirely within
