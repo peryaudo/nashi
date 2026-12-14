@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/JSONSerialization/write_stream_repeated_zero_writes",
+  "records": [
+    {
+      "key": "zeroWrites",
+      "kind": "value",
+      "value": 11
+    },
+    {
+      "key": "acceptedBytes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "errorDomain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "errorCode",
+      "kind": "value",
+      "value": 640
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7ae4f940451442ce6ef6a906b4a6bdd2580afdedcdddbcbfe79ea1b4ddab43df"
+}
