@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLCache/directory_reopen_after_hit",
+  "records": [
+    {
+      "key": "writerHit",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "secondHitWhileWriterLives",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "reopenedHit",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9dc4dcd0abff15082b4ce7c85573203be650c3b9b34c429f69a78b6752297dcb"
+}
