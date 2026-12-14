@@ -118,7 +118,7 @@ Public probes whose golden the toolchain's Foundation does not match on Linux (F
 
 ## Foundation/String
 
-`make conform FILTER=Foundation/String` reported **911/1061 PASS (150 FAIL)** on the Nashi target after the encoding review. The enabled failures are listed below under ADR-0155 and ADR-0156. The judge also flagged these protected probes as regressions: `canBeConverted_decomposed`, `canBeConverted_non_lossy_ascii`, `lengthOfBytes_decomposed`.
+`make conform FILTER=Foundation/String` reported **915/1061 PASS (146 FAIL)** on the Nashi target with no regressions against the public passing list. The enabled failures below are general text differences under ADR-0155 and ADR-0156.
 
 - `canBeConverted(to:)`. Legacy encoding repertoire and decomposed inputs.
 
@@ -264,11 +264,9 @@ Public probes whose golden the toolchain's Foundation does not match on Linux (F
   - `range_regex_replacing_word_boundary_combining_adjacent`
   - `range_regex_replacing_word_boundary_split_supplementary_mark`
 
-- `canBeConverted(to:)`. Strict ASCII and Latin-1 convertibility for non-ASCII and decomposed input.
+- `canBeConverted(to:)`. Strict Mac Roman convertibility.
 
-  - `canBeConverted_decomposed`
   - `canBeConverted_mac_roman_values`
-  - `canBeConverted_non_lossy_ascii`
 
 - `data(using:allowLossyConversion:)`. Legacy encoding repertoire, combining sequences, loss bytes and non-lossy ASCII receiver behavior.
 
@@ -308,12 +306,10 @@ Public probes whose golden the toolchain's Foundation does not match on Linux (F
   - `windows_1252_encode_scalars_0000_02ff`
   - `windows_1252_encode_scalars_0300_ffff`
 
-- `lengthOfBytes(using:)` and `maximumLengthOfBytes(using:)`. Decomposed Latin-1 input and non-lossy ASCII byte widths.
+- `lengthOfBytes(using:)`. Strict Mac Roman conversion and non-lossy ASCII byte widths.
 
-  - `lengthOfBytes_decomposed`
   - `lengthOfBytes_mac_roman`
   - `lengthOfBytes_non_lossy_ascii_receivers`
-  - `maximumLengthOfBytes_every_encoding`
 
 ## Foundation on the target (for `M4/probe-stage-on-target`)
 
