@@ -812,8 +812,17 @@ probe has no golden and was discarded (R64). Nashi must end the process there to
   2048. Nashi rounds a Double to the nearest whole number, with ties going to
   even, when the difference fits within half a unit at the whole number's
   sixteen-digit decimal precision. Floats use seven significant digits.
-  Samples around `999999999999999.25`, `1000000000000001.5` and
-  `1000000.25 as Float` would distinguish the precision and tie rules.
+  Oracle results are pending for the native and boxed samples at and adjacent to
+  `999999999999999.25`, `1000000000000001.5` and `1000000.25 as Float`.
+  The localized text below the decade boundary distinguishes preserved
+  fractions from decimal rounding or whole-number conversion
+  (`e6_value_double_below_1e15_precision`). Above the boundary, the two
+  half-integers have opposite parity in their lower whole numbers, which
+  distinguishes ties-to-even from consistently rounding in one direction
+  (`e6_value_double_above_1e15_tie`). The Float samples include adjacent
+  fractions and half-integers of both parities to distinguish seven-digit
+  rounding from text that preserves the fractional digits
+  (`e6_value_float_million_precision`).
 
 - Floating-point formatting outside Cocoa code 2048 beyond the E7 samples: the integer
   limits and zeros at other codes and domains. Probing those values at code 2049 and in a
