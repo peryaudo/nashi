@@ -18278,7 +18278,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setvalue(_:forkey:)",
       "area": "Foundation/KVC",
-      "compileProbe": "Foundation/KVC/compile_NSObject_setValue_forKey"
+      "compileProbe": "Foundation/NSObject/compile_NSObject_setValue_forKey"
     },
     {
       "name": "NSObject.superclass()",
@@ -70034,7 +70034,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/value(forkey:)",
       "area": "Foundation/KVC",
-      "compileProbe": "Foundation/KVC/compile_NSObject_value_forKey"
+      "compileProbe": "Foundation/NSObject/compile_NSObject_value_forKey"
     },
     {
       "name": "NSObject.value(forKeyPath:)",
@@ -70052,7 +70052,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/value(forkeypath:)",
       "area": "Foundation/KVC",
-      "compileProbe": "Foundation/KVC/compile_NSObject_value_forKeyPath"
+      "compileProbe": "Foundation/NSObject/compile_NSObject_value_forKeyPath"
     },
     {
       "name": "NSObject.dictionaryWithValues(forKeys:)",
@@ -70070,7 +70070,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/dictionarywithvalues(forkeys:)",
       "area": "Foundation/KVC",
-      "compileProbe": "Foundation/KVC/compile_NSObject_dictionaryWithValues_forKeys"
+      "compileProbe": "Foundation/NSObject/compile_NSObject_dictionaryWithValues_forKeys"
     },
     {
       "name": "NSObject.value(forUndefinedKey:)",
@@ -70088,7 +70088,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/value(forundefinedkey:)",
       "area": "Foundation/KVC",
-      "compileProbe": "Foundation/KVC/compile_NSObject_value_forUndefinedKey"
+      "compileProbe": "Foundation/NSObject/compile_NSObject_value_forUndefinedKey"
     },
     {
       "name": "NSObject.mutableArrayValue(forKey:)",
@@ -70106,7 +70106,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/mutablearrayvalue(forkey:)",
       "area": "Foundation/KVC",
-      "compileProbe": "Foundation/KVC/compile_NSObject_mutableArrayValue_forKey"
+      "compileProbe": "Foundation/NSObject/compile_NSObject_mutableArrayValue_forKey"
     },
     {
       "name": "NSObject.mutableArrayValue(forKeyPath:)",
@@ -70124,7 +70124,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/mutablearrayvalue(forkeypath:)",
       "area": "Foundation/KVC",
-      "compileProbe": "Foundation/KVC/compile_NSObject_mutableArrayValue_forKeyPath"
+      "compileProbe": "Foundation/NSObject/compile_NSObject_mutableArrayValue_forKeyPath"
     },
     {
       "name": "NSObject.mutableSetValue(forKey:)",
@@ -70142,7 +70142,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/mutablesetvalue(forkey:)",
       "area": "Foundation/KVC",
-      "compileProbe": "Foundation/KVC/compile_NSObject_mutableSetValue_forKey"
+      "compileProbe": "Foundation/NSObject/compile_NSObject_mutableSetValue_forKey"
     },
     {
       "name": "NSObject.mutableSetValue(forKeyPath:)",
@@ -70160,7 +70160,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/mutablesetvalue(forkeypath:)",
       "area": "Foundation/KVC",
-      "compileProbe": "Foundation/KVC/compile_NSObject_mutableSetValue_forKeyPath"
+      "compileProbe": "Foundation/NSObject/compile_NSObject_mutableSetValue_forKeyPath"
     },
     {
       "name": "NSObject.mutableOrderedSetValue(forKey:)",
@@ -70178,7 +70178,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/mutableorderedsetvalue(forkey:)",
       "area": "Foundation/KVC",
-      "compileProbe": "Foundation/KVC/compile_NSObject_mutableOrderedSetValue_forKey"
+      "compileProbe": "Foundation/NSObject/compile_NSObject_mutableOrderedSetValue_forKey"
     },
     {
       "name": "NSObject.mutableOrderedSetValue(forKeyPath:)",
@@ -70196,7 +70196,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/mutableorderedsetvalue(forkeypath:)",
       "area": "Foundation/KVC",
-      "compileProbe": "Foundation/KVC/compile_NSObject_mutableOrderedSetValue_forKeyPath"
+      "compileProbe": "Foundation/NSObject/compile_NSObject_mutableOrderedSetValue_forKeyPath"
     },
     {
       "name": "NSObject.setValue(_:forKeyPath:)",
@@ -70214,7 +70214,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setvalue(_:forkeypath:)",
       "area": "Foundation/KVC",
-      "compileProbe": "Foundation/KVC/compile_NSObject_setValue_forKeyPath"
+      "compileProbe": "Foundation/NSObject/compile_NSObject_setValue_forKeyPath"
     },
     {
       "name": "NSObject.setValuesForKeys(_:)",
@@ -70232,7 +70232,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setvaluesforkeys(_:)",
       "area": "Foundation/KVC",
-      "compileProbe": "Foundation/KVC/compile_NSObject_setValuesForKeys"
+      "compileProbe": "Foundation/NSObject/compile_NSObject_setValuesForKeys"
     },
     {
       "name": "NSObject.setNilValueForKey(_:)",
@@ -70250,7 +70250,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setnilvalueforkey(_:)",
       "area": "Foundation/KVC",
-      "compileProbe": "Foundation/KVC/compile_NSObject_setNilValueForKey"
+      "compileProbe": "Foundation/NSObject/compile_NSObject_setNilValueForKey"
     },
     {
       "name": "NSObject.setValue(_:forUndefinedKey:)",
@@ -70268,7 +70268,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setvalue(_:forundefinedkey:)",
       "area": "Foundation/KVC",
-      "compileProbe": "Foundation/KVC/compile_NSObject_setValue_forUndefinedKey"
+      "compileProbe": "Foundation/NSObject/compile_NSObject_setValue_forUndefinedKey"
     },
     {
       "name": "NSObject.validateValue(_:forKey:)",
@@ -70286,7 +70286,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/validatevalue(_:forkey:)",
       "area": "Foundation/KVC",
-      "compileProbe": "Foundation/KVC/compile_NSObject_validateValue_forKey"
+      "compileProbe": "Foundation/NSObject/compile_NSObject_validateValue_forKey"
     },
     {
       "name": "NSObject.validateValue(_:forKeyPath:)",
@@ -70304,7 +70304,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/validatevalue(_:forkeypath:)",
       "area": "Foundation/KVC",
-      "compileProbe": "Foundation/KVC/compile_NSObject_validateValue_forKeyPath"
+      "compileProbe": "Foundation/NSObject/compile_NSObject_validateValue_forKeyPath"
     },
     {
       "name": "NSObject.accessInstanceVariablesDirectly",
@@ -70322,7 +70322,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly",
       "area": "Foundation/KVC",
-      "compileProbe": "Foundation/KVC/compile_NSObject_accessInstanceVariablesDirectly"
+      "compileProbe": "Foundation/NSObject/compile_NSObject_accessInstanceVariablesDirectly"
     },
     {
       "name": "NSExceptionName.undefinedKeyException",
@@ -70340,7 +70340,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsexceptionname/undefinedkeyexception",
       "area": "Foundation/KVC",
-      "compileProbe": "Foundation/KVC/compile_NSExceptionName_undefinedKeyException"
+      "compileProbe": "Foundation/NSObject/compile_NSExceptionName_undefinedKeyException"
     },
     {
       "name": "NSKeyValueValidationError",
@@ -70358,7 +70358,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyvaluevalidationerror-swift.var",
       "area": "Foundation/KVC",
-      "compileProbe": "Foundation/KVC/compile_NSKeyValueValidationError"
+      "compileProbe": "Foundation/NSObject/compile_NSKeyValueValidationError"
     },
     {
       "name": "NSKeyValueOperator.init(rawValue:)",
@@ -70376,7 +70376,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyvalueoperator/init(rawvalue:)",
       "area": "Foundation/KVC",
-      "compileProbe": "Foundation/KVC/compile_NSKeyValueOperator_init_rawValue"
+      "compileProbe": "Foundation/NSObject/compile_NSKeyValueOperator_init_rawValue"
     },
     {
       "name": "NSKeyValueOperator.rawValue",
@@ -70395,7 +70395,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
       "area": "Foundation/KVC",
-      "compileProbe": "Foundation/KVC/compile_NSKeyValueOperator_rawValue"
+      "compileProbe": "Foundation/NSObject/compile_NSKeyValueOperator_rawValue"
     },
     {
       "name": "NSKeyValueOperator.==(_:_:)",
@@ -70414,7 +70414,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
       "area": "Foundation/KVC",
-      "compileProbe": "Foundation/KVC/compile_NSKeyValueOperator_op_equal"
+      "compileProbe": "Foundation/NSObject/compile_NSKeyValueOperator_op_equal"
     },
     {
       "name": "NSKeyValueOperator.hash(into:)",
@@ -70433,7 +70433,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/hashable/hash(into:)",
       "area": "Foundation/KVC",
-      "compileProbe": "Foundation/KVC/compile_NSKeyValueOperator_hash_into"
+      "compileProbe": "Foundation/NSObject/compile_NSKeyValueOperator_hash_into"
     },
     {
       "name": "NSKeyValueOperator:Equatable",
@@ -70451,7 +70451,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyvalueoperator",
       "area": "Foundation/KVC",
-      "compileProbe": "Foundation/KVC/compile_NSKeyValueOperator_conforms_equatable"
+      "compileProbe": "Foundation/NSObject/compile_NSKeyValueOperator_conforms_equatable"
     },
     {
       "name": "NSKeyValueOperator:Hashable",
@@ -70469,7 +70469,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyvalueoperator",
       "area": "Foundation/KVC",
-      "compileProbe": "Foundation/KVC/compile_NSKeyValueOperator_conforms_hashable"
+      "compileProbe": "Foundation/NSObject/compile_NSKeyValueOperator_conforms_hashable"
     },
     {
       "name": "NSKeyValueOperator:RawRepresentable",
@@ -70487,7 +70487,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyvalueoperator",
       "area": "Foundation/KVC",
-      "compileProbe": "Foundation/KVC/compile_NSKeyValueOperator_conforms_rawrepresentable"
+      "compileProbe": "Foundation/NSObject/compile_NSKeyValueOperator_conforms_rawrepresentable"
     },
     {
       "name": "NSKeyValueOperator:Sendable",
@@ -70505,7 +70505,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyvalueoperator",
       "area": "Foundation/KVC",
-      "compileProbe": "Foundation/KVC/compile_NSKeyValueOperator_conforms_sendable"
+      "compileProbe": "Foundation/NSObject/compile_NSKeyValueOperator_conforms_sendable"
     },
     {
       "name": "NSKeyValueOperator:SendableMetatype",
@@ -70523,7 +70523,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyvalueoperator",
       "area": "Foundation/KVC",
-      "compileProbe": "Foundation/KVC/compile_NSKeyValueOperator_conforms_sendablemetatype"
+      "compileProbe": "Foundation/NSObject/compile_NSKeyValueOperator_conforms_sendablemetatype"
     },
     {
       "name": "NSKeyValueOperator.averageKeyValueOperator",
@@ -70541,7 +70541,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyvalueoperator/averagekeyvalueoperator",
       "area": "Foundation/KVC",
-      "compileProbe": "Foundation/KVC/compile_NSKeyValueOperator_averageKeyValueOperator"
+      "compileProbe": "Foundation/NSObject/compile_NSKeyValueOperator_averageKeyValueOperator"
     },
     {
       "name": "NSKeyValueOperator.countKeyValueOperator",
@@ -70559,7 +70559,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyvalueoperator/countkeyvalueoperator",
       "area": "Foundation/KVC",
-      "compileProbe": "Foundation/KVC/compile_NSKeyValueOperator_countKeyValueOperator"
+      "compileProbe": "Foundation/NSObject/compile_NSKeyValueOperator_countKeyValueOperator"
     },
     {
       "name": "NSKeyValueOperator.distinctUnionOfArraysKeyValueOperator",
@@ -70577,7 +70577,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyvalueoperator/distinctunionofarrayskeyvalueoperator",
       "area": "Foundation/KVC",
-      "compileProbe": "Foundation/KVC/compile_NSKeyValueOperator_distinctUnionOfArraysKeyValueOperator"
+      "compileProbe": "Foundation/NSObject/compile_NSKeyValueOperator_distinctUnionOfArraysKeyValueOperator"
     },
     {
       "name": "NSKeyValueOperator.distinctUnionOfObjectsKeyValueOperator",
@@ -70595,7 +70595,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyvalueoperator/distinctunionofobjectskeyvalueoperator",
       "area": "Foundation/KVC",
-      "compileProbe": "Foundation/KVC/compile_NSKeyValueOperator_distinctUnionOfObjectsKeyValueOperator"
+      "compileProbe": "Foundation/NSObject/compile_NSKeyValueOperator_distinctUnionOfObjectsKeyValueOperator"
     },
     {
       "name": "NSKeyValueOperator.distinctUnionOfSetsKeyValueOperator",
@@ -70613,7 +70613,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyvalueoperator/distinctunionofsetskeyvalueoperator",
       "area": "Foundation/KVC",
-      "compileProbe": "Foundation/KVC/compile_NSKeyValueOperator_distinctUnionOfSetsKeyValueOperator"
+      "compileProbe": "Foundation/NSObject/compile_NSKeyValueOperator_distinctUnionOfSetsKeyValueOperator"
     },
     {
       "name": "NSKeyValueOperator.maximumKeyValueOperator",
@@ -70631,7 +70631,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyvalueoperator/maximumkeyvalueoperator",
       "area": "Foundation/KVC",
-      "compileProbe": "Foundation/KVC/compile_NSKeyValueOperator_maximumKeyValueOperator"
+      "compileProbe": "Foundation/NSObject/compile_NSKeyValueOperator_maximumKeyValueOperator"
     },
     {
       "name": "NSKeyValueOperator.minimumKeyValueOperator",
@@ -70649,7 +70649,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyvalueoperator/minimumkeyvalueoperator",
       "area": "Foundation/KVC",
-      "compileProbe": "Foundation/KVC/compile_NSKeyValueOperator_minimumKeyValueOperator"
+      "compileProbe": "Foundation/NSObject/compile_NSKeyValueOperator_minimumKeyValueOperator"
     },
     {
       "name": "NSKeyValueOperator.sumKeyValueOperator",
@@ -70667,7 +70667,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyvalueoperator/sumkeyvalueoperator",
       "area": "Foundation/KVC",
-      "compileProbe": "Foundation/KVC/compile_NSKeyValueOperator_sumKeyValueOperator"
+      "compileProbe": "Foundation/NSObject/compile_NSKeyValueOperator_sumKeyValueOperator"
     },
     {
       "name": "NSKeyValueOperator.unionOfArraysKeyValueOperator",
@@ -70685,7 +70685,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyvalueoperator/unionofarrayskeyvalueoperator",
       "area": "Foundation/KVC",
-      "compileProbe": "Foundation/KVC/compile_NSKeyValueOperator_unionOfArraysKeyValueOperator"
+      "compileProbe": "Foundation/NSObject/compile_NSKeyValueOperator_unionOfArraysKeyValueOperator"
     },
     {
       "name": "NSKeyValueOperator.unionOfObjectsKeyValueOperator",
@@ -70703,7 +70703,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyvalueoperator/unionofobjectskeyvalueoperator",
       "area": "Foundation/KVC",
-      "compileProbe": "Foundation/KVC/compile_NSKeyValueOperator_unionOfObjectsKeyValueOperator"
+      "compileProbe": "Foundation/NSObject/compile_NSKeyValueOperator_unionOfObjectsKeyValueOperator"
     },
     {
       "name": "NSKeyValueOperator.unionOfSetsKeyValueOperator",
@@ -70721,7 +70721,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyvalueoperator/unionofsetskeyvalueoperator",
       "area": "Foundation/KVC",
-      "compileProbe": "Foundation/KVC/compile_NSKeyValueOperator_unionOfSetsKeyValueOperator"
+      "compileProbe": "Foundation/NSObject/compile_NSKeyValueOperator_unionOfSetsKeyValueOperator"
     },
     {
       "name": "NSUserActivity.init(activityType:)",

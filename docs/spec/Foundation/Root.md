@@ -7,10 +7,10 @@ probe each entry of `Foundation/NSObject` (42) and `Foundation/KVC` (40) names. 
 behavior of `Foundation/NSObject` is in `NSObject.md`, and the behavior of `Foundation/KVC` is in
 `KVC.md`. This memo adds only the probe names to them.
 
-This rewrites the memo of the abandoned branch `item/Foundation_RootCompileProbes` (7de8500d7) for
-the current main. One change: main now has the `Foundation/KVC` compile probes with goldens. So
-`NSObject.setValue(_:forKey:)` names `Foundation/KVC/compile_NSObject_setValue_forKey` and gets
-no second probe in this area.
+This updates the memo of the abandoned branch `item/Foundation_RootCompileProbes` (7de8500d7)
+for the current main. Main already has compile probes and goldens in `Foundation/KVC`.
+The KVC entries now name equivalent probes in `Foundation/NSObject` so the item's oracle
+request includes them (ADR-0137).
 
 Everything under "Documented" is my own summary of the cited page; nothing is quoted. The interface
 languages and declarations of a page come from the page data the documentation site serves at
@@ -99,9 +99,7 @@ runtime answers these selectors when a program asks (for example `responds(to:)`
 ## D2. `Foundation/Root` entries with a Swift declaration (8) and their compile probes
 
 Each page below has a Swift variant whose declaration equals the entry's `declaration`, and lists
-iOS 2.0 as the introduction. Nashi declares each member in Objective-C on `NSObject`, without a
-Swift-unavailable mark, so this item writes no declaration. Each entry now names a compile probe
-of `Foundation/NSObject`, which the probe author still has to write:
+iOS 2.0 as the introduction. Each entry names a compile probe of `Foundation/NSObject`.
 
 | Entry | Page | Probe id (`Foundation/NSObject/…`) | What the probe names, without calling it |
 |---|---|---|---|
@@ -122,9 +120,7 @@ is never called, for these reasons: `doesNotRecognizeSelector(_:)` always ends i
 resolve hook may add methods. The pages spell the parameters as `Selector!` and the results as
 `IMP!`, which are implicitly unwrapped optionals, so a closure of the optional type accepts them.
 The probes use only public names (§2.3a): `NSObject`, `Selector`, `IMP` and the member. The
-abandoned branch has text for these probes that can still be used (`git show
-7de8500d7:conformance/probes/Foundation/NSObject/<id>.swift`). Do not use its
-`compile_NSObject_setValue_forKey`, because KVC already has that probe.
+abandoned branch supplied the eight Root compile probes.
 
 - Unspecified: confirm with a probe (U2). Can Swift source name the class methods `initialize()`
   and `load()` of `NSObject` at all? [Oload] says only that the runtime does not call a Swift
@@ -141,11 +137,11 @@ abandoned branch has text for these probes that can still be used (`git show
 ## D3. Compile probes of the `Foundation/NSObject` and `Foundation/KVC` entries
 
 Each entry of `Foundation/NSObject` (42) and of `Foundation/KVC` (40,
-including `NSObject.setValue(_:forKey:)`) now names the probe whose second line says that it probes
-the entry. The NSObject probes are under `conformance/probes/Foundation/NSObject/` and the KVC
-probes under `conformance/probes/Foundation/KVC/`. Every one of these probes has a golden [G].
-Whether each one passes on the target is for the judge to print, not for this memo to state.
-The two KVC operator members (`NSKeyValueOperator.==(_:_:)` and `hash(into:)`) are named the same way.
+including `NSObject.setValue(_:forKey:)`) names a probe in
+`conformance/probes/Foundation/NSObject/`. The 42 original NSObject probes have goldens [G].
+The 40 new KVC probes use the same typed references as the existing probes in
+`conformance/probes/Foundation/KVC/`, whose goldens [G] belong to those original probe IDs.
+The new IDs await recording by the item's oracle run.
 
 ## Documented behavior of the D2 members (own words)
 
