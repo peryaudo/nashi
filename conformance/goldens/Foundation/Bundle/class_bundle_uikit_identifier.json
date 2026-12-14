@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Bundle/class_bundle_uikit_identifier",
+  "records": [
+    {
+      "key": "identifier",
+      "kind": "value",
+      "value": "com.apple.UIKitCore"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9272ef83dcbd3610cafdc8db22dcfbaeaceada05496e271757e94d8547ad6608"
+}
