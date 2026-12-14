@@ -1,0 +1,539 @@
+{
+  "probe": "Foundation/CharacterSet/inverted_supplementary_runs_mutable",
+  "records": [
+    {
+      "key": "short.longRun.membership",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "short.longRun.plane0ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 255],
+        [12, 249],
+        [13, 255]
+      ]
+    },
+    {
+      "key": "short.longRun.plane1ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 255],
+        [7872, 240],
+        [7873, 255]
+      ]
+    },
+    {
+      "key": "short.interrupted.membership",
+      "kind": "value",
+      "value": [false, true, false]
+    },
+    {
+      "key": "short.interrupted.plane0ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 255],
+        [12, 249],
+        [13, 255]
+      ]
+    },
+    {
+      "key": "short.interrupted.plane1ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 255],
+        [7872, 252],
+        [7873, 255]
+      ]
+    },
+    {
+      "key": "short.wordBoundary.membership",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "short.wordBoundary.plane0ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 255],
+        [12, 249],
+        [13, 255]
+      ]
+    },
+    {
+      "key": "short.wordBoundary.plane1ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 255],
+        [7879, 127],
+        [7880, 254],
+        [7881, 255]
+      ]
+    },
+    {
+      "key": "short.planeBoundary.membership",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "short.planeBoundary.plane0ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 255],
+        [12, 249],
+        [13, 255]
+      ]
+    },
+    {
+      "key": "short.planeBoundary.plane1ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 255],
+        [8191, 127]
+      ]
+    },
+    {
+      "key": "short.planeBoundary.plane2ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 254],
+        [1, 255],
+        [8191, 127]
+      ]
+    },
+    {
+      "key": "short.repeatedPair.membership",
+      "kind": "value",
+      "value": [true, true, true, true, true]
+    },
+    {
+      "key": "short.repeatedPair.plane0ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 255],
+        [12, 249],
+        [13, 255]
+      ]
+    },
+    {
+      "key": "short.repeatedPair.plane1ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 255]
+      ]
+    },
+    {
+      "key": "short.overlappingPair.membership",
+      "kind": "value",
+      "value": [false, true, true, true, true]
+    },
+    {
+      "key": "short.overlappingPair.plane0ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 255],
+        [12, 249],
+        [13, 255]
+      ]
+    },
+    {
+      "key": "short.overlappingPair.plane1ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 255],
+        [7872, 254],
+        [7873, 255]
+      ]
+    },
+    {
+      "key": "length64.longRun.membership",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "length64.longRun.plane0ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 255],
+        [5, 159],
+        [6, 0],
+        [7, 252],
+        [8, 1],
+        [9, 0],
+        [11, 248],
+        [12, 1],
+        [13, 0],
+        [15, 248],
+        [16, 255]
+      ]
+    },
+    {
+      "key": "length64.longRun.plane1ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 255],
+        [7872, 240],
+        [7873, 255]
+      ]
+    },
+    {
+      "key": "length64.interrupted.membership",
+      "kind": "value",
+      "value": [false, true, false]
+    },
+    {
+      "key": "length64.interrupted.plane0ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 255],
+        [5, 159],
+        [6, 0],
+        [7, 252],
+        [8, 1],
+        [9, 0],
+        [11, 248],
+        [12, 1],
+        [13, 0],
+        [15, 248],
+        [16, 255]
+      ]
+    },
+    {
+      "key": "length64.interrupted.plane1ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 255],
+        [7872, 252],
+        [7873, 255]
+      ]
+    },
+    {
+      "key": "length64.wordBoundary.membership",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "length64.wordBoundary.plane0ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 255],
+        [5, 159],
+        [6, 0],
+        [7, 252],
+        [8, 1],
+        [9, 0],
+        [11, 248],
+        [12, 1],
+        [13, 0],
+        [15, 248],
+        [16, 255]
+      ]
+    },
+    {
+      "key": "length64.wordBoundary.plane1ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 255],
+        [7879, 127],
+        [7880, 254],
+        [7881, 255]
+      ]
+    },
+    {
+      "key": "length64.planeBoundary.membership",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "length64.planeBoundary.plane0ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 255],
+        [5, 159],
+        [6, 0],
+        [7, 252],
+        [8, 1],
+        [9, 0],
+        [11, 248],
+        [12, 1],
+        [13, 0],
+        [15, 248],
+        [16, 255]
+      ]
+    },
+    {
+      "key": "length64.planeBoundary.plane1ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 255],
+        [8191, 127]
+      ]
+    },
+    {
+      "key": "length64.planeBoundary.plane2ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 254],
+        [1, 255],
+        [8191, 127]
+      ]
+    },
+    {
+      "key": "length64.repeatedPair.membership",
+      "kind": "value",
+      "value": [true, true, true, true, true]
+    },
+    {
+      "key": "length64.repeatedPair.plane0ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 255],
+        [5, 159],
+        [6, 0],
+        [7, 252],
+        [8, 1],
+        [9, 0],
+        [11, 248],
+        [12, 1],
+        [13, 0],
+        [15, 248],
+        [16, 255]
+      ]
+    },
+    {
+      "key": "length64.repeatedPair.plane1ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 255]
+      ]
+    },
+    {
+      "key": "length64.overlappingPair.membership",
+      "kind": "value",
+      "value": [false, true, true, true, true]
+    },
+    {
+      "key": "length64.overlappingPair.plane0ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 255],
+        [5, 159],
+        [6, 0],
+        [7, 252],
+        [8, 1],
+        [9, 0],
+        [11, 248],
+        [12, 1],
+        [13, 0],
+        [15, 248],
+        [16, 255]
+      ]
+    },
+    {
+      "key": "length64.overlappingPair.plane1ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 255],
+        [7872, 254],
+        [7873, 255]
+      ]
+    },
+    {
+      "key": "length66.longRun.membership",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "length66.longRun.plane0ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 255],
+        [5, 159],
+        [6, 0],
+        [7, 252],
+        [8, 1],
+        [9, 0],
+        [11, 120],
+        [12, 1],
+        [13, 0],
+        [15, 184],
+        [16, 255]
+      ]
+    },
+    {
+      "key": "length66.longRun.plane1ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 255],
+        [7872, 240],
+        [7873, 255]
+      ]
+    },
+    {
+      "key": "length66.interrupted.membership",
+      "kind": "value",
+      "value": [false, true, false]
+    },
+    {
+      "key": "length66.interrupted.plane0ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 255],
+        [5, 159],
+        [6, 0],
+        [7, 252],
+        [8, 1],
+        [9, 0],
+        [11, 120],
+        [12, 1],
+        [13, 0],
+        [15, 184],
+        [16, 255]
+      ]
+    },
+    {
+      "key": "length66.interrupted.plane1ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 255],
+        [7872, 252],
+        [7873, 255]
+      ]
+    },
+    {
+      "key": "length66.wordBoundary.membership",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "length66.wordBoundary.plane0ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 255],
+        [5, 159],
+        [6, 0],
+        [7, 252],
+        [8, 1],
+        [9, 0],
+        [11, 120],
+        [12, 1],
+        [13, 0],
+        [15, 184],
+        [16, 255]
+      ]
+    },
+    {
+      "key": "length66.wordBoundary.plane1ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 255],
+        [7879, 127],
+        [7880, 254],
+        [7881, 255]
+      ]
+    },
+    {
+      "key": "length66.planeBoundary.membership",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "length66.planeBoundary.plane0ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 255],
+        [5, 159],
+        [6, 0],
+        [7, 252],
+        [8, 1],
+        [9, 0],
+        [11, 120],
+        [12, 1],
+        [13, 0],
+        [15, 184],
+        [16, 255]
+      ]
+    },
+    {
+      "key": "length66.planeBoundary.plane1ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 255],
+        [8191, 127]
+      ]
+    },
+    {
+      "key": "length66.planeBoundary.plane2ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 254],
+        [1, 255],
+        [8191, 127]
+      ]
+    },
+    {
+      "key": "length66.repeatedPair.membership",
+      "kind": "value",
+      "value": [true, true, true, true, true]
+    },
+    {
+      "key": "length66.repeatedPair.plane0ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 255],
+        [5, 159],
+        [6, 0],
+        [7, 252],
+        [8, 1],
+        [9, 0],
+        [11, 120],
+        [12, 1],
+        [13, 0],
+        [15, 184],
+        [16, 255]
+      ]
+    },
+    {
+      "key": "length66.repeatedPair.plane1ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 255]
+      ]
+    },
+    {
+      "key": "length66.overlappingPair.membership",
+      "kind": "value",
+      "value": [false, true, true, true, true]
+    },
+    {
+      "key": "length66.overlappingPair.plane0ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 255],
+        [5, 159],
+        [6, 0],
+        [7, 252],
+        [8, 1],
+        [9, 0],
+        [11, 120],
+        [12, 1],
+        [13, 0],
+        [15, 184],
+        [16, 255]
+      ]
+    },
+    {
+      "key": "length66.overlappingPair.plane1ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 255],
+        [7872, 254],
+        [7873, 255]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9f50a7ae2bee0099b0b013fc80628af59379ba21dd6ff53248914d475fb70cca"
+}
