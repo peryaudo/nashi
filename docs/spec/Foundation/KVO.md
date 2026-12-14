@@ -329,8 +329,11 @@ say `null` for visionOS.
 
 ## Ended the process
 
-None observed yet. The documentation gives these preconditions; each gets its own probe so the
-oracle records whether the process ends:
+None observed yet: the oracle has not run. The documentation gives these preconditions; each
+has its own public probe (`e1_remove_unregistered`, `e1_remove_unregistered_context`,
+`e2_observer_without_override`, `e3_did_without_will`) so the oracle records whether the
+process ends. Only that the process ended, the precondition and the bounding probes are to be
+written here once a golden says so (R66):
 
 - E1. `removeObserver(_:forKeyPath:)` and `removeObserver(_:forKeyPath:context:)` for a
   registration that does not exist (B5).
@@ -341,5 +344,10 @@ oracle records whether the process ends:
 
 ## Not probed
 
-Every U item and E item above is open until the probes exist and the oracle has run them; the
-inputs that settle each are written with it.
+Public probes now exist for every U, E and documented item above; their file names under
+`conformance/probes/Foundation/KVO/` start with the item's tag (`u12_…`, `d1_…`, `s4_…`), and
+`compile_…` probes cover each `api-docs` entry. No golden exists yet (`conformance/goldens/
+Foundation/KVO/` is absent), so every U and E item stays open, with the inputs that settle it
+written at the item, until the oracle has run those probes. When the goldens arrive, each
+settled item moves to a section "Oracle answers" citing its golden, and the placeholder raw
+values of `NSKeyValueObserving.h` (U1) are replaced by the recorded ones.
