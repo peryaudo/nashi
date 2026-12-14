@@ -141,7 +141,6 @@ open class Dimension: Unit, @unchecked Sendable {
 
     internal convenience init(symbol: String, coefficient: Double, constant: Double = 0, specifier: Int) {
         self.init(symbol: symbol, converter: UnitConverterLinear(coefficient: coefficient, constant: constant), archiveSpecifier: specifier)
-        super.init(symbol: symbol)
     }
 
     @objc(initWithCoder:)
