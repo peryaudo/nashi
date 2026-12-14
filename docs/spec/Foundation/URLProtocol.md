@@ -194,50 +194,49 @@ Storage policy (D-policy and its case pages)
   Accept-Encoding and Accept-Language defaults added alongside the existing header. It disables
   HTTP pipelining and preserves the remaining recorded fields. The inherited subclass call ends the process. `canonical_override`
   records an idempotent concrete override.
-  The baseline probe replaces the header's leading language tag with a placeholder only
-  when it matches the first effective preference. It preserves the remaining header tokens
-  and weights. The refreshed baseline golden records the unnormalized French header
-  `fr-CA,fr;q=0.9`. Target conformance records `<preferred language>`.
-  The oracle recorded that an override of the volatile argument domain's AppleLanguages value
-  became the effective [Locale.preferredLanguages](https://developer.apple.com/documentation/foundation/locale/preferredlanguages)
-  list in both probes. `canonical_accept_language_short` records `fr-CA,fr;q=0.9` for
-  `[fr-CA, en-GB]`. `canonical_accept_language_long` records only `ja` for the eleven-entry
-  list beginning with `ja-JP`. Neither header includes the second preference.
-  The `canonical_accept_language_ja_single`, `canonical_accept_language_short_ja` and
-  `canonical_accept_language_long_fr` probes test a single Japanese preference and exchange
-  the two lists' first entries while holding each list's tail fixed. The oracle records
-  `ja` for the single `ja-JP` preference and `fr-CA,fr;q=0.9` for the long list beginning with
-  `fr-CA`. The short list beginning with `ja-JP` also records `fr-CA,fr;q=0.9`, although the
-  effective preferences are `[ja-JP, en-GB]`. List length alone cannot explain these answers.
-  The probes do not distinguish state retained across requests from another source of the
-  French header.
-  Three follow-up probes record the effective preferences immediately before canonicalization
-  and the raw Accept-Language header afterward. Request each public probe ID in its own
-  oracle job before any area-wide request. The area-wide job batches uncached probes into
-  one process and can cache results from a process with earlier canonicalizations.
-
-  - `Foundation/URLProtocol/canonical_accept_language_fresh_ja_pair` sets `[ja-JP, en-GB]`.
-  - `Foundation/URLProtocol/canonical_accept_language_fresh_ja_single` sets `[ja-JP]`.
-  - `Foundation/URLProtocol/canonical_accept_language_switch_fr_to_ja` makes two calls in
-    one process, first with `[fr-CA, en-GB]` and then with `[ja-JP, en-GB]`. Both calls
-    canonicalize newly constructed requests for the same URL.
-
-  The two fresh-case goldens record `ja` and confirm that the effective lists differ by
-  the presence of `en-GB`. The switch golden records `ja` on both calls, including the
-  first call with effective preferences `[fr-CA, en-GB]`. That differs from
-  `canonical_accept_language_short`, which records `fr-CA,fr;q=0.9` with those preferences.
-  Likewise, `canonical_accept_language_short_ja` records `fr-CA,fr;q=0.9` with the same
-  preferences for which the fresh-pair golden records `ja`. The switch result does not
-  establish whether a French header produced earlier in the process survives the switch,
-  since its first recorded header was already Japanese.
-
-  The target uses the standard `UserDefaults` volatile argument domain's `AppleLanguages`
-  override for `Locale.preferredLanguages`. This lets the explicit-list probes use the
-  same preference fixture as the simulator.
-  The target computes the header from the effective list at each call. The oracle records
-  above do not establish a rule for header lifetime or when to omit a regional subtag.
   `canonical_explicit_accept` records that an explicit `Accept: application/json` survives
   canonicalization.
+
+  Accept-Language. The documentation does not say that canonicalization adds this header or
+  how it is formed; only the oracle records it. The baseline probe replaces the header's
+  leading tag with `<preferred language>` only when that tag equals the first effective
+  preferred language
+  ([Locale.preferredLanguages](https://developer.apple.com/documentation/foundation/locale/preferredlanguages)),
+  and keeps the rest of the header (further tags and their weights).
+
+  Target rule (ADR-0227 (2)): `canonicalRequest(for:)` computes `Accept-Language` at each call
+  from the effective preferred-language list at that moment. The first entry is the leading
+  tag; a tag with a region adds its language subtag at weight 0.9 (the form `fr-CA,fr;q=0.9`
+  the oracle printed for `[fr-CA, en-GB]`). An empty list leaves the header absent. The
+  effective list includes an override of `AppleLanguages` in the volatile argument domain of
+  `UserDefaults.standard`, which the oracle showed becomes `Locale.preferredLanguages` at once
+  (the `preferredLanguages` records of the `canonical_accept_language_*` goldens).
+
+  The header under overridden languages is not judged for this area. Eight probes,
+  `canonical_accept_language_short`, `_long`, `_ja_single`, `_short_ja`, `_long_fr`,
+  `_fresh_ja_pair`, `_fresh_ja_single` and `_switch_fr_to_ja`, set the override, restore it,
+  and record the header. Their goldens contradict each other: the same list `[fr-CA, en-GB]`
+  gives `fr-CA,fr;q=0.9` in one probe and `ja` in another, and `[ja-JP, en-GB]` gives `ja` in
+  one and `fr-CA,fr;q=0.9` in another. The oracle runs the probes of a request in one shared
+  process, and these answers fit a header that the simulator fixes once per process from the
+  first canonicalization, so each golden depends on which probes ran before it. That is a
+  hypothesis from contradictory goldens, not an observation. These probes pass or fail as
+  they fall on the target; the failing ones are listed in `docs/known-gaps.md` as depending
+  on the order of probes in the oracle's process. No further probe or finding is raised
+  about the header under overridden languages (ADR-0227). The probes stay (PROMPT.md
+  §2.3.3); if a later oracle run answers them differently, the conformance loop treats them
+  as varying.
+
+  `canonical_base` is the record the target is held to for the standing list. A probe of
+  this area must leave the process as it found it and record a per-process value only under
+  the standing state (ADR-0227 (1)). Its current golden records `fr-CA,fr;q=0.9` without the
+  placeholder, which means the leading tag was not the standing first preference when it
+  ran; it was recorded in a process where an override probe had already canonicalized. A
+  golden recorded with no earlier override in the process settles it. Unspecified: confirm
+  with a probe — under the standing list, whether the leading tag is the first preferred
+  language exactly (the placeholder appears) or a reduced form of it (as `ja` for `ja-JP`
+  in the Japanese goldens); the two answers differ in whether `headers` shows
+  `<preferred language>`.
 - U4. `equivalence_identical`, `equivalence_method`, `equivalence_header`, `equivalence_body` and
   `equivalence_policy` return true. `equivalence_host_case`, `equivalence_scheme_case`,
   `equivalence_root_slash` and `equivalence_relative` also return true. `equivalence_path` and
@@ -328,13 +327,8 @@ them, each by a session whose configuration's `protocolClasses` holds a probe su
 
 Additional direct-call cases remain unprobed.
 
-- The general Accept-Language transformation is unsettled. Nashi uses the first effective
-  preferred language and adds its primary subtag at weight 0.9 for a compound tag. This follows
-  the form observed for `canonical_accept_language_short`. When the preferred list is empty,
-  canonicalization leaves the header absent. The oracle sometimes reduces `ja-JP` to `ja`, and
-  the short Japanese-first probe records a French header. The follow-up results in U3
-  leave the effect of an earlier canonicalization open. Script tags and additional
-  regional tags are needed to determine when the exact tag is kept.
+- Accept-Language for preferred-language lists other than the standing one is not probed
+  further (ADR-0227). The target follows the rule in U3.
 - Base canonicalization of a request with a custom scheme. The implementation applies the
   observed defaults only to HTTP and HTTPS.
 - Base cache equivalence for nil URLs and escapes in paths, queries or hosts. Normalization is
