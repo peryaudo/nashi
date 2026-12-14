@@ -359,10 +359,9 @@ No rule generates the rendering; each construct below is its own datum, recorded
 - E1. Numbers: `a == 1` against `a` = `1`, `1.0`, `true`, `"1"`; `a < 2` against `1`, `1.5`,
   `"1"` (string against number: result or ended); `Int` vs `Double` vs `NSDecimalNumber` equality.
   `number_order_nonfinite` and `number_equality_nonfinite` compare boxed NaN and both signed
-  infinities against a finite threshold, with finite controls below, at, and above it. Their
-  Boolean results distinguish an unordered NaN from a NaN ordered below the threshold and
-  show whether infinity compares equal to the finite threshold. The holdout also covers
-  ordering of nonfinite operands against a finite threshold.
+  infinities against a finite threshold, with finite controls below, at, and above it. The
+  oracle records that negative infinity, NaN, and `1.0` satisfy `SELF < 2`, and that
+  only `2.0` satisfies `SELF == 2` among the six operands.
 - E2. Strings: `==`, `<`, `>` between `"a"`, `"B"`, `"b"`, `"é"`, `"e"`, with and without `[c]`,
   `[d]`, `[cd]`; case folding of `"ß"`/`"SS"`, `"İ"`/`"i"`, `"Σ"`/`"ς"`; precomposed `"é"`
   against decomposed `"e\u{301}"` with no option, `[d]` and `[n]`; `[n]` with mixed case.
@@ -625,8 +624,9 @@ from the crashing run. Recorder conversion errors are probe errors.
 - The repaired inputs record valid calls, while the original process-ending inputs remain
   documented above. The negative compile results for plain `Sendable` on the two predicate
   subclasses and for the `forBlock:` spelling still need compile-failure measurements.
-- Comparisons between nonfinite operands and numeric overflow remain open. Record the
-  results of arithmetic, bitwise, and indexing expressions at their bounds.
+- For two nonfinite operands, record `<`, `==`, and `>` for each ordered pair of boxed NaN,
+  negative infinity, and positive infinity. Numeric overflow remains open. Record the results
+  of arithmetic, bitwise, and indexing expressions at their bounds.
 - `NSCoding` records establish round-trip behavior and the evaluation gate. Interoperability
   would require recording the archive keys and allowed classes for each expression kind and
   predicate class, including nested classes and absent bindings.
