@@ -375,6 +375,8 @@ directory's name. Lookups in `Bundle.main` only use keys no table of the probe a
 - U-G: The direct forms still read English when passed French. Resource resolution
   reads French for fr and fr-CA, and English for en and de.
   [G:string_lookup_locale] [G:resource_lookup_locale]
+- U-G follow-up: When the bundle has fr-CA, fr and en tables containing the same
+  key, a resource with locale fr-CA reads the fr-CA table. [G:resource_exact_region]
 - U-B: File URL resolution reads the fixture. A missing file URL, the tested class
   bundle and a nil Bundle in the direct initializer use the fallback. A resource
   retains a supplied file URL. A standalone description retains a non-file URL.
@@ -420,8 +422,11 @@ depend on the simulator installation.
 
 ## Not probed
 
-- Look up a missing key with a nonempty fallback while NSShowNonLocalizedStrings is true.
-- Put the preferred .strings table in one localization and a conflicting .stringsdict in another.
+- With `NSShowNonLocalizedStrings` true, look up the missing key `missing` with fallback
+  `default` and record the return value and whether a diagnostic is emitted.
+- Put `count` in `fr-CA.lproj/Localizable.strings` and a plural rule for the same key in
+  `Base.lproj/Localizable.stringsdict`. Resolve a resource for fr-CA and record the raw
+  string and its formatted result with integer argument 2.
 - Interpolated arguments remain outside the documented API surface. See docs/known-gaps.md.
 
 ## Implementation status
