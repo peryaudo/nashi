@@ -966,10 +966,9 @@ The option, policy and message types named by the signatures ([D-sig])
 
 ## Not probed
 
-- The initializers in U46–U47 preserve unnamed raw values on Nashi. Inputs
-  beyond the observed boundary examples, such as 24 and `UInt.max` for
-  `SearchPathDirectory` or `Int.min` and `Int.max` for the three signed
-  types, would test the rest of that rule.
+- The oracle examples in U46–U47 do not establish the result for every
+  unnamed raw value. The new boundary probes ask whether the initializers
+  return nil or preserve unnamed values at the integer limits.
 
 
 - `isExecutableFile` and `isDeletableFile` on items of other owners, `setAttributes` of owner and
@@ -1064,7 +1063,11 @@ Probes that touch the filesystem stay below a directory they make in the tempora
 and mask that prefix in their records.
 
 For U45–U47, the raw-value probes record each documented iOS option or case and the
-specified initializer boundaries for the enums. For U48, the public probe records the
+specified initializer boundaries for the enums. The new public probes also record
+the optional raw value for 24 and `UInt.max` in `SearchPathDirectory` and for
+`Int.min` and `Int.max` in each signed enum. Holdout coverage includes the
+same signed boundary behavior for `URLRelationship` with neighboring inputs.
+For U48, the public probe records the
 string, equality and hash agreement of the two service name initializer forms. Holdout
 coverage includes the same initializer comparison with a different string. For U49, the
 public probe records whether constructing the message returns. The compile probes for the
