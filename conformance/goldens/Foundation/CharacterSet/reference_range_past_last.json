@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/reference_range_past_last",
+  "records": [
+    {
+      "key": "membership",
+      "kind": "value",
+      "value": [false, false, false, false, false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "673bb2b9cb82da7aeeccf1750380f23184b0c76e2f53b6b0b21f773e4666590a"
+}

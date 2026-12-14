@@ -1,0 +1,32 @@
+{
+  "probe": "Foundation/CharacterSet/bitmap_init_CharacterSet_plane_zero",
+  "records": [
+    {
+      "key": "membership",
+      "kind": "value",
+      "value": [false, true, false, false, true]
+    },
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 16385
+    },
+    {
+      "key": "exactRoundTrip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [12, 2],
+        [8192, 1],
+        [16065, 2]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6448a77057c7b13a6a78de68174dee6c0d2766d0f8565bb980908991da976a4b"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/reference_range_input_bounds",
+  "records": [
+    {
+      "key": "fitsUnicode",
+      "kind": "value",
+      "value": [false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bdc708d652a6b4990a6d1086ebcf2a4a1bdee6ba4fd7b0efc548246d01d19d66"
+}

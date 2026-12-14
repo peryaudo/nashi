@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/bitmap_plane_zero_input",
+  "records": [
+    {
+      "key": "bmpContainsA",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "supplementaryPlaneByte",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6c2e80914b75ad384a5e18070fb9096aa537a74da11fc0ee5aa2100c103e793a"
+}

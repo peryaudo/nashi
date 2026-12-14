@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/reference_range_not_found",
+  "records": [
+    {
+      "key": "membership",
+      "kind": "value",
+      "value": [false, false, false, false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6a8afd53542dac8e4d90bc97b66aa62c2b6fa48ad707adc93f4aa36983435d8b"
+}
