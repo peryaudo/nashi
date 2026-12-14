@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/JSONSerialization/diagnostic_eof_after_value",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": 3840
+    },
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "Unexpected end of file around line 1, column 2."
+    },
+    {
+      "key": "index",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "757b753017136a96916582b7127923b7b970a9da6c735b04827b08c3ce6a9f77"
+}

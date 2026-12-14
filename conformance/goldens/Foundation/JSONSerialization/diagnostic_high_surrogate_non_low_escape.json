@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/JSONSerialization/diagnostic_high_surrogate_non_low_escape",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": 3840
+    },
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "Invalid surrogate pair in unicode escape sequence around line 1, column 2."
+    },
+    {
+      "key": "index",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8e1d8ca8b1d2ea770a93581f038bf8bcd19cc98a45889c3987fe70dbc56ffc02"
+}

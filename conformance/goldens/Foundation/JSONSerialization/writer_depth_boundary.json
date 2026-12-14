@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/JSONSerialization/writer_depth_boundary",
+  "records": [
+    {
+      "key": "valid512",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "valid513",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d3cbd0f971d5e7bcc8560a60bc5ee30b5feed95a0ab2fb692603d17ce23a8552"
+}

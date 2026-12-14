@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/JSONSerialization/diagnostic_after_multibyte",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": 3840
+    },
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "Invalid value around line 1, column 6."
+    },
+    {
+      "key": "index",
+      "kind": "value",
+      "value": 6
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7300207ecbb3727763f3efd8236e14c2684f254d277ac59b5dc2f0f0cddac3b1"
+}

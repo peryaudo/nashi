@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONSerialization/write_repaired_utf16",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [91, 34, 97, 239, 191, 189, 98, 34, 93]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6c5a884f35edfadceb72b615b5b20f888f80a90dfc9f1277dd12bfa672e7da6d"
+}

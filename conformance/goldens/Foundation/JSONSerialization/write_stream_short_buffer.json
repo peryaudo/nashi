@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/JSONSerialization/write_stream_short_buffer",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "errorDomain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "errorCode",
+      "kind": "value",
+      "value": 512
+    },
+    {
+      "key": "streamErrorDomain",
+      "kind": "value",
+      "value": "NSPOSIXErrorDomain"
+    },
+    {
+      "key": "streamErrorCode",
+      "kind": "value",
+      "value": 12
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [91, 49, 44]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f7f769834c18ab19fcd0893c2964734e65301a5dcf6e1b22c58102a7ee928ac7"
+}
