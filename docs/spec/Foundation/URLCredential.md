@@ -76,19 +76,11 @@ ADR-0142, ADR-0186), and 105 entries for their members:
 
 ### What Nashi declares
 
-`Sources/Foundation/URLCredential/URLCredential.swift` declares every entry with a
-`nashiUnimplemented` body except four whose signatures name a Security type, which Nashi lacks
-(`docs/known-gaps.md`): `URLCredential.init(trust:)`,
-`init(identity:certificates:persistence:)`, `identity` (`SecIdentity`, `SecTrust`) and
-`URLProtectionSpace.serverTrust` (`SecTrust`). Their compile probes fail on the target until a
-`Security` module exists; this is the same situation as `URLError.failureURLPeerTrust`
-(`Foundation/URLResponse`). `URLCredential.certificates` (`[Any]`) and
-`URLProtectionSpace.distinguishedNames` (`[Data]?`) name no Security type and are declared.
-
-The integers of `URLCredential.Persistence` are not documented, so the enum is declared with a
-written `RawRepresentable` conformance whose members trap, rather than with invented integers
-(U-K1). The 15 constants are declared as global computed `String` properties whose bodies trap,
-since their values are not documented (U-K2).
+The three classes and the sender protocol are implemented in
+`Sources/Foundation/URLCredential/URLCredential.swift`. The Security-typed initializers and
+properties cannot be declared until Nashi has `SecTrust` and `SecIdentity`. See
+`docs/known-gaps.md` for the affected public probes. For locally constructed password credentials
+and protection spaces, `certificates` is empty and `distinguishedNames` is nil (U-C3, U-S6).
 
 ### Not in this area
 
@@ -309,15 +301,79 @@ Unspecified: confirm with a probe. Each item names the inputs and the answers a 
 
 ## Ended the process
 
-None observed yet: the area has no goldens. Calls that may end the process and must be bounded by
-probes: archiving a challenge whose sender does not conform to `NSCoding` (U-A4).
+No process termination was observed in the public goldens. Archiving a challenge with a
+non-coding sender completed successfully (`a_challenge_nonsecure_sender`).
 
 ## Oracle answers
 
-None yet; no golden of this area exists. Every item above stays open until a cited golden records
-it.
+Probe IDs below are relative to `Foundation/URLCredential`.
+
+- U-C1–U-C4. All four persistence cases and the supplied strings round trip through the
+  initializer (`c_persistence_*`, `c_unicode_long`). An empty password is present and
+  `hasPassword` is true (`c_empty_*`). A password credential has zero certificates and a nil
+  identity (`c_certificates_password`, `c_identity_password`). Secure coding is supported
+  (`c_secure_coding_support`).
+- U-K1–U-K2. The raw values are 0 through 3 in case order. Raw 4 and UInt.max reach the unknown-case branch of the switch
+  (`k_persistence_values`, `k_persistence_from_raw`). The authentication strings equal their
+  symbol names. The protocol and proxy strings are `http`, `https` and `ftp`, with
+  `SOCKS` for SOCKS proxy (`k_constant_*` records every constant).
+- U-S1–U-S3. The HTTPS host initializer preserves the supplied fields (`s_host_fields`).
+  Port zero stays zero on readback. Nil and unrecognized host protocols read back as `http`;
+  a nil method reads back as the Default constant and a nil realm stays nil (`s_defaults_*`).
+  Proxy spaces report their scheme in both `protocol` and `proxyType`, contrary to the
+  documented nil `protocol`. Nil proxy type gives `http`. The proxy initializer sets
+  `isProxy()`, even for nil type. The host initializer with the HTTP proxy string reports
+  false (`s_proxy_*`).
+- U-S4–U-S7. For HTTP, Digest, Negotiate, NTLM, ClientCertificate and ServerTrust report
+  secure. Default, Basic and HTMLForm do not (`s_secure_http_*`). HTTPS host spaces report
+  secure with Basic and Default (`s_secure_https_basic`, `s_defaults_https`). All four
+  proxy types report insecure with Basic and secure with Digest (`s_secure_*Proxy_*`).
+  Host and realm spelling are preserved, uppercase HTTPS falls back to HTTP, and port -1
+  stays -1 (`s_exact_spelling`, `s_negative_port`). Locally constructed spaces report nil
+  distinguished names for the three tested methods (`s_distinguished_names_*`). Secure
+  coding is supported (`s_secure_coding_support`).
+- U-E1–U-E4. Credential equality agrees for identical fields, with matching hashes, and
+  distinguishes password, persistence and user case (`e_credential_*`). Protection space
+  equality distinguishes host case, port, realm, method, the tested protocol case pair and
+  proxy status, while equating nil and empty realm and nil and explicit Default method
+  (`e_space_*`). Copies of the two base classes preserve identity. Swift reflection
+  prints `NSURLCredential` and `NSURLProtectionSpace` on the simulator
+  (`e_copy_credential`, `e_copy_space`). Two challenges with the same fields
+  compare unequal, and a challenge compares equal to itself (`e_challenge`).
+- U-D1. Credential description contains the user without the password. Protection space
+  description contains the host (`d_credential`, `d_space`).
+- U-H1–U-H6. The challenge reads back its supplied fields and preserves reference identity
+  for all five reference properties (`h_fields`, `h_reference_identity`). Nil fields and
+  count -1 survive construction (`h_nil_fields_negative_count`). The replacement initializer
+  preserves the fields and uses the replacement sender (`h_copy_replaces_sender`).
+  Construction and inspection make no sender calls (`h_sender_is_not_called`). Secure
+  coding is supported (`h_secure_coding_support`).
+- U-A1–U-A4. All four credential persistence values and the tested host and proxy spaces
+  survive secure keyed round trips and compare equal afterward (`a_credential_*`,
+  `a_host_space`, `a_proxy_space`). The decoded proxy space reports nil realm for a
+  supplied nonempty realm and still compares equal to the original. The two secure challenge round trips preserve the
+  recorded field values and decode with nil sender (`a_challenge_nil_response_error`,
+  `a_challenge_with_response_error`). The ordinary keyed round trip also succeeds with
+  a sender that does not conform to NSCoding (`a_challenge_nonsecure_sender`).
 
 ## Not probed
+
+- Proxy realm before archiving: create two identical proxy spaces with nil and nonempty
+  realm. Record each initial `realm`, their equality and whether their hashes match.
+  The target drops the realm at construction based on the round-trip result.
+
+- Protection space normalization and equality outside the recorded cases: compare `http`
+  to nil, uppercase and unknown schemes with the same host, port, realm and method; read
+  `protocol`, `authenticationMethod` and `receivesCredentialSecurely` with an unknown
+  proxy type or authentication method. The target compares normalized schemes, uses the
+  default scheme for unrecognized types, and retains a non-nil method string.
+- Challenge sender lifetime and subclass copying: release the last external reference to
+  the sender and read `sender`; supply subclasses that override `copy(with:)` and record
+  callback counts and property identity for both challenge initializers.
+- Cross-platform archive decoding: exchange keyed archives for all three classes with the
+  simulator and record success and the decoded public fields. Current round trips establish
+  preservation of fields on the same platform.
+
 
 - Whether `.permanent` or `.synchronizable` puts the credential in the keychain at creation:
   would need reading the keychain or `URLCredentialStorage`, which this area does not cover;

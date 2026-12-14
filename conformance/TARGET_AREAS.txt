@@ -44,6 +44,7 @@ Foundation/NumberFormatter
 Foundation/URL
 Foundation/URLCache
 Foundation/URLResponse
+Foundation/URLCredential
 Foundation/PropertyList
 Foundation/PropertyListEncoder
 Foundation/UUID

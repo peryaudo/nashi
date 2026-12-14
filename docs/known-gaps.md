@@ -426,16 +426,16 @@ can acquire it first. The simulator golden records `returned` followed by
   Foundation provides `URLSessionDataTask` and the four documented overloads. The direct
   request cache does not require a session. An argument-less `URLCache()` remains unprobed.
   See `docs/spec/Foundation/URLCache.md`.
-- 2026-12-14 `Foundation/URLCredential` (spec): five members that need a certificate, an identity or a
-  server trust are in `api-docs` but not declared, since their types `SecTrust` and `SecIdentity`
-  belong to the Security framework, which Nashi lacks: `URLCredential.init(trust:)`,
-  `URLCredential.init(forTrust:)`, `URLCredential.init(identity:certificates:persistence:)`,
-  `URLCredential.identity` and `URLProtectionSpace.serverTrust`. Their compile probes cannot pass
-  on the target until a `Security` module exists. `URLCredential.certificates` and
-  `URLProtectionSpace.distinguishedNames` need no Security type and are declared; a credential or
-  protection space that carries certificates can only be made through the undeclared members or
-  a real TLS challenge, so their non-empty answers are not reachable on the target. See
-  `docs/spec/Foundation/URLCredential.md`.
+- 2026-12-14 `Foundation/URLCredential`: `compile_URLCredential_init_trust`,
+  `compile_URLCredential_init_forTrust`, `compile_URLCredential_init_identity_certificates_persistence`,
+  `compile_URLCredential_identity`, `compile_URLProtectionSpace_serverTrust`, and
+  `c_identity_password` fail to compile on the target until a `Security` module supplies
+  `SecTrust` and `SecIdentity`. The probe with the historical `forTrust` spelling in its
+  ID checks the current `init(trust:)` call. Certificate-backed credentials and issuer
+  lists from real TLS challenges are also unavailable. See `docs/spec/Foundation/URLCredential.md`.
+- 2026-12-14 `Foundation/URLCredential`: `e_copy_credential` and `e_copy_space` pass
+  their identity and equality assertions. Their Swift reflection strings use the Swift
+  class names on Nashi and the Objective-C class names on the simulator.
 
 ## ObjC runtime (`ThirdParty/objc4`, the ELF port)
 
