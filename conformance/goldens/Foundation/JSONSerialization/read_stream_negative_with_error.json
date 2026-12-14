@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/JSONSerialization/read_stream_negative_with_error",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "errorDomain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "errorCode",
+      "kind": "value",
+      "value": 3840
+    },
+    {
+      "key": "debugDescription",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "underlyingErrorDomain",
+      "kind": "value",
+      "value": "ProbeInputStream"
+    },
+    {
+      "key": "underlyingErrorCode",
+      "kind": "value",
+      "value": 42
+    },
+    {
+      "key": "readCalls",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f0a940cba269a2c14628adf5991c4d13abc4a9f46926e1beaada73b5971e4803"
+}
