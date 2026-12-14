@@ -406,15 +406,24 @@ Probe IDs below are relative to `Foundation/URLCredential`.
   and integer tags are 2031619 and 1966083
   (`a_capture_xml_challenge_nil_fields`, `a_decode_fixture_challenge_nil_fields`).
 
+## Follow-up probes awaiting oracle answers
+
+- `a_resolved_archive_fields` follows keyed archive references for the password
+  credential, HTTPS proxy space, and challenge. It compares fields by key and
+  pairs the challenge's nested indexed values with their decoded member names,
+  independent of dictionary order, object numbering, and reference sharing.
+  The raw XML captures remain as fixture sources.
+- The same probe records the archive layout and nested types for challenges with
+  each of the proposed credential, failure response, and error present alone,
+  all three present, and all three absent. It decodes those archives and records
+  the restored protection space, failure count, sender presence, and optional
+  field presence and values.
+- `a_unknown_persistence_4` and `a_unknown_persistence_max` record whether a password
+  credential with each unknown persistence value can be encoded and decoded,
+  and its returned raw value.
+
 ## Not probed
 
-- Keyed coding of an unknown persistence value. Initialize with raw values 4 and
-  `UInt.max`, then record whether encoding and decoding succeed and which value
-  returns. Nashi uses its earlier keyed format for unknown values.
-- The version 3 challenge dictionary with a populated proposed credential, failure
-  response, or error. Record its named fields and nested value types with each member
-  present individually and together. Nashi preserves the earlier keyed format for
-  these challenges to keep its existing round trips.
 - Whether `.permanent` or `.synchronizable` puts the credential in the keychain at creation:
   would need reading the keychain or `URLCredentialStorage`, which this area does not cover;
   settled by a probe of `URLCredentialStorage.shared.credentials(for:)` after making such a
