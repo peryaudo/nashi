@@ -8,8 +8,9 @@
                          otherwise after a day if the tree under test changed
 
 In a fresh worktree at main's tip, tools/conform --record --rebaseline runs the full
-nightly or observes selected areas five times (tools/comparator/README.md, "Nightly record").
-harness/commit-main installs and commits the record. Regressions add a fix item at the top of
+nightly or observes selected areas five times. harness/commit-main installs and commits
+the record on main's current tip (tools/comparator/README.md, "Nightly record").
+Regressions add a fix item at the top of
 BACKLOG.md naming only areas and the commits since nightly-good. A clean full run moves
 nightly-good. Prints one JSON line.
 """
@@ -122,19 +123,14 @@ def main():
             sys.exit("nightly: the worktree must be clean and at main's tip")
         regressed, varying = conform(wt, selected)
         paths = list(RECORD)
+        install = [os.path.join(ROOT, "harness", "commit-main"), "--from-nightly", wt]
         good = git("rev-parse", "--short", "-q", "--verify", "nightly-good^{commit}", ok=(0, 1))
         if regressed:
             repair = "- [ ] fix nightly/regression-%s -- " % suffix
             line = repair + "probes that passed at `%s` fail at `%s` in %s (holdout failures are counted by area): find the cause among the commits `%s..%s` and fix it" % (
                 good or "the last nightly", commit[:8], ", ".join("`%s`" % area for area in regressed), good or "", commit[:8])
-            with open(os.path.join(wt, "BACKLOG.md")) as f:
-                lines = f.read().split("\n")
-            lines = [text for text in lines if not text.startswith(repair)]
-            first = next((index for index, text in enumerate(lines) if text.startswith("- [")), len(lines))
-            with open(os.path.join(wt, "BACKLOG.md"), "w") as f:
-                f.write("\n".join(lines[:first] + [line] + lines[first:]))
+            install.extend(["--regression", line])
             paths.append("BACKLOG.md")
-        subprocess.run([os.path.join(wt, "tools", "readme-status")], cwd=wt, check=True)  # README's block follows STATUS.json
         paths.append("README.md")
         with open(os.path.join(wt, "BACKLOG.md")) as f:
             done = re.findall(r"M(\d+)", next((line for line in f if line.startswith("## Completed milestones:")), ""))
@@ -148,7 +144,7 @@ def main():
         message = "%s\n\nNightly date: %s\nMilestone: M%d\n%s ran on %s. %s" % (
             subject, stamp, number, coverage, commit[:8],
             "Listed probes regressed in %s and a fix item heads the backlog." % ", ".join(regressed) if regressed else "No listed probe regressed.")
-        if subprocess.run([os.path.join(ROOT, "harness", "commit-main"), "--from-nightly", wt] + paths + ["-m", message],
+        if subprocess.run(install + paths + ["-m", message],
                           cwd=ROOT, stdout=subprocess.PIPE).returncode != 0:
             sys.exit("nightly: harness/commit-main failed")
         if not regressed and selected is None:

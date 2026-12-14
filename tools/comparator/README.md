@@ -386,6 +386,17 @@ The nightly's JSON line calls those arrays `areas` and `varying`, respectively.
 An area can appear in both for different probes. Only `areas` determines whether the
 nightly queues a regression. `test_nightly.py` exercises both commands.
 
+The nightly installs the record with
+`harness/commit-main --from-nightly <worktree> [--regression <line>] <path>... -m <message>`.
+Under the main commit lock, the installer requires a clean root and a measured worktree
+HEAD that is an ancestor of main. It copies requested record files only if their paths
+have the same contents and mode at both commits. The path list also includes `README.md`
+to regenerate its status block on main after installing the record. When a regression
+line is supplied, the path list includes `BACKLOG.md`. The installer removes lines with
+the same regression prefix, through the ` -- ` separator, and inserts the supplied line
+before the first item in main's backlog. The commit message identifies the measured
+commit, and a clean full run tags that commit with `nightly-good`. See ADR-0179.
+
 ## STATUS.json
 
 `STATUS.json` holds, per module and area, the counts of each set. `total` and the counts of a module

@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: Apache-2.0
-# Commit on main: harness/commit-main [--from-nightly <worktree>] <path>... -m <message>
+# Nightly invocation is documented in tools/comparator/README.md, "Nightly record".
 # Takes the lock every write to main takes (harness/land's fast-forward too), requires the root
 # tree to be clean but for the paths given, and commits exactly those paths.
 set -euo pipefail
 root="$(cd "$(git rev-parse --git-common-dir)/.." && pwd)"
 cd "$root"
 nightly=
+regression=
 if [[ ${1:-} == --from-nightly ]]; then
     [ $# -ge 2 ] || exit 2
     nightly="$(realpath -e -- "$2")" || { echo "commit-main: cannot locate the nightly worktree" >&2; exit 2; }
@@ -14,6 +15,13 @@ if [[ ${1:-} == --from-nightly ]]; then
         echo "commit-main: expected a nightly worktree" >&2; exit 2;
     }
     shift 2
+    if [[ ${1:-} == --regression ]]; then
+        [ $# -ge 2 ] && [[ $2 =~ ^-\ \[\ \]\ fix\ nightly/regression-[a-z0-9-]+\ --\ .+$ && $2 != *$'\n'* && $2 != *$'\r'* ]] || {
+            echo "commit-main: invalid nightly regression line" >&2; exit 2;
+        }
+        regression=$2
+        shift 2
+    fi
 fi
 paths=()
 while [ $# -gt 0 ] && [ "$1" != -m ]; do paths+=("$1"); shift; done
@@ -23,10 +31,17 @@ flock 9
 [ "$(git symbolic-ref --short HEAD)" = main ] || { echo "commit-main: the root checkout is not on main" >&2; exit 1; }
 if [ -n "$nightly" ]; then
     nightly_tip="$(git -C "$nightly" rev-parse HEAD)"
-    main_tip="$(git rev-parse HEAD)"
-    [ "$nightly_tip" = "$main_tip" ] || {
-        echo "commit-main: main advanced during the nightly" >&2; exit 1;
-    }
+    if git merge-base --is-ancestor "$nightly_tip" HEAD; then
+        :
+    else
+        status=$?
+        if [ "$status" -eq 1 ]; then
+            echo "commit-main: the measured commit is not an ancestor of main" >&2
+        else
+            echo "commit-main: cannot check ancestry of the measured commit" >&2
+        fi
+        exit "$status"
+    fi
     dirty="$(GIT_OPTIONAL_LOCKS=0 git status --porcelain 2>/dev/null)" || {
         echo "commit-main: cannot check the root tree before installing the nightly record" >&2; exit 1;
     }
@@ -34,18 +49,67 @@ if [ -n "$nightly" ]; then
         echo "commit-main: the root tree is dirty before installing the nightly record" >&2; exit 1;
     }
     holdout_records=conformance/goldens/_holdout
+    records=()
+    backlog=
+    readme=
+    seen=()
     for path in "${paths[@]}"; do
+        for previous in "${seen[@]}"; do
+            [ "$previous" != "$path" ] || { echo "commit-main: duplicate nightly path: $path" >&2; exit 2; }
+        done
+        seen+=("$path")
         case "$path" in
-            conformance/STATUS.json|conformance/PASSING.txt|conformance/VARYING.txt|"$holdout_records"/PASSING.txt|"$holdout_records"/VARYING.txt|BACKLOG.md|README.md) ;;
+            BACKLOG.md|README.md)
+                [ -f "$path" ] && [ ! -L "$path" ] || {
+                    echo "commit-main: $path is missing or is not a regular file on main" >&2; exit 2;
+                }
+                if [ "$path" = BACKLOG.md ]; then backlog=1; else readme=1; fi
+                continue ;;
+            conformance/STATUS.json|conformance/PASSING.txt|conformance/VARYING.txt|"$holdout_records"/PASSING.txt|"$holdout_records"/VARYING.txt) ;;
             *) echo "commit-main: unexpected path in the nightly record" >&2; exit 2 ;;
         esac
         [ -f "$nightly/$path" ] && [ ! -L "$nightly/$path" ] || {
             echo "commit-main: an input of the nightly record is missing or is not a regular file" >&2; exit 2;
         }
+        if git diff --quiet "$nightly_tip" HEAD -- "$path"; then
+            :
+        else
+            status=$?
+            if [ "$status" -eq 1 ]; then
+                echo "commit-main: $path changed on main after the measured commit" >&2
+            else
+                echo "commit-main: cannot check changes to $path on main" >&2
+            fi
+            exit "$status"
+        fi
+        [ ! -L "$path" ] && { [ ! -e "$path" ] || [ -f "$path" ]; } || {
+            echo "commit-main: $path is not a regular file on main" >&2; exit 2;
+        }
+        records+=("$path")
     done
-    for path in "${paths[@]}"; do
+    { [ -n "$backlog" ] && [ -n "$regression" ]; } || { [ -z "$backlog" ] && [ -z "$regression" ]; } || {
+        echo "commit-main: BACKLOG.md and --regression must be given together" >&2; exit 2;
+    }
+    for path in "${records[@]}"; do
         cp -- "$nightly/$path" "$path"
     done
+    if [ -n "$backlog" ]; then
+        python3 - "$regression" <<'PY'
+from pathlib import Path
+import sys
+
+path = Path("BACKLOG.md")
+line = sys.argv[1].encode("utf-8")
+prefix = line.split(b" -- ", 1)[0] + b" -- "
+lines = [text for text in path.read_bytes().split(b"\n") if not text.startswith(prefix)]
+first = next((index for index, text in enumerate(lines) if text.startswith(b"- [")), len(lines))
+lines.insert(first, line)
+path.write_bytes(b"\n".join(lines))
+PY
+    fi
+    if [ -n "$readme" ]; then
+        tools/readme-status
+    fi
 fi
 other="$(GIT_OPTIONAL_LOCKS=0 git status --porcelain -- . "${paths[@]/#/:!}")"
 [ -z "$other" ] || { echo "commit-main: the root tree is dirty outside the given paths:" >&2; echo "$other" >&2; exit 1; }
