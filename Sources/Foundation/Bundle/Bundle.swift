@@ -434,6 +434,70 @@ open class Bundle: NSObject {
 
     // MARK: Localization
 
+    private struct StringTableKey: Hashable {
+        let name: String
+        let locale: String?
+    }
+
+    private let stringTables = Mutex<[StringTableKey: [String: String]]>([:])
+
+    @objc(localizedStringForKey:value:table:)
+    open func localizedString(forKey key: String, value: String?, table tableName: String?) -> String {
+        localizedString(forKey: key, value: value, table: tableName, locale: nil)
+    }
+
+    internal func localizedString(forKey key: String, value: String?, table tableName: String?,
+                                  locale: Locale?) -> String {
+        let name = tableName.flatMap { $0.isEmpty ? nil : $0 } ?? "Localizable"
+        let fallback = value.flatMap { $0.isEmpty ? nil : $0 } ?? key
+        guard !name.hasPrefix("/"), Self.isRelativeResourcePath(name) else { return fallback }
+        let tableKey = StringTableKey(name: name, locale: locale?.identifier)
+        if !name.hasSuffix(".nocache"), let cached = stringTables.withLock({ $0[tableKey] }) {
+            return cached[key] ?? fallback
+        }
+        let table = loadStringTable(tableKey)
+        if name.hasSuffix(".nocache") { return table[key] ?? fallback }
+        return stringTables.withLock { cache in
+            if let cached = cache[tableKey] { return cached[key] ?? fallback }
+            cache[tableKey] = table
+            return table[key] ?? fallback
+        }
+    }
+
+    private func loadStringTable(_ table: StringTableKey) -> [String: String] {
+        let available = localizations
+        let preferences = table.locale.map { [$0] } ?? Self.userLanguages
+        let selected = Self.match(available, preferences: preferences)
+        let language = selected.first ?? developmentLocalization
+        let directories = [location.resources] + [language, "Base"].compactMap { name in
+            guard let name, Self.isRelativeResourcePath(name), !name.contains("/") else { return nil }
+            return Self.child(name + ".lproj", of: location.resources)
+        }
+        func read(_ suffix: String) -> [String: Any] {
+            for directory in directories {
+                let path = Self.child(table.name + suffix, of: directory)
+                guard Self.isRegularFile(path) else { continue }
+                guard let data = try? Data(contentsOf: URL(fileURLWithPath: path)) else { return [:] }
+                // String tables use BOM-marked UTF-16 or UTF-8, apart from binary property lists.
+                if suffix == ".strings", !data.starts(with: [0xFF, 0xFE]),
+                   !data.starts(with: [0xFE, 0xFF]), !data.starts(with: "bplist".utf8),
+                   data.contains(0) {
+                    return [:]
+                }
+                return (try? PropertyListSerialization.propertyList(from: data, format: nil)) as? [String: Any] ?? [:]
+            }
+            return [:]
+        }
+
+        var strings = read(".strings").compactMapValues { $0 as? String }
+        for (key, entry) in read(".stringsdict") {
+            if let format = (entry as? [String: Any])?["NSStringLocalizedFormatKey"] as? String {
+                strings[key] = format
+            }
+        }
+        return strings
+    }
+
     open var localizations: [String] {
         let declared = metadata["CFBundleLocalizations"] as? [String] ?? []
         let entries = Self.directoryEntries(location.resources).compactMap { name -> String? in

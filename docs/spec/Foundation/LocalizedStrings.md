@@ -83,12 +83,6 @@ Entries of `api-docs/Foundation.json` with `"area": "Foundation/LocalizedStrings
   conformances `Sendable`, `SendableMetatype`.
 - `CustomLocalizedStringResourceConvertible.localizedStringResource` [CLSR].
 
-### What Nashi declares
-
-`Sources/Foundation/Localization/LocalizedStrings.swift` declares all of the above; every body is
-`nashiUnimplemented("<entry name>")`. Stored properties of `LocalizedStringResource` are declared as
-computed properties with trapping accessors until the implementation gives them storage.
-
 ### Not in this area
 
 - `String.LocalizationOptions`, `String.LocalizationValue.Placeholder` and the `options:` forms
@@ -243,7 +237,53 @@ directory's name. Lookups in `Bundle.main` only use keys no table of the probe a
 
 ## Oracle answers
 
-No golden exists yet for this area; nothing is stated here.
+- U-K and U-D: A hit wins. A miss returns the supplied nonempty default or the key,
+  including for an empty key. The explicit String initializer also uses the key when
+  the documented fallback value is empty. [G:bundle_fallback] [G:string_main_defaults] [G:string_named_table]
+- U-T: Nil and empty names select the default. Case variants, names already carrying
+  the extension, and missing tables miss. A nested name works. [G:table_names]
+- U-L: The selected table does not fall through by key to Base or the development
+  region. French-only and en-GB-only tables miss for the tested preferences and
+  development region. English wins over en-GB when both exist. Root tables work and
+  beat localized tables. English also works without Info.plist.
+  [G:localization_base_key] [G:localization_development_key] [G:localization_french_only]
+  [G:localization_region_only] [G:localization_region_collision] [G:localization_root_only]
+  [G:localization_root_collision] [G:localization_no_info]
+- U-F: BOM-marked UTF-16, XML, binary, line comments, bare words, key-only entries
+  and the tested escapes work. Unknown escapes drop the backslash and the last
+  duplicate wins. An empty file, an unterminated pair and unmarked UTF-16 miss.
+  A completed pair survives the tested trailing invalid token.
+  [G:strings_utf16_bom] [G:strings_utf16_no_bom] [G:strings_xml] [G:strings_binary]
+  [G:strings_line_comment] [G:strings_unquoted] [G:strings_key_only] [G:strings_escapes]
+  [G:strings_unknown_escape] [G:strings_duplicate] [G:strings_no_semicolon]
+  [G:strings_syntax_error] [G:strings_empty]
+- U-S: Raw lookup yields the format text and the dictionary wins a collision.
+  Formatting selects the singular or plural, honors an explicit zero entry, and
+  yields `(null)` for the tested missing plural. Invalid plist data misses.
+  [G:stringsdict_plural] [G:stringsdict_collision] [G:stringsdict_zero_category]
+  [G:stringsdict_missing_other] [G:stringsdict_invalid_plist]
+- U-G: The direct forms still read English when passed French. Resource resolution
+  reads French for fr and fr-CA, and English for en and de.
+  [G:string_lookup_locale] [G:resource_lookup_locale]
+- U-B: File URL resolution reads the fixture. A missing file URL, the tested class
+  bundle and a nil Bundle in the direct initializer use the fallback. A resource
+  retains a supplied file URL. A standalone description retains a non-file URL.
+  [G:resource_lookup_locale] [G:resource_file_bundle_description] [G:resource_non_file_url]
+  [G:resource_missing_url] [G:resource_class_bundle] [G:string_main_defaults]
+- U-R: Resource defaults preserve the key or explicit fallback. The value description
+  prints the arguments and key, and the default bundle describes the main bundle
+  file URL. Identical constructions and self-conversion compare equal. The tested
+  locale change compares unequal. [G:resource_properties] [G:resource_equality]
+- U-V: A literal and equivalent constructed value compare equal. When encoded, a
+  noninterpolated value has an empty arguments array and a key. Resource JSON holds
+  the bundle URL, default value, key, locale, table, and a sandbox extension token.
+  Both round trips compare equal. [G:localization_value_coding] [G:localization_value_equality]
+  [G:resource_coding]
+- U-C: A normal table preserves its initial values across rewrites and reopening.
+  A `.nocache` table reloads. [G:table_cache] [G:table_nocache]
+- U-P: Ordinary format text is returned unchanged by all three lookup entry points.
+  The tested translator comment change makes no difference. [G:unformatted_lookup]
+  [G:nslocalized_string_table]
 
 ## Ended the process
 
@@ -263,7 +303,14 @@ and a missing directory.
 
 ## Not probed
 
-Everything under "Unspecified: confirm with a probe" (U-K, U-T, U-L, U-F, U-S, U-D, U-G, U-B, U-R,
-U-V, U-C, U-P) is not probed; the inputs that settle each are listed there. Also not probed:
-`NSShowNonLocalizedStrings`, lookups in a localization other than the user's preferred one through
-a changed system language, and comments (no observable effect expected).
+- Look up a missing key with a nonempty fallback while NSShowNonLocalizedStrings is true.
+- Put the preferred .strings table in one localization and a conflicting .stringsdict in another.
+- Resolve a resource for fr-CA with distinct values in fr-CA and fr tables.
+- Interpolated arguments remain outside the documented API surface. See docs/known-gaps.md.
+
+## Implementation status
+
+The target reads the format text from a strings dictionary. Plural formatting still
+requires the Swift formatter and a way to carry the dictionary entry with that text.
+Resource coding records the actual bundle URL on the target, which has no iOS sandbox
+extension token.

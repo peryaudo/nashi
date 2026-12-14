@@ -111932,7 +111932,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bundle/localizedstring(forkey:value:table:)",
-      "area": "Foundation/LocalizedStrings"
+      "area": "Foundation/LocalizedStrings",
+      "compileProbe": "Foundation/LocalizedStrings/compile_bundle_lookup"
     },
     {
       "name": "String.init(localized:table:bundle:locale:comment:)",
@@ -111949,7 +111950,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/string/init(localized:table:bundle:locale:comment:)",
-      "area": "Foundation/LocalizedStrings"
+      "area": "Foundation/LocalizedStrings",
+      "compileProbe": "Foundation/LocalizedStrings/compile_string_initializers"
     },
     {
       "name": "String.init(localized:defaultValue:table:bundle:locale:comment:)",
@@ -111966,7 +111968,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/string/init(localized:defaultvalue:table:bundle:locale:comment:)",
-      "area": "Foundation/LocalizedStrings"
+      "area": "Foundation/LocalizedStrings",
+      "compileProbe": "Foundation/LocalizedStrings/compile_string_initializers"
     },
     {
       "name": "String.init(localized:)",
@@ -111983,7 +111986,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/string/init(localized:)",
-      "area": "Foundation/LocalizedStrings"
+      "area": "Foundation/LocalizedStrings",
+      "compileProbe": "Foundation/LocalizedStrings/compile_string_initializers"
     },
     {
       "name": "String.LocalizationValue",
@@ -112000,7 +112004,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/string/localizationvalue",
-      "area": "Foundation/LocalizedStrings"
+      "area": "Foundation/LocalizedStrings",
+      "compileProbe": "Foundation/LocalizedStrings/compile_localization_value"
     },
     {
       "name": "String.LocalizationValue.init(_:)",
@@ -112017,7 +112022,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/string/localizationvalue/init(_:)",
-      "area": "Foundation/LocalizedStrings"
+      "area": "Foundation/LocalizedStrings",
+      "compileProbe": "Foundation/LocalizedStrings/compile_localization_value"
     },
     {
       "name": "String.LocalizationValue.init(stringLiteral:)",
@@ -112035,7 +112041,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/expressiblebystringliteral/init(stringliteral:)",
-      "area": "Foundation/LocalizedStrings"
+      "area": "Foundation/LocalizedStrings",
+      "compileProbe": "Foundation/LocalizedStrings/compile_localization_value"
     },
     {
       "name": "String.LocalizationValue.init(stringInterpolation:)",
@@ -112053,7 +112060,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/expressiblebystringinterpolation/init(stringinterpolation:)",
-      "area": "Foundation/LocalizedStrings"
+      "area": "Foundation/LocalizedStrings",
+      "compileProbe": "Foundation/LocalizedStrings/compile_localization_value"
     },
     {
       "name": "String.LocalizationValue.init(from:)",
@@ -112071,7 +112079,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/decodable/init(from:)",
-      "area": "Foundation/LocalizedStrings"
+      "area": "Foundation/LocalizedStrings",
+      "compileProbe": "Foundation/LocalizedStrings/compile_localization_value"
     },
     {
       "name": "String.LocalizationValue.encode(to:)",
@@ -112089,7 +112098,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/encodable/encode(to:)",
-      "area": "Foundation/LocalizedStrings"
+      "area": "Foundation/LocalizedStrings",
+      "compileProbe": "Foundation/LocalizedStrings/compile_localization_value"
     },
     {
       "name": "String.LocalizationValue.==(_:_:)",
@@ -112107,7 +112117,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
-      "area": "Foundation/LocalizedStrings"
+      "area": "Foundation/LocalizedStrings",
+      "compileProbe": "Foundation/LocalizedStrings/compile_localization_value"
     },
     {
       "name": "String.LocalizationValue.StringInterpolation",
@@ -112125,7 +112136,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/expressiblebystringinterpolation/stringinterpolation",
-      "area": "Foundation/LocalizedStrings"
+      "area": "Foundation/LocalizedStrings",
+      "compileProbe": "Foundation/LocalizedStrings/compile_localization_value"
     },
     {
       "name": "String.LocalizationValue.StringInterpolation.init(literalCapacity:interpolationCount:)",
@@ -112143,7 +112155,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/stringinterpolationprotocol/init(literalcapacity:interpolationcount:)",
-      "area": "Foundation/LocalizedStrings"
+      "area": "Foundation/LocalizedStrings",
+      "compileProbe": "Foundation/LocalizedStrings/compile_localization_value"
     },
     {
       "name": "String.LocalizationValue.StringInterpolation.appendLiteral(_:)",
@@ -112161,7 +112174,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/stringinterpolationprotocol/appendliteral(_:)",
-      "area": "Foundation/LocalizedStrings"
+      "area": "Foundation/LocalizedStrings",
+      "compileProbe": "Foundation/LocalizedStrings/compile_localization_value"
     },
     {
       "name": "String.LocalizationValue.StringInterpolation:StringInterpolationProtocol",
@@ -112178,7 +112192,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/stringinterpolationprotocol",
-      "area": "Foundation/LocalizedStrings"
+      "area": "Foundation/LocalizedStrings",
+      "compileProbe": "Foundation/LocalizedStrings/compile_localization_value"
     },
     {
       "name": "String.LocalizationValue:Decodable",
@@ -112195,7 +112210,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/string/localizationvalue",
-      "area": "Foundation/LocalizedStrings"
+      "area": "Foundation/LocalizedStrings",
+      "compileProbe": "Foundation/LocalizedStrings/compile_localization_value"
     },
     {
       "name": "String.LocalizationValue:Encodable",
@@ -112212,7 +112228,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/string/localizationvalue",
-      "area": "Foundation/LocalizedStrings"
+      "area": "Foundation/LocalizedStrings",
+      "compileProbe": "Foundation/LocalizedStrings/compile_localization_value"
     },
     {
       "name": "String.LocalizationValue:Equatable",
@@ -112229,7 +112246,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/string/localizationvalue",
-      "area": "Foundation/LocalizedStrings"
+      "area": "Foundation/LocalizedStrings",
+      "compileProbe": "Foundation/LocalizedStrings/compile_localization_value"
     },
     {
       "name": "String.LocalizationValue:ExpressibleByExtendedGraphemeClusterLiteral",
@@ -112246,7 +112264,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/string/localizationvalue",
-      "area": "Foundation/LocalizedStrings"
+      "area": "Foundation/LocalizedStrings",
+      "compileProbe": "Foundation/LocalizedStrings/compile_localization_value"
     },
     {
       "name": "String.LocalizationValue:ExpressibleByStringInterpolation",
@@ -112263,7 +112282,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/string/localizationvalue",
-      "area": "Foundation/LocalizedStrings"
+      "area": "Foundation/LocalizedStrings",
+      "compileProbe": "Foundation/LocalizedStrings/compile_localization_value"
     },
     {
       "name": "String.LocalizationValue:ExpressibleByStringLiteral",
@@ -112280,7 +112300,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/string/localizationvalue",
-      "area": "Foundation/LocalizedStrings"
+      "area": "Foundation/LocalizedStrings",
+      "compileProbe": "Foundation/LocalizedStrings/compile_localization_value"
     },
     {
       "name": "String.LocalizationValue:ExpressibleByUnicodeScalarLiteral",
@@ -112297,7 +112318,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/string/localizationvalue",
-      "area": "Foundation/LocalizedStrings"
+      "area": "Foundation/LocalizedStrings",
+      "compileProbe": "Foundation/LocalizedStrings/compile_localization_value"
     },
     {
       "name": "String.LocalizationValue:Sendable",
@@ -112314,7 +112336,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/string/localizationvalue",
-      "area": "Foundation/LocalizedStrings"
+      "area": "Foundation/LocalizedStrings",
+      "compileProbe": "Foundation/LocalizedStrings/compile_localization_value"
     },
     {
       "name": "String.LocalizationValue:SendableMetatype",
@@ -112331,7 +112354,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/string/localizationvalue",
-      "area": "Foundation/LocalizedStrings"
+      "area": "Foundation/LocalizedStrings",
+      "compileProbe": "Foundation/LocalizedStrings/compile_localization_value"
     },
     {
       "name": "LocalizedStringResource.init(_:table:locale:bundle:comment:)",
@@ -112348,7 +112372,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/localizedstringresource/init(_:table:locale:bundle:comment:)-69k32",
-      "area": "Foundation/LocalizedStrings"
+      "area": "Foundation/LocalizedStrings",
+      "compileProbe": "Foundation/LocalizedStrings/compile_resource_initializers"
     },
     {
       "name": "LocalizedStringResource.init(_:table:locale:bundle:comment:)",
@@ -112365,7 +112390,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/localizedstringresource/init(_:table:locale:bundle:comment:)-8o153",
-      "area": "Foundation/LocalizedStrings"
+      "area": "Foundation/LocalizedStrings",
+      "compileProbe": "Foundation/LocalizedStrings/compile_resource_initializers"
     },
     {
       "name": "LocalizedStringResource.init(_:defaultValue:table:locale:bundle:comment:)",
@@ -112382,7 +112408,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/localizedstringresource/init(_:defaultvalue:table:locale:bundle:comment:)-1apqa",
-      "area": "Foundation/LocalizedStrings"
+      "area": "Foundation/LocalizedStrings",
+      "compileProbe": "Foundation/LocalizedStrings/compile_resource_initializers"
     },
     {
       "name": "LocalizedStringResource.init(_:defaultValue:table:locale:bundle:comment:)",
@@ -112399,7 +112426,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/localizedstringresource/init(_:defaultvalue:table:locale:bundle:comment:)-8jyvr",
-      "area": "Foundation/LocalizedStrings"
+      "area": "Foundation/LocalizedStrings",
+      "compileProbe": "Foundation/LocalizedStrings/compile_resource_initializers"
     },
     {
       "name": "LocalizedStringResource.init(stringLiteral:)",
@@ -112416,7 +112444,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/localizedstringresource/init(stringliteral:)",
-      "area": "Foundation/LocalizedStrings"
+      "area": "Foundation/LocalizedStrings",
+      "compileProbe": "Foundation/LocalizedStrings/compile_resource_initializers"
     },
     {
       "name": "LocalizedStringResource.init(stringInterpolation:)",
@@ -112433,7 +112462,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/localizedstringresource/init(stringinterpolation:)",
-      "area": "Foundation/LocalizedStrings"
+      "area": "Foundation/LocalizedStrings",
+      "compileProbe": "Foundation/LocalizedStrings/compile_resource_initializers"
     },
     {
       "name": "LocalizedStringResource.key",
@@ -112450,7 +112480,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/localizedstringresource/key",
-      "area": "Foundation/LocalizedStrings"
+      "area": "Foundation/LocalizedStrings",
+      "compileProbe": "Foundation/LocalizedStrings/compile_resource_properties"
     },
     {
       "name": "LocalizedStringResource.defaultValue",
@@ -112467,7 +112498,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/localizedstringresource/defaultvalue",
-      "area": "Foundation/LocalizedStrings"
+      "area": "Foundation/LocalizedStrings",
+      "compileProbe": "Foundation/LocalizedStrings/compile_resource_properties"
     },
     {
       "name": "LocalizedStringResource.table",
@@ -112484,7 +112516,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/localizedstringresource/table",
-      "area": "Foundation/LocalizedStrings"
+      "area": "Foundation/LocalizedStrings",
+      "compileProbe": "Foundation/LocalizedStrings/compile_resource_properties"
     },
     {
       "name": "LocalizedStringResource.bundle",
@@ -112501,7 +112534,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/localizedstringresource/bundle",
-      "area": "Foundation/LocalizedStrings"
+      "area": "Foundation/LocalizedStrings",
+      "compileProbe": "Foundation/LocalizedStrings/compile_resource_properties"
     },
     {
       "name": "LocalizedStringResource.locale",
@@ -112518,7 +112552,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/localizedstringresource/locale",
-      "area": "Foundation/LocalizedStrings"
+      "area": "Foundation/LocalizedStrings",
+      "compileProbe": "Foundation/LocalizedStrings/compile_resource_properties"
     },
     {
       "name": "LocalizedStringResource.localizedStringResource",
@@ -112535,7 +112570,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/localizedstringresource/localizedstringresource",
-      "area": "Foundation/LocalizedStrings"
+      "area": "Foundation/LocalizedStrings",
+      "compileProbe": "Foundation/LocalizedStrings/compile_resource_properties"
     },
     {
       "name": "LocalizedStringResource.init(from:)",
@@ -112553,7 +112589,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/decodable/init(from:)",
-      "area": "Foundation/LocalizedStrings"
+      "area": "Foundation/LocalizedStrings",
+      "compileProbe": "Foundation/LocalizedStrings/compile_resource_initializers"
     },
     {
       "name": "LocalizedStringResource.encode(to:)",
@@ -112571,7 +112608,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/encodable/encode(to:)",
-      "area": "Foundation/LocalizedStrings"
+      "area": "Foundation/LocalizedStrings",
+      "compileProbe": "Foundation/LocalizedStrings/compile_resource_initializers"
     },
     {
       "name": "LocalizedStringResource.==(_:_:)",
@@ -112589,7 +112627,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
-      "area": "Foundation/LocalizedStrings"
+      "area": "Foundation/LocalizedStrings",
+      "compileProbe": "Foundation/LocalizedStrings/compile_resource_initializers"
     },
     {
       "name": "LocalizedStringResource:CustomLocalizedStringResourceConvertible",
@@ -112606,7 +112645,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/localizedstringresource",
-      "area": "Foundation/LocalizedStrings"
+      "area": "Foundation/LocalizedStrings",
+      "compileProbe": "Foundation/LocalizedStrings/compile_resource_properties"
     },
     {
       "name": "LocalizedStringResource:Decodable",
@@ -112623,7 +112663,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/localizedstringresource",
-      "area": "Foundation/LocalizedStrings"
+      "area": "Foundation/LocalizedStrings",
+      "compileProbe": "Foundation/LocalizedStrings/compile_resource_properties"
     },
     {
       "name": "LocalizedStringResource:Encodable",
@@ -112640,7 +112681,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/localizedstringresource",
-      "area": "Foundation/LocalizedStrings"
+      "area": "Foundation/LocalizedStrings",
+      "compileProbe": "Foundation/LocalizedStrings/compile_resource_properties"
     },
     {
       "name": "LocalizedStringResource:Equatable",
@@ -112657,7 +112699,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/localizedstringresource",
-      "area": "Foundation/LocalizedStrings"
+      "area": "Foundation/LocalizedStrings",
+      "compileProbe": "Foundation/LocalizedStrings/compile_resource_properties"
     },
     {
       "name": "LocalizedStringResource:ExpressibleByExtendedGraphemeClusterLiteral",
@@ -112674,7 +112717,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/localizedstringresource",
-      "area": "Foundation/LocalizedStrings"
+      "area": "Foundation/LocalizedStrings",
+      "compileProbe": "Foundation/LocalizedStrings/compile_resource_properties"
     },
     {
       "name": "LocalizedStringResource:ExpressibleByStringInterpolation",
@@ -112691,7 +112735,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/localizedstringresource",
-      "area": "Foundation/LocalizedStrings"
+      "area": "Foundation/LocalizedStrings",
+      "compileProbe": "Foundation/LocalizedStrings/compile_resource_properties"
     },
     {
       "name": "LocalizedStringResource:ExpressibleByStringLiteral",
@@ -112708,7 +112753,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/localizedstringresource",
-      "area": "Foundation/LocalizedStrings"
+      "area": "Foundation/LocalizedStrings",
+      "compileProbe": "Foundation/LocalizedStrings/compile_resource_properties"
     },
     {
       "name": "LocalizedStringResource:ExpressibleByUnicodeScalarLiteral",
@@ -112725,7 +112771,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/localizedstringresource",
-      "area": "Foundation/LocalizedStrings"
+      "area": "Foundation/LocalizedStrings",
+      "compileProbe": "Foundation/LocalizedStrings/compile_resource_properties"
     },
     {
       "name": "LocalizedStringResource:Sendable",
@@ -112742,7 +112789,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/localizedstringresource",
-      "area": "Foundation/LocalizedStrings"
+      "area": "Foundation/LocalizedStrings",
+      "compileProbe": "Foundation/LocalizedStrings/compile_resource_properties"
     },
     {
       "name": "LocalizedStringResource:SendableMetatype",
@@ -112759,7 +112807,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/localizedstringresource",
-      "area": "Foundation/LocalizedStrings"
+      "area": "Foundation/LocalizedStrings",
+      "compileProbe": "Foundation/LocalizedStrings/compile_resource_properties"
     },
     {
       "name": "LocalizedStringResource.BundleDescription",
@@ -112776,7 +112825,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/localizedstringresource/bundledescription",
-      "area": "Foundation/LocalizedStrings"
+      "area": "Foundation/LocalizedStrings",
+      "compileProbe": "Foundation/LocalizedStrings/compile_resource_properties"
     },
     {
       "name": "LocalizedStringResource.BundleDescription.main",
@@ -112793,7 +112843,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/localizedstringresource/bundledescription/main",
-      "area": "Foundation/LocalizedStrings"
+      "area": "Foundation/LocalizedStrings",
+      "compileProbe": "Foundation/LocalizedStrings/compile_resource_properties"
     },
     {
       "name": "LocalizedStringResource.BundleDescription.atURL(_:)",
@@ -112810,7 +112861,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/localizedstringresource/bundledescription/aturl(_:)",
-      "area": "Foundation/LocalizedStrings"
+      "area": "Foundation/LocalizedStrings",
+      "compileProbe": "Foundation/LocalizedStrings/compile_resource_properties"
     },
     {
       "name": "LocalizedStringResource.BundleDescription.forClass(_:)",
@@ -112827,7 +112879,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/localizedstringresource/bundledescription/forclass(_:)",
-      "area": "Foundation/LocalizedStrings"
+      "area": "Foundation/LocalizedStrings",
+      "compileProbe": "Foundation/LocalizedStrings/compile_resource_properties"
     },
     {
       "name": "LocalizedStringResource.BundleDescription:Sendable",
@@ -112844,7 +112897,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/localizedstringresource/bundledescription",
-      "area": "Foundation/LocalizedStrings"
+      "area": "Foundation/LocalizedStrings",
+      "compileProbe": "Foundation/LocalizedStrings/compile_resource_properties"
     },
     {
       "name": "LocalizedStringResource.BundleDescription:SendableMetatype",
@@ -112861,7 +112915,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/localizedstringresource/bundledescription",
-      "area": "Foundation/LocalizedStrings"
+      "area": "Foundation/LocalizedStrings",
+      "compileProbe": "Foundation/LocalizedStrings/compile_resource_properties"
     },
     {
       "name": "CustomLocalizedStringResourceConvertible.localizedStringResource",
@@ -112878,7 +112933,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/customlocalizedstringresourceconvertible/localizedstringresource",
-      "area": "Foundation/LocalizedStrings"
+      "area": "Foundation/LocalizedStrings",
+      "compileProbe": "Foundation/LocalizedStrings/compile_resource_properties"
     }
   ]
 }
