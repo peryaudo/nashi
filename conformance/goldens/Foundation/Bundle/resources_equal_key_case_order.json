@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Bundle/resources_equal_key_case_order",
+  "records": [
+    {
+      "key": "forward",
+      "kind": "value",
+      "value": ["Zaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.txt", "abababaabaabbbaaaaababbabbabbaaba.txt"]
+    },
+    {
+      "key": "reverse",
+      "kind": "value",
+      "value": ["Zaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.txt", "abababaabaabbbaaaaababbabbabbaaba.txt"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "52f5df3da164af3e09c3a65abf9d2e27fbf13b1dbf4be14ff7bf2a3d1e8dea56"
+}
