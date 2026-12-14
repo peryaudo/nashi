@@ -1,0 +1,568 @@
+{
+  "probe": "Foundation/String/rangeOfCharacter_surrogate_start_ideograph_variation_backwards",
+  "records": [
+    {
+      "key": "supplementarySelector fromSecondP to5 letters anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "supplementarySelector fromSecondP to5 letters backwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "supplementarySelector fromSecondP to5 notLetters anchoredBackwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "supplementarySelector fromSecondP to5 notLetters backwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "supplementarySelector fromSecondP to5 mixed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "supplementarySelector fromSecondP to5 mixed backwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "supplementarySelector fromSecondP to5 notMixed anchoredBackwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "supplementarySelector fromSecondP to5 notMixed backwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "supplementarySelector fromSecondP to6 letters anchoredBackwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "supplementarySelector fromSecondP to6 letters backwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "supplementarySelector fromSecondP to6 notLetters anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "supplementarySelector fromSecondP to6 notLetters backwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "supplementarySelector fromSecondP to6 mixed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "supplementarySelector fromSecondP to6 mixed backwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "supplementarySelector fromSecondP to6 notMixed anchoredBackwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "supplementarySelector fromSecondP to6 notMixed backwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "supplementarySelector fromSecondP to7 letters anchoredBackwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "supplementarySelector fromSecondP to7 letters backwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "supplementarySelector fromSecondP to7 notLetters anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "supplementarySelector fromSecondP to7 notLetters backwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "supplementarySelector fromSecondP to7 mixed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "supplementarySelector fromSecondP to7 mixed backwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "supplementarySelector fromSecondP to7 notMixed anchoredBackwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "supplementarySelector fromSecondP to7 notMixed backwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "supplementarySelector fromSecondP to8 letters anchoredBackwards",
+      "kind": "value",
+      "value": [6, 8]
+    },
+    {
+      "key": "supplementarySelector fromSecondP to8 letters backwards",
+      "kind": "value",
+      "value": [6, 8]
+    },
+    {
+      "key": "supplementarySelector fromSecondP to8 notLetters anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "supplementarySelector fromSecondP to8 notLetters backwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "supplementarySelector fromSecondP to8 mixed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "supplementarySelector fromSecondP to8 mixed backwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "supplementarySelector fromSecondP to8 notMixed anchoredBackwards",
+      "kind": "value",
+      "value": [6, 8]
+    },
+    {
+      "key": "supplementarySelector fromSecondP to8 notMixed backwards",
+      "kind": "value",
+      "value": [6, 8]
+    },
+    {
+      "key": "supplementarySelector fromInsidePair to5 letters anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "supplementarySelector fromInsidePair to5 letters backwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "supplementarySelector fromInsidePair to5 notLetters anchoredBackwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "supplementarySelector fromInsidePair to5 notLetters backwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "supplementarySelector fromInsidePair to5 mixed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "supplementarySelector fromInsidePair to5 mixed backwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "supplementarySelector fromInsidePair to5 notMixed anchoredBackwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "supplementarySelector fromInsidePair to5 notMixed backwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "supplementarySelector fromInsidePair to6 letters anchoredBackwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "supplementarySelector fromInsidePair to6 letters backwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "supplementarySelector fromInsidePair to6 notLetters anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "supplementarySelector fromInsidePair to6 notLetters backwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "supplementarySelector fromInsidePair to6 mixed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "supplementarySelector fromInsidePair to6 mixed backwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "supplementarySelector fromInsidePair to6 notMixed anchoredBackwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "supplementarySelector fromInsidePair to6 notMixed backwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "supplementarySelector fromInsidePair to7 letters anchoredBackwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "supplementarySelector fromInsidePair to7 letters backwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "supplementarySelector fromInsidePair to7 notLetters anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "supplementarySelector fromInsidePair to7 notLetters backwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "supplementarySelector fromInsidePair to7 mixed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "supplementarySelector fromInsidePair to7 mixed backwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "supplementarySelector fromInsidePair to7 notMixed anchoredBackwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "supplementarySelector fromInsidePair to7 notMixed backwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "supplementarySelector fromInsidePair to8 letters anchoredBackwards",
+      "kind": "value",
+      "value": [6, 8]
+    },
+    {
+      "key": "supplementarySelector fromInsidePair to8 letters backwards",
+      "kind": "value",
+      "value": [6, 8]
+    },
+    {
+      "key": "supplementarySelector fromInsidePair to8 notLetters anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "supplementarySelector fromInsidePair to8 notLetters backwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "supplementarySelector fromInsidePair to8 mixed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "supplementarySelector fromInsidePair to8 mixed backwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "supplementarySelector fromInsidePair to8 notMixed anchoredBackwards",
+      "kind": "value",
+      "value": [6, 8]
+    },
+    {
+      "key": "supplementarySelector fromInsidePair to8 notMixed backwards",
+      "kind": "value",
+      "value": [6, 8]
+    },
+    {
+      "key": "bmpSelector fromSecondP to5 letters anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "bmpSelector fromSecondP to5 letters backwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "bmpSelector fromSecondP to5 notLetters anchoredBackwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "bmpSelector fromSecondP to5 notLetters backwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "bmpSelector fromSecondP to5 mixed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "bmpSelector fromSecondP to5 mixed backwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "bmpSelector fromSecondP to5 notMixed anchoredBackwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "bmpSelector fromSecondP to5 notMixed backwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "bmpSelector fromSecondP to6 letters anchoredBackwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "bmpSelector fromSecondP to6 letters backwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "bmpSelector fromSecondP to6 notLetters anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "bmpSelector fromSecondP to6 notLetters backwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "bmpSelector fromSecondP to6 mixed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "bmpSelector fromSecondP to6 mixed backwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "bmpSelector fromSecondP to6 notMixed anchoredBackwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "bmpSelector fromSecondP to6 notMixed backwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "bmpSelector fromSecondP to7 letters anchoredBackwards",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "bmpSelector fromSecondP to7 letters backwards",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "bmpSelector fromSecondP to7 notLetters anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "bmpSelector fromSecondP to7 notLetters backwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "bmpSelector fromSecondP to7 mixed anchoredBackwards",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "bmpSelector fromSecondP to7 mixed backwards",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "bmpSelector fromSecondP to7 notMixed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "bmpSelector fromSecondP to7 notMixed backwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "bmpSelector fromInsidePair to5 letters anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "bmpSelector fromInsidePair to5 letters backwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "bmpSelector fromInsidePair to5 notLetters anchoredBackwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "bmpSelector fromInsidePair to5 notLetters backwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "bmpSelector fromInsidePair to5 mixed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "bmpSelector fromInsidePair to5 mixed backwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "bmpSelector fromInsidePair to5 notMixed anchoredBackwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "bmpSelector fromInsidePair to5 notMixed backwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "bmpSelector fromInsidePair to6 letters anchoredBackwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "bmpSelector fromInsidePair to6 letters backwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "bmpSelector fromInsidePair to6 notLetters anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "bmpSelector fromInsidePair to6 notLetters backwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "bmpSelector fromInsidePair to6 mixed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "bmpSelector fromInsidePair to6 mixed backwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "bmpSelector fromInsidePair to6 notMixed anchoredBackwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "bmpSelector fromInsidePair to6 notMixed backwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "bmpSelector fromInsidePair to7 letters anchoredBackwards",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "bmpSelector fromInsidePair to7 letters backwards",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "bmpSelector fromInsidePair to7 notLetters anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "bmpSelector fromInsidePair to7 notLetters backwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "bmpSelector fromInsidePair to7 mixed anchoredBackwards",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "bmpSelector fromInsidePair to7 mixed backwards",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "bmpSelector fromInsidePair to7 notMixed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "bmpSelector fromInsidePair to7 notMixed backwards",
+      "kind": "value",
+      "value": [4, 6]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1fd4bcf436c269ac16cbe7b570e4ab2ebc52b0f0747b1af89aad55d24fa48863"
+}

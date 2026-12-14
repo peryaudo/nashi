@@ -1,0 +1,128 @@
+{
+  "probe": "Foundation/String/data_japanese_euc_spacing_voicing_slices",
+  "records": [
+    {
+      "key": "spacingAlone concrete strict",
+      "kind": "value",
+      "value": [161, 171, 97, 98]
+    },
+    {
+      "key": "spacingAlone concrete lossy",
+      "kind": "value",
+      "value": [161, 171, 97, 98]
+    },
+    {
+      "key": "spacingAlone slice protocol strict",
+      "kind": "value",
+      "value": [161, 171, 97, 98]
+    },
+    {
+      "key": "spacingAlone slice protocol lossy",
+      "kind": "value",
+      "value": [161, 171, 97, 98]
+    },
+    {
+      "key": "spacingAlone string protocol strict",
+      "kind": "value",
+      "value": [161, 171, 97, 98]
+    },
+    {
+      "key": "spacingAlone string protocol lossy",
+      "kind": "value",
+      "value": [161, 171, 97, 98]
+    },
+    {
+      "key": "spacingThenCombining concrete strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "spacingThenCombining concrete lossy",
+      "kind": "value",
+      "value": [63, 97, 98]
+    },
+    {
+      "key": "spacingThenCombining slice protocol strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "spacingThenCombining slice protocol lossy",
+      "kind": "value",
+      "value": [63, 97, 98]
+    },
+    {
+      "key": "spacingThenCombining string protocol strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "spacingThenCombining string protocol lossy",
+      "kind": "value",
+      "value": [63, 97, 98]
+    },
+    {
+      "key": "spacingThenTwoCombining concrete strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "spacingThenTwoCombining concrete lossy",
+      "kind": "value",
+      "value": [63, 97, 98]
+    },
+    {
+      "key": "spacingThenTwoCombining slice protocol strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "spacingThenTwoCombining slice protocol lossy",
+      "kind": "value",
+      "value": [63, 97, 98]
+    },
+    {
+      "key": "spacingThenTwoCombining string protocol strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "spacingThenTwoCombining string protocol lossy",
+      "kind": "value",
+      "value": [63, 97, 98]
+    },
+    {
+      "key": "combiningControl concrete strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "combiningControl concrete lossy",
+      "kind": "value",
+      "value": [63, 97, 98]
+    },
+    {
+      "key": "combiningControl slice protocol strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "combiningControl slice protocol lossy",
+      "kind": "value",
+      "value": [63, 97, 98]
+    },
+    {
+      "key": "combiningControl string protocol strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "combiningControl string protocol lossy",
+      "kind": "value",
+      "value": [63, 97, 98]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8dd2dbab77c6c022640f2c7da9940fdbe460400bf3676dd8557efc6a8aa02adc"
+}

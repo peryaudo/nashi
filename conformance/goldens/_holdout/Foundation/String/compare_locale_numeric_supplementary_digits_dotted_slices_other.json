@@ -1,0 +1,708 @@
+{
+  "probe": "Foundation/String/compare_locale_numeric_supplementary_digits_dotted_slices_other",
+  "records": [
+    {
+      "key": "tr_TR scriptsOnly case AB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tr_TR scriptsOnly case BA",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tr_TR scriptsOnly numeric AB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tr_TR scriptsOnly numeric BA",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tr_TR scriptsOnly forced AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR scriptsOnly forced BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR scriptsOnly caseNumeric AB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tr_TR scriptsOnly caseNumeric BA",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tr_TR scriptsOnly caseForced AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR scriptsOnly caseForced BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR scriptsOnly numericForced AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR scriptsOnly numericForced BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR scriptsOnly all AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR scriptsOnly all BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR zeroAndForm case AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR zeroAndForm case BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR zeroAndForm numeric AB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tr_TR zeroAndForm numeric BA",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tr_TR zeroAndForm forced AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR zeroAndForm forced BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR zeroAndForm caseNumeric AB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tr_TR zeroAndForm caseNumeric BA",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tr_TR zeroAndForm caseForced AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR zeroAndForm caseForced BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR zeroAndForm numericForced AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR zeroAndForm numericForced BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR zeroAndForm all AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR zeroAndForm all BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR asciiOther case AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR asciiOther case BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR asciiOther numeric AB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tr_TR asciiOther numeric BA",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tr_TR asciiOther forced AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR asciiOther forced BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR asciiOther caseNumeric AB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tr_TR asciiOther caseNumeric BA",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tr_TR asciiOther caseForced AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR asciiOther caseForced BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR asciiOther numericForced AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR asciiOther numericForced BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR asciiOther all AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR asciiOther all BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR secondRunLonger case AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR secondRunLonger case BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR secondRunLonger numeric AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR secondRunLonger numeric BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR secondRunLonger forced AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR secondRunLonger forced BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR secondRunLonger caseNumeric AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR secondRunLonger caseNumeric BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR secondRunLonger caseForced AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR secondRunLonger caseForced BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR secondRunLonger numericForced AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR secondRunLonger numericForced BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR secondRunLonger all AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR secondRunLonger all BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR secondRunScripts case AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR secondRunScripts case BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR secondRunScripts numeric AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR secondRunScripts numeric BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR secondRunScripts forced AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR secondRunScripts forced BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR secondRunScripts caseNumeric AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR secondRunScripts caseNumeric BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR secondRunScripts caseForced AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR secondRunScripts caseForced BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR secondRunScripts numericForced AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR secondRunScripts numericForced BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR secondRunScripts all AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR secondRunScripts all BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "en_US scriptsOnly case AB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "en_US scriptsOnly case BA",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "en_US scriptsOnly numeric AB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "en_US scriptsOnly numeric BA",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "en_US scriptsOnly forced AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "en_US scriptsOnly forced BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "en_US scriptsOnly caseNumeric AB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "en_US scriptsOnly caseNumeric BA",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "en_US scriptsOnly caseForced AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "en_US scriptsOnly caseForced BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "en_US scriptsOnly numericForced AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "en_US scriptsOnly numericForced BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "en_US scriptsOnly all AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "en_US scriptsOnly all BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "en_US zeroAndForm case AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "en_US zeroAndForm case BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "en_US zeroAndForm numeric AB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "en_US zeroAndForm numeric BA",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "en_US zeroAndForm forced AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "en_US zeroAndForm forced BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "en_US zeroAndForm caseNumeric AB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "en_US zeroAndForm caseNumeric BA",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "en_US zeroAndForm caseForced AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "en_US zeroAndForm caseForced BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "en_US zeroAndForm numericForced AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "en_US zeroAndForm numericForced BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "en_US zeroAndForm all AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "en_US zeroAndForm all BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "en_US asciiOther case AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "en_US asciiOther case BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "en_US asciiOther numeric AB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "en_US asciiOther numeric BA",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "en_US asciiOther forced AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "en_US asciiOther forced BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "en_US asciiOther caseNumeric AB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "en_US asciiOther caseNumeric BA",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "en_US asciiOther caseForced AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "en_US asciiOther caseForced BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "en_US asciiOther numericForced AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "en_US asciiOther numericForced BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "en_US asciiOther all AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "en_US asciiOther all BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "en_US secondRunLonger case AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "en_US secondRunLonger case BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "en_US secondRunLonger numeric AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "en_US secondRunLonger numeric BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "en_US secondRunLonger forced AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "en_US secondRunLonger forced BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "en_US secondRunLonger caseNumeric AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "en_US secondRunLonger caseNumeric BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "en_US secondRunLonger caseForced AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "en_US secondRunLonger caseForced BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "en_US secondRunLonger numericForced AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "en_US secondRunLonger numericForced BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "en_US secondRunLonger all AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "en_US secondRunLonger all BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "en_US secondRunScripts case AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "en_US secondRunScripts case BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "en_US secondRunScripts numeric AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "en_US secondRunScripts numeric BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "en_US secondRunScripts forced AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "en_US secondRunScripts forced BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "en_US secondRunScripts caseNumeric AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "en_US secondRunScripts caseNumeric BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "en_US secondRunScripts caseForced AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "en_US secondRunScripts caseForced BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "en_US secondRunScripts numericForced AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "en_US secondRunScripts numericForced BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "en_US secondRunScripts all AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "en_US secondRunScripts all BA",
+      "kind": "value",
+      "value": -1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ae9068a01d9391880eba977595e42de2d4890a2162020c49fdf9a6d429ed709e"
+}
