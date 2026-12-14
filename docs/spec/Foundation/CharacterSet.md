@@ -481,6 +481,13 @@ entries, not as members.
   makes it a member while preserving the plane-two bitmap and membership
   of U+20000 and U+2FFFF.
 
+- Cross-plane insertion probes compare an edge pair with a longer run
+  starting at U+1FFFC. They record scalar membership and complete plane-one
+  and plane-two bitmap blocks after insertion, copying and bridging, coding,
+  inversion, set algebra, and edits at the affected scalars. Equality and
+  hash comparisons use a bitmap rebuilt from public membership in those
+  two planes.
+
 ## Probe coverage
 
 `make conform FILTER=Foundation/CharacterSet` reported 557/557 public probes
