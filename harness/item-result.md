@@ -133,21 +133,19 @@ protected. Main adds entries through the flaky loop, and only the named
 repair item can remove one. Quarantined commands contribute no failure
 units. [List and report format](check-signature.md#flaky-test-list).
 
-## Repeated failures within one run (ADR-0122)
+## Repeated failures within one run (ADR-0122 and ADR-0186)
 
-On the second occurrence the repair prompt
+For pre-landing lints, on the second occurrence the repair prompt
 says the previous repair changed nothing of that failure. A third
 consecutive occurrence ends the run `stuck`. A changed failure starts
 a new streak. Goal findings have the separate stopping rule below.
 
-- [Landing](land-result.md) and [pre-landing lints](preland-lints.md)
-  keep separate histories of [failure units](check-signature.md).
-  A report repeats if it contains all units of the preceding failure
-  or equals any set seen earlier for that judge. For a failed landing,
-  only `item` units enter this history. Each worker receives the
-  output path, its units to repair and a separate list to leave alone.
-  Eight landings with `item` failures end the run stuck even when the
-  failures keep changing.
+- At [landing](land-result.md), each `item` unit goes to its owner.
+  The run stops if a unit returns after its owner answered it.
+  [Pre-landing lints](preland-lints.md) keep a separate history with
+  the warning and third-occurrence rule. A pre-landing lint report
+  repeats if it contains all units of the preceding failure or equals
+  any set seen earlier for that judge.
 - A landing with no `item` failure consumes no attempt and leaves the
   history unchanged. Any `main` failure then ends the run `blocked`.
   For `varying` failures alone the flow retries landing once, including

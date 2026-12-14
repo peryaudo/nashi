@@ -70,19 +70,24 @@ include a cleanup `warning` or a failed `push` diagnostic.
 
 For `check-failed`, the flow reads [failure units](check-signature.md)
 from `output` and checks their [origin](failure-origin.md). Only `item`
-units count below. A landing without any follows the retry and `blocked`
-rules in [item results](item-result.md). A failure repeats if all units
-of the preceding counted check fail again or the set equals any earlier
-counted set in this run. Each repair gets a worker step and review,
-with a warning on the first repeat. A second consecutive repeat stops
-the run as stuck. The eighth counted failure also stops the run, even
-when failures keep changing. A conflict preserves the check history.
+units go to workers. A landing without any follows the retry and
+`blocked` rules in [item results](item-result.md). If a unit returns
+after its owner answered it in this run, the run ends `stuck` even when
+other units changed. Conflicts preserve the answered units.
 `judge-changed` stops immediately.
 
-The flow counts the full set of item units before assigning repairs.
-Failures of `tools/conform --goldens` and `tools/gen-registry --check`,
-and diagnostics against files in the probe or golden trees, go to the
-probe author. The flow requests and commits goldens for each area the
-author returns before resuming Work. A ratchet failure alone goes to
-Work. If the implementer identifies a probe defect, the same probe and
-oracle steps follow. Review runs again before the next landing (ADR-0125).
+The ownership table is `CHECK_OWNERS` in `harness/flow_common.py`
+(ADR-0186). The spec author gets memo and API documentation checks,
+including incomplete transcription and type index entries. The probe
+author gets missing compile probes and probe lint failures. The
+implementer gets build, unit test, source lint and behavior failures,
+and any check missing from the table. Each owner sees the original
+check name and its assigned diagnostics. The fix flow delegates the
+spec repair to its implementer.
+
+The flow restarts at the earliest required phase. It passes the spec
+repair summary to the probe author, requests and commits goldens in
+Oracle, and gives Work the preceding repair summaries. The probe
+author returns every area needing a request. An area spec repair also
+refreshes the item's area. Review runs again before the next landing.
+A worker's `unmet` answer stops the run.

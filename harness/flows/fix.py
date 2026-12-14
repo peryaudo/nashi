@@ -3,10 +3,10 @@
 import re
 
 from flow_common import (ALREADY_ANSWERED, AREA, AUTHOR_GOAL, HANDOFF_WORK,
-                         QUARANTINED, REPEAT, Finished, ItemStart, area_error,
-                         author_error, canonical, compact, digest, finding_number_error, finding_number_task,
+                         QUARANTINED, REPEAT, WORK, Finished, ItemStart, area_error,
+                         author_error, canonical, check_owner, compact, digest, finding_number_error, finding_number_task,
                          open_points, oracle_path, oracle_record_args, parse_json, parsed, quote, text, utf16_tail, valid_paths,
-                         with_history, work_answer_text)
+                         with_history, work_answer_text, work_error)
 
 # Standalone fixes start at Work on any doubt. An area handoff uses the
 # area's selected phase. See harness/item-result.md. Land is always required.
@@ -30,9 +30,6 @@ REVIEW = {
 AREA_OF_FILE = re.compile(
     r"(?:^|/)(?:conformance/(?:probes|holdout|goldens(?:/_holdout)?|regressions)/([A-Za-z0-9_][^/\s]*/[A-Za-z0-9_][^/\s]*)/"
     r"|docs/spec/([A-Za-z0-9_][^/\s]*/[A-Za-z0-9_][^/\s]*)\.md\Z)")
-MAX_FAILED_LANDINGS = 8
-
-
 PROBE_REPEAT = ("The previous repair changed nothing of this failure. Each named probe must be changed, "
                 "discarded with `tools/conform --discard` when allowed below, or answered with the reason it cannot be.")
 
@@ -52,13 +49,6 @@ def review_error(answer):
             return f"invalid or missing findings[{index}].where"
         if "line" in finding and type(finding["line"]) is not int:
             return f"findings[{index}].line must be an integer"
-
-
-def probe_failure(unit):
-    # A ratchet failure identifies a behavior. Only a probe check or a
-    # diagnostic against a probe file identifies work for the probe author.
-    return (unit[0] in ("tools/gen-registry --check", "tools/conform --goldens")
-            or len(unit) == 2 and re.search(r"(?:^|[\s/:])conformance/(?:probes|holdout|goldens)/", unit[1]))
 
 
 class History:
@@ -82,7 +72,8 @@ class History:
 
 class Item(ItemStart):
     def author(self, task, *, oracle_repair=False):
-        self.enter("Spec and probes")
+        if self.phase != "Spec and probes":
+            self.enter("Spec and probes")
         if oracle_repair:
             task += "\n" + QUARANTINED
 
@@ -216,13 +207,15 @@ class Item(ItemStart):
         if paths:
             self.oracle_paths = paths
 
-    def probes(self, findings, task=None, *, warn=False, given=None):
+    def probes(self, findings, task=None, *, warn=False, given=None, landing=False,
+               earlier=(), refresh=()):
         warning = "\n" + REPEAT if warn else ""
         first = len(self.probe_answers) + 1
         current = compact(list(range(first, first + len(findings))))
-        authored = self.author("Answer these findings in the probes or the spec memo of the item (repair, add, or say why not), and commit. "
+        prompt = ("Answer these findings in the probes or the spec memo of the item (repair, add, or say why not), and commit. "
                                "Return every Module/Area needing an oracle request in areas.\n"
                                + compact(findings) + f"\nCurrent finding numbers in order: {current}." + warning)
+        authored = self.author(with_history(prompt, "Earlier landing repairs:", earlier))
         answer = work_answer_text(authored)
         if given is not None:
             if self.steps.names_holdout(self.wt, answer):
@@ -236,13 +229,21 @@ class Item(ItemStart):
             # Findings routed directly to the author can include protected review text.
             if given is not None:
                 self.work_probe_numbers.add(number)
-        self.request_goldens(authored.get("areas", []))
+        areas = sorted(set(authored.get("areas", [])) | set(refresh))
+        if landing:
+            self.completed("Spec and probes")
+        self.request_goldens(areas)
         self.require_goldens(self.check_goldens())
+        if landing:
+            self.completed("Oracle")
+            summary = self.repair_summary("Probe author's repair", authored["summary"])
+            self.landing_summaries = [*earlier, summary]
         if self.args.get("baseline"):
             return task
         # A mixed review needs one implementation after probe repairs.
-        return (task + "\n" if task else "") + (
+        task = (task + "\n" if task else "") + (
             "Make the public probes pass, bring the memo in line, and commit.")
+        return with_history(task, "Earlier landing repairs:", self.landing_summaries) if landing else task
 
     def start(self):
         self.resume = self.args.get("resume", "Oracle")
@@ -330,6 +331,7 @@ class Item(ItemStart):
         file = f"{self.wt}/conformance/holdout/.review-findings.json"
         task = (f"Review the item's diff. Before you answer, write the findings of your answer to {file}, "
                 "below the repository root, with the Write tool, as harness/review-findings.md states.")
+        task = with_history(task, "Earlier landing repairs:", self.landing_summaries)
         task = with_history(task, "Earlier reviews and implementer answers:",
                             ("\n".join(exchange) for exchange in self.review_history))
         if self.open_points:
@@ -407,11 +409,12 @@ class Item(ItemStart):
             return None
         return None if remaining else answer
 
-    def check_tasks(self, output, origin, state):
-        code, probes = [], []
-        for unit in origin["item"]:
-            (probes if probe_failure(unit) else code).append(unit)
+    def repair_summary(self, role, summary):
+        if self.steps.names_holdout(self.wt, summary):
+            summary = "See the committed changes in the item worktree."
+        return f"{role}: {summary}"
 
+    def repair_landing(self, output, origin):
         def prompt(units):
             task = (f"`make check` failed at landing. Its output is {output}; read it for context. "
                     f"Fix only the following item failures in the item worktree and commit.\n{compact(units)}")
@@ -419,15 +422,50 @@ class Item(ItemStart):
                 task += f"\nharness/failure-origin could not judge ({origin['unavailable']}). All failures count as the item's."
             if origin["main"] or origin["varying"]:
                 task += "\nThese failures are not yours. Leave them alone.\n" + compact(dict(main=origin["main"], varying=origin["varying"]))
-            if state == "warn":
-                task += "\n" + REPEAT
             return task
+
+        repeated = [unit for unit in origin["item"] if tuple(unit) in self.answered_checks]
+        if repeated:
+            self.stuck("check-failed: item failure returned after its owner answered",
+                       failure=prompt(repeated))
+
+        owned = {role: [] for role in ("spec-author", "probe-author", "implementer")}
+        for unit in origin["item"]:
+            owner = check_owner(*unit) or "implementer"
+            owned[owner].append(unit)
+        spec, probes, code = owned.values()
+        area_flow = self.kind in ("area", "baseline")
+        if spec and not area_flow and not probes:
+            code = spec + code
+            spec = []
+
+        earlier, findings, given = [], [], None
+        if spec:
+            task = prompt(spec)
+            if area_flow:
+                self.enter("Spec and probes")
+                answer = self.steps.agent("nashi-spec-author", task, self.phase, f"spec: {self.item}", WORK,
+                                          validate=work_error, fresh_task=self.prompt(task, AUTHOR_GOAL))
+                if unmet := answer.get("unmet"):
+                    self.stuck(unmet)
+                self.open_points.extend(open_points("spec-author", answer))
+                earlier.append(self.repair_summary("Spec author's repair", answer["summary"]))
+            else:
+                findings, given, summary = self.implement(task, phase="Spec and probes")
+                earlier.append(self.repair_summary("Implementer's spec repair", summary))
 
         task = None
         if code:
             task = (prompt(code) + "\nA failure named only by area is of the holdout: fix the behavior the area's memo specifies. "
                     "Report failures caused by a probe or golden under probeFindings.")
-        return task, [prompt(probes)] if probes else []
+            self.last_judge = task
+
+        if probes or spec:
+            probe_tasks = [prompt(probes)] if probes else ["Update the probes for the spec repair described in this task."]
+            task = self.probes(probe_tasks + findings, task, given=given, landing=True,
+                               earlier=earlier, refresh=[self.item] if area_flow and spec else ())
+        self.answered_checks.update(map(tuple, origin["item"]))
+        return task, []
 
     def land(self):
         # Only a varying failure retries the same tree without another review.
@@ -497,16 +535,7 @@ class Item(ItemStart):
                     union = {tuple(unit): unit for unit in (previous_varying or []) + varying}
                     self.planner.update(item=self.item, failures=dict(main=main, varying=list(union.values())))
                     self.finish("blocked", "check also failed on main" if main else "only varying failures on two consecutive landings")
-                state = self.checks.record(origin["item"])
-                task, probes = self.check_tasks(land["output"], origin, state)
-                if state == "stuck":
-                    self.stuck("check-failed: same failure three times in a row", failure=task)
-                self.failed_landings += 1
-                if self.failed_landings == MAX_FAILED_LANDINGS:
-                    self.stuck(f"{MAX_FAILED_LANDINGS} failed landings, failed differently each time", failure=task)
-                if task:
-                    self.last_judge = task
-                return task, probes
+                return self.repair_landing(land["output"], origin)
             elif status == "judge-changed":
                 paths = land.get("paths")
                 if code != 1 or not isinstance(paths, list) or not paths or not all(text(path) for path in paths):
@@ -518,8 +547,9 @@ class Item(ItemStart):
     def cycle(self):
         self.reviews = 0
         self.previous_goal_finding = False
-        self.checks, self.lints = History(), History()
-        self.failed_landings = 0
+        self.lints = History()
+        self.answered_checks = set()
+        self.landing_summaries = []
         initial = self.args.get("initial")
         self.oracle_paths = [oracle_path(initial["oracle"])] if initial else []
         self.requested_areas = {self.item} if initial else set()
@@ -536,10 +566,10 @@ class Item(ItemStart):
                 task = self.probes(probes, task)
             while task:
                 work = True
-                findings, given = self.implement(task)
+                findings, given, _ = self.implement(task)
                 while session_repair := self.check_codex_sessions(after_implementer=True):
                     self.last_judge = session_repair
-                    more_findings, _ = self.implement(session_repair)
+                    more_findings, _, _ = self.implement(session_repair)
                     findings.extend(more_findings)
                 if not findings:
                     break

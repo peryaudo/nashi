@@ -192,7 +192,7 @@ elif role == "reviewer":
             json.dump(findings, f)
     print(json.dumps({"findings": findings}))
 elif role == "spec-author" and "--schema" in sys.argv:
-    emit({"summary": "s"})
+    emit({"summary": how.get("summary", "s")})
 elif role == "probe-author" and "--schema" in sys.argv:
     answer = {"summary": how.get("summary", "s"), "areas": how.get("areas", [])}
     if "alreadyAnswered" in how:
@@ -2841,13 +2841,15 @@ sys.exit(1)
 
     def test_only_item_units_decide_repeats_across_varying_retries(self):
         reports = [self.report(["mine", "first"]), self.report(["flaky"]),
-                   self.report(["mine", "second"]), self.report(["flaky"]), self.report(["mine"])]
+                   self.report(["mine", "second"])]
         result = self.run_reports(reports, "mine first second", "first second")
-        self.assertEqual((result["status"], result["reason"]), ("stuck", "check-failed: same failure three times in a row"))
+        self.assertEqual((result["status"], result["reason"]),
+                         ("stuck", "check-failed: item failure returned after its owner answered"))
         tasks = [c["task"] for c in self.calls() if c["role"] == "implementer"]
-        self.assertEqual(["This failure repeated." in task for task in tasks], [False, False, True])
+        self.assertEqual(len(tasks), 2)
+        self.assertEqual(json.loads(current_repair(tasks[1]).splitlines()[1]), [[self.command, ITEM + "/mine"]])
 
-    def test_varying_retry_does_not_use_up_the_eighth_landing(self):
+    def test_varying_retry_skips_workers_after_seven_distinct_repairs(self):
         names = [f"case{i}" for i in range(7)]
         reports = [self.report([name]) for name in names] + [self.report(["flaky"])]
         result = self.run_reports(reports, " ".join(names))
@@ -2989,14 +2991,13 @@ exec "$REAL_GIT" "$@"
                 else:
                     report.unlink(missing_ok=True)
 
-    def test_unavailable_main_build_counts_every_unit_and_warns_before_repair(self):
-        result = self.run_reports([self.report(["one", "two"])] * 3, build=3)
-        self.assertEqual((result["status"], result["reason"]), ("stuck", "check-failed: same failure three times in a row"))
-        _, first, second = [c["task"] for c in self.calls() if c["role"] == "implementer"]
-        for task in (first, second):
-            self.assertIn("harness/failure-origin could not judge (main build failed). All failures count as the item's.", task.splitlines())
-            self.assertEqual(json.loads(task.splitlines()[1]), [[self.command, ITEM + "/one"], [self.command, ITEM + "/two"]])
-        self.assertIn("This failure repeated.", second)
+    def test_unavailable_main_build_counts_every_unit_and_stops_on_repeat(self):
+        result = self.run_reports([self.report(["one", "two"])] * 2, build=3)
+        self.assertEqual((result["status"], result["reason"]),
+                         ("stuck", "check-failed: item failure returned after its owner answered"))
+        _, task = [c["task"] for c in self.calls() if c["role"] == "implementer"]
+        self.assertIn("harness/failure-origin could not judge (main build failed). All failures count as the item's.", task.splitlines())
+        self.assertEqual(json.loads(task.splitlines()[1]), [[self.command, ITEM + "/one"], [self.command, ITEM + "/two"]])
 
     def test_incomplete_partition_stops_before_repair(self):
         write(self.path / "harness/failure-origin", """#!/bin/sh
@@ -3015,7 +3016,7 @@ class FixConflictTest(Scratch):
     conflict = {"moveMain": ["Sources/owned.txt"]}
     owner_step = ["implementer", "continue-rebase"]
     repeat = "The previous repair changed nothing of this failure."
-    repeated_check = "check-failed: same failure three times in a row"
+    repeated_check = "check-failed: item failure returned after its owner answered"
     oracle = ["Oracle", "oracle-request", "commit-goldens"]
     repair = ["Spec and probes", "probe-author"] + oracle
     work = ["Work", "implementer"]
@@ -3055,6 +3056,7 @@ else:
         wt = Path(".worktrees", sys.argv[1].replace("/", "_"))
         if failure.get("status") == "check-failed":
             command = failure.pop("command", "tools/conform --changed Foundation")
+            records = failure.pop("records", None)
             lines = ["$ " + command]
             lines.extend(failure.pop("diagnostics", []))
             for name in failure.pop("probes", ["demo"]):
@@ -3063,6 +3065,11 @@ else:
                 else:
                     lines.append("RATCHET Foundation/Demo/" + name + " is listed in PASSING.txt and is now FAIL")
             lines.extend(["make check: FAILED (status 1): " + command, "make check: FAILED: " + command])
+            if records:
+                lines = []
+                for check, diagnostics in records:
+                    lines.extend(["$ " + check, *diagnostics, "make check: FAILED (status 1): " + check])
+                lines.append("make check: FAILED: " + "; ".join(check for check, _ in records))
             (wt / failure["output"]).write_text("\\n".join(lines) + "\\n")
         if "moveMain" in failure:
             paths = failure["moveMain"]
@@ -3099,14 +3106,15 @@ else:
             subprocess.run(["harness/item", "park", ITEM], cwd=root, check=True, capture_output=True)
             write(root / ".git/owner-default", "")
 
-    def run_item(self, failures):
+    def run_item(self, failures, *, delegated_spec=False):
         self.seed_landing_conflicts(failures)
         path = Path(self.root, ".git/land-failures")
         path.write_text(json.dumps(failures))
         result = self.flow(self.kind, dict(ARGS, kind=self.kind))
         self.assertEqual(json.loads(path.read_text()), [], result)
         write(self.run_dir / "meta.json", json.dumps({"id": ITEM, "flow": self.kind}))
-        self.assert_owners([call for call in self.calls() if not call["task"].startswith("Resolve this rebase stop")])
+        self.assert_owners([call for call in self.calls() if not call["task"].startswith("Resolve this rebase stop")
+                            and not (delegated_spec and (call["role"], call["phase"]) == ("implementer", "Spec and probes"))])
         return result
 
     def assert_route(self, expected, *, refused=False):
@@ -3297,16 +3305,93 @@ fi
         before = self.work + ["Spec and probes", "probe-author"] if self.kind == "fix" else []
         self.assert_route(before + ["Oracle", "oracle-request"] + self.repair + self.clean, refused=True)
 
-    def test_missing_golden_at_landing_returns_directly_to_probes_and_counts_across_repairs(self):
+    def replay_fixture(self, program, diagnostics):
+        build = Path(self.root, "tools/build")
+        write(build, "#!/bin/sh\nexit 0\n", 0o755)
+        tool = Path(self.root, program)
+        tool.parent.mkdir(parents=True, exist_ok=True)
+        write(tool, "#!/bin/sh\n"
+              "git symbolic-ref -q HEAD >/dev/null\n"
+              "case $? in 0) ;; 1) exit 0;; *) exit 2;; esac\n"
+              + "".join(f"printf '%s\\n' {shlex.quote(line)}\n" for line in diagnostics)
+              + "exit 1\n", 0o755)
+        git(self.root, "add", "--", "tools/build", program)
+        git(self.root, "commit", "-qm", "replay item-only check failures", "--", "tools/build", program)
+
+    def test_api_docs_landing_repairs_spec_then_compile_probe_then_requests_goldens(self):
+        command = "tools/api-docs-check --check"
+        spec = [f"api-docs-check: {ITEM}: Demo type entry is still in Foundation/TypeIndex",
+                f"api-docs-check: {ITEM}: Demo type entry has membersTranscribed false"]
+        probe = f"api-docs-check: {ITEM}: Demo.init() has no compile probe"
+        self.replay_fixture(command.split()[0], [*spec, probe])
+        summary = "Moved the Demo type and transcribed its members."
+        spec_role = "spec-author" if self.kind == "area" else "implementer"
+        self.scenario({spec_role: {"summary": summary},
+                       "probe-author": {"areas": [ITEM], "summary": "Added the Demo initializer compile probe."}})
+        result = self.run_item([dict(self.check, command=command, probes=[], diagnostics=[*spec, probe])],
+                               delegated_spec=self.kind == "fix")
+        self.assertEqual(result["status"], "landed", result)
+        self.assert_route(self.clean + ["Spec and probes", spec_role, "probe-author"] + self.oracle + self.clean)
+        spec_worker, probe_worker, work, _ = self.calls()[-4:]
+        self.assertEqual(spec_worker["phase"], "Spec and probes")
+        self.assertEqual(json.loads(spec_worker["task"].splitlines()[1]), [[command, d] for d in sorted(spec)])
+        probe_task, = json.loads(probe_worker["task"].splitlines()[1])
+        self.assertEqual(json.loads(probe_task.splitlines()[1]), [[command, probe]])
+        self.assertIn(summary, probe_worker["task"])
+        self.assertIn(summary, work["task"])
+        self.assertIn("Added the Demo initializer compile probe.", work["task"])
+
+    def test_unit_test_failure_goes_only_to_implementer(self):
+        command = self.load_script("tools/check").SUITES
+        diagnostic = "Test Case 'DemoTests.testExample' failed (0.1 seconds)"
+        self.replay_fixture(command.split()[0], [diagnostic])
+        result = self.run_item([dict(self.check, command=command, probes=[], diagnostics=[diagnostic])])
+        self.assertEqual(result["status"], "landed", result)
+        _, repair = self.assert_rounds(2)
+        self.assertEqual(json.loads(repair.splitlines()[1]), [[command, "DemoTests.testExample"]])
+        self.assertNotIn("could not judge", repair)
+
+    def test_a_new_check_goes_to_implementer_with_its_command(self):
+        command = "tools/new-landing-check"
+        check = Path(self.root, "tools/check")
+        check.write_text(check.read_text().replace("LINT = [", f"LINT = [{command!r}, ", 1))
+        git(self.root, "commit", "-qm", "register a new landing check", "--", "tools/check")
+        self.replay_fixture(command, [])
+        result = self.run_item([dict(self.check, command=command, probes=[])])
+        self.assertEqual(result["status"], "landed", result)
+        _, repair = self.assert_rounds(2)
+        self.assertEqual(json.loads(repair.splitlines()[1]), [[command]])
+        self.assertNotIn("could not judge", repair)
+
+    def test_memo_and_source_check_failures_restart_at_earliest_owner(self):
+        memo = ["tools/lint-integrity", f"lint-integrity: docs/spec/{ITEM}.md:10: invalid process exit record"]
+        source = ["tools/license-check", "license-check: Sources/demo.txt: missing license"]
+        result = self.run_item([dict(self.check, records=[[cmd, [diagnostic]] for cmd, diagnostic in (source, memo)])])
+        self.assertEqual(result["status"], "landed", result)
+        if self.kind == "area":
+            self.assert_route(self.clean + ["Spec and probes", "spec-author", "probe-author"] + self.oracle + self.clean)
+            spec, _, work, _ = self.calls()[-4:]
+            self.assertEqual(json.loads(spec["task"].splitlines()[1]), [memo])
+            self.assertEqual(json.loads(work["task"].splitlines()[1]), [source])
+        else:
+            _, work = self.assert_rounds(2)
+            self.assertEqual(json.loads(work.splitlines()[1]), [memo, source])
+
+    def test_compile_probe_failure_returning_stops_before_second_author(self):
+        failure = dict(self.check, command="tools/api-docs-check --check", probes=[],
+                       diagnostics=[f"api-docs-check: {ITEM}: Demo.init() has no compile probe"])
         self.scenario({"probe-author": {"areas": [ITEM]}})
-        result = self.run_item([dict(self.check, command="tools/conform --goldens")] * 3)
+        result = self.run_item([failure, failure])
         self.assertEqual((result["status"], result["reason"]), ("stuck", self.repeated_check))
-        self.assert_route(self.clean + (self.repair + self.clean) * 2)
-        first, second = [c["task"] for c in self.calls() if c["role"] == "probe-author"][-2:]
-        for task in (first, second):
-            self.assertIn("Its output is failed-check.out;", task)
-        self.assertNotIn(self.repeat, first)
-        self.assertIn(self.repeat, second)
+        self.assert_route(self.clean + self.repair + self.clean)
+
+    def test_missing_golden_at_landing_returns_directly_to_probes_and_stops_on_repeat(self):
+        self.scenario({"probe-author": {"areas": [ITEM]}})
+        result = self.run_item([dict(self.check, command="tools/conform --goldens")] * 2)
+        self.assertEqual((result["status"], result["reason"]), ("stuck", self.repeated_check))
+        self.assert_route(self.clean + self.repair + self.clean)
+        author = [c["task"] for c in self.calls() if c["role"] == "probe-author"][-1]
+        self.assertIn("Its output is failed-check.out;", author)
 
     def test_probe_only_landing_diagnostic_stays_out_of_fresh_implementer_task(self):
         command = "tools/license-check"
@@ -3392,11 +3477,10 @@ if [ "$lines" -le {failures} ]; then exit 1; fi
                 self.assertFalse(record.exists())
         return result, tasks
 
-    def test_a_failed_lint_precedes_three_failed_landings(self):
-        result, tasks = self.lint_rounds(1, [self.check] * 3)
+    def test_a_failed_lint_precedes_two_failed_landings(self):
+        result, tasks = self.lint_rounds(1, [self.check] * 2)
         self.assertEqual((result["status"], result["reason"]), ("stuck", self.repeated_check))
         self.assertIn("Its output is failed-check.out;", tasks[2])
-        self.assertIn(self.repeat, tasks[3])
 
     def test_same_lint_three_times_stops_before_landing(self):
         write(Path(self.root, LINTS[1]), "#!/bin/sh\necho 'license-check: missing notice'\n"
@@ -3553,14 +3637,11 @@ if [ "$lines" -le {failures} ]; then exit 1; fi
     def test_five_different_check_failures_land(self):
         self.assert_different_checks_land(5)
 
-    def test_three_equal_failures_warn_then_mark_the_item_stuck(self):
-        result = self.run_item([dict(self.check, probes=names) for names in (["a", "b"], ["b", "a"], ["a", "b"])])
+    def test_reordered_failure_returns_and_marks_the_item_stuck(self):
+        result = self.run_item([dict(self.check, probes=names) for names in (["a", "b"], ["b", "a"])])
         self.assertEqual((result["status"], result["reason"]), ("stuck", self.repeated_check))
-        _, first, second = self.assert_rounds(3)
-        self.assertNotIn(self.repeat, first)
-        self.assertIn(self.repeat, second)
-        for task in (first, second):
-            self.assertIn("Its output is failed-check.out;", task)
+        _, repair = self.assert_rounds(2)
+        self.assertIn("Its output is failed-check.out;", repair)
         self.tick(1000)
         self.assertIn(self.line.replace("[ ]", "[!]") + " -- stuck: " + self.repeated_check, self.backlog().splitlines())
         saved = json.loads((Path(self.root, "harness/state/phases") / (self.run_dir.name + ".json")).read_text())
@@ -3573,23 +3654,23 @@ if [ "$lines" -le {failures} ]; then exit 1; fi
         next_work = next(call for call in self.calls()[prior:] if call["role"] == "implementer")
         self.assertTrue(next_work["task"].endswith(f"\nPrevious run's failure:\n{failure}\nITEM: {ITEM}"))
 
-    def test_superset_then_an_earlier_set_repeats_twice(self):
-        result = self.run_item([self.check, dict(self.check, probes=["demo", "other"]), self.check])
+    def test_a_repeated_unit_in_a_superset_stops(self):
+        result = self.run_item([self.check, dict(self.check, probes=["demo", "other"])])
         self.assertEqual((result["status"], result["reason"]), ("stuck", self.repeated_check))
-        self.assertIn(self.repeat, self.assert_rounds(3)[2])
+        self.assert_rounds(2)
 
-    def test_a_new_subset_breaks_the_streak(self):
-        pair = dict(self.check, probes=["demo", "other"])
-        result = self.run_item([pair, pair, self.check, self.check])
-        self.assertEqual(result["status"], "landed", result)
-        tasks = self.assert_rounds(5)
-        self.assertEqual([self.repeat in current_repair(task) for task in tasks], [False, False, True, False, True])
-        self.assertNotIn(self.repeat, tasks[3])
+    def test_a_repeated_unit_in_a_subset_stops(self):
+        result = self.run_item([dict(self.check, probes=["demo", "other"]), self.check])
+        self.assertEqual((result["status"], result["reason"]), ("stuck", self.repeated_check))
+        self.assert_rounds(2)
 
-    def test_eight_different_failures_do_not_start_a_ninth_landing(self):
-        result = self.run_item([dict(self.check, probes=[f"demo{i}"]) for i in range(8)])
-        self.assertEqual((result["status"], result["reason"]), ("stuck", "8 failed landings, failed differently each time"))
-        self.assertEqual(len(self.assert_rounds(8)), 8)
+    def test_a_unit_that_returns_after_a_different_failure_stops(self):
+        result = self.run_item([self.check, dict(self.check, probes=["other"]), self.check])
+        self.assertEqual((result["status"], result["reason"]), ("stuck", self.repeated_check))
+        self.assert_rounds(3)
+
+    def test_eight_different_failures_allow_a_ninth_landing(self):
+        self.assert_different_checks_land(8)
 
     def test_duplicate_signature_units_stop_before_repair(self):
         write(Path(self.root, "harness/check-signature"), """#!/bin/sh
@@ -3624,10 +3705,9 @@ exit 2
         self.assertEqual(list(self.run_dir.glob("*.judge.units.json")), [])
 
     def test_resolving_conflicts_does_not_erase_the_first_failed_check(self):
-        result = self.run_item([self.check] + [self.conflict] * 3 + [self.check] * 2)
+        result = self.run_item([self.check] + [self.conflict] * 3 + [self.check])
         self.assertEqual((result["status"], result["reason"]), ("stuck", self.repeated_check))
-        self.assert_route(self.clean * 2 + (self.owner_step + self.review + self.land) * 3 + self.clean)
-        self.assertIn(self.repeat, self.calls()[-2]["task"])
+        self.assert_route(self.clean * 2 + (self.owner_step + self.review + self.land) * 3)
 
     def test_spec_conflict_routes_by_flow_after_implementer_resolutions(self):
         protected = {"moveMain": ["api-docs/Demo.json"]}

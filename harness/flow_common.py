@@ -335,8 +335,8 @@ class ItemStart:
             if number in given:
                 self.stuck("answered probe finding raised again: " + self.probe_answers[number])
 
-    def implement(self, task):
-        self.enter("Work")
+    def implement(self, task, phase="Work"):
+        self.enter(phase)
         given = frozenset(self.work_probe_numbers)
 
         def validate(answer):
@@ -362,7 +362,7 @@ class ItemStart:
             response = {"summary": done["summary"], "probeFindings": done.get("probeFindings", [])}
             self.review_history[-1].append("Implementer's answer:\n" + work_answer_text(response))
             self.review_pending = False
-        return done.get("probeFindings", []), given
+        return done.get("probeFindings", []), given, done["summary"]
 
     def record_codex_check_failure(self, name, check, detail):
         check.failures += 1
@@ -464,11 +464,11 @@ class ItemStart:
                 return
             self.steps.repaired_start()
             self.last_judge = self.dirty_repair(land)
-            findings, _ = self.implement(self.last_judge)
+            findings, _, _ = self.implement(self.last_judge)
             self.start_findings.extend(findings)
             while repair := self.check_codex_sessions(after_implementer=True):
                 self.last_judge = repair
-                findings, _ = self.implement(repair)
+                findings, _, _ = self.implement(repair)
                 self.start_findings.extend(findings)
             self.enter("Start")
 
@@ -526,3 +526,71 @@ class ItemStart:
         task = (f"Landing found uncommitted changes in {paths}. Inspect them in the item worktree. "
                 "Commit work that belongs to the item and drop any unintended changes, leaving the worktree clean.")
         return task + ("\n" + REPEAT if self.dirty_warned else "")
+
+
+# Landing check ownership (harness/land-result.md, version 1).
+CHECK_SCRIPT = r"(?:tools|harness|\.claude/hooks|harness/git-hooks)/[\w.+-]+"
+CHECK_MODULE = r"[A-Za-z][A-Za-z0-9_]*"
+CHECK_SMOKE = r" --smoke conformance/SMOKE\.txt"
+CHECK_PROBES = (rf"tools/conform(?:{CHECK_SMOKE}| --changed {CHECK_MODULE}(?:,{CHECK_MODULE})*"
+                rf"(?:{CHECK_SMOKE})?(?: --area {CHECK_MODULE}/{CHECK_MODULE})?)")
+CHECK_FUZZ = rf"tools/conform --fuzz {CHECK_MODULE} --check"
+
+
+def _api_docs_owner(_command, detail):
+    if re.fullmatch(r"api-docs-check: [\w]+/[\w]+: .+ has no compile probe", detail):
+        return "probe-author"
+    return "spec-author"
+
+
+def _path_lint_owner(_command, detail):
+    prefixes = ("lint-integrity: ", "license-check: ", "thirdparty-similarity: ")
+    for prefix in prefixes:
+        if detail.startswith(prefix):
+            detail = detail.removeprefix(prefix).removeprefix("cannot check: ")
+            break
+    path = detail.partition(":")[0]
+    if path.startswith(("docs/spec/", "docs/spec ", "api-docs/")):
+        return "spec-author"
+    if path.startswith(("conformance/probes/", "conformance/holdout/", "conformance/goldens/")):
+        return "probe-author"
+    return "implementer"
+
+
+def _script_mode_owner(command, detail):
+    if detail == f"lint: {command} has a shebang but is not executable":
+        return "implementer"
+
+
+CHECK_OWNERS = {
+    r"tools/api-docs-check --check": _api_docs_owner,
+    r"tools/(?:lint-integrity|license-check|thirdparty-similarity)|harness/holdout-names-check": _path_lint_owner,
+    r"tools/conform --(?:goldens|target-areas)|tools/gen-registry --check": "probe-author",
+    r"tools/build --build-tests": "implementer",
+    r"conformance/ProbeKit/check-suites(?: --self-test| [A-Za-z0-9_]+(?: [A-Za-z0-9_]+)*)": "implementer",
+    r"tools/api-usage/run --check docs/api-usage\.md": "implementer",
+    r"harness/adr-purpose|tools/(?:claudemd-check|hook-test|readme-check)": "implementer",
+    r"tools/clone-apps --(?:check|self-test)|tools/gen-registry --self-test|tools/conform --selftest": "implementer",
+    r"tools/check --validate-flaky-list": "implementer",
+    r"python3 -B -m unittest discover -s fuzz/minimize/tests": "implementer",
+    CHECK_PROBES: "implementer",
+    CHECK_FUZZ: "implementer",
+    rf"bash -n {CHECK_SCRIPT}": "implementer",
+    r"""python3 -B -c 'import sys; compile\(open\(sys.argv\[1\]\).read\(\), sys.argv\[1\], "exec"\)' """ + CHECK_SCRIPT: "implementer",
+    r"python3 -B tools/api-usage/Tests/test_coverage\.py": "implementer",
+    r"python3 oracle/OracleHost/pytests/test_run\.py": "implementer",
+    r"python3 toolchain/(?:tests/test_(?:fetch|build)|acceptance/runner-tests/test_run)\.py": "implementer",
+    (r"python3 harness/tests/test_(?:api_docs_merge|lines_merge|appends_merge|adr_number|adr_purpose|long_run"
+     r"|next_work|oracle_goldens|findings_holdout|holdout_names_check|r2_exists|quarantined_probe_repair"
+     r"|thirdparty_similarity|dispatch|profiler|role_handoffs|flaky_tests|flaky_loop|build_tools_silent)\.py"): "implementer",
+    r"python3 -B harness/tests/test_(?:api_docs_check|module_cache|check)\.py": "implementer",
+    CHECK_SCRIPT: _script_mode_owner,
+}
+
+
+def check_owner(command, detail=""):
+    """Return the owner of a listed check, or None for a new check."""
+    for pattern, owner in CHECK_OWNERS.items():
+        if re.fullmatch(pattern, command):
+            return owner(command, detail) if callable(owner) else owner
+    return None

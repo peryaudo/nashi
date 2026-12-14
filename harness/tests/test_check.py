@@ -13,10 +13,38 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "harness"))
 CHECK = runpy.run_path(str(ROOT / "tools/check"))
 from check_worker import UnknownCommand, validate
+from flow_common import check_owner
 
 TESTS = "python3 -B -m unittest discover -s fuzz/minimize/tests"
 COMBINE = "tools/conform --fuzz Combine --check"
 FOUNDATION = "tools/conform --fuzz Foundation --check"
+
+
+class CheckOwners(unittest.TestCase):
+    def test_every_command_run_by_full_check_has_an_owner(self):
+        main = CHECK["main"]
+
+        def step(command):
+            self.assertIsNotNone(check_owner(command), f"No landing owner for {command}")
+            return command, 0, ""
+
+        def git(*args, **options):
+            return {"merge-base": "base\n", "diff": "Sources/Foundation/demo.swift\0",
+                    "ls-files": "", "symbolic-ref": "item/Foundation_NSArray"}[args[0]]
+
+        def check_open(path, mode="r"):
+            if str(path).endswith("/.build/check-phases.json"):
+                return io.StringIO()
+            return open(path, mode)
+
+        with patch.dict(main.__globals__, step=step, git=git, flaky_entries=lambda: {}, open=check_open), \
+                patch.dict(os.environ, FULL="1"), redirect_stdout(io.StringIO()), patch("os.makedirs"):
+            self.assertEqual(main(), 0)
+
+    def test_mode_check_requires_its_diagnostic(self):
+        command = "tools/some-new-check"
+        self.assertIsNone(check_owner(command))
+        self.assertEqual(check_owner(command, f"lint: {command} has a shebang but is not executable"), "implementer")
 
 
 class FuzzChecks(unittest.TestCase):
