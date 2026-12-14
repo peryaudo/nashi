@@ -13,6 +13,7 @@ fails in any other way, so every failure here ends with 2.
 import json
 import os
 import re
+import shlex
 import subprocess
 import sys
 
@@ -89,8 +90,10 @@ def main():
     base = {"cwd": cwd, "hook_event_name": "PreToolUse", "agent_type": "nashi-" + role}
     if tool in SHELL_TOOLS:
         command = inp.get("command") if isinstance(inp, dict) else None
+        if isinstance(inp, dict) and isinstance(inp.get("workdir"), str) and inp["workdir"]:
+            base["cwd"] = os.path.join(cwd, inp["workdir"])
         if isinstance(command, list):
-            command = " ".join(str(word) for word in command)
+            command = shlex.join(str(word) for word in command)
         if not isinstance(command, str) or not command.strip():
             deny("the shell call carries no command text; failing closed.")
         pretool(dict(base, tool_name="Bash", tool_input={"command": command}))

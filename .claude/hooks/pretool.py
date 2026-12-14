@@ -12,6 +12,7 @@ import json
 import os
 import re
 import shlex
+import shutil
 import sys
 
 ROOT = os.path.realpath(os.environ.get("CLAUDE_PROJECT_DIR") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
@@ -71,6 +72,7 @@ PRIVILEGED_ROLES = {"", "supervisor"}
 FABLE_ROLES = {"planner", "spec-author", "reviewer"}
 FABLE_PROGRAMS = {"make", "swiftc", "check-suites", "tools/build", "tools/conform", "toolchain/build",
                   "harness/oracle-request", "harness/land", "harness/long-run"}
+LONG_RUN_ROLES = {"implementer", "probe-author"}
 MAX_TIMEOUT_MS = 240000
 # The planner writes these two files in the root worktree and nothing else anywhere.
 PLANNER = "planner"
@@ -243,19 +245,44 @@ def join_lines(text):
     return re.sub(r"(?<!\\)((?:\\\\)*)\\\n", r"\1", text)
 
 
+# Keep operators separate and adjacent quoted fragments in the same shell word.
+SHELL_TOKEN = re.compile(
+    r"""[ \t\r]+|[;&|()<>\n]+|(?:'[^']*'|"(?:[^"\\]|\\.)*"|\\.|[^ \t\r\n;&|()<>'"\\])+""",
+    re.DOTALL,
+)
+
+
 def lex(text):
     """Tokens of a shell line with quotes kept; None if the quoting is unbalanced."""
-    lexer = shlex.shlex(text, posix=False, punctuation_chars=";&|()<>\n")
-    lexer.whitespace = " \t\r"
-    lexer.whitespace_split = True
-    lexer.commenters = ""
-    try:
-        return list(lexer)
-    except ValueError:
-        return None
+    tokens = []
+    end = 0
+    for match in SHELL_TOKEN.finditer(text):
+        if match.start() != end:
+            return None
+        end = match.end()
+        token = match.group()
+        if token.strip(" \t\r"):
+            tokens.append(token)
+    return tokens if end == len(text) else None
 
 
-def simple_commands(command, depth=0):
+def shell_operand(words, start):
+    """Index and kind of the script or command supplied to a shell."""
+    options = iter(range(start + 1, len(words)))
+    for i in options:
+        word = words[i]
+        if word == "--":
+            return i + 1, False
+        if re.fullmatch(r"-[a-zA-Z]*c[a-zA-Z]*", word):
+            return i + 1, True
+        if word in {"-o", "+o", "-O", "+O", "--rcfile", "--init-file"}:
+            next(options, None)
+        elif not word.startswith(("-", "+")):
+            return i, False
+    return len(words), False
+
+
+def simple_commands(command, depth=0, scope=(), executable=True):
     """Split shell text into simple commands: lists of unquoted words. Nested shells
     (sh -c, eval, $(...), backticks, <(...)) are expanded into further commands."""
     command = join_lines(command)
@@ -268,30 +295,53 @@ def simple_commands(command, depth=0):
                 line_tokens = [t for t in re.split(r"\s+|(?=[;&|()<>])|(?<=[;&|()<>])", line.replace("'", " ").replace('"', " ")) if t]
             tokens += line_tokens + ["\n"]
     commands, current, nested = [], [], substitutions(command) if depth < 4 else []
+    current_scope = scope
     for tok in tokens:
         if tok in SEPARATORS or (tok in RESERVED and not current) or (tok and set(tok) <= set(";&|()\n")):
             if current:
-                commands.append(current)
+                commands.append((current, current_scope))
             current = []
+            for separator in tok:
+                if separator == "(":
+                    current_scope += (object(),)
+                elif separator == ")" and current_scope != scope:
+                    current_scope = current_scope[:-1]
             continue
-        literal = len(tok) >= 2 and tok[0] == "'" and tok[-1] == "'"
-        word = tok[1:-1] if literal or (len(tok) >= 2 and tok[0] == '"' and tok[-1] == '"') else re.sub(r"(?<!\\)['\"]", "", tok)
+        literal = bool(re.fullmatch(r"'[^']*'", tok))
+        word = tok
+        if any(quote in tok for quote in ("'", '"', "\\")):
+            try:
+                word, = shlex.split(tok)
+            except ValueError:
+                pass
         if not literal and depth < 4:
             for inner in re.findall(r"\$\(((?:[^()]|\([^()]*\))*)\)|`([^`]*)`", word):
                 nested.append(inner[0] or inner[1])
         current.append(word)
     if current:
-        commands.append(current)
+        commands.append((current, current_scope))
     result = []
-    for words in commands:
-        result.append(words)
+    for words, current_scope in commands:
+        result.append((words, current_scope, executable))
+        start, prog = program(words)
+        payload = start + 3
+        if executable and depth < 4 and prog == "long-run" and words[start + 1:start + 2] == ["start"] and payload < len(words):
+            args = words[payload:]
+            command = args[0] if len(args) == 1 and " " in args[0] else shlex.join(args)
+            result.extend(simple_commands(command, depth + 1, current_scope + (object(),)))
         for i, w in enumerate(words):
-            if os.path.basename(w) in SHELLS - {"source", "."} and depth < 4:
-                for arg in words[i + 1:]:
-                    if not arg.startswith("-") and (" " in arg or ";" in arg or os.path.basename(w) == "eval"):
-                        result.extend(simple_commands(arg, depth + 1))
+            shell = os.path.basename(w)
+            if shell in SHELLS - {"source", "."} and depth < 4:
+                operand, is_command = shell_operand(words, i)
+                for j in range(i + 1, len(words)):
+                    arg = words[j]
+                    actual = executable and i == start and (shell == "eval" or (j == operand and is_command))
+                    # Keep examining the other shell arguments for the existing conservative rules.
+                    legacy = not arg.startswith("-") and (" " in arg or ";" in arg or shell == "eval")
+                    if legacy or actual:
+                        result.extend(simple_commands(arg, depth + 1, current_scope + (object(),), actual))
     for inner in nested:
-        result.extend(simple_commands(inner, depth + 1))
+        result.extend(simple_commands(inner, depth + 1, scope + (object(),), executable))
     return result
 
 
@@ -467,6 +517,35 @@ def check_bash_writes(words, start, cwd, role, write_rules):
                 deny(message)
 
 
+def check_long_run(words, start, cwd):
+    word = os.path.expanduser(words[start])
+    if "/" in word:
+        path = os.path.join(cwd, word)
+    elif word == "long-run":
+        env = dict(os.environ)
+        for prefix in words[:start]:
+            if prefix.startswith("PATH="):
+                env["PATH"] = prefix[5:]
+        search = os.pathsep.join(os.path.join(cwd, d) for d in os.get_exec_path(env))
+        path = shutil.which(word, path=search)
+        if path is None:
+            return
+    else:
+        return
+    real = os.path.realpath(path)
+    parent = os.path.realpath(os.path.dirname(path))
+    root_script = os.path.join(ROOT, "harness", "long-run")
+    named_launcher = os.path.basename(path) == "long-run" and "harness" in {
+        os.path.basename(os.path.dirname(os.path.normpath(path))), os.path.basename(parent),
+    }
+    resolved_launcher = os.path.basename(real) == "long-run" and os.path.basename(os.path.dirname(real)) == "harness"
+    if (named_launcher or resolved_launcher) and (
+        real != root_script or (named_launcher and parent != os.path.dirname(root_script))
+    ):
+        replacement = shlex.join([root_script, *words[start + 1:]])
+        deny("workers use the root checkout's long-run (ADR-0160). Run this in the item worktree: " + replacement)
+
+
 def check_bash(event, role):
     inp = event.get("tool_input") or {}
     raw = inp.get("command") or ""
@@ -485,7 +564,13 @@ def check_bash(event, role):
         (True, None if role in PRIVILEGED_ROLES else RULES_PROTECTED, RULES_MESSAGE),
         (True, None if role in PRIVILEGED_ROLES else HARNESS_PROTECTED, HARNESS_MESSAGE),
     ]
-    for words in commands:
+    scope_cwds = {(): cwd}
+    for words, scope, executable in commands:
+        # Only the long-run rule uses shell-local directories. Keep the existing
+        # conservative directory tracking for the other rules.
+        for depth in range(1, len(scope) + 1):
+            scope_cwds.setdefault(scope[:depth], scope_cwds[scope[:depth - 1]])
+        command_cwd = scope_cwds[scope]
         start, prog = program(words)
         if not prog:
             # Only assignments and redirections: `> file` still truncates the file.
@@ -497,12 +582,21 @@ def check_bash(event, role):
             check_bash_writes(words, len(words), cwd, role, write_rules)
             targets = [a for i, a in enumerate(args) if not redirection(a) and not (i and redirection(args[i - 1]) and not re.search(r"&\d$", args[i - 1]))]
             targets = [a for a in targets if a not in {"-L", "-P", "-e", "-@", "--"}]
-            cwd = os.path.normpath(os.path.join(cwd, os.path.expanduser(targets[-1] if targets else "~")))
+            target = os.path.expanduser(targets[-1] if targets else "~")
+            cwd = os.path.normpath(os.path.join(cwd, target))
+            scope_cwds[scope] = os.path.normpath(os.path.join(command_cwd, target))
             if is_implementer(role) and HOLDOUT_PATH.search(rel(cwd, cwd) + "/"):
                 deny("implementers must not enter the holdout (PROMPT.md §7.4).")
             continue
         if words[start].startswith("$") or words[start].startswith("`"):
             deny("the program of a command must be written out, not taken from a variable or substitution, so that it can be checked.")
+
+        if role in LONG_RUN_ROLES and executable:
+            check_long_run(words, start, command_cwd)
+            if prog in SHELLS - {"eval", "source", "."}:
+                operand, is_command = shell_operand(words, start)
+                if operand < len(words) and not is_command:
+                    check_long_run(words, operand, command_cwd)
 
         # -- prohibited programs, wherever they stand in the command (after find -exec, wrappers, ...)
         if prog == "git":

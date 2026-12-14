@@ -66,6 +66,16 @@ change stops the run immediately. Two answer
 failures at one step end the run stuck with the role and both causes.
 `harness/tests/test_dispatch.py` exercises the runner and driver.
 
+## Worker long commands
+
+From the item worktree, use the absolute path to the root checkout's
+`harness/long-run` printed before the task for every invocation. The
+worker hook refuses direct calls to another copy and prints the replacement
+command. The script loads its helpers alongside itself and stores run
+files under the item's `.harness/long-run/`, including when the branch
+predates the protocol. Tests started by `make test` or `make check` can
+exercise the worktree's own script.
+
 ## Codex long-run protocol, version 1
 
 The runner gives a Codex session a private Unix sequenced-packet socket in

@@ -12,6 +12,7 @@ not to be retried; the cases below stand for it.
 import json
 import os
 import shutil
+import shlex
 import subprocess
 import sys
 import tempfile
@@ -89,7 +90,11 @@ FABLE_COMMANDS = ["make build", "make check", "make test", "make conform FILTER=
 FABLE_CASES = (
     [(DENY, role, bash(command), "%s runs %s" % (role, command), FABLE) for role in ("planner", "spec-author", "reviewer") for command in FABLE_COMMANDS]
     + [(ALLOW, role, bash(command), "%s runs %s" % (role, command)) for role in ("runner", "probe-author", "")
-       for command in FABLE_COMMANDS if "conform" not in command or role != "implementer"]
+       for command in FABLE_COMMANDS if role != "probe-author" or not command.startswith("harness/long-run ")]
+    + [(ALLOW, "probe-author", bash(shlex.quote(os.path.join(ROOT, "harness/long-run")) + " start make check"),
+        "probe-author starts through root long-run"),
+       (DENY, "probe-author", bash("harness/long-run start make check"), "probe-author starts through worktree long-run",
+        shlex.quote(os.path.join(ROOT, "harness/long-run")) + " start make check")]
     + [(ALLOW, "implementer", bash(command), "implementer runs %s" % command) for command in ("make build", "tools/build Foundation", "swift build", "swift test --filter X")]
     + [(ALLOW, "reviewer", bash("git diff main...item/Foundation_NSSet -- . ':!conformance/goldens'"), "reviewer reads the diff"),
        (ALLOW, "spec-author", bash("cat Makefile && grep -n conform tools/build"), "a Fable role reads the judges")]
@@ -434,6 +439,33 @@ CASES += [
     (DENY, "implementer", tool("Glob", pattern="oracle/queue/*.json", path="oracle/OracleHost"), "implementer Glob pattern naming the queue", READ),
     (ALLOW, "probe-author", tool("Read", file_path="oracle/queue/000000000000001-0a.json"), "probe author reads a queued job"),
 ]
+
+
+ROOT_LONG_RUN = os.path.join(ROOT, "harness", "long-run")
+ITEM_LONG_RUN = os.path.join(ITEM, "harness", "long-run")
+RUN_ARGS = ['start', 'sample', 'printf \'%s\' "two words"']
+REPLACEMENT = shlex.join([ROOT_LONG_RUN, *RUN_ARGS])
+ITEM_COMMAND = shlex.join(["./harness/long-run", *RUN_ARGS])
+for role in ("implementer", "probe-author"):
+    for cwd, command in [
+        (ITEM, ITEM_COMMAND),
+        (ROOT, shlex.join([ITEM_LONG_RUN, *RUN_ARGS])),
+        (ROOT, f"cd {shlex.quote(ITEM)} && {ITEM_COMMAND}"),
+        (ITEM, shlex.join(["bash", "-lc", ITEM_COMMAND])),
+        (ROOT, shlex.join(["bash", "-c", f"cd {shlex.quote(ITEM)} && {ITEM_COMMAND}"])),
+        (ITEM, shlex.join(["bash", "./harness/long-run", *RUN_ARGS])),
+        (ITEM, shlex.join(["bash", "-o", "pipefail", "-c", ITEM_COMMAND])),
+        (ITEM, shlex.join([ROOT_LONG_RUN, "start", "outer", ITEM_COMMAND])),
+        (ITEM, f"(cd {shlex.quote(ROOT)}) && {ITEM_COMMAND}"),
+    ]:
+        CASES.append((DENY, role, at(bash(command), cwd), f"worktree long-run: {command}", REPLACEMENT))
+    for command in (REPLACEMENT, shlex.join(["bash", "-c", REPLACEMENT]),
+                    "make test", "make check", f"echo {ITEM_COMMAND}"):
+        CASES.append((ALLOW, role, at(bash(command), ITEM), f"allowed worker command: {command}"))
+
+for role in ("planner", "reviewer"):
+    for command in (REPLACEMENT, ITEM_COMMAND):
+        CASES.append((DENY, role, at(bash(command), ITEM), f"Fable long-run: {command}", FABLE))
 
 
 def main():

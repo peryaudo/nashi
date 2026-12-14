@@ -48,8 +48,11 @@ alive() {
 case "$verb" in
   start)
     [ $# -ge 1 ] || usage
+    # Helpers belong to the invoked script's checkout. Only run state uses the caller's worktree.
+    script="$(realpath -- "$0")" || exit 1
+    helpers="${script%/*}"
     if [ -n "${NASHI_LONG_RUN_SOCKET:-}" ]; then
-        exec python3 "$(dirname "$0")/long_run_client.py" "$name" "$@"
+        exec python3 "$helpers/long_run_client.py" "$name" "$@"
     fi
     mkdir -p "$dir" || exit 1
     exec 9>> "$dir/lock" || exit 1
@@ -57,9 +60,9 @@ case "$verb" in
     if [ $# -eq 1 ] && [[ "$1" == *" "* ]] && [ ! -e "$1" ]; then set -- bash -c "$1"; fi
     rm -f "$dir/exit" "$dir/limit" && : > "$dir/pid" && : > "$dir/out" || exit 1
     if [ "${NASHI_LONG_RUN_SUPERVISED:-}" = 1 ]; then
-        exec python3 "$(dirname "$0")/long_run_worker.py" "$dir" "$@" 8>&1 > "$dir/out" 2>&1 < /dev/null
+        exec python3 "$helpers/long_run_worker.py" "$dir" "$@" 8>&1 > "$dir/out" 2>&1 < /dev/null
     fi
-    setsid python3 "$(dirname "$0")/long_run_worker.py" "$dir" "$@" > "$dir/out" 2>&1 < /dev/null &
+    setsid python3 "$helpers/long_run_worker.py" "$dir" "$@" > "$dir/out" 2>&1 < /dev/null &
     launcher=$!
     for _ in $(seq 100); do
         [ -s "$dir/pid" ] && break

@@ -217,6 +217,15 @@ def codex_command(role, front, schema_file, answer_file, session=None, *, cwd=RO
     return command
 
 
+def worker_task(role, task):
+    if role not in {"implementer", "probe-author"}:
+        return task
+    script = shlex.quote(os.path.join(ROOT, "harness", "long-run"))
+    return (f"From inside the item worktree, run long commands with the root checkout's "
+            f"`{script} start <name> '<command>'` and repeat "
+            f"`{script} wait <name>` until it prints state=exited.\n\n{task}")
+
+
 def codex_task(role, body, task):
     with open(os.path.join(ROOT, "CLAUDE.md")) as f:
         rules = f.read()
@@ -224,7 +233,7 @@ def codex_task(role, body, task):
             "and your role's definition follow; both bind you for the whole session. A hook checks every command and "
             "patch of yours against them and rejects what they forbid: when it does, do not look for another way to "
             "the same thing.\n\n# Standing instructions (CLAUDE.md)\n\n%s\n\n# Your role (nashi-%s)\n\n%s\n\n# Task\n\n%s\n"
-            % (rules.strip(), role, body, task))
+            % (rules.strip(), role, body, worker_task(role, task)))
 
 
 def child_env(role):
@@ -525,7 +534,7 @@ def claude_answer(done, schema):
 
 def run_claude(role, front, schema, task, cleanup, deadline, saved_session=None):
     session = saved_session
-    prompt = task
+    prompt = worker_task(role, task)
     for turn in range(MAX_CONTINUATIONS + 1):
         command = claude_command(role, front, schema, session)
         done, results, waited = run_session(command, prompt, role, cleanup, deadline)

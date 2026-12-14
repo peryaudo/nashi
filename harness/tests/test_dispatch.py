@@ -17,6 +17,7 @@ import io
 import json
 import os
 import shutil
+import shlex
 import signal
 import subprocess
 import sys
@@ -3713,6 +3714,34 @@ echo '{"result":"reviewed"}'
         step = json.loads(Path(self.root, "steps.jsonl").read_bytes())
         self.assertEqual((step["role"], step["item"], step["ok"]), ("reviewer", None, True))
 
+    def test_worker_tasks_name_the_root_long_run_in_both_harnesses(self):
+        root = Path(self.root)
+        write(root / ".claude/agents/nashi-probe-author.md",
+              "---\nname: nashi-probe-author\nmodel: claude-opus-5-5\n---\n\nAuthor.\n")
+        fake = """#!/usr/bin/env python3
+import json, sys
+from pathlib import Path
+Path("prompt").write_text(sys.stdin.read())
+if "-o" in sys.argv:
+    Path(sys.argv[sys.argv.index("-o") + 1]).write_text("done")
+else:
+    print(json.dumps({"result": "done"}))
+"""
+        for program, role in (("claude", "probe-author"), ("codex", "implementer")):
+            with self.subTest(program=program):
+                write(root / program, fake, 0o755)
+                ran = self.run_it(role, stdin="Do the worker task.", env={
+                    "PATH": self.root + os.pathsep + os.environ["PATH"],
+                    "NASHI_CODEX_SANDBOX": "off",
+                })
+                self.assertEqual(ran.returncode, 0, ran.stderr)
+                prompt = (root / "prompt").read_text()
+                preamble, task = prompt.split("Do the worker task.")
+                script = shlex.quote(str(root / "harness/long-run"))
+                self.assertIn(f"`{script} start <name>", preamble)
+                self.assertIn(f"`{script} wait <name>", preamble)
+                self.assertEqual(task.strip(), "")
+
     def test_both_harnesses_fail_and_reap_children_at_the_step_cap(self):
         for program, role in (("claude", "reviewer"), ("codex", "implementer")):
             with self.subTest(program=program):
@@ -4411,6 +4440,55 @@ class CodexHookTest(unittest.TestCase):
                 ran = self.hook(event)
                 self.assertEqual(ran.returncode, 2, ran.stderr)
                 self.assertIn(word, ran.stderr)
+
+    def test_workers_use_root_long_run(self):
+        script = os.path.join(ROOT, "harness", "long-run")
+        local = "./harness/long-run"
+        args = ['start', 'sample', 'printf \'%s\' "two words"']
+        replacement = shlex.join([script, *args])
+        command = shlex.join([local, *args])
+        for role in ("implementer", "probe-author"):
+            for event in (
+                self.bash(command, cwd=self.WT),
+                self.bash(shlex.join([os.path.join(self.WT, local), *args])),
+                self.bash(f"cd {shlex.quote(self.WT)} && {command}"),
+                self.bash(shlex.join(["bash", "-c", command]), cwd=self.WT),
+                {"tool_name": "exec_command", "cwd": ROOT,
+                 "tool_input": {"command": ["bash", "-lc", command], "workdir": self.WT}},
+            ):
+                with self.subTest(role=role, event=event):
+                    result = self.hook(event, role)
+                    self.assertEqual(result.returncode, 2)
+                    self.assertTrue(result.stderr.endswith(replacement + "\n"), result.stderr)
+            for allowed in (replacement, shlex.join(["bash", "-c", replacement]), "make test", "make check"):
+                with self.subTest(role=role, allowed=allowed):
+                    result = self.hook(self.bash(allowed, cwd=self.WT), role)
+                    self.assertEqual((result.returncode, result.stderr), (0, ""))
+
+        for role in ("planner", "reviewer"):
+            for blocked in (replacement, command):
+                with self.subTest(role=role, blocked=blocked):
+                    result = self.hook(self.bash(blocked, cwd=self.WT), role)
+                    self.assertEqual(result.returncode, 2)
+                    self.assertIn("run no build, test, or oracle request", result.stderr)
+
+    def test_worker_hook_resolves_long_run_through_path_and_symlinks(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            worktree = Path(scratch)
+            script = worktree / "harness/long-run"
+            script.parent.mkdir()
+            script.touch(mode=0o755)
+            (worktree / "launcher").symlink_to(script)
+            root_script = os.path.join(ROOT, "harness", "long-run")
+            (worktree / "root-launcher").symlink_to(root_script)
+            for command in ("PATH=harness long-run wait test", "./launcher wait test"):
+                with self.subTest(command=command):
+                    result = self.hook(self.bash(command, cwd=scratch))
+                    self.assertEqual(result.returncode, 2)
+                    self.assertTrue(result.stderr.endswith(shlex.join([root_script, "wait", "test"]) + "\n"),
+                                    result.stderr)
+            result = self.hook(self.bash("./root-launcher wait test", cwd=scratch))
+            self.assertEqual((result.returncode, result.stderr), (0, ""))
 
     def test_the_hook_fails_closed(self):
         cases = [

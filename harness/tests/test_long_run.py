@@ -101,6 +101,8 @@ else:
         command = "test -f local-input || exit 9; touch ../build-output && " + (
             "until [ -f ../release ]; do sleep 0.05; done; echo finished; exit 7")
     elif case == "wait":
+        assert f"`{script} start <name>" in prompt, prompt
+        assert f"`{script} wait <name>" in prompt, prompt
         command = ("until [ -f release ]; do sleep 0.05; done; echo finished; exit 7")
     elif case == "early":
         command = "sleep 1; echo finished; exit 7"
@@ -455,6 +457,13 @@ class AgentLongRunTest(unittest.TestCase):
                 subprocess.run(["git", "init", "-q", repo], check=True)
                 start_cwd = repo
                 workspace = Path(HARNESS).parent
+            if case == "subdirectory":
+                stale = repo / "harness"
+                stale.mkdir()
+                for name in ("long-run", "long_run_client.py", "long_run_worker.py"):
+                    script = stale / name
+                    script.write_text("#!/bin/sh\nexit 99\n")
+                    script.chmod(0o755)
             env = dict(os.environ, PATH=str(root) + os.pathsep + os.environ["PATH"],
                        NASHI_CODEX_SANDBOX=sandbox, TEST_CASE=case, TEST_LONG_RUN=LONG_RUN,
                        TEST_REPO=str(repo), NASHI_RUN_DIR=str(root), NASHI_LONG_RUN_LIMIT_S="15",
