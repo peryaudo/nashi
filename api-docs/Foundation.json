@@ -79281,7 +79281,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/addobserver(_:forkeypath:options:context:)",
-      "area": "Foundation/KVO"
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/KVO/compile_NSObject_addObserver_forKeyPath_options_context"
     },
     {
       "name": "NSObject.removeObserver(_:forKeyPath:)",
@@ -79290,7 +79291,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/removeobserver(_:forkeypath:)",
-      "area": "Foundation/KVO"
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/KVO/compile_NSObject_removeObserver_forKeyPath"
     },
     {
       "name": "NSObject.removeObserver(_:forKeyPath:context:)",
@@ -79307,7 +79309,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/removeobserver(_:forkeypath:context:)",
-      "area": "Foundation/KVO"
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/KVO/compile_NSObject_removeObserver_forKeyPath_context"
     },
     {
       "name": "NSObject.observeValue(forKeyPath:of:change:context:)",
@@ -79316,7 +79319,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/observevalue(forkeypath:of:change:context:)",
-      "area": "Foundation/KVO"
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/KVO/compile_NSObject_observeValue_forKeyPath_of_change_context"
     },
     {
       "name": "NSObject.willChangeValue(forKey:)",
@@ -79325,7 +79329,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/willchangevalue(forkey:)",
-      "area": "Foundation/KVO"
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/KVO/compile_NSObject_willChangeValue_forKey"
     },
     {
       "name": "NSObject.didChangeValue(forKey:)",
@@ -79334,7 +79339,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/didchangevalue(forkey:)",
-      "area": "Foundation/KVO"
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/KVO/compile_NSObject_didChangeValue_forKey"
     },
     {
       "name": "NSObject.willChange(_:valuesAt:forKey:)",
@@ -79343,7 +79349,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/willchange(_:valuesat:forkey:)",
-      "area": "Foundation/KVO"
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/KVO/compile_NSObject_willChange_valuesAt_forKey"
     },
     {
       "name": "NSObject.didChange(_:valuesAt:forKey:)",
@@ -79352,7 +79359,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/didchange(_:valuesat:forkey:)",
-      "area": "Foundation/KVO"
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/KVO/compile_NSObject_didChange_valuesAt_forKey"
     },
     {
       "name": "NSObject.willChangeValue(forKey:withSetMutation:using:)",
@@ -79361,7 +79369,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/willchangevalue(forkey:withsetmutation:using:)",
-      "area": "Foundation/KVO"
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/KVO/compile_NSObject_willChangeValue_forKey_withSetMutation_using"
     },
     {
       "name": "NSObject.didChangeValue(forKey:withSetMutation:using:)",
@@ -79370,7 +79379,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/didchangevalue(forkey:withsetmutation:using:)",
-      "area": "Foundation/KVO"
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/KVO/compile_NSObject_didChangeValue_forKey_withSetMutation_using"
     },
     {
       "name": "NSObject.automaticallyNotifiesObservers(forKey:)",
@@ -79379,7 +79389,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)",
-      "area": "Foundation/KVO"
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/KVO/compile_NSObject_automaticallyNotifiesObservers_forKey"
     },
     {
       "name": "NSObject.keyPathsForValuesAffectingValue(forKey:)",
@@ -79396,7 +79407,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)",
-      "area": "Foundation/KVO"
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/KVO/compile_NSObject_keyPathsForValuesAffectingValue_forKey"
     },
     {
       "name": "NSObject.observationInfo",
@@ -79405,7 +79417,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/observationinfo",
-      "area": "Foundation/KVO"
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/KVO/compile_NSObject_observationInfo"
     },
     {
       "name": "_KeyValueCodingAndObserving",
@@ -79414,7 +79427,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Foundation/NSObject.swift",
-      "area": "Foundation/KVO"
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/KVO/compile_protocol__KeyValueCodingAndObserving"
     },
     {
       "name": "NSObject:_KeyValueCodingAndObserving",
@@ -79423,7 +79437,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Foundation/NSObject.swift",
-      "area": "Foundation/KVO"
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/KVO/compile_NSObject_conforms__keyvaluecodingandobserving"
     },
     {
       "name": "_KeyValueCodingAndObserving.observe(_:options:changeHandler:)",
@@ -79440,7 +79455,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/observe(_:options:changehandler:)",
-      "area": "Foundation/KVO"
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/KVO/compile__KeyValueCodingAndObserving_observe_options_changeHandler"
     },
     {
       "name": "_KeyValueCodingAndObserving.willChangeValue(for:)",
@@ -79457,7 +79473,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/willchangevalue(for:)",
-      "area": "Foundation/KVO"
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/KVO/compile__KeyValueCodingAndObserving_willChangeValue_for"
     },
     {
       "name": "_KeyValueCodingAndObserving.didChangeValue(for:)",
@@ -79474,7 +79491,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/didchangevalue(for:)",
-      "area": "Foundation/KVO"
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/KVO/compile__KeyValueCodingAndObserving_didChangeValue_for"
     },
     {
       "name": "_KeyValueCodingAndObserving.willChange(_:valuesAt:for:)",
@@ -79491,7 +79509,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/willchange(_:valuesat:for:)",
-      "area": "Foundation/KVO"
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/KVO/compile__KeyValueCodingAndObserving_willChange_valuesAt_for"
     },
     {
       "name": "_KeyValueCodingAndObserving.didChange(_:valuesAt:for:)",
@@ -79508,7 +79527,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/didchange(_:valuesat:for:)",
-      "area": "Foundation/KVO"
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/KVO/compile__KeyValueCodingAndObserving_didChange_valuesAt_for"
     },
     {
       "name": "_KeyValueCodingAndObserving.willChangeValue(for:withSetMutation:using:)",
@@ -79525,7 +79545,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/willchangevalue(for:withsetmutation:using:)",
-      "area": "Foundation/KVO"
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/KVO/compile__KeyValueCodingAndObserving_willChangeValue_for_withSetMutation_using"
     },
     {
       "name": "_KeyValueCodingAndObserving.didChangeValue(for:withSetMutation:using:)",
@@ -79542,7 +79563,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/didchangevalue(for:withsetmutation:using:)",
-      "area": "Foundation/KVO"
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/KVO/compile__KeyValueCodingAndObserving_didChangeValue_for_withSetMutation_using"
     },
     {
       "name": "NSKeyValueChange.setting",
@@ -79559,7 +79581,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyvaluechange/setting",
-      "area": "Foundation/KVO"
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/KVO/compile_NSKeyValueChange_setting"
     },
     {
       "name": "NSKeyValueChange.insertion",
@@ -79576,7 +79599,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyvaluechange/insertion",
-      "area": "Foundation/KVO"
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/KVO/compile_NSKeyValueChange_insertion"
     },
     {
       "name": "NSKeyValueChange.removal",
@@ -79593,7 +79617,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyvaluechange/removal",
-      "area": "Foundation/KVO"
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/KVO/compile_NSKeyValueChange_removal"
     },
     {
       "name": "NSKeyValueChange.replacement",
@@ -79610,7 +79635,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyvaluechange/replacement",
-      "area": "Foundation/KVO"
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/KVO/compile_NSKeyValueChange_replacement"
     },
     {
       "name": "NSKeyValueChange.init(rawValue:)",
@@ -79627,7 +79653,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyvaluechange/init(rawvalue:)",
-      "area": "Foundation/KVO"
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/KVO/compile_NSKeyValueChange_init_rawValue"
     },
     {
       "name": "NSKeyValueSetMutationKind.union",
@@ -79644,7 +79671,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyvaluesetmutationkind/union",
-      "area": "Foundation/KVO"
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/KVO/compile_NSKeyValueSetMutationKind_union"
     },
     {
       "name": "NSKeyValueSetMutationKind.minus",
@@ -79661,7 +79689,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyvaluesetmutationkind/minus",
-      "area": "Foundation/KVO"
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/KVO/compile_NSKeyValueSetMutationKind_minus"
     },
     {
       "name": "NSKeyValueSetMutationKind.intersect",
@@ -79678,7 +79707,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyvaluesetmutationkind/intersect",
-      "area": "Foundation/KVO"
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/KVO/compile_NSKeyValueSetMutationKind_intersect"
     },
     {
       "name": "NSKeyValueSetMutationKind.set",
@@ -79695,7 +79725,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyvaluesetmutationkind/set",
-      "area": "Foundation/KVO"
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/KVO/compile_NSKeyValueSetMutationKind_set"
     },
     {
       "name": "NSKeyValueSetMutationKind.init(rawValue:)",
@@ -79712,7 +79743,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyvaluesetmutationkind/init(rawvalue:)",
-      "area": "Foundation/KVO"
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/KVO/compile_NSKeyValueSetMutationKind_init_rawValue"
     },
     {
       "name": "NSKeyValueObservingOptions.new",
@@ -79729,7 +79761,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyvalueobservingoptions/new",
-      "area": "Foundation/KVO"
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/KVO/compile_NSKeyValueObservingOptions_new"
     },
     {
       "name": "NSKeyValueObservingOptions.old",
@@ -79746,7 +79779,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyvalueobservingoptions/old",
-      "area": "Foundation/KVO"
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/KVO/compile_NSKeyValueObservingOptions_old"
     },
     {
       "name": "NSKeyValueObservingOptions.initial",
@@ -79763,7 +79797,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyvalueobservingoptions/initial",
-      "area": "Foundation/KVO"
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/KVO/compile_NSKeyValueObservingOptions_initial"
     },
     {
       "name": "NSKeyValueObservingOptions.prior",
@@ -79780,7 +79815,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyvalueobservingoptions/prior",
-      "area": "Foundation/KVO"
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/KVO/compile_NSKeyValueObservingOptions_prior"
     },
     {
       "name": "NSKeyValueObservingOptions.init(rawValue:)",
@@ -79797,7 +79833,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyvalueobservingoptions/init(rawvalue:)",
-      "area": "Foundation/KVO"
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/KVO/compile_NSKeyValueObservingOptions_init_rawValue"
     },
     {
       "name": "NSKeyValueChangeKey.indexesKey",
@@ -79814,7 +79851,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyvaluechangekey/indexeskey",
-      "area": "Foundation/KVO"
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/KVO/compile_NSKeyValueChangeKey_indexesKey"
     },
     {
       "name": "NSKeyValueChangeKey.kindKey",
@@ -79831,7 +79869,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyvaluechangekey/kindkey",
-      "area": "Foundation/KVO"
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/KVO/compile_NSKeyValueChangeKey_kindKey"
     },
     {
       "name": "NSKeyValueChangeKey.newKey",
@@ -79848,7 +79887,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyvaluechangekey/newkey",
-      "area": "Foundation/KVO"
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/KVO/compile_NSKeyValueChangeKey_newKey"
     },
     {
       "name": "NSKeyValueChangeKey.notificationIsPriorKey",
@@ -79865,7 +79905,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyvaluechangekey/notificationispriorkey",
-      "area": "Foundation/KVO"
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/KVO/compile_NSKeyValueChangeKey_notificationIsPriorKey"
     },
     {
       "name": "NSKeyValueChangeKey.oldKey",
@@ -79882,7 +79923,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyvaluechangekey/oldkey",
-      "area": "Foundation/KVO"
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/KVO/compile_NSKeyValueChangeKey_oldKey"
     },
     {
       "name": "NSKeyValueChangeKey.init(rawValue:)",
@@ -79899,7 +79941,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyvaluechangekey/init(rawvalue:)",
-      "area": "Foundation/KVO"
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/KVO/compile_NSKeyValueChangeKey_init_rawValue"
     },
     {
       "name": "NSKeyValueChange:BitwiseCopyable",
@@ -79916,7 +79959,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyvaluechange",
-      "area": "Foundation/KVO"
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/KVO/compile_NSKeyValueChange_conforms_bitwisecopyable"
     },
     {
       "name": "NSKeyValueChange:Equatable",
@@ -79933,7 +79977,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyvaluechange",
-      "area": "Foundation/KVO"
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/KVO/compile_NSKeyValueChange_conforms_equatable"
     },
     {
       "name": "NSKeyValueChange:Hashable",
@@ -79950,7 +79995,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyvaluechange",
-      "area": "Foundation/KVO"
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/KVO/compile_NSKeyValueChange_conforms_hashable"
     },
     {
       "name": "NSKeyValueChange:RawRepresentable",
@@ -79967,7 +80013,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyvaluechange",
-      "area": "Foundation/KVO"
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/KVO/compile_NSKeyValueChange_conforms_rawrepresentable"
     },
     {
       "name": "NSKeyValueChange:Sendable",
@@ -79984,7 +80031,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyvaluechange",
-      "area": "Foundation/KVO"
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/KVO/compile_NSKeyValueChange_conforms_sendable"
     },
     {
       "name": "NSKeyValueChange:SendableMetatype",
@@ -80001,7 +80049,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyvaluechange",
-      "area": "Foundation/KVO"
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/KVO/compile_NSKeyValueChange_conforms_sendablemetatype"
     },
     {
       "name": "NSKeyValueSetMutationKind:BitwiseCopyable",
@@ -80018,7 +80067,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyvaluesetmutationkind",
-      "area": "Foundation/KVO"
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/KVO/compile_NSKeyValueSetMutationKind_conforms_bitwisecopyable"
     },
     {
       "name": "NSKeyValueSetMutationKind:Equatable",
@@ -80035,7 +80085,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyvaluesetmutationkind",
-      "area": "Foundation/KVO"
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/KVO/compile_NSKeyValueSetMutationKind_conforms_equatable"
     },
     {
       "name": "NSKeyValueSetMutationKind:Hashable",
@@ -80052,7 +80103,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyvaluesetmutationkind",
-      "area": "Foundation/KVO"
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/KVO/compile_NSKeyValueSetMutationKind_conforms_hashable"
     },
     {
       "name": "NSKeyValueSetMutationKind:RawRepresentable",
@@ -80069,7 +80121,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyvaluesetmutationkind",
-      "area": "Foundation/KVO"
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/KVO/compile_NSKeyValueSetMutationKind_conforms_rawrepresentable"
     },
     {
       "name": "NSKeyValueSetMutationKind:Sendable",
@@ -80086,7 +80139,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyvaluesetmutationkind",
-      "area": "Foundation/KVO"
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/KVO/compile_NSKeyValueSetMutationKind_conforms_sendable"
     },
     {
       "name": "NSKeyValueSetMutationKind:SendableMetatype",
@@ -80103,7 +80157,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyvaluesetmutationkind",
-      "area": "Foundation/KVO"
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/KVO/compile_NSKeyValueSetMutationKind_conforms_sendablemetatype"
     },
     {
       "name": "NSKeyValueObservingOptions:BitwiseCopyable",
@@ -80120,7 +80175,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyvalueobservingoptions",
-      "area": "Foundation/KVO"
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/KVO/compile_NSKeyValueObservingOptions_conforms_bitwisecopyable"
     },
     {
       "name": "NSKeyValueObservingOptions:Equatable",
@@ -80137,7 +80193,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyvalueobservingoptions",
-      "area": "Foundation/KVO"
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/KVO/compile_NSKeyValueObservingOptions_conforms_equatable"
     },
     {
       "name": "NSKeyValueObservingOptions:ExpressibleByArrayLiteral",
@@ -80154,7 +80211,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyvalueobservingoptions",
-      "area": "Foundation/KVO"
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/KVO/compile_NSKeyValueObservingOptions_conforms_expressiblebyarrayliteral"
     },
     {
       "name": "NSKeyValueObservingOptions:OptionSet",
@@ -80171,7 +80229,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyvalueobservingoptions",
-      "area": "Foundation/KVO"
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/KVO/compile_NSKeyValueObservingOptions_conforms_optionset"
     },
     {
       "name": "NSKeyValueObservingOptions:RawRepresentable",
@@ -80188,7 +80247,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyvalueobservingoptions",
-      "area": "Foundation/KVO"
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/KVO/compile_NSKeyValueObservingOptions_conforms_rawrepresentable"
     },
     {
       "name": "NSKeyValueObservingOptions:Sendable",
@@ -80205,7 +80265,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyvalueobservingoptions",
-      "area": "Foundation/KVO"
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/KVO/compile_NSKeyValueObservingOptions_conforms_sendable"
     },
     {
       "name": "NSKeyValueObservingOptions:SendableMetatype",
@@ -80222,7 +80283,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyvalueobservingoptions",
-      "area": "Foundation/KVO"
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/KVO/compile_NSKeyValueObservingOptions_conforms_sendablemetatype"
     },
     {
       "name": "NSKeyValueObservingOptions:SetAlgebra",
@@ -80239,7 +80301,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyvalueobservingoptions",
-      "area": "Foundation/KVO"
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/KVO/compile_NSKeyValueObservingOptions_conforms_setalgebra"
     },
     {
       "name": "NSKeyValueChangeKey:Equatable",
@@ -80256,7 +80319,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyvaluechangekey",
-      "area": "Foundation/KVO"
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/KVO/compile_NSKeyValueChangeKey_conforms_equatable"
     },
     {
       "name": "NSKeyValueChangeKey:Hashable",
@@ -80273,7 +80337,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyvaluechangekey",
-      "area": "Foundation/KVO"
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/KVO/compile_NSKeyValueChangeKey_conforms_hashable"
     },
     {
       "name": "NSKeyValueChangeKey:RawRepresentable",
@@ -80290,7 +80355,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyvaluechangekey",
-      "area": "Foundation/KVO"
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/KVO/compile_NSKeyValueChangeKey_conforms_rawrepresentable"
     },
     {
       "name": "NSKeyValueChangeKey:Sendable",
@@ -80307,7 +80373,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyvaluechangekey",
-      "area": "Foundation/KVO"
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/KVO/compile_NSKeyValueChangeKey_conforms_sendable"
     },
     {
       "name": "NSKeyValueChangeKey:SendableMetatype",
@@ -80324,7 +80391,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyvaluechangekey",
-      "area": "Foundation/KVO"
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/KVO/compile_NSKeyValueChangeKey_conforms_sendablemetatype"
     },
     {
       "name": "NSKeyValueObservedChange:Sendable",
@@ -80341,7 +80409,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyvalueobservedchange",
-      "area": "Foundation/KVO"
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/KVO/compile_NSKeyValueObservedChange_conforms_sendable"
     },
     {
       "name": "NSKeyValueObservation:Sendable",
@@ -80358,7 +80427,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyvalueobservation",
-      "area": "Foundation/KVO"
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/KVO/compile_NSKeyValueObservation_conforms_sendable"
     },
     {
       "name": "NSKeyValueObservedChange:SendableMetatype",
@@ -80375,7 +80445,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyvalueobservedchange",
-      "area": "Foundation/KVO"
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/KVO/compile_NSKeyValueObservedChange_conforms_sendablemetatype"
     },
     {
       "name": "NSKeyValueObservation:SendableMetatype",
@@ -80392,7 +80463,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyvalueobservation",
-      "area": "Foundation/KVO"
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/KVO/compile_NSKeyValueObservation_conforms_sendablemetatype"
     },
     {
       "name": "NSKeyValueObservedChange.Kind",
@@ -80409,7 +80481,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyvalueobservedchange/kind-swift.typealias",
-      "area": "Foundation/KVO"
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/KVO/compile_typealias_NSKeyValueObservedChange_Kind"
     },
     {
       "name": "NSKeyValueObservedChange.kind",
@@ -80426,7 +80499,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyvalueobservedchange/kind-swift.property",
-      "area": "Foundation/KVO"
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/KVO/compile_NSKeyValueObservedChange_kind"
     },
     {
       "name": "NSKeyValueObservedChange.newValue",
@@ -80443,7 +80517,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyvalueobservedchange/newvalue",
-      "area": "Foundation/KVO"
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/KVO/compile_NSKeyValueObservedChange_newValue"
     },
     {
       "name": "NSKeyValueObservedChange.oldValue",
@@ -80460,7 +80535,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyvalueobservedchange/oldvalue",
-      "area": "Foundation/KVO"
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/KVO/compile_NSKeyValueObservedChange_oldValue"
     },
     {
       "name": "NSKeyValueObservedChange.indexes",
@@ -80477,7 +80553,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyvalueobservedchange/indexes",
-      "area": "Foundation/KVO"
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/KVO/compile_NSKeyValueObservedChange_indexes"
     },
     {
       "name": "NSKeyValueObservedChange.isPrior",
@@ -80494,7 +80571,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyvalueobservedchange/isprior",
-      "area": "Foundation/KVO"
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/KVO/compile_NSKeyValueObservedChange_isPrior"
     },
     {
       "name": "NSKeyValueObservation.invalidate()",
@@ -80511,7 +80589,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyvalueobservation/invalidate()",
-      "area": "Foundation/KVO"
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/KVO/compile_NSKeyValueObservation_invalidate"
     },
     {
       "name": "NSKeyValueObservingCustomization.automaticallyNotifiesObservers(for:)",
@@ -80528,7 +80607,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyvalueobservingcustomization/automaticallynotifiesobservers(for:)",
-      "area": "Foundation/KVO"
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/KVO/compile_NSKeyValueObservingCustomization_automaticallyNotifiesObservers_for"
     },
     {
       "name": "NSKeyValueObservingCustomization.keyPathsAffectingValue(for:)",
@@ -80545,7 +80625,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyvalueobservingcustomization/keypathsaffectingvalue(for:)",
-      "area": "Foundation/KVO"
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/KVO/compile_NSKeyValueObservingCustomization_keyPathsAffectingValue_for"
     }
   ]
 }

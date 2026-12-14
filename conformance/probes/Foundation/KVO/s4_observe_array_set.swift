@@ -1,0 +1,63 @@
+// SPDX-License-Identifier: Apache-2.0
+// S4: observe of a to-many property assigned as a whole.
+import Foundation
+import ProbeKit
+
+private func show(_ v: Any?) -> String {
+    guard let v else { return "absent" }
+    if v is NSNull { return "NSNull" }
+    if let s = v as? String { return "string:" + s }
+    if let i = v as? NSIndexSet {
+        var out: [String] = []
+        var x = i.firstIndex
+        while x != NSNotFound {
+            out.append(String(x))
+            x = i.indexGreaterThanIndex(x)
+        }
+        return "indexes:[" + out.joined(separator: ",") + "]"
+    }
+    if let a = v as? NSArray {
+        var out: [String] = []
+        for n in 0..<a.count { out.append(show(a.object(at: n))) }
+        return "array:[" + out.joined(separator: ",") + "]"
+    }
+    if let s = v as? NSSet {
+        return "set:[" + s.allObjects.map { show($0) }.sorted().joined(separator: ",") + "]"
+    }
+    if let n = v as? NSNumber { return "number:\(n.intValue)" }
+    return "other"
+}
+
+private func entries(_ change: [NSKeyValueChangeKey: Any]?) -> String {
+    guard let change else { return "nil" }
+    return change.map { "\($0.key.rawValue)=\(show($0.value))" }.sorted().joined(separator: ";")
+}
+
+private final class Log: @unchecked Sendable {
+    var lines: [String] = []
+}
+
+private func describe<V>(_ c: NSKeyValueObservedChange<V>) -> String {
+    let old: String
+    if let o = c.oldValue { old = "some(\(show(o)))" } else { old = "nil" }
+    let new: String
+    if let n = c.newValue { new = "some(\(show(n)))" } else { new = "nil" }
+    let idx = c.indexes.map { "[" + $0.map(String.init).joined(separator: ",") + "]" } ?? "nil"
+    return "kind=\(c.kind.rawValue) old=\(old) new=\(new) indexes=\(idx) prior=\(c.isPrior)"
+}
+
+private final class Holder: NSObject, @unchecked Sendable {
+    @objc dynamic var items: NSArray = ["a", "b"]
+}
+
+func probe_Foundation_KVO_s4_observe_array_set(_ r: Recorder) {
+    let m = Holder()
+    let log = Log()
+    let token = m.observe(\.items, options: [.old, .new]) { _, change in
+        log.lines.append(describe(change))
+    }
+    let proxy = m.mutableArrayValue(forKey: "items")
+    m.items = ["q"]
+    token.invalidate()
+    r.record("log", log.lines)
+}
