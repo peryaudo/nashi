@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/URLResponse/plain_mime_filename_extension",
+  "records": [
+    {
+      "key": "text/css",
+      "kind": "value",
+      "value": "b.css"
+    },
+    {
+      "key": "image/jpeg",
+      "kind": "value",
+      "value": "b.jpeg"
+    },
+    {
+      "key": "application/pdf",
+      "kind": "value",
+      "value": "b.pdf"
+    },
+    {
+      "key": "application/zip",
+      "kind": "value",
+      "value": "b.zip"
+    },
+    {
+      "key": "text/csv",
+      "kind": "value",
+      "value": "b.csv"
+    },
+    {
+      "key": "x/y",
+      "kind": "value",
+      "value": "b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b61cd8d5563784bc6b4298e6bc21377fb06be56bafa5f9b611b1a984c6f3be77"
+}

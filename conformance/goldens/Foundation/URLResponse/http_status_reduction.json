@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/URLResponse/http_status_reduction",
+  "records": [
+    {
+      "key": "1023",
+      "kind": "value",
+      "value": 1023
+    },
+    {
+      "key": "1024",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "1025",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "2047",
+      "kind": "value",
+      "value": 1023
+    },
+    {
+      "key": "2048",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "-2",
+      "kind": "value",
+      "value": 1022
+    },
+    {
+      "key": "-1024",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "-1025",
+      "kind": "value",
+      "value": 1023
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "598dd17951eda68baecbfc605537aedf08f657b0a4bc1ef94e27a6b0921fe996"
+}
