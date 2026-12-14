@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/CharacterSet/explicit_plane_symmetric_difference",
+  "records": [
+    {
+      "key": "bitmapSize",
+      "kind": "value",
+      "value": 16385
+    },
+    {
+      "key": "blockPlanes",
+      "kind": "value",
+      "value": [1]
+    },
+    {
+      "key": "populatedBlocks",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "hasMembers",
+      "kind": "value",
+      "value": [true, true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsEmpty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "containsA",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "containsSupplementary",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "30a0d8225b8ce7a45e7dbc06d597c31739665b09e828d8aa70704d0ccb1f1f3a"
+}

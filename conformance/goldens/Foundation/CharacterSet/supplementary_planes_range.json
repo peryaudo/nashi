@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/supplementary_planes_range",
+  "records": [
+    {
+      "key": "valuePlanes",
+      "kind": "value",
+      "value": [false, true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false]
+    },
+    {
+      "key": "referencePlanes",
+      "kind": "value",
+      "value": [false, true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b34d976d0130991f5d3d35a687822730790ae9f92418b82ff7561f41c122059a"
+}

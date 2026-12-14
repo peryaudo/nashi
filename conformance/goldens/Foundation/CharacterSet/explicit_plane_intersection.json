@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/CharacterSet/explicit_plane_intersection",
+  "records": [
+    {
+      "key": "bitmapSize",
+      "kind": "value",
+      "value": 8192
+    },
+    {
+      "key": "blockPlanes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "populatedBlocks",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "hasMembers",
+      "kind": "value",
+      "value": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalsEmpty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "containsA",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "containsSupplementary",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d8718bb5840701df5a4c8ae1c1816e11ccbbdb1371be6a9e99ef6010ce2dff6c"
+}

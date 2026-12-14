@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/supplementary_planes_string",
+  "records": [
+    {
+      "key": "valuePlanes",
+      "kind": "value",
+      "value": [true, true, true, false, false, false, false, false, false, false, false, false, false, false, false, false, false]
+    },
+    {
+      "key": "referencePlanes",
+      "kind": "value",
+      "value": [true, true, true, false, false, false, false, false, false, false, false, false, false, false, false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "32e1825696aeb318d1fa52ccf821a8f3d60826cf63d13d81489d858a4334b6cd"
+}

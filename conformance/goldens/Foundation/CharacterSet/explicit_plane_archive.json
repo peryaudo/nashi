@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/CharacterSet/explicit_plane_archive",
+  "records": [
+    {
+      "key": "referenceBitmapMatchesInput",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "referencePlaneZero",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bitmapMatchesInput",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bitmapSize",
+      "kind": "value",
+      "value": 16385
+    },
+    {
+      "key": "blockPlanes",
+      "kind": "value",
+      "value": [1]
+    },
+    {
+      "key": "populatedBlocks",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "hasMembers",
+      "kind": "value",
+      "value": [true, true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsEmpty",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d5152f6865dfa935b18c4f9af5a54c7eb7027a52db1a47b9d3d473b7cb52494c"
+}

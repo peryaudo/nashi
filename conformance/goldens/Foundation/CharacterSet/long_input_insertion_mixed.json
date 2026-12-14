@@ -1,0 +1,71 @@
+{
+  "probe": "Foundation/CharacterSet/long_input_insertion_mixed",
+  "records": [
+    {
+      "key": "utf16Count",
+      "kind": "value",
+      "value": 70
+    },
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "<CFCharacterSet Bitmap>"
+    },
+    {
+      "key": "referenceClass",
+      "kind": "value",
+      "value": "__NSCFCharacterSet"
+    },
+    {
+      "key": "referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "membership",
+      "kind": "value",
+      "value": [true, false, false, true, true]
+    },
+    {
+      "key": "referenceMembership",
+      "kind": "value",
+      "value": [true, false, false, true, true]
+    },
+    {
+      "key": "bitmapSize",
+      "kind": "value",
+      "value": 24578
+    },
+    {
+      "key": "nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [5, 96],
+        [6, 255],
+        [7, 3],
+        [8, 254],
+        [9, 255],
+        [10, 255],
+        [11, 135],
+        [12, 254],
+        [13, 255],
+        [14, 255],
+        [15, 71],
+        [8192, 1],
+        [16065, 1],
+        [16385, 2],
+        [16386, 2]
+      ]
+    },
+    {
+      "key": "archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSBitmap"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "351a770f8d3cf5dd289c526cb40a5dbbc46cc73bd2f56a6e8f4f1b7bfd22928d"
+}

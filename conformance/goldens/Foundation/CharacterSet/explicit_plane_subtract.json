@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/CharacterSet/explicit_plane_subtract",
+  "records": [
+    {
+      "key": "bitmapSize",
+      "kind": "value",
+      "value": 16385
+    },
+    {
+      "key": "blockPlanes",
+      "kind": "value",
+      "value": [1]
+    },
+    {
+      "key": "populatedBlocks",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "hasMembers",
+      "kind": "value",
+      "value": [true, true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsEmpty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "containsA",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "containsSupplementary",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "824577a60a26d3c80874fb40ac2a05b9025cf014706453f5d74ef211b1f65c3e"
+}
