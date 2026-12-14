@@ -388,6 +388,12 @@ entries, not as members.
   string insertion and mutable addition preserve the incoming supplementary
   scalar, while union uses the suffix set's projected BMP member.
 
+- Short mixed and supplementary-only inputs are added to predefined, bitmap,
+  range, inverted, and previously range-mutated receivers. Value insertion,
+  both union forms, and mutable reference addition record before and after
+  membership at supplementary scalars and their BMP projections, plus
+  descriptions, bitmap plane blocks, and archive keys.
+
 ## Probe coverage
 
 `make conform FILTER=Foundation/CharacterSet` reported 537/537 public probes
