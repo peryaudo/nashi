@@ -8,6 +8,11 @@
 
 import Foundation
 
+let dataContainer = URL(fileURLWithPath: CommandLine.arguments[0])
+    .deletingLastPathComponent()
+    .appendingPathComponent("data-container", isDirectory: true)
+let configuredContainer = setenv("NASHI_DATA_CONTAINER", dataContainer.path, 1) == 0
+
 nonisolated(unsafe) var checks = 0
 
 func check(_ holds: Bool, _ what: String, line: Int = #line) {
@@ -86,12 +91,8 @@ components.path = "/a b"
 components.queryItems = [URLQueryItem(name: "k", value: "v w")]
 check(components.string == "https://example.com/a%20b?k=v%20w", "a URL from components")
 check(URL(fileURLWithPath: "/tmp/x/../y.txt").standardizedFileURL.path == "/tmp/y.txt", "a standardized file URL")
-if let home = getenv("CFFIXED_USER_HOME") ?? getenv("HOME") {
-    check(URL.homeDirectory.path == URL(fileURLWithPath: String(cString: home), isDirectory: true).standardizedFileURL.path,
-          "the home directory is the one of the environment")
-} else {
-    check(URL.homeDirectory.path.hasPrefix("/"), "the home directory is a path")
-}
+check(configuredContainer && URL.homeDirectory == dataContainer,
+      "the home directory is the configured application data container")
 
 // A path string reaches the C library as written: a file whose name holds the composed letter
 // U+00E9 is made, found, read and removed through the same text, and the Linux file system,
