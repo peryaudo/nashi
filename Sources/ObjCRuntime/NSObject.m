@@ -8,6 +8,7 @@
 // reaches them as well. Every other member of <objc/NSObject.h> is the runtime library's.
 
 #import <objc/NSObject.h>
+#import <objc/runtime.h>
 #import "NashiUnimplemented.h"
 
 #pragma clang diagnostic ignored "-Wobjc-protocol-method-implementation"
@@ -17,6 +18,15 @@
 OBJC_EXTERN NSString *_NashiFoundationObjectDescription(id object) __attribute__((weak, visibility("default")));
 
 @implementation NSObject (NashiRoot)
+
+- (instancetype)initWithNashiReplacement:(NSObject *)object {
+    if (object_getClass(self) != object_getClass(object)) return self;
+
+    // An Objective-C initializer consumes the allocated receiver.
+    [object retain];
+    [self release];
+    return (id)object;
+}
 
 + (NSString *)description {
     if (_NashiFoundationObjectDescription == NULL) {

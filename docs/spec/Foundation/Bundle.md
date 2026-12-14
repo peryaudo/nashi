@@ -95,8 +95,9 @@ optional). Each has its own entry.
 ### What Nashi declares
 
 `Sources/Foundation/Bundle/Bundle.swift` declares `open class Bundle: NSObject` with the
-Objective-C name `NSBundle`, every member above with the body `nashiUnimplemented("Bundle.<member>")`,
-and `extension Bundle: @unchecked Sendable {}`.
+Objective-C name `NSBundle`, the members above, and `extension Bundle: @unchecked Sendable {}`.
+An internal Objective-C initializer in `Sources/ObjCRuntime` lets Swift initialization return
+an existing instance. Bundle uses it for the directory and class initializers.
 
 ### Not in this area
 
@@ -296,6 +297,11 @@ answer that file, the URL is a file URL whose `path` equals the path form and st
   `infoDictionary["CFBundleIdentifier"]` and `object(forInfoDictionaryKey:)` of that key
   [G:main_info].
 
+- A-C8 The class bundle for `AnyCancellable.self` has identifier `com.apple.combine`, and
+  is distinct from both the main bundle and the Foundation bundle [G:class_bundle_anycancellable].
+  The paths of the `NSObject` and `NSString` bundles are distinct and neither encloses the other
+  [G:class_bundle_nsobject_path].
+
 ### Paths
 
 - A-L1 Flat layout (`Info.plist` at the top): `resourcePath` is `bundlePath` itself;
@@ -317,6 +323,9 @@ answer that file, the URL is a file URL whose `path` equals the path form and st
 - A-L4 `Bundle.main`: `resourcePath` equals `bundlePath`; the executable is `/OracleHost` below it
   (the app's executable name); the four others are `/Frameworks`, `/SharedFrameworks`,
   `/SharedSupport`, `/PlugIns`; every URL form is present and agrees with its path [G:layout_main].
+
+- A-L5 In the Contents layout both the executable named in the plist and the auxiliary executable
+  are found below `Contents/MacOS` [G:executable_contents] [G:auxiliary_executable_contents].
 
 ### Information property list
 
@@ -450,34 +459,51 @@ Class forms (`in:` / `inDirectory:`):
   [G:preferred_empty_preferences] [G:preferred_nil_preferences]. These rows show region
   fallback to the region-less entry, case-insensitive and `_`/`-`-insensitive matching that
   answers the entry as spelled in `available`, `en` when nothing matches even if `en` is not
-  listed first (and when `available` is empty), and `Base` standing in for a missing `en`. They
-  do not determine one general rule (for example the `en-AU` row prefers `en-GB` over a plain
-  `en`), so the matching is a table: until more rows are recorded, the answers outside it are
-  not specified, and the table must be extended with each row a client relies on.
+  listed first (and when `available` is empty), and `Base` standing in for a missing `en`.
+  The table records the observed rows. Nashi uses ICU-backed language parents and likely scripts
+  for regional and script fallback.
+
+### Additional oracle answers
+
+- A-R13 When English is preferred and the development language is English, an entry only in
+  `en-GB.lproj` or only in `pt-BR.lproj` is absent [G:resource_english_region]
+  [G:resource_unrelated_region].
+- A-R14 A directory without an information plist still participates in plural class lookups.
+  The class URL forms also find an entry in an existing requested subdirectory
+  [G:resource_class_without_plist] [G:resource_class_subdirectory].
+- A-R15 Both creation orders in each fixture produce identical output order for ten names.
+  The nil-name single lookup returns the first entry in the plural result
+  [G:localizations_creation_order] [G:resources_creation_order].
+- A-N5 With available `fr, en` and preferences `ja, fr`, the result is `fr`. With available
+  `zh-Hans, zh-Hant`, `zh-Hant-HK` selects `zh-Hant`. With available `fr, de` and preference
+  `ja`, the result is `fr` [G:preferred_second_language] [G:preferred_script_region]
+  [G:preferred_no_match_without_english].
+
+Nashi uses a filename order based on the low 22 bits of CRC-32C over the lowercased,
+canonically decomposed Unicode scalars. This rule reproduces the orders recorded in A-R2,
+A-R8, A-R9, A-N1 and A-R15. Those goldens establish the observed orders for their names.
 
 ## Not probed
 
 Every item is "Unspecified: confirm with a probe".
 
-- N-1 Enumeration order. The orders of A-N1, A-R2 (`b.txt` for a `nil` name), A-R8 and A-R9
-  are neither creation order nor sorted; they look like the oracle file system's directory
-  order, which no documented rule generates. A probe that makes the same names in two
-  different creation orders, and one that makes ten names, tells apart "fixed by the set of
-  names" from "depends on creation"; until then Nashi can match only the recorded sets.
-- N-2 `localizedInfoDictionary` and `object(forInfoDictionaryKey:)` under a user preferring
-  French; `preferredLocalizations(from:)` and `preferredLocalizations` under any other simulator
-  language. The probes run only under English.
-- N-3 `executablePath` in the `Contents` layout with `CFBundleExecutable` set (expected readings:
-  `Contents/MacOS/<name>`, `Contents/<name>`, or `nil`); auxiliary executables in the `Contents`
-  layout.
-- N-4 `url(forResource:…)` with an `en-GB.lproj` or `pt-BR.lproj` holding the file when the
-  user language is English: found or `nil`.
-- N-5 `urls(forResourcesWithExtension:subdirectory:in:)` and `paths(forResourcesOfType:inDirectory:)`
-  on an existing directory that is not a bundle (no `Info.plist`); the class forms with a
-  subdirectory that exists.
-- N-6 `preferredLocalizations(from:forPreferences:)` rows beyond A-N4: several preferences
-  (`["ja","fr"]` with `fr, en`), a script with region (`zh-Hant-HK`), and `available` without
-  `en` and without a match (`fr, de` with `ja`), which tells "first entry" from "development
-  language" from "empty".
-- N-7 `bundleIdentifier` of `init(for:)` with a class from another framework than Foundation and
-  of `NSObject.self` beyond `nil` (its `bundlePath` relation to the Foundation bundle).
+- Filename hash collisions and Unicode case folding in enumeration. Use two distinct names
+  with a colliding directory key, and filenames with composed and decomposed accents, to
+  determine their relative order.
+- Localized information and implicit resource and localization matching with French as the
+  first user preference. The oracle configuration pins English.
+- Duplicate filenames across global, Base, development and selected language directories in a
+  plural lookup. Use the same name in each directory and record whether it appears more than once.
+- Localization matching with several related regions that share a language parent, where two
+  regional variants have equal precedence. Try reversing the available variants to identify
+  whether their order breaks the tie.
+- Whether an existing `Contents` directory alone determines layout. Try a flat bundle with
+  `Info.plist` at the root and an otherwise empty `Contents` directory.
+- A dangling symbolic link with the requested filename. Test both the single lookup and the
+  plural lookup after removing the link target.
+- The first read of an information dictionary after rewriting the plist. The cache observation
+  in A-I3 reads the identifier before rewriting the file.
+- Explicit nil localization in a plural lookup when a preferred language has a matching entry
+  and there is no global entry.
+- Construction through a Bundle subclass. Call an inherited initializer twice for the same
+  directory and check identity and the dynamic class.

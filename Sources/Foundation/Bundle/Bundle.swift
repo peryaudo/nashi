@@ -1,202 +1,442 @@
 // SPDX-License-Identifier: Apache-2.0
-// The declarations of the area Foundation/Bundle (docs/spec/Foundation/Bundle.md), from
-// https://developer.apple.com/documentation/foundation/bundle and the pages of its members.
+// Foundation/Bundle. See docs/spec/Foundation/Bundle.md for the public behavior.
 
 import ObjectiveC
 import FoundationEssentials
-internal import NashiRuntime
+internal import Synchronization
+internal import Glibc
 
 @objc(NSBundle)
 open class Bundle: NSObject {
-    // MARK: Standard bundle object and creation
+    private struct Location {
+        let root: String
+        let contents: String?
+        let executable: String?
 
-    open class var main: Bundle {
-        nashiUnimplemented("Bundle.main")
+        init(root: String, executable: String? = nil) {
+            self.root = root
+            let candidate = root + "/Contents"
+            self.contents = Bundle.isDirectory(candidate) ? candidate : nil
+            self.executable = executable
+        }
+
+        var metadata: String { contents ?? root }
+        var resources: String { contents.map { $0 + "/Resources" } ?? root }
+        var executables: String { contents.map { $0 + "/MacOS" } ?? root }
     }
 
+    private let location: Location
+    private let metadata: [String: Any]
+    private static let bundles = Mutex<[String: Bundle]>([:])
+
+    private init(location: Location, identifier: String? = nil) {
+        self.location = location
+        var info = Self.readDictionary(location.metadata + "/Info.plist") ?? [:]
+        if let identifier, info["CFBundleIdentifier"] == nil {
+            info["CFBundleIdentifier"] = identifier
+        }
+        precondition(info["CFBundleIdentifier"] == nil || info["CFBundleIdentifier"] is String,
+                     "CFBundleIdentifier must be a string")
+        self.metadata = info
+        super.init()
+    }
+
+    private static func existingBundle(at location: Location, identifier: String? = nil) -> Bundle {
+        bundles.withLock { entries in
+            if let existing = entries[location.root] { return existing }
+            let bundle = Bundle(location: location, identifier: identifier)
+            entries[location.root] = bundle
+            return bundle
+        }
+    }
+
+    private static let processBundle: Bundle = {
+        let executable = (try? FileManager.default.destinationOfSymbolicLink(atPath: "/proc/self/exe"))
+            ?? URL(fileURLWithPath: CommandLine.arguments[0]).standardizedFileURL.path
+        let executableDirectory = URL(fileURLWithPath: executable).deletingLastPathComponent()
+        let contents = executableDirectory.deletingLastPathComponent()
+        let root = executableDirectory.lastPathComponent == "MacOS" && contents.lastPathComponent == "Contents"
+            ? contents.deletingLastPathComponent().path : executableDirectory.path
+        return existingBundle(at: Location(root: root, executable: executable))
+    }()
+
+    open class var main: Bundle { processBundle }
+
     public init?(path: String) {
-        nashiUnimplemented("Bundle.init(path:)")
+        guard !path.isEmpty, !path.utf8.contains(0),
+              let resolved = realpath(path, nil) else { return nil }
+        defer { free(resolved) }
+        let root = String(cString: resolved)
+        guard Self.isDirectory(root), access(root, R_OK | X_OK) == 0 else { return nil }
+        let main = Self.processBundle
+        let bundle = root == main.location.root ? main : Self.existingBundle(at: Location(root: root))
+        location = bundle.location
+        metadata = bundle.metadata
+        super.init(__nashiReplacement: bundle)
     }
 
     public convenience init?(url: URL) {
-        nashiUnimplemented("Bundle.init(url:)")
+        precondition(url.isFileURL, "Bundle.init(url:) requires a file URL")
+        self.init(path: url.path)
     }
 
     public init(for aClass: AnyClass) {
-        nashiUnimplemented("Bundle.init(for:)")
+        let bundle = Self.bundle(containing: aClass)
+        location = bundle.location
+        metadata = bundle.metadata
+        super.init(__nashiReplacement: bundle)
     }
 
-    // MARK: Bundle information
-
-    open var bundleIdentifier: String? {
-        nashiUnimplemented("Bundle.bundleIdentifier")
+    private static func bundle(containing type: AnyClass) -> Bundle {
+        guard let image = class_getImageName(type) else { return processBundle }
+        let url = URL(fileURLWithPath: String(cString: image)).standardizedFileURL
+        var directory = url.deletingLastPathComponent()
+        while directory.path != "/" {
+            if ["framework", "app", "bundle"].contains(directory.pathExtension) {
+                return existingBundle(at: Location(root: directory.path, executable: url.path))
+            }
+            directory.deleteLastPathComponent()
+        }
+        // Nashi's framework libraries may be installed without enclosing bundles.
+        let framework: String
+        let identifier: String?
+        switch url.lastPathComponent {
+        case "libFoundation.so": (framework, identifier) = ("Foundation", "com.apple.Foundation")
+        case "libCombine.so": (framework, identifier) = ("Combine", "com.apple.combine")
+        case "libswiftObjectiveC.so", "libobjc.so", "libobjc.so.4":
+            (framework, identifier) = ("ObjectiveC", nil)
+        default: return processBundle
+        }
+        let root = url.deletingLastPathComponent().appendingPathComponent(framework + ".framework").path
+        return existingBundle(at: Location(root: root, executable: url.path), identifier: identifier)
     }
 
-    open var bundlePath: String {
-        nashiUnimplemented("Bundle.bundlePath")
-    }
-
-    open var bundleURL: URL {
-        nashiUnimplemented("Bundle.bundleURL")
-    }
-
-    open var infoDictionary: [String: Any]? {
-        nashiUnimplemented("Bundle.infoDictionary")
-    }
+    open var bundleIdentifier: String? { metadata["CFBundleIdentifier"] as? String }
+    open var bundlePath: String { location.root }
+    open var bundleURL: URL { URL(fileURLWithPath: bundlePath, isDirectory: true) }
+    open var infoDictionary: [String: Any]? { metadata }
 
     open var localizedInfoDictionary: [String: Any]? {
-        nashiUnimplemented("Bundle.localizedInfoDictionary")
+        path(forResource: "InfoPlist", ofType: "strings").flatMap(Self.readDictionary)
     }
 
     open func object(forInfoDictionaryKey key: String) -> Any? {
-        nashiUnimplemented("Bundle.object(forInfoDictionaryKey:)")
+        localizedInfoDictionary?[key] ?? infoDictionary?[key]
     }
 
-    // MARK: Standard bundle directories
-
-    open var resourcePath: String? {
-        nashiUnimplemented("Bundle.resourcePath")
-    }
-
-    open var resourceURL: URL? {
-        nashiUnimplemented("Bundle.resourceURL")
-    }
+    open var resourcePath: String? { location.resources }
+    open var resourceURL: URL? { resourcePath.map(Self.directoryURL) }
+    open var privateFrameworksPath: String? { location.metadata + "/Frameworks" }
+    open var privateFrameworksURL: URL? { privateFrameworksPath.map(Self.directoryURL) }
+    open var sharedFrameworksPath: String? { location.metadata + "/SharedFrameworks" }
+    open var sharedFrameworksURL: URL? { sharedFrameworksPath.map(Self.directoryURL) }
+    open var sharedSupportPath: String? { location.metadata + "/SharedSupport" }
+    open var sharedSupportURL: URL? { sharedSupportPath.map(Self.directoryURL) }
+    open var builtInPlugInsPath: String? { location.metadata + "/PlugIns" }
+    open var builtInPlugInsURL: URL? { builtInPlugInsPath.map(Self.directoryURL) }
 
     open var executablePath: String? {
-        nashiUnimplemented("Bundle.executablePath")
+        if let executable = location.executable { return executable }
+        let name = metadata["CFBundleExecutable"] as? String ?? bundleURL.deletingPathExtension().lastPathComponent
+        return path(forAuxiliaryExecutable: name)
     }
 
-    open var executableURL: URL? {
-        nashiUnimplemented("Bundle.executableURL")
-    }
-
-    open var privateFrameworksPath: String? {
-        nashiUnimplemented("Bundle.privateFrameworksPath")
-    }
-
-    open var privateFrameworksURL: URL? {
-        nashiUnimplemented("Bundle.privateFrameworksURL")
-    }
-
-    open var sharedFrameworksPath: String? {
-        nashiUnimplemented("Bundle.sharedFrameworksPath")
-    }
-
-    open var sharedFrameworksURL: URL? {
-        nashiUnimplemented("Bundle.sharedFrameworksURL")
-    }
-
-    open var sharedSupportPath: String? {
-        nashiUnimplemented("Bundle.sharedSupportPath")
-    }
-
-    open var sharedSupportURL: URL? {
-        nashiUnimplemented("Bundle.sharedSupportURL")
-    }
-
-    open var builtInPlugInsPath: String? {
-        nashiUnimplemented("Bundle.builtInPlugInsPath")
-    }
-
-    open var builtInPlugInsURL: URL? {
-        nashiUnimplemented("Bundle.builtInPlugInsURL")
-    }
+    open var executableURL: URL? { executablePath.map { URL(fileURLWithPath: $0, isDirectory: false) } }
 
     open func path(forAuxiliaryExecutable executableName: String) -> String? {
-        nashiUnimplemented("Bundle.path(forAuxiliaryExecutable:)")
+        guard !executableName.isEmpty, !executableName.hasPrefix("/"),
+              Self.isRelativeResourcePath(executableName) else { return nil }
+        let path = location.executables + "/" + executableName
+        return Self.isRegularFile(path) ? path : nil
     }
 
     open func url(forAuxiliaryExecutable executableName: String) -> URL? {
-        nashiUnimplemented("Bundle.url(forAuxiliaryExecutable:)")
+        path(forAuxiliaryExecutable: executableName).map { URL(fileURLWithPath: $0, isDirectory: false) }
     }
 
-    // MARK: Finding resource files (URLs)
+    private static func directoryURL(_ path: String) -> URL {
+        URL(fileURLWithPath: path, isDirectory: true)
+    }
+
+    private static func isDirectory(_ path: String) -> Bool {
+        var directory = false
+        return FileManager.default.fileExists(atPath: path, isDirectory: &directory) && directory
+    }
+
+    private static func isRegularFile(_ path: String) -> Bool {
+        var status = stat()
+        return stat(path, &status) == 0 && status.st_mode & S_IFMT == S_IFREG
+    }
+
+    private static func readDictionary(_ path: String) -> [String: Any]? {
+        guard isRegularFile(path), let data = try? Data(contentsOf: URL(fileURLWithPath: path)) else { return nil }
+        return (try? PropertyListSerialization.propertyList(from: data, format: nil)) as? [String: Any]
+    }
+    // MARK: Resource lookup
+
+    private enum SearchLanguage {
+        case preferred
+        case explicit(String?)
+    }
+
+    private static func isRelativeResourcePath(_ path: String) -> Bool {
+        !path.utf8.contains(0) && !path.split(separator: "/").contains("..")
+    }
+
+    private func searchDirectories(_ subpath: String?, language: SearchLanguage) -> [String] {
+        let subpath = subpath ?? ""
+        guard Self.isRelativeResourcePath(subpath) else { return [] }
+        var suffix = subpath
+        while suffix.hasSuffix("/") { suffix.removeLast() }
+        if !suffix.isEmpty { suffix = "/" + suffix }
+
+        let languages: [String]
+        switch language {
+        case .explicit(let name):
+            languages = name.flatMap { $0.isEmpty || $0.contains("/") ? nil : [$0] } ?? []
+        case .preferred:
+            let available = localizations
+            let preferences = Self.userLanguages
+            let selected = Self.match(available, preferences: preferences)
+            // An implicit search may fall back to the development language and Base.
+            languages = selected + ["Base"] + [developmentLocalization].compactMap { $0 }
+        }
+
+        var seen: Set<String> = []
+        let localized = languages.filter {
+            !$0.isEmpty && !$0.contains("/") && seen.insert($0).inserted
+        }
+        return ([location.resources] + localized.map { location.resources + "/" + $0 + ".lproj" })
+            .map { $0 + suffix }
+    }
+
+    private static func directoryEntries(_ path: String) -> [String] {
+        let names = (try? FileManager.default.contentsOfDirectory(atPath: path)) ?? []
+        // The oracle filename orders in the memo match this 22-bit CRC-32C key.
+        return names.map { (name: $0, hash: directoryHash($0)) }.sorted {
+            $0.hash == $1.hash ? $0.name.utf8.lexicographicallyPrecedes($1.name.utf8) : $0.hash < $1.hash
+        }.map(\.name)
+    }
+
+    private static func directoryHash(_ name: String) -> UInt32 {
+        let normalized = name.lowercased().decomposedStringWithCanonicalMapping
+        var crc = UInt32.max
+        for scalar in normalized.unicodeScalars {
+            crc ^= scalar.value
+            for _ in 0..<32 {
+                let polynomial: UInt32 = crc & 1 == 0 ? 0 : 0x82F63B78
+                crc = (crc >> 1) ^ polynomial
+            }
+        }
+        return crc & 0x003F_FFFF
+    }
+
+    private static func resourceExtension(_ ext: String?) -> String {
+        guard let ext else { return "" }
+        return ext.hasPrefix(".") ? String(ext.dropFirst()) : ext
+    }
+
+    private func findResource(_ name: String?, extension ext: String?, subpath: String?,
+                              language: SearchLanguage) -> String? {
+        let ext = Self.resourceExtension(ext)
+        guard !ext.contains("/"), !ext.utf8.contains(0) else { return nil }
+        let directories = searchDirectories(subpath, language: language)
+        guard let name, !name.isEmpty else {
+            guard !ext.isEmpty else { return nil }
+            return firstResource(withExtension: ext, in: directories)
+        }
+        guard !name.hasPrefix("/"), Self.isRelativeResourcePath(name) else { return nil }
+        let relative = ext.isEmpty ? name : name + "." + ext
+        for directory in directories {
+            let candidate = directory + "/" + relative
+            if FileManager.default.fileExists(atPath: candidate) { return candidate }
+        }
+        return nil
+    }
+
+    private func firstResource(withExtension ext: String, in directories: [String]) -> String? {
+        for directory in directories {
+            if let name = Self.directoryEntries(directory).first(where: { $0.hasSuffix("." + ext) }) {
+                return directory + "/" + name
+            }
+        }
+        return nil
+    }
+
+    private func findResources(_ ext: String?, subpath: String?, language: SearchLanguage) -> [String] {
+        let ext = Self.resourceExtension(ext)
+        guard !ext.contains("/"), !ext.utf8.contains(0) else { return [] }
+        var seen: Set<String> = []
+        return searchDirectories(subpath, language: language).flatMap { directory in
+            Self.directoryEntries(directory).compactMap { name in
+                guard ext.isEmpty || name.hasSuffix("." + ext), seen.insert(name).inserted else { return nil }
+                return directory + "/" + name
+            }
+        }
+    }
+
+    private static func resourceURL(at path: String) -> URL {
+        URL(fileURLWithPath: path, isDirectory: isDirectory(path))
+    }
 
     open func url(forResource name: String?, withExtension ext: String?) -> URL? {
-        nashiUnimplemented("Bundle.url(forResource:withExtension:)")
+        url(forResource: name, withExtension: ext, subdirectory: nil)
     }
 
     open func url(forResource name: String?, withExtension ext: String?, subdirectory subpath: String?) -> URL? {
-        nashiUnimplemented("Bundle.url(forResource:withExtension:subdirectory:)")
+        path(forResource: name, ofType: ext, inDirectory: subpath).map(Self.resourceURL(at:))
     }
 
     open func url(forResource name: String?, withExtension ext: String?, subdirectory subpath: String?,
                   localization localizationName: String?) -> URL? {
-        nashiUnimplemented("Bundle.url(forResource:withExtension:subdirectory:localization:)")
+        path(forResource: name, ofType: ext, inDirectory: subpath, forLocalization: localizationName)
+            .map(Self.resourceURL(at:))
     }
 
     open func urls(forResourcesWithExtension ext: String?, subdirectory subpath: String?) -> [URL]? {
-        nashiUnimplemented("Bundle.urls(forResourcesWithExtension:subdirectory:)")
+        paths(forResourcesOfType: ext, inDirectory: subpath).map(Self.resourceURL(at:))
     }
 
     open func urls(forResourcesWithExtension ext: String?, subdirectory subpath: String?,
                    localization localizationName: String?) -> [URL]? {
-        nashiUnimplemented("Bundle.urls(forResourcesWithExtension:subdirectory:localization:)")
+        paths(forResourcesOfType: ext, inDirectory: subpath, forLocalization: localizationName)
+            .map(Self.resourceURL(at:))
     }
 
     open class func url(forResource name: String?, withExtension ext: String?, subdirectory subpath: String?,
                         in bundleURL: URL) -> URL? {
-        nashiUnimplemented("Bundle.url(forResource:withExtension:subdirectory:in:)")
+        guard bundleURL.isFileURL else { return nil }
+        return Bundle(url: bundleURL)?.url(forResource: name, withExtension: ext, subdirectory: subpath)
     }
 
     open class func urls(forResourcesWithExtension ext: String?, subdirectory subpath: String?,
                          in bundleURL: URL) -> [URL]? {
-        nashiUnimplemented("Bundle.urls(forResourcesWithExtension:subdirectory:in:)")
+        guard bundleURL.isFileURL else { return nil }
+        return Bundle(url: bundleURL)?.urls(forResourcesWithExtension: ext, subdirectory: subpath)
     }
 
-    // MARK: Finding resource files (paths)
-
     open func path(forResource name: String?, ofType ext: String?) -> String? {
-        nashiUnimplemented("Bundle.path(forResource:ofType:)")
+        path(forResource: name, ofType: ext, inDirectory: nil)
     }
 
     open func path(forResource name: String?, ofType ext: String?, inDirectory subpath: String?) -> String? {
-        nashiUnimplemented("Bundle.path(forResource:ofType:inDirectory:)")
+        findResource(name, extension: ext, subpath: subpath, language: .preferred)
     }
 
     open func path(forResource name: String?, ofType ext: String?, inDirectory subpath: String?,
                    forLocalization localizationName: String?) -> String? {
-        nashiUnimplemented("Bundle.path(forResource:ofType:inDirectory:forLocalization:)")
+        findResource(name, extension: ext, subpath: subpath, language: .explicit(localizationName))
     }
 
     open func paths(forResourcesOfType ext: String?, inDirectory subpath: String?) -> [String] {
-        nashiUnimplemented("Bundle.paths(forResourcesOfType:inDirectory:)")
+        findResources(ext, subpath: subpath, language: .preferred)
     }
 
     open func paths(forResourcesOfType ext: String?, inDirectory subpath: String?,
                     forLocalization localizationName: String?) -> [String] {
-        nashiUnimplemented("Bundle.paths(forResourcesOfType:inDirectory:forLocalization:)")
+        findResources(ext, subpath: subpath, language: .explicit(localizationName))
     }
 
     open class func path(forResource name: String?, ofType ext: String?, inDirectory bundlePath: String) -> String? {
-        nashiUnimplemented("Bundle.path(forResource:ofType:inDirectory:)")
+        Bundle(path: bundlePath)?.path(forResource: name, ofType: ext)
     }
 
     open class func paths(forResourcesOfType ext: String?, inDirectory bundlePath: String) -> [String] {
-        nashiUnimplemented("Bundle.paths(forResourcesOfType:inDirectory:)")
+        Bundle(path: bundlePath)?.paths(forResourcesOfType: ext, inDirectory: nil) ?? []
     }
 
-    // MARK: Localization information
+    // MARK: Localization
 
     open var localizations: [String] {
-        nashiUnimplemented("Bundle.localizations")
+        let declared = metadata["CFBundleLocalizations"] as? [String] ?? []
+        let entries = Self.directoryEntries(location.resources).compactMap { name -> String? in
+            guard name.hasSuffix(".lproj"), name.count > 6 else { return nil }
+            return String(name.dropLast(6))
+        }
+        let available = declared + entries
+        if available.isEmpty, let developmentLocalization { return [developmentLocalization] }
+        return available
     }
 
     open var preferredLocalizations: [String] {
-        nashiUnimplemented("Bundle.preferredLocalizations")
+        let available = localizations
+        let matches = Self.match(available, preferences: Self.userLanguages)
+        if !matches.isEmpty { return matches }
+        return [developmentLocalization ?? available.first ?? "en"]
     }
 
     open var developmentLocalization: String? {
-        nashiUnimplemented("Bundle.developmentLocalization")
+        guard let language = metadata["CFBundleDevelopmentRegion"] as? String, !language.isEmpty else { return nil }
+        return language
+    }
+
+    private static var userLanguages: [String] {
+        let preferred = Locale.preferredLanguages
+        return preferred.isEmpty ? ["en"] : preferred
     }
 
     open class func preferredLocalizations(from localizationsArray: [String]) -> [String] {
-        nashiUnimplemented("Bundle.preferredLocalizations(from:)")
+        preferredLocalizations(from: localizationsArray, forPreferences: nil)
     }
 
     open class func preferredLocalizations(from localizationsArray: [String],
                                            forPreferences preferencesArray: [String]?) -> [String] {
-        nashiUnimplemented("Bundle.preferredLocalizations(from:forPreferences:)")
+        let matches = match(localizationsArray, preferences: preferencesArray ?? userLanguages)
+        if !matches.isEmpty { return matches }
+        let english = match(localizationsArray, preferences: ["en"])
+        return english.isEmpty ? [localizationsArray.first ?? "en"] : english
+    }
+
+    private struct LanguageTag {
+        let original: String
+        let parts: [String]
+
+        init(_ value: String) {
+            original = value
+            parts = value.lowercased().split(whereSeparator: { $0 == "-" || $0 == "_" }).map(String.init)
+        }
+
+        var language: String { parts.first ?? "" }
+        var isGeneric: Bool { parts.count == 1 }
+
+        var script: String? {
+            Locale.Language(identifier: original).script?.identifier.lowercased()
+        }
+
+        var region: String? {
+            parts.dropFirst().first { $0.count == 2 || ($0.count == 3 && $0.allSatisfy(\.isNumber)) }
+        }
+    }
+
+    private static func match(_ available: [String], preferences: [String]) -> [String] {
+        let tags = available.map(LanguageTag.init)
+        for preference in preferences.map(LanguageTag.init) where !preference.language.isEmpty {
+            let candidates = tags.filter { $0.language == preference.language }
+            let base = candidates.first(where: \.isGeneric)?.original
+            if let exact = candidates.first(where: { $0.parts == preference.parts }) {
+                return exact.isGeneric ? [exact.original] : [exact.original] + [base].compactMap { $0 }
+            }
+            let preferredLanguage = Locale.Language(identifier: preference.original)
+            if preference.region != nil, let parent = preferredLanguage.parent,
+               parent != Locale.Language(identifier: preference.language),
+               let regional = candidates.first(where: {
+                   guard $0.region != nil else { return false }
+                   let candidate = Locale.Language(identifier: $0.original)
+                   return candidate == parent || candidate.parent == parent
+               }) {
+                return [regional.original] + [base].compactMap { $0 }
+            }
+            if let scriptMatch = candidates.first(where: {
+                !$0.isGeneric && $0.region == nil && $0.script == preference.script
+            }) {
+                return [scriptMatch.original] + [base].compactMap { $0 }
+            }
+            if let base { return [base] }
+            if preference.language == "en", let base = tags.first(where: { $0.language == "base" }) {
+                return [base.original]
+            }
+        }
+        return []
     }
 }
 

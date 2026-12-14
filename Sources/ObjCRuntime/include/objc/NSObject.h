@@ -63,6 +63,9 @@ OBJC_VISIBLE
 + (void)initialize;
 
 - (nonnull instancetype)init NS_DESIGNATED_INITIALIZER;
+// Internal initializer for a Swift subclass that interns its instances.
+- (nonnull instancetype)initWithNashiReplacement:(nonnull NSObject *)object
+    NS_DESIGNATED_INITIALIZER OBJC_REFINED_FOR_SWIFT;
 + (nonnull instancetype)new OBJC_SWIFT_UNAVAILABLE("use object initializers instead");
 + (nonnull instancetype)allocWithZone:(null_unspecified struct _NSZone *)zone OBJC_SWIFT_UNAVAILABLE("use object initializers instead");
 + (nonnull instancetype)alloc OBJC_SWIFT_UNAVAILABLE("use object initializers instead");

@@ -62,3 +62,4 @@ Foundation/NSArray
 Foundation/NSSortDescriptor
 Foundation/HTTPCookie
 Foundation/SortDescriptor
+Foundation/Bundle
