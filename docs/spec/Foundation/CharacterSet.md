@@ -449,16 +449,14 @@ entries, not as members.
   every incoming scalar in all the sampled orders. The results use Bitmap
   descriptions and NSBitmap archives.
 
-## Not probed
-
-- Q28 observes increasing adjacent supplementary scalars. Insert U+1F601
-  followed by U+1F600 into the inverse of the set for "ab" and record both
-  memberships and the plane-one bitmap to check whether decreasing adjacent
-  scalars are processed together. The implementation groups increasing runs.
+  `inverted_adjacent_insertion_order` records that both U+1F600 and U+1F601
+  are absent after increasing-order insertion. In decreasing order,
+  U+1F601 is absent and U+1F600 is present. The recorded plane-one bitmaps
+  distinguish increasing and decreasing adjacent inputs.
 
 ## Probe coverage
 
-`make conform FILTER=Foundation/CharacterSet` reported 551/551 public probes
+`make conform FILTER=Foundation/CharacterSet` reported 552/552 public probes
 passing on the Nashi target. The related runs reported 2071/2071 for
 Foundation/NSString, 464/464 for Foundation/Locale, and 1010/1132 for Foundation/String.
 None of the String failures appear in the recorded passing list.
