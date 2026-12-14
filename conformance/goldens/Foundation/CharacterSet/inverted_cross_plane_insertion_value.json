@@ -1,0 +1,73 @@
+{
+  "probe": "Foundation/CharacterSet/inverted_cross_plane_insertion_value",
+  "records": [
+    {
+      "key": "adjacentPlaneOneToTwo.membership",
+      "kind": "value",
+      "value": [true, true, false, true, true, true, true, true, true, true, true, true]
+    },
+    {
+      "key": "adjacentPlaneOneToTwo.plane1ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 255],
+        [8191, 127]
+      ]
+    },
+    {
+      "key": "adjacentPlaneOneToTwo.plane2ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 254],
+        [1, 255],
+        [8191, 127]
+      ]
+    },
+    {
+      "key": "gappedPlaneOneToTwo.membership",
+      "kind": "value",
+      "value": [true, true, false, true, false, true, true, true, true, true, true, true]
+    },
+    {
+      "key": "gappedPlaneOneToTwo.plane1ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 255],
+        [8191, 127]
+      ]
+    },
+    {
+      "key": "gappedPlaneOneToTwo.plane2ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 253],
+        [1, 255]
+      ]
+    },
+    {
+      "key": "adjacentPlaneTwoToThree.membership",
+      "kind": "value",
+      "value": [true, true, true, true, true, true, true, true, false, true, true, true]
+    },
+    {
+      "key": "adjacentPlaneTwoToThree.plane2ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 255],
+        [8191, 127]
+      ]
+    },
+    {
+      "key": "adjacentPlaneTwoToThree.plane3ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 254],
+        [1, 255],
+        [8191, 127]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fdc3577bd4ac936f78d81502395017e411c44ecb37450607d201f3fc8ef68707"
+}
