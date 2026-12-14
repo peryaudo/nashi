@@ -1,0 +1,345 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+# Foundation/KVO
+
+This memo covers key-value observing as the root class `NSObject` supplies it, and the Swift
+layer over it. The topics are registering and removing an observer
+(`addObserver(_:forKeyPath:options:context:)`, the two `removeObserver` members), the callback
+`observeValue(forKeyPath:of:change:context:)` and its change dictionary, the manual notification
+pairs (`willChangeValue(forKey:)`/`didChangeValue(forKey:)` and the indexed and set-mutation
+variants), automatic notification and its switch (`automaticallyNotifiesObservers(forKey:)`),
+dependent keys (`keyPathsForValuesAffectingValue(forKey:)`), `observationInfo`, and the Swift
+key-path API (`observe(_:options:changeHandler:)`, `NSKeyValueObservation`,
+`NSKeyValueObservedChange`, `NSKeyValueObservingCustomization` and the key-path
+`willChange…`/`didChange…` members).
+
+Everything under "Documented behavior" is my own summary of the cited source. Nothing is quoted.
+"Unspecified: confirm with a probe" marks what the sources leave open; each such item names the
+inputs that tell the possible answers apart and what a probe records (R59). No golden exists yet
+for this area, so no item below is an oracle answer (R70). When the oracle disagrees with a
+documented statement, the oracle decides (PROMPT.md §3).
+
+## Sources
+
+Fetched 2026-12-13, one page at a time, more than one second apart. Reference pages were read as
+the page data the documentation site renders
+(`https://developer.apple.com/tutorials/data/documentation/<path>.json` for the page
+`https://developer.apple.com/documentation/<path>`). `api-docs/Foundation.json` gives each
+symbol's exact URL under `url`.
+
+| Tag | Source |
+|---|---|
+| [KVO] | https://developer.apple.com/documentation/objectivec/nskeyvalueobserving (overview, topic lists) |
+| [add] | https://developer.apple.com/documentation/objectivec/nsobject-swift.class/addobserver(_:forkeypath:options:context:) |
+| [rm] | https://developer.apple.com/documentation/objectivec/nsobject-swift.class/removeobserver(_:forkeypath:) |
+| [rmc] | https://developer.apple.com/documentation/objectivec/nsobject-swift.class/removeobserver(_:forkeypath:context:) |
+| [obs] | https://developer.apple.com/documentation/objectivec/nsobject-swift.class/observevalue(forkeypath:of:change:context:) |
+| [will] | https://developer.apple.com/documentation/objectivec/nsobject-swift.class/willchangevalue(forkey:) and `didchangevalue(forkey:)` |
+| [idx] | https://developer.apple.com/documentation/objectivec/nsobject-swift.class/willchange(_:valuesat:forkey:) and `didchange(_:valuesat:forkey:)` |
+| [setm] | https://developer.apple.com/documentation/objectivec/nsobject-swift.class/willchangevalue(forkey:withsetmutation:using:) and `didchangevalue(forkey:withsetmutation:using:)` |
+| [auto] | https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:) |
+| [dep] | https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:) |
+| [info] | https://developer.apple.com/documentation/objectivec/nsobject-swift.class/observationinfo |
+| [observe] | https://developer.apple.com/documentation/objectivec/nsobject-swift.class/observe(_:options:changehandler:) |
+| [kp] | the key-path pages under the same path: `willchangevalue(for:)`, `didchangevalue(for:)`, `willchange(_:valuesat:for:)`, `didchange(_:valuesat:for:)`, `willchangevalue(for:withsetmutation:using:)`, `didchangevalue(for:withsetmutation:using:)` |
+| [chg] | https://developer.apple.com/documentation/foundation/nskeyvaluechange and the case page `setting` |
+| [opt] | https://developer.apple.com/documentation/foundation/nskeyvalueobservingoptions and its page `prior` |
+| [key] | https://developer.apple.com/documentation/foundation/nskeyvaluechangekey and its page `kindkey` |
+| [setk] | https://developer.apple.com/documentation/foundation/nskeyvaluesetmutationkind and the case page `union` |
+| [kvoo] | https://developer.apple.com/documentation/foundation/nskeyvalueobservation and its page `invalidate()` |
+| [ochg] | https://developer.apple.com/documentation/foundation/nskeyvalueobservedchange and its page `indexes` |
+| [cust] | https://developer.apple.com/documentation/foundation/nskeyvalueobservingcustomization |
+| [swift] | Article "Using Key-Value Observing in Swift": https://developer.apple.com/documentation/swift/using-key-value-observing-in-swift |
+| [G-basic] | Key-Value Observing Programming Guide, "Registering for Key-Value Observing": https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/KeyValueObserving/Articles/KVOBasics.html |
+| [G-comp] | the Guide, "KVO Compliance": https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/KeyValueObserving/Articles/KVOCompliance.html |
+| [G-dep] | the Guide, "Registering Dependent Keys": https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/KeyValueObserving/Articles/KVODependentKeys.html |
+| [G-impl] | the Guide, "Key-Value Observing Implementation Details": https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/KeyValueObserving/Articles/KVOImplementation.html |
+| [OSS] | Apple's official Swift overlay of Foundation as last published in the Swift repository (Apache-2.0 with Runtime Library Exception): https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Foundation/NSObject.swift |
+
+[OSS] is an old release of the overlay; the SDK's current overlay is not published. It is cited
+for the shape of the Swift layer and as a hint for the probes, never as an answer about the
+current simulator: every behavior taken from it below is also listed as Unspecified.
+
+The pages of the Objective-C members of [KVO] give no introduction versions, except [rmc]
+(iOS 5.0) and [dep] (iOS 2.0). Their `api-docs` entries carry `{}` where the page gives none,
+as the KVC entries do. The key-path members give iOS 8.0 and no visionOS version; their entries
+say `null` for visionOS.
+
+## Scope
+
+### The declarations
+
+88 entries of `api-docs/Foundation.json` have `"area": "Foundation/KVO"`:
+
+- The seven types moved here from `Foundation/TypeIndex`, with their members now transcribed:
+  `NSKeyValueChange`, `NSKeyValueObservingOptions`, `NSKeyValueSetMutationKind`,
+  `NSKeyValueChangeKey`, `NSKeyValueObservation`, `NSKeyValueObservedChange`,
+  `NSKeyValueObservingCustomization`. Their compile probes stay the TypeIndex ones.
+- 13 members of `NSObject` [KVO]: `addObserver(_:forKeyPath:options:context:)`,
+  `removeObserver(_:forKeyPath:)`, `removeObserver(_:forKeyPath:context:)`,
+  `observeValue(forKeyPath:of:change:context:)`, `willChangeValue(forKey:)`,
+  `didChangeValue(forKey:)`, `willChange(_:valuesAt:forKey:)`, `didChange(_:valuesAt:forKey:)`,
+  `willChangeValue(forKey:withSetMutation:using:)`, `didChangeValue(forKey:withSetMutation:using:)`,
+  the class methods `automaticallyNotifiesObservers(forKey:)` and
+  `keyPathsForValuesAffectingValue(forKey:)`, and the property `observationInfo`.
+- The marker protocol `_KeyValueCodingAndObserving` and the conformance of `NSObject` to it.
+  No reference page exists for the protocol (its path under `foundation/` answers 404); [OSS]
+  gives all there is of it: an empty public protocol, adopted by `NSObject`, that exists so the
+  key-path members can name `Self` (R6 exception: official OSS gives everything known).
+- The seven key-path members, which the documentation lists under `NSObject` ([observe], [kp])
+  and [OSS] declares in an extension of `_KeyValueCodingAndObserving`. Their `api-docs` names
+  are `_KeyValueCodingAndObserving.<member>` because that is where they are declared;
+  `observe(_:options:changeHandler:)`, `willChangeValue(for:)`, `didChangeValue(for:)`,
+  `willChange(_:valuesAt:for:)`, `didChange(_:valuesAt:for:)`,
+  `willChangeValue(for:withSetMutation:using:)`, `didChangeValue(for:withSetMutation:using:)`.
+- Cases and initializers: `NSKeyValueChange.setting/insertion/removal/replacement` and
+  `init(rawValue:)`; `NSKeyValueSetMutationKind.union/minus/intersect/set` and
+  `init(rawValue:)`; `NSKeyValueObservingOptions.new/old/initial/prior` and `init(rawValue:)`;
+  `NSKeyValueChangeKey.indexesKey/kindKey/newKey/notificationIsPriorKey/oldKey` and
+  `init(rawValue:)`.
+- `NSKeyValueObservedChange.Kind` (alias of `NSKeyValueChange`), `kind`, `newValue`,
+  `oldValue`, `indexes`, `isPrior`; `NSKeyValueObservation.invalidate()`; the two requirements
+  of `NSKeyValueObservingCustomization`, `automaticallyNotifiesObservers(for:)` and
+  `keyPathsAffectingValue(for:)`.
+- The conformances each type page lists (`BitwiseCopyable`, `Equatable`, `Hashable`,
+  `RawRepresentable`, `Sendable`, `SendableMetatype`; `OptionSet`, `SetAlgebra`,
+  `ExpressibleByArrayLiteral` for the options; `Sendable` and `SendableMetatype` for
+  `NSKeyValueObservedChange` and `NSKeyValueObservation`).
+
+### What Nashi declares
+
+- `Sources/Foundation/Root/include/Foundation/NSKeyValueObserving.h` declares the three integer
+  enumerations, the string-backed `NSKeyValueChangeKey` as `swift_newtype(enum)` (so Swift sees
+  `init(rawValue:)` and no unlabeled initializer, as [key] shows), and the categories of
+  `NSObject` with the eleven members that Objective-C can express. Swift's importer gives
+  `options` of `addObserver` its `= []` default because the type is an option set.
+- The integer values in that header are placeholders, not facts: no page gives them. U1 settles
+  them, and the implementer replaces them with the recorded values.
+- `Sources/Foundation/Root/KeyValueObserving.m` holds the bodies of those members, each
+  `NASHI_UNIMPLEMENTED("NSObject.<member>")`.
+- `Sources/Foundation/Root/KeyValueObserving.swift` declares the five change-key constants (as
+  read-only static properties whose getters are unimplemented), the two `IndexSet` members of
+  `NSObject`, `_KeyValueCodingAndObserving`, `NSKeyValueObservedChange`,
+  `NSKeyValueObservingCustomization`, `NSKeyValueObservation` (runtime name
+  `_NSKeyValueObservation`, as its page's declaration shows) and the key-path members. Every
+  body is `nashiUnimplemented("<Type.member>")`.
+- `willChange(_:valuesAt:forKey:)` and `didChange(_:valuesAt:forKey:)` are plain Swift members
+  of an `NSObject` extension, because `IndexSet` has no Objective-C bridge here yet; as such a
+  subclass cannot override them. The implementer may move them to Objective-C once the bridge
+  exists; the declared signatures must not change.
+
+### Not in this area
+
+- The overrides of the observer members on `NSArray`, `NSOrderedSet` and `NSSet`
+  (`addObserver(_:toObjectsAt:forKeyPath:options:context:)` and the like) belong to those
+  collection areas; they are recorded in `docs/known-gaps.md`.
+- `NSKeyValueSharedObservers` and `NSKeyValueSharedObserversSnapshot` (iOS 18) stay in
+  `Foundation/TypeIndex`.
+- `KeyValueObservingPublisher` (Combine's `publisher(for:)`): `Combine/FoundationIntegration`.
+- Key-value coding itself: `docs/spec/Foundation/KVC.md`. Observation reuses its key and key
+  path rules (KVC B1–B3) for what a key path names.
+
+## Documented behavior
+
+### Registration [add] [rm] [rmc] [G-basic]
+
+- B1. `addObserver(_:forKeyPath:options:context:)`, sent to the observed object, registers
+  `observer` for the key path, which is read relative to the receiver. The observer gets
+  `observeValue(forKeyPath:of:change:context:)` messages afterwards [add].
+- B2. Registration retains neither the observed object, nor the observer, nor the context [add]
+  [G-basic].
+- B3. `context` is an arbitrary pointer handed back unchanged in every notification of that
+  registration [add] [obs]. The guide recommends the address of a static variable per class so
+  that a superclass's registrations can be told apart [G-basic].
+- B4. One observer may be registered more than once for the same key path with different
+  contexts; `removeObserver(_:forKeyPath:context:)` removes the registration with that context
+  [rmc].
+- B5. Removing a registration that does not exist is an error [rm] [rmc]; the guide names the
+  exception it raises as a range exception [G-basic]. See "Ended the process".
+- B6. After removal, the observer gets no more notifications for that key path and object
+  [G-basic].
+- B7. An observer is not removed automatically when it is deallocated; the observed object keeps
+  sending to it [G-basic]. A program must remove registrations before either object goes away
+  [rm] [rmc].
+
+### Options [opt] [G-basic]
+
+- O1. `.new` asks for the new value in the change dictionary, `.old` for the value before the
+  change; both may be combined. An empty set gives neither.
+- O2. `.initial` sends one notification at once, before `addObserver` returns.
+- O3. `.prior` sends an extra notification before each change, in addition to the one after.
+  The prior notification's dictionary carries `notificationIsPriorKey` with a boolean true
+  `NSNumber` and never carries `newKey`; that key is absent from every other notification. The
+  notification after the change has the same entries it would have without `.prior` [opt]
+  [G-basic].
+
+### The callback and the change dictionary [obs] [key] [chg] [G-basic]
+
+- N1. The observer receives the key path as registered, the observed object, the change
+  dictionary and the context [obs] [G-basic].
+- N2. `kindKey` maps to an `NSNumber` holding a `NSKeyValueChange` raw value [key].
+  `.setting` is used for a `setValue(_:forKey:)`, a call of the KVC setter, or a plain
+  `willChangeValue(forKey:)`/`didChangeValue(forKey:)` pair. `.insertion`, `.removal` and
+  `.replacement` are used for mutations through a collection proxy, the KVC collection mutation
+  methods, or the indexed/set pairs [key] [chg].
+- N3. With `.new`/`.old`, an object value is given as is; a scalar or structure is wrapped as
+  KVC wraps it (an `NSNumber` or `NSValue`) [G-basic].
+- N4. For an ordered to-many change, `indexesKey` maps to an index set of the affected indexes,
+  and the old/new entries are arrays of the affected elements [G-basic] [key].
+- N5. A notification that reaches `NSObject`'s own `observeValue` is treated as a programming
+  error: the guide says `NSObject` raises an internal-inconsistency exception there [G-basic].
+  An observer should pass contexts it does not recognize to `super` [G-basic].
+
+### Automatic and manual notification [G-comp] [auto] [will] [idx] [setm]
+
+- A1. By default every KVC-compliant property notifies automatically when changed through its
+  accessor, `setValue(_:forKey:)`, `setValue(_:forKeyPath:)` on an object up the path, or a
+  mutable collection proxy [G-comp] [auto].
+- A2. `automaticallyNotifiesObservers(forKey:)` returns true by default; the default looks for a
+  class method `automaticallyNotifiesObserversOf<Key>` and returns its result when present
+  [auto]. A subclass that returns false for a key takes over notification for it [G-comp].
+- A3. Manual notification brackets the change with `willChangeValue(forKey:)` and
+  `didChangeValue(forKey:)`, always paired with the same key [will]. The change kind is
+  `.setting` [will]. Manual and automatic notifications may coexist [G-comp].
+- A4. Several keys changed by one operation are notified by nesting the pairs [G-comp].
+- A5. `willChange(_:valuesAt:forKey:)`/`didChange(_:valuesAt:forKey:)` bracket a change to an
+  ordered to-many property at the given indexes with the given kind [idx] [G-comp].
+- A6. `willChangeValue(forKey:withSetMutation:using:)`/`didChangeValue(...)` bracket a change to
+  an unordered to-many property; the kind of set mutation and the objects involved are given
+  [setm].
+- A7. An override of any of these must call `super` [will] [idx] [setm].
+- A8. The isa of an observed object may change to a generated intermediate class; `class`
+  (Swift `type(of:)` through the Objective-C method) is the right way to ask the class [G-impl].
+
+### Dependent keys [dep] [G-dep]
+
+- D1. `keyPathsForValuesAffectingValue(forKey:)` gives the key paths whose changes also count as
+  changes of `key`. Once an observer registers for `key`, KVO itself observes those paths on the
+  same instance and notifies the `key` observer when any of them changes [dep].
+- D2. The default looks for a class method `keyPathsForValuesAffecting<Key>` (key with an
+  uppercase initial) and returns its set when present [dep] [G-dep].
+- D3. Overrides should union `super`'s answer [dep] [G-dep].
+- D4. Key paths through a to-many relationship are not supported as dependencies [G-dep].
+
+### `observationInfo` [info]
+
+- I1. An opaque pointer describing all registrations on the object; by default kept in a global
+  table keyed by address. A class may store it itself by overriding the property but must not
+  send messages to the stored data.
+
+### The Swift key-path API [observe] [kvoo] [ochg] [cust] [swift] [OSS]
+
+- S1. `observe(_:options:changeHandler:)` starts observing the property the key path names and
+  returns an `NSKeyValueObservation`; observation stops when that object is invalidated or
+  deallocated [observe] [kvoo].
+- S2. Observed properties must be `@objc dynamic` members of an `NSObject` subclass [swift].
+- S3. With no options, `oldValue` and `newValue` of the change are nil [swift] [ochg].
+- S4. `indexes` is nil unless the key path names an ordered to-many property [ochg]. `isPrior`
+  is true only for the notification sent before a change because `.prior` was given [ochg].
+- S5. `invalidate()` is called by the observation's deinitialization [kvoo].
+- S6. `NSKeyValueObservingCustomization` is optional; a class that adopts it answers the two
+  questions (automatic notification, affecting key paths) in terms of `AnyKeyPath` [cust].
+- S7. In [OSS] the observation registers a private helper object as an ordinary observer with
+  context nil and the key path's KVC string, keeps the observed object weakly, and on
+  invalidation removes that registration; a second `invalidate()` or one after the object is gone
+  does nothing. Its change gives `nil` new/old values when the dictionary lacks them and, for an
+  optional `Value`, maps `NSNull` to `.some(nil)`. Only a probe tells whether the current SDK
+  does the same (U12–U15).
+- S8. The key-path `willChange…`/`didChange…` members convert the key path to its KVC string and
+  call the string members [OSS].
+
+## Means of observation
+
+- Test classes are Swift `NSObject` subclasses written in the probe, with `@objc dynamic`
+  properties; observers are `NSObject` subclasses overriding `observeValue` and appending one
+  record per call to a log (key path, whether `object` is the observed instance, the context
+  pointer compared with the probe's static pointers, and each dictionary entry).
+- Dictionary entries are recorded by key raw string, then by value: `(v as? NSNumber)?.intValue`
+  for the kind, `is NSNull`, `as? Int`, `as? String`, `as? [Int]`, and for indexes
+  `(v as? IndexSet).map(Array.init)` or `(v as? NSIndexSet)` element lists.
+- Order is recorded as the sequence of log records, interleaved with markers the probe appends
+  before and after each mutation.
+- Swift change handlers append `kind.rawValue`, `oldValue`, `newValue`, `indexes`, `isPrior`.
+- Calls expected to end the process get their own probe each (see "Ended the process").
+
+## Unspecified: confirm with a probe
+
+- U1. The raw values. Record `rawValue` of the four `NSKeyValueChange` cases, of the four
+  `NSKeyValueSetMutationKind` cases, and of the four options. These twelve points have no rule
+  that generates them and must be recorded whole (R68).
+- U2. The raw strings of the five `NSKeyValueChangeKey` constants: record each `rawValue`
+  whole (R68). Also record whether `NSKeyValueChange(rawValue: 0)` and `(rawValue: 5)` are nil.
+- U3. Which entries a `.setting` notification carries for each option set: register with `[]`,
+  `.old`, `.new`, `[.old, .new]` and set an `Int` property 1 → 2; record the key set of the
+  dictionary and the values. Tells apart: kind always present or not; old/new present only when
+  asked.
+- U4. Setting a property to the value it already has: does an automatic notification still
+  happen? Set 2 → 2 and count notifications (0 or 1).
+- U5. The `.initial` notification: its kind, whether it carries `newKey` when `.new` is given and
+  `oldKey` when `.old` is given, and its position relative to the return of `addObserver`
+  (marker before/after).
+- U6. The `.prior` pair: record both dictionaries for `[.old, .new, .prior]` and 1 → 2; tells
+  whether the prior one carries `oldKey`, and what `notificationIsPriorKey` holds
+  (`NSNumber` true / absent in the second).
+- U7. Values of an optional object property going nil → "a" → nil with `[.old, .new]`: is the
+  nil value given as `NSNull` or as an absent key?
+- U8. Order of several observers of one key: registration order or reverse. Register A then B,
+  change once, record the sequence.
+- U9. Registering the same observer twice with the same key path and context: one or two
+  notifications per change; then one `removeObserver(_:forKeyPath:context:)`: does one remain?
+- U10. `removeObserver(_:forKeyPath:)` with two registrations of different contexts: which one
+  goes (first or last registered)? Record the context of the remaining notifications.
+- U11. Nested manual pairs: `willChange(a)`, `willChange(b)`, change, `didChange(b)`,
+  `didChange(a)` — order of the two notifications, and with `.prior`, the order of all four.
+  Also a manual pair with automatic notification on: one or two notifications.
+- U12. Indexed changes: `willChange(.insertion, valuesAt: [1], forKey: "items")`, insert, then
+  `didChange`; record kind, indexes and old/new arrays for options `[.old, .new]`; repeat for
+  removal and replacement. Same through `mutableArrayValue(forKey:)` `insert`, `remove`,
+  `replaceObject`, and `append`.
+- U13. Set mutations: for each `NSKeyValueSetMutationKind` with objects `{x}` on a set property
+  `{a}`, record kind (insertion/removal/replacement/setting), and the old/new entries.
+- U14. Dependent keys: `fullName` affected by `first` and `last` through a
+  `keyPathsForValuesAffectingFullName` class method and through an override; record the key path
+  in the notification (`fullName`), the old/new values, and the count of notifications when both
+  change within one `willChange`/`didChange` of each.
+- U15. A key path `a.b` observed on `x`: changing `x.a.b` and replacing `x.a` both notify? Record
+  counts and the new value; then change the old `a`'s `b` after the replacement and record
+  the count (0 or 1; no page says).
+- U16. `automaticallyNotifiesObserversOf<Key>` returning false: no automatic notification, and
+  manual pairs still deliver.
+- U17. The default answers: `NSObject.automaticallyNotifiesObservers(forKey: "x")` and
+  `keyPathsForValuesAffectingValue(forKey: "x")` (empty set or not) on a class with no
+  customization; `observationInfo` nil before registration, non-nil after, nil after removal.
+- U18. `type(of:)` and `object_getClass` difference after registration (A8): record
+  `NSStringFromClass(type(of: o))` before and after, and `o.isKind(of:)`.
+- U19. The Swift API: for `observe(\.value, options: [.old, .new])` record each change's
+  `kind.rawValue`, `oldValue`, `newValue`, `isPrior`, `indexes` for 1 → 2; with `[]`; with
+  `.initial` (the first change's old value); with `.prior`.
+- U20. Optional values through `observe` (S7): for an `@objc dynamic var s: String?` going
+  nil → "a" → nil with `[.old, .new]`, record whether `oldValue` is `nil` or `.some(nil)`.
+- U21. `invalidate()` twice, and after the observed object is gone: does the process continue?
+  After `invalidate()`, a change gives no call. Dropping the last reference to the observation
+  stops calls.
+- U22. Whether the change handler runs synchronously on the mutating thread before the mutation
+  call returns (markers).
+- U23. Key-path members: `willChangeValue(for: \.value)`/`didChangeValue(for:)` deliver a
+  `.setting` notification to a string-registered observer of `value`.
+- U24. `NSKeyValueObservingCustomization` adopted by a class: is
+  `automaticallyNotifiesObservers(for:)` consulted for an `observe(_:)` registration and for a
+  string registration (count of calls and resulting notifications)?
+
+## Ended the process
+
+None observed yet. The documentation gives these preconditions; each gets its own probe so the
+oracle records whether the process ends:
+
+- E1. `removeObserver(_:forKeyPath:)` and `removeObserver(_:forKeyPath:context:)` for a
+  registration that does not exist (B5).
+- E2. A notification reaching `NSObject`'s `observeValue` because the observer does not override
+  it (N5).
+- E3. `didChangeValue(forKey:)` with no matching `willChangeValue(forKey:)` while an observer is
+  registered.
+
+## Not probed
+
+Every U item and E item above is open until the probes exist and the oracle has run them; the
+inputs that settle each are written with it.

@@ -61903,9 +61903,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyvaluechange",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_NSKeyValueChange",
-      "membersTranscribed": false
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/TypeIndex/compile_NSKeyValueChange"
     },
     {
       "name": "NSKeyValueObservingOptions",
@@ -61922,9 +61921,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyvalueobservingoptions",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_NSKeyValueObservingOptions",
-      "membersTranscribed": false
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/TypeIndex/compile_NSKeyValueObservingOptions"
     },
     {
       "name": "NSKeyValueSetMutationKind",
@@ -61941,9 +61939,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyvaluesetmutationkind",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_NSKeyValueSetMutationKind",
-      "membersTranscribed": false
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/TypeIndex/compile_NSKeyValueSetMutationKind"
     },
     {
       "name": "NSKeyValueObservation",
@@ -61960,9 +61957,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyvalueobservation",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_NSKeyValueObservation",
-      "membersTranscribed": false
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/TypeIndex/compile_NSKeyValueObservation"
     },
     {
       "name": "NSKeyValueSharedObservers",
@@ -62036,9 +62032,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyvalueobservingcustomization",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_NSKeyValueObservingCustomization",
-      "membersTranscribed": false
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/TypeIndex/compile_NSKeyValueObservingCustomization"
     },
     {
       "name": "AsyncCharacterSequence",
@@ -62150,9 +62145,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyvaluechangekey",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_NSKeyValueChangeKey",
-      "membersTranscribed": false
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/TypeIndex/compile_NSKeyValueChangeKey"
     },
     {
       "name": "NSKeyValueObservedChange",
@@ -62169,9 +62163,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyvalueobservedchange",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_NSKeyValueObservedChange",
-      "membersTranscribed": false
+      "area": "Foundation/KVO",
+      "compileProbe": "Foundation/TypeIndex/compile_NSKeyValueObservedChange"
     },
     {
       "name": "NSKeyValueOperator",
@@ -79280,6 +79273,1279 @@
       "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforcoder",
       "area": "Foundation/NSArray",
       "compileProbe": "Foundation/NSArray/compile_NSObject_classForCoder"
+    },
+    {
+      "name": "NSObject.addObserver(_:forKeyPath:options:context:)",
+      "kind": "method",
+      "declaration": "func addObserver(_ observer: NSObject, forKeyPath keyPath: String, options: NSKeyValueObservingOptions = [], context: UnsafeMutableRawPointer?)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/addobserver(_:forkeypath:options:context:)",
+      "area": "Foundation/KVO"
+    },
+    {
+      "name": "NSObject.removeObserver(_:forKeyPath:)",
+      "kind": "method",
+      "declaration": "func removeObserver(_ observer: NSObject, forKeyPath keyPath: String)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/removeobserver(_:forkeypath:)",
+      "area": "Foundation/KVO"
+    },
+    {
+      "name": "NSObject.removeObserver(_:forKeyPath:context:)",
+      "kind": "method",
+      "declaration": "func removeObserver(_ observer: NSObject, forKeyPath keyPath: String, context: UnsafeMutableRawPointer?)",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/removeobserver(_:forkeypath:context:)",
+      "area": "Foundation/KVO"
+    },
+    {
+      "name": "NSObject.observeValue(forKeyPath:of:change:context:)",
+      "kind": "method",
+      "declaration": "func observeValue(forKeyPath keyPath: String?, of object: Any?, change: [NSKeyValueChangeKey : Any]?, context: UnsafeMutableRawPointer?)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/observevalue(forkeypath:of:change:context:)",
+      "area": "Foundation/KVO"
+    },
+    {
+      "name": "NSObject.willChangeValue(forKey:)",
+      "kind": "method",
+      "declaration": "func willChangeValue(forKey key: String)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/willchangevalue(forkey:)",
+      "area": "Foundation/KVO"
+    },
+    {
+      "name": "NSObject.didChangeValue(forKey:)",
+      "kind": "method",
+      "declaration": "func didChangeValue(forKey key: String)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/didchangevalue(forkey:)",
+      "area": "Foundation/KVO"
+    },
+    {
+      "name": "NSObject.willChange(_:valuesAt:forKey:)",
+      "kind": "method",
+      "declaration": "func willChange(_ changeKind: NSKeyValueChange, valuesAt indexes: IndexSet, forKey key: String)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/willchange(_:valuesat:forkey:)",
+      "area": "Foundation/KVO"
+    },
+    {
+      "name": "NSObject.didChange(_:valuesAt:forKey:)",
+      "kind": "method",
+      "declaration": "func didChange(_ changeKind: NSKeyValueChange, valuesAt indexes: IndexSet, forKey key: String)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/didchange(_:valuesat:forkey:)",
+      "area": "Foundation/KVO"
+    },
+    {
+      "name": "NSObject.willChangeValue(forKey:withSetMutation:using:)",
+      "kind": "method",
+      "declaration": "func willChangeValue(forKey key: String, withSetMutation mutationKind: NSKeyValueSetMutationKind, using objects: Set<AnyHashable>)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/willchangevalue(forkey:withsetmutation:using:)",
+      "area": "Foundation/KVO"
+    },
+    {
+      "name": "NSObject.didChangeValue(forKey:withSetMutation:using:)",
+      "kind": "method",
+      "declaration": "func didChangeValue(forKey key: String, withSetMutation mutationKind: NSKeyValueSetMutationKind, using objects: Set<AnyHashable>)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/didchangevalue(forkey:withsetmutation:using:)",
+      "area": "Foundation/KVO"
+    },
+    {
+      "name": "NSObject.automaticallyNotifiesObservers(forKey:)",
+      "kind": "method",
+      "declaration": "class func automaticallyNotifiesObservers(forKey key: String) -> Bool",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)",
+      "area": "Foundation/KVO"
+    },
+    {
+      "name": "NSObject.keyPathsForValuesAffectingValue(forKey:)",
+      "kind": "method",
+      "declaration": "class func keyPathsForValuesAffectingValue(forKey key: String) -> Set<String>",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)",
+      "area": "Foundation/KVO"
+    },
+    {
+      "name": "NSObject.observationInfo",
+      "kind": "property",
+      "declaration": "var observationInfo: UnsafeMutableRawPointer? { get set }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/observationinfo",
+      "area": "Foundation/KVO"
+    },
+    {
+      "name": "_KeyValueCodingAndObserving",
+      "kind": "protocol",
+      "declaration": "protocol _KeyValueCodingAndObserving",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Foundation/NSObject.swift",
+      "area": "Foundation/KVO"
+    },
+    {
+      "name": "NSObject:_KeyValueCodingAndObserving",
+      "kind": "conformance",
+      "declaration": "extension NSObject : _KeyValueCodingAndObserving",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Foundation/NSObject.swift",
+      "area": "Foundation/KVO"
+    },
+    {
+      "name": "_KeyValueCodingAndObserving.observe(_:options:changeHandler:)",
+      "kind": "method",
+      "declaration": "@preconcurrency func observe<Value>(_ keyPath: KeyPath<Self, Value>, options: NSKeyValueObservingOptions = [], changeHandler: @escaping @Sendable (Self, NSKeyValueObservedChange<Value>) -> Void) -> NSKeyValueObservation",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": null,
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/observe(_:options:changehandler:)",
+      "area": "Foundation/KVO"
+    },
+    {
+      "name": "_KeyValueCodingAndObserving.willChangeValue(for:)",
+      "kind": "method",
+      "declaration": "func willChangeValue<Value>(for keyPath: KeyPath<Self, Value>)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": null,
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/willchangevalue(for:)",
+      "area": "Foundation/KVO"
+    },
+    {
+      "name": "_KeyValueCodingAndObserving.didChangeValue(for:)",
+      "kind": "method",
+      "declaration": "func didChangeValue<Value>(for keyPath: KeyPath<Self, Value>)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": null,
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/didchangevalue(for:)",
+      "area": "Foundation/KVO"
+    },
+    {
+      "name": "_KeyValueCodingAndObserving.willChange(_:valuesAt:for:)",
+      "kind": "method",
+      "declaration": "func willChange<Value>(_ changeKind: NSKeyValueChange, valuesAt indexes: IndexSet, for keyPath: KeyPath<Self, Value>)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": null,
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/willchange(_:valuesat:for:)",
+      "area": "Foundation/KVO"
+    },
+    {
+      "name": "_KeyValueCodingAndObserving.didChange(_:valuesAt:for:)",
+      "kind": "method",
+      "declaration": "func didChange<Value>(_ changeKind: NSKeyValueChange, valuesAt indexes: IndexSet, for keyPath: KeyPath<Self, Value>)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": null,
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/didchange(_:valuesat:for:)",
+      "area": "Foundation/KVO"
+    },
+    {
+      "name": "_KeyValueCodingAndObserving.willChangeValue(for:withSetMutation:using:)",
+      "kind": "method",
+      "declaration": "func willChangeValue<Value>(for keyPath: KeyPath<Self, Value>, withSetMutation mutation: NSKeyValueSetMutationKind, using set: Set<Value>) where Value : Hashable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": null,
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/willchangevalue(for:withsetmutation:using:)",
+      "area": "Foundation/KVO"
+    },
+    {
+      "name": "_KeyValueCodingAndObserving.didChangeValue(for:withSetMutation:using:)",
+      "kind": "method",
+      "declaration": "func didChangeValue<Value>(for keyPath: KeyPath<Self, Value>, withSetMutation mutation: NSKeyValueSetMutationKind, using set: Set<Value>) where Value : Hashable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": null,
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/didchangevalue(for:withsetmutation:using:)",
+      "area": "Foundation/KVO"
+    },
+    {
+      "name": "NSKeyValueChange.setting",
+      "kind": "case",
+      "declaration": "case setting",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyvaluechange/setting",
+      "area": "Foundation/KVO"
+    },
+    {
+      "name": "NSKeyValueChange.insertion",
+      "kind": "case",
+      "declaration": "case insertion",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyvaluechange/insertion",
+      "area": "Foundation/KVO"
+    },
+    {
+      "name": "NSKeyValueChange.removal",
+      "kind": "case",
+      "declaration": "case removal",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyvaluechange/removal",
+      "area": "Foundation/KVO"
+    },
+    {
+      "name": "NSKeyValueChange.replacement",
+      "kind": "case",
+      "declaration": "case replacement",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyvaluechange/replacement",
+      "area": "Foundation/KVO"
+    },
+    {
+      "name": "NSKeyValueChange.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: UInt)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyvaluechange/init(rawvalue:)",
+      "area": "Foundation/KVO"
+    },
+    {
+      "name": "NSKeyValueSetMutationKind.union",
+      "kind": "case",
+      "declaration": "case union",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyvaluesetmutationkind/union",
+      "area": "Foundation/KVO"
+    },
+    {
+      "name": "NSKeyValueSetMutationKind.minus",
+      "kind": "case",
+      "declaration": "case minus",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyvaluesetmutationkind/minus",
+      "area": "Foundation/KVO"
+    },
+    {
+      "name": "NSKeyValueSetMutationKind.intersect",
+      "kind": "case",
+      "declaration": "case intersect",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyvaluesetmutationkind/intersect",
+      "area": "Foundation/KVO"
+    },
+    {
+      "name": "NSKeyValueSetMutationKind.set",
+      "kind": "case",
+      "declaration": "case set",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyvaluesetmutationkind/set",
+      "area": "Foundation/KVO"
+    },
+    {
+      "name": "NSKeyValueSetMutationKind.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: UInt)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyvaluesetmutationkind/init(rawvalue:)",
+      "area": "Foundation/KVO"
+    },
+    {
+      "name": "NSKeyValueObservingOptions.new",
+      "kind": "property",
+      "declaration": "static var new: NSKeyValueObservingOptions { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyvalueobservingoptions/new",
+      "area": "Foundation/KVO"
+    },
+    {
+      "name": "NSKeyValueObservingOptions.old",
+      "kind": "property",
+      "declaration": "static var old: NSKeyValueObservingOptions { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyvalueobservingoptions/old",
+      "area": "Foundation/KVO"
+    },
+    {
+      "name": "NSKeyValueObservingOptions.initial",
+      "kind": "property",
+      "declaration": "static var initial: NSKeyValueObservingOptions { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyvalueobservingoptions/initial",
+      "area": "Foundation/KVO"
+    },
+    {
+      "name": "NSKeyValueObservingOptions.prior",
+      "kind": "property",
+      "declaration": "static var prior: NSKeyValueObservingOptions { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyvalueobservingoptions/prior",
+      "area": "Foundation/KVO"
+    },
+    {
+      "name": "NSKeyValueObservingOptions.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: UInt)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyvalueobservingoptions/init(rawvalue:)",
+      "area": "Foundation/KVO"
+    },
+    {
+      "name": "NSKeyValueChangeKey.indexesKey",
+      "kind": "property",
+      "declaration": "static let indexesKey: NSKeyValueChangeKey",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyvaluechangekey/indexeskey",
+      "area": "Foundation/KVO"
+    },
+    {
+      "name": "NSKeyValueChangeKey.kindKey",
+      "kind": "property",
+      "declaration": "static let kindKey: NSKeyValueChangeKey",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyvaluechangekey/kindkey",
+      "area": "Foundation/KVO"
+    },
+    {
+      "name": "NSKeyValueChangeKey.newKey",
+      "kind": "property",
+      "declaration": "static let newKey: NSKeyValueChangeKey",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyvaluechangekey/newkey",
+      "area": "Foundation/KVO"
+    },
+    {
+      "name": "NSKeyValueChangeKey.notificationIsPriorKey",
+      "kind": "property",
+      "declaration": "static let notificationIsPriorKey: NSKeyValueChangeKey",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyvaluechangekey/notificationispriorkey",
+      "area": "Foundation/KVO"
+    },
+    {
+      "name": "NSKeyValueChangeKey.oldKey",
+      "kind": "property",
+      "declaration": "static let oldKey: NSKeyValueChangeKey",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyvaluechangekey/oldkey",
+      "area": "Foundation/KVO"
+    },
+    {
+      "name": "NSKeyValueChangeKey.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: String)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyvaluechangekey/init(rawvalue:)",
+      "area": "Foundation/KVO"
+    },
+    {
+      "name": "NSKeyValueChange:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension NSKeyValueChange : BitwiseCopyable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyvaluechange",
+      "area": "Foundation/KVO"
+    },
+    {
+      "name": "NSKeyValueChange:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NSKeyValueChange : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyvaluechange",
+      "area": "Foundation/KVO"
+    },
+    {
+      "name": "NSKeyValueChange:Hashable",
+      "kind": "conformance",
+      "declaration": "extension NSKeyValueChange : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyvaluechange",
+      "area": "Foundation/KVO"
+    },
+    {
+      "name": "NSKeyValueChange:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension NSKeyValueChange : RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyvaluechange",
+      "area": "Foundation/KVO"
+    },
+    {
+      "name": "NSKeyValueChange:Sendable",
+      "kind": "conformance",
+      "declaration": "extension NSKeyValueChange : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyvaluechange",
+      "area": "Foundation/KVO"
+    },
+    {
+      "name": "NSKeyValueChange:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension NSKeyValueChange : SendableMetatype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyvaluechange",
+      "area": "Foundation/KVO"
+    },
+    {
+      "name": "NSKeyValueSetMutationKind:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension NSKeyValueSetMutationKind : BitwiseCopyable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyvaluesetmutationkind",
+      "area": "Foundation/KVO"
+    },
+    {
+      "name": "NSKeyValueSetMutationKind:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NSKeyValueSetMutationKind : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyvaluesetmutationkind",
+      "area": "Foundation/KVO"
+    },
+    {
+      "name": "NSKeyValueSetMutationKind:Hashable",
+      "kind": "conformance",
+      "declaration": "extension NSKeyValueSetMutationKind : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyvaluesetmutationkind",
+      "area": "Foundation/KVO"
+    },
+    {
+      "name": "NSKeyValueSetMutationKind:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension NSKeyValueSetMutationKind : RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyvaluesetmutationkind",
+      "area": "Foundation/KVO"
+    },
+    {
+      "name": "NSKeyValueSetMutationKind:Sendable",
+      "kind": "conformance",
+      "declaration": "extension NSKeyValueSetMutationKind : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyvaluesetmutationkind",
+      "area": "Foundation/KVO"
+    },
+    {
+      "name": "NSKeyValueSetMutationKind:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension NSKeyValueSetMutationKind : SendableMetatype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyvaluesetmutationkind",
+      "area": "Foundation/KVO"
+    },
+    {
+      "name": "NSKeyValueObservingOptions:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension NSKeyValueObservingOptions : BitwiseCopyable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyvalueobservingoptions",
+      "area": "Foundation/KVO"
+    },
+    {
+      "name": "NSKeyValueObservingOptions:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NSKeyValueObservingOptions : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyvalueobservingoptions",
+      "area": "Foundation/KVO"
+    },
+    {
+      "name": "NSKeyValueObservingOptions:ExpressibleByArrayLiteral",
+      "kind": "conformance",
+      "declaration": "extension NSKeyValueObservingOptions : ExpressibleByArrayLiteral",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyvalueobservingoptions",
+      "area": "Foundation/KVO"
+    },
+    {
+      "name": "NSKeyValueObservingOptions:OptionSet",
+      "kind": "conformance",
+      "declaration": "extension NSKeyValueObservingOptions : OptionSet",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyvalueobservingoptions",
+      "area": "Foundation/KVO"
+    },
+    {
+      "name": "NSKeyValueObservingOptions:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension NSKeyValueObservingOptions : RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyvalueobservingoptions",
+      "area": "Foundation/KVO"
+    },
+    {
+      "name": "NSKeyValueObservingOptions:Sendable",
+      "kind": "conformance",
+      "declaration": "extension NSKeyValueObservingOptions : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyvalueobservingoptions",
+      "area": "Foundation/KVO"
+    },
+    {
+      "name": "NSKeyValueObservingOptions:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension NSKeyValueObservingOptions : SendableMetatype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyvalueobservingoptions",
+      "area": "Foundation/KVO"
+    },
+    {
+      "name": "NSKeyValueObservingOptions:SetAlgebra",
+      "kind": "conformance",
+      "declaration": "extension NSKeyValueObservingOptions : SetAlgebra",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyvalueobservingoptions",
+      "area": "Foundation/KVO"
+    },
+    {
+      "name": "NSKeyValueChangeKey:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NSKeyValueChangeKey : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyvaluechangekey",
+      "area": "Foundation/KVO"
+    },
+    {
+      "name": "NSKeyValueChangeKey:Hashable",
+      "kind": "conformance",
+      "declaration": "extension NSKeyValueChangeKey : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyvaluechangekey",
+      "area": "Foundation/KVO"
+    },
+    {
+      "name": "NSKeyValueChangeKey:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension NSKeyValueChangeKey : RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyvaluechangekey",
+      "area": "Foundation/KVO"
+    },
+    {
+      "name": "NSKeyValueChangeKey:Sendable",
+      "kind": "conformance",
+      "declaration": "extension NSKeyValueChangeKey : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyvaluechangekey",
+      "area": "Foundation/KVO"
+    },
+    {
+      "name": "NSKeyValueChangeKey:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension NSKeyValueChangeKey : SendableMetatype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyvaluechangekey",
+      "area": "Foundation/KVO"
+    },
+    {
+      "name": "NSKeyValueObservedChange:Sendable",
+      "kind": "conformance",
+      "declaration": "extension NSKeyValueObservedChange : Sendable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyvalueobservedchange",
+      "area": "Foundation/KVO"
+    },
+    {
+      "name": "NSKeyValueObservation:Sendable",
+      "kind": "conformance",
+      "declaration": "extension NSKeyValueObservation : Sendable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyvalueobservation",
+      "area": "Foundation/KVO"
+    },
+    {
+      "name": "NSKeyValueObservedChange:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension NSKeyValueObservedChange : SendableMetatype",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyvalueobservedchange",
+      "area": "Foundation/KVO"
+    },
+    {
+      "name": "NSKeyValueObservation:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension NSKeyValueObservation : SendableMetatype",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyvalueobservation",
+      "area": "Foundation/KVO"
+    },
+    {
+      "name": "NSKeyValueObservedChange.Kind",
+      "kind": "typealias",
+      "declaration": "typealias Kind = NSKeyValueChange",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyvalueobservedchange/kind-swift.typealias",
+      "area": "Foundation/KVO"
+    },
+    {
+      "name": "NSKeyValueObservedChange.kind",
+      "kind": "property",
+      "declaration": "let kind: NSKeyValueObservedChange<Value>.Kind",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyvalueobservedchange/kind-swift.property",
+      "area": "Foundation/KVO"
+    },
+    {
+      "name": "NSKeyValueObservedChange.newValue",
+      "kind": "property",
+      "declaration": "let newValue: Value?",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyvalueobservedchange/newvalue",
+      "area": "Foundation/KVO"
+    },
+    {
+      "name": "NSKeyValueObservedChange.oldValue",
+      "kind": "property",
+      "declaration": "let oldValue: Value?",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyvalueobservedchange/oldvalue",
+      "area": "Foundation/KVO"
+    },
+    {
+      "name": "NSKeyValueObservedChange.indexes",
+      "kind": "property",
+      "declaration": "let indexes: IndexSet?",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyvalueobservedchange/indexes",
+      "area": "Foundation/KVO"
+    },
+    {
+      "name": "NSKeyValueObservedChange.isPrior",
+      "kind": "property",
+      "declaration": "let isPrior: Bool",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyvalueobservedchange/isprior",
+      "area": "Foundation/KVO"
+    },
+    {
+      "name": "NSKeyValueObservation.invalidate()",
+      "kind": "method",
+      "declaration": "@objc func invalidate()",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyvalueobservation/invalidate()",
+      "area": "Foundation/KVO"
+    },
+    {
+      "name": "NSKeyValueObservingCustomization.automaticallyNotifiesObservers(for:)",
+      "kind": "method",
+      "declaration": "static func automaticallyNotifiesObservers(for key: AnyKeyPath) -> Bool",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyvalueobservingcustomization/automaticallynotifiesobservers(for:)",
+      "area": "Foundation/KVO"
+    },
+    {
+      "name": "NSKeyValueObservingCustomization.keyPathsAffectingValue(for:)",
+      "kind": "method",
+      "declaration": "static func keyPathsAffectingValue(for key: AnyKeyPath) -> Set<AnyKeyPath>",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyvalueobservingcustomization/keypathsaffectingvalue(for:)",
+      "area": "Foundation/KVO"
     }
   ]
 }
