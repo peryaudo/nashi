@@ -22,16 +22,6 @@
       "value": false
     },
     {
-      "key": "matchesStandardizedInput",
-      "kind": "value",
-      "value": false
-    },
-    {
-      "key": "matchesResolvedInput",
-      "kind": "value",
-      "value": true
-    },
-    {
       "key": "fileURLPath",
       "kind": "value",
       "value": "Sample.bundle"
@@ -39,5 +29,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "1054a5c86a69a07b41a5463f7a1ae8e513f01745208b5aee356365ef003a3522"
+  "source_sha256": "0299cb95e459969da72786e0a5397cdc1f9e85551ddc8dcfc21fb9ee680342a4"
 }

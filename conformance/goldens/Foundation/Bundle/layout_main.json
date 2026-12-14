@@ -27,9 +27,9 @@
       "value": true
     },
     {
-      "key": "executable",
+      "key": "executableMatchesLaunch",
       "kind": "value",
-      "value": "/OracleHost"
+      "value": true
     },
     {
       "key": "executableURLMatches",
@@ -104,5 +104,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "2ea60165ed671cca21d6591542bad3269a124c7f3fe600e8636b98f7fc563602"
+  "source_sha256": "c53c6254f319fd6011fd6750d978503e78aa5b9dc6e497c4036b45ebbafb999d"
 }

@@ -7,9 +7,9 @@
       "value": true
     },
     {
-      "key": "identifier",
+      "key": "identifierMatchesMain",
       "kind": "value",
-      "value": "dev.nashi.OracleHost"
+      "value": true
     },
     {
       "key": "reused",
@@ -19,5 +19,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "6167b6c084a16549258abd6f80e6c409d449acd251cb7c2d56142e837f43915a"
+  "source_sha256": "1e502cde534888c363c5a47ce28af73e4a863ea761ec5fab30f9809d67cf9f12"
 }

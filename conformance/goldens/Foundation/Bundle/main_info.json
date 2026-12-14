@@ -2,12 +2,7 @@
   "probe": "Foundation/Bundle/main_info",
   "records": [
     {
-      "key": "identifier",
-      "kind": "value",
-      "value": "dev.nashi.OracleHost"
-    },
-    {
-      "key": "hasIdentifierKey",
+      "key": "dictionaryMatchesIdentifier",
       "kind": "value",
       "value": true
     },
@@ -19,5 +14,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "6dbf15893845ced464bd62eed587ab24a9ca15ef8943edabc9e41a590c4c1103"
+  "source_sha256": "d305f23f0f1752215004ff46d3e08b1f1ee9995a8132b2e80d605152a1e9bcd4"
 }
