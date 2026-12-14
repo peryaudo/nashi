@@ -60,7 +60,10 @@ their 62 member pages). [SF] was read only for its public declarations, for "Wha
   framework. `NSFileVersion` and `NSXPCConnection` (named by `uploadLocalVersionOfUbiquitousItem`
   and by `NSFileProviderService.getFileProviderConnection(completionHandler:)`) stay with the area
   that owns them (`Foundation/TypeIndex`). The protocol `NotificationCenter.MainActorMessage`, to
-  which `UbiquityIdentityDidChangeMessage` conforms, is not owned here and has no entry yet.
+  which `UbiquityIdentityDidChangeMessage` conforms, is not owned here: it is part of the message
+  API that `docs/spec/Foundation/NotificationCenter.md` puts in that area, and it has no entry yet.
+  By ADR-0203 (2), neither `NSXPCConnection` nor `MainActorMessage` is declared by this area; the
+  two compile probes that need them stay unchanged and failing (see "Probes").
   `UnmountOptions` and `SearchPathDirectory.applicationScriptsDirectory` have no iOS version on
   their pages, so their entries name no compile probe. `SearchPathDirectory.trashDirectory` is
   iOS 11.0, its other cases iOS 2.0 or 4.0. The two `NSFileManager…` enums are iOS 26.0,
@@ -1067,7 +1070,12 @@ coverage includes the same initializer comparison with a different string. For U
 public probe records whether constructing the message returns. The compile probes for the
 service connection method and the message conformance require `NSXPCConnection` and
 `NotificationCenter.MainActorMessage`, respectively. Those declarations are target gaps
-listed in [Known gaps](../../known-gaps.md).
+listed in [Known gaps](../../known-gaps.md). Both probes,
+`compile_NSFileProviderService_getFileProviderConnection_completionHandler` (waits for
+`NSXPCConnection`, no area yet) and `compile_conformances_UbiquityIdentityDidChangeMessage` (waits
+for `NotificationCenter.MainActorMessage`, area `Foundation/NotificationCenter`), stay unchanged
+and failing on the target (ADR-0203 (2)); the item that declares each type makes its probe pass.
+Every other public probe of the area is to pass on the target.
 
 ## State on the target
 
