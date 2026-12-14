@@ -205,9 +205,6 @@ THIRD_PARTY_NOTICES.md:
   Sources/FoundationEssentials/URL/URLComponents_ObjC.swift, for the
   bridges of URLComponents and URLQueryItem and their concrete classes
   (URLComponentsBridging.swift of the same directory).
-  Sources/FoundationEssentials/URL/URLEncoder.swift and
-  URL/URLParser.swift, for percent-encoding (StringPercentEncoding.swift
-  of the same directory).
 
   swift-corelibs-foundation (same release and license specified above).
   Sources/CoreFoundation/CFString.c, CFStringTransform.c, CFStringUtilities.c,

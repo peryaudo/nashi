@@ -420,26 +420,21 @@ private func isTurkic(_ locale: Locale) -> Bool {
     return language.hasPrefix("tr") || language.hasPrefix("az")
 }
 
-/// The pieces a character ends a line (or a paragraph) at, as getLineStart(_:end:contentsEnd:for:)
-/// names them: LF, CR, CR LF, and for lines also U+0085 and U+2028; U+2029 ends both.
-func lines(of units: [UInt16], in range: Range<Int>, paragraphs: Bool) -> [(contents: Range<Int>, enclosing: Range<Int>)] {
+/// Enumerate only the requested slice, preserving its UTF-16 offsets in the receiver.
+private func lines(of units: [UInt16], in range: Range<Int>, paragraphs: Bool)
+    -> [(contents: Range<Int>, enclosing: Range<Int>)] {
+    let text = String(decoding: units[range], as: UTF16.self)
     var result: [(Range<Int>, Range<Int>)] = []
-    var start = range.lowerBound
-    var index = range.lowerBound
-    while index < range.upperBound {
-        let unit = units[index]
-        let ends = unit == 0x0A || unit == 0x0D || unit == 0x2029 || (!paragraphs && (unit == 0x85 || unit == 0x2028))
-        guard ends else {
-            index += 1
-            continue
-        }
-        let end = unit == 0x0D && index + 1 < range.upperBound && units[index + 1] == 0x0A ? index + 2 : index + 1
-        result.append((start..<index, start..<end))
-        start = end
-        index = end
-    }
-    if start < range.upperBound {
-        result.append((start..<range.upperBound, start..<range.upperBound))
+    var index = text.startIndex
+    var offset = range.lowerBound
+    while index < text.endIndex {
+        let position = index..<index
+        let block = paragraphs ? text._paragraphBounds(around: position) : text._lineBounds(around: position)
+        let contentsEnd = offset + text.utf16.distance(from: index, to: block.contentsEnd)
+        let end = contentsEnd + text.utf16.distance(from: block.contentsEnd, to: block.end)
+        result.append((offset..<contentsEnd, offset..<end))
+        index = block.end
+        offset = end
     }
     return result
 }

@@ -949,17 +949,6 @@ directly to FileManager.
 
 Files changed: `Sources/FoundationEssentials/FileManager/FileManager+Directories.swift`, `Sources/FoundationEssentials/URL/URL.swift`.
 
-### `string-comparison-and-encoding`
-
-Nashi compiles `StringPercentEncoding.swift` into the Foundation module. It uses
-`Sources/FoundationEssentials/URL/URLEncoder.swift`
-and `Sources/FoundationEssentials/URL/URLParser.swift` for percent-encoding, decoding and URL
-character masks. It is recorded under the row swift-foundation (String percent encoding).
-
-Files changed: none.
-
-Files added: `Sources/Foundation/StringPercentEncoding.swift`.
-
 ### `locale-number-symbols-from-icu`
 
 Restore the vendored ICU implementation of decimal and grouping separators.
@@ -975,3 +964,16 @@ width conversion, canonical decomposition and case folding through dynamic repla
 
 Files changed: `Sources/FoundationEssentials/String/String+Comparison.swift`,
 `Sources/FoundationEssentials/String/UnicodeScalar.swift`.
+
+### `use-foundationessentials-url-and-string-blocks`
+
+Expose the existing URL encoder, decoder, component masks, and string block
+bounds within the SwiftFoundation package. The Foundation adapters use these
+operations for percent coding and for line and paragraph enumeration.
+
+Files changed: `Sources/FoundationEssentials/URL/URLEncoder.swift`,
+`Sources/FoundationEssentials/URL/URLParser.swift`,
+`Sources/FoundationEssentials/String/StringProtocol+Essentials.swift`.
+
+Files added: `Sources/Foundation/StringPercentEncoding.swift` contains the
+Nashi CharacterSet and StringProtocol adapters.

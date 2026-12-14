@@ -61,7 +61,7 @@ internal struct PercentDecodingASCIIExclusionMask: RawRepresentable {
     }
 }
 
-internal enum URLEncoder {
+package enum URLEncoder {
 
     // MARK: Percent-encoding
 
@@ -319,7 +319,7 @@ internal enum URLEncoder {
     /// percent-escape sequences and does not re-encode the `%` character.
     ///
     /// - Returns: The percent-encoded `String`.
-    static func percentEncode(
+    package static func percentEncode(
         string: String,
         component: URLComponentAllowedMask,
         skipAlreadyEncoded: Bool
@@ -391,7 +391,7 @@ internal enum URLEncoder {
     /// - Note: Fast path for UTF8 (default) with no characters to leave escaped.
     /// - Returns: The decoded `String`, or `nil` if the input contained
     ///   invalid percent-escapes or the decoded bytes were not valid UTF8.
-    static func percentDecode(string: String) -> String? {
+    package static func percentDecode(string: String) -> String? {
         guard !string.isEmpty else {
             return string
         }
@@ -658,7 +658,7 @@ internal enum URLEncoder {
 }
 
 extension URLEncoder {
-    static func percentEncode(path: String) -> String {
+    package static func percentEncode(path: String) -> String {
         guard !path.isEmpty else { return path }
         var mut = path
         return mut.withUTF8 { buffer in
@@ -698,7 +698,7 @@ extension URLEncoder {
         }
     }
 
-    static func percentEncode(host: String) -> String {
+    package static func percentEncode(host: String) -> String {
         guard !host.isEmpty else { return host }
         var mut = host
         return mut.withUTF8 { buffer in

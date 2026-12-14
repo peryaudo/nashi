@@ -1619,6 +1619,12 @@ helpers and ICU for localized comparison and search.
 implementation for non-regex searches, including `.literal`. The Swift wrapper
 converts the requested range to UTF-16 offsets in the receiver.
 
+Percent encoding and decoding use the vendored `URLEncoder` operations and
+`URLComponentAllowedMask`. The StringProtocol adapter selects the path or host
+operation for those predefined sets and builds an ASCII mask for a custom set.
+Line and paragraph enumeration use the vendored `_lineBounds` and
+`_paragraphBounds` on the requested slice and report its ranges in the receiver.
+
 Main at `bd9328b78ae2` lists 496 protected String probes. The item branch has
 byte-identical sources and goldens for 477. The comparator judged all 19
 additional main fixtures as PASS against the Nashi target after the star-width

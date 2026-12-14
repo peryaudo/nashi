@@ -1123,14 +1123,18 @@ extension RFC3986Parser {
 // let fragmentAllowed          = CharacterSet(charactersIn: pchar + "/?")
 // ===------------------------------------------------------------------------------------=== //
 
-internal struct URLComponentAllowedMask: RawRepresentable {
-    let rawValue: UInt128
+package struct URLComponentAllowedMask: RawRepresentable {
+    package let rawValue: UInt128
+
+    package init(rawValue: UInt128) {
+        self.rawValue = rawValue
+    }
 
     static let scheme           = Self(rawValue: 0x07fffffe07fffffe03ff680000000000)
 
     // user and password use the same allowed character set.
-    static let user             = Self(rawValue: 0x47fffffe87fffffe2bff7fd200000000)
-    static let password         = Self(rawValue: 0x47fffffe87fffffe2bff7fd200000000)
+    package static let user             = Self(rawValue: 0x47fffffe87fffffe2bff7fd200000000)
+    package static let password         = Self(rawValue: 0x47fffffe87fffffe2bff7fd200000000)
 
     // Nashi: `userinfoAllowed` above, the user/password set + ":", which URLComponents'
     // user and password setters and its parser keep (README, `url-userinfo-colon`).
@@ -1139,14 +1143,14 @@ internal struct URLComponentAllowedMask: RawRepresentable {
     // hostIPvFuture is the user/password set + ":"
     static let hostIPvFuture    = Self(rawValue: 0x47fffffe87fffffe2fff7fd200000000)
 
-    static let host             = Self(rawValue: 0x47fffffe87fffffe2bff7fd200000000)
+    package static let host             = Self(rawValue: 0x47fffffe87fffffe2bff7fd200000000)
     static let hostZoneID       = Self(rawValue: 0x47fffffe87fffffe03ff600000000000)
-    static let path             = Self(rawValue: 0x47fffffe87ffffff2fffffd200000000)
+    package static let path             = Self(rawValue: 0x47fffffe87ffffff2fffffd200000000)
     static let pathFirstSegment = Self(rawValue: 0x47fffffe87ffffff2bffffd200000000)
 
     // query and fragment use the same allowed character set.
-    static let query            = Self(rawValue: 0x47fffffe87ffffffafffffd200000000)
-    static let fragment         = Self(rawValue: 0x47fffffe87ffffffafffffd200000000)
+    package static let query            = Self(rawValue: 0x47fffffe87ffffffafffffd200000000)
+    package static let fragment         = Self(rawValue: 0x47fffffe87ffffffafffffd200000000)
 
     static let queryItem        = Self(rawValue: 0x47fffffe87ffffff8fffff9200000000)
 
@@ -1156,7 +1160,7 @@ internal struct URLComponentAllowedMask: RawRepresentable {
     // `unreserved` + `reserved` character sets from RFC 3986.
     static let anyValid         = Self(rawValue: 0x47fffffeafffffffafffffda00000000)
 
-    func contains(_ codeUnit: UInt8) -> Bool {
+    package func contains(_ codeUnit: UInt8) -> Bool {
         return codeUnit < 128 && ((rawValue & (UInt128(1) &<< codeUnit)) != 0)
     }
 }
