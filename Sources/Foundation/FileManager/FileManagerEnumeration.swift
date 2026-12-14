@@ -184,15 +184,18 @@ extension URL {
     }
 
     fileprivate var isPackageDirectory: Bool {
-        // See "Documented package types" in docs/spec/Foundation/FileManager.md.
+        // Oracle-observed extensions. See "Package classification" in docs/spec/Foundation/FileManager.md.
         switch pathExtension.lowercased() {
-        case "app", "plugin", "rtfd", "mdimporter", "wdgt", "key", "kth",
-             "scptd", "prefpane", "xpc", "qlgenerator", "appex", "bundle":
+        case "app", "appex", "band", "bundle", "dext", "dist", "dsym", "fs",
+             "gbproj", "imovielibrary", "kext", "key", "key-tef", "kth", "lpdf",
+             "mdimporter", "menu", "mlpackage", "mpkg", "nmbtemplate", "numbers",
+             "numbers-tef", "pages", "pages-tef", "photoslibrary", "pkg", "pkpass",
+             "plugin", "ppp", "prefpane", "pvt", "qlgenerator", "rtfd", "saver",
+             "scptd", "service", "slidesaver", "systemextension", "template",
+             "theater", "wdgt", "webplugin", "xpc":
             return true
-        case "", "framework", "txt":
-            return false
         default:
-            nashiUnimplemented("URLResourceValues.isPackage")
+            return false
         }
     }
 }
