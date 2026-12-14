@@ -16,7 +16,7 @@ def main():
         lines = [line.decode("utf-8", "replace") for line in f.read().split(b"\n") if not line.startswith(b"#")]
     while lines and not lines[-1].strip():
         lines.pop()
-    git_dir = subprocess.run(["git", "rev-parse", "--git-dir"], capture_output=True, text=True).stdout.strip()
+    git_dir = subprocess.check_output(["git", "rev-parse", "--git-dir"], text=True).strip()
     if not lines or lines[0].startswith("Merge ") or any(os.path.exists(os.path.join(git_dir, name)) for name in ("MERGE_HEAD", "CHERRY_PICK_HEAD", "REVERT_HEAD", "rebase-merge", "rebase-apply")):
         return 0
     errors = []
@@ -30,7 +30,17 @@ def main():
         errors.append("the second line must be blank and a description must follow it: say what changed and why")
     for error in errors:
         sys.stderr.write("commit-msg: %s (harness/commit-template.txt)\n" % error)
-    return 1 if errors else 0
+    if errors:
+        return 1
+    trailers = subprocess.check_output(["git", "interpret-trailers", "--parse", sys.argv[1]])
+    if any(line.partition(b":")[0].lower() == b"nashi-role" for line in trailers.splitlines()):
+        sys.stderr.write("commit-msg: Nashi-Role is reserved for the session's role\n")
+        return 1
+    role = os.environ.get("NASHI_ROLE")
+    if os.environ.get("NASHI_AGENT_SESSION") == "1" and role in {"spec-author", "probe-author", "implementer"}:
+        return subprocess.run(["git", "interpret-trailers", "--in-place", "--if-exists", "add",
+                               "--if-missing", "add", "--trailer", f"Nashi-Role: {role}", sys.argv[1]]).returncode
+    return 0
 
 
 if __name__ == "__main__":

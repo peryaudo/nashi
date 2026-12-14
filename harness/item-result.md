@@ -23,8 +23,8 @@ An optional `forPlanner` object goes to the planner's inbox.
   [landing results](land-result.md). The planner receives the command's
   bounded, redacted diagnostic in `forPlanner.reason`. Every other
   rebase error ends `stuck` with the diagnostic in `reason`.
-- `conflict-limit` means the run reached four editable rebase conflicts
-  across Start, pre-landing lints and landing (ADR-0105 and ADR-0175). The dispatcher parks the branch, records `requeued` and leaves
+- `conflict-limit` means the run reached four rebases requiring owners
+  across Start, pre-landing lints and landing (ADR-0105 and ADR-0177). The dispatcher parks the branch, records `requeued` and leaves
   the backlog line and missing-result count unchanged. The next run can
   start after the normal retry hold with a fresh conflict count.
 
@@ -59,16 +59,42 @@ Each attempt logs the branch tips and appends a `{before, after}` record to
 `start_rebases` in the run's `meta.json`, with the item ID, flow, and process ID.
 An aborted rebase keeps the original tip.
 
-An editable conflict sends the landing conflict task to Work. Start then retries
-the rebase before proceeding. A protected conflict stops a fix run with the
-paths. For area and baseline runs, it defers the rebase until after Spec and
-probes. Both authors' first tasks give the paths and tell
-them to do first what the goal says to bring in line with main. The first build
-and these author steps run from the kept branch. The flow retries the rebase
-after both authors and before Oracle. At that point a protected conflict stops
-the run with the paths and an editable conflict goes to Work and is retried.
-Dirty and error reports follow the landing rules. Start and landing share the
-dirty history and the conflict count.
+## Rebase owners (ADR-0177)
+
+Start, pre-landing lints and landing use the same rebase procedure. A
+pending conflict leaves Git paused. The flow reads the unmerged paths from
+Git's index and asks their owners in this order, skipping empty groups.
+
+1. The spec author owns `docs/spec/`, `api-docs/` and declarations from
+   commits made by the spec author under `Sources/`.
+2. The probe author owns `conformance/probes/` and `conformance/holdout/`.
+3. The implementer owns other `Sources/` changes, `ThirdParty/` and
+   notices. In a `harness/` item the implementer also owns `harness/`,
+   `tools/`, `.claude/` and `Makefile`.
+
+The commit hook writes `Nashi-Role` from the agent session's role. The flow
+uses Git's trailer parser on the replayed commit. For a legacy commit,
+`Sources/` goes to the implementer if the item's current or archived run
+records show finished Work, and to the spec author otherwise. A successful
+implementer answer in ordinary Work sets `workFinished: true` in run
+metadata. Successful Work steps in older run logs also count.
+
+The flow supplies each role with its own paths, the replayed commit and
+the main-side diff for those paths. The worker continues its session of
+this run when available. The hook restricts writes to the assigned paths.
+The worker leaves the resolution unstaged and answers with a summary
+or `unmet`. If markers remain, the flow asks that owner once more. A
+second marker failure, an owner that cannot resolve, an unavailable
+owner (the fix flow has no spec author), or a path with no owner
+aborts the rebase and ends the run `stuck` for the planner. Reports name
+holdout areas down to the area directory.
+
+The flow checks for markers, stages the resolutions, verifies the index
+has no unmerged paths, and continues the rebase. Later stops repeat the
+same steps. A rebase requiring owners counts once toward ADR-0105
+regardless of the number of stops. Conflicting judged files take the main
+side without going to an owner. Dirty and error reports retain their
+handling, and Start and landing share the dirty history and conflict count.
 
 ## Flaky test quarantine (ADR-0162 and ADR-0163)
 
@@ -115,12 +141,10 @@ a new streak. Goal findings have the separate stopping rule below.
 
 Invalid command results, protected edits by an implementer, protected dirty
 paths, dirty baseline items and `judge-changed` stop the run immediately.
-Protected conflicts stop the run immediately except for the initial area or
-baseline deferral described above.
 
 Baseline items skip initial implementation and go straight to Review
 after probe-only repairs. Explicit code findings, lint failures,
-editable conflicts and check failures assigned to Work still go to the
+and check failures assigned to Work still go to the
 implementer for repair, with instructions to leave `Sources/` alone.
 Review runs again before landing.
 
@@ -261,7 +285,8 @@ object with `kind` and `failure`. Its kind is one of the following.
   terminal `Goal unmet` finding, and stops for repeated item failures. When a
   repair task describes the terminal failure, the driver saves its exact
   text. The next run on the kept branch gives the saved text verbatim to its
-  first implementer, including when that implementer repairs a Start conflict.
+  first ordinary implementer step. A rebase owner receives only the context
+  for its assigned paths.
 
 For a kept branch with no phase record on its first start, the driver can
 recover a completion from the newest matching archived run in

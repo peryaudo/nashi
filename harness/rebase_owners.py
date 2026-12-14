@@ -1,0 +1,211 @@
+# SPDX-License-Identifier: Apache-2.0
+"""Resolve flow-owned Git rebase stops (harness/item-result.md, version 1)."""
+import os
+import re
+import stat
+
+from flow_common import compact, parsed, work_error
+
+ROLES = ("spec-author", "probe-author", "implementer")
+MARKER = re.compile(rb"^(?P<run><+|\|+|=+|>+)(?:[ \t]|\r?$)")
+JUDGED = {"conformance/PASSING.txt", "conformance/STATUS.json", "conformance/quarantine.txt",
+          "conformance/VARYING.txt"}
+NOTICES = {"NOTICE", "THIRD_PARTY_NOTICES.md", "NOTES_FOR_HUMAN.md", "DECISIONS.md"}
+
+
+def owner(path, item, commit_role, worked):
+    if path.startswith(("docs/spec/", "api-docs/")):
+        return "spec-author"
+    if path.startswith(("conformance/probes/", "conformance/holdout/")):
+        return "probe-author"
+    if path.startswith("Sources/"):
+        return "spec-author" if commit_role == "spec-author" or (not commit_role and not worked) else "implementer"
+    if (path.startswith("ThirdParty/") or path in NOTICES
+            or (item.startswith("harness/") and
+                (path.startswith(("tools/", "harness/", ".claude/")) or path == "Makefile"))):
+        return "implementer"
+    return None
+
+
+def display(paths):
+    return compact(sorted({
+        "/".join(path.split("/")[:4]) if path.lower().startswith("conformance/holdout/") else path
+        for path in paths
+    }))
+
+
+def completed_work(driver, root, error):
+    history = root / "harness/state/history"
+    records = [driver.run_dir]
+    if history.is_dir():
+        records.extend(path for path in history.iterdir() if path.name.startswith(driver.slug + "."))
+    for entry in records:
+        if not entry.is_dir() or entry.is_symlink():
+            raise error("non-directory item run record")
+        meta = entry / "meta.json"
+        log = entry / "log"
+        if meta.is_symlink() or not meta.is_file():
+            raise error("missing or non-regular item run metadata")
+        record = driver.common.parse_json(meta.read_text())
+        if not isinstance(record, dict) or type(record.get("workFinished", False)) is not bool:
+            raise error("invalid item run metadata")
+        if record.get("id", driver.item) != driver.item:
+            continue
+        if record.get("workFinished"):
+            return True
+        if entry == driver.run_dir:
+            continue
+        # Logs from before workFinished recorded a successful implementer step in Work.
+        if log.is_symlink() or not log.is_file():
+            raise error("missing or non-regular item run log")
+        phase = None
+        for line in log.read_text().splitlines():
+            event = line.partition(" ")[2]
+            if event.startswith("phase "):
+                phase = event.removeprefix("phase ")
+            elif phase == "Work" and re.fullmatch(r"agent implementer end \d+s ok", event):
+                return True
+    return False
+
+
+def has_marker(worktree, path, width):
+    file = worktree / path
+    try:
+        mode = file.lstat().st_mode
+        if stat.S_ISLNK(mode):
+            return False
+        if not stat.S_ISREG(mode):
+            return True
+        with file.open("rb") as stream:
+            for line in stream:
+                marker = MARKER.match(line.rstrip(b"\n"))
+                if marker and len(marker["run"]) >= width:
+                    return True
+    except FileNotFoundError:
+        return False  # Deletion can be the resolution.
+    return False
+
+
+def resolve(driver, root, item, error):
+    worktree = root / item.wt
+
+    def git(*args, exits=(0,)):
+        # Failures from this operation may quote private paths.
+        return driver.start_git(item.wt, "--literal-pathspecs", *args, exits=exits, private=True).stdout
+
+    def unmerged():
+        return sorted(set(git("diff", "--no-renames", "--name-only", "-z", "--diff-filter=U").split("\0")[:-1]))
+
+    def abort():
+        if git("rev-parse", "-q", "--verify", "REBASE_HEAD", exits=(0, 1)):
+            git("rebase", "--abort")
+
+    def markers(paths):
+        try:
+            return any(has_marker(worktree, path, widths[path]) for path in paths)
+        except OSError:
+            raise error("could not inspect conflict markers in " + display(paths)) from None
+
+    counted = False
+    worked = None
+    try:
+        while True:
+            paths = unmerged()
+            if not paths:
+                raise error("the flow-owned rebase has no unmerged paths")
+            head = git("rev-parse", "--verify", "REBASE_HEAD").strip()
+            onto_path = git("rev-parse", "--path-format=absolute", "--git-path", "rebase-merge/onto").strip()
+            with open(onto_path, encoding="ascii") as stream:
+                onto = stream.read().strip()
+            if not re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", onto):
+                raise error("invalid target commit for the flow-owned rebase")
+            base = git("merge-base", head, onto).strip()
+            trailers = git("show", "-s", "--format=%(trailers:key=Nashi-Role,valueonly,unfold)", head).split()
+            if trailers and (len(trailers) != 1 or trailers[0] not in ROLES):
+                raise error("invalid Nashi-Role trailer on the replayed commit")
+            commit_role = trailers[0] if trailers else None
+            if not commit_role and worked is None and any(path.startswith("Sources/") for path in paths):
+                worked = completed_work(driver, root, error)
+
+            groups = {role: [] for role in ROLES}
+            for path in paths:
+                if path in JUDGED or path.startswith("conformance/goldens/"):
+                    git("restore", "--source", onto, "--staged", "--worktree", "--", path)
+                elif role := owner(path, item.item, commit_role, worked):
+                    groups[role].append(path)
+                else:
+                    item.stuck("no rebase owner for " + display([path]))
+
+            available = ROLES if item.kind in ("area", "baseline") else ROLES[1:]
+            for role, owned in groups.items():
+                if owned and role not in available:
+                    item.stuck(f"no {role} in the {item.kind} flow for {display(owned)}")
+
+            resolved = [path for owned in groups.values() for path in owned]
+            if resolved and not counted:
+                item.count_conflict()
+                counted = True
+
+            widths = {}
+            if resolved:
+                fields = git("check-attr", "-z", "conflict-marker-size", "--", *resolved).split("\0")[:-1]
+                if len(fields) != 3 * len(resolved) or fields[::3] != resolved:
+                    raise error("invalid Git conflict marker attributes")
+                for path, value in zip(resolved, fields[2::3]):
+                    size = int(value) if re.fullmatch(r"[0-9]{1,10}", value) else 0
+                    widths[path] = size if 0 < size <= 2**31 - 1 else 7
+
+            index = git("ls-files", "--stage", "-z")
+            for role, owned in groups.items():
+                if not owned:
+                    continue
+                change = git("diff", "--no-ext-diff", "--no-textconv", "--no-renames", "--no-color",
+                             base, onto, "--", *owned)
+                change = change.encode("utf-8", "backslashreplace").decode()
+                task = (f"Resolve this rebase stop for commit {head}. Your paths are {compact(owned)}. "
+                        "Keep both sides' intent. Touch only these paths. Leave the resolutions unstaged. "
+                        "Run no git rebase command yourself. Answer with a summary and an empty unmet if "
+                        "resolved, or explain in unmet why you cannot resolve the paths.\n\n"
+                        f"Changes on the main side for your paths:\n{change}")
+                retry = ""
+                for _ in range(2):
+                    answer = driver.agent(f"nashi-{role}", task + retry + f"\nITEM: {item.item}",
+                                          item.phase, f"rebase: {role}", driver.common.WORK,
+                                          validate=work_error, owned=owned)
+                    if git("ls-files", "--stage", "-z") != index:
+                        item.stuck(f"{role} changed the index while resolving {display(owned)}")
+                    if unmet := answer.get("unmet"):
+                        if (any(path.startswith("conformance/holdout/") for path in owned)
+                                and driver.names_holdout(item.wt, unmet)):
+                            unmet = "the probe author's explanation named a private probe"
+                        item.stuck(f"{role} could not resolve {display(owned)}\n{unmet}")
+                    if not markers(owned):
+                        break
+                    retry = "\nConflict markers remain. Remove them while resolving your paths."
+                else:
+                    item.stuck(f"{role} left conflict markers twice in {display(owned)}")
+
+            if markers(resolved):
+                item.stuck("conflict markers remain in " + display(resolved))
+            if resolved:
+                git("add", "--", *resolved)
+            if remaining := unmerged():
+                item.stuck("unmerged paths remain in " + display(remaining))
+            if outside := git("ls-files", "--modified", "--others", "--exclude-standard", "-z"):
+                item.stuck("unexpected unstaged changes during the flow-owned rebase: "
+                           + display(outside.split("\0")[:-1]))
+            ran = item.run(".", f"harness/preland-lints --continue-rebase {item.item}", True)
+            result = parsed(ran)
+            if not result or ran.get("output") != ran.get("json"):
+                item.stuck("the shared rebase continuation gave no valid report")
+            status, code = result.get("status"), ran["exit"]
+            if status == "clean" and code == 0:
+                return
+            if status == "error" and code == 2 and isinstance(result.get("reason"), str):
+                item.landing_error("harness/preland-lints --continue-rebase", result)
+            if (status != "conflict" or code != 1 or result.get("pending") is not True
+                    or result.get("item") != item.item):
+                item.stuck("invalid report from the shared rebase continuation")
+    except BaseException:
+        abort()
+        raise

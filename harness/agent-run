@@ -681,7 +681,10 @@ def worktree_git(path, deadline, *args):
 
 def git_operation(path, deadline):
     git_dir = Path(worktree_git(path, deadline, "rev-parse", "--absolute-git-dir"))
+    flow_rebase = "NASHI_REBASE_PATHS" in os.environ
     for marker, operation in RESUMABLE_GIT_OPERATIONS.items():
+        if flow_rebase and operation == "rebase":
+            continue
         try:
             (git_dir / marker).lstat()
         except FileNotFoundError:
@@ -695,9 +698,11 @@ def worktree_state(path, operation, deadline):
         return "No item worktree was specified."
     head = worktree_git(path, deadline, "rev-parse", "--short", "HEAD")
     # Report only paths the worker is allowed to see.
+    owned = os.environ.get("NASHI_REBASE_PATHS")
+    paths = ([":(literal)" + name for name in json.loads(owned)] if owned is not None else
+             [":(exclude)conformance/holdout", ":(exclude)conformance/goldens/_holdout", ":(exclude)oracle/queue"])
     status = worktree_git(path, deadline, "--no-optional-locks", "status", "--short", "--branch", "--no-renames",
-                          "--", ":(exclude)conformance/holdout", ":(exclude)conformance/goldens/_holdout",
-                          ":(exclude)oracle/queue")
+                          "--", *paths)
     detail = f"A {operation} is in progress.\n" if operation else ""
     tree = "Root checkout" if path == Path(ROOT) else "Item worktree"
     return f"{tree} {path} at {head}:\n{detail}{status[-4000:]}"

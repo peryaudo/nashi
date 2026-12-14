@@ -7,8 +7,8 @@ harness/commit-main, rebase once more and fast-forward main; `make check` is not
 A dirty root gets up to 30 seconds to become clean, with the lock released between attempts. Then
 the worktree and the branch are removed and main is pushed. Prints one JSON line:
 {"status", "item", "commit", "phases": {"build_s", "unit_s", "lint_s", "probes_s"}, ...} with
-status merged | dirty | conflict | error | judge-changed | check-failed | root-dirty; dirty and conflict give
-"paths" and whether one is "protected" (harness/land-result.md, version 1), a failed
+status merged | dirty | conflict | error | judge-changed | check-failed | root-dirty. See
+harness/land-result.md, version 1, for conflict and dirty reports. A failed
 check the "output" file. A merge can carry a "warning" if cleanup failed and a "push"
 diagnostic if pushing failed. Exit status 0 only for merged.
 """
@@ -142,18 +142,21 @@ def restore_head(wt, head, tip):
     return None
 
 
-def rebase(root, wt, item):
+def rebase(root, wt, item, *, continuing=False):
     # An operation already present belongs to its caller.
-    if rebase_in_progress(wt):
+    if not continuing and rebase_in_progress(wt):
         return existing_rebase()
     head = git(wt, "symbolic-ref", "-q", "HEAD", check=False, binary=True)
     if head.returncode not in (0, 1):
         return "error", dict(reason="could not read the original HEAD: " + diagnostic(head.stderr))
     tip = git(wt, "rev-parse", "HEAD", binary=True).stdout.strip()
+    command = "--continue" if continuing else "main"
+    options = [] if continuing else ["--merge"]
+    argv = ["git", "-C", wt, "-c", "rerere.enabled=false", "rebase", *options, command]
     with tempfile.TemporaryDirectory(prefix="nashi-rebase-") as temp:
         trace = os.path.join(temp, "trace")
-        done = subprocess.run(["git", "-C", wt, "rebase", "main"], capture_output=True,
-                              env=dict(os.environ, LC_ALL="C", GIT_TRACE2_EVENT=trace))
+        done = subprocess.run(argv, capture_output=True,
+                              env=dict(os.environ, LC_ALL="C", GIT_TRACE2_EVENT=trace, GIT_EDITOR="true"))
         if not done.returncode:
             return None
 
@@ -166,6 +169,12 @@ def rebase(root, wt, item):
         if not already_running:
             unmerged = git(wt, "diff", "--no-renames", "--name-only", "-z", "--diff-filter=U",
                            check=False, binary=True)
+        if (os.environ.get("NASHI_REBASE_OWNERS") == "1" and unmerged
+                and unmerged.returncode == 0 and unmerged.stdout and rebase_in_progress(wt)
+                and "error: failed to execute internal merge" not in stderr
+                and not any(LOCKED.fullmatch(line) for line in stderr)):
+            # The driver reads the index directly. No private path enters the tool report.
+            return "conflict", dict(pending=True)
         if not already_running and rebase_in_progress(wt):
             abort = git(wt, "rebase", "--abort", check=False, binary=True)
             if not abort.returncode and head.returncode == 0:
@@ -176,7 +185,7 @@ def rebase(root, wt, item):
             safe, _ = dirty_paths(root, item, b"".join(b"UU " + os.fsencode(p) + b"\0" for p in paths))
             return "conflict", dict(paths=safe, protected=protected or set(safe) != set(paths))
 
-        reason = f"git rebase main failed (exit {done.returncode})"
+        reason = f"git rebase {command} failed (exit {done.returncode})"
         if restoration:
             problem, recovery = restoration
             reason += "\n" + problem

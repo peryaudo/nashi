@@ -400,83 +400,21 @@ class ItemStart:
         self.steps.prepare_resume(self.wt, self.kept)
         return self.kept and self.steps.behind_main(self.wt)
 
-    def start_rebase(self, *, defer_protected=False):
+    def start_rebase(self):
         if self.phase != "Start":
             self.enter("Start")
         while True:
             before = self.steps.branch_tip(self.wt)
             try:
                 _, land = self.preland(rebase_only=True)
+                if land["status"] == "conflict":
+                    self.steps.repaired_start()
+                    self.owned_rebase()
+                    return
             finally:
                 self.steps.record_start_rebase(before, self.steps.branch_tip(self.wt))
-            status = land["status"]
-            if status == "clean":
-                return []
+            if land["status"] == "clean":
+                return
             self.steps.repaired_start()
-            if status == "conflict" and land["protected"] and defer_protected:
-                return land["paths"]
-            self.last_judge = self.rebase_repair(land)
+            self.last_judge = self.dirty_repair(land)
             findings, _ = self.implement(self.last_judge)
-            self.start_findings.extend(findings)
-            while repair := self.check_codex_sessions(after_implementer=True):
-                self.last_judge = repair
-                findings, _ = self.implement(repair)
-                self.start_findings.extend(findings)
-            self.enter("Start")
-
-    def landing_error(self, tool, result, output=None):
-        reason = f"{tool}: {result['reason']}" + (": " + output if output else "")
-        if result.get("cause") in ("git-lock", "rebase-in-progress", "merge-driver"):
-            self.planner.update(status="blocked", reason=reason)
-            self.finish("blocked", reason)
-        self.defect(reason)
-
-    def preland(self, *, rebase_only=False):
-        """Read a result from the shared Start and pre-landing rebase command."""
-        option = "--rebase-only " if rebase_only else ""
-        ran = self.run(".", f"harness/preland-lints {option}{self.item}", True)
-        land = parsed(ran)
-        if land is None or ran.get("output") != ran.get("json"):
-            detail = f"exit {ran['exit']}: {utf16_tail(ran['tail'])}" if ran else "no answer"
-            self.defect(f"harness/preland-lints gave no valid result: {detail}")
-        output = text(land.get("output"))
-        if output and "\0" in output:
-            output = None
-        status, code = land.get("status"), ran["exit"]
-        if status == "error" and code == 2 and text(land.get("reason")):
-            self.landing_error("harness/preland-lints", land, output)
-        if rebase_only and status == "clean" and code == 0:
-            return code, land
-        if not rebase_only and status == "failed" and code == 1 and output:
-            return code, land
-        if not rebase_only and status == "passed" and code == 0 and output:
-            return code, land
-        if code != 1 or status not in ("dirty", "conflict") or not valid_paths(land, self.item):
-            self.defect(f"invalid report from harness/preland-lints (exit {code})")
-        return code, land
-
-    def count_conflict(self):
-        self.conflicts += 1
-        if self.conflicts == 4:
-            self.finish("conflict-limit", "four rebase conflicts in one run")
-
-    def rebase_repair(self, land):
-        paths = compact(land["paths"])
-        if land["status"] == "conflict":
-            if land["protected"]:
-                self.stuck("conflict: " + ", ".join(land["paths"]))
-            self.count_conflict()
-            return (f"Landing stopped at a rebase conflict in {paths}. In the item worktree run `git rebase main`, "
-                    "resolve the conflict by hand keeping both sides' intent, continue the rebase, check that it builds, and leave the worktree clean.")
-
-        if land["protected"]:
-            self.stuck(f"dirty: protected path among {paths}")
-        if self.args.get("baseline"):
-            self.stuck(f"dirty: baseline item {paths}")
-        key = set(land["paths"])
-        if self.dirty_warned and key == self.last_dirty:
-            self.stuck(f"dirty: same paths three times in a row {paths}")
-        self.dirty_warned, self.last_dirty = key == self.last_dirty, key
-        task = (f"Landing found uncommitted changes in {paths}. Inspect them in the item worktree. "
-                "Commit work that belongs to the item and drop any unintended changes, leaving the worktree clean.")
-        return task + ("\n" + REPEAT if self.dirty_warned else "")

@@ -15,15 +15,20 @@ paths stop at the area directory and queue paths at the queue directory.
 
 `harness/flows/fix.py` compares the set of paths across editable dirty
 reports from both landing and pre-landing lints (ADR-0122). A new set
-goes to a fresh implementer, then back to review. The second consecutive
-report of the same set goes to another implementer with a warning that
+goes to the implementer, then back to review. The second consecutive
+report of the same set goes to the implementer with a warning that
 the previous repair changed nothing. The third stops the run with the
 paths in the reason. Protected changes and dirty baseline items stop
 immediately with the paths. Invalid reports stop without a retry.
 `harness/tests/test_dispatch.py` exercises both sides for area and fix items.
 
-`conflict` carries the conflicting `paths` and a `protected` flag after
-the rebase is aborted. It uses the same holdout and queue path redaction
+With `NASHI_REBASE_OWNERS=1`, `conflict` carries `pending: true` and
+leaves the rebase paused. The flow reads the index and resolves the
+stop through the [shared owner rules](item-result.md#rebase-owners-adr-0177).
+This covers both the initial rebase and the rebase under the main lock.
+The command releases the lock before the flow calls any owner. The flow
+retries the landing checks after the rebase completes. Standalone calls
+abort the rebase and report `paths` and `protected` with the same redaction
 as a dirty report.
 
 If a rebase fails without unmerged paths, `error` carries a `reason`.
@@ -58,11 +63,11 @@ from `output` and checks their [origin](failure-origin.md). Only `item`
 units count below. A landing without any follows the retry and `blocked`
 rules in [item results](item-result.md). A failure repeats if all units
 of the preceding counted check fail again or the set equals any earlier
-counted set in this run. Each repair gets a fresh worker and review,
+counted set in this run. Each repair gets a worker step and review,
 with a warning on the first repeat. A second consecutive repeat stops
 the run as stuck. The eighth counted failure also stops the run, even
 when failures keep changing. A conflict preserves the check history.
-Protected conflicts and `judge-changed` still stop immediately.
+`judge-changed` stops immediately.
 
 The flow counts the full set of item units before assigning repairs.
 Failures of `tools/conform --goldens` and `tools/gen-registry --check`,

@@ -2,7 +2,12 @@
 # SPDX-License-Identifier: Apache-2.0
 """harness/run-flow <area|fix|nightly> '<args as JSON>'
 
+<<<<<<< HEAD
 Flows decide, Driver performs their steps. Each agent-run appends to steps.jsonl. Keep prompts and answers out of the log (§7.4).
+=======
+Flows decide, Driver performs their steps. Worker sessions are scoped to this run.
+Agent-run appends to steps.jsonl. Keep prompts and answers out of the log (§7.4).
+>>>>>>> 4e2eaa3dc ([M4][harness] Resolve paused rebases by path owner)
 Publish one JSON line to result.json and stdout, including for a stuck item.
 Exit 0 with a result, 1 on driver failure, 2 on usage, 143 on cancellation.
 """
@@ -47,7 +52,7 @@ def elapsed(start):
     return int(time.monotonic() - start + 0.5)
 
 
-def read_answer(out, validate, parse_json):
+def read_answer(out, validate, parse_json, *, worker=False):
     # agent-run, unlike a shell command, prints only the answer (agent-step.md v1).
     line = out.removesuffix(b"\n").removesuffix(b"\r")
     if not line.strip():
@@ -58,6 +63,11 @@ def read_answer(out, validate, parse_json):
         answer = parse_json(line.decode("utf-8"))
     except (ValueError, RecursionError):
         return None, "the answer was not one JSON line"
+    if worker:
+        if (not isinstance(answer, dict) or answer.get("session_mode") not in ("fresh", "continued")
+                or "answer" not in answer):
+            return None, "invalid worker session envelope"
+        answer = answer["answer"]
     if isinstance(answer, dict) and answer.get("cappedCommand", "") != "":
         return answer, "run the command through harness/long-run in your session"
     if validate:
@@ -91,16 +101,24 @@ class Driver:
         with (self.run_dir / "log").open("a", encoding="utf-8", errors="backslashreplace") as log:
             log.write(f"{stamp} {text}\n")
 
-    def start_git(self, directory, *args, exits=(0,), data=None, binary=False):
+    def start_git(self, directory, *args, exits=(0,), data=None, binary=False, private=False):
+        command = args[1] if private else " ".join(args)
+        raw = binary or private
         try:
             done = subprocess.run(["git", *args], cwd=ROOT / directory, capture_output=True,
-                                  input=data, text=not binary, errors=None if binary else "replace", timeout=10)
+                                  input=data, text=not raw, errors=None if raw else "replace", timeout=10)
         except (OSError, subprocess.TimeoutExpired) as error:
-            raise HarnessDefect(f"git {' '.join(args)} could not run: {error}") from error
+            if private:
+                raise HarnessDefect(f"could not run git {command} during conflict resolution") from None
+            raise HarnessDefect(f"git {command} could not run: {error}") from error
         if done.returncode not in exits:
+            if private:
+                raise HarnessDefect(f"git {command} failed during conflict resolution (exit {done.returncode})")
             stderr = done.stderr.decode(errors="replace") if binary else done.stderr
-            raise HarnessDefect(f"git {' '.join(args)} failed (exit {done.returncode}): "
+            raise HarnessDefect(f"git {command} failed (exit {done.returncode}): "
                                 + self.common.utf16_tail(stderr.strip()))
+        if private and not binary:
+            done.stdout = done.stdout.decode(errors="surrogateescape")
         return done
 
     def kept_branch(self, slug):
@@ -278,13 +296,18 @@ class Driver:
         if changed:
             raise Stuck("the implementer changed paths it may not change: " + ", ".join(changed[:5]))
 
+<<<<<<< HEAD
     def agent(self, agent_type, task, phase, label, schema=None, *, validate=None, fresh_task=None):
+=======
+    def agent(self, agent_type, task, phase, label, schema=None, *, validate=None, owned=None):
+>>>>>>> 4e2eaa3dc ([M4][harness] Resolve paused rebases by path owner)
         role = agent_type.removeprefix("nashi-")
         if not re.fullmatch("[a-z][a-z-]*", role):
             raise Stuck(f"a flow step names no role: {agent_type}")
         argv = [AGENT_RUN, role]
         if schema is not None:
             argv.extend(["--schema", self.common.compact(schema)])
+<<<<<<< HEAD
         if role == "implementer" and self.previous_failure:
             failure = f"Previous run's failure:\n{self.previous_failure}"
             if fresh_task is None:
@@ -308,22 +331,44 @@ class Driver:
                 return "run the command through harness/long-run in your session"
             return validate(answer)
 
+=======
+        if role == "implementer" and owned is None and self.previous_failure:
+            body, newline, item_line = task.rpartition("\n")
+            task = f"{body}{newline}Previous run's failure:\n{self.previous_failure}\n{item_line}"
+            self.previous_failure = ""
+        worker = role in ("spec-author", "probe-author", "implementer") and self.name != "nightly"
+        session_file = f"{role}.session.json"
+        if worker:
+            argv.extend(["--session-file", session_file])
+        env = dict(self.env)
+        if owned is not None:
+            env["NASHI_REBASE_PATHS"] = self.common.compact(owned)
+>>>>>>> 4e2eaa3dc ([M4][harness] Resolve paused rebases by path owner)
         first = None
         while True:
-            before = self.protected_state() if role == "implementer" and self.name != "nightly" else None
+            guarded = role == "implementer" and self.name != "nightly" and owned is None
+            before = self.protected_state() if guarded else None
             start = time.monotonic()
             self.log(f"agent {role} start")
+<<<<<<< HEAD
             payload = self.common.compact([task, fresh_task]) if fresh_task is not None else task
             code, out, err = self.session(argv, payload)
+=======
+            code, out, err = self.session(argv, task, env)
+>>>>>>> 4e2eaa3dc ([M4][harness] Resolve paused rebases by path owner)
             if code == os.EX_TEMPFAIL:
                 outcome = "waited on a limit"
             elif code:
-                why = err.decode(errors="replace").strip().split("\n")[-1][-300:]
+                why = "" if owned is not None else err.decode(errors="replace").strip().split("\n")[-1][-300:]
                 reason = f"exit {code}" + (f": {why}" if why else "")
                 outcome = "no answer: " + reason
             else:
+<<<<<<< HEAD
                 answer, reason = read_answer(out, validate_session if fresh_task is not None else validate,
                                              self.common.parse_json)
+=======
+                answer, reason = read_answer(out, validate, self.common.parse_json, worker=worker)
+>>>>>>> 4e2eaa3dc ([M4][harness] Resolve paused rebases by path owner)
                 outcome = "no answer: " + reason if reason else "ok"
             self.log(f"agent {role} end {elapsed(start)}s {outcome}")
             if before is not None:
@@ -331,6 +376,7 @@ class Driver:
             if code == os.EX_TEMPFAIL:
                 continue
             if not reason:
+<<<<<<< HEAD
                 return answer["answer"] if fresh_task is not None else answer
             if first is not None:
                 raise HarnessDefect(f"the {role} gave no answer twice (first: {first}, second: {reason})")
@@ -344,10 +390,22 @@ class Driver:
             task = retry(task)
             if fresh_task is not None:
                 fresh_task = retry(fresh_task)
+=======
+                if guarded and phase == "Work" and not answer.get("unmet"):
+                    self.update_metadata(lambda meta: meta.update(workFinished=True))
+                return answer
+            if first is not None:
+                raise HarnessDefect(f"the {role} gave no answer twice (first: {first}, second: {reason})")
+            first = reason
+            if worker:
+                (self.run_dir / session_file).unlink(missing_ok=True)
+            body, newline, item_line = task.rpartition("\n")
+            task = f"{body}{newline}The previous session gave no valid answer ({reason}).\n{item_line}"
+>>>>>>> 4e2eaa3dc ([M4][harness] Resolve paused rebases by path owner)
 
-    def session(self, argv, task):
+    def session(self, argv, task, env):
         try:
-            child = subprocess.Popen(argv, cwd=ROOT, env=self.env, stdin=subprocess.PIPE,
+            child = subprocess.Popen(argv, cwd=ROOT, env=env, stdin=subprocess.PIPE,
                                      stdout=subprocess.PIPE, stderr=subprocess.PIPE)
         except OSError as error:
             raise HarnessDefect(f"could not start {argv[1]}: {error}") from error
@@ -376,7 +434,9 @@ class Driver:
             self.log(f"shell start [{directory}] {command}")
             try:
                 child = subprocess.Popen(argv, cwd=ROOT / directory,
-                                         env=self.checkout_env(ROOT / directory, self.env), stdin=subprocess.DEVNULL,
+                                         env=self.checkout_env(ROOT / directory,
+                                                               dict(self.env, NASHI_REBASE_OWNERS="1")),
+                                         stdin=subprocess.DEVNULL,
                                          stdout=out, stderr=out, start_new_session=True)
             except OSError as error:
                 out.write(f"run-flow: the command could not be started: {error}\n".encode())
@@ -459,6 +519,9 @@ class Driver:
             futures = [pool.submit(task) for task in tasks]
             return [future.result() for future in futures]
 
+    def resolve_rebase(self, item):
+        self.rebase_owners.resolve(self, ROOT, item, Stuck)
+
     def phase(self, title):
         if self.journal is not None:
             self.journal.invalidate(title)
@@ -481,6 +544,7 @@ class Driver:
             if self.name != "nightly":
                 self.resume = self.load_helper("phase_resume")
             self.common = self.load_helper("flow_common")
+            self.rebase_owners = self.load_helper("rebase_owners")
             self.checkout_env = self.load_helper("checkout_env").checkout_env
             self.holdout_names = self.load_helper("holdout_names").HoldoutNames
             self.flows = {}
@@ -534,6 +598,8 @@ class Driver:
 
     def run(self, args, startup_error):
         self.run_dir.mkdir(parents=True, exist_ok=True)
+        for role in ("spec-author", "probe-author", "implementer"):
+            (self.run_dir / f"{role}.session.json").unlink(missing_ok=True)
         target = self.run_dir / "result.json"
         target.unlink(missing_ok=True)
         for name in ("pid", "log", *(f"{role}.session" for role in SESSION_ROLES)):

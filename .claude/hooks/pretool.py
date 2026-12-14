@@ -393,6 +393,26 @@ def git_subcommand(args):
     return "", []
 
 
+REBASE_FILE_COMMANDS = {
+    "cat", "cd", "cmp", "cp", "cut", "diff", "echo", "git", "grep", "head", "ls",
+    "mv", "nl", "printf", "pwd", "rg", "rm", "stat", "tail", "tee", "test", "true", "wc",
+}
+
+
+def check_owned_write(path, cwd, *, directory=False, link_entry=False):
+    scope = os.environ.get("NASHI_REBASE_PATHS")
+    if scope is None:
+        return
+    owned = json.loads(scope)
+    worktree = os.path.join(ROOT, ".worktrees", os.environ["NASHI_ITEM"].replace("/", "_"))
+    allowed = {os.path.join(worktree, name) for name in owned}
+    target = os.path.abspath(os.path.join(cwd, path))
+    parent = os.path.dirname(target)
+    if (directory or target not in allowed or os.path.isdir(target) and not os.path.islink(target)
+            or os.path.realpath(parent) != parent or (not link_entry and os.path.islink(target))):
+        deny("during a rebase resolution, write only the paths assigned to this role")
+
+
 def check_git(args, role, cwd):
     directory = cwd
     for i, a in enumerate(args[:-1]):
@@ -407,6 +427,22 @@ def check_git(args, role, cwd):
 
     def has(name):
         return any(long_opt(f, name) for f in flags)
+
+    if "NASHI_REBASE_PATHS" in os.environ:
+        if sub not in {"checkout", "restore", "diff", "show", "status", "ls-files", "log",
+                       "rev-parse", "merge-base", "cat-file", "check-attr"}:
+            deny("during a rebase resolution, the flow owns Git's index and rebase")
+        if sub in {"checkout", "restore"}:
+            if "--" not in rest or not rest[rest.index("--") + 1:] or has("--staged") or "-S" in flags:
+                deny("during a rebase resolution, checkout and restore require explicit worktree paths")
+            for path in rest[rest.index("--") + 1:]:
+                check_owned_write(path, directory, link_entry=True)
+        if sub in {"status", "ls-files", "diff", "show", "log"} and is_implementer(role):
+            paths = rest[rest.index("--") + 1:] if "--" in rest else []
+            if not paths:
+                deny("during a rebase resolution, scope Git output to the assigned paths")
+            for path in paths:
+                check_owned_write(path, directory)
 
     if sub == "stash":
         deny("git stash is prohibited (PROMPT.md §2.4).")
@@ -678,6 +714,12 @@ def planner_may_write(path):
 
 
 def check_bash_writes(words, start, cwd, role, write_rules):
+    if "NASHI_REBASE_PATHS" in os.environ:
+        paths, directories = paths_written(words, start, cwd, True, harness_rule=True)
+        for path in paths:
+            check_owned_write(path, cwd, link_entry=start < len(words) and os.path.basename(words[start]) == "rm")
+        for path in directories:
+            check_owned_write(path, cwd, directory=True)
     if role == PLANNER:
         paths, _ = paths_written(words, start, cwd, True)
         for path in paths:
@@ -754,6 +796,8 @@ def check_bash(event, role):
             scope_cwds.setdefault(scope[:depth], scope_cwds[scope[:depth - 1]])
         command_cwd = scope_cwds[scope]
         start, prog = program(words)
+        if "NASHI_REBASE_PATHS" in os.environ and prog and prog not in REBASE_FILE_COMMANDS:
+            deny("during a rebase resolution, use edit tools or file commands with explicit paths")
         if not prog:
             # Only assignments and redirections: `> file` still truncates the file.
             check_bash_writes(words, len(words), cwd, role, write_rules)
@@ -870,6 +914,7 @@ def check_bash(event, role):
 def check_write(event, role, path):
     base = event.get("cwd") or ROOT
     r = rel(path, base)
+    check_owned_write(path, base)
     if role == PLANNER:
         # Its two files in the root worktree; never a worktree's copy or a file outside the repository.
         if not path or not planner_may_write(os.path.join(base, path)):
