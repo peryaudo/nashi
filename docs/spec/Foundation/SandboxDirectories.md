@@ -406,6 +406,11 @@ leading tilde for U8 and replaces username components outside the home.
   on the target for every domain and either `create` value. U7 and U10 record
   the plain lookups. A probe using a reference inside the sandbox can record
   the returned URL, error or process exit for the separate trash route.
+- Directory values outside the U7 table are unimplemented for all masks,
+  including the empty mask. An oracle probe of an unnamed
+  `SearchPathDirectory(rawValue:)` can record the list or process exit, and the
+  outcome of the single-result lookup if it returns. The inherited macOS-only
+  `applicationScriptsDirectory` has no iOS record.
 - Partial masks outside the U7 table are unimplemented. Examples include user
   plus local plus system for any directory and user plus local for the five
   directories in the earlier system-combination table. Probes of these pairs
@@ -441,3 +446,9 @@ In a configured-container smoke check, the target passed `home_directories`
 and `home_shape` in separate launches using the same `NASHI_DATA_CONTAINER`.
 Files written to Documents and Library/Preferences between launches remained
 readable after the second launch exited.
+
+After the unrecorded-directory guard, the target again passed 251/251 public
+probes and 10/10 regression cases. A target-only smoke check verified the
+unimplemented diagnostic on all three lookup APIs for two unrecorded raw
+values across nine masks. The three system-domain trash controls still
+returned the recorded empty results or file-read error.

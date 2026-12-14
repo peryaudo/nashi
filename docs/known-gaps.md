@@ -157,9 +157,9 @@ Public probes whose golden the toolchain's Foundation does not match on Linux (F
   preserved across process exits. Automatic allocation and reuse by the app
   launcher, including `nashi fs path`, is queued as `Foundation/PersistentSandbox`.
   Standalone processes without a configured container use disposable storage.
-- `Foundation/SandboxDirectories`: combined domain masks outside the recorded
-  partial-mask table trap as unimplemented. The memo lists the covered masks and
-  the observations needed to extend the table.
+- `Foundation/SandboxDirectories`: unrecorded directories and combined domain
+  masks outside the recorded table trap as unimplemented. The memo lists the
+  coverage and the observations needed to extend the table.
 
 ## Foundation/ProcessInfo
 
