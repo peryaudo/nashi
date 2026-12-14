@@ -755,3 +755,11 @@ overlay. See `docs/spec/Foundation/SortDescriptor.md` for the simulator
 observation and the comparison behavior used by the overlay.
 
 File changed: `Sources/FoundationInternationalization/String/SortDescriptor.swift`.
+
+### `require-selector-comparison-key`
+
+Require a KVC key when evaluating a selector-based Swift sort descriptor, as
+observed during descriptor conversion in `docs/spec/Foundation/SortDescriptor.md`.
+Keep decoding independent of that comparison precondition.
+
+File changed: `Sources/FoundationInternationalization/String/SortDescriptor.swift`.

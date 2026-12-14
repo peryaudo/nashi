@@ -1139,6 +1139,9 @@ public struct SortDescriptor<Compared>: SortComparator, Codable, Sendable {
             guard let objectType = Compared.self as? any _SortDescriptorObject.Type else {
                 preconditionFailure("Selector-based sorting requires an NSObject type")
             }
+            guard let keyString else {
+                preconditionFailure("Selector-based sorting requires a KVC key")
+            }
             return objectType._compareForSortDescriptor(lhs, rhs, key: keyString, order: order, comparator: stringComparator)
 #endif
         }
@@ -1231,7 +1234,7 @@ extension NSSortDescriptor {
 #if !FOUNDATION_FRAMEWORK
 @_spi(Nashi) public protocol _SortDescriptorObject {
     static func _compareForSortDescriptor(
-        _ lhs: Any, _ rhs: Any, key: String?, order: SortOrder, comparator: String.StandardComparator?
+        _ lhs: Any, _ rhs: Any, key: String, order: SortOrder, comparator: String.StandardComparator?
     ) -> ComparisonResult
 }
 #endif

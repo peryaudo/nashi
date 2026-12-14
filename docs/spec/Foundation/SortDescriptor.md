@@ -384,9 +384,10 @@ descriptor conversion for two more forward, keyless decoded descriptors:
 The three observed decoded selector comparisons require a KVC key for
 descriptor conversion. The goldens for `decode_keyless_number` and
 `decode_keyless_localized_standard` record successful decoding of the two
-payloads before comparison. The public keyed comparison probes put the same
-boxed integers and strings in KVC properties and exercise the same selectors
-with a decoded key.
+payloads before comparison. `compare_decoded_keyed_number` and
+`compare_decoded_keyed_localized_standard` put the same boxed integers and
+strings in KVC properties and exercise the same selectors with a decoded key.
+Both goldens record ascending order.
 
 O6 also describes an initializer precondition for the `NSObject` forms.
 Their key path must supply a KVC key string.
@@ -407,8 +408,10 @@ Their key path must supply a KVC key string.
 The value-type implementations come from the vendored swift-foundation (ADR-0099).
 The NSObject overloads and conversions share the KVC and selector evaluation of
 NSSortDescriptor. Selector-based descriptors keep the KVC key for coding and
-conversion. For a decoded NSObject descriptor with no key, Nashi passes the nil key
-to NSSortDescriptor, which compares the objects directly (NSSortDescriptor memo U3).
+conversion. Comparing with a decoded selector-based descriptor requires a KVC
+key, as recorded under “Ended the process.” Directly constructed keyless
+NSSortDescriptor instances compare the objects themselves (NSSortDescriptor
+memo U3).
 Swift key-path descriptors keep their typed comparison and reject encoding.
 The localized string comparators and the corresponding selector comparisons
 share the bundled ICU collation implementation.
