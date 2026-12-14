@@ -176,3 +176,11 @@ Use the Cocoa domain's named-file descriptions for the FileManager operation
 errors recorded in `docs/spec/Foundation/FileManager.md`.
 
 Files changed: `Sources/Foundation/CFError.swift`.
+
+### `date-formatter-coding`
+
+Expose the assigned pattern and symbols to DateFormatter's keyed settings snapshot.
+Symbol kinds have string raw values for stable snapshot keys.
+
+Files changed: `Sources/FoundationEssentials/DateFormatterState.swift` and
+`Sources/FoundationEssentials/ICUDateFormatter.swift`.

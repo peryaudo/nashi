@@ -45,7 +45,7 @@ struct ICUDateFormatSettings {
 }
 
 final class ICUDateFormatter {
-    enum Symbols: CaseIterable {
+    enum Symbols: String, CaseIterable {
         case eras, longEras
         case months, shortMonths, veryShortMonths
         case standaloneMonths, shortStandaloneMonths, veryShortStandaloneMonths

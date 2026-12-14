@@ -634,9 +634,13 @@ Conformances of the class (no member pages under [DF])
   recorded, never a hash value: `hash_unchanged_by_setting_change`,
   `hash_set_distinct_with_same_settings`, `hash_set_same_instance_twice`, `hash_dictionary_key`,
   and for a formatter and its copy `hash_copy`.
-- `NSCoding`: what a keyed archive round trip keeps: `coding_round_trip_dateFormat`,
-  `coding_round_trip_locale_and_zone`, `coding_round_trip_output`, `coding_round_trip_styles`,
-  `coding_round_trip_custom_symbols`, `coding_round_trip_non_gregorian_calendar`.
+- `NSCoding`: a non-secure keyed round trip decodes a formatter with its explicit pattern
+  (`coding_round_trip_dateFormat`), French locale, Paris time zone and Gregorian calendar
+  identifier (`coding_round_trip_locale_and_zone`), and the same output at the recorded instant
+  (`coding_round_trip_output`). It retains a long date style, short time style and true leniency
+  (`coding_round_trip_styles`), the assigned AM symbol and first month name
+  (`coding_round_trip_custom_symbols`), and the Buddhist calendar identifier and its output at
+  the recorded instant (`coding_round_trip_non_gregorian_calendar`).
 - `CustomStringConvertible`, `CustomDebugStringConvertible`: the text holds an address, so the
   probes record its shape, the class name that follows the opening bracket (the text up to
   the first colon or space), and how the two relate, never the whole text: `description_shape`,
@@ -645,6 +649,21 @@ Conformances of the class (no member pages under [DF])
   `debugDescription_shape`.
 
 ## Not probed
+
+- The keyed representation written by `encode(with:)` and read by `init(coder:)`. Inspect the
+  public property-list representation of archives of a fresh formatter and of a formatter with
+  explicit styles, pattern, locale, time zone, calendar, leniency and symbols. Record the root
+  class, field keys, value kinds and referenced values. Nashi writes its own versioned keyed
+  snapshot of the assigned settings.
+- The defaults and unrecorded settings retained by `encode(with:)` and `init(coder:)`. Round
+  trip a fresh formatter and one with a non-default behavior and context, assigned calendar week
+  rules, date overrides, relative formatting, calendar-date generation, and custom symbol
+  groups. Record the decoded properties, including all month entries and PM, and formatting
+  after changing the decoded formatter's locale. Round trip date overrides with nonfinite
+  intervals and record the outcome and decoded intervals, if any. The snapshot preserves
+  assigned values and leaves unset properties to the formatter's defaults.
+- Coder support outside the observed non-secure keyed round trips. Attempt a secure keyed archive
+  and a round trip with a non-keyed coder, recording acceptance, thrown errors or process exits.
 
 - The text of `localizedString(from:dateStyle:timeStyle:)` and of a relative phrase such as the
   one for tomorrow: they depend on the current locale, time zone, and date (PROMPT.md §7.1).
@@ -866,10 +885,6 @@ Not probed (R62):
   flag, and one that sets the format, the flag, then `false`, each recording the text, settle
   them.
 
-Gaps on Linux (`tools/conform --no-write --filter Foundation/DateFormatter` on 2026-12-11: 480 of
-486 public probes pass): the six `coding_round_trip_*` probes need `NSKeyedArchiver` and
-`NSKeyedUnarchiver` (Foundation/NSCodingSources) and do not build on the target. The seven
-`getObjectValue_*` probes that name `NSDate` pass, six of them since the target's `NSDate` has
-`timeIntervalSinceReferenceDate` (Foundation/ValueClassesSources). The object
-`getObjectValue(_:for:range:)` stores is the `Date` bridged to the target's `NSDate`. The
-nine `Formatter.Context` compile probes pass.
+On 2026-12-14, `make conform FILTER=Foundation/DateFormatter` printed `public 486/486 PASS`
+on the Nashi target, including the six keyed coding round trips. The object
+`getObjectValue(_:for:range:)` stores is the `Date` bridged to the target's `NSDate`.

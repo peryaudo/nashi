@@ -22,7 +22,7 @@ struct DateFormatterState {
 
     var dateStyle: DateFormatter.Style = .none { didSet { made = nil } }
     var timeStyle: DateFormatter.Style = .none { didSet { made = nil } }
-    private var format: String? { didSet { made = nil } }
+    private(set) var format: String? { didSet { made = nil } }
     var doesRelativeDateFormatting = false { didSet { made = nil } }
     var assignedLocale: Locale? { didSet { made = nil } }
     var assignedTimeZone: TimeZone? { didSet { made = nil } }
@@ -32,8 +32,8 @@ struct DateFormatterState {
     var assignedGregorianStartDate: Date? { didSet { made = nil } }
     var defaultDate: Date? { didSet { made = nil } }
     var formattingContext: Formatter.Context = .unknown { didSet { made = nil } }
-    private var assignedSymbols: [ICUDateFormatter.Symbols: [String]] = [:] { didSet { made = nil } }
-    private var assignedDayPeriods: [String?] = [nil, nil] { didSet { made = nil } }
+    private(set) var assignedSymbols: [ICUDateFormatter.Symbols: [String]] = [:] { didSet { made = nil } }
+    private(set) var assignedDayPeriods: [String?] = [nil, nil] { didSet { made = nil } }
     var generatesCalendarDates = false
     var formatterBehavior = DateFormatter.Behavior.behavior10_4
 
