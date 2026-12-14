@@ -30,6 +30,10 @@ PHASE_COMPLETED = re.compile(r"completed phase (.+) goal [0-9a-f]{64} patch-id "
 PHASE_ENTERED = re.compile(r"entered phase (.+) patch-id " + PATCH)
 PHASE_ORDER = ("Start", "Spec and probes", "Oracle", "Work", "Review", "Land")
 REPETITION_ALARMS = {"repeated-landing-patch", "repeated-phase-completion", "repeated-phase-return"}
+TIMING_ALARMS = REPETITION_ALARMS | {"slow-" + name for name in FULL_OUTCOME}
+WORK_ALARMS = {"shared-reason", "reason-phrase", "starvation", "live-run-prerequisite"}
+JOURNAL_ALARMS = {"repeated-item", "repeated-stuck-item", "nightly-uncommitted",
+                  "monitor-hook-rejection", "worker-hook-rejection", "worker-hook-rejection-burst"}
 SHELL_EXIT = re.compile(r"^shell end \S+s exit (-?\d+) \[")
 
 
@@ -111,6 +115,7 @@ def backlog_changes(patch):
         backlog_subject = BACKLOG_SUBJECT.fullmatch(subject)
         closing = backlog_subject is not None and backlog_subject[1].startswith("Close ")
         before, after = {}, {}
+        stuck_before, stuck_after = {}, {}
         for line in diff.splitlines():
             if line.startswith(("+", "-")) and (match := BACKLOG_LINE.fullmatch(line[1:])):
                 target = after if line.startswith("+") else before
@@ -118,10 +123,16 @@ def backlog_changes(patch):
                 if item in target:
                     raise ValueError(f"{sha}: duplicate backlog transition for {item}")
                 target[item] = state
+                if state == "!" and (row := stuck_line(line[1:])) is not None:
+                    reasons = stuck_before if line.startswith("-") else stuck_after
+                    reasons[item] = normalized_reason(row)
         closed = [item for item, state in before.items()
                   if state == " " and (after.get(item) == "x" or (closing and item not in after))]
         queued = [item for item, state in after.items() if state == " " and before.get(item) != " "]
-        yield dict(commit=sha, at=int(ts), closed=closed, queued=queued, planner=backlog_subject is not None)
+        change = dict(commit=sha, at=int(ts), closed=closed, queued=queued, planner=backlog_subject is not None)
+        if stuck := {item: reason for item, reason in stuck_after.items() if stuck_before.get(item) != reason}:
+            change["stuck"] = stuck
+        yield change
 
 
 def live_plan_changes(root, base, tip):
@@ -179,8 +190,9 @@ def git_records(root, tip, since):
     return list(backlog_changes(patch)), nightlies, recorded
 
 
-def read_timing(path, now, live):
+def read_timing(path, now, live, starts=None):
     """Use run-flow timestamps only. Never copy arbitrary log lines into an alarm."""
+    starts = starts or {}
     land = origin = first = last = None
     finished = []
     checked = False
@@ -205,7 +217,8 @@ def read_timing(path, now, live):
                 if message.startswith("phase "):
                     next_phase = message.removeprefix("phase ")
                     if live and patch is not None and phase in PHASE_ORDER and next_phase in PHASE_ORDER:
-                        if PHASE_ORDER.index(next_phase) < PHASE_ORDER.index(phase):
+                        if (at >= starts.get("repeated-phase-return", -float("inf"))
+                                and PHASE_ORDER.index(next_phase) < PHASE_ORDER.index(phase)):
                             backwards += 1
                             if backwards == 3:
                                 cycle_alarms.append(dict(kind="repeated-phase-return", at=at, patch_id=patch,
@@ -228,7 +241,7 @@ def read_timing(path, now, live):
                         reviewed_patch = completed_patch
                     if completed_patch != patch:
                         patch, backwards = completed_patch, 0
-                    if live:
+                    if live and at >= starts.get("repeated-phase-completion", -float("inf")):
                         key = (completed_phase, completed_patch)
                         completions[key] += 1
                         if completions[key] == 3:
@@ -241,7 +254,8 @@ def read_timing(path, now, live):
                         patch, backwards = match[2], 0
                 elif message.startswith(("completed phase ", "entered phase ")):
                     raise ValueError(f"{path}: malformed phase record")
-                elif landing_patch is not None and LAND_END.fullmatch(message):
+                elif (landing_patch is not None and at >= starts.get("repeated-landing-patch", -float("inf"))
+                      and LAND_END.fullmatch(message)):
                     failed_patches.setdefault(landing_patch, at)
                 elif land is not None and message.startswith("land "):
                     phases = json.loads(message.removeprefix("land "), object_pairs_hook=unique)
@@ -341,7 +355,7 @@ def unrecorded_varying(root, history, runs, since):
     return alarms
 
 
-def timing_records(history, runs, now, since, cache, completed_peers):
+def timing_records(history, runs, now, since, cache, completed_peers, starts=None):
     logs = recent_run_logs(history, runs, since)
     new_cache = {}
     spans = []
@@ -353,7 +367,7 @@ def timing_records(history, runs, now, since, cache, completed_peers):
             raise ValueError(f"{path.parent}: expected a run directory")
         data = cache.get(path)
         if data is None:
-            data = read_timing(path, now, live)
+            data = read_timing(path, now, live, starts)
         if data is None:
             continue
         if path.parent.parent == history:
@@ -432,7 +446,15 @@ def alarm_result_runs(evidence):
 
 def evidence_times(alarm, stuck_times):
     kind, evidence = alarm["kind"], alarm["evidence"]
-    if kind.startswith("slow-"):
+    if kind == "varying-unrecorded":
+        yield evidence["observation"]["time_ns"] / 10**9
+    elif kind == "monitor-hook-rejection":
+        yield epoch(evidence["t"])
+    elif kind == "worker-hook-rejection":
+        yield epoch(evidence["end"]["t"])
+    elif kind == "worker-hook-rejection-burst":
+        yield from (epoch(row["t"]) for row in evidence["rejections"])
+    elif kind.startswith("slow-"):
         # The interval's start identifies it even when its duration or outcome changes.
         yield evidence["interval"]["start"]
     elif kind in REPETITION_ALARMS:
@@ -441,7 +463,8 @@ def evidence_times(alarm, stuck_times):
         yield from (row["at"] for row in evidence["prerequisites"].values())
     elif kind == "repeated-item":
         yield from (epoch(row["t"]) for row in evidence["landed"])
-        yield from (row["at"] for row in evidence["backlog_closes"])
+        if pair := evidence.get("close_and_requeue"):
+            yield from (row["at"] for row in pair)
     elif kind == "repeated-stuck-item":
         yield from (epoch(row["t"]) for row in evidence["items"])
     elif kind == "nightly-uncommitted":
@@ -452,10 +475,25 @@ def evidence_times(alarm, stuck_times):
         for row in evidence.get("items", []):
             if "t" in row:
                 yield epoch(row["t"])
+            elif "at" in row:
+                yield row["at"]
             elif (key := (row["item"], normalized_reason(row))) in stuck_times:
                 yield stuck_times[key]
     elif kind == "starvation":
         yield from evidence.get("result_times", [])
+        yield from evidence.get("stuck_times", [])
+        yield from (stuck_times[row["item"], normalized_reason(row)]
+                    for line in evidence.get("stuck", [])
+                    if (row := stuck_line(line)) is not None
+                    and (row["item"], normalized_reason(row)) in stuck_times)
+
+
+def stuck_line(line):
+    match = BACKLOG_LINE.fullmatch(line)
+    reason = re.search(r" -- stuck: (.*)$| \(stuck: (.*)\)$", line)
+    if match and reason:
+        return dict(item=match[2], status="stuck", reason=reason[1] or reason[2], line=line)
+    return None
 
 
 def refusal_bursts(refusals):
@@ -476,9 +514,13 @@ def refusal_bursts(refusals):
 
 
 def detect(now, events, changes, nightlies, status, timings, work, load, results, phrases, *,
-           starved, starvation_stuck=None, nightly_due_since=None):
+           starved, starvation_stuck=None, nightly_due_since=None, detector_starts=None):
     """Evaluate one snapshot. Each key identifies a standing condition, not a notification."""
     alarms = {}
+    detector_starts = detector_starts or {}
+
+    def floor(kind):
+        return detector_starts.get(kind, -float("inf"))
 
     def alarm(kind, key, **evidence):
         alarms[f"{kind}:{key}"] = dict(kind=kind, subject=key, evidence=evidence)
@@ -486,9 +528,11 @@ def detect(now, events, changes, nightlies, status, timings, work, load, results
     ends = defaultdict(list)
     recent_stuck = defaultdict(dict)
     landing_times = defaultdict(list)
+    last_landed = {}
     item_starts = defaultdict(list)
     latest = {}
     past_reasons = defaultdict(set)
+    stuck_times = {}
     nightly_start = None
     uncommitted = []
     starts = []
@@ -514,19 +558,24 @@ def detect(now, events, changes, nightlies, status, timings, work, load, results
                 raise ValueError(f"duplicate hook rejection ID {key}")
             rejection_ids.add(key)
             if name == "monitor-hook-rejection":
-                alarm(name, key, **{field: row[field] for field in (*optional, "tool", "t") if field in row})
+                if timestamp >= floor(name):
+                    alarm(name, key, **{field: row[field] for field in (*optional, "tool", "t") if field in row})
             else:
-                if row.get("session") and timestamp <= now:
+                if row.get("session") and floor("worker-hook-rejection-burst") <= timestamp <= now:
                     session_refusals.append((timestamp, row))
-                if run_id := row.get("run_id"):
+                run_id = row.get("run_id")
+                if run_id and timestamp >= floor(name):
                     worker_rejections[row["item"], run_id].append(row)
         elif name == "item-ended":
             item = row["item"]
             latest[item] = row
             run_id = row.get("run_id")
+            if row.get("status") == "stuck":
+                stuck_times[item, normalized_reason(row)] = timestamp
             if row.get("status") == "stuck" and now - NIGHTLY_PERIOD < timestamp <= now:
                 recent_stuck[item].setdefault(run_id or timestamp, row)
-            if run_id and row.get("status") in ("stuck", "blocked"):
+            if (run_id and timestamp >= floor("worker-hook-rejection")
+                    and row.get("status") in ("stuck", "blocked")):
                 refusals = worker_rejections.get((item, run_id), [])
                 step_id = row.get("step_id")
                 matching = [refusal for refusal in refusals if step_id and refusal.get("step_id") == step_id]
@@ -534,11 +583,13 @@ def detect(now, events, changes, nightlies, status, timings, work, load, results
                 if named or matching:
                     alarm("worker-hook-rejection", run_id, end=row, rejections=matching)
             if row.get("status") == "landed":
-                ends[item].append(row)
-                landing_times[item].append(timestamp)
+                last_landed[item] = max(last_landed.get(item, timestamp), timestamp)
+                if timestamp >= floor("repeated-item"):
+                    ends[item].append(row)
+                    landing_times[item].append(timestamp)
             elif row.get("status") in ("stuck", "blocked"):
                 reason = normalized_reason(row)
-                if reason:
+                if reason and timestamp >= floor("shared-reason"):
                     past_reasons[reason].add(item)
         elif name == "item-started":
             item_starts[row["item"]].append(row)
@@ -562,7 +613,7 @@ def detect(now, events, changes, nightlies, status, timings, work, load, results
                        and started <= record["at"] <= timestamp]
             if commits:
                 uncommitted.clear()
-            else:
+            elif timestamp >= floor("nightly-uncommitted"):
                 result = row.get("result")
                 if result is not None and not isinstance(result, dict):
                     raise ValueError("nightly-ended result must be an object or null")
@@ -570,7 +621,8 @@ def detect(now, events, changes, nightlies, status, timings, work, load, results
                     change for change in changes if started <= change["at"] <= timestamp]))
             nightly_start = None
     for item, runs in recent_stuck.items():
-        if len(runs) >= 3:
+        # Older ends count toward the threshold. Only an observed end can trigger it.
+        if len(runs) >= 3 and any(epoch(row["t"]) >= floor("repeated-stuck-item") for row in runs.values()):
             alarm("repeated-stuck-item", item, items=list(runs.values()))
     if uncommitted:
         alarm("nightly-uncommitted", "nightly", attempts=uncommitted, last_status=status)
@@ -582,6 +634,8 @@ def detect(now, events, changes, nightlies, status, timings, work, load, results
     requeues = {}
     planner_queues = defaultdict(list)
     for change in changes:
+        if change["at"] < floor("repeated-item"):
+            continue
         for item in change["queued"]:
             if change["planner"]:
                 planner_queues[item].append(change["at"])
@@ -601,21 +655,29 @@ def detect(now, events, changes, nightlies, status, timings, work, load, results
 
     reasons = {item: row for item, row in latest.items()
                if row.get("status") == "blocked" and item in work["listed"]}
+    for change in changes:
+        for item, reason in change.get("stuck", {}).items():
+            key = item, reason
+            stuck_times[key] = max(stuck_times.get(key, change["at"]), change["at"])
     for line in work["stuck"]:
-        match = BACKLOG_LINE.fullmatch(line)
-        if match:
-            reason = re.search(r" -- stuck: (.*)$| \(stuck: (.*)\)$", line)
-            if reason:
-                reasons[match[2]] = dict(item=match[2], status="stuck", reason=reason[1] or reason[2], line=line)
+        if (row := stuck_line(line)) is not None:
+            if (key := (row["item"], normalized_reason(row))) in stuck_times and detector_starts:
+                row["at"] = stuck_times[key]
+            reasons[row["item"]] = row
     groups = defaultdict(list)
     phrase_matches = defaultdict(list)
     for row in reasons.values():
         reason = normalized_reason(row)
-        if reason:
+        at = (epoch(row["t"]) if "t" in row else
+              row.get("at", stuck_times.get((row["item"], reason), -float("inf"))))
+        if at < last_landed.get(row["item"], -float("inf")):
+            continue
+        if reason and at >= floor("shared-reason"):
             groups[reason].append(row)
-        for phrase in phrases:
-            if phrase.casefold() in reason:
-                phrase_matches[phrase].append(row)
+        if at >= floor("reason-phrase"):
+            for phrase in phrases:
+                if phrase.casefold() in reason:
+                    phrase_matches[phrase].append(row)
     for reason, rows in groups.items():
         past_reasons[reason].update(row["item"] for row in rows)
     sizes = {reason: len(items) for reason, items in past_reasons.items()}
@@ -629,6 +691,8 @@ def detect(now, events, changes, nightlies, status, timings, work, load, results
         alarm("reason-phrase", phrase, items=rows)
 
     stuck = work["stuck"] if starvation_stuck is None else starvation_stuck
+    if detector_starts:
+        results = [row for row in results if row.get("arrived", -float("inf")) >= floor("starvation")]
     cpu = load.get("cpu_busy")
     if starved and load.get("room") is True and cpu_percent(cpu) and (stuck or results):
         comparable = [row for row in starts if start_has_cpu_sample(row)]
@@ -644,7 +708,10 @@ def detect(now, events, changes, nightlies, status, timings, work, load, results
                 alarm("starvation", "queue", load=load, typical_start_cpu=baseline,
                       starts=comparable, runnable=work["runnable"], backlog=work["backlog_hash"],
                       stuck=stuck, results=[row["n"] for row in results],
-                      result_times=[row["arrived"] for row in results if "arrived" in row])
+                      result_times=[row["arrived"] for row in results if "arrived" in row],
+                      stuck_times=[stuck_times[row["item"], normalized_reason(row)] for line in stuck
+                                   if (row := stuck_line(line)) is not None
+                                   and (row["item"], normalized_reason(row)) in stuck_times])
 
     for session, refusals in refusal_bursts(session_refusals):
         alarm("worker-hook-rejection-burst", session, rejections=refusals)

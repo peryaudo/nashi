@@ -5563,6 +5563,71 @@ class DispatcherWatchTest(Scratch):
                          [first[0], second[0], third[0]])
         self.assert_report(alarms, key, {"items": [first[1], second[1], third[1]]})
 
+    def test_watch_uses_new_stuck_ends_and_ignores_items_that_landed(self):
+        journal = Path(self.dispatcher.DISPATCH, "events.jsonl")
+        work = {"listed": [], "stuck": []}
+        watch = self.dispatcher.Loop()
+        ends = [
+            self.row(f"2026-12-14T03:{minute}:00-08:00", "item-ended",
+                     item=item, status="stuck", run_id=f"{item}-{minute}")
+            for item in ("A/One", "B/Two") for minute in ("00", "10", "20", "41")
+        ]
+        history = [row for at, row in ends if at < self.now]
+
+        def snapshot(now, rows, watcher):
+            with journal.open("a") as stream:
+                for row in rows:
+                    stream.write(json.dumps(row) + "\n")
+            with patch.object(self.dispatcher.time, "time", return_value=now):
+                watcher.watch({}, work, False)
+
+        journal.parent.mkdir(parents=True, exist_ok=True)
+        snapshot(self.now, history, watch)
+        self.assertEqual(watch.inbox(), [])
+        self.assertEqual(watch.memory["alarms"], {})
+        self.assertEqual(watch.memory["alarm_starts"]["repeated-stuck-item"], self.now)
+
+        _, landed = self.row("2026-12-14T03:42:00-08:00", "item-ended", item="B/Two", status="landed")
+        watch = self.dispatcher.Loop()
+        snapshot(self.now + 120, [ends[3][1], ends[7][1], landed], watch)
+        alarm, = [row for row in self.events() if row["event"] == "dispatcher-alarm"]
+        self.assertEqual(alarm["alarm"]["subject"], "A/One")
+        self.assertEqual(alarm["alarm"]["evidence"]["items"], [row for _, row in ends[:4]])
+        snapshot(self.now + 121, [], watch)
+        request, = watch.inbox()
+        self.assertEqual(request["alarm_id"], alarm["alarm_id"])
+
+        _, fifth = self.row("2026-12-14T03:43:00-08:00", "item-ended",
+                            item="A/One", status="stuck", run_id="A/One-43")
+        snapshot(self.now + 180, [fifth], watch)
+        alarms = [row for row in self.events() if row["event"] == "dispatcher-alarm"]
+        self.assertEqual(len(alarms), 2)
+        self.assertEqual(alarms[1]["alarm"]["evidence"]["items"][-1], fifth)
+        self.assertEqual([request["alarm_id"] for request in watch.inbox()],
+                         [row["alarm_id"] for row in alarms])
+
+    def test_watch_suppresses_one_batch_before_replacement_and_clears_old_alarms(self):
+        loop = self.dispatcher.Loop()
+        kind = "monitor-hook-rejection"
+        events = [self.row("2026-12-14T03:20:00-08:00", kind, rejection_id=key, tool="Bash")
+                  for key in ("one", "two")]
+        alarms = {f"{kind}:{row['rejection_id']}": dict(kind=kind, subject=row["rejection_id"],
+                                                      evidence={"t": row["t"]}) for _, row in events}
+        # Begin after a replacement with a kind that was already running.
+        events.append(self.row("2026-12-14T03:30:00-08:00", "dispatcher-replacing"))
+        starts = {kind: events[0][0] - 1}
+        loop.publish_alarms(alarms, events, now=self.now, starts=starts)
+        loop.publish_alarms(alarms, events, now=self.now + 1)
+        row, = self.events()
+        self.assertEqual((row["event"], row["kind"], row["count"]),
+                         ("dispatcher-alarm-batch-suppressed", kind, 2))
+        self.assertEqual(loop.inbox(), [])
+        self.assertEqual(loop.memory["alarms"], alarms)
+        loop.publish_alarms(alarms, events, now=self.now + 2, starts={kind: self.now})
+        self.assertEqual(loop.memory["alarms"], {})
+        self.assertEqual(loop.inbox(), [])
+        self.assertEqual(self.events(), [row])
+
     def test_phrase_alarm_uses_the_configured_phrase_and_reason(self):
         row = self.row("2026-12-14T03:00:00-08:00", "item-ended", item="A/One",
                        status="blocked", reason="OSError: [Errno 28] No space left")
@@ -5799,6 +5864,9 @@ class DispatcherWatchTest(Scratch):
         self.dispatcher.event("dispatcher-started", pid=123)
         write(Path(self.root, "BACKLOG.md"), "- [!] fix A/One -- repair -- stuck: agent gave no answer\n")
         self.commit_backlog()
+        loop = self.dispatcher.Loop()
+        loop.watch({}, self.dispatcher.next_work(), False)
+        self.dispatcher.event("item-ended", item="A/One", status="stuck", reason="agent gave no answer")
         with patch.object(self.dispatcher, "start", return_value=123) as start:
             self.dispatcher.Loop().tick()
             monitor, = start.call_args_list
@@ -5826,20 +5894,23 @@ class DispatcherWatchTest(Scratch):
         env = dict(scratch_env(), NASHI_ROLE="harness-monitor", NASHI_AGENT_SESSION="1",
                    CLAUDE_PROJECT_DIR=self.root)
         hook = Path(self.root, ".claude/hooks/pretool.py")
+        work = {"listed": [], "stuck": []}
+        loop = self.dispatcher.Loop()
+        self.dispatcher.event("dispatcher-started")
+        loop.watch({}, work, False)
         result = subprocess.run([sys.executable, hook], input=json.dumps(event),
                                 capture_output=True, text=True, env=env, timeout=5)
         self.assertEqual(result.returncode, 2, result.stderr)
-        rejection, = self.events()
+        started, rejection = self.events()
         self.assertEqual((rejection["event"], rejection["session"], rejection["command"]),
                          ("monitor-hook-rejection", session, command))
 
-        work = {"listed": [], "stuck": []}
-        loop = self.dispatcher.Loop()
         loop.watch({}, work, False)
         loop.watch({}, work, False)
         self.dispatcher.Loop().watch({}, work, False)
 
-        recorded, notification = self.events()
+        startup, recorded, notification = self.events()
+        self.assertEqual(startup, started)
         self.assertEqual(recorded, rejection)
         self.assertEqual(notification["event"], "dispatcher-alarm")
         self.assertEqual(notification["alarm"], {
@@ -6024,6 +6095,8 @@ class DispatcherWatchTest(Scratch):
     def test_worker_hook_alarm_once_per_unsuccessful_run(self):
         expected = []
         loop = self.dispatcher.Loop()
+        self.dispatcher.event("dispatcher-started")
+        loop.watch({}, {"listed": [], "stuck": []}, False)
         for status in ("landed", "stuck", "blocked"):
             result = self.worker_hook("git push origin main", run_id=status, NASHI_WORK_STEP_ID=status)
             self.assertEqual(result.returncode, 2, result.stderr)
@@ -6197,7 +6270,8 @@ class MonitorScheduleTest(Scratch):
     def test_pending_alarm_waits_for_live_session_then_starts(self):
         dispatch = self.dispatcher
         first = dict(kind="reason-phrase", subject="first", evidence={"item": "A/One"})
-        second = dict(kind="reason-phrase", subject="second", evidence={"item": "A/Two"})
+        second = dict(kind="reason-phrase", subject="second",
+                      evidence={"items": [{"item": "A/Two", "at": self.epoch + 1}]})
         dispatch.Loop().publish_alarms({"reason-phrase:first": first}, [])
         started = self.tick(0, "alarm")
         directory = Path(dispatch.RUNS, dispatch.MONITOR)
@@ -6229,7 +6303,8 @@ class MonitorScheduleTest(Scratch):
     def test_failed_pass_retries_pending_evidence_and_completions(self):
         dispatch = self.dispatcher
         first = dict(kind="reason-phrase", subject="first", evidence={"item": "A/One"})
-        second = dict(kind="reason-phrase", subject="second", evidence={"item": "A/Two"})
+        second = dict(kind="reason-phrase", subject="second",
+                      evidence={"items": [{"item": "A/Two", "at": self.epoch + 1}]})
         dispatch.Loop().publish_alarms({"reason-phrase:first": first}, [])
         self.landed("Foundation/BeforeFailure")
         started = self.tick(0, "alarm")

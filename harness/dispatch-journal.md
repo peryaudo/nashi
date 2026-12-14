@@ -46,3 +46,16 @@ refusals from that step. The flow uses the item, role and step ID to
 find the most recent rule message for its one follow-up on `unmet`.
 When that step ends the run with an exception, the flow includes the step ID
 in its [result](item-result.md). The dispatcher copies it into `item-ended`.
+
+The dispatcher persists each alarm kind's first evaluation time in
+`memory.json` under `alarm_starts`. An alarm needs evidence at or after
+that time. A repeated stuck item uses the preceding 24 hours of distinct
+stuck runs as context and needs a new stuck end after its last alarm to
+notify again. A later landing clears an item alarm based on earlier
+evidence.
+
+If several new notifications of the same kind would all use evidence older
+than the last `dispatcher-replacing` event, the dispatcher writes one
+`dispatcher-alarm-batch-suppressed` event with `kind`, `count`, and the
+`replacement` time in Unix seconds. The alarms can appear in status
+without sending requests to the planner or monitor.

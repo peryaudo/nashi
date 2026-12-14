@@ -75,7 +75,7 @@ import sys
 import tempfile
 import time
 import uuid
-from collections import deque
+from collections import defaultdict, deque
 from contextlib import contextmanager, nullcontext
 from pathlib import Path
 
@@ -659,15 +659,18 @@ class Loop:
             changes, nightlies, status_record = self.watch_git
             changes = [change for change in changes if change["at"] >= since]
             events = self.watch_events.read(Path(path("events.jsonl")), since)
+            starts = self.memory.get("alarm_starts", {}).copy()
+            timing_starts = {kind: starts.get(kind, now) for kind in dispatch_watch.TIMING_ALARMS}
             try:
                 completed_peers = self.memory.get("completed_interval_peers", {}).copy()
                 timings = list(dispatch_watch.timing_records(Path(HISTORY), found, now, since,
-                                                             self.watch_timings, completed_peers))
+                                                             self.watch_timings, completed_peers, timing_starts))
             except (OSError, ValueError) as error:
                 timings = None
                 self.once("watch-timing", "dispatcher-watch-failed", source="run timing", error=str(error))
             else:
                 self.said.discard("watch-timing")
+                starts.update(timing_starts)
                 if completed_peers != self.memory.get("completed_interval_peers", {}):
                     self.memory["completed_interval_peers"] = completed_peers
                     self.save()
@@ -695,23 +698,38 @@ class Loop:
                     load = current_load()
             self.starvation_waiting = waiting
             due_since, due_known = self.nightly_due_since(now, status_record)
+            kinds = set(dispatch_watch.JOURNAL_ALARMS)
+            if have_work:
+                kinds.update(dispatch_watch.WORK_ALARMS - {"starvation", "live-run-prerequisite"})
+                # Git records prerequisite changes at whole-second precision.
+                starts.setdefault("live-run-prerequisite", int(now))
+                if enabled:
+                    kinds.add("starvation")
+            if due_known:
+                kinds.add("nightly-status-stale")
+            for kind in kinds:
+                starts.setdefault(kind, now)
             alarms = dispatch_watch.detect(now, events, changes, nightlies, status_record,
                                            timings or [], work, load, results, phrases, starved=starved,
-                                           starvation_stuck=stuck, nightly_due_since=due_since)
+                                           starvation_stuck=stuck, nightly_due_since=due_since,
+                                           detector_starts=starts)
             try:
-                alarms.update(dispatch_watch.unrecorded_varying(Path(ROOT), Path(HISTORY), found, since))
+                varying_since = max(since, starts.get("varying-unrecorded", now))
+                alarms.update(dispatch_watch.unrecorded_varying(Path(ROOT), Path(HISTORY), found, varying_since))
             except (OSError, ValueError, KeyError, TypeError, RecursionError) as error:
                 self.once("watch-varying", "dispatcher-watch-failed", source="flaky ledger", error=str(error))
                 alarms.update({key: alarm for key, alarm in self.memory.get("alarms", {}).items()
                                if alarm["kind"] == "varying-unrecorded"})
             else:
                 self.said.discard("watch-varying")
+                starts.setdefault("varying-unrecorded", now)
             for alarm in alarms.values():
                 if alarm["kind"].startswith("nightly-"):
                     alarm["evidence"]["checked_main"] = tip
             listed = set(work["listed"])
             for item, prerequisites in self.prerequisite_alarms.items():
-                pending = {key: prerequisites[key] for key in sorted(prerequisites.keys() & listed)}
+                pending = {key: prerequisites[key] for key in sorted(prerequisites.keys() & listed)
+                           if prerequisites[key]["at"] >= starts.get("live-run-prerequisite", now)}
                 if pending:
                     alarms[f"live-run-prerequisite:{item}"] = dict(
                         kind="live-run-prerequisite", subject=item, evidence={"prerequisites": pending})
@@ -722,21 +740,27 @@ class Loop:
                         or not have_work and kind in ("shared-reason", "reason-phrase", "starvation",
                                                      "live-run-prerequisite")):
                     alarms[key] = alarm
-            self.publish_alarms(alarms, events, now=now)
+            self.publish_alarms(alarms, events, now=now, starts=starts)
         except (OSError, ValueError, KeyError, TypeError, RecursionError, subprocess.CalledProcessError) as error:
             self.once("watch", "dispatcher-watch-failed", error=str(error))
         else:
             self.said.discard("watch")
 
-    def publish_alarms(self, alarms, events, *, now=None):
+    def publish_alarms(self, alarms, events, *, now=None, starts=None):
         now = time.time() if now is None else now
         since = now - dispatch_watch.LOOKBACK
         old = self.memory.get("alarms", {})
+        previous_starts = self.memory.get("alarm_starts", {})
+        starts = previous_starts if starts is None else starts
         pending = self.memory.setdefault("alarm_requests", {})
+        had_pending = bool(pending)
         previous = self.memory.get("alarm_delivered")
         delivered = {key: at for key, at in (previous or {}).items() if at >= since}
         logged = {}
         stuck_times = {}
+        landed = {}
+        landed_slugs = {}
+        replacement = -float("inf")
 
         def alarm_key(alarm):
             return f'{alarm["kind"]}:{alarm["subject"]}'
@@ -744,21 +768,71 @@ class Loop:
         for at, row in events:
             if row["event"] == "dispatcher-alarm":
                 logged[row["alarm_id"]] = row
-                if previous is None and at >= since:
+                if at >= since:
                     key = alarm_key(row["alarm"])
                     delivered[key] = max(delivered.get(key, at), at)
-            elif row["event"] == "item-ended" and row.get("status") == "stuck":
-                stuck_times[row["item"], dispatch_watch.normalized_reason(row)] = at
+            elif row["event"] == "dispatcher-replacing":
+                replacement = max(replacement, at)
+            elif row["event"] == "item-ended":
+                item = row["item"]
+                if row.get("status") == "stuck":
+                    key = item, dispatch_watch.normalized_reason(row)
+                    stuck_times[key] = max(stuck_times.get(key, at), at)
+                elif row.get("status") == "landed":
+                    landed[item] = max(landed.get(item, at), at)
+                    landed_slugs[item.replace("/", "_")] = landed[item]
 
+        def latest_evidence(alarm):
+            return max(dispatch_watch.evidence_times(alarm, stuck_times), default=-float("inf"))
+
+        def current(alarm, at):
+            kind, evidence = alarm["kind"], alarm["evidence"]
+            if at < starts.get(kind, -float("inf")):
+                return False
+            if kind == "worker-hook-rejection":
+                item = evidence["end"]["item"]
+            elif kind in dispatch_watch.TIMING_ALARMS:
+                slug = alarm["subject"].rsplit("@", 1)[0]
+                interval = evidence.get("interval")
+                last_event = interval["end"] if interval and interval["done"] else at
+                return landed_slugs.get(slug, -float("inf")) <= last_event
+            elif kind == "monitor-hook-rejection":
+                item = evidence.get("item")
+            elif kind in {"repeated-item", "repeated-stuck-item", "live-run-prerequisite"}:
+                item = alarm["subject"]
+            else:
+                return True
+            return landed.get(item, -float("inf")) <= at
+
+        for alarm_id, delivery in list(pending.items()):
+            alarm = delivery["alarm"]
+            if not current(alarm, latest_evidence(alarm)):
+                self.monitor.get("alarms", {}).pop(alarm_id, None)
+                del pending[alarm_id]
         pending_keys = {alarm_key(entry["alarm"]) for entry in pending.values()}
+        candidates = defaultdict(list)
+        standing = {}
         for key, alarm in alarms.items():
-            if key in old or key in pending_keys:
+            at = latest_evidence(alarm)
+            if not current(alarm, at):
                 continue
-            if key not in delivered or any(at > delivered[key] for at in dispatch_watch.evidence_times(alarm, stuck_times)):
+            standing[key] = alarm
+            kind = alarm["kind"]
+            if key in pending_keys or (key in delivered and at <= delivered[key]):
+                continue
+            if key in old and (kind != "repeated-stuck-item" or at <= latest_evidence(old[key])):
+                continue
+            candidates[kind].append((at, alarm))
+        for kind, entries in candidates.items():
+            if len(entries) > 1 and all(at < replacement for at, _ in entries):
+                event("dispatcher-alarm-batch-suppressed", kind=kind, count=len(entries), replacement=replacement)
+                continue
+            for _, alarm in entries:
                 pending[uuid.uuid4().hex] = {"alarm": alarm}
-        if alarms != old or pending or delivered != previous:
-            self.memory["alarms"] = alarms
+        if standing != old or had_pending or pending or delivered != previous or starts != previous_starts:
+            self.memory["alarms"] = standing
             self.memory["alarm_delivered"] = delivered
+            self.memory["alarm_starts"] = starts
             self.save()
         for alarm_id, delivery in list(pending.items()):
             row = delivery.get("event") or logged.get(alarm_id)
