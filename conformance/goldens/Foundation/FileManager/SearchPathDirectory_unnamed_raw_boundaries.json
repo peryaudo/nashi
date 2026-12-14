@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/FileManager/SearchPathDirectory_unnamed_raw_boundaries",
+  "records": [
+    {
+      "key": "gap",
+      "kind": "value",
+      "value": 24
+    },
+    {
+      "key": "maximum",
+      "kind": "value",
+      "value": 18446744073709551615
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a3a349dd3060f66c555d6abafe8b3d373c6d8c45fd43585b9eeaec183dce6b72"
+}

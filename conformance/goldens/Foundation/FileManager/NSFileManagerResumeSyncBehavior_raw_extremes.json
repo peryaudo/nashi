@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/FileManager/NSFileManagerResumeSyncBehavior_raw_extremes",
+  "records": [
+    {
+      "key": "minimum",
+      "kind": "value",
+      "value": -9223372036854775808
+    },
+    {
+      "key": "maximum",
+      "kind": "value",
+      "value": 9223372036854775807
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "41fe8d3117689151b55181cd92c65416e63af37b773ea1e07b49b0ab1a84e858"
+}

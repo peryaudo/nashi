@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/FileManager/NSFileManagerUploadLocalVersionConflictPolicy_raw_extremes",
+  "records": [
+    {
+      "key": "minimum",
+      "kind": "value",
+      "value": -9223372036854775808
+    },
+    {
+      "key": "maximum",
+      "kind": "value",
+      "value": 9223372036854775807
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a2fa6e7a5f35cd3c24bfcff2b2e0c227f336ad5b8a7587b6733336eb4e2d50f9"
+}

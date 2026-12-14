@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/FileManager/URLRelationship_raw_near_extremes",
+  "records": [
+    {
+      "key": "nearMinimum",
+      "kind": "value",
+      "value": -9223372036854775807
+    },
+    {
+      "key": "nearMaximum",
+      "kind": "value",
+      "value": 9223372036854775806
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0b19882cfc84c7c4797a6ec7ca92fb36eafd9cd8e886b56a10c43da17599e62a"
+}
