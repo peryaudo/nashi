@@ -43,13 +43,17 @@ Compile probes check the declared types, conformances, initializers, methods, pr
 client callback signatures. The runtime probes cover the observations in U1–U8 and U10–U14 that
 can be made with direct calls and a request-based initializer, with the process-ending cases
 recorded below. The task overloads and the client
-callbacks have compile coverage here. Loading-system behavior, task-based initialization behavior
+callbacks have compile coverage here, including a subclass override of task-based admission.
+The new direct-call probes record whether canonicalization preserves an explicit Accept
+header and whether cache equivalence treats an explicit default port like an omitted port. Loading-system behavior, task-based initialization behavior
 and a non-nil cached response are deferred as described under "Not probed".
 
 The holdout samples duplicate registration, request admission and canonicalization,
 cache equivalence, property identity, copying, mutation, removal and secure archiving,
 request-based initialization, cancellation, description, equality and storage-policy
-raw values. The public probes cover the same behaviors with independent inputs.
+raw values. It also samples task-based admission override compilation, an explicit Accept
+header, and cache equivalence for a default port. The public probes cover the same behaviors
+with independent inputs.
 
 ## Scope
 
@@ -308,11 +312,11 @@ Additional direct-call cases remain unprobed.
   preference list and a sequence that changes preferences between two calls in the same
   process would test whether the process's earlier requests affect the header. Script tags and
   additional regional tags are needed to determine when the exact tag is kept.
-- Base canonicalization of an HTTP request with caller-specified Accept headers or a request
-  with a custom scheme. The implementation
-  preserves explicit headers and applies the observed defaults only to HTTP and HTTPS.
-- Base cache equivalence for nil URLs, explicit default ports, and escapes in paths, queries or
-  hosts. Normalization is limited to scheme and host case and empty HTTP(S) root paths.
+- Base canonicalization of a request with a custom scheme. The implementation applies the
+  observed defaults only to HTTP and HTTPS. The new explicit Accept header probes await oracle results.
+- Base cache equivalence for nil URLs and escapes in paths, queries or hosts. Normalization is
+  limited to scheme and host case and empty HTTP(S) root paths. The new default-port probes
+  await oracle results.
 - Property archives containing coding objects outside the property-list types, or nested
   property lists mixing dates, data and containers. The implementation archives property-list
   values. Equal-but-distinct custom property objects should also be compared to determine the
