@@ -108,7 +108,8 @@ extension FileManager {
     }
 
     public func containerURL(forSecurityApplicationGroupIdentifier groupIdentifier: String) -> URL? {
-        nashiUnimplemented("FileManager.containerURL(forSecurityApplicationGroupIdentifier:)")
+        // Nashi applications have no application-group entitlements.
+        return nil
     }
 
     public func displayName(atPath path: String) -> String {

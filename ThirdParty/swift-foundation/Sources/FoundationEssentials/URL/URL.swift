@@ -1804,7 +1804,7 @@ extension URL {
         }
         return URL(filePath: NSHomeDirectory(), directoryHint: .isDirectory)
         #else
-        URL(filePath: String.homeDirectoryPath(), directoryHint: .isDirectory)
+        URL(filePath: SandboxPaths.home, directoryHint: .isDirectory)
         #endif
     }
 
@@ -1825,10 +1825,7 @@ extension URL {
         }
         return URL(filePath: path, directoryHint: .isDirectory)
         #else
-        guard let path = String.homeDirectoryPath(forUser: user) else {
-            return nil
-        }
-        return URL(filePath: path, directoryHint: .isDirectory)
+        return homeDirectory
         #endif
     }
 

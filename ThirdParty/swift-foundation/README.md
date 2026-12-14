@@ -938,3 +938,12 @@ branch. This supports both the string check recorded in FileManager U21 and
 casts to `FileAttributeType`, as exercised by the path enumerator in U44.
 
 Files changed: `Sources/FoundationEssentials/FileManager/FileManager+Files.swift`.
+
+### `iOS application sandbox directories`
+
+Use Nashi's application-container search paths for FileManager lookups and its
+temporary directory, and share that container with URL home lookups. See
+`docs/spec/Foundation/SandboxDirectories.md` for the oracle records.
+
+Files changed: `Sources/FoundationEssentials/FileManager/FileManager+Directories.swift`
+and `Sources/FoundationEssentials/URL/URL.swift`.

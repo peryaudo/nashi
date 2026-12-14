@@ -58,7 +58,11 @@ extension _FileManagerImpl {
     }
     
     var temporaryDirectory: URL {
+        #if FOUNDATION_FRAMEWORK
         URL(filePath: String.temporaryDirectoryPath, directoryHint: .isDirectory)
+        #else
+        URL(filePath: SandboxPaths.temporary, directoryHint: .isDirectory)
+        #endif
     }
     
     func url(
@@ -84,11 +88,17 @@ extension _FileManagerImpl {
         }
         #endif
         
-        let urls = Array(_SearchPathURLs(for: directory, in: domain, expandTilde: true))
         #if FOUNDATION_FRAMEWORK
+        let urls = Array(_SearchPathURLs(for: directory, in: domain, expandTilde: true))
         let url = domain == ._partitionedSystemDomainMask ? urls.last : urls.first
         #else
-        let url = urls.first
+        if let url, directory == .itemReplacementDirectory, domain == .userDomainMask {
+            return try SandboxPaths.replacementDirectory(for: url, using: fileManager)
+        }
+        let path = domain == .systemDomainMask
+            ? SandboxPaths.systemLookup(directory)
+            : SandboxPaths.search(directory, in: domain, expandTilde: true).first
+        let url = path.map { URL(filePath: $0, directoryHint: .isDirectory) }
         #endif
         
         guard let url else {
@@ -96,6 +106,11 @@ extension _FileManagerImpl {
         }
         
         if shouldCreate {
+            #if !FOUNDATION_FRAMEWORK
+            guard url.path.hasPrefix(SandboxPaths.home + "/") else {
+                throw CocoaError.errorWithFilePath(.fileWriteNoPermission, url.path)
+            }
+            #endif
             #if FOUNDATION_FRAMEWORK
             _LogSpecialFolderRecreation(fileManager, url.path)
             #endif
@@ -124,7 +139,13 @@ extension _FileManagerImpl {
         for directory: FileManager.SearchPathDirectory,
         in domainMask: FileManager.SearchPathDomainMask
     ) -> [URL] {
+        #if FOUNDATION_FRAMEWORK
         Array(_SearchPathURLs(for: directory, in: domainMask, expandTilde: true))
+        #else
+        SandboxPaths.search(directory, in: domainMask, expandTilde: true).map {
+            URL(filePath: $0, directoryHint: .isDirectory)
+        }
+        #endif
     }
     
     #if FOUNDATION_FRAMEWORK

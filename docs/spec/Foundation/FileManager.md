@@ -111,8 +111,9 @@ their 62 member pages). [SF] was read only for its public declarations, for "Wha
     `temporaryDirectory`, `homeDirectoryForCurrentUser`, `homeDirectory(forUser:)`,
     `containerURL(forSecurityApplicationGroupIdentifier:)`, `NSHomeDirectory()`,
     `NSTemporaryDirectory()`, `NSSearchPathForDirectoriesInDomains`, `SearchPathDirectory`,
-    `SearchPathDomainMask`: their behavior is the area `Foundation/SandboxDirectories` (the global
-    functions' entries are not this area's). Probes of this area still
+    `SearchPathDomainMask`. The sandbox lookup and temporary-directory entries are in
+    `Foundation/SandboxDirectories`. The search-path types and the macOS-only home lookup
+    entries stay in this area. Probes of this area still
     call `temporaryDirectory` (or `NSTemporaryDirectory()`) to find a place to work, and never
     record its value;
   - iCloud, file provider, volumes and unmounting, HFS type codes, trashing and replacing items

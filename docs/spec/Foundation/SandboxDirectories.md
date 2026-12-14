@@ -13,8 +13,8 @@ around them (`NSHomeDirectoryForUser(_:)`, `NSUserName()`, `NSFullUserName()`,
 `NSOpenStepRootDirectory()`).
 
 Every statement under "Documented behavior" is an own-words summary of the cited page or of
-Apple's official OSS; nothing is quoted. "Unspecified: confirm with a probe" items name the inputs
-that make the possible answers differ and what a probe records to tell them apart. The simulator answers are recorded in the oracle goldens under
+Apple's official OSS; nothing is quoted. The U items describe the observations to make. The
+answers below cite the public probes and their simulator goldens under
 `conformance/goldens/Foundation/SandboxDirectories/`.
 
 ## Sources
@@ -63,15 +63,10 @@ The `SearchPathDirectory` and `SearchPathDomainMask` types, their cases and raw 
   `picturesDirectory`, `sharedPublicDirectory`, `temporaryDirectory`, `trashDirectory`,
   `userDirectory`. Each added entry points to its own compile probe in this area.
 
-Declarations: the six global functions, `URL.init(for:in:appropriateFor:create:)` and the
-thirteen static properties other than `temporaryDirectory` are declared in
-`Sources/Foundation/FileManager/SandboxDirectories.swift` with `nashiUnimplemented` bodies,
-because the vendored swift-foundation declares them only in Apple's framework build
-(`FOUNDATION_FRAMEWORK`, [OSS] `URL.swift`). `URL.currentDirectory()`, `URL.homeDirectory`,
-`URL.homeDirectory(forUser:)` and `URL.temporaryDirectory` and the four `FileManager` members are
-declared by the vendored swift-foundation itself, which on Linux answers from the process's home
-and `/tmp` ([OSS] `String+Path.swift`, `FileManager+XDGSearchPaths.swift`), not from an app
-container; making them answer the container is the implementer's work.
+The public globals and URL extensions live in
+`Sources/Foundation/FileManager/SandboxDirectories.swift`. The shared path model lives in
+`Sources/Foundation/ValueTypes/Essentials/SandboxPaths.swift`, so the vendored FileManager
+and URL and the Foundation globals can all use it.
 
 Left out: `FileManager.homeDirectoryForCurrentUser` and `FileManager.homeDirectory(forUser:)` stay
 in `Foundation/FileManager`: their pages list macOS only, so no iOS app calls them.
@@ -197,7 +192,7 @@ container keeps what an earlier run wrote. A probe that creates a directory ther
 nothing that depends on whether it existed before, removes what it created when it can, and the
 listing of the container (U3) names only directories no probe of this area creates.
 
-## Unspecified: confirm with a probe
+## Oracle questions and recording
 
 The home and the temporary directory
 - U1. The shape of `H`: does it start with `/`, end without `/`, and are its last four components
@@ -279,6 +274,45 @@ Crashes
   process ended, the precondition (the input) and the probe's name, and the probe is handled by
   the quarantine rules.
 
+## Oracle answers
+
+- U1. `home_shape` records an absolute home without a trailing slash and the suffix
+  `Containers/Data/Application/<UUID>`. The whole path has **two** UUID components.
+- U2. `temporary_string` records `~H/tmp/`. `manager_temporary` and `url_temporary`
+  record directory file URLs with path `~H/tmp`.
+- U3. `home_directories` finds all six directories. It leaves the initial state of
+  `Library/Application Support` unspecified.
+- U4. `url_home` records a directory file URL with path `~H`.
+- U5. The `home_for_*` and `url_home_for_*` probes record the container home even for
+  the unknown and empty names. The string form also returns home for nil.
+- U6. `user_name` and `full_user_name` record empty strings. `openstep_root`
+  records `/`.
+- U7 and U8. The paired `urls_*` and `search_*` goldens give the full ordered table
+  for the public directories. User-domain results use a literal tilde when expansion is
+  disabled. With expansion enabled the URL paths agree with the search strings.
+  `search_allApplications`, `search_allLibraries` and `search_developer` show that
+  the all-domains mask can select and order system results differently from the standalone
+  system mask.
+- U9. The `url_property_*` probes record directory URLs. In particular,
+  `url_property_application` and `url_property_user` find nonempty local-domain
+  results. The guarded trash lookup has no result, contrary to the iOS sandbox location
+  described in D11. See “Ended the process”.
+- U10. The `lookup_*` goldens record the single-directory lookup for each public
+  directory in user, local and system domains. The initializer agrees. Missing paths
+  give `NSCocoaErrorDomain` code 256 with empty user info. In the system domain,
+  `lookup_allApplications` and `lookup_allLibraries` select neither endpoint of
+  the corresponding URL arrays, consistent with the separate partitioned lookup in D17.
+- U11. `create_applicationSupport` records mode 0700. `create_document` and
+  `create_caches` record mode 0755 for the pre-existing directories and the same URLs
+  as the non-creating lookups.
+- U12. `lookup_itemReplacement` records code 256 when the reference is nil.
+  A non-nil reference needs a stable oracle record.
+- U13. `lookup_document_allDomainsMask` returns the user document directory despite
+  D7. `lookup_document_empty` and `lookup_desktop_networkDomainMask` throw code 256,
+  with the latter contradicting the documented exception in D9.
+- U14. `group_unentitled`, `group_empty`, and `group_no_prefix` all return nil
+  on successive calls.
+
 ### Ended the process
 
 The simulator exited when the probe read `URL.trashDirectory`, before the probe could
@@ -308,7 +342,11 @@ leading tilde for U8 and replaces username components outside the home.
 
 - U12 with a non-nil reference has no stable record from this oracle run. The public
   replacement-directory probes were quarantined after their three runs disagreed.
-  U10 still records the lookup with a nil reference.
+  U10 still records the lookup with a nil reference. D8 is the basis for creating a
+  unique directory under the sandbox temporary directory when a non-nil reference
+  is on that volume, even with `create: false`. A stable probe should record the
+  relative parent, existence, volume identity and whether two calls return distinct
+  directories. A second mounted volume would settle cross-volume behavior.
 
 - What `Documents/Inbox` holds and the rule that the app may not create files there (D3): it needs
   another app to hand over a file. Settled by: a document handed in by `open-url` or a share, which
@@ -318,16 +356,25 @@ leading tilde for U8 and replaces username components outside the home.
 - An app group the app is entitled to (D19): the probe app's signing has no group entitlement.
   Settled by: a probe app built with `com.apple.security.application-groups` naming
   `group.<id>`, recording U14's fields for that identifier.
-- `trashDirectory` with an `appropriateFor` URL (D17): it reaches a private helper; U7 and U10
-  record the plain lookups only.
+- `trashDirectory` with an `appropriateFor` URL (D17): U7 and U10
+  record the plain lookups only. Probe a reference inside the sandbox to see whether
+  this lookup throws the same file-read error as the nil reference.
+- The masks and paths are compared after redaction. The outer path components and
+  exact equality across masks are unresolved. A probe can record equality between
+  each standalone domain's paths and the all-domain results without recording the
+  unmasked system paths. Cross-mask lookups other than the recorded masks use the
+  selected public domains in their documented order.
+- Creation outside the data container has no oracle record. The target returns a
+  permission error for outside creation. A probe can request creation for a local-
+  or system-domain path and record the error or the resulting URL.
 
 ## Notes for the target
 
-- The container root on the target is Nashi's sandbox (`nashi fs path`, PROMPT.md §8.1); the
-  target's answers are compared by the recording rule, so the target must make `H` end in the four
-  components U1 finds and put every directory where U7–U12 find it relative to `H`.
-- The four vendored members (`FileManager.urls(for:in:)`, `url(for:in:appropriateFor:create:)`,
-  `temporaryDirectory`, and `URL.homeDirectory` and friends) answer XDG paths of the Linux user
-  today ([OSS] `FileManager+XDGSearchPaths.swift`); they must answer the container instead.
-- Probes of other areas that work in `temporaryDirectory` (`docs/spec/Foundation/FileManager.md`)
-  keep working only if the temporary directory stays writable and per-run removable.
+- The current target creates a process-local data container below the platform
+  temporary root and removes it on normal exit. The on-disk layout is shared by
+  the Foundation lookup APIs. A launcher-managed persistent sandbox as described
+  by `nashi fs path` (PROMPT.md §8.1) remains future integration.
+- The logical system and network paths expose the recorded suffixes and ordering.
+  Intermediate components obscured by the public path mask are representative.
+- Nashi has no application-group entitlements. All app-group lookup requests
+  follow the unentitled behavior recorded in U14.

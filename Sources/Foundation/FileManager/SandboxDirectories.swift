@@ -1,30 +1,29 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import FoundationEssentials
-internal import NashiRuntime
 
 // The sandbox directory layout (docs/spec/Foundation/SandboxDirectories.md): the global path
 // functions and the members of URL that the vendored value type declares only in Apple's
 // framework build. Each page is https://developer.apple.com/documentation/foundation/<name>.
 
 public func NSHomeDirectory() -> String {
-    nashiUnimplemented("NSHomeDirectory()")
+    SandboxPaths.home
 }
 
 public func NSHomeDirectoryForUser(_ userName: String?) -> String? {
-    nashiUnimplemented("NSHomeDirectoryForUser(_:)")
+    NSHomeDirectory()
 }
 
 public func NSUserName() -> String {
-    nashiUnimplemented("NSUserName()")
+    ""
 }
 
 public func NSFullUserName() -> String {
-    nashiUnimplemented("NSFullUserName()")
+    ""
 }
 
 public func NSOpenStepRootDirectory() -> String {
-    nashiUnimplemented("NSOpenStepRootDirectory()")
+    "/"
 }
 
 public func NSSearchPathForDirectoriesInDomains(
@@ -32,7 +31,7 @@ public func NSSearchPathForDirectoriesInDomains(
     _ domainMask: FileManager.SearchPathDomainMask,
     _ expandTilde: Bool
 ) -> [String] {
-    nashiUnimplemented("NSSearchPathForDirectoriesInDomains(_:_:_:)")
+    SandboxPaths.search(directory, in: domainMask, expandTilde: expandTilde)
 }
 
 extension URL {
@@ -43,71 +42,71 @@ extension URL {
         appropriateFor url: URL? = nil,
         create shouldCreate: Bool = false
     ) throws {
-        nashiUnimplemented("URL.init(for:in:appropriateFor:create:)")
+        self = try FileManager.default.url(for: directory, in: domain, appropriateFor: url, create: shouldCreate)
     }
 
     @available(iOS 16.0, *)
     public static var applicationDirectory: URL {
-        nashiUnimplemented("URL.applicationDirectory")
+        FileManager.default.urls(for: .applicationDirectory, in: .localDomainMask).first!
     }
 
     @available(iOS 16.0, *)
     public static var applicationSupportDirectory: URL {
-        nashiUnimplemented("URL.applicationSupportDirectory")
+        FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first!
     }
 
     @available(iOS 16.0, *)
     public static var cachesDirectory: URL {
-        nashiUnimplemented("URL.cachesDirectory")
+        FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask).first!
     }
 
     @available(iOS 16.0, *)
     public static var desktopDirectory: URL {
-        nashiUnimplemented("URL.desktopDirectory")
+        FileManager.default.urls(for: .desktopDirectory, in: .userDomainMask).first!
     }
 
     @available(iOS 16.0, *)
     public static var documentsDirectory: URL {
-        nashiUnimplemented("URL.documentsDirectory")
+        FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first!
     }
 
     @available(iOS 16.0, *)
     public static var downloadsDirectory: URL {
-        nashiUnimplemented("URL.downloadsDirectory")
+        FileManager.default.urls(for: .downloadsDirectory, in: .userDomainMask).first!
     }
 
     @available(iOS 16.0, *)
     public static var libraryDirectory: URL {
-        nashiUnimplemented("URL.libraryDirectory")
+        FileManager.default.urls(for: .libraryDirectory, in: .userDomainMask).first!
     }
 
     @available(iOS 16.0, *)
     public static var moviesDirectory: URL {
-        nashiUnimplemented("URL.moviesDirectory")
+        FileManager.default.urls(for: .moviesDirectory, in: .userDomainMask).first!
     }
 
     @available(iOS 16.0, *)
     public static var musicDirectory: URL {
-        nashiUnimplemented("URL.musicDirectory")
+        FileManager.default.urls(for: .musicDirectory, in: .userDomainMask).first!
     }
 
     @available(iOS 16.0, *)
     public static var picturesDirectory: URL {
-        nashiUnimplemented("URL.picturesDirectory")
+        FileManager.default.urls(for: .picturesDirectory, in: .userDomainMask).first!
     }
 
     @available(iOS 16.0, *)
     public static var sharedPublicDirectory: URL {
-        nashiUnimplemented("URL.sharedPublicDirectory")
+        FileManager.default.urls(for: .sharedPublicDirectory, in: .userDomainMask).first!
     }
 
     @available(iOS 16.0, *)
     public static var trashDirectory: URL {
-        nashiUnimplemented("URL.trashDirectory")
+        FileManager.default.urls(for: .trashDirectory, in: .userDomainMask).first!
     }
 
     @available(iOS 16.0, *)
     public static var userDirectory: URL {
-        nashiUnimplemented("URL.userDirectory")
+        FileManager.default.urls(for: .userDirectory, in: .localDomainMask).first!
     }
 }
