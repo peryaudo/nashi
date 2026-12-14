@@ -193,9 +193,9 @@ seconds and read back as seconds since 1970.
 
 Notifications are observed with `NotificationCenter.default.addObserver(forName:object:queue:using:)`
 with a `nil` queue and a single observer per probe. The records give one entry per delivery
-immediately after the call and after a bounded run-loop spin of 0.5 s. Each entry reports storage
+immediately after the call and after a bounded run-loop spin. Each entry reports storage
 identity and whether `userInfo` is `nil`. The raw notification names are recorded separately.
-The probes do not record the thread on which the runner executes them (R67).
+The batch probe compares the probe entry thread and a detached caller thread.
 
 Cleanup: before returning, each storage probe calls `deleteCookie(_:)` for every cookie in
 `cookies` whose name has its prefix and sets `cookieAcceptPolicy` back to the value it read at its
@@ -374,8 +374,9 @@ Probe names below refer to the public goldens for this area.
   to `/`. The two `c_characters` probes reject a newline and preserve their other inputs.
   `c_name_int`, `c_name_number` and `c_domain_url` reject their wrong-type inputs.
   `c_version` and `c_version_int` show integer conversion, including 0 for invalid text.
-- U-C4–C5. `c_expiry_readback` preserves the past date, returns a different date for the future
-  input, and gives no expiry for either string. [Keys] also lists a string expiry.
+- U-C4–C5. `c_expiry_readback` preserves the past date and shortens each of the three future
+  dates to near 400 days from creation. The two far-future dates share a ceiling within the comparison tolerance.
+  Neither string yields an expiry. [Keys] also lists a string expiry.
   `c_maximum_age` observes expiry for all supplied ages, and the one-hour ages land within
   the expected interval in both versions. `c_discard` reports session-only for every explicit
   discard input even with an age, and persistent only for the age with discard absent.
@@ -387,8 +388,8 @@ Probe names below refer to the public goldens for this area.
   removal of a trailing dot and preservation of a leading dot.
 - U-P1–P3. `p_properties_minimal` returns Name, Value, Domain, Path and Discard strings with
   a Created NSNumber. `p_properties_full` additionally returns Comment, CommentURL, SameSite,
-  Secure, SetInJavaScript and Version strings and a Port array. The revised probe records the public array type and integer elements. It omits OriginURL,
-  Expires and Max-Age for its input. Both record their listed round-trip predicates.
+  Secure, SetInJavaScript and Version strings and a Port `[NSNumber]` containing 443.
+  The dictionary omits OriginURL, Expires and Max-Age for its input. Both record their listed round-trip predicates.
   `p_key_constants` records all fifteen raw key values. The key initializer probes verify
   equivalent initializers and custom and empty strings. `p_unknown_key` sees the key dropped.
 - U-K1–K3. `k_string_policy` preserves custom values and records lax and strict.
@@ -422,24 +423,22 @@ Probe names below refer to the public goldens for this area.
 - U-N1–N4. The single-insert, deletion and removal probes observe one deferred delivery,
   including the identical insert, the absent delete and the empty removal. `n_refused`
   likewise observes one deferred notification from a single insertion under never.
-  The committed `n_batch` golden records two deliveries at both snapshots. The review
-  reported two immediately and three after the spin. The revised probe records separate
-  snapshots for a call on the probe entry thread and a call on a detached thread. Repeat the
-  oracle observation to determine which counts are stable. Neither
-  policy assignment probe sees a delivery, including the changed assignment documented
-  in [NPol]. `n_names` records the two notification names.
+  The current `n_batch` golden records two immediate deliveries and three after the
+  run-loop spin on both caller threads. Neither policy assignment probe sees a delivery,
+  including the changed assignment documented in [NPol]. `n_names` records the two notification names.
 
 ## Not probed
 
-- The exact far-future expiry adjustment remains open. The revised `c_expiry_readback` tests
-  several fixed Date inputs for preservation, shortening, proximity to 400 days after
-  creation, and a shared ceiling. The clock is used only as the baseline for the relative
-  comparison because raw current timestamps would vary between oracle and target runs.
+- The exact expiry boundary and the effect of an explicitly supplied creation time remain
+  unmeasured. Compare dates just below and above 400 days from construction with and
+  without an explicit Created value. The implementation clamps absolute dates to 400 days
+  from construction.
 - Relative URL matching order with path length, domain dot, explicit ports and insertion order
   independently varied. The implementation prioritizes longer paths, dot domains, and explicit
   ports, keeping insertion order for ties.
-- Delivery timing with other batch sizes and rejected batches. The
-  implementation queues delivery on the caller's run loop.
+- Delivery timing for empty, one-cookie, two-cookie, rejected and partially accepted batches.
+  The implementation posts for each accepted entry, deferring the last delivery to the
+  caller's run loop. Repeat the three-cookie observation to check stability across runs.
 - Removal time basis. Construct cookies separately across a cutoff and insert both after it.
 - Persistence across launches and sharing with app extensions or web views [Store]. The
   implementation currently keeps the shared store in process.

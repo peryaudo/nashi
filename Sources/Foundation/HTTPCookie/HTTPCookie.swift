@@ -99,7 +99,8 @@ open class HTTPCookie: NSObject {
             expiry = properties[.discard] == nil
                 ? Date(timeIntervalSinceReferenceDate: creationTime + Double(Self.integer(age))) : nil
         } else if let date = properties[.expires] as? Date, date.timeIntervalSinceReferenceDate.isFinite {
-            expiry = date
+            let ceiling = Date(timeIntervalSinceReferenceDate: now + 400 * 24 * 60 * 60)
+            expiry = min(date, ceiling)
         } else {
             expiry = nil
         }
@@ -318,10 +319,12 @@ open class HTTPCookieStorage: NSObject {
         }
     }
 
+    private func postMutation() {
+        NotificationCenter.default.post(name: .NSHTTPCookieManagerCookiesChanged, object: self)
+    }
+
     private func notifyMutation() {
-        RunLoop.current.perform {
-            NotificationCenter.default.post(name: .NSHTTPCookieManagerCookiesChanged, object: self)
-        }
+        RunLoop.current.perform { self.postMutation() }
     }
 
     @objc(setCookie:)
@@ -380,15 +383,19 @@ open class HTTPCookieStorage: NSObject {
         let host = (URL?.isFileURL == true ? ".^filecookies^" : URL?.host)?.lowercased()
         let documentHost = mainDocumentURL?.host?.lowercased()
         let now = Date(timeIntervalSinceReferenceDate: RunLoopClock.now().seconds)
-        lock.withLock {
-            guard acceptPolicy != .never else { return }
+        let accepted = lock.withLock {
+            guard acceptPolicy != .never else { return [Entry]() }
             precondition(acceptPolicy != .always || URL != nil, "HTTPCookieStorage requires a request URL")
-            guard let host else { return }
+            guard let host else { return [Entry]() }
             if acceptPolicy == .onlyFromMainDocumentDomain, let documentHost,
-               documentHost != host, !documentHost.hasSuffix("." + host), !host.hasSuffix("." + documentHost) { return }
-            store(entries.filter { Self.matches(host: host, domain: $0.identity.domain) }, now: now)
+               documentHost != host, !documentHost.hasSuffix("." + host), !host.hasSuffix("." + documentHost) { return [Entry]() }
+            let accepted = entries.filter { Self.matches(host: host, domain: $0.identity.domain) }
+            store(accepted, now: now)
+            return accepted
         }
-        for _ in entries { notifyMutation() }
+        guard !accepted.isEmpty else { return }
+        for _ in accepted.dropLast() { postMutation() }
+        notifyMutation()
     }
 
     @objc(sortedCookiesUsingDescriptors:)
