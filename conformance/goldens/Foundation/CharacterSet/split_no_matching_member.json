@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/split_no_matching_member",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": ["abc"]
+    },
+    {
+      "key": "reference",
+      "kind": "value",
+      "value": ["abc"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4d8e5d646213607563f2f05655420bee95d414a2ae687aa083a1db078de6791d"
+}

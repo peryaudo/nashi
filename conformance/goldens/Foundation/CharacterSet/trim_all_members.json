@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/trim_all_members",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "reference",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7de9a79a6b893a65e4922a4f83497de7dcc398b1b9fc106cf0cdb3da89b01562"
+}

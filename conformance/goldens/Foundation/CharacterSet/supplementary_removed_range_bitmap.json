@@ -1,0 +1,40 @@
+{
+  "probe": "Foundation/CharacterSet/supplementary_removed_range_bitmap",
+  "records": [
+    {
+      "key": "bmpMembers",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "planeOne",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalsEmpty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 16385
+    },
+    {
+      "key": "planes",
+      "kind": "value",
+      "value": [1]
+    },
+    {
+      "key": "nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [8192, 1]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "05fa25f05e4029e94ad5ddb8887f95ff43b11b952e880d03cda4ec80bc935955"
+}

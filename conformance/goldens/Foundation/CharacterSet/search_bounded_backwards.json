@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/search_bounded_backwards",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "reference",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "da1393114c8c6d99117d4cf3e80c5bb2ee30c79f045c1fce0dbc9c53fdb783f9"
+}

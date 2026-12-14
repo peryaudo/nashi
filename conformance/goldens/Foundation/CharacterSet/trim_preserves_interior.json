@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/trim_preserves_interior",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "a!b"
+    },
+    {
+      "key": "reference",
+      "kind": "value",
+      "value": "a!b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3af77468ba1db805967a12bb26913fab57f9955b46a50184126ca6dff2740cc8"
+}

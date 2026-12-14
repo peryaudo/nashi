@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/percent_encode_selective_members",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "a+b%20%C3%A9"
+    },
+    {
+      "key": "reference",
+      "kind": "value",
+      "value": "a+b%20%C3%A9"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7fd0db862cbb47926390b817ae6b8f671598206f9b9b61363998dfa3e4f82522"
+}

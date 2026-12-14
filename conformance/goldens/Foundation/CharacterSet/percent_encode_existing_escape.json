@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/percent_encode_existing_escape",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "a%2520"
+    },
+    {
+      "key": "reference",
+      "kind": "value",
+      "value": "a%2520"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b8cb436518f9881818c4eaf7c08cd11a7d01f58818509215adf0ebbfaba427b"
+}

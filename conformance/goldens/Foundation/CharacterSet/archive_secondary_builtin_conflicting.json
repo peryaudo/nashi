@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/CharacterSet/archive_secondary_builtin_conflicting",
+  "records": [
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "members",
+      "kind": "value",
+      "value": [65, 97, 66560]
+    },
+    {
+      "key": "errorDomain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "errorCode",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7c5b408b56a3c5e5833af9fe73b4ff1b5851d7a7b1e494ebafa55fdbec18b844"
+}

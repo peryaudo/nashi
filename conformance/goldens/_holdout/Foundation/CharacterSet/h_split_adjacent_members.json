@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/h_split_adjacent_members",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": ["", "x", "", "y", ""]
+    },
+    {
+      "key": "reference",
+      "kind": "value",
+      "value": ["", "x", "", "y", ""]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2e0914951b87c2f5b6b6695b905388da87f46bbdcd71ab413113a54336a9de42"
+}

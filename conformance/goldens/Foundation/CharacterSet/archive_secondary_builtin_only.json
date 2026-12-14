@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/CharacterSet/archive_secondary_builtin_only",
+  "records": [
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "members",
+      "kind": "value",
+      "value": [48, 1633]
+    },
+    {
+      "key": "errorDomain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "errorCode",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c5a72d9adc7f1511a8d6fba7e7503673b0051c6a3319741cc63f2d1230f4a6e7"
+}

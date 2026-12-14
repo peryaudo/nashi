@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/CharacterSet/bitmap_only_zero_supplementary_plane",
+  "records": [
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hasMembers",
+      "kind": "value",
+      "value": [true, true, false]
+    },
+    {
+      "key": "equalsEmpty",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1b42704102a46a7ba05ad8685239db3977c8ec837984af5467bb4044692ce5e9"
+}

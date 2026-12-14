@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/compile_substring_members",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4374d2d0238a363fbfc8d9dd54c6c17acfb1e9cf197e95e20fbd9095aafe1594"
+}
