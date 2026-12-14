@@ -1788,8 +1788,10 @@ Not a statement about Apple's behavior.
   and the listing item `Foundation/NSArray` (ADR-0055, ADR-0142). The listing item puts the area
   in `conformance/TARGET_AREAS.txt`; from then on the goldens of these probes judge Nashi's
   classes. `[String?] as NSArray` has to build on the target, as the oracle's build
-  accepts it. `ContiguousArray` and `ArraySlice` `as NSArray`, which the oracle's build refuses
-  ("What the oracle's build refused"), are not asked of the target.
+  accepts it. For `ContiguousArray` and `ArraySlice`, the oracle compiler rejects direct
+  `as NSArray` coercions ("What the oracle's build refused"). Target conformance checks
+  the conditional casts through `Any` and the type checks after conversion to `AnyObject`.
+  The two `_builds` probes for those types exercise the latter checks at run time.
 - The F8 string-class probes and the F10 probes call `NSObject.classForCoder`
   (https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforcoder),
   an entry of this area ("The declarations"). The target has to declare it, overridable, with
