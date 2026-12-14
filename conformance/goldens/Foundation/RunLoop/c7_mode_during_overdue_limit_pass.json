@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/RunLoop/c7_mode_during_overdue_limit_pass",
+  "records": [
+    {
+      "key": "callback_modes",
+      "kind": "value",
+      "value": ["probe.RunLoop.c7_mode_during_overdue_limit_pass.A"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b7d57f735e941effee17d674f8c573dbec82642539abca1d49da80cd49aaefa0"
+}

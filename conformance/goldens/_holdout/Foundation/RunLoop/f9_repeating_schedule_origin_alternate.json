@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/RunLoop/f9_repeating_schedule_origin_alternate",
+  "records": [
+    {
+      "key": "fired",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "next_is_future",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "within_one_interval",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "on_original_schedule",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "one_interval_after_creation",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "95f005f333c86a22c7c765df514988d072a0811c5914adc49fcd174c03833ddc"
+}

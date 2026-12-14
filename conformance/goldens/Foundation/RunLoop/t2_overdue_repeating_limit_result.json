@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/RunLoop/t2_overdue_repeating_limit_result",
+  "records": [
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is_original_date",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "matches_current_fire_date",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "later_than_pass_start",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fired",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7f8af6ead4a9af14b4c6b7cd5a1d69739cb648601fa0fa557861ba353133b5a3"
+}

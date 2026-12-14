@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/RunLoop/f10_repeating_schedule_after_assignment",
+  "records": [
+    {
+      "key": "fired",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "on_original_schedule",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "on_assigned_schedule",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "one_interval_after_creation",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "one_interval_after_assignment",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ecda83b638336f7770e21a19c8406a2e6b2156de7b570741b5f36b7b466ae07d"
+}

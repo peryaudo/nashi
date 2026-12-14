@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/RunLoop/t1_overdue_timer_limit_pass",
+  "records": [
+    {
+      "key": "after_first",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "after_second",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6482703c006a5e4fbd0fe893c59ac76bdd182d846ea9c1a7dcfdcce394b1badc"
+}
