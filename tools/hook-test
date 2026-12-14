@@ -52,6 +52,14 @@ MONITOR_CASES = [
                     "tools/dispatch events", "tools/dispatch events -n 5",
                     "ls -la harness/state/runs/example",
                     "grep -Fn 'fixed string' harness/state/runs/example/log",
+                    "grep -n -A12 marker harness/state/runs/example/log",
+                    "grep -n -w -e a -e b harness/state/runs/example/log",
+                    "grep -n -i marker harness/state/runs/example/log -c",
+                    "grep -nE marker harness/state/runs/example/log -B 2 -C0",
+                    "grep harness/state/runs/example/log -e marker",
+                    "rg -inB3 marker harness/state/runs/example/log -C 2 -A0",
+                    "rg -nEutf-8 -e a -e b -- harness/state/runs/example/log",
+                    "grep -n -- -marker harness/state/runs/example/log",
                     "rg -F 'fixed string' 'harness/state/history/example with spaces/log'",
                     "rg -F 'fixed string' harness/state/history",
                     "tools/dispatch plan --from harness-monitor 'Repair the cause; see run log:10'",
@@ -90,6 +98,28 @@ MONITOR_CASES = [
         "rg --pre touch x harness/state/runs", "rg x --pre=touch",
         "rg x", "grep -F x -", "ls", "find harness/state/runs",
         "tools/dispatch events -n -1", "tools/dispatch events | tee BACKLOG.md")
+] + [
+    (DENY, MONITOR, at(bash(command), ROOT), "monitor runs " + command, guidance)
+    for command, guidance in (
+        ("ls", "Use ls [options] [--] PATH..."),
+        ("ls harness/state/runs > BACKLOG.md", "Use ls [options] [--] PATH..."),
+        ("grep -f patterns log", "Use grep [options] PATTERN PATH..."),
+        ("grep -nfpatterns log", "Use grep [options] PATTERN PATH..."),
+        ("grep -n marker", "with explicit literal paths"),
+        ("grep marker log >", "Use grep [options] PATTERN PATH..."),
+        ("grep marker log -A", "nonnegative decimal count"),
+        ("grep -A -1 marker log", "nonnegative decimal count"),
+        ("grep -BNaN marker log", "nonnegative decimal count"),
+        ("grep -C inf marker log", "nonnegative decimal count"),
+        ("grep -n log -e", "repeat -e as needed"),
+        ("grep -e marker -- log -", "with explicit literal paths"),
+        ("rg --pre program marker log", "Use rg [options] PATTERN PATH..."),
+        ("rg -e a -e b", "with explicit literal paths"),
+        ("rg -E utf-8 marker", "rg also accepts -E ENCODING"),
+        ("rg -e marker log -- -", "with explicit literal paths"),
+        ("grep fixture.sdk/file -e marker", "reading or searching the Apple SDK"),
+        ("rg -e marker log -A 2 fixture.sdk/file", "reading or searching the Apple SDK"),
+    )
 ]
 PLANNER_DENIED_FILES = [
     "Sources/Foundation/NSString.swift", "conformance/probes/Combine/Operators/map_basic.swift",
@@ -764,9 +794,15 @@ def run_cases():
     os.mkdir(os.path.join(REVIEW_ROOT, ".git"))
     with open(os.path.join(REVIEW_ROOT, "NOTES_FOR_HUMAN.md"), "w"):
         pass
+    monitor_env = dict(env, CLAUDE_PROJECT_DIR=REVIEW_ROOT)
+    monitor_env.pop("POSIXLY_CORRECT", None)
     for expected, role, event, name, *reason in MONITOR_CASES:
         cwd = os.path.join(REVIEW_ROOT, os.path.relpath(event["cwd"], ROOT))
-        cases.append(((expected, role, at(event, cwd), name, *reason), dict(env, CLAUDE_PROJECT_DIR=REVIEW_ROOT)))
+        cases.append(((expected, role, at(event, cwd), name, *reason), monitor_env))
+    cases.append(((DENY, MONITOR, at(bash("grep log -e marker"), REVIEW_ROOT),
+                   "monitor rejects trailing grep switches treated as paths in POSIX mode",
+                   "With POSIXLY_CORRECT set, put grep options before operands."),
+                  dict(monitor_env, POSIXLY_CORRECT="1")))
     with open(os.path.join(REVIEW_ITEM, "NOTES_FOR_HUMAN.md"), "w"):
         pass
     cases.append(((DENY, MONITOR, at(bash(RECORD_NOTE), REVIEW_ITEM),
