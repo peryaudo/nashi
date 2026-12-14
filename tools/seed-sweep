@@ -92,7 +92,9 @@ def main(argv=None, root=None):
             parser.error("--timeout is from 0.001 to %g seconds" % runner.MAX_TIMEOUT)
         # Runs of a random seed must never be judged again as a session's: no session is the sweep's.
         os.environ.pop(runner.SESSION, None)
-        return sweep(conform, root or os.path.dirname(HERE), runs, timeout)
+        checkout = root or os.path.dirname(HERE)
+        os.environ.update(conform.checkout_env(checkout))
+        return sweep(conform, checkout, runs, timeout)
     except Exception:
         traceback.print_exc()
         print("seed-sweep: the command itself failed; no verdict on any probe", file=sys.stderr)

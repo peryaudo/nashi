@@ -5,7 +5,7 @@ modules can see of them, which bodies are silent stubs, and where the comments a
 reader `tools/lint-integrity` uses for checks 5, 6, 8 and 11, so that no declaration is found by
 searching text.
 
-    swift build --product swift-decls && .build/debug/swift-decls <file.swift>...
+    . harness/env.sh && swift build --product swift-decls && .build/debug/swift-decls <file.swift>...
 
 The files are read as one module: an extension of a type the files declare and do not make public
 adds nothing public. A file named twice, a path that is not a regular file (a symbolic link, a
