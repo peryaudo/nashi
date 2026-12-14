@@ -192,8 +192,8 @@ Storage policy (D-policy and its case pages)
   records an idempotent concrete override.
   The baseline probe replaces the header's leading language tag with a placeholder only
   when it matches the first effective preference. It preserves the remaining header tokens
-  and weights, so the comparison can distinguish a canonicalization difference from the
-  oracle's `en-US` and target's `en-001` preferences.
+  and weights. The refreshed baseline golden records the unnormalized French header
+  `fr-CA,fr;q=0.9`. Target conformance records `<preferred language>,en;q=0.9`.
   The oracle recorded that an override of the volatile argument domain's AppleLanguages value
   became the effective [Locale.preferredLanguages](https://developer.apple.com/documentation/foundation/locale/preferredlanguages)
   list in both probes. `canonical_accept_language_short` records `fr-CA,fr;q=0.9` for
@@ -201,8 +201,12 @@ Storage policy (D-policy and its case pages)
   list beginning with `ja-JP`. Neither header includes the second preference.
   The `canonical_accept_language_ja_single`, `canonical_accept_language_short_ja` and
   `canonical_accept_language_long_fr` probes test a single Japanese preference and exchange
-  the two lists' first entries while holding each list's tail fixed. Their oracle results
-  are pending.
+  the two lists' first entries while holding each list's tail fixed. The oracle records
+  `ja` for the single `ja-JP` preference and `fr-CA,fr;q=0.9` for the long list beginning with
+  `fr-CA`. The short list beginning with `ja-JP` also records `fr-CA,fr;q=0.9`, although the
+  effective preferences are `[ja-JP, en-GB]`. List length alone cannot explain these answers.
+  The probes do not distinguish state retained across requests from another source of the
+  French header.
   All five explicit-list probes require a preference fixture that controls
   `Locale.preferredLanguages` on both platforms. The oracle fixture uses the volatile argument
   domain of `UserDefaults`, which the target lacks. Their target coverage is pending a shared
@@ -299,10 +303,11 @@ Additional direct-call cases remain unprobed.
 - The general Accept-Language transformation is unsettled. Nashi uses the first effective
   preferred language and adds its primary subtag at weight 0.9 for a compound tag. This follows
   the form observed for `canonical_accept_language_short`. When the preferred list is empty,
-  canonicalization leaves the header absent. The long-list oracle answer does not distinguish
-  reduction of the Japanese tag from an effect of the list's length or contents. Oracle
-  results for the comparison probes above and coverage of script tags and additional regional
-  tags are needed to determine when the exact tag is kept.
+  canonicalization leaves the header absent. The oracle sometimes reduces `ja-JP` to `ja`, and
+  the short Japanese-first probe records a French header. A fresh-process call for each
+  preference list and a sequence that changes preferences between two calls in the same
+  process would test whether the process's earlier requests affect the header. Script tags and
+  additional regional tags are needed to determine when the exact tag is kept.
 - Base canonicalization of an HTTP request with caller-specified Accept headers or a request
   with a custom scheme. The implementation
   preserves explicit headers and applies the observed defaults only to HTTP and HTTPS.
