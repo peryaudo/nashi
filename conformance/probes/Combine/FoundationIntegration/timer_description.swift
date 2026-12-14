@@ -7,12 +7,20 @@ import ProbeKit
 @MainActor
 func probe_Combine_FoundationIntegration_timer_description(_ r: Recorder) {
     final class Stream: TextOutputStream {
-            var text = ""
-            func write(_ string: String) { text += string }
-        }
-        let stream = Stream()
-        let token = Timer.publish(every: 0.5, on: .main, in: .default).print("x", to: stream).sink { _ in }
-        let lines = stream.text.split(separator: "\n").filter { $0.contains("receive subscription:") }
-        r.record("subscription", lines.map(String.init))
-        withExtendedLifetime(token) {}
+        var text = ""
+        func write(_ string: String) { text += string }
+    }
+    let stream = Stream()
+    let token = Timer.publish(every: 0.5, on: .main, in: .default).print("x", to: stream).sink { _ in }
+    let lines = stream.text.split(separator: "\n").filter { $0.contains("receive subscription:") }
+    let subscription = String(lines.first ?? "")
+    r.record("subscriptionLineCount", lines.count)
+    r.record("hasSubscriptionPrefix", subscription.hasPrefix("x: receive subscription: ("))
+    r.record("hasTimerInnerType", subscription.contains("TimerPublisher.Inner<"))
+    r.record("hasPrintType", subscription.contains("Combine.Publishers.Print<"))
+    r.record("hasSinkType", subscription.contains("Combine.Subscribers.Sink<Foundation.Date, Swift.Never>"))
+    r.record("hasPrivateContextAddress", subscription.range(
+        of: #"unknown context at \$[0-9a-fA-F]+"#, options: .regularExpression
+    ) != nil)
+    withExtendedLifetime(token) {}
 }
