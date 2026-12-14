@@ -255,6 +255,10 @@ entries, not as members.
   `remove_scalar_*` returns the removed member when present and nil otherwise.
 - Q10. `equality_*` and `reference_equality_*` record equality and matching hashes
   across constructions. The latter also record matching AnyHashable values after bridging.
+  In `bitmap_equality_zero_supplementary_plane`, the bitmap for U+0061 and the same
+  bitmap with a zero plane-one block compare unequal but hash alike. Equality
+  therefore also depends on explicit zero supplementary blocks, beyond the
+  membership comparison described in D11.
 - Q11. `subtracting_predefined`, `superset_*`, and `planes_*` record algebra and
   plane membership. Plane indices 17 and 255 report false.
 - Q12. `bridge_copy_*` records a mutable reference type after bridging a snapshot
@@ -308,16 +312,9 @@ entries, not as members.
   percent is excluded. `compile_substring_members` records successful compilation
   of the same API families on Substring.
 
-## Not probed
-
-- Equality and hashing between two bitmaps with identical nonzero membership but
-  different explicit zero supplementary blocks. Compare a bitmap containing
-  U+0061 alone with the same BMP block followed by a zero plane-one block, and
-  record equality and whether the hashes match.
-
 ## Probe coverage
 
-`make conform FILTER=Foundation/CharacterSet` reported 503/503 public probes
+`make conform FILTER=Foundation/CharacterSet` reported 504/504 public probes
 passing on the Nashi target. The related runs reported 2071/2071 for
 Foundation/NSString, 464/464 for Foundation/Locale, and 1010/1132 for Foundation/String.
 None of the String failures appear in the recorded passing list.

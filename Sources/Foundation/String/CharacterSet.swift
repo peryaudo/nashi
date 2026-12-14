@@ -370,11 +370,16 @@ public struct CharacterSet: Sendable {
     }
 
     public static func == (lhs: CharacterSet, rhs: CharacterSet) -> Bool {
-        guard lhs.isEmpty == rhs.isEmpty else { return false }
         if case .points(let left) = lhs.membership, case .points(let right) = rhs.membership {
             return left == right
         }
-        return lhs.words == rhs.words
+        guard lhs.words == rhs.words else { return false }
+        let differingPlanes = lhs.storedPlanes ^ rhs.storedPlanes
+        // An explicit zero block affects equality, while occupied planes already agree.
+        for plane in UInt8(1)...16 where differingPlanes & (UInt32(1) << plane) != 0 {
+            if !lhs.hasSetBits(inPlane: plane) { return false }
+        }
+        return true
     }
 
     public func hash(into hasher: inout Hasher) { hasher.combine(words) }
