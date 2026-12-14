@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/selector_name_explicit_operator",
+  "records": [
+    {
+      "key": "usesCustomOperator",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "hasPrefix:"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "044c888fe901db0169f65c6854ef726938daab350fffe11fcae55aeff4babc70"
+}
