@@ -156,6 +156,8 @@ the block on another thread. The lock protects the event list, but either thread
 can acquire it first. The simulator golden records `returned` followed by
 `entered` for that run. See the [ProcessInfo memo](spec/Foundation/ProcessInfo.md).
 
+- 2026-12-13 `Foundation/URLResponse` (spec): `URLError.failureURLPeerTrust` is in `api-docs` but not declared, since its type `SecTrust` belongs to the Security framework, which Nashi lacks. No documentation page covers three things the Foundation overlay provides through underscored protocols ([Ovl] of the memo): matching a `URLError.Code` against a thrown error (`catch URLError.cancelled`), bridging an `NSError` of `NSURLErrorDomain` to `URLError` (`as? URLError`), and building a `URLError` from an `NSError`. They have no `api-docs` entry and are U23 to U25 of `docs/spec/Foundation/URLResponse.md`. No page lists every `NSURLError…` integer constant. The 49 declared ones are the names of `URLError.Code` plus `NSURLErrorFileOutsideSafeArea` (U22).
+
 ## ObjC runtime (`ThirdParty/objc4`, the ELF port)
 
 - 2026-11-28 `M2/bridge-minimal` (cycle 28, seven open; `harness/review-findings.jsonl`): four members without a documentation page, which stay (PROMPT.md §2.3a); `NSMutableArray`, `NSDictionary`, `NSSet`, `NSEnumerator` are empty classes.

@@ -61115,9 +61115,9 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlresponse",
-      "area": "Foundation/TypeIndex",
+      "area": "Foundation/URLResponse",
       "compileProbe": "Foundation/TypeIndex/compile_URLResponse",
-      "membersTranscribed": false
+      "membersTranscribed": true
     },
     {
       "name": "HTTPURLResponse",
@@ -61134,9 +61134,9 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/httpurlresponse",
-      "area": "Foundation/TypeIndex",
+      "area": "Foundation/URLResponse",
       "compileProbe": "Foundation/TypeIndex/compile_HTTPURLResponse",
-      "membersTranscribed": false
+      "membersTranscribed": true
     },
     {
       "name": "CachedURLResponse",
@@ -61305,9 +61305,9 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror",
-      "area": "Foundation/TypeIndex",
+      "area": "Foundation/URLResponse",
       "compileProbe": "Foundation/TypeIndex/compile_URLError",
-      "membersTranscribed": false
+      "membersTranscribed": true
     },
     {
       "name": "NetService",
@@ -62474,9 +62474,9 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/networkunavailablereason-swift.enum",
-      "area": "Foundation/TypeIndex",
+      "area": "Foundation/URLResponse",
       "compileProbe": "Foundation/TypeIndex/compile_URLError_NetworkUnavailableReason",
-      "membersTranscribed": false
+      "membersTranscribed": true
     },
     {
       "name": "NSURLConnection",
@@ -86303,6 +86303,4208 @@
       "url": "https://developer.apple.com/documentation/foundation/bundle",
       "area": "Foundation/Bundle",
       "compileProbe": "Foundation/Bundle/compile_conforms_SendableMetatype"
+    },
+    {
+      "name": "URLResponse:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension URLResponse : CVarArg",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlresponse",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLResponse:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension URLResponse : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlresponse",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLResponse:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension URLResponse : CustomStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlresponse",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLResponse:Equatable",
+      "kind": "conformance",
+      "declaration": "extension URLResponse : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlresponse",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLResponse:Hashable",
+      "kind": "conformance",
+      "declaration": "extension URLResponse : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlresponse",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLResponse:NSCoding",
+      "kind": "conformance",
+      "declaration": "extension URLResponse : NSCoding",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlresponse",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLResponse:NSCopying",
+      "kind": "conformance",
+      "declaration": "extension URLResponse : NSCopying",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlresponse",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLResponse:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension URLResponse : NSObjectProtocol",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlresponse",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLResponse:NSSecureCoding",
+      "kind": "conformance",
+      "declaration": "extension URLResponse : NSSecureCoding",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlresponse",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLResponse:Sendable",
+      "kind": "conformance",
+      "declaration": "extension URLResponse : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlresponse",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLResponse:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension URLResponse : SendableMetatype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlresponse",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLResponse.init(url:mimeType:expectedContentLength:textEncodingName:)",
+      "kind": "init",
+      "declaration": "init(url URL: URL, mimeType MIMEType: String?, expectedContentLength length: Int, textEncodingName name: String?)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlresponse/init(url:mimetype:expectedcontentlength:textencodingname:)-4s2s1",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLResponse.init(URL:MIMEType:expectedContentLength:textEncodingName:)",
+      "kind": "init",
+      "declaration": "init(URL: URL, MIMEType: String?, expectedContentLength length: Int, textEncodingName name: String?)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlresponse/init(url:mimetype:expectedcontentlength:textencodingname:)-3n1n4",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLResponse.init(coder:)",
+      "kind": "init",
+      "declaration": "init?(coder: NSCoder)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlresponse/init(coder:)",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLResponse.url",
+      "kind": "property",
+      "declaration": "var url: URL? { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlresponse/url",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLResponse.mimeType",
+      "kind": "property",
+      "declaration": "var mimeType: String? { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlresponse/mimetype",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLResponse.expectedContentLength",
+      "kind": "property",
+      "declaration": "var expectedContentLength: Int64 { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlresponse/expectedcontentlength",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLResponse.textEncodingName",
+      "kind": "property",
+      "declaration": "var textEncodingName: String? { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlresponse/textencodingname",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLResponse.suggestedFilename",
+      "kind": "property",
+      "declaration": "var suggestedFilename: String? { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlresponse/suggestedfilename",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLResponse.copy(with:)",
+      "kind": "method",
+      "declaration": "func copy(with zone: NSZone? = nil) -> Any",
+      "requirementOf": "NSCopying",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscopying/copy(with:)",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLResponse.encode(with:)",
+      "kind": "method",
+      "declaration": "func encode(with coder: NSCoder)",
+      "requirementOf": "NSCoding",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoding/encode(with:)",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLResponse.supportsSecureCoding",
+      "kind": "property",
+      "declaration": "class var supportsSecureCoding: Bool { get }",
+      "requirementOf": "NSSecureCoding",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nssecurecoding/supportssecurecoding",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "HTTPURLResponse:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension HTTPURLResponse : CVarArg",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpurlresponse",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "HTTPURLResponse:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension HTTPURLResponse : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpurlresponse",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "HTTPURLResponse:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension HTTPURLResponse : CustomStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpurlresponse",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "HTTPURLResponse:Equatable",
+      "kind": "conformance",
+      "declaration": "extension HTTPURLResponse : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpurlresponse",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "HTTPURLResponse:Hashable",
+      "kind": "conformance",
+      "declaration": "extension HTTPURLResponse : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpurlresponse",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "HTTPURLResponse:NSCoding",
+      "kind": "conformance",
+      "declaration": "extension HTTPURLResponse : NSCoding",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpurlresponse",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "HTTPURLResponse:NSCopying",
+      "kind": "conformance",
+      "declaration": "extension HTTPURLResponse : NSCopying",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpurlresponse",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "HTTPURLResponse:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension HTTPURLResponse : NSObjectProtocol",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpurlresponse",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "HTTPURLResponse:NSSecureCoding",
+      "kind": "conformance",
+      "declaration": "extension HTTPURLResponse : NSSecureCoding",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpurlresponse",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "HTTPURLResponse:Sendable",
+      "kind": "conformance",
+      "declaration": "extension HTTPURLResponse : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpurlresponse",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "HTTPURLResponse:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension HTTPURLResponse : SendableMetatype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpurlresponse",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "HTTPURLResponse.init(url:statusCode:httpVersion:headerFields:)",
+      "kind": "init",
+      "declaration": "init?(url: URL, statusCode: Int, httpVersion HTTPVersion: String?, headerFields: [String : String]?)",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpurlresponse/init(url:statuscode:httpversion:headerfields:)-21j4x",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "HTTPURLResponse.init(URL:statusCode:HTTPVersion:headerFields:)",
+      "kind": "init",
+      "declaration": "init?(URL url: URL, statusCode: Int, HTTPVersion: String?, headerFields: [String : String]?)",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpurlresponse/init(url:statuscode:httpversion:headerfields:)-3kiww",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "HTTPURLResponse.statusCode",
+      "kind": "property",
+      "declaration": "var statusCode: Int { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpurlresponse/statuscode",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "HTTPURLResponse.allHeaderFields",
+      "kind": "property",
+      "declaration": "var allHeaderFields: [AnyHashable : Any] { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpurlresponse/allheaderfields",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "HTTPURLResponse.value(forHTTPHeaderField:)",
+      "kind": "method",
+      "declaration": "func value(forHTTPHeaderField field: String) -> String?",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpurlresponse/value(forhttpheaderfield:)",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "HTTPURLResponse.localizedString(forStatusCode:)",
+      "kind": "method",
+      "declaration": "class func localizedString(forStatusCode statusCode: Int) -> String",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/httpurlresponse/localizedstring(forstatuscode:)",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError:CustomNSError",
+      "kind": "conformance",
+      "declaration": "extension URLError : CustomNSError",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError:Equatable",
+      "kind": "conformance",
+      "declaration": "extension URLError : Equatable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError:Error",
+      "kind": "conformance",
+      "declaration": "extension URLError : Error",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError:Hashable",
+      "kind": "conformance",
+      "declaration": "extension URLError : Hashable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError:Sendable",
+      "kind": "conformance",
+      "declaration": "extension URLError : Sendable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension URLError : SendableMetatype",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.init(_:userInfo:)",
+      "kind": "init",
+      "declaration": "init(_ code: Self.Code, userInfo: [String : Any] = [:])",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/init(_:userinfo:)",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.code",
+      "kind": "property",
+      "declaration": "var code: Self.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/code-swift.property",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.userInfo",
+      "kind": "property",
+      "declaration": "var userInfo: [String : Any] { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/userinfo",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.errorCode",
+      "kind": "property",
+      "declaration": "var errorCode: Int { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/errorcode",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.errorUserInfo",
+      "kind": "property",
+      "declaration": "var errorUserInfo: [String : Any] { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/erroruserinfo",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.errorDomain",
+      "kind": "property",
+      "declaration": "static var errorDomain: String { get }",
+      "requirementOf": "CustomNSError",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/customnserror/errordomain",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.failingURL",
+      "kind": "property",
+      "declaration": "var failingURL: URL? { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/failingurl",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.failureURLPeerTrust",
+      "kind": "property",
+      "declaration": "var failureURLPeerTrust: SecTrust? { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/failureurlpeertrust",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.failureURLString",
+      "kind": "property",
+      "declaration": "var failureURLString: String? { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "18.4",
+        "iPadOS": "18.4",
+        "macCatalyst": "18.4",
+        "macOS": "15.4",
+        "tvOS": "18.4",
+        "visionOS": "2.4",
+        "watchOS": "11.4"
+      },
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/failureurlstring",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.downloadTaskResumeData",
+      "kind": "property",
+      "declaration": "var downloadTaskResumeData: Data? { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/downloadtaskresumedata",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.uploadTaskResumeData",
+      "kind": "property",
+      "declaration": "var uploadTaskResumeData: Data? { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/uploadtaskresumedata",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.backgroundTaskCancelledReason",
+      "kind": "property",
+      "declaration": "var backgroundTaskCancelledReason: URLError.BackgroundTaskCancelledReason? { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/backgroundtaskcancelledreason-swift.property",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.networkUnavailableReason",
+      "kind": "property",
+      "declaration": "var networkUnavailableReason: URLError.NetworkUnavailableReason? { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/networkunavailablereason-swift.property",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: URLError, rhs: URLError) -> Bool",
+      "requirementOf": "Equatable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.hash(into:)",
+      "kind": "method",
+      "declaration": "func hash(into hasher: inout Hasher)",
+      "requirementOf": "Hashable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable/hash(into:)",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.appTransportSecurityRequiresSecureConnection",
+      "kind": "property",
+      "declaration": "static var appTransportSecurityRequiresSecureConnection: URLError.Code { get }",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "9.0",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/apptransportsecurityrequiressecureconnection",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.backgroundSessionInUseByAnotherProcess",
+      "kind": "property",
+      "declaration": "static var backgroundSessionInUseByAnotherProcess: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/backgroundsessioninusebyanotherprocess",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.backgroundSessionRequiresSharedContainer",
+      "kind": "property",
+      "declaration": "static var backgroundSessionRequiresSharedContainer: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/backgroundsessionrequiressharedcontainer",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.backgroundSessionWasDisconnected",
+      "kind": "property",
+      "declaration": "static var backgroundSessionWasDisconnected: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/backgroundsessionwasdisconnected",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.badServerResponse",
+      "kind": "property",
+      "declaration": "static var badServerResponse: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/badserverresponse",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.badURL",
+      "kind": "property",
+      "declaration": "static var badURL: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/badurl",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.callIsActive",
+      "kind": "property",
+      "declaration": "static var callIsActive: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/callisactive",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.cancelled",
+      "kind": "property",
+      "declaration": "static var cancelled: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/cancelled",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.cannotCloseFile",
+      "kind": "property",
+      "declaration": "static var cannotCloseFile: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/cannotclosefile",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.cannotConnectToHost",
+      "kind": "property",
+      "declaration": "static var cannotConnectToHost: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/cannotconnecttohost",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.cannotCreateFile",
+      "kind": "property",
+      "declaration": "static var cannotCreateFile: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/cannotcreatefile",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.cannotDecodeContentData",
+      "kind": "property",
+      "declaration": "static var cannotDecodeContentData: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/cannotdecodecontentdata",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.cannotDecodeRawData",
+      "kind": "property",
+      "declaration": "static var cannotDecodeRawData: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/cannotdecoderawdata",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.cannotFindHost",
+      "kind": "property",
+      "declaration": "static var cannotFindHost: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/cannotfindhost",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.cannotLoadFromNetwork",
+      "kind": "property",
+      "declaration": "static var cannotLoadFromNetwork: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/cannotloadfromnetwork",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.cannotMoveFile",
+      "kind": "property",
+      "declaration": "static var cannotMoveFile: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/cannotmovefile",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.cannotOpenFile",
+      "kind": "property",
+      "declaration": "static var cannotOpenFile: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/cannotopenfile",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.cannotParseResponse",
+      "kind": "property",
+      "declaration": "static var cannotParseResponse: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/cannotparseresponse",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.cannotRemoveFile",
+      "kind": "property",
+      "declaration": "static var cannotRemoveFile: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/cannotremovefile",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.cannotWriteToFile",
+      "kind": "property",
+      "declaration": "static var cannotWriteToFile: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/cannotwritetofile",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.clientCertificateRejected",
+      "kind": "property",
+      "declaration": "static var clientCertificateRejected: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/clientcertificaterejected",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.clientCertificateRequired",
+      "kind": "property",
+      "declaration": "static var clientCertificateRequired: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/clientcertificaterequired",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.dataLengthExceedsMaximum",
+      "kind": "property",
+      "declaration": "static var dataLengthExceedsMaximum: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/datalengthexceedsmaximum",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.dataNotAllowed",
+      "kind": "property",
+      "declaration": "static var dataNotAllowed: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/datanotallowed",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.dnsLookupFailed",
+      "kind": "property",
+      "declaration": "static var dnsLookupFailed: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/dnslookupfailed",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.downloadDecodingFailedMidStream",
+      "kind": "property",
+      "declaration": "static var downloadDecodingFailedMidStream: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/downloaddecodingfailedmidstream",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.downloadDecodingFailedToComplete",
+      "kind": "property",
+      "declaration": "static var downloadDecodingFailedToComplete: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/downloaddecodingfailedtocomplete",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.fileDoesNotExist",
+      "kind": "property",
+      "declaration": "static var fileDoesNotExist: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/filedoesnotexist",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.fileIsDirectory",
+      "kind": "property",
+      "declaration": "static var fileIsDirectory: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/fileisdirectory",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.httpTooManyRedirects",
+      "kind": "property",
+      "declaration": "static var httpTooManyRedirects: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/httptoomanyredirects",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.internationalRoamingOff",
+      "kind": "property",
+      "declaration": "static var internationalRoamingOff: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/internationalroamingoff",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.networkConnectionLost",
+      "kind": "property",
+      "declaration": "static var networkConnectionLost: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/networkconnectionlost",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.noPermissionsToReadFile",
+      "kind": "property",
+      "declaration": "static var noPermissionsToReadFile: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/nopermissionstoreadfile",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.notConnectedToInternet",
+      "kind": "property",
+      "declaration": "static var notConnectedToInternet: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/notconnectedtointernet",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.redirectToNonExistentLocation",
+      "kind": "property",
+      "declaration": "static var redirectToNonExistentLocation: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/redirecttononexistentlocation",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.requestBodyStreamExhausted",
+      "kind": "property",
+      "declaration": "static var requestBodyStreamExhausted: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/requestbodystreamexhausted",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.resourceUnavailable",
+      "kind": "property",
+      "declaration": "static var resourceUnavailable: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/resourceunavailable",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.secureConnectionFailed",
+      "kind": "property",
+      "declaration": "static var secureConnectionFailed: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/secureconnectionfailed",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.serverCertificateHasBadDate",
+      "kind": "property",
+      "declaration": "static var serverCertificateHasBadDate: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/servercertificatehasbaddate",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.serverCertificateHasUnknownRoot",
+      "kind": "property",
+      "declaration": "static var serverCertificateHasUnknownRoot: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/servercertificatehasunknownroot",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.serverCertificateNotYetValid",
+      "kind": "property",
+      "declaration": "static var serverCertificateNotYetValid: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/servercertificatenotyetvalid",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.serverCertificateUntrusted",
+      "kind": "property",
+      "declaration": "static var serverCertificateUntrusted: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/servercertificateuntrusted",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.timedOut",
+      "kind": "property",
+      "declaration": "static var timedOut: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/timedout",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.unknown",
+      "kind": "property",
+      "declaration": "static var unknown: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/unknown",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.unsupportedURL",
+      "kind": "property",
+      "declaration": "static var unsupportedURL: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/unsupportedurl",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.userAuthenticationRequired",
+      "kind": "property",
+      "declaration": "static var userAuthenticationRequired: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/userauthenticationrequired",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.userCancelledAuthentication",
+      "kind": "property",
+      "declaration": "static var userCancelledAuthentication: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/usercancelledauthentication",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.zeroByteResource",
+      "kind": "property",
+      "declaration": "static var zeroByteResource: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/zerobyteresource",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.Code",
+      "kind": "struct",
+      "declaration": "struct Code",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/code",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.Code:Equatable",
+      "kind": "conformance",
+      "declaration": "extension URLError.Code : Equatable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/code",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.Code:Hashable",
+      "kind": "conformance",
+      "declaration": "extension URLError.Code : Hashable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/code",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.Code:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension URLError.Code : RawRepresentable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/code",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.Code:Sendable",
+      "kind": "conformance",
+      "declaration": "extension URLError.Code : Sendable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/code",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.Code:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension URLError.Code : SendableMetatype",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/code",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.Code.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.Code.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: Int)",
+      "requirementOf": "RawRepresentable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/init(rawvalue:)",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.Code.appTransportSecurityRequiresSecureConnection",
+      "kind": "property",
+      "declaration": "static var appTransportSecurityRequiresSecureConnection: URLError.Code { get }",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "9.0",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/code/apptransportsecurityrequiressecureconnection",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.Code.backgroundSessionInUseByAnotherProcess",
+      "kind": "property",
+      "declaration": "static var backgroundSessionInUseByAnotherProcess: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/code/backgroundsessioninusebyanotherprocess",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.Code.backgroundSessionRequiresSharedContainer",
+      "kind": "property",
+      "declaration": "static var backgroundSessionRequiresSharedContainer: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/code/backgroundsessionrequiressharedcontainer",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.Code.backgroundSessionWasDisconnected",
+      "kind": "property",
+      "declaration": "static var backgroundSessionWasDisconnected: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/code/backgroundsessionwasdisconnected",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.Code.badServerResponse",
+      "kind": "property",
+      "declaration": "static var badServerResponse: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/code/badserverresponse",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.Code.badURL",
+      "kind": "property",
+      "declaration": "static var badURL: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/code/badurl",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.Code.callIsActive",
+      "kind": "property",
+      "declaration": "static var callIsActive: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/code/callisactive",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.Code.cancelled",
+      "kind": "property",
+      "declaration": "static var cancelled: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/code/cancelled",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.Code.cannotCloseFile",
+      "kind": "property",
+      "declaration": "static var cannotCloseFile: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/code/cannotclosefile",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.Code.cannotConnectToHost",
+      "kind": "property",
+      "declaration": "static var cannotConnectToHost: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/code/cannotconnecttohost",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.Code.cannotCreateFile",
+      "kind": "property",
+      "declaration": "static var cannotCreateFile: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/code/cannotcreatefile",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.Code.cannotDecodeContentData",
+      "kind": "property",
+      "declaration": "static var cannotDecodeContentData: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/code/cannotdecodecontentdata",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.Code.cannotDecodeRawData",
+      "kind": "property",
+      "declaration": "static var cannotDecodeRawData: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/code/cannotdecoderawdata",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.Code.cannotFindHost",
+      "kind": "property",
+      "declaration": "static var cannotFindHost: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/code/cannotfindhost",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.Code.cannotLoadFromNetwork",
+      "kind": "property",
+      "declaration": "static var cannotLoadFromNetwork: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/code/cannotloadfromnetwork",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.Code.cannotMoveFile",
+      "kind": "property",
+      "declaration": "static var cannotMoveFile: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/code/cannotmovefile",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.Code.cannotOpenFile",
+      "kind": "property",
+      "declaration": "static var cannotOpenFile: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/code/cannotopenfile",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.Code.cannotParseResponse",
+      "kind": "property",
+      "declaration": "static var cannotParseResponse: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/code/cannotparseresponse",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.Code.cannotRemoveFile",
+      "kind": "property",
+      "declaration": "static var cannotRemoveFile: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/code/cannotremovefile",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.Code.cannotWriteToFile",
+      "kind": "property",
+      "declaration": "static var cannotWriteToFile: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/code/cannotwritetofile",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.Code.clientCertificateRejected",
+      "kind": "property",
+      "declaration": "static var clientCertificateRejected: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/code/clientcertificaterejected",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.Code.clientCertificateRequired",
+      "kind": "property",
+      "declaration": "static var clientCertificateRequired: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/code/clientcertificaterequired",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.Code.dataLengthExceedsMaximum",
+      "kind": "property",
+      "declaration": "static var dataLengthExceedsMaximum: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/code/datalengthexceedsmaximum",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.Code.dataNotAllowed",
+      "kind": "property",
+      "declaration": "static var dataNotAllowed: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/code/datanotallowed",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.Code.dnsLookupFailed",
+      "kind": "property",
+      "declaration": "static var dnsLookupFailed: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/code/dnslookupfailed",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.Code.downloadDecodingFailedMidStream",
+      "kind": "property",
+      "declaration": "static var downloadDecodingFailedMidStream: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/code/downloaddecodingfailedmidstream",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.Code.downloadDecodingFailedToComplete",
+      "kind": "property",
+      "declaration": "static var downloadDecodingFailedToComplete: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/code/downloaddecodingfailedtocomplete",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.Code.fileDoesNotExist",
+      "kind": "property",
+      "declaration": "static var fileDoesNotExist: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/code/filedoesnotexist",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.Code.fileIsDirectory",
+      "kind": "property",
+      "declaration": "static var fileIsDirectory: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/code/fileisdirectory",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.Code.httpTooManyRedirects",
+      "kind": "property",
+      "declaration": "static var httpTooManyRedirects: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/code/httptoomanyredirects",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.Code.internationalRoamingOff",
+      "kind": "property",
+      "declaration": "static var internationalRoamingOff: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/code/internationalroamingoff",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.Code.networkConnectionLost",
+      "kind": "property",
+      "declaration": "static var networkConnectionLost: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/code/networkconnectionlost",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.Code.noPermissionsToReadFile",
+      "kind": "property",
+      "declaration": "static var noPermissionsToReadFile: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/code/nopermissionstoreadfile",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.Code.notConnectedToInternet",
+      "kind": "property",
+      "declaration": "static var notConnectedToInternet: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/code/notconnectedtointernet",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.Code.redirectToNonExistentLocation",
+      "kind": "property",
+      "declaration": "static var redirectToNonExistentLocation: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/code/redirecttononexistentlocation",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.Code.requestBodyStreamExhausted",
+      "kind": "property",
+      "declaration": "static var requestBodyStreamExhausted: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/code/requestbodystreamexhausted",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.Code.resourceUnavailable",
+      "kind": "property",
+      "declaration": "static var resourceUnavailable: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/code/resourceunavailable",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.Code.secureConnectionFailed",
+      "kind": "property",
+      "declaration": "static var secureConnectionFailed: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/code/secureconnectionfailed",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.Code.serverCertificateHasBadDate",
+      "kind": "property",
+      "declaration": "static var serverCertificateHasBadDate: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/code/servercertificatehasbaddate",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.Code.serverCertificateHasUnknownRoot",
+      "kind": "property",
+      "declaration": "static var serverCertificateHasUnknownRoot: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/code/servercertificatehasunknownroot",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.Code.serverCertificateNotYetValid",
+      "kind": "property",
+      "declaration": "static var serverCertificateNotYetValid: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/code/servercertificatenotyetvalid",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.Code.serverCertificateUntrusted",
+      "kind": "property",
+      "declaration": "static var serverCertificateUntrusted: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/code/servercertificateuntrusted",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.Code.timedOut",
+      "kind": "property",
+      "declaration": "static var timedOut: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/code/timedout",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.Code.unknown",
+      "kind": "property",
+      "declaration": "static var unknown: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/code/unknown",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.Code.unsupportedURL",
+      "kind": "property",
+      "declaration": "static var unsupportedURL: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/code/unsupportedurl",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.Code.userAuthenticationRequired",
+      "kind": "property",
+      "declaration": "static var userAuthenticationRequired: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/code/userauthenticationrequired",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.Code.userCancelledAuthentication",
+      "kind": "property",
+      "declaration": "static var userCancelledAuthentication: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/code/usercancelledauthentication",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.Code.zeroByteResource",
+      "kind": "property",
+      "declaration": "static var zeroByteResource: URLError.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/code/zerobyteresource",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.BackgroundTaskCancelledReason",
+      "kind": "enum",
+      "declaration": "enum BackgroundTaskCancelledReason",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/backgroundtaskcancelledreason-swift.enum",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.BackgroundTaskCancelledReason:Equatable",
+      "kind": "conformance",
+      "declaration": "extension URLError.BackgroundTaskCancelledReason : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/backgroundtaskcancelledreason-swift.enum",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.BackgroundTaskCancelledReason:Hashable",
+      "kind": "conformance",
+      "declaration": "extension URLError.BackgroundTaskCancelledReason : Hashable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/backgroundtaskcancelledreason-swift.enum",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.BackgroundTaskCancelledReason:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension URLError.BackgroundTaskCancelledReason : RawRepresentable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/backgroundtaskcancelledreason-swift.enum",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.BackgroundTaskCancelledReason:Sendable",
+      "kind": "conformance",
+      "declaration": "extension URLError.BackgroundTaskCancelledReason : Sendable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/backgroundtaskcancelledreason-swift.enum",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.BackgroundTaskCancelledReason:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension URLError.BackgroundTaskCancelledReason : SendableMetatype",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/backgroundtaskcancelledreason-swift.enum",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.BackgroundTaskCancelledReason.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.BackgroundTaskCancelledReason.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "requirementOf": "RawRepresentable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/init(rawvalue:)",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.BackgroundTaskCancelledReason.userForceQuitApplication",
+      "kind": "case",
+      "declaration": "case userForceQuitApplication",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/backgroundtaskcancelledreason-swift.enum/userforcequitapplication",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.BackgroundTaskCancelledReason.backgroundUpdatesDisabled",
+      "kind": "case",
+      "declaration": "case backgroundUpdatesDisabled",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/backgroundtaskcancelledreason-swift.enum/backgroundupdatesdisabled",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.BackgroundTaskCancelledReason.insufficientSystemResources",
+      "kind": "case",
+      "declaration": "case insufficientSystemResources",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/backgroundtaskcancelledreason-swift.enum/insufficientsystemresources",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.NetworkUnavailableReason:Equatable",
+      "kind": "conformance",
+      "declaration": "extension URLError.NetworkUnavailableReason : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/networkunavailablereason-swift.enum",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.NetworkUnavailableReason:Hashable",
+      "kind": "conformance",
+      "declaration": "extension URLError.NetworkUnavailableReason : Hashable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/networkunavailablereason-swift.enum",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.NetworkUnavailableReason:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension URLError.NetworkUnavailableReason : RawRepresentable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/networkunavailablereason-swift.enum",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.NetworkUnavailableReason:Sendable",
+      "kind": "conformance",
+      "declaration": "extension URLError.NetworkUnavailableReason : Sendable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/networkunavailablereason-swift.enum",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.NetworkUnavailableReason:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension URLError.NetworkUnavailableReason : SendableMetatype",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/networkunavailablereason-swift.enum",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.NetworkUnavailableReason.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.NetworkUnavailableReason.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "requirementOf": "RawRepresentable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/init(rawvalue:)",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.NetworkUnavailableReason.cellular",
+      "kind": "case",
+      "declaration": "case cellular",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/networkunavailablereason-swift.enum/cellular",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.NetworkUnavailableReason.expensive",
+      "kind": "case",
+      "declaration": "case expensive",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/networkunavailablereason-swift.enum/expensive",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.NetworkUnavailableReason.constrained",
+      "kind": "case",
+      "declaration": "case constrained",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/networkunavailablereason-swift.enum/constrained",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "URLError.NetworkUnavailableReason.ultraConstrained",
+      "kind": "case",
+      "declaration": "case ultraConstrained",
+      "availability": {
+        "iOS": "26.1",
+        "iPadOS": "26.1",
+        "macCatalyst": "26.1",
+        "macOS": "26.1",
+        "tvOS": "26.1",
+        "visionOS": "26.1",
+        "watchOS": "26.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlerror/networkunavailablereason-swift.enum/ultraconstrained",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "NSURLErrorDomain",
+      "kind": "property",
+      "declaration": "let NSURLErrorDomain: String",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsurlerrordomain",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "NSURLErrorFailingURLErrorKey",
+      "kind": "property",
+      "declaration": "let NSURLErrorFailingURLErrorKey: String",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsurlerrorfailingurlerrorkey",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "NSURLErrorFailingURLStringErrorKey",
+      "kind": "property",
+      "declaration": "let NSURLErrorFailingURLStringErrorKey: String",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "18.4",
+        "iPadOS": "18.4",
+        "macCatalyst": "18.4",
+        "macOS": "15.4",
+        "tvOS": "18.4",
+        "visionOS": "2.4",
+        "watchOS": "11.4"
+      },
+      "url": "https://developer.apple.com/documentation/foundation/nsurlerrorfailingurlstringerrorkey",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "NSErrorFailingURLStringKey",
+      "kind": "property",
+      "declaration": "let NSErrorFailingURLStringKey: String",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "2.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "4.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "url": "https://developer.apple.com/documentation/foundation/nserrorfailingurlstringkey",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "NSURLErrorFailingURLPeerTrustErrorKey",
+      "kind": "property",
+      "declaration": "let NSURLErrorFailingURLPeerTrustErrorKey: String",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsurlerrorfailingurlpeertrusterrorkey",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "NSURLErrorBackgroundTaskCancelledReasonKey",
+      "kind": "property",
+      "declaration": "let NSURLErrorBackgroundTaskCancelledReasonKey: String",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsurlerrorbackgroundtaskcancelledreasonkey",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "NSURLErrorNetworkUnavailableReasonKey",
+      "kind": "property",
+      "declaration": "let NSURLErrorNetworkUnavailableReasonKey: String",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsurlerrornetworkunavailablereasonkey",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "NSURLErrorCancelledReasonUserForceQuitApplication",
+      "kind": "property",
+      "declaration": "var NSURLErrorCancelledReasonUserForceQuitApplication: Int { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsurlerrorcancelledreasonuserforcequitapplication",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "NSURLErrorCancelledReasonBackgroundUpdatesDisabled",
+      "kind": "property",
+      "declaration": "var NSURLErrorCancelledReasonBackgroundUpdatesDisabled: Int { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsurlerrorcancelledreasonbackgroundupdatesdisabled",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "NSURLErrorCancelledReasonInsufficientSystemResources",
+      "kind": "property",
+      "declaration": "var NSURLErrorCancelledReasonInsufficientSystemResources: Int { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsurlerrorcancelledreasoninsufficientsystemresources",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "NSURLErrorAppTransportSecurityRequiresSecureConnection",
+      "kind": "property",
+      "declaration": "var NSURLErrorAppTransportSecurityRequiresSecureConnection: Int { get }",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsurlerrorapptransportsecurityrequiressecureconnection-swift.var",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "NSURLErrorBackgroundSessionInUseByAnotherProcess",
+      "kind": "property",
+      "declaration": "var NSURLErrorBackgroundSessionInUseByAnotherProcess: Int { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsurlerrorbackgroundsessioninusebyanotherprocess-swift.var",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "NSURLErrorBackgroundSessionRequiresSharedContainer",
+      "kind": "property",
+      "declaration": "var NSURLErrorBackgroundSessionRequiresSharedContainer: Int { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsurlerrorbackgroundsessionrequiressharedcontainer-swift.var",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "NSURLErrorBackgroundSessionWasDisconnected",
+      "kind": "property",
+      "declaration": "var NSURLErrorBackgroundSessionWasDisconnected: Int { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsurlerrorbackgroundsessionwasdisconnected-swift.var",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "NSURLErrorBadServerResponse",
+      "kind": "property",
+      "declaration": "var NSURLErrorBadServerResponse: Int { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsurlerrorbadserverresponse-swift.var",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "NSURLErrorBadURL",
+      "kind": "property",
+      "declaration": "var NSURLErrorBadURL: Int { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsurlerrorbadurl-swift.var",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "NSURLErrorCallIsActive",
+      "kind": "property",
+      "declaration": "var NSURLErrorCallIsActive: Int { get }",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsurlerrorcallisactive-swift.var",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "NSURLErrorCancelled",
+      "kind": "property",
+      "declaration": "var NSURLErrorCancelled: Int { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsurlerrorcancelled-swift.var",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "NSURLErrorCannotCloseFile",
+      "kind": "property",
+      "declaration": "var NSURLErrorCannotCloseFile: Int { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsurlerrorcannotclosefile-swift.var",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "NSURLErrorCannotConnectToHost",
+      "kind": "property",
+      "declaration": "var NSURLErrorCannotConnectToHost: Int { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsurlerrorcannotconnecttohost-swift.var",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "NSURLErrorCannotCreateFile",
+      "kind": "property",
+      "declaration": "var NSURLErrorCannotCreateFile: Int { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsurlerrorcannotcreatefile-swift.var",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "NSURLErrorCannotDecodeContentData",
+      "kind": "property",
+      "declaration": "var NSURLErrorCannotDecodeContentData: Int { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsurlerrorcannotdecodecontentdata-swift.var",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "NSURLErrorCannotDecodeRawData",
+      "kind": "property",
+      "declaration": "var NSURLErrorCannotDecodeRawData: Int { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsurlerrorcannotdecoderawdata-swift.var",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "NSURLErrorCannotFindHost",
+      "kind": "property",
+      "declaration": "var NSURLErrorCannotFindHost: Int { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsurlerrorcannotfindhost-swift.var",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "NSURLErrorCannotLoadFromNetwork",
+      "kind": "property",
+      "declaration": "var NSURLErrorCannotLoadFromNetwork: Int { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsurlerrorcannotloadfromnetwork-swift.var",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "NSURLErrorCannotMoveFile",
+      "kind": "property",
+      "declaration": "var NSURLErrorCannotMoveFile: Int { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsurlerrorcannotmovefile-swift.var",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "NSURLErrorCannotOpenFile",
+      "kind": "property",
+      "declaration": "var NSURLErrorCannotOpenFile: Int { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsurlerrorcannotopenfile-swift.var",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "NSURLErrorCannotParseResponse",
+      "kind": "property",
+      "declaration": "var NSURLErrorCannotParseResponse: Int { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsurlerrorcannotparseresponse-swift.var",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "NSURLErrorCannotRemoveFile",
+      "kind": "property",
+      "declaration": "var NSURLErrorCannotRemoveFile: Int { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsurlerrorcannotremovefile-swift.var",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "NSURLErrorCannotWriteToFile",
+      "kind": "property",
+      "declaration": "var NSURLErrorCannotWriteToFile: Int { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsurlerrorcannotwritetofile-swift.var",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "NSURLErrorClientCertificateRejected",
+      "kind": "property",
+      "declaration": "var NSURLErrorClientCertificateRejected: Int { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsurlerrorclientcertificaterejected-swift.var",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "NSURLErrorClientCertificateRequired",
+      "kind": "property",
+      "declaration": "var NSURLErrorClientCertificateRequired: Int { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsurlerrorclientcertificaterequired-swift.var",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "NSURLErrorDataLengthExceedsMaximum",
+      "kind": "property",
+      "declaration": "var NSURLErrorDataLengthExceedsMaximum: Int { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsurlerrordatalengthexceedsmaximum-swift.var",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "NSURLErrorDataNotAllowed",
+      "kind": "property",
+      "declaration": "var NSURLErrorDataNotAllowed: Int { get }",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsurlerrordatanotallowed-swift.var",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "NSURLErrorDNSLookupFailed",
+      "kind": "property",
+      "declaration": "var NSURLErrorDNSLookupFailed: Int { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsurlerrordnslookupfailed-swift.var",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "NSURLErrorDownloadDecodingFailedMidStream",
+      "kind": "property",
+      "declaration": "var NSURLErrorDownloadDecodingFailedMidStream: Int { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsurlerrordownloaddecodingfailedmidstream-swift.var",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "NSURLErrorDownloadDecodingFailedToComplete",
+      "kind": "property",
+      "declaration": "var NSURLErrorDownloadDecodingFailedToComplete: Int { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsurlerrordownloaddecodingfailedtocomplete-swift.var",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "NSURLErrorFileDoesNotExist",
+      "kind": "property",
+      "declaration": "var NSURLErrorFileDoesNotExist: Int { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsurlerrorfiledoesnotexist-swift.var",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "NSURLErrorFileIsDirectory",
+      "kind": "property",
+      "declaration": "var NSURLErrorFileIsDirectory: Int { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsurlerrorfileisdirectory-swift.var",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "NSURLErrorFileOutsideSafeArea",
+      "kind": "property",
+      "declaration": "var NSURLErrorFileOutsideSafeArea: Int { get }",
+      "availability": {
+        "iOS": "10.3",
+        "iPadOS": "10.3",
+        "macCatalyst": "13.1",
+        "macOS": "10.12.4",
+        "tvOS": "10.2",
+        "visionOS": "1.0",
+        "watchOS": "3.2"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsurlerrorfileoutsidesafearea-swift.var",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "NSURLErrorHTTPTooManyRedirects",
+      "kind": "property",
+      "declaration": "var NSURLErrorHTTPTooManyRedirects: Int { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsurlerrorhttptoomanyredirects-swift.var",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "NSURLErrorInternationalRoamingOff",
+      "kind": "property",
+      "declaration": "var NSURLErrorInternationalRoamingOff: Int { get }",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsurlerrorinternationalroamingoff-swift.var",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "NSURLErrorNetworkConnectionLost",
+      "kind": "property",
+      "declaration": "var NSURLErrorNetworkConnectionLost: Int { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsurlerrornetworkconnectionlost-swift.var",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "NSURLErrorNoPermissionsToReadFile",
+      "kind": "property",
+      "declaration": "var NSURLErrorNoPermissionsToReadFile: Int { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsurlerrornopermissionstoreadfile-swift.var",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "NSURLErrorNotConnectedToInternet",
+      "kind": "property",
+      "declaration": "var NSURLErrorNotConnectedToInternet: Int { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsurlerrornotconnectedtointernet-swift.var",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "NSURLErrorRedirectToNonExistentLocation",
+      "kind": "property",
+      "declaration": "var NSURLErrorRedirectToNonExistentLocation: Int { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsurlerrorredirecttononexistentlocation-swift.var",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "NSURLErrorRequestBodyStreamExhausted",
+      "kind": "property",
+      "declaration": "var NSURLErrorRequestBodyStreamExhausted: Int { get }",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsurlerrorrequestbodystreamexhausted-swift.var",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "NSURLErrorResourceUnavailable",
+      "kind": "property",
+      "declaration": "var NSURLErrorResourceUnavailable: Int { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsurlerrorresourceunavailable-swift.var",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "NSURLErrorSecureConnectionFailed",
+      "kind": "property",
+      "declaration": "var NSURLErrorSecureConnectionFailed: Int { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsurlerrorsecureconnectionfailed-swift.var",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "NSURLErrorServerCertificateHasBadDate",
+      "kind": "property",
+      "declaration": "var NSURLErrorServerCertificateHasBadDate: Int { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsurlerrorservercertificatehasbaddate-swift.var",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "NSURLErrorServerCertificateHasUnknownRoot",
+      "kind": "property",
+      "declaration": "var NSURLErrorServerCertificateHasUnknownRoot: Int { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsurlerrorservercertificatehasunknownroot-swift.var",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "NSURLErrorServerCertificateNotYetValid",
+      "kind": "property",
+      "declaration": "var NSURLErrorServerCertificateNotYetValid: Int { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsurlerrorservercertificatenotyetvalid-swift.var",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "NSURLErrorServerCertificateUntrusted",
+      "kind": "property",
+      "declaration": "var NSURLErrorServerCertificateUntrusted: Int { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsurlerrorservercertificateuntrusted-swift.var",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "NSURLErrorTimedOut",
+      "kind": "property",
+      "declaration": "var NSURLErrorTimedOut: Int { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsurlerrortimedout-swift.var",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "NSURLErrorUnknown",
+      "kind": "property",
+      "declaration": "var NSURLErrorUnknown: Int { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsurlerrorunknown-swift.var",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "NSURLErrorUnsupportedURL",
+      "kind": "property",
+      "declaration": "var NSURLErrorUnsupportedURL: Int { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsurlerrorunsupportedurl-swift.var",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "NSURLErrorUserAuthenticationRequired",
+      "kind": "property",
+      "declaration": "var NSURLErrorUserAuthenticationRequired: Int { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsurlerroruserauthenticationrequired-swift.var",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "NSURLErrorUserCancelledAuthentication",
+      "kind": "property",
+      "declaration": "var NSURLErrorUserCancelledAuthentication: Int { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsurlerrorusercancelledauthentication-swift.var",
+      "area": "Foundation/URLResponse"
+    },
+    {
+      "name": "NSURLErrorZeroByteResource",
+      "kind": "property",
+      "declaration": "var NSURLErrorZeroByteResource: Int { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsurlerrorzerobyteresource-swift.var",
+      "area": "Foundation/URLResponse"
     }
   ]
 }
