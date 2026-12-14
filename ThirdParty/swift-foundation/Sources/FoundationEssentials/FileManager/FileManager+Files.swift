@@ -38,6 +38,7 @@ internal import _FoundationCShims
 #endif
 
 #if os(iOS) && canImport(Glibc)
+@_spi(Foundation) import Swift
 internal import Synchronization
 #endif
 
@@ -783,7 +784,7 @@ extension _FileManagerImpl {
             
             var attributes = statAtPath.fileAttributes
             #if os(iOS) && canImport(Glibc)
-            attributes[.type] = mode_t(statAtPath.st_mode).fileType.rawValue
+            attributes[.type] = mode_t(statAtPath.st_mode).fileType.rawValue._bridgeToObjectiveCImpl()
             attributes[.ownerAccountName] = nil
             let metadata = _filemanager_shims_metadata(fsRep, false)
             attributes[.immutable] = _writeFileAttributePrimitive(metadata.immutable)

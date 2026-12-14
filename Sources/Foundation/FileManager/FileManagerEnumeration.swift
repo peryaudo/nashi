@@ -36,20 +36,12 @@ extension FileManager {
 
         open var directoryAttributes: [FileAttributeKey: Any]? {
             guard !returnsURLs, let root else { return nil }
-            return attributes(at: root)
+            return try? manager.attributesOfItem(atPath: root.path)
         }
 
         open var fileAttributes: [FileAttributeKey: Any]? {
             guard !returnsURLs, let root, let current else { return nil }
-            return attributes(at: root.appending(path: current.path))
-        }
-
-        private func attributes(at url: URL) -> [FileAttributeKey: Any]? {
-            guard var attributes = try? manager.attributesOfItem(atPath: url.path) else { return nil }
-            if let type = attributes[.type] as? String {
-                attributes[.type] = type._bridgeToObjectiveC()
-            }
-            return attributes
+            return try? manager.attributesOfItem(atPath: root.appending(path: current.path).path)
         }
 
         open var level: Int { current?.depth ?? 0 }

@@ -858,7 +858,11 @@ The option, policy and message types named by the signatures ([D-sig])
 - U21–U23. `attributes_file_keys`, `attributes_directory_keys` and
   `attributes_symlink_keys` record the same key set, including extension hidden and both file
   flags. Owner account name is absent, and `attributes_value_kinds` records the file type as
-  a string. `FileAttributeKey_raw_values` records `NSFileReferenceCount` for reference count.
+  a value that passes the Swift `String` check. Nashi uses its Objective-C
+  string bridge for that attribute so callers can also cast it to
+  `FileAttributeType`. The `attributes_item_type_casts` golden records both
+  casts for a regular file, a directory and a symbolic link.
+  `FileAttributeKey_raw_values` records `NSFileReferenceCount` for reference count.
   `setAttributes_creation_date` and `setAttributes_modification_date` read back the date
   assigned. `setAttributes_follows_symlink` observes the mode change on the target. A missing
   item with permission attributes throws Cocoa 4 with POSIX 2 in `setAttributes_missing_item`.
@@ -1774,4 +1778,10 @@ attribute in the representation recorded by `attributes_value_kinds`,
 reported `Foundation/FileManager: public 447/449 PASS (2 FAIL)` and
 `regression cases: 10/10 PASS`. The command exited with status 2 for the two
 compile gaps named under "Probes". Neither probe is in `conformance/PASSING.txt`.
+The shared compile-failure record lock could not be opened.
+
+With the reviewed file-type bridge, `make conform FILTER=Foundation/FileManager`
+reported `Foundation/FileManager: public 449/451 PASS (2 FAIL)` and
+`regression cases: 10/10 PASS` on the Nashi target. Both type-cast probes
+passed. The command exited with status 2 for the two documented compile gaps.
 The shared compile-failure record lock could not be opened.
