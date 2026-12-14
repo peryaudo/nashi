@@ -621,7 +621,11 @@ def inline_writes(prog, args, harness_rule):
             if python:
                 source, directories = mask_python_reads(source, legacy_write)
                 paths.extend(directories)
-            paths.extend(re.findall(r"[\w./-]+", source))
+            words = re.findall(r"[\w./-]+", source)
+            # Only AST-derived directory operands mark writes below the directory.
+            if python:
+                words = [word.rstrip("/") or "/" for word in words]
+            paths.extend(words)
     return paths
 
 
