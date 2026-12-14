@@ -124,6 +124,8 @@ def sync(tip, raw_list, entries, commands):
             added[repair].append(dict(command=command, case=case))
             repairs[repair].add((command, case))
             raw_list += f"{command}\t{case}\t{repair}\n".encode()
+    if not repairs:
+        return []
     parse(raw_list, commands)
 
     backlog = blob(tip, BACKLOG)
