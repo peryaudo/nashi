@@ -7,8 +7,3 @@ import ObjectiveC
 import FoundationEssentials
 
 extension Formatter: NSCopying {}
-
-// NSCoding.md K5 and NumberFormatter.md [NF]. The class inherits NSCoding
-// from Formatter. Its formatting members belong to the NumberFormatter area.
-@objc(NSNumberFormatter)
-open class NumberFormatter: Formatter, @unchecked Sendable {}
