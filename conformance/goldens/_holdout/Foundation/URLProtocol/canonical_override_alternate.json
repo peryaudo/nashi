@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLProtocol/canonical_override_alternate",
+  "records": [
+    {
+      "key": "incoming",
+      "kind": "value",
+      "value": "incoming"
+    },
+    {
+      "key": "canonical",
+      "kind": "value",
+      "value": "canonical"
+    },
+    {
+      "key": "idempotent",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bb0fc2b6f8062c419e5f096acb6a780f77d3111c3784884637785fdb8694aca6"
+}

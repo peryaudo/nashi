@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLProtocol/start_override",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e3db007453ef0041ea3595455908e7846d0e2cf0ec5291f89e2ec45e449ed8b4"
+}

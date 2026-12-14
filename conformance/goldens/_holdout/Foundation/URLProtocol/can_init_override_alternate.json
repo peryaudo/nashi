@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLProtocol/can_init_override_alternate",
+  "records": [
+    {
+      "key": "accepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "declined",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "630636b9cbcaf417fa4aefe6d6feb776113cd83b934aed10db1ef72a9f9ac50a"
+}
