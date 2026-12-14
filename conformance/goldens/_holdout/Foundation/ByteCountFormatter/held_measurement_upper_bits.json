@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ByteCountFormatter/held_measurement_upper_bits",
+  "records": [
+    {
+      "key": "styleRaw0",
+      "kind": "value",
+      "value": 21474836483
+    },
+    {
+      "key": "text0",
+      "kind": "value",
+      "value": ["1 KB", "1 MB", "5 MB"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "423601d27f466f5abda1b70e6c52d55c9a9a1dbda7aefdbb7af5b329b8cfccd0"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteCountFormatter/held_zero_numeric_padded",
+  "records": [
+    {
+      "key": "zero",
+      "kind": "value",
+      "value": ["0.00 GB", "0.00 TB", "0 KB", "0 bytes"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e449f405568247485e269080dcd3e5ddd5edff45f9d0f53a256d83d129dd07af"
+}

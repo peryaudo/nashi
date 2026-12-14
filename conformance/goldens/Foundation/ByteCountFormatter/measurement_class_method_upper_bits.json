@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/ByteCountFormatter/measurement_class_method_upper_bits",
+  "records": [
+    {
+      "key": "styleRaw0",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "text0",
+      "kind": "value",
+      "value": ["1,000 bytes", "1 KB", "977 KB", "1 MB"]
+    },
+    {
+      "key": "styleRaw1",
+      "kind": "value",
+      "value": 4294967297
+    },
+    {
+      "key": "text1",
+      "kind": "value",
+      "value": ["1 KB", "1 KB", "1 MB", "1 MB"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "56f4f259e88cc96a6b8d59ab7c6650b80746cad8e3ebc11cd889c79b3ea73b9c"
+}
