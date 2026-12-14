@@ -251,6 +251,7 @@ open class NSPredicate: NSObject, NSCopying, NSSecureCoding, SharedInstanceIniti
         }
     }
 
+    // docs/spec/Foundation/NSPredicate.md, C3 (`copy_predicate`).
     open class var supportsSecureCoding: Bool { true }
 }
 

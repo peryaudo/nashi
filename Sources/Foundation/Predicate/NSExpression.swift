@@ -448,6 +448,7 @@ open class NSExpression: NSObject, NSCopying, NSSecureCoding {
         }
     }
 
+    // docs/spec/Foundation/NSPredicate.md, C3 (`copy_expression`).
     open class var supportsSecureCoding: Bool { true }
 
     @frozen

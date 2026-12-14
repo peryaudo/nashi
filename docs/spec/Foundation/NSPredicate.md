@@ -520,8 +520,10 @@ Records named below are public goldens under `conformance/goldens/Foundation/NSP
 - C1–C4. The `equality_*` records equate equivalent parsed and constructed comparisons,
   and distinguish blocks, including a block and its copy. The `copy_*` records show
   that a value predicate copies as itself and that comparison, compound, and expression
-  copies are equal and distinct. The `archive_*` records show successful keyed decoding
-  and evaluation after allowing it. `compound_subpredicate_snapshot` shows the
+  copies are equal and distinct. `copy_predicate`, `copy_comparison`, `copy_compound`,
+  and `copy_expression` record `supportsSecureCoding == true` on their respective classes.
+  The `archive_*` records show successful keyed decoding and evaluation after allowing
+  it. `compound_subpredicate_snapshot` shows the
   initializer preserves the original children when the source array is later changed.
 - L1–L3. The `filter_*` records cover order, multiplicity, empty receivers, immutable
   results, and in-place mutation. `filter_array_bridged_types` records Swift strings and
