@@ -288,6 +288,11 @@ process ended. Patterns that may backtrack heavily run on bounded input under
   in either spelling tells a change at 17 digits from one at the integer conversion limit.
   Positive zero as `Double` and `Float` (`e6_value_positive_zero`: `0` or `0.0` in user info;
   negative zero reads there as `0.0`).
+  The integral doubles of 17 digits between the sampled `1e16` and `1e17`, each native and boxed
+  under code 2048 (`e6_value_double_seventeen_digits`: the next double above `1e16`, `2^54`,
+  `5e16`, the next double below `1e17`, and both ends negated). All digits
+  (`10000000000000002`) or an exponent (`1.0000000000000002E+16`) tells where the localized
+  text changes its notation.
 - E7. Whether the user-info spellings of E6 apply across keys, codes and domains.
   What `description` reads for a
   Boolean, an infinite `Double` and a fractional `Float`, each native and as an `NSNumber` box,
@@ -730,10 +735,6 @@ probe has no golden and was discarded (R64). Nashi must end the process there to
 - Floating-point formatting outside Cocoa code 2048 beyond the E7 samples: the integer
   limits and zeros at other codes and domains. Probing those values at code 2049 and in a
   custom domain would settle it.
-- The precise localized transition to scientific notation between `1e16` and
-  `1e17`. Nashi uses fixed notation for integral floating values with up to 17
-  decimal digits. Probing the next representable Double above `1e16` and the
-  previous one below `1e17` would narrow the transition.
 - Matching input longer than `Int32.max` UTF-16 code units. A bounded oracle run with
   `Int32.max + 1` copies of `a`, pattern `a`, and a range covering the first code unit
   would show whether enumeration delivers a match and completion with `.reportCompletion`.
