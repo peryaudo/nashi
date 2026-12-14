@@ -561,6 +561,7 @@ if args[0] == "sandbox":
 
 assert args[0] == "exec" and args[args.index("-s") + 1] == "workspace-write"
 assert [args[index + 1] for index, arg in enumerate(args) if arg == "--add-dir"] == expected_roots
+assert [args[i + 1] for i, arg in enumerate(args) if arg == "--disable"] == ["code_mode", "code_mode_only"]
 assert "--dangerously-bypass-approvals-and-sandbox" not in args
 assert args[args.index("-m") + 1] == "test-implementer-model"
 assert "--output-schema" in args and "--json" in args
@@ -612,14 +613,23 @@ def tool(index, command):
     if checked.returncode:
         raise RuntimeError(checked.stderr)
     result = subprocess.run(words, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=8)
+    output = result.stdout
+    if case == "framed-output":
+        output = ("Chunk ID: abc123\\nWall time: 0.2 seconds\\nProcess exited with code 0\\n"
+                  "Original token count: 10\\nOutput:\\n" + output)
     event("item.completed", item=dict(id=f"item_{index}", type="command_execution",
-          command=shlex.join(["/bin/bash", "-lc", command]), aggregated_output=result.stdout,
+          command=shlex.join(["/bin/bash", "-lc", command]), aggregated_output=output,
           exit_code=result.returncode))
     return result
 
 start = re.search(r"First run exactly this command:\\n(.+)", task)[1]
 wait = re.search(r"in a later tool call:\\n(.+)", task)[1]
 assert "sleep 20 &&" in start
+if case == "unmatched":
+    event("item.completed", item=dict(id="item_0", type="command_execution",
+          command="pwd", aggregated_output=str(cwd), exit_code=0))
+    event("turn.completed")
+    sys.exit(0)
 if tool(0, start).returncode == 0 and case != "no-wait":
     if case == "preflight-killed":
         pid = int((cwd / ".harness/long-run/codex-session-check/pid").read_text())
@@ -720,18 +730,20 @@ class CodexSessionCheckTest(unittest.TestCase):
     def test_judge_requires_tool_output_and_run_files(self):
         for case, code, status, reason in (
                 ("works", 0, "works", "agreed with the run's exit status"),
+                ("framed-output", 0, "works", "agreed with the run's exit status"),
                 ("fails", 1, "fails", "test sandbox lost the worker"),
                 ("launch-error", 1, "fails", "unexpected argument: --invalid"),
                 ("unmatched-command", 1, "fails", "unmatched command (exit 127): harness/long-run start"),
                 ("undetermined", 75, "undetermined", "usage limit reached"),
                 ("no-wait", 1, "fails", "No successful start and later completed wait"),
+                ("unmatched", 1, "fails", "unmatched command (exit 0): pwd"),
                 ("missing-file", 1, "fails", "missing or invalid long-run exit file")):
             with self.subTest(case=case):
                 actual_code, answer = self.check(case)
                 self.assertEqual((actual_code, answer["status"]), (code, status), answer)
                 self.assertEqual(set(answer), {"status", "reason"})
                 self.assertIn(reason, answer["reason"])
-        self.assertEqual(self.sessions.read_text().splitlines(), ["session"] * 7)
+        self.assertEqual(self.sessions.read_text().splitlines(), ["session"] * 9)
         self.assertEqual(list((self.repo / ".harness").iterdir()), [])
 
     def test_sandbox_preflight_requires_the_detached_run_to_survive(self):

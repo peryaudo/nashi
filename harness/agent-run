@@ -749,6 +749,17 @@ def check_command(command):
     return words
 
 
+def check_output(output):
+    """Strip unified exec's presentation header, when present."""
+    lines = output.splitlines()
+    header = re.compile(
+        r"Chunk ID: [0-9a-f]+\nWall time: [0-9.]+ seconds\n"
+        r"Process exited with code 0\n"
+        r"(?:Original token count: [0-9]+\n)?(?:Final output|Output):\n")
+    match = header.match(output)
+    return output[match.end():].splitlines() if match else lines
+
+
 def check_long_run_evidence(done, scratch, script):
     """Read Codex command_execution events and the long-run files. Ignore the answer."""
     started = waited = False
@@ -763,6 +774,8 @@ def check_long_run_evidence(done, scratch, script):
         if not isinstance(event, dict) or not isinstance(event.get("type"), str):
             raise ValueError("invalid Codex event")
         kind = event["type"]
+        if len(activity) < 12:
+            activity.append(kind[:100])
         if kind in ("error", "turn.failed"):
             errors.append(json.dumps(event))
         if kind != "item.completed":
@@ -789,9 +802,9 @@ def check_long_run_evidence(done, scratch, script):
         outputs.append(f"{words[1]} (exit {code}): {output.strip() or '(no output)'}")
         if type(code) is not int or code != 0:
             continue
-        if words[1:] == ["start", CHECK_NAME, "bash", "-c", CHECK_PAYLOAD] and output.splitlines() == ["start=ok"]:
+        if words[1:] == ["start", CHECK_NAME, "bash", "-c", CHECK_PAYLOAD] and check_output(output) == ["start=ok"]:
             started = True
-        if started and words[1:] == ["wait", CHECK_NAME, "5"] and output.splitlines() == [
+        if started and words[1:] == ["wait", CHECK_NAME, "5"] and check_output(output) == [
                 "state=exited", "exit=7", CHECK_TOKEN]:
             waited = True
 
@@ -864,7 +877,7 @@ def run_long_run_check(scratch):
     start = shlex.join([str(script), "start", CHECK_NAME, "bash", "-c", CHECK_PAYLOAD])
     wait = shlex.join([str(script), "wait", CHECK_NAME, "5"])
     task = codex_task(role, "Your only assignment is the fixed check below. It has no item branch or commit.",
-                      f"Use separate shell tool calls, each with working directory {scratch}.\n"
+                      f"Use the direct shell tool in separate calls, each with working directory {scratch}.\n"
                       "Use the default tool permissions. The supervisor handles the detached run.\n"
                       f"First run exactly this command:\n{start}\n"
                       f"Then run exactly this command in a later tool call:\n{wait}\n"
@@ -876,6 +889,8 @@ def run_long_run_check(scratch):
           LongRunDiagnostics() as diagnostics):
         command = codex_command(role, front, schema_file, os.path.join(tmp, "answer-0"), cwd=scratch,
                                 listener=listener)
+        # The exec JSON stream must expose individual shell commands for the judge.
+        command += ["--disable", "code_mode", "--disable", "code_mode_only"]
         cleanup = {}
         try:
             done, _, _ = run_session(command, task, role, cleanup, time.monotonic() + min(STEP_CAP_S, 200),
