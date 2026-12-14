@@ -11,6 +11,7 @@ import sys
 import tempfile
 
 sys.dont_write_bytecode = True
+from checkout_env import checkout_env
 from holdout_names import HoldoutNames, fail
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -53,12 +54,12 @@ def validate(commands, check):
 
 
 def replay(tree, commands, check, main=False):
-    # Match the PATH exported by the Makefile in each checkout.
+    # Match the toolchain and module cache of the check in each checkout.
     path = subprocess.check_output(["bash", "-c", '. harness/env.sh && printf %s "$PATH"'],
                                    cwd=tree, stderr=subprocess.PIPE, text=True)
     if not path or "\n" in path:
         raise Unavailable("could not set the check environment")
-    env = dict(os.environ, PATH=path)
+    env = checkout_env(tree, dict(os.environ, PATH=path))
     results = []
     build = check["BUILD"]
     if main:

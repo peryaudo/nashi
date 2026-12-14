@@ -62,6 +62,7 @@ from stat import S_IMODE, S_ISREG
 
 sys.dont_write_bytecode = True
 
+from checkout_env import checkout_env
 from flow_common import RESUMABLE_GIT_OPERATIONS, parse_json
 from long_run_client import MAX_REQUEST, SOCKET_ENV  # harness/agent-step.md, long-run protocol v1
 
@@ -329,7 +330,7 @@ def start_long_run(request, role, deadline, sandboxed, scratch=None, diagnostics
     if not cwd.is_relative_to(worktree):
         raise ValueError("long-run must start inside the item worktree")
     script = os.path.join(ROOT, "harness", "long-run")
-    env = child_env(role)
+    env = checkout_env(worktree, child_env(role))
     env.pop(SOCKET_ENV, None)
     if scratch is not None:
         env.pop("NASHI_ITEM", None)
@@ -444,7 +445,7 @@ def run_session(command, task, role, cleanup, deadline, listener=None, *, scratc
               tempfile.TemporaryFile(mode="w+", encoding="utf-8", errors="replace") as stderr):
             stdin.write(task)
             stdin.seek(0)
-            env = child_env(role)
+            env = checkout_env(scratch or item_worktree() or ROOT, child_env(role))
             if scratch is not None:
                 env.pop("NASHI_ITEM", None)
             if listener is not None:

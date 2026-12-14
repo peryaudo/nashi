@@ -13,6 +13,7 @@ import tempfile
 
 sys.dont_write_bytecode = True
 from check_details import public_output
+from checkout_env import checkout_env
 from holdout_names import HoldoutNames
 
 
@@ -40,6 +41,7 @@ def main(item):
     if land["rebase_in_progress"](wt):
         status, fields = land["existing_rebase"]()
         return report(2, status, **fields)
+    os.environ.update(checkout_env(wt))
     branch = subprocess.check_output(["git", "symbolic-ref", "--short", "HEAD"], text=True, stderr=subprocess.PIPE)
     if branch.strip() != "item/" + slug:
         raise ValueError(f"wrong branch in {wt}")

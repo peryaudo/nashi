@@ -22,6 +22,9 @@ import sys
 import tempfile
 import time
 
+sys.dont_write_bytecode = True
+from checkout_env import checkout_env
+
 ROOT_WAIT_S = 30
 JUDGES = re.compile(r"(Makefile|tools/conform|tools/comparator/|tools/lint-integrity|\.claude/|harness/land)")
 PROTECTED = re.compile(r"(conformance/(goldens|holdout|probes)/|conformance/quarantine\.txt|api-docs/)")
@@ -254,7 +257,7 @@ def main():
     output = os.path.join(wt, ".build", "check.out")
     os.makedirs(os.path.dirname(output), exist_ok=True)
     with open(output, "w") as out:
-        status = subprocess.run(["make", "check"], cwd=wt, stdin=subprocess.DEVNULL, stdout=out, stderr=subprocess.STDOUT).returncode
+        status = subprocess.run(["make", "check"], cwd=wt, env=checkout_env(wt), stdin=subprocess.DEVNULL, stdout=out, stderr=subprocess.STDOUT).returncode
     try:
         with open(os.path.join(wt, ".build", "check-phases.json")) as f:
             answer["phases"] = json.load(f)

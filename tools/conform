@@ -245,6 +245,8 @@ sys.path.insert(0, os.path.join(HERE, "comparator"))
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), "conformance", "ProbeKit", "Linux"))
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), "conformance", "verification"))
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), "fuzz", "minimize"))
+sys.path.insert(0, os.path.join(os.path.dirname(HERE), "harness"))
+from checkout_env import checkout_env  # noqa: E402
 import compare  # noqa: E402
 import fuzzlib  # noqa: E402
 import fuzzlinux  # noqa: E402
@@ -1480,6 +1482,8 @@ def main(argv=None):
     parser.add_argument("--same-as-serial", action="store_true", help="run every probe serially and at once and compare what each settles")
     parser.add_argument("--goldens", action="store_true", help="check that every probe outside the quarantine lists has a golden of its source")
     args = parser.parse_args(argv)
+    if __name__ == "__main__":
+        os.environ.update(checkout_env(args.root or os.path.dirname(HERE)))
     if args.goldens:
         others = [name for name, value in vars(args).items() if name not in ("goldens", "root") and value != parser.get_default(name)]
         if others:

@@ -20,6 +20,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 sys.dont_write_bytecode = True
+from checkout_env import checkout_env
 from flow_common import RESUMABLE_GIT_OPERATIONS, compact, parse_json, utf16_tail
 from holdout_names import HoldoutNames
 
@@ -242,7 +243,8 @@ class Driver:
             start = time.monotonic()
             self.log(f"shell start [{directory}] {command}")
             try:
-                child = subprocess.Popen(argv, cwd=ROOT / directory, env=self.env, stdin=subprocess.DEVNULL,
+                child = subprocess.Popen(argv, cwd=ROOT / directory,
+                                         env=checkout_env(ROOT / directory, self.env), stdin=subprocess.DEVNULL,
                                          stdout=out, stderr=out, start_new_session=True)
             except OSError as error:
                 out.write(f"run-flow: the command could not be started: {error}\n".encode())

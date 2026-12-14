@@ -33,7 +33,8 @@ from unittest.mock import Mock, patch
 
 HARNESS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(HARNESS)
-COPIED = ["tools/dispatch", "tools/next-work", "tools/check", "harness/run-flow", "harness/flow_common.py", "harness/capped-command",
+COPIED = ["tools/dispatch", "tools/next-work", "tools/check", "harness/run-flow", "harness/flow_common.py",
+          "harness/checkout_env.py", "harness/capped-command",
           "harness/item", "harness/land", "harness/commit-main", "harness/check-signature", "harness/check_details.py",
           "harness/failure-origin", "harness/holdout_names.py", "harness/long_run_client.py",
           "harness/preland-lints", "harness/flows/area.py", "harness/flows/fix.py", "harness/flows/nightly.py", ".claude/hooks/pretool.py"]
@@ -853,7 +854,9 @@ class FixStartTest(Scratch):
     def setUp(self):
         super().setUp()
         self.builds = Path(self.root, "harness/state/runs/Foundation_Demo/builds")
-        write(Path(self.root, "Makefile"), 'build:\n\t@pwd >> "$$NASHI_RUN_DIR/builds"\n\t@false\ncheck:\n\ttrue\n')
+        write(Path(self.root, "Makefile"), 'build:\n\t@pwd >> "$$NASHI_RUN_DIR/builds"\n'
+              '\t@echo "$$CLANG_MODULE_CACHE_PATH" >> "$$NASHI_RUN_DIR/builds"\n'
+              '\t@false\ncheck:\n\ttrue\n')
         git(self.root, "commit", "-q", "-m", "record failed builds", "--", "Makefile")
 
     def assert_start_stopped(self, script, reason):
@@ -875,7 +878,9 @@ class FixStartTest(Scratch):
 
     def test_failed_first_build_in_the_worktree_still_goes_on(self):
         result = self.flow("fix", ARGS)
-        self.assertEqual(self.builds.read_text().splitlines(), [os.path.join(self.root, ".worktrees/Foundation_Demo")])
+        worktree = Path(self.root, ".worktrees/Foundation_Demo")
+        self.assertEqual(self.builds.read_text().splitlines(),
+                         [str(worktree), str(worktree / ".build/clang-module-cache")])
         self.assertEqual([call["role"] for call in self.calls()], ["implementer", "reviewer"])
         self.assertEqual(result["status"], "landed", result)
 
@@ -3809,7 +3814,7 @@ class AgentRunTest(ScratchDirectory):
         super().setUp()
         git(self.root, "init", "-qb", "main")
         os.makedirs(os.path.join(self.root, "harness"))
-        for name in ("agent-run", "flow_common.py", "long_run_client.py"):
+        for name in ("agent-run", "checkout_env.py", "flow_common.py", "long_run_client.py"):
             shutil.copy2(Path(HARNESS, name), Path(self.root, "harness", name))
         write(os.path.join(self.root, ".claude/agents/nashi-reviewer.md"), "---\nname: nashi-reviewer\nmodel: claude-opus-5-5\n---\n\nReview.\n")
         write(os.path.join(self.root, ".claude/agents/nashi-implementer.md"), "---\nname: nashi-implementer\nmodel: gpt-6.3-astra\nharness: codex\neffort: high\n---\n\nImplement.\n")
@@ -3978,6 +3983,7 @@ if turn < 2:
         wt = self.make_rebase(24, conflict=False)
         ran, turns, step = self.codex_turns("""
 wt = ".worktrees/harness_demo"
+assert Path(os.environ["CLANG_MODULE_CACHE_PATH"]) == Path(wt).resolve() / ".build/clang-module-cache"
 if turn == 0:
     marker = Path("executing").resolve()
     action = 'test -f "$REBASE_MARKER" || { touch "$REBASE_MARKER" && sleep 3; }'
