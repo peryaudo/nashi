@@ -296,9 +296,10 @@ in this area.
 - Compare consecutive inserts whose total size exceeds capacity, replacement with a larger
   response and lookups before subsequent inserts to determine eviction. The implementation
   rejects inserts that exceed the remaining budget.
-- `directory_visibility_first_lookup` awaits an oracle result. It records the second cache's
-  hit or miss before the writer's first lookup, and records directory existence and both
-  caches' disk usage after the store and after each lookup.
+- The area judge reports `directory_visibility_first_lookup` as quarantined, and the probe has
+  no public golden. It checks the second cache's hit or miss before the writer's first lookup,
+  directory existence, and both caches' disk usage after the store and after each lookup.
+  O16 establishes visibility only after the writer's lookup.
 - Cross-process persistence remains open. The probe interface executes a recorder callback
   inside the iOS test app. Checking persistence requires the oracle runner to launch a second
   process with access to the first launch's cache directory and carry the result back.
