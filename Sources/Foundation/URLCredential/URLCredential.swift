@@ -5,12 +5,13 @@
 // https://developer.apple.com/documentation/foundation/urlauthenticationchallenge,
 // https://developer.apple.com/documentation/foundation/urlauthenticationchallengesender and the
 // pages of their members. The Objective-C names are the ones those pages give for Objective-C.
-// URLCredential.init(trust:), init(forTrust:), init(identity:certificates:persistence:), identity
-// and URLProtectionSpace.serverTrust are in api-docs but not declared: their types SecTrust and
-// SecIdentity belong to the Security framework, which Nashi lacks (docs/known-gaps.md).
-
 import ObjectiveC
 import FoundationEssentials
+
+#if canImport(Security)
+import Security
+internal import NashiRuntime
+#endif
 
 // Version 3 keyed dictionaries observed in docs/spec/Foundation/URLCredential.md.
 private enum AuthenticationArchive {
@@ -166,6 +167,18 @@ open class URLCredential: NSObject, NSSecureCoding, NSCopying {
         storageDuration = persistence
         super.init()
     }
+
+    #if canImport(Security)
+    public init(trust: SecTrust) {
+        nashiUnimplemented("URLCredential.init(trust:)")
+    }
+
+    public init(identity: SecIdentity, certificates certArray: [Any]?, persistence: URLCredential.Persistence) {
+        nashiUnimplemented("URLCredential.init(identity:certificates:persistence:)")
+    }
+
+    open var identity: SecIdentity? { nil }
+    #endif
 
     public required init?(coder: NSCoder) {
         guard coder.allowsKeyedCoding else { return nil }
@@ -434,6 +447,12 @@ open class URLProtectionSpace: NSObject, NSSecureCoding, NSCopying {
     open func copy(with zone: NSZone? = nil) -> Any { self }
 
     open var authenticationMethod: String { fields.method }
+    #if canImport(Security)
+    open var serverTrust: SecTrust? {
+        nashiUnimplemented("URLProtectionSpace.serverTrust")
+    }
+    #endif
+
     open var distinguishedNames: [Data]? { nil }
     open var host: String { fields.host }
     open var port: Int { fields.port }
