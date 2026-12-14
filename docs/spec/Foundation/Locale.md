@@ -834,6 +834,35 @@ All probe names in this section are under `Foundation/Locale`.
 
 - `CharacterSet.contains(_:)` is in `api-docs/Foundation.json` under `Foundation/CharacterSet`. Its behavior is not specified here.
 
+## Collation under a locale (general text behavior)
+
+Sources: https://developer.apple.com/documentation/foundation/nsstring/compare(_:options:range:locale:),
+https://developer.apple.com/documentation/foundation/nsstring/localizedcompare(_:), and [Col].
+
+- What the pages state: a locale given to a comparison picks the language's rules both for
+  equality and for order (some languages put an accented letter right after its base letter,
+  others after the last letter); a nil locale means the system locale and not the user's;
+  `localizedCompare(_:)` and its case-insensitive and "standard" siblings take the current locale,
+  and a caller who wants the user's settings passes `Locale.current` explicitly.
+  `Locale.Collation` names the ordering (`standard`, `searchRules`, a `co` keyword such as
+  `phonebook`), and `collationIdentifier` / `collatorIdentifier` report it.
+- Rule for Nashi: ordering and equality of strings under a locale are general text behavior
+  (PROMPT.md §3, the text row; ADR-0155). They are the collation of the toolchain's ICU opened for
+  that locale's identifier (its `co` keyword included), with the strength and options the
+  comparison options map to. The current locale and a locale given explicitly go through the same
+  code path: the result depends only on the locale's identifier and the options, never on which
+  locale is current or whether the locale given equals the current one.
+- No Apple-specific difference is recorded for collation: none of the pages cited here states one,
+  and this memo marks none. No probe is added to find a rule for it.
+- Consequence for the probes: a public probe of this area or of another whose golden records an
+  order or an equality that the toolchain's ICU answers differently stays unchanged, unskipped and
+  failing, and `docs/known-gaps.md` names it under the area with its member and "collation"
+  as the kind of difference.
+- The identifiers, localized names and lists of collations (`Collation.availableCollations`,
+  `localizedString(forCollationIdentifier:)`, `localizedString(forCollatorIdentifier:)`) are
+  locale data of this area and stay judged by their goldens as recorded under
+  "Oracle observations".
+
 ## Not probed
 
 - Aliases and script defaults beyond U39 to U43: inputs of more than three letters that no
