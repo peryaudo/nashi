@@ -58293,7 +58293,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitinformationstorage",
-      "area": "Foundation/TypeIndex",
+      "area": "Foundation/ByteCountFormatter",
       "compileProbe": "Foundation/TypeIndex/compile_UnitInformationStorage",
       "membersTranscribed": false
     },
@@ -58635,7 +58635,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bytecountformatter",
-      "area": "Foundation/TypeIndex",
+      "area": "Foundation/ByteCountFormatter",
       "compileProbe": "Foundation/TypeIndex/compile_ByteCountFormatter",
       "membersTranscribed": false
     },
@@ -75019,6 +75019,1539 @@
       "url": "https://developer.apple.com/documentation/foundation/nssecurecoding/supportssecurecoding",
       "area": "Foundation/TimeZone",
       "compileProbe": "Foundation/TimeZone/compile_NSTimeZone_supportsSecureCoding"
+    },
+    {
+      "name": "ByteCountFormatter:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension ByteCountFormatter : CVarArg",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bytecountformatter",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "ByteCountFormatter:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension ByteCountFormatter : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bytecountformatter",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "ByteCountFormatter:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension ByteCountFormatter : CustomStringConvertible",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bytecountformatter",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "ByteCountFormatter:Equatable",
+      "kind": "conformance",
+      "declaration": "extension ByteCountFormatter : Equatable",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bytecountformatter",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "ByteCountFormatter:Hashable",
+      "kind": "conformance",
+      "declaration": "extension ByteCountFormatter : Hashable",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bytecountformatter",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "ByteCountFormatter:NSCoding",
+      "kind": "conformance",
+      "declaration": "extension ByteCountFormatter : NSCoding",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bytecountformatter",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "ByteCountFormatter:NSCopying",
+      "kind": "conformance",
+      "declaration": "extension ByteCountFormatter : NSCopying",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bytecountformatter",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "ByteCountFormatter:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension ByteCountFormatter : NSObjectProtocol",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bytecountformatter",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "ByteCountFormatter.string(fromByteCount:countStyle:)",
+      "kind": "method",
+      "declaration": "class func string(fromByteCount byteCount: Int64, countStyle: ByteCountFormatter.CountStyle) -> String",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/string(frombytecount:countstyle:)",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "ByteCountFormatter.string(fromByteCount:)",
+      "kind": "method",
+      "declaration": "func string(fromByteCount byteCount: Int64) -> String",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/string(frombytecount:)",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "ByteCountFormatter.formattingContext",
+      "kind": "property",
+      "declaration": "var formattingContext: Formatter.Context { get set }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/formattingcontext",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "ByteCountFormatter.countStyle",
+      "kind": "property",
+      "declaration": "var countStyle: ByteCountFormatter.CountStyle { get set }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/countstyle-swift.property",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "ByteCountFormatter.allowsNonnumericFormatting",
+      "kind": "property",
+      "declaration": "var allowsNonnumericFormatting: Bool { get set }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/allowsnonnumericformatting",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "ByteCountFormatter.includesActualByteCount",
+      "kind": "property",
+      "declaration": "var includesActualByteCount: Bool { get set }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/includesactualbytecount",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "ByteCountFormatter.isAdaptive",
+      "kind": "property",
+      "declaration": "var isAdaptive: Bool { get set }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/isadaptive",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "ByteCountFormatter.allowedUnits",
+      "kind": "property",
+      "declaration": "var allowedUnits: ByteCountFormatter.Units { get set }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/allowedunits",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "ByteCountFormatter.includesCount",
+      "kind": "property",
+      "declaration": "var includesCount: Bool { get set }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/includescount",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "ByteCountFormatter.includesUnit",
+      "kind": "property",
+      "declaration": "var includesUnit: Bool { get set }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/includesunit",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "ByteCountFormatter.zeroPadsFractionDigits",
+      "kind": "property",
+      "declaration": "var zeroPadsFractionDigits: Bool { get set }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/zeropadsfractiondigits",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "ByteCountFormatter.string(for:)",
+      "kind": "method",
+      "declaration": "func string(for obj: Any?) -> String?",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/string(for:)",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "ByteCountFormatter.string(from:)",
+      "kind": "method",
+      "declaration": "func string(from measurement: Measurement<UnitInformationStorage>) -> String",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/string(from:)",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "ByteCountFormatter.string(from:countStyle:)",
+      "kind": "method",
+      "declaration": "class func string(from measurement: Measurement<UnitInformationStorage>, countStyle: ByteCountFormatter.CountStyle) -> String",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/string(from:countstyle:)",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "ByteCountFormatter.Units",
+      "kind": "struct",
+      "declaration": "struct Units",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/units",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "ByteCountFormatter.Units.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: UInt)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/units/init(rawvalue:)",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "ByteCountFormatter.Units.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: UInt { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "ByteCountFormatter.Units.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "requirementOf": "SetAlgebra",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/setalgebra/init()",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "ByteCountFormatter.Units.useBytes",
+      "kind": "property",
+      "declaration": "static var useBytes: ByteCountFormatter.Units { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/units/usebytes",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "ByteCountFormatter.Units.useKB",
+      "kind": "property",
+      "declaration": "static var useKB: ByteCountFormatter.Units { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/units/usekb",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "ByteCountFormatter.Units.useMB",
+      "kind": "property",
+      "declaration": "static var useMB: ByteCountFormatter.Units { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/units/usemb",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "ByteCountFormatter.Units.useGB",
+      "kind": "property",
+      "declaration": "static var useGB: ByteCountFormatter.Units { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/units/usegb",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "ByteCountFormatter.Units.useTB",
+      "kind": "property",
+      "declaration": "static var useTB: ByteCountFormatter.Units { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/units/usetb",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "ByteCountFormatter.Units.usePB",
+      "kind": "property",
+      "declaration": "static var usePB: ByteCountFormatter.Units { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/units/usepb",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "ByteCountFormatter.Units.useEB",
+      "kind": "property",
+      "declaration": "static var useEB: ByteCountFormatter.Units { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/units/useeb",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "ByteCountFormatter.Units.useZB",
+      "kind": "property",
+      "declaration": "static var useZB: ByteCountFormatter.Units { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/units/usezb",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "ByteCountFormatter.Units.useYBOrHigher",
+      "kind": "property",
+      "declaration": "static var useYBOrHigher: ByteCountFormatter.Units { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/units/useyborhigher",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "ByteCountFormatter.Units.useAll",
+      "kind": "property",
+      "declaration": "static var useAll: ByteCountFormatter.Units { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/units/useall",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "ByteCountFormatter.Units:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension ByteCountFormatter.Units : BitwiseCopyable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/units",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "ByteCountFormatter.Units:Equatable",
+      "kind": "conformance",
+      "declaration": "extension ByteCountFormatter.Units : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/units",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "ByteCountFormatter.Units:ExpressibleByArrayLiteral",
+      "kind": "conformance",
+      "declaration": "extension ByteCountFormatter.Units : ExpressibleByArrayLiteral",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/units",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "ByteCountFormatter.Units:OptionSet",
+      "kind": "conformance",
+      "declaration": "extension ByteCountFormatter.Units : OptionSet",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/units",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "ByteCountFormatter.Units:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension ByteCountFormatter.Units : RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/units",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "ByteCountFormatter.Units:Sendable",
+      "kind": "conformance",
+      "declaration": "extension ByteCountFormatter.Units : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/units",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "ByteCountFormatter.Units:SetAlgebra",
+      "kind": "conformance",
+      "declaration": "extension ByteCountFormatter.Units : SetAlgebra",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/units",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "ByteCountFormatter.CountStyle",
+      "kind": "enum",
+      "declaration": "enum CountStyle",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/countstyle-swift.enum",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "ByteCountFormatter.CountStyle.file",
+      "kind": "case",
+      "declaration": "case file",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/countstyle-swift.enum/file",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "ByteCountFormatter.CountStyle.memory",
+      "kind": "case",
+      "declaration": "case memory",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/countstyle-swift.enum/memory",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "ByteCountFormatter.CountStyle.decimal",
+      "kind": "case",
+      "declaration": "case decimal",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/countstyle-swift.enum/decimal",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "ByteCountFormatter.CountStyle.binary",
+      "kind": "case",
+      "declaration": "case binary",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/countstyle-swift.enum/binary",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "ByteCountFormatter.CountStyle.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/countstyle-swift.enum/init(rawvalue:)",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "ByteCountFormatter.CountStyle.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "ByteCountFormatter.CountStyle:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension ByteCountFormatter.CountStyle : BitwiseCopyable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/countstyle-swift.enum",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "ByteCountFormatter.CountStyle:Equatable",
+      "kind": "conformance",
+      "declaration": "extension ByteCountFormatter.CountStyle : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/countstyle-swift.enum",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "ByteCountFormatter.CountStyle:Hashable",
+      "kind": "conformance",
+      "declaration": "extension ByteCountFormatter.CountStyle : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/countstyle-swift.enum",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "ByteCountFormatter.CountStyle:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension ByteCountFormatter.CountStyle : RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/countstyle-swift.enum",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "ByteCountFormatter.CountStyle:Sendable",
+      "kind": "conformance",
+      "declaration": "extension ByteCountFormatter.CountStyle : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/countstyle-swift.enum",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "UnitInformationStorage.bits",
+      "kind": "property",
+      "declaration": "@NSCopying class var bits: UnitInformationStorage { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitinformationstorage/bits",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "UnitInformationStorage.nibbles",
+      "kind": "property",
+      "declaration": "@NSCopying class var nibbles: UnitInformationStorage { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitinformationstorage/nibbles",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "UnitInformationStorage.bytes",
+      "kind": "property",
+      "declaration": "@NSCopying class var bytes: UnitInformationStorage { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitinformationstorage/bytes",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "UnitInformationStorage.kibibits",
+      "kind": "property",
+      "declaration": "@NSCopying class var kibibits: UnitInformationStorage { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitinformationstorage/kibibits",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "UnitInformationStorage.kibibytes",
+      "kind": "property",
+      "declaration": "@NSCopying class var kibibytes: UnitInformationStorage { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitinformationstorage/kibibytes",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "UnitInformationStorage.mebibits",
+      "kind": "property",
+      "declaration": "@NSCopying class var mebibits: UnitInformationStorage { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitinformationstorage/mebibits",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "UnitInformationStorage.mebibytes",
+      "kind": "property",
+      "declaration": "@NSCopying class var mebibytes: UnitInformationStorage { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitinformationstorage/mebibytes",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "UnitInformationStorage.gibibits",
+      "kind": "property",
+      "declaration": "@NSCopying class var gibibits: UnitInformationStorage { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitinformationstorage/gibibits",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "UnitInformationStorage.gibibytes",
+      "kind": "property",
+      "declaration": "@NSCopying class var gibibytes: UnitInformationStorage { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitinformationstorage/gibibytes",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "UnitInformationStorage.tebibits",
+      "kind": "property",
+      "declaration": "@NSCopying class var tebibits: UnitInformationStorage { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitinformationstorage/tebibits",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "UnitInformationStorage.tebibytes",
+      "kind": "property",
+      "declaration": "@NSCopying class var tebibytes: UnitInformationStorage { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitinformationstorage/tebibytes",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "UnitInformationStorage.pebibits",
+      "kind": "property",
+      "declaration": "@NSCopying class var pebibits: UnitInformationStorage { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitinformationstorage/pebibits",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "UnitInformationStorage.pebibytes",
+      "kind": "property",
+      "declaration": "@NSCopying class var pebibytes: UnitInformationStorage { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitinformationstorage/pebibytes",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "UnitInformationStorage.exbibits",
+      "kind": "property",
+      "declaration": "@NSCopying class var exbibits: UnitInformationStorage { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitinformationstorage/exbibits",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "UnitInformationStorage.exbibytes",
+      "kind": "property",
+      "declaration": "@NSCopying class var exbibytes: UnitInformationStorage { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitinformationstorage/exbibytes",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "UnitInformationStorage.zebibits",
+      "kind": "property",
+      "declaration": "@NSCopying class var zebibits: UnitInformationStorage { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitinformationstorage/zebibits",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "UnitInformationStorage.zebibytes",
+      "kind": "property",
+      "declaration": "@NSCopying class var zebibytes: UnitInformationStorage { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitinformationstorage/zebibytes",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "UnitInformationStorage.yobibits",
+      "kind": "property",
+      "declaration": "@NSCopying class var yobibits: UnitInformationStorage { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitinformationstorage/yobibits",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "UnitInformationStorage.yobibytes",
+      "kind": "property",
+      "declaration": "@NSCopying class var yobibytes: UnitInformationStorage { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitinformationstorage/yobibytes",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "UnitInformationStorage.kilobits",
+      "kind": "property",
+      "declaration": "@NSCopying class var kilobits: UnitInformationStorage { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitinformationstorage/kilobits",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "UnitInformationStorage.kilobytes",
+      "kind": "property",
+      "declaration": "@NSCopying class var kilobytes: UnitInformationStorage { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitinformationstorage/kilobytes",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "UnitInformationStorage.megabits",
+      "kind": "property",
+      "declaration": "@NSCopying class var megabits: UnitInformationStorage { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitinformationstorage/megabits",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "UnitInformationStorage.megabytes",
+      "kind": "property",
+      "declaration": "@NSCopying class var megabytes: UnitInformationStorage { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitinformationstorage/megabytes",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "UnitInformationStorage.gigabits",
+      "kind": "property",
+      "declaration": "@NSCopying class var gigabits: UnitInformationStorage { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitinformationstorage/gigabits",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "UnitInformationStorage.gigabytes",
+      "kind": "property",
+      "declaration": "@NSCopying class var gigabytes: UnitInformationStorage { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitinformationstorage/gigabytes",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "UnitInformationStorage.terabits",
+      "kind": "property",
+      "declaration": "@NSCopying class var terabits: UnitInformationStorage { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitinformationstorage/terabits",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "UnitInformationStorage.terabytes",
+      "kind": "property",
+      "declaration": "@NSCopying class var terabytes: UnitInformationStorage { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitinformationstorage/terabytes",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "UnitInformationStorage.petabits",
+      "kind": "property",
+      "declaration": "@NSCopying class var petabits: UnitInformationStorage { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitinformationstorage/petabits",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "UnitInformationStorage.petabytes",
+      "kind": "property",
+      "declaration": "@NSCopying class var petabytes: UnitInformationStorage { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitinformationstorage/petabytes",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "UnitInformationStorage.exabits",
+      "kind": "property",
+      "declaration": "@NSCopying class var exabits: UnitInformationStorage { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitinformationstorage/exabits",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "UnitInformationStorage.exabytes",
+      "kind": "property",
+      "declaration": "@NSCopying class var exabytes: UnitInformationStorage { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitinformationstorage/exabytes",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "UnitInformationStorage.zettabits",
+      "kind": "property",
+      "declaration": "@NSCopying class var zettabits: UnitInformationStorage { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitinformationstorage/zettabits",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "UnitInformationStorage.zettabytes",
+      "kind": "property",
+      "declaration": "@NSCopying class var zettabytes: UnitInformationStorage { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitinformationstorage/zettabytes",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "UnitInformationStorage.yottabits",
+      "kind": "property",
+      "declaration": "@NSCopying class var yottabits: UnitInformationStorage { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitinformationstorage/yottabits",
+      "area": "Foundation/ByteCountFormatter"
+    },
+    {
+      "name": "UnitInformationStorage.yottabytes",
+      "kind": "property",
+      "declaration": "@NSCopying class var yottabytes: UnitInformationStorage { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitinformationstorage/yottabytes",
+      "area": "Foundation/ByteCountFormatter"
     }
   ]
 }
