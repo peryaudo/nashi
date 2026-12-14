@@ -74,10 +74,11 @@ with independent inputs.
   area `Foundation/URLCache`, which `conformance/TARGET_AREAS.txt` lists. Their compile probes are
   that area's. This area only uses them in its signatures. The storage-policy observations
   U12 and U13 below were recorded by this area's probes and stay here as oracle answers.
-- `URLSessionTask` and `URLAuthenticationChallenge` appear in the signatures above. Their type
-  entries stay in `Foundation/TypeIndex`. This area declares each as an empty class (no members of
-  its own) so that the signatures compile. Their members belong to `Foundation/URLSession` and to
-  whichever item implements the authentication types.
+- `URLSessionTask` appears in the signatures above. Its type entry stays in
+  `Foundation/TypeIndex`. This area declares it as an empty class so that the signatures
+  compile. Its members belong to `Foundation/URLSession`.
+- The client signatures use `URLAuthenticationChallenge` from
+  [the URLCredential area](URLCredential.md).
 - Out of scope: how `URLSession` drives a protocol object (which class it picks, the order and
   thread of its calls, how client callbacks become delegate calls and completion values). That
   needs a loading system, and `Foundation/URLSession` (after this area) probes it. The points this
