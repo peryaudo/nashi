@@ -291,6 +291,11 @@ subscript, `insert(_:at:)` or `index(_:offsetBy…:)`; a range of one string use
 unrelated string; `index(afterCharacter: endIndex)`. Each needs a bounding probe that stays inside
 the bounds and returns normally.
 
+The public boundary probes slice at the empty range at `endIndex`, offset by exactly the
+character count, and step forward from the final character. See `d11_slice_at_end`,
+`d16_index_character_offset_to_end` and `d16_index_character_after_last`. Insertion at
+`endIndex` is already covered by `d19_insert_end`.
+
 ## Markdown
 
 D-md documents nine initializers from a `String`, `Data` or a file URL, with or without a scope,
@@ -305,8 +310,9 @@ Both target enums use the recorded `Int` raw values. `FailurePolicy` uses 0 for 
 and 2 for `inlineOnlyPreservingWhitespace`. See `markdown_failure_policy_raw_values` and
 `markdown_interpreted_syntax_raw_values`. The API inventory lists the documented
 `RawRepresentable` conformances, with compile probes requiring `RawValue == Int`. The two
-initializers of `MarkdownParsingOptions` both take only defaulted parameters, so `.init()` must
-resolve to one of them; the build of the declarations is the check.
+initializers of `MarkdownParsingOptions` both take only defaulted parameters.
+`compile_AttributedString_MarkdownParsingOptions_init_defaults` checks that `.init()` resolves
+without evaluating the initializer.
 
 ## Encoding
 
