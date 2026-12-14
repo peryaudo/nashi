@@ -33,7 +33,8 @@ takes nothing from it.
 ### Oracle coverage
 
 The first iOS 26.2 oracle run produced goldens and found the process-ending calls documented
-below. The goldens record the other observations made by that run.
+below. Later oracle runs recorded the replacement probes, including the subclass description
+with its module prefix normalized in commit 2dafa6fd3.
 
 ### Probe coverage
 
@@ -214,6 +215,8 @@ Storage policy (D-policy and its case pages)
 - U9. Task-based initialization is deferred to N10 below.
 - U10. `description_base` and `description_subclass` record the normal NSObject address form
   with `NSURLProtocol` and the module-qualified subclass name, respectively. The subclass
+  probe replaces the prefix with `<probe module>` only if it matches the module the probe was
+  compiled into. It also masks the object address. The subclass
   probe replaces its own module prefix with a placeholder and preserves the class name and
   description format.
 - U11. `object_equality` records identity equality and stable hashing within the run.

@@ -649,4 +649,3 @@ Left open under PROMPT.md §4.4 (a process item is queued only when a judge is w
   | `lists_locale_inventory_spellOut_26` | `spellOut` | `ff_Adlm_SL` |
   | `lists_locale_inventory_spellOut_27` | `spellOut` | `bs_Cyrl`, `ff_Adlm_SN` |
   | `lists_locale_inventory_spellOut_28` | `spellOut` | `bs_Cyrl_BA` |
-- 2026-12-14 `Foundation/URLProtocol/description_subclass` compares the literal subclass module name. The oracle compiles the subclass into `OracleHost` and the target compiles it into `ProbeStage`. The probe needs to record the class name relative to its own module.
