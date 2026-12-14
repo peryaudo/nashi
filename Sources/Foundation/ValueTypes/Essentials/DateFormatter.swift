@@ -33,38 +33,28 @@ open class DateFormatter: Formatter, @unchecked Sendable {
 
     @objc(initWithCoder:)
     public required init?(coder: NSCoder) {
-        guard coder.allowsKeyedCoding else {
-            nashiUnimplemented("DateFormatter.init(coder:)")
+        precondition(coder.allowsKeyedCoding, "DateFormatter requires keyed coding")
+        let object = coder.decodeObject(forKey: Archive.key)
+        let attributes: [String: Any]?
+        if let bridge = coder as? any KeyedCodingAttributeDecoder {
+            attributes = bridge.decodedAttributes(object)
+        } else {
+            attributes = object as? [String: Any]
         }
-        var length = 0
-        guard let bytes = coder.decodeBytes(forKey: Archive.key, returnedLength: &length),
-              length > 0 else { return nil }
-        let decoder = JSONDecoder()
-        decoder.nonConformingFloatDecodingStrategy = .convertFromString(
-            positiveInfinity: "Infinity", negativeInfinity: "-Infinity", nan: "NaN")
-        guard let archive = try? decoder.decode(Archive.self, from: Data(bytes: bytes, count: length)),
-              let settings = archive.settings() else { return nil }
+        guard let attributes else { return nil }
+        let settings = Archive.settings(from: attributes)
         super.init()
         held { $0 = settings }
     }
 
     @objc(encodeWithCoder:)
     open override func encode(with coder: NSCoder) {
-        guard coder.allowsKeyedCoding else {
-            nashiUnimplemented("DateFormatter.encode(with:)")
-        }
-        let archive = held { Archive($0) }
-        let encoder = JSONEncoder()
-        encoder.nonConformingFloatEncodingStrategy = .convertToString(
-            positiveInfinity: "Infinity", negativeInfinity: "-Infinity", nan: "NaN")
-        do {
-            let data = try encoder.encode(archive)
-            data.withUnsafeBytes { bytes in
-                coder.encodeBytes(bytes.bindMemory(to: UInt8.self).baseAddress,
-                                  length: bytes.count, forKey: Archive.key)
-            }
-        } catch {
-            preconditionFailure("DateFormatter could not encode its settings: \(error)")
+        precondition(coder.allowsKeyedCoding, "DateFormatter requires keyed coding")
+        let attributes = held { Archive.attributes(from: $0) }
+        if let bridge = coder as? any KeyedCodingAttributeEncoder {
+            coder.encode(bridge.encodedAttributes(attributes), forKey: Archive.key)
+        } else {
+            coder.encode(attributes, forKey: Archive.key)
         }
     }
 
@@ -300,74 +290,68 @@ open class DateFormatter: Formatter, @unchecked Sendable {
 }
 
 private extension DateFormatter {
-    // The public round trips in the DateFormatter memo establish the restored settings.
-    struct Archive: Codable {
-        static let key = "Nashi.DateFormatter.settings.v1"
+    // docs/spec/Foundation/DateFormatter.md, Coding observations.
+    enum Archive {
+        static let key = "NS.attributes"
 
-        let dateStyle: UInt
-        let timeStyle: UInt
-        let format: String?
-        let locale: Locale?
-        let calendar: Calendar?
-        let timeZone: TimeZone?
-        let lenient: Bool?
-        let symbols: [String: [String]]
-        let amSymbol: String?
-        let pmSymbol: String?
-        let defaultDate: Date?
-        let twoDigitStartDate: Date?
-        let gregorianStartDate: Date?
-        let formattingContext: Int
-        let formatterBehavior: UInt
-        let doesRelativeDateFormatting: Bool
-        let generatesCalendarDates: Bool
-
-        init(_ settings: DateFormatterState) {
-            dateStyle = settings.dateStyle.rawValue
-            timeStyle = settings.timeStyle.rawValue
-            format = settings.format
-            locale = settings.assignedLocale
-            calendar = settings.assignedCalendar
-            timeZone = settings.assignedTimeZone
-            lenient = settings.assignedLenient
-            symbols = Dictionary(uniqueKeysWithValues: settings.assignedSymbols.map { ($0.key.rawValue, $0.value) })
-            amSymbol = settings.assignedDayPeriods[0]
-            pmSymbol = settings.assignedDayPeriods[1]
-            defaultDate = settings.defaultDate
-            twoDigitStartDate = settings.assignedTwoDigitStartDate
-            gregorianStartDate = settings.assignedGregorianStartDate
-            formattingContext = settings.formattingContext.rawValue
-            formatterBehavior = settings.formatterBehavior.rawValue
-            doesRelativeDateFormatting = settings.doesRelativeDateFormatting
-            generatesCalendarDates = settings.generatesCalendarDates
+        private static func key(for symbols: ICUDateFormatter.Symbols) -> String {
+            symbols.rawValue.dropLast() + "Symbols"
         }
 
-        func settings() -> DateFormatterState? {
-            guard let dateStyle = Style(rawValue: dateStyle),
-                  let timeStyle = Style(rawValue: timeStyle),
-                  let context = Context(rawValue: formattingContext),
-                  let behavior = Behavior(rawValue: formatterBehavior) else { return nil }
-            var settings = DateFormatterState()
-            settings.dateStyle = dateStyle
-            settings.timeStyle = timeStyle
-            settings.setDateFormat(format)
-            settings.assignedLocale = locale
-            settings.assignedCalendar = calendar
-            settings.assignedTimeZone = timeZone
-            settings.assignedLenient = lenient
-            for (key, values) in symbols {
-                guard let kind = ICUDateFormatter.Symbols(rawValue: key) else { return nil }
-                settings.setSymbols(kind, values)
+        static func attributes(from settings: DateFormatterState) -> [String: Any] {
+            var attributes: [String: Any] = ["formatterBehavior": settings.formatterBehavior.rawValue]
+            if settings.dateStyle != .none { attributes["dateStyle"] = settings.dateStyle.rawValue }
+            if settings.timeStyle != .none { attributes["timeStyle"] = settings.timeStyle.rawValue }
+            if settings.formattingContext != .unknown {
+                attributes["formattingContext"] = settings.formattingContext.rawValue
             }
-            settings.setDayPeriod(0, amSymbol)
-            settings.setDayPeriod(1, pmSymbol)
-            settings.defaultDate = defaultDate
-            settings.assignedTwoDigitStartDate = twoDigitStartDate
-            settings.assignedGregorianStartDate = gregorianStartDate
-            settings.formattingContext = context
-            settings.formatterBehavior = behavior
-            settings.doesRelativeDateFormatting = doesRelativeDateFormatting
-            settings.generatesCalendarDates = generatesCalendarDates
+            if settings.doesRelativeDateFormatting { attributes["doesRelativeDateFormatting"] = true }
+            if settings.generatesCalendarDates { attributes["generatesCalendarDates"] = true }
+            attributes["dateFormat"] = settings.format
+            attributes["locale"] = settings.assignedLocale
+            attributes["calendar"] = settings.assignedCalendar
+            attributes["timeZone"] = settings.assignedTimeZone
+            attributes["lenient"] = settings.assignedLenient
+            attributes["AMSymbol"] = settings.assignedDayPeriods[0]
+            attributes["PMSymbol"] = settings.assignedDayPeriods[1]
+            attributes["defaultDate"] = settings.defaultDate
+            attributes["twoDigitStartDate"] = settings.assignedTwoDigitStartDate
+            attributes["gregorianStartDate"] = settings.assignedGregorianStartDate
+            for (kind, symbols) in settings.assignedSymbols {
+                attributes[key(for: kind)] = symbols
+            }
+            return attributes
+        }
+
+        static func settings(from attributes: [String: Any]) -> DateFormatterState {
+            var settings = DateFormatterState()
+            if let raw = attributes["dateStyle"] as? UInt, let style = Style(rawValue: raw) {
+                settings.dateStyle = style
+            }
+            if let raw = attributes["timeStyle"] as? UInt, let style = Style(rawValue: raw) {
+                settings.timeStyle = style
+            }
+            if let raw = attributes["formattingContext"] as? Int, let context = Context(rawValue: raw) {
+                settings.formattingContext = context
+            }
+            if let raw = attributes["formatterBehavior"] as? UInt, let behavior = Behavior(rawValue: raw) {
+                settings.formatterBehavior = DateFormatter.stored(behavior)
+            }
+            settings.doesRelativeDateFormatting = attributes["doesRelativeDateFormatting"] as? Bool ?? false
+            settings.generatesCalendarDates = attributes["generatesCalendarDates"] as? Bool ?? false
+            settings.setDateFormat(attributes["dateFormat"] as? String)
+            settings.assignedLocale = attributes["locale"] as? Locale
+            settings.assignedCalendar = attributes["calendar"] as? Calendar
+            settings.assignedTimeZone = attributes["timeZone"] as? TimeZone
+            settings.assignedLenient = attributes["lenient"] as? Bool
+            for kind in ICUDateFormatter.Symbols.allCases {
+                settings.setSymbols(kind, attributes[key(for: kind)] as? [String])
+            }
+            settings.setDayPeriod(0, attributes["AMSymbol"] as? String)
+            settings.setDayPeriod(1, attributes["PMSymbol"] as? String)
+            settings.defaultDate = attributes["defaultDate"] as? Date
+            settings.assignedTwoDigitStartDate = attributes["twoDigitStartDate"] as? Date
+            settings.assignedGregorianStartDate = attributes["gregorianStartDate"] as? Date
             return settings
         }
     }

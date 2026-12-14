@@ -169,3 +169,35 @@ internal func decodeDictionary(_ coder: NSCoder) -> NSDictionary? {
     guard coder.error == nil else { return nil }
     return NSDictionary(objects: values, forKeys: keys)
 }
+
+extension NSKeyedArchiver: KeyedCodingAttributeEncoder {
+    package func encodedAttributes(_ attributes: [String: Any]) -> Any {
+        let dictionary = NSMutableDictionary(capacity: attributes.count)
+        for (key, value) in attributes {
+            let object: AnyObject
+            switch value {
+            case let value as Calendar: object = NSCalendar(value)
+            case let value as Locale: object = NSLocale(localeIdentifier: value.identifier)
+            case let value as TimeZone: object = NSTimeZone.archiveObject(for: value)
+            case let value as Date: object = NSDate(timeIntervalSinceReferenceDate: value.timeIntervalSinceReferenceDate)
+            default: object = value as AnyObject
+            }
+            dictionary.setObject(object, forKey: key as NSString)
+        }
+        return dictionary
+    }
+}
+
+extension NSKeyedUnarchiver: KeyedCodingAttributeDecoder {
+    package func decodedAttributes(_ object: Any?) -> [String: Any]? {
+        guard let dictionary = object as? [String: Any] else { return nil }
+        return dictionary.mapValues { value in
+            switch value {
+            case let calendar as NSCalendar: return calendar.value
+            case let locale as NSLocale: return locale.locale
+            case let zone as NSTimeZone: return zone.value
+            default: return value
+            }
+        }
+    }
+}

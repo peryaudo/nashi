@@ -134,3 +134,12 @@ open class NSCoder: NSObject {
         decodeObject(of: [cls], forKey: key) as? T
     }
 }
+
+// Foundation's keyed coders supply the reference types for Essentials' archived attributes.
+package protocol KeyedCodingAttributeEncoder {
+    func encodedAttributes(_ attributes: [String: Any]) -> Any
+}
+
+package protocol KeyedCodingAttributeDecoder {
+    func decodedAttributes(_ object: Any?) -> [String: Any]?
+}

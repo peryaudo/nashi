@@ -655,6 +655,12 @@ Conformances of the class (no member pages under [DF])
   zone, calendar, leniency and symbols. It records the root fields and follows references
   to their entries, including the root class descriptor. Both oracle archives have
   `NSDateFormatter` as the root class and store settings through `NS.attributes`.
+  The attributes are a mutable dictionary. The fresh archive's only attribute is
+  `formatterBehavior` (integer 1040). The configured archive also stores `dateStyle`,
+  `timeStyle`, `dateFormat`, `locale`, `calendar`, `timeZone`, `lenient`,
+  `monthSymbols`, `AMSymbol`, and `PMSymbol`. Locale, calendar, and time zone are
+  archived as their Foundation reference classes. Nashi uses these fields and delegates
+  the nested reference objects to their keyed coders.
 - `coding_round_trip_settings` compares a decoded fresh formatter's environment-dependent
   settings to the original. It also records decoded behavior, context, styles, pattern,
   leniency, calendar and week rules, date overrides, relative formatting, calendar-date
@@ -689,6 +695,12 @@ a fresh formatter's object archive in `coding_round_trip_settings`.
 
 ## Not probed
 
+- The archive field names and value kinds for context, relative formatting, calendar-date
+  generation, the three date overrides, and symbol groups besides months and AM/PM.
+  `coding_round_trip_settings` and `coding_round_trip_nonfinite_overrides` establish
+  decoded values. Inspect the keyed attributes of a formatter with each of these settings
+  assigned to establish its on-disk representation. Nashi uses the property names for these
+  fields and archives date overrides as `NSDate` objects.
 - The text of `localizedString(from:dateStyle:timeStyle:)` and of a relative phrase such as the
   one for tomorrow: they depend on the current locale, time zone, and date (PROMPT.md §7.1).
 - The defaults of `locale`, `timeZone`, and `calendar` as values, for the same reason; only the
@@ -911,6 +923,9 @@ Not probed (R62):
   flag, and one that sets the format, the flag, then `false`, each recording the text, settle
   them.
 
-On 2026-12-14, `make conform FILTER=Foundation/DateFormatter` printed `public 486/486 PASS`
-on the Nashi target, including the six keyed coding round trips. The object
+On 2026-12-14, `make conform FILTER=Foundation/DateFormatter` reported 493 of 494 public
+probes passing on the Nashi target. All six original coding round trips pass. The sole failure,
+`coding_keyed_archive_layout`, compares the paired `NS.keys` and `NS.objects` arrays by position.
+The recorded trees agree when the dictionary entries are compared by key. NSDictionary.md,
+D18 and D36, describes dictionary enumeration order as undefined. The object
 `getObjectValue(_:for:range:)` stores is the `Date` bridged to the target's `NSDate`.
