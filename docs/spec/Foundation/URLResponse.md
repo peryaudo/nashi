@@ -407,6 +407,8 @@ unless an item says otherwise.
   its own. It is treated as the goldens show unregistered names are treated: O9's
   `x-custom-thing`, `X-UPPER`, `my_header` and `a-b-c` are kept as given. The goldens cite the
   registry date; a newer registry revision is a new range and needs an oracle re-run.
+  `http_header_spelling_lookup_case` asks both questions on a sample. The complete range still
+  requires the dated [IANA-F] input list.
 - U31 the extension `suggestedFilename` appends for a MIME type. No rule generates it: O3a through
   O3c show registered types that get an extension next to registered types that do not
   (`application/wasm`, `font/woff2`, `text/markdown`). So the domain must be recorded whole over a
@@ -419,13 +421,14 @@ unless an item says otherwise.
   range. A type outside [IANA-M] has no golden of its own. It is treated as the goldens show
   unregistered types are treated: O3a's `x/y` and O3b's two synthetic types leave the name
   unchanged. The goldens cite the registry date; a newer revision needs an oracle re-run.
-- U32 the two archive probes in quarantine (`plain_secure_coding_fixture_capture`,
-  `response_secure_coding_slot_values`, see N10) disagreed over three oracle runs. A repair records
-  only what every run answers alike: the key sets and the property values after a round trip,
-  and the classes of the slot objects. The raw archive bytes and anything that can differ
-  between runs (UIDs, slot order, timestamps) are left out. If no run-stable form exists, they
-  stay quarantined with that reason. Either way they do not block the area: O6 already covers
-  the round trip.
+  `plain_mime_filename_case` compares the spellings from O3 through O3c with their upper-case
+  equivalents. The complete range still requires the dated [IANA-M] input list.
+- U32 the two original archive probes disagreed over three oracle runs (see N10).
+  `response_secure_coding_class_shapes` replaces the slot traversal with sorted sets of
+  archived class names and keyed-object key sets. O6 already covers property values after a
+  round trip. The fixture capture remains quarantined because its result is the serialized
+  byte sequence, which varied across the oracle runs.
+
 
 ### URLError
 
@@ -476,8 +479,9 @@ unless an item says otherwise.
 
 Alternate inputs cover response construction and filename fallback, HTTP status acceptance,
 header spelling and lookup, content length, content type and encoding, disposition filenames,
-and URL error equality, failure URLs and reason accessors. The public set covers each of these
-behaviors. The protected coverage is under `conformance/holdout/`.
+and URL error equality, failure URLs and reason accessors. Sampled casing comparisons cover
+header spelling with opposite-case lookup and the MIME-derived extension. The public set
+covers each of these behaviors. The protected coverage is under `conformance/holdout/`.
 
 ## Oracle answers
 
@@ -737,11 +741,12 @@ Nothing recorded yet.
   registered type is Not probed. Unregistered `x-` types such as `application/x-bzip2` fall
   outside the range. They are treated as unregistered types (U31).
 - N10 O6 records archive key sets and property round trips.
-  `response_secure_coding_slot_values` and `plain_secure_coding_fixture_capture` are
-  quarantined because three oracle runs did not agree. No stable golden establishes the
-  slot values and types or supplies a fixture. A stable capture could be used as fixed input
-  to a public decode probe comparing properties on both hosts. Local round trips cannot
-  establish interchange.
+  `plain_secure_coding_fixture_capture` stays quarantined because three runs disagreed on the
+  serialized bytes. A normalized observation cannot supply the original archive as fixed decode
+  input, and local round trips cannot establish interchange.
+  `response_secure_coding_slot_values` was discarded after the same three-run failure.
+  Its replacement asks for class names and key sets without slot order or UIDs. Per-slot
+  values and archive interchange remain unverified.
 - N11 O14 records decimal strings. Probe Content-Length with a nonfinite spelling, a
   fraction, and a nonnumeric prefix to distinguish prefix parsing from strict validation.
   For reason accessors, probe boxed NaN, infinity, fractions, and integers outside Int.
