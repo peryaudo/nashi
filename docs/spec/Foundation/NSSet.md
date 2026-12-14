@@ -1249,6 +1249,8 @@ quarantined under PROMPT.md §7.2, not re-read here.
 - Z9 (`z9_null_value_forkey`): looking up the key `x` completes and returns an NSNull value.
 - Z9 (`z9_null_value_forkey_description`): looking up `description` also returns a non-nil
   NSNull value. Casting the result to `String` gives `nil`.
+- Z9 (`z9_null_value_forkey_missing`): looking up `missing` through `value(forKey:)`
+  returns a non-nil NSNull value.
 - X1 (`x1_`): 3; `a, b, c` when sorting with the `NSString.compare(_:)` selector
   (`x1_sorted_allobjects`); 4.
 - X2 (`x2_`): 1.
@@ -1525,9 +1527,8 @@ and have goldens: M3 (`m3_remove_absent`, `m3_remove_on_empty`), V3
 - Z9, the run of 2026-12-13. `value(forUndefinedKey: "missing")` sent directly to `NSNull()`
   (probe `z9_null_value_forundefinedkey`, removed). The process ended with an uncaught
   `NSUnknownKeyException`, raised by `-[NSObject valueForUndefinedKey:]` for an `NSNull`
-  receiver. Precondition: the receiver's class answers `value(forUndefinedKey:)` itself; the
-  default of `NSObject`, which raises, is what `NSNull` runs. Bounded by
-  `z9_null_value_forkey_missing` (the same receiver and key, one step short of the call),
+  receiver. On the oracle, a direct call on NSNull reaches the inherited `NSObject` handler.
+  Bounded by `z9_null_value_forkey_missing` (the same receiver and key through `value(forKey:)`),
   `z9_null_value_forkey` and `z9_null_value_forkey_description` (other keys through
   `value(forKey:)`).
 - C9. `NSMutableSet(capacity: -1)` and `NSCountedSet(capacity: -1)`, each class itself (probes
