@@ -276,12 +276,14 @@ The oracle process ended while evaluating `Range(invalidRange, in: value)` for t
 `AttributedString("abc")`, where `invalidRange` was `NSRange(location: 1, length: Int.max)`.
 The location and length must have a sum representable as an `Int`. The bounding probes
 keep the sum representable by decreasing either length or location by one, or end the
-range exactly at the end of the text with the original location.
+range exactly at the end of the text with the original location
+(`u23_nsrange_maximum_length`, `u23_nsrange_maximum_end`, `u23_nsrange_exact_end`; their goldens
+are not yet recorded). Nashi must end the process for the same input rather than return nil.
 
-Record only that the process ended, its precondition, and the bounding probes (R66). Candidates:
-an index past `endIndex` given to the range subscript, `insert(_:at:)` or `index(_:offsetBy…:)`; a
-range of one string used on another, unrelated string; `index(afterCharacter: endIndex)`. Each
-needs a bounding probe that stays inside the bounds and returns normally.
+Other candidate ends of the process, not yet observed: an index past `endIndex` given to the range
+subscript, `insert(_:at:)` or `index(_:offsetBy…:)`; a range of one string used on another,
+unrelated string; `index(afterCharacter: endIndex)`. Each needs a bounding probe that stays inside
+the bounds and returns normally.
 
 ## Markdown
 
@@ -355,9 +357,9 @@ coding uses the vendored run encoder and decoder with the Foundation scope (OSS,
   by measuring individual description lines independently of their order.
 - Exercise d28 with a scoped custom key whose converters change the value's type
   and can throw. Record both directions and the scoped error.
-- Exercise `Range.init(_:in:)` with negative location, negative length and an
-  overflowing end offset. Nashi returns nil for all three. Record whether the
-  simulator does too.
+- Exercise `Range.init(_:in:)` with a negative location and with a negative
+  length. Record whether each gives nil or ends the process. (An end offset that
+  overflows `Int` ends the process; see "Ends of the process".)
 - Bridge an NSAttributedString whose attributes change between the surrogate
   halves of a supplementary scalar. Record the resulting scalar's attributes.
 - Record the default and scoped `AttributeContainer` conversions of
@@ -381,8 +383,8 @@ Each behavior also has a public probe.
 - D-objc and U22: Use a scoped custom key whose Swift value is an `Int` and whose Objective-C
   value is an `NSString` with a prefix. Probe the two conversion directions independently,
   including a converter throwing in each direction.
-- U23: Check whether a negative UTF-16 location, a negative length, or an end offset that
-  overflows `Int` gives a nil range.
+- U23: Check whether a negative UTF-16 location or a negative length gives a nil range or
+  ends the process.
 - U21: Put a Foundation attribute boundary between the UTF-16 halves of a supplementary
   scalar. Record the Swift scalar and its attributes when both halves have different values
   and when only the trailing half has a value.
