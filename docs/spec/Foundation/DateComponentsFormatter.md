@@ -333,12 +333,25 @@ before the number in the minute label at one. The Marathi probe
 `names_short_second_marathi` records the period in the short and brief
 second labels for all sampled quantities and list lengths.
 
+`names_brief_spacing_locale_variants` records brief and short strings for
+identical single-unit inputs and an hour/minute/second list across selected
+regional variants and explicit numbering-system overrides. The complete
+strings preserve the spacing and digits needed for comparison with pinned ICU.
+The regional and numbering-system differences await oracle output.
+
 In `collapses_sweep_month_day_hebrew_reference`, the exact first month is
 retained and remainders of one through three days collapse at every sampled
 reference date. The final day before the second month collapses at all eight
 dates. The penultimate day also collapses at day 15 of Hebrew month 5, where
 both measured month lengths are 30 days. At day 1 of the same month, with
 the same measured lengths, it retains a month and 28 days.
+
+`collapses_hebrew_consecutive_long_months` measures month lengths in Hebrew
+years 5782–5784 and samples ten reference days in each month followed by
+another 30-day month, including the final day of the first month. It records
+both collapse settings at 28–34 and 55–61 elapsed days, spanning the first
+boundary and the approach to the second. The additional collapse results
+await oracle output.
 
 Date pair at the positional mask boundary. After the crash recorded below,
 `fromTo_positional_gap` keeps the same dates and fills the gap with minute.
@@ -347,9 +360,7 @@ Date pair at the positional mask boundary. After the crash recorded below,
 ## Not probed
 
 - Brief and short duration labels in locale variants outside the sweeps, and
-  plural cases beyond the sampled quantities and styles. Compare the same single-unit
-  counts and lists across regional variants of the mismatching languages and with
-  alternate numbering systems to distinguish language-wide patterns from locale variants.
+  plural cases beyond the sampled quantities and styles.
 - A general collapse rule over calendar, reference date, time zone and unit set. For
   month/day the implementation infers windows of one seventh and one fourteenth of the
   next month. For year/day it infers windows of one tenth of the next year, with the
@@ -359,8 +370,7 @@ Date pair at the positional mask boundary. After the crash recorded below,
   other reference dates for those pairs and sets of three or more units beyond those of U31
   stay open. The current proportional rule
   disagrees with `collapses_range_month_day_hebrew` at four and twenty-eight remainder
-  days. Sweep Hebrew months with two consecutive 30-day lengths at several reference
-  days and in both leap and common years, checking remainders 3–4 and 27–29.
+  days.
   For year/hour, sample remainder hours 1, 2, 22 and 23 to check the windows inferred
   from week/hour and month/hour.
 - Moving archive bytes written on one platform to the other: a probe runs on one side and
