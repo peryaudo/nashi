@@ -300,14 +300,16 @@ internal func recordKVOSelector(_ object: NSObject, _ key: NSString, _ selector:
     state(object)?.selectors[selector] = key as String
 }
 
+private func hasAutomaticKVO(_ state: ObservationState, _ key: String, _ thread: pthread_t) -> Bool {
+    guard state.suppressed[thread]?[key] == nil else { return false }
+    return state.links.contains { $0.key == key && $0.automatic && $0.registration?.active == true }
+}
+
 @_cdecl("_NashiKVOHasAutomatic")
 internal func hasAutomaticKVO(_ object: NSObject, _ key: NSString) -> Bool {
     synchronized {
-        let name = key as String
-        guard let state = state(object), state.suppressed[pthread_self()]?[name] == nil else {
-            return false
-        }
-        return state.links.contains { $0.key == name && $0.automatic && $0.registration?.active == true }
+        guard let state = state(object) else { return false }
+        return hasAutomaticKVO(state, key as String, pthread_self())
     }
 }
 
@@ -389,10 +391,10 @@ private func begin(_ object: NSObject, _ key: String, _ kind: NSKeyValueChange,
     let thread = pthread_self()
     let receptions: [Reception]? = synchronized {
         guard let state = state(object) else { return nil }
-        if automatic && state.suppressed[thread]?[key] != nil { return nil }
+        if automatic && !hasAutomaticKVO(state, key, thread) { return nil }
         var receptions: [Reception] = []
         var positions: [ObjectIdentifier: Int] = [:]
-        for link in state.links where link.key == key && (!automatic || link.automatic) {
+        for link in state.links where link.key == key {
             guard let registration = link.registration, registration.active else {
                 continue
             }
@@ -405,7 +407,7 @@ private func begin(_ object: NSObject, _ key: String, _ kind: NSKeyValueChange,
             if link.direct { receptions[index].direct = true }
             if link.rebind { receptions[index].rebind = true }
         }
-        return automatic && receptions.isEmpty ? nil : receptions
+        return receptions
     }
     guard let receptions else { return false }
     let deliveries = receptions.compactMap { reception -> Delivery? in

@@ -76,9 +76,10 @@ static void name(NSObject *object, SEL selector, type value) { \
     Class original = originalClass(object, selector); \
     IMP implementation = class_getMethodImplementation(original, selector); \
     NSString *key = _NashiKVOAutomaticKey(object, selector); \
-    BOOL notify = key && _NashiKVOBeginAutomatic(object, key, NSKeyValueChangeSetting, nil, 0, nil); \
+    BOOL notify = key && _NashiKVOHasAutomatic(object, key); \
+    if (notify) [object willChangeValueForKey:key]; \
     ((void (*)(id, SEL, type))implementation)(object, selector, value); \
-    if (notify) _NashiKVOEnd(object, key); \
+    if (notify) [object didChangeValueForKey:key]; \
 }
 
 SETTER(setObject, id)

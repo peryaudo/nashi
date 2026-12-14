@@ -332,8 +332,7 @@ say `null` for visionOS.
   separate logs to tell whether either or both registrations receive the automatic change.
 - U27. Assign through a dynamic setter on a class that overrides both public string
   notification methods and calls super. Record the hook calls and the observer's new
-  values to tell whether automatic delivery goes through the overrides. Foundation/KVO
-  also covers this behavior with a different property type in `conformance/holdout/`.
+  values to tell whether automatic delivery goes through the overrides.
 
 ## Ended the process
 
@@ -388,6 +387,9 @@ Probe IDs below refer to public goldens under `conformance/goldens/Foundation/KV
 | U21–U22 | Invalidating or dropping the token stops delivery. Repeated invalidation and invalidation after the root is gone survive. Registration and change delivery are synchronous, with the handler running on the mutating thread. | `u21_discarded_observation`, `u21_invalidate_twice`, `u21_invalidate_then_change`, `u21_invalidate_after_object_gone`, `u21_release_observation`, `u22_add_observer_synchronous`, `u22_handler_synchronous` |
 | U23 | Key-path pairs notify string registrations. Indexed pairs carry the edit kind and slice. Set union on a set property reports the inserted set, and scalar minus with only prior requested delivers removal kind before and after without reading the scalar as a set. | `u23_key_path_pair`, `u23_key_path_pair_no_change`, `u23_key_path_to_string_pair`, `u23_key_path_indexed`, `u23_key_path_indexed_removal`, `u23_key_path_set_mutation`, `u23_key_path_set_mutation_minus` |
 | U24 | Swift observation consults key-path customization for the automatic switch and dependencies. String registration does not consult the Swift automatic customization. | `u24_customization_direct`, `u24_customization_observe`, `u24_customization_affecting`, `u24_customization_string` |
+| U25 | Removing the original registration and adding its replacement during the prior callback gives neither observer the final notification for that assignment. The next assignment gives the replacement both phases. | `u25_replace_registration_during_prior` |
+| U26 | With automatic notification enabled by a string registration, a typed registration for the same key added afterward receives the automatic setting even though its customization returns false. | `u26_mixed_automatic_customization` |
+| U27 | A dynamic setter calls each override of the string notification pair once, and the observer receives the assigned value when the overrides call super. | `a7_automatic_setter_overrides` |
 | B2 | With one registration left in place, both the observer and the observed object were deallocated once the scope that held them ended. | `b2_observer_not_retained` |
 | B3 | Each registration's own context pointer came back with its notification (two keys, two contexts). A nil context came back as nil, and the context overload of removal accepted nil for that registration. | `b3_context_returned`, `b3_nil_context` |
 | B4, B6 | Removing a registration and adding the same one again gave exactly one delivery per change. After removal of one key's registration, that key gave no more calls while the other key still did; after both were removed, nothing was delivered. | `b4_add_again_after_removal`, `b6_no_calls_after_removal` |
