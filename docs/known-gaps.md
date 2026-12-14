@@ -147,24 +147,6 @@ Public probes whose golden the toolchain's Foundation does not match on Linux (F
 
 - 2026-12-13 `Foundation/NSIndexSet` ([coding](spec/Foundation/NSIndexSet.md#on-the-target)). On the saved target results, `tools/conform --results` reported 340/340 PASS and 1/1 PASS for each of the ten new `Foundation/ValueClasses` coder probes. [Open cases](spec/Foundation/NSIndexSet.md#not-probed) include a coder leaving an unkeyed field unwritten, packed negative lengths outside the first word, membership after a wrapping insertion and round trips with stored negative locations. Archive interchange with iOS remains unverified.
 
-## Foundation/SortDescriptor
-
-The Nashi target uses the toolchain's ICU collation for the pinned
-`en_US_POSIX` locale (ADR-0155 and ADR-0194). The public SortDescriptor judge
-reported these collation differences and flagged all three probes as protected
-by `conformance/PASSING.txt`. They block landing under PROMPT.md §2.3.4.
-
-- `bridge_localized_standard_width_ordering` — collation in
-  `SortDescriptor.compare(_:_:)` after bridging an `NSSortDescriptor` with
-  `localizedStandardCompare:`. Fullwidth “Ａ2” sorts before “A2” instead of
-  after it as in the golden.
-- `string_standard_forced_ordering` — collation in
-  `String.StandardComparator.localizedStandard.compare(_:_:)`. “A2” sorts
-  before “a2” instead of after it as in the golden.
-- `string_standard_width_ordering` — collation in
-  `String.StandardComparator.localizedStandard.compare(_:_:)`. Fullwidth
-  “Ａ2” sorts before “A2” instead of after it as in the golden.
-
 ## Foundation/ProcessInfo
 
 `Foundation/ProcessInfo/a5_expiring_entry_order` varies because it compares the

@@ -670,6 +670,12 @@ All probe names in this section are under `Foundation/Locale`.
   and successful decoding of the hour cycle string `h23`.
   `coding_unknown_current_discriminator` records `dataCorrupted` at the
   `current` key for an unrecognized integer discriminator.
+- U56. `coding_fixed_discriminator_foreign_identifier` decodes the payload identifier
+  `fr_FR` and yields a value equal to that fixed locale.
+  `coding_current_discriminator_foreign_identifier` and
+  `coding_autoupdating_discriminator_foreign_identifier` both decode the same payload
+  identifier to `en_US_POSIX`, with equality only to `current` and
+  `autoupdatingCurrent`, respectively, among the three locales each probe compares.
 - U26. `compile_NSLocale_supportsSecureCoding` confirms that the class property is readable
   as a `Bool`. `nslocale_secure_coding` records secure coding support, identity-preserving copy,
   and the keyed archive field `NS.identifier` for an explicitly initialized reference.
@@ -907,8 +913,9 @@ https://developer.apple.com/documentation/foundation/nsstring/localizedcompare(_
 
 ## Declarations
 
-The public target judge reported 458/458 PASS for `Foundation/Locale`, which is
-listed in `conformance/TARGET_AREAS.txt`.
+The public target judge reported 461/461 PASS for `Foundation/Locale` with the
+string comparator restored to the version on `main`. The area is listed in
+`conformance/TARGET_AREAS.txt`.
 
 On the target, `Locale`, its nested types and their members are swift-foundation's [SF], built
 from `ThirdParty/swift-foundation/` without `FOUNDATION_FRAMEWORK`. That build leaves out the

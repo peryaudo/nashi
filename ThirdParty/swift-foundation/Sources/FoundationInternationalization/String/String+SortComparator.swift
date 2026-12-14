@@ -275,6 +275,7 @@ extension SortComparator where Self == String.Comparator {
 private func compareStrings(_ lhs: String, _ rhs: String, options: String.CompareOptions, locale: Locale?) -> ComparisonResult {
     let caseInsensitive = options.contains(.caseInsensitive)
     let diacriticInsensitive = options.contains(.diacriticInsensitive)
+    let useCollation = locale != nil
 
     func prepare(_ string: String) -> String {
         var text = options.contains(.widthInsensitive) ? foldWidth(string) : string
@@ -285,7 +286,7 @@ private func compareStrings(_ lhs: String, _ rhs: String, options: String.Compar
                 text = ICU.CaseMap.caseMappingForLocale(nil)?.foldcase(text) ?? text.lowercased()
             }
         }
-        if diacriticInsensitive && locale == nil {
+        if diacriticInsensitive && !useCollation {
             text = String(String.UnicodeScalarView(text._nfd.filter { $0.properties.canonicalCombiningClass.rawValue == 0 }))
         }
         return text
@@ -294,9 +295,9 @@ private func compareStrings(_ lhs: String, _ rhs: String, options: String.Compar
     let left = prepare(lhs)
     let right = prepare(rhs)
     let lexicalOptions = options.intersection([.literal, .numeric])
-    let result = locale.flatMap {
+    let result = (useCollation ? locale.flatMap {
         collate(left, right, locale: $0, options: options)
-    } ?? left.compare(right, options: lexicalOptions)
+    } : nil) ?? left.compare(right, options: lexicalOptions)
     if result == .orderedSame && options.contains(.forcedOrdering) {
         if options.contains(.numeric) {
             let numericOrder = left.compare(right, options: [.numeric, .forcedOrdering])

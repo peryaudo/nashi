@@ -824,10 +824,9 @@ string ends at the first NUL (U44–U46, U48–U49).
 
 Files changed: `Sources/FoundationEssentials/Locale/Locale.swift`.
 
-### `localeIdentifierCollation`
+### `currentLocaleCollation`
 
-`String+SortComparator.swift` opens the toolchain ICU collator with the supplied
-locale identifier for both current and explicit locales. See
-`docs/spec/Foundation/Locale.md` (string collation).
+`String+SortComparator.swift` uses regional collation for the POSIX current
+locale. The comparison results are recorded in `docs/spec/Foundation/SortDescriptor.md`.
 
 Files changed: `Sources/FoundationInternationalization/String/String+SortComparator.swift`.
