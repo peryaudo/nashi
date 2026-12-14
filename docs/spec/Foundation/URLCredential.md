@@ -471,13 +471,14 @@ Probe IDs below are relative to `Foundation/URLCredential`.
   (`a_restore_challenge_error_user_info_integer`,
   `a_restore_challenge_error_user_info_two_strings`).
 
-## Pending boolean and floating-point user-info observations
-
-The `a_capture_xml_challenge_error_user_info_boolean` and
-`a_capture_xml_challenge_error_user_info_floating_point` probes record full keyed
-XML for single entries with `true` and `1.5`, respectively. The corresponding
-`a_restore_challenge_error_user_info_*` probes record restored user info as JSON
-to distinguish a boolean, a number, a string, or an absent entry.
+- The single boolean user-info entry encodes `true` as a plist boolean with
+  tag 1900547. The single floating-point entry encodes 1.5 as a plist real
+  with tag 1966083, the same tag used for integers
+  (`a_capture_xml_challenge_error_user_info_boolean`,
+  `a_capture_xml_challenge_error_user_info_floating_point`).
+  Decoding preserves the boolean and number as `{"retry":true}` and
+  `{"delay":1.5}` (`a_restore_challenge_error_user_info_boolean`,
+  `a_restore_challenge_error_user_info_floating_point`).
 
 ## Not probed
 
@@ -485,6 +486,10 @@ to distinguish a boolean, a number, a string, or an absent entry.
   carrying a response. The simulator runs disagreed, and the unstable probes
   were discarded. Nashi orders user-info entries by key and uses its earlier
   keyed representation for a challenge with a response.
+- The version 3 representation for nonfinite user-info numbers. Record full
+  XML and whether the restored value is NaN or has the original infinity sign
+  for separate entries containing `Double.nan` and `Double.infinity`.
+  Nashi keeps these values as plist reals.
 - Whether `.permanent` or `.synchronizable` puts the credential in the keychain at creation:
   would need reading the keychain or `URLCredentialStorage`, which this area does not cover;
   settled by a probe of `URLCredentialStorage.shared.credentials(for:)` after making such a

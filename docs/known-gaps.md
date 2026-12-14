@@ -446,7 +446,7 @@ can acquire it first. The simulator golden records `returned` followed by
 - 2026-12-14 `Foundation/URLCredential`: Simulator runs disagreed on captures
   of challenges with a response or multiple error user-info entries. Those
   unstable probes were discarded. Challenges with a response or error
-  user-info values outside strings and `Int`-representable integers use
+  user-info values outside strings and numeric scalars use
   Nashi's earlier keyed representation.
 
 

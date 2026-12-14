@@ -94,8 +94,9 @@ private enum AuthenticationArchive {
                 let value = info[key]
                 if let string = value as? String {
                     fields.append((key, NSString(string: string)))
-                } else if let integer = AuthenticationArchive.integer(value) {
-                    fields.append((key, number(integer)))
+                } else if let numeric = value as? NSNumber {
+                    let scalar = AuthenticationArchive.integer(numeric).map(number) ?? numeric
+                    fields.append((key, scalar))
                 } else {
                     return nil
                 }
@@ -109,9 +110,13 @@ private enum AuthenticationArchive {
             for (index, field) in fields.enumerated() {
                 let slot = "ix\(index)"
                 keys.append((slot, dictionary([("kind", number(2031619)), ("valu", string(field.0))])))
-                values.append((slot, dictionary([
-                    ("kind", number(field.1 is NSNumber ? 1966083 : 2031619)), ("valu", field.1),
-                ])))
+                let tag: Int
+                if let scalar = field.1 as? NSNumber {
+                    tag = scalar.isBoolean ? 1900547 : 1966083
+                } else {
+                    tag = 2031619
+                }
+                values.append((slot, dictionary([("kind", number(tag)), ("valu", field.1)])))
             }
             let count = ("count", number(fields.count))
             // The paired dictionaries traverse the same indexed slots.
@@ -574,7 +579,7 @@ open class URLAuthenticationChallenge: NSObject, NSSecureCoding {
                       let code = AuthenticationArchive.integer(fields["code"]),
                       let paired = fields["userinfo"] as? NSDictionary,
                       let info = AuthenticationArchive.unpairFields(paired) as? [String: Any],
-                      info.values.allSatisfy({ $0 is String || AuthenticationArchive.integer($0) != nil })
+                      info.values.allSatisfy({ $0 is String || $0 is NSNumber })
                 else { return nil }
                 decodedError = NSError(domain: domain, code: code, userInfo: info)
             }
