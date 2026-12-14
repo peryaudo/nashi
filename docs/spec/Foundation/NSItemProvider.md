@@ -531,6 +531,12 @@ option that rules out the representation can settle an availability query withou
 resolving that source. A load that needs to select a representation also preserves
 registration order after checking for an exact match.
 
+The public probe `contents_identifiers_media_and_documents` records the full ordered
+registration lists for `a.gif`, `a.tiff`, `a.bmp`, `a.mp3`, `a.mp4`, `a.zip` and
+`a.xml`. The public probes `item_conformance_image_types` and
+`open_in_place_conformance_image_types` query `public.image` for separate registrations
+of `public.gif` and `public.tiff`. Simulator answers for these probes are pending.
+
 Neither the archived declarations nor the oracle answers supply a complete registry for
 the simulator. In particular, an initializer that receives a filename cannot distinguish an
 unregistered tag from a missing system declaration using the available data. A conformance
