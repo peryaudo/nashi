@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 // Declarations and behavior from docs/spec/Foundation/NSAttributedString.md [AS], [ASc],
-// [ASm], [K], [EO] and the oracle answers there. Coding is outside this area.
+// [ASm], [K], [EO] and the oracle answers there.
 
 import ObjectiveC
 import FoundationEssentials
@@ -54,11 +54,52 @@ open class NSAttributedString: NSObject, NSCopying, NSMutableCopying, NSSecureCo
     open class var supportsSecureCoding: Bool { true }
 
     public required init?(coder: NSCoder) {
-        nashiUnimplemented("NSAttributedString.init(coder:)")
+        guard coder.allowsKeyedCoding else {
+            nashiUnimplemented("NSAttributedString.init(coder:)")
+        }
+        guard let text = coder.decodeObject(of: NSString.self, forKey: "NSString"),
+              let decoded = AttributeRuns(archive: coder, length: text.length) else {
+            if coder.error == nil { coder.failWithError(codingError()) }
+            return nil
+        }
+        units = text.units
+        runs = decoded
+        super.init()
     }
 
     open func encode(with coder: NSCoder) {
-        nashiUnimplemented("NSAttributedString.encode(with:)")
+        guard coder.allowsKeyedCoding else {
+            nashiUnimplemented("NSAttributedString.encode(with:)")
+        }
+        let text = self is NSMutableAttributedString ? NSMutableString(string: string) : NSString(string: string)
+        let attributes = text.length == 0 ? nil : archiveAttributes(length: text.length)
+        coder.encode(text, forKey: "NSString")
+        if let attributes {
+            coder.encode(attributes.values, forKey: "NSAttributes")
+            if let info = attributes.info {
+                coder.encode(info, forKey: "NSAttributeInfo")
+            }
+        }
+    }
+
+    private func archiveAttributes(length: Int) -> (values: NSObject, info: NSData?) {
+        let first = effectiveRun(at: 0)
+        var names: [NSString: NSString] = [:]
+        if first.range.length == length {
+            return (first.values.archiveDictionary(names: &names), nil)
+        }
+
+        var dictionaries: [Attributes] = []
+        var info: [UInt8] = []
+        forEachEffectiveRun(in: 0..<length) { values, range in
+            let slot = dictionaries.firstIndex { $0.matches(values) } ?? dictionaries.count
+            if slot == dictionaries.count { dictionaries.append(values) }
+            appendArchiveInteger(range.length, to: &info)
+            appendArchiveInteger(slot, to: &info)
+        }
+        let objects = dictionaries.map { $0.archiveDictionary(names: &names) }
+        let data = info.withUnsafeBytes { NSMutableData(bytes: $0.baseAddress, length: $0.count) }
+        return (NSMutableArray(array: objects), data)
     }
 
     open var string: String { String(decoding: units, as: UTF16.self) }

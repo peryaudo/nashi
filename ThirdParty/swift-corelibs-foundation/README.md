@@ -112,7 +112,9 @@ Of the row CFPropertyList, the codec of property lists:
 - `CFOldStylePList.swift`, from `CFOldStylePList.c` and `CFBuiltinConverters.c`
   (`NSToPrecompUnicodeTable`): the parser of the old style and of strings files;
 - `CFBinaryPList.swift`, from `CFBinaryPList.c` (the functions its header names) and `CFNumber.c`
-  (`CFNumberCreate`): the binary form, written and read;
+  (`CFNumberCreate`): the binary form, written and read. The UID object describes its reference
+  payload as observed in the archive inspections in `docs/spec/Foundation/NSCoding.md` (Y16)
+  and `docs/spec/Foundation/NSAttributedString.md` (W1–W9);
 - `CFStringEncodingNames.swift`, from `CFStringEncodingDatabase.c`
   (`__CFStringEncodingGetFromCanonicalName`, `__CFStringEncodingGetFromWindowsCodePage` and the tables
   they use), `CFStringUtilities.c` (`CFStringConvertIANACharSetNameToEncoding`) and `CFICUConverters.c`

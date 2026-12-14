@@ -27,6 +27,9 @@ internal final class KeyedArchiverUID: NSObject {
         self.value = value
         super.init()
     }
+
+    // NSCoding.md Y16 and NSAttributedString.md W1–W9 observe the reference payload.
+    override var description: String { "<CFKeyedArchiverUID>{value = \(value)}" }
 }
 
 /// The high four bits of the byte an object begins with.

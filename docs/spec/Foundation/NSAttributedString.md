@@ -700,11 +700,6 @@ No member of this area answers with one datum per point of a domain that no rule
 
 ## Archiving
 
-Added 2026-12-14 for the item whose goal is that both classes archive and unarchive with
-`NSKeyedArchiver` as iOS does. No oracle run has recorded any W item yet: everything below is
-documented behavior, a hypothesis to be confirmed, or an open question, and nothing here is an
-oracle answer.
-
 ### What the pages say
 
 - WD1. Both classes conform to `NSCoding` and `NSSecureCoding` ([AS], [MS], "Conforms To"). The
@@ -746,94 +741,41 @@ Because H4 uses the plain effective range, whether two adjacent runs with equal 
 written as one depends on A2's history; the W probes therefore build every multi-run string with
 `setAttributes(_:range:)` over disjoint ranges of a fresh mutable string, or say otherwise.
 
-### Unspecified: confirm with a probe
+### Oracle answers
 
-Common inputs: `k` is `NSAttributedString.Key("w.k")`, `j` is `NSAttributedString.Key("w.j")`.
-"Archive" means `NSKeyedArchiver.archivedData(withRootObject:requiringSecureCoding:)` with the
-flag stated (`false` where none is stated); "record the archive" means, by the means of
-observation of [NSC]: the `$top` keys, the number of `$objects`, and for each element of
-`$objects` in order its kind (string, number with its value, data with its bytes, dictionary with
-its keys sorted and for each key whether the value is a reference, a string, or a number with its
-value, array with its count), and for each class dictionary `$classname` and `$classes`. The
-root object dictionary (the one `$top`'s `root` refers to) is recorded with its keys sorted and,
-for each key, the kind of the object its reference reaches. The data under `NSAttributeInfo`, if
-present, is recorded whole as a list of bytes (its size is bounded by the run count).
-
-- W1. The empty string, archived as `NSAttributedString(string: "")` and as
-  `NSMutableAttributedString(string: "")`, insecure and secure. Record the archive. Open: whether
-  the root dictionary has only `NSString` (H2), also `NSAttributes` (an empty dictionary or an
-  empty array), or other keys; whether the text is stored as a reference to a string leaf `""`,
-  or as an `NSMutableString` or `NSString` object with a class dictionary.
-- W2. `"abc"` with no attributes (both classes). Open: whether `NSAttributes` is present with an
-  empty dictionary (H3), absent, or an array; whether `NSAttributeInfo` is present.
-- W3. One run: `NSAttributedString(string: "abc", attributes: [k: 1])` and the same with the
-  mutable class. Open: whether `NSAttributes` refers to a dictionary object (H3) whose keys are
-  the raw value `"w.k"` as a string leaf and whose value is the number 1, or to an array of one
-  dictionary with an info data `[3, 0]`; the order of the root's referenced objects in
-  `$objects` (text first or attributes first).
-- W4. Several runs with distinct dictionaries: `"abcdef"` with `[k: 1]` on (0, 2), `[k: 2]` on
-  (2, 3) and `[k: 3, j: "v"]` on (5, 1). Open: whether `NSAttributes` is an array of three
-  dictionaries in run order and the info bytes are `[2, 0, 3, 1, 1, 2]` (H4), or some other
-  layout (one entry per character, run starts in place of lengths, other key names).
-- W5. A dictionary that repeats: `"abcdef"` with `[k: 1]` on (0, 2), `[k: 2]` on (2, 2) and
-  `[k: 1]` on (4, 2). Open: whether the array holds two dictionaries and the bytes are
-  `[2, 0, 2, 1, 2, 0]` (H4), or three dictionaries with `[2, 0, 2, 1, 2, 2]`; and whether the
-  two `[k: 1]` values are one object or two in `$objects`.
-- W6. Runs without attributes: `"abcdef"` with `[k: 1]` on (2, 2) only, and with `[k: 1]` on
-  (0, 3) only. Open: whether the attribute-free runs are written as an empty dictionary in the
-  array (H4) and so take a slot, or are left out with other info bytes.
-- W7. Long runs: a text of 200 `"a"` with `[k: 1]` on (0, 130) and `[k: 2]` on (130, 70), and a
-  text of 20000 `"a"` with `[k: 1]` on (0, 16500) and `[k: 2]` on the rest. Open: whether the
-  lengths are written as in H4 (`[130, 1, 0, 70, 1]`; 16500 as `[244, 128, 1]`) or in another
-  integer form (fixed width, most significant group first).
-- W8. Class names. For the archives of W3 of both classes: the `$classname` and `$classes` of the
-  root (expected `NSAttributedString`, `NSObject` and `NSMutableAttributedString`,
-  `NSAttributedString`, `NSObject`, not documented), and the class dictionaries of the text, the
-  attribute dictionary or array, and the data (`NSString` or `NSMutableString`, `NSDictionary`
-  or `NSMutableDictionary`, `NSArray` or `NSMutableArray`, `NSData` or `NSMutableData`). Open:
-  which of each pair, and whether the two classes differ in anything but the root class.
-- W9. Kinds of text and value: the text `"é😀a"` (four UTF-16 units) with `[k: 1]` on the first
-  unit and the surrogate pair as a second run of `[k: 2]`; values of the kinds `String` `"v"`,
-  `Int` 7, `Double` 1.5, `[Int]` `[1, 2]`, `[String: Int]` `["x": 1]`, `URL`
-  `https://example.com/a` and `Date(timeIntervalSinceReferenceDate: 0)`, each alone as `[k: value]`
-  over `"ab"`. Open: whether run lengths count UTF-16 units (the pair as 2) or characters, and how
-  each value appears in `$objects` (leaf, or object with a class).
-- W10. Calls made by `encode(with:)` on a recording coder (the `RecordingCoder` of [NSC] Y10a,
-  keyed, not requiring secure coding) for the inputs of W1, W2, W3, W4 and the mutable W3. Record
-  each call in order: the method, the key, and for an object which of `NSString`, `NSArray`,
-  `NSDictionary`, `NSData`, other, `nil`. Open: the order (H1 then H3 or H4, `NSAttributes`
-  before `NSAttributeInfo`), whether the text goes through `encode(_:forKey:)` as an object or
-  through bytes, and whether the mutable class makes the same calls.
-- W11. Secure coding: `NSAttributedString.supportsSecureCoding` and
-  `NSMutableAttributedString.supportsSecureCoding` (WD2 says `true`); whether the archives of W1
-  to W4 made with `requiringSecureCoding: true` are equal bytes to those made with `false`.
-- W12. Round trip. For each input of W1 to W7 and W9, archive securely and read with
-  `NSKeyedUnarchiver.unarchivedObject(ofClass: NSAttributedString.self, from:)`. Record: whether
-  it threw (domain and code), whether the result is `nil`, `string`, `length`, the runs by the
-  longest effective range with their attributes sorted by raw value (values recorded by kind and
-  value), `isEqual(to:)` with the original, and `isKind(of: NSMutableAttributedString.self)` of
-  the result. The same for the mutable archives, read with `ofClass:
-  NSMutableAttributedString.self` and with `ofClass: NSAttributedString.self` (by [NSC] a subclass
-  passes); and an immutable archive read with `ofClass: NSMutableAttributedString.self`. Open:
-  whether the class of the result follows the archive's class name, and whether a value of the
-  `Int` 7 comes back with the `objCType` it had.
-- W13. Classes a secure decode accepts without being named. Each value of W9, and a value of the
-  probe's own class adopting `NSSecureCoding`, alone as `[k: value]` over `"ab"`, archived
-  securely and read with `unarchivedObject(ofClass: NSAttributedString.self, from:)`, then with
-  `unarchivedObject(ofClasses: [NSAttributedString.self, <the value's class>], from:)`. Open, for
-  each value: whether the first read decodes it, returns `nil`, or throws (domain and code); H5
-  says the date and the probe's class fail and the others pass. Also: whether a value class
-  failing makes the whole result fail or only drops that attribute.
-- W14. Values that are not secure: a value of the probe's own class that adopts only `NSCoding`.
-  Record: whether the archive with `requiringSecureCoding: true` throws (domain and code), and
-  whether it succeeds with `false`; then whether that archive reads with a secure
-  `unarchivedObject(ofClasses: [NSAttributedString.self, <the class>], from:)` and with an
-  unarchiver made by `init(forReadingFrom:)` with `requiresSecureCoding` set to `false` and
-  `decodeObject(forKey: NSKeyedArchiveRootObjectKey)`, recording the value's decoded state.
-- W15. Graphs. An `NSArray` of the same attributed string twice and of an equal second one, read
-  with `ofClasses: [NSArray.self, NSAttributedString.self]`: whether the first two come back as
-  one object (`===`) and the third as another; an attributed string as the value of an attribute
-  of another one, read with the same two classes named and with `NSAttributedString` alone.
+- W1–W3 and W8. Both classes write `NSString` first. The immutable archive references
+  a string leaf. The mutable archive references an `NSMutableString` object with inline
+  `NS.string`. Empty text writes no attributes. Nonempty text with one run writes an
+  `NSDictionary` under `NSAttributes`, including the empty dictionary for plain text.
+  The immutable root's hierarchy is NSAttributedString, NSObject. The mutable root prepends
+  NSMutableAttributedString. See `w1_empty_immutable_ordinary`, `w1_empty_mutable_ordinary`,
+  both `w2_plain_*` and both `w3_one_run_*`.
+- W4–W7 and W9. Multi-run archives write a mutable array of distinct immutable dictionaries
+  in first-use order under `NSAttributes`, then mutable data under `NSAttributeInfo` with
+  inline `NS.data`. Each pair in the data gives the run length in UTF-16 units and the
+  dictionary slot as unsigned base-128 integers, low groups first. Empty attribute runs also
+  occupy a slot, and repeated dictionaries reuse their slot. See both `w4_several_runs_*`,
+  `w5_repeated_dictionary`, both `w6_*`, both `w7_*` and `w9_utf16_lengths`. W4 also
+  shows a repeated key sharing its archive reference across dictionaries.
+- W9 values. String and numeric values are leaves. The tested integer has type `q` and
+  the tested double has type `d`. The tested arrays, dictionaries, dates and URLs use
+  the corresponding Foundation class records. See `w9_value_*`.
+- W10 and W11. The recording coder sees object calls in field order, including a string
+  object for both classes, and an array followed by data for several runs. Both classes
+  support secure coding. The tested empty, plain, single-run and multiple-run archives
+  have identical bytes with either secure-writing flag. See `w10_calls_*` and `w11_*`.
+- W12. The tested ordinary and secure reads preserve the decoded class, string and attributes
+  when allowed. A mutable root read as the base class remains mutable. The immutable
+  root read with a mutable class argument in `w12_immutable_as_mutable` remains immutable.
+  The implicit secure read of the date fails with Cocoa error 4864. See `w12_round_trip_*`.
+- W13 and W14. A secure read accepts the tested strings, numbers, URLs, arrays and dictionaries
+  implicitly. It accepts the date and custom secure value when explicitly allowed, and otherwise
+  fails the whole read with Cocoa error 4864. A custom NSCoding-only value can be written and read
+  ordinarily. A secure write fails with Cocoa error 4866 and a secure read fails with Cocoa error
+  4864 even when explicitly allowed. See `w13_*` and `w14_nonsecure_*`.
+- W15. Repeated references retain identity, distinct equal attributed strings remain
+  distinct, and a nested attributed string decodes when reading with the base class alone
+  or with an explicit list. See `w15_shared_references` and `w15_nested_*`.
 
 ### Not probed
 
@@ -841,10 +783,17 @@ present, is recorded whole as a list of bytes (its size is bounded by the run co
   `encode(with:)` on a coder that does not allow keyed coding has no input. [SCF] ends the process
   there; nothing is known of iOS.
 - Archives the class did not write: an `NSAttributeInfo` whose lengths add up to less or more than
-  the text, a slot past the end of the array, an `NSAttributes` of the wrong kind, a missing
-  `NSString`. The inputs that would settle each are an archive of W4 with one byte of the data or
-  one value of the root dictionary replaced, read securely; recording whether it threw, the
-  domain and code, or the result's runs.
+  the text, a zero-length run, a truncated or overflowing integer, a slot past the end of the array,
+  a missing or wrongly typed `NSAttributes`, or a missing `NSString`. The target rejects
+  these malformed nonempty archives with a decoding error. To determine the oracle response,
+  change the info bytes or a root field in a W4 archive and record the secure read's error
+  domain and code or the returned runs.
+- Implicit secure reading of other attribute classes such as NSUUID or NSSet. Repeat W13
+  with an instance of each class, first naming only NSAttributedString and then naming the
+  value class as well.
+- The order of keys for larger attribute dictionaries has no general oracle rule. To
+  distinguish enumeration order from lexical order, archive single runs with three or more
+  keys inserted in different orders and compare the ordered key and value references.
 - Attribute dictionaries whose keys are not strings: `NSAttributedString.Key` is a string type, so
   no Swift call makes one.
 
@@ -874,7 +823,9 @@ present, is recorded whole as a list of bytes (its size is bounded by the run co
 
 ### Linux results
 
-None yet for the W items.
+`make conform FILTER=Foundation/NSAttributedString` reported
+`Foundation/NSAttributedString: public 421/421 PASS` on the Nashi target, including all 73
+archiving probes.
 
 ## Boundaries and interactions of each symbol
 
@@ -923,9 +874,9 @@ item (`u27`) means every probe whose name begins with it.
 
 What the probe files of the area hold; nothing here is a statement about Apple's behavior.
 
-- Public probes are in `conformance/probes/Foundation/NSAttributedString/`: the 72 compile probes
-  the `api-docs` entries name, and 271 probes of the items above. Each probe's name begins with
-  the item it observes in lower case (`c1_`, `u27_`); the enumeration probes `e3_reverse_*` also
+- Public probes are in `conformance/probes/Foundation/NSAttributedString/`: 77 compile probes,
+  271 earlier behavior probes and 73 archiving probes. Behavior probe names begin with the item
+  they observe in lower case (`c1_`, `u27_`); the enumeration probes `e3_reverse_*` also
   observe U18 and `e3_default_joins_*` U19. By group: C (16), S (8), A (13), L (10), E (13),
   Q (6), M (26), K (7), O (4), U (145), N (11) and X (12). Every item of "Unspecified" has at least one
   public probe whose inputs make the answers it leaves open differ (`nashi-probe-author.md` R59).

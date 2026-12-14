@@ -9,6 +9,10 @@ extension NSString {
     public class var supportsSecureCoding: Bool { true }
 
     public func encode(with coder: NSCoder) {
+        if let archive = coder as? NSKeyedArchiver {
+            archive.encodeInlineString(NSString(characters: units, length: units.count), forKey: "NS.string")
+            return
+        }
         units.withUnsafeBytes { bytes in
             coder.encodeBytes(bytes.bindMemory(to: UInt8.self).baseAddress, length: bytes.count, forKey: "NS.string")
         }
@@ -18,6 +22,8 @@ extension NSString {
 @_cdecl("_NashiDecodeString")
 internal func decodeString(_ coder: NSCoder) -> NSString? {
     guard coder.containsValue(forKey: "NS.string") else { return nil }
+    if let archive = coder as? NSKeyedUnarchiver,
+       let string = archive.decodeInlineString(forKey: "NS.string") { return string }
     var length = 0
     let bytes = coder.decodeBytes(forKey: "NS.string", returnedLength: &length)
     guard length.isMultiple(of: 2), coder.error == nil else { return nil }

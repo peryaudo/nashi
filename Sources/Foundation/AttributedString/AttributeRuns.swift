@@ -78,7 +78,7 @@ internal struct AttributeRuns {
         return (runs[i].values, NSMakeRange(start(i), runs[i].end - start(i)))
     }
 
-    private mutating func append(length: Int, values: Attributes) {
+    internal mutating func append(length: Int, values: Attributes) {
         guard length > 0 else { return }
         let end = self.length + length
         if let last = runs.last, last.values.matches(values) {

@@ -147,6 +147,11 @@ open class NSKeyedUnarchiver: NSCoder {
         return n.isFinite && value.isInfinite ? corrupt(value) : value
     }
 
+    // NSCoding.md Y10. Only an inline plist string is valid in this field.
+    internal func decodeInlineString(forKey key: String) -> NSString? {
+        field(key) as? NSString
+    }
+
     private func bytes(_ key: String, _ length: UnsafeMutablePointer<Int>?) -> UnsafePointer<UInt8>? {
         length?.pointee = 0
         guard let value = field(key) else { return nil }
@@ -341,7 +346,14 @@ extension NSKeyedUnarchiver {
     }
 
     @nonobjc public static func unarchivedObject<T: NSObject & NSCoding>(ofClass cls: T.Type, from data: Data) throws -> T? {
-        try readRoot(data) { $0.decodeObject(of: cls, forKey: $1) }
+        // NSAttributedString.md W12. A mutable class argument can name the
+        // attributed-string family when the result type is its base class.
+        if T.self == NSAttributedString.self, cls == NSMutableAttributedString.self {
+            return try readRoot(data) {
+                $0.decodeObject(of: [NSAttributedString.self], forKey: $1) as? T
+            }
+        }
+        return try readRoot(data) { $0.decodeObject(of: cls, forKey: $1) }
     }
 
     @nonobjc public static func unarchivedObject(ofClasses classes: [AnyClass], from data: Data) throws -> Any? {

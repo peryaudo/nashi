@@ -280,6 +280,11 @@ open class NSKeyedArchiver: NSCoder {
         key.utf8.first == UInt8(ascii: "$") ? "$" + key : key
     }
 
+    // NSCoding.md Y10. NSMutableString stores its text as an inline plist string.
+    internal func encodeInlineString(_ string: NSString, forKey key: String) {
+        put(string, at: escaped(key))
+    }
+
     private func put(_ value: Any, at key: String) {
         precondition(finished == nil)
         scope.fields.setObject(value, forKey: key as NSString)
