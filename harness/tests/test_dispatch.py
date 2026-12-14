@@ -4834,14 +4834,23 @@ class DispatcherWatchTest(Scratch):
         events = self.watch.EventReader().read(fixtures / "dispatch-watch-2026-12-14.jsonl", 0)
         return records, events
 
+    def read_recorded_git(self, patch_text, nightly_log="", status_log=""):
+        # Substitute Git stdout only. The live reader still parses all three logs.
+        with patch.object(self.watch, "git", side_effect=[patch_text, nightly_log, status_log]) as git_log:
+            records = self.watch.git_records(self.root, "main", self.now - self.watch.LOOKBACK)
+        self.assertEqual(git_log.call_count, 3)
+        return records
+
     def test_december_14_repair_queue_replay(self):
         records, events = self.december_14_records()
+        changes, _, _ = self.read_recorded_git(records["repair_patch"])
         item = "Foundation/ThreadingQuarantined"
         key = "repeated-item:" + item
         rows = [(timestamp, row) for timestamp, row in events if row.get("item") == item]
-        changes = records["changes"]
         close, requeue = [next(row for row in changes if row["commit"].startswith(sha))
                           for sha in ("ed02cb7fa", "3dfddfc6b")]
+        self.assertEqual((close["closed"], close["queued"]), ([item], []))
+        self.assertEqual((requeue["closed"], requeue["queued"]), ([], [item]))
         ticks = sorted({timestamp for timestamp, _ in rows} | {row["at"] for row in changes})
         for now in ticks:
             at_tick = self.collect(now=now, events=[entry for entry in rows if entry[0] <= now],
@@ -4867,27 +4876,61 @@ class DispatcherWatchTest(Scratch):
 
     def test_december_14_nightly_replay(self):
         records, events = self.december_14_records()
+        backlog, commits, new_status = self.read_recorded_git(
+            records["nightly_patch"], records["nightly_log"], records["new_status_log"])
+        _, _, old_status = self.read_recorded_git("", status_log=records["old_status_log"])
+        commit, = commits
+        self.assertEqual(commit, dict(commit="029afea15eb282f412ec4f4e8d122468fc7368b9",
+                                      at=1797242764, date="2026-12-14"))
+        self.assertEqual(new_status, {key: commit[key] for key in ("at", "commit")})
         rows = [(timestamp, row) for timestamp, row in events if row["event"].startswith("nightly-")]
         start, failed, retried, recovered = rows
         key = "nightly-uncommitted:nightly"
         for count, (now, _) in enumerate(rows, 1):
-            nightlies = [record for record in records["nightlies"] if record["at"] <= now]
-            status = records["new_status"] if nightlies else records["old_status"]
-            changes = [row for row in records["nightly_backlog"] if row["at"] <= now]
+            nightlies = [record for record in commits if record["at"] <= now]
+            status = new_status if nightlies else old_status
+            changes = [row for row in backlog if row["at"] <= now]
             alarms = self.collect(now=now, events=rows[:count], changes=changes, nightlies=nightlies, status=status)
             self.assertEqual(list(alarms), [key] if count in (2, 3) else [])
             self.dispatcher.Loop().publish_alarms(alarms, [])
         alarm_event, = self.events()
-        concurrent = [row for row in records["nightly_backlog"] if row["at"] <= failed[0]]
+        concurrent = [row for row in backlog if start[0] <= row["at"] <= failed[0]]
         self.assertTrue(concurrent)
         self.assertEqual(alarm_event["alarm"]["evidence"],
                          dict(attempts=[dict(start=start[1], end=failed[1], backlog_changes=concurrent)],
-                              last_status=records["old_status"]))
+                              last_status=old_status))
         request, = self.dispatcher.Loop().inbox()
         self.assertEqual(request["alarm_id"], alarm_event["alarm_id"])
         self.assertEqual(self.dispatcher.Loop().memory["alarms"], {})
-        self.assertLess(retried[0], records["nightlies"][0]["at"])
-        self.assertLess(records["nightlies"][0]["at"], recovered[0])
+        self.assertLess(retried[0], commit["at"])
+        self.assertLess(commit["at"], recovered[0])
+
+    def test_git_records_reads_closures_and_nightly_subject_from_main(self):
+        def commit(subject, *paths):
+            git(self.root, "add", "--", *paths)
+            git(self.root, "commit", "-qm", subject, "--", *paths)
+            return git(self.root, "rev-parse", "HEAD").strip()
+
+        backlog = Path(self.root, "BACKLOG.md")
+        deleted = "- [ ] fix Demo/Deleted -- remove this line"
+        backlog.write_text(f"# Backlog\n{LINE}\n{deleted}")
+        commit("seed queue without a final newline", "BACKLOG.md")
+        backlog.write_text(f"# Backlog\n{LINE}")
+        deletion = commit("[M4][backlog] Close Demo/Deleted", "BACKLOG.md")
+        backlog.write_text(f"# Backlog\n{LINE.replace('[ ]', '[x]', 1)}")
+        checked = commit("[M4][backlog] Check off the demo", "BACKLOG.md")
+
+        status_path = "conformance/STATUS.json"
+        write(Path(self.root, status_path), "{}\n")
+        nightly = commit("[M4][nightly] Record the full run of 2026-12-14", status_path)
+        write(Path(self.root, "notes"), "retry\n")
+        commit("[M4][nightly] Record the full run of 2026-12-14 (retry pending)", "notes")
+
+        changes, nightlies, status = self.watch.git_records(self.root, "main", 0)
+        self.assertEqual([(row["commit"], row["closed"], row["queued"]) for row in changes[-2:]],
+                         [(deletion, ["Demo/Deleted"], []), (checked, [ITEM], [])])
+        self.assertEqual(status["commit"], nightly)
+        self.assertEqual(nightlies, [dict(status, date="2026-12-14")])
 
     def test_status_stays_quiet_without_due_work_and_during_normal_nightly(self):
         period = self.watch.NIGHTLY_PERIOD
