@@ -589,7 +589,22 @@ can name `SecTrust` and `SecIdentity`, as recorded in `docs/known-gaps.md`. Thes
 `compile_URLCredential_init_forTrust`, `compile_URLCredential_init_identity_certificates_persistence`,
 and `compile_URLProtectionSpace_serverTrust`.
 
-The holdout repeats public observations with other inputs for password credentials (empty
+The `a_record_calls_challenge_*` probes cover all three unstable XML cases and use
+the same inputs as the stable challenge XML captures for comparison. The recorder uses
+secure keyed coding and follows nested coding calls. It reports sorted string keys
+alongside the call trace when it receives a dictionary, and the two-entry case also
+records the sorted keys from the input error. The `a_record_root_calls_challenge_*`
+probes isolate calls by the challenge itself for the three unstable cases and the
+challenge with absent optional fields. Comparing the two traces can tell whether a
+failure occurs in the challenge's own encode call or in nested encoding.
+The existing secure round trips
+`a_restore_challenge_response_only`, `a_restore_challenge_all_members` and
+`a_restore_challenge_error_user_info_two_strings` cover the three unstable cases.
+
+The holdout also observes the coder's calls with different inputs for the absent
+optional fields, the response alone, a response with both credential and error,
+and the two-entry error. The holdout repeats public observations with other inputs
+for password credentials (empty
 strings, Unicode, persistence and certificates), invalid persistence integers, host and proxy
 fields, scheme spelling and defaults, proxy security, distinguished names, equality, copying,
 description, challenge fields and reference identity, sender replacement, and secure coding of
