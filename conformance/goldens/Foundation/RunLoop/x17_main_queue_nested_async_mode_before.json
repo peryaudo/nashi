@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/RunLoop/x17_main_queue_nested_async_mode_before",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": [1, 2, 3]
+    },
+    {
+      "key": "onMainThread",
+      "kind": "value",
+      "value": [true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "05c37dbadfd69ff60457b468a1496f57e13b64dd0815390a5adb681db988c86e"
+}

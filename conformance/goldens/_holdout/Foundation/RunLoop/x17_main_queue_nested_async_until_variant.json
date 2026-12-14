@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/RunLoop/x17_main_queue_nested_async_until_variant",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": [7, 3, 9]
+    },
+    {
+      "key": "onMainThread",
+      "kind": "value",
+      "value": [true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2dc7e2eb2ba85e0fd6945e89b70edd93805e7dcf26d2fec7b3df67cd67dcbab2"
+}

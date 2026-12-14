@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/RunLoop/x17_main_queue_async_after_until_variant",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": [7, 3]
+    },
+    {
+      "key": "onMainThread",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "91ff0ba2354d617e9c2457c4fa42cce4461888a03136d80fdb59126277138d41"
+}
