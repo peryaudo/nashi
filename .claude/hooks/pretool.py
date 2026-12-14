@@ -539,6 +539,8 @@ def directory_base(path):
 def write_operands(call):
     func = call.func
     if isinstance(func, ast.Name) and func.id == "open":
+        if read_mode(call, 1):
+            return []
         return call.args[:1] or [kw.value for kw in call.keywords if kw.arg == "file"]
     if not isinstance(func, ast.Attribute):
         return []
@@ -556,6 +558,8 @@ def write_operands(call):
         return []
     if func.attr in {"rename", "replace"}:
         return [receiver, *call.args[:1]]
+    if func.attr == "open" and read_mode(call, 0):
+        return []
     if func.attr in PATH_MUTATORS | {"open"}:
         return [receiver]
     return []
