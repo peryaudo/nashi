@@ -926,7 +926,7 @@ time.sleep(20)
         prompt = calls[1]["task"].splitlines()
         start = prompt.index("Capped command: " + json.dumps(command))
         self.assertEqual(prompt[start + 1:prompt.index("Milestone (for commit subjects): M4")],
-                         ["stopped at the one-hour limit", *tail])
+                         ["stopped at the one-hour limit", *tail, f"Goal of the item: {ARGS['goal']}"])
         records = [line.split() for line in (self.run_dir / "pids").read_text().splitlines()]
         self.assertCountEqual([role for role, _, _ in records], ["leader", "member", "detached"])
         pids = {role: (int(pid), int(group)) for role, pid, group in records}
