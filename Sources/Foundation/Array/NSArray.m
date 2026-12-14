@@ -566,6 +566,9 @@ static NSArray *arrayTakingObjects(id *objects, NSUInteger count) {
 #pragma mark Deriving
 
 - (NSArray *)arrayByAddingObject:(id)anObject {
+    if (anObject == nil) {
+        NASHI_UNIMPLEMENTED("NSArray.init(objects:count:)");
+    }
     NSUInteger count = [self count];
     if (count >= SIZE_MAX / sizeof(id)) {
         abort();
