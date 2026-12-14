@@ -633,6 +633,15 @@ def run_transcript_cases():
             failures += 1
             print(f"hook-test: FAIL Claude's runner role without agent_type: {proc.returncode} {proc.stderr.strip()}")
         for role in ("implementer", "spec-author", "probe-author"):
+            monitor = dict(at(tool("Monitor", command=shlex.join(["cat", os.path.join(stores[0], "fixture.jsonl")])),
+                              HARNESS_ITEM), hook_event_name="PreToolUse", agent_type="nashi-" + role)
+            expected_monitor = ALLOW if role == "probe-author" else DENY
+            proc = subprocess.run([sys.executable, HOOK], input=json.dumps(monitor), text=True,
+                                  capture_output=True, env=dict(env, NASHI_ROLE=role), timeout=60)
+            ran += 1
+            if proc.returncode != expected_monitor or (expected_monitor == DENY and "ADR-0195" not in proc.stderr):
+                failures += 1
+                print(f"hook-test: FAIL {role} Monitor: expected {expected_monitor}, got {proc.returncode} {proc.stderr.strip()}")
             for store in [*stores, alias]:
                 path = os.path.join(store, "fixture.jsonl")
                 sibling = os.path.join(os.path.dirname(store), os.path.basename(store) + "-notes")

@@ -15,8 +15,7 @@ other place names a role's model. The session starts in the root checkout, as ev
            .claude/hooks/codex.py, which applies the rules of .claude/hooks/pretool.py for the role.
            Codex's own sandbox stays on (writes only below the root checkout and the caches of the
            build) unless the human set NASHI_CODEX_SANDBOX=off in ~/.nashi.env; then the hook is
-           the only guard for that Codex worker. Claude Bash also uses transcript read exclusions
-           for roles without holdout access.
+           the only guard for that Codex worker.
 
   harness/agent-run --preflight   checks that every role's harness can run on this machine: its
                                   program is installed and a real Codex session can start and
@@ -200,14 +199,9 @@ def strict(schema):
 
 
 def claude_command(role, front, schema, session=None):
+    disallowed = CLAUDE_DISALLOWED if may_read_transcripts(role) else CLAUDE_DISALLOWED + ",Monitor"
     command = ["claude", "-p", "--agent", "nashi-" + role, "--permission-mode", "auto", "--output-format", "json",
-               "--disallowedTools", CLAUDE_DISALLOWED]
-    if not may_read_transcripts(role):
-        command += ["--settings", json.dumps({"sandbox": {
-            "enabled": True, "failIfUnavailable": True, "allowUnsandboxedCommands": False,
-            "autoAllowBashIfSandboxed": False,
-            "filesystem": {"denyRead": transcript_roots()},
-        }})]
+               "--disallowedTools", disallowed]
     if front.get("effort"):
         command += ["--effort", front["effort"]]
     if schema is not None:

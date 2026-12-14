@@ -104,7 +104,7 @@ BASH_TIMEOUT_MS = "240000"
 # The human changes PROMPT.md §2.1-§2.3 and nobody else does: this is the SHA-256 of its text.
 SECTION2_SHA256 = "3b2f966714ce2ab4c2ec90223d1291d1a1516b598cd9acd669624906c911c9de"
 HOOK_COMMAND = 'python3 "${CLAUDE_PROJECT_DIR}/.claude/hooks/pretool.py"'
-HOOK_TOOLS = {"Bash", "Write", "Edit", "MultiEdit", "NotebookEdit", "Read", "Grep", "Glob", "WebFetch", "WebSearch"}
+HOOK_TOOLS = {"Bash", "Monitor", "Write", "Edit", "MultiEdit", "NotebookEdit", "Read", "Grep", "Glob", "WebFetch", "WebSearch"}
 C_FAMILY = (".c", ".h", ".m", ".mm", ".cpp")
 # The fakes of PROMPT.md §8 L6, which §2.3 item 2 exempts from the stub check.
 L6_FAKES = {"CoreLocation", "UserNotifications", "StoreKit", "PhotosUI", "AVFoundation", "MapKit", "WebKit"}

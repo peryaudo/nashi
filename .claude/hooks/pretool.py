@@ -1175,6 +1175,8 @@ def main():
         deny("during a rebase resolution, use only tools scoped to the assigned paths")
     if tool == "Bash":
         check_bash(event, role)
+    elif tool == "Monitor" and transcripts_restricted(role):
+        deny("Monitor is unavailable to roles with restricted transcript access (ADR-0195).")
     elif tool in {"Write", "Edit", "MultiEdit"}:
         check_write(event, role, inp.get("file_path") or "")
     elif tool == "NotebookEdit":

@@ -140,9 +140,10 @@ exercise the worktree's own script.
 The pre-tool hooks deny access to the Claude projects directory and the Codex
 session and archive directories for roles without holdout access. They cover
 the default directories and those under `CLAUDE_CONFIG_DIR` and `CODEX_HOME`.
-The runner configures the same exclusions for Claude Bash and for Codex's
-permission profile, including commands the Codex supervisor launches through
-long-run. When the human disables the Codex sandbox, the hook still applies.
+Restricted Claude roles cannot launch Monitor. The runner configures the same
+path exclusions for Codex's permission profile, including commands the Codex
+supervisor launches through long-run. When the human disables the Codex sandbox,
+the hook still applies.
 The runner and profiler read session records outside the worker tool boundary.
 
 ## Codex supervisor protocol, version 1

@@ -6524,11 +6524,10 @@ else:
         self.assertEqual((ran.returncode, json.loads(ran.stdout)), (0, {"summary": "answer from turn 1"}), ran.stderr)
         self.assertEqual(len(turns), 2)
         first = turns[0]["argv"]
-        self.assertEqual(first[:10], ["-p", "--agent", "nashi-planner", "--permission-mode", "auto",
-                                      "--output-format", "json", "--disallowedTools",
-                                      "Agent,Task,Workflow,CronCreate,RemoteTrigger", "--settings"])
-        self.assertIs(json.loads(first[10])["sandbox"]["enabled"], True)
-        self.assertEqual(first[11:], ["--effort", "high", "--json-schema", '{"type": "object"}'])
+        self.assertEqual(first, ["-p", "--agent", "nashi-planner", "--permission-mode", "auto",
+                                 "--output-format", "json", "--disallowedTools",
+                                 "Agent,Task,Workflow,CronCreate,RemoteTrigger,Monitor", "--effort", "high",
+                                 "--json-schema", '{"type": "object"}'])
         self.assertEqual(step["session"], "09b6ddfe-e753-4100-834a-54f7dc994582")
         self.assertEqual(turns[1]["argv"], first + ["--resume", step["session"]])
         self.assertIn("Reaped process results: exit 7.", turns[1]["prompt"])
@@ -6696,17 +6695,12 @@ exit 1
         self.assertNotIn("--dangerously-bypass-approvals-and-sandbox", command)
         self.assertIn('model_reasoning_effort="high"', command)
 
-    def test_claude_spec_author_cannot_run_bash_outside_the_transcript_sandbox(self):
-        config_dir = os.path.join(self.root, "claude config")
+    def test_claude_spec_author_cannot_start_monitor(self):
         write(os.path.join(self.root, ".claude/agents/nashi-spec-author.md"),
               "---\nname: nashi-spec-author\nmodel: claude-opus-5-5\n---\n\nSpecify.\n")
-        command = self.command("spec-author", env={"CLAUDE_CONFIG_DIR": config_dir})["command"]
-        settings = json.loads(command[command.index("--settings") + 1])["sandbox"]
-        self.assertIs(settings["enabled"], True)
-        self.assertIs(settings["failIfUnavailable"], True)
-        self.assertIs(settings["allowUnsandboxedCommands"], False)
-        self.assertIn(os.path.join(config_dir, "projects"), settings["filesystem"]["denyRead"])
-        self.assertIn(os.path.join(self.root, "home", ".codex", "sessions"), settings["filesystem"]["denyRead"])
+        command = self.command("spec-author")["command"]
+        self.assertIn("Monitor", command[command.index("--disallowedTools") + 1].split(","))
+        self.assertNotIn("--settings", command)
 
     def test_the_sandbox_is_off_only_where_the_human_said_so(self):
         for env, home_line in (({"NASHI_CODEX_SANDBOX": "off"}, None), ({}, "export NASHI_CODEX_SANDBOX=off\n")):
