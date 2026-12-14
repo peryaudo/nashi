@@ -224,8 +224,9 @@ def codex_command(role, front, schema_file, answer_file, session=None, *, cwd=RO
     command += ["--disable", "code_mode", "--disable", "code_mode_only"]
     command += ["-m", front["model"], "--json", "-o", answer_file,
                 "--dangerously-bypass-hook-trust", "-c", hook]
+    # The tool shell can have a different environment from the Codex process.
+    command += ["-c", 'shell_environment_policy.set.NASHI_AGENT_SESSION="1"']
     if listener is not None:
-        # The tool shell can have a different environment from the Codex process.
         command += ["-c", f"shell_environment_policy.set.{SOCKET_ENV}={json.dumps(listener.getsockname())}"]
     if role == "implementer":
         # Use direct shell calls for long-run start and wait.
@@ -268,6 +269,7 @@ def child_env(role):
     env = {k: v for k, v in os.environ.items() if not (k == "CLAUDECODE" or k.startswith("CLAUDE_CODE_") or k in ("CLAUDE_PID", "CLAUDE_EFFORT"))}
     if role == "harness-monitor":
         env.pop("RIPGREP_CONFIG_PATH", None)
+    env.pop(SOCKET_ENV, None)
     env["NASHI_ROLE"] = role
     env["NASHI_AGENT_SESSION"] = "1"
     return env
@@ -475,21 +477,23 @@ def discard_cache(request, role, deadline, scratch):
     if (scratch is not None or len(request) != 2
             or not isinstance(request[1], str)
             or not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", request[1])):
-        return 2, "", "oracle-daemon: invalid supervised discard request"
+        return 1, "", "agent-run: invalid supervised discard request"
     worktree = item_worktree()
     if worktree is None:
-        return 2, "", "oracle-daemon: supervised discard requires an item worktree"
+        return 1, "", "agent-run: supervised discard requires an item worktree"
     try:
         done = subprocess.run([sys.executable, "-B", os.path.join(ROOT, "harness", "oracle-daemon"),
                                "--discard-cache", worktree, request[1]],
                               stdin=subprocess.DEVNULL, capture_output=True, text=True,
                               timeout=max(0.01, deadline - time.monotonic()))
     except subprocess.TimeoutExpired:
-        return 1, "", "oracle-daemon: supervised cache discard timed out"
+        return 1, "", "oracle-daemon: --discard-cache timed out"
+    except OSError as error:
+        return 1, "", f"oracle-daemon: could not start --discard-cache: {error.strerror}"
     return done.returncode, done.stdout, done.stderr
 
 
-def serve_long_run(listener, role, deadline, sandboxed, scratch=None, diagnostics=None):
+def serve_long_run(listener, role, deadline, sandboxed, scratch=None, diagnostics=None, *, allow_start=True):
     try:
         connection, _ = listener.accept()
     except BlockingIOError:
@@ -504,9 +508,11 @@ def serve_long_run(listener, role, deadline, sandboxed, scratch=None, diagnostic
             limit = min(deadline, time.monotonic() + 20)
             if isinstance(command, list) and command[:1] == ["discard-cache"]:
                 result = discard_cache(command, role, limit, scratch)
-            else:
+            elif allow_start:
                 result = start_long_run(command, role, min(deadline, time.monotonic() + 15),
                                         sandboxed, scratch, diagnostics)
+            else:
+                raise ValueError("this session only supports supervised cache discard")
         except (OSError, ValueError, RecursionError, subprocess.SubprocessError, ContinuationFailed) as error:
             result = (1, "", f"long-run: {error}\n")
         if diagnostics is not None:
@@ -534,7 +540,7 @@ def output_buffer():
                      encoding="utf-8", errors="replace")
 
 
-def run_session(command, task, role, cleanup, deadline, listener=None, *, scratch=None, diagnostics=None, pass_fds=()):
+def run_session(command, task, role, cleanup, deadline, listener=None, *, scratch=None, diagnostics=None, pass_fds=(), allow_start=True):
     enable_subreaper()
     if time.monotonic() >= deadline:
         raise subprocess.TimeoutExpired(command, STEP_CAP_S)
@@ -575,7 +581,8 @@ def run_session(command, task, role, cleanup, deadline, listener=None, *, scratc
                         except BrokenPipeError:
                             child.stdin.close()
                     if readable:
-                        serve_long_run(listener, role, deadline, sandboxed, scratch, diagnostics)
+                        serve_long_run(listener, role, deadline, sandboxed, scratch, diagnostics,
+                                       allow_start=allow_start)
             finally:
                 child.stdin.close()
                 if child.returncode is None:
@@ -661,7 +668,10 @@ def run_claude(role, front, schema, task, cleanup, deadline, saved_session=None,
     prompt = task if worker and session else worker_task(role, task)
     for turn in range(MAX_CONTINUATIONS + 1):
         command = claude_command(role, front, schema, session)
-        done, results, waited = run_session(command, prompt, role, cleanup, deadline)
+        with ExitStack() as resources:
+            listener = resources.enter_context(supervisor_socket())[1] if role == "probe-author" else None
+            done, results, waited = run_session(command, prompt, role, cleanup, deadline, listener,
+                                                allow_start=False)
         answer, reason, record = claude_answer(done, schema)
         reported_session = record.get("session")
         different_session = reported_session is not None and reported_session != session
@@ -796,12 +806,18 @@ def codex_answer(done, answer_file, schema):
 
 
 @contextmanager
-def codex_files(schema):
+def supervisor_socket():
     with (tempfile.TemporaryDirectory(prefix="nashi-agent-") as tmp,
           socket.socket(socket.AF_UNIX, socket.SOCK_SEQPACKET) as listener):
         listener.bind(os.path.join(tmp, "long-run.sock"))
         listener.listen()
         listener.setblocking(False)
+        yield tmp, listener
+
+
+@contextmanager
+def codex_files(schema):
+    with supervisor_socket() as (tmp, listener):
         schema_file = None
         if schema is not None:
             schema_file = os.path.join(tmp, "schema.json")

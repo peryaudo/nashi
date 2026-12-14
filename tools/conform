@@ -557,20 +557,29 @@ def oracle_daemon():
 
 
 def supervised_forget(path, probe_id):
-    with socket.socket(socket.AF_UNIX, socket.SOCK_SEQPACKET) as connection:
-        connection.settimeout(25)
-        connection.connect(path)
-        connection.sendall(json.dumps(["discard-cache", probe_id]).encode())
-        reply = compare.loads(connection.recv(128 * 1024).decode("utf-8"))
-    if (not isinstance(reply, list) or len(reply) != 3 or type(reply[0]) is not int
-            or not all(isinstance(value, str) for value in reply[1:])):
-        raise ValueError("invalid supervised cache discard reply")
+    step = "connect to the agent-run supervisor"
+    try:
+        with socket.socket(socket.AF_UNIX, socket.SOCK_SEQPACKET) as connection:
+            connection.settimeout(25)
+            connection.connect(path)
+            step = "send the cache discard request to agent-run"
+            connection.sendall(json.dumps(["discard-cache", probe_id]).encode())
+            step = "receive the cache discard reply from agent-run"
+            reply = compare.loads(connection.recv(128 * 1024).decode("utf-8"))
+        if (not isinstance(reply, list) or len(reply) != 3 or type(reply[0]) is not int
+                or not all(isinstance(value, str) for value in reply[1:])):
+            raise ValueError("invalid reply")
+    except (OSError, ValueError, RecursionError) as error:
+        detail = getattr(error, "strerror", None) or str(error)
+        raise judge.DiscardFailed(f"could not {step} ({detail}); nothing of the tree was changed") from None
     status, stdout, stderr = reply
     return subprocess.CompletedProcess([], status, stdout.encode(), stderr.encode())
 
 
 def forgetter(daemon, supervisor=None):
     """What judge.discard calls to have the owner of the oracle cache remove a probe's entries."""
+    operation = "agent-run supervised cache discard" if supervisor else "harness/oracle-daemon --forget"
+
     def forget(probe_id, digest):
         command = [sys.executable, "-B", daemon, "--forget", probe_id]
         if digest is not None:
@@ -591,15 +600,14 @@ def forgetter(daemon, supervisor=None):
             raise judge.ConformError("the probe is not discarded: %s" % reason)
         if done.returncode != 0:
             detail = " (%s)" % reason if reason else ""
-            raise judge.DiscardFailed("harness/oracle-daemon --forget ended with status %d%s, so nothing of the tree was changed"
-                                      % (done.returncode, detail))
+            raise judge.DiscardFailed(f"{operation} ended with status {done.returncode}{detail}, so nothing of the tree was changed")
         try:
             reply = compare.loads(done.stdout.decode("utf-8"))
             count = reply["forgotten"] if isinstance(reply, dict) and reply.keys() == {"forgotten"} else None
         except (ValueError, RecursionError):
             count = None
         if type(count) is not int or count < (1 if digest is not None else 0):
-            raise judge.DiscardFailed("harness/oracle-daemon --forget did not say how many cache entries it removed, so nothing of the tree was changed")
+            raise judge.DiscardFailed(f"{operation} did not say how many cache entries it removed, so nothing of the tree was changed")
         return count
     return forget
 
@@ -608,6 +616,15 @@ def discard(args):
     """The --discard command. Returns its exit code."""
     if args.root is not None and args.oracle_daemon is None:
         raise judge.ConformError("--discard with --root needs --oracle-daemon: which oracle cache serves another tree cannot be told")
+    supervisor = os.environ.get("NASHI_LONG_RUN_SOCKET")
+    if supervisor or os.environ.get("NASHI_AGENT_SESSION"):
+        if args.root is not None:
+            print("conform: agent-run supervised cache discard requires the session's item worktree", file=sys.stderr)
+            return DISCARD_FAILED
+        if not supervisor:
+            print("conform: cannot connect to the agent-run supervisor: NASHI_LONG_RUN_SOCKET is missing; "
+                  "nothing of the tree was changed", file=sys.stderr)
+            return DISCARD_FAILED
     daemon = os.path.abspath(args.oracle_daemon) if args.oracle_daemon is not None else oracle_daemon()
     if not os.path.isfile(daemon):
         raise judge.ConformError("there is no oracle daemon at %s, so the oracle cache cannot be cleared of the probe" % daemon)
@@ -617,7 +634,6 @@ def discard(args):
     lock = os.open(oracle, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
     try:
         fcntl.flock(lock, fcntl.LOCK_EX)
-        supervisor = os.environ.get("NASHI_LONG_RUN_SOCKET") if args.oracle_daemon is None else None
         done = judge.discard(root, args.discard, forgetter(daemon, supervisor))
     except judge.DiscardFailed as error:
         print("conform: %s" % one_line(error), file=sys.stderr)

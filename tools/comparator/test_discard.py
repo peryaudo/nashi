@@ -8,13 +8,11 @@ import json
 import os
 import runpy
 import shutil
-import socket
 import subprocess
 import sys
 import tempfile
 import time
 import unittest
-from concurrent.futures import ThreadPoolExecutor
 from types import SimpleNamespace
 from unittest.mock import patch
 
@@ -55,6 +53,12 @@ def files(root):
 
 class Case(unittest.TestCase):
     def setUp(self):
+        # These fixtures invoke the standalone command unless a test starts a session.
+        environment = patch.dict(os.environ)
+        environment.start()
+        self.addCleanup(environment.stop)
+        for variable in ("NASHI_AGENT_SESSION", "NASHI_LONG_RUN_SOCKET"):
+            os.environ.pop(variable, None)
         directory = tempfile.TemporaryDirectory()
         self.addCleanup(directory.cleanup)
         self.tree = base.Tree(os.path.join(directory.name, "tree"))
@@ -116,31 +120,63 @@ class Case(unittest.TestCase):
 
 
 class SupervisedDiscard(Case):
-    # Model the session's cache restriction even when the test runs as root. The
-    # audit hook lives only in the client, so the supervisor's daemon can write.
+    # Apply Landlock in the client only. The cache stays writable to agent-run
+    # and its daemon, even when the test itself runs as root.
     SESSION = """
+import ctypes
+import errno
 import os
 import runpy
 import sys
 
 cache, conform = sys.argv[1:3]
-cache = os.path.realpath(cache)
+libc = ctypes.CDLL(None, use_errno=True)
 
-def guard(event, args):
-    if event == 'subprocess.Popen' and args[0] != 'git':
-        raise AssertionError('session launched a cache helper: ' + str(args[0]))
-    paths = ()
-    if event == 'open' and args[2] & (os.O_WRONLY | os.O_RDWR | os.O_CREAT | os.O_TRUNC):
-        paths = args[:1]
-    elif event in ('os.remove', 'os.rmdir', 'os.mkdir', 'os.chmod', 'os.truncate'):
-        paths = args[:1]
-    elif event in ('os.rename', 'os.link', 'os.symlink'):
-        paths = args[:2]
-    for path in paths:
-        if not isinstance(path, int) and os.path.commonpath((cache, os.path.realpath(path))) == cache:
-            raise AssertionError('session attempted to modify its read-only cache: ' + str(path))
+def checked(result):
+    if result < 0:
+        code = ctypes.get_errno()
+        raise OSError(code, os.strerror(code))
+    return result
 
-sys.addaudithook(guard)
+class Ruleset(ctypes.Structure):
+    _fields_ = [("handled_access_fs", ctypes.c_uint64)]
+
+class PathBeneath(ctypes.Structure):
+    _pack_ = 1
+    _fields_ = [("allowed_access", ctypes.c_uint64), ("parent_fd", ctypes.c_int32)]
+
+# Linux x86_64 and arm64 share the Landlock syscall numbers.
+create_ruleset, add_rule, restrict_self = 444, 445, 446
+abi = checked(libc.syscall(create_ruleset, 0, 0, 1))
+# ABI 1 filesystem rights except execute and reads. ABI 3 adds truncate.
+writes = (1 << 1) | sum(1 << bit for bit in range(4, 13))
+if abi >= 3:
+    writes |= 1 << 14
+rules = Ruleset(writes)
+ruleset = checked(libc.syscall(create_ruleset, ctypes.byref(rules), ctypes.sizeof(rules), 0))
+def allow(path, rights):
+    fd = os.open(path, os.O_PATH)
+    try:
+        beneath = PathBeneath(rights, fd)
+        checked(libc.syscall(add_rule, ruleset, 1, ctypes.byref(beneath), 0))
+    finally:
+        os.close(fd)
+
+try:
+    allow(os.path.dirname(os.path.dirname(conform)), writes)
+    allow("/dev/null", 1 << 1)
+    checked(libc.prctl(38, 1, 0, 0, 0))  # PR_SET_NO_NEW_PRIVS
+    checked(libc.syscall(restrict_self, ruleset, 0))
+finally:
+    os.close(ruleset)
+
+try:
+    os.unlink(os.path.join(cache, "read-only-sentinel"))
+except PermissionError as error:
+    assert error.errno == errno.EACCES
+else:
+    raise AssertionError("the session can unlink from its oracle cache")
+
 sys.argv = sys.argv[2:]
 runpy.run_path(conform, run_name='__main__')
 """
@@ -152,49 +188,94 @@ runpy.run_path(conform, run_name='__main__')
         os.rename(self.tree.root, item)
         self.tree.root = item
         self.tree.results = self.tree.path(*judge.DEFAULT_RESULTS)
-        subprocess.run(["git", "init", "-q", "--separate-git-dir",
+        os.makedirs(self.cache)
+        self.tree.write(os.path.join(self.cache, "read-only-sentinel"), "")
+        subprocess.run(["git", "init", "-q", "-b", "main", "--separate-git-dir",
                         os.path.join(self.main, ".git"), item], check=True, timeout=5)
+        subprocess.run(["git", "-C", item, "-c", "user.name=test", "-c", "user.email=t@example.invalid",
+                        "commit", "-q", "--allow-empty", "-m", "fixture"], check=True, timeout=5)
         os.makedirs(self.tree.path("tools"))
         shutil.copy(os.path.join(REPO, "tools", "conform"), self.tree.path("tools", "conform"))
         # The daemon imports judge from tools/comparator under the root checkout.
         os.mkdir(os.path.join(self.main, "tools"))
         os.symlink(os.path.join(REPO, "tools", "comparator"), os.path.join(self.main, "tools", "comparator"))
 
-    def supervised_discard(self, role):
+    def session_command(self):
+        return [sys.executable, "-B", "-c", self.SESSION, self.cache,
+                self.tree.path("tools", "conform"), "--discard", "M/A/p"]
+
+    def supervised_discard(self, role, *, connected=True, harness_name="claude"):
         harness = os.path.join(REPO, "harness")
         with patch.object(sys, "path", [harness, *sys.path]):
-            serve = runpy.run_path(os.path.join(harness, "agent-run"))["serve_long_run"]
+            runner = runpy.run_path(os.path.join(harness, "agent-run"))["run_claude"].__globals__
         paths = ["tools/comparator", "conformance/ProbeKit/Linux", "conformance/verification", "fuzz/minimize", "harness"]
-        socket_path = os.path.join(self.main, "discard.sock")
-        conform = self.tree.path("tools", "conform")
-        with socket.socket(socket.AF_UNIX, socket.SOCK_SEQPACKET) as listener:
-            listener.bind(socket_path)
-            listener.listen()
-            listener.settimeout(5)
-            with patch.dict(serve.__globals__, ROOT=self.main), patch.dict(os.environ, NASHI_ITEM="harness/discard-test"):
-                env = dict(os.environ, NASHI_LONG_RUN_SOCKET=socket_path,
-                           PYTHONPATH=os.pathsep.join(os.path.join(REPO, path) for path in paths))
-                with ThreadPoolExecutor(max_workers=1) as pool:
-                    served = pool.submit(serve, listener, role, time.monotonic() + 10, True)
-                    done = subprocess.run([sys.executable, "-B", "-c", self.SESSION, self.cache,
-                                           conform, "--discard", "M/A/p"], cwd=self.tree.root,
-                                          env=env, capture_output=True, text=True, timeout=15)
-                    served.result()
-        return done.returncode, done.stdout, done.stderr
+        with patch.dict(runner, ROOT=self.main), patch.dict(
+                os.environ, NASHI_ITEM="harness/discard-test",
+                PYTHONPATH=os.pathsep.join(os.path.join(REPO, path) for path in paths)):
+            command = self.session_command()
+            deadline = time.monotonic() + 15
+            def answer(done, *args):
+                return (done.returncode, done.stdout, done.stderr), "", {}
+
+            if connected and role == "probe-author":
+                if harness_name == "claude":
+                    with patch.dict(runner, claude_command=lambda *args: command, claude_answer=answer):
+                        result, _, _ = runner["run_claude"](role, {}, None, "discard a probe", {}, deadline, worker=True)
+                else:
+                    with patch.dict(runner, codex_command=lambda *args, **kwargs: command,
+                                    codex_answer=answer, codex_task=lambda *args: "discard a probe"):
+                        result, _, _ = runner["run_codex"](role, {}, "", None, "", {}, deadline)
+                return result
+            with runner["supervisor_socket"]() as (_, listener):
+                done, _, _ = runner["run_session"](command, "", role, {}, deadline, listener if connected else None)
+            return done.returncode, done.stdout, done.stderr
+
+    def test_worker_without_supervisor_cannot_discard_directly(self):
+        self.quarantined("M/A/p")
+        self.cached("M/A/p")
+        before = files(self.tree.root), files(self.cache)
+        self.assertEqual(self.supervised_discard("probe-author", connected=False), (
+            5, "", "conform: cannot connect to the agent-run supervisor: NASHI_LONG_RUN_SOCKET is missing; "
+            "nothing of the tree was changed\n"))
+        self.assertEqual((files(self.tree.root), files(self.cache)), before)
+
+    def test_supervisor_rejects_an_ineligible_oracle_answer(self):
+        probe = "M/A/p"
+        self.tree.probe(probe, golden=None, actual=1)
+        with open(self.tree.source(probe)) as source:
+            self.cached(probe, status="build_error", source=source.read())
+        before = files(self.tree.root), files(self.cache)
+        self.assertEqual(self.supervised_discard("probe-author"), (
+            2, "", "conform: the probe is not discarded: the last oracle answer was a build error\n"))
+        self.assertEqual((files(self.tree.root), files(self.cache)), before)
 
     def test_probe_author_discards_through_the_daemon(self):
         self.quarantined("M/A/p")
-        removed = self.cached("M/A/p")
+        removed = [self.cached("M/A/p"), self.cached("M/A/p", source="// older source\n")]
         self.cached("M/A/kept")
         expected = files(self.cache)
-        del expected[removed]
+        for entry in removed:
+            del expected[entry]
         self.assertEqual(self.supervised_discard("probe-author"), (
             0, "conform: the quarantined probe is discarded: its source is removed, its line of "
-            "conformance/quarantine.txt is removed, and the oracle cache held 1 entry of it; "
+            "conformance/quarantine.txt is removed, and the oracle cache held 2 entries of it; "
             "STATUS.json counts it until the next recorded run\n", ""))
         self.assertEqual(files(self.cache), expected)
         self.assertFalse(os.path.lexists(self.tree.source("M/A/p")))
         self.assertEqual(self.tree.read(*judge.QUARANTINE_FILE), "")
+
+    def test_codex_probe_author_discards_a_crashed_probe(self):
+        probe = "M/A/p"
+        self.tree.probe(probe, golden=None)
+        with open(self.tree.source(probe)) as source:
+            removed = self.cached(probe, status="crash", source=source.read())
+        expected = files(self.cache)
+        del expected[removed]
+        self.assertEqual(self.supervised_discard("probe-author", harness_name="codex"), (
+            0, "conform: the probe is discarded: its source and 1 oracle cache entry are removed; "
+            "STATUS.json counts it until the next recorded run\n", ""))
+        self.assertEqual(files(self.cache), expected)
+        self.assertFalse(os.path.lexists(self.tree.source(probe)))
 
     def test_implementer_cannot_discard_through_the_daemon(self):
         self.quarantined("M/A/p")
@@ -210,7 +291,7 @@ runpy.run_path(conform, run_name='__main__')
         self.tree.write(os.path.join(self.cache, broken), "broken\n")
         before = files(self.tree.root), files(self.cache)
         self.assertEqual(self.supervised_discard("probe-author"), (
-            5, "", "conform: harness/oracle-daemon --forget ended with status 1 (nothing was forgotten: "
+            5, "", "conform: agent-run supervised cache discard ended with status 1 (nothing was forgotten: "
             f"oracle/cache/{broken}: the cache entry is not JSON (Expecting value)), so nothing of the tree was changed\n"))
         self.assertEqual((files(self.tree.root), files(self.cache)), before)
 
@@ -224,7 +305,7 @@ runpy.run_path(conform, run_name='__main__')
                                    '            raise PermissionError(13, "Permission denied", path)'))
         before = files(self.tree.root), files(self.cache)
         self.assertEqual(self.supervised_discard("probe-author"), (
-            5, "", "conform: harness/oracle-daemon --forget ended with status 1 "
+            5, "", "conform: agent-run supervised cache discard ended with status 1 "
             "(0 of the probe's 1 cache entries were removed and the next could not be unlinked "
             f"(oracle/cache/{entry}: Permission denied); run the command again), so nothing of the tree was changed\n"))
         self.assertEqual((files(self.tree.root), files(self.cache)), before)

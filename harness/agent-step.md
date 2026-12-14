@@ -151,7 +151,7 @@ supervisor launches through long-run. When the human disables the Codex sandbox,
 the hook still applies.
 The runner and profiler read session records outside the worker tool boundary.
 
-## Codex supervisor protocol, version 1
+## Session supervisor protocol, version 1
 
 The runner gives a Codex session a private Unix sequenced-packet socket in
 `NASHI_LONG_RUN_SOCKET`. A `long-run start` sends one UTF-8 JSON packet of
@@ -165,7 +165,11 @@ includes these workers and the runner reaps them before continuing or
 returning an answer. `harness/tests/test_long_run.py` exercises the exchange
 through separate tool calls and verifies cleanup at the step deadline.
 
-For `tools/conform --discard`, the same socket accepts
+The runner also gives Claude probe-author sessions this socket for discard requests.
+In a worker session, a missing or unavailable socket stops the discard with a
+diagnostic.
+
+For `tools/conform --discard`, the socket accepts
 `["discard-cache", "<Module>/<Area>/<name>"]` from the probe author of an item.
 The reply has the same shape as a start reply. The supervisor runs the root
 checkout's oracle daemon with the session's assigned worktree while the
