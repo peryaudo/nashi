@@ -307,8 +307,9 @@ Public probes whose golden the toolchain's Foundation does not match on Linux (F
   probe executable supplies no main-bundle identifier, which blocks the application-domain
   assertions in `forced_keys`, `persistent_app_after_removal`, `persistent_names`,
   `storage_application`, `suite_init_bundle`, `suite_search`, and `volatile_app`.
-  The `storage_application` golden also records a nil value from the plist read. Its read and
-  decode outcomes need separate records to establish what was on disk.
+  The expanded `storage_application` golden finds the written value in the persistent domain
+  before and after synchronization. The bundle-identifier plist decodes successfully and
+  contains no entry for the new key at either point. Nashi currently writes it to that plist.
 
 - 2026-12-14 `Foundation/Bundle` (listed in `conformance/TARGET_AREAS.txt`): the public probe `class_bundle_uikit_identifier` names `UIView`, which Nashi's UIKit declares in M5; it stays unchanged and fails to compile on the target until then, and every other public probe of the area is expected to pass there. Its golden records the identifier `com.apple.UIKitCore` (memo A-C9).
 - 2026-11-30 `M4/foundation-value-types` (ADR-0041): Nashi's `Foundation` for the target now exports swift-foundation (`Data`, `Date`, `URL`, `URLComponents`, `TimeZone`, `Locale`, `Calendar`, `JSONEncoder`, `JSONDecoder`, the property-list coders, `UUID`, `Decimal`, `IndexPath`, `AttributedString`, the format styles, `FileManager`, `ProcessInfo`) and the C library. Not yet provided, each checked by compiling `import Foundation` and the name for the target:

@@ -373,10 +373,11 @@ Probe names below are relative to the public Foundation/UserDefaults area.
   It recommends `init()` for the former. The API entries record the compiler-reported availability.
 - U22. The two storage probes record an existing preferences directory at entry, a binary plist
   at the expected path before and after synchronize, and its continued existence after removal.
-  The suite plist contained the written value. The earlier application probe read a binary plist
-  header and recorded nil for the string lookup after synchronization. That record leaves decode
-  failure, a missing key, and an unexpected value type indistinguishable. The expanded
-  `storage_application` probe awaits a fresh oracle result.
+  The suite plist contained the written value. Before and after synchronization,
+  `storage_application` finds the new string via `persistentDomain(forName:)` and successfully
+  decodes the bundle-identifier plist as a dictionary with no entry for the new key. This differs
+  from the location described in D28 for the tested write. The probe does not locate a file
+  containing the new key. Nashi currently writes it to the bundle-identifier plist (D28).
 - U23. `object_copy` records an immutable copy of the array and shared identity across reads.
 - D22 (replacement). `persistent_replacement_synchronized` records that, after synchronizing,
   the named suite initially has no persistent domain, the first write exposes both keys, and a
