@@ -16,11 +16,9 @@ extension NSCharacterSet {
             let text = units.withUnsafeBufferPointer {
                 NSString(characters: $0.baseAddress!, length: $0.count)
             }
-            if let archiver = coder as? NSKeyedArchiver {
-                archiver.encodeInlineString(text, forKey: "NSString")
-            } else {
-                coder.encode(text, forKey: "NSStringObject")
-            }
+            encodeText(text, with: coder)
+        case .empty:
+            encodeText(NSString(string: ""), with: coder)
         default:
             let bitmap = value.bitmapRepresentation
             if coder is NSKeyedArchiver {
@@ -35,13 +33,24 @@ extension NSCharacterSet {
         if writesInversion && value.isInverted { coder.encode(true, forKey: "NSIsInverted") }
     }
 
+    private func encodeText(_ text: NSString, with coder: NSCoder) {
+        if let archiver = coder as? NSKeyedArchiver {
+            archiver.encodeInlineString(text, forKey: "NSString")
+        } else {
+            coder.encode(text, forKey: "NSStringObject")
+        }
+    }
+
+    private static func decodeBuiltin(from coder: NSCoder, key: String) -> CharacterSet? {
+        let identifier = coder.decodeInteger(forKey: key)
+        guard identifier <= CharacterSet.Predefined.newlines.rawValue else { return nil }
+        return CharacterSet.Predefined(rawValue: identifier)?.set
+    }
+
     static func decodedValue(from coder: NSCoder) -> CharacterSet {
         var result: CharacterSet?
         if coder.containsValue(forKey: "NSBuiltinID") {
-            let identifier = coder.decodeInteger(forKey: "NSBuiltinID")
-            if identifier <= CharacterSet.Predefined.newlines.rawValue {
-                result = CharacterSet.Predefined(rawValue: identifier)?.set
-            }
+            result = decodeBuiltin(from: coder, key: "NSBuiltinID")
         } else if coder.containsValue(forKey: "NSRange") {
             let packed = UInt64(bitPattern: coder.decodeInt64(forKey: "NSRange"))
             let location = Int(packed >> 32)
@@ -56,6 +65,11 @@ extension NSCharacterSet {
         } else if coder.containsValue(forKey: "NSStringObject") {
             if let text = coder.decodeObject(of: NSString.self, forKey: "NSStringObject") {
                 result = CharacterSet(units: text.units)
+            }
+        } else if coder.containsValue(forKey: "NSBuiltinID2") {
+            result = decodeBuiltin(from: coder, key: "NSBuiltinID2")
+            if coder.containsValue(forKey: "NSIsInverted2"), coder.decodeBool(forKey: "NSIsInverted2") {
+                result?.invert()
             }
         } else if coder.containsValue(forKey: "NSBitmap") {
             var length = 0

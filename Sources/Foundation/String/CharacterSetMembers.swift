@@ -30,15 +30,16 @@ extension CharacterSet: SetAlgebra, Hashable {
     }
 
     public mutating func remove(charactersIn range: Range<Unicode.Scalar>) {
-        subtract(CharacterSet(charactersIn: range))
+        removeRange(CharacterSet(charactersIn: range))
     }
 
     public mutating func remove(charactersIn range: ClosedRange<Unicode.Scalar>) {
-        subtract(CharacterSet(charactersIn: range))
+        removeRange(CharacterSet(charactersIn: range))
     }
 
     public mutating func remove(charactersIn string: String) {
-        subtract(CharacterSet(charactersIn: string))
+        let units = string._bridgeToObjectiveC().units
+        subtract(CharacterSet(units: units, projectingMixedString: false))
     }
 
     @discardableResult
@@ -143,7 +144,7 @@ extension CharacterSet: ReferenceConvertible {
     public typealias ReferenceType = NSCharacterSet
 
     public func _bridgeToObjectiveC() -> NSCharacterSet {
-        bridgesAsMutable ? NSMutableCharacterSet(value: self) : NSCharacterSet(value: self)
+        bridgedReference()
     }
 
     public static func _forceBridgeFromObjectiveC(_ input: NSCharacterSet, result: inout CharacterSet?) {

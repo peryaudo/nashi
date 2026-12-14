@@ -14,7 +14,11 @@ public var NSOpenStepUnicodeReservedBase: Int { 0xF400 }
 
 @objc(NSCharacterSet)
 open class NSCharacterSet: NSObject, NSCopying, NSMutableCopying, NSSecureCoding {
-    var value: CharacterSet
+    weak var bridgeOwner: CharacterSet.BridgeCache?
+
+    var value: CharacterSet {
+        willSet { bridgeOwner?.forget(self) }
+    }
 
     public override init() {
         value = CharacterSet()
@@ -175,7 +179,7 @@ open class NSMutableCharacterSet: NSCharacterSet {
     }
 
     open func removeCharacters(in aRange: NSRange) {
-        value.subtract(CharacterSet(range: aRange))
+        value.removeRange(CharacterSet(range: aRange))
     }
 
     open func addCharacters(in aString: String) {

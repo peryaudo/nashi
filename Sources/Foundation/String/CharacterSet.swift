@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import FoundationEssentials
+internal import Synchronization
 
 public struct CharacterSet: Sendable {
     static let limit = 0x110000
@@ -49,6 +50,39 @@ public struct CharacterSet: Sendable {
     var representation: Representation = .empty
     var isInverted = false
     var bridgesAsMutable = false
+    private var storedPlanes: UInt32 = 0
+    private var retainedStringPlanes: UInt32 = 0
+
+    final class BridgeCache: Sendable {
+        fileprivate let reference = Mutex<NSCharacterSet?>(nil)
+
+        func forget(_ object: NSCharacterSet) {
+            reference.withLock { reference in
+                if reference === object { reference = nil }
+            }
+        }
+    }
+
+    private var bridgeCache = BridgeCache()
+
+    func bridgedReference() -> NSCharacterSet {
+        if bridgesAsMutable { return NSMutableCharacterSet(value: self) }
+        return bridgeCache.reference.withLock { reference in
+            if let reference { return reference }
+            var snapshot = self
+            snapshot.bridgeCache = BridgeCache()
+            let object: NSCharacterSet
+            if case .string = representation {
+                object = NSMutableCharacterSet(value: snapshot)
+            } else {
+                object = NSCharacterSet(value: snapshot)
+            }
+            object.bridgeOwner = bridgeCache
+            reference = object
+            return object
+        }
+    }
+
     // Sparse string sets stay small. Dense sets use a copy-on-write Unicode-domain bitmap.
     private enum Membership: Sendable {
         case points(Set<UInt32>)
@@ -73,7 +107,7 @@ public struct CharacterSet: Sendable {
         self.init(units: string._bridgeToObjectiveC().units)
     }
 
-    init(units: [UInt16]) {
+    init(units: [UInt16], projectingMixedString: Bool = true) {
         var points = Set<UInt32>()
         var index = 0
         while index < units.count {
@@ -85,14 +119,16 @@ public struct CharacterSet: Sendable {
         // planes. See the mixed-string bitmap and range-removal observations in memo Q3.
         let hasBMP = points.contains { $0 <= 0xFFFF }
         let hasSupplementary = points.contains { $0 > 0xFFFF }
-        let usesBMPProjection = hasBMP && hasSupplementary
+        let usesBMPProjection = projectingMixedString && hasBMP && hasSupplementary
         if usesBMPProjection {
             points = Self.bmpProjection(of: points)
-        } else if hasSupplementary && points.count > 1 {
-            points.formUnion(Self.bmpProjection(of: points))
         }
         membership = .points(points)
-        if !units.isEmpty { representation = .string(units, usesBMPProjection: usesBMPProjection) }
+        if !hasBMP, points.count == 1, let point = points.first {
+            representation = .range(Int(point)..<(Int(point) + 1))
+        } else if !units.isEmpty {
+            representation = .string(units, usesBMPProjection: usesBMPProjection)
+        }
     }
 
     private static func bmpProjection(of points: Set<UInt32>) -> Set<UInt32> {
@@ -102,11 +138,15 @@ public struct CharacterSet: Sendable {
     func projectedStringOperand(_ operand: Self) -> Self {
         guard !isInverted, !operand.isInverted,
               case .string(_, usesBMPProjection: true) = representation,
-              case .string = operand.representation,
               case .points(let points) = operand.membership else { return operand }
-        var projected = operand
-        projected.membership = .points(Self.bmpProjection(of: points))
-        return projected
+        switch operand.representation {
+        case .string, .range:
+            var projected = operand
+            projected.membership = .points(Self.bmpProjection(of: points))
+            return projected
+        default:
+            return operand
+        }
     }
 
     init(predefined: Predefined, ranges: [Int]) {
@@ -173,10 +213,12 @@ public struct CharacterSet: Sendable {
 
     public mutating func invert() {
         membership = .bitmap(words.map { ~$0 })
+        bridgeCache = BridgeCache()
         isInverted.toggle()
     }
 
     public var isEmpty: Bool {
+        guard retainedStringPlanes == 0 else { return false }
         switch membership {
         case .points(let points): return points.isEmpty
         case .bitmap(let words): return words.allSatisfy { $0 == 0 }
@@ -223,6 +265,7 @@ public struct CharacterSet: Sendable {
             let plane = Int(bytes[offset])
             precondition(plane != 0)
             if plane <= 16 {
+                storedPlanes |= UInt32(1) << plane
                 let start = plane * width / 8
                 words.replaceSubrange(start..<(start + width / 8), with: load(offset + 1, width))
             }
@@ -242,7 +285,8 @@ public struct CharacterSet: Sendable {
         } else {
             emitsAllPlanes = false
         }
-        for plane in UInt8(0)...16 where plane == 0 || emitsAllPlanes || hasMember(inPlane: plane) {
+        for plane in UInt8(0)...16 where plane == 0 || emitsAllPlanes ||
+            (storedPlanes | retainedStringPlanes) & (UInt32(1) << plane) != 0 || hasMember(inPlane: plane) {
             if plane != 0 { data.append(plane) }
             let start = Int(plane) * Self.planeBytes / 8
             for word in words[start..<(start + Self.planeBytes / 8)] {
@@ -259,8 +303,23 @@ public struct CharacterSet: Sendable {
         let result = zip(left, right).map { operation($0, $1) }
         guard result != left else { return }
         membership = .bitmap(result)
+        bridgeCache = BridgeCache()
         representation = .bitmap
         isInverted = false
+    }
+
+    mutating func removeRange(_ other: Self) {
+        guard !other.isEmpty else { return }
+        if !isInverted, case .string = representation,
+           case .range(let range) = other.representation, range.upperBound > 0x10000 {
+            // Supplementary range mutation promotes string storage and retains its blocks.
+            for plane in UInt8(1)...16 where hasMember(inPlane: plane) {
+                retainedStringPlanes |= UInt32(1) << plane
+            }
+            representation = .bitmap
+            bridgeCache = BridgeCache()
+        }
+        subtract(other)
     }
 
     @discardableResult
@@ -284,6 +343,7 @@ public struct CharacterSet: Sendable {
     }
 
     private mutating func mutatePoint(_ scalar: UInt32, inserting: Bool) {
+        bridgeCache = BridgeCache()
         switch membership {
         case .points(var points):
             if inserting { points.insert(scalar) } else { points.remove(scalar) }

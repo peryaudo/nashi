@@ -208,13 +208,21 @@ entries, not as members.
   `"a\u{1F600}"`. Foundation/String's `rangeOfCharacter_surrogate_start_base_end`
   similarly finds the BMP member instead of the supplementary scalar in the mixed set.
   This differs from a scalar-by-scalar reading of D3.
-  `surrogate_membership` records U+1F600 for the pure singleton, and `bitmap_layout_7`
-  records both planes when a string contains only supplementary scalars from two planes.
-  `remove_range_closed_2` records a nonempty result after both supplementary members
-  are removed, without recording the remaining membership. The implementation retains
-  the low 16-bit projection for multi-member supplementary strings.
+  The `supplementary_string_*` probes record only supplementary members for pure
+  supplementary strings, including repeats and multiple distinct scalars. Mixed strings
+  project to the BMP in either order during initialization and insertion into an empty
+  set. String removal clears the original supplementary scalar and leaves its BMP
+  projection, as recorded in `supplementary_string_bmp_first` and
+  `supplementary_string_bmp_last`.
   `insert_string_2`, `mutable_add_string_2`, and `mutable_formUnion_2` record that
-  adding the supplementary scalar to the mixed set does not make it a member.
+  adding U+1F600 to the mixed set does not make it a supplementary member.
+  `supplementary_range_removal` preserves independently inserted BMP points while
+  clearing the targeted supplementary interval.
+  The `supplementary_union_*` probes retain its BMP projection after range removal and
+  show that subsequent unions can add supplementary members from range, bitmap, and string
+  operands. The implementation promotes string storage on supplementary range removal. It retains
+  previously occupied supplementary blocks, which accounts for the nonempty result of
+  `remove_range_closed_2` without inventing BMP members for pure supplementary strings.
 - Q4. `surrogate_membership` reports U+1F600 as a member and both surrogate halves as
   nonmembers when the set is made from the paired input. `long_membership_past_last`
   and `long_membership_uint32_max` both report false.
@@ -231,6 +239,9 @@ entries, not as members.
   `bitmap_init_CharacterSet_short` record zero-padding of the BMP. The
   `trailing_plane` and `plane_17` cases record only BMP membership and output.
   `bitmap_init_CharacterSet_valid_plane` records an exact round trip.
+  `bitmap_blocks_duplicate` uses the last complete block for a repeated plane.
+  `bitmap_blocks_duplicate_zero` and `bitmap_blocks_zero` serialize the supplied
+  plane even when its block has no set bits.
 - Q8. The `file_*` probes report nil for missing paths and successful reads for both
   extensions and empty files. The simulator does not require the `.bitmap` suffix in D16.
 - Q9. All three `insert_scalar_*` calls report true, including insertion of an existing
@@ -244,6 +255,11 @@ entries, not as members.
 - Q12. `bridge_copy_*` records a mutable reference type after bridging a snapshot
   back. Later mutation of the source does not affect that snapshot.
   `bridge_mutated_factory` records the already-mutated membership after bridging.
+  `bridge_identity_value` records the same mutable-class reference on repeated casts
+  of a string-created value. Its mutable copy is separate, and changing that copy
+  leaves the value and the reused reference unchanged.
+  `bridge_identity_mutable_source` records different references on repeated casts
+  after a mutable-source snapshot. Changing one leaves the value and other references unchanged.
 - Q13. The `factory_*_independence` probes report distinct objects and independent
   membership. `bridge_copy_*` reports that copying the sampled mutable sets also
   yields mutable objects, contrary to D15.
@@ -253,44 +269,46 @@ entries, not as members.
 - Q15. `description_*` record stable value descriptions and only an address marker
   for the reference descriptions. The stable forms observed are Empty, Items,
   Predefined Letter Set (also when inverted), and Bitmap within the CFCharacterSet wrapper.
+  The `description_construction_*` probes record Range for a range and for a
+  supplementary singleton, and Bitmap for a mutated predefined set. The inverse
+  of each retains the corresponding description.
 - Q16. The simulator compiler diagnosed the old initializer spelling as obsoleted
   in Swift 3 and directed callers to `init(charactersIn:)`.
 - Q17. `keyed_archive_0` through `keyed_archive_4` record secure coding and
   round trips for string, range, predefined, inverted predefined and mutable string
   sets. They record the keys `NSString`, `NSRange`, `NSBuiltinID`, and
-  `NSIsInverted` for those representations. They record the class lists but
-  do not record values for the numeric archive fields.
+  `NSIsInverted` for those representations. The `archive_payload_*` probes record
+  builtin ID 5 for letters and a packed range of 416611827715 for location 97
+  and length 3. The sampled empty set uses `NSString`. The bitmap-backed and
+  mutated factory sets use `NSBitmap`.
+  In the `archive_secondary_builtin_*` probes, a secondary builtin supersedes the
+  bitmap membership at the sampled points. An absent or false `NSIsInverted2`
+  selects letters. A true field selects their complement.
 - Q18. `trim_inverted_0` yields `abc`, `search_non_bmp_2` finds a two-unit range,
   and `percent_encode_empty_3` encodes both ASCII and non-ASCII bytes.
-- Q19. `compile_openstep_unicode_reserved_base` imports the constant and records
-  62464 after converting it to Int.
+- Q19. `compile_openstep_unicode_reserved_base` records 62464 after conversion.
+  `openstep_unicode_reserved_base_type` records the inferred type as Swift.Int.
 
-## Probes awaiting oracle observations
+## Not probed
 
-- Supplementary string probes record membership at the supplementary points and
-  at their low-16-bit BMP projections after initialization, insertion, and string
-  removal. They use single, repeated, distinct, and mixed BMP/supplementary inputs
-  in both orders. Separate probes record the remaining members after range removal
-  and the membership and bitmap after union with a range, bitmap, or string set.
-- Bitmap probes supply duplicate planes with distinct bits and complete all-zero
-  blocks, alone or after a populated block for the same plane. They record membership,
-  serialized length, plane order, and offsets and values of nonzero bytes. These
-  records determine the complete output bitmap.
-- Archive probes record numeric builtin and range payloads, fields emitted for
-  bitmap, empty, and mutated factory sets, and round-trip membership. For a bitmap
-  archive with a secondary builtin ID, separate probes vary the inversion field
-  between absent, false, and true. Membership samples distinguish a bitmap member,
-  a letter absent from the bitmap, and points outside both sets.
-- Description probes cover a range, a supplementary string, and a mutated
-  predefined set, including their inverses. Bridge probes compare identity across
-  casts, attempt mutation when the returned reference supports it, and record
-  subsequent value and reference membership.
-- A separate public probe records the constant's inferred Swift type before
-  conversion and the converted value, retaining the original value probe.
+- After range removal clears every supplementary member of a string-created set,
+  record `hasMember(inPlane:)`, equality with an empty set, and the serialized
+  supplementary blocks. The current `isEmpty` observation does not identify how
+  the emptied storage participates in those operations.
+- Decode a bitmap containing only an empty supplementary block. Record `isEmpty`,
+  membership in that plane, and equality with an empty set. Imported zero blocks
+  participate in serialization and leave the membership bits empty.
+- Mutate the reference returned directly by a cast of a string-created value.
+  Record the value's membership and the identity and membership of the next cast.
+  The recorded mutation uses a mutable copy of that reference. The implementation
+  invalidates the cached bridge before the returned reference changes.
+- Decode a secondary builtin archive without a bitmap and one with both builtin
+  IDs present. Record success, the decoding error if any, and sampled membership.
+  The implementation accepts a secondary ID by itself and gives the primary ID precedence.
 
 ## Probe coverage
 
-`make conform FILTER=Foundation/CharacterSet` reported 463/463 public probes
+`make conform FILTER=Foundation/CharacterSet` reported 490/490 public probes
 passing on the Nashi target. The related runs reported 2071/2071 for
 Foundation/NSString, 464/464 for Foundation/Locale, and 1010/1132 for Foundation/String.
 None of the String failures appear in the recorded passing list.
