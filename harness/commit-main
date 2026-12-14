@@ -33,9 +33,10 @@ if [ -n "$nightly" ]; then
     [ -z "$dirty" ] || {
         echo "commit-main: the root tree is dirty before installing the nightly record" >&2; exit 1;
     }
+    holdout_records=conformance/goldens/_holdout
     for path in "${paths[@]}"; do
         case "$path" in
-            conformance/STATUS.json|conformance/PASSING.txt|conformance/VARYING.txt|conformance/goldens/_holdout/PASSING.txt|conformance/goldens/_holdout/VARYING.txt|BACKLOG.md|README.md) ;;
+            conformance/STATUS.json|conformance/PASSING.txt|conformance/VARYING.txt|"$holdout_records"/PASSING.txt|"$holdout_records"/VARYING.txt|BACKLOG.md|README.md) ;;
             *) echo "commit-main: unexpected path in the nightly record" >&2; exit 2 ;;
         esac
         [ -f "$nightly/$path" ] && [ ! -L "$nightly/$path" ] || {
