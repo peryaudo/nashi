@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/bitmap_equality_zero_supplementary_plane",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalHash",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "341b625461c8bbf19c6c14ecf15900548667d52a3aec2ee37705c25388721b89"
+}
