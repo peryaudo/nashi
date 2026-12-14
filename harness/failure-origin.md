@@ -131,9 +131,37 @@ nor goldens to achieve steadiness. The quarantine repair has the probe
 author record observations that are steady on the simulator and obtain
 a new oracle answer under §7.2, or documents why in known gaps.
 
-New repair lines follow the last item. Sync restores missing or closed lines and
-preserves existing planner wording and order. After a varying repair
-lands, the dispatcher defers restoring its line until a confirmation
-finishes successfully, then sync restores it only if the area remains
-on a varying list. `harness/flaky probe-status` returns the current areas,
-kinds, repair IDs, and committed repair lines (null if absent).
+New repair lines follow the last item. Any existing line with the repair ID
+keeps its mark, dependencies, wording and position. After a varying repair
+lands, the dispatcher schedules a confirmation. `harness/flaky probe-status`
+returns all currently listed areas, kinds, repair IDs, and committed repair
+lines (null if absent).
+
+### Probe repair records (version 1, ADR-0183)
+
+Main's first-parent history carries one `Probe-Repair-Record` Git trailer per
+record commit. Its value is a JSON object in one of these forms.
+
+- `{"landed":"<repair id>","commit":"<full commit id>","scope":"<full commit id>"}` is written by
+  `harness/land` in an empty commit whose parent is the repaired tree. Main
+  fast-forwards through both commits together. The scope is the revision
+  that last changed the repair's backlog line, or the repaired tree for a
+  landing without a backlog entry.
+- `{"nightly":null,"measured":"<full commit id>"}` records a full nightly.
+  For a confirmation, `nightly` is the comma-separated area selection. The
+  measured commit is the nightly worktree's original HEAD, and the record
+  commit's varying lists give the outcome for the measured areas.
+- `{"oracle":["<SHA-256 of probe id>", "..."],"measured":"<full commit id>"}`
+  records fresh quarantined results. `harness/oracle-request --area` adds
+  `repair_measured` to the printed reply with the worktree's merge base with
+  main at publication. The flow passes that value and the result path to
+  `harness/commit-goldens`. The recorded hashes exclude cache hits and keep
+  holdout identifiers out of the commit message.
+
+Judgment commits can be empty because the same outcome can leave the
+record files unchanged. For a repair that has landed, sync requires a
+current probe absent from the repair's scope or the landing's list, or a subsequent applicable
+record of a run whose measured tree includes the landing. Nightly evidence
+applies to varying probes and fresh oracle evidence applies to quarantined
+probes. Both must identify a probe still listed. A known gap with no fresh
+judgment stays listed without queuing another repair.

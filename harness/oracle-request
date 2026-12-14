@@ -146,16 +146,21 @@ def publish(queue, job_id, worktree, args):
     lock = os.open(os.path.dirname(queue), os.O_RDONLY | os.O_DIRECTORY)
     try:
         fcntl.flock(lock, fcntl.LOCK_SH)
+        measured = None
         job = {"id": job_id, "kind": args.kind, "probes": args.probes}
         if args.kind == "run":
             check_tree(worktree)
             job["worktree"] = worktree
         if args.area is not None:
             job.update(area=args.area, probes=area_probes(worktree, args.area))
+            measured = subprocess.check_output(
+                ["git", "-C", worktree, "merge-base", "HEAD", "refs/heads/main"], text=True
+            ).strip()
         tmp = os.path.join(queue, job_id + ".tmp")
         with open(tmp, "w") as f:
             json.dump(job, f)
         os.rename(tmp, os.path.join(queue, job_id + ".json"))
+        return measured
     finally:
         os.close(lock)
 
@@ -188,7 +193,7 @@ def main():
         os.makedirs(d, exist_ok=True)
     job_id = "%015d-%s" % (time.time_ns() // 1000000, uuid.uuid4().hex[:8])
     try:
-        publish(queue, job_id, worktree, args)
+        measured = publish(queue, job_id, worktree, args)
     except InvalidTree as error:
         # Same public result as a job stopped before any probe was looked up.
         result = {"result": 1, "id": job_id, "kind": args.kind, "ok": False, "exit": EXIT_UNUSABLE,
@@ -247,6 +252,8 @@ def main():
         time.sleep(0.2)
     with open(result_path) as f:
         result = json.load(f)
+    if measured is not None:
+        result["repair_measured"] = measured
     print(json.dumps(result, indent=1))
     if result.get("ok") is True:
         return 0

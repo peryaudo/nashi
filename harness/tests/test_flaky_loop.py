@@ -458,7 +458,7 @@ class ProbeLoopTest(dispatch_tests.Scratch):
         self.assertEqual(self.tick(), [])
         self.assertEqual(self.repair_lines("Varying"), [line])
 
-    def test_sync_replaces_closed_probe_repairs_preserving_stuck_repairs(self):
+    def test_sync_preserves_closed_and_stuck_probe_repairs(self):
         self.commit(VARYING, f"{PROBE} 2026-12-14 2 3\n"
                              "Foundation/Other/stuck 2026-12-14 1 4\n")
         self.commit(QUARANTINE, f"{AREA}/different oracle: 3 runs did not agree\n")
@@ -466,14 +466,143 @@ class ProbeLoopTest(dispatch_tests.Scratch):
         stuck = "- [!] fix Foundation/OtherVarying -- planner goal -- stuck: blocked"
         self.commit("BACKLOG.md", self.backlog() + "\n".join([*closed, stuck]) + "\n")
         head = self.git("rev-parse", "HEAD")
+        backlog = self.backlog()
         self.assertEqual(self.tick(), [])
-        self.assertEqual(self.git("rev-list", "--count", f"{head}..HEAD"), "1")
-        self.assertEqual(len(self.repair_lines("Varying")), 1)
-        self.assertEqual(len(self.repair_lines("Quarantined")), 1)
-        self.assertEqual(self.backlog().count(stuck), 1)
-        for line in closed:
-            self.assertNotIn(line, self.backlog())
-        self.assertGreater(self.backlog().index(self.repair_lines("Varying")[0]), self.backlog().index(stuck))
+        self.assertEqual(self.git("rev-parse", "HEAD"), head)
+        self.assertEqual(self.backlog(), backlog)
+
+    def run_scratch(self, *args, cwd=None):
+        return subprocess.run(args, cwd=cwd or self.root, env=dispatch_tests.scratch_env(),
+                              check=True, capture_output=True, text=True, timeout=30).stdout
+
+    def sync_probes(self):
+        self.assertEqual(json.loads(self.run_scratch("harness/flaky", "sync")), [])
+
+    def land_repair(self, suffix, after_queue=None):
+        self.sync_probes()
+        line, = self.repair_lines(suffix)
+        scope = self.git("rev-parse", "HEAD")
+        if after_queue is not None:
+            after_queue()
+        item = AREA + suffix
+        worktree = self.run_scratch("harness/item", "start", item).strip()
+        notes = "docs/known-gaps.md"
+        dispatch_tests.write(Path(worktree, notes), "Repeated observations still disagree.\n")
+        dispatch_tests.git(worktree, "add", "--", notes)
+        dispatch_tests.git(worktree, "commit", "-qm", "Document the remaining gap", "--", notes)
+        repaired = dispatch_tests.git(worktree, "rev-parse", "HEAD").strip()
+        result = json.loads(self.run_scratch("harness/land", item))
+        self.assertEqual(result["status"], "merged")
+        landed = self.git("rev-parse", "HEAD")
+        self.assertEqual(self.git("rev-parse", "HEAD^"), repaired)
+        self.assertIn(f'Probe-Repair-Record: {json.dumps(dict(landed=item, commit=repaired, scope=scope))}',
+                      self.git("log", "-1", "--format=%B").splitlines())
+        self.run_scratch("tools/next-work", "--done", item)
+        return landed, line
+
+    def record_oracle(self, probe, measured, *, cached=False, clears=False):
+        self.git("switch", "-qc", "item/oracle-fixture")
+        result_path = "oracle/results/oracle-fixture.json"
+        with (self.path / ".git/info/exclude").open("a") as stream:
+            stream.write("\n/oracle/results/\n")
+        reply = dict(id=probe, cached=cached, status="quarantined")
+        if clears:
+            (self.path / QUARANTINE).write_text("")
+            reply.update(status="golden", golden=f"conformance/goldens/{probe}.json")
+        dispatch_tests.write(self.path / result_path, json.dumps(dict(
+            result=1, kind="run", id="oracle-fixture", exit=0 if clears else 1, probes=[reply])))
+        self.run_scratch("harness/commit-goldens", "4", AREA, measured, result_path)
+        self.git("switch", "-q", "main")
+        self.git("merge", "--ff-only", "item/oracle-fixture")
+        self.git("branch", "-D", "item/oracle-fixture")
+
+    def assert_no_requeue(self, suffix):
+        head = self.git("rev-parse", "HEAD")
+        for _ in range(2):
+            self.sync_probes()
+            self.assertEqual(self.git("rev-parse", "HEAD"), head)
+            self.assertEqual(self.repair_lines(suffix), [])
+
+    def test_landed_quarantine_requeues_once_for_fresh_oracle_judgment(self):
+        before = self.git("rev-parse", "HEAD")
+        quarantine = f"{PROBE} oracle: 3 runs did not agree\n"
+        self.commit(QUARANTINE, quarantine)
+        landed, line = self.land_repair("Quarantined")
+        self.assert_no_requeue("Quarantined")
+        self.record_oracle(PROBE, before)
+        self.assert_no_requeue("Quarantined")
+        self.record_oracle(PROBE, landed, cached=True)
+        self.assert_no_requeue("Quarantined")
+        self.record_oracle(PROBE, landed)
+        head = self.git("rev-parse", "HEAD")
+        for _ in range(2):
+            self.sync_probes()
+            self.assertEqual(self.repair_lines("Quarantined"), [line])
+            self.assertEqual(self.git("rev-list", "--count", f"{head}..HEAD"), "1")
+            self.assertEqual((self.path / QUARANTINE).read_text(), quarantine)
+
+    def test_fresh_judgment_leaves_other_known_gap_out_of_goal(self):
+        other = AREA + "/other_gap"
+        self.commit(QUARANTINE, f"{PROBE} oracle: 3 runs did not agree\n"
+                                f"{other} oracle: 3 runs did not agree\n")
+        landed, _ = self.land_repair("Quarantined")
+        self.record_oracle(PROBE, landed)
+        self.sync_probes()
+        line, = self.repair_lines("Quarantined")
+        self.assertIn(f"`{PROBE}`", line)
+        self.assertNotIn(f"`{other}`", line)
+
+    def test_later_oracle_clears_quarantine(self):
+        self.commit(QUARANTINE, f"{PROBE} oracle: 3 runs did not agree\n")
+        landed, _ = self.land_repair("Quarantined")
+        self.record_oracle(PROBE, landed, clears=True)
+        self.assertEqual((self.path / QUARANTINE).read_text(), "")
+        self.assert_no_requeue("Quarantined")
+
+    def test_later_quarantine_for_an_uncovered_probe_queues_area(self):
+        quarantine = f"{PROBE} oracle: 3 runs did not agree\n"
+        self.commit(QUARANTINE, quarantine)
+        self.land_repair("Quarantined")
+        new_probe = AREA + "/newly_quarantined"
+        self.commit(QUARANTINE, quarantine + f"{new_probe} oracle: 3 runs did not agree\n")
+        self.sync_probes()
+        line, = self.repair_lines("Quarantined")
+        self.assertIn(f"`{new_probe}`", line)
+
+    def test_probe_added_after_repair_was_queued_is_outside_its_scope(self):
+        quarantine = f"{PROBE} oracle: 3 runs did not agree\n"
+        self.commit(QUARANTINE, quarantine)
+        new_probe = AREA + "/while_queued"
+        self.land_repair("Quarantined", lambda: self.commit(
+            QUARANTINE, quarantine + f"{new_probe} oracle: 3 runs did not agree\n"))
+        self.sync_probes()
+        line, = self.repair_lines("Quarantined")
+        self.assertIn(f"`{new_probe}`", line)
+
+    def test_sync_preserves_repair_with_dependency(self):
+        self.commit(QUARANTINE, f"{PROBE} oracle: 3 runs did not agree\n")
+        line = f"- [ ] fix {AREA}Quarantined after=harness/other -- planner goal"
+        self.commit("BACKLOG.md", self.backlog() + line + "\n")
+        head, backlog = self.git("rev-parse", "HEAD"), self.backlog()
+        self.sync_probes()
+        self.assertEqual((self.git("rev-parse", "HEAD"), self.backlog()), (head, backlog))
+
+    def test_landed_varying_repair_requires_a_nightly_that_measured_its_area(self):
+        self.commit(VARYING, f"{PROBE} 2026-12-14 2 3\n")
+        landed, line = self.land_repair("Varying")
+        worktree = self.path / ".worktrees/nightly-fixture"
+        self.git("worktree", "add", "--detach", str(worktree), landed)
+        self.assert_no_requeue("Varying")
+        for area in ("Foundation/Other", AREA):
+            message = "[M4][nightly-confirm] Record probe confirmation\n\nProbe-Repair-Record: "
+            message += json.dumps(dict(nightly=area, measured=landed))
+            before = self.git("rev-parse", "HEAD")
+            self.run_scratch("harness/commit-main", "--from-nightly", str(worktree), VARYING, "-m", message)
+            self.assertEqual(self.git("rev-parse", "HEAD^"), before)
+            if area != AREA:
+                self.assert_no_requeue("Varying")
+        self.sync_probes()
+        self.assertEqual(self.repair_lines("Varying"), [line])
 
     def test_failed_confirm_keeps_tick_running_and_retries_after_the_interval(self):
         self.observe("conform")

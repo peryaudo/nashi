@@ -174,13 +174,15 @@ if [[ $'\n'"$selected"$'\n' == *$'\nDECISIONS.md\n'* ]]; then
     harness/adr-purpose --for-commit
 fi
 git add -A -- "${paths[@]}"
+commit_options=()
 if git diff --cached --quiet -- "${paths[@]}"; then
-    exit 0
+    [ -n "$nightly" ] || exit 0
+    commit_options+=(--allow-empty)
 else
     status=$?
     [ "$status" -eq 1 ] || exit "$status"
 fi
-git commit -q -m "$2" -- "${paths[@]}"
+git commit -q "${commit_options[@]}" -m "$2" -- "${paths[@]}"
 trap - EXIT
 if [ -z "$flaky" ]; then
     git rev-parse --short HEAD

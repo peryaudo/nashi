@@ -128,7 +128,9 @@ cannot disclose a probe name.
 
 ## Result
 
-`oracle/results/<id>.json`, printed by `harness/oracle-request`:
+`oracle/results/<id>.json`, printed by `harness/oracle-request`.
+For a completed area request the printed reply also carries the measurement
+revision described in [probe repair records](../harness/failure-origin.md#probe-repair-records-version-1-adr-0183).
 
 ```json
 {

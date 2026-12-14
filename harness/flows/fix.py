@@ -5,7 +5,7 @@ import re
 from flow_common import (ALREADY_ANSWERED, AREA, AUTHOR_GOAL, HANDOFF_WORK,
                          QUARANTINED, REPEAT, Finished, ItemStart, area_error,
                          author_error, canonical, compact, digest, finding_number_error,
-                         open_points, parse_json, parsed, text, utf16_tail, valid_paths,
+                         open_points, oracle_path, oracle_record_args, parse_json, parsed, quote, text, utf16_tail, valid_paths,
                          with_history, work_answer_text)
 
 # Standalone fixes start at Work on any doubt. An area handoff uses the
@@ -52,24 +52,6 @@ def review_error(answer):
             return f"invalid or missing findings[{index}].where"
         if "line" in finding and type(finding["line"]) is not int:
             return f"findings[{index}].line must be an integer"
-
-
-def oracle_path(ran):
-    """oracle/README.md, Result. oracle-request prints one multiline document."""
-    try:
-        reply = parse_json(ran.get("output") or ran.get("json") or ran.get("tail"))
-    except (TypeError, ValueError):
-        return None
-    if isinstance(reply, dict):
-        if "holdout_result" in reply:
-            path = reply["holdout_result"]
-            return path if text(path) else None
-        if isinstance(reply.get("id"), str) and re.fullmatch("[a-zA-Z0-9_-]+", reply["id"]):
-            return f"oracle/results/{reply['id']}.json"
-
-
-def quote(path):
-    return "'" + path.replace("'", "'\\''") + "'"
 
 
 def probe_failure(unit):
@@ -222,7 +204,7 @@ class Item(ItemStart):
                 if oracle["exit"] != 2:
                     self.defect(reason)
                 self.stuck(reason)
-            committed = self.run(self.wt, f"../../harness/commit-goldens {self.milestone} {area}")
+            committed = self.run(self.wt, f"../../harness/commit-goldens {self.milestone} {area}{oracle_record_args(oracle)}")
             if not committed or committed["exit"] != 0:
                 tail = utf16_tail(committed["tail"]) if committed else "no answer"
                 self.defect(f"the goldens of {area} could not be committed: {tail}")

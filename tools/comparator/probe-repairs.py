@@ -2,13 +2,20 @@
 """Read committed probe repair inputs for harness/flaky (harness/failure-origin.md)."""
 from collections import defaultdict
 from functools import lru_cache
+from hashlib import sha256
 import json
+from pathlib import Path
 import re
+import stat
 import subprocess
 import sys
 
 sys.dont_write_bytecode = True
 import judge
+
+COMMIT = re.compile(r"[0-9a-f]{40}|[0-9a-f]{64}")
+AREA = re.compile(r"[A-Za-z][A-Za-z0-9_]*/[A-Za-z][A-Za-z0-9_]*")
+TRAILER = "Probe-Repair-Record"
 
 
 def git(*args):
@@ -42,10 +49,10 @@ def optional_list(tip, parts):
         raise ValueError(f"{path}: invalid UTF-8") from None
 
 
-def probe_goals(tip):
-    listed = set(judge.parse_target_areas(optional_list(tip, judge.TARGET_AREAS_FILE) or "\n"))
+@lru_cache(maxsize=None)
+def probe_lists(tip):
     public = defaultdict(list)
-    holdout = set()
+    holdout = defaultdict(list)
     seen = set()
     for kind in (judge.PUBLIC, judge.HOLDOUT):
         held = kind == judge.HOLDOUT
@@ -66,22 +73,155 @@ def probe_goals(tip):
                     raise ValueError(f"{label}: probe is listed in both sets")
                 seen.add((suffix, probe))
                 if held:
-                    holdout.add((area, suffix))
+                    holdout[area, suffix].append(probe)
                 else:
                     public[area, suffix].append(probe)
+    return public, holdout
+
+
+def oracle_record(root, area, measured, result_path):
+    if (not AREA.fullmatch(area) or not COMMIT.fullmatch(measured)
+            or not re.fullmatch(r"oracle/results/(?:conformance/holdout/)?[A-Za-z0-9_-]+\.json", result_path)):
+        raise ValueError("invalid oracle repair record arguments")
+    path = root / result_path
+    if path.resolve() != path or not stat.S_ISREG(path.lstat().st_mode):
+        raise ValueError("expected a regular oracle result file")
+    try:
+        result = json.loads(path.read_text(), object_pairs_hook=unique_fields)
+        if (type(result["result"]) is not int or result["result"] != 1
+                or result["kind"] != "run" or result["id"] != path.stem
+                or type(result["exit"]) is not int or result["exit"] not in (0, 1)
+                or not isinstance(result["probes"], list) or not result["probes"]):
+            raise ValueError
+        seen = set()
+        quarantined = []
+        for row in result["probes"]:
+            probe, cached, status = row["id"], row["cached"], row["status"]
+            if (not judge.PROBE_ID.fullmatch(probe) or judge.area_of(probe) != area
+                    or probe in seen or type(cached) is not bool
+                    or status not in ("golden", "quarantined", "build_error", "crash", "timeout")):
+                raise ValueError
+            seen.add(probe)
+            if status == "quarantined" and not cached:
+                quarantined.append(fingerprint(probe))
+    except (KeyError, TypeError, ValueError):
+        raise ValueError(f"{result_path}: invalid or duplicate oracle result entries") from None
+    if quarantined:
+        print(json.dumps(dict(oracle=sorted(quarantined), measured=measured)))
+
+
+def fingerprint(probe):
+    return sha256(probe.encode()).hexdigest()
+
+
+def unique_fields(pairs):
+    result = dict(pairs)
+    if len(result) != len(pairs):
+        raise ValueError("duplicate JSON field")
+    return result
+
+
+def records(tip):
+    trailers = f"%(trailers:key={TRAILER},valueonly,unfold,separator=%x1f)"
+    raw = git("log", "--first-parent", f"--grep=^{TRAILER}:", f"--format=%H%x00{trailers}", tip)
+    for line in raw.decode().split("\n"):
+        if not line:
+            continue
+        revision, _, value = line.partition("\0")
+        try:
+            row = json.loads(value, object_pairs_hook=unique_fields)
+            if not isinstance(row, dict):
+                raise ValueError
+            if row.keys() == {"landed", "commit", "scope"}:
+                if (not AREA.fullmatch(row["landed"]) or not COMMIT.fullmatch(row["commit"])
+                        or not COMMIT.fullmatch(row["scope"])
+                        or git("rev-parse", revision + "^").decode().strip() != row["commit"]):
+                    raise ValueError
+            elif row.keys() == {"nightly", "measured"}:
+                scope = row["nightly"]
+                if (not COMMIT.fullmatch(row["measured"]) or scope is not None
+                        and (not isinstance(scope, str) or not all(AREA.fullmatch(area) for area in scope.split(","))
+                             or len(set(scope.split(","))) != len(scope.split(",")))):
+                    raise ValueError
+            elif row.keys() == {"oracle", "measured"}:
+                probes = row["oracle"]
+                if (not COMMIT.fullmatch(row["measured"]) or not isinstance(probes, list) or not probes
+                        or any(not re.fullmatch(r"[0-9a-f]{64}", probe) for probe in probes)
+                        or len(set(probes)) != len(probes)):
+                    raise ValueError
+            else:
+                raise ValueError
+        except (TypeError, ValueError):
+            raise ValueError(f"{revision}: invalid or duplicate {TRAILER} trailer") from None
+        yield revision, row
+
+
+@lru_cache(maxsize=None)
+def ancestor(landing, measured):
+    result = subprocess.run(["git", "merge-base", "--is-ancestor", landing, measured])
+    if result.returncode not in (0, 1):
+        result.check_returncode()
+    return result.returncode == 0
+
+
+def probes_at(tip, key):
+    public, holdout = probe_lists(tip)
+    return set(public.get(key, ())) | set(holdout.get(key, ()))
+
+
+def actionable_probes(landing, repair_scope, judgments, key, current):
+    if landing is None:
+        return current
+    pending = current & probes_at(repair_scope, key) & probes_at(landing, key)
+    area, suffix = key
+    hashes = {fingerprint(probe): probe for probe in pending} if suffix == "Quarantined" else {}
+    for revision, record in judgments:
+        if not pending:
+            break
+        if suffix == "Quarantined" and "oracle" in record:
+            found = {hashes[value] for value in record["oracle"] if value in hashes} & pending
+        elif suffix == "Varying" and "nightly" in record:
+            scope = record["nightly"]
+            if scope is not None and area not in scope.split(","):
+                continue
+            found = pending & probes_at(revision, key)
+        else:
+            continue
+        if found and ancestor(landing, record["measured"]):
+            pending -= found
+    return current - pending
+
+
+def probe_goals(tip, status=False):
+    listed = set(judge.parse_target_areas(optional_list(tip, judge.TARGET_AREAS_FILE) or "\n"))
+    public, holdout = probe_lists(tip)
+    landings, judgments = {}, []
+    keys = public.keys() | holdout.keys()
+    if keys and not status:
+        for revision, record in records(tip):
+            if "landed" in record:
+                landings.setdefault(record["landed"], (revision, record["scope"], len(judgments)))
+            else:
+                judgments.append((revision, record))
     goals = []
-    for area, suffix in sorted(public.keys() | holdout):
+    for area, suffix in sorted(keys):
         repair = area + suffix
-        scope = ", ".join(f"`{probe}`" for probe in public[area, suffix])
-        if (area, suffix) in holdout:
+        key = area, suffix
+        landing, repair_scope, count = landings.get(repair, (None, None, 0))
+        current = probes_at(tip, key)
+        actionable = current if status else actionable_probes(landing, repair_scope, judgments[:count], key, current)
+        if not actionable:
+            continue
+        scope = ", ".join(f"`{probe}`" for probe in public.get(key, ()) if probe in actionable)
+        if actionable.intersection(holdout.get(key, ())):
             scope = f"{scope} and some holdout probes" if scope else "some holdout probes"
         if suffix == "Varying":
             action = ("Repair what varies under `Sources/`" if area in listed else
                       "List the area or explain why it cannot be listed in `docs/known-gaps.md`")
-            goal = (f"Make each varying probe of `{area}` give the same result in every run on one tree "
+            goal = (f"Make the selected varying probes of `{area}` give the same result in every run on one tree "
                     f"({scope}). {action}. Do not change a probe or golden to achieve this.")
         else:
-            goal = (f"Have the probe author make each quarantined probe of `{area}` record what does not vary "
+            goal = (f"Have the probe author make the selected quarantined probes of `{area}` record what does not vary "
                     f"between simulator runs ({scope}). Have the oracle answer again and clear quarantine "
                     "by §7.2, or explain why it cannot in `docs/known-gaps.md`.")
         goals.append(dict(area=area, kind=suffix.lower(), repair=repair,
@@ -91,9 +231,13 @@ def probe_goals(tip):
 
 if __name__ == "__main__":
     try:
-        tip, = sys.argv[1:]
-        if not re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", tip):
-            raise ValueError("expected a commit ID")
-        print(json.dumps(probe_goals(tip)))
+        if sys.argv[1:2] == ["--oracle"]:
+            root, area, measured, path = sys.argv[2:]
+            oracle_record(Path(root), area, measured, path)
+        else:
+            tip, *options = sys.argv[1:]
+            if not COMMIT.fullmatch(tip) or options not in ([], ["--status"]):
+                raise ValueError("expected a commit ID and optional --status")
+            print(json.dumps(probe_goals(tip, status=bool(options))))
     except (OSError, ValueError, judge.ConformError, subprocess.CalledProcessError) as error:
         sys.exit(f"probe-repairs: {error}")

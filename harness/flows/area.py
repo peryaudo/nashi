@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 from flow_common import (INITIAL_AUTHOR_GOAL, QUARANTINED, WORK, Finished, ItemStart,
-                         author_error, open_points, text, utf16_tail, work_error)
+                         author_error, open_points, oracle_record_args, text, utf16_tail, work_error)
 
 # After Start, resume from the checkpoint selected under harness/item-result.md.
 # Enter the first phase on any doubt. Land is always required.
@@ -85,7 +85,7 @@ def run_area(startup):
     if oracle["exit"] not in (0, 1):
         startup.defect(f"oracle-refused (exit {oracle['exit']}): {utf16_tail(oracle['tail'])}")
     # A parked branch may predate the commit script. Run the root checkout's.
-    committed = run("goldens", wt, f"../../harness/commit-goldens {milestone} {item}", "Oracle")
+    committed = run("goldens", wt, f"../../harness/commit-goldens {milestone} {item}{oracle_record_args(oracle)}", "Oracle")
     if not committed or committed["exit"] != 0:
         tail = utf16_tail(committed["tail"]) if committed else "no answer"
         startup.defect(f"the goldens could not be committed: {tail}")

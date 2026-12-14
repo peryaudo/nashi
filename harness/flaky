@@ -149,14 +149,14 @@ def sync(tip, raw_list, entries, commands, observations, deferred, seen):
     missing = repairs.keys() - listed
     deferred_repairs = {area + "Varying" for area in deferred}
     probe_missing = {row["repair"]: row["line"] for row in probe_repairs
-                     if row["repair"] not in listed and row["repair"] not in deferred_repairs}
+                     if row["repair"] not in positions and row["repair"] not in deferred_repairs}
     if missing or probe_missing:
         lines = backlog.decode().split("\n")
         insertion = max(positions.values(), default=len(lines) - 1 - (lines[-1] == "")) + 1
         lines[insertion:insertion] = [
             line_for(repair, repairs[repair], evidence) for repair in sorted(missing)
         ] + list(probe_missing.values())
-        replaced = (missing | probe_missing.keys()) & positions.keys()
+        replaced = missing & positions.keys()
         for index in sorted((positions[repair] for repair in replaced), reverse=True):
             del lines[index]
         backlog = "\n".join(lines).encode()
@@ -176,8 +176,9 @@ def sync(tip, raw_list, entries, commands, observations, deferred, seen):
             + [dict(area=area, time_ns=stamp) for area, stamp in sorted(pending.items())])
 
 
-def probe_goals(tip):
-    result = subprocess.run([sys.executable, str(ROOT / "tools/comparator/probe-repairs.py"), tip],
+def probe_goals(tip, *, status=False):
+    result = subprocess.run([sys.executable, str(ROOT / "tools/comparator/probe-repairs.py"), tip,
+                             *(["--status"] if status else [])],
                             cwd=ROOT, capture_output=True, text=True)
     if result.returncode:
         raise ValueError(result.stderr.strip() or f"probe-repairs exited {result.returncode}")
@@ -217,7 +218,7 @@ def main():
         backlog = blob(tip, BACKLOG)
         lines = backlog.decode().split("\n")
         positions = queue_snapshot(backlog)["item_lines"]
-        answer = probe_goals(tip)
+        answer = probe_goals(tip, status=True)
         for row in answer:
             position = positions.get(row["repair"])
             row["line"] = lines[position] if position is not None else None

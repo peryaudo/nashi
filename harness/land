@@ -292,7 +292,19 @@ def main():
                     status, fields = stopped
                     return end(status, **fields)
                 if not git(root, "status", "--porcelain").stdout.strip():
-                    git(root, "merge", "-q", "--ff-only", branch)
+                    target = branch
+                    if re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*/[A-Za-z][A-Za-z0-9_]*(?:Quarantined|Varying)", item):
+                        commit = git(root, "rev-parse", branch).stdout.strip()
+                        definition = rf"^- \[.\] [^ ]+ {item}( |$)"
+                        scope = ""
+                        if kinds:
+                            scope = git(root, "log", "--first-parent", "-1", "--format=%H",
+                                        "-G", definition, "HEAD", "--", "BACKLOG.md").stdout.strip()
+                        record = json.dumps(dict(landed=item, commit=commit, scope=scope or commit))
+                        target = git(root, "commit-tree", f"{commit}^{{tree}}", "-p", commit,
+                                     "-m", "[M4][harness] Record probe repair landing",
+                                     "-m", f"Probe-Repair-Record: {record}").stdout.strip()
+                    git(root, "merge", "-q", "--ff-only", target)
                     answer["commit"] = git(root, "rev-parse", "--short", "HEAD").stdout.strip()
                     break
         if deadline is None:

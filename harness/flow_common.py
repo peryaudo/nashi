@@ -98,6 +98,35 @@ def parse_json(text):
     return json.loads(text, object_pairs_hook=unique_keys, parse_constant=finite_number, parse_float=finite_number)
 
 
+def oracle_path(ran):
+    """oracle/README.md, Result. oracle-request prints one multiline document."""
+    try:
+        reply = parse_json(ran.get("output") or ran.get("json") or ran.get("tail"))
+    except (TypeError, ValueError):
+        return None
+    if isinstance(reply, dict):
+        if "holdout_result" in reply:
+            path = reply["holdout_result"]
+            return path if text(path) else None
+        if isinstance(reply.get("id"), str) and re.fullmatch("[a-zA-Z0-9_-]+", reply["id"]):
+            return f"oracle/results/{reply['id']}.json"
+
+
+def quote(path):
+    return "'" + path.replace("'", "'\\''") + "'"
+
+
+def oracle_record_args(oracle):
+    try:
+        reply = parse_json(oracle.get("output") or oracle.get("json") or oracle.get("tail"))
+    except (TypeError, ValueError):
+        return ""
+    if isinstance(reply, dict) and "repair_measured" in reply:
+        measured = reply["repair_measured"]
+        return f" {quote(measured if isinstance(measured, str) else '')} {quote(oracle_path(oracle) or '')}"
+    return ""
+
+
 # harness/review-findings.md, version 3.
 def utf16_order(value):
     """value with the keys of every object in the order of their UTF-16 code units, as fix.py sorts them."""

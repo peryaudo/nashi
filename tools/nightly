@@ -150,6 +150,7 @@ def main():
         message = "%s\n\nNightly date: %s\nMilestone: M%d\n%s ran on %s. %s" % (
             subject, stamp, number, coverage, commit[:8],
             "Listed probes regressed in %s and a fix item heads the backlog." % ", ".join(regressed) if regressed else "No listed probe regressed.")
+        message += "\n\nProbe-Repair-Record: " + json.dumps(dict(nightly=selected, measured=commit))
         if subprocess.run(install + paths + ["-m", message],
                           cwd=ROOT, stdout=subprocess.PIPE).returncode != 0:
             sys.exit("nightly: harness/commit-main failed")
