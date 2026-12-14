@@ -75035,7 +75035,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bytecountformatter",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_conforms_cvararg"
     },
     {
       "name": "ByteCountFormatter:CustomDebugStringConvertible",
@@ -75052,7 +75053,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bytecountformatter",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_conforms_customdebugstringconvertible"
     },
     {
       "name": "ByteCountFormatter:CustomStringConvertible",
@@ -75069,7 +75071,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bytecountformatter",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_conforms_customstringconvertible"
     },
     {
       "name": "ByteCountFormatter:Equatable",
@@ -75086,7 +75089,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bytecountformatter",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_conforms_equatable"
     },
     {
       "name": "ByteCountFormatter:Hashable",
@@ -75103,7 +75107,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bytecountformatter",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_conforms_hashable"
     },
     {
       "name": "ByteCountFormatter:NSCoding",
@@ -75120,7 +75125,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bytecountformatter",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_conforms_nscoding"
     },
     {
       "name": "ByteCountFormatter:NSCopying",
@@ -75137,7 +75143,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bytecountformatter",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_conforms_nscopying"
     },
     {
       "name": "ByteCountFormatter:NSObjectProtocol",
@@ -75154,7 +75161,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bytecountformatter",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_conforms_nsobjectprotocol"
     },
     {
       "name": "ByteCountFormatter.string(fromByteCount:countStyle:)",
@@ -75171,7 +75179,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/string(frombytecount:countstyle:)",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_string_fromByteCount_countStyle"
     },
     {
       "name": "ByteCountFormatter.string(fromByteCount:)",
@@ -75188,7 +75197,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/string(frombytecount:)",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_string_fromByteCount"
     },
     {
       "name": "ByteCountFormatter.formattingContext",
@@ -75205,7 +75215,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/formattingcontext",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_formattingContext"
     },
     {
       "name": "ByteCountFormatter.countStyle",
@@ -75222,7 +75233,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/countstyle-swift.property",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_countStyle"
     },
     {
       "name": "ByteCountFormatter.allowsNonnumericFormatting",
@@ -75239,7 +75251,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/allowsnonnumericformatting",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_allowsNonnumericFormatting"
     },
     {
       "name": "ByteCountFormatter.includesActualByteCount",
@@ -75256,7 +75269,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/includesactualbytecount",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_includesActualByteCount"
     },
     {
       "name": "ByteCountFormatter.isAdaptive",
@@ -75273,7 +75287,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/isadaptive",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_isAdaptive"
     },
     {
       "name": "ByteCountFormatter.allowedUnits",
@@ -75290,7 +75305,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/allowedunits",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_allowedUnits"
     },
     {
       "name": "ByteCountFormatter.includesCount",
@@ -75307,7 +75323,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/includescount",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_includesCount"
     },
     {
       "name": "ByteCountFormatter.includesUnit",
@@ -75324,7 +75341,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/includesunit",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_includesUnit"
     },
     {
       "name": "ByteCountFormatter.zeroPadsFractionDigits",
@@ -75341,7 +75359,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/zeropadsfractiondigits",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_zeroPadsFractionDigits"
     },
     {
       "name": "ByteCountFormatter.string(for:)",
@@ -75358,7 +75377,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/string(for:)",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_string_for"
     },
     {
       "name": "ByteCountFormatter.string(from:)",
@@ -75375,7 +75395,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/string(from:)",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_string_from"
     },
     {
       "name": "ByteCountFormatter.string(from:countStyle:)",
@@ -75392,7 +75413,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/string(from:countstyle:)",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_string_from_countStyle"
     },
     {
       "name": "ByteCountFormatter.Units",
@@ -75409,7 +75431,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/units",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_type_Units"
     },
     {
       "name": "ByteCountFormatter.Units.init(rawValue:)",
@@ -75426,7 +75449,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/units/init(rawvalue:)",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_init_Units_rawValue"
     },
     {
       "name": "ByteCountFormatter.Units.rawValue",
@@ -75444,7 +75468,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_Units_rawValue"
     },
     {
       "name": "ByteCountFormatter.Units.init()",
@@ -75462,7 +75487,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/setalgebra/init()",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_init_Units"
     },
     {
       "name": "ByteCountFormatter.Units.useBytes",
@@ -75479,7 +75505,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/units/usebytes",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_members_Units"
     },
     {
       "name": "ByteCountFormatter.Units.useKB",
@@ -75496,7 +75523,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/units/usekb",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_members_Units"
     },
     {
       "name": "ByteCountFormatter.Units.useMB",
@@ -75513,7 +75541,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/units/usemb",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_members_Units"
     },
     {
       "name": "ByteCountFormatter.Units.useGB",
@@ -75530,7 +75559,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/units/usegb",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_members_Units"
     },
     {
       "name": "ByteCountFormatter.Units.useTB",
@@ -75547,7 +75577,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/units/usetb",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_members_Units"
     },
     {
       "name": "ByteCountFormatter.Units.usePB",
@@ -75564,7 +75595,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/units/usepb",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_members_Units"
     },
     {
       "name": "ByteCountFormatter.Units.useEB",
@@ -75581,7 +75613,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/units/useeb",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_members_Units"
     },
     {
       "name": "ByteCountFormatter.Units.useZB",
@@ -75598,7 +75631,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/units/usezb",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_members_Units"
     },
     {
       "name": "ByteCountFormatter.Units.useYBOrHigher",
@@ -75615,7 +75649,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/units/useyborhigher",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_members_Units"
     },
     {
       "name": "ByteCountFormatter.Units.useAll",
@@ -75632,7 +75667,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/units/useall",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_members_Units"
     },
     {
       "name": "ByteCountFormatter.Units:BitwiseCopyable",
@@ -75649,7 +75685,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/units",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_conformances_Units"
     },
     {
       "name": "ByteCountFormatter.Units:Equatable",
@@ -75666,7 +75703,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/units",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_conformances_Units"
     },
     {
       "name": "ByteCountFormatter.Units:ExpressibleByArrayLiteral",
@@ -75683,7 +75721,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/units",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_conformances_Units"
     },
     {
       "name": "ByteCountFormatter.Units:OptionSet",
@@ -75700,7 +75739,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/units",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_conformances_Units"
     },
     {
       "name": "ByteCountFormatter.Units:RawRepresentable",
@@ -75717,7 +75757,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/units",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_conformances_Units"
     },
     {
       "name": "ByteCountFormatter.Units:Sendable",
@@ -75734,7 +75775,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/units",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_conformances_Units"
     },
     {
       "name": "ByteCountFormatter.Units:SetAlgebra",
@@ -75751,7 +75793,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/units",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_conformances_Units"
     },
     {
       "name": "ByteCountFormatter.CountStyle",
@@ -75768,7 +75811,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/countstyle-swift.enum",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_type_CountStyle"
     },
     {
       "name": "ByteCountFormatter.CountStyle.file",
@@ -75785,7 +75829,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/countstyle-swift.enum/file",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_cases_CountStyle"
     },
     {
       "name": "ByteCountFormatter.CountStyle.memory",
@@ -75802,7 +75847,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/countstyle-swift.enum/memory",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_cases_CountStyle"
     },
     {
       "name": "ByteCountFormatter.CountStyle.decimal",
@@ -75819,7 +75865,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/countstyle-swift.enum/decimal",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_cases_CountStyle"
     },
     {
       "name": "ByteCountFormatter.CountStyle.binary",
@@ -75836,7 +75883,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/countstyle-swift.enum/binary",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_cases_CountStyle"
     },
     {
       "name": "ByteCountFormatter.CountStyle.init(rawValue:)",
@@ -75853,7 +75901,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/countstyle-swift.enum/init(rawvalue:)",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_init_CountStyle_rawValue"
     },
     {
       "name": "ByteCountFormatter.CountStyle.rawValue",
@@ -75871,7 +75920,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_CountStyle_rawValue"
     },
     {
       "name": "ByteCountFormatter.CountStyle:BitwiseCopyable",
@@ -75888,7 +75938,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/countstyle-swift.enum",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_conformances_CountStyle"
     },
     {
       "name": "ByteCountFormatter.CountStyle:Equatable",
@@ -75905,7 +75956,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/countstyle-swift.enum",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_conformances_CountStyle"
     },
     {
       "name": "ByteCountFormatter.CountStyle:Hashable",
@@ -75922,7 +75974,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/countstyle-swift.enum",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_conformances_CountStyle"
     },
     {
       "name": "ByteCountFormatter.CountStyle:RawRepresentable",
@@ -75939,7 +75992,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/countstyle-swift.enum",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_conformances_CountStyle"
     },
     {
       "name": "ByteCountFormatter.CountStyle:Sendable",
@@ -75956,7 +76010,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bytecountformatter/countstyle-swift.enum",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_conformances_CountStyle"
     },
     {
       "name": "UnitInformationStorage.bits",
@@ -75973,7 +76028,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitinformationstorage/bits",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_members_UnitInformationStorage"
     },
     {
       "name": "UnitInformationStorage.nibbles",
@@ -75990,7 +76046,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitinformationstorage/nibbles",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_members_UnitInformationStorage"
     },
     {
       "name": "UnitInformationStorage.bytes",
@@ -76007,7 +76064,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitinformationstorage/bytes",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_members_UnitInformationStorage"
     },
     {
       "name": "UnitInformationStorage.kibibits",
@@ -76024,7 +76082,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitinformationstorage/kibibits",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_members_UnitInformationStorage"
     },
     {
       "name": "UnitInformationStorage.kibibytes",
@@ -76041,7 +76100,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitinformationstorage/kibibytes",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_members_UnitInformationStorage"
     },
     {
       "name": "UnitInformationStorage.mebibits",
@@ -76058,7 +76118,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitinformationstorage/mebibits",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_members_UnitInformationStorage"
     },
     {
       "name": "UnitInformationStorage.mebibytes",
@@ -76075,7 +76136,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitinformationstorage/mebibytes",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_members_UnitInformationStorage"
     },
     {
       "name": "UnitInformationStorage.gibibits",
@@ -76092,7 +76154,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitinformationstorage/gibibits",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_members_UnitInformationStorage"
     },
     {
       "name": "UnitInformationStorage.gibibytes",
@@ -76109,7 +76172,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitinformationstorage/gibibytes",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_members_UnitInformationStorage"
     },
     {
       "name": "UnitInformationStorage.tebibits",
@@ -76126,7 +76190,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitinformationstorage/tebibits",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_members_UnitInformationStorage"
     },
     {
       "name": "UnitInformationStorage.tebibytes",
@@ -76143,7 +76208,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitinformationstorage/tebibytes",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_members_UnitInformationStorage"
     },
     {
       "name": "UnitInformationStorage.pebibits",
@@ -76160,7 +76226,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitinformationstorage/pebibits",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_members_UnitInformationStorage"
     },
     {
       "name": "UnitInformationStorage.pebibytes",
@@ -76177,7 +76244,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitinformationstorage/pebibytes",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_members_UnitInformationStorage"
     },
     {
       "name": "UnitInformationStorage.exbibits",
@@ -76194,7 +76262,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitinformationstorage/exbibits",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_members_UnitInformationStorage"
     },
     {
       "name": "UnitInformationStorage.exbibytes",
@@ -76211,7 +76280,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitinformationstorage/exbibytes",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_members_UnitInformationStorage"
     },
     {
       "name": "UnitInformationStorage.zebibits",
@@ -76228,7 +76298,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitinformationstorage/zebibits",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_members_UnitInformationStorage"
     },
     {
       "name": "UnitInformationStorage.zebibytes",
@@ -76245,7 +76316,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitinformationstorage/zebibytes",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_members_UnitInformationStorage"
     },
     {
       "name": "UnitInformationStorage.yobibits",
@@ -76262,7 +76334,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitinformationstorage/yobibits",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_members_UnitInformationStorage"
     },
     {
       "name": "UnitInformationStorage.yobibytes",
@@ -76279,7 +76352,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitinformationstorage/yobibytes",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_members_UnitInformationStorage"
     },
     {
       "name": "UnitInformationStorage.kilobits",
@@ -76296,7 +76370,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitinformationstorage/kilobits",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_members_UnitInformationStorage"
     },
     {
       "name": "UnitInformationStorage.kilobytes",
@@ -76313,7 +76388,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitinformationstorage/kilobytes",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_members_UnitInformationStorage"
     },
     {
       "name": "UnitInformationStorage.megabits",
@@ -76330,7 +76406,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitinformationstorage/megabits",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_members_UnitInformationStorage"
     },
     {
       "name": "UnitInformationStorage.megabytes",
@@ -76347,7 +76424,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitinformationstorage/megabytes",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_members_UnitInformationStorage"
     },
     {
       "name": "UnitInformationStorage.gigabits",
@@ -76364,7 +76442,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitinformationstorage/gigabits",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_members_UnitInformationStorage"
     },
     {
       "name": "UnitInformationStorage.gigabytes",
@@ -76381,7 +76460,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitinformationstorage/gigabytes",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_members_UnitInformationStorage"
     },
     {
       "name": "UnitInformationStorage.terabits",
@@ -76398,7 +76478,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitinformationstorage/terabits",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_members_UnitInformationStorage"
     },
     {
       "name": "UnitInformationStorage.terabytes",
@@ -76415,7 +76496,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitinformationstorage/terabytes",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_members_UnitInformationStorage"
     },
     {
       "name": "UnitInformationStorage.petabits",
@@ -76432,7 +76514,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitinformationstorage/petabits",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_members_UnitInformationStorage"
     },
     {
       "name": "UnitInformationStorage.petabytes",
@@ -76449,7 +76532,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitinformationstorage/petabytes",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_members_UnitInformationStorage"
     },
     {
       "name": "UnitInformationStorage.exabits",
@@ -76466,7 +76550,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitinformationstorage/exabits",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_members_UnitInformationStorage"
     },
     {
       "name": "UnitInformationStorage.exabytes",
@@ -76483,7 +76568,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitinformationstorage/exabytes",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_members_UnitInformationStorage"
     },
     {
       "name": "UnitInformationStorage.zettabits",
@@ -76500,7 +76586,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitinformationstorage/zettabits",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_members_UnitInformationStorage"
     },
     {
       "name": "UnitInformationStorage.zettabytes",
@@ -76517,7 +76604,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitinformationstorage/zettabytes",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_members_UnitInformationStorage"
     },
     {
       "name": "UnitInformationStorage.yottabits",
@@ -76534,7 +76622,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitinformationstorage/yottabits",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_members_UnitInformationStorage"
     },
     {
       "name": "UnitInformationStorage.yottabytes",
@@ -76551,7 +76640,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitinformationstorage/yottabytes",
-      "area": "Foundation/ByteCountFormatter"
+      "area": "Foundation/ByteCountFormatter",
+      "compileProbe": "Foundation/ByteCountFormatter/compile_members_UnitInformationStorage"
     }
   ]
 }

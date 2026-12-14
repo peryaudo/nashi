@@ -1,0 +1,13 @@
+// SPDX-License-Identifier: Apache-2.0
+// U14: isAdaptive true, zeroPadsFractionDigits true, binary.
+import Foundation
+import ProbeKit
+
+func probe_Foundation_ByteCountFormatter_adaptive_true_pad_true_binary(_ r: Recorder) {
+    let f = ByteCountFormatter()
+    f.countStyle = .binary
+    f.isAdaptive = true
+    f.zeroPadsFractionDigits = true
+    let textCounts: [Int64] = [1024, 1536, 1_048_576, 12_582_912, 129_454_080, 1_073_741_824, 1_288_490_189, 1_099_511_627_776]
+    r.record("text", textCounts.map { f.string(fromByteCount: $0) })
+}

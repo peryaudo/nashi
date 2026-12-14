@@ -207,7 +207,8 @@ not yet probed.
 ## Unspecified: confirm with a probe
 
 The locale is the probe app's current locale (the class has no locale property); every text item
-below is asked in that locale and its identifier recorded beside it.
+below is asked in that locale. Only its language code is recorded, by one probe: the Linux host's
+default locale is fixed and need not have the simulator's identifier.
 
 Values and defaults
 - U1. `rawValue` of each of the ten `Units` constants and of `[]`: [OSS-B]'s values, or others.
