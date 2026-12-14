@@ -40,7 +40,7 @@ extension SharedInstanceInitializable {
 
 @objc(NSNumber)
 open class NSNumber: NSValue, SharedInstanceInitializable, @unchecked Sendable {
-    // docs/spec/Foundation/Measurement.md U11.
+    // docs/spec/Foundation/Measurement.md U11 and NSCoding.md Y15.
     open override class var supportsSecureCoding: Bool { true }
 
     /// The two Boolean numbers; every number made from a `Bool` is one of them.

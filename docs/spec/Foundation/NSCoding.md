@@ -36,7 +36,7 @@ a golden disagree, the golden decides (PROMPT.md §3), and the statement says so
 The baseline used the official toolchain's Foundation on Linux (PROMPT.md §7.6).
 With `Foundation/NSCoding` in `conformance/TARGET_AREAS.txt`, the same probes now
 exercise Nashi's Foundation on the target (PROMPT.md §6.3).
-The public conformance run (`make conform FILTER=Foundation/NSCoding`) reported
+The previous public conformance run (`make conform FILTER=Foundation/NSCoding`) reported
 `Foundation/NSCoding: public 614/614 PASS` on the Nashi target. It covers the
 baseline probes, the Y3 class getter probes, the Y15 secure coding and string
 subclass probes, the later collection and value coding probes
@@ -44,6 +44,13 @@ subclass probes, the later collection and value coding probes
 and `y1_file_corrupt_member`. It also covers the secure coding flag
 transitions and setter preconditions in S11 and the WritingOptions raw-value
 probes described under Target dependencies.
+
+With the five new secure coding probes, the target reports 616/619 PASS.
+Both shared-reference probes pass. The decimal probe uses the unlisted
+`NSDecimalNumber.init(mantissa:exponent:isNegative:)` initializer and does
+not compile on the target. The mutable ordered set and mutable attributed
+string probes reach unimplemented archive writers. See Y15 under
+[Not probed](#not-probed) for the missing archive observations.
 
 The oracle answers and remaining coverage gaps are recorded in
 [Unspecified](#unspecified-by-the-pages-and-answers-from-public-probes) and
@@ -1542,15 +1549,20 @@ and in Y18 also `init(coder:)` ([Cg]).
   Both secure reads return nil with error 4864. Together with the renamed
   class cases above, these observations support checking that the class
   declares secure coding itself, regardless of the archive's class-name
-  mapping or superclass list. Nashi applies this check to the resolved
-  class along with the allowed-class and true-value checks.
+  mapping or superclass list. Nashi checks the declaration on the resolved
+  archive class before allocation. A later reference checks the cached
+  instance against the current allowed classes and its secure-coding flag
+  (D8, D19). Private storage classes returned by a class cluster can inherit
+  that flag. In `o1_secure_shared_array` and `o1_secure_shared_uuid`, both
+  reads succeed and return the same instance.
 
   `y15_secure_decimal_number`, `y15_secure_mutable_ordered_set` and
   `y15_secure_mutable_attributed_string` require secure coding on both
   write and read. They record which stage reports an error, whether the
   result belongs to the requested subclass, and its payload. The allowed
-  lists include the corresponding base class, so returning a base object
-  is distinguishable from returning the subclass or failing the read.
+  lists include the corresponding base class. All three reads return the
+  requested subclass and preserve its numeric value, member order, or
+  text and attributes, respectively.
 
   `y15_string_inherited_character_plain` and
   `y15_string_inherited_character_mapped` archive a leaf string subclass
@@ -2156,6 +2168,11 @@ These cases lack direct observations. The inputs that would settle them are name
   initialization finished without a blocked read.
 - Y15. For a renamed `NSError` subclass with an explicit override returning true,
   try a substitution with a recorded superclass list.
+  For mutable ordered sets and attributed strings, record the keyed coder
+  calls and object-table fields for the two secure round trips above.
+  Read an oracle-produced archive on the target to check that the decoder
+  accepts the observed representation. The round-trip probes establish
+  the result and payload. The archive layout and coder calls are still open.
   Inspect the `NSUserInfo` references for nil and empty
   dictionaries in the archives from `y15_error_empty_user_info`. Nashi
   writes a null reference for both.

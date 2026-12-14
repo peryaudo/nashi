@@ -5,6 +5,9 @@ import ObjectiveC
 
 @objc(NSMutableAttributedString)
 open class NSMutableAttributedString: NSAttributedString {
+    // docs/spec/Foundation/NSCoding.md, Y15. This archive class opts in to secure decoding.
+    open override class var supportsSecureCoding: Bool { true }
+
     @objc(copyWithZone:)
     open override func copy(with zone: NSZone? = nil) -> Any {
         NSAttributedString(attributedString: self)

@@ -226,13 +226,6 @@ open class NSKeyedUnarchiver: NSCoder {
     private func accepts(_ cls: AnyClass) -> Bool {
         guard secure else { return true }
         guard let allowed else { return false }
-        // Y15. The resolved class must opt in, including when reached by name mapping.
-        let support = sel_registerName("supportsSecureCoding")
-        if let superclass = class_getSuperclass(cls),
-           let method = class_getClassMethod(cls, support),
-           method == class_getClassMethod(superclass, support) {
-            return false
-        }
         return matchesAllowedClass(cls, allowed: allowed)
             && (cls as? NSSecureCoding.Type)?.supportsSecureCoding == true
     }
@@ -264,6 +257,14 @@ open class NSKeyedUnarchiver: NSCoder {
             else { return false }
             return String(cString: image) == String(cString: foundation)
         }
+    }
+
+    // Y15. Check the class resolved from the archive, including through name mapping.
+    private func declaresSecureCoding(_ cls: AnyClass) -> Bool {
+        guard let superclass = class_getSuperclass(cls) else { return true }
+        let support = sel_registerName("supportsSecureCoding")
+        guard let method = class_getClassMethod(cls, support) else { return true }
+        return method != class_getClassMethod(superclass, support)
     }
 
     private func classForObject(_ fields: NSDictionary) -> AnyClass? {
@@ -325,7 +326,8 @@ open class NSKeyedUnarchiver: NSCoder {
                 return nil
             case .success(let value):
                 guard let object = value else { return nil }
-                // D8, D19. Remapping a name cannot change the class of a cached instance.
+                // D8, D19. Check the cached instance against the current allowlist.
+                // Its archive class was already checked before allocation.
                 if entry is NSDictionary && !accepts(type(of: object)) {
                     return unexpectedClass(type(of: object), key: key)
                 }
@@ -334,7 +336,9 @@ open class NSKeyedUnarchiver: NSCoder {
         }
         if let fields = entry as? NSDictionary {
             guard let cls: AnyClass = classForObject(fields), cls is NSCoding.Type else { return corrupt(nil) }
-            guard accepts(cls) else { return unexpectedClass(cls, key: key) }
+            guard accepts(cls), !secure || declaresSecureCoding(cls) else {
+                return unexpectedClass(cls, key: key)
+            }
             return initialize(cls, index: index, fields: fields)
         }
         // S1-S2. Direct property-list leaves are read even on a class mismatch. The

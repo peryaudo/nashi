@@ -368,6 +368,9 @@ private func orderedDescription(_ members: NSArray, _ locale: AnyObject?, _ leve
 
 @objc(NSMutableOrderedSet)
 open class NSMutableOrderedSet: NSOrderedSet {
+    // docs/spec/Foundation/NSCoding.md, Y15. This archive class opts in to secure decoding.
+    open override class var supportsSecureCoding: Bool { true }
+
     // D4. Subclasses can delegate directly to either empty initializer.
     public override init() {
         super.init()

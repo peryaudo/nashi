@@ -10,6 +10,9 @@ import FoundationInternationalization
 
 @objc(NSDecimalNumber)
 open class NSDecimalNumber: NSNumber, @unchecked Sendable {
+    // docs/spec/Foundation/NSCoding.md, Y15. This archive class opts in to secure decoding.
+    open override class var supportsSecureCoding: Bool { true }
+
     private var decimal: Decimal?
 
     open class var notANumber: NSDecimalNumber {
