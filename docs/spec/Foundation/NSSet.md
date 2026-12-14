@@ -1573,8 +1573,13 @@ Not a statement about Apple's behavior.
   `Set`. The coding and key-value members share Foundation's collection infrastructure.
 - The `Foundation/NSSet` entry in `conformance/TARGET_AREAS.txt` makes
   `make conform FILTER=Foundation/NSSet` judge the Nashi target against the public goldens.
-  `z8_json_null` and `z8_json_write_null` require the separate `Foundation/JSONSerialization`
-  implementation before they can compile on the target.
+  `z8_json_null` and `z8_json_write_null` call `JSONSerialization.jsonObject(with:)` and
+  `data(withJSONObject:)`, and compile on the target only once it provides both.
+- Neither of the two is changed, moved or removed for that. The two calls are what Z8 observes,
+  so a source without them would observe something else (`PROMPT.md` §2.3 item 3), and
+  `z8_json_write_null` is listed in `conformance/PASSING.txt` (item 4). The members have to reach
+  the target before the area is listed: with the listing, or by `Foundation/JSONSerialization`
+  landing first.
 - The one-character answers of T2 are a table recorded whole; hold them as the goldens give them.
   For strings of several units hold only the sampled cases the `t2_control_` goldens record.
 - A statement of this memo marked [Ov] describes the overlay as published for Swift 5.4; where a
