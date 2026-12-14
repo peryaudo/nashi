@@ -348,7 +348,7 @@ def check_stored_session(harness, session, done, answer, reason, record, waited)
         if reported is None:
             raise StoredSessionLost(f"{harness} answered without the stored session id")
         return
-    if waited is not None or (reported == session and reason.startswith("the answer is not of the schema")):
+    if reported == session and reason.startswith("the answer is not of the schema"):
         return
     diagnostic = f"{reason}\n{done.stderr}"
     if not done.stdout.lstrip().startswith(("{", "[")):
@@ -359,7 +359,7 @@ def check_stored_session(harness, session, done, answer, reason, record, waited)
         raise StoredSessionLost(f"{harness} exhausted the session context")
     if SESSION_REFUSED.search(diagnostic):
         raise StoredSessionLost(f"{harness} refused the stored session id")
-    if reported is None:
+    if reported is None and waited is None:
         raise StoredSessionLost(f"{harness} lost the stored session or gave no answer")
 
 
@@ -614,7 +614,7 @@ def names_file(path):
 
 def run_claude(role, front, schema, task, cleanup, deadline, saved_session=None, *, worker=False):
     session = saved_session
-    prompt = worker_task(role, task)
+    prompt = task if worker and session else worker_task(role, task)
     for turn in range(MAX_CONTINUATIONS + 1):
         command = claude_command(role, front, schema, session)
         done, results, waited = run_session(command, prompt, role, cleanup, deadline)
@@ -622,8 +622,7 @@ def run_claude(role, front, schema, task, cleanup, deadline, saved_session=None,
         reported_session = record.get("session")
         different_session = reported_session is not None and reported_session != session
         if worker and saved_session is not None:
-            if not turn:
-                check_stored_session("Claude", saved_session, done, answer, reason, record, waited)
+            check_stored_session("Claude", saved_session, done, answer, reason, record, waited)
         elif saved_session is not None:
             check_planner_session_loss(done, answer, reason, record)
             if different_session and (answer is not None or not reason):
@@ -774,7 +773,7 @@ def run_codex(role, front, body, schema, task, cleanup, deadline, saved_session=
                                     listener=listener)
             done, results, waited = run_session(command, prompt, role, cleanup, deadline, listener, scratch=scratch)
             answer, reason, record = codex_answer(done, answer_file, schema)
-            if saved_session is not None and not turn:
+            if saved_session is not None:
                 check_stored_session("Codex", saved_session, done, answer, reason, record, waited)
             if session:
                 if record.get("session", session) != session:
@@ -1020,16 +1019,18 @@ def check_long_run():
 
 
 def run_resume_check(scratch):
-    from flows.fix import WORK, work_error
+    from flow_common import WORK, work_error
 
-    subprocess.run(["git", "init", "-q"], cwd=scratch, check=True, timeout=10, capture_output=True)
+    for program in ("codex", "git"):
+        if shutil.which(program) is None:
+            return "undetermined", f"{program} is not installed"
+    subprocess.run(["git", "init", "-q"], cwd=scratch, check=True, timeout=10,
+                   capture_output=True, text=True)
     token = secrets.token_hex(24)
     env = dict(os.environ, NASHI_RUN_DIR=str(scratch), NASHI_RESUME_CHECK_SCRATCH=str(scratch),
                NASHI_LIMIT_TRIES="1", NASHI_LIMIT_WAIT_S="0",
                NASHI_AGENT_STEP_CAP_S=str(min(STEP_CAP_S, 95)))
     env.pop("NASHI_ITEM", None)
-    if shutil.which("codex", path=env.get("PATH")) is None:
-        return "undetermined", "codex is not installed"
     command = [sys.executable, str(Path(__file__).resolve()), "implementer",
                "--schema", json.dumps(WORK), "--session-file", "session"]
     for mode, task in (
@@ -1074,7 +1075,7 @@ def check_resume():
                 status, reason = "fails", "invalid resume check output"
             reason = reason.replace(directory, "<scratch>")
     except (OSError, subprocess.SubprocessError) as error:
-        status, reason = "undetermined", f"could not complete the Codex resume check: {error}"
+        status, reason = "fails", f"could not complete the Codex resume check: {error}"
     print(json.dumps(dict(status=status, reason=reason)))
     return CHECK_EXIT[status]
 

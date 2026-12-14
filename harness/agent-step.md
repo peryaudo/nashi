@@ -60,7 +60,8 @@ file containing one valid session id. The runner atomically saves the id
 from a successful answer. Codex uses `codex exec resume` and Claude uses
 `claude --resume`, sending only the new task. A refused or lost session,
 exhausted context, or answer from a different session triggers a fresh
-attempt with the same task. Usage limits and external service errors
+attempt with the same task, including when the session is lost during a
+follow-up after a running command. Usage limits and external service errors
 follow the usual error path.
 
 With this option, stdout contains an object with `answer` and

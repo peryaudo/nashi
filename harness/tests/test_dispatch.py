@@ -3983,7 +3983,7 @@ log = Path("turns.jsonl")
 turn = len(log.read_text().splitlines()) if log.exists() else 0
 with log.open("a") as stream:
     print(json.dumps({"prompt": prompt, "argv": sys.argv[1:]}), file=stream)
-if turn or Path("worker-session").exists():
+if (turn or Path("worker-session").exists()) and str(turn) != os.environ.get("TEST_FRESH_TURN"):
     assert sys.argv[-3:] == ["--", session, "-"]
     assert "resume" in sys.argv
     assert "--dangerously-bypass-hook-trust" in sys.argv
@@ -4058,6 +4058,24 @@ if turn == 0:
         self.assertEqual(len(turns), 1)
         self.assertEqual(step["session_mode"], "continued")
         self.assertIs(step["ok"], False)
+
+    def test_stored_codex_session_falls_back_after_context_exhaustion_on_a_later_turn(self):
+        ran, turns, step = self.codex_turns("""
+if turn == 0:
+    subprocess.Popen([sys.executable, "-c", "import time; time.sleep(0.5)"],
+                     start_new_session=True)
+elif turn == 1:
+    sys.exit("context_length_exceeded")
+""", stored=True, TEST_FRESH_TURN="2")
+        self.assertEqual(ran.returncode, 0, ran.stderr)
+        self.assertEqual(json.loads(ran.stdout), dict(answer={"summary": "answer from turn 2"},
+                         session_mode="fresh", fresh_reason="Codex exhausted the session context"))
+        initial, continued, fresh = turns
+        self.assertEqual(initial["prompt"], "Work.")
+        self.assertIn("Reaped process results: exit 0.", continued["prompt"])
+        self.assertNotIn("resume", fresh["argv"])
+        self.assertTrue(fresh["prompt"].endswith("Work.\n"))
+        self.assertEqual(step["fresh_reason"], "Codex exhausted the session context")
 
     def test_stored_codex_session_rejects_an_invalid_answer_without_replay(self):
         ran, turns, step = self.codex_turns('answer.write_text("invalid JSON"); sys.exit(0)', stored=True)
