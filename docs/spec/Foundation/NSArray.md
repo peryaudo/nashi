@@ -1708,9 +1708,10 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
   (runs), and `.firstEqual` or `.lastEqual` together with `.insertionIndex` on the sweeps' inputs,
   are not probed by a sweep; the sweeps at those lengths and option sets would settle them.
 
-- N15. Debug descriptions beyond T9. The storage label of a derived array that holds only
-  numbers has no recorded answer. A probe comparing the debug text of numeric arrays from
-  `adding(_:)` and `subarray(with:)` to direct construction would settle it.
+- N15. Debug descriptions beyond T9. The public probe `n15_text_derived_numbers` compares
+  address-normalized debug text from `adding(_:)` and `subarray(with:)` with direct
+  construction of the same numeric contents. It covers singleton and two-element results
+  from both methods, plus the empty subarray. The storage labels await oracle observation.
 
 ## Ended the process
 
