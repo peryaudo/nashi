@@ -399,6 +399,7 @@ class ItemStart:
         self.sent_exchanges = len(exchanges)
         self.stop_on_answered(done.get(RAISED_AGAIN, []), given)
         if done.get("unmet") and not done.get("probeFindings"):
+            self.open_points.extend(open_points("implementer", done))
             question = ("Could a probe settle what you reported in unmet? "
                         "If so, return it in probeFindings. Otherwise, return the remaining unmet.")
             retry = f"{question}\n{OBSERVATION_GUIDANCE}\n{numbers}"

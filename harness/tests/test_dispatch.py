@@ -3361,7 +3361,10 @@ else:
         self.assertEqual(git(self.root, "show", "item/Foundation_Demo:Sources/demo.txt"), "x\nx\n")
 
     def test_unmet_observation_becomes_a_probe_finding(self):
-        self.assert_observation_round({"unmet": "The golden omits the return value."})
+        point = "Verify the nonzero input still passes at landing."
+        self.assert_observation_round({"unmet": "The golden omits the return value.", "open": [point]})
+        reviewer, = [call for call in self.calls() if call["role"] == "reviewer"]
+        self.assertIn(f"Open goal points reported by workers:\nimplementer:\n{point}\n", reviewer["task"])
 
     def test_probe_finding_without_unmet_needs_no_question(self):
         self.assert_observation_round()
