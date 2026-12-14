@@ -7,6 +7,7 @@
 // <objc/NSObject.h> declares them: a client of ObjectiveC that does not load Foundation
 // reaches them as well. Every other member of <objc/NSObject.h> is the runtime library's.
 
+#define NASHI_NSOBJECT_IMPLEMENTATION 1
 #import <objc/NSObject.h>
 #import <objc/runtime.h>
 #import "NashiUnimplemented.h"
