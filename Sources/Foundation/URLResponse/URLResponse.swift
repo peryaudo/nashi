@@ -47,17 +47,26 @@ open class URLResponse: NSObject, NSSecureCoding, NSCopying, @unchecked Sendable
     open class var supportsSecureCoding: Bool { true }
 
     open func encode(with coder: NSCoder) {
-        encodeResponse(with: coder, version: nil)
+        encodeResponse(with: coder, version: nil, isHTTP: false)
     }
 
-    fileprivate func encodeResponse(with coder: NSCoder, version: String?) {
+    fileprivate func encodeResponse(with coder: NSCoder, version: String?, isHTTP: Bool) {
         coder.encode(url.map { NSURL(value: $0) })
-        coder.encode(mimeType as NSString?)
+        let archivedMIMEType = isHTTP
+            ? mimeType.map { NSMutableString(string: $0) as NSString }
+            : mimeType as NSString?
+        coder.encode(archivedMIMEType)
         coder.encode(textEncodingName as NSString?)
         coder.encode(expectedContentLength, forKey: Self.protocolPropertyKey(0))
-        coder.encode(version.map { NSMutableString(string: $0) }, forKey: Self.protocolPropertyKey(1))
-        for index in 2...6 {
+        coder.encode(version as NSString?, forKey: Self.protocolPropertyKey(1))
+        for index in 2...4 {
             coder.encode(nil, forKey: Self.protocolPropertyKey(index))
+        }
+        if !isHTTP || mimeType != nil {
+            coder.encode(nil, forKey: Self.protocolPropertyKey(5))
+        }
+        if !isHTTP || textEncodingName != nil {
+            coder.encode(nil, forKey: Self.protocolPropertyKey(6))
         }
     }
 
@@ -94,13 +103,119 @@ open class URLResponse: NSObject, NSSecureCoding, NSCopying, @unchecked Sendable
         return dot != name.startIndex && name.index(after: dot) != name.endIndex
     }
 
-    // Preferred extensions observed in O3 through O3b.
+    // Preferred extensions from the 2026-12-10 MIME registry sweep and observed aliases (O3c, O33).
     private static let filenameExtensions = [
-        "application/json": "json", "application/pdf": "pdf", "application/zip": "zip",
-        "application/xml": "xml", "audio/mpeg": "mp3",
-        "image/gif": "gif", "image/jpeg": "jpeg", "image/png": "png", "image/webp": "webp",
-        "text/css": "css", "text/csv": "csv", "text/html": "html", "text/plain": "txt",
+        "application/dicom": "dcm",
+        "application/epub+zip": "epub",
+        "application/geo+json": "geojson",
+        "application/gzip": "gz",
+        "application/java-archive": "jar",
+        "application/json": "json",
+        "application/mac-binhex40": "hqx",
+        "application/msword": "doc",
+        "application/mxf": "mxf",
+        "application/pdf": "pdf",
+        "application/postscript": "ps",
+        "application/vnd.apple.mpegurl": "m3u",
+        "application/vnd.ms-excel": "xls",
+        "application/vnd.ms-excel.sheet.binary.macroenabled.12": "xlsb",
+        "application/vnd.ms-excel.sheet.macroenabled.12": "xlsm",
+        "application/vnd.ms-excel.template.macroenabled.12": "xltm",
+        "application/vnd.ms-powerpoint": "ppt",
+        "application/vnd.ms-powerpoint.presentation.macroenabled.12": "pptm",
+        "application/vnd.ms-powerpoint.slideshow.macroenabled.12": "ppsm",
+        "application/vnd.ms-powerpoint.template.macroenabled.12": "potm",
+        "application/vnd.ms-word.document.macroenabled.12": "docm",
+        "application/vnd.ms-word.template.macroenabled.12": "dotm",
+        "application/vnd.oasis.opendocument.chart": "odc",
+        "application/vnd.oasis.opendocument.chart-template": "otc",
+        "application/vnd.oasis.opendocument.database": "odb",
+        "application/vnd.oasis.opendocument.formula": "odf",
+        "application/vnd.oasis.opendocument.formula-template": "otf",
+        "application/vnd.oasis.opendocument.graphics": "odg",
+        "application/vnd.oasis.opendocument.graphics-template": "otg",
+        "application/vnd.oasis.opendocument.image": "odi",
+        "application/vnd.oasis.opendocument.image-template": "oti",
+        "application/vnd.oasis.opendocument.presentation": "odp",
+        "application/vnd.oasis.opendocument.presentation-template": "otp",
+        "application/vnd.oasis.opendocument.spreadsheet": "ods",
+        "application/vnd.oasis.opendocument.spreadsheet-template": "ots",
+        "application/vnd.oasis.opendocument.text": "odt",
+        "application/vnd.oasis.opendocument.text-master": "odm",
+        "application/vnd.oasis.opendocument.text-template": "ott",
+        "application/vnd.oasis.opendocument.text-web": "oth",
+        "application/vnd.openxmlformats-officedocument.presentationml.presentation": "pptx",
+        "application/vnd.openxmlformats-officedocument.presentationml.slideshow": "ppsx",
+        "application/vnd.openxmlformats-officedocument.presentationml.template": "potx",
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": "xlsx",
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.template": "xltx",
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document": "docx",
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.template": "dotx",
+        "application/x-7z-compressed": "7z",
+        "application/x-tar": "tar",
+        "application/x-x509-ca-cert": "cer",
+        "application/xhtml+xml": "xhtml",
+        "application/xml": "xml",
+        "application/zip": "zip",
+        "audio/3gpp": "3gp",
+        "audio/3gpp2": "3g2",
+        "audio/aac": "aac",
+        "audio/ac3": "ac3",
+        "audio/amr": "amr",
+        "audio/basic": "au",
+        "audio/dls": "dls",
+        "audio/eac3": "eac3",
+        "audio/flac": "flac",
+        "audio/mp4": "mp4",
+        "audio/mp4a-latm": "mp4",
+        "audio/mpeg": "mp3",
+        "audio/ogg": "ogg",
+        "audio/wav": "wav",
+        "audio/wave": "wav",
+        "audio/x-wav": "wav",
+        "font/otf": "otf",
+        "font/ttf": "ttf",
+        "image/avci": "avci",
+        "image/avcs": "avcs",
+        "image/avif": "avif",
+        "image/bmp": "bmp",
+        "image/gif": "gif",
+        "image/heic": "heic",
+        "image/heic-sequence": "heics",
+        "image/heif": "heif",
+        "image/heif-sequence": "heifs",
+        "image/jp2": "jp2",
+        "image/jpeg": "jpeg",
+        "image/jxl": "jxl",
+        "image/png": "png",
+        "image/svg+xml": "svg",
+        "image/tiff": "tiff",
+        "image/vnd.adobe.photoshop": "psd",
+        "image/vnd.microsoft.icon": "ico",
+        "image/webp": "webp",
+        "model/gltf+json": "gltf",
+        "model/gltf-binary": "glb",
+        "model/obj": "obj",
+        "model/vnd.usdz+zip": "usdz",
+        "text/calendar": "ics",
+        "text/css": "css",
+        "text/csv": "csv",
+        "text/directory": "vcf",
+        "text/html": "html",
+        "text/javascript": "js",
+        "text/plain": "txt",
+        "text/rtf": "rtf",
+        "text/tab-separated-values": "tsv",
+        "text/vcard": "vcf",
+        "text/vtt": "vtt",
+        "text/xml": "xml",
+        "video/3gpp": "3gp",
+        "video/3gpp2": "3g2",
         "video/mp4": "mp4",
+        "video/mp4v-es": "mp4",
+        "video/mpeg": "mpg",
+        "video/quicktime": "mov",
+        "video/webm": "webm",
     ]
 
     open override var description: String {
@@ -141,9 +256,9 @@ open class HTTPURLResponse: URLResponse, @unchecked Sendable {
     }
 
     open override func encode(with coder: NSCoder) {
-        encodeResponse(with: coder, version: version)
+        encodeResponse(with: coder, version: version, isHTTP: true)
         coder.encode(NSNumber(value: statusCode) as Any)
-        coder.encode(fields as NSDictionary)
+        coder.encode(NSMutableDictionary(dictionary: fields))
     }
 
     open var allHeaderFields: [AnyHashable: Any] { fields }
@@ -170,12 +285,61 @@ open class HTTPURLResponse: URLResponse, @unchecked Sendable {
         return "\(super.description) { Status Code: \(statusCode), Headers \(headers.description) }"
     }
 
-    // O9 and O9a identify these canonical spellings. Other names keep their supplied spelling.
+    // Canonical spellings from the 2026-11-02 field-name registry sweep (O34).
     private static let canonicalNames = Dictionary(uniqueKeysWithValues: [
-        "Content-Type", "Content-Length", "Etag", "Www-Authenticate", "Set-Cookie",
-        "Last-Modified", "Cache-Control", "Accept", "Age", "Connection",
-        "Content-Disposition", "Content-Encoding", "Content-Language", "Date",
-        "Expires", "Host", "Location", "Pragma", "Server", "Transfer-Encoding", "User-Agent", "Vary",
+        "Accept",
+        "Accept-Encoding",
+        "Accept-Language",
+        "Accept-Ranges",
+        "Access-Control-Allow-Origin",
+        "Age",
+        "Alt-Svc",
+        "Authentication-Info",
+        "Authorization",
+        "Cache-Control",
+        "Connection",
+        "Content-Disposition",
+        "Content-Encoding",
+        "Content-Language",
+        "Content-Length",
+        "Content-Location",
+        "Content-Type",
+        "Cookie",
+        "Date",
+        "Etag",
+        "Expect",
+        "Expires",
+        "Host",
+        "If-Modified-Since",
+        "If-None-Match",
+        "If-Range",
+        "Keep-Alive",
+        "Last-Modified",
+        "Link",
+        "Location",
+        "Origin",
+        "Pragma",
+        "Priority",
+        "Proxy-Authenticate",
+        "Proxy-Authentication-Info",
+        "Proxy-Authorization",
+        "Range",
+        "Referer",
+        "Sec-WebSocket-Accept",
+        "Sec-WebSocket-Extensions",
+        "Sec-WebSocket-Key",
+        "Sec-WebSocket-Protocol",
+        "Sec-WebSocket-Version",
+        "Server",
+        "Set-Cookie",
+        "Set-Cookie2",
+        "Strict-Transport-Security",
+        "Transfer-Encoding",
+        "Upgrade",
+        "User-Agent",
+        "Vary",
+        "Via",
+        "Www-Authenticate",
     ].map { ($0.lowercased(), $0) })
 
     private static func normalizedHeaders(_ headers: [String: String]) -> [String: String] {

@@ -393,7 +393,7 @@ unless an item says otherwise.
 - U17 `allHeaderFields` types: record whether each key is a `String` and each value a `String`
   (`as? String`), and `allHeaderFields.count`, for the fields of U9.
 
-- U30 the canonical spelling `allHeaderFields` gives a header name. No rule generates it: O9
+- U30 (settled by O34) the canonical spelling `allHeaderFields` gives a header name. No rule generates it: O9
   through O9b show a fixed set of rewritten names next to names kept as given, and the set does
   not follow from the registry status or the shape of the name (`Etag` and `Www-Authenticate`
   are rewritten, `If-Match` and `Allow` are not). So the domain must be recorded whole over a
@@ -403,14 +403,13 @@ unless an item says otherwise.
   Record the single key of `allHeaderFields` for each input, and whether
   `value(forHTTPHeaderField:)` with the other case finds `"v"`. One field per response avoids U10's
   collisions. The answers to tell apart for each name: kept as given / one canonical spelling for
-  both cases / a canonical spelling for one case only. A name outside [IANA-F] has no golden of
-  its own. It is treated as the goldens show unregistered names are treated: O9's
-  `x-custom-thing`, `X-UPPER`, `my_header` and `a-b-c` are kept as given. The goldens cite the
+  both cases / a canonical spelling for one case only. Other names keep their supplied spelling,
+  as O9 records for `x-custom-thing`, `X-UPPER`, `my_header` and `a-b-c`. The goldens cite the
   registry date; a newer registry revision is a new range and needs an oracle re-run.
   `http_header_spelling_lookup_case` asks both questions on a sample. The dated input list of
   the whole range is `URLResponse-http-field-names.txt` in this directory (260 names in registry
   order after three `#` header lines; it includes the reserved name `*`).
-- U31 the extension `suggestedFilename` appends for a MIME type. No rule generates it: O3a through
+- U31 (settled by O33) the extension `suggestedFilename` appends for a MIME type. No rule generates it: O3a through
   O3c show registered types that get an extension next to registered types that do not
   (`application/wasm`, `font/woff2`, `text/markdown`). So the domain must be recorded whole over a
   public range (R68). The range is every Template value (`type/subtype`) of [IANA-M] at the date
@@ -419,14 +418,14 @@ unless an item says otherwise.
   Record `suggestedFilename` for each input. The answers to tell apart: `download` unchanged / `download.<ext>`
   with the recorded extension. Whether the answer depends on the case of the type is a separate
   question. Settle it with an upper-cased copy of the O3 to O3c types, kept apart from the whole
-  range. A type outside [IANA-M] has no golden of its own. It is treated as the goldens show
-  unregistered types are treated: O3a's `x/y` and O3b's two synthetic types leave the name
-  unchanged. The goldens cite the registry date; a newer revision needs an oracle re-run.
+  range. O3c also records some types outside this snapshot that append extensions (see O33).
+  Remaining types follow the behavior of O3a's `x/y` and O3b's two synthetic types, which
+  leave the name unchanged. The goldens cite the registry date. A newer revision needs an oracle re-run.
   `plain_mime_filename_case` compares the spellings from O3 through O3c with their upper-case
   equivalents. The dated input list of the whole range is `URLResponse-media-types.txt` in this
   directory (2395 `type/subtype` values as written in the registry, mixed case kept, after three
   `#` header lines).
-- U32 the two original archive probes disagreed over three oracle runs (see N10).
+- U32 (archive class shapes settled by O35) the two original archive probes disagreed over three oracle runs (see N10).
   `response_secure_coding_class_shapes` replaces the slot traversal with sorted sets of
   archived class names and keyed-object key sets. O6 already covers property values after a
   round trip. The fixture capture remains quarantined because its result is the serialized
@@ -491,7 +490,7 @@ is under `conformance/holdout/`.
 The public `http_iana_field_names_*` probes cover all 260 field names in U30 and test both
 cases in separate responses. The public `plain_iana_media_types_*` probes cover all 2395
 template values in U31 in the registry's original spelling. Both sweeps record the registry
-revision date with the observed values. Oracle answers are pending.
+revision date with the observed values (O33 and O34).
 
 ## Oracle answers
 
@@ -578,8 +577,7 @@ record only that the four names compile.
   `Set-Cookie`, `last-modified` → `Last-Modified`, `cache-control` → `Cache-Control`. The other names in this sample
   are kept exactly as given: `x-custom-thing`, `X-UPPER`, `content-md5`, `te`, `dnt`,
   `my_header`, `a-b-c`, `x`, the empty name, and `Has Space`. So S2's capitalization of every
-  word does not hold, and the set of canonical names is a table: which other names it holds is
-  Unspecified (see "Not probed").
+  word does not hold. O34 records the spelling table over [IANA-F].
 - O9a (`http_header_spelling_isolated`, extends O9) both lower- and upper-case inputs
   produce the keys `Accept`, `Content-Encoding`, `Content-Disposition`, `Date`, `Expires`,
   `Host`, `Location`, `Server`, `User-Agent`, `Vary`, `Connection`, `Transfer-Encoding`,
@@ -714,6 +712,27 @@ record only that the four names compile.
   `NetworkUnavailableReason.cellular` (`cellular`), the reflecting forms with the module and
   type prefix.
 
+### Registry sweeps and archive shapes
+
+- O33 (`plain_iana_media_types_0000` through `plain_iana_media_types_2320`, settles U31)
+  records 105 preferred extensions and 2290 unchanged filenames for the 2026-12-10
+  snapshot. `plain_mime_filename_case` records equal results for both spellings of every
+  sampled type. O3c separately records extensions for six types outside the snapshot:
+  `application/x-7z-compressed`, `application/x-tar`, `audio/wav`, `audio/wave`,
+  `audio/x-wav`, and `video/webm`.
+- O34 (`http_iana_field_names_000` through `http_iana_field_names_195`, settles U30)
+  records 53 common spellings for both cases in the 2026-11-02 snapshot. The other
+  207 names retain the supplied spelling in both cases. Opposite-case lookup finds
+  the value for every name. `http_header_spelling_lookup_case` records both behaviors
+  on the sample.
+- O35 (`response_secure_coding_class_shapes`, supplements O6 and U32) records
+  `NSURL` and `NSURLResponse` for the plain archive, and `NSHTTPURLResponse`,
+  `NSMutableDictionary`, and `NSURL` for the HTTP archive. The plain response object's
+  keys match O6. The HTTP response in this observation has no MIME type or text encoding,
+  and its response object has protocol keys 0 through 4. The O6 HTTP archive contains
+  both MIME type and text encoding and additionally has protocol keys 5 and 6 and an
+  object with an `NS.string` key.
+
 ## Ended the process
 
 Nothing recorded yet.
@@ -739,24 +758,23 @@ Nothing recorded yet.
   the supported spellings.
 - N6 (settled by O21a.)
 - N7 (settled by O7 and `http_status_reduction`.)
-- N8 O9 through O9b record selected canonical spellings. Apple's
-  [allHeaderFields documentation](https://developer.apple.com/documentation/foundation/httpurlresponse/allheaderfields)
-  does not enumerate the simulator's canonicalization table. U30 records it whole over [IANA-F].
-  Until a golden cites the registry date, the spelling of every other registered name is Not
-  probed.
-- N9 O3 through O3c record selected preferred extensions. Apple's
-  [suggestedFilename documentation](https://developer.apple.com/documentation/foundation/urlresponse/suggestedfilename)
-  does not enumerate a supported MIME set or the preferred-extension mapping. U31 records it
-  whole over [IANA-M]. Until a golden cites the registry date, the extension of every other
-  registered type is Not probed. Unregistered `x-` types such as `application/x-bzip2` fall
-  outside the range. They are treated as unregistered types (U31).
+- N8 O34 settles the dated header sweep. Mixed-case spellings beyond O9b can be checked
+  by repeating O34 with alternating letter case.
+- N9 O33 settles the dated MIME sweep. Probe upper-case forms of the registered types
+  outside the O33 casing sample to verify the case-insensitive lookup across the full
+  snapshot. Unobserved unregistered types leave the name unchanged.
 - N10 O6 records archive key sets and property round trips.
   `plain_secure_coding_fixture_capture` stays quarantined because three runs disagreed on the
   serialized bytes. A normalized observation cannot supply the original archive as fixed decode
   input, and local round trips cannot establish interchange.
   `response_secure_coding_slot_values` was discarded after the same three-run failure.
-  Its replacement asks for class names and key sets without slot order or UIDs. Per-slot
-  values and archive interchange remain unverified.
+  Its replacement records class names and key sets without slot order or UIDs (O35).
+  Nashi ties HTTP protocol keys 5 and 6 to the presence of the parsed MIME type and
+  text encoding respectively, and uses a mutable string for the parsed MIME type.
+  O6 and O35 do not isolate those choices. Probe MIME type without charset and with
+  charset, each with and without Content-Length and each with nil and non-nil HTTP
+  version, to isolate the keys and mutable string. Per-slot values and archive
+  interchange remain unverified.
 - N11 O14 records decimal strings. Probe Content-Length with a nonfinite spelling, a
   fraction, and a nonnumeric prefix to distinguish prefix parsing from strict validation.
   For reason accessors, probe boxed NaN, infinity, fractions, and integers outside Int.
