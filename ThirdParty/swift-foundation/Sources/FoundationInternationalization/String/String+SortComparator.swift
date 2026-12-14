@@ -275,7 +275,14 @@ extension SortComparator where Self == String.Comparator {
 private func compareStrings(_ lhs: String, _ rhs: String, options: String.CompareOptions, locale: Locale?) -> ComparisonResult {
     let caseInsensitive = options.contains(.caseInsensitive)
     let diacriticInsensitive = options.contains(.diacriticInsensitive)
-    let useCollation = locale != nil
+    // The localized comparators use regional collation even with the POSIX current locale.
+    // See docs/spec/Foundation/SortDescriptor.md, string_standard_forced_ordering.
+    let collationLocale: Locale? = if let locale, locale == .current, locale.variant == .posix {
+        Locale(languageComponents: .init(language: locale.language))
+    } else {
+        locale
+    }
+    let useCollation = collationLocale != nil
 
     func prepare(_ string: String) -> String {
         var text = options.contains(.widthInsensitive) ? foldWidth(string) : string
@@ -295,7 +302,7 @@ private func compareStrings(_ lhs: String, _ rhs: String, options: String.Compar
     let left = prepare(lhs)
     let right = prepare(rhs)
     let lexicalOptions = options.intersection([.literal, .numeric])
-    let result = (useCollation ? locale.flatMap {
+    let result = (useCollation ? collationLocale.flatMap {
         collate(left, right, locale: $0, options: options)
     } : nil) ?? left.compare(right, options: lexicalOptions)
     if result == .orderedSame && options.contains(.forcedOrdering) {
@@ -303,7 +310,7 @@ private func compareStrings(_ lhs: String, _ rhs: String, options: String.Compar
             let numericOrder = left.compare(right, options: [.numeric, .forcedOrdering])
             if numericOrder != .orderedSame { return numericOrder }
         }
-        if let locale, let order = collate(lhs, rhs, locale: locale, options: options.subtracting(.caseInsensitive)),
+        if let collationLocale, let order = collate(lhs, rhs, locale: collationLocale, options: options.subtracting(.caseInsensitive)),
            order != .orderedSame {
             return order
         }

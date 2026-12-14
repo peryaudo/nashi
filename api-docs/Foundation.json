@@ -26898,7 +26898,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nscoding",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_conforms_nscoding"
     },
     {
       "name": "NSSecureCoding",
@@ -26915,7 +26916,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nssecurecoding",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_conforms_nssecurecoding"
     },
     {
       "name": "NSLocale",
@@ -97322,7 +97324,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nssecurecoding/supportssecurecoding",
-      "area": "Foundation/Locale"
+      "area": "Foundation/Locale",
+      "compileProbe": "Foundation/Locale/compile_NSLocale_supportsSecureCoding"
     },
     {
       "name": "NSLocale.alternateQuotationBeginDelimiter",
@@ -101132,7 +101135,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/characterset/contains(_:)",
-      "area": "Foundation/Locale"
+      "area": "Foundation/Locale",
+      "compileProbe": "Foundation/Locale/exemplar_character_set"
     }
   ]
 }

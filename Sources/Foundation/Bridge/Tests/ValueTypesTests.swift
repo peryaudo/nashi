@@ -150,8 +150,8 @@ final class ValueTypesTests: XCTestCase {
             XCTAssertEqual(all, widened, file.path)
             asked += widened
         }
-        // The inventory includes the three Swift files added for TimeZone.
-        XCTAssertEqual(files, 307)
+        // The inventory includes the three Swift files added for TimeZone and the Locale identifier list.
+        XCTAssertEqual(files, 308)
         XCTAssertEqual(asked, 15)
     }
 
@@ -335,12 +335,12 @@ final class ValueTypesTests: XCTestCase {
             let file = sources.appendingPathComponent(name)
             try FileManager.default.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
             try "\n".write(to: file, atomically: true, encoding: .utf8)
-            try refused("\(file.path) is no *.swift file below the directory of a module")
+            try refused("\(file.path) has an unsupported source extension for its module (Foundation, FoundationEssentials, FoundationInternationalization)")
             try FileManager.default.removeItem(at: file)
         }
         let header = stand.swiftFoundation.deletingLastPathComponent().appendingPathComponent("Table.h")
         try "\n".write(to: header, atomically: true, encoding: .utf8)
-        try refused("\(header.path) is no *.swift file below the directory of a module")
+        try refused("\(header.path) has an unsupported source extension for its module (Foundation, FoundationEssentials, FoundationInternationalization)")
         try FileManager.default.removeItem(at: header)
         let linked = sources.appendingPathComponent("Foundation/Linked.swift")
         try FileManager.default.createSymbolicLink(at: linked, withDestinationURL: stand.derivedFoundation)

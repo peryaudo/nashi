@@ -218,6 +218,7 @@ open class ByteCountFormatter: Formatter {
 
         let formatter = NumberFormatter()
         formatter.numberStyle = .decimal
+        formatter.usesGroupingSeparator = true
         formatter.roundingMode = .halfUp
         formatter.positiveInfinitySymbol = "+∞"
         formatter.negativeInfinitySymbol = "-∞"
