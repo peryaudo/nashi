@@ -118,7 +118,7 @@ Public probes whose golden the toolchain's Foundation does not match on Linux (F
 
 ## Foundation/String
 
-`make conform FILTER=Foundation/String` reported **992/1132 PASS (140 FAIL)** on the Nashi target. None of the 496 probes listed for this area in `conformance/PASSING.txt` appeared among the failures. The enabled failures below are general text differences under ADR-0155 and ADR-0156.
+`make conform FILTER=Foundation/String` reported **996/1132 PASS (136 FAIL)** on the Nashi target. None of the 496 probes listed for this area in `conformance/PASSING.txt` appeared among the failures. The enabled failures below are general text differences under ADR-0155 and ADR-0156.
 
 - `canBeConverted(to:)`. Legacy encoding repertoire and decomposed inputs.
 
@@ -139,7 +139,7 @@ Public probes whose golden the toolchain's Foundation does not match on Linux (F
   - `characterSet_alphanumerics_plane3`
   - `characterSet_alphanumerics_whole_bmp`
 
-- `CharacterSet.letters`. Unicode general-category membership.
+- `CharacterSet.letters`. The standard library classifies Tangut ideographs U+17000 through U+187F7 and U+18D00 through U+18D08 as letters. The oracle excludes both ranges. The target preserves main's Todhri exclusion.
 
   - `characterSet_letters_plane1`
 
@@ -267,7 +267,7 @@ Public probes whose golden the toolchain's Foundation does not match on Linux (F
   - `range_regex_replacing_word_boundary_combining_adjacent`
   - `range_regex_replacing_word_boundary_split_supplementary_mark`
 
-- `data(using:allowLossyConversion:)`. Legacy encoding repertoire, combining sequences, loss bytes and non-lossy ASCII receiver behavior. ISO Latin 1 and Mac Roman emit substitution bytes for unrepresentable text in lossy mode. For the stacked-mark cases below, the target emits bytes where the oracle records nil. Other combining-mark cases differ in substitution count or byte values, including the vendored Mac Roman mappings and ICU's Windows-1252 substitution byte.
+- `data(using:allowLossyConversion:)`. Legacy encoding repertoire, combining sequences, loss bytes and non-lossy ASCII receiver behavior. For the stacked-mark cases below, the target emits bytes where the oracle records nil. Other combining-mark cases differ in substitution count or encoded byte values. The remaining Windows-1252 sweep counts scalars accepted through strict ICU conversion or canonical composition, including scalars that ICU drops as ignorable.
 
   - `data_ascii_lossy_receivers`
   - `data_ascii_lossy_receivers_combining`
@@ -278,9 +278,7 @@ Public probes whose golden the toolchain's Foundation does not match on Linux (F
   - `data_lossy_composed_then_musical_mark_macRoman`
   - `data_lossy_composed_then_musical_mark_windows1252`
   - `data_lossy_composed_then_overline_macRoman`
-  - `data_lossy_composed_then_overline_windows1252`
   - `data_lossy_composed_then_sheva_macRoman`
-  - `data_lossy_composed_then_sheva_windows1252`
   - `data_lossy_mac_roman`
   - `data_lossy_stacked_acute_isoLatin1`
   - `data_lossy_stacked_acute_macRoman`
@@ -288,7 +286,6 @@ Public probes whose golden the toolchain's Foundation does not match on Linux (F
   - `data_lossy_stacked_diaeresis_acute_isoLatin1`
   - `data_lossy_stacked_diaeresis_acute_macRoman`
   - `data_lossy_stacked_diaeresis_acute_windows1252`
-  - `data_lossy_windows_1252`
   - `data_mac_roman`
   - `data_mac_roman_lossy_receivers`
   - `data_mac_roman_precomposed`
@@ -298,7 +295,6 @@ Public probes whose golden the toolchain's Foundation does not match on Linux (F
   - `data_non_lossy_ascii_receivers_latin1_marks`
   - `macOSRoman_encode_scalars_0000_02ff`
   - `macOSRoman_encode_scalars_0300_ffff`
-  - `windows_1252_encode_scalars_0000_02ff`
   - `windows_1252_encode_scalars_0300_ffff`
 
 - `data(using:allowLossyConversion:)`. Non-lossy ASCII receiver dispatch. The tested slice and generic receivers return nil in strict mode and emit fewer bytes in lossy mode.

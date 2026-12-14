@@ -143,9 +143,9 @@ goldens and the probe names below stay as they were recorded.
   named in `docs/known-gaps.md` under the area, with its member and the kind of difference,
   and stays failing, unskipped and unedited.
 
-- **[K] Kept difference.** One rule is neither documented nor needed by an app, yet Nashi
-  keeps it against ICU because main already has it and a public probe records it: canonical
-  composition leaves a trailing conjoining consonant (U+11A8 to U+11C2) separate after a
+- **[K] Kept differences.** Nashi preserves the CharacterSet membership rules below from
+  main. It also preserves main's canonical composition rule, which leaves a trailing
+  conjoining consonant (U+11A8 to U+11C2) separate after a
   preformed syllable of leading consonant and vowel, such as U+AC00 (E16, public probe
   `precomposedCanonical_hangul_lv_trailing`). ICU's NFC ([nfc]) would combine the two into one
   syllable. Nashi keeps the recorded answer, so this rule is not a known gap.
@@ -222,16 +222,14 @@ library or ICU, at their Unicode version.
   (https://developer.apple.com/documentation/foundation/characterset/newlines).
 - The six URL sets: swift-foundation's masks ([A], E4 below; `apps/raivo-otp-ios-application/src/Raivo/Extensions/TokenExtension.swift:33`).
 
-Some goldens disagree with these definitions, and those probes become [G] known gaps. Y5
-records Todhri letters U+105C0 to U+105F3, which are Lo, as no members of `letters` or
-`alphanumerics`. That difference comes from the Unicode version, which is general text
-behavior. The Swift sets use the standard library's categories. The existing
-`NSString` methods retain their membership rules from the public probes in
-[NSString.md](NSString.md), A19 and A38. Swift trimming continues to delegate
-to `NSString` and therefore trims U+200B at the edges with
-`whitespacesAndNewlines` (public probe `trimming_unicode_spaces`).
-Swift `CharacterSet.contains(_:)`, set splitting, and character search use
-the category-based sets.
+The Swift and NSString entry points share membership. Nashi preserves the membership
+already used on main and recorded in [NSString.md](NSString.md), A19 and A38. Both
+whitespace sets include U+200B, and `letters` uses the target's assigned letter and mark
+categories with the recorded exclusion for U+105C0 to U+105F3
+(`characterSet_letters_plane1`). `decimalDigits` uses the target's assigned Nd scalars.
+The standard library's Tangut letter membership still differs from both the oracle's
+`letters` and `alphanumerics` (Y5). That difference and the other category differences
+for `alphanumerics` and `punctuationCharacters` remain general text gaps (Y5 and Y6).
 
 ### Unspecified, oracle answers and the target's notes
 
@@ -260,7 +258,8 @@ the category-based sets.
 | X2, Y11, Y16 non-lossy ASCII escape widths and receiver dispatch | G | swift-corelibs-foundation supplies the query escape widths; swift-foundation supplies the data conversion |
 | X6 `localized` enumeration | A | [EnumOpt] |
 | X7, Y3 `newlines` | A | the `newlines` page above |
-| Y5, Y6 `alphanumerics`, `letters` and `punctuationCharacters` beyond their categories | G | Unicode version of the general categories |
+| Y5, Y6 `alphanumerics` and `punctuationCharacters` beyond their categories | G | Unicode version of the general categories |
+| `letters`, `whitespaces` and `whitespacesAndNewlines` membership preserved from main | K | A19 and A38 in [NSString.md](NSString.md), and `characterSet_letters_plane1` |
 | X18 embedded U+0000 in a search | A | [range], [replOcc]: U+0000 is an ordinary character |
 | Y8, Y10, Y15, X5 follow-ups, "`rangeOfCharacter` on a slice with split bounds", "Trailing-surrogate lower bounds ...", "`rangeOfCharacter` from a trailing surrogate into a ZWJ grapheme": search bounds that split a surrogate pair or a grapheme | G | standard-library index rounding, by way of the vendored swift-foundation `StringProtocol+Essentials.swift` |
 | "`range(of:)` with `regularExpression` on a slice", "... bounds or context that split the text", "... patterns that are equal as strings", "Mixed sets, starter mark runs ...", "Set intersections with a supplementary lookahead ..." | G | ICU regular expressions over split UTF-16 bounds |
@@ -1820,8 +1819,9 @@ The unlocalized comparison and percent-encoding files live under `ThirdParty/swi
   Latin 1 queries accept `"e\u{301}"` and count one byte
   (`canBeConverted_decomposed`, `lengthOfBytes_decomposed`). E19 records the
   same result for Mac Roman. Lossy ISO Latin 1 and Mac Roman substitute `?` for
-  unrepresentable UTF-16 units after composition. Windows-1252 uses ICU's
-  substitution bytes. Lossy ASCII preserves the scalar substitutions recorded
+  unrepresentable UTF-16 units after composition. Windows-1252 uses ICU for
+  its byte mapping and substitutes one `?` per unrepresentable UTF-16 unit
+  (`data_lossy_windows_1252`). Lossy ASCII preserves the scalar substitutions recorded
   by `data_ascii_lossy_decomposed` and `data_ascii_lossy_non_bmp`.
   For non-lossy ASCII, the simulator reports `"\u{3042}\u{1F600}"` as convertible
   (`canBeConverted_non_lossy_ascii`). A separate receiver probe records a byte
@@ -1834,8 +1834,9 @@ The unlocalized comparison and percent-encoding files live under `ThirdParty/swi
   The Core Foundation encoding hooks use the same bridge for Windows Latin 1 and Shift JIS. The byte queries for these four encodings
   use strict `data(using:allowLossyConversion:)`. The strict ICU decoder used by the
   Core Foundation hooks is shared with `PropertyListText.swift` (ADR-0134). Windows Latin 1 uses ICU's `windows-1252` converter in both directions.
-  The decoder rejects C1 control output because ICU emits it for unassigned bytes
-  that the simulator rejects (`windows_1252_decode_single_bytes`).
+  The bridge rejects ICU's C1 control mappings for unassigned bytes
+  (`windows_1252_decode_single_bytes`). Lossy encoding substitutes for the undefined controls
+  sampled by `data_lossy_windows_1252`.
   ICU reports maximum widths of two bytes for Shift JIS and three for Japanese EUC.
   E13 to E15 record Japanese EUC samples of ASCII, JIS X 0201 kana and JIS X 0208,
   and a rejected sequence beginning with 0x8F. Differences are listed

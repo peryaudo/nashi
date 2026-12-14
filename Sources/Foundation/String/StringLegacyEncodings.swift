@@ -21,7 +21,7 @@ enum ICUStringEncoding: String {
         guard let units = decodeICUText(bytes, encoding: rawValue) else { return nil }
         // ICU maps unassigned Windows-1252 bytes to C1 controls. String rejects
         // unassigned bytes (String memo, Windows-1252 single-byte sweep).
-        if self == .windows1252, units.contains(where: { (0x80...0x9F).contains($0) }) {
+        if self == .windows1252, units.contains(where: Self.isC1Control) {
             return nil
         }
         return units
@@ -31,11 +31,34 @@ enum ICUStringEncoding: String {
         var status = U_ZERO_ERROR
         guard let converter = swift_ucnv_open(rawValue, &status) else { return nil }
         defer { swift_ucnv_close(converter) }
-        if !lossy {
+        if !lossy || self == .windows1252 {
             swift_ucnv_setFromUCallBack(converter, swift_UCNV_FROM_U_CALLBACK_STOP, nil, nil, nil, &status)
         }
         guard status.rawValue <= 0, let count = Int32(exactly: units.count) else { return nil }
         guard count > 0 else { return [] }
+        if lossy, self == .windows1252 {
+            // Foundation writes one question mark per unencodable UTF-16 unit (String.md E6).
+            var bytes: [UInt8] = []
+            bytes.reserveCapacity(units.count)
+            for var unit in units {
+                if Self.isC1Control(unit) {
+                    bytes.append(UInt8(ascii: "?"))
+                    continue
+                }
+                var byte: CChar = 0
+                status = U_ZERO_ERROR
+                let written = swift_ucnv_fromUChars(converter, &byte, 1, &unit, 1, &status)
+                if status == U_INVALID_CHAR_FOUND || status == U_ILLEGAL_CHAR_FOUND || status == U_TRUNCATED_CHAR_FOUND {
+                    bytes.append(UInt8(ascii: "?"))
+                } else if status.rawValue > 0 {
+                    return nil
+                } else if written == 1 {
+                    bytes.append(UInt8(bitPattern: byte))
+                }
+            }
+            return bytes
+        }
+        if self == .windows1252, units.contains(where: Self.isC1Control) { return nil }
         let size = swift_ucnv_fromUChars(converter, nil, 0, units, count, &status)
         guard size >= 0, status == U_BUFFER_OVERFLOW_ERROR || status.rawValue <= 0 else { return nil }
         status = U_ZERO_ERROR
@@ -47,6 +70,10 @@ enum ICUStringEncoding: String {
         }
         guard status.rawValue <= 0, written == size else { return nil }
         return bytes
+    }
+
+    private static func isC1Control(_ unit: UInt16) -> Bool {
+        (0x80...0x9F).contains(unit)
     }
 }
 

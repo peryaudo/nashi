@@ -16,15 +16,17 @@ public struct CharacterSet: Sendable {
             switch self {
             case .scalars(let set):
                 return set.contains(scalar)
+            // NSString.md A19 records U+200B in both whitespace sets.
             case .whitespaces:
-                return scalar == 0x09 || category == .spaceSeparator
+                return scalar == 0x09 || scalar == 0x200B || category == .spaceSeparator
             case .whitespacesAndNewlines:
-                return scalar == 0x09 || isNewlineScalar(scalar)
+                return scalar == 0x09 || scalar == 0x200B || isNewlineScalar(scalar)
                     || category == .spaceSeparator || category == .lineSeparator || category == .paragraphSeparator
             case .decimalDigits:
-                return category == .decimalNumber
+                return assignedScalar(scalar)?.properties.generalCategory == .decimalNumber
             case .letters:
-                return Self.isLetterCategory(category)
+                // NSString.md A38 records the target’s assigned letters and marks.
+                return isLetterOrMark(scalar) && !isLetterLeftOutOnTarget(scalar)
             case .alphanumerics:
                 return Self.isLetterCategory(category) || category == .decimalNumber
                     || category == .letterNumber || category == .otherNumber
@@ -42,22 +44,6 @@ public struct CharacterSet: Sendable {
                 return component.contains(scalar)
             case .inverted(let members):
                 return !members.holds(scalar)
-            }
-        }
-
-        // NSString.md A19 and A38 describe the existing reference-string sets.
-        func holdsForNSString(_ scalar: UInt32) -> Bool {
-            switch self {
-            case .whitespaces, .whitespacesAndNewlines:
-                return scalar == 0x200B || holds(scalar)
-            case .letters:
-                return isLetterOrMark(scalar) && !isLetterLeftOutOnTarget(scalar)
-            case .decimalDigits:
-                return assignedScalar(scalar)?.properties.generalCategory == .decimalNumber
-            case .inverted(let members):
-                return !members.holdsForNSString(scalar)
-            default:
-                return holds(scalar)
             }
         }
 
@@ -129,10 +115,6 @@ public struct CharacterSet: Sendable {
     /// but one made of it.
     func holds(_ scalar: UInt32) -> Bool {
         members.holds(scalar)
-    }
-
-    func holdsForNSString(_ scalar: UInt32) -> Bool {
-        members.holdsForNSString(scalar)
     }
 
     /// The URL component whose predefined set this is, if it is one.

@@ -640,13 +640,19 @@ for value in UInt32(0)...0x2FFFF {
     for (set, expected) in [(CharacterSet.whitespaces, space), (.whitespacesAndNewlines, space || line), (.decimalDigits, category == .decimalNumber), (.letters, letter),
                             (CharacterSet(charactersIn: "-"), value == 0x2D), (CharacterSet(charactersIn: String(scalar)), true), (CharacterSet(), false)] {
         let found = text.rangeOfCharacter(from: set, options: .backwards)
-        if pair(found) != (expected ? [0, text.length] : [NSNotFound, 0]) {
+        if set.contains(scalar) != expected || pair(found) != (expected ? [0, text.length] : [NSNotFound, 0]) {
             members = false
             print("set member \(value): \(pair(found))")
         }
     }
 }
 check(members, "the members of the sets")
+let zeroWidthSpace = "a\u{200B}b"
+check(zeroWidthSpace.components(separatedBy: .whitespaces) == ["a", "b"],
+      "Swift components split on zero-width whitespace")
+let whitespaceStart = zeroWidthSpace.index(after: zeroWidthSpace.startIndex)
+check(zeroWidthSpace.rangeOfCharacter(from: .whitespaces) == whitespaceStart..<zeroWidthSpace.index(after: whitespaceStart),
+      "Swift character search finds zero-width whitespace")
 // Check alphanumerics across the same scalar range as the letter categories.
 let alphanumerics = CharacterSet.alphanumerics
 let alphanumericCategories: Set<Unicode.GeneralCategory> = [
@@ -694,7 +700,7 @@ check("\u{308}n\u{303}\u{323}\u{1F600}".data(using: .ascii, allowLossyConversion
 for (encoding, composedByte, substitute) in [
     (String.Encoding.isoLatin1, UInt8(0xE9), UInt8(0x3F)),
     (.macOSRoman, 0xBC, 0x3F),
-    (.windowsCP1252, 0xE9, 0x1A)
+    (.windowsCP1252, 0xE9, 0x3F)
 ] {
     let decomposed = "e\u{301}"
     check(decomposed.data(using: encoding) == Data([composedByte]), "strict canonical composition in \(encoding)")
@@ -712,6 +718,8 @@ for (encoding, composedByte, substitute) in [
     check("q\u{323}".data(using: encoding, allowLossyConversion: true) == Data([0x71, substitute]),
           "lossy conversion substitutes an unrelated mark in \(encoding)")
 }
+check("\u{81}\u{1F600}".data(using: .windowsCP1252, allowLossyConversion: true) == Data([0x3F, 0x3F, 0x3F]),
+      "Windows-1252 substitutes undefined controls and both UTF-16 units of supplementary scalars")
 
 // The toolchain's ICU EUC-JP converter includes JIS X 0212 (code set 3).
 let euc = "a\u{3042}\u{FF71}\u{3B1}"

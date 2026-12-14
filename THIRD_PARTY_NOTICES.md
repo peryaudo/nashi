@@ -263,6 +263,12 @@ rewritten in Objective-C, in the same directory:
   from `__CFBasicHashRehash`; and inserting and removing an entry, from `__CFBasicHashAddValue`
   and `__CFBasicHashRemoveValue`.
 
+The in-place changes to the vendored FoundationEssentials comparison, URL and string
+operations are recorded in `ThirdParty/swift-foundation/README.md` under
+`use-foundationessentials-string-comparison`, `use-foundationessentials-url-and-string-blocks`
+and `single-byte-string-conversion`. The Nashi percent-encoding adapter is in
+`Sources/Foundation/String/StringPercentEncoding.swift`.
+
 swift-corelibs-foundation, tag swift-6.4.3-RELEASE as above, the files
 `Sources/CoreFoundation/CFDateFormatter.c`, `Sources/Foundation/DateFormatter.swift` and
 `Sources/Foundation/Formatter.swift`. Nothing of it is vendored or linked. Adapted from it,
@@ -346,7 +352,7 @@ in Swift, in `ThirdParty/swift-overlay/Sources/Foundation/`, whose license text 
 swift-foundation, the row above, the vendored release. Adapted from it in
 `ThirdParty/swift-foundation/Sources/Foundation/`, as the changes `data-reference-object`,
 `path-strings`, `string-normalization`, `date-bridging`, `url-components-bridging`,
-`url-bridging` and `string-comparison-and-encoding` of
+`url-bridging` of
 `ThirdParty/swift-foundation/README.md`:
 
 * `DataReference.swift`, from `Sources/FoundationEssentials/Data/Data+Bridging.swift`: the object a
