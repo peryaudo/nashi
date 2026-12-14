@@ -9,15 +9,15 @@ internal import NashiRuntime
 
 extension AttributedString {
     public struct MarkdownParsingOptions: Sendable {
-        public enum FailurePolicy: Hashable, Sendable {
-            case throwError
-            case returnPartiallyParsedIfPossible
+        public enum FailurePolicy: Int, Hashable, Sendable {
+            case throwError = 0
+            case returnPartiallyParsedIfPossible = 1
         }
 
-        public enum InterpretedSyntax: Hashable, Sendable {
-            case full
-            case inlineOnly
-            case inlineOnlyPreservingWhitespace
+        public enum InterpretedSyntax: Int, Hashable, Sendable {
+            case full = 0
+            case inlineOnly = 1
+            case inlineOnlyPreservingWhitespace = 2
         }
 
         public var allowsExtendedAttributes: Bool {

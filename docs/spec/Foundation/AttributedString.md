@@ -298,8 +298,9 @@ and `MarkdownParsingOptions` (`allowsExtendedAttributes`, `interpretedSyntax` wi
 `inlineOnly`, `inlineOnlyPreservingWhitespace`, `failurePolicy` with `throwError` and
 `returnPartiallyParsedIfPossible`, `languageCode`, and from iOS 16
 `appliesSourcePositionAttributes`). The parser, the presentation-intent attributes it produces and
-the source positions are not in the vendored build. The initializers and option accessors have trap bodies and are named in
-`docs/known-gaps.md`. The public probes check their declarations. The oracle reports `Int` raw values for both enums. `FailurePolicy` uses 0 for `throwError` and 1 for
+the source positions are not in the vendored build. The initializers and option accessors have
+trap bodies and are named in `docs/known-gaps.md`. The public probes check their declarations.
+Both target enums use the recorded `Int` raw values. `FailurePolicy` uses 0 for `throwError` and 1 for
 `returnPartiallyParsedIfPossible`. `InterpretedSyntax` uses 0 for `full`, 1 for `inlineOnly`,
 and 2 for `inlineOnlyPreservingWhitespace`. See `markdown_failure_policy_raw_values` and
 `markdown_interpreted_syntax_raw_values`. The API inventory lists the documented
