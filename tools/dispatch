@@ -265,6 +265,11 @@ def start(slug, meta, argv, stdin=None):
     where = os.path.join(RUNS, slug)
     shutil.rmtree(where, ignore_errors=True)
     os.makedirs(where)
+    env = dict(os.environ, NASHI_RUN_DIR=where, NASHI_STATE_DIR=STATE)
+    if run_id := meta.get("run_id"):
+        env["NASHI_DISPATCH_RUN_ID"] = run_id
+    else:
+        env.pop("NASHI_DISPATCH_RUN_ID", None)
     # item-result.md v1: register the child before it writes its flow commit.
     with (tempfile.TemporaryFile() if stdin is not None else nullcontext()) as task, \
             open(os.path.join(where, "meta.lock"), "a") as lock:
@@ -275,7 +280,7 @@ def start(slug, meta, argv, stdin=None):
         with open(os.path.join(where, "out"), "w") as out:
             child = subprocess.Popen(argv, cwd=ROOT, stdin=task if task is not None else subprocess.DEVNULL,
                                      stdout=out, stderr=subprocess.STDOUT, start_new_session=True,
-                                     env=dict(os.environ, NASHI_RUN_DIR=where))
+                                     env=env)
         write_json(os.path.join(where, "meta.json"), dict(meta, pid=child.pid, started=int(time.time())))
     return child.pid
 
@@ -527,7 +532,7 @@ class Loop:
         if for_planner:
             self.add_inbox({"from": item, "forPlanner": for_planner})
         self.said.discard("record:" + item)
-        event("item-ended", item=item, status=status, reason=reason[:400])
+        event("item-ended", item=item, status=status, reason=reason[:400], run_id=meta.get("run_id"))
         return True
 
     # -- the planner's inbox
@@ -935,7 +940,9 @@ class Loop:
                 if not load.get("room"):
                     break
                 args = {"id": item["id"], "kind": item["kind"], "goal": item["goal"], "milestone": work["milestone"]}
-                pid = start(slug, {"flow": FLOW_OF[item["kind"]], "id": item["id"], "kind": item["kind"]},
+                run_id = uuid.uuid4().hex
+                pid = start(slug, {"flow": FLOW_OF[item["kind"]], "id": item["id"],
+                                   "kind": item["kind"], "run_id": run_id},
                             [os.path.join(ROOT, "harness", "run-flow"), FLOW_OF[item["kind"]], json.dumps(args)])
                 event("item-started", item=item["id"], kind=item["kind"], pid=pid, load=load)
                 live.add(slug)

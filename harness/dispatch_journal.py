@@ -11,7 +11,7 @@ import uuid
 def append_event(directory, name, **fields):
     os.makedirs(directory, exist_ok=True)
     row = dict(t=time.strftime("%Y-%m-%dT%H:%M:%S%z"), event=name, **fields)
-    if name == "monitor-hook-rejection":
+    if name in {"monitor-hook-rejection", "worker-hook-rejection"}:
         row["rejection_id"] = uuid.uuid4().hex
     data = (json.dumps(row) + "\n").encode()
     path = os.path.join(directory, "events.jsonl")

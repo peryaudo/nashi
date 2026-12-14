@@ -149,6 +149,10 @@ each source.
   the baseline before there are other groups to compare.
   `reason-phrase` reports matches from `harness/dispatch-alarm-phrases.txt`
   case-insensitively and includes the reasons and item IDs.
+- `worker-hook-rejection` includes the refusal records for an item run
+  that ended stuck or blocked. The watch sends it once per run.
+  `monitor-hook-rejection` reports individual monitor refusals as they occur.
+  Both use the [dispatcher event journal](dispatch-journal.md).
 - `starvation` requires an empty runnable queue or one held until released,
   waiting stuck lines or planner results, and room according to `tools/load`.
   CPU busy must be at most the median measured at recent item starts with room

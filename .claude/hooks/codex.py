@@ -87,7 +87,8 @@ def main():
         deny("missing or invalid tool_name; failing closed.")
     inp = event.get("tool_input")
     cwd = event.get("cwd") or ROOT
-    base = {"cwd": cwd, "hook_event_name": "PreToolUse", "agent_type": "nashi-" + role}
+    base = {"cwd": cwd, "hook_event_name": "PreToolUse", "agent_type": "nashi-" + role,
+            "session_id": event.get("session_id")}
     if tool in SHELL_TOOLS:
         command = inp.get("command") if isinstance(inp, dict) else None
         if isinstance(inp, dict) and isinstance(inp.get("workdir"), str) and inp["workdir"]:

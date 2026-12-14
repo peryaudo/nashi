@@ -6,9 +6,22 @@ Each object has an `event` string and a `t` timestamp with a UTC offset.
 
 The pre-tool hook records a `monitor-hook-rejection` for a refused tool
 call in a launched monitor session. The event carries the `session` ID,
-the `tool` name, and the `command` (the submitted Bash command, or the
-tool name for another tool). The unique `rejection_id` identifies one
+the `tool` name, and the `command` when available (the submitted Bash
+command, or the tool name for another tool). The unique `rejection_id` identifies one
 refusal even when the same session attempts the same command again.
 
 The dispatcher watch in `harness/dispatch_watch.py` uses the rejection ID
 as the alarm subject and includes the recorded evidence in the alarm.
+
+Launched sessions record the role, item (null outside an item), tool and
+rule message. Worker refusals use the event name `worker-hook-rejection`
+and have a unique `rejection_id`. New records include a session ID when
+the hook event supplies one. Both types omit `command` when a holdout
+rule refused the call or the command names a holdout path. A journal
+write failure leaves the hook's verdict unchanged.
+
+For dispatcher-launched items, a generated `run_id` is passed to the
+flow as `NASHI_DISPATCH_RUN_ID` and included in its refusal records and
+`item-ended` event. The watch raises a `worker-hook-rejection` alarm with
+the end event and matching refusals when the item ends stuck or blocked.
+The run ID is the alarm subject.

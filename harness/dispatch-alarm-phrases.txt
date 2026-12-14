@@ -6,3 +6,4 @@ no rebase owner
 gave no answer
 pre-tool hook
 REJECTED by .claude/hooks
+PreToolUse hook

@@ -42,7 +42,7 @@ COPIED = ["tools/dispatch", "harness/dispatch_watch.py", "harness/dispatch_journ
           "harness/flaky_tests.py", "harness/flaky_observations.py", "harness/flaky", "harness/flaky-tests.txt",
           "tools/comparator/judge.py", "tools/comparator/compare.py", "tools/comparator/probe-repairs.py",
           "harness/failure-origin", "harness/holdout_names.py", "harness/long_run_client.py",
-          "harness/preland-lints", "harness/rebase_owners.py", "harness/flows/area.py", "harness/flows/fix.py", "harness/flows/nightly.py", ".claude/hooks/pretool.py"]
+          "harness/preland-lints", "harness/rebase_owners.py", "harness/flows/area.py", "harness/flows/fix.py", "harness/flows/nightly.py", ".claude/hooks/pretool.py", ".claude/hooks/codex.py"]
 LINTS = ("tools/lint-integrity", "tools/license-check", "tools/thirdparty-similarity")
 ITEM = "Foundation/Demo"
 # The path of a file in the holdout that does not exist, put together here so that this file names none.
@@ -243,7 +243,7 @@ def scratch_env():
     """Keep the enclosing flow's output and executable overrides out of the scratch repository."""
     env = os.environ.copy()
     for key in ("NASHI_RUN_DIR", "NASHI_STATE_DIR", "NASHI_FLOWS_DIR", "NASHI_AGENT_RUN", "NASHI_ITEM",
-                "NASHI_ROLE", "NASHI_AGENT_SESSION"):
+                "NASHI_ROLE", "NASHI_AGENT_SESSION", "NASHI_DISPATCH_RUN_ID"):
         env.pop(key, None)
     return env
 
@@ -5473,10 +5473,76 @@ class DispatcherWatchTest(Scratch):
         self.assertEqual(notification["event"], "dispatcher-alarm")
         self.assertEqual(notification["alarm"], {
             "kind": "monitor-hook-rejection", "subject": rejection["rejection_id"],
-            "evidence": {"session": session, "tool": "Bash", "command": command, "t": rejection["t"]},
+            "evidence": {"session": session, "tool": "Bash", "command": command, "t": rejection["t"],
+                         "role": "harness-monitor", "item": None, "message": rejection["message"]},
         })
         request, = loop.inbox()
         self.assertEqual(request["alarm_id"], notification["alarm_id"])
+
+    def worker_hook(self, command, *, run_id="run-under-test", hook="pretool.py", **extra_env):
+        env = dict(scratch_env(), NASHI_ROLE="implementer", NASHI_AGENT_SESSION="1",
+                   NASHI_ITEM=ITEM, NASHI_DISPATCH_RUN_ID=run_id, CLAUDE_PROJECT_DIR=self.root,
+                   **extra_env)
+        event = dict(cwd=self.root, session_id="worker-session", agent_type="nashi-implementer",
+                     tool_name="Bash", tool_input={"command": command})
+        return subprocess.run([sys.executable, Path(self.root, ".claude/hooks", hook)],
+                              input=json.dumps(event), capture_output=True, text=True, env=env, timeout=5)
+
+    def test_worker_hook_records_refusal_with_rule_and_command(self):
+        command = "git push origin main"
+        result = self.worker_hook(command, hook="codex.py")
+        self.assertEqual(result.returncode, 2, result.stderr)
+        record, = self.events()
+        self.assertEqual({key: value for key, value in record.items() if key not in {"t", "rejection_id"}}, {
+            "event": "worker-hook-rejection", "role": "implementer", "item": ITEM, "tool": "Bash",
+            "session": "worker-session", "run_id": "run-under-test", "command": command,
+            "message": "git push is prohibited; nothing leaves this repository (PROMPT.md §2.4).",
+        })
+
+    def test_worker_hook_withholds_command_for_holdout_rule_or_path(self):
+        quoted_path = HELD.replace("holdout", "'hold'out")
+        for command in ("git diff", "cat " + HELD, "git push origin " + quoted_path):
+            with self.subTest(command=command):
+                result = self.worker_hook(command)
+                self.assertEqual(result.returncode, 2, result.stderr)
+        broad, direct, other_rule = self.events()
+        self.assertIn("explicit pathspecs", broad["message"])
+        self.assertIn("§7.4", direct["message"])
+        self.assertIn("§2.4", other_rule["message"])
+        for record in (broad, direct, other_rule):
+            self.assertNotIn("command", record)
+            self.assertNotIn(HELD, json.dumps(record))
+
+    def test_worker_hook_record_failure_keeps_refusal_verdict(self):
+        state = Path(self.root, "broken-state")
+        state.touch()
+        result = self.worker_hook("git push origin main", NASHI_STATE_DIR=str(state))
+        self.assertEqual(result.returncode, 2, result.stderr)
+        self.assertIn("git push is prohibited", result.stderr)
+        self.assertIn("cannot record hook rejection", result.stderr)
+
+    def test_worker_hook_alarm_once_per_unsuccessful_run(self):
+        expected = []
+        loop = self.dispatcher.Loop()
+        for status in ("landed", "stuck", "blocked"):
+            result = self.worker_hook("git push origin main", run_id=status)
+            self.assertEqual(result.returncode, 2, result.stderr)
+            refusal = self.events()[-1]
+            run = {"meta": {"id": ITEM, "run_id": status},
+                   "result": {"item": ITEM, "status": status, "reason": "worker stopped"}}
+            with patch.object(self.dispatcher, "tool", return_value=Mock(returncode=0)):
+                self.assertTrue(loop.record(ITEM.replace("/", "_"), run))
+            end = self.events()[-1]
+            self.assertEqual((end["event"], end["status"], end["run_id"]), ("item-ended", status, status))
+            if status != "landed":
+                expected.append({"kind": "worker-hook-rejection", "subject": status,
+                                 "evidence": {"end": end, "rejections": [refusal]}})
+        for watcher in (loop, loop, self.dispatcher.Loop()):
+            watcher.watch({}, {"listed": [], "stuck": []}, False)
+        alarms = [row["alarm"] for row in self.events() if row["event"] == "dispatcher-alarm"]
+        self.assertEqual(alarms, expected)
+        requests = [row for row in loop.inbox() if row.get("source") == "dispatcher-alarm"]
+        self.assertEqual(len(requests), len(expected))
 
     def test_events_print_exactly_the_tail_and_fail_on_invalid_input(self):
         journal = Path(self.root, "harness/state/dispatch/events.jsonl")

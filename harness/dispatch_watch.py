@@ -324,20 +324,36 @@ def detect(now, events, changes, nightlies, status, timings, work, load, results
     nightly_start = None
     uncommitted = []
     starts = []
+    worker_rejections = defaultdict(list)
+    rejection_ids = set()
     for timestamp, row in events:
         name = row["event"]
-        if name == "monitor-hook-rejection":
-            fields = ("rejection_id", "session", "tool", "command")
-            if any(not isinstance(row.get(field), str) for field in fields):
-                raise ValueError("monitor-hook-rejection: expected string rejection_id, session, tool and command")
+        if name in ("monitor-hook-rejection", "worker-hook-rejection"):
+            required = ("rejection_id", "tool")
+            if name == "monitor-hook-rejection" and "message" not in row:
+                required += ("session", "command")
+            else:
+                required += ("role", "message")
+            if row.get("run_id") is not None:
+                required += ("item",)
+            optional = ("session", "command", "role", "message", "item", "run_id")
+            if (any(not isinstance(row.get(field), str) for field in required)
+                    or any(row.get(field) is not None and not isinstance(row[field], str) for field in optional)):
+                raise ValueError(f"{name}: invalid rejection fields")
             key = row["rejection_id"]
-            if f"monitor-hook-rejection:{key}" in alarms:
-                raise ValueError(f"duplicate monitor hook rejection ID {key}")
-            alarm("monitor-hook-rejection", key, session=row["session"], tool=row["tool"],
-                  command=row["command"], t=row["t"])
+            if key in rejection_ids:
+                raise ValueError(f"duplicate hook rejection ID {key}")
+            rejection_ids.add(key)
+            if name == "monitor-hook-rejection":
+                alarm(name, key, **{field: row[field] for field in (*optional, "tool", "t") if field in row})
+            elif run_id := row.get("run_id"):
+                worker_rejections[row["item"], run_id].append(row)
         elif name == "item-ended":
             item = row["item"]
             latest[item] = row
+            refusals = worker_rejections.get((item, row.get("run_id")))
+            if refusals and row.get("status") in ("stuck", "blocked"):
+                alarm("worker-hook-rejection", row["run_id"], end=row, rejections=refusals.copy())
             if row.get("status") == "landed":
                 ends[item].append(row)
                 landing_times[item].append(timestamp)

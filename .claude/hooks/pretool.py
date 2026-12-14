@@ -112,9 +112,14 @@ REVIEWER_MESSAGE = "the reviewer edits nothing; its Write tool writes only .work
 PLANNER_MESSAGE = "the planner writes only BACKLOG.md and DECISIONS.md, and nothing else anywhere (PROMPT.md §4)."
 
 
-def deny(reason):
-    sys.stderr.write("REJECTED by .claude/hooks/pretool.py: " + reason + "\n")
-    sys.exit(2)
+class Rejection(Exception):
+    def __init__(self, reason, journal_message):
+        super().__init__(reason)
+        self.journal_message = journal_message or reason
+
+
+def deny(reason, *, journal_message=None):
+    raise Rejection(reason, journal_message)
 
 
 def role_of(event):
@@ -1000,7 +1005,8 @@ def check_long_run(words, start, cwd):
         real != root_script or (named_launcher and parent != os.path.dirname(root_script))
     ):
         replacement = shlex.join([root_script, *words[start + 1:]])
-        deny("workers use the root checkout's long-run (ADR-0160). Run this in the item worktree: " + replacement)
+        message = "workers use the root checkout's long-run (ADR-0160)."
+        deny(message + " Run this in the item worktree: " + replacement, journal_message=message)
 
 
 def check_bash(event, role):
@@ -1129,7 +1135,9 @@ def check_bash(event, role):
                     deny("implementers must not read or run the holdout (PROMPT.md §7.4).")
                 # The words of a search program are read below, where its pattern and filters are told from its places.
                 if prog not in SEARCHERS | {"echo", "printf", "git"} and pattern_root(a) and pattern_reaches_holdout(a, cwd):
-                    deny("implementers must not read or run the holdout (PROMPT.md §7.4): the wildcard or brace in `%s` is expanded in a directory that leads to it." % a)
+                    message = "implementers must not read or run the holdout (PROMPT.md §7.4)"
+                    deny(f"{message}: the wildcard or brace in `{a}` is expanded in a directory that leads to it.",
+                         journal_message=message + ": a wildcard or brace expands in a directory that leads to it.")
             if prog in SEARCHERS:
                 recursive = prog in {"rg", "ag", "find", "tree", "tar", "zip", "du"} or any(re.match(r"^-[a-zA-Z]*[rR]", a) or a == "--recursive" for a in args)
                 targets = positional[1:] if prog in {"rg", "ag", "grep", "egrep", "fgrep", "awk", "sed"} else positional
@@ -1251,19 +1259,43 @@ def check_monitor_read(event, raw):
         check_read(event, HARNESS_MONITOR, os.path.realpath(os.path.join(ROOT, path)), recursive)
 
 
-def record_monitor_rejection(event):
-    session = event.get("session_id")
-    if not isinstance(session, str) or not session or not os.environ.get("NASHI_AGENT_SESSION"):
+def command_names_holdout(command, cwd):
+    if HOLDOUT_WORD.search(command):
+        return True
+    sensitive = re.compile(r"(^|/)(holdout|_holdout)(/|$)|(^|/)oracle/queue(/|$)")
+    if sensitive.search(rel(".", cwd)):
+        return True
+    return any(sensitive.search(word) or sensitive.search(rel(word, cwd))
+               for words, _, _, _ in simple_commands(command) for word in words
+               if "/" in word or word in {"holdout", "_holdout"})
+
+
+def record_rejection(event, role, message):
+    if not os.environ.get("NASHI_AGENT_SESSION"):
         return
-    from dispatch_journal import append_event
-    tool = event.get("tool_name") or "(unknown tool)"
-    command = (event.get("tool_input") or {}).get("command") if tool == "Bash" else None
-    state = os.environ.get("NASHI_STATE_DIR") or os.path.join(ROOT, "harness", "state")
     try:
-        append_event(os.path.join(state, "dispatch"), "monitor-hook-rejection", session=session, tool=tool,
-                     command=command if isinstance(command, str) else tool)
-    except (OSError, ValueError) as error:
-        sys.stderr.write(f"pretool: cannot record monitor hook rejection: {error}\n")
+        from dispatch_journal import append_event
+        tool = event.get("tool_name")
+        if not isinstance(tool, str) or not tool:
+            tool = "(unknown tool)"
+        fields = dict(role=role, item=os.environ.get("NASHI_ITEM"), tool=tool, message=message)
+        session = event.get("session_id")
+        if isinstance(session, str) and session:
+            fields["session"] = session
+        if fields["item"] and (run_id := os.environ.get("NASHI_DISPATCH_RUN_ID")):
+            fields["run_id"] = run_id
+        inp = event.get("tool_input")
+        command = inp.get("command") if tool == "Bash" and isinstance(inp, dict) else None
+        if "§7.4" not in message and "holdout" not in message.casefold():
+            cwd = event.get("cwd")
+            cwd = cwd if isinstance(cwd, str) and cwd else ROOT
+            if not isinstance(command, str) or not command_names_holdout(command, cwd):
+                fields["command"] = command if isinstance(command, str) else tool
+        state = os.environ.get("NASHI_STATE_DIR") or os.path.join(ROOT, "harness", "state")
+        name = "monitor-hook-rejection" if role == HARNESS_MONITOR else "worker-hook-rejection"
+        append_event(os.path.join(state, "dispatch"), name, **fields)
+    except Exception as error:
+        sys.stderr.write(f"pretool: cannot record hook rejection ({type(error).__name__})\n")
 
 
 def check_monitor_bash(event):
@@ -1294,22 +1326,27 @@ def check_monitor_bash(event):
 
 
 def main():
+    event = {}
+    role = os.environ.get("NASHI_ROLE", "")
     try:
-        event = json.load(sys.stdin)
-        if not isinstance(event, dict):
-            raise ValueError
-    except ValueError:
-        deny("hook input was not valid JSON; failing closed.")
-    role = role_of(event)
-    if role == HARNESS_MONITOR or os.environ.get("NASHI_ROLE") == HARNESS_MONITOR:
         try:
-            check_tool(event, HARNESS_MONITOR)
-        except SystemExit as exit:
-            if exit.code == 2:
-                record_monitor_rejection(event)
-            raise
-    else:
-        check_tool(event, role)
+            payload = json.load(sys.stdin)
+            if not isinstance(payload, dict):
+                raise ValueError
+        except ValueError:
+            deny("hook input was not valid JSON; failing closed.")
+        event = payload
+        caller = HARNESS_MONITOR if role == HARNESS_MONITOR else role_of(event)
+        role = caller or role
+        check_tool(event, caller)
+    except Rejection as error:
+        sys.stderr.write(f"REJECTED by .claude/hooks/pretool.py: {error}\n")
+        record_rejection(event, role, error.journal_message)
+        sys.exit(2)
+    except Exception as error:  # a bug in the hook must not open the gate
+        sys.stderr.write("REJECTED by .claude/hooks/pretool.py: the hook failed (%s: %s); failing closed.\n" % (type(error).__name__, error))
+        record_rejection(event, role, "the hook failed; failing closed.")
+        sys.exit(2)
 
 
 def check_tool(event, role):
@@ -1358,10 +1395,4 @@ def check_tool(event, role):
 
 
 if __name__ == "__main__":
-    try:
-        main()
-    except SystemExit:
-        raise
-    except Exception as error:  # a bug in the hook must not open the gate
-        sys.stderr.write("REJECTED by .claude/hooks/pretool.py: the hook failed (%s: %s); failing closed.\n" % (type(error).__name__, error))
-        sys.exit(2)
+    main()
