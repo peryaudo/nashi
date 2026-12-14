@@ -332,7 +332,7 @@ main run loop for a bounded time and allow a range, since firing is timed.
 - R13 `schedule(options: nil)` on `RunLoop.main` from the main thread: the action has not run when
   the call returns; it has run after `RunLoop.main.run(until: now + 0.05)`.
 - R14 Mode of `schedule(options:)`: run the main run loop only in a private mode for 0.05 s:
-  ran (common modes) or not (default mode only).
+  does it run outside default mode? R25 tests common-mode membership separately.
 - R15 `schedule(after: now - 1, tolerance: 0, options: nil)`: not run on return; run after a
   0.05 s turn. `schedule(after: now + 0.2, ...)`: not run after 0.1 s, run after 0.3 s.
 - R16 Repeating: `schedule(after: now + 0.05, interval: 0.05, ...)`, run 0.4 s: between 4 and 8
@@ -350,6 +350,15 @@ main run loop for a bounded time and allow a range, since firing is timed.
 - R23 `distance(to:)` between `Date.distantPast` and `Date.distantFuture` is finite (prints the
   number).
 - R24 `SchedulerTimeType` `<` uses dates: 1000 vs 1000 false both ways; `==` true.
+- R25 Immediate, dated, and repeating schedules each run first in a custom mode registered
+  with `CFRunLoopAddCommonMode`, then in default mode. Does the action run in the custom
+  mode, or only by the default-mode turn? The custom mode avoids relying on the
+  simulator's initial common-mode membership.
+  https://developer.apple.com/documentation/corefoundation/cfrunloopaddcommonmode(_:_:)
+  The target build reports `no such module 'CoreFoundation'` for these probes.
+  Foundation can attach a timer to the common set, but it has no public API to add
+  a custom mode to that set. The probes need CoreFoundation support on the target
+  to exercise the same common-mode setup as the oracle.
 
 ### OperationQueue scheduler (Q)
 
@@ -374,6 +383,11 @@ main run loop for a bounded time and allow a range, since firing is timed.
 - Q11 With `maxConcurrentOperationCount = 1` and `isSuspended = true`, a scheduled action does not
   run until `isSuspended = false`.
 - Q12 A past date (`now - 1`): the action runs promptly (within 0.2 s).
+- Q13 Repeating intervals of zero, minus one second, NaN, and both infinities: record
+  whether zero, one, or at least two actions arrive within 0.2 s, or the call ends the
+  process. Each interval has its own probe.
+- Q14 Repeating with a 40 ms interval on a suspended queue: after several deadlines,
+  do multiple operations accumulate before the queue resumes?
 
 ### DispatchQueue scheduler (D)
 
@@ -413,6 +427,13 @@ to the host's tick unit and back is exact on every simulator host.
 - D19 `receive(on: DispatchQueue.main)`: `Just(1).receive(on: DispatchQueue.main).sink` does not
   deliver synchronously on the main thread and delivers after a run-loop turn.
 - D20 `DispatchQueue.SchedulerTimeType` `<` and `==` follow the raw time order (1e9 < 2e9 true).
+- D21 `Stride.seconds(Double)` with each infinity: record the integer magnitude if
+  conversion returns, to distinguish saturation from other results.
+- D22 `Stride(exactly:)` with signed integers of ±10 billion, which fit in Int but
+  overflow if converted to nanoseconds: record the optional magnitude.
+- D23 Repeating intervals constructed from zero, minus one second, NaN, and both
+  infinities: use Q13's delivery observation. D21 separately observes the stride
+  conversion for each infinity, and D8 observes conversion of NaN.
 
 ### Key-value observing publisher (K)
 
@@ -569,21 +590,8 @@ Probe names below are relative to `Combine/FoundationIntegration`.
 - Whether concurrent subscriptions serialize into the same order on multiple posting threads.
   Simultaneous sends from two threads to two subscribers would distinguish ordering guarantees.
 - Subscription mirror children, observable via `Mirror(reflecting: subscription)`.
-- RunLoop scheduling in a custom mode added to the common mode set. The implementation uses
-  default mode. Run only that custom mode after immediate and dated scheduling to distinguish
-  default-mode scheduling from common-mode scheduling.
 - RunLoop repeating delivery after missing several due dates. Block the run-loop thread for
   more than two intervals, then count deliveries before the next interval.
-- Dispatch stride conversion of positive or negative infinity, and exact initialization
-  from an Int that fits but overflows after scaling. Those inputs would distinguish the
-  implementation's saturation from other outcomes.
-- Repeating OperationQueue schedules on a suspended queue. The implementation makes the first
-  operation ready at the scheduled date and enqueues subsequent ticks. Leave the queue suspended
-  over multiple deadlines, resume it, and count deliveries before the next deadline.
-- Nonpositive and nonfinite intervals for repeating DispatchQueue and OperationQueue schedules.
-  The implementation maps nonpositive intervals and NaN to a positive nanosecond interval and
-  saturates positive infinity; use zero, a negative value, NaN, and both infinities to measure
-  whether scheduling fires, waits, or traps.
 - URLSession.dataTaskPublisher is covered by the separate backlog item.
 
 ## Target results

@@ -1,0 +1,35 @@
+// SPDX-License-Identifier: Apache-2.0
+// Spec memo R25.
+import Foundation
+import CoreFoundation
+import Combine
+import ProbeKit
+
+@MainActor
+func probe_Combine_FoundationIntegration_run_loop_immediate_common_mode(_ r: Recorder) {
+    final class Marks: @unchecked Sendable {
+        private let lock = NSLock()
+        private var fired = false
+        var didFire: Bool { lock.withLock { fired } }
+        func set() { lock.withLock { fired = true } }
+    }
+
+    let loop = RunLoop.main
+    let modeName = "nashi-combine-immediate-common"
+    let mode = RunLoop.Mode(modeName)
+    let cfMode = modeName.withCString {
+        CFStringCreateWithCString(nil, $0, CFStringBuiltInEncodings.UTF8.rawValue)!
+    }
+    CFRunLoopAddCommonMode(CFRunLoopGetCurrent(), cfMode)
+
+    let keepAlive = Timer(fire: .distantFuture, interval: 0, repeats: false) { _ in }
+    loop.add(keepAlive, forMode: mode)
+    defer { keepAlive.invalidate() }
+
+    let marks = Marks()
+    loop.schedule(options: nil) { marks.set() }
+    CFRunLoopRunInMode(cfMode, 0.15, false)
+    r.record("ran in custom common mode", marks.didFire)
+    r.record("ran by end of default-mode turn",
+             ProbeRunLoop.run(until: { marks.didFire }, timeout: 0.15))
+}
