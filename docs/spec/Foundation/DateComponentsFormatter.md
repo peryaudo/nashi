@@ -405,7 +405,7 @@ Date pair at the positional mask boundary. After the crash recorded below,
   the single-unit inventory wraps fallback labels in U+2068 and U+2069. The
   formatter omits those ICU isolates in both styles. Compare the fallback
   month and week labels for `ps_AF` in `lists_locale_inventory_00`.
-- Pending oracle results, the style-specific `lists_locale_inventory_*`
+- The style-specific `lists_locale_inventory_*`
   shards use the same identifiers and final counts. Full, spell-out,
   abbreviated, and positional cover lengths two through seven. The new
   brief and short shards cover lengths five through seven. Each length
@@ -529,13 +529,15 @@ value. A positive result gives the upper limit for the end-month length
 minus the remainder.
 This accounts for the sampled Coptic and longer months.
 
-The pending `collapses_sweep_month_day_gregorian_cutover_*` probes start
+The public `collapses_sweep_month_day_gregorian_cutover_explicit_reference`
+and `collapses_sweep_month_day_gregorian_cutover_date_pair` probes start
 September 1, 1582, and format each elapsed-day offset from October 1
-through November 1 with collapse off and on. They use the explicit
-reference and date-pair entry points and record both the calendar's
-reported October day-range count and the elapsed day count, along with
-the endpoint day labels. Those values show whether the calendar exposes
-a shortened month and whether its reported range reflects the cutover.
+through November 1. Both record 21 elapsed days in October and a reported
+October day-range count of 31. The endpoint labels jump from October 4
+to October 15. Both entry points collapse remainders of one through
+four days to `31d` through `34d`. Remainders of five through twenty days
+retain both units, and the exact month boundaries retain `1mo` and
+`2mo`. The opening window agrees with the reported day-range count.
 
 ## Not probed
 
