@@ -1564,6 +1564,9 @@ and in Y18 also `init(coder:)` ([Cg]).
   lists include the corresponding base class. All three reads return the
   requested subclass and preserve its numeric value, member order, or
   text and attributes, respectively.
+  Nashi keeps `NSDecimalNumber` as its default archive class so a secure
+  round trip can restore that type. The decimal probe records the restored
+  type and `doubleValue`.
 
   `y15_string_inherited_character_plain` and
   `y15_string_inherited_character_mapped` archive a leaf string subclass

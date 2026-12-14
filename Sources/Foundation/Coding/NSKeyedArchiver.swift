@@ -65,6 +65,8 @@ private func storageCodingClass(_ object: AnyObject) -> AnyClass {
 private func defaultCodingClass(_ object: AnyObject) -> AnyClass {
     let storageClass: AnyClass = storageCodingClass(object)
     guard storageClass == (object_getClass(object) ?? type(of: object)) else { return storageClass }
+    // NSCoding.md Y15. A decimal number round-trips as its own class.
+    if storageClass == NSDecimalNumber.self { return storageClass }
     switch object {
     case is NSMutableString: return NSMutableString.self
     case is NSString: return NSString.self
