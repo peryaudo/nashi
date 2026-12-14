@@ -28,6 +28,16 @@ An optional `forPlanner` object goes to the planner's inbox.
   the backlog line and missing-result count unchanged. The next run can
   start after the normal retry hold with a fresh conflict count.
 
+## Flow startup (ADR-0168)
+
+The driver eagerly loads the flow modules and their dependencies before it
+writes the run's `pid` or starts a step. A load failure produces `blocked`
+with a diagnostic. The driver augments the dispatcher's `meta.json` with
+`flowCommit`, the full main commit at load time, and logs it on the first
+line. A null commit means the driver could not resolve main. Direct runs
+write metadata with only this field. The dispatcher tracks only entries
+with a registered item ID.
+
 ## Repeated failures within one run (ADR-0122)
 
 On the second occurrence the repair prompt

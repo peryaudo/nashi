@@ -7,6 +7,8 @@ and appends to steps.jsonl. Keep prompts and answers out of the log (§7.4).
 Publish one JSON line to result.json and stdout, including for a stuck item.
 Exit 0 with a result, 1 on driver failure, 2 on usage, 143 on cancellation.
 """
+import fcntl
+import json
 import os
 import re
 import runpy
@@ -17,12 +19,10 @@ import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
+from importlib import import_module
 from pathlib import Path
 
 sys.dont_write_bytecode = True
-from checkout_env import checkout_env
-from flow_common import RESUMABLE_GIT_OPERATIONS, compact, parse_json, utf16_tail
-from holdout_names import HoldoutNames
 
 ROOT = Path(__file__).resolve().parents[1]
 FLOWS = Path(os.environ.get("NASHI_FLOWS_DIR") or ROOT / "harness/flows")
@@ -45,7 +45,7 @@ def elapsed(start):
     return int(time.monotonic() - start + 0.5)
 
 
-def read_answer(out, validate):
+def read_answer(out, validate, parse_json):
     # agent-run, unlike a shell command, prints only the answer (agent-step.md v1).
     line = out.removesuffix(b"\n").removesuffix(b"\r")
     if not line.strip():
@@ -71,6 +71,7 @@ class Driver:
         self.slug = item.replace("/", "_")
         self.run_dir = Path(os.environ.get("NASHI_RUN_DIR") or ROOT / "harness/state/runs" / self.slug)
         self.env = dict(os.environ, NASHI_RUN_DIR=str(self.run_dir), NASHI_ITEM=item)
+        self.flow_commit = None
         self.children = {}
         self.sessions = set()
 
@@ -79,8 +80,7 @@ class Driver:
         with (self.run_dir / "log").open("a", encoding="utf-8", errors="backslashreplace") as log:
             log.write(f"{stamp} {text}\n")
 
-    @staticmethod
-    def branch_changes(directory, paths):
+    def branch_changes(self, directory, paths):
         """Whether the committed branch diff from main touches any of these paths."""
         command = ["git", "diff", "--quiet", "--no-ext-diff", "main...HEAD", "--", *paths]
         try:
@@ -90,7 +90,7 @@ class Driver:
             raise Stuck(f"could not compare the item branch with main: {error}") from error
         if done.returncode not in (0, 1):
             raise Stuck(f"git diff could not compare the item branch with main (exit {done.returncode}): "
-                        + utf16_tail(done.stderr.strip()))
+                        + self.common.utf16_tail(done.stderr.strip()))
         return done.returncode == 1
 
     def stop(self, signum, frame):
@@ -120,11 +120,11 @@ class Driver:
             if deleted and ran.returncode == 1:
                 return ""
             if ran.returncode:
-                why = utf16_tail(ran.stderr.decode(errors="replace").strip(), 200)
+                why = self.common.utf16_tail(ran.stderr.decode(errors="replace").strip(), 200)
                 raise Stuck(f"git {' '.join(args)} failed in the item worktree: {why}")
             return ran.stdout.decode(errors="surrogateescape")
 
-        operations = {**RESUMABLE_GIT_OPERATIONS, "BISECT_START": "bisect", "index.lock": "index.lock"}
+        operations = {**self.common.RESUMABLE_GIT_OPERATIONS, "BISECT_START": "bisect", "index.lock": "index.lock"}
         for marker, operation in operations.items():
             path = Path(git("rev-parse", "--path-format=absolute", "--git-path", marker).removesuffix("\n"))
             try:
@@ -159,7 +159,7 @@ class Driver:
             raise Stuck(f"a flow step names no role: {agent_type}")
         argv = [AGENT_RUN, role]
         if schema is not None:
-            argv.extend(["--schema", compact(schema)])
+            argv.extend(["--schema", self.common.compact(schema)])
         first = None
         while True:
             before = self.protected_state() if role == "implementer" and self.name != "nightly" else None
@@ -173,7 +173,7 @@ class Driver:
                 reason = f"exit {code}" + (f": {why}" if why else "")
                 outcome = "no answer: " + reason
             else:
-                answer, reason = read_answer(out, validate)
+                answer, reason = read_answer(out, validate, self.common.parse_json)
                 outcome = "no answer: " + reason if reason else "ok"
             self.log(f"agent {role} end {elapsed(start)}s {outcome}")
             if before is not None:
@@ -216,7 +216,7 @@ class Driver:
             self.log(f"shell start [{directory}] {command}")
             try:
                 child = subprocess.Popen(argv, cwd=ROOT / directory,
-                                         env=checkout_env(ROOT / directory, self.env), stdin=subprocess.DEVNULL,
+                                         env=self.checkout_env(ROOT / directory, self.env), stdin=subprocess.DEVNULL,
                                          stdout=out, stderr=out, start_new_session=True)
             except OSError as error:
                 out.write(f"run-flow: the command could not be started: {error}\n".encode())
@@ -248,11 +248,11 @@ class Driver:
             if not line.lstrip().startswith("{"):
                 continue
             try:
-                said = parse_json(line)
+                said = self.common.parse_json(line)
             except ValueError:
                 continue
             if said.get("phases") is not None:
-                self.log("land " + compact(said["phases"]))
+                self.log("land " + self.common.compact(said["phases"]))
             # Preserve the judge's output across removal of the worktree.
             source = said.get("output")
             if isinstance(source, str):
@@ -271,7 +271,7 @@ class Driver:
         if not regular(report) or any(p.is_symlink() for p in report.parents):
             raise Stuck("missing or invalid judge output")
         try:
-            held = HoldoutNames(wt)
+            held = self.holdout_names(wt)
         except SystemExit as error:
             raise Stuck("could not check judge output for holdout names") from error
         with report.open(encoding="utf-8", newline="") as src, target.open("x", encoding="utf-8") as dst:
@@ -281,7 +281,7 @@ class Driver:
 
     def names_holdout(self, directory, text):
         try:
-            return bool(HoldoutNames(ROOT / directory).named(text))
+            return bool(self.holdout_names(ROOT / directory).named(text))
         except (OSError, SystemExit) as error:
             raise Stuck("could not check the probe author's answer for holdout names") from error
 
@@ -305,21 +305,91 @@ class Driver:
     def workflow(self, name, args):
         if name not in NAMES:
             raise Stuck(f"no flow named {name}")
-        path = FLOWS / (name + ".py")
-        if not regular(path):
-            raise Stuck(f"missing flow: {path}")
-        return runpy.run_path(str(path))["flow"](args, self)
+        return self.flows[name](args, self)
 
-    def run(self, args):
+    def load(self):
+        # Land and commit-main hold the same lock while changing the checkout.
+        with (ROOT / ".git/nashi-main.lock").open("a") as lock:
+            fcntl.flock(lock, fcntl.LOCK_SH)
+            revision = subprocess.run(["git", "rev-parse", "--verify", "refs/heads/main"],
+                                      cwd=ROOT, capture_output=True, text=True, timeout=10)
+            if revision.returncode:
+                raise Stuck(f"could not resolve main: {revision.stderr.strip()}")
+            self.flow_commit = revision.stdout.strip()
+            self.common = self.load_helper("flow_common")
+            self.checkout_env = self.load_helper("checkout_env").checkout_env
+            self.holdout_names = self.load_helper("holdout_names").HoldoutNames
+            self.flows = {}
+            for name in NAMES:
+                path = FLOWS / (name + ".py")
+                if not regular(path):
+                    raise Stuck(f"missing or non-regular flow module: {path}")
+                try:
+                    flow = runpy.run_path(str(path)).get("flow")
+                    if not callable(flow):
+                        raise ValueError("expected a callable flow")
+                except (Exception, SystemExit) as error:
+                    raise Stuck(f"could not load {path}: {error}") from error
+                self.flows[name] = flow
+
+    @staticmethod
+    def load_helper(name):
+        path = ROOT / "harness" / (name + ".py")
+        if not regular(path):
+            raise Stuck(f"missing or non-regular flow module: {path}")
+        try:
+            return import_module(name)
+        except (Exception, SystemExit) as error:
+            raise Stuck(f"could not load {path}: {error}") from error
+
+    def record_flow_commit(self):
+        path = self.run_dir / "meta.json"
+        # item-result.md v1: dispatch registers the child before it adds its flow commit.
+        with (self.run_dir / "meta.lock").open("a") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            if path.exists() or path.is_symlink():
+                if not regular(path):
+                    raise Stuck(f"non-regular run metadata: {path}")
+                meta = json.loads(path.read_bytes())
+                if not isinstance(meta, dict):
+                    raise Stuck(f"expected a JSON object in {path}")
+            else:
+                meta = {}
+            tmp = path.with_suffix(".flow.tmp")
+            tmp.write_text(json.dumps(dict(meta, flowCommit=self.flow_commit)) + "\n", encoding="utf-8")
+            tmp.replace(path)
+
+    def run(self, args, startup_error):
         self.run_dir.mkdir(parents=True, exist_ok=True)
         target = self.run_dir / "result.json"
         target.unlink(missing_ok=True)
-        (self.run_dir / "pid").write_text(str(os.getpid()))
-        signal.signal(signal.SIGTERM, self.stop)
-        signal.signal(signal.SIGINT, self.stop)
-        self.log(f"run {self.name} {compact(args)}")
+        for name in ("pid", "log"):
+            (self.run_dir / name).unlink(missing_ok=True)
+        self.log(f"flow commit {self.flow_commit or 'unavailable'}")
         try:
-            result = self.workflow(self.name, args)
+            self.record_flow_commit()
+            if startup_error is not None:
+                raise Stuck(startup_error)
+        except Exception as error:
+            result = dict(status="blocked", item=self.item, reason=str(error))
+            if self.name != "nightly":
+                result["branch"] = "item/" + self.slug
+            line = json.dumps(result, separators=(",", ":"))
+        else:
+            (self.run_dir / "pid").write_text(str(os.getpid()))
+            signal.signal(signal.SIGTERM, self.stop)
+            signal.signal(signal.SIGINT, self.stop)
+            self.log(f"run {self.name} {self.common.compact(args)}")
+            line = self.common.compact(self.execute(args))
+        tmp = target.with_suffix(".json.tmp")
+        tmp.write_text(line + "\n", encoding="utf-8")
+        tmp.replace(target)
+        self.log("result " + line)
+        print(line)
+
+    def execute(self, args):
+        try:
+            return self.workflow(self.name, args)
         except Exception as error:
             self.log(f"failed: {error}")
             reason = str(error) if isinstance(error, Stuck) else f"the flow failed: {str(error)[:300]}"
@@ -327,28 +397,35 @@ class Driver:
                 result = dict(status="failed", item=self.item, reason=reason)
             else:
                 result = dict(status="stuck", item=self.item, branch="item/" + self.slug, reason=reason)
-        line = compact(result)
-        tmp = target.with_suffix(".json.tmp")
-        tmp.write_text(line + "\n", encoding="utf-8")
-        tmp.replace(target)
-        self.log("result " + line)
-        print(line)
+        return result
 
 
 def main(argv):
     try:
         name, text = argv
-        args = parse_json(text)
+        args = json.loads(text)
         item = "nightly-" + args["date"] if name == "nightly" else args["id"]
         if name not in NAMES or not isinstance(item, str):
             raise ValueError
-    except (ValueError, TypeError, KeyError):
+    except (ValueError, TypeError, KeyError, RecursionError):
         print("usage: harness/run-flow <area|fix|nightly> '<args as JSON>'", file=sys.stderr)
         return 2
     if not re.fullmatch(r"[A-Za-z0-9_./+-]+", item) or item in (".", ".."):
         print(f"run-flow: bad item id: {item}", file=sys.stderr)
         return 2
-    Driver(name, item).run(args)
+    driver = Driver(name, item)
+    startup_error = None
+    try:
+        driver.load()
+    except (Exception, SystemExit) as error:
+        startup_error = f"flow startup failed: {error}"
+    else:
+        try:
+            args = driver.common.parse_json(text)
+        except (ValueError, RecursionError):
+            print("usage: harness/run-flow <area|fix|nightly> '<args as JSON>'", file=sys.stderr)
+            return 2
+    driver.run(args, startup_error)
     return 0
 
 

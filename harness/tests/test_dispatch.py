@@ -342,6 +342,64 @@ ARGS = {"id": ITEM, "kind": "fix", "goal": "make the demo true", "milestone": 4}
 
 
 class RunFlowTest(Scratch):
+    def test_unloadable_flow_blocks_before_any_step_or_pid(self):
+        path = Path(self.root, "harness/flows/fix.py")
+        run = Path(self.root, "harness/state/runs/Foundation_Demo")
+        for kind, diagnostic in (
+            ("missing", "missing or non-regular flow module"),
+            ("hidden", "missing or non-regular flow module"),
+            ("wrong case", "missing or non-regular flow module"),
+            ("symlink", "missing or non-regular flow module"),
+            ("fifo", "missing or non-regular flow module"),
+            ("directory", "missing or non-regular flow module"),
+            ("syntax", "invalid syntax"),
+            ("import", "cannot import name 'REMOVED'"),
+            ("entry point", "expected a callable flow"),
+        ):
+            with self.subTest(kind=kind):
+                path.unlink(missing_ok=True)
+                if kind in ("hidden", "wrong case"):
+                    path.with_name(".fix.py" if kind == "hidden" else "Fix.py").write_text(
+                        "def flow(args, steps): pass\n")
+                elif kind == "symlink":
+                    path.symlink_to(path.with_name("area.py"))
+                elif kind == "fifo":
+                    os.mkfifo(path)
+                elif kind == "directory":
+                    path.mkdir()
+                elif kind in ("syntax", "import", "entry point"):
+                    path.write_text({"syntax": "def =\n",
+                                     "import": "from flow_common import REMOVED\n",
+                                     "entry point": "flow = None\n"}[kind])
+                write(run / "result.json", '{"status":"landed"}\n')
+                write(run / "pid", "12345")
+                result = self.flow("area", dict(ARGS, kind="area"), timeout=10)
+                self.assertEqual(result["status"], "blocked", result)
+                self.assertEqual(result["item"], ITEM)
+                self.assertIn("fix.py", result["reason"])
+                self.assertIn(diagnostic, result["reason"])
+                self.assertEqual(json.loads((run / "result.json").read_text()), result)
+                self.assertFalse((run / "pid").exists())
+                self.assertFalse(Path(self.root, ".worktrees", "Foundation_Demo").exists())
+                self.assertEqual(self.calls(), [])
+                log = (run / "log").read_text().splitlines()
+                self.assertEqual(len(log), 2, log)
+                self.assertIn(" flow commit ", log[0])
+                self.assertIn(' result {"status":"blocked"', log[1])
+                if kind == "directory":
+                    path.rmdir()
+
+    def test_unloadable_shared_module_blocks_before_worktree(self):
+        path = Path(self.root, "harness/flow_common.py")
+        path.write_text("def =\n")
+        result = self.flow("area", dict(ARGS, kind="area"), timeout=10)
+        self.assertEqual(result["status"], "blocked", result)
+        self.assertIn("invalid syntax", result["reason"])
+        self.assertIn("flow_common.py", result["reason"])
+        self.assertFalse(Path(self.root, "harness/state/runs/Foundation_Demo/pid").exists())
+        self.assertFalse(Path(self.root, ".worktrees", "Foundation_Demo").exists())
+        self.assertEqual(self.calls(), [])
+
     def test_stop_reaps_agent_session_without_entering_popen_wait(self):
         with patch.object(sys, "path", [os.path.join(self.root, "harness"), *sys.path]):
             module = self.load_script("harness/run-flow")
@@ -2074,6 +2132,43 @@ exit 2
 class AreaConflictTest(FixConflictTest):
     kind = "area"
 
+    def test_area_handoff_uses_startup_code_after_main_changes(self):
+        root = Path(self.root)
+        for replacement in ("import", "syntax"):
+            with self.subTest(replacement=replacement):
+                if replacement == "syntax":
+                    git(self.root, "restore", "--source", original, "--", "harness/flows/fix.py",
+                        "harness/flow_common.py")
+                fix = ("from flow_common import REMOVED\ndef flow(args, steps): pass\n"
+                       if replacement == "import" else "def =\n")
+                write(root / "harness/oracle-request", f"""#!/bin/sh
+set -eu
+cd ../..
+cat > harness/flows/fix.py <<'PY_SOURCE'
+{fix}PY_SOURCE
+echo '# REMOVED is no longer defined' > harness/flow_common.py
+harness/commit-main harness/flows/fix.py harness/flow_common.py -m 'replace live flow modules' \
+    > "$NASHI_RUN_DIR/replacement"
+echo '{{"id":"job"}}'
+""", 0o755)
+                git(self.root, "commit", "-qm", "set oracle stand-in", "--",
+                    "harness/oracle-request", "harness/flows/fix.py", "harness/flow_common.py")
+                original = git(self.root, "rev-parse", "main").strip()
+                calls = len(self.calls())
+                write(root / ".git/land-failures", "[]")
+                result = self.flow("area", dict(ARGS, kind="area"), timeout=30)
+                self.assertEqual(result["status"], "landed", result)
+                changed = (self.run_dir / "replacement").read_text().strip()
+                self.assertNotEqual(changed, original[:len(changed)])
+                self.assertEqual(git(self.root, "show", f"{changed}:harness/flows/fix.py"), fix)
+                self.assertEqual(git(self.root, "show", f"{changed}:harness/flow_common.py"),
+                                 "# REMOVED is no longer defined\n")
+                self.assertEqual([call["role"] for call in self.calls()[calls:]],
+                                 ["spec-author", "probe-author", "implementer", "reviewer"])
+                self.assertEqual(json.loads((self.run_dir / "meta.json").read_text())["flowCommit"], original)
+                self.assertEqual((self.run_dir / "log").read_text().splitlines()[0].split(" ", 1)[1],
+                                 "flow commit " + original)
+
     def test_initial_probe_author_unmet_goal_stops_before_oracle(self):
         reason = "A public observation for the named behavior could not be made."
         self.scenario({"probe-author": {"output": json.dumps(dict(summary="s", unmet=reason))}})
@@ -3633,11 +3728,13 @@ with open(".git/writers", "a") as log:
         self.assertEqual(at_removal, [(self.root, [])])
 
     def test_direct_and_dispatched_flows_leave_the_inherited_run_untouched(self):
+        commit = git(self.root, "rev-parse", "main").strip()
         with inherited_run(self):
             result = self.flow("fix", dict(ARGS, id="harness/demo"))
             self.assertEqual((result["item"], result["status"]), ("harness/demo", "landed"))
             run = Path(self.root, "harness/state/runs/harness_demo")
             self.assertEqual(json.loads((run / "result.json").read_bytes()), result)
+            self.assertEqual(json.loads((run / "meta.json").read_bytes()), {"flowCommit": commit})
             self.assertTrue((run / "log").read_bytes())
             self.assertGreater(int((run / "pid").read_text()), 0)
             self.assertTrue(list(run.glob("*.out")))
@@ -3680,6 +3777,7 @@ echo '%s' > "$NASHI_RUN_DIR/result.json"
         self.assertEqual(inbox.read_text(), "")
 
     def test_an_item_is_started_landed_and_its_line_deleted(self):
+        commit = git(self.root, "rev-parse", "main").strip()
         self.start()
         ended = self.wait_for(lambda e: e["event"] == "item-ended")
         self.assertEqual((ended["item"], ended["status"]), (ITEM, "landed"))
@@ -3687,6 +3785,11 @@ echo '%s' > "$NASHI_RUN_DIR/result.json"
         self.assertEqual(git(self.root, "status", "--porcelain"), "")
         self.assertNotIn("Foundation_Demo", os.listdir(os.path.join(self.root, "harness/state/runs")))
         self.assertEqual(len([e for e in self.events() if e["event"] == "item-started"]), 1)
+        started, = [e for e in self.events() if e["event"] == "item-started"]
+        metadata, = Path(self.root, "harness/state/history").glob("Foundation_Demo.*/meta.json")
+        meta = json.loads(metadata.read_text())
+        self.assertEqual((meta["id"], meta["flow"], meta["pid"], meta["flowCommit"]),
+                         (ITEM, "fix", started["pid"], commit))
 
     def test_a_stuck_item_is_parked_and_marked(self):
         self.scenario({"implementer": {"write": "conformance/PASSING.txt"}})
