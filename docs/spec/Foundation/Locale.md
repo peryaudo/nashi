@@ -457,6 +457,12 @@ and `NSLocale`, with every string written in ASCII escapes.
   fallback. `nslocale_measurement_system_measure_case` checks every capitalization of
   `ussystem` on a U.K. locale and of `uksystem` on a U.S. locale, so a recognized
   override, a metric result and a regional fallback produce distinct values.
+  On `en_US`, `nslocale_measurement_system_measure_nonprintable` inserts ASCII
+  controls 0x01–0x1F and 0x7F, and scalars U+00E9, U+3042, and U+1F600, between
+  two letters to distinguish a metric result from the U.S. fallback.
+  `nslocale_measurement_system_measure_imperial_case` compares all 256
+  capitalizations of `imperial` on `en_US` to distinguish a U.K. override, a
+  metric result, and the U.S. fallback.
 - U53. `nslocale_measurement_system_long_language_codes`: the legacy key for language-only
   identifiers of more than three letters, including language names, and with a script, a
   variant, a region or a keyword added.
@@ -759,7 +765,8 @@ All probe names in this section are under `Foundation/Locale`.
   digits, space, `+`, `-`, `/`, and `_`. All other printable characters retain the
   U.S. regional result. `nslocale_measurement_system_measure_case` records that all
   256 capitalizations of each of `ussystem` and `uksystem` select their respective
-  measurement systems.
+  measurement systems. Oracle results for the control and non-ASCII inputs and
+  the full `imperial` capitalization sweep are pending.
 - U53. `nslocale_measurement_system_long_language_codes` records `U.S.` for the
   four-letter language-only examples, `Metric` for `abcde` and `abcdefgh`, and different
   results for `english` (`Metric`) and `English` (`U.S.`). It also records `Metric`
@@ -795,9 +802,7 @@ All probe names in this section are under `Foundation/Locale`.
 - The text of the deprecation warnings of the members deprecated in iOS 16 and of
   `NSLocale.countryCode`: compiler diagnostics, which an oracle compile probe would record; until
   then the declarations carry the deprecation version without a message.
-- Legacy `measure` with non-printable bytes or non-ASCII scalars inside a value.
-  Inserting each into an otherwise valid unknown `measure` value on a U.S. locale
-  would distinguish a metric fallback from an ignored override.
+- Legacy `measure` with non-ASCII scalars beyond the three examples in U52.
 - Behavior of `NSLocale` subclasses.
 - Whether any member ends the process: no page names a precondition. If a probe ends the process
   on the oracle, only that fact, its input and the bounding inputs are recorded (R66).
