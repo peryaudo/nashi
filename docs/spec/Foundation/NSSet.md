@@ -1573,13 +1573,13 @@ Not a statement about Apple's behavior.
   `Set`. The coding and key-value members share Foundation's collection infrastructure.
 - The `Foundation/NSSet` entry in `conformance/TARGET_AREAS.txt` makes
   `make conform FILTER=Foundation/NSSet` judge the Nashi target against the public goldens.
-  `z8_json_null` and `z8_json_write_null` call `JSONSerialization.jsonObject(with:)` and
-  `data(withJSONObject:)`, and compile on the target only once it provides both.
-- Neither of the two is changed, moved or removed for that. The two calls are what Z8 observes,
-  so a source without them would observe something else (`PROMPT.md` §2.3 item 3), and
-  `z8_json_write_null` is listed in `conformance/PASSING.txt` (item 4). The members have to reach
-  the target before the area is listed: with the listing, or by `Foundation/JSONSerialization`
-  landing first.
+  The target judge reported 740 of 742 public probes passing. `z8_json_null` and
+  `z8_json_write_null` both failed to compile because `JSONSerialization` was out of scope.
+  The judge also reported `z8_json_write_null` as a regression against `conformance/PASSING.txt`.
+- Z8 needs the data overload of `JSONSerialization.jsonObject(with:options:)` and
+  `data(withJSONObject:options:)`, both callable with default options. The
+  `Foundation/TypeIndex` entry inventories the class alone. The `Foundation/JSONSerialization`
+  area must inventory those members so the target can expose them and run the existing Z8 probes.
 - The one-character answers of T2 are a table recorded whole; hold them as the goldens give them.
   For strings of several units hold only the sampled cases the `t2_control_` goldens record.
 - A statement of this memo marked [Ov] describes the overlay as published for Swift 5.4; where a
