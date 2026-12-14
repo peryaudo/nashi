@@ -1,6 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
 import re
-import shlex
 
 from flow_common import parse_json, utf16_tail
 
@@ -19,11 +18,13 @@ def flow(args, steps):
                 or not re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*/[A-Za-z][A-Za-z0-9_]*", area) for area in areas)):
             raise ValueError("expected areas for probe confirmation")
         item = "varying-confirm"
-        command = "tools/nightly --confirm " + shlex.quote(",".join(areas))
+        command = "tools/nightly --confirm " + ",".join(areas)
     else:
         date = args["date"]
+        if not isinstance(date, str) or not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", date):
+            raise ValueError("expected nightly date YYYY-MM-DD")
         item = f"nightly-{date}"
-        command = "tools/nightly " + shlex.quote(date)
+        command = "tools/nightly " + date
     steps.phase("Nightly")
     ran = steps.shell(item, ".", command, "Nightly")
     code, tail = ran["exit"], utf16_tail(ran["tail"])

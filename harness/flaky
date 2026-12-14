@@ -3,7 +3,6 @@
 """Reconcile flaky tests and probes with the repair queue (failure-origin.md)."""
 from collections import defaultdict
 from datetime import datetime, timezone
-from functools import lru_cache
 import json
 from pathlib import Path, PurePosixPath
 import re
@@ -14,12 +13,10 @@ import tempfile
 import time
 
 sys.dont_write_bytecode = True
+from check_details import AREA
 from check_worker import unique_fields
 from flaky_observations import eligible, history
 from flaky_tests import LIST, parse
-
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools/comparator"))
-import judge
 
 ROOT = Path(__file__).resolve().parent.parent
 BACKLOG = "BACKLOG.md"
@@ -179,78 +176,25 @@ def sync(tip, raw_list, entries, commands, observations, deferred, seen):
             + [dict(area=area, time_ns=stamp) for area, stamp in sorted(pending.items())])
 
 
-@lru_cache(maxsize=None)
-def tree_entries(ref):
-    return [entry.split(b"\t", 1) for entry in git("ls-tree", "-z", ref).split(b"\0") if entry]
-
-
-def optional_list(tip, parts):
-    path = "/".join(parts)
-    # A list may be absent before its first record. Reject other spellings and non-file entries.
-    ref = tip
-    for part in parts:
-        basename = part.encode()
-        matching = [(metadata, name) for metadata, name in tree_entries(ref) if name.lower() == basename.lower()]
-        if not matching:
-            return ""
-        if len(matching) != 1 or matching[0][1] != basename:
-            raise ValueError(f"{path}: invalid list spelling")
-        mode, kind, ref = matching[0][0].decode().split()
-        if kind != ("blob" if part == parts[-1] else "tree"):
-            raise ValueError(f"{path}: invalid list entry")
-    if mode not in ("100644", "100755"):
-        raise ValueError(f"{path}: expected a committed regular file")
-    try:
-        return git("cat-file", "blob", ref).decode("utf-8")
-    except UnicodeError:
-        raise ValueError(f"{path}: invalid UTF-8") from None
-
-
 def probe_goals(tip):
-    listed = set(judge.parse_target_areas(optional_list(tip, judge.TARGET_AREAS_FILE) or "\n"))
-    public = defaultdict(list)
-    holdout = set()
+    result = subprocess.run([sys.executable, str(ROOT / "tools/comparator/probe-repairs.py"), tip],
+                            cwd=ROOT, capture_output=True, text=True)
+    if result.returncode:
+        raise ValueError(result.stderr.strip() or f"probe-repairs exited {result.returncode}")
+    rows = json.loads(result.stdout, object_pairs_hook=unique_fields)
+    if not isinstance(rows, list):
+        raise ValueError("probe-repairs: expected an array")
     seen = set()
-    for kind in (judge.PUBLIC, judge.HOLDOUT):
-        held = kind == judge.HOLDOUT
-        for suffix, parts in (("Varying", judge.VARYING_FILES[kind]),
-                              ("Quarantined", judge.QUARANTINE_FILES[kind])):
-            contents = optional_list(tip, parts)
-            label = "/".join(parts)
-            if suffix == "Varying":
-                identifiers = judge.parse_varying_list(contents, label)
-            else:
-                judge.parse_id_list(contents, label, secret=True)
-                identifiers = [match[1] for line in contents.split("\n")
-                               if (match := re.fullmatch(r"\s*(\S+)\s+oracle: [1-9][0-9]* runs did not agree\s*",
-                                                         line.split("#", 1)[0]))]
-            for probe in sorted(identifiers):
-                area = judge.area_of(probe)
-                if (suffix, probe) in seen:
-                    raise ValueError(f"{label}: probe is listed in both sets")
-                seen.add((suffix, probe))
-                if held:
-                    holdout.add((area, suffix))
-                else:
-                    public[area, suffix].append(probe)
-    goals = []
-    for area, suffix in sorted(public.keys() | holdout):
-        repair = area + suffix
-        scope = ", ".join(f"`{probe}`" for probe in public[area, suffix])
-        if (area, suffix) in holdout:
-            scope = f"{scope} and some holdout probes" if scope else "some holdout probes"
-        if suffix == "Varying":
-            action = ("Repair what varies under `Sources/`" if area in listed else
-                      "List the area or explain why it cannot be listed in `docs/known-gaps.md`")
-            goal = (f"Make each varying probe of `{area}` give the same result in every run on one tree "
-                    f"({scope}). {action}. Do not change a probe or golden to achieve this.")
-        else:
-            goal = (f"Have the probe author make each quarantined probe of `{area}` record what does not vary "
-                    f"between simulator runs ({scope}). Have the oracle answer again and clear quarantine "
-                    "by §7.2, or explain why it cannot in `docs/known-gaps.md`.")
-        goals.append(dict(area=area, kind=suffix.lower(), repair=repair,
-                          line=f"- [ ] fix {repair} -- {goal}"))
-    return goals
+    for row in rows:
+        if (not isinstance(row, dict) or set(row) != {"area", "kind", "repair", "line"}
+                or any(not isinstance(value, str) for value in row.values())
+                or not re.fullmatch(AREA, row["area"]) or row["kind"] not in ("varying", "quarantined")
+                or row["repair"] != row["area"] + row["kind"].capitalize()
+                or row["repair"] in seen or any(c in row["line"] for c in "\r\n\0")
+                or not row["line"].startswith(f'- [ ] fix {row["repair"]} -- ')):
+            raise ValueError("probe-repairs: invalid or duplicate repair")
+        seen.add(row["repair"])
+    return rows
 
 
 def main():
@@ -261,10 +205,10 @@ def main():
             raise ValueError("missing observation cursor")
         seen = json.loads(deferred[1], object_pairs_hook=unique_fields)
         deferred = deferred[2:]
-        if not isinstance(seen, dict) or any(not judge.AREA.fullmatch(area)
+        if not isinstance(seen, dict) or any(not re.fullmatch(AREA, area)
                 or type(stamp) is not int or not 0 <= stamp < 2**63 for area, stamp in seen.items()):
             raise ValueError("invalid observation cursor")
-    if (mode != "sync" and deferred) or any(not judge.AREA.fullmatch(area) for area in deferred):
+    if (mode != "sync" and deferred) or any(not re.fullmatch(AREA, area) for area in deferred):
         raise ValueError("expected areas to defer during sync")
     if mode not in ("sync", "status", "probe-status") or Path.cwd() != ROOT or not (ROOT / ".git").is_dir():
         raise ValueError("run harness/flaky sync, status or probe-status from the root checkout")
@@ -292,5 +236,5 @@ def main():
 if __name__ == "__main__":
     try:
         main()
-    except (OSError, ValueError, judge.ConformError, subprocess.CalledProcessError) as error:
+    except (OSError, ValueError, subprocess.CalledProcessError) as error:
         sys.exit(f"flaky: {error}")

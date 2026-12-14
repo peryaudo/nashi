@@ -38,7 +38,7 @@ COPIED = ["tools/dispatch", "tools/next-work", "tools/check", "harness/run-flow"
           "harness/checkout_env.py", "harness/check_worker.py", "harness/phase_resume.py",
           "harness/item", "harness/land", "harness/commit-main", "harness/check-signature", "harness/check_details.py",
           "harness/flaky_tests.py", "harness/flaky_observations.py", "harness/flaky", "harness/flaky-tests.txt",
-          "tools/comparator/judge.py", "tools/comparator/compare.py",
+          "tools/comparator/judge.py", "tools/comparator/compare.py", "tools/comparator/probe-repairs.py",
           "harness/failure-origin", "harness/holdout_names.py", "harness/long_run_client.py",
           "harness/preland-lints", "harness/rebase_owners.py", "harness/flows/area.py", "harness/flows/fix.py", "harness/flows/nightly.py", ".claude/hooks/pretool.py"]
 LINTS = ("tools/lint-integrity", "tools/license-check", "tools/thirdparty-similarity")

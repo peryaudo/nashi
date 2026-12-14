@@ -116,6 +116,11 @@ area are at least six hours apart. A failure leaves that area pending
 for retry after the interval while other areas can confirm. The two confirmation events are described
 in [dispatcher status](dispatch-status.md).
 
+Sync reads the committed lists through the checkout-local
+`tools/comparator/probe-repairs.py <commit>` process. It returns a JSON
+array of `area`, `kind`, `repair` and proposed `line` objects, with
+holdout information restricted to area names.
+
 Sync queues a `Varying` fix per area on either varying list and a
 `Quarantined` fix per area whose quarantine entries record disagreeing
 oracle runs. Goals name public probes and indicate when the holdout has
