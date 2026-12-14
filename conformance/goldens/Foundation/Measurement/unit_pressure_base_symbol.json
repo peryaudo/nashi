@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Measurement/unit_pressure_base_symbol",
+  "records": [
+    {
+      "key": "base_symbol",
+      "kind": "value",
+      "value": "N/m²"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c3fc5e8e962a5cabec178c629edca11621e3d9ca322f94bd5fbe35fdc17ab4b3"
+}

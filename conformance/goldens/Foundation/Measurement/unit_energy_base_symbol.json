@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Measurement/unit_energy_base_symbol",
+  "records": [
+    {
+      "key": "base_symbol",
+      "kind": "value",
+      "value": "J"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9e476428e584d0864a2faef6ac8a5c962d13ee8ff748090419f93eda39bdcd3d"
+}

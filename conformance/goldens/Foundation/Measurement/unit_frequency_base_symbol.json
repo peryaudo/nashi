@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Measurement/unit_frequency_base_symbol",
+  "records": [
+    {
+      "key": "base_symbol",
+      "kind": "value",
+      "value": "Hz"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3db125f5d74202c70e57ae29578632f9bc42ad613f48f2ac23f9111b1f06b338"
+}

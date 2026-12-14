@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Measurement/unit_volume_base_identity",
+  "records": [
+    {
+      "key": "same_instance",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "59021992f5dcd307e6205492308e533f3d39a7250e0e7fd545979139a8003eb6"
+}

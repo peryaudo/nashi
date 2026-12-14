@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Measurement/unit_speed_base_identity",
+  "records": [
+    {
+      "key": "same_instance",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d6549a7e6a2d112910261c85ec502ce75cdbc34eb761cd8f1629fe6df1b19d97"
+}

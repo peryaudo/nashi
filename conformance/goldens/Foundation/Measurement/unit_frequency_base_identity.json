@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Measurement/unit_frequency_base_identity",
+  "records": [
+    {
+      "key": "same_instance",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "67f12592c159281516de7c62953ba1f4ca038f735a4fc495e4c86aaa04a48e7f"
+}

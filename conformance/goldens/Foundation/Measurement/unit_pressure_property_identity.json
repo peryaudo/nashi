@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Measurement/unit_pressure_property_identity",
+  "records": [
+    {
+      "key": "same_instance",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9f9e9775985004fb1c87c361f99c1ca305829f8917651e60969a18319b31dfa1"
+}

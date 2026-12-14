@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Measurement/unit_area_base_identity",
+  "records": [
+    {
+      "key": "same_instance",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1511f93f554cc46da9d819aa49a77b5ca0f7cfabeaaaec3b6d1b6dba47481ee1"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Measurement/unit_angle_property_identity",
+  "records": [
+    {
+      "key": "same_instance",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1c599ea88ccb448372ac47386711927fd585e18d86e86a7a997343d29a2248cf"
+}

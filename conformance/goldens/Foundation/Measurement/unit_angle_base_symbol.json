@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Measurement/unit_angle_base_symbol",
+  "records": [
+    {
+      "key": "base_symbol",
+      "kind": "value",
+      "value": "°"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3422a55918263ca3cbb6745b9b127ab54858e90bb1dcad04e3aaab1abae9c6fa"
+}

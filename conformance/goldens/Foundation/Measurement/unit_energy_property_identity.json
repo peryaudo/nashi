@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Measurement/unit_energy_property_identity",
+  "records": [
+    {
+      "key": "same_instance",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "976eb991eb43e42e635654144508391bdbc4303923de9e03d13f520bbfb78cbd"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Measurement/unit_area_base_symbol",
+  "records": [
+    {
+      "key": "base_symbol",
+      "kind": "value",
+      "value": "m²"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c70263d89f443b14f364ca8b2fd84fdf217e810cb45c503ca58ef7449f93c73f"
+}

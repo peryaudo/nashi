@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Measurement/unit_speed_base_symbol",
+  "records": [
+    {
+      "key": "base_symbol",
+      "kind": "value",
+      "value": "m/s"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bd97e54bb2b0ceb0558bf530d4b8d055644807d70e6cd25f950b47737c02a070"
+}

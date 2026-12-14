@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Measurement/unit_power_base_symbol",
+  "records": [
+    {
+      "key": "base_symbol",
+      "kind": "value",
+      "value": "W"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "10432230412aaae23b4decd88e40d53366ebbc02ce541eead2b1112e51b920ea"
+}
