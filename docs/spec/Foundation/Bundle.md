@@ -536,5 +536,6 @@ Every item is "Unspecified: confirm with a probe".
 - Regional tie-breaking beyond the English pair in A-N6. Compare other sets of sibling
   locales with reversed available arrays.
 
-- Construction through a Bundle subclass. Call an inherited initializer twice for the same
-  directory and check identity and the dynamic class.
+- Construction through a Bundle subclass. `path_subclass_reuse` calls the inherited
+  `init(path:)` twice for the same directory and records object identity and whether each
+  result has the requested dynamic class. Oracle result pending.
