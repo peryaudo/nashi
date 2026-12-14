@@ -1,0 +1,78 @@
+{
+  "probe": "Foundation/FileManager/enumerator_path_type_casts",
+  "records": [
+    {
+      "key": "root.directoryAttributes.typed",
+      "kind": "value",
+      "value": "NSFileTypeDirectory"
+    },
+    {
+      "key": "root.directoryAttributes.string",
+      "kind": "value",
+      "value": "NSFileTypeDirectory"
+    },
+    {
+      "key": "directory.fileAttributes.typed",
+      "kind": "value",
+      "value": "NSFileTypeDirectory"
+    },
+    {
+      "key": "directory.fileAttributes.string",
+      "kind": "value",
+      "value": "NSFileTypeDirectory"
+    },
+    {
+      "key": "directory.directoryAttributes.typed",
+      "kind": "value",
+      "value": "NSFileTypeDirectory"
+    },
+    {
+      "key": "directory.directoryAttributes.string",
+      "kind": "value",
+      "value": "NSFileTypeDirectory"
+    },
+    {
+      "key": "file.fileAttributes.typed",
+      "kind": "value",
+      "value": "NSFileTypeRegular"
+    },
+    {
+      "key": "file.fileAttributes.string",
+      "kind": "value",
+      "value": "NSFileTypeRegular"
+    },
+    {
+      "key": "file.directoryAttributes.typed",
+      "kind": "value",
+      "value": "NSFileTypeDirectory"
+    },
+    {
+      "key": "file.directoryAttributes.string",
+      "kind": "value",
+      "value": "NSFileTypeDirectory"
+    },
+    {
+      "key": "link.fileAttributes.typed",
+      "kind": "value",
+      "value": "NSFileTypeSymbolicLink"
+    },
+    {
+      "key": "link.fileAttributes.string",
+      "kind": "value",
+      "value": "NSFileTypeSymbolicLink"
+    },
+    {
+      "key": "link.directoryAttributes.typed",
+      "kind": "value",
+      "value": "NSFileTypeDirectory"
+    },
+    {
+      "key": "link.directoryAttributes.string",
+      "kind": "value",
+      "value": "NSFileTypeDirectory"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "26feb6612be5ff23126c2d55db0a168516a9440b56a2939802682c8c571bde78"
+}

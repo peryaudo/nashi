@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/FileManager/attributes_item_type_casts",
+  "records": [
+    {
+      "key": "file.typed",
+      "kind": "value",
+      "value": "NSFileTypeRegular"
+    },
+    {
+      "key": "file.string",
+      "kind": "value",
+      "value": "NSFileTypeRegular"
+    },
+    {
+      "key": "directory.typed",
+      "kind": "value",
+      "value": "NSFileTypeDirectory"
+    },
+    {
+      "key": "directory.string",
+      "kind": "value",
+      "value": "NSFileTypeDirectory"
+    },
+    {
+      "key": "link.typed",
+      "kind": "value",
+      "value": "NSFileTypeSymbolicLink"
+    },
+    {
+      "key": "link.string",
+      "kind": "value",
+      "value": "NSFileTypeSymbolicLink"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e312f09940f7023a28a7894b79cd4cbbebace22206ab1e7b5823380ef52c1df0"
+}
