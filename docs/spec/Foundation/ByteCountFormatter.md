@@ -256,13 +256,25 @@ English (`environment_language`).
   `binary_limit_larger_units`, the sampled positive MB and GB results round to one
   and two fractional digits respectively, including carries to the next whole value.
 
+## Open at the signed limits
+
+The goldens above do not locate where binary KB output stops matching the results for ordinary
+counts, or why the sampled negative counts near `Int64.min` print as positive. These public
+probes ask; they have no golden yet, so the memo states no answer for them.
+
+- `binary_limit_kb_halves_positive` and `binary_limit_kb_halves_negative`: counts one byte
+  below, at and above a half-KB step, and just short of a whole KB, above an even and an odd KB
+  count at magnitudes from `2^30` KB to `2^51` KB.
+- `binary_limit_kb_quarter_positive` and `binary_limit_kb_quarter_negative`: whole and half KB
+  steps around a magnitude of `2^52` KB.
+- `binary_limit_kb_far_positive` and `binary_limit_kb_far_negative`: offsets from several KB
+  up to `2^61` bytes inward from each signed endpoint.
+- `binary_limit_mb_nonadaptive_positive`, `binary_limit_mb_nonadaptive_negative`,
+  `binary_limit_mb_quarter_positive` and `binary_limit_mb_quarter_negative`: the same regions
+  in nonadaptive MB, to tell a limit on whole-unit rounding from behavior of KB alone.
+
 ## Not probed
 
-- The range where binary KB behavior changes near the signed limits. Sample both signs
-  around byte magnitudes `2^52 * 1024` and `2^53 * 1024` where representable, using counts
-  immediately below, at, and above half-KB steps. Include offsets of several whole KB
-  from each signed endpoint and compare adaptive KB with nonadaptive MB to distinguish
-  a limit on whole-unit rounding from behavior specific to KB.
 - Coding with an unkeyed coder or interoperability with keyed archives written by Apple
   Foundation. Try a round trip through an unkeyed coder and decoding a keyed archive
   produced by the simulator with default and nondefault settings.
