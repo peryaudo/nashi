@@ -14,14 +14,17 @@ public func NSHomeDirectoryForUser(_ userName: String?) -> String? {
     NSHomeDirectory()
 }
 
+// docs/spec/Foundation/SandboxDirectories.md U6 records the empty account name.
 public func NSUserName() -> String {
     ""
 }
 
+// docs/spec/Foundation/SandboxDirectories.md U6 records the empty full name.
 public func NSFullUserName() -> String {
     ""
 }
 
+// docs/spec/Foundation/SandboxDirectories.md U6 records the filesystem root.
 public func NSOpenStepRootDirectory() -> String {
     "/"
 }
@@ -36,16 +39,6 @@ public func NSSearchPathForDirectoriesInDomains(
 }
 
 extension URL {
-    @available(iOS 16.0, *)
-    public init(
-        for directory: FileManager.SearchPathDirectory,
-        in domain: FileManager.SearchPathDomainMask,
-        appropriateFor url: URL? = nil,
-        create shouldCreate: Bool = false
-    ) throws {
-        self = try FileManager.default.url(for: directory, in: domain, appropriateFor: url, create: shouldCreate)
-    }
-
     @available(iOS 16.0, *)
     public static var applicationDirectory: URL {
         FileManager.default.urls(for: .applicationDirectory, in: .localDomainMask).first!

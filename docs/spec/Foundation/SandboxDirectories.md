@@ -63,8 +63,9 @@ The `SearchPathDirectory` and `SearchPathDomainMask` types, their cases and raw 
   `picturesDirectory`, `sharedPublicDirectory`, `temporaryDirectory`, `trashDirectory`,
   `userDirectory`. Each added entry points to its own compile probe in this area.
 
-The public globals and URL extensions live in
-`Sources/Foundation/FileManager/SandboxDirectories.swift`. The shared path model lives in
+The public globals and URL directory properties added by Nashi live in
+`Sources/Foundation/FileManager/SandboxDirectories.swift`. The vendored URL
+search-directory initializer is built on the target and delegates to FileManager. The shared path model lives in
 `Sources/Foundation/ValueTypes/Essentials/SandboxPaths.swift`, so the vendored FileManager
 and URL and the Foundation globals can all use it.
 

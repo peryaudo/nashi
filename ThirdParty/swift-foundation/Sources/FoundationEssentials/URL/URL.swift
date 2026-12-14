@@ -1922,6 +1922,7 @@ extension URL {
     @available(tvOS, unavailable)
     @available(watchOS, unavailable)
     public static var trashDirectory: URL { url(for: .trashDirectory, in: .userDomainMask) }
+#endif // FOUNDATION_FRAMEWORK
 
     /// Creates a file URL for a common directory in a domain.
     ///
@@ -1948,6 +1949,7 @@ extension URL {
         )
     }
 
+#if FOUNDATION_FRAMEWORK
     @inline(__always)
     @available(macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0, *)
     private static func url(for directory: FileManager.SearchPathDirectory, in domain: FileManager.SearchPathDomainMask) -> URL {

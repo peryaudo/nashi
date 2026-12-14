@@ -108,7 +108,7 @@ extension FileManager {
     }
 
     public func containerURL(forSecurityApplicationGroupIdentifier groupIdentifier: String) -> URL? {
-        // Nashi applications have no application-group entitlements.
+        // docs/spec/Foundation/SandboxDirectories.md U14 records nil for unentitled apps.
         return nil
     }
 

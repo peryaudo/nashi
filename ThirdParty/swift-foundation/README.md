@@ -943,7 +943,8 @@ Files changed: `Sources/FoundationEssentials/FileManager/FileManager+Files.swift
 
 Use Nashi's application-container search paths for FileManager lookups and its
 temporary directory, and share that container with URL home lookups. See
-`docs/spec/Foundation/SandboxDirectories.md` for the oracle records.
+`docs/spec/Foundation/SandboxDirectories.md` for the oracle records. Build the
+existing URL search-directory initializer on the Nashi target as it delegates
+directly to FileManager.
 
-Files changed: `Sources/FoundationEssentials/FileManager/FileManager+Directories.swift`
-and `Sources/FoundationEssentials/URL/URL.swift`.
+Files changed: `Sources/FoundationEssentials/FileManager/FileManager+Directories.swift`, `Sources/FoundationEssentials/URL/URL.swift`.
