@@ -44,10 +44,6 @@ static void makeNull(void) {
     return self;
 }
 
-- (id)valueForUndefinedKey:(NSString *)key {
-    return self;
-}
-
 - (NSString *)description {
     return nullDescription;
 }

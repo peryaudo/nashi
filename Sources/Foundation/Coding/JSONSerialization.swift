@@ -42,8 +42,10 @@ open class JSONSerialization: NSObject {
         guard opt.isEmpty else {
             nashiUnimplemented("JSONSerialization.data(withJSONObject:options:)")
         }
-        let value = try JSONCollectionValue(object: obj as AnyObject, depth: 0)
-        guard value.isContainer else { throw CocoaError(.propertyListWriteInvalid) }
+        let value = JSONCollectionValue(object: obj as AnyObject, depth: 0)
+        guard value.isContainer else {
+            nashiUnimplemented("JSONSerialization.data(withJSONObject:options:)")
+        }
         return try JSONEncoder().encode(value)
     }
 }
@@ -78,20 +80,19 @@ private enum JSONCollectionValue: Codable {
         }
     }
 
-    init(object: AnyObject, depth: Int) throws {
-        // Match the container depth limit of the FoundationEssentials JSON scanner.
+    init(object: AnyObject, depth: Int) {
         switch object {
         case let array as NSArray where depth < 512:
-            self = .array(try (0..<array.count).map {
-                try Self(object: array.object(at: $0) as AnyObject, depth: depth + 1)
+            self = .array((0..<array.count).map {
+                Self(object: array.object(at: $0) as AnyObject, depth: depth + 1)
             })
         case let dictionary as NSDictionary where depth < 512:
             var entries: [String: Self] = [:]
             for key in dictionary.allKeys {
                 guard let string = key as? String, let value = dictionary.object(forKey: key) else {
-                    throw CocoaError(.propertyListWriteInvalid)
+                    nashiUnimplemented("JSONSerialization.data(withJSONObject:options:)")
                 }
-                entries[string] = try Self(object: value as AnyObject, depth: depth + 1)
+                entries[string] = Self(object: value as AnyObject, depth: depth + 1)
             }
             self = .dictionary(entries)
         case let string as NSString:
@@ -110,7 +111,7 @@ private enum JSONCollectionValue: Codable {
         case is NSNull:
             self = .null
         default:
-            throw CocoaError(.propertyListWriteInvalid)
+            nashiUnimplemented("JSONSerialization.data(withJSONObject:options:)")
         }
     }
 
@@ -149,7 +150,9 @@ private enum JSONCollectionValue: Codable {
         case .integer(let value): try container.encode(value)
         case .unsigned(let value): try container.encode(value)
         case .real(let value):
-            guard value.isFinite else { throw CocoaError(.propertyListWriteInvalid) }
+            guard value.isFinite else {
+                nashiUnimplemented("JSONSerialization.data(withJSONObject:options:)")
+            }
             try container.encode(value)
         case .null: try container.encodeNil()
         }

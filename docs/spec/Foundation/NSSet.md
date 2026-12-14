@@ -1313,11 +1313,13 @@ Where the three kinds of case of §7.6 step 4 lie for each symbol; the item name
 Each case is left unobserved on purpose; the inputs that would settle it are named.
 
 - Z9 beyond the recorded keys. NSNull uses the same null result for other key lookups.
-  Looking up `debugDescription` would test another inherited accessor.
+  Looking up `debugDescription` would test another inherited accessor. A direct call to
+  `NSNull().value(forUndefinedKey: "missing")` would settle the behavior of that entry point.
 - Z8 beyond the null round trip. Inputs for the separate JSONSerialization area include
   a top-level scalar, malformed input such as `[null,`, a nested dictionary containing null,
   a nonempty option, and arrays containing NaN, infinity, or integers at and beyond the
-  signed and unsigned 64-bit boundaries.
+  signed and unsigned 64-bit boundaries. For writing, also try a dictionary with a numeric key,
+  an array containing a plain `NSObject`, and arrays with nesting depths around 512.
 
 - N1. The exceptions the sources document: `init(set:copyItems: true)` with a member that does
   not adopt `NSCopying` (D12); changing a set while an enumerator or a `for`-`in` loop runs
