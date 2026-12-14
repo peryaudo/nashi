@@ -114,4 +114,43 @@ func readArray(_ type: NSArray.Type, from archive: Data) throws -> NSArray? {
 let arrayArchive = try NSKeyedArchiver.archivedData(withRootObject: NSArray(array: ["entry"]), requiringSecureCoding: true)
 let immutableArray = try readArray(NSMutableArray.self, from: arrayArchive)
 check(immutableArray?.count == 1 && !(immutableArray is NSMutableArray))
+
+let swiftText = AttributedString("a😀b")
+check(Range(NSRange(location: -1, length: 1), in: swiftText) == nil)
+check(Range(NSRange(location: 0, length: -1), in: swiftText) == nil)
+check(Range(NSRange(location: 2, length: Int.max), in: swiftText) == nil)
+
+struct NumberAttribute: ObjectiveCConvertibleAttributedStringKey {
+    typealias Value = Int
+    typealias ObjectiveCValue = NSString
+
+    static let name = "NashiTestNumber"
+
+    enum ConversionError: Error { case invalidNumber }
+
+    static func objectiveCValue(for value: Int) throws -> NSString {
+        String(value) as NSString
+    }
+
+    static func value(for object: NSString) throws -> Int {
+        guard let value = Int(object as String) else { throw ConversionError.invalidNumber }
+        return value
+    }
+}
+
+struct NumberScope: AttributeScope {
+    let number: NumberAttribute
+}
+
+let numberKey = NSAttributedString.Key(NumberAttribute.name)
+let number = try AttributeContainer([numberKey: "23" as NSString], including: NumberScope.self)
+let convertedNumber: Int? = number[NumberAttribute.self]
+check(convertedNumber == 23)
+let numberDictionary = try Dictionary(number, including: NumberScope.self)
+check(numberDictionary[numberKey].map { type(of: $0) is NSString.Type } == true
+    && (numberDictionary[numberKey] as? NSString).map { $0 as String } == "23")
+check((try? AttributeContainer([numberKey: "invalid" as NSString], including: NumberScope.self)) == nil)
+let codedText = AttributedString("é", attributes: AttributeContainer.languageIdentifier("fr"))
+let decodedText = try JSONDecoder().decode(AttributedString.self, from: JSONEncoder().encode(codedText))
+check(decodedText == codedText)
 print("checks: \(checks)")

@@ -226,24 +226,27 @@ extension AttributeScope {
     public static var decodingConfiguration: AttributeScopeCodableConfiguration { AttributeScopeCodableConfiguration(Self.self) }
 }
 
-#if FOUNDATION_FRAMEWORK
-// TODO: Support AttributedString codable conformance in FoundationPreview
 @available(macOS 12, iOS 15, tvOS 15, watchOS 8, *)
 extension AttributedString : Codable {
     public func encode(to encoder: Encoder) throws {
-        let conf = AttributeScopeCodableConfiguration(_loadDefaultAttributes())
-        try encode(to: encoder, configuration: conf)
+        try encodeRuns(to: encoder, configuration: Self.defaultCodingConfiguration)
     }
-    
+
     public init(from decoder: Decoder) throws {
-        let conf = AttributeScopeCodableConfiguration(_loadDefaultAttributes())
-        try self.init(from: decoder, configuration: conf)
+        try self.init(decodingRunsFrom: decoder, configuration: Self.defaultCodingConfiguration)
+    }
+
+    private static var defaultCodingConfiguration: AttributeScopeCodableConfiguration {
+#if FOUNDATION_FRAMEWORK
+        AttributeScopeCodableConfiguration(_loadDefaultAttributes())
+#else
+        AttributeScopeCodableConfiguration(AttributeScopes.FoundationAttributes.nashiAttributeKeyTypes())
+#endif
     }
 }
 
 @available(macOS 12, iOS 15, tvOS 15, watchOS 8, *)
-extension AttributedString : CodableWithConfiguration {
-
+extension AttributedString {
     private enum CodingKeys : String, CodingKey {
         case runs
         case attributeTable
@@ -263,7 +266,7 @@ extension AttributedString : CodableWithConfiguration {
         }
     }
 
-    public func encode(to encoder: Encoder, configuration: AttributeScopeCodableConfiguration) throws {
+    fileprivate func encodeRuns(to encoder: Encoder, configuration: AttributeScopeCodableConfiguration) throws {
         if self._guts.runs.count == 0 || (self._guts.runs.count == 1 && self._guts.runs.first!.attributes.isEmpty) {
             var container = encoder.singleValueContainer()
             try container.encode(String(self._guts.string))
@@ -332,7 +335,7 @@ extension AttributedString : CodableWithConfiguration {
         }
     }
 
-    public init(from decoder: Decoder, configuration: AttributeScopeCodableConfiguration) throws {
+    fileprivate init(decodingRunsFrom decoder: Decoder, configuration: AttributeScopeCodableConfiguration) throws {
         if let svc = try? decoder.singleValueContainer(), let str = try? svc.decode(String.self) {
             self.init(str)
             return
@@ -441,6 +444,18 @@ extension AttributedString : CodableWithConfiguration {
             // else: the attribute was not in the provided scope or wasn't decodable, so drop it
         }
         return attributes
+    }
+}
+
+#if FOUNDATION_FRAMEWORK
+@available(macOS 12, iOS 15, tvOS 15, watchOS 8, *)
+extension AttributedString : CodableWithConfiguration {
+    public func encode(to encoder: Encoder, configuration: AttributeScopeCodableConfiguration) throws {
+        try encodeRuns(to: encoder, configuration: configuration)
+    }
+
+    public init(from decoder: Decoder, configuration: AttributeScopeCodableConfiguration) throws {
+        try self.init(decodingRunsFrom: decoder, configuration: configuration)
     }
 }
 

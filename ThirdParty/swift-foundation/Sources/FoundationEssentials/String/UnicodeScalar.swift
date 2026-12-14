@@ -10,8 +10,8 @@
 //
 //===----------------------------------------------------------------------===//
 
-#if FOUNDATION_FRAMEWORK
 @_spi(_Unicode) import Swift
+#if FOUNDATION_FRAMEWORK
 internal import CoreFoundation_Private.CFString
 #endif // FOUNDATION_FRAMEWORK
 
@@ -59,7 +59,12 @@ extension UnicodeScalar {
 
         return stripped != nil ? UnicodeScalar(stripped!)! : self
 #else
-        fatalError("_stripDiacritics is not implemented yet")
+        // Apply the same decomposition and cutoff as the framework implementation above.
+        var decomposed = String(self)._nfd.makeIterator()
+        if let first = decomposed.next(), first.value < 0x0510 {
+            return first
+        }
+        return self
 #endif // FOUNDATION_FRAMEWORK
     }
 

@@ -258,3 +258,23 @@ extension AttributeScope {
     }
 }
 #endif // FOUNDATION_FRAMEWORK
+
+#if !FOUNDATION_FRAMEWORK
+@_spi(Reflection) import Swift
+
+extension AttributeScope {
+    @_spi(NashiAttributedString)
+    public static func nashiAttributeKeyTypes() -> [String: any AttributedStringKey.Type] {
+        var attributes: [String: any AttributedStringKey.Type] = [:]
+        _forEachField(of: Self.self) { _, _, type, _ in
+            if let key = type as? any AttributedStringKey.Type {
+                attributes[key.name] = key
+            } else if let scope = type as? any AttributeScope.Type {
+                attributes.merge(scope.nashiAttributeKeyTypes()) { _, new in new }
+            }
+            return true
+        }
+        return attributes
+    }
+}
+#endif

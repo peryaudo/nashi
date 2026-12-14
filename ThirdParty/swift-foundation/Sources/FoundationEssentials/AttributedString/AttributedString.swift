@@ -214,8 +214,7 @@ extension AttributedString {
         // one does too much, this one does too little.)
     }
 
-#if FOUNDATION_FRAMEWORK
-    // TODO: Support scope-specific initialization in FoundationPreview
+
     /// Creates an attributed string from another attributed string, including an attribute scope that a key path identifies.
     ///
     /// - Parameters:
@@ -233,7 +232,11 @@ extension AttributedString {
     public init<S : AttributeScope, T : AttributedStringProtocol>(_ other: T, including scope: S.Type) {
         // FIXME: This `copy(in:)` call does too much work, potentially unexpectedly removing attributes.
         self.init(other.__guts.copy(in: other._stringBounds))
+#if FOUNDATION_FRAMEWORK
         let attributeTypes = scope.attributeKeyTypes()
+#else
+        let attributeTypes = scope.nashiAttributeKeyTypes()
+#endif
 
         _guts.runs(in: _guts.utf8OffsetRange).updateEach { attributes, utf8Range, modified in
             modified = false
@@ -245,7 +248,6 @@ extension AttributedString {
             }
         }
     }
-#endif // FOUNDATION_FRAMEWORK
 }
 
 @available(macOS 12, iOS 15, tvOS 15, watchOS 8, *)

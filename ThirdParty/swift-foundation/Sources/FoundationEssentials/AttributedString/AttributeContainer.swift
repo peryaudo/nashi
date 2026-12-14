@@ -194,3 +194,13 @@ extension AttributeContainer {
         return AttributeContainer(storage)
     }
 }
+
+#if !FOUNDATION_FRAMEWORK
+extension AttributeContainer {
+    @_spi(NashiAttributedString)
+    public subscript<K: AttributedStringKey>(nashiKey key: K.Type) -> K.Value? {
+        get { storage[assumingSendable: key] }
+        set { storage[assumingSendable: key] = newValue }
+    }
+}
+#endif

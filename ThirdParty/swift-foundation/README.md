@@ -1011,3 +1011,11 @@ Nashi declares the four Combine coder conformances in Foundation. Its build defi
 which can also find Nashi's Combine module.
 
 Files changed: `Sources/FoundationEssentials/Codable.swift`.
+
+### `attributed-string-foundation-scope`
+
+Enable scoped initialization and ordinary Codable on Nashi using reflected Swift
+scope fields. Give the Objective-C bridge SPI access to typed storage, UTF-16
+indices, and scalar-aligned run construction. Strip diacritics with Swift's
+canonical decomposition and the upstream framework branch's cutoff. See
+`docs/spec/Foundation/AttributedString.md` and ADR-0099.

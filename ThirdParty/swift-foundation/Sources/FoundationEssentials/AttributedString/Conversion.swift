@@ -533,6 +533,20 @@ extension Range where Bound == AttributedString.Index {
     }
 #endif // FOUNDATION_FRAMEWORK
 
+    @_spi(NashiAttributedString)
+    public init?<S: AttributedStringProtocol>(nashiUTF16Location location: Int, length: Int, in string: S) {
+        let (endOffset, overflow) = location.addingReportingOverflow(length)
+        guard !overflow, location >= 0, length >= 0 else { return nil }
+        let bounds = string.startIndex._value ..< string.endIndex._value
+        let view = string.__guts.string[bounds].utf16
+        guard endOffset <= view.count else { return nil }
+        let start = view.index(view.startIndex, offsetBy: location)
+        let end = view.index(start, offsetBy: length)
+        let version = string.__guts.version
+        self.init(uncheckedBounds: (.init(start, version: version), .init(end, version: version)))
+    }
+
+
     // FIXME: Converting indices between different collection types does not make sense.
     // FIXME: (Indices are meaningless without the collection value to which they belong,
     // FIXME: and this entry point is not given that.)
@@ -655,3 +669,35 @@ extension Range where Bound == String.Index {
 #endif // FOUNDATION_FRAMEWORK
 }
 
+
+#if !FOUNDATION_FRAMEWORK
+extension AttributedString {
+    @_spi(NashiAttributedString)
+    public init(nashiString text: String, utf16Runs: [(length: Int, attributes: AttributeContainer)]) {
+        let string = BigString(text)
+        var runs = _InternalRuns.Storage()
+        var unalignedEnd = string.startIndex
+        var alignedEnd = unalignedEnd
+        for run in utf16Runs {
+            let start = alignedEnd
+            unalignedEnd = string.utf16.index(unalignedEnd, offsetBy: run.length)
+            alignedEnd = string.unicodeScalars.index(roundingUp: unalignedEnd)
+            let length = string.utf8.distance(from: start, to: alignedEnd)
+            guard length > 0 else { continue }
+            let attributes = run.attributes.storage
+            if let last = runs.indices.last, runs[last].attributes == attributes {
+                runs[last].length += length
+            } else {
+                runs.append(_InternalRun(length: length, attributes: attributes))
+            }
+        }
+        self.init(Guts(string: string, runs: _InternalRuns(runs)))
+        _guts.adjustConstrainedAttributesForUntrustedRuns()
+    }
+
+    @_spi(NashiAttributedString)
+    public func nashiUTF16Count(in range: Range<Index>) -> Int {
+        _guts.string.utf16.distance(from: range.lowerBound._value, to: range.upperBound._value)
+    }
+}
+#endif

@@ -7,8 +7,7 @@ character, Unicode-scalar and run views, whole-string and ranged attribute acces
 replacing attributes, `AttributeContainer`, appending, inserting, replacing and removing text,
 indices and ranges, equality and hashing, and the conversion to and from `NSAttributedString`.
 Everything below is a summary in our own words; pages are cited by URL and not quoted. The pinned
-oracle is iOS 26.2 (`oracle/ORACLE_ENV.json`). No golden of this area exists yet: nothing below
-is an oracle answer.
+oracle is iOS 26.2 (`oracle/ORACLE_ENV.json`). The public oracle results are summarized below.
 
 ## Sources
 
@@ -97,18 +96,14 @@ scopes of UIKit, SwiftUI, AppKit, accessibility, speech, translation and Core Te
 App Intents conformances. `NSRange.init(_:in:)` from a range of attributed-string indices has no
 documentation page (`docs/known-gaps.md`).
 
-### What the target has today
+### Target implementation
 
-The vendored swift-foundation declares and implements the type, its views, `AttributeContainer`,
-the scopes, the coding with configuration and the index and range conversions that do not involve
-`NSRange` (OSS, `AttributedString*.swift`, `AttributeContainer.swift`, `Conversion.swift`). Its
-build leaves out, behind the framework condition, everything that names an Objective-C type
-(`ObjectiveCConvertibleAttributedStringKey`, the six `NSAttributedString`/`AttributedString`
-initializers, the six container/dictionary initializers, the `NSRange` conversions) and the whole
-Markdown parser. This item declares those in Nashi's module with trap bodies
-(`Sources/Foundation/AttributedString/AttributedStringConversion.swift`,
-`…/AttributedStringMarkdown.swift`). The implementer corrects the vendored type where a golden
-differs, under `ThirdParty/swift-foundation` (ADR-0099).
+The vendored swift-foundation provides the value type, its views, attribute containers,
+scopes, ordinary coding and String index conversions (OSS, `AttributedString*.swift`,
+`AttributeContainer.swift`, `Conversion.swift`). Nashi implements the Objective-C
+bridges in `Sources/Foundation/AttributedString/AttributedStringConversion.swift`
+using typed storage and UTF-16 index conversions from the vendored type (ADR-0099).
+The Markdown and configured coding declarations trap.
 
 ## Documented behavior
 
@@ -213,7 +208,7 @@ Numbered for probes (`dN`). "Docs" means the page of the tag says so.
   `String.Index(_:within:)` and `AttributedString.Index(_:within:)` map positions between a string
   and an attributed string with the same text and are failable.
 
-## Unspecified: confirm with a probe
+## Questions for the oracle
 
 Each item names the answers a probe tells apart.
 
@@ -289,8 +284,8 @@ and `MarkdownParsingOptions` (`allowsExtendedAttributes`, `interpretedSyntax` wi
 `inlineOnly`, `inlineOnlyPreservingWhitespace`, `failurePolicy` with `throwError` and
 `returnPartiallyParsedIfPossible`, `languageCode`, and from iOS 16
 `appliesSourcePositionAttributes`). The parser, the presentation-intent attributes it produces and
-the source positions are not in the vendored build. All are declared with trap bodies and named in
-`docs/known-gaps.md`; probes of this area do not call them. The two enums are documented as
+the source positions are not in the vendored build. The initializers and option accessors have trap bodies and are named in
+`docs/known-gaps.md`. The public probes check their declarations. The two enums are documented as
 `RawRepresentable` without a stated raw type; they are declared without it (known gap). The two
 initializers of `MarkdownParsingOptions` both take only defaulted parameters, so `.init()` must
 resolve to one of them; the build of the declarations is the check.
@@ -299,15 +294,70 @@ resolve to one of them; the build of the declarations is the check.
 
 `AttributedString` is `Codable` and, with `AttributeScopeCodableConfiguration`, coded with a
 configuration; `AttributeContainer` too (D-type, D-cont, D-codable). Neither the encoded form nor
-the configuration is documented beyond the existence of the requirements. The item goal names the
-configurations as unimplemented traps; the vendored type implements them today (OSS,
-`AttributedStringCodable.swift`). Probes of this area do not record encoded output; the encoded
-form is a later area's, and `docs/known-gaps.md` names it.
+the configuration is documented beyond the existence of the requirements. Both configured coding entry points on each type trap. Ordinary `AttributedString`
+coding uses the vendored run encoder and decoder with the Foundation scope (OSS,
+`AttributedStringCodable.swift`). Public probes check the declarations.
 
 ## Oracle answers
 
-None yet. Every `U` item and every `d` item is "Not probed" until a golden of this area records
-it; the inputs above are the ones that settle each.
+- U1–U2. Empty text describes as an empty string. Plain and linked runs print the
+  text followed by a brace block, with a tab before each attribute line. A newline
+  separates runs. Containers print the brace block alone. See `u1_string_description_*`,
+  `u2_container_description_*`, `u2_run_description_*` and `u2_runs_description_*`.
+- U3–U4. Empty text has zero runs. Plain nonempty text has one. Adjacent equal
+  attributes coalesce after independent assignments and after removal.
+  See `u3_run_count_*` and `u4_coalescing_*`.
+- U5–U8. Equivalent run cuts compare equal. Precomposed and decomposed é compare
+  equal with one character each and different scalar counts. A slice equals its
+  same-content copy and differs from the altered or unequal-range slice. The
+  recorded equal values have equal hashes. See `u5_run_cut_equality_*`,
+  `u6_canonical_equality_*`, `u7_slice_equality_*` and `u8_equal_hashes_*`.
+- U9–U10. Character insertion at a boundary extends the preceding run, and
+  insertion at the start extends the first run. Plain attributed-string insertions
+  and appends remain plain. See `u9_character_inheritance_*` and `u10_plain_insertion_*`.
+- U11–U13. Replacement matches extra attributes and an empty filter, while a partial
+  match retains its attributes. Merging adds missing values and retains equal ones.
+  After writing an attribute on empty text, reads still return nil. See
+  `u11_replace_matching_*`, `u12_merge_match_*` and `u13_empty_read_*`.
+- U14–U15. The empty search returns nil. Matches may cross runs, and slice offsets
+  refer to the base. The inside-run steps land on the next and previous run starts.
+  See `u14_find_empty`, `u14_find_across_runs`, `u14_find_slice` and `u15_run_step_*`.
+- U16–U19. Slice bounds match the base range; in-place edits appear on the base.
+  Position lookup gives the full run clipped to the slice. The three tested scalar
+  edits retain the language. A restricted scope drops the replacement index. See
+  `u16_slice_indices_*`, `u17_position_run_*`, `u18_scalar_replacement_*` and
+  `u19_scope_filter_*`.
+- U20. The empty bridge has length zero. The five keys use NSURL, NSString and
+  NSNumber values. The leading supplementary scalar's range covers two UTF-16
+  units. See `u20_bridge_empty` and `u20_bridge_utf16_*`.
+- U21–U22. Unknown keys are omitted. NSLink accepts a URL string. The tested wrong
+  class is dropped by the default initializer and throws NSCocoaErrorDomain 4866
+  in the scoped form. The dictionary bridge exports NSURL for NSLink. See
+  `u21_bridge_wrong_or_unknown_*` and `u22_container_dictionary_*`.
+- U23–U24. NSNotFound and a past-end range return nil. Slice locations start at
+  the slice's lower bound. The split surrogate produces a range with a lower
+  bound that fails conversion to String.Index in the probe. The tested interior
+  position fails conversion and the start and end round-trip. See
+  `u23_nsrange_*` and `u24_index_conversion_*`.
+- U25–U26. The original survives edits through the copy's text, attributes and
+  views. The five key names match d25. See `u25_copy_on_write_*` and `u26_key_name_*`.
+
+### Not probed
+
+- The oracle disagreed across runs for `u1_string_description_all_types` and
+  `u1_string_description_multiple_keys`. The quarantined records can be replaced
+  by measuring individual description lines independently of their order.
+- Exercise d28 with a scoped custom key whose converters change the value's type
+  and can throw. Record both directions and the scoped error.
+- Exercise `Range.init(_:in:)` with negative location, negative length and an
+  overflowing end offset. Nashi returns nil for all three. Record whether the
+  simulator does too.
+- Bridge an NSAttributedString whose attributes change between the surrogate
+  halves of a supplementary scalar. Record the resulting scalar's attributes.
+- Record the default and scoped `AttributeContainer` conversions of
+  `NSReplacementIndex` given an NSNumber containing NaN, either infinity,
+  a fractional value, or an integer beyond Int.max. For each, record the
+  accepted integer or the omitted value and any scoped error.
 
 ## Holdout coverage
 
