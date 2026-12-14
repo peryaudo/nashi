@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/URLCredential/s_alternative_zero_port_proxy",
+  "records": [
+    {
+      "key": "host",
+      "kind": "value",
+      "value": "relay.example.org"
+    },
+    {
+      "key": "port",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "protocol",
+      "kind": "value",
+      "value": "SOCKS"
+    },
+    {
+      "key": "realm",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "authenticationMethod",
+      "kind": "value",
+      "value": "NSURLAuthenticationMethodDefault"
+    },
+    {
+      "key": "proxyType",
+      "kind": "value",
+      "value": "SOCKS"
+    },
+    {
+      "key": "isProxy",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "receivesCredentialSecurely",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "distinguishedNameLengths",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "177c2687157c2cd4221d67dd6e2f6314ad76105af698486cea6b59515d6e1573"
+}

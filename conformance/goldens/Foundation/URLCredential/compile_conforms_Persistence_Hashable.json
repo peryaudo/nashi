@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLCredential/compile_conforms_Persistence_Hashable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "93426ffb5336721b91de11c7b2264b9e7af48e27a4612724f1b5fdbca3272354"
+}

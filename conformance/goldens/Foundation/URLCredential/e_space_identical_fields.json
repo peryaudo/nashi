@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLCredential/e_space_identical_fields",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameHashWhenEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9c3a570ea5e5a64cc2b78ad33f8b090d77739e1b419a4f1a4eb0219b5e26389e"
+}

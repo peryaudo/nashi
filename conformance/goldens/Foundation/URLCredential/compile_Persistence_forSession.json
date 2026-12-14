@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLCredential/compile_Persistence_forSession",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2c56241455ebb9871ff08b06d8809eaae8f3681969951736f7f1776cbf981472"
+}

@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/URLCredential/s_proxy_socks_port_0",
+  "records": [
+    {
+      "key": "host",
+      "kind": "value",
+      "value": "proxy.example.com"
+    },
+    {
+      "key": "port",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "protocol",
+      "kind": "value",
+      "value": "SOCKS"
+    },
+    {
+      "key": "realm",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "authenticationMethod",
+      "kind": "value",
+      "value": "NSURLAuthenticationMethodDefault"
+    },
+    {
+      "key": "proxyType",
+      "kind": "value",
+      "value": "SOCKS"
+    },
+    {
+      "key": "isProxy",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "receivesCredentialSecurely",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "distinguishedNameLengths",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e8e5ef131bb12e4f4864e988557c8fb2cc07d0f82226a1731f846cf728eeb089"
+}

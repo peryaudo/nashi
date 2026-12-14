@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLCredential/compile_constant_NSURLAuthenticationMethodNegotiate",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d991e94b12f20e309051c1f1a222baae40a4c70c023d1584817828c6f022cbfd"
+}

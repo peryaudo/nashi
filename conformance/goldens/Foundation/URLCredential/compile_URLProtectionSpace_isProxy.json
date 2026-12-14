@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLCredential/compile_URLProtectionSpace_isProxy",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a1fb4e56d4876f55b563f417aad397682eb31865fd1ed606829f2c9f28366580"
+}

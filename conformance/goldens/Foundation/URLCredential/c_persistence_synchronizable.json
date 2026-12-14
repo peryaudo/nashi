@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/URLCredential/c_persistence_synchronizable",
+  "records": [
+    {
+      "key": "user",
+      "kind": "value",
+      "value": "u"
+    },
+    {
+      "key": "password",
+      "kind": "value",
+      "value": "p"
+    },
+    {
+      "key": "hasPassword",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "persistence",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "707eae0eb8c28756c2a3abbc02842927e7b0d701d2c217e51b4a786a4ee9d0f0"
+}

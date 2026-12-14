@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLCredential/compile_conforms_URLAuthenticationChallenge_NSObjectProtocol",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "87a2cb1f1fb6559a48a2adfe7d0fd38deeebe1f3a4793c2734e04ea2714090c9"
+}

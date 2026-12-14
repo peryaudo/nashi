@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLCredential/compile_URLProtectionSpace_distinguishedNames",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b4b695223982a71d89fba853ebae2f95bc1bfa316c014ef25d00306183a09e03"
+}

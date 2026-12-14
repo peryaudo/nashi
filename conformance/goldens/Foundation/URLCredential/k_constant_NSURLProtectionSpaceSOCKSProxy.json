@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLCredential/k_constant_NSURLProtectionSpaceSOCKSProxy",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "SOCKS"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cd35f36aea1d21fa282c568665e22cd91985bc7999197c80e720a30008559d87"
+}

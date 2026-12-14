@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/URLCredential/c_empty_user",
+  "records": [
+    {
+      "key": "user",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "password",
+      "kind": "value",
+      "value": "p"
+    },
+    {
+      "key": "hasPassword",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "persistence",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d1e69b30fdcf08770bf384cc843cca998fc3f8a22ba79220918a36bda057edb9"
+}

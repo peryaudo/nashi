@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLCredential/compile_conforms_URLAuthenticationChallenge_CustomDebugStringConvertible",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "90cf4a58db029132281e53b30dfaeb3afcd3f6e5befea01e7d097c5b99b1b66c"
+}

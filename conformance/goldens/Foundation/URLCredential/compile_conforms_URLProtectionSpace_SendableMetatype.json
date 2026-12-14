@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLCredential/compile_conforms_URLProtectionSpace_SendableMetatype",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8fe30489ed764b253d2e20bc111a3bb891fba55a754f0733b12a66aadb9b428c"
+}

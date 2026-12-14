@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/URLCredential/s_alternative_host_fields",
+  "records": [
+    {
+      "key": "host",
+      "kind": "value",
+      "value": "mirror.example.org"
+    },
+    {
+      "key": "port",
+      "kind": "value",
+      "value": 8443
+    },
+    {
+      "key": "protocol",
+      "kind": "value",
+      "value": "https"
+    },
+    {
+      "key": "realm",
+      "kind": "value",
+      "value": "private"
+    },
+    {
+      "key": "authenticationMethod",
+      "kind": "value",
+      "value": "NSURLAuthenticationMethodHTTPBasic"
+    },
+    {
+      "key": "proxyType",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "isProxy",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "receivesCredentialSecurely",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "distinguishedNameLengths",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ce2390dfb8557c2ae0091872d6add4138ae4be8e8a8189782a9d4c2d94494bfd"
+}

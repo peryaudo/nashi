@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/URLCredential/h_fields",
+  "records": [
+    {
+      "key": "failureCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "proposedUser",
+      "kind": "value",
+      "value": "u"
+    },
+    {
+      "key": "responseStatus",
+      "kind": "value",
+      "value": 401
+    },
+    {
+      "key": "responseURL",
+      "kind": "value",
+      "value": "https://example.com/login"
+    },
+    {
+      "key": "errorDomain",
+      "kind": "value",
+      "value": "NSURLErrorDomain"
+    },
+    {
+      "key": "errorCode",
+      "kind": "value",
+      "value": -1012
+    },
+    {
+      "key": "host",
+      "kind": "value",
+      "value": "example.com"
+    },
+    {
+      "key": "hasSender",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "88a678df3d1f042fc1feb291bdc801785ad96564d0675d641a5c7c0684c82360"
+}

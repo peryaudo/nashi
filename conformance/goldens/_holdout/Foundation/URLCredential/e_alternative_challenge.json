@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLCredential/e_alternative_challenge",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalToSelf",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "77bb812ef5dd78a385024db1c16b0a04fa9142ab925c13dbda58f8126cb3ae7d"
+}

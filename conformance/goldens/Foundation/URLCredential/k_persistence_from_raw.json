@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/URLCredential/k_persistence_from_raw",
+  "records": [
+    {
+      "key": "0",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": "forSession"
+    },
+    {
+      "key": "2",
+      "kind": "value",
+      "value": "permanent"
+    },
+    {
+      "key": "3",
+      "kind": "value",
+      "value": "synchronizable"
+    },
+    {
+      "key": "4",
+      "kind": "value",
+      "value": "unknown"
+    },
+    {
+      "key": "18446744073709551615",
+      "kind": "value",
+      "value": "unknown"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2e6c344c7e855317495c0f2e6a30265ec160dd8a1fdfe943cd51e0e568331388"
+}

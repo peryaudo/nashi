@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLCredential/compile_URLProtectionSpace_serverTrust",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7c83a339417697abd0ddae2d1aaa48656ea519f1e6bffa0bb790627faa4b87c3"
+}

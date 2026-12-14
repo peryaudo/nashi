@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLCredential/k_persistence_invalid_neighbor",
+  "records": [
+    {
+      "key": "initializes",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d156bc1f6500275c02061cd2c76cd7ce2774a03362f16595b026f8c2f2830c44"
+}

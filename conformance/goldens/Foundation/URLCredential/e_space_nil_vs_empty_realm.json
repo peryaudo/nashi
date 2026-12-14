@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLCredential/e_space_nil_vs_empty_realm",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameHashWhenEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cf6dbeadb51e0d01df771a4b368843ec65a64a709f0b5bff82296d0b959f21bf"
+}

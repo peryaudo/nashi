@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/URLCredential/s_proxy_https_port_8080",
+  "records": [
+    {
+      "key": "host",
+      "kind": "value",
+      "value": "proxy.example.com"
+    },
+    {
+      "key": "port",
+      "kind": "value",
+      "value": 8080
+    },
+    {
+      "key": "protocol",
+      "kind": "value",
+      "value": "https"
+    },
+    {
+      "key": "realm",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "authenticationMethod",
+      "kind": "value",
+      "value": "NSURLAuthenticationMethodDefault"
+    },
+    {
+      "key": "proxyType",
+      "kind": "value",
+      "value": "https"
+    },
+    {
+      "key": "isProxy",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "receivesCredentialSecurely",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "distinguishedNameLengths",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e30a3d391178a2ee59991a9dd0850df5768bdae05568a86eefd053c7856b5d35"
+}

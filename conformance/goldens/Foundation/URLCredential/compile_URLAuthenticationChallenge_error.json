@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLCredential/compile_URLAuthenticationChallenge_error",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d9e57f5576358d56bcc5b98225a226a5bbf6d5a0765693a80dc21d9bf419f8a7"
+}

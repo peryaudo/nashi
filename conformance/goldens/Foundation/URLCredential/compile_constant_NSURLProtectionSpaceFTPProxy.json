@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLCredential/compile_constant_NSURLProtectionSpaceFTPProxy",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fe2620e4975ca9ec9b860be9f207dfb4bf08283797b70a699fd7ef03044d4ce8"
+}

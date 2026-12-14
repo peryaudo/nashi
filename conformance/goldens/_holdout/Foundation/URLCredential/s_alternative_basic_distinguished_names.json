@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLCredential/s_alternative_basic_distinguished_names",
+  "records": [
+    {
+      "key": "nameLengths",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "72e87a81ad058e57b38165b5b245ce5c93d94103818ce6a2927a1cf5c12bc053"
+}

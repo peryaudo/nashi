@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/URLCredential/a_challenge_nil_response_error",
+  "records": [
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "failureCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "proposedUser",
+      "kind": "value",
+      "value": "u"
+    },
+    {
+      "key": "responseStatus",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "responseURL",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "decodedErrorDomain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "decodedErrorCode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "host",
+      "kind": "value",
+      "value": "example.com"
+    },
+    {
+      "key": "hasSender",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d918ceeef656096c5cd6205260452a7fe42ef0735e44600fb7ca3b1c3af6ee88"
+}

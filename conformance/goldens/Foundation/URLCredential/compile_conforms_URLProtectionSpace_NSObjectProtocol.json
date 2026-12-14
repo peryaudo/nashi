@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLCredential/compile_conforms_URLProtectionSpace_NSObjectProtocol",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4e1d2573bcccf15a946c8e72cd9182d8351f8fd9138ebdd6ce77e141d26fb122"
+}

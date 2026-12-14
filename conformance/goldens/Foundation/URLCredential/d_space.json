@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLCredential/d_space",
+  "records": [
+    {
+      "key": "containsHost",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "002b2974163d080e2786b403209dd85ce0143f9f9c2424ad852b7a02d98172a7"
+}

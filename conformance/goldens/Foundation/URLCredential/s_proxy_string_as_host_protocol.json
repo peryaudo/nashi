@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/URLCredential/s_proxy_string_as_host_protocol",
+  "records": [
+    {
+      "key": "host",
+      "kind": "value",
+      "value": "example.com"
+    },
+    {
+      "key": "port",
+      "kind": "value",
+      "value": 443
+    },
+    {
+      "key": "protocol",
+      "kind": "value",
+      "value": "http"
+    },
+    {
+      "key": "realm",
+      "kind": "value",
+      "value": "r"
+    },
+    {
+      "key": "authenticationMethod",
+      "kind": "value",
+      "value": "NSURLAuthenticationMethodHTTPBasic"
+    },
+    {
+      "key": "proxyType",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "isProxy",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "receivesCredentialSecurely",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "distinguishedNameLengths",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e680c1013e9c456d780e893f5074e7992b0c6fea02f4a425778148afc300401c"
+}

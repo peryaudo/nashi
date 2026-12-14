@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLCredential/s_secure_HTTPSProxy_HTTPBasic",
+  "records": [
+    {
+      "key": "receivesCredentialSecurely",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a957a15aadcca9aa1cd18480832862461dda194ade5f1be5c49c42b75bbe09a1"
+}

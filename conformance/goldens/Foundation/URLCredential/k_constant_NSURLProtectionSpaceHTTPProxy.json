@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLCredential/k_constant_NSURLProtectionSpaceHTTPProxy",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "http"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9e13b73db59e9a73bc68fadaa5612cc0606cffb35185873fff11a76e687a2b50"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLCredential/e_space_realm",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sameHashWhenEqual",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a9d2f8de8806a90230678a82b2c41fe14b846b655f1e1a961707ccfba9715a9d"
+}

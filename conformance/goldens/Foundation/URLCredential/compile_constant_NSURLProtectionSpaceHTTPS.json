@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLCredential/compile_constant_NSURLProtectionSpaceHTTPS",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3553150a634fedd38934a84b185b4e08ca509df814d198c516432bd2c370e425"
+}

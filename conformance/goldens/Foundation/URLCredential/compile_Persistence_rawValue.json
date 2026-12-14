@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLCredential/compile_Persistence_rawValue",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0e9fdb7aeca4e8ae9f9d5cc1fcf990fc9c02b70860a809790f51d252309c44d1"
+}

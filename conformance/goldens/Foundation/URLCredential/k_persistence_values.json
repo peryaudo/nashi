@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/URLCredential/k_persistence_values",
+  "records": [
+    {
+      "key": "none",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "forSession",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "permanent",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "synchronizable",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c7d245921c6a2c96e14cec6eca5ab364b4df6e79ffe2ce82f648b7d20e619bcd"
+}

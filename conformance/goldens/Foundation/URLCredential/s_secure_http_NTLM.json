@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLCredential/s_secure_http_NTLM",
+  "records": [
+    {
+      "key": "receivesCredentialSecurely",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a80e87d7c4f0d5981f5309f2534b02645f787998cea61e52f94f3bb7cce45547"
+}

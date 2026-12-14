@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLCredential/compile_constant_NSURLAuthenticationMethodHTTPDigest",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d100d65a6aa15a647527ac4998bb1530e6a0963d95f20b795db7a970c63eaa69"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLCredential/e_space_host_case",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sameHashWhenEqual",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b63daf913bb4497d631c5c419ced4af5bc567b7c9afcba55d1cd9c281f17628"
+}

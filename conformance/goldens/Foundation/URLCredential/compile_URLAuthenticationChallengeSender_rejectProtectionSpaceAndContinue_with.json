@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLCredential/compile_URLAuthenticationChallengeSender_rejectProtectionSpaceAndContinue_with",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f4cfbd35847634e461e44a494e938c37e88b47a9b239fe8872837929687b14c6"
+}

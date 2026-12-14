@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLCredential/k_constant_NSURLAuthenticationMethodHTMLForm",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "NSURLAuthenticationMethodHTMLForm"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3a8fa1996921a04880b4ac8e7fb959925eb57a8cb48a96c73a5fb30a5864e968"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLCredential/compile_URLProtectionSpace_init_host_port_protocol_realm_authenticationMethod",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7788183fa32209105c0c81631a45028cc932cdc518dace0786592e9102f8ace9"
+}

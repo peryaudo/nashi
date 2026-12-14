@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLCredential/s_alternative_secure_proxy",
+  "records": [
+    {
+      "key": "receivesCredentialSecurely",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9c9105d815d14d124fa559c46f8ba949d6ddd0c6831d385078410102fe1fe87d"
+}

@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/URLCredential/s_alternative_proxy",
+  "records": [
+    {
+      "key": "host",
+      "kind": "value",
+      "value": "relay.example.org"
+    },
+    {
+      "key": "port",
+      "kind": "value",
+      "value": 8888
+    },
+    {
+      "key": "protocol",
+      "kind": "value",
+      "value": "https"
+    },
+    {
+      "key": "realm",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "authenticationMethod",
+      "kind": "value",
+      "value": "NSURLAuthenticationMethodHTTPBasic"
+    },
+    {
+      "key": "proxyType",
+      "kind": "value",
+      "value": "https"
+    },
+    {
+      "key": "isProxy",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "receivesCredentialSecurely",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "distinguishedNameLengths",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0952b2835d0752ecc484ebca59a9cf25bf3a419d6c855a64dc86d1bc7cccfbda"
+}

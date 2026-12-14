@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLCredential/s_secure_https_basic",
+  "records": [
+    {
+      "key": "receivesCredentialSecurely",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6539fada14ebed480809580897f109156a45e352577664c28b3d0ca4cb7dd6e4"
+}

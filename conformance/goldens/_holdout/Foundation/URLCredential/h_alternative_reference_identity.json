@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/URLCredential/h_alternative_reference_identity",
+  "records": [
+    {
+      "key": "sameSpace",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameCredential",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameResponse",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameError",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameSender",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fd0ba7bb70c163ce3300c11cfe1e9748c678bb07b0bf270bc6345695b4541fc7"
+}

@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/URLCredential/a_alternative_challenge",
+  "records": [
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "failureCount",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "proposedUser",
+      "kind": "value",
+      "value": "u"
+    },
+    {
+      "key": "responseStatus",
+      "kind": "value",
+      "value": 407
+    },
+    {
+      "key": "responseURL",
+      "kind": "value",
+      "value": "https://login.example.org/login"
+    },
+    {
+      "key": "decodedErrorDomain",
+      "kind": "value",
+      "value": "NSURLErrorDomain"
+    },
+    {
+      "key": "decodedErrorCode",
+      "kind": "value",
+      "value": -1012
+    },
+    {
+      "key": "host",
+      "kind": "value",
+      "value": "login.example.org"
+    },
+    {
+      "key": "hasSender",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ffad9cbc0d1f72ddb445df8b5ba21f965a342cbabdfdfdcc8b87a8f5f47649a3"
+}

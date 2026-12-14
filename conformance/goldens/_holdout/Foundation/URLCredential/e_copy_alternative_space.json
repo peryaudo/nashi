@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLCredential/e_copy_alternative_space",
+  "records": [
+    {
+      "key": "sameObject",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "class",
+      "kind": "value",
+      "value": "NSURLProtectionSpace"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "60bc7fdffbb9b96eb3d01edec69da3cdaf43aaf34dfd1829feace201732afd52"
+}

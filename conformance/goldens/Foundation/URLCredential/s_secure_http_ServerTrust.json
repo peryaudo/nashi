@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLCredential/s_secure_http_ServerTrust",
+  "records": [
+    {
+      "key": "receivesCredentialSecurely",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2c6cd3e356fdcec7aea7aceadd8a656b4951cc24377c358fac4ae85660d41852"
+}

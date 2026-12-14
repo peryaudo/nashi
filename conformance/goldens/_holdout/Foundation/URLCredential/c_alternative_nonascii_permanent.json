@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/URLCredential/c_alternative_nonascii_permanent",
+  "records": [
+    {
+      "key": "user",
+      "kind": "value",
+      "value": "élise"
+    },
+    {
+      "key": "password",
+      "kind": "value",
+      "value": "p"
+    },
+    {
+      "key": "hasPassword",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "persistence",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2adec29abcda852ad6765a019cbf8d378f47f05898f9969b2ddf38e0d3970901"
+}

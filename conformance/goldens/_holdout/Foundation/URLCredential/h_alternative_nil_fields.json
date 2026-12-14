@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/URLCredential/h_alternative_nil_fields",
+  "records": [
+    {
+      "key": "failureCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "proposedUser",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "responseStatus",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "responseURL",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "errorDomain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "errorCode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "host",
+      "kind": "value",
+      "value": "login.example.org"
+    },
+    {
+      "key": "hasSender",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7778e671b07e79a599fbccdb2eaa008b936c92d2c78c744f6992bce614e5ccd5"
+}

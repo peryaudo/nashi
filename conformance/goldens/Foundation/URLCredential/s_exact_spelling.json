@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/URLCredential/s_exact_spelling",
+  "records": [
+    {
+      "key": "host",
+      "kind": "value",
+      "value": "Example.COM"
+    },
+    {
+      "key": "port",
+      "kind": "value",
+      "value": 443
+    },
+    {
+      "key": "protocol",
+      "kind": "value",
+      "value": "http"
+    },
+    {
+      "key": "realm",
+      "kind": "value",
+      "value": " café "
+    },
+    {
+      "key": "authenticationMethod",
+      "kind": "value",
+      "value": "NSURLAuthenticationMethodHTTPBasic"
+    },
+    {
+      "key": "proxyType",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "isProxy",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "receivesCredentialSecurely",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "distinguishedNameLengths",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2f3eac6207d425b9c27dd9033b7ec6ac6b174035f354767adb1751ff9df6a55a"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLCredential/k_constant_NSURLProtectionSpaceFTPProxy",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "ftp"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2b033e165e67d8c2a552712a2367e4f55b06c994bcf8bba8067283bce5e7d593"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLCredential/s_secure_http_Negotiate",
+  "records": [
+    {
+      "key": "receivesCredentialSecurely",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4aeaa50ad09b9c7aab89bcd261d57bc02b3bbf4c8e4210e9644844d2a7c3b593"
+}

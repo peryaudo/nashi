@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLCredential/compile_Persistence_synchronizable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dd7e2c9e1cfebaa6dd5503e8e510f418c6a88139154b9a88e640821478186174"
+}

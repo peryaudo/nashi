@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLCredential/s_distinguished_names_ServerTrust",
+  "records": [
+    {
+      "key": "nameLengths",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cae378ddb24048842d387b15133118de129bee30a8c789f120a9c8486faa4305"
+}

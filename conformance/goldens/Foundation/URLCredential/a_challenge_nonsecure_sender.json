@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLCredential/a_challenge_nonsecure_sender",
+  "records": [
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "decodedChallenge",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e7121622e13dbdbda6ea5605a8a606ec66cd919f9ac4dfd98f7ca3eb61d68fed"
+}

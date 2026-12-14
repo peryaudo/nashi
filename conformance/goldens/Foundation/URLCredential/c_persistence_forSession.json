@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/URLCredential/c_persistence_forSession",
+  "records": [
+    {
+      "key": "user",
+      "kind": "value",
+      "value": "u"
+    },
+    {
+      "key": "password",
+      "kind": "value",
+      "value": "p"
+    },
+    {
+      "key": "hasPassword",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "persistence",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9184b52eca5c20ca66290e3e06c9ef1bd0f3e6f733b8890f865e56b4a9fde25b"
+}

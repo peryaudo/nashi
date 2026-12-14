@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLCredential/h_secure_coding_support",
+  "records": [
+    {
+      "key": "supportsSecureCoding",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c95dd03ceac3490ad4982f15c4463c8457835a013ba7a31e9a3f6bfeedec7c1c"
+}

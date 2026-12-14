@@ -1,0 +1,78 @@
+{
+  "probe": "Foundation/URLCredential/h_alternative_sender_replacement",
+  "records": [
+    {
+      "key": "failureCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "proposedUser",
+      "kind": "value",
+      "value": "u"
+    },
+    {
+      "key": "responseStatus",
+      "kind": "value",
+      "value": 407
+    },
+    {
+      "key": "responseURL",
+      "kind": "value",
+      "value": "https://login.example.org/login"
+    },
+    {
+      "key": "errorDomain",
+      "kind": "value",
+      "value": "NSURLErrorDomain"
+    },
+    {
+      "key": "errorCode",
+      "kind": "value",
+      "value": -1012
+    },
+    {
+      "key": "host",
+      "kind": "value",
+      "value": "login.example.org"
+    },
+    {
+      "key": "hasSender",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hasOriginalSender",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sameSpace",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameCredential",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameResponse",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameError",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameSender",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2c414307c616565f9e719da6742688e1e044c47faf1ee80c9303589dc5430608"
+}

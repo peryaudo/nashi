@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLCredential/k_constant_NSURLAuthenticationMethodNTLM",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "NSURLAuthenticationMethodNTLM"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d0cee843c80069fed6af5580f19d9dc25c7e2fc9f20abdb4fd334bd03f2bb270"
+}

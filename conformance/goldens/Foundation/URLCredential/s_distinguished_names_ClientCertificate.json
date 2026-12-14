@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLCredential/s_distinguished_names_ClientCertificate",
+  "records": [
+    {
+      "key": "nameLengths",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "12c0af36f51e4c015c0539bfd13378fe5df5311d642fdb89b34b6b7648e1928a"
+}

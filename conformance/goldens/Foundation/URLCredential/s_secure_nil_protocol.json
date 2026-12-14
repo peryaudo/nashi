@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLCredential/s_secure_nil_protocol",
+  "records": [
+    {
+      "key": "receivesCredentialSecurely",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7febd4ad82db58ba1a8d6178154d1b39cdc6cfce9ad3550275c91f88dc555d6e"
+}
