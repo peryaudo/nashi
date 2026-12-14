@@ -593,6 +593,7 @@ passing on the Nashi target, with 9 of 9 regression cases passing.
 
 - `dispatch_receive_on` passes with the main run loop servicing the Dispatch main queue
   as described by X17 in `docs/spec/Foundation/RunLoop.md`.
-- `timer_description` traps in `StringProtocol.range(of:options:range:locale:)` when
-  the probe uses `.regularExpression` to check for the private-context address.
-  The target run produced no comparison for the description fields.
+- In that run, `timer_description` trapped in `StringProtocol.range(of:options:range:locale:)`
+  while checking for the private-context address. The probe now splits on the literal
+  context marker and checks whether the next byte is a hexadecimal digit. It records
+  the same Boolean and awaits a refreshed oracle golden.
