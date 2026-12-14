@@ -178,6 +178,7 @@ open class DateComponentsFormatter: Formatter, @unchecked Sendable {
 
     open func getObjectValue(_ obj: AutoreleasingUnsafeMutablePointer<AnyObject?>?, for string: String,
                              errorDescription error: AutoreleasingUnsafeMutablePointer<NSString?>?) -> Bool {
+        // Parsing always fails and leaves both outputs untouched (docs/spec/Foundation/DateComponentsFormatter.md, U21).
         false
     }
 
