@@ -64,7 +64,7 @@ def run_area(startup):
 
     resume = startup.resume_from()
     if resume == "Spec and probes":
-        steps.phase("Spec and probes")
+        startup.enter("Spec and probes")
         _, (unmet, points) = steps.parallel(lambda: run("build", wt, "make build", "Start"), write_area)
         if unmet:
             return result("stuck", unmet)
@@ -72,13 +72,13 @@ def run_area(startup):
         startup.completed("Spec and probes")
         resume = "Oracle"
 
-    # Both flows use fix for numbered exchanges and the dispute gate before Land.
+    # Both flows use fix for review, numbered exchanges and the dispute gate before Land.
     follow = dict(id=item, kind=kind, goal=goal, milestone=milestone, started=True, baseline=baseline,
                   open_points=startup.open_points, startup=startup.startup_state(), resume=resume,
                   restored_areas=sorted((restored_areas or set()) - {item}))
     if resume != "Oracle":
         return steps.workflow("fix", follow)
-    steps.phase("Oracle")
+    startup.enter("Oracle")
     oracle = run("oracle", wt, f"harness/oracle-request --area {item}", "Oracle")
     if not oracle:
         startup.defect("the oracle run gave no answer")

@@ -104,7 +104,7 @@ class History:
 
 class Item(ItemStart):
     def author(self, task, *, oracle_repair=False, shared_answer=False, sealed=False, coverage_error=None,
-               current=None):
+               current=None, review_holdouts=False):
         if self.phase != "Spec and probes":
             self.enter("Spec and probes")
         if oracle_repair:
@@ -118,7 +118,7 @@ class Item(ItemStart):
             if reason:
                 return reason
             finding_answer = {key: value for key, value in answer.items() if key != "open"}
-            if shared_answer and self.steps.names_holdout(self.wt, work_answer_text(finding_answer)):
+            if (shared_answer or review_holdouts) and self.steps.names_holdout(self.wt, work_answer_text(finding_answer)):
                 return HoldoutAnswer("the probe author's answer names a holdout probe")
             return (repeat_error(answer, ALREADY_ANSWERED, available, current or ())
                     or open_point_error(self.steps, self.wt, answer)
@@ -130,7 +130,7 @@ class Item(ItemStart):
         answer = self.steps.agent("nashi-probe-author", task, self.phase, f"probe-author: {self.item}",
                                   HOLDOUT_AUTHOR_WORK if sealed else HANDOFF_WORK, validate=validate,
                                   fresh_task=self.worker_handoff(handoff_task, exchanges, AUTHOR_GOAL),
-                                  sealed=sealed)
+                                  sealed=sealed or review_holdouts)
         if unmet := answer.get("unmet"):
             if current is not None:
                 return answer
@@ -357,7 +357,7 @@ class Item(ItemStart):
         return task, summary
 
     def probes(self, findings, task=None, *, warn=False, given=None, landing=False,
-               earlier=(), refresh=(), holdouts=None):
+               earlier=(), refresh=(), holdouts=None, review_holdouts=()):
         warning = "\n" + REPEAT if warn else ""
         first = self.next_probe_number
         self.next_probe_number += len(findings)
@@ -382,9 +382,17 @@ class Item(ItemStart):
                 return self.covering_probe_error(answer, holdouts, before)
 
         prior_tip = self.steps.branch_tip(self.wt) if given else None
+        before_review = self.steps.review_state(self.wt) if review_holdouts else None
+        if review_holdouts:
+            prompt += "\nKeep holdout probe identifiers, paths, source, and values out of your answer."
         authored = self.author(with_history(prompt, "Earlier landing repairs:", earlier),
                                shared_answer=given is not None, sealed=bool(holdouts),
-                               coverage_error=coverage_error, current=current)
+                               coverage_error=coverage_error, current=current, review_holdouts=bool(review_holdouts))
+        if self.review_pending and given is None and not landing:
+            self.record_review_answer("Probe author", authored)
+            if review_holdouts and before_review[1:] == self.steps.review_state(self.wt)[1:]:
+                self.review_exchange.append("Holdout findings unanswered: " +
+                                            ", ".join(str(i + 1) for i in review_holdouts))
         disputed = False
         for number, match in zip(authored.pop(ALREADY_ANSWERED, []),
                                  authored.pop(ALREADY_ANSWERED_CURRENT, [])):
@@ -589,6 +597,7 @@ class Item(ItemStart):
             if state["sources"] and finding.get("where") == "probe" and area and area not in listed:
                 if i in held:
                     told.append(dict(area=area, namesHoldoutProbe=True))
+                    remaining.append((i, finding))
                 else:
                     told.append(dict(area=area, **{k: finding[k] for k in ("file", "line", "problem") if k in finding}))
             else:
@@ -601,12 +610,13 @@ class Item(ItemStart):
 
     def review(self):
         self.enter("Review")
+        state = self.steps.review_state(self.wt)
         self.reviews += 1
         file = f"{self.wt}/conformance/holdout/.review-findings.json"
         task = (f"Review the item's diff. Before you answer, write the findings of your answer to {file}, "
                 "below the repository root, with the Write tool, as harness/review-findings.md states.")
         task = with_history(task, "Earlier landing repairs:", self.landing_summaries)
-        task = with_history(task, "Earlier reviews and implementer answers:",
+        task = with_history(task, "Earlier reviews and owner answers:",
                             ("\n".join(exchange) for exchange in self.review_history))
         if self.open_points:
             task = self.with_open_points(task)
@@ -616,15 +626,16 @@ class Item(ItemStart):
         review = self.steps.agent("nashi-reviewer", f"{task}\nGoal of the item: {self.goal}\nITEM: {self.item}",
                                   self.phase, f"review {self.reviews}: {self.item}", REVIEW, validate=review_error)
         findings = review["findings"]
-        self.review_history.append(["Review findings:\n" + compact(findings)])
         self.review_pending = False
+        self.review_holdouts = ()
         must = [(i, f) for i, f in enumerate(findings) if f.get("mustFix")]
+        held = self.naming_holdout(findings) if must else ()
+        self.record_review(state, findings if must else [], held, must)
         if not must:
             self.previous_goal_finding = False
             self.last_review = compact([])
             return None, []
         # Keep indexes in the complete review, including findings that need no repair.
-        held = self.naming_holdout(findings)
         probes = [(i, f) for i, f in must if f.get("where") == "probe" or i in held]
         code = [f for i, f in must if f.get("where") != "probe" and i not in held]
         self.last_review = compact(code)
@@ -635,6 +646,7 @@ class Item(ItemStart):
         self.previous_goal_finding = goal_finding is not None
         if self.kind == "fix" and any(f.get("where") == "probe" for _, f in probes):
             probes = self.carrier_findings(probes, held)
+        self.review_holdouts = tuple(i for i, _ in probes if i in held)
         task = None
         if code:
             task = ("Apply these must-fix review findings and commit. Report under probeFindings any you cannot settle without changing a probe.\n"
@@ -872,6 +884,7 @@ class Item(ItemStart):
         self.failed_landings = {}
         self.returned_landings = set()
         self.landing_summaries = []
+        self.review_holdouts = ()
         initial = self.args.get("initial")
         self.oracle_paths = [oracle_path(initial["oracle"])] if initial else []
         self.requested_areas = {self.item} if initial else set()
@@ -886,7 +899,8 @@ class Item(ItemStart):
         self.regression_failures = History()
         while True:
             if probes:
-                task = self.probes(probes, task)
+                task = self.probes(probes, task, review_holdouts=self.review_holdouts)
+                self.review_holdouts = ()
             while task:
                 work = True
                 findings, given, _ = self.implement(task)

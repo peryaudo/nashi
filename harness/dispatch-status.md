@@ -179,6 +179,10 @@ each source.
   completed Review when an earlier Land in the same run used that reviewed
   patch-id and `harness/land` exited 1. Evidence includes the run and the
   timestamps of the failed command and the repeated phase entry.
+- `repeated-phase-completion` reports the third completion of a phase with
+  the same patch-id in a live run. `repeated-phase-return` reports the third
+  return to an earlier phase since the most recent change of patch-id in a
+  live run. Evidence identifies the run, phase, patch-id and timestamp.
 - `slow-Land` and `slow-failure-origin` compare completed or in-progress
   intervals with earlier completed intervals of the same kind and outcome. A Land with a
   complete check timing record is compared with other Lands that reached

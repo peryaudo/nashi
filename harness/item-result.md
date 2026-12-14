@@ -387,3 +387,16 @@ The driver's log records `completed phase Review goal <digest> patch-id <patch>`
 `phase Land`, and `shell end <seconds>s exit <status> [.] harness/land <item>`.
 The dispatcher watch uses these records to detect a Land entered with a
 reviewed patch-id from a Land whose command exited 1 in the same run.
+
+For review repairs, the area and fix flows retain the previous review's patch-id,
+tree, and owner answers in the run. A review with must-fix findings on the same
+patch-id and unchanged tree stops with the new findings and the previous
+exchange (ADR-0230). The tree comparison includes probes and goldens. The
+reason identifies sealed findings by their position in the review. The probe
+author receives them and the flow records them as unanswered when the author's
+step leaves the tree unchanged.
+
+The driver also records `entered phase <phase> patch-id <patch>` immediately
+before the corresponding `phase <phase>` line for item phases after Start.
+The dispatcher uses the entry's patch-id to track returns to earlier phases.
+It uses the most recently observed completed phase's patch-id in older logs.

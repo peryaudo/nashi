@@ -623,7 +623,7 @@ class Loop:
             for key, alarm in self.memory.get("alarms", {}).items():
                 kind = alarm["kind"]
                 if (not due_known and kind == "nightly-status-stale"
-                        or timings is None and (kind.startswith("slow-") or kind == "repeated-landing-patch")
+                        or timings is None and (kind.startswith("slow-") or kind in dispatch_watch.REPETITION_ALARMS)
                         or not have_work and kind in ("shared-reason", "reason-phrase", "starvation")):
                     alarms[key] = alarm
             self.publish_alarms(alarms, events, now=now)

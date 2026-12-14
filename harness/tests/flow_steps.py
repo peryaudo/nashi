@@ -21,8 +21,11 @@ class Steps:
         result = runpy.run_path(str(self.path))["flow"](args, self)
         return {"events": self.events, "result": result}
 
-    def phase(self, title):
+    def phase(self, title, *, directory=None):
         pass
+
+    def review_state(self, directory):
+        return self.branch_tip(directory), "tree", "changes"
 
     def kept_branch(self, slug):
         return False

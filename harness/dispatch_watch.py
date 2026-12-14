@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """Read-only detectors for ADR-0204(B). Publication belongs to tools/dispatch."""
 
-from collections import defaultdict
+from collections import Counter, defaultdict
 from contextlib import contextmanager
 from datetime import datetime
 import json
@@ -25,8 +25,11 @@ NIGHTLY_SUBJECT = re.compile(r"^\[M\d+\]\[nightly\] Record the full run of (\d{4
 ORIGIN = re.compile(r"\] (?:.* )?harness/failure-origin \S+$")
 # Landing log records are documented in harness/item-result.md, version 1.
 LAND_END = re.compile(r"^shell end \S+s exit 1 \[\.\] harness/land \S+$")
-REVIEW_COMPLETED = re.compile(
-    r"completed phase Review goal [0-9a-f]{64} patch-id ([0-9a-f]{40}|[0-9a-f]{64}|\(empty\))")
+PATCH = r"([0-9a-f]{40}|[0-9a-f]{64}|\(empty\))"
+PHASE_COMPLETED = re.compile(r"completed phase (.+) goal [0-9a-f]{64} patch-id " + PATCH)
+PHASE_ENTERED = re.compile(r"entered phase (.+) patch-id " + PATCH)
+PHASE_ORDER = ("Start", "Spec and probes", "Oracle", "Work", "Review", "Land")
+REPETITION_ALARMS = {"repeated-landing-patch", "repeated-phase-completion", "repeated-phase-return"}
 SHELL_EXIT = re.compile(r"^shell end \S+s exit (-?\d+) \[")
 
 
@@ -147,6 +150,10 @@ def read_timing(path, now, live):
     reviewed_patch = landing_patch = None
     failed_patches = {}
     repetitions = []
+    cycle_alarms = []
+    completions = Counter()
+    patch = phase = None
+    backwards = 0
     try:
         with record_file(path) as file:
             for raw in file:
@@ -159,6 +166,14 @@ def read_timing(path, now, live):
                 first = at if first is None else first
                 last = at
                 if message.startswith("phase "):
+                    next_phase = message.removeprefix("phase ")
+                    if live and patch is not None and phase in PHASE_ORDER and next_phase in PHASE_ORDER:
+                        if PHASE_ORDER.index(next_phase) < PHASE_ORDER.index(phase):
+                            backwards += 1
+                            if backwards == 3:
+                                cycle_alarms.append(dict(kind="repeated-phase-return", at=at, patch_id=patch,
+                                                         phase=next_phase, previous_phase=phase))
+                    phase = next_phase
                     if land is not None:
                         finished.append(("Land", land, at, "check-completed" if checked else "early"))
                     land = at if message == "phase Land" else None
@@ -168,8 +183,27 @@ def read_timing(path, now, live):
                     if landing_patch in failed_patches:
                         repetitions.append(dict(at=at, patch_id=landing_patch,
                                                 failed_at=failed_patches[landing_patch]))
-                elif match := REVIEW_COMPLETED.fullmatch(message):
-                    reviewed_patch = match[1]
+                elif match := PHASE_COMPLETED.fullmatch(message):
+                    completed_phase, completed_patch = match.groups()
+                    if completed_phase not in PHASE_ORDER:
+                        raise ValueError(f"{path}: unknown completed phase")
+                    if completed_phase == "Review":
+                        reviewed_patch = completed_patch
+                    if completed_patch != patch:
+                        patch, backwards = completed_patch, 0
+                    if live:
+                        key = (completed_phase, completed_patch)
+                        completions[key] += 1
+                        if completions[key] == 3:
+                            cycle_alarms.append(dict(kind="repeated-phase-completion", at=at, patch_id=patch,
+                                                     phase=completed_phase))
+                elif match := PHASE_ENTERED.fullmatch(message):
+                    if match[1] not in PHASE_ORDER:
+                        raise ValueError(f"{path}: unknown entered phase")
+                    if match[2] != patch:
+                        patch, backwards = match[2], 0
+                elif message.startswith(("completed phase ", "entered phase ")):
+                    raise ValueError(f"{path}: malformed phase record")
                 elif landing_patch is not None and LAND_END.fullmatch(message):
                     failed_patches.setdefault(landing_patch, at)
                 elif land is not None and message.startswith("land "):
@@ -203,7 +237,7 @@ def read_timing(path, now, live):
         for name, start in (("Land", land), ("failure-origin", origin)):
             if start is not None:
                 finished.append((name, start, now, None))
-    return first, now if live else last, finished, repetitions
+    return first, now if live else last, finished, repetitions, cycle_alarms
 
 
 def timing_records(history, runs, now, since, cache, completed_peers):
@@ -244,7 +278,7 @@ def timing_records(history, runs, now, since, cache, completed_peers):
     for key, (end, _) in list(completed_peers.items()):
         if end < since:
             del completed_peers[key]
-    for path, _, _, intervals, repetitions in spans:
+    for path, _, _, intervals, repetitions, cycle_alarms in spans:
         slug = path.parent.name
         if path.parent.parent == history:
             slug = slug.rsplit(".", 1)[0]
@@ -252,6 +286,9 @@ def timing_records(history, runs, now, since, cache, completed_peers):
             if repeated["at"] >= since:
                 yield dict(kind="repeated-landing-patch", run=str(path.parent),
                            attempt=f"{slug}@{repeated['at']}", **repeated)
+        for repeated in cycle_alarms:
+            if repeated["at"] >= since:
+                yield dict(run=str(path.parent), attempt=f"{slug}@{repeated['at']}", **repeated)
         for name, start, end, outcome in intervals:
             if end >= since and end > start:
                 attempt = f"{slug}@{start}"
@@ -259,7 +296,7 @@ def timing_records(history, runs, now, since, cache, completed_peers):
                 if outcome is not None and key in completed_peers:
                     _, peers = completed_peers[key]
                 else:
-                    peers = sum(other != path and left <= start < right for other, left, right, _, _ in spans)
+                    peers = sum(other != path and left <= start < right for other, left, right, *_ in spans)
                     # Later snapshots may miss peers that exited without logging their exit.
                     if outcome is not None:
                         completed_peers[key] = [end, peers]
@@ -312,7 +349,7 @@ def evidence_times(alarm, stuck_times):
     if kind.startswith("slow-"):
         # The interval's start identifies it even when its duration or outcome changes.
         yield evidence["interval"]["start"]
-    elif kind == "repeated-landing-patch":
+    elif kind in REPETITION_ALARMS:
         yield evidence["at"]
     elif kind == "repeated-item":
         yield from (epoch(row["t"]) for row in evidence["landed"])
@@ -502,9 +539,9 @@ def detect(now, events, changes, nightlies, status, timings, work, load, results
 
     intervals = []
     for row in timings:
-        if row["kind"] == "repeated-landing-patch":
-            alarm(row["kind"], row["attempt"], run=row["run"], patch_id=row["patch_id"],
-                  at=row["at"], failed_at=row["failed_at"])
+        if row["kind"] in REPETITION_ALARMS:
+            alarm(row["kind"], row["attempt"], **{key: value for key, value in row.items()
+                                                   if key not in ("kind", "attempt")})
         else:
             intervals.append(row)
     completed = [row for row in intervals if row["done"]]

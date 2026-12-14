@@ -344,6 +344,8 @@ class ItemStart:
         self.last_review = ""
         self.review_history = []
         self.review_pending = False
+        self.reviewed_state = None
+        self.review_exchange = None
         startup = args.get("startup", {})
         self.step = startup.get("step", 0)
         self.conflicts = startup.get("conflicts", 0)
@@ -388,7 +390,28 @@ class ItemStart:
 
     def enter(self, phase):
         self.phase = phase
-        self.steps.phase(phase)
+        self.steps.phase(phase, directory=self.wt if phase != "Start" else None)
+
+    def record_review(self, state, findings, held, must_fix):
+        # The reviewer and planner can discuss a sealed finding by its position.
+        public = [dict(holdoutFinding=i + 1, mustFix=f["mustFix"]) if i in held else f
+                  for i, f in enumerate(findings)]
+        exchange = ["Review findings:\n" + compact(public)]
+        if must_fix and state == self.reviewed_state:
+            reason = "\n\n".join(["Review returned must-fix findings again on the unchanged tree.",
+                                   *exchange, "Earlier review and owner answers:", *self.review_exchange])
+            if self.planner:
+                self.planner.update(status="stuck", reason=reason)
+            self.stuck(reason)
+        self.reviewed_state = state
+        self.review_exchange = exchange
+        self.review_history.append(exchange)
+
+    def record_review_answer(self, owner, answer):
+        answer = work_answer_text(answer)
+        if self.steps.names_holdout(self.wt, answer):
+            answer = "The answer names a holdout probe and is available to the probe author."
+        self.review_exchange.append(f"{owner}'s answer:\n{answer}")
 
     def step_name(self):
         return f"{self.slug}-{self.step}"
@@ -481,7 +504,7 @@ class ItemStart:
         self.open_points.extend(open_points("implementer", done))
         if self.review_pending:
             response = {"summary": done["summary"], "probeFindings": done.get("probeFindings", [])}
-            self.review_history[-1].append("Implementer's answer:\n" + work_answer_text(response))
+            self.record_review_answer("Implementer", response)
             self.review_pending = False
         return done.get("probeFindings", []), given, done["summary"]
 

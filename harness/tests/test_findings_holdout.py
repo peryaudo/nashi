@@ -85,7 +85,7 @@ class ReviewSteps(Steps):
             return super().answer(role, prompt)
         self.reviews += 1
         scenario = self.scenario
-        findings = scenario["findings"] if self.reviews == 1 else []
+        findings = scenario["findings"] if self.reviews == 1 or scenario.get("repeat") else []
         match = re.search(r"write the findings of your answer to (\S+), below the repository root, with the Write tool", prompt)
         if not match:
             raise AssertionError("the reviewer prompt names no findings file to write with the Write tool")
@@ -246,6 +246,24 @@ class WorkflowsKeepHoldoutNamesFromTheImplementerTest(Scratch):
         for prompt in implementers:
             self.assertNotIn(SECRET.lower(), prompt.lower())
             self.assertNotIn("conformance/holdout", prompt)
+
+    def test_unchanged_holdout_review_stops_with_a_public_answer_and_no_probe_identifier(self):
+        for path, args in self.cases():
+            with self.subTest(flow=args["kind"]):
+                steps = ReviewSteps(path, dict(root=self.root, findings=FINDINGS[:2],
+                                               unwritten=False, repeat=True))
+                out = self.run_with_holdout_check(steps, args)
+                result = out["result"]
+                self.assertEqual(result["status"], "stuck")
+                self.assertEqual(steps.reviews, 2)
+                self.assertIn("Holdout findings unanswered: 1", result["reason"])
+                self.assertIn("Probe author's answer:", result["reason"])
+                self.assertIn(CLEAN, result["reason"])
+                self.assertNotIn(SECRET.lower(), json.dumps(result).lower())
+                self.assert_no_leak(out)
+                tasks = [p for p in prompts(out, "nashi-probe-author") if "Answer these findings" in p]
+                self.assertEqual(len(tasks), 1)
+                self.assertIn(FINDINGS[0]["problem"], tasks[0])
 
     def test_a_finding_naming_a_holdout_probe_goes_to_the_probe_author_alone(self):
         for path, args in self.cases():
@@ -742,7 +760,7 @@ class ACarrierGivesNoProbeFindingToAProbeAuthorTest(Scratch):
         self.assertEqual(out["result"]["status"], "landed", out["result"])
         self.assertEqual(out["result"]["forPlanner"]["item"], "Foundation/NSSet")
         self.assertEqual(out["result"]["forPlanner"]["probeFindings"], CARRIED_TOLD)
-        self.assertEqual(self.authored(out), [[LISTED_MEMO_FINDING, FINDINGS[4]]])
+        self.assertEqual(self.authored(out), [[HELD_PROBE_FINDING, LISTED_MEMO_FINDING, FINDINGS[4]]])
         self.assertEqual(self.code_review(out), [[FINDINGS[1]]])
         self.assertEqual([(e["command"], e["dir"]) for e in self.carrier_checks(out)], [("../../harness/carrier-areas", ".worktrees/Foundation_NSSet")])
         self.assertNotIn(SECRET.lower(), json.dumps(out["result"]).lower())

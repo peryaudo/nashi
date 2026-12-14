@@ -105,18 +105,18 @@ class Driver:
             log.write(f"{stamp} {text}\n")
 
     def start_git(self, directory, *args, exits=(0,), data=None, binary=False, private=False):
-        command = args[1] if private else " ".join(args)
+        command = next(arg for arg in args if not arg.startswith("-")) if private else " ".join(args)
         raw = binary or private
         try:
             done = subprocess.run(["git", *args], cwd=ROOT / directory, capture_output=True,
                                   input=data, text=not raw, errors=None if raw else "replace", timeout=10)
         except (OSError, subprocess.TimeoutExpired) as error:
             if private:
-                raise HarnessDefect(f"could not run git {command} during conflict resolution") from None
+                raise HarnessDefect(f"could not run git {command} in the item worktree") from None
             raise HarnessDefect(f"git {command} could not run: {error}") from error
         if done.returncode not in exits:
             if private:
-                raise HarnessDefect(f"git {command} failed during conflict resolution (exit {done.returncode})")
+                raise HarnessDefect(f"git {command} failed in the item worktree (exit {done.returncode})")
             stderr = done.stderr.decode(errors="replace") if binary else done.stderr
             raise HarnessDefect(f"git {command} failed (exit {done.returncode}): "
                                 + self.common.utf16_tail(stderr.strip()))
@@ -155,6 +155,16 @@ class Driver:
         if not match:
             raise HarnessDefect("git patch-id --stable gave no valid patch-id for the branch diff")
         return match[1].decode()
+
+    def review_state(self, directory):
+        patch = self.patch_id(directory)
+        tree = self.start_git(directory, "rev-parse", "--verify", "HEAD^{tree}").stdout.strip()
+        if not re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", tree):
+            raise HarnessDefect("git rev-parse gave no valid tree for review")
+        diff = ("diff", "--binary", "--no-ext-diff", "--no-textconv")
+        staged = self.start_git(directory, *diff, "--cached", "HEAD", binary=True, private=True).stdout
+        unstaged = self.start_git(directory, *diff, binary=True, private=True).stdout
+        return patch, tree, self.resume.fingerprint(staged), self.resume.fingerprint(unstaged)
 
     def branch_evidence(self, directory):
         with (ROOT / ".git/nashi-main.lock").open("a") as lock:
@@ -706,9 +716,12 @@ class Driver:
     def resolve_rebase(self, item, report):
         return self.rebase_owners.resolve(self, ROOT, item, Stuck, report)
 
-    def phase(self, title):
+    def phase(self, title, *, directory=None):
         if self.journal is not None:
             self.journal.invalidate(title)
+        if directory is not None:
+            patch = self.patch_id(directory)
+            self.log(f"entered phase {title} patch-id {patch or '(empty)'}")
         self.log("phase " + title)
 
     def workflow(self, name, args):

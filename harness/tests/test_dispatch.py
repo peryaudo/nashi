@@ -3412,6 +3412,34 @@ else:
         self.assert_route(self.work + self.review + ["findings-holdout"] + self.clean)
         self.assertEqual(json.loads(self.calls()[-2]["task"].splitlines()[1]), [finding])
 
+    def test_repeated_review_stops_after_owners_leave_the_tree_unchanged(self):
+        code = dict(file="Sources/demo.txt", problem="wrong count", where="code", mustFix=True)
+        probe = dict(file="docs/spec/Foundation/Demo.md", problem="missing case", where="probe", mustFix=True)
+        self.scenario({"reviewer": {"turns": [{"findings": [code, probe]}] * 2},
+                       "implementer": {"turns": [{}, {"noWrite": True, "summary": "Count is intentional."}]},
+                       "probe-author": {"summary": "Existing coverage is sufficient."}})
+        result = self.run_item([])
+        self.assertEqual(result["status"], "stuck")
+        for text in (code["problem"], probe["problem"], "Count is intentional.", "Existing coverage is sufficient."):
+            self.assertIn(text, result["reason"])
+        checks = ["findings-holdout"] + (["carrier-areas"] if self.kind == "fix" else [])
+        self.assert_route(self.work + self.review + checks +
+                          ["Spec and probes", "probe-author", "Oracle"] + self.work +
+                          self.review + ["findings-holdout"])
+
+    def test_repeated_review_can_continue_after_owners_change_the_tree(self):
+        finding = dict(file="Sources/demo.txt", problem="wrong count", where="code", mustFix=True)
+        self.scenario({"reviewer": {"turns": [{"findings": [finding]}] * 2},
+                       "implementer": {"turns": [{}, {"contents": "x \n"}, {}]}})
+        result = self.run_item([])
+        self.assertEqual(result["status"], "landed", result)
+        self.assert_route((self.work + self.review + ["findings-holdout"]) * 2 + self.clean)
+        patches = [line.rsplit(" ", 1)[1] for line in (self.run_dir / "log").read_text().splitlines()
+                   if " completed phase Work goal " in line]
+        first, second, third = patches
+        self.assertEqual(first, second)
+        self.assertNotEqual(second, third)
+
     unmet_question = "Could a probe settle what you reported in unmet?"
     refusal_question = "The hook refused a tool call in this Work step."
 
@@ -5480,6 +5508,40 @@ class DispatcherWatchTest(Scratch):
         self.assertEqual(report(patch_id, 0), {})
         self.assert_report(report(patch_id, 1), f"repeated-landing-patch:A_One@{self.now + 7}",
                            dict(run=str(run), patch_id=patch_id, at=self.now + 7, failed_at=self.now + 3))
+
+    def phase_alarms(self, messages, *, live=True):
+        run = Path(self.root, "harness/state/runs", "A_One")
+        write(run / "log", "".join(
+            f"{datetime.fromtimestamp(self.now + index, timezone.utc).isoformat()} {message}\n"
+            for index, message in enumerate(messages)))
+        return self.collect(timings=list(self.watch.timing_records(
+            run.parent / "history", {"one": {"dir": run, "alive": live}}, self.now + len(messages), 0, {}, {})))
+
+    def test_third_completion_of_the_same_phase_and_patch_alarms_for_live_runs(self):
+        patch_id = "a" * 40
+        completion = f"completed phase Work goal {'1' * 64} patch-id {patch_id}"
+        cycle = ["phase Work", completion]
+        self.assertEqual(self.phase_alarms(cycle * 2), {})
+        self.assertEqual(self.phase_alarms(cycle * 3, live=False), {})
+        self.assertEqual(self.phase_alarms(cycle * 2 + ["phase Work", completion[:-40] + "b" * 40]), {})
+        self.assert_report(self.phase_alarms(cycle * 4), f"repeated-phase-completion:A_One@{self.now + 5}",
+                           dict(patch_id=patch_id, phase="Work", at=self.now + 5))
+
+    def test_third_return_to_an_earlier_phase_on_one_patch_alarms(self):
+        patch_id = "a" * 40
+        cycle = [f"entered phase Review patch-id {patch_id}", "phase Review",
+                 f"entered phase Work patch-id {patch_id}", "phase Work"]
+        self.assertEqual(self.phase_alarms(cycle * 2), {})
+        self.assertEqual(self.phase_alarms(cycle * 3, live=False), {})
+        self.assertEqual(self.phase_alarms(cycle * 2 + [line.replace(patch_id, "b" * 40) for line in cycle]), {})
+        self.assert_report(self.phase_alarms(cycle * 4), f"repeated-phase-return:A_One@{self.now + 11}",
+                           dict(patch_id=patch_id, phase="Work", previous_phase="Review", at=self.now + 11))
+
+    def test_malformed_phase_patch_records_fail_the_timing_read(self):
+        for message in ("entered phase Review patch-id bad",
+                        f"completed phase Work goal {'1' * 64} patch-id bad"):
+            with self.subTest(message=message), self.assertRaisesRegex(ValueError, "malformed phase record"):
+                self.phase_alarms([message])
 
     def test_full_land_compares_with_full_lands_and_ignores_early_refusals(self):
         history = Path(self.root, "harness/state/history")
