@@ -313,7 +313,13 @@ one unit and remove it for another in the same locale. For example,
 while the hour is `1 j` in both. The sweeps also show that the brief list can
 differ independently of its unit labels. The brief case page describes it as
 shorter than short, but the sampled Azerbaijani outputs are identical in both
-styles (`names_brief_languages_1`).
+styles (`names_brief_languages_1`). The pinned narrow pattern does not explain
+every difference. The Welsh two-week brief label is `2ws` even though pinned
+narrow has a space, and the Filipino one-month brief label is `1 buwan` even
+though pinned narrow has no space (`names_brief_languages_1` and
+`names_brief_languages_2`). The Marathi short and brief second labels end in
+a period, which is absent from the pinned ICU short unit pattern
+(`names_brief_languages_4`).
 
 Date pair at the positional mask boundary. After the crash recorded below,
 `fromTo_positional_gap` keeps the same dates and fills the gap with minute.
