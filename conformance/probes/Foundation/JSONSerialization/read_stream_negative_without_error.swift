@@ -3,7 +3,7 @@ import Foundation
 import ProbeKit
 
 private final class FailingInputStream: InputStream {
-    private(set) var readCalls = 0
+    private var readCalls = 0
 
     override var streamStatus: Stream.Status { .open }
     override var streamError: Error? { nil }
@@ -23,18 +23,10 @@ func probe_Foundation_JSONSerialization_read_stream_negative_without_error(_ r: 
     stream.open()
     defer { stream.close() }
 
-    do {
-        _ = try JSONSerialization.jsonObject(with: stream, options: [])
-        r.record("threw", false)
-    } catch {
-        let error = error as NSError
-        let underlyingError = error.userInfo[NSUnderlyingErrorKey] as? NSError
-        r.record("threw", true)
-        r.record("errorDomain", error.domain)
-        r.record("errorCode", error.code)
-        r.record("debugDescription", error.userInfo[NSDebugDescriptionErrorKey] as? String)
-        r.record("underlyingErrorDomain", underlyingError?.domain)
-        r.record("underlyingErrorCode", underlyingError?.code)
-    }
-    r.record("readCalls", stream.readCalls)
+    // Observe the stream directly before handing it to the JSON parser.
+    r.record("statusBeforeRead", stream.streamStatus.rawValue)
+    r.record("hadBytesAvailable", stream.hasBytesAvailable)
+    var byte: UInt8 = 0
+    r.record("readResult", stream.read(&byte, maxLength: 1))
+    r.record("hasStreamError", stream.streamError != nil)
 }

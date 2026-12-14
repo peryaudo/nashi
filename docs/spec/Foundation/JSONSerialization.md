@@ -223,13 +223,11 @@ The names below refer to public goldens in this area.
   reported disagreement across three runs for the discarded lone-surrogate
   probe.
 
-## Awaiting oracle observation
-
-- `read_stream_negative_with_error` and `read_stream_negative_without_error`
-  use open input streams whose reads return −1. One stream reports a
-  distinctive error and the other reports nil. The probes record whether
-  parsing throws, the thrown error's identity and debug description, any
-  underlying error's identity, and the read attempt count.
+- An open input stream whose first read returns −1 and whose `streamError`
+  reports an error causes the parser to throw Cocoa error 3840 with the
+  stream error attached as its underlying error. The oracle golden for
+  `read_stream_negative_with_error` also records one read attempt and no
+  debug description.
 
 ## Not probed
 
@@ -264,6 +262,14 @@ All these calls used empty options.
 - `jsonObject(with:options:)` received an unopened memory input stream containing
   the UTF-8 bytes of `[1]`. The input stream must already be open. The probe
   records its initial status and reads from the same stream after opening it.
+- Oracle result `001797241225161-19d4279b` reports an uncaught
+  `NSInvalidArgumentException` when `JSONSerialization.jsonObject(with:options:)`
+  used empty options and an open custom `InputStream` whose first read
+  returned −1 and whose `streamError` was nil. A stream supplied to this
+  parser must provide a non-nil `streamError` when a read fails. The
+  repaired public probe records the stream's status and failure directly.
+  The adjacent public probe passes the same read result with a non-nil
+  stream error to the parser.
 - `writeJSONObject(_:to:options:error:)` received `[1]` and an unopened memory
   output stream. The output stream must already be open. The probe records its
   initial status and writes to it after opening it.
