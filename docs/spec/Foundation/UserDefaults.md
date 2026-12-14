@@ -286,6 +286,8 @@ launches of the probe app.
   with `addSuite`, and a volatile domain made with `setVolatileDomain`; remove them one by one from
   the front and record the answer after each removal. Whether language domains exist
   (`volatileDomainNames` contains anything besides the argument and registration domains).
+  `argument_domain_precedence` asks whether a key inserted through `setVolatileDomain` into
+  the argument domain overrides a suite's persistent value until the argument domain is restored.
 - U18. `dictionaryRepresentation()`: for a key in two domains the earlier value; whether keys of the
   global domain appear. The full inventory of host-supplied keys and types varied across three
   oracle runs. The inventory probe was quarantined and discarded. The controlled domain union
@@ -365,8 +367,9 @@ Probe names below are relative to the public Foundation/UserDefaults area.
   at the expected path before and after synchronize, and its continued existence after removal.
   The suite plist contained the written value. The application plist read did not find it.
 - U23. `object_copy` records an immutable copy of the array and shared identity across reads.
-- D22 (replacement). `persistent_replacement` is quarantined: three oracle runs did not agree,
-  so no answer is recorded for replacing a suite's persistent domain; see "Not probed."
+- D22 (replacement). Three oracle runs disagreed on the discarded `persistent_replacement`
+  probe. `persistent_replacement_synchronized` queries the named suite and ordinary lookup
+  after synchronizing each write. Its oracle answer is pending.
 - U24–U25. `key_spelling` stores empty, dotted and slash-containing keys. `reset_standard`
   preserves identity and written and registered settings.
 
@@ -384,9 +387,9 @@ struct, empty data, an array of data, and a dictionary with a string key.
 ## Holdout coverage
 
 The holdout samples the public behaviors for shared app and suite settings, suite precedence,
-typed getter conversion and floating-point setters, copying mutable arrays, registration merge and
-fallback, persistent-domain replacement, repeated writes and notification sender filtering, and
-suite preference files.
+typed getter conversion and floating-point setters, argument-domain precedence, copying mutable
+arrays, registration merge and fallback, persistent-domain replacement, repeated writes and
+notification sender filtering, and suite preference files.
 
 ## Not probed
 
@@ -410,8 +413,3 @@ suite preference files.
 - Persistence across relaunch and two processes sharing a suite. Nashi reads the app identifier
   from an Info.plist beside the executable when present and uses the executable name otherwise.
   It writes files atomically during mutation and retries failed writes on synchronize.
-- Replacing a persistent domain (D22): on a fresh suite object, `setPersistentDomain` with two keys,
-  then again with one of them changed and the other missing, recording `persistentDomain(forName:)`
-  and `integer(forKey:)` after each call and after `removePersistentDomain`. The quarantined probe
-  asks this; a stable answer needs runs that agree (for example, with a `synchronize()` between
-  steps or a fresh suite name per run).
