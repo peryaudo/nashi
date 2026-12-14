@@ -118,7 +118,7 @@ Public probes whose golden the toolchain's Foundation does not match on Linux (F
 
 ## Foundation/String
 
-`make conform FILTER=Foundation/String` reported **916/1062 PASS (146 FAIL)** on the Nashi target with no regressions against the public passing list. The enabled failures below are general text differences under ADR-0155 and ADR-0156.
+`make conform FILTER=Foundation/String` reported **917/1063 PASS (146 FAIL)** on the Nashi target. All 477 probes listed for this area in `conformance/PASSING.txt` passed. The enabled failures below are general text differences under ADR-0155 and ADR-0156.
 
 - `canBeConverted(to:)`. Legacy encoding repertoire and decomposed inputs.
 
@@ -310,7 +310,7 @@ Public probes whose golden the toolchain's Foundation does not match on Linux (F
 
   - `lengthOfBytes_mac_roman`
 
-- `data(using:allowLossyConversion:)`. Strict non-lossy ASCII conversion returns nil for the tested slice and generic receivers.
+- `data(using:allowLossyConversion:)`. Non-lossy ASCII receiver dispatch. The tested slice and generic receivers return nil in strict mode and emit fewer bytes in lossy mode.
 
   - `lengthOfBytes_non_lossy_ascii_receivers`
 

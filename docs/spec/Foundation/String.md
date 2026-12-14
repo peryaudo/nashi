@@ -1595,12 +1595,17 @@ With the mixed character-set and regex replacement bounds changes,
 `make conform FILTER=Foundation/String` exited 0 and reported
 **1058/1058 PASS** on the Nashi target.
 
-The current public conformance result and enabled failures are tracked by
-member and kind of text difference in [Known gaps](../../known-gaps.md#foundationstring).
+The target run after the switch to ICU and the vendored algorithms reported
+**917/1063 PASS (146 FAIL)**. All 477 probes on the branch’s public passing list
+for this area passed. [Known gaps](../../known-gaps.md#foundationstring) lists
+each of the 146 enabled failures by member and kind of text difference.
 
 The String change adds no whole-domain oracle tables. Japanese legacy encodings
 share the ICU decoder used by property lists, and locale separators and grouping
-widths come from the ICU number formatter.
+widths come from the ICU number formatter. Unlocalized comparison and search
+call the vendored swift-foundation algorithms. The String API supplies ranges
+and options to those algorithms and uses the shared Core Foundation text
+helpers and ICU for localized comparison and search.
 
 Main at `bd9328b78ae2` lists 496 protected String probes. The item branch has
 byte-identical sources and goldens for 477. The comparator judged all 19
