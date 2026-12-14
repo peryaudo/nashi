@@ -398,7 +398,7 @@ open class HTTPURLResponse: URLResponse, @unchecked Sendable {
             let pieces = extended.split(separator: "'", maxSplits: 2, omittingEmptySubsequences: false)
             if pieces.count == 3, pieces[0].lowercased() == "utf-8",
                let decoded = URLComponents(string: "#\(pieces[2])")?.fragment, !decoded.isEmpty {
-                return decoded
+                return decoded.decomposedStringWithCanonicalMapping
             }
         }
         return parameter("filename", in: parameters)

@@ -616,7 +616,9 @@ record only that the four names compile.
   - `;charset=utf-8` → (`nil`, `utf-8`);
   - `  text/css  ` → (`text/css`, `nil`): surrounding spaces are trimmed;
   - `multipart/form-data; boundary="a;b"` → (`multipart/form-data`, `nil`);
-  - the empty value → (`nil`, `nil`); `garbage` → (`garbage`, `nil`).
+  - the empty value → (`nil`, `nil`); `garbage` → (`garbage`, `nil`);
+  - `http_charset_precedence` returns the first charset when both parameters have nonempty
+    values, for UTF-8 and ISO-8859-1 in either order.
 - O13 (`http_content_type_missing`, second half of U12) an `HTTPURLResponse` with no header
   fields has `mimeType` and `textEncodingName` `nil` for each of the eleven URLs of U4, even
   `.txt` and `.json` paths: no type is guessed, and unlike O2 no `application/octet-stream`.
@@ -636,7 +638,9 @@ record only that the four names compile.
     component of the URL, with the MIME type's extension;
   - `filename*=UTF-8''%E2%9C%93.txt` → `✓.txt`; `FILENAME="up.txt"` → `up.txt`;
   - `filename="a\"b.txt"` → `a"b.txt` (the backslash escape is resolved);
-  - a header name that already has an extension never gets the MIME type's extension.
+  - a header name that already has an extension never gets the MIME type's extension;
+  - `http_disposition_precedence` selects the UTF-8 extended filename over the literal
+    filename in both orders, returning `cafe` followed by U+0301 and `.txt`.
 - O16 (`http_status_text_0` … `http_status_text_9`, `http_status_text_outside`, settles U15) the
   text of `localizedString(forStatusCode:)` for every code 0 through 999 and for `-1`, `1000`,
   `1001`, `Int.max`, `Int.min`, in the oracle's pinned locale. This is a table (R68): the goldens
@@ -793,10 +797,9 @@ Nothing recorded yet.
   For reason accessors, probe boxed NaN, infinity, fractions, and integers outside Int.
 - N12 O16 records the pinned English locale. To establish behavior in another locale, record
   at least a specific status, a generic status, and the empty result for status 600.
-- N13 O12 and O15 leave parameter precedence and quoting edges open. Probe duplicate
-  `charset` attributes and `filename` with `filename*` in both orders. The public
-  `http_charset_precedence` and `http_disposition_precedence` probes record the selected
-  encoding and filename. Quoted leading and trailing spaces and an extended filename
-  in a charset other than UTF-8 remain unprobed.
+- N13 Probe duplicate `charset` attributes with an empty first value, quoted filenames
+  with leading and trailing spaces, and an extended filename in a charset other than UTF-8.
+  Probe a literal filename with a precomposed accented character to check whether the
+  decomposition observed for an extended filename in O15 also applies to literal filenames.
 - N14 O3 always finds a URL path component or a host. Probe an empty relative URL and a
   hostless URL with an empty path to check the documented `unknown` fallback.
