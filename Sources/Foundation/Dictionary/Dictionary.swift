@@ -12,6 +12,9 @@ import ObjectiveC
 import FoundationEssentials
 internal import NashiRuntime
 
+public typealias FourCharCode = UInt32
+public typealias OSType = FourCharCode
+
 extension NSDictionary {
     /// D10: the keys and values of the other dictionary as the objects they are, without a
     /// conversion through Dictionary.
@@ -240,13 +243,11 @@ extension NSDictionary {
         Int(truncatingIfNeeded: integer(.systemNumber, "NSDictionary.fileSystemNumber()"))
     }
 
-    /// The pages give the result as OSType, the four-character code of 32 bits, which the
-    /// target does not name; UInt32 is that type.
-    public func fileHFSTypeCode() -> UInt32 {
-        UInt32(truncatingIfNeeded: integer(.hfsTypeCode, "NSDictionary.fileHFSTypeCode()"))
+    public func fileHFSTypeCode() -> OSType {
+        OSType(truncatingIfNeeded: integer(.hfsTypeCode, "NSDictionary.fileHFSTypeCode()"))
     }
 
-    public func fileHFSCreatorCode() -> UInt32 {
-        UInt32(truncatingIfNeeded: integer(.hfsCreatorCode, "NSDictionary.fileHFSCreatorCode()"))
+    public func fileHFSCreatorCode() -> OSType {
+        OSType(truncatingIfNeeded: integer(.hfsCreatorCode, "NSDictionary.fileHFSCreatorCode()"))
     }
 }

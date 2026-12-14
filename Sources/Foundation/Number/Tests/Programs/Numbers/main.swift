@@ -121,10 +121,10 @@ do {
     let range = NumbersRangeValue(NSValue(range: NSRange(location: 3, length: 9)))
     check(range.location == 3 && range.length == 9, "rangeValue by its selector")
     check((NumbersCopy(raw) as AnyObject) === (raw as AnyObject) && (NumbersCopy(NSNumber(value: 1.5)) as? NSNumber)?.doubleValue == 1.5, "copy answers with the value itself")
-    for name in ["decimalValue", "compare:", "initWithPointer:", "initWithRange:", "valueOf:"] {
+    for name in ["decimalValue", "initWithPointer:", "initWithRange:", "valueOf:"] {
         check(!NumbersResponds(NSNumber.self, name), "\(name) is no selector of a number")
     }
-    for name in ["initWithBytes:objCType:", "getValue:", "getValue:size:", "objCType", "isEqualToValue:", "copyWithZone:", "integerValue", "charValue", "isEqualToNumber:"] {
+    for name in ["initWithBytes:objCType:", "getValue:", "getValue:size:", "objCType", "isEqualToValue:", "copyWithZone:", "integerValue", "charValue", "isEqualToNumber:", "compare:"] {
         check(NumbersResponds(NSNumber.self, name), "\(name) is a selector of a number")
     }
 }

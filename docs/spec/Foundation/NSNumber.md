@@ -152,7 +152,7 @@ protocols on `NSNumber`.
   | `int64Value`, `uint64Value` | `longLongValue`, `unsignedLongLongValue` | yes |
   | `decimalValue` | `decimalValue` | no (`Decimal` is a Swift structure here) |
   | `description(withLocale:)` | `descriptionWithLocale:` | yes |
-  | `compare(_:)` | `compare:` | no (`ComparisonResult` is a Swift enumeration here) |
+  | `compare(_:)` | `compare:` | yes (see [NSDictionary](NSDictionary.md), S4) |
   | `NSNumber.isEqual(to:)` | `isEqualToNumber:` | yes |
   | `copy(with:)`, `isEqual(_:)`, `hash`, `description` | `copyWithZone:`, `isEqual:`, `hash`, `description` | yes |
 

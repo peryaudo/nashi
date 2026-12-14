@@ -6,8 +6,8 @@
 // the oracle did not answer follows CoreFoundation's number as Apple publishes it, in
 // ThirdParty/swift-corelibs-foundation (CFNumber.swift): the type a number is stored as, the
 // conversion of a floating-point value to an integer of 128 bits, and the hash. The selectors are
-// those of the Objective-C side of the pages; `decimalValue` and `compare(_:)` carry none, since
-// Decimal and ComparisonResult are Swift types that Objective-C cannot express here. The pages
+// those of the Objective-C side of the pages; `decimalValue` carries none because Decimal
+// is a Swift type that Objective-C cannot express here. The pages
 // spell the type of the `signed char` members CChar, which is Int8 on iOS; they are declared with
 // Int8, so that the overload does not depend on what CChar names on the host.
 //
@@ -325,7 +325,7 @@ open class NSNumber: NSValue, SharedInstanceInitializable, @unchecked Sendable {
     /// compared as doubles; a value that is not a number equals another such value and is below
     /// every number.
     @discardableResult
-    open func compare(_ otherNumber: NSNumber) -> ComparisonResult {
+    @objc(compare:) open func compare(_ otherNumber: NSNumber) -> ComparisonResult {
         func ordered<T: Comparable>(_ left: T, _ right: T) -> ComparisonResult {
             left < right ? .orderedAscending : (right < left ? .orderedDescending : .orderedSame)
         }

@@ -645,7 +645,8 @@ fact of the compiler, not of the pages, and the compiler decides what source can
   key) (a `Bool`).
 - S4. `keysSortedByValue(using: #selector(NSNumber.compare(_:)))` on NSNumber values and
   `#selector(NSString.compare(_:))` on string values: the keys in order. The goldens of
-  `s4_selector_numbers` and `s4_selector_strings` both record `["b", "c", "a"]`.
+  `s4_selector_numbers` and `s4_selector_strings` both record `["b", "c", "a"]`. The golden
+  of `s4_selector_numbers_responds` records that `NSNumber` responds to `compare:`.
 - S5. `keysSortedByValue(options: .concurrent, usingComparator:)` on 50 entries with distinct
   values: the keys in order.
 - S6. `keysOfEntries(passingTest:)` on `{"a": 1, "b": 2, "c": 3, "d": 4}` keeping even values: the
@@ -869,8 +870,9 @@ In `r1_round_trip` and `r2_mutable_kept` both reads yield equal dictionaries.
 The latter result is mutable even though the reader names only the base dictionary
 class. In `r3_disallowed_class` omitting the number class still gives a nonnil
 result without throwing. In `r4_unarchivedDictionary` the count and the value
-are both 1. See [NSCoding](NSCoding.md) K5, Y10, Y10a and Y15 for secure support,
-the keys and the archived classes.
+are both 1. The golden of `r5_nested_mutability` records a successful read with a mutable
+value under `"inner"` and an immutable value under `"plain"`. For secure support, keys and
+archived classes, see K5, Y10, Y10a and Y15 in [NSCoding](NSCoding.md).
 
 ### O: the option sets and the enumerator class
 
@@ -905,8 +907,9 @@ Where the three kinds of case of §7.6 step 4 lie for each symbol; the item name
 | `init(dictionary:)` (both) | C5 | B10 | X2 |
 | `init(dictionary:copyItems:)` | C6 | C7 | Q4 |
 | `init(dictionaryLiteral:)` | K3 | C3 | Y1 |
-| `init(contentsOf:)`, `init(contentsOfFile:)` | F5 | F6 | F8a |
-| `init(contentsOf:)` of `NSMutableDictionary` | F8 | F8a (the path form) | F8b |
+| `init(contentsOf:)`, `init(contentsOfFile:)` of `NSDictionary` | F5 | F6 | F8a |
+| `init(contentsOfFile:)` of `NSMutableDictionary` | F8a | Missing file needs a probe | Mutation after reading needs a probe |
+| `init(contentsOf:)` of `NSMutableDictionary` | F8 | Missing file through the URL initializer still needs a probe | F8b |
 | `init(contentsOf:error:)` | F1 | F7 | F1 |
 | `init(contentsOfURL:)` (both classes), `init(contentsOfURL:error:)` | K2 (refused) | — | — |
 | `init(coder:)` (both classes) | R1 | R3 | R2, R4, R5 |
@@ -926,6 +929,7 @@ Where the three kinds of case of §7.6 step 4 lie for each symbol; the item name
 | `keysOfEntries` (both) | S6 | S6 (stop) | S7 |
 | `write(to:)`, `write(to:atomically:)`, `write(toFile:atomically:)` | F1, F5 | F3, F4 | F2 |
 | the sixteen file-attribute accessors | F9 | F9 (empty), F10 | F11, F12 |
+| `FourCharCode`, `OSType` | Compile probes | The unsigned 32-bit endpoints need probes | Passing an HFS accessor result as `FourCharCode` needs a probe |
 | `description`, `description(withLocale:)`, `description(withLocale:indent:)` | T1 | T2, T4 | T3, T5, T10, T11 |
 | `_HasCustomAnyHashableRepresentation`, `_toCustomAnyHashable()` | B11 | B11 (equal, made apart) | B11 (mutated in a set) |
 | `descriptionInStringsFileFormat` | T6 | T6 (empty) | T6 (numbers) |
@@ -1018,12 +1022,6 @@ What the probe files of the area hold; nothing here is a statement about Apple's
 The compile probe `compile_NSMutableDictionary_init_contentsOf` reaches the inherited
 convenience initializer on the target.
 
-- **HFS codes.** The two HFS accessors return `UInt32` on the target. Their `api-docs`
-  declarations and compile probes spell the type `OSType`, so the target declares `OSType` and
-  `FourCharCode` as their entries do (D41).
-- **`compare:` of `NSNumber`.** `keysSortedByValue(using:)` with
-  `#selector(NSNumber.compare(_:))` works on the simulator (golden of `s4_selector_numbers`), so
-  an `NSNumber` answers that selector on the target too; `s4_selector_numbers_responds` asks the
-  same of `responds(to:)`. A check that requires the selector to be absent states the target's
-  present limitation (the selector table of `Foundation/NSNumber`), not Apple's behavior, and
-  the golden decides (PROMPT.md §3): the code and that expectation change, never the probe.
+- The HFS accessors return `OSType`, an alias of `FourCharCode` (D41).
+- `NSNumber.compare(_:)` exposes `compare:` to Objective-C, so selector-based sorting uses
+  the same comparison as a Swift call (S4).
