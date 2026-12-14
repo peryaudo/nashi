@@ -1297,6 +1297,24 @@ class StartRebaseTest(Scratch):
         self.assertIn(f'Landing found uncommitted changes in ["{leftover}"]', self.calls()[0]["task"])
         self.assertEqual(git(self.root, "show", f"{tip}:{leftover}"), "intended change\n")
 
+    def test_fix_blocks_on_existing_rebase_even_when_detached_head_contains_main(self):
+        prior, main = self.advance()
+        subprocess.run(["harness/item", "start", ITEM], cwd=self.root, check=True, capture_output=True)
+        stopped = subprocess.run(["git", "-C", self.wt, "rebase", "--exec", "false", "main"],
+                                 capture_output=True, text=True, timeout=10)
+        self.assertEqual(stopped.returncode, 1, stopped.stderr)
+        detached = git(self.wt, "rev-parse", "HEAD").strip()
+        subprocess.run(["git", "-C", self.wt, "merge-base", "--is-ancestor", main, detached], check=True)
+        result = self.run_kind("fix")
+        self.assertEqual((result["status"], result["reason"]), (
+            "blocked", "harness/preland-lints: a git rebase is already in progress in the item worktree",
+        ))
+        self.events_in_order(["rebase"])
+        self.assert_rebases((prior, prior))
+        self.assertEqual(git(self.wt, "rev-parse", "HEAD").strip(), detached)
+        self.assertTrue((self.wt / git(self.wt, "rev-parse", "--git-path", "rebase-merge").strip()).is_dir())
+        git(self.wt, "rebase", "--abort")
+
     def test_area_blocks_on_merge_driver_error_and_aborts_rebase(self):
         root = Path(self.root)
         write(root / ".gitattributes", f"{self.source} merge=fixture\n")

@@ -93,7 +93,7 @@ class Driver:
         return ref in self.start_git(".", "for-each-ref", "--format=%(refname)", ref).stdout.splitlines()
 
     def behind_main(self, directory):
-        return self.start_git(directory, "merge-base", "--is-ancestor", "main", "HEAD",
+        return self.start_git(directory, "merge-base", "--is-ancestor", "main", f"refs/heads/item/{self.slug}",
                               exits=(0, 1)).returncode == 1
 
     def branch_tip(self, directory):
