@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/AttributedString/u21_bridge_surrogate_trailing_only",
+  "records": [
+    {
+      "key": "scalars",
+      "kind": "value",
+      "value": [128578]
+    },
+    {
+      "key": "language",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "runLanguages",
+      "kind": "value",
+      "value": [null]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d33590043e8ea1aedbfff7d3086dae43ad4f021eb23e4dd79ef86be69de9d06a"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/AttributedString/markdown_interpreted_syntax_raw_values",
+  "records": [
+    {
+      "key": "rawType",
+      "kind": "value",
+      "value": "Int"
+    },
+    {
+      "key": "full",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "inlineOnly",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "inlineOnlyPreservingWhitespace",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "41defb4f19d643487c4c3be2c8ca8eaa75670ef2d6ebac3d6838cd53c5351878"
+}

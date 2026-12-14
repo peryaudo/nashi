@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/AttributedString/u22_replacement_number_nan_scoped",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": 4866
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f469dbb0a058c32349b2bc54f97c1f92c9702598d1eabd9ab3e93060602d38b5"
+}

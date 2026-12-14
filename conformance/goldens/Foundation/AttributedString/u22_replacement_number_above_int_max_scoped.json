@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/AttributedString/u22_replacement_number_above_int_max_scoped",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": 4866
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "31436ffcd4ab3515420958163d33dda5a7cf013a4aac8073bd5a33cb1b2686a6"
+}

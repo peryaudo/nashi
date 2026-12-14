@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/AttributedString/u1_description_lines_two_keys",
+  "records": [
+    {
+      "key": "opening",
+      "kind": "value",
+      "value": "sample {"
+    },
+    {
+      "key": "attributes",
+      "kind": "value",
+      "value": ["\tNSLanguage = fr", "\tNSReplacementIndex = 3"]
+    },
+    {
+      "key": "closing",
+      "kind": "value",
+      "value": "}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7bdc1d5c27dc6748f3dbf98d8f1924accf759055bdf8f6ea1c2422f007fcde0c"
+}

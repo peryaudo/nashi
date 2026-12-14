@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/AttributedString/markdown_failure_policy_raw_values",
+  "records": [
+    {
+      "key": "rawType",
+      "kind": "value",
+      "value": "Int"
+    },
+    {
+      "key": "throwError",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "returnPartiallyParsedIfPossible",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a728afc53efbf9152e9a64f7cf381d809c6407c33394d9013d9f3bbca8879230"
+}

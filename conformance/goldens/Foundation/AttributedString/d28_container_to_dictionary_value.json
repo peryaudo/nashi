@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/AttributedString/d28_container_to_dictionary_value",
+  "records": [
+    {
+      "key": "objectiveCValue",
+      "kind": "value",
+      "value": "value:42"
+    },
+    {
+      "key": "present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b1e8ab3b21229b6a09a295b16eea67cbc1856ececd25ecb2772a94bf47a13abe"
+}

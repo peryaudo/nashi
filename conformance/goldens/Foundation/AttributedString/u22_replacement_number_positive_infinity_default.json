@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/u22_replacement_number_positive_infinity_default",
+  "records": [
+    {
+      "key": "integer",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fcf64293b7c7fff54e8a11850d39e1c0345accd9ce6bd3ea782defcc5b43f37d"
+}

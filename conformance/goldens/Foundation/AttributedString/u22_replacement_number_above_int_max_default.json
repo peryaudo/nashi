@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/u22_replacement_number_above_int_max_default",
+  "records": [
+    {
+      "key": "integer",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5f4df42bf042970638de332057a0da39b8bba4755f9481bb290661c60ba45492"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/AttributedString/d28_dictionary_to_container_value",
+  "records": [
+    {
+      "key": "swiftValue",
+      "kind": "value",
+      "value": 37
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "82b4163beb87e57b3b84061db94f0d649f12248c1db8e536631dc14afc5e5567"
+}

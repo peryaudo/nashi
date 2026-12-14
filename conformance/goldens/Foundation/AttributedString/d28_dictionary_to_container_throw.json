@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/d28_dictionary_to_container_throw",
+  "records": [
+    {
+      "key": "error",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e2d52a6c402707fa5aafa860870574e1332ab2bba189110daef71879f69448e3"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/u23_nsrange_negative_length",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "71744416868eba6629bac3adea03b3429e6f20a606fb94be54bf82c599f10327"
+}

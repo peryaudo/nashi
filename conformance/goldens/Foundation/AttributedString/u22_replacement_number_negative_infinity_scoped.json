@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/AttributedString/u22_replacement_number_negative_infinity_scoped",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": 4866
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "17d505cb2c10a9b7e45ddc2ceb1aaee5bd8d02bd858a30cbde5a04ea3872625a"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/AttributedString/u1_description_lines_five_keys",
+  "records": [
+    {
+      "key": "opening",
+      "kind": "value",
+      "value": "sample {"
+    },
+    {
+      "key": "attributes",
+      "kind": "value",
+      "value": ["\tNSAlternateDescription = image", "\tNSImageURL = https://example.test/image", "\tNSLanguage = en", "\tNSLink = https://example.test/image", "\tNSReplacementIndex = 2"]
+    },
+    {
+      "key": "closing",
+      "kind": "value",
+      "value": "}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "081451f544273a8381835213df81b09b35aaaedf5e36bacbebfdde8ee2b51060"
+}

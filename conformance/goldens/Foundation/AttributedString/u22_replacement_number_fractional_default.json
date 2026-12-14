@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/u22_replacement_number_fractional_default",
+  "records": [
+    {
+      "key": "integer",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fc6a83cc148ce4d902685076caa1b5ca15b56edbf0e4838445498a50a7f555eb"
+}

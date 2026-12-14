@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/u22_replacement_number_nan_default",
+  "records": [
+    {
+      "key": "integer",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0bdfbc6caf40e2e7a9459f22863ae0b3327c2abe2051ba702b9e7c56bf675166"
+}

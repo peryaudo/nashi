@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/AttributedString/u22_replacement_number_fractional_scoped",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": 4866
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "712ba5de83481febc87f8e9be4136e144ea67854c6684eddb00ecca66073e7a3"
+}

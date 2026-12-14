@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/AttributedString/u21_bridge_surrogate_both_attributed",
+  "records": [
+    {
+      "key": "scalars",
+      "kind": "value",
+      "value": [128578]
+    },
+    {
+      "key": "language",
+      "kind": "value",
+      "value": "en"
+    },
+    {
+      "key": "runLanguages",
+      "kind": "value",
+      "value": ["en"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a563231f638dfa1f49efe2df4f3165ebc8b76c8c91ffe22cb150ebd4e49982b0"
+}
