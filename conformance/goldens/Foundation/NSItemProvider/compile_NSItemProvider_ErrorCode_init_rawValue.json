@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSItemProvider/compile_NSItemProvider_ErrorCode_init_rawValue",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7575d9da97da6ef3f32e88ebb1f3daba964d2918e153f6fd55b04ef9ff8b66a4"
+}
