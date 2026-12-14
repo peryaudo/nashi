@@ -331,6 +331,14 @@ say `null` for visionOS.
   path whose customization returns false. Assign once and record the new values in
   separate logs to tell whether either or both registrations receive the automatic change.
   Repeat with the typed registration first.
+  For each registration order, remove the first registration before assigning and record
+  the surviving observer's new values. The two logs tell whether automatic delivery
+  follows the surviving registration's setting or the original setting
+  (`u26_remove_string_first`, `u26_remove_typed_first`).
+  Also register a string observer for a two-component path before adding a typed
+  observer of its intermediate property whose customization returns false. Replace the
+  intermediate and record the new leaf numbers separately for both observers to see
+  whether each receives the automatic change (`u26_path_registration_first`).
 - U27. Assign through a dynamic setter on a class that overrides both public string
   notification methods and calls super. Record the hook calls and the observer's new
   values to tell whether automatic delivery goes through the overrides.
@@ -403,11 +411,9 @@ Probe IDs below refer to public goldens under `conformance/goldens/Foundation/KV
 
 ## Not probed
 
-- Automatic notification after removing the first of two registrations with opposing settings.
-  Register a typed observer with customization returning false, add a string observer for the
-  same key, invalidate the typed token, then assign. Repeat in reverse registration order and
-  remove the string observer before assigning. The implementation keeps the first setting while
-  the key still has registrations.
+- Automatic notification when the first registration involving a key comes from a
+  dependency of another observed key, followed by a typed registration whose customization
+  returns false.
 
 - Relative order across different observers. R65 requires separate observer logs, so the
   public probes leave relative order unspecified.
