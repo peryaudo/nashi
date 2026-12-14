@@ -495,10 +495,10 @@ from the crashing run. Recorder conversion errors are probe errors.
 
 Public probes compare two independently substituted copies with direct evaluation of the
 original template, and compare explicit substitution with direct evaluation using an
-\`NSNull\` binding. They also exercise ordered array filtering and in-place set filtering with
+`NSNull` binding. They also exercise ordered array filtering and in-place set filtering with
 substituted predicates, a compound built from comparison expressions, and a subquery count
 at and around its equality boundary. The protected set also covers independent bindings and
-array filtering with a bound predicate. See \`conformance/holdout/\`.
+array filtering with a bound predicate. See `conformance/holdout/`.
 
 ## Not probed
 
