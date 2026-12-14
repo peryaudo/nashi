@@ -3186,6 +3186,13 @@ sys.exit(1)
         write(self.path / script, "pass\n")
         git(self.root, "add", "--", script)
         git(self.root, "commit", "-qm", "add passing dispatch test replay")
+        d = self.dispatcher
+        d.write_json(d.path("control.json"), {"paused": True})
+        d.event("dispatcher-started")
+        loop = d.Loop()
+        with patch.object(loop, "start_monitor"):
+            loop.tick()
+
         report = CheckSignatureTest.check([(command, f"FAIL: {case}")])
         result = self.run_reports([report, report])
         self.assertEqual(result["status"], "blocked", result)
@@ -3198,14 +3205,13 @@ sys.exit(1)
                                     capture_output=True, text=True, check=True, timeout=10)
         self.assertNotIn(command, json.loads(quarantine.stdout))
 
-        d = self.dispatcher
-        d.write_json(d.path("control.json"), {"paused": True})
-        loop = d.Loop()
         with patch.object(loop, "start_monitor"):
             loop.tick()
             self.assertFalse(loop.memory["alarms"])
             ledger.write_bytes(second_line)
             loop.tick()
+            standing, = loop.memory["alarms"].values()
+            self.assertEqual(standing["kind"], "varying-unrecorded")
             loop.tick()
             ledger.write_bytes(first_line + second_line)
             loop.tick()
