@@ -153,20 +153,28 @@ outside the condition that names Apple's framework build (which the target does 
    forms, `isUbiquitousItem(at:)`, `replaceItemAt(_:withItemAt:backupItemName:options:)`,
    `setUbiquitous(_:itemAt:destinationURL:)`, `startDownloadingUbiquitousItem(at:)` and
    `url(forUbiquityContainerIdentifier:)`.
-6. Not yet declared on the target, although each has a current entry with a compile probe named.
-   Their signatures need types that this memo does not find on the target: `NSFileVersion`,
-   `NSFileProviderService`, `NSFileProviderServiceName`, `NSFileManagerResumeSyncBehavior`,
-   `NSFileManagerUploadLocalVersionConflictPolicy`, `AutoreleasingUnsafeMutablePointer`,
-   `FileManager.VolumeEnumerationOptions`, the message protocols of the notification center, and
-   `NSCopying` as a Swift protocol. The members are `ubiquityIdentityToken`,
+6. The repaired declaration inventory also records `ubiquityIdentityToken`,
    `trashItem(at:resultingItemURL:)`,
    `replaceItem(at:withItemAt:backupItemName:options:resultingItemURL:)`,
    `url(forPublishingUbiquitousItemAt:expiration:)`,
    `mountedVolumeURLs(includingResourceValuesForKeys:options:)`,
-   `getFileProviderServicesForItem(at:completionHandler:)`, the four sync members of iOS 26, and
-   the types `VolumeEnumerationOptions` and `UbiquityIdentityDidChangeMessage`. The implementer
-   declares them with `nashiUnimplemented` bodies together with the types they need.
-   `init(authorization:)`, `homeDirectoryForCurrentUser`, `homeDirectory(forUser:)`,
+   `fetchLatestRemoteVersionOfItem(at:completionHandler:)`, and
+   `pauseSyncForUbiquitousItem(at:completionHandler:)`. These declarations use
+   `nashiUnimplemented` bodies. The target declares the nominal types
+   `VolumeEnumerationOptions`, `UbiquityIdentityDidChangeMessage`, and
+   `NSFileVersion` from the inventory. The option and message types still need
+   their members and conformances transcribed. The mounted-volume declaration
+   accepts its documented default argument.
+7. Three declaration probes still require types that have no entries in the API
+   inventory. Their member pages specify the signatures, including these types:
+
+   | FileManager member | Missing inventory entries |
+   | --- | --- |
+   | `getFileProviderServicesForItem(at:completionHandler:)` | `NSFileProviderServiceName`, `NSFileProviderService` |
+   | `resumeSyncForUbiquitousItem(at:with:completionHandler:)` | `NSFileManagerResumeSyncBehavior` |
+   | `uploadLocalVersionOfUbiquitousItem(at:withConflictResolutionPolicy:completionHandler:)` | `NSFileManagerUploadLocalVersionConflictPolicy` |
+
+8. `init(authorization:)`, `homeDirectoryForCurrentUser`, `homeDirectory(forUser:)`,
    `unmountVolume(at:options:completionHandler:)` and `UnmountOptions` are unavailable on iOS
    (no iOS version on their pages), and the eight members of "Deprecated Methods" on D-type
    are deprecated. Entries of either group are not current, so they name no compile probe and
@@ -1656,3 +1664,11 @@ implemented classification. The build failure recorded for
 record lock could not be opened.
 After correcting the caller, the focused target rerun of
 `subpaths_symlink_argument` reported `1/1 PASS` and exited with status 0.
+
+After adding the declarations supported by the repaired inventory, the target
+judge reported `Foundation/FileManager: public 364/367 PASS (3 FAIL)` and
+exited with status 2. The three failures were build errors in the compile
+probes for the File Provider service lookup, resuming sync, and uploading a
+local version. Their signatures require the inventory entries listed under
+"What Nashi declares". The judge could not open the shared compile-failure
+record lock.
