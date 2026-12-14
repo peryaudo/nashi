@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/positional_week_month_other",
+  "records": [
+    {
+      "key": "s1000000",
+      "kind": "value",
+      "value": "1w 4d"
+    },
+    {
+      "key": "monthDay",
+      "kind": "value",
+      "value": "3mo 0w 2d"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f576b2805a73c4a13850fcc21971ae2d8a317e02aeb0d153c3f0ccced87afa12"
+}

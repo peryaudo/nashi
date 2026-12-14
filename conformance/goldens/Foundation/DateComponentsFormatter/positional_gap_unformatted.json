@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/positional_gap_unformatted",
+  "records": [
+    {
+      "key": "units",
+      "kind": "value",
+      "value": 160
+    },
+    {
+      "key": "style",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "641b726c982e1fc02d196a27f5988269ace6727bb78d71c33a4dfad1f1867f46"
+}

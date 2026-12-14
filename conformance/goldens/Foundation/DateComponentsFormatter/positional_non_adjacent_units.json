@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/positional_non_adjacent_units",
+  "records": [
+    {
+      "key": "units",
+      "kind": "value",
+      "value": 160
+    },
+    {
+      "key": "s3725",
+      "kind": "value",
+      "value": "1h 125s"
+    },
+    {
+      "key": "dayMinute",
+      "kind": "value",
+      "value": "1d 61m"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c8a9a2827c09302dc5e4998f1a32bff03cb7bcd29186a7d7174771f74ace4f2c"
+}

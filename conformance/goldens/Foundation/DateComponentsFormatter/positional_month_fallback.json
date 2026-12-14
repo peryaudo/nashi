@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/positional_month_fallback",
+  "records": [
+    {
+      "key": "s2678400",
+      "kind": "value",
+      "value": "1mo 0w 0d 0:00:00"
+    },
+    {
+      "key": "s34560000",
+      "kind": "value",
+      "value": "13mo 0w 4d 0:00:00"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "46fcce302ca184bc877c2b68646ea01046259f90d217c42e310ce46d9faf79d9"
+}

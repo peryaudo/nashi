@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/positional_day_components",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": "1y 2mo 0w 3d"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "91cb9bdc788c4870bc1b93db29ae3d89b41513dd13d47fac89cb7790094de94e"
+}

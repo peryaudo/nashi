@@ -1,0 +1,98 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/zero_amount_other_units_pad",
+  "records": [
+    {
+      "key": "positional_interval",
+      "kind": "value",
+      "value": "0d 00:00"
+    },
+    {
+      "key": "positional_components",
+      "kind": "value",
+      "value": "0d 00:00"
+    },
+    {
+      "key": "positional_empty",
+      "kind": "value",
+      "value": "0d 00:00"
+    },
+    {
+      "key": "abbreviated_interval",
+      "kind": "value",
+      "value": "0d 0h 0m"
+    },
+    {
+      "key": "abbreviated_components",
+      "kind": "value",
+      "value": "0d 0h 0m"
+    },
+    {
+      "key": "abbreviated_empty",
+      "kind": "value",
+      "value": "0d 0h 0m"
+    },
+    {
+      "key": "short_interval",
+      "kind": "value",
+      "value": "0 days, 0 hr, 0 min"
+    },
+    {
+      "key": "short_components",
+      "kind": "value",
+      "value": "0 days, 0 hr, 0 min"
+    },
+    {
+      "key": "short_empty",
+      "kind": "value",
+      "value": "0 days, 0 hr, 0 min"
+    },
+    {
+      "key": "full_interval",
+      "kind": "value",
+      "value": "0 days, 0 hours, 0 minutes"
+    },
+    {
+      "key": "full_components",
+      "kind": "value",
+      "value": "0 days, 0 hours, 0 minutes"
+    },
+    {
+      "key": "full_empty",
+      "kind": "value",
+      "value": "0 days, 0 hours, 0 minutes"
+    },
+    {
+      "key": "spellOut_interval",
+      "kind": "value",
+      "value": "zero days, zero hours, zero minutes"
+    },
+    {
+      "key": "spellOut_components",
+      "kind": "value",
+      "value": "zero days, zero hours, zero minutes"
+    },
+    {
+      "key": "spellOut_empty",
+      "kind": "value",
+      "value": "zero days, zero hours, zero minutes"
+    },
+    {
+      "key": "brief_interval",
+      "kind": "value",
+      "value": "0days 0hr 0min"
+    },
+    {
+      "key": "brief_components",
+      "kind": "value",
+      "value": "0days 0hr 0min"
+    },
+    {
+      "key": "brief_empty",
+      "kind": "value",
+      "value": "0days 0hr 0min"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "29e574a985b5bcf1d2713e77e6a939327c68e73b46a661f66fa5b67df58a1ef1"
+}
