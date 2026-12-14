@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/fromTo_positional_gap",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "1:02:05"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6f552328df80ea3429ac034d78cc9a59a66a2303fcdc2ed4a1eb6669b88c104a"
+}
