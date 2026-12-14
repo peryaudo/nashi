@@ -803,7 +803,7 @@ def check_long_run_evidence(done, scratch, script):
                 if stream.read(len(expected) + 1) != expected:
                     return "fails", f"unexpected contents in long-run {name} file"
         except OSError as error:
-            return "undetermined", f"could not read long-run {name} file: {error.strerror}"
+            return "fails", f"could not read long-run {name} file: {error.strerror}"
     return "works", "Codex start and later wait agreed with the run's exit status and output"
 
 
@@ -868,7 +868,7 @@ def run_long_run_check(scratch):
                     reason += "\n" + output.strip()[-2000:]
             status = "fails"
         except OSError as error:
-            status, reason = "undetermined", f"could not run the Codex session: {error}"
+            status, reason = "fails", f"could not run the Codex session: {error}"
         else:
             status, reason = check_long_run_evidence(done, scratch, script)
             if status == "works" and [child.returncode for child, _ in diagnostics.launches] != [7]:
@@ -898,7 +898,7 @@ def long_run_verdict():
     except SessionStopped:
         status, reason = "undetermined", "the Codex session was stopped by a signal"
     except (ContinuationFailed, RuntimeError, OSError, subprocess.SubprocessError, SystemExit) as error:
-        status, reason = "undetermined", f"could not complete the Codex session check: {error}"
+        status, reason = "fails", f"could not complete the Codex session check: {error}"
     return status, reason
 
 

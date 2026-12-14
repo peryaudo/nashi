@@ -88,8 +88,8 @@ one JSON line with string fields `status` and `reason`.
 - `works` (exit 0) allows review and landing for the checked commit.
 - `fails` (exit 1) returns the printed result to the implementer for repair.
   The same failure three times in a row ends the run `stuck`.
-- `undetermined` (exit 75) means an external cause such as a usage limit, a
-  stopped session, or a scratch setup failure prevented a verdict. The run ends `blocked`.
+- `undetermined` (exit 75) means a usage limit, a stop signal, or another
+  external cause prevented a verdict. The run ends `blocked`.
 
 Failed checks and dirty watched-path reports share a limit of eight per item
 run. The eighth ends the run `stuck` with the latest diagnostic.
