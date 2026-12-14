@@ -600,6 +600,13 @@ class Item:
             return None
         return None if remaining else answer
 
+    def landing_error(self, tool, result, output=None):
+        reason = f"{tool}: {result['reason']}" + (": " + output if output else "")
+        if result.get("cause") in ("git-lock", "rebase-in-progress", "merge-driver"):
+            self.planner.update(status="blocked", reason=reason)
+            self.finish("blocked", reason)
+        self.stuck(reason)
+
     def preland(self):
         """harness/preland-lints.md, version 1. Only a clean lint run opens a landing."""
         ran = self.run(".", f"harness/preland-lints {self.item}", True)
@@ -612,7 +619,7 @@ class Item:
             output = None
         status, code = land.get("status"), ran["exit"]
         if status == "error" and code == 2 and text(land.get("reason")):
-            self.stuck(f"harness/preland-lints: {land['reason']}" + (": " + output if output else ""))
+            self.landing_error("harness/preland-lints", land, output)
         if status == "failed" and code == 1 and output:
             return code, land
         if status == "passed" and code == 0 and output:
@@ -672,6 +679,8 @@ class Item:
             status = land.get("status", "undefined")
             if status == "merged":
                 self.finish("landed", land["commit"])
+            if status == "error" and code == 1 and text(land.get("reason")):
+                self.landing_error("harness/land", land)
             if status == "dirty":
                 if code != 1 or not valid_paths(land, self.item):
                     self.stuck("invalid dirty report from harness/land")

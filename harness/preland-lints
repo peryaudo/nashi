@@ -28,32 +28,6 @@ def regular(name):
     return str(path)
 
 
-def rebase(root, item):
-    status = subprocess.check_output(["git", "status", "--porcelain=v1", "-z", "--no-renames", "--untracked-files=all"],
-                                     stderr=subprocess.PIPE)
-    if status:
-        land = runpy.run_path(regular(root / "harness/land"))
-        paths, protected = land["dirty_paths"](root, item, status)
-        return report(1, "dirty", item=item, paths=paths, protected=protected)
-
-    done = subprocess.run(["git", "rebase", "main"], capture_output=True)
-    if done.returncode == 0:
-        return None
-
-    unmerged = subprocess.check_output(["git", "diff", "--no-renames", "--name-only", "-z", "--diff-filter=U"],
-                                       stderr=subprocess.PIPE)
-    if unmerged:
-        subprocess.run(["git", "rebase", "--abort"], capture_output=True, check=True)
-        land = runpy.run_path(regular(root / "harness/land"))
-        paths = os.fsdecode(unmerged).split("\0")[:-1]
-        protected = any(land["PROTECTED"].match(p) for p in paths)
-        # Apply the same redaction as a dirty report before logging any paths.
-        paths, _ = land["dirty_paths"](root, item, b"".join(b"UU " + os.fsencode(p) + b"\0" for p in paths))
-        return report(1, "conflict", item=item, paths=paths, protected=protected)
-
-    return report(2, "error", reason=f"git rebase main failed (exit {done.returncode})")
-
-
 def main(item):
     root = Path(__file__).resolve().parent.parent
     slug = item.replace("/", "_")
@@ -62,12 +36,21 @@ def main(item):
         raise ValueError(f"missing item worktree: {wt}")
     regular(wt / ".git")
     os.chdir(wt)
+    land = runpy.run_path(regular(root / "harness/land"))
+    if land["rebase_in_progress"](wt):
+        status, fields = land["existing_rebase"]()
+        return report(2, status, **fields)
     branch = subprocess.check_output(["git", "symbolic-ref", "--short", "HEAD"], text=True, stderr=subprocess.PIPE)
     if branch.strip() != "item/" + slug:
         raise ValueError(f"wrong branch in {wt}")
-    stopped = rebase(root, item)
-    if stopped is not None:
-        return stopped
+    status = subprocess.check_output(["git", "status", "--porcelain=v1", "-z", "--no-renames",
+                                      "--untracked-files=all"], stderr=subprocess.PIPE)
+    if status:
+        paths, protected = land["dirty_paths"](root, item, status)
+        return report(1, "dirty", item=item, paths=paths, protected=protected)
+    if stopped := land["rebase"](root, wt, item):
+        status, fields = stopped
+        return report(1 if status == "conflict" else 2, status, item=item, **fields)
 
     build = wt / ".build"
     build.mkdir(exist_ok=True)

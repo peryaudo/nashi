@@ -13,7 +13,13 @@ It prints one JSON object on one line. The exit code and `status` must agree.
 | 1 | `failed` | At least one lint exited 1 and the rest exited 0 or 1. Apply the repeat rule below before sending `output` to a fresh implementer and reviewing the repair. |
 | 1 | `conflict` | After aborting the rebase, report `item`, `paths` and `protected`. Count this with conflicts from landing (ADR-0105). |
 | 1 | `dirty` | Tracked changes or untracked files stopped the command before rebase and linting. Handle `item`, `paths` and `protected` as in [landing result version 1](land-result.md). |
-| 2 | `error` | Stop the item as stuck with `reason` and, when available, `output`. A lint exit outside 0 and 1 takes precedence over any lint findings. |
+| 2 | `error` | Report `reason` and, when available, `output`. A lint exit outside 0 and 1 takes precedence over any lint findings. |
+
+Rebase errors use the cleanup, bounded and redacted diagnostics, and
+`cause` rules in [landing result version 1](land-result.md). The flow
+ends `blocked` for `git-lock`, `rebase-in-progress` or `merge-driver`
+and gives the planner the reason. Other errors end `stuck` with the
+reason and, when available, the output path.
 
 `output` is the absolute path of a fresh file under the item's `.build/`.
 It records each command, exit status and combined standard output and error.

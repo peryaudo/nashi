@@ -7,7 +7,7 @@ harness/commit-main, rebase once more and fast-forward main; `make check` is not
 A dirty root gets up to 30 seconds to become clean, with the lock released between attempts. Then
 the worktree and the branch are removed and main is pushed. Prints one JSON line:
 {"status", "item", "commit", "phases": {"build_s", "unit_s", "lint_s", "probes_s"}, ...} with
-status merged | dirty | conflict | judge-changed | check-failed | root-dirty; dirty and conflict give
+status merged | dirty | conflict | error | judge-changed | check-failed | root-dirty; dirty and conflict give
 "paths" and whether one is "protected" (harness/land-result.md, version 1), a failed
 check the "output" file. A merge can carry a "warning" if cleanup failed and a "push"
 diagnostic if pushing failed. Exit status 0 only for merged.
@@ -19,6 +19,7 @@ import re
 import runpy
 import subprocess
 import sys
+import tempfile
 import time
 
 ROOT_WAIT_S = 30
@@ -66,6 +67,144 @@ def dirty_paths(root, item, status):
     return sorted(paths), protected
 
 
+PRIVATE_PATH = re.compile(
+    r"""(?i)(conformance/(?:holdout|goldens/_holdout)(?:/[A-Za-z0-9_+-]+){0,2}|oracle/queue)(?=[/\s'"\\:]|$).*"""
+)
+LOCKED = re.compile(
+    r"""^(?:fatal|error): (?:update_ref failed for ref .*?: )?(?:[Uu]nable to create |cannot lock ref ).*"""
+    r"""(?:\.lock['"]?: File exists\.?|: is at [0-9a-f]+ but expected [0-9a-f]+)\s*$"""
+)
+
+
+def diagnostic(data):
+    lines = os.fsdecode(data).replace("\0", "\\0").splitlines()
+    safe = [PRIVATE_PATH.sub(r"\1 [redacted]", line) for line in lines[-16:]]
+    return "\n".join(safe).strip()[-2048:]
+
+
+def rebase_in_progress(wt):
+    return any(os.path.lexists(os.path.join(wt, git(wt, "rev-parse", "--git-path", name).stdout.rstrip("\n")))
+               for name in ("rebase-merge", "rebase-apply"))
+
+
+def existing_rebase():
+    return "error", dict(reason="a git rebase is already in progress in the item worktree",
+                         cause="rebase-in-progress")
+
+
+def merge_driver_exit(trace):
+    # Trace2 supplies the child exit code that Git omits from its diagnostic.
+    pending = set()
+    exit_code = None
+    with open(trace, encoding="utf-8") as stream:
+        sid = json.loads(next(stream))["sid"]
+        for line in stream:
+            event = json.loads(line)
+            if event["sid"] != sid:
+                continue
+            kind = event["event"]
+            if kind == "child_start" and event.get("child_class") == "?" and event.get("use_shell"):
+                pending.add(event["child_id"])
+            elif kind == "child_exit":
+                child = event["child_id"]
+                exit_code = event["code"] if child in pending else None
+                pending.discard(child)
+            elif kind == "error" and event.get("msg") == "failed to execute internal merge":
+                return exit_code
+    return None
+
+
+def restore_head(wt, head, tip):
+    current = git(wt, "symbolic-ref", "-q", "HEAD", check=False, binary=True)
+    if current.returncode not in (0, 1):
+        return "could not read HEAD after aborting the rebase", current
+    if current.returncode == 0 and current.stdout != head:
+        return "HEAD points to a different branch after aborting the rebase", None
+    ref = os.fsdecode(head).rstrip("\n")
+    resolved = git(wt, "rev-parse", ref, check=False, binary=True)
+    if resolved.returncode:
+        return "could not verify the original branch tip", resolved
+    if resolved.stdout.strip() != tip:
+        return "the original branch tip changed during the rebase", None
+    if current.returncode == 0:
+        return None
+    # A held branch ref can leave HEAD detached at the replayed commit after Git's abort.
+    # Restore the checkout without writing the branch ref or removing its lock.
+    checkout = git(wt, "checkout", "--detach", os.fsdecode(tip), check=False, binary=True)
+    if checkout.returncode:
+        return "could not check out the original commit", checkout
+    attached = git(wt, "symbolic-ref", "HEAD", ref, check=False, binary=True)
+    if attached.returncode:
+        return "could not reattach HEAD", attached
+    return None
+
+
+def rebase(root, wt, item):
+    # An operation already present belongs to its caller.
+    if rebase_in_progress(wt):
+        return existing_rebase()
+    head = git(wt, "symbolic-ref", "-q", "HEAD", check=False, binary=True)
+    if head.returncode not in (0, 1):
+        return "error", dict(reason="could not read the original HEAD: " + diagnostic(head.stderr))
+    tip = git(wt, "rev-parse", "HEAD", binary=True).stdout.strip()
+    with tempfile.TemporaryDirectory(prefix="nashi-rebase-") as temp:
+        trace = os.path.join(temp, "trace")
+        done = subprocess.run(["git", "-C", wt, "rebase", "main"], capture_output=True,
+                              env=dict(os.environ, LC_ALL="C", GIT_TRACE2_EVENT=trace))
+        if not done.returncode:
+            return None
+
+        stderr = os.fsdecode(done.stderr).splitlines()
+        already_running = any(line.startswith("fatal: It seems that there is already a rebase-")
+                              for line in stderr)
+        abort = None
+        restoration = None
+        unmerged = None
+        if not already_running:
+            unmerged = git(wt, "diff", "--no-renames", "--name-only", "-z", "--diff-filter=U",
+                           check=False, binary=True)
+        if not already_running and rebase_in_progress(wt):
+            abort = git(wt, "rebase", "--abort", check=False, binary=True)
+            if not abort.returncode and head.returncode == 0:
+                restoration = restore_head(wt, head.stdout, tip)
+        if unmerged and unmerged.returncode == 0 and unmerged.stdout and abort and not abort.returncode and not restoration:
+            paths = os.fsdecode(unmerged.stdout).split("\0")[:-1]
+            protected = any(PROTECTED.match(path) for path in paths)
+            safe, _ = dirty_paths(root, item, b"".join(b"UU " + os.fsencode(p) + b"\0" for p in paths))
+            return "conflict", dict(paths=safe, protected=protected or set(safe) != set(paths))
+
+        reason = f"git rebase main failed (exit {done.returncode})"
+        if restoration:
+            problem, recovery = restoration
+            reason += "\n" + problem
+        else:
+            recovery = None
+        for label, result in (("rebase", done), ("diff", unmerged), ("abort", abort), ("restore HEAD", recovery)):
+            if result is None or not result.returncode:
+                continue
+            if label != "rebase":
+                reason += f"\ngit {label} failed (exit {result.returncode})"
+            for channel in ("stderr", "stdout"):
+                if tail := diagnostic(getattr(result, channel)):
+                    reason += f"\n{label} {channel}:\n{tail}"
+        fields = dict(reason=reason)
+        if restoration or (unmerged and unmerged.returncode) or (abort and abort.returncode):
+            return "error", fields
+        if already_running:
+            fields["cause"] = "rebase-in-progress"
+        elif any(LOCKED.fullmatch(line) for line in stderr):
+            fields["cause"] = "git-lock"
+        elif "error: failed to execute internal merge" in stderr:
+            try:
+                code = merge_driver_exit(trace)
+                if code is not None and code > 128:
+                    fields["cause"] = "merge-driver"
+                    fields["reason"] += f"\nCustom merge driver exited {code}"
+            except (OSError, ValueError, KeyError, TypeError, StopIteration):
+                fields["reason"] += "\nGit Trace2 did not provide a readable merge-driver exit status"
+        return "error", fields
+
+
 def main():
     if len(sys.argv) != 2:
         sys.exit("usage: harness/land <id>")
@@ -84,13 +223,6 @@ def main():
         paths = git(wt, "diff", "--no-renames", "--name-only", "-z", *args).stdout
         return [path for path in paths.split("\0") if path]
 
-    def rebase():
-        if git(wt, "rebase", "main", check=False).returncode == 0:
-            return None
-        paths = changed_paths("--diff-filter=U")
-        git(wt, "rebase", "--abort", check=False)
-        return {"paths": paths, "protected": any(PROTECTED.match(path) for path in paths)}
-
     def lock_main(lock, retry):
         if not retry:
             fcntl.flock(lock, fcntl.LOCK_EX)
@@ -104,13 +236,16 @@ def main():
 
     if os.path.realpath(os.getcwd()).startswith(os.path.realpath(wt)) or not os.path.isdir(wt):
         sys.exit("land: run it from the root checkout, for an item that has a worktree")
+    if rebase_in_progress(wt):
+        status, fields = existing_rebase()
+        return end(status, **fields)
     status = git(wt, "status", "--porcelain=v1", "-z", "--no-renames", "--untracked-files=all", binary=True).stdout
     if status:
         paths, protected = dirty_paths(root, item, status)
         return end("dirty", paths=paths, protected=protected)
-    conflict = rebase()
-    if conflict:
-        return end("conflict", **conflict)
+    if stopped := rebase(root, wt, item):
+        status, fields = stopped
+        return end(status, **fields)
     changed = changed_paths("main...HEAD")
     backlog = git(root, "cat-file", "blob", "refs/heads/main:BACKLOG.md").stdout
     kinds = re.findall(r"^- \[.\] (\S+) %s( |$)" % re.escape(item), backlog, re.M)
@@ -132,9 +267,9 @@ def main():
     while True:
         with open(os.path.join(root, ".git", "nashi-main.lock"), "w") as lock:
             if lock_main(lock, retry=deadline is not None):
-                conflict = rebase()
-                if conflict:
-                    return end("conflict", **conflict)
+                if stopped := rebase(root, wt, item):
+                    status, fields = stopped
+                    return end(status, **fields)
                 if not git(root, "status", "--porcelain").stdout.strip():
                     git(root, "merge", "-q", "--ff-only", branch)
                     answer["commit"] = git(root, "rev-parse", "--short", "HEAD").stdout.strip()

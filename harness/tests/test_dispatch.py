@@ -1588,7 +1588,8 @@ from pathlib import Path
 if __name__ != "__main__":
     # Pre-landing checks import the real path rules without attempting a landing.
     land = runpy.run_path(str(Path(__file__).with_name("real-land")))
-    dirty_paths, PROTECTED = land["dirty_paths"], land["PROTECTED"]
+    for name in ("dirty_paths", "rebase_in_progress", "existing_rebase", "rebase"):
+        globals()[name] = land[name]
 else:
     path = Path(".git/land-failures")
     failures = json.loads(path.read_text())
@@ -1955,6 +1956,28 @@ if [ "$lines" -le {failures} ]; then exit 1; fi
         write(Path(self.root, "harness/preland-lints"), "#!/bin/sh\necho missing >&2\n", 0o755)
         self.assertEqual(self.assert_lint_stopped(), "harness/preland-lints gave no valid result: exit 0: missing")
 
+    def test_preland_rebase_error_blocks_with_the_planner_message(self):
+        reason = "error: could not lock the index"
+        payload = json.dumps(dict(status="error", reason=reason, cause="git-lock"))
+        write(Path(self.root, "harness/preland-lints"), f"#!/bin/sh\necho '{payload}'\nexit 2\n", 0o755)
+        result = self.flow(self.kind, dict(ARGS, kind=self.kind))
+        message = "harness/preland-lints: " + reason
+        self.assertEqual((result["status"], result["reason"]), ("blocked", message))
+        self.assertEqual(result["forPlanner"]["reason"], message)
+        self.assertNotIn(f"shell start [.] harness/land {ITEM}\n", (self.run_dir / "log").read_text())
+
+    def test_land_rebase_error_blocks_with_the_planner_message(self):
+        reason = "error: failed to execute internal merge"
+        result = self.run_item([dict(status="error", reason=reason, cause="merge-driver")])
+        message = "harness/land: " + reason
+        self.assertEqual((result["status"], result["reason"]), ("blocked", message))
+        self.assertEqual(result["forPlanner"]["reason"], message)
+
+    def test_other_land_rebase_error_sticks_with_its_message(self):
+        reason = "fatal: invalid upstream 'main'"
+        result = self.run_item([dict(status="error", reason=reason)])
+        self.assertEqual((result["status"], result["reason"]), ("stuck", "harness/land: " + reason))
+
     def test_two_success_lines_do_not_authorize_landing(self):
         line = '{"status":"passed","output":"lints.out"}'
         write(Path(self.root, "harness/preland-lints"), f"#!/bin/sh\necho '{line}'\necho '{line}'\n", 0o755)
@@ -2236,6 +2259,101 @@ class LandingTest(Scratch):
         self.assertEqual((ran.returncode, ran.stderr), (code, ""), ran.stdout)
         line, = ran.stdout.splitlines()
         return json.loads(line)
+
+    def assert_rebase_error(self, tool, cause, expected_lines):
+        wt = Path(self.root, ".worktrees/Foundation_Demo")
+        tip = git(wt, "rev-parse", "HEAD")
+        branch = git(wt, "symbolic-ref", "HEAD")
+        ran = subprocess.run([f"harness/{tool}", ITEM], cwd=self.root, env=scratch_env(),
+                             capture_output=True, text=True, timeout=10)
+        self.assertEqual((ran.returncode, ran.stderr), (2 if tool == "preland-lints" else 1, ""), ran.stdout)
+        answer = json.loads(ran.stdout)
+        self.assertEqual((answer["status"], answer.get("cause")), ("error", cause), answer)
+        for line in expected_lines:
+            self.assertIn(line, answer["reason"].splitlines())
+        self.assertEqual(git(wt, "symbolic-ref", "HEAD"), branch)
+        self.assertEqual(git(wt, "rev-parse", branch.strip()), tip)
+        self.assertEqual(git(wt, "status", "--porcelain"), "")
+        for name in ("rebase-merge", "rebase-apply"):
+            path = git(wt, "rev-parse", "--git-path", name).strip()
+            self.assertFalse((wt / path).exists())
+        return answer["reason"]
+
+    def test_rebase_driver_error_aborts_and_reports_both_streams(self):
+        wt = Path(self.root, ".worktrees/Foundation_Demo")
+        write(Path(self.root, ".gitattributes"), "Sources/demo.txt merge=fixture\n")
+        write(Path(self.root, "Sources/demo.txt"), "upstream\n")
+        git(self.root, "add", "--", ".gitattributes", "Sources/demo.txt")
+        git(self.root, "commit", "-qm", "change file on main", "--", ".gitattributes", "Sources/demo.txt")
+        script = Path(self.root, ".git/fixture-driver")
+        write(script, f"""#!/bin/sh
+echo too-early
+for i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16; do echo padding; done
+echo 'driver stdout'
+echo 'driver stderr' >&2
+echo 'driver path {HELD}' >&2
+exit 129
+""", 0o755)
+        git(wt, "config", "merge.fixture.driver", shlex.quote(str(script)))
+        for tool in ("preland-lints", "land"):
+            with self.subTest(tool=tool):
+                reason = self.assert_rebase_error(tool, "merge-driver", [
+                    "driver stdout", "driver stderr", "error: failed to execute internal merge",
+                    f"driver path {os.path.dirname(HELD)} [redacted]", "Custom merge driver exited 129",
+                ])
+                self.assertNotIn(os.path.basename(HELD), reason)
+                self.assertNotIn("too-early", reason)
+
+    def test_rebase_held_index_lock_reports_error_and_preserves_the_lock(self):
+        wt = Path(self.root, ".worktrees/Foundation_Demo")
+        git(self.root, "commit", "-qm", "advance main", "--", "BACKLOG.md")
+        lock = wt / git(wt, "rev-parse", "--git-path", "index.lock").strip()
+        lock.write_text("held by the fixture\n")
+        for tool in ("preland-lints", "land"):
+            with self.subTest(tool=tool):
+                self.assert_rebase_error(tool, "git-lock", [
+                    f"error: Unable to create '{lock}': File exists.",
+                ])
+                self.assertEqual(lock.read_text(), "held by the fixture\n")
+
+    def test_unclassified_rebase_failure_reports_the_git_and_hook_messages(self):
+        git(self.root, "commit", "-qm", "advance main", "--", "BACKLOG.md")
+        write(Path(self.root, ".git/hooks/pre-rebase"), "#!/bin/sh\necho 'fixture declined' >&2\nexit 1\n", 0o755)
+        for tool in ("preland-lints", "land"):
+            with self.subTest(tool=tool):
+                self.assert_rebase_error(tool, None, ["fixture declined", "fatal: The pre-rebase hook refused to rebase."])
+
+    def test_rebase_held_branch_ref_reattaches_head_without_writing_the_lock(self):
+        wt = Path(self.root, ".worktrees/Foundation_Demo")
+        git(self.root, "commit", "-qm", "advance main", "--", "BACKLOG.md")
+        branch = git(wt, "symbolic-ref", "HEAD").strip()
+        lock = wt / git(wt, "rev-parse", "--git-path", branch + ".lock").strip()
+        lock.write_text("held by the fixture\n")
+        for tool in ("preland-lints", "land"):
+            with self.subTest(tool=tool):
+                self.assert_rebase_error(tool, "git-lock", [f"error: could not update {branch}"])
+                self.assertEqual(lock.read_text(), "held by the fixture\n")
+
+    def test_preexisting_rebase_is_reported_and_left_in_progress(self):
+        wt = Path(self.root, ".worktrees/Foundation_Demo")
+        git(self.root, "commit", "-qm", "advance main", "--", "BACKLOG.md")
+        stopped = subprocess.run(["git", "-C", wt, "rebase", "--exec", "false", "main"],
+                                 capture_output=True, text=True, timeout=10)
+        self.assertEqual(stopped.returncode, 1, stopped.stderr)
+        state = wt / git(wt, "rev-parse", "--git-path", "rebase-merge").strip()
+        before = git(wt, "rev-parse", "HEAD")
+        for tool, code in (("preland-lints", 2), ("land", 1)):
+            with self.subTest(tool=tool):
+                ran = subprocess.run([f"harness/{tool}", ITEM], cwd=self.root, env=scratch_env(),
+                                     capture_output=True, text=True, timeout=10)
+                self.assertEqual((ran.returncode, ran.stderr), (code, ""), ran.stdout)
+                answer = json.loads(ran.stdout)
+                self.assertEqual((answer["status"], answer["cause"], answer["reason"]), (
+                    "error", "rebase-in-progress", "a git rebase is already in progress in the item worktree",
+                ))
+                self.assertTrue(state.is_dir())
+                self.assertEqual(git(wt, "rev-parse", "HEAD"), before)
+        git(wt, "rebase", "--abort")
 
     def test_preland_runs_the_rebased_check_commands_and_preserves_previous_output(self):
         first = self.preland(0)

@@ -22,7 +22,32 @@ paths in the reason. Protected changes and dirty baseline items stop
 immediately with the paths. Invalid reports stop without a retry.
 `harness/tests/test_dispatch.py` exercises both sides for area and fix items.
 
-`conflict` carries the conflicting `paths` and a `protected` flag.
+`conflict` carries the conflicting `paths` and a `protected` flag after
+the rebase is aborted. It uses the same holdout and queue path redaction
+as a dirty report.
+
+If a rebase fails without unmerged paths, `error` carries a `reason`.
+The command aborts a rebase it started and reports any failure to inspect
+or abort it. If a held branch ref leaves HEAD detached after a successful
+abort, the command reattaches HEAD once it verifies the original tip.
+The reason includes the exit status and the last 16 lines
+and at most 2,048 characters of each output stream. Holdout paths stop
+at the area and queue paths at the queue directory, with the rest of
+that diagnostic line removed. A rebase found in progress before the
+command attempts one is left in place.
+
+The optional `cause` is one of the following. The flow uses it to end
+the run `blocked` and sends the reason to the planner.
+
+- `git-lock` for Git reporting a held lock or a ref changed by another writer.
+- `rebase-in-progress` for a rebase already under way.
+- `merge-driver` for Git reporting an internal merge failure with a
+  custom merge driver exit above 128 recorded in its Trace2 events.
+
+Other errors end the run `stuck` with the reason, including failures to
+inspect unmerged paths, abort the rebase or restore HEAD. These rules also apply to
+[pre-landing lints](preland-lints.md) (ADR-0159).
+
 `judge-changed` gives the affected `paths`. `check-failed` gives the
 `output` file. `root-dirty` refers to the root checkout and follows
 the retry rule in `harness/item-result.md`. A successful merge may

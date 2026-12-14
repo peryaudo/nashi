@@ -18,6 +18,11 @@ An optional `forPlanner` object goes to the planner's inbox.
   receives `forPlanner.failures` with the redacted `main` and `varying` arrays from
   [failure origin](failure-origin.md). On a retry, varying units from
   both landings appear once each. Other planner fields are preserved.
+  A rebase error from either landing command also ends `blocked` for
+  `git-lock`, `rebase-in-progress` or `merge-driver`, as defined in
+  [landing results](land-result.md). The planner receives the command's
+  bounded, redacted diagnostic in `forPlanner.reason`. Every other
+  rebase error ends `stuck` with the diagnostic in `reason`.
 - `conflict-limit` means a fourth editable conflict stopped the run
   (ADR-0105). The dispatcher parks the branch, records `requeued` and leaves
   the backlog line and missing-result count unchanged. The next run can
