@@ -963,8 +963,9 @@ The secure archives succeed in all these cases.
   accessor of the receiver: the accessor's text (D48 gives `<null>`) or the null object, told
   apart by `is NSNull` and `as? String` (`z9_null_value_forkey_description`). The entry point
   `value(forUndefinedKey: "missing")` of `NSNull()` called directly: the null object, `nil`, or
-  the process ends, since the default of `NSObject` raises (`docs/spec/Foundation/KVC.md`, U1)
-  (`z9_null_value_forundefinedkey`). May end the process, alone in its probe.
+  the process ends, since the default of `NSObject` raises (`docs/spec/Foundation/KVC.md`, U1):
+  the call ended the process ("Ended the process"). The same key through `value(forKey:)`, one
+  step short of that call (`z9_null_value_forkey_missing`).
 
 ### X: together
 
@@ -1521,6 +1522,14 @@ the probes named bound the case. The other calls marked "May end the process" di
 and have goldens: M3 (`m3_remove_absent`, `m3_remove_on_empty`), V3
 (`v3_value_forkey_at_count`) and Z9 (`z9_null_value_forkey`).
 
+- Z9, the run of 2026-12-13. `value(forUndefinedKey: "missing")` sent directly to `NSNull()`
+  (probe `z9_null_value_forundefinedkey`, removed). The process ended with an uncaught
+  `NSUnknownKeyException`, raised by `-[NSObject valueForUndefinedKey:]` for an `NSNull`
+  receiver. Precondition: the receiver's class answers `value(forUndefinedKey:)` itself; the
+  default of `NSObject`, which raises, is what `NSNull` runs. Bounded by
+  `z9_null_value_forkey_missing` (the same receiver and key, one step short of the call),
+  `z9_null_value_forkey` and `z9_null_value_forkey_description` (other keys through
+  `value(forKey:)`).
 - C9. `NSMutableSet(capacity: -1)` and `NSCountedSet(capacity: -1)`, each class itself (probes
   `c9_mutableset_capacity_negative` and `c9_countedset_capacity_negative`, removed).
   Precondition: the capacity is not negative; the parameter is an `Int` and no page gives a
@@ -1556,7 +1565,8 @@ What the probe files of the area hold; nothing here is a statement about Apple's
   "Unspecified" has at least one public probe (`nashi-probe-author.md` R59), except the cases the
   oracle's first run answered without a golden: the spellings of K3 and K10 that did not build
   ("What the oracle's build refused") and the calls of C9 and V5 that ended the process ("Ended the
-  process"), whose probes were removed. N12 is a "Not probed" item that now has probes
+  process"), whose probes were removed, as was the probe of the Z9 call that ended it on
+  2026-12-13. N12 is a "Not probed" item that now has probes
   (`n12_hash_calls_per_insert`, `n12_hash_calls_every_insert`, `n12_isequal_removes_member`,
   `n12_isequal_removes_member_short`, `n12_isequal_reads_count`), all with goldens, which
   answer it as N12 says. The four `t2_quoting_` probes and `t2_quoting_beyond_ascii` record the
@@ -1567,7 +1577,7 @@ What the probe files of the area hold; nothing here is a statement about Apple's
   holdout twins of the first nine are each matched by public cases with other inputs).
 - The other calls marked "May end the process" are each alone in a probe and come after a
   `before` record: `m3_remove_absent`, `m3_remove_on_empty`, `v3_value_forkey_at_count`,
-  `z9_null_value_forkey`, `z9_null_value_forundefinedkey`.
+  `z9_null_value_forkey`.
 - The five `v5_` probes bound the V5 calls that ended the process; they were added after the
   first run and have the goldens of the oracle's second run of the area.
 - The holdout, `conformance/holdout/Foundation/NSSet/`, held 174 files when its items were last listed
@@ -1576,7 +1586,8 @@ What the probe files of the area hold; nothing here is a statement about Apple's
   conformance of a value, and 137 probes of items K2, K4 to K10, C1 to C13, L1 to L8, A1 to A3,
   E1 to E9, Q1 to Q10, W1 to W4, T1, T2, T4 to T8, N12, V1, V2, V4, M1 to M12, B2 to B11, B13, R1, R3,
   R5, Z2, Z3, Z5 to Z8, X2, X3 and X5. Each observes a case that a public probe of the same item
-  observes with other inputs; no item and no case is observed by the holdout alone.
+  observes with other inputs; no item and no case is observed by the holdout alone. A probe of
+  Z9 was added on 2026-12-13, on the same terms.
 
 ## For the implementer
 
