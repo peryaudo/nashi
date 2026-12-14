@@ -3564,14 +3564,15 @@ fi
         self.assertEqual(result["status"], "landed", result)
         self.assert_owners([call for call in self.calls() if not call["task"].startswith("Resolve this rebase stop")])
         self.assert_route(self.review + ["findings-holdout"] + self.clean[:-1] + self.clean * 2
-                          + ["spec-author", "continue-rebase"] + self.land)
+                          + ["spec-author", "continue-rebase"] + self.review + self.land)
         tasks = [c["task"] for c in self.calls() if c["role"] == "implementer"]
         review, lint, check = tasks
         self.assertEqual(json.loads(review.splitlines()[1]), [finding])
         self.assertIn("Lints failed before landing.", lint)
         self.assertIn("Its output is failed-check.out;", check)
-        self.assertIn(f'Your paths are ["{conflict}"]', self.calls()[-1]["task"])
-        self.assertIn("Run no git rebase command yourself.", self.calls()[-1]["task"])
+        resolution = self.calls()[-2]["task"]
+        self.assertIn(f'Your paths are ["{conflict}"]', resolution)
+        self.assertIn("Run no git rebase command yourself.", resolution)
         for task in tasks:
             self.assertIn("Write nothing under Sources/.", task)
             self.assertNotIn("Make the public probes pass", task)
