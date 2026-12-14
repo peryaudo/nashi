@@ -649,7 +649,7 @@ strides remain valid for time arithmetic.
 
 ## Target results
 
-`make conform FILTER=Combine/FoundationIntegration` reported 176 of 179 public probes
+`make conform FILTER=Combine/FoundationIntegration` reported 177 of 180 public probes
 passing on the Nashi target, with 9 of 9 regression cases passing. The three R25
 probes could not compile because their setup imports CoreFoundation.
 
