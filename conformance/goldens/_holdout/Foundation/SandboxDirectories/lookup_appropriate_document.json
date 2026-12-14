@@ -1,0 +1,61 @@
+{
+  "probe": "Foundation/SandboxDirectories/lookup_appropriate_document",
+  "records": [
+    {
+      "key": "user",
+      "kind": "value",
+      "value": {
+        "hasDirectoryPath": true,
+        "isFileURL": true,
+        "matchesFileURLSpelling": true,
+        "path": "~H/Documents"
+      }
+    },
+    {
+      "key": "userMatchesFirst",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "userMatchesLast",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "userMatchesInitializer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "local",
+      "kind": "value",
+      "value": {
+        "code": 256,
+        "domain": "NSCocoaErrorDomain",
+        "userInfoKeys": []
+      }
+    },
+    {
+      "key": "localMatchesInitializer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "system",
+      "kind": "value",
+      "value": {
+        "code": 256,
+        "domain": "NSCocoaErrorDomain",
+        "userInfoKeys": []
+      }
+    },
+    {
+      "key": "systemMatchesInitializer",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4a6b07c2b2bff077d480ea06c0ee53a33dbb433e9a4b874f62d3f94662e03a21"
+}

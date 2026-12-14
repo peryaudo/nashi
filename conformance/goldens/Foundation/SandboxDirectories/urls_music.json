@@ -1,0 +1,82 @@
+{
+  "probe": "Foundation/SandboxDirectories/urls_music",
+  "records": [
+    {
+      "key": "userCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "user",
+      "kind": "value",
+      "value": [
+        {
+          "hasDirectoryPath": true,
+          "isFileURL": true,
+          "matchesFileURLSpelling": true,
+          "path": "~H/Music"
+        }
+      ]
+    },
+    {
+      "key": "localCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "local",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "networkCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "network",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "systemCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "system",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "allCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "all",
+      "kind": "value",
+      "value": [
+        {
+          "hasDirectoryPath": true,
+          "isFileURL": true,
+          "matchesFileURLSpelling": true,
+          "path": "~H/Music"
+        }
+      ]
+    },
+    {
+      "key": "emptyCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6f5132c20500764f1f4b7175c4519657095b6b1adbfc319e79493f4b08ffdd03"
+}

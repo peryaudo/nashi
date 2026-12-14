@@ -1,0 +1,126 @@
+{
+  "probe": "Foundation/SandboxDirectories/urls_preferencePanes",
+  "records": [
+    {
+      "key": "userCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "user",
+      "kind": "value",
+      "value": [
+        {
+          "hasDirectoryPath": true,
+          "isFileURL": true,
+          "matchesFileURLSpelling": true,
+          "path": "~H/Library/PreferencePanes"
+        }
+      ]
+    },
+    {
+      "key": "localCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "local",
+      "kind": "value",
+      "value": [
+        {
+          "hasDirectoryPath": true,
+          "isFileURL": true,
+          "matchesFileURLSpelling": true,
+          "path": "OUT:Library/PreferencePanes"
+        }
+      ]
+    },
+    {
+      "key": "networkCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "network",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "systemCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "system",
+      "kind": "value",
+      "value": [
+        {
+          "hasDirectoryPath": true,
+          "isFileURL": true,
+          "matchesFileURLSpelling": true,
+          "path": "OUT:Library/PreferencePanes"
+        },
+        {
+          "hasDirectoryPath": true,
+          "isFileURL": true,
+          "matchesFileURLSpelling": true,
+          "path": "OUT:Library/PreferencePanes"
+        }
+      ]
+    },
+    {
+      "key": "allCount",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "all",
+      "kind": "value",
+      "value": [
+        {
+          "hasDirectoryPath": true,
+          "isFileURL": true,
+          "matchesFileURLSpelling": true,
+          "path": "~H/Library/PreferencePanes"
+        },
+        {
+          "hasDirectoryPath": true,
+          "isFileURL": true,
+          "matchesFileURLSpelling": true,
+          "path": "OUT:Library/PreferencePanes"
+        },
+        {
+          "hasDirectoryPath": true,
+          "isFileURL": true,
+          "matchesFileURLSpelling": true,
+          "path": "OUT:Library/PreferencePanes"
+        },
+        {
+          "hasDirectoryPath": true,
+          "isFileURL": true,
+          "matchesFileURLSpelling": true,
+          "path": "OUT:Library/PreferencePanes"
+        },
+        {
+          "hasDirectoryPath": true,
+          "isFileURL": true,
+          "matchesFileURLSpelling": true,
+          "path": "OUT:Library/PreferencePanes"
+        }
+      ]
+    },
+    {
+      "key": "emptyCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4c9677edf31a713a27dd7f26acef937195dc614877718c4697785246827a53bf"
+}

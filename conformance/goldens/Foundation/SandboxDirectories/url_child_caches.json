@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SandboxDirectories/url_child_caches",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "~H/Library/Caches/probe-child"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d429f07d499ea0a8f172bb3cc77d6f81c18cd8601f5eecd1966ac7692eaf2e22"
+}

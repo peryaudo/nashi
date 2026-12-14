@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/SandboxDirectories/search_combined_document",
+  "records": [
+    {
+      "key": "userSystemExpanded",
+      "kind": "value",
+      "value": ["~H/Documents"]
+    },
+    {
+      "key": "userSystemLiteral",
+      "kind": "value",
+      "value": ["~/Documents"]
+    },
+    {
+      "key": "userSystemMatchesURL",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "localNetworkExpanded",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "localNetworkLiteral",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "localNetworkMatchesURL",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4803dc59c8e57a95d4b51e892306d198baa66f4cd482cd8ad0a6b1bdf37869fa"
+}

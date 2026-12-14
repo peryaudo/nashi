@@ -1,0 +1,61 @@
+{
+  "probe": "Foundation/SandboxDirectories/lookup_pictures",
+  "records": [
+    {
+      "key": "user",
+      "kind": "value",
+      "value": {
+        "hasDirectoryPath": true,
+        "isFileURL": true,
+        "matchesFileURLSpelling": true,
+        "path": "~H/Pictures"
+      }
+    },
+    {
+      "key": "userMatchesFirst",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "userMatchesLast",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "userMatchesInitializer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "local",
+      "kind": "value",
+      "value": {
+        "code": 256,
+        "domain": "NSCocoaErrorDomain",
+        "userInfoKeys": []
+      }
+    },
+    {
+      "key": "localMatchesInitializer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "system",
+      "kind": "value",
+      "value": {
+        "code": 256,
+        "domain": "NSCocoaErrorDomain",
+        "userInfoKeys": []
+      }
+    },
+    {
+      "key": "systemMatchesInitializer",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "48bd5115ebe3722330a0c3d5bbb0c161b1d1e93aa7e0745d935e99dbd1281b48"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SandboxDirectories/url_child_applicationSupport",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "~H/Library/Application Support/probe-child"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b365977c4c13dd252a3e834dcaed393ae43911401231022ae007678629401d1"
+}

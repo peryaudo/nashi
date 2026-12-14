@@ -1,0 +1,98 @@
+{
+  "probe": "Foundation/SandboxDirectories/search_downloads",
+  "records": [
+    {
+      "key": "userExpanded",
+      "kind": "value",
+      "value": ["~H/Downloads"]
+    },
+    {
+      "key": "userLiteral",
+      "kind": "value",
+      "value": ["~/Downloads"]
+    },
+    {
+      "key": "userMatchesURL",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "localExpanded",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "localLiteral",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "localMatchesURL",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "networkExpanded",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "networkLiteral",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "networkMatchesURL",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "systemExpanded",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "systemLiteral",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "systemMatchesURL",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "allExpanded",
+      "kind": "value",
+      "value": ["~H/Downloads"]
+    },
+    {
+      "key": "allLiteral",
+      "kind": "value",
+      "value": ["~/Downloads"]
+    },
+    {
+      "key": "allMatchesURL",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "emptyExpanded",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "emptyLiteral",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "emptyMatchesURL",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0c58e3cb3c887a0608031fd542d2cf2c580fe26206ca9b988cd3d3f7ae7c8a31"
+}

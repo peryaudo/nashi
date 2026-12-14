@@ -1,0 +1,98 @@
+{
+  "probe": "Foundation/SandboxDirectories/search_itemReplacement",
+  "records": [
+    {
+      "key": "userExpanded",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "userLiteral",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "userMatchesURL",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "localExpanded",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "localLiteral",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "localMatchesURL",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "networkExpanded",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "networkLiteral",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "networkMatchesURL",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "systemExpanded",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "systemLiteral",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "systemMatchesURL",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "allExpanded",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "allLiteral",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "allMatchesURL",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "emptyExpanded",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "emptyLiteral",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "emptyMatchesURL",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a478f20f6a40fdf9d5b0c164bb971b5b94930c022f397e7888d7b1043cdd7595"
+}

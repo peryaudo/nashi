@@ -1,0 +1,35 @@
+{
+  "probe": "Foundation/SandboxDirectories/urls_combined_movies",
+  "records": [
+    {
+      "key": "userSystemCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "userSystem",
+      "kind": "value",
+      "value": [
+        {
+          "hasDirectoryPath": true,
+          "isFileURL": true,
+          "matchesFileURLSpelling": true,
+          "path": "~H/Movies"
+        }
+      ]
+    },
+    {
+      "key": "localNetworkCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "localNetwork",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aea3d1cd91d7afaabb103f15cbb61bf6f8e97f9d898c0e2791e2ef3b1b9644db"
+}

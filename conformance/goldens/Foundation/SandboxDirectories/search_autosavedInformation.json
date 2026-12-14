@@ -1,0 +1,98 @@
+{
+  "probe": "Foundation/SandboxDirectories/search_autosavedInformation",
+  "records": [
+    {
+      "key": "userExpanded",
+      "kind": "value",
+      "value": ["~H/Library/Autosave Information"]
+    },
+    {
+      "key": "userLiteral",
+      "kind": "value",
+      "value": ["~/Library/Autosave Information"]
+    },
+    {
+      "key": "userMatchesURL",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "localExpanded",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "localLiteral",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "localMatchesURL",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "networkExpanded",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "networkLiteral",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "networkMatchesURL",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "systemExpanded",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "systemLiteral",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "systemMatchesURL",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "allExpanded",
+      "kind": "value",
+      "value": ["~H/Library/Autosave Information"]
+    },
+    {
+      "key": "allLiteral",
+      "kind": "value",
+      "value": ["~/Library/Autosave Information"]
+    },
+    {
+      "key": "allMatchesURL",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "emptyExpanded",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "emptyLiteral",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "emptyMatchesURL",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e70f6b57cf30ebdf436fd91f845e56faacc3a2d0c441773f11981888182f8131"
+}

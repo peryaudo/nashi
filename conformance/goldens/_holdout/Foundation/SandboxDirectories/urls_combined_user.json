@@ -1,0 +1,41 @@
+{
+  "probe": "Foundation/SandboxDirectories/urls_combined_user",
+  "records": [
+    {
+      "key": "userSystemCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "userSystem",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "localNetworkCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "localNetwork",
+      "kind": "value",
+      "value": [
+        {
+          "hasDirectoryPath": true,
+          "isFileURL": true,
+          "matchesFileURLSpelling": true,
+          "path": "OUT:Users"
+        },
+        {
+          "hasDirectoryPath": true,
+          "isFileURL": true,
+          "matchesFileURLSpelling": true,
+          "path": "OUT:Network/Users"
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "20bb78a8ce41118df1c969940d26b32eb629069730c9e6ea75ab2ff3ee82aebe"
+}

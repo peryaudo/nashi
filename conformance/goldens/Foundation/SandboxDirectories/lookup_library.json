@@ -1,0 +1,83 @@
+{
+  "probe": "Foundation/SandboxDirectories/lookup_library",
+  "records": [
+    {
+      "key": "user",
+      "kind": "value",
+      "value": {
+        "hasDirectoryPath": true,
+        "isFileURL": true,
+        "matchesFileURLSpelling": true,
+        "path": "~H/Library"
+      }
+    },
+    {
+      "key": "userMatchesFirst",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "userMatchesLast",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "userMatchesInitializer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "local",
+      "kind": "value",
+      "value": {
+        "hasDirectoryPath": true,
+        "isFileURL": true,
+        "matchesFileURLSpelling": true,
+        "path": "OUT:Library"
+      }
+    },
+    {
+      "key": "localMatchesFirst",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "localMatchesLast",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "localMatchesInitializer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "system",
+      "kind": "value",
+      "value": {
+        "hasDirectoryPath": true,
+        "isFileURL": true,
+        "matchesFileURLSpelling": true,
+        "path": "OUT:System/Library"
+      }
+    },
+    {
+      "key": "systemMatchesFirst",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "systemMatchesLast",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "systemMatchesInitializer",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b1bfa616c115e9f5f27a0a6cdc499e968ee4579afd353222941bdaae20099f3d"
+}

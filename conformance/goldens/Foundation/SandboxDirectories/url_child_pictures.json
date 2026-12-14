@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SandboxDirectories/url_child_pictures",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "~H/Pictures/probe-child"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5759ba28969c1371db730997849510d911f025cd6cc57cc04e1173792d72c7fe"
+}

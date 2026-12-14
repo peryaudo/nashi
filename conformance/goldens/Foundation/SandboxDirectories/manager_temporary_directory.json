@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SandboxDirectories/manager_temporary_directory",
+  "records": [
+    {
+      "key": "existsAsDirectory",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "36e6de3cc1dfb8820442be506103b1a31d6d5129bf83ed56c31e90cde7506a83"
+}

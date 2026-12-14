@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/SandboxDirectories/urls_combined_caches",
+  "records": [
+    {
+      "key": "userSystemCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "userSystem",
+      "kind": "value",
+      "value": [
+        {
+          "hasDirectoryPath": true,
+          "isFileURL": true,
+          "matchesFileURLSpelling": true,
+          "path": "~H/Library/Caches"
+        },
+        {
+          "hasDirectoryPath": true,
+          "isFileURL": true,
+          "matchesFileURLSpelling": true,
+          "path": "OUT:Library/Caches"
+        }
+      ]
+    },
+    {
+      "key": "localNetworkCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "localNetwork",
+      "kind": "value",
+      "value": [
+        {
+          "hasDirectoryPath": true,
+          "isFileURL": true,
+          "matchesFileURLSpelling": true,
+          "path": "OUT:Library/Caches"
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "874a2e22dab17dec4f3b6f55c8e65046737605d2d810da2c9fb8ceb059fe154b"
+}

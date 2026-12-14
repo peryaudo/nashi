@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/SandboxDirectories/search_combined_caches",
+  "records": [
+    {
+      "key": "userSystemExpanded",
+      "kind": "value",
+      "value": ["~H/Library/Caches", "OUT:Library/Caches"]
+    },
+    {
+      "key": "userSystemLiteral",
+      "kind": "value",
+      "value": ["~/Library/Caches", "OUT:Library/Caches"]
+    },
+    {
+      "key": "userSystemMatchesURL",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "localNetworkExpanded",
+      "kind": "value",
+      "value": ["OUT:Library/Caches"]
+    },
+    {
+      "key": "localNetworkLiteral",
+      "kind": "value",
+      "value": ["OUT:Library/Caches"]
+    },
+    {
+      "key": "localNetworkMatchesURL",
+      "kind": "value",
+      "value": [true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f5c8765d7a3c19f2fef72ec2d7592d9a8ea4f079aa7d53f5effba51eada13a87"
+}

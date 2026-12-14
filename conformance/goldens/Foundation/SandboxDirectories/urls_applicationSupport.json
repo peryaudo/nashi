@@ -1,0 +1,115 @@
+{
+  "probe": "Foundation/SandboxDirectories/urls_applicationSupport",
+  "records": [
+    {
+      "key": "userCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "user",
+      "kind": "value",
+      "value": [
+        {
+          "hasDirectoryPath": true,
+          "isFileURL": true,
+          "matchesFileURLSpelling": true,
+          "path": "~H/Library/Application Support"
+        }
+      ]
+    },
+    {
+      "key": "localCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "local",
+      "kind": "value",
+      "value": [
+        {
+          "hasDirectoryPath": true,
+          "isFileURL": true,
+          "matchesFileURLSpelling": true,
+          "path": "OUT:Library/Application Support"
+        }
+      ]
+    },
+    {
+      "key": "networkCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "network",
+      "kind": "value",
+      "value": [
+        {
+          "hasDirectoryPath": true,
+          "isFileURL": true,
+          "matchesFileURLSpelling": true,
+          "path": "OUT:Library/Application Support"
+        }
+      ]
+    },
+    {
+      "key": "systemCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "system",
+      "kind": "value",
+      "value": [
+        {
+          "hasDirectoryPath": true,
+          "isFileURL": true,
+          "matchesFileURLSpelling": true,
+          "path": "OUT:Library/Application Support"
+        }
+      ]
+    },
+    {
+      "key": "allCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "all",
+      "kind": "value",
+      "value": [
+        {
+          "hasDirectoryPath": true,
+          "isFileURL": true,
+          "matchesFileURLSpelling": true,
+          "path": "~H/Library/Application Support"
+        },
+        {
+          "hasDirectoryPath": true,
+          "isFileURL": true,
+          "matchesFileURLSpelling": true,
+          "path": "OUT:Library/Application Support"
+        },
+        {
+          "hasDirectoryPath": true,
+          "isFileURL": true,
+          "matchesFileURLSpelling": true,
+          "path": "OUT:Library/Application Support"
+        }
+      ]
+    },
+    {
+      "key": "emptyCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3fd3e293499d763be8ceb335dadfcaee3fbcae5f2c25ce738cd736d8618f0043"
+}

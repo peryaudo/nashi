@@ -1,0 +1,98 @@
+{
+  "probe": "Foundation/SandboxDirectories/search_applicationSupport",
+  "records": [
+    {
+      "key": "userExpanded",
+      "kind": "value",
+      "value": ["~H/Library/Application Support"]
+    },
+    {
+      "key": "userLiteral",
+      "kind": "value",
+      "value": ["~/Library/Application Support"]
+    },
+    {
+      "key": "userMatchesURL",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "localExpanded",
+      "kind": "value",
+      "value": ["OUT:Library/Application Support"]
+    },
+    {
+      "key": "localLiteral",
+      "kind": "value",
+      "value": ["OUT:Library/Application Support"]
+    },
+    {
+      "key": "localMatchesURL",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "networkExpanded",
+      "kind": "value",
+      "value": ["OUT:Library/Application Support"]
+    },
+    {
+      "key": "networkLiteral",
+      "kind": "value",
+      "value": ["OUT:Library/Application Support"]
+    },
+    {
+      "key": "networkMatchesURL",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "systemExpanded",
+      "kind": "value",
+      "value": ["OUT:Library/Application Support"]
+    },
+    {
+      "key": "systemLiteral",
+      "kind": "value",
+      "value": ["OUT:Library/Application Support"]
+    },
+    {
+      "key": "systemMatchesURL",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "allExpanded",
+      "kind": "value",
+      "value": ["~H/Library/Application Support", "OUT:Library/Application Support", "OUT:Library/Application Support"]
+    },
+    {
+      "key": "allLiteral",
+      "kind": "value",
+      "value": ["~/Library/Application Support", "OUT:Library/Application Support", "OUT:Library/Application Support"]
+    },
+    {
+      "key": "allMatchesURL",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "emptyExpanded",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "emptyLiteral",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "emptyMatchesURL",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "986b2446670a8a16ddc89d05e54e26a4ec4c67856ec18144882d53990e36abfa"
+}

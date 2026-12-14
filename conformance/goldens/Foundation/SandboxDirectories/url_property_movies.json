@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/SandboxDirectories/url_property_movies",
+  "records": [
+    {
+      "key": "url",
+      "kind": "value",
+      "value": {
+        "hasDirectoryPath": true,
+        "isFileURL": true,
+        "matchesFileURLSpelling": true,
+        "path": "~H/Movies"
+      }
+    },
+    {
+      "key": "matchesFirst",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e46200a53b50aefb6feb78436e07a73d5c419c4c010fbc8a32fcbec0def92300"
+}

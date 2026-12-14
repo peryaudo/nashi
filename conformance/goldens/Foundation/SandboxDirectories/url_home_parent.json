@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SandboxDirectories/url_home_parent",
+  "records": [
+    {
+      "key": "parent",
+      "kind": "value",
+      "value": "OUT:Data/Application"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f10ceb1525ad86bcb99eea973528055e1ab5f823e5bc2461eed5a46b4e630d77"
+}

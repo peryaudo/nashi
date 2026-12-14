@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SandboxDirectories/url_child_movies",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "~H/Movies/probe-child"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9ac2878e9700ecf3ebb5c0d4166e18a671b31dfe209e04dc32b848a90d4603d7"
+}

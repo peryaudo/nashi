@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SandboxDirectories/compile_URL_temporaryDirectory",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0c101a3bdd002c9453cd1cdd05c13925fbe00cd8b07e85edf7a422a5eac30c87"
+}

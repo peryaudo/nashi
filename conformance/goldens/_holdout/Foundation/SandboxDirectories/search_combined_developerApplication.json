@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/SandboxDirectories/search_combined_developerApplication",
+  "records": [
+    {
+      "key": "userSystemExpanded",
+      "kind": "value",
+      "value": ["~H/Developer/Applications", "OUT:Developer/Applications"]
+    },
+    {
+      "key": "userSystemLiteral",
+      "kind": "value",
+      "value": ["~/Developer/Applications", "OUT:Developer/Applications"]
+    },
+    {
+      "key": "userSystemMatchesURL",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "localNetworkExpanded",
+      "kind": "value",
+      "value": ["OUT:Developer/Applications", "OUT:Developer/Applications"]
+    },
+    {
+      "key": "localNetworkLiteral",
+      "kind": "value",
+      "value": ["OUT:Developer/Applications", "OUT:Developer/Applications"]
+    },
+    {
+      "key": "localNetworkMatchesURL",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3c9987f7c85ff090e6ac9b508cbebf4166f6dff3494a0a0579a9a71caed2d383"
+}

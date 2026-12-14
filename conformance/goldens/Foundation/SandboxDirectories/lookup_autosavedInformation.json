@@ -1,0 +1,61 @@
+{
+  "probe": "Foundation/SandboxDirectories/lookup_autosavedInformation",
+  "records": [
+    {
+      "key": "user",
+      "kind": "value",
+      "value": {
+        "hasDirectoryPath": true,
+        "isFileURL": true,
+        "matchesFileURLSpelling": true,
+        "path": "~H/Library/Autosave Information"
+      }
+    },
+    {
+      "key": "userMatchesFirst",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "userMatchesLast",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "userMatchesInitializer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "local",
+      "kind": "value",
+      "value": {
+        "code": 256,
+        "domain": "NSCocoaErrorDomain",
+        "userInfoKeys": []
+      }
+    },
+    {
+      "key": "localMatchesInitializer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "system",
+      "kind": "value",
+      "value": {
+        "code": 256,
+        "domain": "NSCocoaErrorDomain",
+        "userInfoKeys": []
+      }
+    },
+    {
+      "key": "systemMatchesInitializer",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f300db3a3e13015a9dac74f6a8d509c38a132f3e9de0f79bf9c41219c8a7b2d7"
+}

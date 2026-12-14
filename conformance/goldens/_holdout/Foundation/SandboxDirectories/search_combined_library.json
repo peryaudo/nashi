@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/SandboxDirectories/search_combined_library",
+  "records": [
+    {
+      "key": "userSystemExpanded",
+      "kind": "value",
+      "value": ["~H/Library", "OUT:System/Library", "OUT:System/Library"]
+    },
+    {
+      "key": "userSystemLiteral",
+      "kind": "value",
+      "value": ["~/Library", "OUT:System/Library", "OUT:System/Library"]
+    },
+    {
+      "key": "userSystemMatchesURL",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "localNetworkExpanded",
+      "kind": "value",
+      "value": ["OUT:Library", "OUT:Network/Library"]
+    },
+    {
+      "key": "localNetworkLiteral",
+      "kind": "value",
+      "value": ["OUT:Library", "OUT:Network/Library"]
+    },
+    {
+      "key": "localNetworkMatchesURL",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "acf5c711b5ddb5bee57f2c133e0ea07ef0aa7a4a2a31ea6d1b6ad79026fe3807"
+}

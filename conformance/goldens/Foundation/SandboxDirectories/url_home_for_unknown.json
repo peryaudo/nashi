@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/SandboxDirectories/url_home_for_unknown",
+  "records": [
+    {
+      "key": "url",
+      "kind": "value",
+      "value": {
+        "hasDirectoryPath": true,
+        "isFileURL": true,
+        "matchesFileURLSpelling": true,
+        "path": "~H"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "de8974f117f8c58dccb3b14670cfc21f972f65bc98f4817db86dce703905d464"
+}

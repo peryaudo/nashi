@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SandboxDirectories/compile_NSHomeDirectory",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eababbb4eb80d712db8d329300e75efc1162caf3752869c85752e665da1b8d83"
+}

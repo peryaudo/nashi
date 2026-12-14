@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/SandboxDirectories/url_property_caches",
+  "records": [
+    {
+      "key": "url",
+      "kind": "value",
+      "value": {
+        "hasDirectoryPath": true,
+        "isFileURL": true,
+        "matchesFileURLSpelling": true,
+        "path": "~H/Library/Caches"
+      }
+    },
+    {
+      "key": "matchesFirst",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3ce47a4b6169b48df9ab70a10f60bef9b911d50482a7a42dec7dcc0a9068afac"
+}

@@ -1,0 +1,17 @@
+{
+  "probe": "Foundation/SandboxDirectories/lookup_document_empty",
+  "records": [
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 256,
+        "domain": "NSCocoaErrorDomain",
+        "userInfoKeys": []
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7ece7472dcdaa44774716a3abd515ac629fbbd583718bfb0ef980c185d45832e"
+}

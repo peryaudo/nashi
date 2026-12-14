@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SandboxDirectories/url_child_desktop",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "~H/Desktop/probe-child"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0ffba02fd61cf164c4d6cdd2a4013db76fa9c14118c9051b884822299ddd6cf4"
+}

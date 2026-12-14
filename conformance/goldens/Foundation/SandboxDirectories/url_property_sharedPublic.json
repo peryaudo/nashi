@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/SandboxDirectories/url_property_sharedPublic",
+  "records": [
+    {
+      "key": "url",
+      "kind": "value",
+      "value": {
+        "hasDirectoryPath": true,
+        "isFileURL": true,
+        "matchesFileURLSpelling": true,
+        "path": "~H/Public"
+      }
+    },
+    {
+      "key": "matchesFirst",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1d9d0f216907b1ffbfc7442db272e9b762d79b792866dc880e518ae92f390a2b"
+}

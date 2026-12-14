@@ -1,0 +1,61 @@
+{
+  "probe": "Foundation/SandboxDirectories/lookup_printerDescription",
+  "records": [
+    {
+      "key": "user",
+      "kind": "value",
+      "value": {
+        "code": 256,
+        "domain": "NSCocoaErrorDomain",
+        "userInfoKeys": []
+      }
+    },
+    {
+      "key": "userMatchesInitializer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "local",
+      "kind": "value",
+      "value": {
+        "code": 256,
+        "domain": "NSCocoaErrorDomain",
+        "userInfoKeys": []
+      }
+    },
+    {
+      "key": "localMatchesInitializer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "system",
+      "kind": "value",
+      "value": {
+        "hasDirectoryPath": true,
+        "isFileURL": true,
+        "matchesFileURLSpelling": true,
+        "path": "OUT:Printers/PPDs"
+      }
+    },
+    {
+      "key": "systemMatchesFirst",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "systemMatchesLast",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "systemMatchesInitializer",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ccf6ae69dd52f04044c80c1a475f413ecff364298e1a7a4cd6e4344c8d152bff"
+}

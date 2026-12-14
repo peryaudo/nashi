@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SandboxDirectories/compile_URL_homeDirectory",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2c708460b1d89b84b49e6e20bf833e1dae996258e628c00b720401919f4dc4ef"
+}

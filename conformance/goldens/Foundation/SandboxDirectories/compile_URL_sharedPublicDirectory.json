@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SandboxDirectories/compile_URL_sharedPublicDirectory",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c1c0f5ef4a725da14bbc3ff6190250b4d8c26c8f4244f4aa31d1a435348247be"
+}

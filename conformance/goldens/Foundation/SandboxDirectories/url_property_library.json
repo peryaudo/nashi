@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/SandboxDirectories/url_property_library",
+  "records": [
+    {
+      "key": "url",
+      "kind": "value",
+      "value": {
+        "hasDirectoryPath": true,
+        "isFileURL": true,
+        "matchesFileURLSpelling": true,
+        "path": "~H/Library"
+      }
+    },
+    {
+      "key": "matchesFirst",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4858cd6155dcf10e95bc5a0f5c50f9c0fddc3f62d9be5cd0d6f3831948e52a1f"
+}

@@ -1,0 +1,35 @@
+{
+  "probe": "Foundation/SandboxDirectories/urls_combined_autosavedInformation",
+  "records": [
+    {
+      "key": "userSystemCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "userSystem",
+      "kind": "value",
+      "value": [
+        {
+          "hasDirectoryPath": true,
+          "isFileURL": true,
+          "matchesFileURLSpelling": true,
+          "path": "~H/Library/Autosave Information"
+        }
+      ]
+    },
+    {
+      "key": "localNetworkCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "localNetwork",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "86a38c84aa3ff9c466153a19e25903ade0bd8732033132f2f1932c0855d193e9"
+}

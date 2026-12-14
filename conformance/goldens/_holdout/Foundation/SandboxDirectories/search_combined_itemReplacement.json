@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/SandboxDirectories/search_combined_itemReplacement",
+  "records": [
+    {
+      "key": "userSystemExpanded",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "userSystemLiteral",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "userSystemMatchesURL",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "localNetworkExpanded",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "localNetworkLiteral",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "localNetworkMatchesURL",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b52db6a14ac1e6f02a422751f73a3b36ac7e4250b9bcbaba390f39fe4631cdd0"
+}

@@ -1,0 +1,83 @@
+{
+  "probe": "Foundation/SandboxDirectories/lookup_caches",
+  "records": [
+    {
+      "key": "user",
+      "kind": "value",
+      "value": {
+        "hasDirectoryPath": true,
+        "isFileURL": true,
+        "matchesFileURLSpelling": true,
+        "path": "~H/Library/Caches"
+      }
+    },
+    {
+      "key": "userMatchesFirst",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "userMatchesLast",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "userMatchesInitializer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "local",
+      "kind": "value",
+      "value": {
+        "hasDirectoryPath": true,
+        "isFileURL": true,
+        "matchesFileURLSpelling": true,
+        "path": "OUT:Library/Caches"
+      }
+    },
+    {
+      "key": "localMatchesFirst",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "localMatchesLast",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "localMatchesInitializer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "system",
+      "kind": "value",
+      "value": {
+        "hasDirectoryPath": true,
+        "isFileURL": true,
+        "matchesFileURLSpelling": true,
+        "path": "OUT:Library/Caches"
+      }
+    },
+    {
+      "key": "systemMatchesFirst",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "systemMatchesLast",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "systemMatchesInitializer",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f9eeb6da9224e00a6af301114c0246e0adcd150541c0407e426550daea2b58db"
+}

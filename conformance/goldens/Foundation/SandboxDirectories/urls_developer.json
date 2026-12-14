@@ -1,0 +1,115 @@
+{
+  "probe": "Foundation/SandboxDirectories/urls_developer",
+  "records": [
+    {
+      "key": "userCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "user",
+      "kind": "value",
+      "value": [
+        {
+          "hasDirectoryPath": true,
+          "isFileURL": true,
+          "matchesFileURLSpelling": true,
+          "path": "~H/Developer"
+        }
+      ]
+    },
+    {
+      "key": "localCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "local",
+      "kind": "value",
+      "value": [
+        {
+          "hasDirectoryPath": true,
+          "isFileURL": true,
+          "matchesFileURLSpelling": true,
+          "path": "OUT:Developer"
+        }
+      ]
+    },
+    {
+      "key": "networkCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "network",
+      "kind": "value",
+      "value": [
+        {
+          "hasDirectoryPath": true,
+          "isFileURL": true,
+          "matchesFileURLSpelling": true,
+          "path": "OUT:Network/Developer"
+        }
+      ]
+    },
+    {
+      "key": "systemCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "system",
+      "kind": "value",
+      "value": [
+        {
+          "hasDirectoryPath": true,
+          "isFileURL": true,
+          "matchesFileURLSpelling": true,
+          "path": "OUT:Developer"
+        }
+      ]
+    },
+    {
+      "key": "allCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "all",
+      "kind": "value",
+      "value": [
+        {
+          "hasDirectoryPath": true,
+          "isFileURL": true,
+          "matchesFileURLSpelling": true,
+          "path": "~H/Developer"
+        },
+        {
+          "hasDirectoryPath": true,
+          "isFileURL": true,
+          "matchesFileURLSpelling": true,
+          "path": "OUT:Developer"
+        },
+        {
+          "hasDirectoryPath": true,
+          "isFileURL": true,
+          "matchesFileURLSpelling": true,
+          "path": "OUT:Network/Developer"
+        }
+      ]
+    },
+    {
+      "key": "emptyCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4cd6e7efcbc991a308307cf16b3246b86d823c0fdcac7ced6162ac70d9518024"
+}

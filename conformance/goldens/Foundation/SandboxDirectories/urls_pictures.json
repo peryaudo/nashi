@@ -1,0 +1,82 @@
+{
+  "probe": "Foundation/SandboxDirectories/urls_pictures",
+  "records": [
+    {
+      "key": "userCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "user",
+      "kind": "value",
+      "value": [
+        {
+          "hasDirectoryPath": true,
+          "isFileURL": true,
+          "matchesFileURLSpelling": true,
+          "path": "~H/Pictures"
+        }
+      ]
+    },
+    {
+      "key": "localCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "local",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "networkCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "network",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "systemCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "system",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "allCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "all",
+      "kind": "value",
+      "value": [
+        {
+          "hasDirectoryPath": true,
+          "isFileURL": true,
+          "matchesFileURLSpelling": true,
+          "path": "~H/Pictures"
+        }
+      ]
+    },
+    {
+      "key": "emptyCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1d6e502186e2651a38beb9281f225d8409193dc47e3537aa455f4d22db411761"
+}

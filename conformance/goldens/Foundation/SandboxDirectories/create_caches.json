@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/SandboxDirectories/create_caches",
+  "records": [
+    {
+      "key": "url",
+      "kind": "value",
+      "value": {
+        "hasDirectoryPath": true,
+        "isFileURL": true,
+        "matchesFileURLSpelling": true,
+        "path": "~H/Library/Caches"
+      }
+    },
+    {
+      "key": "existsAsDirectory",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "posixPermissions",
+      "kind": "value",
+      "value": 493
+    },
+    {
+      "key": "matchesWithoutCreate",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b0cf771b85d54b8dffb081c7e6d8929a2d25222c968e674718d621bd768fb524"
+}

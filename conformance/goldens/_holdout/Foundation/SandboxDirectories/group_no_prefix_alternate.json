@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/SandboxDirectories/group_no_prefix_alternate",
+  "records": [
+    {
+      "key": "sameOnSecondCall",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "url",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "797db97bce1db46d9d04cad2c4a702aab4fc962f9cd49c4ca9bf79746bc66ae7"
+}

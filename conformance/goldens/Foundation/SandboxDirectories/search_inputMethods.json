@@ -1,0 +1,98 @@
+{
+  "probe": "Foundation/SandboxDirectories/search_inputMethods",
+  "records": [
+    {
+      "key": "userExpanded",
+      "kind": "value",
+      "value": ["~H/Library/Input Methods"]
+    },
+    {
+      "key": "userLiteral",
+      "kind": "value",
+      "value": ["~/Library/Input Methods"]
+    },
+    {
+      "key": "userMatchesURL",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "localExpanded",
+      "kind": "value",
+      "value": ["OUT:Library/Input Methods"]
+    },
+    {
+      "key": "localLiteral",
+      "kind": "value",
+      "value": ["OUT:Library/Input Methods"]
+    },
+    {
+      "key": "localMatchesURL",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "networkExpanded",
+      "kind": "value",
+      "value": ["OUT:Library/Input Methods"]
+    },
+    {
+      "key": "networkLiteral",
+      "kind": "value",
+      "value": ["OUT:Library/Input Methods"]
+    },
+    {
+      "key": "networkMatchesURL",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "systemExpanded",
+      "kind": "value",
+      "value": ["OUT:Library/Input Methods", "OUT:Library/Input Methods"]
+    },
+    {
+      "key": "systemLiteral",
+      "kind": "value",
+      "value": ["OUT:Library/Input Methods", "OUT:Library/Input Methods"]
+    },
+    {
+      "key": "systemMatchesURL",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "allExpanded",
+      "kind": "value",
+      "value": ["~H/Library/Input Methods", "OUT:Library/Input Methods", "OUT:Library/Input Methods", "OUT:Library/Input Methods", "OUT:Library/Input Methods", "OUT:Library/Input Methods"]
+    },
+    {
+      "key": "allLiteral",
+      "kind": "value",
+      "value": ["~/Library/Input Methods", "OUT:Library/Input Methods", "OUT:Library/Input Methods", "OUT:Library/Input Methods", "OUT:Library/Input Methods", "OUT:Library/Input Methods"]
+    },
+    {
+      "key": "allMatchesURL",
+      "kind": "value",
+      "value": [true, true, true, true, true, true]
+    },
+    {
+      "key": "emptyExpanded",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "emptyLiteral",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "emptyMatchesURL",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "68048cdf81b39113b595e4e802514d1f94499173b38b8bda904865569f610739"
+}

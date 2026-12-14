@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SandboxDirectories/user_name_home_lookup",
+  "records": [
+    {
+      "key": "hasHome",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3c4247355bb81357b3eefb02bd6d8427dbee40dfc2882212147c1e447c3b4d40"
+}

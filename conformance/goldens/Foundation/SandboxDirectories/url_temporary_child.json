@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SandboxDirectories/url_temporary_child",
+  "records": [
+    {
+      "key": "child",
+      "kind": "value",
+      "value": "~H/tmp/probe-child"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "16dbab39f4b4f47bf69af56bc41729a3efae01f6c33c4ce3803f4de8f5de4f05"
+}

@@ -1,0 +1,100 @@
+{
+  "probe": "Foundation/SandboxDirectories/urls_printerDescription",
+  "records": [
+    {
+      "key": "userCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "user",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "localCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "local",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "networkCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "network",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "systemCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "system",
+      "kind": "value",
+      "value": [
+        {
+          "hasDirectoryPath": true,
+          "isFileURL": true,
+          "matchesFileURLSpelling": true,
+          "path": "OUT:Printers/PPDs"
+        },
+        {
+          "hasDirectoryPath": true,
+          "isFileURL": true,
+          "matchesFileURLSpelling": true,
+          "path": "OUT:Printers/PPDs"
+        }
+      ]
+    },
+    {
+      "key": "allCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "all",
+      "kind": "value",
+      "value": [
+        {
+          "hasDirectoryPath": true,
+          "isFileURL": true,
+          "matchesFileURLSpelling": true,
+          "path": "OUT:Printers/PPDs"
+        },
+        {
+          "hasDirectoryPath": true,
+          "isFileURL": true,
+          "matchesFileURLSpelling": true,
+          "path": "OUT:Printers/PPDs"
+        },
+        {
+          "hasDirectoryPath": true,
+          "isFileURL": true,
+          "matchesFileURLSpelling": true,
+          "path": "OUT:Printers/PPDs"
+        }
+      ]
+    },
+    {
+      "key": "emptyCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f35b41e2234ebcbab372d57188e25729e0d2f55eb27dcf92877f66082a68dd7a"
+}

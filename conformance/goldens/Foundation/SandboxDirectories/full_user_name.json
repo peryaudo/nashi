@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/SandboxDirectories/full_user_name",
+  "records": [
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mobile",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "root",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "75f77f2d818d1eacff2b3fa269be61d5b8da3a2c831788ef8d362239f5bf16a8"
+}

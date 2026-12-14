@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SandboxDirectories/temporary_string",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "~H/tmp/"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6b7f0fc4ffe0904ebf0d2f77762a2e8b6a98bedbba7b712df06a5b03ad69d513"
+}

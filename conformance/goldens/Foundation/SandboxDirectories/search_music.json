@@ -1,0 +1,98 @@
+{
+  "probe": "Foundation/SandboxDirectories/search_music",
+  "records": [
+    {
+      "key": "userExpanded",
+      "kind": "value",
+      "value": ["~H/Music"]
+    },
+    {
+      "key": "userLiteral",
+      "kind": "value",
+      "value": ["~/Music"]
+    },
+    {
+      "key": "userMatchesURL",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "localExpanded",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "localLiteral",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "localMatchesURL",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "networkExpanded",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "networkLiteral",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "networkMatchesURL",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "systemExpanded",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "systemLiteral",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "systemMatchesURL",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "allExpanded",
+      "kind": "value",
+      "value": ["~H/Music"]
+    },
+    {
+      "key": "allLiteral",
+      "kind": "value",
+      "value": ["~/Music"]
+    },
+    {
+      "key": "allMatchesURL",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "emptyExpanded",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "emptyLiteral",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "emptyMatchesURL",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "042918599420c7d1cd19d4c6d24d15e606d9247c8284946925827e5eb07ec2f8"
+}

@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/SandboxDirectories/urls_trash",
+  "records": [
+    {
+      "key": "userCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "user",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "localCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "local",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "networkCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "network",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "systemCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "system",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "allCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "all",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "emptyCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2b2fdb899777777e6956fdc44dc3d3ef39c72a8d96c1aef60f3c4133537f2c42"
+}

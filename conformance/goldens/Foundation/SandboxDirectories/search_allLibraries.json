@@ -1,0 +1,98 @@
+{
+  "probe": "Foundation/SandboxDirectories/search_allLibraries",
+  "records": [
+    {
+      "key": "userExpanded",
+      "kind": "value",
+      "value": ["~H/Library", "~H/Developer"]
+    },
+    {
+      "key": "userLiteral",
+      "kind": "value",
+      "value": ["~/Library", "~/Developer"]
+    },
+    {
+      "key": "userMatchesURL",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "localExpanded",
+      "kind": "value",
+      "value": ["OUT:Library", "OUT:Developer"]
+    },
+    {
+      "key": "localLiteral",
+      "kind": "value",
+      "value": ["OUT:Library", "OUT:Developer"]
+    },
+    {
+      "key": "localMatchesURL",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "networkExpanded",
+      "kind": "value",
+      "value": ["OUT:Network/Library", "OUT:Network/Developer"]
+    },
+    {
+      "key": "networkLiteral",
+      "kind": "value",
+      "value": ["OUT:Network/Library", "OUT:Network/Developer"]
+    },
+    {
+      "key": "networkMatchesURL",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "systemExpanded",
+      "kind": "value",
+      "value": ["OUT:System/Library", "OUT:Developer", "OUT:System/Library", "OUT:System/Developer"]
+    },
+    {
+      "key": "systemLiteral",
+      "kind": "value",
+      "value": ["OUT:System/Library", "OUT:Developer", "OUT:System/Library", "OUT:System/Developer"]
+    },
+    {
+      "key": "systemMatchesURL",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "allExpanded",
+      "kind": "value",
+      "value": ["~H/Library", "~H/Developer", "OUT:Library", "OUT:Developer", "OUT:Network/Library", "OUT:Network/Developer", "OUT:System/Library", "OUT:System/Developer", "OUT:System/Library", "OUT:System/Developer", "OUT:System/Library", "OUT:Developer"]
+    },
+    {
+      "key": "allLiteral",
+      "kind": "value",
+      "value": ["~/Library", "~/Developer", "OUT:Library", "OUT:Developer", "OUT:Network/Library", "OUT:Network/Developer", "OUT:System/Library", "OUT:System/Developer", "OUT:System/Library", "OUT:System/Developer", "OUT:System/Library", "OUT:Developer"]
+    },
+    {
+      "key": "allMatchesURL",
+      "kind": "value",
+      "value": [true, true, true, true, true, true, true, true, true, true, true, true]
+    },
+    {
+      "key": "emptyExpanded",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "emptyLiteral",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "emptyMatchesURL",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8f718696ed72315d14c15ddf6c14eb322a5eef73028b8cedc7fb45423f403db6"
+}

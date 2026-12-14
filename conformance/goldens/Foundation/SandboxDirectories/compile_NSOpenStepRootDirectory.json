@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SandboxDirectories/compile_NSOpenStepRootDirectory",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "73571b3871593fc0aed5dd4b485ca1583ea17b81e4f69a11cc0e8e010193f158"
+}

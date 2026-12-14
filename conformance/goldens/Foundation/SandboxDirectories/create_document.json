@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/SandboxDirectories/create_document",
+  "records": [
+    {
+      "key": "url",
+      "kind": "value",
+      "value": {
+        "hasDirectoryPath": true,
+        "isFileURL": true,
+        "matchesFileURLSpelling": true,
+        "path": "~H/Documents"
+      }
+    },
+    {
+      "key": "existsAsDirectory",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "posixPermissions",
+      "kind": "value",
+      "value": 493
+    },
+    {
+      "key": "matchesWithoutCreate",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fa2a9f0d12ec1a9467f757d468bf0caffd0182436cd69d08af1ca6544158c0c1"
+}

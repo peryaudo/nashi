@@ -1,0 +1,98 @@
+{
+  "probe": "Foundation/SandboxDirectories/search_desktop",
+  "records": [
+    {
+      "key": "userExpanded",
+      "kind": "value",
+      "value": ["~H/Desktop"]
+    },
+    {
+      "key": "userLiteral",
+      "kind": "value",
+      "value": ["~/Desktop"]
+    },
+    {
+      "key": "userMatchesURL",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "localExpanded",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "localLiteral",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "localMatchesURL",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "networkExpanded",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "networkLiteral",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "networkMatchesURL",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "systemExpanded",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "systemLiteral",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "systemMatchesURL",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "allExpanded",
+      "kind": "value",
+      "value": ["~H/Desktop"]
+    },
+    {
+      "key": "allLiteral",
+      "kind": "value",
+      "value": ["~/Desktop"]
+    },
+    {
+      "key": "allMatchesURL",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "emptyExpanded",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "emptyLiteral",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "emptyMatchesURL",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "73922f58f67ec082ac5eae01ba2776b232c03eab2e599e5600c752dadce3adcc"
+}

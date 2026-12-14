@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/SandboxDirectories/url_temporary",
+  "records": [
+    {
+      "key": "url",
+      "kind": "value",
+      "value": {
+        "hasDirectoryPath": true,
+        "isFileURL": true,
+        "matchesFileURLSpelling": true,
+        "path": "~H/tmp"
+      }
+    },
+    {
+      "key": "matchesTemporaryString",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "matchesWithoutTrailingSlash",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c8d663f5615b6b2485eb2cd100b50c58d92bba8ec1424127df95f0bfab0ecb23"
+}

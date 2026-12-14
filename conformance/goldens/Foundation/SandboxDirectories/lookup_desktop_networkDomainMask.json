@@ -1,0 +1,17 @@
+{
+  "probe": "Foundation/SandboxDirectories/lookup_desktop_networkDomainMask",
+  "records": [
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 256,
+        "domain": "NSCocoaErrorDomain",
+        "userInfoKeys": []
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ca15e327c687db64387de4989e1293da725eb18906eaa0262e804c0056b6f585"
+}

@@ -1,0 +1,60 @@
+{
+  "probe": "Foundation/SandboxDirectories/urls_combined_library",
+  "records": [
+    {
+      "key": "userSystemCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "userSystem",
+      "kind": "value",
+      "value": [
+        {
+          "hasDirectoryPath": true,
+          "isFileURL": true,
+          "matchesFileURLSpelling": true,
+          "path": "~H/Library"
+        },
+        {
+          "hasDirectoryPath": true,
+          "isFileURL": true,
+          "matchesFileURLSpelling": true,
+          "path": "OUT:System/Library"
+        },
+        {
+          "hasDirectoryPath": true,
+          "isFileURL": true,
+          "matchesFileURLSpelling": true,
+          "path": "OUT:System/Library"
+        }
+      ]
+    },
+    {
+      "key": "localNetworkCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "localNetwork",
+      "kind": "value",
+      "value": [
+        {
+          "hasDirectoryPath": true,
+          "isFileURL": true,
+          "matchesFileURLSpelling": true,
+          "path": "OUT:Library"
+        },
+        {
+          "hasDirectoryPath": true,
+          "isFileURL": true,
+          "matchesFileURLSpelling": true,
+          "path": "OUT:Network/Library"
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1ac7c308669be229fd72f82fe0e922be15037e37abad7a27f63c4a1f136c01d4"
+}

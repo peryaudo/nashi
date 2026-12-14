@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SandboxDirectories/url_child_music",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "~H/Music/probe-child"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5aa29513b4fedde9841046899fcc30e3761d5326e9b57e0dd4d62ad67fe7970f"
+}

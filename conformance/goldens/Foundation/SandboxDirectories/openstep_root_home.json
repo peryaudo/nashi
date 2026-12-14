@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SandboxDirectories/openstep_root_home",
+  "records": [
+    {
+      "key": "equalsHome",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5173887dccfcbc3465196a3a3edfe46fc20c887a9da80437c4bf558ab31f9594"
+}

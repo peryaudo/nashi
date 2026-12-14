@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SandboxDirectories/url_child_sharedPublic",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "~H/Public/probe-child"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7a249b4063d69428faa8de5830d96f7bf2469451a284cb65642cb1df5a8e2a84"
+}

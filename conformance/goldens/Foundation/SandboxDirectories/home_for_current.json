@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SandboxDirectories/home_for_current",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "~H"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a84bc77e1aa93ffeb918df2df5177ecc39432a82162d5ce0ce66ec8415f055f3"
+}

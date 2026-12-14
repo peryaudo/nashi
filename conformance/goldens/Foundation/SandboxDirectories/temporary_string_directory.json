@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SandboxDirectories/temporary_string_directory",
+  "records": [
+    {
+      "key": "existsAsDirectory",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "95bb41c1a92383ba39e2961a0088537e095d403b0783727fb9683d18f0d7b12f"
+}

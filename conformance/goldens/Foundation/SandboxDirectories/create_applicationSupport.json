@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/SandboxDirectories/create_applicationSupport",
+  "records": [
+    {
+      "key": "url",
+      "kind": "value",
+      "value": {
+        "hasDirectoryPath": true,
+        "isFileURL": true,
+        "matchesFileURLSpelling": true,
+        "path": "~H/Library/Application Support"
+      }
+    },
+    {
+      "key": "existsAsDirectory",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "posixPermissions",
+      "kind": "value",
+      "value": 448
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3c43720c0cdad1dd79f125006922e63ce453c9d84934fc97054bc1d6828d4094"
+}

@@ -1,0 +1,35 @@
+{
+  "probe": "Foundation/SandboxDirectories/urls_combined_downloads",
+  "records": [
+    {
+      "key": "userSystemCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "userSystem",
+      "kind": "value",
+      "value": [
+        {
+          "hasDirectoryPath": true,
+          "isFileURL": true,
+          "matchesFileURLSpelling": true,
+          "path": "~H/Downloads"
+        }
+      ]
+    },
+    {
+      "key": "localNetworkCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "localNetwork",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a4e1b5b9b3c6122d26dbeda3a7e5e0641901f5f2778c62ad361404c600a6c402"
+}

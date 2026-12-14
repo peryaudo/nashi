@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/SandboxDirectories/group_unentitled",
+  "records": [
+    {
+      "key": "sameOnSecondCall",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "url",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a9fa6d7e4063e94dc2d43459f2a0899b39cfabd30977f17417ac778ec556eac6"
+}

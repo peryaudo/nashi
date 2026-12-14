@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/SandboxDirectories/search_combined_user",
+  "records": [
+    {
+      "key": "userSystemExpanded",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "userSystemLiteral",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "userSystemMatchesURL",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "localNetworkExpanded",
+      "kind": "value",
+      "value": ["OUT:Users", "OUT:Network/Users"]
+    },
+    {
+      "key": "localNetworkLiteral",
+      "kind": "value",
+      "value": ["OUT:Users", "OUT:Network/Users"]
+    },
+    {
+      "key": "localNetworkMatchesURL",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6026473b3c1b1394e36f0d38ed6ae4658efce3ec9b848fbdb46a0706ec110e8b"
+}

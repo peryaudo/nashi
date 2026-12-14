@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/SandboxDirectories/urls_combined_itemReplacement",
+  "records": [
+    {
+      "key": "userSystemCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "userSystem",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "localNetworkCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "localNetwork",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2e66dcbdec22e781676bc179e6b16a9a604502a2dafeea01b139b2d5432a5347"
+}

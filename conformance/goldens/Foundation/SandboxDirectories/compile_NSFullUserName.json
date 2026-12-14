@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SandboxDirectories/compile_NSFullUserName",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8919e870d0effb18890a66c210721d787ee1d237eb4d4ac9c334cec6d99cc560"
+}

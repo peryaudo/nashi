@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SandboxDirectories/openstep_root_directory",
+  "records": [
+    {
+      "key": "existsAsDirectory",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5f9ea18fbd8ddb53c258ebe75e89076c16b7abf21205e1deb4ec5d76f27c2b6d"
+}

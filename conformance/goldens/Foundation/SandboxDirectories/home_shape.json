@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/SandboxDirectories/home_shape",
+  "records": [
+    {
+      "key": "suffix",
+      "kind": "value",
+      "value": ["Containers", "Data", "Application", "<UUID>"]
+    },
+    {
+      "key": "uuidCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "startsWithSlash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "endsWithSlash",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6f6ffeb9c96ae5d5c45b4cf75d134a022ebde378cc2ffd8e32a1643dbe8eb062"
+}

@@ -1,0 +1,98 @@
+{
+  "probe": "Foundation/SandboxDirectories/search_allApplications",
+  "records": [
+    {
+      "key": "userExpanded",
+      "kind": "value",
+      "value": ["~H/Applications", "~H/Applications/Utilities", "~H/Developer/Applications", "~H/Applications/Demos"]
+    },
+    {
+      "key": "userLiteral",
+      "kind": "value",
+      "value": ["~/Applications", "~/Applications/Utilities", "~/Developer/Applications", "~/Applications/Demos"]
+    },
+    {
+      "key": "userMatchesURL",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "localExpanded",
+      "kind": "value",
+      "value": ["OUT:Applications", "OUT:Applications/Utilities", "OUT:Developer/Applications", "OUT:Applications/Demos"]
+    },
+    {
+      "key": "localLiteral",
+      "kind": "value",
+      "value": ["OUT:Applications", "OUT:Applications/Utilities", "OUT:Developer/Applications", "OUT:Applications/Demos"]
+    },
+    {
+      "key": "localMatchesURL",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "networkExpanded",
+      "kind": "value",
+      "value": ["OUT:Network/Applications", "OUT:Applications/Utilities", "OUT:Developer/Applications", "OUT:Applications/Demos"]
+    },
+    {
+      "key": "networkLiteral",
+      "kind": "value",
+      "value": ["OUT:Network/Applications", "OUT:Applications/Utilities", "OUT:Developer/Applications", "OUT:Applications/Demos"]
+    },
+    {
+      "key": "networkMatchesURL",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "systemExpanded",
+      "kind": "value",
+      "value": ["OUT:Applications", "OUT:Applications/Utilities", "OUT:Developer/Applications", "OUT:Applications/Demos", "OUT:System/Applications", "OUT:Applications/Utilities", "OUT:Developer/Applications", "OUT:Applications/Demos"]
+    },
+    {
+      "key": "systemLiteral",
+      "kind": "value",
+      "value": ["OUT:Applications", "OUT:Applications/Utilities", "OUT:Developer/Applications", "OUT:Applications/Demos", "OUT:System/Applications", "OUT:Applications/Utilities", "OUT:Developer/Applications", "OUT:Applications/Demos"]
+    },
+    {
+      "key": "systemMatchesURL",
+      "kind": "value",
+      "value": [true, true, true, true, true, true, true, true]
+    },
+    {
+      "key": "allExpanded",
+      "kind": "value",
+      "value": ["~H/Applications", "~H/Applications/Utilities", "~H/Developer/Applications", "~H/Applications/Demos", "OUT:Applications", "OUT:Applications/Utilities", "OUT:Developer/Applications", "OUT:Applications/Demos", "OUT:Network/Applications", "OUT:Applications/Utilities", "OUT:Developer/Applications", "OUT:Applications/Demos", "OUT:System/Applications", "OUT:Applications/Utilities", "OUT:Developer/Applications", "OUT:Applications/Demos", "OUT:System/Applications", "OUT:Applications/Utilities", "OUT:Developer/Applications", "OUT:Applications/Demos"]
+    },
+    {
+      "key": "allLiteral",
+      "kind": "value",
+      "value": ["~/Applications", "~/Applications/Utilities", "~/Developer/Applications", "~/Applications/Demos", "OUT:Applications", "OUT:Applications/Utilities", "OUT:Developer/Applications", "OUT:Applications/Demos", "OUT:Network/Applications", "OUT:Applications/Utilities", "OUT:Developer/Applications", "OUT:Applications/Demos", "OUT:System/Applications", "OUT:Applications/Utilities", "OUT:Developer/Applications", "OUT:Applications/Demos", "OUT:System/Applications", "OUT:Applications/Utilities", "OUT:Developer/Applications", "OUT:Applications/Demos"]
+    },
+    {
+      "key": "allMatchesURL",
+      "kind": "value",
+      "value": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true]
+    },
+    {
+      "key": "emptyExpanded",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "emptyLiteral",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "emptyMatchesURL",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "504656ee9ee346970c6e27c7298a792626413b870d941e006cd724fc77ae757d"
+}

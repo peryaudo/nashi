@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SandboxDirectories/compile_NSSearchPathForDirectoriesInDomains",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f3be6ec27f094b593fd936777b05afc6145cd6840f2b5317ec90697d4dabd789"
+}

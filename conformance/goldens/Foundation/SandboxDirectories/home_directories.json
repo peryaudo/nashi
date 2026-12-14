@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/SandboxDirectories/home_directories",
+  "records": [
+    {
+      "key": "Documents",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Library",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Library/Caches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Library/Preferences",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "tmp",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "SystemData",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b1d5dd9607da6ca572fda4f63c9233caf58b5aeb51af7f80180d1fda2a51d46a"
+}

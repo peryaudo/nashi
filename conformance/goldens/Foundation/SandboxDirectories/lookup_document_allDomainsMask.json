@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/SandboxDirectories/lookup_document_allDomainsMask",
+  "records": [
+    {
+      "key": "url",
+      "kind": "value",
+      "value": {
+        "hasDirectoryPath": true,
+        "isFileURL": true,
+        "matchesFileURLSpelling": true,
+        "path": "~H/Documents"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "842065e73c126a8548f8953810b7871c39ca232a384671d48827405ec76ffa3d"
+}

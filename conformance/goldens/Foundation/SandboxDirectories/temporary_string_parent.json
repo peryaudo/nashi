@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SandboxDirectories/temporary_string_parent",
+  "records": [
+    {
+      "key": "parent",
+      "kind": "value",
+      "value": "~H"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "abc1f4c3e60a68b5cb3827927a92d240209ed3c0fb2b480e3a5f49f3b0ad499e"
+}

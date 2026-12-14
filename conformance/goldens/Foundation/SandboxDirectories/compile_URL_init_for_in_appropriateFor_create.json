@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SandboxDirectories/compile_URL_init_for_in_appropriateFor_create",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "51c2b1a884cb2e9ccfbfe6ca7e09b109721551586d3a8f5c6d0da723e2541017"
+}

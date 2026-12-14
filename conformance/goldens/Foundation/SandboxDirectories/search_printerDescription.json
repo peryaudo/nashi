@@ -1,0 +1,98 @@
+{
+  "probe": "Foundation/SandboxDirectories/search_printerDescription",
+  "records": [
+    {
+      "key": "userExpanded",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "userLiteral",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "userMatchesURL",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "localExpanded",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "localLiteral",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "localMatchesURL",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "networkExpanded",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "networkLiteral",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "networkMatchesURL",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "systemExpanded",
+      "kind": "value",
+      "value": ["OUT:Printers/PPDs", "OUT:Printers/PPDs"]
+    },
+    {
+      "key": "systemLiteral",
+      "kind": "value",
+      "value": ["OUT:Printers/PPDs", "OUT:Printers/PPDs"]
+    },
+    {
+      "key": "systemMatchesURL",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "allExpanded",
+      "kind": "value",
+      "value": ["OUT:Printers/PPDs", "OUT:Printers/PPDs", "OUT:Printers/PPDs"]
+    },
+    {
+      "key": "allLiteral",
+      "kind": "value",
+      "value": ["OUT:Printers/PPDs", "OUT:Printers/PPDs", "OUT:Printers/PPDs"]
+    },
+    {
+      "key": "allMatchesURL",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "emptyExpanded",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "emptyLiteral",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "emptyMatchesURL",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1d4a6ca03de3eac2a4889a23136214cb27a1337445f60a967a1b4367574d0b1e"
+}

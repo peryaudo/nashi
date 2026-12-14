@@ -1,0 +1,98 @@
+{
+  "probe": "Foundation/SandboxDirectories/search_demoApplication",
+  "records": [
+    {
+      "key": "userExpanded",
+      "kind": "value",
+      "value": ["~H/Applications/Demos"]
+    },
+    {
+      "key": "userLiteral",
+      "kind": "value",
+      "value": ["~/Applications/Demos"]
+    },
+    {
+      "key": "userMatchesURL",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "localExpanded",
+      "kind": "value",
+      "value": ["OUT:Applications/Demos"]
+    },
+    {
+      "key": "localLiteral",
+      "kind": "value",
+      "value": ["OUT:Applications/Demos"]
+    },
+    {
+      "key": "localMatchesURL",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "networkExpanded",
+      "kind": "value",
+      "value": ["OUT:Applications/Demos"]
+    },
+    {
+      "key": "networkLiteral",
+      "kind": "value",
+      "value": ["OUT:Applications/Demos"]
+    },
+    {
+      "key": "networkMatchesURL",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "systemExpanded",
+      "kind": "value",
+      "value": ["OUT:Applications/Demos"]
+    },
+    {
+      "key": "systemLiteral",
+      "kind": "value",
+      "value": ["OUT:Applications/Demos"]
+    },
+    {
+      "key": "systemMatchesURL",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "allExpanded",
+      "kind": "value",
+      "value": ["~H/Applications/Demos", "OUT:Applications/Demos", "OUT:Applications/Demos"]
+    },
+    {
+      "key": "allLiteral",
+      "kind": "value",
+      "value": ["~/Applications/Demos", "OUT:Applications/Demos", "OUT:Applications/Demos"]
+    },
+    {
+      "key": "allMatchesURL",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "emptyExpanded",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "emptyLiteral",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "emptyMatchesURL",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "04d95af7b74f860b5058838e12c683a3f6457f02a29d436c7767833e2014ec08"
+}

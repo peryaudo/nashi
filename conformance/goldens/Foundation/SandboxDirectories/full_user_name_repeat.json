@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SandboxDirectories/full_user_name_repeat",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "63c07c571d9d33f28d91bf710f034d8a89209fe7fbeb69efb54d9a9d38c0948b"
+}

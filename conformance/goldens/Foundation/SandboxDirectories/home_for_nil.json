@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SandboxDirectories/home_for_nil",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "~H"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "813c7eb93340795f266218603912a298c9b5b2ba8fa9cba8a345044c8f3a3683"
+}
