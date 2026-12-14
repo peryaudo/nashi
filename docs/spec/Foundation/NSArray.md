@@ -22,14 +22,10 @@ classes only; for arrays it is a reason to keep a case apart, not an answer. Whe
 statement and a golden later disagree, the golden decides (PROMPT.md §3), and the statement is
 then marked so.
 
-This is a baseline area (PROMPT.md §7.6): the area is not listed in
-`conformance/TARGET_AREAS.txt` (PROMPT.md §6.3), so the unit is this memo, the `api-docs` entries,
-the probes, and their goldens, and nothing under `Sources/`. `Foundation/NSDictionary`,
-`Foundation/NSCoding` and `Foundation/NSError` name working arrays in their probes (ADR-0055),
-which is why the area is taken now. The area was taken as a baseline area first. The item
-`Foundation/NSArray` lists it in `conformance/TARGET_AREAS.txt`, and from then on its probes are
-judged against Nashi's classes on the target (ADR-0142). That item also adds the probes of B12,
-X9 and X10.
+This area started as a baseline (PROMPT.md §7.6). `Foundation/NSDictionary`,
+`Foundation/NSCoding` and `Foundation/NSError` already use arrays in their probes (ADR-0055).
+The target judge is enabled by listing this area in `conformance/TARGET_AREAS.txt`
+(PROMPT.md §6.3, ADR-0142).
 
 The reference pages say that an array is an ordered collection indexed from 0, that `nil` is
 not an element, which members raise on an index or a range outside the array, that searching
@@ -571,8 +567,8 @@ The five entries of `Array` with the bridge methods (`Array._ObjectiveCType` and
   storage [SwA]. When the element type is not a class but bridges to a Foundation type (`Int`,
   for one), the elements are copied into contiguous storage, each bridged once [SwA].
 - D71. `ContiguousArray` and `ArraySlice` do not bridge [SwA]. The oracle's compiler refuses
-  `as NSArray` on both (item B12; "What the oracle's build refused"). What a cast at run time
-  answers is left to B12.
+  `as NSArray` on both (item B12; "What the oracle's build refused"). The B12 run-time casts
+  also fail for the values tested.
 
 ## Means of observation
 
@@ -1165,7 +1161,8 @@ fact of the compiler, not of the pages, and the compiler decides what source can
   `description(withLocale:indent:)` is called only when a locale is given.
 - T9. What Swift's protocols show: `String(describing: a)` and `"\(a)"` against `a.description`
   (two `Bool`s); `a.debugDescription` against `a.description` (a `Bool`);
-  `String(reflecting: a)` against `a.description` (a `Bool`).
+  `String(reflecting: a)` against `a.description` (a `Bool`). The oracle records inequality
+  in `t9_debug_description` and `t9_reflecting`. See "Not probed" for the text itself.
 - T10. `customMirror` of an empty array, of the strings `a`, `b`, `c` and of an `NSMutableArray`
   of two: the number of children, the `displayStyle` as a string made by the probe from the
   enum's case (or `"nil"`), the labels of the children (each a string or `"nil"`), whether the
@@ -1332,9 +1329,10 @@ fact of the compiler, not of the pages, and the compiler decides what source can
   `b12_contiguous` and `b12_slice` probes hold the value as `Any` and cast it with
   `as? NSArray`: whether the result is `nil` and, if not, its count, `is NSString` of each
   element and the texts. The `_builds` probes of the two record whether `s as AnyObject`
-  `is NSArray`. The answers that stay open are told apart by these values: the cast fails (the
-  types do not bridge, D71) or it gives an array of the elements. Each probe has a holdout twin
-  of other strings.
+  `is NSArray`. The oracle records `nil` for both conditional casts in `b12_contiguous` and
+  `b12_slice`, and `false` for both type checks in `b12_contiguous_builds` and
+  `b12_slice_builds`. In `b12_optional_strings`, the first element is an `NSString` with text
+  `a` and the second is `NSNull`. Each probe has a holdout twin of other strings.
 - B11. A large bridged array: 1000 `Int`s cast to `NSArray`: `count`, `object(at: 999)`,
   `index(of: 500)`, and back with `as! [Int]` (the sum).
 
@@ -1391,8 +1389,11 @@ fact of the compiler, not of the pages, and the compiler decides what source can
   level is read another way, for the same three readers and the same two controls: whether the
   string's `classForKeyedArchiver` and `classForCoder` are `NSMutableString` or `NSString`
   (compared by identity), and whether archiving the string alone and unarchiving it allowing
-  `NSString` only throws. The controls show whether these readings separate an immutable string
-  from a mutable one; where they do, they settle the string level.
+  `NSString` only throws. Both getters identify `NSString` in
+  `f8_string_class_control_immutable` and `NSMutableString` in
+  `f8_string_class_control_mutable`. Both identify `NSString` for all three readers in
+  `f8_string_class_nsarray`, `f8_string_class_mutable_contentsOf` and
+  `f8_string_class_mutable_contentsOfFile`. Strict unarchiving succeeds in all five probes.
 - F9. An empty array written and read back by each pair of members (count 0, and not `nil`).
 
 ### R: archiving
@@ -1463,8 +1464,9 @@ the array class does not throw in `r4_unarchive_only_nsarray`. See
   (https://developer.apple.com/documentation/swift/string/init(format:arguments:)), so
   `withVaList` does not apply; `NSString(format:arguments:)` has no entry and is not used. What
   the probe records: whether the formatted text equals `description`, and the formatted text
-  itself. The second record separates the answers that the `Bool` cannot (equal to
-  `description`; equal to `description(withLocale: nil)`; the `debugDescription`; some other text). Each case has a holdout twin of other elements.
+  itself. The oracle records equality with `description` in `x9_format_strings`,
+  `x9_format_empty`, `x9_format_mutable_one` and `x9_format_arguments`. Each case has a
+  holdout twin of other elements.
 - X10. `NSObjectProtocol` used on purpose through a value of that type,
   `let o: NSObjectProtocol = a` on the strings `a`, `b`: `o.isEqual(NSArray(array: ["a", "b"]))`,
   `o.hash == a.hash`, `o.isKind(of: NSArray.self)`, `o.responds(to: #selector(NSArray.object(at:)))`
@@ -1473,7 +1475,11 @@ the array class does not throw in `r4_unarchive_only_nsarray`. See
   are the `NSObjectProtocol` entries of `Foundation/NSObject`, called on a constant whose
   static type is the protocol, so the call goes through the protocol and not through the
   class's own members. The `hash` reading is a comparison. The value itself is not specified
-  (Q-items), so the probe records only the `Bool`. Each case has a
+  (Q-items), so the probe records only the `Bool`. The oracle records true for equality,
+  hash agreement, the class check and the selector check, and false for `isProxy()`, in
+  `x10_protocol_members` and `x10_protocol_members_empty`. After the append,
+  `x10_protocol_mutable_add` records hash agreement and equality only with the updated
+  contents. Each case has a
   holdout twin of other strings. Q2 and Q4 already reach `isEqual(_:)` and
   `hash` through the class's own type.
 
@@ -1566,6 +1572,10 @@ is not a symbol of this area's entries and is listed so that its cases are not l
 | the bridge between `Array` and `NSArray` (D68 to D71) | B1, B2, B3 | B2 (empty), B8, B10 | B4, B5, B6, B7, B9, B11, X8 |
 
 ## Not probed
+
+- The text returned by `debugDescription` and `String(reflecting:)` for empty, flat and
+  nested immutable and mutable arrays. Record both strings for each receiver and normalize
+  any instance addresses. T9 only compares each result to `description`.
 
 Each case is left unobserved on purpose; the inputs that would settle it are named
 (`nashi-implementer.md` R62).
@@ -1707,8 +1717,7 @@ What the probe files of the area hold; nothing here is a statement about Apple's
   call a member that does not build, and the calls of C11, I11, M5, M11, M19, M24, T12 and V2 that
   ended the process ("Ended the process"), whose probes were removed and which the probes named
   there bound. The `b12_contiguous` and `b12_slice` probes ask at run time since the build
-  refused their first spelling, and have no goldens until the oracle runs them; until then what a
-  run-time cast of those two types answers is not known. The spellings of
+  refused their first spelling. The spellings of
   K1, K2, K6 and K7 that build are each in a probe that holds nothing else, and the other calls
   marked "May end the process" are each alone in a public probe.
 - The holdout, in `conformance/holdout/Foundation/NSArray/`, holds 199 probes (20.7% of 963):
@@ -1732,6 +1741,11 @@ Not a statement about Apple's behavior.
   classes. `[String?] as NSArray` has to build on the target, as the oracle's build
   accepts it. `ContiguousArray` and `ArraySlice` `as NSArray`, which the oracle's build refuses
   ("What the oracle's build refused"), are not asked of the target.
+- The F8 string-class probes call `NSObject.classForCoder`, which has no entry in
+  `api-docs/Foundation.json`. Its declaration and behavior belong to the coding substitution
+  APIs listed under "Not in this area" in the NSCoding memo.
+- The NSNumber unit test asserts that instances do not respond to `compare:`. The K10, S11
+  and S14 number selector probes require the comparison to be exposed to Objective-C.
 - The documented exceptions of N1 are preconditions the pages state; an implementation traps on
   them as the pages word them (an index not below the count, a range whose end exceeds the
   count), never on the inputs of a probe (`nashi-implementer.md` R10, R64).

@@ -6,6 +6,7 @@
 // members (docs/spec/Foundation/NSString.md, "What Nashi declares"). The class, its primitive
 // members and init(string:) come from <Foundation/NSString.h>, the mutable class from
 // <Foundation/NSMutableString.h>, and init(stringLiteral:) from Bridge/StringMembers.swift.
+// The one-argument comparisons expose their selectors for Objective-C dispatch.
 
 import ObjectiveC
 import FoundationEssentials
@@ -115,6 +116,7 @@ extension NSString {
         return order < 0 ? .orderedAscending : order > 0 ? .orderedDescending : .orderedSame
     }
 
+    @objc(caseInsensitiveCompare:)
     @discardableResult
     public func caseInsensitiveCompare(_ string: String) -> ComparisonResult {
         compare(string, options: .caseInsensitive, range: NSRange(location: 0, length: length))
