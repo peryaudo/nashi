@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SortDescriptor/decode_keyless_number",
+  "records": [
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "120c23abd1cefd8b2fa56c1ea392af0dd3a5d6a3bca23a3b6fa56b4612032b37"
+}

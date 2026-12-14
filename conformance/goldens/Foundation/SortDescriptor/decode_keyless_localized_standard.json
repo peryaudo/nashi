@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SortDescriptor/decode_keyless_localized_standard",
+  "records": [
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0078f37c6f655f7a129852090e29d418c5f964f30828cee5ef97dc313d0137c6"
+}
