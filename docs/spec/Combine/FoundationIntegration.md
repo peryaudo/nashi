@@ -297,17 +297,12 @@ main run loop for a bounded time and allow a range, since firing is timed.
   returned cancellables the same object (`===` after casting to `AnyObject`)?
 - T11 Cancel the connection: `connect().cancel()` stops values; `connect()` again afterwards:
   values resume or not.
-- T12 Description: `.print` shows the subscription in a `receive subscription:` line. The
-  `timer_description` golden shows that this line spells out the generic type of the inner
-  subscription, and a private-context part of that spelling holds an address of the process
-  (`unknown context at $…`). The address changes from run to run, so a probe must not compare
-  the whole line. Record only parts that are the same on every run, each as its own value:
-  (a) the count of `receive subscription:` lines (one or more); (b) whether the line starts
-  with `x: receive subscription: (`; (c) whether it contains `TimerPublisher.Inner<`,
-  `Combine.Publishers.Print<` and `Combine.Subscribers.Sink<Foundation.Date, Swift.Never>`;
-  (d) the line with each `$` followed by hexadecimal digits replaced by a fixed token, or just
-  whether such an address appears at all. Whether (d) with the address masked is the same on
-  every run is unspecified: confirm with a probe by running it on the oracle more than once.
+- T12 Description: the repaired `timer_description` golden records one
+  `receive subscription:` line, beginning with `x: receive subscription: (`.
+  The line contains `TimerPublisher.Inner<`, `Combine.Publishers.Print<`, and
+  `Combine.Subscribers.Sink<Foundation.Date, Swift.Never>`. The golden also
+  records the presence of a private-context address. It compares the presence
+  of the address without recording its digits or the surrounding line.
 - T13 Interval 0 and negative: `Timer.publish(every: 0, ...)` with `prefix(5)`, run 0.2 s: 5
   values arrive (clamped to a small positive interval) or none.
 - T14 Completion: none within the probe (Failure is `Never`; `prefix` supplies the only finish).
@@ -589,14 +584,11 @@ Probe names below are relative to `Combine/FoundationIntegration`.
 
 ## Target results
 
-`make conform FILTER=Combine/FoundationIntegration` reported 158 of 160 public probes
+`make conform FILTER=Combine/FoundationIntegration` reported 159 of 160 public probes
 passing on the Nashi target, with 9 of 9 regression cases passing.
 
-- `dispatch_receive_on` recorded no delivery after the run-loop turn. The scheduler
-  enqueues the work through libdispatch, and Nashi's main run loop does not yet drain
-  that queue. See X17 in `docs/spec/Foundation/RunLoop.md` and the corresponding entry
-  in `docs/known-gaps.md`.
-- `timer_description` compared a whole line that includes compiler-generated private
-  type spelling and a process-specific address, so no run (oracle or target) can match the
-  recorded golden. T12 now lists the stable parts the repaired probe records instead; the
-  repaired probe needs a new oracle result before its target result means anything.
+- `dispatch_receive_on` passes with the main run loop servicing the Dispatch main queue
+  as described by X17 in `docs/spec/Foundation/RunLoop.md`.
+- `timer_description` traps in `StringProtocol.range(of:options:range:locale:)` when
+  the probe uses `.regularExpression` to check for the private-context address.
+  The target run produced no comparison for the description fields.
