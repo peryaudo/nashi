@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/AttributedString/d12_characters_empty",
+  "records": [
+    {
+      "key": "characters",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "reverse",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "955a1e72f6c2ef33f65bb04a1c4b0f9cd11b49d3675bcade68b088f02c71b833"
+}

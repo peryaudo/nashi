@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/d6_write_key",
+  "records": [
+    {
+      "key": "languages",
+      "kind": "value",
+      "value": ["fr"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fc6766c6832bd0d011792f5f869c754528c798bd0a85563af595bc22c487de9e"
+}

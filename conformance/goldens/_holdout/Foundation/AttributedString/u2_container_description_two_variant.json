@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/u2_container_description_two_variant",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "{\n\tNSLanguage = it\n\tNSReplacementIndex = 2\n}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "65c59bb02aeaf2a82a5c41f064adf8ff99cb801ab4a7f91524683db2b2dc5c4d"
+}

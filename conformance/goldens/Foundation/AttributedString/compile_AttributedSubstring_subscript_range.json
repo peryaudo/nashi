@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/compile_AttributedSubstring_subscript_range",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "429138313a658d4e6c60719fafcc60c9ff52c1d790f33ffe87026c573d66a0c2"
+}

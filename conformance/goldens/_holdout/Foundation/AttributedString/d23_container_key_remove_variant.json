@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/AttributedString/d23_container_key_remove_variant",
+  "records": [
+    {
+      "key": "key",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "dynamic",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "scope",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f5d11df1781777a940f5900a37b577a9683530aad22f9abdc634579265f9da3a"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/compile_AttributedString_init_including_attributed_scope_type",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4907a3b93febc055f93a93a135bd7852e85ca6c4318a74f902282590338335d9"
+}

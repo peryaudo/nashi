@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/d6_write_remove",
+  "records": [
+    {
+      "key": "languages",
+      "kind": "value",
+      "value": [null]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bb3ca9ea15f1d4a4fce5f6c99ec9795154831197da8b75c355aa74cf0cb6420c"
+}

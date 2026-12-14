@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/AttributedString/d2_init_string_unicode_variant",
+  "records": [
+    {
+      "key": "characters",
+      "kind": "value",
+      "value": "!🇫🇷é"
+    },
+    {
+      "key": "language",
+      "kind": "value",
+      "value": "en"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2acd536fd29edebad07b3a4cbd8ab548461e672086e05399ae08cf105e3f1ea0"
+}

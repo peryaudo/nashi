@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/AttributedString/d14_key_runs_shared",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": ["en"]
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": ["abcdef"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a4c7490df38323cd139ea92044b76f4a5f899ef472eb023b77cc3a25155bd8c0"
+}

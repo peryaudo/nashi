@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/compile_AttributedString_MarkdownParsingOptions_FailurePolicy_conforms_Sendable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "99d071aa768ad27f8814266153f750f293268215a65422dfe6dedae28936f906"
+}

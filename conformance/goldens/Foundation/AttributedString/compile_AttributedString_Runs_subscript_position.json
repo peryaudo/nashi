@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/compile_AttributedString_Runs_subscript_position",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "69746ca5f2ce4a4f46ea454ae42e74b26b9f47dcd6bfcc57d6a4b6d50890c92a"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/AttributedString/u10_plain_insertion_append",
+  "records": [
+    {
+      "key": "languages",
+      "kind": "value",
+      "value": ["en", "fr", null]
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": ["abc", "def", "X"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5ce64bedc0bc602831ba563feb3bd904ce859516f7854f0c9a971a72d4fdf558"
+}

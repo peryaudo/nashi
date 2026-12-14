@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/compile_AttributedStringProtocol_index_beforeRun",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b6c376f0b3a6807a3ce977d19eb81cbba769515322340ca58922f24f3cb523e5"
+}

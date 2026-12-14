@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/u14_find_anchored",
+  "records": [
+    {
+      "key": "offsets",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c59adfc4d40b1410897af7be3e6a0fc55593ef73a372afbf0eb5e988baf2941d"
+}

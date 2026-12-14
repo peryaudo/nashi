@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/compile_AttributedString_CharacterView_conforms_BidirectionalCollection",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fc776823d1a884980053b01ac4aa6649c15da1739251747d49b3b8c5e1f802bd"
+}

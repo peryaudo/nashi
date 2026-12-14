@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/d16_index_unicodescalar_after",
+  "records": [
+    {
+      "key": "offset",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b759b70f630229a849e022eae30357d3ebc04999ee994125dedae8af7432725b"
+}

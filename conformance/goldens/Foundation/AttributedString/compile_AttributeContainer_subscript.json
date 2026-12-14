@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/compile_AttributeContainer_subscript",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cd806b1218d9b491f26ad465a1fa7031490abf4290299f0ff286ac242a34e2c1"
+}

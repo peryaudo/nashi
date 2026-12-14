@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/u4_coalescing_removal_variant",
+  "records": [
+    {
+      "key": "lengths",
+      "kind": "value",
+      "value": [3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8a8863d91ed9bfdeb1a9f074625fa0d715c8547fffcaa040a6f719e26890a5e9"
+}

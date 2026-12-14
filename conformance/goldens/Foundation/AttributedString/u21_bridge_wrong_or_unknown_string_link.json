@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/AttributedString/u21_bridge_wrong_or_unknown_string_link",
+  "records": [
+    {
+      "key": "implicitLink",
+      "kind": "value",
+      "value": "https://example.test/text"
+    },
+    {
+      "key": "scopedLink",
+      "kind": "value",
+      "value": "https://example.test/text"
+    },
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9eb1c8d32a72ec83125e7f09924d5ea4accb45370c8e85632e5ff02b85e57283"
+}

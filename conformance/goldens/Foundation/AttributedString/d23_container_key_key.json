@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/AttributedString/d23_container_key_key",
+  "records": [
+    {
+      "key": "key",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "dynamic",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "scope",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6e288cbb682e9dd28fdb0415cf60ea2d54774bbd16af33c736c49ded6ba5aa77"
+}

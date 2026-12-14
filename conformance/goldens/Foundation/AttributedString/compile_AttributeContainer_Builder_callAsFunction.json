@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/compile_AttributeContainer_Builder_callAsFunction",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "155973a24a493b89743c01670a8f7a92d1e39e7b49507ac3b07acf75b7062a8b"
+}

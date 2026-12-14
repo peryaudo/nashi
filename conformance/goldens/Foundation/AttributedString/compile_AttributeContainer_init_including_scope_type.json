@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/compile_AttributeContainer_init_including_scope_type",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "db8158ae6a44d8e46231f4b1020fd57d70868a8c06940669bf752d4b98a70b93"
+}

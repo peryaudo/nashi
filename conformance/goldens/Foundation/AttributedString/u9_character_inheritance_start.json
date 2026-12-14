@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/AttributedString/u9_character_inheritance_start",
+  "records": [
+    {
+      "key": "languages",
+      "kind": "value",
+      "value": ["en", "fr"]
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": ["Xabc", "def"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6add1ff4150e89e2534789a01821bbb4501e0dd21d722af158dc430c3c973387"
+}

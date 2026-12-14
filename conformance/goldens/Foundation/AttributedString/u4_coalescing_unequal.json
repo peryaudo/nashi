@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/u4_coalescing_unequal",
+  "records": [
+    {
+      "key": "lengths",
+      "kind": "value",
+      "value": [1, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "68dc2509b19a493b9eb5766953ff2e1e1f2c15247a2d32636da81c01c09c384d"
+}

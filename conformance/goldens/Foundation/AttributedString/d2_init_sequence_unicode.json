@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/AttributedString/d2_init_sequence_unicode",
+  "records": [
+    {
+      "key": "characters",
+      "kind": "value",
+      "value": "!👩‍🔬é"
+    },
+    {
+      "key": "language",
+      "kind": "value",
+      "value": "en"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "61a41cf3fbca219721aa3ec9b70b1f90b4ad3f1fbbb8b5a796b6ded464e7d921"
+}

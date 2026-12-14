@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/compile_AttributeScopes_FoundationAttributes_alternateDescription",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "569b7b467c2760eae18e78ac2894c97aee2576e063d040aa1e05082ef240dd04"
+}

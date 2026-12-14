@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/AttributedString/u9_character_inheritance_boundary",
+  "records": [
+    {
+      "key": "languages",
+      "kind": "value",
+      "value": ["en", "fr"]
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": ["abcX", "def"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "769817e31ddb9546526ced5b0cc00407e064e547be0a023d6beef0ce536d3e3a"
+}

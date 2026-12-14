@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/u26_key_name_imageurl",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "NSImageURL"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "73bf0bf47b7fec8022b3cfeec5ad163d62c274245571b7dca7c4b1e67f07c4c7"
+}

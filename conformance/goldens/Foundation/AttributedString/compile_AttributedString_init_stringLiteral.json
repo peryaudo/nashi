@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/compile_AttributedString_init_stringLiteral",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f70dca0ccfcb0a72a2c67a463a74e87c37f493edfa6ddd93336873d8fecadacf"
+}

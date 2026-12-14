@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/u15_run_step_negative",
+  "records": [
+    {
+      "key": "offset",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ef2ab3c593fa0f21b441bf1edbae6c18837f86ea7d6f5e4034e844319600d8f8"
+}

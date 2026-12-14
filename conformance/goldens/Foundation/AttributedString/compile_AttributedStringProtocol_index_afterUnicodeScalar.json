@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/compile_AttributedStringProtocol_index_afterUnicodeScalar",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "377a5815bbb4c4da2b06bce5a2da8fe766415900b983d80edf912bb208f33907"
+}

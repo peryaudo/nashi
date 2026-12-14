@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/AttributedString/d6_uniform_read_uniform",
+  "records": [
+    {
+      "key": "key",
+      "kind": "value",
+      "value": "en"
+    },
+    {
+      "key": "dynamic",
+      "kind": "value",
+      "value": "en"
+    },
+    {
+      "key": "scope",
+      "kind": "value",
+      "value": "en"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ee45b30177697c4a1382f88d6ed39a0d16973407a0e260832101702a395e8393"
+}

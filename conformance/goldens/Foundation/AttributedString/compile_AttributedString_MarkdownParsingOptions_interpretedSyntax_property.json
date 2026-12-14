@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/compile_AttributedString_MarkdownParsingOptions_interpretedSyntax_property",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "62d1a59ac9e54f0c971070bea9ab9021320f84f7f45103c491f6499390b1faaf"
+}

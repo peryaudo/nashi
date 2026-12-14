@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/compile_AttributedSubstring_replaceAttributes_with",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "70e98fbe0735f95ca1f4cf3f8f8b2528ede21fbf2a3fc6990abdea61dafda2ce"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/compile_AttributedString_UnicodeScalarView_conforms_BidirectionalCollection",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f759382542e82f55d50ada73c2b6b822a13e25d89a83e340df8c3a47897d18ba"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/AttributedString/d4_copy_slice_suffix",
+  "records": [
+    {
+      "key": "characters",
+      "kind": "value",
+      "value": "bc"
+    },
+    {
+      "key": "language",
+      "kind": "value",
+      "value": "en"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "13dcac12967e86a21cb609ec08efa3ef27d9760bcce44b7c95aa010dd2f3e1ae"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/compile_NSAttributedString_init",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9adc34c214e66c14c534c0acb16ac416d3a8643699aa8051c582e51124464778"
+}

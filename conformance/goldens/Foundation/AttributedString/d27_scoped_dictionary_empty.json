@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/AttributedString/d27_scoped_dictionary_empty",
+  "records": [
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "language",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7d31e08e75e722a4246f8f8586a5868bc20924454d52094aa53c52d1fdd196c4"
+}

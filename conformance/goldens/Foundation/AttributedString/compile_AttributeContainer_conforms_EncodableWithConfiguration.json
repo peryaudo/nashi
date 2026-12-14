@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/compile_AttributeContainer_conforms_EncodableWithConfiguration",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f30e647b523b7dcfd60083d6c4173116f1686f55f6eb133380837d2ee396a094"
+}

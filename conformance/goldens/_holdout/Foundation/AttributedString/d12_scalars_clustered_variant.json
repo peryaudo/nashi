@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/AttributedString/d12_scalars_clustered_variant",
+  "records": [
+    {
+      "key": "scalars",
+      "kind": "value",
+      "value": [101, 769, 128105, 8205, 128640]
+    },
+    {
+      "key": "reverse",
+      "kind": "value",
+      "value": [128640, 8205, 128105, 769, 101]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "98148a866f2a9f8b6e1764657548772c16ee2272d40734e69caad368fcaba049"
+}

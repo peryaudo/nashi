@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/AttributedString/u24_index_conversion_interior",
+  "records": [
+    {
+      "key": "hasAttributedIndex",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "roundTrip",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "hasStringIndex",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sameScalarPosition",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "39cb1efa2950c5770b1c2ebcd6edba1a43075c7f93110a5887753a9b52fdc3c5"
+}

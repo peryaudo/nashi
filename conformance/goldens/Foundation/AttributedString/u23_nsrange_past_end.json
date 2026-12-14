@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/AttributedString/u23_nsrange_past_end",
+  "records": [
+    {
+      "key": "hasRange",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "offsets",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2ef1ff8e9f606c7878aa102ded54fc356b745a270119d6679121137bc01d0c98"
+}

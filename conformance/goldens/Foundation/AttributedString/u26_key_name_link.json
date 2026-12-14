@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/u26_key_name_link",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "NSLink"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "38dc31a98d8d64b7913f6b72f36a110824adf78b37b901682dbe2a29fbbd9909"
+}

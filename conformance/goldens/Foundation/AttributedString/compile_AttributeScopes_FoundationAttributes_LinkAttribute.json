@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/compile_AttributeScopes_FoundationAttributes_LinkAttribute",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c820514b35912f60687eb9a8e290c2ab3d30bb4765dc4fbcea50d8300c64f6c9"
+}

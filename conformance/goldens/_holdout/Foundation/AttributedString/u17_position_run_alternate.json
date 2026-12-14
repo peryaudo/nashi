@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/AttributedString/u17_position_run_alternate",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "bc"
+    },
+    {
+      "key": "language",
+      "kind": "value",
+      "value": "en"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1772ecdcf9a2ea333cfe2608bb68f88c1c4445062e8415a4881556c4e005e4f6"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/compile_AttributedString_MarkdownParsingOptions_appliesSourcePositionAttributes",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ce5f417b52d35e9032715670d71540e7ea02b0acbaabc5b4731929faad796f46"
+}

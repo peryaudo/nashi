@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/AttributedString/d18_substring_base_nested",
+  "records": [
+    {
+      "key": "base",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "abc"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d92bf7b4e11acfb1076d06fa583a5e10f8b7729640e2d37a640c55bef58065ee"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/u2_runs_description_split",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "abc {\n\tNSLanguage = en\n}\ndef {\n\tNSLanguage = fr\n}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4cc305819a87a65b4014215636c5770440daf68234d2c90af8ec99ee7b24b5b1"
+}

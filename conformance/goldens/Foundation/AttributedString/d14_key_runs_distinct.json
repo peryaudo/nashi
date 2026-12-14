@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/AttributedString/d14_key_runs_distinct",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": ["en", "fr"]
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": ["abc", "def"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9ad4e4e50a9e5af025ebef5c90dd9b2ca230cc3330bb06bee63026202f34636d"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/u1_string_description_multiple_runs",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "abc {\n\tNSLanguage = en\n}\ndef {\n\tNSLanguage = fr\n}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1f95fd8528c665faf8379064b44642aa401dbf518d80d8fb1288f5994f9f6783"
+}

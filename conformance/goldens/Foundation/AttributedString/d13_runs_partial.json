@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/AttributedString/d13_runs_partial",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": ["abc", "def"]
+    },
+    {
+      "key": "key",
+      "kind": "value",
+      "value": [null, "fr"]
+    },
+    {
+      "key": "dynamic",
+      "kind": "value",
+      "value": [null, "fr"]
+    },
+    {
+      "key": "attributes",
+      "kind": "value",
+      "value": [null, "fr"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "587bbd15884d4ba2701ab3fbd207765dfbd29e46aeb2ffec2c8201c7f288a027"
+}

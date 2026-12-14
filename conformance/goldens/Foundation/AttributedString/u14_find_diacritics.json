@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/u14_find_diacritics",
+  "records": [
+    {
+      "key": "offsets",
+      "kind": "value",
+      "value": [8, 11]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "073567c5643071e3ecb5fb1beaddbf970d2ea495cd8f6c80f2269cb314d73444"
+}

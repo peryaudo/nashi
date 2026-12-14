@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/compile_AttributeScopes_FoundationAttributes_imageURL",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d37fd1df142f6812fe1100ddea89db61a9522544fb4c5b8d77f4f1b01b4d50c0"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/AttributedString/u6_canonical_equality_decomposed",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "characters",
+      "kind": "value",
+      "value": [1, 1]
+    },
+    {
+      "key": "scalars",
+      "kind": "value",
+      "value": [1, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "019cc1dead8f7f8636bcf2c0556d191c761f1d896dff25562dcff602b227de4d"
+}

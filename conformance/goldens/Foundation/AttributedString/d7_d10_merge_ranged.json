@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/AttributedString/d7_d10_merge_ranged",
+  "records": [
+    {
+      "key": "languages",
+      "kind": "value",
+      "value": ["en", "en"]
+    },
+    {
+      "key": "indices",
+      "kind": "value",
+      "value": [null, 2]
+    },
+    {
+      "key": "captions",
+      "kind": "value",
+      "value": ["caption", "caption"]
+    },
+    {
+      "key": "original",
+      "kind": "value",
+      "value": "en"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7ba762a96f87630a01334f2bb0892716c96352e749731e725c5389624dc9116d"
+}

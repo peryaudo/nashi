@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/AttributedString/d12_scalars_empty",
+  "records": [
+    {
+      "key": "scalars",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "reverse",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ab4a3c1575d3fe9db1b97176219c55fcb6ef47e5198d0ddbcb2b81371bf6f0d5"
+}

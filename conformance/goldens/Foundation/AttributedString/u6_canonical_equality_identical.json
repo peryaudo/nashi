@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/AttributedString/u6_canonical_equality_identical",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "characters",
+      "kind": "value",
+      "value": [1, 1]
+    },
+    {
+      "key": "scalars",
+      "kind": "value",
+      "value": [1, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "64f5ea55bf6a7ef20118104e27622f7e82751b5318dae45c51211bfab39be59e"
+}

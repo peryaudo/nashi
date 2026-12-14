@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/compile_AttributedSubstring_unicodeScalars",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8e2091378bef2e8b3ce34cec9b41fa29d0ce256c4cc262f03ee1e40dc4486e0d"
+}

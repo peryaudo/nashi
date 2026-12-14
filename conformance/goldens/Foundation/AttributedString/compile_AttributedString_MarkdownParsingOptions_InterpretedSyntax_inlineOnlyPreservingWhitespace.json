@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/compile_AttributedString_MarkdownParsingOptions_InterpretedSyntax_inlineOnlyPreservingWhitespace",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e39d4c4b95fdbdfc1a5eb9d58afa7dade73f21e82d38c704bcd7a6ab4d27984f"
+}

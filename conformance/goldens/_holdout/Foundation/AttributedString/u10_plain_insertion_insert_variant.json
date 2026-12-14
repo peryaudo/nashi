@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/AttributedString/u10_plain_insertion_insert_variant",
+  "records": [
+    {
+      "key": "languages",
+      "kind": "value",
+      "value": ["en", null, "fr"]
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": ["abc", "Z", "def"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "22568292815238b1b759756912452b158b71a49277cb16c45462addb53d257aa"
+}

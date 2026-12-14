@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/u14_find_slice",
+  "records": [
+    {
+      "key": "offsets",
+      "kind": "value",
+      "value": [2, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "40238a9e099b21e1cd5ee0cb7904f6ebaccd03b1c9e5f8e30cf9b097e9f4944b"
+}

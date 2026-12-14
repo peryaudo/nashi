@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/AttributedString/d2_init_substring_alternate",
+  "records": [
+    {
+      "key": "characters",
+      "kind": "value",
+      "value": "🙂na"
+    },
+    {
+      "key": "language",
+      "kind": "value",
+      "value": "en"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "16bb74d4a71f72c2e212b3d47c8fd8346ab5ab5ef45366c423c3129e0d8186b1"
+}

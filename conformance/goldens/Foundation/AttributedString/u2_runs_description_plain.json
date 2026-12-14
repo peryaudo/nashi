@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/u2_runs_description_plain",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "abcdef {\n}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "15ab5d68f4c4281c0048ff42680df38ff0e0268b51a1ddb8f1f5e14441b822c1"
+}

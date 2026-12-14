@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/compile_ScopedAttributeContainer_subscript_dynamicMember",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8541eb1e685619780b42f87570ec5a2d055784f039a6e9e5797e7959aa6967b1"
+}

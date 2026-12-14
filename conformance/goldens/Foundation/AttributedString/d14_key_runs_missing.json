@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/AttributedString/d14_key_runs_missing",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [null]
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": ["abcdef"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eb6af2f4965d6e0fb48b71cc93b435723b7ebc7561f5464c4182cb0e52f69483"
+}

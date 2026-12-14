@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/AttributedString/d18_substring_base_empty",
+  "records": [
+    {
+      "key": "base",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b483edc2329de398b95329a24b37040a6ebc0f3081072fe159c204f9045cf7a5"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/AttributedString/d12_characters_clustered",
+  "records": [
+    {
+      "key": "characters",
+      "kind": "value",
+      "value": ["é", "👩‍🔬"]
+    },
+    {
+      "key": "reverse",
+      "kind": "value",
+      "value": ["👩‍🔬", "é"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "829da198e6c56936ae30e8f1116dc01a992535359bcc127bc7d8ede5dbd2a26b"
+}

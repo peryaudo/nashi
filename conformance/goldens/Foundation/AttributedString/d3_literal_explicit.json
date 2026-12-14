@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/AttributedString/d3_literal_explicit",
+  "records": [
+    {
+      "key": "characters",
+      "kind": "value",
+      "value": "é"
+    },
+    {
+      "key": "emptyAttributes",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7d8fa0e545a905d7d23b9c4508c80483c643f6d0c4e9c92ac3b4a739e7382379"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/AttributedString/d13_runs_uniform",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": ["abcdef"]
+    },
+    {
+      "key": "key",
+      "kind": "value",
+      "value": ["en"]
+    },
+    {
+      "key": "dynamic",
+      "kind": "value",
+      "value": ["en"]
+    },
+    {
+      "key": "attributes",
+      "kind": "value",
+      "value": ["en"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "56d11f56b2e0494f57ab04a58bd36069bc181acce7c9da50c145fde74ef59ef6"
+}

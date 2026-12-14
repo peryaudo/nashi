@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/AttributedString/d7_d10_replace_whole",
+  "records": [
+    {
+      "key": "languages",
+      "kind": "value",
+      "value": ["fr"]
+    },
+    {
+      "key": "indices",
+      "kind": "value",
+      "value": [2]
+    },
+    {
+      "key": "captions",
+      "kind": "value",
+      "value": ["caption"]
+    },
+    {
+      "key": "original",
+      "kind": "value",
+      "value": "en"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f2c397ab07bf98f97ed83fb3cd5442f86d971bf6c4e81168337e76be18f39cb4"
+}

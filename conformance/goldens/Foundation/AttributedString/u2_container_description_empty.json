@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/u2_container_description_empty",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "{\n}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e693eb0badb5f962e5f0b628decf2d067ca183a4559ec33125550fe3adeffc0d"
+}

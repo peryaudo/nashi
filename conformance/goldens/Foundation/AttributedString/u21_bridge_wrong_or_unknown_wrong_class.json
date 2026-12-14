@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/AttributedString/u21_bridge_wrong_or_unknown_wrong_class",
+  "records": [
+    {
+      "key": "implicitLink",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": 4866
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a3557944a1296ed987f85d68ea4517e034c448df1e1b252212d66cb28feef9b2"
+}

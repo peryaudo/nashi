@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/compile_Range_init_in_attributed_range",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3d6c29ac1fce67abee5c0e8aced2737720efa3e04bd59d4422bab2079563ceab"
+}

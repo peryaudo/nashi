@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/AttributedString/d29_range_conversion_unicode",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "🙂"
+    },
+    {
+      "key": "roundTrip",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9762ed7bbd3601b44f1e400819b552fc2c3749aa84558f93ede9383dfc3ba6fa"
+}

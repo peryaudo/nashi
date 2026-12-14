@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/compile_Dictionary_init",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7042cf03d2c9caf116bbcda475c1a981585631bb46e2468e4de9a09b9e6cc535"
+}

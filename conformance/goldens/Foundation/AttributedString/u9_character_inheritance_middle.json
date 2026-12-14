@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/AttributedString/u9_character_inheritance_middle",
+  "records": [
+    {
+      "key": "languages",
+      "kind": "value",
+      "value": ["en", "fr"]
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": ["aXbc", "def"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fc6055ad891abd1a9326de52011c5beecbaea2cb78c26337605c8559c6978b6b"
+}

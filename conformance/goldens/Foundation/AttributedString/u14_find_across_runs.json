@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/u14_find_across_runs",
+  "records": [
+    {
+      "key": "offsets",
+      "kind": "value",
+      "value": [1, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "468d6023d34c16485a98bc249a8389940887f69954c33397a5ed934181b3be98"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/compile_AttributedSubstring_conforms_AttributedStringAttributeMutation",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "53ddb9f1c57e2b8676ace4422aec7a84f9d56470f4292f1f7938de869d25368f"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/AttributedString/d11_slice_mutation_detached_variant",
+  "records": [
+    {
+      "key": "baseLanguages",
+      "kind": "value",
+      "value": [null]
+    },
+    {
+      "key": "sliceLanguage",
+      "kind": "value",
+      "value": "it"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "95bd354966d2625b549d1f0cdf5044251b35ef1ca11c60893f482348d653227d"
+}

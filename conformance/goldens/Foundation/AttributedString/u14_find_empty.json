@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/u14_find_empty",
+  "records": [
+    {
+      "key": "offsets",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6cfed5e221325bb90008b8ecaf6c202d0eb8dbbc636ca500bb4c8879ba2ae9a8"
+}

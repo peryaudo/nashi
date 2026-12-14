@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/compile_AttributedString_Runs_Run_subscript_dynamicMember_scope",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "de8bad54c3e23952a2e160de9c85ef2cdd63a25f3d8e0e680a6638523c36a89a"
+}

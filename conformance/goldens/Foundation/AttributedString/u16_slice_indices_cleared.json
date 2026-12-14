@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/AttributedString/u16_slice_indices_cleared",
+  "records": [
+    {
+      "key": "sameStart",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameEnd",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "base",
+      "kind": "value",
+      "value": "abcdef"
+    },
+    {
+      "key": "baseLanguages",
+      "kind": "value",
+      "value": ["en", null]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e119174d5fab291f53529257186e7b99928947bfdf59d362c00c184d1e40b2e0"
+}

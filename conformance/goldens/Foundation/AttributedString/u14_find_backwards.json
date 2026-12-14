@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/u14_find_backwards",
+  "records": [
+    {
+      "key": "offsets",
+      "kind": "value",
+      "value": [4, 6]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1df8e41f7e096045194f2d8419181195cdc8f63a40a23ae72e388bbb9626855b"
+}

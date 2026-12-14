@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/AttributedString/d13_runs_normal",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": ["abc", "def"]
+    },
+    {
+      "key": "key",
+      "kind": "value",
+      "value": ["en", "fr"]
+    },
+    {
+      "key": "dynamic",
+      "kind": "value",
+      "value": ["en", "fr"]
+    },
+    {
+      "key": "attributes",
+      "kind": "value",
+      "value": ["en", "fr"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7b461391615085b224d9d2726bd250354cd913e498938cdc0d48828c76f3a50b"
+}

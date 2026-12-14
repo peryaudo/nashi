@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/u7_slice_equality_unequal_range",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "57e0c0ad3bd39ac3e6c7d00a4cad8af312797c2b35fa0b0cd4e4393415856679"
+}

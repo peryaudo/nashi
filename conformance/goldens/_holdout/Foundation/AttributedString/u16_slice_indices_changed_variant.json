@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/AttributedString/u16_slice_indices_changed_variant",
+  "records": [
+    {
+      "key": "sameStart",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameEnd",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "base",
+      "kind": "value",
+      "value": "abcdef"
+    },
+    {
+      "key": "baseLanguages",
+      "kind": "value",
+      "value": ["en", "it"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3e30163534b1e18c193b6759ef992ec675077e48d4e10ef90bb658e6a5be8892"
+}

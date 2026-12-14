@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/compile_Dictionary_init_including_scope_type",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fc0fafb83f75232bf82cb30217b369df626909576eac28cb6a5592d4329c8b6d"
+}

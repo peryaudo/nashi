@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/AttributedString/u22_container_dictionary_empty",
+  "records": [
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "link",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "urlKeys",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "nativeURLKeys",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c39044f8a1425c76533fa27149e17ed117c2db1032aaf459843882e24bc14352"
+}

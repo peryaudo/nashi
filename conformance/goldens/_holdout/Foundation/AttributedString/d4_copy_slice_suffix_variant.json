@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/AttributedString/d4_copy_slice_suffix_variant",
+  "records": [
+    {
+      "key": "characters",
+      "kind": "value",
+      "value": "oo"
+    },
+    {
+      "key": "language",
+      "kind": "value",
+      "value": "en"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5ca308eab146e36ddbfe50fad54aec4dabe17267f82ddc2c0c982a8884d350d5"
+}

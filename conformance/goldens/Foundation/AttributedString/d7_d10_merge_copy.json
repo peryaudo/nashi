@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/AttributedString/d7_d10_merge_copy",
+  "records": [
+    {
+      "key": "languages",
+      "kind": "value",
+      "value": ["en"]
+    },
+    {
+      "key": "indices",
+      "kind": "value",
+      "value": [2]
+    },
+    {
+      "key": "captions",
+      "kind": "value",
+      "value": ["caption"]
+    },
+    {
+      "key": "original",
+      "kind": "value",
+      "value": "en"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6e4e5db3cdcc9fe91e2c5ffd4e1044949573fa54cce5c705788bd7d702408eae"
+}

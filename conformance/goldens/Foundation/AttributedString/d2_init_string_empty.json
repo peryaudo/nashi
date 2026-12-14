@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/AttributedString/d2_init_string_empty",
+  "records": [
+    {
+      "key": "characters",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "language",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "94a6552ff94fba0afe254476c5836ec9e0ca7bf6ed68bb23c56937692bc52b66"
+}

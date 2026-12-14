@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/u5_run_cut_equality_alternate",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "16c6fb79573b676371e9ab82f626a9f1b1862430af5448c24e428fc018e19822"
+}

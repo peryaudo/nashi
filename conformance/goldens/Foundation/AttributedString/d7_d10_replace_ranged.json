@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/AttributedString/d7_d10_replace_ranged",
+  "records": [
+    {
+      "key": "languages",
+      "kind": "value",
+      "value": ["en", "fr"]
+    },
+    {
+      "key": "indices",
+      "kind": "value",
+      "value": [null, 2]
+    },
+    {
+      "key": "captions",
+      "kind": "value",
+      "value": ["caption", "caption"]
+    },
+    {
+      "key": "original",
+      "kind": "value",
+      "value": "en"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cf445a3f2debac5a30e0c5e8065e0814413897cf3a81e669f46af919df89e65d"
+}

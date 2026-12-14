@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/compile_AttributedString_MarkdownParsingOptions_FailurePolicy_returnPartiallyParsedIfPossible",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "466846bafdf92f6e1fa502d265cb48e71df56a5c8b7c71ff7459ee351a984996"
+}

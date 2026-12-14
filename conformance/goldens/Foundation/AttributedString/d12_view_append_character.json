@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/AttributedString/d12_view_append_character",
+  "records": [
+    {
+      "key": "texts",
+      "kind": "value",
+      "value": ["abc", "defZ"]
+    },
+    {
+      "key": "languages",
+      "kind": "value",
+      "value": ["en", "fr"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cb046b43bad69ec342c282ff7c4d678967b71e8d6f59a3ce7e8302415fa14dba"
+}

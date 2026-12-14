@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/compile_ObjectiveCConvertibleAttributedStringKey_ObjectiveCValue",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "709cb9caa99475187019d641a0b05a10d7ca6f9c0220282fd6d14a3bab1fe32f"
+}

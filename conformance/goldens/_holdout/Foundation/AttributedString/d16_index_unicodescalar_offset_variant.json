@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/d16_index_unicodescalar_offset_variant",
+  "records": [
+    {
+      "key": "offset",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "937db4965cd63eb0dfe8f7a5dfe4f4f060471e95e52cd48e8c558c7e6d2e528e"
+}

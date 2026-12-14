@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/u15_run_step_before_boundary",
+  "records": [
+    {
+      "key": "offset",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "65c7fd1615ba360378dc8a0e5f7807998417a3a19a11bd65cb780382bb98cd13"
+}

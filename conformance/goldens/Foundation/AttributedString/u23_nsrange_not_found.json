@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/AttributedString/u23_nsrange_not_found",
+  "records": [
+    {
+      "key": "hasRange",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "offsets",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a310640ba60014c304bf192f7b50b35ac21a93ef9bcb1441adc00ce88108a7b3"
+}

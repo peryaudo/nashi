@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/AttributedString/u22_container_dictionary_alternate",
+  "records": [
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["NSLanguage"]
+    },
+    {
+      "key": "link",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "urlKeys",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "nativeURLKeys",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0d5e9ae9e7d1913b2cc35ecdb73277aa4277ffd869a956caa1cd4213f993a551"
+}

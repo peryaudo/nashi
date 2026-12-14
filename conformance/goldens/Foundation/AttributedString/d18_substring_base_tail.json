@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/AttributedString/d18_substring_base_tail",
+  "records": [
+    {
+      "key": "base",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "def"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "500c00150ab18986fab788b0a49d9ccb1063c7a80ef1b9c88a03d10dcfd0257e"
+}

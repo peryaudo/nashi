@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/AttributedString/u9_character_inheritance_end",
+  "records": [
+    {
+      "key": "languages",
+      "kind": "value",
+      "value": ["en", "fr"]
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": ["abc", "defX"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2f93fb8272eff9b6b9ce71b430824d0127b145d94d46debf82f04d4dfeaf3d5a"
+}

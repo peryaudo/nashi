@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/u26_key_name_alternatedescription",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "NSAlternateDescription"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d87874074fab62853e6f6637c330274255318cf64aa461a49f40510ebb1b3436"
+}

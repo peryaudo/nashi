@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/d6_write_scoped_slice_variant",
+  "records": [
+    {
+      "key": "languages",
+      "kind": "value",
+      "value": ["en", "de"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9ee765cf336e35db2c0cd089954a7afdb0a65e321fd8b3a9f7a0598d9c5876b0"
+}

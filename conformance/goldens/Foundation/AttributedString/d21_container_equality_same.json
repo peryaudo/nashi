@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/d21_container_equality_same",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "294b3ecc2f673efacb4dddec4619b5993a7bd455fe182782ec2c64b45d985279"
+}

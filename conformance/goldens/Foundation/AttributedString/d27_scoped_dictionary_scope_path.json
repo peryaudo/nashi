@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/AttributedString/d27_scoped_dictionary_scope_path",
+  "records": [
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["NSLanguage"]
+    },
+    {
+      "key": "language",
+      "kind": "value",
+      "value": "en"
+    },
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f077d02d14a54895547861d107c0b76d9dfe9c8fac09e4afa425bf30bbe996f4"
+}

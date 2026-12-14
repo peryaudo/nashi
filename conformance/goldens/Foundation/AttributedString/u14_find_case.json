@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/u14_find_case",
+  "records": [
+    {
+      "key": "offsets",
+      "kind": "value",
+      "value": [0, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "19ec9539cc0809113e025fccdcb773181297d26596ac85500c93ef2e2758cb92"
+}

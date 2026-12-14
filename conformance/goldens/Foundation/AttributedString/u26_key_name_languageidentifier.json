@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/u26_key_name_languageidentifier",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "NSLanguage"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1fe57309f7c3dafa9e8c0853f2cc56399c7be2ec0bc8c5bbe97b0bab342c9f39"
+}

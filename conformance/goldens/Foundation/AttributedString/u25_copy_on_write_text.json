@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/AttributedString/u25_copy_on_write_text",
+  "records": [
+    {
+      "key": "original",
+      "kind": "value",
+      "value": "abcdef"
+    },
+    {
+      "key": "originalLanguages",
+      "kind": "value",
+      "value": ["en", "fr"]
+    },
+    {
+      "key": "copy",
+      "kind": "value",
+      "value": "abc"
+    },
+    {
+      "key": "copyLanguages",
+      "kind": "value",
+      "value": ["en"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8477b784fd23b2da98c64a2d7f73e579436a83eb3bed1e4969e894c82505d7d4"
+}

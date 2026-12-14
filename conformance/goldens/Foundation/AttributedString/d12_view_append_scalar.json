@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/AttributedString/d12_view_append_scalar",
+  "records": [
+    {
+      "key": "texts",
+      "kind": "value",
+      "value": ["abc", "defZ"]
+    },
+    {
+      "key": "languages",
+      "kind": "value",
+      "value": ["en", "fr"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a97bb4d05a74eddb7d0f412ae887a9b46d448a592d53ff0b28d546cd947d7f29"
+}

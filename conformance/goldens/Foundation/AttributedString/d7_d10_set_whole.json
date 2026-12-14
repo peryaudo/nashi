@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/AttributedString/d7_d10_set_whole",
+  "records": [
+    {
+      "key": "languages",
+      "kind": "value",
+      "value": ["fr"]
+    },
+    {
+      "key": "indices",
+      "kind": "value",
+      "value": [2]
+    },
+    {
+      "key": "captions",
+      "kind": "value",
+      "value": [null]
+    },
+    {
+      "key": "original",
+      "kind": "value",
+      "value": "en"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f8bdc6931c883adc2bc3a3e497c221d529aa23e2bffde59d76077704060185e7"
+}

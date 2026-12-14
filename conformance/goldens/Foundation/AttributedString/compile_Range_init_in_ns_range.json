@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/compile_Range_init_in_ns_range",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "03552c3de0afd26a8fe925f1a1ef81be6bb19e694fc08326a419d0b047fa3396"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/AttributedString/d4_copy_slice_empty",
+  "records": [
+    {
+      "key": "characters",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "language",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3f854d5f24867648902d442b44032547d8a1aad1f14e2a3e35164960b5b7bde1"
+}

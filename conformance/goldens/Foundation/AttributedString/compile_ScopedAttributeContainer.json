@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/compile_ScopedAttributeContainer",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "84822e2810fdd6bc12cde3e6cd9062c7c9d52b4ae170be9b876074d18f581871"
+}

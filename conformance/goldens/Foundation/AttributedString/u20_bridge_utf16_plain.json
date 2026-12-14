@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/AttributedString/u20_bridge_utf16_plain",
+  "records": [
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["NSAlternateDescription", "NSImageURL", "NSLanguage", "NSLink", "NSReplacementIndex"]
+    },
+    {
+      "key": "urlKeys",
+      "kind": "value",
+      "value": ["NSImageURL", "NSLink"]
+    },
+    {
+      "key": "textKeys",
+      "kind": "value",
+      "value": ["NSAlternateDescription", "NSLanguage"]
+    },
+    {
+      "key": "numberKeys",
+      "kind": "value",
+      "value": ["NSReplacementIndex"]
+    },
+    {
+      "key": "nativeURLKeys",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "nativeStringKeys",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "nativeIntegerKeys",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "476e337640ac29fda1db1d86b9f716c459f636b3f5dfec455f53f33263a293eb"
+}

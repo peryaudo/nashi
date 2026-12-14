@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/AttributedString/d12_view_append_empty",
+  "records": [
+    {
+      "key": "texts",
+      "kind": "value",
+      "value": ["abc", "def"]
+    },
+    {
+      "key": "languages",
+      "kind": "value",
+      "value": ["en", "fr"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5ada1a37f5392567743b823fabcfe62f0508f3345c900d5aab8ac0ee37918b08"
+}

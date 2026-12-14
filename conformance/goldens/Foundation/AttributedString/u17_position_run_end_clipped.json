@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/AttributedString/u17_position_run_end_clipped",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "ab"
+    },
+    {
+      "key": "language",
+      "kind": "value",
+      "value": "en"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e06d8edb386bbf48aa7d6bac37fa896edda46b6e3d40cd7768e82e6610bd621c"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/AttributedString/u20_bridge_empty",
+  "records": [
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "63b2acf870eaed9742fa412f73bd5ef09ce3b5273ddd9fd3fd6a5dca4d3c6c90"
+}

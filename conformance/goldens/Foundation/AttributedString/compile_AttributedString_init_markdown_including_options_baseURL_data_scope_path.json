@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/compile_AttributedString_init_markdown_including_options_baseURL_data_scope_path",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e9d98775b546028da71525e04322ab0ed355f9a3f4b8aa1c34ada0fc271b1491"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/AttributedString/d3_literal_basic_variant",
+  "records": [
+    {
+      "key": "characters",
+      "kind": "value",
+      "value": "zé"
+    },
+    {
+      "key": "emptyAttributes",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3610e454d4c538228c308813a57d13dad9de6683925fddc2e7353de5cee14ee2"
+}

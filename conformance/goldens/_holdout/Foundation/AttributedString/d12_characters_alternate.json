@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/AttributedString/d12_characters_alternate",
+  "records": [
+    {
+      "key": "characters",
+      "kind": "value",
+      "value": ["🇨🇦", "x"]
+    },
+    {
+      "key": "reverse",
+      "kind": "value",
+      "value": ["x", "🇨🇦"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f054d86dc1f3faa9295778600541204d091f419929f63aea2f6479e23a2dd0b8"
+}

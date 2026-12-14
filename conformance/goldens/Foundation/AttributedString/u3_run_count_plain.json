@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/u3_run_count_plain",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cafa719b48665baa82e5b18f55b48fd8b690415939a1ffd6d815c10171fa2d7a"
+}

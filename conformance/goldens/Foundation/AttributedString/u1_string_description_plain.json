@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/u1_string_description_plain",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "abc {\n}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "86459080f960453c0aa32ed329a3928c696b4e30b2d1c09c7a7e587870e65779"
+}

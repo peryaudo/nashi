@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/d16_index_character_after_variant",
+  "records": [
+    {
+      "key": "offset",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "31e3b50d436e44a1c69dca7b40d2fa89bd06cc67f9e292111c80a4e7b711112f"
+}

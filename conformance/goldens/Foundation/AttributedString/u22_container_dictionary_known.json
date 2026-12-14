@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/AttributedString/u22_container_dictionary_known",
+  "records": [
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["NSLink"]
+    },
+    {
+      "key": "link",
+      "kind": "value",
+      "value": "https://example.test/a"
+    },
+    {
+      "key": "urlKeys",
+      "kind": "value",
+      "value": ["NSLink"]
+    },
+    {
+      "key": "nativeURLKeys",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f7ba163ec1ce0c9cf31c3552b9030e10c725f635a3aa4cbb6f1afe64488f1b4c"
+}

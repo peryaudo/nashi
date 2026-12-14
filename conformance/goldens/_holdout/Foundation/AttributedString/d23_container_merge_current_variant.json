@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/AttributedString/d23_container_merge_current_variant",
+  "records": [
+    {
+      "key": "language",
+      "kind": "value",
+      "value": "en"
+    },
+    {
+      "key": "index",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "receiver",
+      "kind": "value",
+      "value": "en"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "220271488d09392bc94d05fc2ebf9dab2afd596c639a3383ddf0ba1f3b5371fe"
+}

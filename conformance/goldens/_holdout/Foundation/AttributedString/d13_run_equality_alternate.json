@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/AttributedString/d13_run_equality_alternate",
+  "records": [
+    {
+      "key": "runsEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "firstEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "caab29eb5dcca9258fb92055092e20b35c210f221eb0a3088f063191d5dd7062"
+}

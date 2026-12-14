@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/u4_coalescing_adjacent",
+  "records": [
+    {
+      "key": "lengths",
+      "kind": "value",
+      "value": [3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d8b43d0d92a336fc3a1c7627cf959f4aefd189be85258230cf8b57b9c09f0e70"
+}

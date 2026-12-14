@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/compile_AttributeDynamicLookup_subscript_dynamicMember",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "86ba61e8cf01c70c8e8aff76969f38d3f50dc161e24dc93a35d41841ac2d3cc1"
+}

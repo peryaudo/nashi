@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/AttributedString/d1_empty_substring",
+  "records": [
+    {
+      "key": "characters",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "atEnd",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ce7daf8f2d0738b4d98a9a4ec4700ab4c491657ed13266b8beb070ab69e5b22a"
+}

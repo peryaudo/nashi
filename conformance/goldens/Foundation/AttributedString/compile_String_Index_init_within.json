@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/compile_String_Index_init_within",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e5b46bb340c684b293060b74e1cc152a60d42c7c86e12c35640b44e11a661ceb"
+}

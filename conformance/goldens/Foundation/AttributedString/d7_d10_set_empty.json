@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/AttributedString/d7_d10_set_empty",
+  "records": [
+    {
+      "key": "languages",
+      "kind": "value",
+      "value": [null]
+    },
+    {
+      "key": "indices",
+      "kind": "value",
+      "value": [null]
+    },
+    {
+      "key": "captions",
+      "kind": "value",
+      "value": [null]
+    },
+    {
+      "key": "original",
+      "kind": "value",
+      "value": "en"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "78b0591e33d5688b6f884b0817b46d47e5652d582a2b9780d96318786b74a8aa"
+}

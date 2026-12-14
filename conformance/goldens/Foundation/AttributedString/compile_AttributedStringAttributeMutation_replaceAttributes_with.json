@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/compile_AttributedStringAttributeMutation_replaceAttributes_with",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b2bba948c2c6fcd362f4c244734092f88e11b139b110bdc5e69d0c0051970298"
+}

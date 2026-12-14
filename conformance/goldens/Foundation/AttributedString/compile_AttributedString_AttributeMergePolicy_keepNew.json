@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/compile_AttributedString_AttributeMergePolicy_keepNew",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ca87f4c0761cf983d6dfbc482a15e208e51307412e5994dc9ad80b4fea084ac4"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/AttributedString/d6_uniform_read_missing",
+  "records": [
+    {
+      "key": "key",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "dynamic",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "scope",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "883ecc1b729f96a990113afec63b374f072bd9ba438c0dfee62fa504b4248cab"
+}

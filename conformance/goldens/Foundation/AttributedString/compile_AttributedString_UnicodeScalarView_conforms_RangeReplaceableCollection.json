@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/compile_AttributedString_UnicodeScalarView_conforms_RangeReplaceableCollection",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f6ed6269b43069b754c176466a33bbbb6f9c56cbb2d51c53bc6b79351a941a63"
+}

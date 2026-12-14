@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/AttributedString/u8_equal_hashes_cross_type",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalHash",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "214d3a485ab123506e06b4c81f80190fc30060831432f7a65ccaaa8e8ddc89e0"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/AttributedString/d24_builder_instance_start",
+  "records": [
+    {
+      "key": "language",
+      "kind": "value",
+      "value": "ja"
+    },
+    {
+      "key": "index",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3cb52a0e83bd2f36d4202dd5a831517589686443ea1aeec75511c53feafe56e9"
+}

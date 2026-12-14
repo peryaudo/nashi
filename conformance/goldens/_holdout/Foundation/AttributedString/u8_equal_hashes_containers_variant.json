@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/AttributedString/u8_equal_hashes_containers_variant",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalHash",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a2befd45ed25a428ca3acbccd0275b4c7822e3232e58147d90820b0e461f3a5d"
+}

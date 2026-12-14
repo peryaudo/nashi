@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/AttributedString/u24_index_conversion_end",
+  "records": [
+    {
+      "key": "hasAttributedIndex",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "roundTrip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hasStringIndex",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameScalarPosition",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6bd789bf1d702372e63a05bc8947d987dc081efe317b6e86cfe664c6bd2bd32b"
+}

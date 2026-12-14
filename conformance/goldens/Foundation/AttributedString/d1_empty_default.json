@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/AttributedString/d1_empty_default",
+  "records": [
+    {
+      "key": "characters",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "atEnd",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6bcc2b312778031912894529751d1ef9b68b08dd7c103f8b3f781340769cf992"
+}

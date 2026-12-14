@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/u15_run_step_after_inside",
+  "records": [
+    {
+      "key": "offset",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7485946a9c6ad795448bce95071fedf1cc92046198e315b7ce0c1c2035cf5322"
+}

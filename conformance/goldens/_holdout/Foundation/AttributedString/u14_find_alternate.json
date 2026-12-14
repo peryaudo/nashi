@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/u14_find_alternate",
+  "records": [
+    {
+      "key": "offsets",
+      "kind": "value",
+      "value": [4, 6]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2ae746ec2a0505d0c60af704402072ff646a5b37768631bafc4fa0861d54479f"
+}

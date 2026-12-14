@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/u26_key_name_replacementindex",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "NSReplacementIndex"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "23ceaf07b17b5b98055c69266b70e773066b30bcfad51fc8d276aa62516ef9f5"
+}

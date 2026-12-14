@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/compile_AttributedString_CharacterView_conforms_RangeReplaceableCollection",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fa198b52b305f277f832aa49e7f1baf859ab0a56d6df98746835055439325e6d"
+}

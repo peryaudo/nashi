@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/AttributedString/u17_position_run_clipped",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "bc"
+    },
+    {
+      "key": "language",
+      "kind": "value",
+      "value": "en"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "74ab2804c2cbd10fe04b0ac19bc3e202b831fccdfe7c5d17cc6242e370e41dfa"
+}

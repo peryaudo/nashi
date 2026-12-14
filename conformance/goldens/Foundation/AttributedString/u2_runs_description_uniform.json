@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/u2_runs_description_uniform",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "abcdef {\n\tNSLanguage = en\n}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5aca5c577d4e79383c7a2842a21c30ee4e3a8eb49eb8951c4b386effd606265a"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/AttributedString/u23_nsrange_split_surrogate",
+  "records": [
+    {
+      "key": "hasRange",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "offsets",
+      "kind": "value",
+      "value": [null, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4948b11ce2a598d4faab28c45873bab6728cf9e6d4287fa2c409911e40b29a57"
+}

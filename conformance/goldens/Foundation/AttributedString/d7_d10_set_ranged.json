@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/AttributedString/d7_d10_set_ranged",
+  "records": [
+    {
+      "key": "languages",
+      "kind": "value",
+      "value": ["en", "fr"]
+    },
+    {
+      "key": "indices",
+      "kind": "value",
+      "value": [null, 2]
+    },
+    {
+      "key": "captions",
+      "kind": "value",
+      "value": ["caption", null]
+    },
+    {
+      "key": "original",
+      "kind": "value",
+      "value": "en"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "426bda20dc79e24924ee04cf3127723188eaef448c4ff56546ef7078d6b2eb66"
+}

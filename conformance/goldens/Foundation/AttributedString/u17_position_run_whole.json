@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/AttributedString/u17_position_run_whole",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "abc"
+    },
+    {
+      "key": "language",
+      "kind": "value",
+      "value": "en"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3fc85769c5aa896a2c08318d1abacecb1c2029995345c1f0095b8b4e7d23209d"
+}

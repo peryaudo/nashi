@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/AttributedString/d7_d10_set_alternate",
+  "records": [
+    {
+      "key": "languages",
+      "kind": "value",
+      "value": ["fr", "en"]
+    },
+    {
+      "key": "indices",
+      "kind": "value",
+      "value": [2, null]
+    },
+    {
+      "key": "captions",
+      "kind": "value",
+      "value": [null, "caption"]
+    },
+    {
+      "key": "original",
+      "kind": "value",
+      "value": "en"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2f2eec24c8334c36420909967b34d3bd67d5092dbc1bd06c83f764cda5c1626b"
+}

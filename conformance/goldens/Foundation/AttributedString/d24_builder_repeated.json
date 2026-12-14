@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/AttributedString/d24_builder_repeated",
+  "records": [
+    {
+      "key": "language",
+      "kind": "value",
+      "value": "fr"
+    },
+    {
+      "key": "index",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "386e82885926679cb37e4f1b75631a79b229fd5c8b2e66943b29f4da1ee6a0af"
+}
