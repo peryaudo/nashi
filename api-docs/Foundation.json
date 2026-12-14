@@ -59783,9 +59783,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsitemprovider",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_NSItemProvider",
-      "membersTranscribed": false
+      "area": "Foundation/NSItemProvider",
+      "compileProbe": "Foundation/TypeIndex/compile_NSItemProvider"
     },
     {
       "name": "NSExtensionItem",
@@ -59802,9 +59801,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsextensionitem",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_NSExtensionItem",
-      "membersTranscribed": false
+      "area": "Foundation/NSItemProvider",
+      "compileProbe": "Foundation/TypeIndex/compile_NSExtensionItem"
     },
     {
       "name": "NSAssertionHandler",
@@ -116534,6 +116532,1401 @@
       "url": "https://developer.apple.com/documentation/foundation/urlprotocolclient/urlprotocoldidfinishloading(_:)",
       "area": "Foundation/URLProtocol",
       "compileProbe": "Foundation/URLProtocol/compile_URLProtocolClient_didFinishLoading"
+    },
+    {
+      "name": "NSItemProvider.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsitemprovider/init()",
+      "area": "Foundation/NSItemProvider"
+    },
+    {
+      "name": "NSItemProvider.init(object:)",
+      "kind": "init",
+      "declaration": "convenience init(object: any NSItemProviderWriting)",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsitemprovider/init(object:)",
+      "area": "Foundation/NSItemProvider"
+    },
+    {
+      "name": "NSItemProvider.init(item:typeIdentifier:)",
+      "kind": "init",
+      "declaration": "init(item: (any NSSecureCoding)?, typeIdentifier: String?)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "27.0",
+        "iPadOS": "27.0",
+        "macCatalyst": "27.0",
+        "macOS": "27.0",
+        "tvOS": "27.0",
+        "visionOS": "27.0",
+        "watchOS": "27.0"
+      },
+      "url": "https://developer.apple.com/documentation/foundation/nsitemprovider/init(item:typeidentifier:)",
+      "area": "Foundation/NSItemProvider"
+    },
+    {
+      "name": "NSItemProvider.init(contentsOf:)",
+      "kind": "init",
+      "declaration": "convenience init?(contentsOf fileURL: URL!)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsitemprovider/init(contentsof:)",
+      "area": "Foundation/NSItemProvider"
+    },
+    {
+      "name": "NSItemProvider.suggestedName",
+      "kind": "property",
+      "declaration": "var suggestedName: String? { get set }",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsitemprovider/suggestedname",
+      "area": "Foundation/NSItemProvider"
+    },
+    {
+      "name": "NSItemProvider.registeredTypeIdentifiers",
+      "kind": "property",
+      "declaration": "var registeredTypeIdentifiers: [String] { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsitemprovider/registeredtypeidentifiers",
+      "area": "Foundation/NSItemProvider"
+    },
+    {
+      "name": "NSItemProvider.registeredTypeIdentifiers(fileOptions:)",
+      "kind": "method",
+      "declaration": "func registeredTypeIdentifiers(fileOptions: NSItemProviderFileOptions = []) -> [String]",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsitemprovider/registeredtypeidentifiers(fileoptions:)",
+      "area": "Foundation/NSItemProvider"
+    },
+    {
+      "name": "NSItemProvider.hasItemConformingToTypeIdentifier(_:)",
+      "kind": "method",
+      "declaration": "func hasItemConformingToTypeIdentifier(_ typeIdentifier: String) -> Bool",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsitemprovider/hasitemconformingtotypeidentifier(_:)",
+      "area": "Foundation/NSItemProvider"
+    },
+    {
+      "name": "NSItemProvider.hasRepresentationConforming(toTypeIdentifier:fileOptions:)",
+      "kind": "method",
+      "declaration": "func hasRepresentationConforming(toTypeIdentifier typeIdentifier: String, fileOptions: NSItemProviderFileOptions = []) -> Bool",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsitemprovider/hasrepresentationconforming(totypeidentifier:fileoptions:)",
+      "area": "Foundation/NSItemProvider"
+    },
+    {
+      "name": "NSItemProvider.canLoadObject(ofClass:)",
+      "kind": "method",
+      "declaration": "func canLoadObject(ofClass aClass: any NSItemProviderReading.Type) -> Bool",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsitemprovider/canloadobject(ofclass:)-3eig9",
+      "area": "Foundation/NSItemProvider"
+    },
+    {
+      "name": "NSItemProvider.canLoadObject(ofClass:)",
+      "kind": "method",
+      "declaration": "func canLoadObject<T>(ofClass: T.Type) -> Bool where T : _ObjectiveCBridgeable, T._ObjectiveCType : NSItemProviderReading",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "11.0",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsitemprovider/canloadobject(ofclass:)-40grc",
+      "area": "Foundation/NSItemProvider"
+    },
+    {
+      "name": "NSItemProvider.registerDataRepresentation(forTypeIdentifier:visibility:loadHandler:)",
+      "kind": "method",
+      "declaration": "func registerDataRepresentation(forTypeIdentifier typeIdentifier: String, visibility: NSItemProviderRepresentationVisibility, loadHandler: @escaping @Sendable (@escaping @Sendable (Data?, (any Error)?) -> Void) -> Progress?)",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsitemprovider/registerdatarepresentation(fortypeidentifier:visibility:loadhandler:)",
+      "area": "Foundation/NSItemProvider"
+    },
+    {
+      "name": "NSItemProvider.registerFileRepresentation(forTypeIdentifier:fileOptions:visibility:loadHandler:)",
+      "kind": "method",
+      "declaration": "func registerFileRepresentation(forTypeIdentifier typeIdentifier: String, fileOptions: NSItemProviderFileOptions = [], visibility: NSItemProviderRepresentationVisibility, loadHandler: @escaping @Sendable (@escaping @Sendable (URL?, Bool, (any Error)?) -> Void) -> Progress?)",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsitemprovider/registerfilerepresentation(fortypeidentifier:fileoptions:visibility:loadhandler:)",
+      "area": "Foundation/NSItemProvider"
+    },
+    {
+      "name": "NSItemProvider.registerObject(_:visibility:)",
+      "kind": "method",
+      "declaration": "func registerObject(_ object: any NSItemProviderWriting, visibility: NSItemProviderRepresentationVisibility)",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsitemprovider/registerobject(_:visibility:)",
+      "area": "Foundation/NSItemProvider"
+    },
+    {
+      "name": "NSItemProvider.registerObject(ofClass:visibility:loadHandler:)",
+      "kind": "method",
+      "declaration": "func registerObject(ofClass aClass: any NSItemProviderWriting.Type, visibility: NSItemProviderRepresentationVisibility, loadHandler: @escaping @Sendable (@escaping @Sendable ((any NSItemProviderWriting)?, (any Error)?) -> Void) -> Progress?)",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsitemprovider/registerobject(ofclass:visibility:loadhandler:)-9sndn",
+      "area": "Foundation/NSItemProvider"
+    },
+    {
+      "name": "NSItemProvider.registerObject(ofClass:visibility:loadHandler:)",
+      "kind": "method",
+      "declaration": "@preconcurrency func registerObject<T>(ofClass: T.Type, visibility: NSItemProviderRepresentationVisibility, loadHandler: @escaping @Sendable (@Sendable (T?, (any Error)?) -> Void) -> Progress?) where T : _ObjectiveCBridgeable, T._ObjectiveCType : NSItemProviderWriting",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "11.0",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsitemprovider/registerobject(ofclass:visibility:loadhandler:)-133rx",
+      "area": "Foundation/NSItemProvider"
+    },
+    {
+      "name": "NSItemProvider.registerItem(forTypeIdentifier:loadHandler:)",
+      "kind": "method",
+      "declaration": "func registerItem(forTypeIdentifier typeIdentifier: String, loadHandler: @escaping NSItemProvider.LoadHandler)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "27.0",
+        "iPadOS": "27.0",
+        "macCatalyst": "27.0",
+        "macOS": "27.0",
+        "tvOS": "27.0",
+        "visionOS": "27.0",
+        "watchOS": "27.0"
+      },
+      "url": "https://developer.apple.com/documentation/foundation/nsitemprovider/registeritem(fortypeidentifier:loadhandler:)",
+      "area": "Foundation/NSItemProvider"
+    },
+    {
+      "name": "NSItemProvider.loadItem(forTypeIdentifier:options:completionHandler:)",
+      "kind": "method",
+      "declaration": "func loadItem(forTypeIdentifier typeIdentifier: String, options: [AnyHashable : Any]? = nil, completionHandler: NSItemProvider.CompletionHandler? = nil)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "27.0",
+        "iPadOS": "27.0",
+        "macCatalyst": "27.0",
+        "macOS": "27.0",
+        "tvOS": "27.0",
+        "visionOS": "27.0",
+        "watchOS": "27.0"
+      },
+      "url": "https://developer.apple.com/documentation/foundation/nsitemprovider/loaditem(fortypeidentifier:options:completionhandler:)",
+      "area": "Foundation/NSItemProvider"
+    },
+    {
+      "name": "NSItemProvider.loadDataRepresentation(forTypeIdentifier:completionHandler:)",
+      "kind": "method",
+      "declaration": "func loadDataRepresentation(forTypeIdentifier typeIdentifier: String, completionHandler: @escaping @Sendable (Data?, (any Error)?) -> Void) -> Progress",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsitemprovider/loaddatarepresentation(fortypeidentifier:completionhandler:)",
+      "area": "Foundation/NSItemProvider"
+    },
+    {
+      "name": "NSItemProvider.loadFileRepresentation(forTypeIdentifier:completionHandler:)",
+      "kind": "method",
+      "declaration": "func loadFileRepresentation(forTypeIdentifier typeIdentifier: String, completionHandler: @escaping @Sendable (URL?, (any Error)?) -> Void) -> Progress",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsitemprovider/loadfilerepresentation(fortypeidentifier:completionhandler:)",
+      "area": "Foundation/NSItemProvider"
+    },
+    {
+      "name": "NSItemProvider.loadInPlaceFileRepresentation(forTypeIdentifier:completionHandler:)",
+      "kind": "method",
+      "declaration": "func loadInPlaceFileRepresentation(forTypeIdentifier typeIdentifier: String, completionHandler: @escaping @Sendable (URL?, Bool, (any Error)?) -> Void) -> Progress",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsitemprovider/loadinplacefilerepresentation(fortypeidentifier:completionhandler:)",
+      "area": "Foundation/NSItemProvider"
+    },
+    {
+      "name": "NSItemProvider.loadObject(ofClass:completionHandler:)",
+      "kind": "method",
+      "declaration": "func loadObject(ofClass aClass: any NSItemProviderReading.Type, completionHandler: @escaping @Sendable ((any NSItemProviderReading)?, (any Error)?) -> Void) -> Progress",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsitemprovider/loadobject(ofclass:completionhandler:)-8ak5d",
+      "area": "Foundation/NSItemProvider"
+    },
+    {
+      "name": "NSItemProvider.loadObject(ofClass:completionHandler:)",
+      "kind": "method",
+      "declaration": "@preconcurrency func loadObject<T>(ofClass: T.Type, completionHandler: @escaping @Sendable (T?, (any Error)?) -> Void) -> Progress where T : _ObjectiveCBridgeable, T._ObjectiveCType : NSItemProviderReading",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "11.0",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsitemprovider/loadobject(ofclass:completionhandler:)-6pysm",
+      "area": "Foundation/NSItemProvider"
+    },
+    {
+      "name": "NSItemProvider.CompletionHandler",
+      "kind": "typealias",
+      "declaration": "typealias CompletionHandler = @Sendable ((any NSSecureCoding)?, (any Error)?) -> Void",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsitemprovider/completionhandler",
+      "area": "Foundation/NSItemProvider"
+    },
+    {
+      "name": "NSItemProvider.LoadHandler",
+      "kind": "typealias",
+      "declaration": "typealias LoadHandler = @Sendable (NSItemProvider.CompletionHandler?, AnyClass?, [AnyHashable : Any]?) -> Void",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsitemprovider/loadhandler",
+      "area": "Foundation/NSItemProvider"
+    },
+    {
+      "name": "NSItemProvider.errorDomain",
+      "kind": "property",
+      "declaration": "class let errorDomain: String",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsitemprovider/errordomain",
+      "area": "Foundation/NSItemProvider"
+    },
+    {
+      "name": "NSItemProvider.ErrorCode",
+      "kind": "enum",
+      "declaration": "enum ErrorCode",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsitemprovider/errorcode",
+      "area": "Foundation/NSItemProvider"
+    },
+    {
+      "name": "NSItemProvider.ErrorCode.unknownError",
+      "kind": "case",
+      "declaration": "case unknownError",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsitemprovider/errorcode/unknownerror",
+      "area": "Foundation/NSItemProvider"
+    },
+    {
+      "name": "NSItemProvider.ErrorCode.itemUnavailableError",
+      "kind": "case",
+      "declaration": "case itemUnavailableError",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsitemprovider/errorcode/itemunavailableerror",
+      "area": "Foundation/NSItemProvider"
+    },
+    {
+      "name": "NSItemProvider.ErrorCode.unexpectedValueClassError",
+      "kind": "case",
+      "declaration": "case unexpectedValueClassError",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsitemprovider/errorcode/unexpectedvalueclasserror",
+      "area": "Foundation/NSItemProvider"
+    },
+    {
+      "name": "NSItemProvider.ErrorCode.unavailableCoercionError",
+      "kind": "case",
+      "declaration": "case unavailableCoercionError",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsitemprovider/errorcode/unavailablecoercionerror",
+      "area": "Foundation/NSItemProvider"
+    },
+    {
+      "name": "NSItemProviderFileOptions",
+      "kind": "struct",
+      "declaration": "struct NSItemProviderFileOptions",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsitemproviderfileoptions",
+      "area": "Foundation/NSItemProvider"
+    },
+    {
+      "name": "NSItemProviderFileOptions.openInPlace",
+      "kind": "property",
+      "declaration": "static var openInPlace: NSItemProviderFileOptions { get }",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsitemproviderfileoptions/openinplace",
+      "area": "Foundation/NSItemProvider"
+    },
+    {
+      "name": "NSItemProviderRepresentationVisibility",
+      "kind": "enum",
+      "declaration": "enum NSItemProviderRepresentationVisibility",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsitemproviderrepresentationvisibility",
+      "area": "Foundation/NSItemProvider"
+    },
+    {
+      "name": "NSItemProviderRepresentationVisibility.all",
+      "kind": "case",
+      "declaration": "case all",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsitemproviderrepresentationvisibility/all",
+      "area": "Foundation/NSItemProvider"
+    },
+    {
+      "name": "NSItemProviderRepresentationVisibility.team",
+      "kind": "case",
+      "declaration": "case team",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsitemproviderrepresentationvisibility/team",
+      "area": "Foundation/NSItemProvider"
+    },
+    {
+      "name": "NSItemProviderRepresentationVisibility.group",
+      "kind": "case",
+      "declaration": "case group",
+      "availability": {
+        "macOS": "10.13"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsitemproviderrepresentationvisibility/group",
+      "area": "Foundation/NSItemProvider"
+    },
+    {
+      "name": "NSItemProviderRepresentationVisibility.ownProcess",
+      "kind": "case",
+      "declaration": "case ownProcess",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsitemproviderrepresentationvisibility/ownprocess",
+      "area": "Foundation/NSItemProvider"
+    },
+    {
+      "name": "NSItemProviderWriting",
+      "kind": "protocol",
+      "declaration": "protocol NSItemProviderWriting : NSObjectProtocol",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsitemproviderwriting",
+      "area": "Foundation/NSItemProvider"
+    },
+    {
+      "name": "NSItemProviderWriting.writableTypeIdentifiersForItemProvider",
+      "kind": "property",
+      "declaration": "static var writableTypeIdentifiersForItemProvider: [String] { get }",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsitemproviderwriting/writabletypeidentifiersforitemprovider-swift.type.property",
+      "area": "Foundation/NSItemProvider"
+    },
+    {
+      "name": "NSItemProviderWriting.writableTypeIdentifiersForItemProvider",
+      "kind": "property",
+      "declaration": "optional var writableTypeIdentifiersForItemProvider: [String] { get }",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsitemproviderwriting/writabletypeidentifiersforitemprovider-swift.property",
+      "area": "Foundation/NSItemProvider"
+    },
+    {
+      "name": "NSItemProviderWriting.itemProviderVisibilityForRepresentation(withTypeIdentifier:)",
+      "kind": "method",
+      "declaration": "optional static func itemProviderVisibilityForRepresentation(withTypeIdentifier typeIdentifier: String) -> NSItemProviderRepresentationVisibility",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsitemproviderwriting/itemprovidervisibilityforrepresentation(withtypeidentifier:)-swift.type.method",
+      "area": "Foundation/NSItemProvider"
+    },
+    {
+      "name": "NSItemProviderWriting.itemProviderVisibilityForRepresentation(withTypeIdentifier:)",
+      "kind": "method",
+      "declaration": "optional func itemProviderVisibilityForRepresentation(withTypeIdentifier typeIdentifier: String) -> NSItemProviderRepresentationVisibility",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsitemproviderwriting/itemprovidervisibilityforrepresentation(withtypeidentifier:)-swift.method",
+      "area": "Foundation/NSItemProvider"
+    },
+    {
+      "name": "NSItemProviderWriting.loadData(withTypeIdentifier:forItemProviderCompletionHandler:)",
+      "kind": "method",
+      "declaration": "func loadData(withTypeIdentifier typeIdentifier: String, forItemProviderCompletionHandler completionHandler: @escaping @Sendable (Data?, (any Error)?) -> Void) -> Progress?",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsitemproviderwriting/loaddata(withtypeidentifier:foritemprovidercompletionhandler:)",
+      "area": "Foundation/NSItemProvider"
+    },
+    {
+      "name": "NSItemProviderReading",
+      "kind": "protocol",
+      "declaration": "protocol NSItemProviderReading : NSObjectProtocol",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsitemproviderreading",
+      "area": "Foundation/NSItemProvider"
+    },
+    {
+      "name": "NSItemProviderReading.readableTypeIdentifiersForItemProvider",
+      "kind": "property",
+      "declaration": "static var readableTypeIdentifiersForItemProvider: [String] { get }",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsitemproviderreading/readabletypeidentifiersforitemprovider",
+      "area": "Foundation/NSItemProvider"
+    },
+    {
+      "name": "NSItemProviderReading.object(withItemProviderData:typeIdentifier:)",
+      "kind": "method",
+      "declaration": "static func object(withItemProviderData data: Data, typeIdentifier: String) throws -> Self",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsitemproviderreading/object(withitemproviderdata:typeidentifier:)",
+      "area": "Foundation/NSItemProvider"
+    },
+    {
+      "name": "NSExtensionItem.init(coder:)",
+      "kind": "init",
+      "declaration": "init?(coder: NSCoder)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsextensionitem/init(coder:)",
+      "area": "Foundation/NSItemProvider"
+    },
+    {
+      "name": "NSExtensionItem.attributedTitle",
+      "kind": "property",
+      "declaration": "@NSCopying var attributedTitle: NSAttributedString? { get set }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsextensionitem/attributedtitle",
+      "area": "Foundation/NSItemProvider"
+    },
+    {
+      "name": "NSExtensionItem.attributedContentText",
+      "kind": "property",
+      "declaration": "@NSCopying var attributedContentText: NSAttributedString? { get set }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsextensionitem/attributedcontenttext",
+      "area": "Foundation/NSItemProvider"
+    },
+    {
+      "name": "NSExtensionItem.attachments",
+      "kind": "property",
+      "declaration": "var attachments: [NSItemProvider]? { get set }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsextensionitem/attachments",
+      "area": "Foundation/NSItemProvider"
+    },
+    {
+      "name": "NSExtensionItem.userInfo",
+      "kind": "property",
+      "declaration": "var userInfo: [AnyHashable : Any]? { get set }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsextensionitem/userinfo",
+      "area": "Foundation/NSItemProvider"
+    },
+    {
+      "name": "NSExtensionItemAttributedTitleKey",
+      "kind": "property",
+      "declaration": "let NSExtensionItemAttributedTitleKey: String",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsextensionitemattributedtitlekey",
+      "area": "Foundation/NSItemProvider"
+    },
+    {
+      "name": "NSExtensionItemAttributedContentTextKey",
+      "kind": "property",
+      "declaration": "let NSExtensionItemAttributedContentTextKey: String",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsextensionitemattributedcontenttextkey",
+      "area": "Foundation/NSItemProvider"
+    },
+    {
+      "name": "NSExtensionItemAttachmentsKey",
+      "kind": "property",
+      "declaration": "let NSExtensionItemAttachmentsKey: String",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsextensionitemattachmentskey",
+      "area": "Foundation/NSItemProvider"
+    },
+    {
+      "name": "NSItemProvider:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension NSItemProvider : CVarArg",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsitemprovider",
+      "area": "Foundation/NSItemProvider"
+    },
+    {
+      "name": "NSItemProvider:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NSItemProvider : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsitemprovider",
+      "area": "Foundation/NSItemProvider"
+    },
+    {
+      "name": "NSItemProvider:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NSItemProvider : CustomStringConvertible",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsitemprovider",
+      "area": "Foundation/NSItemProvider"
+    },
+    {
+      "name": "NSItemProvider:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NSItemProvider : Equatable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsitemprovider",
+      "area": "Foundation/NSItemProvider"
+    },
+    {
+      "name": "NSItemProvider:Hashable",
+      "kind": "conformance",
+      "declaration": "extension NSItemProvider : Hashable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsitemprovider",
+      "area": "Foundation/NSItemProvider"
+    },
+    {
+      "name": "NSItemProvider:NSCopying",
+      "kind": "conformance",
+      "declaration": "extension NSItemProvider : NSCopying",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsitemprovider",
+      "area": "Foundation/NSItemProvider"
+    },
+    {
+      "name": "NSItemProvider:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension NSItemProvider : NSObjectProtocol",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsitemprovider",
+      "area": "Foundation/NSItemProvider"
+    },
+    {
+      "name": "NSExtensionItem:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension NSExtensionItem : CVarArg",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsextensionitem",
+      "area": "Foundation/NSItemProvider"
+    },
+    {
+      "name": "NSExtensionItem:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NSExtensionItem : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsextensionitem",
+      "area": "Foundation/NSItemProvider"
+    },
+    {
+      "name": "NSExtensionItem:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NSExtensionItem : CustomStringConvertible",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsextensionitem",
+      "area": "Foundation/NSItemProvider"
+    },
+    {
+      "name": "NSExtensionItem:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NSExtensionItem : Equatable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsextensionitem",
+      "area": "Foundation/NSItemProvider"
+    },
+    {
+      "name": "NSExtensionItem:Hashable",
+      "kind": "conformance",
+      "declaration": "extension NSExtensionItem : Hashable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsextensionitem",
+      "area": "Foundation/NSItemProvider"
+    },
+    {
+      "name": "NSExtensionItem:NSCoding",
+      "kind": "conformance",
+      "declaration": "extension NSExtensionItem : NSCoding",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsextensionitem",
+      "area": "Foundation/NSItemProvider"
+    },
+    {
+      "name": "NSExtensionItem:NSCopying",
+      "kind": "conformance",
+      "declaration": "extension NSExtensionItem : NSCopying",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsextensionitem",
+      "area": "Foundation/NSItemProvider"
+    },
+    {
+      "name": "NSExtensionItem:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension NSExtensionItem : NSObjectProtocol",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsextensionitem",
+      "area": "Foundation/NSItemProvider"
+    },
+    {
+      "name": "NSExtensionItem:NSSecureCoding",
+      "kind": "conformance",
+      "declaration": "extension NSExtensionItem : NSSecureCoding",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsextensionitem",
+      "area": "Foundation/NSItemProvider"
+    },
+    {
+      "name": "NSAttributedString:NSItemProviderWriting",
+      "kind": "conformance",
+      "declaration": "extension NSAttributedString : NSItemProviderWriting",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring",
+      "area": "Foundation/NSItemProvider"
+    },
+    {
+      "name": "NSAttributedString:NSItemProviderReading",
+      "kind": "conformance",
+      "declaration": "extension NSAttributedString : NSItemProviderReading",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring",
+      "area": "Foundation/NSItemProvider"
+    },
+    {
+      "name": "NSMutableString:NSItemProviderWriting",
+      "kind": "conformance",
+      "declaration": "extension NSMutableString : NSItemProviderWriting",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutablestring",
+      "area": "Foundation/NSItemProvider"
+    },
+    {
+      "name": "NSMutableString:NSItemProviderReading",
+      "kind": "conformance",
+      "declaration": "extension NSMutableString : NSItemProviderReading",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutablestring",
+      "area": "Foundation/NSItemProvider"
+    },
+    {
+      "name": "NSString:NSItemProviderWriting",
+      "kind": "conformance",
+      "declaration": "extension NSString : NSItemProviderWriting",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsstring",
+      "area": "Foundation/NSItemProvider"
+    },
+    {
+      "name": "NSString:NSItemProviderReading",
+      "kind": "conformance",
+      "declaration": "extension NSString : NSItemProviderReading",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsstring",
+      "area": "Foundation/NSItemProvider"
+    },
+    {
+      "name": "NSURL:NSItemProviderWriting",
+      "kind": "conformance",
+      "declaration": "extension NSURL : NSItemProviderWriting",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsurl",
+      "area": "Foundation/NSItemProvider"
+    },
+    {
+      "name": "NSURL:NSItemProviderReading",
+      "kind": "conformance",
+      "declaration": "extension NSURL : NSItemProviderReading",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsurl",
+      "area": "Foundation/NSItemProvider"
+    },
+    {
+      "name": "NSUserActivity:NSItemProviderWriting",
+      "kind": "conformance",
+      "declaration": "extension NSUserActivity : NSItemProviderWriting",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsuseractivity",
+      "area": "Foundation/NSItemProvider"
+    },
+    {
+      "name": "NSUserActivity:NSItemProviderReading",
+      "kind": "conformance",
+      "declaration": "extension NSUserActivity : NSItemProviderReading",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsuseractivity",
+      "area": "Foundation/NSItemProvider"
     }
   ]
 }
