@@ -102,6 +102,7 @@ def main():
     work = {"milestone": milestone(lines), "runnable": runnable if snapshot else runnable[:limit], "running": sorted(running)}
     if snapshot:
         work["listed"] = sorted(live)
+        work["item_lines"] = {match[3]: index for index, match in items}
     print(json.dumps(work))
     return 0
 

@@ -6,7 +6,7 @@ import json
 import os
 from pathlib import Path
 import re
-import runpy
+import subprocess
 import stat
 import tempfile
 
@@ -18,7 +18,20 @@ TIP = re.compile(r"(?:[0-9a-f]{40}|[0-9a-f]{64})")
 
 
 def eligible(root):
-    return runpy.run_path(str(root / "tools/check"))["QUARANTINABLE"]
+    check = root / "tools/check"
+    if check.is_symlink() or not check.is_file():
+        raise ValueError(f"{check}: expected a regular file")
+    result = subprocess.run([str(check), "--flaky-commands"], cwd=root,
+                            capture_output=True, text=True)
+    if result.returncode:
+        raise ValueError(f"tools/check --flaky-commands exited {result.returncode}: {result.stderr.strip()}")
+    commands = json.loads(result.stdout)
+    if (not isinstance(commands, list) or not commands
+            or any(not isinstance(command, str) or not command or any(c in command for c in "\r\n\t\0")
+                   for command in commands)
+            or len(set(commands)) != len(commands)):
+        raise ValueError("tools/check --flaky-commands: invalid command list")
+    return set(commands)
 
 
 @contextmanager

@@ -5,7 +5,6 @@ from collections import defaultdict
 from datetime import datetime, timezone
 import json
 from pathlib import Path, PurePosixPath
-import runpy
 import shlex
 import subprocess
 import sys
@@ -131,23 +130,17 @@ def sync(tip, raw_list, entries, commands):
                            input=backlog, capture_output=True)
     if queue.returncode:
         raise ValueError(queue.stderr.decode().strip() or f"next-work exited {queue.returncode}")
-    missing = repairs.keys() - set(json.loads(queue.stdout)["listed"])
+    # Use the queue's item positions (harness/next-work.md).
+    snapshot = json.loads(queue.stdout)
+    missing = repairs.keys() - set(snapshot["listed"])
     if missing:
-        item_line = runpy.run_path(str(ROOT / "tools/next-work"))["LINE"]
         lines = backlog.decode().split("\n")
-        last = -1
-        kept = []
-        for line in lines:
-            match = item_line.fullmatch(line)
-            if match and match[3] in missing and match[1] == "x":
-                continue
-            kept.append(line)
-            if match:
-                last = len(kept) - 1
-        if last == -1:
-            last = len(kept) - 2 if kept[-1] == "" else len(kept) - 1
-        kept[last + 1:last + 1] = [line_for(repair, repairs[repair], evidence) for repair in sorted(missing)]
-        backlog = "\n".join(kept).encode()
+        positions = snapshot["item_lines"]
+        insertion = max(positions.values(), default=len(lines) - 1 - (lines[-1] == "")) + 1
+        lines[insertion:insertion] = [line_for(repair, repairs[repair], evidence) for repair in sorted(missing)]
+        for index in sorted((positions[repair] for repair in missing & positions.keys()), reverse=True):
+            del lines[index]
+        backlog = "\n".join(lines).encode()
     if added or missing:
         with tempfile.TemporaryDirectory(prefix="nashi-flaky-") as parent:
             staged = Path(parent)

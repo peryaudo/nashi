@@ -68,7 +68,9 @@ class NextWorkTest(unittest.TestCase):
                               capture_output=True, text=True, check=True)
         self.assertEqual(json.loads(done.stdout), {
             "milestone": 4, "running": [], "runnable": ready,
-            "listed": sorted(["A/stuck", "A/blocked"] + [item["id"] for item in ready])})
+            "listed": sorted(["A/stuck", "A/blocked"] + [item["id"] for item in ready]),
+            "item_lines": {item_id: len(HEADER.splitlines()) + offset for offset, item_id in
+                           enumerate(["A/stuck", "A/blocked", "A/done"] + [item["id"] for item in ready])}})
 
     def test_done_deletes_the_line_and_commits(self):
         self.backlog("- [ ] fix A/one -- First.", "- [ ] fix A/two -- Second.")

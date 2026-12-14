@@ -50,6 +50,11 @@ rules. `harness/tests/test_dispatch.py` exercises both sides.
 
 ## Unit-test observations, version 1
 
+`tools/check --flaky-commands` prints one JSON array of unique,
+lexicographically sorted command strings eligible for quarantine.
+The observation writer and `harness/flaky` use this output. The command
+does not run the judge or consult the quarantine list.
+
 Every failed landing judged here contributes each varying case of a
 command eligible for [unit-test quarantine](check-signature.md) to
 `harness/state/flaky/observations.jsonl`. Each JSON line has

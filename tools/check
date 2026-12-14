@@ -148,6 +148,10 @@ def failed_output(command, text, held):
 
 
 def main():
+    # Command list protocol in harness/failure-origin.md.
+    if sys.argv[1:] == ["--flaky-commands"]:
+        print(json.dumps(sorted(QUARANTINABLE)))
+        return 0
     validate_only = sys.argv[1:] == ["--validate-flaky-list"]
     try:
         entries = flaky_entries()
