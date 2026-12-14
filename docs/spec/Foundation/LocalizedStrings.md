@@ -214,8 +214,7 @@ by the probe (see "Means of observation"); the oracle's language is English.
   a `LocalizedStringResource` of `"k"` at `.atURL(bundleURL)` with `locale` set to `fr`, `en`,
   `de`, `fr-CA` resolved by `String(localized:)`: which value each gives.
 - U-B Bundle descriptions: `.atURL` of a file URL of the fixture bundle, of a missing directory
-  (answer the default or end the process), of a non-file URL (bound it before probing it, the
-  Bundle area ended the process on `Bundle(url:)` with one); `.forClass` of a probe class (the
+  (answer the default or end the process), of a non-file URL (see “Ended the process”); `.forClass` of a probe class (the
   main bundle's table); `bundle: nil` reads `Bundle.main`, whose tables the probe app does not
   ship, so the answer is the default.
 - U-R Resource properties: for `LocalizedStringResource("abc")`, `LocalizedStringResource("k",
@@ -245,6 +244,18 @@ directory's name. Lookups in `Bundle.main` only use keys no table of the probe a
 ## Oracle answers
 
 No golden exists yet for this area; nothing is stated here.
+
+## Ended the process
+
+Oracle run `001797250903076-41ce4a65` ended during `String(localized: resource)`
+after constructing a `LocalizedStringResource` with key `nashi.fixture.absent`, default
+value `D`, no table, locale `en`, and bundle description `.atURL(URL(string: "about:blank")!)`.
+The diagnostic says the supplied bundle URL was not a file URL. The precondition for
+resolving a resource with an `.atURL` bundle description is that the URL be a file URL.
+
+The bounding probe stops after construction and checks whether the resource retains the
+same URL. The existing file-URL probes resolve resources using a fixture bundle and
+a missing directory.
 
 ## Not probed
 
