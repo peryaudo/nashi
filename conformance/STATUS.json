@@ -1,11 +1,11 @@
 {
  "holdout_total": {
-  "fail": 340,
+  "fail": 170,
   "no_golden": 0,
-  "pass": 5918,
+  "pass": 6562,
   "quarantined": 1,
-  "total": 6260,
-  "trap": 1
+  "total": 6735,
+  "trap": 2
  },
  "modules": {
   "Combine": {
@@ -389,6 +389,25 @@
       "trap": 0
      }
     },
+    "ByteCountFormatter": {
+     "build": "target",
+     "holdout": {
+      "fail": 1,
+      "no_golden": 0,
+      "pass": 46,
+      "quarantined": 0,
+      "total": 47,
+      "trap": 0
+     },
+     "public": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 234,
+      "quarantined": 0,
+      "total": 234,
+      "trap": 0
+     }
+    },
     "CGFloat": {
      "build": "target",
      "holdout": {
@@ -541,6 +560,25 @@
       "trap": 6
      }
     },
+    "Decimal": {
+     "build": "target",
+     "holdout": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 54,
+      "quarantined": 0,
+      "total": 54,
+      "trap": 0
+     },
+     "public": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 373,
+      "quarantined": 0,
+      "total": 373,
+      "trap": 0
+     }
+    },
     "ISO8601DateFormatter": {
      "holdout": {
       "fail": 1,
@@ -635,6 +673,62 @@
       "trap": 0
      }
     },
+    "JSONSerialization": {
+     "holdout": {
+      "fail": 3,
+      "no_golden": 0,
+      "pass": 4,
+      "quarantined": 0,
+      "total": 7,
+      "trap": 0
+     },
+     "public": {
+      "fail": 5,
+      "no_golden": 0,
+      "pass": 21,
+      "quarantined": 0,
+      "total": 26,
+      "trap": 0
+     }
+    },
+    "KVC": {
+     "build": "target",
+     "holdout": {
+      "fail": 11,
+      "no_golden": 0,
+      "pass": 46,
+      "quarantined": 0,
+      "total": 57,
+      "trap": 0
+     },
+     "public": {
+      "fail": 44,
+      "no_golden": 0,
+      "pass": 241,
+      "quarantined": 0,
+      "total": 285,
+      "trap": 0
+     }
+    },
+    "KVO": {
+     "build": "target",
+     "holdout": {
+      "fail": 1,
+      "no_golden": 0,
+      "pass": 30,
+      "quarantined": 0,
+      "total": 31,
+      "trap": 0
+     },
+     "public": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 212,
+      "quarantined": 0,
+      "total": 212,
+      "trap": 0
+     }
+    },
     "Measurement": {
      "build": "target",
      "holdout": {
@@ -655,20 +749,21 @@
      }
     },
     "NSArray": {
+     "build": "target",
      "holdout": {
-      "fail": 31,
+      "fail": 0,
       "no_golden": 0,
-      "pass": 152,
+      "pass": 219,
       "quarantined": 0,
-      "total": 183,
+      "total": 219,
       "trap": 0
      },
      "public": {
-      "fail": 140,
+      "fail": 0,
       "no_golden": 0,
-      "pass": 597,
+      "pass": 799,
       "quarantined": 0,
-      "total": 737,
+      "total": 799,
       "trap": 0
      }
     },
@@ -710,20 +805,21 @@
      }
     },
     "NSDictionary": {
+     "build": "target",
      "holdout": {
-      "fail": 68,
+      "fail": 0,
       "no_golden": 0,
-      "pass": 49,
+      "pass": 129,
       "quarantined": 0,
-      "total": 117,
+      "total": 129,
       "trap": 0
      },
      "public": {
-      "fail": 249,
+      "fail": 0,
       "no_golden": 0,
-      "pass": 203,
+      "pass": 492,
       "quarantined": 0,
-      "total": 452,
+      "total": 492,
       "trap": 0
      }
     },
@@ -765,6 +861,25 @@
       "trap": 0
      }
     },
+    "NSLog": {
+     "build": "target",
+     "holdout": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 15,
+      "quarantined": 0,
+      "total": 15,
+      "trap": 0
+     },
+     "public": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 68,
+      "quarantined": 0,
+      "total": 68,
+      "trap": 0
+     }
+    },
     "NSNumber": {
      "build": "target",
      "holdout": {
@@ -797,9 +912,9 @@
      "public": {
       "fail": 0,
       "no_golden": 0,
-      "pass": 90,
+      "pass": 138,
       "quarantined": 0,
-      "total": 90,
+      "total": 138,
       "trap": 0
      }
     },
@@ -822,21 +937,60 @@
       "trap": 0
      }
     },
-    "NSSet": {
+    "NSRegularExpression": {
+     "build": "target",
      "holdout": {
-      "fail": 86,
+      "fail": 0,
       "no_golden": 0,
-      "pass": 138,
+      "pass": 96,
       "quarantined": 0,
-      "total": 224,
+      "total": 96,
       "trap": 0
      },
      "public": {
-      "fail": 234,
+      "fail": 0,
       "no_golden": 0,
-      "pass": 507,
+      "pass": 394,
       "quarantined": 0,
-      "total": 741,
+      "total": 394,
+      "trap": 0
+     }
+    },
+    "NSSet": {
+     "build": "target",
+     "holdout": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 224,
+      "quarantined": 0,
+      "total": 225,
+      "trap": 1
+     },
+     "public": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 743,
+      "quarantined": 0,
+      "total": 743,
+      "trap": 0
+     }
+    },
+    "NSSortDescriptor": {
+     "build": "target",
+     "holdout": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 33,
+      "quarantined": 0,
+      "total": 33,
+      "trap": 0
+     },
+     "public": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 160,
+      "quarantined": 0,
+      "total": 160,
       "trap": 0
      }
     },
@@ -875,6 +1029,25 @@
       "pass": 648,
       "quarantined": 0,
       "total": 648,
+      "trap": 0
+     }
+    },
+    "NSUserActivity": {
+     "build": "target",
+     "holdout": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 48,
+      "quarantined": 0,
+      "total": 48,
+      "trap": 0
+     },
+     "public": {
+      "fail": 1,
+      "no_golden": 0,
+      "pass": 234,
+      "quarantined": 0,
+      "total": 235,
       "trap": 0
      }
     },
@@ -927,9 +1100,9 @@
       "trap": 0
      },
      "public": {
-      "fail": 0,
+      "fail": 1,
       "no_golden": 0,
-      "pass": 165,
+      "pass": 164,
       "quarantined": 0,
       "total": 165,
       "trap": 0
@@ -938,9 +1111,9 @@
     "PropertyList": {
      "build": "target",
      "holdout": {
-      "fail": 1,
+      "fail": 0,
       "no_golden": 0,
-      "pass": 204,
+      "pass": 205,
       "quarantined": 0,
       "total": 205,
       "trap": 0
@@ -1026,6 +1199,25 @@
       "pass": 421,
       "quarantined": 2,
       "total": 423,
+      "trap": 0
+     }
+    },
+    "TimeZone": {
+     "build": "target",
+     "holdout": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 38,
+      "quarantined": 0,
+      "total": 38,
+      "trap": 0
+     },
+     "public": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 230,
+      "quarantined": 0,
+      "total": 230,
       "trap": 0
      }
     },
@@ -1124,28 +1316,28 @@
      }
     }
    },
-   "fail": 1125,
+   "fail": 553,
    "holdout": {
-    "fail": 340,
+    "fail": 170,
     "no_golden": 0,
-    "pass": 4146,
+    "pass": 4790,
     "quarantined": 1,
-    "total": 4488,
-    "trap": 1
+    "total": 4963,
+    "trap": 2
    },
    "no_golden": 0,
-   "pass": 17762,
+   "pass": 20703,
    "quarantined": 10,
-   "total": 18903,
+   "total": 21272,
    "trap": 6
   }
  },
  "total": {
-  "fail": 1125,
+  "fail": 553,
   "no_golden": 0,
-  "pass": 24728,
+  "pass": 27669,
   "quarantined": 10,
-  "total": 25869,
+  "total": 28238,
   "trap": 6
  }
 }
