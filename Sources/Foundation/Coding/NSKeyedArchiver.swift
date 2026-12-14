@@ -20,28 +20,44 @@ private final class EncodingScope {
 @_silgen_name("_NashiStringHasFrozenStorage")
 private func stringHasFrozenStorage(_ string: NSString) -> CInt
 
-extension NSObject {
-    // NSArray.md F8 and F10. Arrays inherit their public coding class.
-    @objc open var classForCoder: AnyClass {
-        if let array = self as? NSArray {
-            return array is NSMutableArray ? NSMutableArray.self : NSArray.self
-        }
-        let dynamicClass: AnyClass = type(of: self)
-        switch String(cString: class_getName(dynamicClass)) {
-        case "_NashiUTF16String": return NSString.self
-        default: break
-        }
-        if let string = self as? NSString, stringHasFrozenStorage(string) != 0 {
-            return NSString.self
-        }
-        return dynamicClass
+// D14, Y15 and NSError.md D36. Swift's storage families descend from the
+// private bases in swiftlang/swift stdlib/public/stubs/SwiftNativeNSXXXBase.mm.gyb.
+private func defaultCodingClass(_ object: AnyObject) -> AnyClass {
+    let cls: AnyClass = type(of: object)
+    // Y15: inherited collection coding describes the cluster, even for an app subclass.
+    if object is NSArray { return object is NSMutableArray ? NSMutableArray.self : NSArray.self }
+    if object is NSDictionary { return object is NSMutableDictionary ? NSMutableDictionary.self : NSDictionary.self }
+    // Foundation/UUID, C2. The concrete UUID uses its public superclass in archives.
+    if cls == ConcreteUUID.self { return NSUUID.self }
+    // Foundation/TimeZone, archive_offset_zone.
+    if cls == NSFixedOffsetTimeZone.self { return NSTimeZone.self }
+    // NSArray.md F8. Frozen string storage represents an immutable string.
+    if let string = object as? NSString, stringHasFrozenStorage(string) != 0 {
+        return NSString.self
     }
+    switch String(cString: class_getName(cls)) {
+    case "_NashiUTF16String": return NSString.self
+    case "_NashiSet", "_NashiSingleObjectSet": return NSSet.self
+    case "_NashiMutableSet": return NSMutableSet.self
+    case "__SwiftNativeNSError": return NSError.self
+    default: break
+    }
+    var parent: AnyClass? = class_getSuperclass(cls)
+    while let base = parent {
+        switch String(cString: class_getName(base)) {
+        case "__SwiftNativeNSStringBase": return NSString.self
+        case "__SwiftNativeNSSetBase": return NSSet.self
+        default: parent = class_getSuperclass(base)
+        }
+    }
+    return cls
+}
 
-    @objc open var classForKeyedArchiver: AnyClass? {
-        let codingClass: AnyClass = classForCoder
-        if self is NSArray || codingClass != type(of: self) { return codingClass }
-        return NSKeyedArchiver.archiveClass(self)
-    }
+extension NSObject {
+    // NSArray.md F8 and F10.
+    @objc open var classForCoder: AnyClass { defaultCodingClass(self) }
+
+    @objc open var classForKeyedArchiver: AnyClass? { classForCoder }
 }
 
 @objc(NSKeyedArchiver)
@@ -173,35 +189,6 @@ open class NSKeyedArchiver: NSCoder {
         return reference
     }
 
-    // D14, Y15 and NSError.md D36. Swift's storage families descend from the
-    // private bases in swiftlang/swift stdlib/public/stubs/SwiftNativeNSXXXBase.mm.gyb.
-    fileprivate static func archiveClass(_ object: AnyObject) -> AnyClass {
-        let cls: AnyClass = type(of: object)
-        // Y15: inherited collection coding describes the cluster, even for an app subclass.
-        if object is NSArray { return object is NSMutableArray ? NSMutableArray.self : NSArray.self }
-        if object is NSDictionary { return object is NSMutableDictionary ? NSMutableDictionary.self : NSDictionary.self }
-        // Foundation/UUID, C2. The concrete UUID uses its public superclass in archives.
-        if cls == ConcreteUUID.self { return NSUUID.self }
-        // Foundation/TimeZone, archive_offset_zone.
-        if cls == NSFixedOffsetTimeZone.self { return NSTimeZone.self }
-        switch String(cString: class_getName(cls)) {
-        case "_NashiUTF16String": return NSString.self
-        case "_NashiSet", "_NashiSingleObjectSet": return NSSet.self
-        case "_NashiMutableSet": return NSMutableSet.self
-        case "__SwiftNativeNSError": return NSError.self
-        default: break
-        }
-        var parent: AnyClass? = class_getSuperclass(cls)
-        while let base = parent {
-            switch String(cString: class_getName(base)) {
-            case "__SwiftNativeNSStringBase": return NSString.self
-            case "__SwiftNativeNSSetBase": return NSSet.self
-            default: parent = class_getSuperclass(base)
-            }
-        }
-        return cls
-    }
-
     private func store(_ value: Any?, at key: String, conditional: Bool = false) {
         precondition(finished == nil)
         let field = key as NSString
@@ -271,8 +258,8 @@ open class NSKeyedArchiver: NSCoder {
         }
 
         // R1, R4, R9 and PropertyList.md D2. Only the built-in immutable
-        // values can be leaves. Frozen strings use NSMutableString (NSString.md O-M).
-        let cls: AnyClass = Self.archiveClass(object)
+        // values can be leaves. Use the storage's coding class before consulting overrides.
+        let cls: AnyClass = defaultCodingClass(object)
         if cls == NSString.self || cls == NSNumber.self || cls == NSData.self ||
             (cls == NSMutableString.self && object.copy() as AnyObject === object) {
             objects.append(object)

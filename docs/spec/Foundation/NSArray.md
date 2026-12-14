@@ -172,8 +172,8 @@ declares `var classForCoder: AnyClass { get }`, names the platforms without the 
 introduced it (so the entry records no availability), says that `NSObject` answers the
 receiver's class, that subclasses override it to substitute another class during coding, and
 that the private classes of a class cluster substitute their public superclass. Its compile
-probe is `compile_NSObject_classForCoder`, its behavior is F10, and no other use of the
-substitution is taken here (`Foundation/NSCoding` leaves it to an area of its own).
+probe is `compile_NSObject_classForCoder`, and F8 and F10 record its behavior for the
+receivers listed below. See [NSCoding](NSCoding.md) Y15 for archived collection classes.
 
 ### Decisions taken from the pages
 
@@ -1807,7 +1807,10 @@ Not a statement about Apple's behavior.
   the answers the F8 and F10 goldens record, and `classForKeyedArchiver` has to follow an
   override of it (`f10_class_for_coder_override`). Nashi's string storage uses the
   `NSMutableString` class for both frozen and mutable strings. Both coding class properties
-  report `NSString` for the frozen instances used by the F8 probes.
+  report `NSString` for the frozen instances used by the F8 probes. The implementation shares
+  the default coding-class substitution across clusters. The inherited `classForKeyedArchiver`
+  forwards to `classForCoder`, including when an override returns the receiver's own class
+  as in the F10 array-subclass probes.
 - The K10, S11 and S14 number selector probes call `compare:` on numbers on the simulator, and
   their goldens sort the numbers. The target exposes its existing `NSNumber.compare(_:)` as
   `compare:` for selector dispatch.
