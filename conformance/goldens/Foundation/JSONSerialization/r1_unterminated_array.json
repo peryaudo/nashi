@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONSerialization/r1_unterminated_array",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": 3840
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7edd0a64f694199eaac6b5eca2429d7d790baf1b824019aa4ba5436199be4c4b"
+}

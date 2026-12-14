@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONSerialization/w1_one_key",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "{\"a\":0}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fc521d6ec8f04478942021fe26d25d84ea7de89bba73d6fe2545c722b8e89af5"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONSerialization/h_r2_scalar_true",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": 3840
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "65bfc71ff1923ab95c99da0ff6c51e2fafbb261dc1cf396e0fe8fb3b20b5a055"
+}

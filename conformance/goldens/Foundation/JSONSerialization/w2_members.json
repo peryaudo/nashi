@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/JSONSerialization/w2_members",
+  "records": [
+    {
+      "key": "members",
+      "kind": "value",
+      "value": ["\"alpha\":1", "\"bravo\":3", "\"charlie\":5", "\"mike\":2", "\"yankee\":4", "\"zulu\":0"]
+    },
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 62
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2b3bbcb8f776e521906efb8859820b4f4cbf3178500c663aac816d40b74fec87"
+}

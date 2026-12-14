@@ -1,0 +1,21 @@
+{
+  "probe": "Foundation/JSONSerialization/r3_scalar_user_info",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "info",
+      "kind": "value",
+      "value": {
+        "NSDebugDescription": "JSON text did not start with array or object and option to allow fragments not set. around line 1, column 0.",
+        "NSJSONSerializationErrorIndex": "0"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "003e7af80a662f952747a17052631f7654a8866302019bda3dbd4de903cf2cb7"
+}

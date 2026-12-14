@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/JSONSerialization/w4_order_in_array",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": ["yankee", "charlie", "alpha", "mike", "zulu", "bravo"]
+    },
+    {
+      "key": "is_insertion_order",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is_sorted_order",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is_all_keys_order",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_top_level_order",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3a8991380474582a2ebbc9cf177496c83e8cfb9757738614375d2373577363a7"
+}

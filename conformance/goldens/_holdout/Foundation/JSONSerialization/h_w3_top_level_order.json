@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/JSONSerialization/h_w3_top_level_order",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": ["apple", "fig", "plum", "kiwi", "date"]
+    },
+    {
+      "key": "is_all_keys_order",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9a13683aa1c9f0037df7eba0101622fbd6731d2aadfeae9a312e62dc6970f6d1"
+}

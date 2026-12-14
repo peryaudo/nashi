@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONSerialization/w1_empty_dictionary",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "{}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1ef81ce7766f65b3ecb847e98e80ab3c93e1f1d03c9d459602b568604504edc8"
+}

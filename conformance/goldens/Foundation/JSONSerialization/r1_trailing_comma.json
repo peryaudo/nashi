@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/JSONSerialization/r1_trailing_comma",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is_array",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "40ab7d83c980b37725372e83d208e083abeedb332e4561dc8ef847cf2a1c5b4d"
+}

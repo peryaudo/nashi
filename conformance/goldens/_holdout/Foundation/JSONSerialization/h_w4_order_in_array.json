@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONSerialization/h_w4_order_in_array",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": ["apple", "fig", "plum", "kiwi", "date"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ed73f7e3b25d833c0f9ecb98f8691195745601889336d13c664da61011cbbeb1"
+}

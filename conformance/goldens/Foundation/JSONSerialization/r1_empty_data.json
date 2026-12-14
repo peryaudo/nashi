@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONSerialization/r1_empty_data",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": 3840
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f2b499215e19c62ebf21f81f99f6c221620838df14a1f4b1a453186131137126"
+}

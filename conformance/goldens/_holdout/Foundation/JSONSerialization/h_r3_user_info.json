@@ -1,0 +1,21 @@
+{
+  "probe": "Foundation/JSONSerialization/h_r3_user_info",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "info",
+      "kind": "value",
+      "value": {
+        "NSDebugDescription": "Unexpected end of file during JSON parse. around line 1, column 0.",
+        "NSJSONSerializationErrorIndex": "0"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "31d73e84bb9b56b0531a27b14ec968bdabc07225ba795cffc606184c68af18de"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONSerialization/w3_reversed_insertion",
+  "records": [
+    {
+      "key": "forward",
+      "kind": "value",
+      "value": ["yankee", "charlie", "alpha", "mike", "zulu", "bravo"]
+    },
+    {
+      "key": "backward",
+      "kind": "value",
+      "value": ["alpha", "zulu", "yankee", "mike", "bravo", "charlie"]
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fa969433bf14d9ebfe9abdca846a4c7b04422cae58586d8844642a93916d475e"
+}

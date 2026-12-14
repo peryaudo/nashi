@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONSerialization/r1_trailing_text",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": 3840
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4100bb216db48a3c125299bd034f27e6e339d31c87aa3b2cdf2bea4ee86fa4b1"
+}

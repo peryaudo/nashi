@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONSerialization/r2_scalar_null",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": 3840
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b2081233393cd232b9dbb554cc720aa66b2e64709560c58ec257633a1a7f6e4a"
+}
