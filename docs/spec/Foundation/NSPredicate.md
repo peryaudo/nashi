@@ -647,6 +647,16 @@ from the crashing run. Recorder conversion errors are probe errors.
   - `parser_unquoted_star` used `let predicate = NSPredicate(format: "SELF like[c] %@*", argumentArray: ["a"])`.
   - `parser_whole_placeholder` used `let predicate = NSPredicate(format: "%@", argumentArray: [NSPredicate(value: true)])`.
 
+## Pending oracle observations
+
+- E10 probes check `Int64.min - 1`, `Int64.max * 2`, and addition,
+  subtraction, multiplication, and division of `UInt64.max` with signed 1.
+  They also check left and right shifts of 3 by −1. Each records whether
+  evaluation returns and the NSNumber string value and Objective-C encoding.
+- S8 probes evaluate `[7]` with boxed indices 0.5, NaN, positive infinity, and
+  `UInt64.max`, plus FIRST and LAST on an empty array. Each records whether
+  evaluation returns and distinguishes nil, NSNull, and a numeric result.
+
 ## Not probed
 
 - The block format probe was discarded after three disagreeing oracle runs.
@@ -654,10 +664,6 @@ from the crashing run. Recorder conversion errors are probe errors.
 - The repaired inputs record valid calls, while the original process-ending inputs remain
   documented above. The negative compile results for plain `Sendable` on the two predicate
   subclasses and for the `forBlock:` spelling still need compile-failure measurements.
-- For E10, record the returned value and numeric encoding for `Int64.min - 1`,
-  `Int64.max * 2`, arithmetic mixing `UInt64.max` with signed 1, and shifts of 3 by −1.
-- For S8, record the result or whether evaluation ends for indices 0.5, NaN, infinity,
-  and `UInt64.max` on `[7]`, and for FIRST and LAST on an empty array.
 - `NSCoding` records establish round-trip behavior and the evaluation gate. Interoperability
   would require recording the archive keys and allowed classes for each expression kind and
   predicate class, including nested classes and absent bindings.
