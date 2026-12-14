@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSObject/compile_NSObject_forwardingTarget_for",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "519d3eceabb7d047215b9588e5485cca69d46af84ff427358da179db918fd29a"
+}

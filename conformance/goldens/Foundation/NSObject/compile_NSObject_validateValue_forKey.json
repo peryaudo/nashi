@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSObject/compile_NSObject_validateValue_forKey",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5f6eeb64c55a4629e1ed9b5e73c3488cfe9605ab363a151aafebaf14d9d4c901"
+}

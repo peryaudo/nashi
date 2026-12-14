@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSObject/compile_NSKeyValueOperator_conforms_sendable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4a2531edbc332dbfa06622bf0692982aff90011b782dabc2a74b5a29085bfb53"
+}

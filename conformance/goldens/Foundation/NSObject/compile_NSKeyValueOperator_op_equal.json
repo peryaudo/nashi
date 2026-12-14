@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSObject/compile_NSKeyValueOperator_op_equal",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "868eb3736c53de3eb789a7ec1f48d56380d84752a2200e1f8edd1c45d161dd20"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSObject/compile_NSKeyValueOperator_unionOfArraysKeyValueOperator",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d2040ec301e093db18213addb9943f0bd98bedd26f5516163d4df5ec651f9c31"
+}

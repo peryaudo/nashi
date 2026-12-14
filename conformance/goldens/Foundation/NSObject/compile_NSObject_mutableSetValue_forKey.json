@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSObject/compile_NSObject_mutableSetValue_forKey",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "49dbaf0587dafba8bb67e3eb442e78dc29cd62f239aefdb9194f5f4fe990e6e4"
+}

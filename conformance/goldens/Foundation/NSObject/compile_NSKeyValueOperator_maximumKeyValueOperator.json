@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSObject/compile_NSKeyValueOperator_maximumKeyValueOperator",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9c90f8ea1060679f39e5937948c82b71dff1afd01d903e087bad453fc328936b"
+}

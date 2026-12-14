@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSObject/compile_NSObject_mutableOrderedSetValue_forKeyPath",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0e6749508d82321e01b5cce256a3ff14c248be0ed46d7c1e44549dba6f654b5c"
+}

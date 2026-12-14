@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSObject/compile_NSObject_dictionaryWithValues_forKeys",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dc1b1ae73ed64d6231025e4dc8396244d127c2abac96609ccb2ecefe40b46b96"
+}

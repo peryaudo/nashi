@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSObject/compile_NSExceptionName_undefinedKeyException",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f0729f6eb294fe82bf307dffd5bfc37b3192567db93e8e7f9b7e8fd8f99d8f2f"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSObject/compile_NSObject_doesNotRecognizeSelector",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "783a6f7cfca6e00843ca3acff3a3a41db72336d7d91e72f94f2ee4e4f72b8c8b"
+}

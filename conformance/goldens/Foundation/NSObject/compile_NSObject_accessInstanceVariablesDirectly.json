@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSObject/compile_NSObject_accessInstanceVariablesDirectly",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9f1e23fd24612373852794b6efdedc0819e11522a489b2ce213eb1bc2b0eec2c"
+}

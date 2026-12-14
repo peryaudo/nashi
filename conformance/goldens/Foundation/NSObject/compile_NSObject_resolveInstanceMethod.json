@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSObject/compile_NSObject_resolveInstanceMethod",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a4cd81dcdaafa7bc2aa1eb3d5bffec7bc2f86cb5825756e3041a217531bc3ce5"
+}
