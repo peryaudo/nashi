@@ -6,7 +6,8 @@
 #                               otherwise on a new branch from main) and print its path; first make
 #                               the repository's own exclude file (info/exclude of the common git
 #                               directory, read in every worktree whatever its branch holds) keep
-#                               the review findings file out of git status (harness/review-findings.md)
+#                               private flow files out of git status (harness/review-findings.md
+#                               and harness/withheld-open-points.md).
 #                               The flow's Start phase rebases a kept branch that lacks main before
 #                               the first build and routes conflicts. See harness/item-result.md.
 #   harness/item park <id>      remove the worktree, keep the branch (a stuck item)
@@ -16,20 +17,31 @@ cmd="${1:-}"; id="${2:-}"
 case "$id" in ''|*[!A-Za-z0-9_./+-]*) echo "usage: harness/item start|park|abandon <id>" >&2; exit 2 ;; esac
 root="$(cd "$(git rev-parse --git-common-dir)/.." && pwd)"
 slug="${id//\//_}"; wt="$root/.worktrees/$slug"; branch="item/$slug"
+open_points="/conformance/goldens/_holdout/.open-points"
 case "$cmd" in
   start)
     exclude="$(git -C "$root" rev-parse --path-format=absolute --git-common-dir)/info/exclude"
-    findings="/conformance/holdout/.review-findings.json"
     mkdir -p "$(dirname "$exclude")"
-    if ! { [ -f "$exclude" ] && grep -qxF -- "$findings" "$exclude"; }; then
-      if [ -s "$exclude" ] && [ -n "$(tail -c 1 "$exclude")" ]; then echo >> "$exclude"; fi
-      printf '%s\n' "$findings" >> "$exclude"
-    fi
+    for path in "/conformance/holdout/.review-findings.json" "$open_points/"; do
+      if ! { [ -f "$exclude" ] && grep -qxF -- "$path" "$exclude"; }; then
+        if [ -s "$exclude" ] && [ -n "$(tail -c 1 "$exclude")" ]; then echo >> "$exclude"; fi
+        printf '%s\n' "$path" >> "$exclude"
+      fi
+    done
     if [ ! -d "$wt" ]; then
       git -C "$root" worktree prune
       if git -C "$root" show-ref --verify -q "refs/heads/$branch"; then
         git -C "$root" worktree add -q "$wt" "$branch"
       else
+        parent="$root$open_points"
+        while [ "$parent" != "$root" ]; do
+          if [ -L "$parent" ]; then
+            echo "invalid directory for withheld open goal points" >&2
+            exit 1
+          fi
+          parent="$(dirname "$parent")"
+        done
+        rm -f -- "$root$open_points/$slug.json"
         git -C "$root" worktree add -q -b "$branch" "$wt" main
       fi
     fi

@@ -15,8 +15,10 @@ import re
 import runpy
 import shutil
 import signal
+import stat
 import subprocess
 import sys
+import tempfile
 import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
@@ -300,6 +302,11 @@ class Driver:
         role = agent_type.removeprefix("nashi-")
         if not re.fullmatch("[a-z][a-z-]*", role):
             raise Stuck(f"a flow step names no role: {agent_type}")
+        if role in ("probe-author", "reviewer") and owned is None:
+            points = self.withheld_open_points()
+            task = self.with_held_open_points(task, points)
+            if fresh_task is not None:
+                fresh_task = self.with_held_open_points(fresh_task, points)
         argv = [AGENT_RUN, role]
         if schema is not None:
             argv.extend(["--schema", self.common.compact(schema)])
@@ -362,6 +369,10 @@ class Driver:
                 if isinstance(reason, self.common.HoldoutAnswer):
                     refusal = reason
                     reason = refusal.instruction
+                    if (holdout_refused and role in ("spec-author", "probe-author")
+                            and isinstance(refusal, self.common.HoldoutOpenPoints)):
+                        answer = self.withhold_open_points(role, answer, refusal.indexes)
+                        refusal = reason = None
                 outcome = "no answer: " + reason if reason else "ok"
             self.log(f"agent {role} end {elapsed(start)}s {outcome}")
             if before is not None:
@@ -555,6 +566,66 @@ class Driver:
 
     def names_holdout(self, directory, text):
         return bool(self.read_holdout_names(directory).named(text))
+
+    def withheld_open_path(self):
+        return ROOT / "conformance/goldens/_holdout/.open-points" / (self.slug + ".json")
+
+    def withheld_open_points(self):
+        """Read the item's withheld open points (harness/withheld-open-points.md, version 1)."""
+        path = self.withheld_open_path()
+        try:
+            for parent in reversed(path.relative_to(ROOT).parents):
+                if not stat.S_ISDIR((ROOT / parent).lstat().st_mode):
+                    raise ValueError
+            if not stat.S_ISREG(path.lstat().st_mode):
+                raise ValueError
+            points = self.common.parse_json(path.read_text(encoding="utf-8"))
+            if (not isinstance(points, list) or not points
+                    or not all(isinstance(point, str) and point for point in points)
+                    or len(set(points)) != len(points)):
+                raise ValueError
+            return points
+        except FileNotFoundError:
+            return []
+        except (OSError, ValueError, RecursionError):
+            raise Stuck("could not read withheld open goal points") from None
+
+    def withhold_open_points(self, role, answer, indexes):
+        path = self.withheld_open_path()
+        points = self.withheld_open_points()
+        withheld = [f"{role}:\n{answer['open'][i]}" for i in indexes]
+        entries = list(dict.fromkeys([*points, *withheld]))
+        try:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as output:
+                tmp = Path(output.name)
+                try:
+                    output.write((self.common.compact(entries) + "\n").encode("utf-8"))
+                    output.close()
+                    tmp.replace(path)
+                finally:
+                    tmp.unlink(missing_ok=True)
+        except OSError:
+            raise Stuck("could not store withheld open goal points") from None
+        try:
+            names = self.holdout_names(ROOT / ".worktrees" / self.slug)
+            areas = {area for i in indexes for matches in names.named(answer["open"][i]).values()
+                     for area in matches}
+        except (OSError, SystemExit):
+            raise Stuck("could not identify the areas of withheld open goal points") from None
+        for area in sorted(areas or {self.item}):
+            self.log(f"withheld an open goal point for {area}")
+        excluded = set(indexes)
+        return dict(answer, open=[point for i, point in enumerate(answer["open"]) if i not in excluded])
+
+    def with_held_open_points(self, task, points):
+        if not points:
+            return task
+        body, newline, last = task.rpartition("\n")
+        heading = "Withheld open goal points reported by authors:"
+        if last.startswith("ITEM: "):
+            return self.common.with_history(body, heading, points) + newline + last
+        return self.common.with_history(task, heading, points)
 
     def keep_signature(self, judge, signature):
         """Pair the validated check-signature.md v1 answer with the report that produced it."""

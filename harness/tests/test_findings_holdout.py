@@ -43,6 +43,7 @@ HOOK = os.path.join(ROOT, ".claude", "hooks", "pretool.py")
 REVIEWER = os.path.join(ROOT, ".claude", "agents", "nashi-reviewer.md")
 ITEM = os.path.join(HARNESS, "item")
 FINDINGS_FILE = "conformance/holdout/.review-findings.json"
+OPEN_POINTS_DIR = "conformance/goldens/_holdout/.open-points"
 TARGET_AREAS = "conformance/TARGET_AREAS.txt"
 LIST_HEAD = "# The areas built for the target.\n\n"
 SECRET = "zq_hidden_probe_7"
@@ -280,6 +281,8 @@ class WorkflowsKeepHoldoutNamesFromTheImplementerTest(Scratch):
         driver.run_dir.mkdir(exist_ok=True)
         log = driver.run_dir / "log"
         log.unlink(missing_ok=True)
+        for session_file in driver.run_dir.glob("*.session"):
+            session_file.unlink()
         driver.common = flow_common
         driver.holdout_names = driver.load_helper("holdout_names").HoldoutNames
         driver.protected_state = lambda: {}
@@ -311,7 +314,7 @@ class WorkflowsKeepHoldoutNamesFromTheImplementerTest(Scratch):
             result = driver.execute(args)
         return dict(events=steps.events, result=result, log=log.read_text())
 
-    def assert_holdout_retry(self, out, role, stops, reason):
+    def assert_holdout_retry(self, out, role, stops, reason, *, withheld=False):
         self.assertEqual(out["result"]["status"], "stuck" if stops else "landed")
         if stops:
             self.assertEqual(out["result"]["reason"], reason)
@@ -319,6 +322,8 @@ class WorkflowsKeepHoldoutNamesFromTheImplementerTest(Scratch):
         self.assertNotIn(SECRET, out["log"])
         notice = "The answer named a holdout probe. Say the same by area only."
         self.assertEqual(out["log"].count(notice), 2 if stops else 1)
+        self.assertEqual(out["log"].count("withheld an open goal point for Foundation/NSSet"),
+                         int(withheld))
         retries = [event for event in out["events"] if event["type"] == role and notice in event["prompt"]]
         retry, = retries
         self.assertEqual(retry["mode"], "continued")
@@ -393,7 +398,7 @@ class WorkflowsKeepHoldoutNamesFromTheImplementerTest(Scratch):
                 return super().answer(role, prompt)
 
         for path, args in self.cases():
-            for stops in (False, True):
+            for stops in ((False,) if args["kind"] == "area" else (False, True)):
                 with self.subTest(flow=args["kind"], stops=stops):
                     worker = "nashi-probe-author" if args["kind"] == "area" else "nashi-implementer"
                     steps = OpenPointSteps(path, dict(root=self.root, findings=[], unwritten=False), worker, stops)
@@ -402,11 +407,57 @@ class WorkflowsKeepHoldoutNamesFromTheImplementerTest(Scratch):
                     self.assertEqual(len(prompts(out, worker)), 2)
                     if stops:
                         self.assertEqual(prompts(out, "nashi-reviewer"), [])
-                        if args["kind"] == "area":
-                            self.assertEqual(prompts(out, "nashi-implementer"), [])
                     else:
                         self.assert_no_leak(out)
                         self.assertIn("Verify Foundation/NSSet.", prompts(out, "nashi-reviewer")[0])
+
+    def test_author_open_point_is_withheld(self):
+        point = FINDINGS[0]["problem"]
+        ordinary = "Verify the public behavior in Foundation/NSSet."
+
+        class AuthorSteps(ReviewSteps):
+            def __init__(self, path, scenario, worker, repeat):
+                super().__init__(path, scenario)
+                self.worker, self.repeat = worker, repeat
+                self.work_started = False
+
+            def answer(self, role, prompt):
+                if role == self.worker and self.repeat:
+                    return dict(summary="Committed", open=[point, ordinary])
+                if role == "nashi-implementer" and not self.work_started:
+                    self.work_started = True
+                    return dict(summary="Committed", probeFindings=["Check the public probe."]
+                                if self.path.stem == "fix" else [])
+                return super().answer(role, prompt)
+
+        for path, args in self.cases():
+            workers = ["nashi-probe-author"]
+            if args["kind"] == "area":
+                workers.append("nashi-spec-author")
+            for worker in workers:
+                with self.subTest(flow=args["kind"], worker=worker):
+                    scenario = dict(root=self.root, findings=[], unwritten=False)
+                    steps = AuthorSteps(path, scenario, worker, True)
+                    out = self.run_with_holdout_check(steps, args)
+                    self.assert_holdout_retry(out, worker, False, "", withheld=True)
+                    self.assert_no_leak(out)
+                    self.assertTrue(steps.work_started)
+                    reviewer, = prompts(out, "nashi-reviewer")
+                    self.assertIn(point, reviewer)
+                    self.assertIn(ordinary, reviewer)
+                    self.assertTrue(any(ordinary in prompt for prompt in prompts(out, "nashi-implementer")))
+                    stored = Path(self.root, OPEN_POINTS_DIR, "Foundation_NSSet.json")
+                    entry = f"{worker.removeprefix('nashi-')}:\n{point}"
+                    self.assertEqual(json.loads(stored.read_text()), [entry])
+
+                    resumed = self.run_with_holdout_check(AuthorSteps(path, scenario, worker, False), args)
+                    self.assertEqual(resumed["result"]["status"], "landed")
+                    self.assert_no_leak(resumed)
+                    author, = prompts(resumed, "nashi-probe-author")
+                    self.assertIn(entry, author)
+                    self.assertNotIn(SECRET, resumed["log"])
+                    self.assertNotIn(SECRET, json.dumps(resumed["result"]))
+                    stored.unlink()
 
     def test_ordinary_failure_leaves_a_retry_for_a_holdout_refusal(self):
         class MixedFailureSteps(ReviewSteps):
@@ -428,11 +479,35 @@ class WorkflowsKeepHoldoutNamesFromTheImplementerTest(Scratch):
                     worker = "nashi-probe-author" if args["kind"] == "area" else "nashi-implementer"
                     steps = MixedFailureSteps(path, dict(root=self.root, findings=[], unwritten=False), worker, stops)
                     out = self.run_with_holdout_check(steps, args)
-                    self.assert_holdout_retry(out, worker, stops, "an open goal point names a holdout probe")
+                    self.assert_holdout_retry(out, worker, stops and args["kind"] == "fix",
+                                              "an open goal point names a holdout probe",
+                                              withheld=stops and args["kind"] == "area")
+                    self.assert_no_leak(out)
                     turns = [event for event in out["events"] if event["type"] == worker]
                     self.assertEqual(len(turns), 3)
                     self.assertEqual([turn["mode"] for turn in turns[1:]], ["fresh", "continued"])
                     self.assertIn("missing or invalid summary", turns[1]["prompt"])
+
+    def test_invalid_withheld_open_points_fail_without_printing_contents(self):
+        file = Path(self.root, OPEN_POINTS_DIR, "Foundation_NSSet.json")
+        file.parent.mkdir(parents=True)
+        path = os.path.join(WORKFLOWS, "area.py")
+        scenario = dict(root=self.root, findings=[], unwritten=False)
+        for name, create, remove in (
+            ("malformed", lambda: file.write_text(SECRET), file.unlink),
+            ("duplicated", lambda: file.write_text(json.dumps([SECRET, SECRET])), file.unlink),
+            ("symlink", lambda: file.symlink_to("missing"), file.unlink),
+            ("FIFO", lambda: os.mkfifo(file), file.unlink),
+            ("directory", file.mkdir, file.rmdir),
+        ):
+            with self.subTest(entry=name):
+                create()
+                out = self.run_with_holdout_check(ReviewSteps(path, scenario), AREA_ARGS)
+                self.assertEqual(out["result"]["status"], "stuck")
+                self.assertEqual(out["result"]["reason"], "could not read withheld open goal points")
+                self.assertNotIn(SECRET, out["log"])
+                self.assertEqual(prompts(out, "nashi-probe-author"), [])
+                remove()
 
     def test_reviewer_defers_implementer_open_point_to_landing_judges(self):
         point = "The landing judges must verify the affected modules."
@@ -1128,10 +1203,23 @@ class TheFindingsFileStaysOutOfGitStatusTest(unittest.TestCase):
             f.write("# mine\n/notes.txt")
         wt = self.start("Foundation/NSURL")
         with open(self.exclude) as f:
-            self.assertEqual(f.read(), "# mine\n/notes.txt\n/%s\n" % FINDINGS_FILE)
+            self.assertEqual(f.read(), f"# mine\n/notes.txt\n/{FINDINGS_FILE}\n/{OPEN_POINTS_DIR}/\n")
         self.assert_clean_with_findings(wt)
         write(os.path.join(self.root, "notes.txt"), "x\n")
         self.assertEqual(git(self.root, "status", "--porcelain"), "")
+
+    def test_withheld_points_survive_parking_but_are_cleared_for_a_new_branch(self):
+        item = "Foundation/NSSet"
+        file = Path(self.root, OPEN_POINTS_DIR, "Foundation_NSSet.json")
+        self.start(item)
+        write(file, '["a point"]\n')
+        self.assertEqual(git(self.root, "status", "--porcelain", "--untracked-files=all"), "")
+        subprocess.run([ITEM, "park", item], cwd=self.root, check=True, capture_output=True, timeout=60)
+        self.start(item)
+        self.assertEqual(file.read_text(), '["a point"]\n')
+        subprocess.run([ITEM, "abandon", item], cwd=self.root, check=True, capture_output=True, timeout=60)
+        self.start(item)
+        self.assertFalse(file.exists())
 
     def test_an_exclude_path_that_is_a_directory_fails_the_start(self):
         shutil.rmtree(os.path.dirname(self.exclude), ignore_errors=True)

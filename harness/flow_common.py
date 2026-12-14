@@ -37,9 +37,18 @@ class HoldoutAnswer:
         self.stop_reason = stop_reason
 
 
+class HoldoutOpenPoints(HoldoutAnswer):
+    def __init__(self, indexes):
+        super().__init__("an open goal point names a holdout probe")
+        self.indexes = indexes
+
+
 def open_point_error(steps, directory, answer):
-    if isinstance(answer, dict) and answer.get("open") and steps.names_holdout(directory, "\n".join(answer["open"])):
-        return HoldoutAnswer("an open goal point names a holdout probe")
+    if isinstance(answer, dict):
+        indexes = [i for i, point in enumerate(answer.get("open", []))
+                   if steps.names_holdout(directory, point)]
+        if indexes:
+            return HoldoutOpenPoints(indexes)
 
 
 def open_points(role, answer):

@@ -102,12 +102,14 @@ class Item(ItemStart):
         task += "\n" + finding_number_task(ALREADY_ANSWERED, available)
 
         def validate(answer):
-            reason = author_error(answer) or open_point_error(self.steps, self.wt, answer)
+            reason = author_error(answer)
             if reason:
                 return reason
-            if shared_answer and self.steps.names_holdout(self.wt, work_answer_text(answer)):
+            finding_answer = {key: value for key, value in answer.items() if key != "open"}
+            if shared_answer and self.steps.names_holdout(self.wt, work_answer_text(finding_answer)):
                 return HoldoutAnswer("the probe author's answer names a holdout probe")
-            return finding_number_error(answer, ALREADY_ANSWERED, available)
+            return (finding_number_error(answer, ALREADY_ANSWERED, available)
+                    or open_point_error(self.steps, self.wt, answer))
 
         exchanges = (f"Probe finding {number}:\n{exchange}" for number, exchange in self.probe_answers.items())
         handoff_task = task if oracle_repair else f"{task}\n{QUARANTINED}"
