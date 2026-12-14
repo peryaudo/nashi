@@ -46,7 +46,7 @@ extension Locale {
         _legacyISORegionCodes
     }
 
-    // Complete list from the public iso_region_codes golden (Locale memo, U17).
+    // Complete set of legacy region codes observed on iOS (Locale memo, U17).
     internal static let _legacyISORegionCodes = """
         AC AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN
         BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CP CQ CR CU CV CW CX CY

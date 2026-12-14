@@ -4,9 +4,10 @@
 // See http://swift.org/LICENSE.txt for license information
 // See http://swift.org/CONTRIBUTORS.txt for the list of Swift project authors
 //
-// Adapted from swift-corelibs-foundation, swift-6.4.3-RELEASE,
-// Sources/CoreFoundation/CFLocaleIdentifier.c. Nashi retains the two legacy
-// canonicalizers and their tables, with a C string interface in place of CFString.
+// Adapted from swiftlang/swift-corelibs-foundation, swift-6.4.3-RELEASE,
+// Sources/CoreFoundation/CFLocaleIdentifier.c.
+// Changed by Nashi: retained the two legacy canonicalizers and their tables,
+// replacing the CFString interface with a C string interface.
 
 #include <ctype.h>
 #include <stdbool.h>

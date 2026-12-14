@@ -811,13 +811,15 @@ Files changed: `Sources/FoundationEssentials/Calendar/Calendar.swift`,
 `Sources/FoundationEssentials/Locale/Locale_Cache.swift`,
 `Sources/FoundationInternationalization/Locale/Locale+Components_ICU.swift`,
 `Sources/FoundationInternationalization/Locale/Locale_ICU.swift`,
-`Sources/_FoundationCShims/include/NashiFormatterTypes.h`, and
 `Sources/_FoundationCShims/include/_FoundationCShims.h`.
 
-Files added: `Sources/FoundationInternationalization/Locale/Locale+AvailableIdentifiers.swift`.
+Files added: `Sources/FoundationInternationalization/Locale/Locale+AvailableIdentifiers.swift`,
+`Sources/_FoundationCShims/include/NashiFormatterTypes.h`.
 
 ### `legacyCanonicalIdentifier`
 
 `Locale.swift` validates every byte of the input against the ASCII and 256-byte
 limits before calling the legacy C canonicalizers. On valid input the C
 string ends at the first NUL (U44–U46, U48–U49).
+
+Files changed: `Sources/FoundationEssentials/Locale/Locale.swift`.
