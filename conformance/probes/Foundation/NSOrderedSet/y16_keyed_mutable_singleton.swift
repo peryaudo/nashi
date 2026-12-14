@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// Y16: unkeyed NSCoder encode calls. May end the process.
+// Y16: keyed singleton beside the unkeyed precondition.
 import Foundation
 import ProbeKit
 
@@ -64,9 +64,8 @@ private final class RecordingCoder: NSCoder {
     }
 }
 
-func probe_Foundation_NSOrderedSet_y16_unkeyed_encode(_ r: Recorder) {
+func probe_Foundation_NSOrderedSet_y16_keyed_mutable_singleton(_ r: Recorder) {
     let coder = RecordingCoder()
-    coder.keyed = false
-    NSOrderedSet(object: "a").encode(with: coder)
+    NSMutableOrderedSet(object: "a").encode(with: coder)
     r.record("calls", coder.log)
 }

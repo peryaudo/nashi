@@ -72,8 +72,8 @@ private func describe(_ value: Any, in archive: Archive) -> Any {
 private func recordArchive(_ r: Recorder, _ archive: Archive) {
     r.record("format", archive.format == .binary ? "binary" : archive.format == .xml ? "xml" : "openStep")
     r.record("plist_keys", archive.plist.keys.sorted())
-    r.record("archiver", archive.plist["$archiver"])
-    r.record("version", archive.plist["$version"])
+    r.record("archiver", archive.plist["$archiver"] as? String)
+    r.record("version", archive.plist["$version"] as? Int)
     r.record("top_keys", archive.top.keys.sorted())
     r.record("objects_count", archive.objects.count)
     r.record("table_leaves", archive.objects.map(leaf))
@@ -82,8 +82,8 @@ private func recordArchive(_ r: Recorder, _ archive: Archive) {
     r.record("fields", members.mapValues { describe($0, in: archive) })
     if let reference = archive.root["$class"],
        let info = archive.resolve(reference) as? [String: Any] {
-        r.record("classname", info["$classname"])
-        r.record("classes", info["$classes"])
+        r.record("classname", info["$classname"] as? String)
+        r.record("classes", info["$classes"] as? [String])
     }
 }
 

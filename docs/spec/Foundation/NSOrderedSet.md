@@ -463,13 +463,14 @@ apart.
   finds. With indexed keys, emptying and removing the member field both remove all indexed
   entries.
 - Y16. A recording coder with `allowsKeyedCoding` `false` handed to `encode(with:)` of an ordered
-  set `["a"]`: the log, or the process ends ([CL] ends it). May end the process; it runs alone,
-  bounded by Y7.
+  set `["a"]`: see the observed precondition under “Ended the process”. The keyed boundary
+  probes log the calls for an immutable and a mutable singleton.
 
 ### Oracle answers of archiving
 
-None yet: no golden records an item of Y. Until the oracle runs them each item stays as asked
-above, and nothing under "Archiving" is an oracle answer.
+The oracle confirmed the unkeyed encoding precondition in Y16. See “Ended the process” for
+the call and its keyed boundary cases. The keyed archive layout probes still need oracle
+goldens after converting property-list metadata to Swift values for the recorder.
 
 ## Means of observation
 
@@ -1302,6 +1303,12 @@ the "Unspecified" item that the record settles.
 - `x3_sorted_index_of_each_member`: agree = true; sorted = true
 
 ### Ended the process
+
+- Y16. On the oracle, `NSOrderedSet(object: "a").encode(with: coder)` terminated with
+  `NSInvalidArgumentException` when passed a fresh recording `NSCoder` with
+  `allowsKeyedCoding == false` and `requiresSecureCoding == false`. Ordered-set encoding
+  requires a keyed coder. The nearest probes enable keyed coding for the same immutable
+  singleton and its mutable counterpart. Y7 also probes keyed empty sets of both classes.
 
 The calls below ended the process. Each ran alone and has no golden. The table gives the
 precondition and nearby valid cases. For indexed insertion, each index is checked against
