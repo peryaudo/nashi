@@ -1,0 +1,61 @@
+{
+  "probe": "Foundation/HTTPCookie/p_properties_full",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cookie",
+      "kind": "value",
+      "value": {
+        "Comment": "String",
+        "CommentURL": "String",
+        "Created": "NSNumber",
+        "Discard": "String",
+        "Domain": "String",
+        "Name": "String",
+        "Path": "String",
+        "Port": "__NSArrayM",
+        "SameSite": "String",
+        "Secure": "String",
+        "SetInJavaScript": "String",
+        "Value": "String",
+        "Version": "String"
+      }
+    },
+    {
+      "key": "can_replay_comment_url",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "round_trip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "matching_fields",
+      "kind": "value",
+      "value": {
+        "comment": true,
+        "comment_url": true,
+        "domain": true,
+        "has_expiry": true,
+        "http_only": true,
+        "name": true,
+        "path": true,
+        "ports": true,
+        "same_site": true,
+        "secure": true,
+        "session": true,
+        "value": true,
+        "version": true
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5331db1162b60ce8da3e5f76c16d2ad86a1d854f57ab753ce1d668ae4dfc2d6e"
+}

@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/HTTPCookie/c_comment_v0",
+  "records": [
+    {
+      "key": "string_created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "string_comment",
+      "kind": "value",
+      "value": "c"
+    },
+    {
+      "key": "string_url",
+      "kind": "value",
+      "value": "https://example.com/c"
+    },
+    {
+      "key": "absent_created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "absent_comment",
+      "kind": "value",
+      "value": "c"
+    },
+    {
+      "key": "absent_url",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9ed8b8e922b7434e2219fce3af4195792be3f8084aaec56475ee72aa428af9f6"
+}

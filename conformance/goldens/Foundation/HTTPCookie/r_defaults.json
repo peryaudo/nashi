@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/HTTPCookie/r_defaults",
+  "records": [
+    {
+      "key": "plain_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "plain_names",
+      "kind": "value",
+      "value": ["a"]
+    },
+    {
+      "key": "plain_values",
+      "kind": "value",
+      "value": ["1"]
+    },
+    {
+      "key": "plain_domains",
+      "kind": "value",
+      "value": ["www.example.com"]
+    },
+    {
+      "key": "plain_paths",
+      "kind": "value",
+      "value": ["/dir"]
+    },
+    {
+      "key": "plain_versions",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "plain_sessions",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "plain_expiry",
+      "kind": "value",
+      "value": [null]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b35d07bc1e3b745212cf4f555c668c5177e216b31321eccdbe0bd66403814bb"
+}

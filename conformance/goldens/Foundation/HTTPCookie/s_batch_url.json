@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/HTTPCookie/s_batch_url",
+  "records": [
+    {
+      "key": "policy",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "different_host",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "matching_host",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2a5d6f21a5d6d9004d9eece59562182c796fdb6126bec23f4fa41c4fc12210fb"
+}
