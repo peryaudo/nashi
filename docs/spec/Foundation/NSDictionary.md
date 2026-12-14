@@ -798,7 +798,9 @@ fact of the compiler, not of the pages, and the compiler decides what source can
   object (the `Bool` answered).
 - F6. `NSDictionary(contentsOf:)` and `NSDictionary(contentsOfFile:)` of a path where no file is,
   of a file holding a property list whose root is an array, and of a file holding the ASCII bytes
-  `"hello"`: `nil` or not for each.
+  `"hello"`: `nil` or not for each. `NSMutableDictionary(contentsOf:)` and
+  `NSMutableDictionary(contentsOfFile:)` of a path where no file is: `nil` or not
+  (`f6_mutable_*`).
 - F7. `NSDictionary(contentsOf:error:)` of the same three: whether it threw, and the domain and
   code.
 - F8. `NSMutableDictionary(contentsOf:)` of the file F1 wrote: whether the result `isKind(of:
@@ -818,6 +820,9 @@ fact of the compiler, not of the pages, and the compiler decides what source can
   `as! NSMutableDictionary`): the nested count afterwards and whether the root `isEqual(_:)` a
   second read of the file. The golden of `f8b_mutate_nested` records a nested count of two,
   a successful second read and unequal dictionaries.
+- F8c. After `NSMutableDictionary(contentsOfFile:)` of a file holding a dictionary of strings,
+  `setObject(_:forKey:)` under a new key and `removeObject(forKey:)` of one of the file's keys:
+  the count, the two lookups, and whether a second read of the file still equals what was written.
 - F9. The file-attribute accessors on a dictionary built by hand under the raw values of the
   `FileAttributeKey` constants (`FileAttributeKey.size.rawValue` and the like, the dictionary
   made with those strings as keys): each of the sixteen accessors with its key holding an
@@ -847,6 +852,10 @@ fact of the compiler, not of the pages, and the compiler decides what source can
   that key: the two answers of each accessor, one probe per accessor. They tell an accessor that
   reads the current contents from one that kept an earlier value, and show the D41 default after
   the removal.
+- F13. `fileHFSTypeCode()` and `fileHFSCreatorCode()` where the key holds `NSNumber(value:)` of
+  `UInt32.min` and of `UInt32.max`, the answer taken as `FourCharCode` or `OSType`: the answer.
+  Both answers, for codes of four distinct bytes or with the highest bit set, passed to a
+  function of a `FourCharCode` parameter: the four bytes it receives.
 
 ### R: archiving
 
@@ -908,8 +917,8 @@ Where the three kinds of case of §7.6 step 4 lie for each symbol; the item name
 | `init(dictionary:copyItems:)` | C6 | C7 | Q4 |
 | `init(dictionaryLiteral:)` | K3 | C3 | Y1 |
 | `init(contentsOf:)`, `init(contentsOfFile:)` of `NSDictionary` | F5 | F6 | F8a |
-| `init(contentsOfFile:)` of `NSMutableDictionary` | F8a | Missing file needs a probe | Mutation after reading needs a probe |
-| `init(contentsOf:)` of `NSMutableDictionary` | F8 | Missing file through the URL initializer still needs a probe | F8b |
+| `init(contentsOfFile:)` of `NSMutableDictionary` | F8a | F6 | F8c |
+| `init(contentsOf:)` of `NSMutableDictionary` | F8 | F6 | F8b |
 | `init(contentsOf:error:)` | F1 | F7 | F1 |
 | `init(contentsOfURL:)` (both classes), `init(contentsOfURL:error:)` | K2 (refused) | — | — |
 | `init(coder:)` (both classes) | R1 | R3 | R2, R4, R5 |
@@ -929,7 +938,7 @@ Where the three kinds of case of §7.6 step 4 lie for each symbol; the item name
 | `keysOfEntries` (both) | S6 | S6 (stop) | S7 |
 | `write(to:)`, `write(to:atomically:)`, `write(toFile:atomically:)` | F1, F5 | F3, F4 | F2 |
 | the sixteen file-attribute accessors | F9 | F9 (empty), F10 | F11, F12 |
-| `FourCharCode`, `OSType` | Compile probes | The unsigned 32-bit endpoints need probes | Passing an HFS accessor result as `FourCharCode` needs a probe |
+| `FourCharCode`, `OSType` | Compile probes, F9 | F13 (endpoints) | F13 (as an argument) |
 | `description`, `description(withLocale:)`, `description(withLocale:indent:)` | T1 | T2, T4 | T3, T5, T10, T11 |
 | `_HasCustomAnyHashableRepresentation`, `_toCustomAnyHashable()` | B11 | B11 (equal, made apart) | B11 (mutated in a set) |
 | `descriptionInStringsFileFormat` | T6 | T6 (empty) | T6 (numbers) |
@@ -1002,7 +1011,7 @@ is stated as a property of the receiver and the inputs, and the probes named bou
 What the probe files of the area hold; nothing here is a statement about Apple's behavior.
 
 - Public probes are in `conformance/probes/Foundation/NSDictionary/`: the 147 compile probes the
-  `api-docs` entries name, and 337 probes of the items above. Each probe's name begins with the
+  `api-docs` entries name, and 345 probes of the items above. Each probe's name begins with the
   item it observes in lower case (`c1_`, `t2_`), and each case of an item that a section above
   lists has its own probe; every item of "Unspecified" has at least one public probe
   (`nashi-probe-author.md` R59), except the cases the oracle's first run answered without a golden:
@@ -1010,10 +1019,10 @@ What the probe files of the area hold; nothing here is a statement about Apple's
   calls of C9, L4 and O2 that ended the process ("Ended the process"), whose probes were removed; O2
   is bounded by `k5_nsenumerator_init`. The other calls marked "May end the process" are each alone
   in a public probe.
-- The holdout, in `conformance/holdout/Foundation/NSDictionary/`, holds 125 probes (20.5% of
-  609): 40 compile probes that reach a declaration in another form than its public compile probe, and
-  85 probes of the groups K (2), C (6), L (6), Y (4), V (2), A (2), E (7), S (4), M (9), Q (6),
-  B (7), T (12), F (14), R (2), O (1) and X (1). Each holdout probe has a public probe that
+- The holdout, in `conformance/holdout/Foundation/NSDictionary/`, holds 129 probes (20.8% of
+  621): 40 compile probes that reach a declaration in another form than its public compile probe, and
+  89 probes of the groups K (2), C (6), L (6), Y (4), V (2), A (2), E (7), S (4), M (9), Q (6),
+  B (7), T (12), F (18), R (2), O (1) and X (1). Each holdout probe has a public probe that
   observes the same case of the same item with other inputs (`nashi-probe-author.md` R60); no item
   and no case is observed by the holdout alone.
 
