@@ -92855,23 +92855,6 @@
       "area": "Foundation/URLRequest"
     },
     {
-      "name": "NSURLRequest.init(URL:cachePolicy:timeoutInterval:)",
-      "kind": "init",
-      "declaration": "convenience init(URL: URL, cachePolicy: NSURLRequest.CachePolicy, timeoutInterval: TimeInterval)",
-      "availability": {
-        "iOS": null,
-        "iPadOS": null,
-        "macCatalyst": null,
-        "macOS": null,
-        "tvOS": null,
-        "visionOS": null,
-        "watchOS": null
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/Foundation/NSURLRequest/init(URL:cachePolicy:timeoutInterval:)-7xiv0",
-      "area": "Foundation/URLRequest"
-    },
-    {
       "name": "NSURLRequest.mainDocumentURL",
       "kind": "property",
       "declaration": "var mainDocumentURL: URL? { get }",

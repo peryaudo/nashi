@@ -61,7 +61,9 @@ The iOS 26.2 observations below cite public goldens in
   renamed stubs. `api-docs` records them with null availability, as it does for the other `URL:`
   spellings, and the target does not declare them. The documentation has two pages for
   `init(URL:)` with the same Swift declaration (`-9mck0`, and `-9plp8`, a synthesized copy);
-  `api-docs` records the first only, since both are one Swift initializer.
+  `api-docs` records the first only, since both are one Swift initializer. In the same way,
+  `init(URL:cachePolicy:timeoutInterval:)` has a designated page (`-59r40`) and a convenience
+  copy (`-7xiv0`); `api-docs` records the designated page only.
   `NSURLRequest(URL: u)` does not build on the simulator. The iOS 26.2 compiler reports the error
   "'init(URL:)' has been renamed to 'init(url:)'" and the note that `init(URL:)` was obsoleted in
   Swift 3 (compile diagnostic of an earlier source of `compile_NSURLRequest_legacy_URL_label`,
@@ -560,19 +562,59 @@ The overlay's storage and forwarding details are historical implementation detai
 
 - `coding_archive_header_spelling_matrix` records an initial lowercase set,
   an initial mixed-case set and a mixed-case append after a set for 30 field
-  names. The initial lowercase `accept` is `Accept` in the public dictionary,
-  outer archive and decoded payload. Initial lowercase `www-authenticate`
-  becomes `Www-Authenticate` in the public dictionary, while `accept-charset`,
-  `te` and `x-probe-field` retain their lowercase spelling there.
+  names. Most of the sampled standard names (for example `accept`,
+  `accept-encoding`, `content-type`, `user-agent`, `host`) are stored in a
+  conventional spelling (`Accept`, `Accept-Encoding`, ...) in the public
+  dictionary, the outer archive and the decoded payload, from a lowercase or a
+  mixed-case first write. `www-authenticate` and its mixed-case form become
+  `Www-Authenticate`. `accept-charset`, `te` and the custom `x-probe-field` keep
+  the spelling of the first write (`te`, `Te`, `AcCePt-cHaRsEt`, ...).
+
+### Header spelling over the field name registry
+
+- U58. No rule generates the spelling a request gives a field name: the matrix
+  above rewrites `accept-encoding` but keeps `accept-charset`, rewrites `host` but
+  keeps `te`, and rewrites `www-authenticate` to a spelling that is not the
+  registry's (`Www-Authenticate`, not `WWW-Authenticate`). The documentation
+  gives no table (D-member `…/setvalue(_:forhttpheaderfield:)`,
+  `…/allhttpheaderfields`). So the domain must be recorded whole over a public
+  range (R68). The range is the dated list of every Field Name of the IANA HTTP
+  Field Name Registry that the memo of `Foundation/URLResponse` holds,
+  `docs/spec/Foundation/URLResponse-http-field-names.txt` (260 names in registry
+  order after three `#` lines, including the reserved name `*`; source
+  https://www.iana.org/assignments/http-fields/http-fields.xhtml). The goldens
+  cite that list's registry date; a newer registry revision is a new range and
+  needs an oracle re-run.
+- For each name, record on a fresh request, once with the name in all lower case
+  and once in all upper case (Swift `lowercased()` / `uppercased()` of the listed
+  name), with one field per request:
+  - `setValue("v", forHTTPHeaderField:)` on a fresh `URLRequest`: the single key of
+    `allHTTPHeaderFields`;
+  - the same on a fresh `NSMutableURLRequest`, to show whether the two forms agree;
+  - `addValue("v", forHTTPHeaderField:)` on a fresh `URLRequest`, to show whether
+    an append that creates the field spells it as a set does;
+  - whether `value(forHTTPHeaderField:)` with the opposite case finds `"v"`.
+  Unspecified: confirm with a probe. The answers to tell apart for each name and
+  case: kept exactly as given / one spelling for both input cases (record it) /
+  a rewritten spelling for one input case only / a spelling that differs between
+  the structure and the class or between set and add.
+- The spelling of later writes (U39 to U45, U55, U56) is a separate question that
+  those probes already settle for their sampled names; whether a rewritten name
+  keeps its rewritten spelling after a differently cased append is recorded in the
+  matrix's `appendMixed` rows for its 30 names and is not extended to the range.
+- The target must take the spelling of each registry name from these goldens as a
+  table over the whole range and write no rule or branch for a single name
+  (PROMPT.md §2.3.1). For names outside the range the target keeps the spelling of the
+  first write, the behavior the matrix records for the custom control
+  `x-probe-field`.
 
 ### Not probed
 
-- The spelling matrix does not establish what determines membership in the
-  canonicalized set. Initial lowercase and mixed-case writes for standard
-  fields outside the matrix, including `Content-Location`, `Last-Modified`,
-  `Vary` and `Warning`, would test whether canonicalization extends to those
-  fields. Until the rule or complete set is established, the target applies
-  its general header spelling rule and archives the stored spelling.
+- Names outside the registry range other than the custom controls already
+  sampled (for example a registered name with a trailing space, or a name in
+  title case that the registry spells otherwise such as `Www-Authenticate` or
+  `Content-Md5`). A probe that sets each and records the stored key would settle
+  whether rewriting is keyed on the case-folded name.
 
 - The UID probes mask both addresses. The target uses the UID object address
   and a shared type address for the two positions.
