@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/UserDefaults/storage_application_location",
+  "records": [
+    {
+      "key": "synchronized",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "persistentValue",
+      "kind": "value",
+      "value": "application-storage-location"
+    },
+    {
+      "key": "scanComplete",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "matchingPropertyLists",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "816dc98fced1daea2dcc810a1fb4bb005a82386b4f4ad31bd0f10596173def4b"
+}
