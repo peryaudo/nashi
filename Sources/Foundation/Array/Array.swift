@@ -283,6 +283,18 @@ extension NSMutableArray {
 
 // MARK: - Text and paths
 
+@_cdecl("_NashiArrayDebugDescription")
+internal func arrayDebugDescription(_ array: NSArray, _ name: UnsafePointer<CChar>) -> NSString {
+    let address = String(UInt(bitPattern: Unmanaged.passUnretained(array).toOpaque()), radix: 16)
+    let lines = array.elements.map { element in
+        if let nested = element as? NSArray {
+            return nested.debugDescription
+        }
+        return String(describing: element as AnyObject)
+    }
+    return "<\(String(cString: name)) 0x\(address)>(\n\(lines.joined(separator: ",\n"))\n)\n" as NSString
+}
+
 extension NSArray {
     /// D48: a string as it is, any other element by its description.
     public func componentsJoined(by separator: String) -> String {

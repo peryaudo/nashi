@@ -6,8 +6,8 @@
 // the oracle did not answer follows CoreFoundation's number as Apple publishes it, in
 // ThirdParty/swift-corelibs-foundation (CFNumber.swift): the type a number is stored as, the
 // conversion of a floating-point value to an integer of 128 bits, and the hash. The selectors are
-// those of the Objective-C side of the pages; `decimalValue` carries none because Decimal
-// is a Swift type that Objective-C cannot express here. The pages
+// those of the Objective-C side of the pages. `decimalValue` has no selector because
+// its Swift `Decimal` type has no Objective-C representation here. The pages
 // spell the type of the `signed char` members CChar, which is Int8 on iOS; they are declared with
 // Int8, so that the overload does not depend on what CChar names on the host.
 //

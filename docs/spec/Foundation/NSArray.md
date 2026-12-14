@@ -1157,14 +1157,22 @@ fact of the compiler, not of the pages, and the compiler decides what source can
   contains the letter. The oracle answered `D` for all nine; D49 says a `nil` locale leaves the
   elements unformatted, so the same two members are also read with a locale that is not `nil`,
   `Locale(identifier: "en_US_POSIX")` and the dictionary `["NSDecimalSeparator": ","]` (indent 0
-  for the second member): whether an element's `description(withLocale:)` or
-  `description(withLocale:indent:)` is called only when a locale is given.
+  for the second member). The four `t8_order_withLocale*_locale` and
+  `t8_order_withLocale*_dictionary` goldens each record `D` for all three elements. D50's
+  documented preference for the locale-aware methods does not appear in these calls.
 - T9. What Swift's protocols show: `String(describing: a)` and `"\(a)"` against `a.description`
   (two `Bool`s); `a.debugDescription` against `a.description` (a `Bool`);
   `String(reflecting: a)` against `a.description` (a `Bool`). The oracle records inequality
   in `t9_debug_description` and `t9_reflecting`. The text of `a.debugDescription` and of
   `String(reflecting: a)` themselves, with the digits of every `0x` address replaced by a fixed
   word, for an empty, a flat and a nested array, immutable and mutable (probes `t9_text_*`).
+  The two debug spellings give identical text in all six goldens. The text has an angle-bracketed
+  class label and address followed by parentheses, with contents separated by comma and newline.
+  String elements appear as-is, nested arrays use the same debug format, and there is a newline
+  before and after the contents and after the closing parenthesis. The immutable labels recorded
+  are `__NSArray0` for empty, `__NSSingleObjectArrayI` for the nested single-element array and
+  `__NSArrayI` for the arrays of three. The mutable label is `__NSArrayM` throughout.
+  `t9_string_describing` records equality with `description` for both describing and interpolation.
 - T10. `customMirror` of an empty array, of the strings `a`, `b`, `c` and of an `NSMutableArray`
   of two: the number of children, the `displayStyle` as a string made by the probe from the
   enum's case (or `"nil"`), the labels of the children (each a string or `"nil"`), whether the
@@ -1403,7 +1411,11 @@ fact of the compiler, not of the pages, and the compiler decides what source can
   it is `NSArray`, `NSMutableArray` or the receiver's dynamic class (three `Bool`s); for an
   `NSObject` subclass that overrides nothing, whether it is that subclass; and for a subclass
   that overrides only `classForCoder` to answer `NSString`, whether `classForKeyedArchiver` is
-  `nil`, is `NSString` or is the subclass itself.
+  `nil`, is `NSString` or is the subclass itself. The `f10_class_for_coder_array` and
+  `f10_class_for_coder_empty` goldens record `NSArray`, and `f10_class_for_coder_mutable`
+  records `NSMutableArray`, each distinct from the receiver's dynamic class.
+  `f10_class_for_coder_subclass` records the plain subclass itself.
+  `f10_class_for_coder_override` records `NSString` for `classForKeyedArchiver`.
 
 ### R: archiving
 
@@ -1598,8 +1610,8 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
   M8, I14), each option alone (I12), the sets {4, 5} and {1, 2, 6} of D56 (M4).
 - N2. A count for `init(objects:count:)` that is negative or greater than the C array holds
   (D9): it reads memory that is not the probe's. It would be settled by nothing a probe may do.
-- N3. An array that holds itself (directly or through a dictionary): its description, its
-  `isEqual(_:)` and its hash might not end. It would be settled by a timeout, which a probe
+- N3. An array that holds itself (directly or through a dictionary): its description, debug description,
+  `isEqual(_:)` and hash might not end. It would be settled by a timeout, which a probe
   cannot record.
 - N4. Several threads changing one `NSMutableArray` at once: no page says whether the class may
   be shared, although [NM] lists `Sendable`. It would be settled by two threads adding distinct
@@ -1656,6 +1668,11 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
   `NSNotFound`. Lengths beyond 17 (distinct) and 10
   (runs), and `.firstEqual` or `.lastEqual` together with `.insertionIndex` on the sweeps' inputs,
   are not probed by a sweep; the sweeps at those lengths and option sets would settle them.
+
+- N15. Debug descriptions beyond T9. The labels of a bridged `[String] as NSArray` and of an
+  application subclass, and the text of an element whose `description` and `debugDescription`
+  return distinct strings. The target uses the runtime name for application subclasses and the
+  element's ordinary description for non-array elements.
 
 ## Ended the process
 
@@ -1749,11 +1766,11 @@ Not a statement about Apple's behavior.
 - The F8 string-class probes and the F10 probes call `NSObject.classForCoder`
   (https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforcoder),
   which has no entry in `api-docs/Foundation.json` yet: the entry needs the page's declaration
-  and availability, which have not been read. F10 observes its substitution behavior.
+  and availability, which have not been read. F10 observes its substitution behavior. These probes
+  require that catalog entry and a target declaration before the area can be listed.
 - The K10, S11 and S14 number selector probes call `compare:` on numbers on the simulator, and
-  their goldens sort the numbers: `NSNumber` responds to `compare:`. The golden decides
-  (PROMPT.md §3) over the "Carried: no" row of the NSNumber memo and over the NSNumber unit
-  test that expects no such selector; both are to be changed to expect it, not these probes.
+  their goldens sort the numbers. The target exposes its existing `NSNumber.compare(_:)` as
+  `compare:` for selector dispatch.
 - The documented exceptions of N1 are preconditions the pages state; an implementation traps on
   them as the pages word them (an index not below the count, a range whose end exceeds the
   count), never on the inputs of a probe (`nashi-implementer.md` R10, R64).

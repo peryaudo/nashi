@@ -55,7 +55,6 @@ if CommandLine.arguments.count > 1 {
     let a = strs(["a", "b", "c"])
     let m = mstrs(["a", "b", "c"])
     switch what {
-    case "debug-description": _ = a.debugDescription
     case "value-for-key": _ = nums([1]).value(forKey: "length")
     case "index-at-count": _ = a.object(at: 3)
     case "capacity-negative": _ = NSMutableArray(capacity: -CommandLine.arguments.count)
@@ -192,6 +191,11 @@ check(ints(toSort) == [1, 2, 3], "sort(comparator:)")
 // Text and paths (T1, T2, T3, T4, T5, T6, T8, T10, T11).
 check(strs(["a", "b", "c"]).componentsJoined(by: ", ") == "a, b, c", "t1_join_comma_space")
 check(NSArray(array: ["a", ATBox()]).componentsJoined(by: "|") == "a|BOX", "t2_join_described_box")
+let debugArray = strs(["a", "b c"])
+let debugAddress = String(UInt(bitPattern: Unmanaged.passUnretained(debugArray).toOpaque()), radix: 16)
+let expectedDebugText = "<__NSArrayI 0x\(debugAddress)>(\na,\nb c\n)\n"
+check(debugArray.debugDescription == expectedDebugText && String(reflecting: debugArray) == expectedDebugText,
+      "NSArray debug description and reflection include the class, address and unquoted elements")
 check(strs(["a", "b"]).description == "(\n    a,\n    b\n)", "t3_description_strings")
 check(strs(["a\"b"]).description == "(\n    \"a\\\"b\"\n)", "t3_description_string_quote")
 check(NSArray(array: [1, 2.5, true] as [Any]).description == "(\n    1,\n    \"2.5\",\n    1\n)", "t3_description_numbers")

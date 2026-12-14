@@ -611,9 +611,19 @@ static NSArray *newArrayOf(id *objects, NSUInteger count) {
     return _NashiDescriptionOfArray(self, locale, level);
 }
 
-// The oracle's text differs from `description` (T9), and no source gives it.
+extern NSString *_NashiArrayDebugDescription(NSArray *array, const char *name);
+
+// T9: the concrete storage family appears in the debug text.
 - (NSString *)debugDescription {
-    NASHI_UNIMPLEMENTED("NSArray.debugDescription");
+    Class cls = object_getClass(self);
+    const char *name = class_getName(cls);
+    if (cls == [_NashiObjectArray class]) {
+        NSUInteger count = [self count];
+        name = count == 0 ? "__NSArray0" : count == 1 ? "__NSSingleObjectArrayI" : "__NSArrayI";
+    } else if (cls == [_NashiMutableObjectArray class]) {
+        name = "__NSArrayM";
+    }
+    return _NashiArrayDebugDescription(self, name);
 }
 
 #pragma mark Key-value coding
