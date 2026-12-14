@@ -342,6 +342,17 @@ The follow-up public goldens record these results:
 - `decode_selector_object` and `decode_selector_struct` accept the recorded
   `compare:` payload with or without a key. Their goldens record decoding alone.
 
+Public comparisons awaiting oracle observation:
+
+- The decoded `compare:` descriptor probes call `compare(_:_:)` on two strings
+  with an omitted key and on two struct values with a supplied key. A keyed
+  `NSObject` descriptor provides the comparison control. The decode-only probes
+  record whether decoding succeeds before any comparison call.
+- The localized-standard width probes compare “Ａ2” with “A2” through
+  `String.StandardComparator.localizedStandard` and through a Swift
+  `SortDescriptor` converted from an `NSSortDescriptor` using
+  `localizedStandardCompare:`. Each records the signed comparison result.
+
 Holdout coverage includes stability, order mutation, nil placement, numeric string ordering,
 coding, selector conversion, comparator chains, explicit-locale string comparison, and
 compilation of the optional scalar and value-type descriptor overloads. These behaviors each
@@ -360,10 +371,6 @@ stored property of the same class (expected to end).
   A runtime fixture needs a Swift optional primitive key path with a KVC key string
   (O6 and O7). The boxed integer probe reaches the selector through a nullable
   Objective-C object property and the public descriptor conversion (D8 and O9).
-- The forced order of width variants under localized-standard comparison needs a
-  direct comparison of “Ａ2” and “A2” through both the selector and the Swift
-  comparator. The explicit width-insensitive golden records equality without
-  forced ordering.
 - Whether `SortComparator.localized` and `String.StandardComparator.localized` follow a change of
   the current locale made after first use (both are fixed objects in [OSS-STR]); settling it needs
   a probe that compares `"ä"` and `"z"` under two locales, which the oracle app cannot set at run
