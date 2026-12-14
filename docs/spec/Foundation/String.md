@@ -1749,8 +1749,10 @@ The unlocalized comparison and percent-encoding files live under `ThirdParty/swi
   nil with strict conversion (`lengthOfBytes_non_lossy_ascii_receivers`). The
   queries use the Core Foundation escape representation described in X2.
   ICU supplies Windows Latin 1, Mac OS Roman, Shift JIS and Japanese EUC.
-  Windows Latin 1 decoding uses the shared strict ICU-backed decoder.
-  The latter two report maximum widths of two and three bytes respectively.
+  Swift-foundation's Core Foundation encoding hooks reach these converters through
+  `StringConversion`. The strict decoder is shared with `PropertyListText.swift`
+  (ADR-0134). Windows Latin 1 decoding also uses the property-list code-page validation.
+  ICU reports maximum widths of two bytes for Shift JIS and three for Japanese EUC.
   E13 to E15 record that the simulator's Japanese EUC writes ASCII, JIS X 0201
   kana and JIS X 0208 and rejects 0x8F as a lead byte. Differences are listed
   in [known gaps](../../known-gaps.md#foundationstring).
