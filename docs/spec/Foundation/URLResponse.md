@@ -72,8 +72,8 @@ the inputs. What the simulator does with each input is known only from goldens. 
 
 | Tag | Registry |
 |---|---|
-| [IANA-F] | IANA "Hypertext Transfer Protocol (HTTP) Field Name Registry", https://www.iana.org/assignments/http-fields/http-fields.xhtml (CSV: https://www.iana.org/assignments/http-fields/field-names.csv), last updated 2026-11-02: 260 rows (permanent, provisional, deprecated and obsoleted together), including the reserved name `*` |
-| [IANA-M] | IANA "Media Types" registry, https://www.iana.org/assignments/media-types/media-types.xhtml (one CSV per top-level type: https://www.iana.org/assignments/media-types/<top>.csv for `application`, `audio`, `font`, `haptics`, `image`, `message`, `model`, `multipart`, `text`, `video`), last updated 2026-12-10: 2395 rows, each with a `type/subtype` in its Template column (application 1834, audio 166, font 6, haptics 3, image 89, message 27, model 46, multipart 17, text 110, video 97) |
+| [IANA-F] | IANA "Hypertext Transfer Protocol (HTTP) Field Name Registry", https://www.iana.org/assignments/http-fields/http-fields.xhtml (CSV: https://www.iana.org/assignments/http-fields/field-names.csv), last updated 2026-11-02: 260 rows (permanent, provisional, deprecated and obsoleted together), including the reserved name `*`; fetched 2026-12-14 into `URLResponse-http-field-names.txt` |
+| [IANA-M] | IANA "Media Types" registry, https://www.iana.org/assignments/media-types/media-types.xhtml (one CSV per top-level type: https://www.iana.org/assignments/media-types/<top>.csv for `application`, `audio`, `font`, `haptics`, `image`, `message`, `model`, `multipart`, `text`, `video`), last updated 2026-12-10: 2395 rows, each with a `type/subtype` in its Template column (application 1834, audio 166, font 6, haptics 3, image 89, message 27, model 46, multipart 17, text 110, video 97); fetched 2026-12-14 into `URLResponse-media-types.txt` |
 
 ## Scope
 
@@ -407,8 +407,9 @@ unless an item says otherwise.
   its own. It is treated as the goldens show unregistered names are treated: O9's
   `x-custom-thing`, `X-UPPER`, `my_header` and `a-b-c` are kept as given. The goldens cite the
   registry date; a newer registry revision is a new range and needs an oracle re-run.
-  `http_header_spelling_lookup_case` asks both questions on a sample. The complete range still
-  requires the dated [IANA-F] input list.
+  `http_header_spelling_lookup_case` asks both questions on a sample. The dated input list of
+  the whole range is `URLResponse-http-field-names.txt` in this directory (260 names in registry
+  order after three `#` header lines; it includes the reserved name `*`).
 - U31 the extension `suggestedFilename` appends for a MIME type. No rule generates it: O3a through
   O3c show registered types that get an extension next to registered types that do not
   (`application/wasm`, `font/woff2`, `text/markdown`). So the domain must be recorded whole over a
@@ -422,7 +423,9 @@ unless an item says otherwise.
   unregistered types are treated: O3a's `x/y` and O3b's two synthetic types leave the name
   unchanged. The goldens cite the registry date; a newer revision needs an oracle re-run.
   `plain_mime_filename_case` compares the spellings from O3 through O3c with their upper-case
-  equivalents. The complete range still requires the dated [IANA-M] input list.
+  equivalents. The dated input list of the whole range is `URLResponse-media-types.txt` in this
+  directory (2395 `type/subtype` values as written in the registry, mixed case kept, after three
+  `#` header lines).
 - U32 the two original archive probes disagreed over three oracle runs (see N10).
   `response_secure_coding_class_shapes` replaces the slot traversal with sorted sets of
   archived class names and keyed-object key sets. O6 already covers property values after a
