@@ -1,0 +1,108 @@
+{
+  "probe": "Foundation/HTTPCookie/s_main_document_site_boundaries",
+  "records": [
+    {
+      "key": "public_suffix_same_site_always",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "public_suffix_same_site",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "public_suffix_other_site_always",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "public_suffix_other_site",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "private_suffix_same_site_always",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "private_suffix_same_site",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "private_suffix_other_site_always",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "private_suffix_other_site",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "ipv4_same_host_always",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "ipv4_same_host",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "ipv4_shared_suffix_always",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "ipv4_shared_suffix",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "ipv6_same_host_always",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "ipv6_same_host",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "ipv6_other_host_always",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "ipv6_other_host",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "single_label_same_host_always",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "single_label_same_host",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "single_label_other_host_always",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "single_label_other_host",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f12f6b668312cddb607e85b7a07132f98e4de6ceba9d2414de5a88660e30645b"
+}
