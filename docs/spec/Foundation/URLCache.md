@@ -306,9 +306,12 @@ in this area.
 - Compare consecutive inserts whose total size exceeds capacity, replacement with a larger
   response and lookups before subsequent inserts to determine eviction. The implementation
   rejects inserts that exceed the remaining budget.
-- The exact publication point between the immediate miss and the later hits in O16 remains open.
-  For the same caches and response, observe the first reader lookup after a delay without a
-  run-loop turn or writer lookup to check whether publication can happen independently.
+- Whether the response becomes visible after a delay without a run-loop turn or writer lookup
+  remains open. The immediate miss and the later hits in O16 do not isolate elapsed time.
+  ProbeKit's virtual clock advances only actions scheduled on it. It cannot advance time for
+  the simulator's URLCache. Driving the run loop would introduce one of the events this
+  comparison must exclude. R21 limits probe time advancement to those two mechanisms, so
+  there is no bounded elapsed-time observation for this condition.
 - Cross-process persistence remains open. The probe interface executes a recorder callback
   inside the iOS test app. Checking persistence requires the oracle runner to launch a second
   process with access to the first launch's cache directory and carry the result back.
