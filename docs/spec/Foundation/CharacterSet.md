@@ -285,7 +285,10 @@ entries, not as members.
   in Swift 3 and directed callers to `init(charactersIn:)`.
 - Q17. `keyed_archive_0` through `keyed_archive_4` record secure coding and
   round trips for string, range, predefined, inverted predefined and mutable string
-  sets. They record the keys `NSString`, `NSRange`, `NSBuiltinID`, and
+  sets. The reference initialized from a string archives under NSCharacterSet
+  in `keyed_archive_0`. The explicitly mutable reference archives under
+  NSMutableCharacterSet in `keyed_archive_4`. The probes record the keys
+  `NSString`, `NSRange`, `NSBuiltinID`, and
   `NSIsInverted` for those representations. The `archive_payload_*` probes record
   builtin ID 5 for letters and a packed range of 416611827715 for location 97
   and length 3. The sampled empty set uses `NSString`. The bitmap-backed and
@@ -325,12 +328,18 @@ entries, not as members.
   sweep UTF-16 lengths through 66 using distinct and repeated BMP units and
   mixed BMP and supplementary input to locate any storage transition.
 
-- Q21. The `long_input_*` probes record Bitmap descriptions and the NSBitmap
-  archive key for their 66-unit ASCII and 70-unit mixed strings, across value
-  and reference initialization and insertion into an empty value. The mixed
-  string retains U+1F600 and U+20001 without their low-16-bit projections.
-  The tested references cast to NSMutableCharacterSet and reflect a private
-  concrete class name.
+- Q21. The nine `string_storage_*` sweeps change from Items to Bitmap and
+  from the NSString archive key to NSBitmap at 64 UTF-16 units for distinct,
+  repeated, and mixed input. This transition occurs in both string initializers
+  and in insertion into an empty value. Below the transition, the mixed sweeps
+  show the projected BMP member in descriptions and membership. At and above
+  it, they report the original supplementary scalar. The six `long_input_*`
+  probes also record Bitmap and NSBitmap for their 66-unit ASCII and 70-unit
+  mixed strings. The mixed string retains U+1F600 and U+20001 without their BMP
+  projections. The recorded original and copied references cast to
+  NSMutableCharacterSet and agree on membership and bitmap bytes. The empty
+  string initialization sweeps record NSString, while empty insertion into a
+  default value records NSBitmap.
 - Q22. `supplementary_planes_range` reports only plane 1 for a range confined
   to that plane. `supplementary_planes_string` reports planes 0, 1 and 2 for
   its two supplementary string scalars.
@@ -340,18 +349,10 @@ entries, not as members.
   produces populated blocks in all supplementary planes. The populated
   plane-one bitmap compares equal to the corresponding supplementary singleton.
 
-## Not probed
-
-- The string storage transition is unlocated. Probe increasing UTF-16 lengths
-  up to 66 with distinct BMP units, repeated BMP units, and mixed strings
-  containing supplementary scalars. Record description, membership, bitmap,
-  archive keys and cast to NSMutableCharacterSet on value initialization,
-  reference initialization and insertion into an empty value.
-
 ## Probe coverage
 
-`make conform FILTER=Foundation/CharacterSet` reported 513/519 public probes
-passing on the Nashi target. The six long-input probes still fail (Q21). The related runs reported 2071/2071 for
+`make conform FILTER=Foundation/CharacterSet` reported 528/528 public probes
+passing on the Nashi target. The related runs reported 2071/2071 for
 Foundation/NSString, 464/464 for Foundation/Locale, and 1010/1132 for Foundation/String.
 None of the String failures appear in the recorded passing list.
 

@@ -14,10 +14,11 @@ extension NSCharacterSet {
             coder.encode(packed, forKey: "NSRange")
         case .string(let units, _):
             let text = units.withUnsafeBufferPointer {
-                NSString(characters: $0.baseAddress!, length: $0.count)
+                guard let start = $0.baseAddress, !$0.isEmpty else { return NSString(string: "") }
+                return NSString(characters: start, length: $0.count)
             }
             encodeText(text, with: coder)
-        case .empty:
+        case .empty where !value.archivesEmptyAsBitmap:
             encodeText(NSString(string: ""), with: coder)
         default:
             let bitmap = value.bitmapRepresentation

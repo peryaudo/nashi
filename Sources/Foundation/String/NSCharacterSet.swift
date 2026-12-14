@@ -37,6 +37,9 @@ open class NSCharacterSet: NSObject, NSCopying, NSMutableCopying, NSSecureCoding
 
     public convenience init(charactersIn aString: String) {
         self.init(value: CharacterSet(charactersIn: aString))
+        if type(of: self) == NSCharacterSet.self {
+            object_setClass(self, StringCharacterSetReference.self)
+        }
     }
 
     @available(swift, obsoleted: 3, renamed: "init(charactersIn:)")
@@ -201,6 +204,12 @@ open class NSMutableCharacterSet: NSCharacterSet {
     open func invert() {
         value.invert()
     }
+}
+
+// String initialization keeps the immutable archive class (memo Q17).
+// This concrete subclass adds no stored properties to the allocation.
+private final class StringCharacterSetReference: NSMutableCharacterSet {
+    override var classForKeyedArchiver: AnyClass? { NSCharacterSet.self }
 }
 
 extension NSCharacterSet: _HasCustomAnyHashableRepresentation {

@@ -50,6 +50,8 @@ public struct CharacterSet: Sendable {
     var representation: Representation = .empty
     var isInverted = false
     var bridgesAsMutable = false
+    private var usesMutableReferenceClass = false
+    var archivesEmptyAsBitmap: Bool { usesMutableReferenceClass }
     private var storedPlanes: UInt32 = 0
 
     final class BridgeCache: Sendable {
@@ -71,7 +73,7 @@ public struct CharacterSet: Sendable {
             var snapshot = self
             snapshot.bridgeCache = BridgeCache()
             let object: NSCharacterSet
-            if case .string = representation {
+            if usesMutableReferenceClass {
                 object = NSMutableCharacterSet(value: snapshot)
             } else {
                 object = NSCharacterSet(value: snapshot)
@@ -107,6 +109,7 @@ public struct CharacterSet: Sendable {
     }
 
     init(units: [UInt16], projectingMixedString: Bool = true) {
+        usesMutableReferenceClass = true
         var points = Set<UInt32>()
         var index = 0
         while index < units.count {
@@ -118,15 +121,35 @@ public struct CharacterSet: Sendable {
         // planes. See the mixed-string bitmap and range-removal observations in memo Q3.
         let hasBMP = points.contains { $0 <= 0xFFFF }
         let hasSupplementary = points.contains { $0 > 0xFFFF }
-        let usesBMPProjection = projectingMixedString && hasBMP && hasSupplementary
+        // The string-storage sweeps in memo Q21 change representation at 64 UTF-16 units.
+        let usesBitmap = units.count >= 64
+        let usesBMPProjection = !usesBitmap && projectingMixedString && hasBMP && hasSupplementary
         if usesBMPProjection {
             points = Self.bmpProjection(of: points)
         }
         membership = .points(points)
-        if !hasBMP, points.count == 1, let point = points.first {
+        if usesBitmap {
+            membership = .bitmap(words)
+            representation = .bitmap
+        } else if !hasBMP, points.count == 1, let point = points.first {
             representation = .range(Int(point)..<(Int(point) + 1))
-        } else if !units.isEmpty {
+        } else {
             representation = .string(units, usesBMPProjection: usesBMPProjection)
+        }
+    }
+
+    mutating func insertString(_ other: Self) {
+        if !isInverted, case .empty = representation {
+            if other.isEmpty {
+                usesMutableReferenceClass = true
+                bridgeCache = BridgeCache()
+            } else {
+                let preserveMutableBridge = bridgesAsMutable
+                self = other
+                bridgesAsMutable = preserveMutableBridge
+            }
+        } else {
+            formUnion(other)
         }
     }
 

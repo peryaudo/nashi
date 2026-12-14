@@ -26,7 +26,7 @@ extension CharacterSet: SetAlgebra, Hashable {
     }
 
     public mutating func insert(charactersIn string: String) {
-        formUnion(CharacterSet(charactersIn: string))
+        insertString(CharacterSet(charactersIn: string))
     }
 
     public mutating func remove(charactersIn range: Range<Unicode.Scalar>) {
@@ -85,8 +85,25 @@ extension CharacterSet: CustomStringConvertible, CustomDebugStringConvertible {
         let contents: String
         switch representation {
         case .empty: contents = isInverted ? "All" : "Empty"
-        case .string(let units, _):
-            let items = Set(units).sorted().map { unit in
+        case .string(let units, let usesBMPProjection):
+            if units.isEmpty {
+                contents = isInverted ? "All" : "Empty"
+                break
+            }
+            let describedUnits: [UInt16]
+            if usesBMPProjection {
+                var projected: [UInt16] = []
+                var index = 0
+                while index < units.count {
+                    let item = scalar(in: units, at: index)
+                    projected.append(UInt16(truncatingIfNeeded: item.value))
+                    index += item.count
+                }
+                describedUnits = projected
+            } else {
+                describedUnits = units
+            }
+            let items = Set(describedUnits).sorted().map { unit in
                 let hex = String(unit, radix: 16, uppercase: true)
                 return "U+" + String(repeating: "0", count: 4 - hex.count) + hex
             }
