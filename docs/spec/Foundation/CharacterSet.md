@@ -505,6 +505,12 @@ entries, not as members.
   of plane two restores the first bit for the adjacent pair but not for the
   longer run.
 
+- After cross-plane insertion, value subtraction and intersection and
+  mutable reference intersection and removal sample operands within and
+  across planes. The set operations compare range, string, and bitmap
+  construction. The probes record membership across all supplementary
+  planes and preserve every serialized supplementary block as byte runs.
+
 ## Probe coverage
 
 `make conform FILTER=Foundation/CharacterSet` reported 560/560 public probes
