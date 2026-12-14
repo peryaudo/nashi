@@ -738,6 +738,20 @@ All probe names in this section are under `Foundation/Locale`.
   the regional `U.S.` result. The tested unknown `ms` values leave the
   regional result intact.
 
+- U52. `nslocale_measurement_system_measure_alphabet` records `U.K.` for lowercase
+  `imperial` and `Metric` for uppercase `IMPERIAL`. The unknown values containing
+  hyphen, underscore, digits, plus sign, slash, or an interior space return `Metric`.
+  The values containing a period leave the U.S. and U.K. regional results intact.
+- U53. `nslocale_measurement_system_long_language_codes` records `U.S.` for the
+  four-letter language-only examples, `Metric` for `abcde` and `abcdefgh`, and different
+  results for `english` (`Metric`) and `English` (`U.S.`). It also records `Metric`
+  for `abcd_Latn` and `qaaa_Shaw`, and the effect of explicit region and keyword overrides.
+- U54. `nslocale_measurement_system_language_scripts` records `U.K.` for Shavian
+  with `en` or `und`, `U.S.` for Deseret with those languages, and `Metric` for both
+  scripts with `fr`. An explicit US or GB region controls the recorded `en` examples.
+  The target uses the region from ICU likely subtags when there is an explicit script
+  and no region override.
+
 - `CharacterSet.contains(_:)` is already in `api-docs/Foundation.json`; the implementation is not a probe matter.
 
 ## Not probed
@@ -763,6 +777,9 @@ All probe names in this section are under `Foundation/Locale`.
 - The text of the deprecation warnings of the members deprecated in iOS 16 and of
   `NSLocale.countryCode`: compiler diagnostics, which an oracle compile probe would record; until
   then the declarations carry the deprecation version without a message.
+- Legacy `measure` values with punctuation outside U52 or differently capitalized
+  `uksystem` and `ussystem`. Adding those values to a locale with a nonmetric
+  regional default would distinguish a metric fallback from an ignored override.
 - Behavior of `NSLocale` subclasses, and reference equality between an autoupdating
   bridge and an explicitly initialized reference with the same identifier. The target
   keeps them distinct as the value type does. Comparing `Locale.autoupdatingCurrent`

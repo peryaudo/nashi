@@ -155,28 +155,41 @@ extension NSLocale {
             for entry in parts[1].split(separator: ";") {
                 let pair = entry.split(separator: "=", maxSplits: 1)
                 guard pair.count == 2, pair[0].lowercased() == "measure" else { continue }
-                let value = pair[1].lowercased()
+                let value = (String(pair[1]) as NSString).trimmingCharacters(in: .whitespaces)
+                guard !value.isEmpty else { continue }
                 switch value {
                 case "ussystem": return .us
                 case "uksystem", "imperial": return .uk
                 default:
-                    if value.utf8.allSatisfy({ (97...122).contains($0) || (48...57).contains($0) || $0 == 45 || $0 == 95 }) {
+                    // Locale.md U52 records which punctuation can reach the metric fallback.
+                    if value.utf8.allSatisfy({ byte in
+                        switch byte {
+                        case 65...90, 97...122, 48...57, 32, 43, 45, 47, 95: return true
+                        default: return false
+                        }
+                    }) {
                         return .metric
                     }
                 }
             }
         }
 
-        switch locale.region?.identifier {
+        let base = String(parts.first ?? "")
+        let components = Locale.Language.Components(identifier: base)
+        var region = locale.region
+        if region == nil, components.script != nil {
+            let maximal = Locale.Language(identifier: base).maximalIdentifier
+            region = Locale.Language.Components(identifier: maximal).region
+        }
+        switch region?.identifier {
         case "GB", "MM", "UK": return .uk
         case "LR", "US": return .us
         case .some: return .metric
         case nil: break
         }
 
-        let base = String(parts.first ?? "")
         guard !base.isEmpty else { return .us }
-        let language = Locale.Language.Components(identifier: base).languageCode?.identifier ?? base
+        let language = components.languageCode?.identifier ?? base
         if Self.legacyUKMeasurementLanguages.contains(language) { return .uk }
         if Self.legacyUSMeasurementLanguages.contains(language) { return .us }
         if (2...3).contains(language.utf8.count),
