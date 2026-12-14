@@ -1162,8 +1162,9 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
 
 Not a statement about Apple's behavior.
 
-- **State on 2026-12-14.** With the X17 goldens, target conformance printed
-  `public 229/235 PASS (6 QUARANTINED)`.
+- **State on 2026-12-14.** With the X17 goldens and the six oracle-answered replacements
+  for the discarded public probes, `make conform FILTER=Foundation/RunLoop` on the Nashi
+  target printed `public 235/235 PASS`.
 - **State on 2026-12-02.** With the area listed in `conformance/TARGET_AREAS.txt` and ProbeKit's
   run-loop set built for the target, `make conform FILTER=Foundation/RunLoop` printed
   `public 223/229 PASS (6 QUARANTINED)`. The unit commits that wiring: the area is listed, and
