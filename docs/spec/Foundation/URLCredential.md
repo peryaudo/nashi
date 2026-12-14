@@ -198,7 +198,7 @@ two `hash` values are equal (recorded as a truth, never the hash itself); `===` 
 read back against the objects passed in; `type(of:)` names of copies and of decoded objects; and
 for coding, the result of `NSKeyedArchiver.archivedData(withRootObject:requiringSecureCoding: true)`
 followed by `NSKeyedUnarchiver.unarchivedObject(ofClass:from:)` (each property of the result, and
-whether it is `nil`). Archive bytes are never recorded: they need not be stable between runs
+whether it is `nil`). The round-trip probes avoid recording archive bytes: they need not be stable between runs
 (the `Foundation/URLResponse` quarantine shows that). The sender in a probe is a probe-defined
 `NSObject` subclass conforming to `URLAuthenticationChallengeSender`.
 
@@ -358,22 +358,27 @@ Probe IDs below are relative to `Foundation/URLCredential`.
 
 ## Not probed
 
-- Proxy realm before archiving: create two identical proxy spaces with nil and nonempty
-  realm. Record each initial `realm`, their equality and whether their hashes match.
-  The target drops the realm at construction based on the round-trip result.
+## Follow-up oracle questions
 
-- Protection space normalization and equality outside the recorded cases: compare `http`
-  to nil, uppercase and unknown schemes with the same host, port, realm and method; read
-  `protocol`, `authenticationMethod` and `receivesCredentialSecurely` with an unknown
-  proxy type or authentication method. The target compares normalized schemes, uses the
-  default scheme for unrecognized types, and retains a non-nil method string.
-- Challenge sender lifetime and subclass copying: release the last external reference to
-  the sender and read `sender`; supply subclasses that override `copy(with:)` and record
-  callback counts and property identity for both challenge initializers.
-- Cross-platform archive decoding: exchange keyed archives for all three classes with the
-  simulator and record success and the decoded public fields. Current round trips establish
-  preservation of fields on the same platform.
+- `e_copy_credential` and `e_copy_space` record both Swift reflection and
+  `NSStringFromClass` for the copied objects. Compare the two spellings before deciding
+  which observation to use for class naming.
+- `s_proxy_realm_comparison` records nil, empty and nonempty proxy realms before coding,
+  all pairwise equality results, and hash agreement for equal pairs.
+- `s_host_scheme_comparison` records the effective protocols and all pairwise equality
+  results for HTTP, nil, uppercase HTTP and an unknown scheme.
+  `s_unknown_proxy_type_and_method` varies proxy type and authentication method independently
+  and together, recording the returned type, method and security flag.
+- `h_sender_lifetime` drops the caller's last strong sender reference and reads the
+  challenge's sender. `h_subclass_copy_callbacks` observes subclass copy calls and object
+  identity after each initializer.
+- The `a_capture_xml_*` probes collect simulator-produced secure keyed XML archives for
+  a password credential, host and proxy protection spaces, and challenges with absent and
+  present optional fields. Once the oracle supplies these payloads, use its archive text as
+  fixed inputs to separate decode probes that record success and the decoded public fields.
+  The existing same-platform round trips cannot verify that interoperability.
 
+## Not probed
 
 - Whether `.permanent` or `.synchronizable` puts the credential in the keychain at creation:
   would need reading the keychain or `URLCredentialStorage`, which this area does not cover;
@@ -394,7 +399,8 @@ public behavior probes use the prefixes above and record all four persistence ca
 initializer boundaries, each of the 15 string constants, and the host and proxy matrices.
 The compile probes that name Security types and the password credential's identity probe
 also import Security. Their subject is a Security-typed API, so they require the Security module
-on the target.
+on the target. The six probes compiled on the simulator. They stay in place until the target
+can name `SecTrust` and `SecIdentity`, as recorded in `docs/known-gaps.md`.
 
 The holdout repeats public observations with other inputs for password credentials (empty
 strings, Unicode, persistence and certificates), invalid persistence integers, host and proxy
