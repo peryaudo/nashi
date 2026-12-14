@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/JSONSerialization/validity_with_unpaired_utf16",
+  "records": [
+    {
+      "key": "utf16",
+      "kind": "value",
+      "value": [97, 55296, 98]
+    },
+    {
+      "key": "isValid",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "35fc7646d07c8cd49fcbe98d5bf328254649bcb01193e02b787cf759cbd86a00"
+}

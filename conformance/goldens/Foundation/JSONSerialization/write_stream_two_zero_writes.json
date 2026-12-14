@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/JSONSerialization/write_stream_two_zero_writes",
+  "records": [
+    {
+      "key": "writeCalls",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [91, 49, 93]
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "errorDomain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "errorCode",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "861d02824551bbd545e74c821d9391ada1848df7579fbe379377334cb72ede13"
+}

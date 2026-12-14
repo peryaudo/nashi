@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/JSONSerialization/read_stream_error_after_value",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "errorDomain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "errorCode",
+      "kind": "value",
+      "value": 3840
+    },
+    {
+      "key": "underlyingErrorDomain",
+      "kind": "value",
+      "value": "ProbeInputStream"
+    },
+    {
+      "key": "underlyingErrorCode",
+      "kind": "value",
+      "value": 42
+    },
+    {
+      "key": "didFail",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f84ad852c998727fa71d7a5402903555ca7673568eab337bbccd4dad25d5942b"
+}

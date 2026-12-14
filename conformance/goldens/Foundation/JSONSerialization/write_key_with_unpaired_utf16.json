@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONSerialization/write_key_with_unpaired_utf16",
+  "records": [
+    {
+      "key": "keyUTF16",
+      "kind": "value",
+      "value": [97, 55296, 98]
+    },
+    {
+      "key": "errorDomain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "errorCode",
+      "kind": "value",
+      "value": 3852
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "04859714d81ef3022d736beca67afd1697cb4ed5951925ff5c1d06d47336a9d2"
+}
