@@ -1711,7 +1711,11 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
 - N15. Debug descriptions beyond T9. The public probe `n15_text_derived_numbers` compares
   address-normalized debug text from `adding(_:)` and `subarray(with:)` with direct
   construction of the same numeric contents. It covers singleton and two-element results
-  from both methods, plus the empty subarray. The storage labels await oracle observation.
+  from both methods, plus the empty subarray. Its golden records `__NSArrayI_Transfer`
+  for both nonempty results from each method. Direct construction records
+  `__NSSingleObjectArrayI` for the singleton and `__NSArrayI` for the pair. Both the
+  empty subarray and the directly constructed empty array record `__NSArray0`.
+  For each set of matching contents, the numeric text after the label and address agrees.
 
 ## Ended the process
 
