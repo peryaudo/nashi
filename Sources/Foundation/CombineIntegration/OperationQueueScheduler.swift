@@ -1,44 +1,48 @@
 // SPDX-License-Identifier: Apache-2.0
 // OperationQueue as a Combine scheduler (docs/spec/Combine/FoundationIntegration.md, Q1 to Q12).
 import Combine
+import Dispatch
 import FoundationEssentials
 internal import NashiRuntime
 
 @available(iOS 13.0, *)
 extension OperationQueue: Scheduler {
     public struct SchedulerTimeType: Strideable, Codable, Hashable, Sendable {
+        private enum CodingKeys: String, CodingKey { case date }
+
         public var date: Date
 
         public init(_ date: Date) {
-            nashiUnimplemented("OperationQueue.SchedulerTimeType.init(_:)")
+            self.date = date
         }
 
         public func distance(to other: OperationQueue.SchedulerTimeType) -> OperationQueue.SchedulerTimeType.Stride {
-            nashiUnimplemented("OperationQueue.SchedulerTimeType.distance(to:)")
+            Stride(other.date.timeIntervalSince(date))
         }
 
         public func advanced(by n: OperationQueue.SchedulerTimeType.Stride) -> OperationQueue.SchedulerTimeType {
-            nashiUnimplemented("OperationQueue.SchedulerTimeType.advanced(by:)")
+            Self(date.addingTimeInterval(n.timeInterval))
         }
 
         public static func == (lhs: OperationQueue.SchedulerTimeType, rhs: OperationQueue.SchedulerTimeType) -> Bool {
-            nashiUnimplemented("OperationQueue.SchedulerTimeType.==(_:_:)")
+            lhs.date == rhs.date
         }
 
         public static func < (lhs: OperationQueue.SchedulerTimeType, rhs: OperationQueue.SchedulerTimeType) -> Bool {
-            nashiUnimplemented("OperationQueue.SchedulerTimeType.<(_:_:)")
+            lhs.date < rhs.date
         }
 
         public func hash(into hasher: inout Hasher) {
-            nashiUnimplemented("OperationQueue.SchedulerTimeType.hash(into:)")
+            hasher.combine(date)
         }
 
         public init(from decoder: any Decoder) throws {
-            nashiUnimplemented("OperationQueue.SchedulerTimeType.init(from:)")
+            date = try decoder.container(keyedBy: CodingKeys.self).decode(Date.self, forKey: .date)
         }
 
         public func encode(to encoder: any Encoder) throws {
-            nashiUnimplemented("OperationQueue.SchedulerTimeType.encode(to:)")
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encode(date, forKey: .date)
         }
 
         public struct Stride: ExpressibleByFloatLiteral, Comparable, SignedNumeric, Codable, SchedulerTimeIntervalConvertible, Sendable {
@@ -46,86 +50,90 @@ extension OperationQueue: Scheduler {
             public typealias IntegerLiteralType = TimeInterval
             public typealias Magnitude = TimeInterval
 
+            private enum CodingKeys: String, CodingKey { case magnitude }
+
             public var magnitude: TimeInterval
 
             public var timeInterval: TimeInterval {
-                nashiUnimplemented("OperationQueue.SchedulerTimeType.Stride.timeInterval")
+                magnitude
             }
 
             public init(_ timeInterval: TimeInterval) {
-                nashiUnimplemented("OperationQueue.SchedulerTimeType.Stride.init(_:)")
+                magnitude = timeInterval
             }
 
             public init?<T>(exactly source: T) where T: BinaryInteger {
-                nashiUnimplemented("OperationQueue.SchedulerTimeType.Stride.init(exactly:)")
+                guard let value = TimeInterval(exactly: source) else { return nil }
+                self.init(value)
             }
 
             public init(floatLiteral value: TimeInterval) {
-                nashiUnimplemented("OperationQueue.SchedulerTimeType.Stride.init(floatLiteral:)")
+                self.init(value)
             }
 
             public init(integerLiteral value: TimeInterval) {
-                nashiUnimplemented("OperationQueue.SchedulerTimeType.Stride.init(integerLiteral:)")
+                self.init(value)
             }
 
             public init(from decoder: any Decoder) throws {
-                nashiUnimplemented("OperationQueue.SchedulerTimeType.Stride.init(from:)")
+                magnitude = try decoder.container(keyedBy: CodingKeys.self).decode(TimeInterval.self, forKey: .magnitude)
             }
 
             public func encode(to encoder: any Encoder) throws {
-                nashiUnimplemented("OperationQueue.SchedulerTimeType.Stride.encode(to:)")
+                var container = encoder.container(keyedBy: CodingKeys.self)
+                try container.encode(magnitude, forKey: .magnitude)
             }
 
             public static func seconds(_ s: Int) -> OperationQueue.SchedulerTimeType.Stride {
-                nashiUnimplemented("OperationQueue.SchedulerTimeType.Stride.seconds(_:)")
+                Self(TimeInterval(s))
             }
 
             public static func seconds(_ s: Double) -> OperationQueue.SchedulerTimeType.Stride {
-                nashiUnimplemented("OperationQueue.SchedulerTimeType.Stride.seconds(_:)")
+                Self(s)
             }
 
             public static func milliseconds(_ ms: Int) -> OperationQueue.SchedulerTimeType.Stride {
-                nashiUnimplemented("OperationQueue.SchedulerTimeType.Stride.milliseconds(_:)")
+                Self(TimeInterval(ms) / 1e3)
             }
 
             public static func microseconds(_ us: Int) -> OperationQueue.SchedulerTimeType.Stride {
-                nashiUnimplemented("OperationQueue.SchedulerTimeType.Stride.microseconds(_:)")
+                Self(TimeInterval(us) / 1e6)
             }
 
             public static func nanoseconds(_ ns: Int) -> OperationQueue.SchedulerTimeType.Stride {
-                nashiUnimplemented("OperationQueue.SchedulerTimeType.Stride.nanoseconds(_:)")
+                Self(TimeInterval(ns) / 1e9)
             }
 
             public static func == (lhs: OperationQueue.SchedulerTimeType.Stride, rhs: OperationQueue.SchedulerTimeType.Stride) -> Bool {
-                nashiUnimplemented("OperationQueue.SchedulerTimeType.Stride.==(_:_:)")
+                lhs.magnitude == rhs.magnitude
             }
 
             public static func < (lhs: OperationQueue.SchedulerTimeType.Stride, rhs: OperationQueue.SchedulerTimeType.Stride) -> Bool {
-                nashiUnimplemented("OperationQueue.SchedulerTimeType.Stride.<(_:_:)")
+                lhs.magnitude < rhs.magnitude
             }
 
             public static func + (lhs: OperationQueue.SchedulerTimeType.Stride, rhs: OperationQueue.SchedulerTimeType.Stride) -> OperationQueue.SchedulerTimeType.Stride {
-                nashiUnimplemented("OperationQueue.SchedulerTimeType.Stride.+(_:_:)")
+                Self(lhs.magnitude + rhs.magnitude)
             }
 
             public static func - (lhs: OperationQueue.SchedulerTimeType.Stride, rhs: OperationQueue.SchedulerTimeType.Stride) -> OperationQueue.SchedulerTimeType.Stride {
-                nashiUnimplemented("OperationQueue.SchedulerTimeType.Stride.-(_:_:)")
+                Self(lhs.magnitude - rhs.magnitude)
             }
 
             public static func * (lhs: OperationQueue.SchedulerTimeType.Stride, rhs: OperationQueue.SchedulerTimeType.Stride) -> OperationQueue.SchedulerTimeType.Stride {
-                nashiUnimplemented("OperationQueue.SchedulerTimeType.Stride.*(_:_:)")
+                Self(lhs.magnitude * rhs.magnitude)
             }
 
             public static func += (lhs: inout OperationQueue.SchedulerTimeType.Stride, rhs: OperationQueue.SchedulerTimeType.Stride) {
-                nashiUnimplemented("OperationQueue.SchedulerTimeType.Stride.+=(_:_:)")
+                lhs = lhs + rhs
             }
 
             public static func -= (lhs: inout OperationQueue.SchedulerTimeType.Stride, rhs: OperationQueue.SchedulerTimeType.Stride) {
-                nashiUnimplemented("OperationQueue.SchedulerTimeType.Stride.-=(_:_:)")
+                lhs = lhs - rhs
             }
 
             public static func *= (lhs: inout OperationQueue.SchedulerTimeType.Stride, rhs: OperationQueue.SchedulerTimeType.Stride) {
-                nashiUnimplemented("OperationQueue.SchedulerTimeType.Stride.*=(_:_:)")
+                lhs = lhs * rhs
             }
         }
     }
@@ -133,22 +141,100 @@ extension OperationQueue: Scheduler {
     public struct SchedulerOptions: Sendable {}
 
     public var now: OperationQueue.SchedulerTimeType {
-        nashiUnimplemented("OperationQueue.now")
+        Self.SchedulerTimeType(integrationDateNow())
     }
 
     public var minimumTolerance: OperationQueue.SchedulerTimeType.Stride {
-        nashiUnimplemented("OperationQueue.minimumTolerance")
+        .zero
     }
 
     public func schedule(options: OperationQueue.SchedulerOptions?, _ action: @escaping () -> Void) {
-        nashiUnimplemented("OperationQueue.schedule(options:_:)")
+        addOperation(BlockOperation { [work = IntegrationAction(action)] in work.call() })
     }
 
     public func schedule(after date: OperationQueue.SchedulerTimeType, tolerance: OperationQueue.SchedulerTimeType.Stride, options: OperationQueue.SchedulerOptions?, _ action: @escaping () -> Void) {
-        nashiUnimplemented("OperationQueue.schedule(after:tolerance:options:_:)")
+        let operation = ScheduledQueueOperation(IntegrationAction(action))
+        addOperation(operation)
+        DispatchQueue.global().asyncAfter(deadline: integrationDeadline(for: date.date)) { operation.makeReady() }
     }
 
     public func schedule(after date: OperationQueue.SchedulerTimeType, interval: OperationQueue.SchedulerTimeType.Stride, tolerance: OperationQueue.SchedulerTimeType.Stride, options: OperationQueue.SchedulerOptions?, _ action: @escaping () -> Void) -> any Cancellable {
-        nashiUnimplemented("OperationQueue.schedule(after:interval:tolerance:options:_:)")
+        let repeating = RepeatingQueueAction(action)
+        let operation = ScheduledQueueOperation(IntegrationAction(repeating.run))
+        addOperation(operation)
+        let source = DispatchSource.makeTimerSource()
+        source.schedule(deadline: integrationDeadline(for: date.date), repeating: queueRepeatInterval(interval.timeInterval),
+                        leeway: .nanoseconds(max(0, DispatchQueue.SchedulerTimeType.Stride.seconds(tolerance.timeInterval).magnitude)))
+        source.setEventHandler { [weak self] in
+            if operation.makeReady() { return }
+            self?.addOperation(BlockOperation { repeating.run() })
+        }
+        source.resume()
+        return AnyCancellable {
+            repeating.cancel()
+            operation.cancel()
+            source.cancel()
+        }
+    }
+}
+
+private func integrationDeadline(for date: Date) -> DispatchTime {
+    let delay = date.timeIntervalSince(integrationDateNow())
+    return .now() + .nanoseconds(max(0, DispatchQueue.SchedulerTimeType.Stride.seconds(delay).magnitude))
+}
+
+private func queueRepeatInterval(_ seconds: TimeInterval) -> DispatchTimeInterval {
+    .nanoseconds(max(1, DispatchQueue.SchedulerTimeType.Stride.seconds(seconds).magnitude))
+}
+
+private final class ScheduledQueueOperation: Operation, @unchecked Sendable {
+    let action: IntegrationAction
+    private var ready = false
+
+    init(_ action: IntegrationAction) {
+        self.action = action
+        super.init()
+    }
+
+    override var isReady: Bool {
+        operationLock.held { (ready || isCancelled) && super.isReady }
+    }
+
+    @discardableResult
+    func makeReady() -> Bool {
+        let changed = operationLock.held {
+            guard !ready else { return false }
+            ready = true
+            return true
+        }
+        if changed { OperationQueue.operationsChanged() }
+        return changed
+    }
+
+    override func main() {
+        action.call()
+    }
+}
+
+private final class RepeatingQueueAction: @unchecked Sendable {
+    private let lock = NSLock()
+    private var action: (() -> Void)?
+
+    init(_ action: @escaping () -> Void) {
+        self.action = action
+    }
+
+    func run() {
+        let action = lock.withLock { self.action }
+        action?()
+    }
+
+    func cancel() {
+        let action = lock.withLock {
+            let action = self.action
+            self.action = nil
+            return action
+        }
+        withExtendedLifetime(action) {}
     }
 }

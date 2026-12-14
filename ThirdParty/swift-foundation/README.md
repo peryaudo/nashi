@@ -994,3 +994,11 @@ cast to either Swift integer type when representable. The UserDefaults
 size of every regular file to cast to `Int`.
 
 Files changed: `Sources/FoundationEssentials/FileManager/FileManager+Files.swift`.
+
+### `CombineCoderConformances`
+
+Nashi declares the four Combine coder conformances in Foundation. Its build defines
+`NASHI_FOUNDATION_COMBINE_OVERLAY` to skip the duplicate declarations in FoundationEssentials,
+which can also find Nashi's Combine module.
+
+File changed: `Sources/FoundationEssentials/Codable.swift`.

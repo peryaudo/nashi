@@ -75,10 +75,9 @@ rest on `docs/spec/Combine/Protocols.md`; about `Scheduler`, `SchedulerTimeInter
 
 ## Scope
 
-- In: 243 entries of `api-docs/Foundation.json`, all with the area `Foundation/CombineIntegration`
-  (see "Where the symbols are listed and declared"): the publisher of a notification center (12),
-  the timer publisher (14), the scheduler of `RunLoop` (64) and of `OperationQueue` (64), the
-  scheduler of `DispatchQueue` (70), key-value observing (15), and the four coder conformances (4).
+- In: the notification and timer publishers, the `RunLoop`, `OperationQueue` and `DispatchQueue`
+  schedulers, key-value observing, and the four coder conformances. The 242 API entries are split
+  between `api-docs/Foundation.json` (173) and `api-docs/Combine.json` (69) as described below.
 - Availability: everything from iOS 13 (iPadOS 13, Mac Catalyst 13, macOS 10.15, tvOS 13,
   watchOS 6). visionOS: 1.0 on the Foundation pages; no visionOS version on the Dispatch and
   Objective-C pages ([DQT], [DQO], [KVOP], [KVOpub]), recorded as `null` as `Foundation/KVO` does
@@ -93,26 +92,16 @@ rest on `docs/spec/Combine/Protocols.md`; about `Scheduler`, `SchedulerTimeInter
 
 ### Where the symbols are listed and declared
 
-- Placement follows ADR-0180 Decision (4): an entry goes into the api-docs file of the Nashi
-  module under `Sources/` that declares the symbol; where the documentation page is under a
-  framework Nashi has no module for, the entry still goes into that file, and this memo cites the
-  page under its own framework (the [DQ], [DQT], [DQO], [KVOP] and [KVOpub] URLs above). Should a
-  `Dispatch` or Objective-C module be made later, the item that makes it moves those entries.
-  The documentation places these under Foundation (notification, timer, run loop, operation
-  queue, coders), Dispatch ([DQ], [DQT], [DQO]: module "Dispatch") and the Objective-C runtime
-  ([KVOP], [KVOpub]: module "Objective-C Runtime", the method's page naming Foundation as the
-  extending module). Nashi has no module of its own for Dispatch or for the Objective-C runtime's
-  Swift API: `Sources/` holds `Combine`, `Foundation`, `UIKit`, and the runtime layers, and
-  `tools/lint-integrity` takes the public names of a directory `Sources/<M>` from
-  `api-docs/<M>.json` alone. `api-docs/Foundation.json` already lists symbols whose pages are under
-  `objectivec`, `swift`, `corefoundation` and `kernel`. So all 243 entries are in
-  `api-docs/Foundation.json`, each with the URL of its own documentation page (or of the OSS file
-  where no page exists), and their declarations are in `Sources/Foundation/CombineIntegration/`.
-  Nothing is added to `api-docs/Combine.json`.
-- The api-docs area of every entry is `Foundation/CombineIntegration`, because a Foundation entry's
-  area must begin with `Foundation/` (`tools/api-coverage`). This memo is the memo of that area;
-  `docs/spec/Foundation/CombineIntegration.md` points here. The probes of the item are under
-  `Combine/FoundationIntegration`; a `compileProbe` may name them.
+- Placement follows ADR-0180 Decision (4). Each entry is in the api-docs file of the Nashi
+  module that declares it, with the URL of its originating framework. The documented
+  Dispatch ([DQ], [DQT], [DQO]) extension is implemented in Combine because Nashi uses the
+  toolchain's Dispatch and the oracle's Combine-and-Dispatch compile probe succeeds without
+  importing Foundation. Foundation already imports Combine and re-exports Dispatch.
+- Foundation declares the notification and timer publishers, the RunLoop and OperationQueue
+  schedulers, the coder conformances, and the Objective-C runtime publisher extension ([KVOP],
+  [KVOpub]). These entries have the area `Foundation/CombineIntegration`; the DispatchQueue
+  scheduler entries have the area `Combine/FoundationIntegration`.
+  All probes of this item are under `Combine/FoundationIntegration`.
 - On Apple's side the OSS shows the run-loop, operation-queue, timer, notification and KVO parts in
   the Foundation overlay, which imports Combine, and the dispatch-queue scheduler in the Dispatch
   overlay, which imports Combine ([OSS-DQ]). Which imports make each part visible in today's SDK
@@ -487,24 +476,103 @@ The same compiler rejected a Sendable requirement on DispatchQueue scheduler str
 rejected constructing timer options with an empty initializer. The direct timer initializer
 probe now supplies nil for options and still checks the explicit tolerance.
 
+### Runtime results
+
+Probe names below are relative to `Combine/FoundationIntegration`.
+
+- Notification fields and equality follow N1–N2 (`notification_fields`, `notification_equality`).
+  The filter delivers only the matching sender, and a nil filter delivers all three posts
+  (`notification_sender_filter`). Demand is debited for each delivered post, returned demand is
+  credited, and posts without demand are dropped (`notification_initial_demand`,
+  `notification_dropped_demand`, `notification_returned_demand`). Delivery is synchronous on
+  the posting thread (`notification_synchronous_post`, `notification_posting_thread`).
+  Cancellation removes the subscription and leaves other observers registered
+  (`notification_cancel`, `notification_other_observers`). Each subscriber receives its own
+  subscription and delivery (`notification_subscriber_logs`). The description reads
+  “NotificationCenter Observer”, and the completion callback did not run
+  (`notification_description`, `notification_completion`).
+- The timer factory drops explicit tolerance while the direct initializer keeps it
+  (`timer_factory_tolerance`, `timer_factory_fields`, `timer_initializer_fields`). Manual
+  connection and autoconnection both start delivery (`timer_connect_required`,
+  `timer_autoconnect`). The timer dates were within the run window, nondecreasing, and
+  spaced an average of 0.03 to 0.1 seconds apart (`timer_date_values`).
+  The timer uses the requested mode (`timer_mode`, `timer_common_mode`). Demand gates delivery
+  and a new request receives a later fire (`timer_demand`). Both subscribers receive the same
+  dates and cancellation of one leaves the other active (`timer_two_subscribers`,
+  `timer_cancel_subscriber`). Two connections have distinct identities and both deliver
+  (`timer_connect_twice`). Cancelling the connection stops delivery and reconnecting does not
+  restore the former subscribers (`timer_reconnect`). These observations supersede the older
+  OSS shared-subscription behavior. Zero and negative intervals both delivered all five
+  requested values (`timer_zero_interval`, `timer_negative_interval`), and cancellation did
+  not complete the subscriber (`timer_completion`). The line in `timer_description` contains
+  the generic inner subscription type, including an address in the downstream type name.
+- RunLoop date and stride follow R1–R12 and R21–R24 in the corresponding `run_loop_*` probes.
+  In particular, `run_loop_exact` rejects integers that cannot convert exactly to Double,
+  including Int.max, contradicting the documentation's Int conversion criterion.
+  `run_loop_coding` records the keys `date` and `magnitude`. Actions ran on a subsequent
+  turn in default mode and did not run in the private mode the probes created
+  (`run_loop_immediate_schedule`, `run_loop_immediate_mode`, `run_loop_repeating_mode`). The dated, repeating, and operator behavior is recorded by
+  `run_loop_dated_past`, `run_loop_dated_future`, `run_loop_repeating_cancel`,
+  `run_loop_receive_on`, `run_loop_subscribe_on`, and `run_loop_debounce`.
+- OperationQueue matches the RunLoop value types (`operation_date`, `operation_distance`,
+  `operation_magnitude`, `operation_units`, `operation_literals`, `operation_exact`,
+  `operation_negative_exact`, `operation_infinity`, `operation_coding`,
+  `operation_arithmetic`, `operation_ordering`). Now and minimum tolerance follow Q2
+  (`operation_now`, `operation_tolerance`). Immediate scheduling enqueues a BlockOperation
+  (`operation_enqueue`, `operation_operation_class`). A future operation is pending before
+  its deadline, and a past deadline runs promptly (`operation_dated_future`,
+  `operation_dated_past`). Repeating schedules deliver multiple times and, with a 100 ms
+  interval, the first delivery took less than 95 ms, superseding the older OSS
+  (`operation_repeating`, `operation_repeating_first`). Cancelling a pending repeat marks its
+  operation cancelled (`operation_cancel_repeating`). Main-queue and suspension behavior are
+  recorded by `operation_main_schedule`, `operation_receive_on`, and `operation_suspended`.
+- DispatchQueue time and unit conversions follow D1–D4 and D6 (`dispatch_time`,
+  `dispatch_distance`, `dispatch_advance`, `dispatch_literals`, `dispatch_units`).
+  The exact initializer reads seconds, with 7 producing 7 billion nanoseconds, and rejects
+  UInt64.max (`dispatch_exact`). Scaling saturates in the recorded integer overflow cases
+  (`dispatch_positive_overflow`, `dispatch_negative_overflow`, `dispatch_millisecond_overflow`).
+  NaN produces Int.min and a large positive Double produces Int.max (`dispatch_nan`,
+  `dispatch_large_double`). Multiplication scales back to nanoseconds from seconds, including
+  2 billion for one second times two and zero for three times four nanoseconds
+  (`dispatch_multiply`, `dispatch_arithmetic`). The old OSS differs for both the exact
+  initializer and product. The encoded time is a single uptime value and the stride key is
+  `_nanoseconds` (`dispatch_coding`). `.never` produces Int.max (`dispatch_never`).
+  Clock, tolerance, ordering, context, options, group and deadline behavior follow D12–D20
+  (`dispatch_now`, `dispatch_tolerance`, `dispatch_compare`, `dispatch_queue_context`,
+  `dispatch_options`, `dispatch_options_fields`, `dispatch_group`, `dispatch_dated_future`,
+  `dispatch_repeat_cancel`, `dispatch_receive_on`).
+- KVO emits the current value on every callback, including prior callbacks and observations
+  without .new (`kvo_defaults`, `kvo_empty_options`, `kvo_new_option`, `kvo_initial_option`,
+  `kvo_prior_option`). It retains the initial value for later demand, but a request with no
+  saved value spends one unit, producing [1] in K5 and [] in K6 (`kvo_retained_initial`,
+  `kvo_request_unit`, `kvo_dropped_changes`). Delivery is synchronous on the setter's thread
+  (`kvo_setter_thread`, `kvo_synchronous_setter`). Mapping, cancellation, description,
+  equality, properties and multiple subscribers follow K7–K10 and K12–K14
+  (`kvo_did_change`, `kvo_cancel`, `kvo_description`, `kvo_equality`, `kvo_properties`,
+  `kvo_two_subscribers`). The publisher retains the object, but the subscription alone does
+  not (`kvo_publisher_retention`, `kvo_subscription_retention`).
+- The coder associated types are Data. Publisher operators use the same encoders and decoders,
+  including their failure paths (`json_encoder_*`, `json_decoder_*`, `plist_encoder_*`,
+  `plist_decoder_*`).
+
 ## Not probed
 
-- Whether the timer publisher, notification publisher and KVO publisher behave the same when
-  subscribed from several threads at once (needs a stress probe; no inputs bound it).
-- The `customMirror` children of the three subscriptions (OSS lists center/name/object/demand,
-  downstream/interval/tolerance, observation/demand); a probe would print `Mirror(reflecting:)`
-  children labels of the subscription received in a custom subscriber.
-- `URLSession.dataTaskPublisher` (out of scope, see Scope).
-- The run loop's `schedule(after:interval:)` when the run loop is not running at the date (fires
-  late or are coalesced): needs a probe that blocks the main thread for longer than two intervals
-  and counts calls afterwards.
-
-## Implementation notes for Nashi
-
-- The declarations are in `Sources/Foundation/CombineIntegration/` (seven files), each body a
-  `nashiUnimplemented` trap; Nashi's Foundation already imports Combine
-  (`Sources/Foundation/CombineAliases/`) and re-exports Dispatch. The implementer makes the
-  framework build compile the new directory for the target and lists the area in
-  `conformance/TARGET_AREAS.txt` if the flow requires it.
-- Where an answer of M1/M2 shows a part comes from another import on Apple's side, the declaration
-  moves to the module that provides it.
+- Whether concurrent subscriptions serialize into the same order on multiple posting threads.
+  Simultaneous sends from two threads to two subscribers would distinguish ordering guarantees.
+- Subscription mirror children, observable via `Mirror(reflecting: subscription)`.
+- RunLoop scheduling in a custom mode added to the common mode set. The implementation uses
+  default mode. Run only that custom mode after immediate and dated scheduling to distinguish
+  default-mode scheduling from common-mode scheduling.
+- RunLoop repeating delivery after missing several due dates. Block the run-loop thread for
+  more than two intervals, then count deliveries before the next interval.
+- Dispatch stride conversion of positive or negative infinity, and exact initialization
+  from an Int that fits but overflows after scaling. Those inputs would distinguish the
+  implementation's saturation from other outcomes.
+- Repeating OperationQueue schedules on a suspended queue. The implementation makes the first
+  operation ready at the scheduled date and enqueues subsequent ticks. Leave the queue suspended
+  over multiple deadlines, resume it, and count deliveries before the next deadline.
+- Nonpositive and nonfinite intervals for repeating DispatchQueue and OperationQueue schedules.
+  The implementation maps nonpositive intervals and NaN to a positive nanosecond interval and
+  saturates positive infinity; use zero, a negative value, NaN, and both infinities to measure
+  whether scheduling fires, waits, or traps.
+- URLSession.dataTaskPublisher is covered by the separate backlog item.

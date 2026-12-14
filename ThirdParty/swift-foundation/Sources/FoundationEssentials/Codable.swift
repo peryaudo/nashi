@@ -68,7 +68,7 @@ extension DecodingError {
     }
 }
 
-#if canImport(Combine)
+#if canImport(Combine) && !NASHI_FOUNDATION_COMBINE_OVERLAY
 // Only support 64bit
 
 import Combine

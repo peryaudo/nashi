@@ -25658,6 +25658,1196 @@
       "url": "https://developer.apple.com/documentation/combine/asyncthrowingpublisher/iterator/next()",
       "area": "Combine/AsyncValues",
       "compileProbe": "Combine/AsyncValues/compile_AsyncThrowingPublisher_Iterator_next"
+    },
+    {
+      "name": "DispatchQueue:Scheduler",
+      "kind": "conformance",
+      "declaration": "extension DispatchQueue : Scheduler",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/dispatch/dispatchqueue",
+      "area": "Combine/FoundationIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType",
+      "kind": "struct",
+      "declaration": "struct SchedulerTimeType",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/dispatch/dispatchqueue/schedulertimetype",
+      "area": "Combine/FoundationIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType:Comparable",
+      "kind": "conformance",
+      "declaration": "extension DispatchQueue.SchedulerTimeType : Comparable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/dispatch/dispatchqueue/schedulertimetype",
+      "area": "Combine/FoundationIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType:Decodable",
+      "kind": "conformance",
+      "declaration": "extension DispatchQueue.SchedulerTimeType : Decodable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/dispatch/dispatchqueue/schedulertimetype",
+      "area": "Combine/FoundationIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType:Encodable",
+      "kind": "conformance",
+      "declaration": "extension DispatchQueue.SchedulerTimeType : Encodable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/dispatch/dispatchqueue/schedulertimetype",
+      "area": "Combine/FoundationIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType:Equatable",
+      "kind": "conformance",
+      "declaration": "extension DispatchQueue.SchedulerTimeType : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/dispatch/dispatchqueue/schedulertimetype",
+      "area": "Combine/FoundationIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType:Hashable",
+      "kind": "conformance",
+      "declaration": "extension DispatchQueue.SchedulerTimeType : Hashable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/dispatch/dispatchqueue/schedulertimetype",
+      "area": "Combine/FoundationIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType:Sendable",
+      "kind": "conformance",
+      "declaration": "extension DispatchQueue.SchedulerTimeType : Sendable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/dispatch/dispatchqueue/schedulertimetype",
+      "area": "Combine/FoundationIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension DispatchQueue.SchedulerTimeType : SendableMetatype",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/dispatch/dispatchqueue/schedulertimetype",
+      "area": "Combine/FoundationIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType:Strideable",
+      "kind": "conformance",
+      "declaration": "extension DispatchQueue.SchedulerTimeType : Strideable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/dispatch/dispatchqueue/schedulertimetype",
+      "area": "Combine/FoundationIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.init(_:)",
+      "kind": "init",
+      "declaration": "init(_ time: DispatchTime)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/dispatch/dispatchqueue/schedulertimetype/init(_:)",
+      "area": "Combine/FoundationIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.dispatchTime",
+      "kind": "property",
+      "declaration": "var dispatchTime: DispatchTime",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/dispatch/dispatchqueue/schedulertimetype/dispatchtime",
+      "area": "Combine/FoundationIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.distance(to:)",
+      "kind": "method",
+      "declaration": "func distance(to other: DispatchQueue.SchedulerTimeType) -> DispatchQueue.SchedulerTimeType.Stride",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/dispatch/dispatchqueue/schedulertimetype/distance(to:)",
+      "area": "Combine/FoundationIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.advanced(by:)",
+      "kind": "method",
+      "declaration": "func advanced(by n: DispatchQueue.SchedulerTimeType.Stride) -> DispatchQueue.SchedulerTimeType",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/dispatch/dispatchqueue/schedulertimetype/advanced(by:)",
+      "area": "Combine/FoundationIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: DispatchQueue.SchedulerTimeType, rhs: DispatchQueue.SchedulerTimeType) -> Bool",
+      "requirementOf": "Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
+      "area": "Combine/FoundationIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.<(_:_:)",
+      "kind": "operator",
+      "declaration": "static func < (lhs: DispatchQueue.SchedulerTimeType, rhs: DispatchQueue.SchedulerTimeType) -> Bool",
+      "requirementOf": "Comparable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/comparable/_(_:_:)-9jp4d",
+      "area": "Combine/FoundationIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.hash(into:)",
+      "kind": "method",
+      "declaration": "func hash(into hasher: inout Hasher)",
+      "requirementOf": "Hashable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Combine/FoundationIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.init(from:)",
+      "kind": "init",
+      "declaration": "init(from decoder: any Decoder) throws",
+      "requirementOf": "Decodable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Combine/FoundationIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.encode(to:)",
+      "kind": "method",
+      "declaration": "func encode(to encoder: any Encoder) throws",
+      "requirementOf": "Encodable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Combine/FoundationIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.Stride",
+      "kind": "struct",
+      "declaration": "struct Stride",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Combine/FoundationIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.Stride:AdditiveArithmetic",
+      "kind": "conformance",
+      "declaration": "extension DispatchQueue.SchedulerTimeType.Stride : AdditiveArithmetic",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Combine/FoundationIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.Stride:Comparable",
+      "kind": "conformance",
+      "declaration": "extension DispatchQueue.SchedulerTimeType.Stride : Comparable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Combine/FoundationIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.Stride:Decodable",
+      "kind": "conformance",
+      "declaration": "extension DispatchQueue.SchedulerTimeType.Stride : Decodable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Combine/FoundationIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.Stride:Encodable",
+      "kind": "conformance",
+      "declaration": "extension DispatchQueue.SchedulerTimeType.Stride : Encodable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Combine/FoundationIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.Stride:Equatable",
+      "kind": "conformance",
+      "declaration": "extension DispatchQueue.SchedulerTimeType.Stride : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Combine/FoundationIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.Stride:ExpressibleByFloatLiteral",
+      "kind": "conformance",
+      "declaration": "extension DispatchQueue.SchedulerTimeType.Stride : ExpressibleByFloatLiteral",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Combine/FoundationIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.Stride:ExpressibleByIntegerLiteral",
+      "kind": "conformance",
+      "declaration": "extension DispatchQueue.SchedulerTimeType.Stride : ExpressibleByIntegerLiteral",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Combine/FoundationIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.Stride:Hashable",
+      "kind": "conformance",
+      "declaration": "extension DispatchQueue.SchedulerTimeType.Stride : Hashable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Combine/FoundationIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.Stride:Numeric",
+      "kind": "conformance",
+      "declaration": "extension DispatchQueue.SchedulerTimeType.Stride : Numeric",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Combine/FoundationIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.Stride:SchedulerTimeIntervalConvertible",
+      "kind": "conformance",
+      "declaration": "extension DispatchQueue.SchedulerTimeType.Stride : SchedulerTimeIntervalConvertible",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Combine/FoundationIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.Stride:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension DispatchQueue.SchedulerTimeType.Stride : SendableMetatype",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Combine/FoundationIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.Stride:SignedNumeric",
+      "kind": "conformance",
+      "declaration": "extension DispatchQueue.SchedulerTimeType.Stride : SignedNumeric",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Combine/FoundationIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.Stride.FloatLiteralType",
+      "kind": "typealias",
+      "declaration": "typealias FloatLiteralType = Double",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Combine/FoundationIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.Stride.IntegerLiteralType",
+      "kind": "typealias",
+      "declaration": "typealias IntegerLiteralType = Int",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Combine/FoundationIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.Stride.Magnitude",
+      "kind": "typealias",
+      "declaration": "typealias Magnitude = Int",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Combine/FoundationIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.Stride.magnitude",
+      "kind": "property",
+      "declaration": "var magnitude: Int",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Combine/FoundationIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.Stride.timeInterval",
+      "kind": "property",
+      "declaration": "var timeInterval: DispatchTimeInterval { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Combine/FoundationIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.Stride.init(_:)",
+      "kind": "init",
+      "declaration": "init(_ timeInterval: DispatchTimeInterval)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Combine/FoundationIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.Stride.init(exactly:)",
+      "kind": "init",
+      "declaration": "init?<T>(exactly source: T)",
+      "where": "T : BinaryInteger",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Combine/FoundationIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.Stride.init(floatLiteral:)",
+      "kind": "init",
+      "declaration": "init(floatLiteral value: Double)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Combine/FoundationIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.Stride.init(integerLiteral:)",
+      "kind": "init",
+      "declaration": "init(integerLiteral value: Int)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Combine/FoundationIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.Stride.init(from:)",
+      "kind": "init",
+      "declaration": "init(from decoder: any Decoder) throws",
+      "requirementOf": "Decodable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Combine/FoundationIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.Stride.encode(to:)",
+      "kind": "method",
+      "declaration": "func encode(to encoder: any Encoder) throws",
+      "requirementOf": "Encodable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Combine/FoundationIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.Stride.hash(into:)",
+      "kind": "method",
+      "declaration": "func hash(into hasher: inout Hasher)",
+      "requirementOf": "Hashable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Combine/FoundationIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.Stride.seconds(_:)",
+      "kind": "method",
+      "declaration": "static func seconds(_ s: Int) -> DispatchQueue.SchedulerTimeType.Stride",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Combine/FoundationIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.Stride.seconds(_:)",
+      "kind": "method",
+      "declaration": "static func seconds(_ s: Double) -> DispatchQueue.SchedulerTimeType.Stride",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Combine/FoundationIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.Stride.milliseconds(_:)",
+      "kind": "method",
+      "declaration": "static func milliseconds(_ ms: Int) -> DispatchQueue.SchedulerTimeType.Stride",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Combine/FoundationIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.Stride.microseconds(_:)",
+      "kind": "method",
+      "declaration": "static func microseconds(_ us: Int) -> DispatchQueue.SchedulerTimeType.Stride",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Combine/FoundationIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.Stride.nanoseconds(_:)",
+      "kind": "method",
+      "declaration": "static func nanoseconds(_ ns: Int) -> DispatchQueue.SchedulerTimeType.Stride",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Combine/FoundationIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.Stride.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: DispatchQueue.SchedulerTimeType.Stride, rhs: DispatchQueue.SchedulerTimeType.Stride) -> Bool",
+      "requirementOf": "Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Combine/FoundationIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.Stride.<(_:_:)",
+      "kind": "operator",
+      "declaration": "static func < (lhs: DispatchQueue.SchedulerTimeType.Stride, rhs: DispatchQueue.SchedulerTimeType.Stride) -> Bool",
+      "requirementOf": "Comparable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Combine/FoundationIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.Stride.+(_:_:)",
+      "kind": "operator",
+      "declaration": "static func + (lhs: DispatchQueue.SchedulerTimeType.Stride, rhs: DispatchQueue.SchedulerTimeType.Stride) -> DispatchQueue.SchedulerTimeType.Stride",
+      "requirementOf": "AdditiveArithmetic",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Combine/FoundationIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.Stride.-(_:_:)",
+      "kind": "operator",
+      "declaration": "static func - (lhs: DispatchQueue.SchedulerTimeType.Stride, rhs: DispatchQueue.SchedulerTimeType.Stride) -> DispatchQueue.SchedulerTimeType.Stride",
+      "requirementOf": "AdditiveArithmetic",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Combine/FoundationIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.Stride.*(_:_:)",
+      "kind": "operator",
+      "declaration": "static func * (lhs: DispatchQueue.SchedulerTimeType.Stride, rhs: DispatchQueue.SchedulerTimeType.Stride) -> DispatchQueue.SchedulerTimeType.Stride",
+      "requirementOf": "Numeric",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Combine/FoundationIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.Stride.+=(_:_:)",
+      "kind": "operator",
+      "declaration": "static func += (lhs: inout DispatchQueue.SchedulerTimeType.Stride, rhs: DispatchQueue.SchedulerTimeType.Stride)",
+      "requirementOf": "AdditiveArithmetic",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Combine/FoundationIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.Stride.-=(_:_:)",
+      "kind": "operator",
+      "declaration": "static func -= (lhs: inout DispatchQueue.SchedulerTimeType.Stride, rhs: DispatchQueue.SchedulerTimeType.Stride)",
+      "requirementOf": "AdditiveArithmetic",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Combine/FoundationIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerTimeType.Stride.*=(_:_:)",
+      "kind": "operator",
+      "declaration": "static func *= (lhs: inout DispatchQueue.SchedulerTimeType.Stride, rhs: DispatchQueue.SchedulerTimeType.Stride)",
+      "requirementOf": "Numeric",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Combine/FoundationIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerOptions",
+      "kind": "struct",
+      "declaration": "struct SchedulerOptions",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/dispatch/dispatchqueue/scheduleroptions",
+      "area": "Combine/FoundationIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerOptions:Sendable",
+      "kind": "conformance",
+      "declaration": "extension DispatchQueue.SchedulerOptions : Sendable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/dispatch/dispatchqueue/scheduleroptions",
+      "area": "Combine/FoundationIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerOptions:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension DispatchQueue.SchedulerOptions : SendableMetatype",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/dispatch/dispatchqueue/scheduleroptions",
+      "area": "Combine/FoundationIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerOptions.init(qos:flags:group:)",
+      "kind": "init",
+      "declaration": "init(qos: DispatchQoS = .unspecified, flags: DispatchWorkItemFlags = [], group: DispatchGroup? = nil)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/dispatch/dispatchqueue/scheduleroptions/init(qos:flags:group:)",
+      "area": "Combine/FoundationIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerOptions.qos",
+      "kind": "property",
+      "declaration": "var qos: DispatchQoS",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/dispatch/dispatchqueue/scheduleroptions/qos",
+      "area": "Combine/FoundationIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerOptions.flags",
+      "kind": "property",
+      "declaration": "var flags: DispatchWorkItemFlags",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/dispatch/dispatchqueue/scheduleroptions/flags",
+      "area": "Combine/FoundationIntegration"
+    },
+    {
+      "name": "DispatchQueue.SchedulerOptions.group",
+      "kind": "property",
+      "declaration": "var group: DispatchGroup?",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/dispatch/dispatchqueue/scheduleroptions/group",
+      "area": "Combine/FoundationIntegration"
+    },
+    {
+      "name": "DispatchQueue.now",
+      "kind": "property",
+      "declaration": "var now: DispatchQueue.SchedulerTimeType { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Combine/FoundationIntegration"
+    },
+    {
+      "name": "DispatchQueue.minimumTolerance",
+      "kind": "property",
+      "declaration": "var minimumTolerance: DispatchQueue.SchedulerTimeType.Stride { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Combine/FoundationIntegration"
+    },
+    {
+      "name": "DispatchQueue.schedule(options:_:)",
+      "kind": "method",
+      "declaration": "func schedule(options: DispatchQueue.SchedulerOptions?, _ action: @escaping () -> Void)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Combine/FoundationIntegration"
+    },
+    {
+      "name": "DispatchQueue.schedule(after:tolerance:options:_:)",
+      "kind": "method",
+      "declaration": "func schedule(after date: DispatchQueue.SchedulerTimeType, tolerance: DispatchQueue.SchedulerTimeType.Stride, options: DispatchQueue.SchedulerOptions?, _ action: @escaping () -> Void)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Combine/FoundationIntegration"
+    },
+    {
+      "name": "DispatchQueue.schedule(after:interval:tolerance:options:_:)",
+      "kind": "method",
+      "declaration": "func schedule(after date: DispatchQueue.SchedulerTimeType, interval: DispatchQueue.SchedulerTimeType.Stride, tolerance: DispatchQueue.SchedulerTimeType.Stride, options: DispatchQueue.SchedulerOptions?, _ action: @escaping () -> Void) -> any Cancellable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": null,
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
+      "area": "Combine/FoundationIntegration"
     }
   ]
 }

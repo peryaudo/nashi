@@ -7,38 +7,41 @@ internal import NashiRuntime
 @available(iOS 13.0, *)
 extension RunLoop: Scheduler {
     public struct SchedulerTimeType: Strideable, Codable, Hashable, Sendable {
+        private enum CodingKeys: String, CodingKey { case date }
+
         public var date: Date
 
         public init(_ date: Date) {
-            nashiUnimplemented("RunLoop.SchedulerTimeType.init(_:)")
+            self.date = date
         }
 
         public func distance(to other: RunLoop.SchedulerTimeType) -> RunLoop.SchedulerTimeType.Stride {
-            nashiUnimplemented("RunLoop.SchedulerTimeType.distance(to:)")
+            Stride(other.date.timeIntervalSince(date))
         }
 
         public func advanced(by n: RunLoop.SchedulerTimeType.Stride) -> RunLoop.SchedulerTimeType {
-            nashiUnimplemented("RunLoop.SchedulerTimeType.advanced(by:)")
+            Self(date.addingTimeInterval(n.timeInterval))
         }
 
         public static func == (lhs: RunLoop.SchedulerTimeType, rhs: RunLoop.SchedulerTimeType) -> Bool {
-            nashiUnimplemented("RunLoop.SchedulerTimeType.==(_:_:)")
+            lhs.date == rhs.date
         }
 
         public static func < (lhs: RunLoop.SchedulerTimeType, rhs: RunLoop.SchedulerTimeType) -> Bool {
-            nashiUnimplemented("RunLoop.SchedulerTimeType.<(_:_:)")
+            lhs.date < rhs.date
         }
 
         public func hash(into hasher: inout Hasher) {
-            nashiUnimplemented("RunLoop.SchedulerTimeType.hash(into:)")
+            hasher.combine(date)
         }
 
         public init(from decoder: any Decoder) throws {
-            nashiUnimplemented("RunLoop.SchedulerTimeType.init(from:)")
+            date = try decoder.container(keyedBy: CodingKeys.self).decode(Date.self, forKey: .date)
         }
 
         public func encode(to encoder: any Encoder) throws {
-            nashiUnimplemented("RunLoop.SchedulerTimeType.encode(to:)")
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encode(date, forKey: .date)
         }
 
         public struct Stride: ExpressibleByFloatLiteral, Comparable, SignedNumeric, Codable, SchedulerTimeIntervalConvertible, Sendable {
@@ -46,86 +49,90 @@ extension RunLoop: Scheduler {
             public typealias IntegerLiteralType = TimeInterval
             public typealias Magnitude = TimeInterval
 
+            private enum CodingKeys: String, CodingKey { case magnitude }
+
             public var magnitude: TimeInterval
 
             public var timeInterval: TimeInterval {
-                nashiUnimplemented("RunLoop.SchedulerTimeType.Stride.timeInterval")
+                magnitude
             }
 
             public init(_ timeInterval: TimeInterval) {
-                nashiUnimplemented("RunLoop.SchedulerTimeType.Stride.init(_:)")
+                magnitude = timeInterval
             }
 
             public init?<T>(exactly source: T) where T: BinaryInteger {
-                nashiUnimplemented("RunLoop.SchedulerTimeType.Stride.init(exactly:)")
+                guard let value = TimeInterval(exactly: source) else { return nil }
+                self.init(value)
             }
 
             public init(floatLiteral value: TimeInterval) {
-                nashiUnimplemented("RunLoop.SchedulerTimeType.Stride.init(floatLiteral:)")
+                self.init(value)
             }
 
             public init(integerLiteral value: TimeInterval) {
-                nashiUnimplemented("RunLoop.SchedulerTimeType.Stride.init(integerLiteral:)")
+                self.init(value)
             }
 
             public init(from decoder: any Decoder) throws {
-                nashiUnimplemented("RunLoop.SchedulerTimeType.Stride.init(from:)")
+                magnitude = try decoder.container(keyedBy: CodingKeys.self).decode(TimeInterval.self, forKey: .magnitude)
             }
 
             public func encode(to encoder: any Encoder) throws {
-                nashiUnimplemented("RunLoop.SchedulerTimeType.Stride.encode(to:)")
+                var container = encoder.container(keyedBy: CodingKeys.self)
+                try container.encode(magnitude, forKey: .magnitude)
             }
 
             public static func seconds(_ s: Int) -> RunLoop.SchedulerTimeType.Stride {
-                nashiUnimplemented("RunLoop.SchedulerTimeType.Stride.seconds(_:)")
+                Self(TimeInterval(s))
             }
 
             public static func seconds(_ s: Double) -> RunLoop.SchedulerTimeType.Stride {
-                nashiUnimplemented("RunLoop.SchedulerTimeType.Stride.seconds(_:)")
+                Self(s)
             }
 
             public static func milliseconds(_ ms: Int) -> RunLoop.SchedulerTimeType.Stride {
-                nashiUnimplemented("RunLoop.SchedulerTimeType.Stride.milliseconds(_:)")
+                Self(TimeInterval(ms) / 1e3)
             }
 
             public static func microseconds(_ us: Int) -> RunLoop.SchedulerTimeType.Stride {
-                nashiUnimplemented("RunLoop.SchedulerTimeType.Stride.microseconds(_:)")
+                Self(TimeInterval(us) / 1e6)
             }
 
             public static func nanoseconds(_ ns: Int) -> RunLoop.SchedulerTimeType.Stride {
-                nashiUnimplemented("RunLoop.SchedulerTimeType.Stride.nanoseconds(_:)")
+                Self(TimeInterval(ns) / 1e9)
             }
 
             public static func == (lhs: RunLoop.SchedulerTimeType.Stride, rhs: RunLoop.SchedulerTimeType.Stride) -> Bool {
-                nashiUnimplemented("RunLoop.SchedulerTimeType.Stride.==(_:_:)")
+                lhs.magnitude == rhs.magnitude
             }
 
             public static func < (lhs: RunLoop.SchedulerTimeType.Stride, rhs: RunLoop.SchedulerTimeType.Stride) -> Bool {
-                nashiUnimplemented("RunLoop.SchedulerTimeType.Stride.<(_:_:)")
+                lhs.magnitude < rhs.magnitude
             }
 
             public static func + (lhs: RunLoop.SchedulerTimeType.Stride, rhs: RunLoop.SchedulerTimeType.Stride) -> RunLoop.SchedulerTimeType.Stride {
-                nashiUnimplemented("RunLoop.SchedulerTimeType.Stride.+(_:_:)")
+                Self(lhs.magnitude + rhs.magnitude)
             }
 
             public static func - (lhs: RunLoop.SchedulerTimeType.Stride, rhs: RunLoop.SchedulerTimeType.Stride) -> RunLoop.SchedulerTimeType.Stride {
-                nashiUnimplemented("RunLoop.SchedulerTimeType.Stride.-(_:_:)")
+                Self(lhs.magnitude - rhs.magnitude)
             }
 
             public static func * (lhs: RunLoop.SchedulerTimeType.Stride, rhs: RunLoop.SchedulerTimeType.Stride) -> RunLoop.SchedulerTimeType.Stride {
-                nashiUnimplemented("RunLoop.SchedulerTimeType.Stride.*(_:_:)")
+                Self(lhs.magnitude * rhs.magnitude)
             }
 
             public static func += (lhs: inout RunLoop.SchedulerTimeType.Stride, rhs: RunLoop.SchedulerTimeType.Stride) {
-                nashiUnimplemented("RunLoop.SchedulerTimeType.Stride.+=(_:_:)")
+                lhs = lhs + rhs
             }
 
             public static func -= (lhs: inout RunLoop.SchedulerTimeType.Stride, rhs: RunLoop.SchedulerTimeType.Stride) {
-                nashiUnimplemented("RunLoop.SchedulerTimeType.Stride.-=(_:_:)")
+                lhs = lhs - rhs
             }
 
             public static func *= (lhs: inout RunLoop.SchedulerTimeType.Stride, rhs: RunLoop.SchedulerTimeType.Stride) {
-                nashiUnimplemented("RunLoop.SchedulerTimeType.Stride.*=(_:_:)")
+                lhs = lhs * rhs
             }
         }
     }
@@ -133,22 +140,43 @@ extension RunLoop: Scheduler {
     public struct SchedulerOptions: Sendable {}
 
     public var now: RunLoop.SchedulerTimeType {
-        nashiUnimplemented("RunLoop.now")
+        Self.SchedulerTimeType(integrationDateNow())
     }
 
     public var minimumTolerance: RunLoop.SchedulerTimeType.Stride {
-        nashiUnimplemented("RunLoop.minimumTolerance")
+        .zero
     }
 
     public func schedule(options: RunLoop.SchedulerOptions?, _ action: @escaping () -> Void) {
-        nashiUnimplemented("RunLoop.schedule(options:_:)")
+        perform(inModes: [.default]) { [work = IntegrationAction(action)] in work.call() }
     }
 
     public func schedule(after date: RunLoop.SchedulerTimeType, tolerance: RunLoop.SchedulerTimeType.Stride, options: RunLoop.SchedulerOptions?, _ action: @escaping () -> Void) {
-        nashiUnimplemented("RunLoop.schedule(after:tolerance:options:_:)")
+        let timer = Timer(fire: date.date, interval: 0, repeats: false) { [work = IntegrationAction(action)] _ in work.call() }
+        timer.tolerance = tolerance.timeInterval
+        add(timer, forMode: .default)
     }
 
     public func schedule(after date: RunLoop.SchedulerTimeType, interval: RunLoop.SchedulerTimeType.Stride, tolerance: RunLoop.SchedulerTimeType.Stride, options: RunLoop.SchedulerOptions?, _ action: @escaping () -> Void) -> any Cancellable {
-        nashiUnimplemented("RunLoop.schedule(after:interval:tolerance:options:_:)")
+        let timer = Timer(fire: date.date, interval: interval.timeInterval, repeats: true) { [work = IntegrationAction(action)] _ in work.call() }
+        timer.tolerance = tolerance.timeInterval
+        add(timer, forMode: .default)
+        return AnyCancellable { timer.invalidate() }
+    }
+}
+
+internal func integrationDateNow() -> Date {
+    Date(timeIntervalSinceReferenceDate: RunLoopClock.now().seconds)
+}
+
+internal final class IntegrationAction: @unchecked Sendable {
+    private let action: () -> Void
+
+    init(_ action: @escaping () -> Void) {
+        self.action = action
+    }
+
+    func call() {
+        action()
     }
 }

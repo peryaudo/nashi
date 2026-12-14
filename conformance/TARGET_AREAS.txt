@@ -76,3 +76,4 @@ Foundation/NSCoding
 Foundation/String
 Foundation/UserDefaults
 Foundation/LocalizedStrings
+Combine/FoundationIntegration
