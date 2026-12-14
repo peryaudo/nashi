@@ -337,7 +337,7 @@ def start_long_run(request, role, deadline, sandboxed, scratch=None, diagnostics
         env["NASHI_LONG_RUN_LIMIT_S"] = "30"
     env["NASHI_LONG_RUN_SUPERVISED"] = "1"
     checked = args
-    if len(args) == 1 and " " in args[0] and not (cwd / args[0]).exists():
+    if len(args) == 1 and " " in args[0] and not names_file(cwd / args[0]):
         checked = ["bash", "-c", args[0]]
     event = dict(cwd=str(cwd), tool_name="exec_command",
                  tool_input={"command": shlex.join([script, "start", name, *checked])})
@@ -530,6 +530,14 @@ def claude_answer(done, schema):
                 return unreadable("the answer is not of the schema", str(out.get("result")), record)
         return answer, "", record
     return out.get("result"), "", record
+
+
+def names_file(path):
+    """Whether a path names a file; a command line too long to be a file name names none."""
+    try:
+        return path.exists()
+    except OSError:
+        return False
 
 
 def run_claude(role, front, schema, task, cleanup, deadline, saved_session=None):
