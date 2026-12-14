@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSortDescriptor/sort_tie_break_mutable_ordered_set_variant",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": ["y", "x", "z", "w"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "25b6174da95a4aea2a52d183bb7667e88a013e8717c268ba571e6b81801291a3"
+}
