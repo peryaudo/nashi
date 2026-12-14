@@ -111,6 +111,7 @@ private final class ObservationState: NSObject {
 
     init(original: AnyClass) {
         self.original = original
+        super.init()
     }
 
     deinit {
