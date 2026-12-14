@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/enumerator_url_documented_package_case",
+  "records": [
+    {
+      "key": "descended",
+      "kind": "value",
+      "value": ["plain.TXT"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f77d8405c4ae8532be98344dfe14a26af24c81219dba62befddd554c13f67cf7"
+}

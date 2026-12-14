@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/FileManager/enumerator_url_documented_package_types",
+  "records": [
+    {
+      "key": "app",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "plugin",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "rtfd",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "framework",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mdimporter",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "wdgt",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "key",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "kth",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "bundle",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "txt",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "34f899b237529e96f02284a6e7f9ac39d208372c03059bb3dbb8c7897b2435bd"
+}
