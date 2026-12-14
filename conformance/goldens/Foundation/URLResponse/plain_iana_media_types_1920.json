@@ -1,0 +1,413 @@
+{
+  "probe": "Foundation/URLResponse/plain_iana_media_types_1920",
+  "records": [
+    {
+      "key": "registryLastUpdated",
+      "kind": "value",
+      "value": "2026-12-10"
+    },
+    {
+      "key": "audio/opus",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/parityfec",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/PCMA",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/PCMA-WB",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/PCMU",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/PCMU-WB",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/prs.aaud",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/prs.elupon-eua",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/prs.sid",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/QCELP",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/raptorfec",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/RED",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/rtp-enc-aescm128",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/rtploopback",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/rtp-midi",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/rtx",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/scip",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/SMV",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/SMV0",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/SMV-QCP",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/sofa",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/soundfont",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/sp-midi",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/speex",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/t140c",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/t38",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/telephone-event",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/TETRA_ACELP",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/TETRA_ACELP_BB",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/tone",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/TSVCIS",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/UEMCLIP",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/ulpfec",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/usac",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/VDVI",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/VMR-WB",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/vnd.3gpp.iufp",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/vnd.4SB",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/vnd.audiokoz",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/vnd.blockfact.facta",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/vnd.CELP",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/vnd.cisco.nse",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/vnd.cmles.radio-events",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/vnd.cns.anp1",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/vnd.cns.inf1",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/vnd.dece.audio",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/vnd.digital-winds",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/vnd.dlna.adts",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/vnd.dolby.heaac.1",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/vnd.dolby.heaac.2",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/vnd.dolby.mlp",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/vnd.dolby.mps",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/vnd.dolby.pl2",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/vnd.dolby.pl2x",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/vnd.dolby.pl2z",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/vnd.dolby.pulse.1",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/vnd.dra",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/vnd.dts",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/vnd.dts.hd",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/vnd.dts.uhd",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/vnd.dvb.file",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/vnd.everad.plj",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/vnd.hns.audio",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/vnd.lucent.voice",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/vnd.ms-playready.media.pya",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/vnd.nokia.mobile-xmf",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/vnd.nortel.vbk",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/vnd.nuera.ecelp4800",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/vnd.nuera.ecelp7470",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/vnd.nuera.ecelp9600",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/vnd.octel.sbc",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/vnd.opennbs.nbs",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/vnd.presonus.multitrack",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/vnd.qcelp",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/vnd.rhetorex.32kadpcm",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/vnd.rip",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/vnd.sealedmedia.softseal.mpeg",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/vnd.vmx.cvsd",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/vorbis",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/vorbis-config",
+      "kind": "value",
+      "value": "download"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "508d9fa06ee05f529e4cb43ceb933c4236cd38693536126ccef8bf07a9c2fb22"
+}

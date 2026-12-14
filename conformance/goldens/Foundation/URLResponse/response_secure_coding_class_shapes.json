@@ -1,0 +1,35 @@
+{
+  "probe": "Foundation/URLResponse/response_secure_coding_class_shapes",
+  "records": [
+    {
+      "key": "plain.classes",
+      "kind": "value",
+      "value": ["NSURL", "NSURLResponse"]
+    },
+    {
+      "key": "plain.keySets",
+      "kind": "value",
+      "value": [
+        ["$0", "$1", "$2", "$class", "__nsurlrequest_proto_prop_obj_0", "__nsurlrequest_proto_prop_obj_1", "__nsurlrequest_proto_prop_obj_2", "__nsurlrequest_proto_prop_obj_3", "__nsurlrequest_proto_prop_obj_4", "__nsurlrequest_proto_prop_obj_5", "__nsurlrequest_proto_prop_obj_6"],
+        ["$class", "NS.base", "NS.relative"]
+      ]
+    },
+    {
+      "key": "http.classes",
+      "kind": "value",
+      "value": ["NSHTTPURLResponse", "NSMutableDictionary", "NSURL"]
+    },
+    {
+      "key": "http.keySets",
+      "kind": "value",
+      "value": [
+        ["$0", "$1", "$2", "$3", "$4", "$class", "__nsurlrequest_proto_prop_obj_0", "__nsurlrequest_proto_prop_obj_1", "__nsurlrequest_proto_prop_obj_2", "__nsurlrequest_proto_prop_obj_3", "__nsurlrequest_proto_prop_obj_4"],
+        ["$class", "NS.base", "NS.relative"],
+        ["$class", "NS.keys", "NS.objects"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c04400ce6423e5740331ac1fd82e217ffba203e516ccca75e3273e5dc82aa06d"
+}

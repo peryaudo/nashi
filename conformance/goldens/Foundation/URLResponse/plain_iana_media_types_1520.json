@@ -1,0 +1,413 @@
+{
+  "probe": "Foundation/URLResponse/plain_iana_media_types_1520",
+  "records": [
+    {
+      "key": "registryLastUpdated",
+      "kind": "value",
+      "value": "2026-12-10"
+    },
+    {
+      "key": "application/vnd.pg.osasli",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.phbk+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.piaccess.application-licence",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.picsel",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.pmi.widget",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.pmtiles",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.poc.group-advertisement+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.pocketlearn",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.portableweb+zip",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.powerbuilder6",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.powerbuilder6-s",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.powerbuilder7",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.powerbuilder75",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.powerbuilder75-s",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.powerbuilder7-s",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.pp.systemverify+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.preminet",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.previewsystems.box",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.prismatic",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.prml+yaml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.project-graph",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.proteus.magazine",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.psfs",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.pt.mundusmundi",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.publishare-delta-tree",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.pvi.ptid1",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.pwg-multiplexed",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.pwg-xhtml-print+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.pyon+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.qualcomm.brew-app-res",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.quantumsequrity.qnsqy",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.quarantainenet",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.Quark.QuarkXPress",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.quobject-quoxdocument",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.R74n.sandboxels+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.radisys.moml+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.radisys.msml-audit-conf+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.radisys.msml-audit-conn+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.radisys.msml-audit-dialog+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.radisys.msml-audit-stream+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.radisys.msml-audit+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.radisys.msml-conf+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.radisys.msml-dialog-base+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.radisys.msml-dialog-fax-detect+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.radisys.msml-dialog-fax-sendrecv+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.radisys.msml-dialog-group+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.radisys.msml-dialog-speech+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.radisys.msml-dialog-transform+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.radisys.msml-dialog+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.radisys.msml+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.rainstor.data",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.rapid",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.rar",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.realvnc.bed",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.recordare.musicxml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.recordare.musicxml+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.rego",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.relpipe",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.RenLearn.rlprint",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.resilient.logic",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.restful+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.rig.cryptonote",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.route66.link66+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.rs-274x",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ruckus.download",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.s3sms",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.sailingtracker.track",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.salvanote.sal",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.sar",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.sbm.cid",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.sbm.mid2",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.scribus",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.sealed.3df",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.sealed.csf",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.sealed.doc",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.sealed.eml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.sealed.mht",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.sealed.net",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.sealed.ppt",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.sealed.tiff",
+      "kind": "value",
+      "value": "download"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cb4511f06c6e7414cf18db99ec56798a21ab4f0130d0398e860115de77c349f2"
+}

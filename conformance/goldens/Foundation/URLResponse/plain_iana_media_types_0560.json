@@ -1,0 +1,413 @@
+{
+  "probe": "Foundation/URLResponse/plain_iana_media_types_0560",
+  "records": [
+    {
+      "key": "registryLastUpdated",
+      "kind": "value",
+      "value": "2026-12-10"
+    },
+    {
+      "key": "application/vc+cose",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vc+jwt",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vc+sd-jwt",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vcard+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vcard+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vec+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vec-package+gzip",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vec-package+zip",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vemmi",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.1000minds.decision-model+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.1ob",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3gpp.5gnas",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3gpp.5gsa2x",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3gpp.5gsa2x-local-service-information",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3gpp.5gsv2x",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3gpp.5gsv2x-local-service-information",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3gpp.access-transfer-events+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3gpp.bsf+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3gpp.crs+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3gpp.current-location-discovery+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3gpp.GMOP+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3gpp.gtpc",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3gpp.interworking-data",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3gpp.lpp",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3gpp.mc-signalling-ear",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3gpp.mcdata-affiliation-command+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3gpp.mcdata-info+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3gpp.mcdata-msgstore-ctrl-request+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3gpp.mcdata-payload",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3gpp.mcdata-regroup+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3gpp.mcdata-service-config+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3gpp.mcdata-signalling",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3gpp.mcdata-ue-config+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3gpp.mcdata-user-profile+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3gpp.mcptt-affiliation-command+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3gpp.mcptt-floor-request+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3gpp.mcptt-info+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3gpp.mcptt-location-info+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3gpp.mcptt-mbms-usage-info+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3gpp.mcptt-regroup+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3gpp.mcptt-service-config+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3gpp.mcptt-signed+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3gpp.mcptt-ue-config+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3gpp.mcptt-ue-init-config+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3gpp.mcptt-user-profile+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3gpp.mcs-location-user-config+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3gpp.mcvideo-affiliation-command+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3gpp.mcvideo-affiliation-info+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3gpp.mcvideo-info+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3gpp.mcvideo-location-info+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3gpp.mcvideo-mbms-usage-info+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3gpp.mcvideo-regroup+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3gpp.mcvideo-service-config+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3gpp.mcvideo-transmission-request+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3gpp.mcvideo-ue-config+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3gpp.mcvideo-user-profile+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3gpp.mid-call+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3gpp.ngap",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3gpp.pfcp",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3gpp.pic-bw-large",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3gpp.pic-bw-small",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3gpp.pic-bw-var",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3gpp.pinapp-info+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3gpp-prose-pc3a+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3gpp-prose-pc3ach+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3gpp-prose-pc3ch+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3gpp-prose-pc8+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3gpp-prose+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3gpp.s1ap",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3gpp.seal-app-comm-requirements-info+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3gpp.seal-data-delivery-info+cbor",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3gpp.seal-data-delivery-info+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3gpp.seal-group-doc+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3gpp.seal-info+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3gpp.seal-location-info+cbor",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3gpp.seal-location-info+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3gpp.seal-mbms-usage-info+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3gpp.seal-mbs-usage-info+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3gpp.seal-network-QoS-management-info+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3gpp.seal-network-resource-info+cbor",
+      "kind": "value",
+      "value": "download"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e2128a2f7274135d489aed805cf33ec215813d40741c70ecfa95368aecd4d80c"
+}

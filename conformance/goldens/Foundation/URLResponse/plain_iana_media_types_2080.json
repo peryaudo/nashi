@@ -1,0 +1,413 @@
+{
+  "probe": "Foundation/URLResponse/plain_iana_media_types_2080",
+  "records": [
+    {
+      "key": "registryLastUpdated",
+      "kind": "value",
+      "value": "2026-12-10"
+    },
+    {
+      "key": "image/vnd.mozilla.apng",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "image/vnd.net-fpx",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "image/vnd.pco.b16",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "image/vnd.radiance",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "image/vnd.sealed.png",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "image/vnd.sealedmedia.softseal.gif",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "image/vnd.sld",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "image/vnd.sealedmedia.softseal.jpg",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "image/vnd.svf",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "image/vnd.tencent.tap",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "image/vnd.valve.source.texture",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "image/vnd.wap.wbmp",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "image/vnd.xiff",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "image/vnd.zbrush.pcx",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "image/webp",
+      "kind": "value",
+      "value": "download.webp"
+    },
+    {
+      "key": "image/wmf",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "image/x-emf",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "image/x-wmf",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "message/bhttp",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "message/CPIM",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "message/delivery-status",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "message/disposition-notification",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "message/example",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "message/external-body",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "message/feedback-report",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "message/global",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "message/global-delivery-status",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "message/global-disposition-notification",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "message/global-headers",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "message/http",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "message/imdn+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "message/mls",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "message/news",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "message/ohttp-chunked-req",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "message/ohttp-chunked-res",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "message/ohttp-req",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "message/ohttp-res",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "message/partial",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "message/rfc822",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "message/s-http",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "message/sip",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "message/sipfrag",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "message/tracking-status",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "message/vnd.si.simp",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "message/vnd.wfa.wsc",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "model/3mf",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "model/e57",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "model/example",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "model/gltf-binary",
+      "kind": "value",
+      "value": "download.glb"
+    },
+    {
+      "key": "model/gltf+json",
+      "kind": "value",
+      "value": "download.gltf"
+    },
+    {
+      "key": "model/JT",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "model/iges",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "model/mesh",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "model/mtl",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "model/obj",
+      "kind": "value",
+      "value": "download.obj"
+    },
+    {
+      "key": "model/prc",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "model/step",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "model/step+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "model/step+zip",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "model/step-xml+zip",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "model/stl",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "model/u3d",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "model/vnd.bary",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "model/vnd.cld",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "model/vnd.collada+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "model/vnd.dwf",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "model/vnd.flatland.3dml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "model/vnd.gdl",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "model/vnd.godot.scene.binary",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "model/vnd.godot.scene.text",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "model/vnd.gs-gdl",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "model/vnd.gtw",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "model/vnd.moml+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "model/vnd.mts",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "model/vnd.opengex",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "model/vnd.parasolid.transmit.binary",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "model/vnd.parasolid.transmit.text",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "model/vnd.pygrassreal.py3s",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "model/vnd.pygrassreal.py4s",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "model/vnd.pytha.pyox",
+      "kind": "value",
+      "value": "download"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "64ca4a819c537019d6cb463ddbdedd195d0b9ba6e108357f78d872960140d8cb"
+}

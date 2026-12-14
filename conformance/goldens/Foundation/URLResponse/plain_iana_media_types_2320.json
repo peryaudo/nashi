@@ -1,0 +1,388 @@
+{
+  "probe": "Foundation/URLResponse/plain_iana_media_types_2320",
+  "records": [
+    {
+      "key": "registryLastUpdated",
+      "kind": "value",
+      "value": "2026-12-10"
+    },
+    {
+      "key": "video/H266",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/iso.segment",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/JPEG",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/jpeg2000",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/jpeg2000-scl",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/jxsv",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/lottie+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/matroska",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/matroska-3d",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/mj2",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/MP1S",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/MP2P",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/MP2T",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/mp4",
+      "kind": "value",
+      "value": "download.mp4"
+    },
+    {
+      "key": "video/MP4V-ES",
+      "kind": "value",
+      "value": "download.mp4"
+    },
+    {
+      "key": "video/MPV",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/mpeg",
+      "kind": "value",
+      "value": "download.mpg"
+    },
+    {
+      "key": "video/mpeg4-generic",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/nv",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/ogg",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/parityfec",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/pointer",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/prs.avid",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/quicktime",
+      "kind": "value",
+      "value": "download.mov"
+    },
+    {
+      "key": "video/raptorfec",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/raw",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/rtp-enc-aescm128",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/rtploopback",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/rtx",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/scip",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/smpte291",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/SMPTE292M",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/ulpfec",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/vc1",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/vc2",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/vnd.blockfact.factv",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/vnd.CCTV",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/vnd.dece.hd",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/vnd.dece.mobile",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/vnd.dece.mp4",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/vnd.dece.pd",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/vnd.dece.sd",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/vnd.dece.video",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/vnd.directv.mpeg",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/vnd.directv.mpeg-tts",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/vnd.dlna.mpeg-tts",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/vnd.dvb.file",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/vnd.fvt",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/vnd.hns.video",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/vnd.iptvforum.1dparityfec-1010",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/vnd.iptvforum.1dparityfec-2005",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/vnd.iptvforum.2dparityfec-1010",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/vnd.iptvforum.2dparityfec-2005",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/vnd.iptvforum.ttsavc",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/vnd.iptvforum.ttsmpeg2",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/vnd.motorola.video",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/vnd.motorola.videop",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/vnd.mpegurl",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/vnd.ms-playready.media.pyv",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/vnd.nokia.interleaved-multimedia",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/vnd.nokia.mp4vr",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/vnd.nokia.videovoip",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/vnd.objectvideo",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/vnd.planar",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/vnd.radgamettools.bink",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/vnd.radgamettools.smacker",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/vnd.sealed.mpeg1",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/vnd.sealed.mpeg4",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/vnd.sealed.swf",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/vnd.sealedmedia.softseal.mov",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/vnd.uvvu.mp4",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/vnd.youtube.yt",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/vnd.vivo",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/VP8",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/VP9",
+      "kind": "value",
+      "value": "download"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5fb0de7ad030c7663e21b6410b9088b4ad841f6c7774eacfb607e439a4445873"
+}

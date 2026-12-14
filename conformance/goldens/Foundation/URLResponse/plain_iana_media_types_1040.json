@@ -1,0 +1,413 @@
+{
+  "probe": "Foundation/URLResponse/plain_iana_media_types_1040",
+  "records": [
+    {
+      "key": "registryLastUpdated",
+      "kind": "value",
+      "value": "2026-12-10"
+    },
+    {
+      "key": "application/vnd.groove-account",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.groove-help",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.groove-identity-message",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.groove-injector",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.groove-tool-message",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.groove-tool-template",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.groove-vcard",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.hal+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.hal+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.HandHeld-Entertainment+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.hbci",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.hc+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.hcl-bireports",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.hdfgroup.hdf4",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.hdfgroup.hdf5",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.hdt",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.heroku+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.hhe.lesson-player",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.hp-HPGL",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.hp-hpid",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.hp-hps",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.hp-jlyt",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.hp-PCL",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.hp-PCLXL",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.hsl",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.httphone",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.hydrostatix.sof-data",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.hyper-item+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.hyper+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.hyperdrive+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.hzn-3d-crossword",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ibm.afplinedata",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ibm.electronic-media",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ibm.MiniPay",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ibm.modcap",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ibm.rights-management",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ibm.secure-container",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ibus+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.iccprofile",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.idop+zip",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ieee.1905",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.igloader",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.imagemeter.folder+zip",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.imagemeter.image+zip",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.immervision-ivp",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.immervision-ivu",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ims.imsccv1p1",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ims.imsccv1p2",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ims.imsccv1p3",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ims.lis.v2.result+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ims.lti.v2.toolconsumerprofile+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ims.lti.v2.toolproxy.id+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ims.lti.v2.toolproxy+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ims.lti.v2.toolsettings+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ims.lti.v2.toolsettings.simple+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.informedcontrol.rms+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.infotech.project",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.infotech.project+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.informix-visionary",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.innopath.wamp.notification",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.insors.igm",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.intercon.formnet",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.intergeo",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.intertrust.digibox",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.intertrust.nncp",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.intu.qbo",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.intu.qfx",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ipfs.ipns-record",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ipld.car",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ipld.dag-cbor",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ipld.dag-json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ipld.raw",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.iptc.g2.catalogitem+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.iptc.g2.conceptitem+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.iptc.g2.knowledgeitem+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.iptc.g2.newsitem+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.iptc.g2.newsmessage+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.iptc.g2.packageitem+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.iptc.g2.planningitem+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ipunplugged.rcprofile",
+      "kind": "value",
+      "value": "download"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4b555b11046c6a2d8f745571d5228e3eb57a9b1ce41b7fff5ff286e701ba564c"
+}

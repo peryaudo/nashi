@@ -1,0 +1,413 @@
+{
+  "probe": "Foundation/URLResponse/plain_iana_media_types_0480",
+  "records": [
+    {
+      "key": "registryLastUpdated",
+      "kind": "value",
+      "value": "2026-12-10"
+    },
+    {
+      "key": "application/shf+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/sieve",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/simple-filter+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/simple-message-summary",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/simpleSymbolContainer",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/sipc",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/slate",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/smil",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/smil+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/smpte336m",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/soap+fastinfoset",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/soap+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/sparql-query",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/spdx+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/spdx3+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/sparql-results+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/spirits-event+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/sql",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/srgs",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/srgs+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/sru+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/sslkeylogfile",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/ssml+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/ST2110-41",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/statuslist+cwt",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/statuslist+jwt",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/stix+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/stratum",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/suit-envelope+cose",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/suit-report+cose",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/swid+cbor",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/swid+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/syslog-msg",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/tamp-apex-update",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/tamp-apex-update-confirm",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/tamp-community-update",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/tamp-community-update-confirm",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/tamp-error",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/tamp-sequence-adjust",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/tamp-sequence-adjust-confirm",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/tamp-status-query",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/tamp-status-response",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/tamp-update",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/tamp-update-confirm",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/taxii+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/td+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/teep+cbor",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/tei+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/TETRA_ISI",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/texinfo",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/thraud+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/timestamp-query",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/timestamp-reply",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/timestamped-data",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/tlsrpt+gzip",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/tlsrpt+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/tm+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/tnauthlist",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/toc+cbor",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/token-introspection+jwt",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/toml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/trickle-ice-sdpfrag",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/trig",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/trust-chain+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/trust-mark+jwt",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/trust-mark-delegation+jwt",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/trust-mark-status-response+jwt",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/ttml+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/tve-trigger",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/tzif",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/tzif-leap",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/uccs+cbor",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/ujcs+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/ulpfec",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/urc-grpsheet+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/urc-ressheet+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/urc-targetdesc+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/urc-uisocketdesc+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/v3c",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vc",
+      "kind": "value",
+      "value": "download"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "16a52f4b5159b8bb093da28bd32daee51415dd20e13b6b7ea090e40e2d7299fa"
+}

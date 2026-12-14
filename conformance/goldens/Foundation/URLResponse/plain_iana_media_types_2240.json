@@ -1,0 +1,413 @@
+{
+  "probe": "Foundation/URLResponse/plain_iana_media_types_2240",
+  "records": [
+    {
+      "key": "registryLastUpdated",
+      "kind": "value",
+      "value": "2026-12-10"
+    },
+    {
+      "key": "text/t140",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/tab-separated-values",
+      "kind": "value",
+      "value": "download.tsv"
+    },
+    {
+      "key": "text/troff",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/turtle",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/ulpfec",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/uri-list",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/vcard",
+      "kind": "value",
+      "value": "download.vcf"
+    },
+    {
+      "key": "text/vnd.a",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/vnd.abc",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/vnd.ascii-art",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/vnd.bovnar",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/vnd.curl",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/vnd.debian.copyright",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/vnd.DMClientScript",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/vnd.dvb.subtitle",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/vnd.esmertec.theme-descriptor",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/vnd.exchangeable",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/vnd.familysearch.gedcom",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/vnd.ficlab.flt",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/vnd.fly",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/vnd.fmi.flexstor",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/vnd.geml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/vnd.gist.mx",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/vnd.gml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/vnd.godot.gdscript",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/vnd.godot.gdshader",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/vnd.graphviz",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/vnd.hans",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/vnd.hekaya",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/vnd.hgl",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/vnd.in3d.3dml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/vnd.in3d.spot",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/vnd.IPTC.NewsML",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/vnd.IPTC.NITF",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/vnd.latex-z",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/vnd.longform",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/vnd.motorola.reflex",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/vnd.ms-mediapackage",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/vnd.net2phone.commcenter.command",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/vnd.radisys.msml-basic-layout",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/vnd.senx.warpscript",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/vnd.si.uricatalogue",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/vnd.sun.j2me.app-descriptor",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/vnd.sosi",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/vnd.tps",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/vnd.typst",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/vnd.trolltech.linguist",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/vnd.vcf",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/vnd.vri",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/vnd.wap.si",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/vnd.wap.sl",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/vnd.wap.wml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/vnd.wap.wmlscript",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/vnd.zoo.kcl",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/vtt",
+      "kind": "value",
+      "value": "download.vtt"
+    },
+    {
+      "key": "text/wgsl",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/xml",
+      "kind": "value",
+      "value": "download.xml"
+    },
+    {
+      "key": "text/xml-external-parsed-entity",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/1d-interleaved-parityfec",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/3gpp",
+      "kind": "value",
+      "value": "download.3gp"
+    },
+    {
+      "key": "video/3gpp2",
+      "kind": "value",
+      "value": "download.3g2"
+    },
+    {
+      "key": "video/3gpp-tt",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/AV1",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/BMPEG",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/BT656",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/CelB",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/DV",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/encaprtp",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/evc",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/example",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/FFV1",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/flexfec",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/H261",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/H263",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/H263-1998",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/H263-2000",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/H264",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/H264-RCDO",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/H264-SVC",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/H265",
+      "kind": "value",
+      "value": "download"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3dda6db648038ecccb273edf50385e7bf8cd796152a0d912753739af205563f4"
+}

@@ -1,0 +1,413 @@
+{
+  "probe": "Foundation/URLResponse/plain_iana_media_types_1440",
+  "records": [
+    {
+      "key": "registryLastUpdated",
+      "kind": "value",
+      "value": "2026-12-10"
+    },
+    {
+      "key": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+      "kind": "value",
+      "value": "download.pptx"
+    },
+    {
+      "key": "application/vnd.openxmlformats-officedocument.presentationml.presentation.main+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.openxmlformats-officedocument.presentationml.presProps+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.openxmlformats-officedocument.presentationml.slide",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.openxmlformats-officedocument.presentationml.slide+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.openxmlformats-officedocument.presentationml.slideLayout+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.openxmlformats-officedocument.presentationml.slideMaster+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.openxmlformats-officedocument.presentationml.slideshow",
+      "kind": "value",
+      "value": "download.ppsx"
+    },
+    {
+      "key": "application/vnd.openxmlformats-officedocument.presentationml.slideshow.main+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.openxmlformats-officedocument.presentationml.slideUpdateInfo+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.openxmlformats-officedocument.presentationml.tableStyles+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.openxmlformats-officedocument.presentationml.tags+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.openxmlformats-officedocument.presentationml.template",
+      "kind": "value",
+      "value": "download.potx"
+    },
+    {
+      "key": "application/vnd.openxmlformats-officedocument.presentationml.template.main+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.openxmlformats-officedocument.presentationml.viewProps+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.openxmlformats-officedocument.spreadsheetml.calcChain+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.openxmlformats-officedocument.spreadsheetml.chartsheet+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.openxmlformats-officedocument.spreadsheetml.comments+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.openxmlformats-officedocument.spreadsheetml.connections+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.openxmlformats-officedocument.spreadsheetml.dialogsheet+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.openxmlformats-officedocument.spreadsheetml.externalLink+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.openxmlformats-officedocument.spreadsheetml.pivotCacheDefinition+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.openxmlformats-officedocument.spreadsheetml.pivotCacheRecords+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.openxmlformats-officedocument.spreadsheetml.pivotTable+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.openxmlformats-officedocument.spreadsheetml.queryTable+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.openxmlformats-officedocument.spreadsheetml.revisionHeaders+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.openxmlformats-officedocument.spreadsheetml.revisionLog+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.openxmlformats-officedocument.spreadsheetml.sharedStrings+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "kind": "value",
+      "value": "download.xlsx"
+    },
+    {
+      "key": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheetMetadata+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.openxmlformats-officedocument.spreadsheetml.table+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.openxmlformats-officedocument.spreadsheetml.tableSingleCells+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.openxmlformats-officedocument.spreadsheetml.template",
+      "kind": "value",
+      "value": "download.xltx"
+    },
+    {
+      "key": "application/vnd.openxmlformats-officedocument.spreadsheetml.template.main+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.openxmlformats-officedocument.spreadsheetml.userNames+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.openxmlformats-officedocument.spreadsheetml.volatileDependencies+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.openxmlformats-officedocument.theme+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.openxmlformats-officedocument.themeOverride+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.openxmlformats-officedocument.vmlDrawing",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.openxmlformats-officedocument.wordprocessingml.comments+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "kind": "value",
+      "value": "download.docx"
+    },
+    {
+      "key": "application/vnd.openxmlformats-officedocument.wordprocessingml.document.glossary+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.openxmlformats-officedocument.wordprocessingml.endnotes+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.openxmlformats-officedocument.wordprocessingml.fontTable+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.openxmlformats-officedocument.wordprocessingml.footnotes+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.openxmlformats-officedocument.wordprocessingml.numbering+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.openxmlformats-officedocument.wordprocessingml.settings+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.openxmlformats-officedocument.wordprocessingml.template",
+      "kind": "value",
+      "value": "download.dotx"
+    },
+    {
+      "key": "application/vnd.openxmlformats-officedocument.wordprocessingml.template.main+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.openxmlformats-officedocument.wordprocessingml.webSettings+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.openxmlformats-package.core-properties+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.openxmlformats-package.digital-signature-xmlsignature+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.openxmlformats-package.relationships+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.oracle.resource+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.orange.indata",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.osa.netdeploy",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.osgeo.mapguide.package",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.osgi.bundle",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.osgi.dp",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.osgi.subsystem",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.otps.ct-kip+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.oxli.countgraph",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.pagerduty+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.palm",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.panoply",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.paos.xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.pasti-stx-disk-image",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.patentdive",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.patientecommsdoc",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.pawaafile",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.pcos",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.pebblestream.psosf+zip",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.penguin-pn.theuip",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.pg.format",
+      "kind": "value",
+      "value": "download"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "819fca5ec66516723a8990731eb187cb89a8a864d40833e3d0c6d8e963e0895d"
+}

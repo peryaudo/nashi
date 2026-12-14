@@ -1,0 +1,133 @@
+{
+  "probe": "Foundation/URLResponse/plain_iana_media_types_variant_0000",
+  "records": [
+    {
+      "key": "registryLastUpdated",
+      "kind": "value",
+      "value": "2026-12-10"
+    },
+    {
+      "key": "application/1d-interleaved-parityfec",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/aif+json",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/alto-updatestreamcontrol+json",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/atsc-held+xml",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/cbor",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/cfw",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/cnrp+xml",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/cose-key-set",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/DCD",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/dvcs",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/EmergencyCallData.Control+xml",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/expect-ct-report+json",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/geofeed+csv",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/hyperstudio",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/java-archive",
+      "kind": "value",
+      "value": "payload.jar"
+    },
+    {
+      "key": "application/jwt",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/macwriteii",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/mbms-register+xml",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/mmt-usd+xml",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/multipart-core",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/odm+xml",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/pgp-encrypted",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/poc-settings+xml",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/prs.hpub+zip",
+      "kind": "value",
+      "value": "payload"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7e1113f36ee6c71d147c8616880e97fe9d8e49323c3e25db3f7e1ef45f3602bb"
+}

@@ -1,0 +1,413 @@
+{
+  "probe": "Foundation/URLResponse/plain_iana_media_types_1200",
+  "records": [
+    {
+      "key": "registryLastUpdated",
+      "kind": "value",
+      "value": "2026-12-10"
+    },
+    {
+      "key": "application/vnd.mfmp",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.micro+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.micrografx.flo",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.micrografx.igx",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.microsoft.portable-executable",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.microsoft.windows.thumbnail-cache",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.miele+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.mif",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.minisoft-hp3000-save",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.mitsubishi.misty-guard.trustweb",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.Mobius.DAF",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.Mobius.DIS",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.Mobius.MBK",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.Mobius.MQY",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.Mobius.MSL",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.Mobius.PLC",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.Mobius.TXF",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.modl",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.mohnetic",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.mophun.application",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.mophun.certificate",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.motorola.flexsuite",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.motorola.flexsuite.adsi",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.motorola.flexsuite.fis",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.motorola.flexsuite.gotap",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.motorola.flexsuite.kmr",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.motorola.flexsuite.ttc",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.motorola.flexsuite.wem",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.motorola.iprm",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.mozilla.xul+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ms-artgalry",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ms-asf",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ms-cab-compressed",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ms-3mfdocument",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ms-excel",
+      "kind": "value",
+      "value": "download.xls"
+    },
+    {
+      "key": "application/vnd.ms-excel.addin.macroEnabled.12",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ms-excel.sheet.binary.macroEnabled.12",
+      "kind": "value",
+      "value": "download.xlsb"
+    },
+    {
+      "key": "application/vnd.ms-excel.sheet.macroEnabled.12",
+      "kind": "value",
+      "value": "download.xlsm"
+    },
+    {
+      "key": "application/vnd.ms-excel.template.macroEnabled.12",
+      "kind": "value",
+      "value": "download.xltm"
+    },
+    {
+      "key": "application/vnd.ms-fontobject",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ms-htmlhelp",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ms-ims",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ms-lrm",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ms-office.activeX+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ms-officetheme",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ms-playready.initiator+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ms-powerpoint",
+      "kind": "value",
+      "value": "download.ppt"
+    },
+    {
+      "key": "application/vnd.ms-powerpoint.addin.macroEnabled.12",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ms-powerpoint.presentation.macroEnabled.12",
+      "kind": "value",
+      "value": "download.pptm"
+    },
+    {
+      "key": "application/vnd.ms-powerpoint.slide.macroEnabled.12",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ms-powerpoint.slideshow.macroEnabled.12",
+      "kind": "value",
+      "value": "download.ppsm"
+    },
+    {
+      "key": "application/vnd.ms-powerpoint.template.macroEnabled.12",
+      "kind": "value",
+      "value": "download.potm"
+    },
+    {
+      "key": "application/vnd.ms-PrintDeviceCapabilities+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ms-PrintSchemaTicket+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ms-project",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ms-tnef",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ms-windows.devicepairing",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ms-windows.nwprinting.oob",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ms-windows.printerpairing",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ms-windows.wsd.oob",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ms-wmdrm.lic-chlg-req",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ms-wmdrm.lic-resp",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ms-wmdrm.meter-chlg-req",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ms-wmdrm.meter-resp",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ms-word.document.macroEnabled.12",
+      "kind": "value",
+      "value": "download.docm"
+    },
+    {
+      "key": "application/vnd.ms-word.template.macroEnabled.12",
+      "kind": "value",
+      "value": "download.dotm"
+    },
+    {
+      "key": "application/vnd.ms-works",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ms-wpl",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ms-xpsdocument",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.msa-disk-image",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.mseq",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.msgpack",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.msign",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.multiad.creator",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.multiad.creator.cif",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.musician",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.music-niff",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.muvee.style",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.mynfc",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.nacamar.ybrid+json",
+      "kind": "value",
+      "value": "download"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5cc170cd0075284d35eb1933440501a92868c188cf3fe3f4bc44db2a595d4143"
+}

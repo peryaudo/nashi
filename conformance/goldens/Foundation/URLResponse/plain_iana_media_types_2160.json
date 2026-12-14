@@ -1,0 +1,413 @@
+{
+  "probe": "Foundation/URLResponse/plain_iana_media_types_2160",
+  "records": [
+    {
+      "key": "registryLastUpdated",
+      "kind": "value",
+      "value": "2026-12-10"
+    },
+    {
+      "key": "model/vnd.rosette.annotated-data-model",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "model/vnd.sap.vds",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "model/vnd.sdf3d.s3d",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "model/vnd.usda",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "model/vnd.usdz+zip",
+      "kind": "value",
+      "value": "download.usdz"
+    },
+    {
+      "key": "model/vnd.valve.source.compiled-map",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "model/vnd.vtu",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "model/vrml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "model/x3d-vrml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "model/x3d+fastinfoset",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "model/x3d+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "multipart/alternative",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "multipart/appledouble",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "multipart/byteranges",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "multipart/digest",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "multipart/encrypted",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "multipart/example",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "multipart/form-data",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "multipart/header-set",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "multipart/mixed",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "multipart/multilingual",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "multipart/parallel",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "multipart/related",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "multipart/report",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "multipart/signed",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "multipart/vnd.bint.med-plus",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "multipart/voice-message",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "multipart/x-mixed-replace",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/1d-interleaved-parityfec",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/cache-manifest",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/calendar",
+      "kind": "value",
+      "value": "download.ics"
+    },
+    {
+      "key": "text/cql",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/cql-expression",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/cql-identifier",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/css",
+      "kind": "value",
+      "value": "download.css"
+    },
+    {
+      "key": "text/csv",
+      "kind": "value",
+      "value": "download.csv"
+    },
+    {
+      "key": "text/csv-schema",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/directory",
+      "kind": "value",
+      "value": "download.vcf"
+    },
+    {
+      "key": "text/dns",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/ecmascript",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/encaprtp",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/enriched",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/example",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/fhirpath",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/flexfec",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/fwdred",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/gff3",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/grammar-ref-list",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/hl7v2",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/html",
+      "kind": "value",
+      "value": "download.html"
+    },
+    {
+      "key": "text/javascript",
+      "kind": "value",
+      "value": "download.js"
+    },
+    {
+      "key": "text/jcr-cnd",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/markdown",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/mizar",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/n3",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/org",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/parameters",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/parityfec",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/plain",
+      "kind": "value",
+      "value": "download.txt"
+    },
+    {
+      "key": "text/provenance-notation",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/prs.fallenstein.rst",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/prs.lines.tag",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/prs.mtsv",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/prs.prop.logic",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/prs.rowih",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/prs.texi",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/qml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/raptorfec",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/RED",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/rfc822-headers",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/richtext",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/rtf",
+      "kind": "value",
+      "value": "download.rtf"
+    },
+    {
+      "key": "text/rtp-enc-aescm128",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/rtploopback",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/rtx",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/SGML",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/shaclc",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/shex",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/spdx",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/strings",
+      "kind": "value",
+      "value": "download"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1f0699ca1b827409746125730867a2b94abf55a1fcc3871de721f8fbbca85576"
+}

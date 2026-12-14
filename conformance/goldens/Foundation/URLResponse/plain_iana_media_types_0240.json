@@ -1,0 +1,413 @@
+{
+  "probe": "Foundation/URLResponse/plain_iana_media_types_0240",
+  "records": [
+    {
+      "key": "registryLastUpdated",
+      "kind": "value",
+      "value": "2026-12-10"
+    },
+    {
+      "key": "application/jf2feed+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/jose",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/jose+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/jrd+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/jscalendar+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/jscontact+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/json",
+      "kind": "value",
+      "value": "download.json"
+    },
+    {
+      "key": "application/json-patch+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/json-patch-query+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/json-seq",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/jsonpath",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/jumbf",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/jwk+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/jwk-set+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/jwk-set+jwt",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/jwt",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/kb+jwt",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/kbl+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/kpml-request+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/kpml-response+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/ld+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/lgr+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/link-format",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/linkset",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/linkset+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/load-control+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/logout+jwt",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/lost+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/lostsync+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/lpf+zip",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/LXF",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/mac-binhex40",
+      "kind": "value",
+      "value": "download.hqx"
+    },
+    {
+      "key": "application/macwriteii",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/mads+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/manifest+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/marc",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/marcxml+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/mathematica",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/mathml+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/mathml-content+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/mathml-presentation+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/mbms-associated-procedure-description+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/mbms-deregister+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/mbms-envelope+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/mbms-msk-response+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/mbms-msk+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/mbms-protection-description+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/mbms-reception-report+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/mbms-register-response+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/mbms-register+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/mbms-schedule+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/mbms-user-service-description+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/mbox",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/measured-component+cbor",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/measured-component+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/media_control+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/media-policy-dataset+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/mediaservercontrol+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/merge-patch+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/metalink4+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/mets+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/MF4",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/mikey",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/mipc",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/missing-blocks+cbor-seq",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/mmt-aei+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/mmt-usd+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/mods+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/moss-keys",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/moss-signature",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/mosskey-data",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/mosskey-request",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/mp21",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/mp4",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/mpeg4-generic",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/mpeg4-iod",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/mpeg4-iod-xmt",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/mrb-consumer+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/mrb-publish+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/msc-ivr+xml",
+      "kind": "value",
+      "value": "download"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f6c7c6810ef12e08ae6ad526e8616d19f98256e77a787b14330e7b4050cf3929"
+}

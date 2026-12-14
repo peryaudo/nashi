@@ -1,0 +1,128 @@
+{
+  "probe": "Foundation/URLResponse/http_header_spelling_lookup_case",
+  "records": [
+    {
+      "key": "accept.keys",
+      "kind": "value",
+      "value": ["Accept"]
+    },
+    {
+      "key": "accept.lookup",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "ACCEPT.keys",
+      "kind": "value",
+      "value": ["Accept"]
+    },
+    {
+      "key": "ACCEPT.lookup",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "allow.keys",
+      "kind": "value",
+      "value": ["allow"]
+    },
+    {
+      "key": "allow.lookup",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "ALLOW.keys",
+      "kind": "value",
+      "value": ["ALLOW"]
+    },
+    {
+      "key": "ALLOW.lookup",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "etag.keys",
+      "kind": "value",
+      "value": ["Etag"]
+    },
+    {
+      "key": "etag.lookup",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "ETAG.keys",
+      "kind": "value",
+      "value": ["Etag"]
+    },
+    {
+      "key": "ETAG.lookup",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "if-match.keys",
+      "kind": "value",
+      "value": ["if-match"]
+    },
+    {
+      "key": "if-match.lookup",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "IF-MATCH.keys",
+      "kind": "value",
+      "value": ["IF-MATCH"]
+    },
+    {
+      "key": "IF-MATCH.lookup",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "www-authenticate.keys",
+      "kind": "value",
+      "value": ["Www-Authenticate"]
+    },
+    {
+      "key": "www-authenticate.lookup",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "WWW-AUTHENTICATE.keys",
+      "kind": "value",
+      "value": ["Www-Authenticate"]
+    },
+    {
+      "key": "WWW-AUTHENTICATE.lookup",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "x-nashi-unregistered.keys",
+      "kind": "value",
+      "value": ["x-nashi-unregistered"]
+    },
+    {
+      "key": "x-nashi-unregistered.lookup",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "X-NASHI-UNREGISTERED.keys",
+      "kind": "value",
+      "value": ["X-NASHI-UNREGISTERED"]
+    },
+    {
+      "key": "X-NASHI-UNREGISTERED.lookup",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9485c6be7eed6cede5569863b3e8b67f0a0fa65c1242986ffb8c6addfaaac401"
+}

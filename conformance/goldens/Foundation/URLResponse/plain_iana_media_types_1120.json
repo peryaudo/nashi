@@ -1,0 +1,413 @@
+{
+  "probe": "Foundation/URLResponse/plain_iana_media_types_1120",
+  "records": [
+    {
+      "key": "registryLastUpdated",
+      "kind": "value",
+      "value": "2026-12-10"
+    },
+    {
+      "key": "application/vnd.irepository.package+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.is-xpr",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.isac.fcs",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.jam",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.iso11783-10+zip",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.japannet-directory-service",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.japannet-jpnstore-wakeup",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.japannet-payment-wakeup",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.japannet-registration",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.japannet-registration-wakeup",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.japannet-setstore-wakeup",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.japannet-verification",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.japannet-verification-wakeup",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.jcp.javame.midlet-rms",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.jisp",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.joost.joda-archive",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.jsk.isdn-ngn",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.jupiter.jdx+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.jupyter",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.kahootz",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.kde.karbon",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.kde.kchart",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.kde.kformula",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.kde.kivio",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.kde.kontour",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.kde.kpresenter",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.kde.kspread",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.kde.kword",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.kdl",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.kenameaapp",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.keyman.kmp+zip",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.keyman.kmx",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.kidspiration",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.Kinar",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.klypix+zip",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.koan",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.kodak-descriptor",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.krypteon.krpt",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.las",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.las.las+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.las.las+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.laszip",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ldev.productlicensing",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.leap+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.liberty-request+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.llamagraphics.life-balance.desktop",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.llamagraphics.life-balance.exchange+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.logipipe.circuit+zip",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.loom",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.lotus-1-2-3",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.lotus-approach",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.lotus-freelance",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.lotus-notes",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.lotus-organizer",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.lotus-screencam",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.lotus-wordpro",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.lukuid.package+zip",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.macports.portpkg",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.majikah.bundle",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.majikah.mjksig",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.majikah.mjksmap",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.maml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.mapbox-vector-tile",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.marlin.drm.actiontoken+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.marlin.drm.conftoken+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.marlin.drm.license+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.marlin.drm.mdcf",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.mason+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.maxar.archive.3tz+zip",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.maxmind.maxmind-db",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.mcap",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.mcd",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.mdl",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.mdl-mbsdf",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.medcalcdata",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.mediastation.cdkey",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.medicalholodeck.recordxr",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.meridian-slingshot",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.mermaid",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.MFER",
+      "kind": "value",
+      "value": "download"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2323b98033c53510460703b295b6e0d950ce4b9d1390332e69b8b03f1410c651"
+}

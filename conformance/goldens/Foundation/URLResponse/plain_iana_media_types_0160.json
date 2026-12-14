@@ -1,0 +1,413 @@
+{
+  "probe": "Foundation/URLResponse/plain_iana_media_types_0160",
+  "records": [
+    {
+      "key": "registryLastUpdated",
+      "kind": "value",
+      "value": "2026-12-10"
+    },
+    {
+      "key": "application/ecmascript",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/edhoc+cbor-seq",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/EDI-consent",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/EDIFACT",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/EDI-X12",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/efi",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/elm+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/elm+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/EmergencyCallData.cap+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/EmergencyCallData.Comment+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/EmergencyCallData.Control+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/EmergencyCallData.DeviceInfo+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/EmergencyCallData.eCall.MSD",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/EmergencyCallData.LegacyESN+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/EmergencyCallData.ProviderInfo+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/EmergencyCallData.ServiceInfo+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/EmergencyCallData.SubscriberInfo+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/EmergencyCallData.VEDS+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/emma+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/emotionml+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/encaprtp",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/entity-statement+jwt",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/epp+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/epub+zip",
+      "kind": "value",
+      "value": "download.epub"
+    },
+    {
+      "key": "application/eshop",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/example",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/exi",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/expect-ct-report+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/explicit-registration-response+jwt",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/express",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/fastinfoset",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/fastsoap",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/fdf",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/fdt+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/fhir+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/fhir+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/fits",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/flexfec",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/font-sfnt",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/font-tdpfr",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/font-woff",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/framework-attributes+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/geo+json",
+      "kind": "value",
+      "value": "download.geojson"
+    },
+    {
+      "key": "application/geo+json-seq",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/geofeed+csv",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/geopackage+sqlite3",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/geopose+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/geoxacml+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/geoxacml+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/gltf-buffer",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/gml+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/gnap-binding-jws",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/gnap-binding-jwsd",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/gnap-binding-rotation-jws",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/gnap-binding-rotation-jwsd",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/grib",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/gzip",
+      "kind": "value",
+      "value": "download.gz"
+    },
+    {
+      "key": "application/H224",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/held+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/hl7v2+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/http",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/hyperstudio",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/ibe-key-request+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/ibe-pkg-reply+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/ibe-pp-data",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/iges",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/im-iscomposing+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/index",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/index.cmd",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/index.obj",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/index.response",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/index.vnd",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/inkml+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/IOTP",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/ipfix",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/ipp",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/ISUP",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/its+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/java-archive",
+      "kind": "value",
+      "value": "download.jar"
+    },
+    {
+      "key": "application/javascript",
+      "kind": "value",
+      "value": "download"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b5b5a0bac704f3c6d97fc2c1a323fafbd4ca2d13fefb19827bdb7b4630341377"
+}

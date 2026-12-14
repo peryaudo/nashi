@@ -1,0 +1,133 @@
+{
+  "probe": "Foundation/URLResponse/plain_iana_media_types_variant_0400",
+  "records": [
+    {
+      "key": "registryLastUpdated",
+      "kind": "value",
+      "value": "2026-12-10"
+    },
+    {
+      "key": "application/prs.nprend",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/QSIG",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/rpki-publication",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/scitt-statement+cose",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/sensml+cbor",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/sipc",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/ssml+xml",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/tamp-sequence-adjust-confirm",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/tm+json",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/ulpfec",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/vnd.1ob",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/vnd.3gpp.mcdata-msgstore-ctrl-request+xml",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/vnd.3gpp.mcptt-user-profile+xml",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/vnd.3gpp.pic-bw-var",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/vnd.3gpp.seal-network-QoS-management-info+xml",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/vnd.3gpp.v2x",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/vnd.aether.imp",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/vnd.agtp.identity+yaml",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/vnd.apache.parquet",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/vnd.artsquare",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/vnd.BCG.TrustDeclaration",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/vnd.c3voc.schedule+json",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/vnd.cloanto.rp9",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/vnd.collabio.xodocuments.presentation-template",
+      "kind": "value",
+      "value": "payload"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0b70a2aecb1aa26b5c7e7f35ca67f1c8980fc552c29b9c106e4aa4b91e22baa7"
+}

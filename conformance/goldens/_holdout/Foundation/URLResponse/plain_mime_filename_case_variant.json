@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/URLResponse/plain_mime_filename_case_variant",
+  "records": [
+    {
+      "key": "image/jpeg",
+      "kind": "value",
+      "value": "attachment.jpeg"
+    },
+    {
+      "key": "IMAGE/JPEG",
+      "kind": "value",
+      "value": "attachment.jpeg"
+    },
+    {
+      "key": "image/svg+xml",
+      "kind": "value",
+      "value": "attachment.svg"
+    },
+    {
+      "key": "IMAGE/SVG+XML",
+      "kind": "value",
+      "value": "attachment.svg"
+    },
+    {
+      "key": "text/markdown",
+      "kind": "value",
+      "value": "attachment"
+    },
+    {
+      "key": "TEXT/MARKDOWN",
+      "kind": "value",
+      "value": "attachment"
+    },
+    {
+      "key": "x/y",
+      "kind": "value",
+      "value": "attachment"
+    },
+    {
+      "key": "X/Y",
+      "kind": "value",
+      "value": "attachment"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5860003d83ddc8fb77459edc6e983d11e8fe43416d972da6abac58cb1f9022b9"
+}

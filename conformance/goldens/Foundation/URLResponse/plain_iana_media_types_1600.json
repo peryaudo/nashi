@@ -1,0 +1,413 @@
+{
+  "probe": "Foundation/URLResponse/plain_iana_media_types_1600",
+  "records": [
+    {
+      "key": "registryLastUpdated",
+      "kind": "value",
+      "value": "2026-12-10"
+    },
+    {
+      "key": "application/vnd.sealed.xls",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.sealedmedia.softseal.html",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.sealedmedia.softseal.pdf",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.seemail",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.seis+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.sema",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.semd",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.semf",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.shade-save-file",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.shana.informed.formdata",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.shana.informed.formtemplate",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.shana.informed.interchange",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.shana.informed.package",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.shootproof+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.shopkick+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.shp",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.shx",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.sigrok.session",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.SimTech-MindMapper",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.siren+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.sirtx.vmv0",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.sketchometry",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.smaf",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.smart.notebook",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.smart.teacher",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.smintio.portals.archive",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.snesdev-page-table",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.softpres-ipf-disk-image",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.software602.filler.form+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.software602.filler.form-xml-zip",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.solent.sdkm+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.spotfire.dxp",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.spotfire.sfs",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.sqlite3",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.sri",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.sss-cod",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.sss-dtf",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.sss-ntf",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.stepmania.package",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.stepmania.stepchart",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.street-stream",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.sun.wadl+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.supercard-pro-disk-image",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.superfile.super",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.sus-calendar",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.svd",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.svr.receipt+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.swiftview-ics",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.sybyl.mol2",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.sycle+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.syft+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.syncml.dm.notification",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.syncml.dmddf+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.syncml.dmtnds+wbxml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.syncml.dmtnds+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.syncml.dmddf+wbxml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.syncml.dm+wbxml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.syncml.dm+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.syncml.ds.notification",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.syncml+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.tablafocus.notation",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.tableschema+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.tao.intent-module-archive",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.tcpdump.pcap",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.think-cell.ppttc+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.tml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.tmd.mediaflex.api+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.tmobile-livetv",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.tri.onesource",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.trid.tpt",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.triscape.mxs",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.trueapp",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.truedoc",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ubisoft.webplayer",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ufdl",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.uic.dosipas.v1",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.uic.dosipas.v2",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.uic.osdm+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.uic.tlb-fcb",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.uiq.theme",
+      "kind": "value",
+      "value": "download"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d3eb6ddc52dbab3eed82b05be9c6a3c1a3b4e6110734a7d514cbfe776e836862"
+}

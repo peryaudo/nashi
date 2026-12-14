@@ -1,0 +1,133 @@
+{
+  "probe": "Foundation/URLResponse/plain_iana_media_types_variant_0800",
+  "records": [
+    {
+      "key": "registryLastUpdated",
+      "kind": "value",
+      "value": "2026-12-10"
+    },
+    {
+      "key": "application/vnd.commonspace",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/vnd.cups-postscript",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/vnd.datalog",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/vnd.dm.delegation+xml",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/vnd.dvb.esgcontainer",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/vnd.dxr",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/vnd.emclient.accessrequest+xml",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/vnd.etsi.asic-e+zip",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/vnd.etsi.timestamp-token",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/vnd.fafa+yaml",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/vnd.fluxtime.clip",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/vnd.fujixerox.ART4",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/vnd.gentoo.ebuild",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/vnd.gerber",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/vnd.grafeq",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/vnd.hdt",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/vnd.ibm.electronic-media",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/vnd.ims.lis.v2.result+json",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/vnd.intu.qfx",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/vnd.jam",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/vnd.kde.karbon",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/vnd.krypteon.krpt",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/vnd.lotus-screencam",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/vnd.mcd",
+      "kind": "value",
+      "value": "payload"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a7b3676d025abf610825f86d8668c1dfe10d66f46778346a972b939be889c78a"
+}

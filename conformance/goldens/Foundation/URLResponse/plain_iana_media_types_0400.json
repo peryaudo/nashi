@@ -1,0 +1,413 @@
+{
+  "probe": "Foundation/URLResponse/plain_iana_media_types_0400",
+  "records": [
+    {
+      "key": "registryLastUpdated",
+      "kind": "value",
+      "value": "2026-12-10"
+    },
+    {
+      "key": "application/prs.nprend",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/prs.plucker",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/prs.rdf-xml-crypt",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/prs.sclt",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/prs.vcfbzip2",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/prs.xsf+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/prs.zbook",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/pskc+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/pvd+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/rdf+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/roughtime-malfeasance+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/roughtime-server+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/route-apd+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/route-s-tsid+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/route-usd+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/rpki-ccr",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/rpki-ccr+gzip",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/QSIG",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/raptorfec",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/rdap+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/reginfo+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/relax-ng-compact-syntax",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/remote-printing",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/reputon+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/resolve-response+jwt",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/resource-lists-diff+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/resource-lists+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/rfc+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/riscos",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/rlmi+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/rls-services+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/rpki-checklist",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/rpki-ghostbusters",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/rpki-manifest",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/rpki-publication",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/rpki-roa",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/rpki-signed-tal",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/rpki-updown",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/rs-metadata+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/rtf",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/rtploopback",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/rtx",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/samlassertion+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/samlmetadata+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/sarif-external-properties+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/sarif+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/sbe",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/sbml+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/scaip+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/scim+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/scitt-receipt+cose",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/scitt-statement+cose",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/scvp-cv-request",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/scvp-cv-response",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/scvp-vp-request",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/scvp-vp-response",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/sd-jwt",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/sd-jwt+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/sdf+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/sdp",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/secevent+jwt",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/senml-etch+cbor",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/senml-etch+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/senml-exi",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/senml+cbor",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/senml+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/senml+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/sensml-exi",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/sensml+cbor",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/sensml+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/sensml+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/sep-exi",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/sep+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/session-info",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/set-payment",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/set-payment-initiation",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/set-registration",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/set-registration-initiation",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/SGML",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/sgml-open-catalog",
+      "kind": "value",
+      "value": "download"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "114835ddc2658e361f7e0380be9d3598cbaf45ee7123f9df5ff26adb79444fd2"
+}

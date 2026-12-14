@@ -1,0 +1,133 @@
+{
+  "probe": "Foundation/URLResponse/plain_iana_media_types_variant_1200",
+  "records": [
+    {
+      "key": "registryLastUpdated",
+      "kind": "value",
+      "value": "2026-12-10"
+    },
+    {
+      "key": "application/vnd.mfmp",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/vnd.modl",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/vnd.ms-excel",
+      "kind": "value",
+      "value": "payload.xls"
+    },
+    {
+      "key": "application/vnd.ms-powerpoint.template.macroEnabled.12",
+      "kind": "value",
+      "value": "payload.potm"
+    },
+    {
+      "key": "application/vnd.ms-xpsdocument",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/vnd.ncd.control",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/vnd.noblenet-web",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/vnd.nomos+json",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/vnd.oasis.opendocument.formula",
+      "kind": "value",
+      "value": "payload.odf"
+    },
+    {
+      "key": "application/vnd.oci.image.manifest.v1+json",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/vnd.oma.bcast.ltkm",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/vnd.oma.dd2+xml",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/vnd.omads-folder+xml",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/vnd.openprinttag",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/vnd.openxmlformats-officedocument.presentationml.notesMaster+xml",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/vnd.openxmlformats-officedocument.spreadsheetml.calcChain+xml",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/vnd.openxmlformats-officedocument.spreadsheetml.table+xml",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/vnd.openxmlformats-officedocument.wordprocessingml.footnotes+xml",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/vnd.otps.ct-kip+xml",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/vnd.picsel",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/vnd.project-graph",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/vnd.radisys.msml-audit-conn+xml",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/vnd.recordare.musicxml",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/vnd.scribus",
+      "kind": "value",
+      "value": "payload"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f6df5087eab7e51e6024c94b71de1f08e12e682e1533db94c51632febd455472"
+}

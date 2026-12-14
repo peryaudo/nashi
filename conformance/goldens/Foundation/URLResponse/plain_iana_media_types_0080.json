@@ -1,0 +1,413 @@
+{
+  "probe": "Foundation/URLResponse/plain_iana_media_types_0080",
+  "records": [
+    {
+      "key": "registryLastUpdated",
+      "kind": "value",
+      "value": "2026-12-10"
+    },
+    {
+      "key": "application/cdni",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/ce+cbor",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/CEA",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/cea-2018+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/cellml+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/cfw",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/cid",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/cid-edhoc+cbor-seq",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/city+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/city+json-seq",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/client-authentication+jwt",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/cloudevents-batch+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/cloudevents+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/clr",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/clue_info+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/clue+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/cmcd",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/cms",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/cmw+cbor",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/cmw+cose",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/cmw+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/cmw+jws",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/cnrp+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/coap-eap",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/coap-group+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/coap-payload",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/commonground",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/concise-problem-details+cbor",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/conference-info+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/cpl+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/cose",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/cose-c509+cbor",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/cose-c509-cert+cbor",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/cose-c509-crtemplate+cbor",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/cose-c509-pem+cbor",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/cose-c509-pkcs10+cbor",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/cose-c509-privkey+cbor",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/cose-certhash+cbor",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/cose-key",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/cose-key-set",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/cose-x509",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/csrattrs",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/csta+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/CSTAdata+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/csvm+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/cwl",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/cwl+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/cwl+yaml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/cwt",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/cybercash",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/dash+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/dash-patch+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/dashdelta",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/davmount+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/dc+sd-jwt",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/dca-rft",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/DCD",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/dec-dx",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/dialog-info+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/dicom",
+      "kind": "value",
+      "value": "download.dcm"
+    },
+    {
+      "key": "application/dicom+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/dicom+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/did",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/DII",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/DIT",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/dns",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/dns+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/dns-message",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/dots+cbor",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/dpop+jwt",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/dskpp+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/dssc+der",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/dssc+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/dvcs",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/eat+cwt",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/eat+jwt",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/eat-bun+cbor",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/eat-bun+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/eat-ucs+cbor",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/eat-ucs+json",
+      "kind": "value",
+      "value": "download"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4030e3215d60626e3f4d8b868a99212063d5ea02cb4bda8d86019efba3a92320"
+}

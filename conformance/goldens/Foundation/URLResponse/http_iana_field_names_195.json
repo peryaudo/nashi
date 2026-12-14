@@ -1,0 +1,663 @@
+{
+  "probe": "Foundation/URLResponse/http_iana_field_names_195",
+  "records": [
+    {
+      "key": "registryLastUpdated",
+      "kind": "value",
+      "value": "2026-11-02"
+    },
+    {
+      "key": "Repeatability-Result",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["repeatability-result"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["REPEATABILITY-RESULT"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Replay-Nonce",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["replay-nonce"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["REPLAY-NONCE"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Reporting-Endpoints",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["reporting-endpoints"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["REPORTING-ENDPOINTS"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Repr-Digest",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["repr-digest"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["REPR-DIGEST"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Retry-After",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["retry-after"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["RETRY-AFTER"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Safe",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["safe"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["SAFE"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Schedule-Reply",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["schedule-reply"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["SCHEDULE-REPLY"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Schedule-Tag",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["schedule-tag"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["SCHEDULE-TAG"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Sec-Fetch-Dest",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["sec-fetch-dest"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["SEC-FETCH-DEST"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Sec-Fetch-Mode",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["sec-fetch-mode"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["SEC-FETCH-MODE"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Sec-Fetch-Site",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["sec-fetch-site"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["SEC-FETCH-SITE"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Sec-Fetch-Storage-Access",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["sec-fetch-storage-access"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["SEC-FETCH-STORAGE-ACCESS"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Sec-Fetch-User",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["sec-fetch-user"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["SEC-FETCH-USER"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Sec-GPC",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["sec-gpc"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["SEC-GPC"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Sec-Purpose",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["sec-purpose"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["SEC-PURPOSE"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Sec-Token-Binding",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["sec-token-binding"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["SEC-TOKEN-BINDING"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Sec-WebSocket-Accept",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["Sec-WebSocket-Accept"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["Sec-WebSocket-Accept"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Sec-WebSocket-Extensions",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["Sec-WebSocket-Extensions"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["Sec-WebSocket-Extensions"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Sec-WebSocket-Key",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["Sec-WebSocket-Key"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["Sec-WebSocket-Key"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Sec-WebSocket-Protocol",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["Sec-WebSocket-Protocol"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["Sec-WebSocket-Protocol"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Sec-WebSocket-Version",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["Sec-WebSocket-Version"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["Sec-WebSocket-Version"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Security-Scheme",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["security-scheme"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["SECURITY-SCHEME"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Server",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["Server"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["Server"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Server-Timing",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["server-timing"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["SERVER-TIMING"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Set-Cookie",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["Set-Cookie"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["Set-Cookie"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Set-Cookie2",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["Set-Cookie2"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["Set-Cookie2"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Set-Txn",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["set-txn"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["SET-TXN"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "SetProfile",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["setprofile"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["SETPROFILE"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Signature",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["signature"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["SIGNATURE"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Signature-Input",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["signature-input"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["SIGNATURE-INPUT"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "SLUG",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["slug"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["SLUG"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "SoapAction",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["soapaction"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["SOAPACTION"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Status-URI",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["status-uri"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["STATUS-URI"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Strict-Transport-Security",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["Strict-Transport-Security"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["Strict-Transport-Security"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Sunset",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["sunset"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["SUNSET"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Surrogate-Capability",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["surrogate-capability"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["SURROGATE-CAPABILITY"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Surrogate-Control",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["surrogate-control"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["SURROGATE-CONTROL"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "TCN",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["tcn"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["TCN"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "TE",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["te"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["TE"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Timeout",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["timeout"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["TIMEOUT"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Timing-Allow-Origin",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["timing-allow-origin"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["TIMING-ALLOW-ORIGIN"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Topic",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["topic"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["TOPIC"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Traceparent",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["traceparent"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["TRACEPARENT"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Tracestate",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["tracestate"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["TRACESTATE"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Trailer",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["trailer"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["TRAILER"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Transfer-Encoding",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["Transfer-Encoding"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["Transfer-Encoding"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "TTL",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["ttl"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["TTL"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Unencoded-Digest",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["unencoded-digest"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["UNENCODED-DIGEST"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Upgrade",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["Upgrade"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["Upgrade"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Urgency",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["urgency"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["URGENCY"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "URI",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["uri"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["URI"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Use-As-Dictionary",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["use-as-dictionary"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["USE-AS-DICTIONARY"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "User-Agent",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["User-Agent"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["User-Agent"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Variant-Vary",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["variant-vary"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["VARIANT-VARY"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Vary",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["Vary"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["Vary"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Via",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["Via"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["Via"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Want-Content-Digest",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["want-content-digest"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["WANT-CONTENT-DIGEST"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Want-Digest",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["want-digest"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["WANT-DIGEST"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Want-Repr-Digest",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["want-repr-digest"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["WANT-REPR-DIGEST"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Want-Unencoded-Digest",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["want-unencoded-digest"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["WANT-UNENCODED-DIGEST"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Warning",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["warning"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["WARNING"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "WWW-Authenticate",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["Www-Authenticate"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["Www-Authenticate"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "X-Content-Type-Options",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["x-content-type-options"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["X-CONTENT-TYPE-OPTIONS"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "X-Frame-Options",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["x-frame-options"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["X-FRAME-OPTIONS"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "*",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["*"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["*"],
+        "uppercaseLookup": true
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f5139294429ffceb6abd3139bb6eb1292937c95c32fd06cd1d6f529eb357626a"
+}

@@ -1,0 +1,88 @@
+{
+  "probe": "Foundation/URLResponse/http_header_spelling_lookup_case_variant",
+  "records": [
+    {
+      "key": "cache-control.keys",
+      "kind": "value",
+      "value": ["Cache-Control"]
+    },
+    {
+      "key": "cache-control.lookup",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "CACHE-CONTROL.keys",
+      "kind": "value",
+      "value": ["Cache-Control"]
+    },
+    {
+      "key": "CACHE-CONTROL.lookup",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "if-none-match.keys",
+      "kind": "value",
+      "value": ["If-None-Match"]
+    },
+    {
+      "key": "if-none-match.lookup",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "IF-NONE-MATCH.keys",
+      "kind": "value",
+      "value": ["If-None-Match"]
+    },
+    {
+      "key": "IF-NONE-MATCH.lookup",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "proxy-authenticate.keys",
+      "kind": "value",
+      "value": ["Proxy-Authenticate"]
+    },
+    {
+      "key": "proxy-authenticate.lookup",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "PROXY-AUTHENTICATE.keys",
+      "kind": "value",
+      "value": ["Proxy-Authenticate"]
+    },
+    {
+      "key": "PROXY-AUTHENTICATE.lookup",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "x-nashi-variant.keys",
+      "kind": "value",
+      "value": ["x-nashi-variant"]
+    },
+    {
+      "key": "x-nashi-variant.lookup",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "X-NASHI-VARIANT.keys",
+      "kind": "value",
+      "value": ["X-NASHI-VARIANT"]
+    },
+    {
+      "key": "X-NASHI-VARIANT.lookup",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c27542c6959e92bc588678a3346a06c7c0facec9935be48ae6ddd90574c1794a"
+}

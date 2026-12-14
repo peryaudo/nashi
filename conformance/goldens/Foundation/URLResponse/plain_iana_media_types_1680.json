@@ -1,0 +1,413 @@
+{
+  "probe": "Foundation/URLResponse/plain_iana_media_types_1680",
+  "records": [
+    {
+      "key": "registryLastUpdated",
+      "kind": "value",
+      "value": "2026-12-10"
+    },
+    {
+      "key": "application/vnd.umajin",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.unity",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.uoml+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.uplanet.alert",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.uplanet.alert-wbxml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.uplanet.bearer-choice",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.uplanet.bearer-choice-wbxml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.uplanet.cacheop",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.uplanet.cacheop-wbxml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.uplanet.channel",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.uplanet.channel-wbxml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.uplanet.list",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.uplanet.listcmd",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.uplanet.listcmd-wbxml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.uplanet.list-wbxml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.uri-map",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.uplanet.signal",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.valve.source.material",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.vcx",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.vd-study",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.vectorworks",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.vel+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.veraison.nvidia-gpu-evidence+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.veraison.tsm-report+cbor",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.veraison.tsm-report+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.verifier-attestation+jwt",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.verimatrix.vcas",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.veritone.aion+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.vertifile.pvf",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.veryant.thin",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ves.encrypted",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.vidsoft.vidconference",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.vimina.vma",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.visio",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.visionary",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.vividence.scriptfile",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.vocalshaper.vsp4",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.vsf",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.vuq",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.wantverse",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.wap.sic",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.wap.slc",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.wap.wbxml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.wap.wmlc",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.wap.wmlscriptc",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.wasmflow.wafl",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.webturbo",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.wfa.dpp",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.wfa.p2p",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.wfa.wsc",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.windows.devicepairing",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.wiredwebservices.wws",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.wmap",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.wmc",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.wmf.bootstrap",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.wolfram.mathematica",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.wolfram.mathematica.package",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.wolfram.player",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.wordlift",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.wordperfect",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.wqd",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.wrq-hp3000-labelled",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.wt.stf",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.wv.csp+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.wv.csp+wbxml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.wv.ssp+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.xacml+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.xara",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.xarin.cpj",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.xcdn",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.xecrets-encrypted",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.xfdl",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.xfdl.webform",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.xmi+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.xmpie.cpkg",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.xmpie.dpkg",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.xmpie.plan",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.xmpie.ppkg",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.xmpie.xlim",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.yamaha.hv-dic",
+      "kind": "value",
+      "value": "download"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c165ad7a76100ad43450981f63022c56b968710c8ec3f703d85d08b95738153e"
+}

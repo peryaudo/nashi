@@ -1,0 +1,413 @@
+{
+  "probe": "Foundation/URLResponse/plain_iana_media_types_0320",
+  "records": [
+    {
+      "key": "registryLastUpdated",
+      "kind": "value",
+      "value": "2026-12-10"
+    },
+    {
+      "key": "application/msc-mixer+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/msword",
+      "kind": "value",
+      "value": "download.doc"
+    },
+    {
+      "key": "application/mud+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/multipart-core",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/mxf",
+      "kind": "value",
+      "value": "download.mxf"
+    },
+    {
+      "key": "application/n-quads",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/n-triples",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/nasdata",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/news-checkgroups",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/news-groupinfo",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/news-transmission",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/nlsml+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/node",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/nss",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/oauth-authz-req+jwt",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/oblivious-dns-message",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/ocsp-request",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/ocsp-response",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/octet-stream",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/ODA",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/odm+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/ODX",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/oebps-package+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/ogg",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/ohttp-keys",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/opc-nodeset+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/oscore",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/oxps",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/p21",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/p21+zip",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/p2p-overlay+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/parityfec",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/passport",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/patch-ops-error+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/pdf",
+      "kind": "value",
+      "value": "download.pdf"
+    },
+    {
+      "key": "application/PDX",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/pem-certificate-chain",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/pgp-encrypted",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/pgp-keys",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/pgp-signature",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/pidf-diff+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/pidf+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/pkcs10",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/pkcs7-mime",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/pkcs7-signature",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/pkcs8",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/pkcs8-encrypted",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/pkcs12",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/pkix-attr-cert",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/pkix-cert",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/pkix-crl",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/pkix-pkipath",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/pkixcmp",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/pls+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/poc-settings+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/postscript",
+      "kind": "value",
+      "value": "download.ps"
+    },
+    {
+      "key": "application/ppsp-tracker+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/private-token-issuer-directory",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/private-token-request",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/private-token-response",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/problem+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/problem+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/protobuf",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/protobuf+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/provenance+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/provided-claims+jwt",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/prs.alvestrand.titrax-sheet",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/prs.archive-markdown-format",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/prs.bwtc32key",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/prs.cww",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/prs.cyn",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/prs.hpub+zip",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/prs.implied-document+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/prs.implied-executable",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/prs.implied-object+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/prs.implied-object+json-seq",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/prs.implied-object+yaml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/prs.implied-structure",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/prs.ktb+zip",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/prs.mayfile",
+      "kind": "value",
+      "value": "download"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6aadd606dd2d73dca0a8dc71dd65260ec86cc1143a6872b263389eb21ab2bde4"
+}

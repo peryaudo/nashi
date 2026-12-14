@@ -1,0 +1,413 @@
+{
+  "probe": "Foundation/URLResponse/plain_iana_media_types_0960",
+  "records": [
+    {
+      "key": "registryLastUpdated",
+      "kind": "value",
+      "value": "2026-12-10"
+    },
+    {
+      "key": "application/vnd.ffsns",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.fgb",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ficlab.flb+zip",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.fiduswriter.book+zip",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.fiduswriter.template+zip",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.fiduswriter+zip",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.filmit.zfc",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.fints",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.firemonkeys.cloudcell",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.FloGraphIt",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.fluxtime.clip",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.font-fontforge-sfd",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.foritech.container",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.framemaker",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.freelog.comic",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.frogans.fnc",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.frogans.ltf",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.fsc.weblaunch",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.fujifilm.fb.docuworks",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.fujifilm.fb.docuworks.binder",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.fujifilm.fb.docuworks.container",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.fujifilm.fb.jfi+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.fujitsu.oasys",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.fujitsu.oasys2",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.fujitsu.oasys3",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.fujitsu.oasysgp",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.fujitsu.oasysprs",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.fujixerox.ART4",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.fujixerox.ART-EX",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.fujixerox.ddd",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.fujixerox.docuworks",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.fujixerox.docuworks.binder",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.fujixerox.docuworks.container",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.fujixerox.HBPL",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.fut-misnet",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.futoin+cbor",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.futoin+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.fuzzysheet",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.g3pix.g3fc",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ga4gh.passport+jwt",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.genomatix.tuxedo",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.genozip",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.gentics.grd+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.gentoo.catmetadata+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.gentoo.ebuild",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.gentoo.eclass",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.gentoo.gpkg",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.gentoo.manifest",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.gentoo.xpak",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.gentoo.pkgmetadata+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.geo+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.geocube+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.geogebra.file",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.geogebra.pinboard",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.geogebra.slides",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.geogebra.tool",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.geometry-explorer",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.geonext",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.geoplan",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.geospace",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.geovirtuallis.geov+zip",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.gerber",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.globalplatform.card-content-mgt",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.globalplatform.card-content-mgt-response",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.gmx",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.gnu.taler.exchange+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.gnu.taler.merchant+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.godot.project.binary",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.godot.project.text",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.godot.resource.binary",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.godot.resource.text",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.google-earth.kml+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.google-earth.kmz",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.gov.sk.e-form+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.gov.sk.e-form+zip",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.gov.sk.xmldatacontainer+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.gp3",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.gpxsee.map+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.grafeq",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.gridmp",
+      "kind": "value",
+      "value": "download"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9e1fe37c05e5fcb6a4fbea939e221b6e422703317433c13948f22652736f33df"
+}

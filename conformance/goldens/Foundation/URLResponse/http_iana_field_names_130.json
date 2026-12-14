@@ -1,0 +1,663 @@
+{
+  "probe": "Foundation/URLResponse/http_iana_field_names_130",
+  "records": [
+    {
+      "key": "registryLastUpdated",
+      "kind": "value",
+      "value": "2026-11-02"
+    },
+    {
+      "key": "Label",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["label"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["LABEL"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Last-Event-ID",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["last-event-id"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["LAST-EVENT-ID"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Last-Modified",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["Last-Modified"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["Last-Modified"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Link",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["Link"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["Link"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Link-Template",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["link-template"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["LINK-TEMPLATE"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Location",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["Location"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["Location"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Lock-Token",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["lock-token"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["LOCK-TOKEN"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Man",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["man"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["MAN"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Max-Forwards",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["max-forwards"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["MAX-FORWARDS"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Memento-Datetime",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["memento-datetime"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["MEMENTO-DATETIME"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Meter",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["meter"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["METER"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Method-Check",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["method-check"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["METHOD-CHECK"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Method-Check-Expires",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["method-check-expires"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["METHOD-CHECK-EXPIRES"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "MIME-Version",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["mime-version"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["MIME-VERSION"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Negotiate",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["negotiate"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["NEGOTIATE"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "NEL",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["nel"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["NEL"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "No-Vary-Search",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["no-vary-search"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["NO-VARY-SEARCH"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "OData-EntityId",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["odata-entityid"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["ODATA-ENTITYID"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "OData-Isolation",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["odata-isolation"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["ODATA-ISOLATION"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "OData-MaxVersion",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["odata-maxversion"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["ODATA-MAXVERSION"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "OData-Version",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["odata-version"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["ODATA-VERSION"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Opt",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["opt"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["OPT"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Optional-WWW-Authenticate",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["optional-www-authenticate"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["OPTIONAL-WWW-AUTHENTICATE"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Ordering-Type",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["ordering-type"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["ORDERING-TYPE"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Origin",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["Origin"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["Origin"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Origin-Agent-Cluster",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["origin-agent-cluster"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["ORIGIN-AGENT-CLUSTER"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "OSCORE",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["oscore"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["OSCORE"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "OSLC-Core-Version",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["oslc-core-version"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["OSLC-CORE-VERSION"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Overwrite",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["overwrite"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["OVERWRITE"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "P3P",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["p3p"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["P3P"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "PEP",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["pep"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["PEP"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "PEP-Info",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["pep-info"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["PEP-INFO"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Permissions-Policy",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["permissions-policy"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["PERMISSIONS-POLICY"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "PICS-Label",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["pics-label"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["PICS-LABEL"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Ping-From",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["ping-from"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["PING-FROM"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Ping-To",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["ping-to"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["PING-TO"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Position",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["position"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["POSITION"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Pragma",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["Pragma"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["Pragma"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Prefer",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["prefer"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["PREFER"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Preference-Applied",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["preference-applied"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["PREFERENCE-APPLIED"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Priority",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["Priority"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["Priority"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "ProfileObject",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["profileobject"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["PROFILEOBJECT"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Protocol",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["protocol"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["PROTOCOL"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Protocol-Info",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["protocol-info"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["PROTOCOL-INFO"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Protocol-Query",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["protocol-query"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["PROTOCOL-QUERY"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Protocol-Request",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["protocol-request"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["PROTOCOL-REQUEST"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Proxy-Authenticate",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["Proxy-Authenticate"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["Proxy-Authenticate"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Proxy-Authentication-Info",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["Proxy-Authentication-Info"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["Proxy-Authentication-Info"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Proxy-Authorization",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["Proxy-Authorization"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["Proxy-Authorization"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Proxy-Features",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["proxy-features"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["PROXY-FEATURES"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Proxy-Instruction",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["proxy-instruction"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["PROXY-INSTRUCTION"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Proxy-Public-Address",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["proxy-public-address"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["PROXY-PUBLIC-ADDRESS"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Proxy-Status",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["proxy-status"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["PROXY-STATUS"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Public",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["public"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["PUBLIC"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Public-Key-Pins",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["public-key-pins"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["PUBLIC-KEY-PINS"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Public-Key-Pins-Report-Only",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["public-key-pins-report-only"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["PUBLIC-KEY-PINS-REPORT-ONLY"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Range",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["Range"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["Range"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Redirect-Ref",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["redirect-ref"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["REDIRECT-REF"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Referer",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["Referer"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["Referer"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Referer-Root",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["referer-root"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["REFERER-ROOT"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Referrer-Policy",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["referrer-policy"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["REFERRER-POLICY"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Refresh",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["refresh"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["REFRESH"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Repeatability-Client-ID",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["repeatability-client-id"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["REPEATABILITY-CLIENT-ID"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Repeatability-First-Sent",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["repeatability-first-sent"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["REPEATABILITY-FIRST-SENT"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Repeatability-Request-ID",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["repeatability-request-id"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["REPEATABILITY-REQUEST-ID"],
+        "uppercaseLookup": true
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a542a57a39e599ef301e61757f9f19f9f0a86b4a79c669089e6867be5be63c75"
+}

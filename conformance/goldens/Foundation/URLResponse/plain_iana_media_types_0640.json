@@ -1,0 +1,413 @@
+{
+  "probe": "Foundation/URLResponse/plain_iana_media_types_0640",
+  "records": [
+    {
+      "key": "registryLastUpdated",
+      "kind": "value",
+      "value": "2026-12-10"
+    },
+    {
+      "key": "application/vnd.3gpp.seal-store-forward-events-info+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3gpp.seal-ue-config-info+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3gpp.seal-unicast-info+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3gpp.seal-user-profile-info+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3gpp.sms",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3gpp.sms+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3gpp.srvcc-ext+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3gpp.SRVCC-info+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3gpp.state-and-event-info+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3gpp.ussd+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3gpp.vae-info+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3gpp-v2x-local-service-information",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3gpp2.bcmcsinfo+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3gpp2.sms",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3gpp2.tcap",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3gpp.v2x",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3lightssoftware.imagescal",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.3M.Post-it-Notes",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.abdalsecuritygroup.lockbox",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.accpac.simply.aso",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.accpac.simply.imp",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.acm.addressxfer+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.acm.chatbot+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.acucobol",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.acucorp",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.adobe.flash.movie",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.adobe.formscentral.fcdt",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.adobe.fxp",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.adobe.partial-upload",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.adobe.xdp+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.aep+zip",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.aethel.package",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.aether.imp",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.afpc.afplinedata",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.afpc.afplinedata-pagedef",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.afpc.cmoca-cmresource",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.afpc.foca-charset",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.afpc.foca-codedfont",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.afpc.foca-codepage",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.afpc.modca",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.afpc.modca-cmtable",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.afpc.modca-formdef",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.afpc.modca-mediummap",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.afpc.modca-objectcontainer",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.afpc.modca-overlay",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.afpc.modca-pagesegment",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.age",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.agentmug.agent+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.agtp.identity+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.agtp.identity+yaml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ah-barcode",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ahead.space",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.aia",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.airzip.filesecure.azf",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.airzip.filesecure.azs",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.amadeus+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.amazon.mobi8-ebook",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.americandynamics.acc",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.amiga.ami",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.amundsen.maze+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.android.ota",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.anki",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.anser-web-certificate-issue-initiation",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.antix.game-component",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.apache.arrow.file",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.apache.arrow.stream",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.apache.parquet",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.apache.thrift.binary",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.apache.thrift.compact",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.apache.thrift.json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.apexlang",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.api+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.aplextor.warrp+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.apothekende.reservation+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.apple.installer+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.apple.keynote",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.apple.mpegurl",
+      "kind": "value",
+      "value": "download.m3u"
+    },
+    {
+      "key": "application/vnd.apple.numbers",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.apple.pages",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.apple.steering-list",
+      "kind": "value",
+      "value": "download"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b1639c5c09e750a3a4f96e0f15b98b9153bd81c98c5c31af27ac33e932985cea"
+}

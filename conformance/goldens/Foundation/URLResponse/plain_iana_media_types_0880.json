@@ -1,0 +1,413 @@
+{
+  "probe": "Foundation/URLResponse/plain_iana_media_types_0880",
+  "records": [
+    {
+      "key": "registryLastUpdated",
+      "kind": "value",
+      "value": "2026-12-10"
+    },
+    {
+      "key": "application/vnd.dvb.notif-ia-registration-request+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.dvb.notif-ia-registration-response+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.dvb.notif-init+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.dvb.pfr",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.dvb.service",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.dxr",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.dynageo",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.dzr",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.easykaraoke.cdgdownload",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ecip.rlp",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.edulith.edux+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ecdis-update",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.eclipse.ditto+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ecowin.chart",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ecowin.filerequest",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ecowin.fileupdate",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ecowin.series",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ecowin.seriesrequest",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ecowin.seriesupdate",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.efi.img",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.efi.iso",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.eln+zip",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.emclient.accessrequest+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.emilia.authorization-evidence-challenge+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.emirian.blueprint",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.enliven",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.enphase.envoy",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.eprints.data+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.epson.esf",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.epson.msf",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.epson.quickanime",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.epson.salt",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.epson.ssf",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ericsson.quickcall",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.erofs",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.espass-espass+zip",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.eszigno3+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.etsi.aoc+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.etsi.asic-s+zip",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.etsi.asic-e+zip",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.etsi.cug+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.etsi.iptvcommand+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.etsi.iptvdiscovery+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.etsi.iptvprofile+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.etsi.iptvsad-bc+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.etsi.iptvsad-cod+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.etsi.iptvsad-npvr+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.etsi.iptvservice+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.etsi.iptvsync+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.etsi.iptvueprofile+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.etsi.mcid+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.etsi.mheg5",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.etsi.overload-control-policy-dataset+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.etsi.pstn+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.etsi.sci+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.etsi.simservs+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.etsi.timestamp-token",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.etsi.tsl+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.etsi.tsl.der",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.eu.kasparian.car+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.eudora.data",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.evdelion.utlagg+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.evolv.ecig.profile",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.evolv.ecig.settings",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.evolv.ecig.theme",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.excelano.slipcase+zip",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.exstream-empower+zip",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.exstream-package",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ezpix-album",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ezpix-package",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.f-secure.mobile",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.fabylon.book",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.faf+yaml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.fafa+yaml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.fafm+yaml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.fastcopy-disk-image",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.familysearch.gedcom+zip",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.fdsn.mseed",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.fdsn.seed",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.fdsn.stationxml+xml",
+      "kind": "value",
+      "value": "download"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ca5b608315cfad61f62e661abf844ce48cbee3b69b34052c9ce7c99220025c02"
+}

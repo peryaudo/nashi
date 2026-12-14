@@ -1,0 +1,133 @@
+{
+  "probe": "Foundation/URLResponse/plain_iana_media_types_variant_1600",
+  "records": [
+    {
+      "key": "registryLastUpdated",
+      "kind": "value",
+      "value": "2026-12-10"
+    },
+    {
+      "key": "application/vnd.sealed.xls",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/vnd.sigrok.session",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/vnd.sri",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/vnd.syncml.dm.notification",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/vnd.tri.onesource",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/vnd.uplanet.bearer-choice",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/vnd.veraison.nvidia-gpu-evidence+json",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/vnd.wantverse",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/vnd.wolfram.mathematica.package",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/vnd.xmi+xml",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/vnd.yellowriver-custom-menu",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/webpush-options+json",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/xcap-diff+xml",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "application/xv+xml",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "audio/aac",
+      "kind": "value",
+      "value": "payload.aac"
+    },
+    {
+      "key": "audio/dsr-es201108",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "audio/EVRCNW1",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "audio/G726-40",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "audio/MELP",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "audio/PCMA-WB",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "audio/sofa",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "audio/vnd.4SB",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "audio/vnd.dolby.pl2z",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "audio/vnd.opennbs.nbs",
+      "kind": "value",
+      "value": "payload"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "51b29b1de06cfca85946a59aa68e09e33a05648e5f454896827267905e830879"
+}

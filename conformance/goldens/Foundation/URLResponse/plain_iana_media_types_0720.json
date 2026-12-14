@@ -1,0 +1,413 @@
+{
+  "probe": "Foundation/URLResponse/plain_iana_media_types_0720",
+  "records": [
+    {
+      "key": "registryLastUpdated",
+      "kind": "value",
+      "value": "2026-12-10"
+    },
+    {
+      "key": "application/vnd.arastra.swi",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.aristanetworks.swi",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.artisan+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.artsquare",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.as207960.vas.config+jer",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.as207960.vas.config+uper",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.as207960.vas.tap+jer",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.as207960.vas.tap+uper",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.astraea-software.iota",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.audiograph",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.aumtrix.aum",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.autopackage",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.avalon+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.avistar+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.balsamiq.bmml+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.balsamiq.bmpr",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.banana-accounting",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.bbf.usp.error",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.bbf.usp.msg",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.bbf.usp.msg+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.BCG.TrustDeclaration",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.bekitzur-stech+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.belightsoft.lhzd+zip",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.belightsoft.lhzl+zip",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.bint.med-content",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.biopax.rdf+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.blink-idb-value-wrapper",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.blockfact.facts",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.blueice.multipass",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.bluetooth.ep.oob",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.bluetooth.le.oob",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.bmi",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.bpf",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.bpf3",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.businessobjects",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.byu.uapi+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.bzip3",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.c3voc.schedule+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.c3voc.schedule+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.cab-jscript",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.canon-cpdl",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.canon-lips",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.capasystems-pg+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.cel",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.cendio.thinlinc.clientconf",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.century-systems.tcp_stream",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.chemdraw+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.chess-pgn",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.chipnuts.karaoke-mmd",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ciedi",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.cinderella",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.cirpack.isdn-ext",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.citationstyles.style+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.claymore",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.cloanto.rp9",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.clonk.c4group",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.cluetrust.cartomobile-config",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.cluetrust.cartomobile-config-pkg",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.cmmf-configuration-information+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.cmmf-efd+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.cmmf-encoder-configuration+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.cncf.helm.chart.content.v1.tar+gzip",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.cncf.helm.chart.provenance.v1.prov",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.cncf.helm.config.v1+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.codynamicslab.latch",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.codynamicslab.latchdoc",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.coffeescript",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.colabox.fppd+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.collabio.xodocuments.document",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.collabio.xodocuments.document-template",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.collabio.xodocuments.presentation",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.collabio.xodocuments.presentation-template",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.collabio.xodocuments.spreadsheet",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.collabio.xodocuments.spreadsheet-template",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.collection.doc+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.collection+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.collection.next+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.comicbook-rar",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.comicbook+zip",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.commerce-battelle",
+      "kind": "value",
+      "value": "download"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "63fd8be2bf41d42bd02c6cebf7b001d904b984cf89dda077f16d8255988ca54f"
+}

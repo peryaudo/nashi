@@ -1,0 +1,413 @@
+{
+  "probe": "Foundation/URLResponse/plain_iana_media_types_1280",
+  "records": [
+    {
+      "key": "registryLastUpdated",
+      "kind": "value",
+      "value": "2026-12-10"
+    },
+    {
+      "key": "application/vnd.nanorix.auditproof+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.nato.bindingdataobject+cbor",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.nato.bindingdataobject+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.nato.bindingdataobject+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.nato.openxmlformats-package.iepd+zip",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ncd.control",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ncd.reference",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.nearst.inv+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.nebumind.line",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.nervana",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.netfpx",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.neurolanguage.nlu",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ngdtuanh.abook+zip",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ngdtuanh.abookproj+zip",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.nila.protobuf-bundle+zip",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.nimn",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.nintendo.snes.rom",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.nintendo.nitro.rom",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.nitf",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.nnu.profile+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.noblenet-directory",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.noblenet-sealer",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.noblenet-web",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.nokia.catalogs",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.nokia.conml+wbxml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.nokia.conml+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.nokia.iptv.config+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.nokia.iSDS-radio-presets",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.nokia.landmark+wbxml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.nokia.landmark+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.nokia.landmarkcollection+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.nokia.ncd",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.nokia.n-gage.ac+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.nokia.n-gage.data",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.nokia.n-gage.symbian.install",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.nokia.pcd+wbxml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.nokia.pcd+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.nokia.radio-preset",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.nokia.radio-presets",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.nomos+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.novadigm.EDM",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.novadigm.EDX",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.novadigm.EXT",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ntt-local.content-share",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ntt-local.file-transfer",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ntt-local.ogw_remote-access",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ntt-local.sip-ta_remote",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ntt-local.sip-ta_tcp_stream",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.nubaltec.nudoku-game",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.oai.workflows",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.oai.workflows+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.oai.workflows+yaml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.oasis.opendocument.base",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.oasis.opendocument.chart",
+      "kind": "value",
+      "value": "download.odc"
+    },
+    {
+      "key": "application/vnd.oasis.opendocument.chart-template",
+      "kind": "value",
+      "value": "download.otc"
+    },
+    {
+      "key": "application/vnd.oasis.opendocument.database",
+      "kind": "value",
+      "value": "download.odb"
+    },
+    {
+      "key": "application/vnd.oasis.opendocument.formula",
+      "kind": "value",
+      "value": "download.odf"
+    },
+    {
+      "key": "application/vnd.oasis.opendocument.formula-template",
+      "kind": "value",
+      "value": "download.otf"
+    },
+    {
+      "key": "application/vnd.oasis.opendocument.graphics",
+      "kind": "value",
+      "value": "download.odg"
+    },
+    {
+      "key": "application/vnd.oasis.opendocument.graphics-template",
+      "kind": "value",
+      "value": "download.otg"
+    },
+    {
+      "key": "application/vnd.oasis.opendocument.image",
+      "kind": "value",
+      "value": "download.odi"
+    },
+    {
+      "key": "application/vnd.oasis.opendocument.image-template",
+      "kind": "value",
+      "value": "download.oti"
+    },
+    {
+      "key": "application/vnd.oasis.opendocument.presentation",
+      "kind": "value",
+      "value": "download.odp"
+    },
+    {
+      "key": "application/vnd.oasis.opendocument.presentation-template",
+      "kind": "value",
+      "value": "download.otp"
+    },
+    {
+      "key": "application/vnd.oasis.opendocument.spreadsheet",
+      "kind": "value",
+      "value": "download.ods"
+    },
+    {
+      "key": "application/vnd.oasis.opendocument.spreadsheet-template",
+      "kind": "value",
+      "value": "download.ots"
+    },
+    {
+      "key": "application/vnd.oasis.opendocument.text",
+      "kind": "value",
+      "value": "download.odt"
+    },
+    {
+      "key": "application/vnd.oasis.opendocument.text-master",
+      "kind": "value",
+      "value": "download.odm"
+    },
+    {
+      "key": "application/vnd.oasis.opendocument.text-master-template",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.oasis.opendocument.text-template",
+      "kind": "value",
+      "value": "download.ott"
+    },
+    {
+      "key": "application/vnd.oasis.opendocument.text-web",
+      "kind": "value",
+      "value": "download.oth"
+    },
+    {
+      "key": "application/vnd.obn",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ocf+cbor",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.oci.image.manifest.v1+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.oftn.l10n+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.oipf.contentaccessdownload+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.oipf.contentaccessstreaming+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.oipf.cspg-hexbinary",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.oipf.dae.svg+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.oipf.dae.xhtml+xml",
+      "kind": "value",
+      "value": "download"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "872bd0092672a8a23ec84eda384f6b5f68cf977a6b47a80eb9fa2e34dda60e7e"
+}

@@ -1,0 +1,413 @@
+{
+  "probe": "Foundation/URLResponse/plain_iana_media_types_1360",
+  "records": [
+    {
+      "key": "registryLastUpdated",
+      "kind": "value",
+      "value": "2026-12-10"
+    },
+    {
+      "key": "application/vnd.oipf.mippvcontrolmessage+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.oipf.pae.gem",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.oipf.spdiscovery+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.oipf.spdlist+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.oipf.ueprofile+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.oipf.userprofile+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.olpc-sugar",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.oma.bcast.associated-procedure-parameter+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.oma.bcast.drm-trigger+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.oma.bcast.imd+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.oma.bcast.ltkm",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.oma.bcast.notification+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.oma.bcast.provisioningtrigger",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.oma.bcast.sgboot",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.oma.bcast.sgdd+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.oma.bcast.sgdu",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.oma.bcast.simple-symbol-container",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.oma.bcast.smartcard-trigger+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.oma.bcast.sprov+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.oma.bcast.stkm",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.oma.cab-address-book+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.oma.cab-feature-handler+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.oma.cab-pcc+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.oma.cab-subs-invite+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.oma.cab-user-prefs+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.oma.dcd",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.oma.dcdc",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.oma.dd2+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.oma.drm.risd+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.oma.group-usage-list+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.oma.lwm2m+cbor",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.oma.lwm2m+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.oma.lwm2m+tlv",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.oma.pal+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.oma.poc.detailed-progress-report+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.oma.poc.final-report+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.oma.poc.groups+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.oma.poc.invocation-descriptor+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.oma.poc.optimized-progress-report+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.oma.push",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.oma.scidm.messages+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.oma.xcap-directory+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.omads-email+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.omads-file+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.omads-folder+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.omaloc-supl-init",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.oma-scws-config",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.oma-scws-http-request",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.oma-scws-http-response",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.oms.cellular-cose-content+cbor",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.onepager",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.onepagertamp",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.onepagertamx",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.onepagertat",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.onepagertatp",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.onepagertatx",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.onvif.metadata",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ootmm.patch+zip",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.openblox.game-binary",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.openblox.game+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.openeye.oeb",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.openprinttag",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.openstreetmap.data+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.opentimestamps.ots",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.openvpi.dspx+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.openxmlformats-officedocument.custom-properties+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.openxmlformats-officedocument.customXmlProperties+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.openxmlformats-officedocument.drawing+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.openxmlformats-officedocument.drawingml.chart+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.openxmlformats-officedocument.drawingml.chartshapes+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.openxmlformats-officedocument.drawingml.diagramColors+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.openxmlformats-officedocument.drawingml.diagramData+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.openxmlformats-officedocument.drawingml.diagramLayout+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.openxmlformats-officedocument.drawingml.diagramStyle+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.openxmlformats-officedocument.extended-properties+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.openxmlformats-officedocument.presentationml.commentAuthors+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.openxmlformats-officedocument.presentationml.comments+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.openxmlformats-officedocument.presentationml.handoutMaster+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.openxmlformats-officedocument.presentationml.notesMaster+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.openxmlformats-officedocument.presentationml.notesSlide+xml",
+      "kind": "value",
+      "value": "download"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2ff87dea46ad961208b533b95f7a7f6ac94a5ba5f0eb4d080a28a208455c9e9b"
+}

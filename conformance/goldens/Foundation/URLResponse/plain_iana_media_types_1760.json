@@ -1,0 +1,413 @@
+{
+  "probe": "Foundation/URLResponse/plain_iana_media_types_1760",
+  "records": [
+    {
+      "key": "registryLastUpdated",
+      "kind": "value",
+      "value": "2026-12-10"
+    },
+    {
+      "key": "application/vnd.yamaha.hv-script",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.yamaha.hv-voice",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.yamaha.openscoreformat.osfpvg+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.yamaha.openscoreformat",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.yamaha.remote-setup",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.yamaha.smaf-audio",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.yamaha.smaf-phrase",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.yamaha.through-ngn",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.yamaha.tunnel-udpencap",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.yaoweme",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.yellowriver-custom-menu",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.youtube.yt",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.zoho-document.writer",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.zoho-presentation.show",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.zoho.spreadsheetml.sheet",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.zul",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.zzazz.deck+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/voicexml+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/voucher-cms+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/voucher-jws+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vp",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vp+cose",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vp+jwt",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vp+sd-jwt",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vq-rtcpxr",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/wasm",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/watcherinfo+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/webpush-options+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/whoispp-query",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/whoispp-response",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/widget",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/wita",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/wordperfect5.1",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/wsdl+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/wspolicy+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/x-pki-message",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/x-www-form-urlencoded",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/x-x509-ca-cert",
+      "kind": "value",
+      "value": "download.cer"
+    },
+    {
+      "key": "application/x-x509-ca-ra-cert",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/x-x509-next-ca-cert",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/x400-bp",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/xacml+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/xcap-att+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/xcap-caps+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/xcap-diff+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/xcap-el+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/xcap-error+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/xcap-ns+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/xcon-conference-info-diff+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/xcon-conference-info+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/xenc+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/xfdf",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/xhtml+xml",
+      "kind": "value",
+      "value": "download.xhtml"
+    },
+    {
+      "key": "application/xliff+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/xml",
+      "kind": "value",
+      "value": "download.xml"
+    },
+    {
+      "key": "application/xml-dtd",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/xml-external-parsed-entity",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/xml-patch+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/xmpp+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/xop+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/xslt+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/xv+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/yaml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/yang",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/yang-data+cbor",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/yang-data+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/yang-data+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/yang-patch+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/yang-patch+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/yang-sid+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/yin+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/zip",
+      "kind": "value",
+      "value": "download.zip"
+    },
+    {
+      "key": "application/zlib",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/zstd",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/1d-interleaved-parityfec",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/32kadpcm",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/3gpp",
+      "kind": "value",
+      "value": "download.3gp"
+    },
+    {
+      "key": "audio/3gpp2",
+      "kind": "value",
+      "value": "download.3g2"
+    },
+    {
+      "key": "audio/aac",
+      "kind": "value",
+      "value": "download.aac"
+    },
+    {
+      "key": "audio/ac3",
+      "kind": "value",
+      "value": "download.ac3"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cc3bd72dacb21b07a0147772caf3528e669d222b47433d255a4c781a242a8d5a"
+}

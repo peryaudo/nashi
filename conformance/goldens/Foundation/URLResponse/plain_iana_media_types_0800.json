@@ -1,0 +1,413 @@
+{
+  "probe": "Foundation/URLResponse/plain_iana_media_types_0800",
+  "records": [
+    {
+      "key": "registryLastUpdated",
+      "kind": "value",
+      "value": "2026-12-10"
+    },
+    {
+      "key": "application/vnd.commonspace",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.coreos.ignition+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.cosmocaller",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.contact.cmsg",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.crick.clicker",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.crick.clicker.keyboard",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.crick.clicker.palette",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.crick.clicker.template",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.crick.clicker.wordbank",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.criticaltools.wbs+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.cryptii.pipe+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.crypto-shade-file",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.cryptomator.encrypted",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.cryptomator.vault",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ctc-posml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.ctct.ws+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.cups-pdf",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.cups-postscript",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.cups-ppd",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.cups-raster",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.cups-raw",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.curl",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.cxtf",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.cxzip",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.cyan.dean.root+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.cybank",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.cyclonedx+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.cyclonedx+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.d2l.coursepackage1p0+zip",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.d3m-dataset",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.d3m-problem",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.dai",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.dart",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.data-vision.rdz",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.datalog",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.datapackage+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.dataresource+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.dbf",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.dcmp+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.debian.binary-package",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.dece.data",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.dece.ttml+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.dece.unspecified",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.dece.zip",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.deckyard.deck",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.denovo.fcselayout-link",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.desmume.movie",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.deut+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.dgl",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.digitalstack.document+zip",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.dir-bi.plate-dl-nosuffix",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.dm.delegation+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.dna",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.document+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.dolby.mobile.1",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.dolby.mobile.2",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.doremir.scorecloud-binary-document",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.dpgraph",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.drawoble.drawing+zip",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.dreamfactory",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.drive+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.dtg.local",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.dtg.local.flash",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.dtg.local.html",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.dvb.ait",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.dvb.dash-playlist+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.dvb.dvbisl+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.dvb.dvbj",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.dvb.esgcontainer",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.dvb.ipdcdftnotifaccess",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.dvb.ipdcesgaccess",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.dvb.ipdcesgaccess2",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.dvb.ipdcesgpdd",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.dvb.ipdcroaming",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.dvb.iptv.alfec-base",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.dvb.iptv.alfec-enhancement",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.dvb.notif-aggregate-root+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.dvb.notif-container+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.dvb.notif-generic+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.dvb.notif-ia-msglist+xml",
+      "kind": "value",
+      "value": "download"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "16e619b1010a7e0e6edcc8436fddc572c8e0916fa024940922152fe739eb1e46"
+}

@@ -1,0 +1,203 @@
+{
+  "probe": "Foundation/URLResponse/http_iana_field_names_variant_1",
+  "records": [
+    {
+      "key": "registryLastUpdated",
+      "kind": "value",
+      "value": "2026-11-02"
+    },
+    {
+      "key": "Label",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["label"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["LABEL"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Man",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["man"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["MAN"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Negotiate",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["negotiate"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["NEGOTIATE"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Opt",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["opt"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["OPT"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Overwrite",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["overwrite"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["OVERWRITE"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Ping-To",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["ping-to"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["PING-TO"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Protocol",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["protocol"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["PROTOCOL"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Proxy-Features",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["proxy-features"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["PROXY-FEATURES"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Range",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["Range"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["Range"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Repeatability-First-Sent",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["repeatability-first-sent"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["REPEATABILITY-FIRST-SENT"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Safe",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["safe"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["SAFE"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Sec-Fetch-User",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["sec-fetch-user"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["SEC-FETCH-USER"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Sec-WebSocket-Protocol",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["Sec-WebSocket-Protocol"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["Sec-WebSocket-Protocol"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Set-Txn",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["set-txn"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["SET-TXN"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Strict-Transport-Security",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["Strict-Transport-Security"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["Strict-Transport-Security"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Timing-Allow-Origin",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["timing-allow-origin"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["TIMING-ALLOW-ORIGIN"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Unencoded-Digest",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["unencoded-digest"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["UNENCODED-DIGEST"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "Vary",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["Vary"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["Vary"],
+        "uppercaseLookup": true
+      }
+    },
+    {
+      "key": "WWW-Authenticate",
+      "kind": "value",
+      "value": {
+        "lowercaseKeys": ["Www-Authenticate"],
+        "lowercaseLookup": true,
+        "uppercaseKeys": ["Www-Authenticate"],
+        "uppercaseLookup": true
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a5149ef6c6b0ade378a86e321512914593a12dcae09527cc84e22c1237df980e"
+}

@@ -1,0 +1,413 @@
+{
+  "probe": "Foundation/URLResponse/plain_iana_media_types_0000",
+  "records": [
+    {
+      "key": "registryLastUpdated",
+      "kind": "value",
+      "value": "2026-12-10"
+    },
+    {
+      "key": "application/1d-interleaved-parityfec",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/3gpdash-qoe-report+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/3gpp-ims+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/3gpp-mbs-object-manifest+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/3gpp-mbs-user-service-descriptions+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/3gpp-media-delivery-metrics-report+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/3gppHal+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/3gppHalForms+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/aas+zip",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/A2L",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/ace-groupcomm+cbor",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/ace-trl+cbor",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/ace+cbor",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/ace+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/activemessage",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/activity+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/aif+cbor",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/aif+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/alto-cdni+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/alto-cdnifilter+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/alto-costmap+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/alto-costmapfilter+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/alto-directory+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/alto-endpointprop+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/alto-endpointpropparams+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/alto-endpointcost+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/alto-endpointcostparams+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/alto-error+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/alto-networkmapfilter+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/alto-networkmap+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/alto-propmap+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/alto-propmapparams+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/alto-tips+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/alto-tipsparams+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/alto-updatestreamcontrol+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/alto-updatestreamparams+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/AML",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/andrew-inset",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/applefile",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/asyncapi+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/asyncapi+yaml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/at+jwt",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/ATF",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/ATFX",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/atom+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/atomcat+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/atomdeleted+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/atomicmail",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/atomsvc+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/atsc-dwd+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/atsc-dynamic-event-message",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/atsc-held+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/atsc-rdt+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/atsc-rsat+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/ATXML",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/auth-policy+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/automationml-aml+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/automationml-amlx+zip",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/bacnet-xdd+zip",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/batch-SMTP",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/beep+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/bufr",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/c2pa",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/calendar+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/calendar+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/call-completion",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/CALS-1840",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/captive+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/cbor",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/cbor-seq",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/cccex",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/ccmp+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/ccxml+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/cda+xml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/CDFX+XML",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/cdmi-capability",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/cdmi-container",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/cdmi-domain",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/cdmi-object",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/cdmi-queue",
+      "kind": "value",
+      "value": "download"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d02650451961f4fc72075143b411b169aa40d1c58ad62d4d3883d435efad5367"
+}

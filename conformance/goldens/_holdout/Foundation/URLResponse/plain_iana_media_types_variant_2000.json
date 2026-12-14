@@ -1,0 +1,133 @@
+{
+  "probe": "Foundation/URLResponse/plain_iana_media_types_variant_2000",
+  "records": [
+    {
+      "key": "registryLastUpdated",
+      "kind": "value",
+      "value": "2026-12-10"
+    },
+    {
+      "key": "font/collection",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "image/dpx",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "image/jp2",
+      "kind": "value",
+      "value": "payload.jp2"
+    },
+    {
+      "key": "image/png",
+      "kind": "value",
+      "value": "payload.png"
+    },
+    {
+      "key": "image/vnd.dxf",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "image/vnd.sealedmedia.softseal.gif",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "message/example",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "message/s-http",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "model/step",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "model/vnd.mts",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "model/x3d+xml",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "multipart/x-mixed-replace",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "text/flexfec",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "text/prs.lines.tag",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "text/spdx",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "text/vnd.esmertec.theme-descriptor",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "text/vnd.IPTC.NewsML",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "text/vnd.wap.si",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "video/DV",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "video/jpeg2000",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "video/parityfec",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "video/vnd.dece.hd",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "video/vnd.iptvforum.ttsmpeg2",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "video/vnd.youtube.yt",
+      "kind": "value",
+      "value": "payload"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "041758eef8f409536d54158130d682218c7eb650b9ddb8e755d4093a7cc59d67"
+}

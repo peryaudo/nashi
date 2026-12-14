@@ -1,0 +1,413 @@
+{
+  "probe": "Foundation/URLResponse/plain_iana_media_types_1840",
+  "records": [
+    {
+      "key": "registryLastUpdated",
+      "kind": "value",
+      "value": "2026-12-10"
+    },
+    {
+      "key": "audio/AMR",
+      "kind": "value",
+      "value": "download.amr"
+    },
+    {
+      "key": "audio/AMR-WB",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/amr-wb+",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/aptx",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/asc",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/ATRAC-ADVANCED-LOSSLESS",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/ATRAC-X",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/ATRAC3",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/basic",
+      "kind": "value",
+      "value": "download.au"
+    },
+    {
+      "key": "audio/BV16",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/BV32",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/clearmode",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/CN",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/DAT12",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/dls",
+      "kind": "value",
+      "value": "download.dls"
+    },
+    {
+      "key": "audio/dsr-es201108",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/dsr-es202050",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/dsr-es202211",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/dsr-es202212",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/DV",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/DVI4",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/eac3",
+      "kind": "value",
+      "value": "download.eac3"
+    },
+    {
+      "key": "audio/encaprtp",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/EVRC",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/EVRC-QCP",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/EVRC0",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/EVRC1",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/EVRCB",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/EVRCB0",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/EVRCB1",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/EVRCNW",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/EVRCNW0",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/EVRCNW1",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/EVRCWB",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/EVRCWB0",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/EVRCWB1",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/EVS",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/example",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/flac",
+      "kind": "value",
+      "value": "download.flac"
+    },
+    {
+      "key": "audio/flexfec",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/fwdred",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/G711-0",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/G719",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/G7221",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/G722",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/G723",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/G726-16",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/G726-24",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/G726-32",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/G726-40",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/G728",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/G729",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/G7291",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/G729D",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/G729E",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/GSM",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/GSM-EFR",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/GSM-HR-08",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/iLBC",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/ip-mr_v2.5",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/L8",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/L16",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/L20",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/L24",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/LPC",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/matroska",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/MELP",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/MELP600",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/MELP1200",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/MELP2400",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/mhas",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/midi-clip",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/mobile-xmf",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/MPA",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/mp4",
+      "kind": "value",
+      "value": "download.mp4"
+    },
+    {
+      "key": "audio/MP4A-LATM",
+      "kind": "value",
+      "value": "download.mp4"
+    },
+    {
+      "key": "audio/mpa-robust",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/mpeg",
+      "kind": "value",
+      "value": "download.mp3"
+    },
+    {
+      "key": "audio/mpeg4-generic",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/ogg",
+      "kind": "value",
+      "value": "download.ogg"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8bc250fac5f4205a2b5c578ac3f9c639798d74fb7a2462dcc89d2d34a7e62648"
+}

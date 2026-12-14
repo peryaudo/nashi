@@ -1,0 +1,413 @@
+{
+  "probe": "Foundation/URLResponse/plain_iana_media_types_2000",
+  "records": [
+    {
+      "key": "registryLastUpdated",
+      "kind": "value",
+      "value": "2026-12-10"
+    },
+    {
+      "key": "font/collection",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "font/otf",
+      "kind": "value",
+      "value": "download.otf"
+    },
+    {
+      "key": "font/sfnt",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "font/ttf",
+      "kind": "value",
+      "value": "download.ttf"
+    },
+    {
+      "key": "font/woff",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "font/woff2",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "haptics/ivs",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "haptics/hjif",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "haptics/hmpg",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "image/aces",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "image/apng",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "image/avci",
+      "kind": "value",
+      "value": "download.avci"
+    },
+    {
+      "key": "image/avcs",
+      "kind": "value",
+      "value": "download.avcs"
+    },
+    {
+      "key": "image/avif",
+      "kind": "value",
+      "value": "download.avif"
+    },
+    {
+      "key": "image/bmp",
+      "kind": "value",
+      "value": "download.bmp"
+    },
+    {
+      "key": "image/cgm",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "image/dicom-rle",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "image/dpx",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "image/emf",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "image/example",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "image/fits",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "image/g3fax",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "image/gif",
+      "kind": "value",
+      "value": "download.gif"
+    },
+    {
+      "key": "image/heic",
+      "kind": "value",
+      "value": "download.heic"
+    },
+    {
+      "key": "image/heic-sequence",
+      "kind": "value",
+      "value": "download.heics"
+    },
+    {
+      "key": "image/heif",
+      "kind": "value",
+      "value": "download.heif"
+    },
+    {
+      "key": "image/heif-sequence",
+      "kind": "value",
+      "value": "download.heifs"
+    },
+    {
+      "key": "image/hej2k",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "image/hsj2",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "image/ief",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "image/j2c",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "image/jaii",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "image/jais",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "image/jls",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "image/jp2",
+      "kind": "value",
+      "value": "download.jp2"
+    },
+    {
+      "key": "image/jpeg",
+      "kind": "value",
+      "value": "download.jpeg"
+    },
+    {
+      "key": "image/jph",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "image/jphc",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "image/jpm",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "image/jpx",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "image/jxl",
+      "kind": "value",
+      "value": "download.jxl"
+    },
+    {
+      "key": "image/jxr",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "image/jxrA",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "image/jxrS",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "image/jxs",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "image/jxsc",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "image/jxsi",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "image/jxss",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "image/ktx",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "image/ktx2",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "image/naplps",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "image/png",
+      "kind": "value",
+      "value": "download.png"
+    },
+    {
+      "key": "image/prs.aimg",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "image/prs.btif",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "image/prs.pti",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "image/pwg-raster",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "image/svg+xml",
+      "kind": "value",
+      "value": "download.svg"
+    },
+    {
+      "key": "image/t38",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "image/tiff",
+      "kind": "value",
+      "value": "download.tiff"
+    },
+    {
+      "key": "image/tiff-fx",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "image/vnd.adobe.photoshop",
+      "kind": "value",
+      "value": "download.psd"
+    },
+    {
+      "key": "image/vnd.airzip.accelerator.azv",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "image/vnd.blockfact.facti",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "image/vnd.clip",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "image/vnd.cns.inf2",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "image/vnd.dece.graphic",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "image/vnd.djvu",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "image/vnd.dwg",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "image/vnd.dxf",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "image/vnd.dvb.subtitle",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "image/vnd.fastbidsheet",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "image/vnd.fpx",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "image/vnd.fst",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "image/vnd.fujixerox.edmics-mmr",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "image/vnd.fujixerox.edmics-rlc",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "image/vnd.globalgraphics.pgb",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "image/vnd.imgformats.ssimf",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "image/vnd.microsoft.icon",
+      "kind": "value",
+      "value": "download.ico"
+    },
+    {
+      "key": "image/vnd.mix",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "image/vnd.ms-modi",
+      "kind": "value",
+      "value": "download"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "be5a39949006906b14820d897d42e773d22a7f3a9e6da4158d2e8dd6a3d775a3"
+}
