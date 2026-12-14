@@ -927,6 +927,9 @@ and [SF] (`String+SortComparator.swift`, `SortDescriptor.swift`).
   `explicit_posix_string_standard_forced_ordering`, and
   `explicit_posix_nsstring_standard_width_ordering`. The holdout covers the same width,
   case and leading-zero comparisons through the same API entry points with different inputs.
+- The target judge rejected the `locale:` argument of
+  `NSString.compare(_:options:range:locale:)` in the explicit-locale probe.
+  The comparison needs a target overload that accepts a locale before the result can be judged.
 - Rule once answered. Under (a), Nashi uses one collation rule for `en_US_POSIX`, whether the
   locale is `current` or explicit. The three `Foundation/SortDescriptor` probes pass as on `main`
   with no change specific to the current locale. Under (b), the implementation reproduces the
