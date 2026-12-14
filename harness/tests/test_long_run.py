@@ -953,7 +953,7 @@ class CodexSessionCheckTest(unittest.TestCase):
             """if Path.cwd().name.startswith("codex-resume-check-"):
     assert "--json" in args
     schema = json.loads(Path(args[args.index("--output-schema") + 1]).read_text())
-    assert set(schema["required"]) == {"summary", "probeFindings", "areas", "cappedCommand"}
+    assert set(schema["required"]) == {"summary", "probeFindings", "areas", "cappedCommand", "unmet"}
     cwd = Path.cwd()
     assert cwd == Path(args[args.index("-C") + 1])
     assert cwd.parent == root / ".harness" and cwd.name.startswith("codex-resume-check-")
@@ -986,7 +986,7 @@ class CodexSessionCheckTest(unittest.TestCase):
         assert case == "resume-refused"
         answer = transcript.read_text()
     Path(args[args.index("-o") + 1]).write_text(json.dumps(
-        dict(summary=answer, probeFindings=[], areas=[], cappedCommand="")))
+        dict(summary=answer, probeFindings=[], areas=[], cappedCommand="", unmet="")))
     sys.exit(0)
 assert "--json" in args"""))
 
