@@ -370,20 +370,20 @@ Date pair at the positional mask boundary. After the crash recorded below,
 
 ## Additional oracle sweeps
 
-- `names_brief_locale_inventory_*` and `names_short_locale_inventory_*` partition
-  `NSLocale.availableLocaleIdentifiers` into 32 shards per style. Each records its
-  identifier list, count list, and complete single-unit strings for all seven units.
-  Counts include zero, every integer from 1 to 25, samples around 100 and 111,
-  and one and two million. The two inventories each record 1,040 identifiers,
-  including all 1,034 identifiers returned by the pinned ICU's
-  `uloc_getAvailable`. For example, the brief and short shard 00 goldens both
-  put a space in Afrikaans `1 j.` for one year. The outputs do not identify
-  plural categories or establish that each reachable category survives the
-  formatter's component bounds. Brief compaction still uses the ICU narrow
-  pattern rule described above. Short uses the pinned ICU short patterns.
-  Running the inventory on the target currently requires a shared input list
-  in the probes, because `NSLocale.availableLocaleIdentifiers` is absent from
-  the target API catalog.
+- `names_brief_locale_inventory_*` and `names_short_locale_inventory_*` fix the
+  32 locale shards to the identifier arrays from the initial simulator runs.
+  Each style uses the same 1,040 identifiers, including all 1,034 identifiers
+  returned by pinned ICU's `uloc_getAvailable`. Each shard records the counts
+  and complete single-unit strings for all seven units. For example, the two
+  shard 00 goldens put a space in Afrikaans `1 j.` for one year.
+- `lists_locale_inventory_*` uses the same locale shards for brief and short.
+  Each key identifies a style and a consecutive run of two, three, or four of
+  the seven units. The final component is 1, 2, or 3, with earlier components
+  fixed at 3. The 1 and 2 inputs exercise locales that can omit the number,
+  while 3 provides a numeric comparison. The masks include mixed date and
+  clock units and both clock and date endings. The strings preserve the exact
+  separator and directional control characters. The area also has holdout
+  coverage for brief and short list joining under `conformance/holdout/`.
 - `collapses_hebrew_month_day_*` covers every reference day of each month in
   Hebrew years 5782–5784. At each reference it records the elapsed day offsets
   from the reference to the first month boundary, the second boundary reached
@@ -404,15 +404,56 @@ Date pair at the positional mask boundary. After the crash recorded below,
   The Gregorian sweeps use GMT, Los Angeles and Lord Howe so the window rules
   can be compared across month and year lengths and across clock changes.
 
+## Integer plural coverage for brief and short
+
+The simulator's initial inventory goldens show the rendered integer. The
+year labels render both million-count inputs as 504,712 across the inventory.
+Month, week, day, hour, minute, and second retain both million-count inputs.
+For the audit, read decimal digits from the strings regardless of script and
+use the input count for a numberless zero, singular, or dual label. Classify
+those integers using the toolchain ICU cardinal rules pinned by ADR-0041.
+The category names describe pinned ICU's choice for the observed counts.
+The formatter strings are the simulator observation.
+
+For plain integers the fraction and compact-decimal operands are zero. The
+periodic rules use residues of 10, 100, or 1,000, with wider clauses for
+Cornish dual forms and the million-multiple rules. The additional wider
+Cornish dual clauses add values to a category already reached at 2. The
+first positive million multiple is outside the observed year bound.
+The other reachable integer categories have witnesses among the ordinary
+counts. Decimal-only categories, such as Russian `other`, are outside
+this integer comparison.
+
+The table groups all 1,040 inputs by their reachable category sets, ordered
+within each cell alphabetically. The second scope applies separately to each
+of the six units. Both styles have at least one existing oracle witness for
+each locale, unit, and reachable category in the table, so this audit found
+no missing category witnesses.
+
+| Categories | Year locale count | Each other unit locale count |
+| --- | ---: | ---: |
+| few, many, one | 13 | 13 |
+| few, many, one, other, two | 5 | 7 |
+| few, many, one, other, two, zero | 33 | 33 |
+| few, one, other | 33 | 33 |
+| few, one, other, two | 12 | 10 |
+| many, one, other | 0 | 124 |
+| one, other | 618 | 494 |
+| one, other, two | 17 | 17 |
+| one, other, zero | 10 | 10 |
+| other | 299 | 299 |
+
+For example, Arabic has all six categories, with witnesses at 0, 1, 2, 3,
+11, and 100. Breton gains `many` at one million for units other than year.
+Catalan and the other locales with the plain million-multiple `many` rule
+have `one` and `other` in year, and gain `many` in the other units.
+
 ## Not probed
 
-- Brief and short list separators and isolation across the pinned locale
-  inventory. Use pairs and lists of three or more labels, with final numeric
-  and numberless forms and input units whose labels fall back to another
-  script. Include the other text styles for the list comparison. For single
-  labels, identify the reachable integer plural categories for each locale
-  and unit after component bounds, and record witnesses for any categories
-  missing from the current sweeps. Arbitrary locale keywords remain open.
+- Locale-inventory lists in the remaining text styles and arbitrary locale
+  keywords. The list inputs exercise script fallback where the formatter
+  produces it. The inventory does not establish which labels fall back in
+  every unit combination.
 - A general collapse rule over calendar, reference date, time zone and unit set. For
   month/day the implementation infers windows of one seventh and one fourteenth of the
   next month outside the Hebrew calendar. For Hebrew it uses the opening three

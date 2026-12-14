@@ -13,10 +13,14 @@ func probe_Foundation_DateComponentsFormatter_names_brief_locale_inventory_31(_ 
         ("minute", .minute, \DateComponents.minute),
         ("second", .second, \DateComponents.second),
     ]
-    // Sort before partitioning so the inventory's enumeration order has no effect.
-    let ids = Set(NSLocale.availableLocaleIdentifiers).sorted().enumerated().compactMap { index, id in
-        index % 32 == 31 ? id : nil
-    }
+    let ids = [
+        "ar_OM", "ber", "byn", "cv", "ebu_KE", "en_CK",
+        "en_IE", "en_NG", "en_TO", "es_BZ", "es_US", "ff_Latn_GH",
+        "fr_FR", "fur", "haw", "io", "kde", "kok_Latn_IN",
+        "lag_TZ", "mai", "moh", "nds_DE", "nv_US", "ps",
+        "rm_CH", "sc", "sl", "st", "th", "uk_UA",
+        "wae_CH", "zh",
+    ]
     r.record("counts", counts)
     r.record("localeIdentifiers", ids)
     var calendar = Calendar(identifier: .gregorian)
