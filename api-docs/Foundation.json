@@ -115940,6 +115940,600 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/propertylistdecoder",
       "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "URLProtocol",
+      "kind": "class",
+      "declaration": "class URLProtocol",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlprotocol",
+      "area": "Foundation/URLProtocol",
+      "compileProbe": "Foundation/URLProtocol/compile_type_URLProtocol"
+    },
+    {
+      "name": "URLProtocol:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension URLProtocol : CVarArg",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlprotocol",
+      "area": "Foundation/URLProtocol",
+      "compileProbe": "Foundation/URLProtocol/compile_conf_URLProtocol_CVarArg"
+    },
+    {
+      "name": "URLProtocol:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension URLProtocol : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlprotocol",
+      "area": "Foundation/URLProtocol",
+      "compileProbe": "Foundation/URLProtocol/compile_conf_URLProtocol_CustomDebugStringConvertible"
+    },
+    {
+      "name": "URLProtocol:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension URLProtocol : CustomStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlprotocol",
+      "area": "Foundation/URLProtocol",
+      "compileProbe": "Foundation/URLProtocol/compile_conf_URLProtocol_CustomStringConvertible"
+    },
+    {
+      "name": "URLProtocol:Equatable",
+      "kind": "conformance",
+      "declaration": "extension URLProtocol : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlprotocol",
+      "area": "Foundation/URLProtocol",
+      "compileProbe": "Foundation/URLProtocol/compile_conf_URLProtocol_Equatable"
+    },
+    {
+      "name": "URLProtocol:Hashable",
+      "kind": "conformance",
+      "declaration": "extension URLProtocol : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlprotocol",
+      "area": "Foundation/URLProtocol",
+      "compileProbe": "Foundation/URLProtocol/compile_conf_URLProtocol_Hashable"
+    },
+    {
+      "name": "URLProtocol:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension URLProtocol : NSObjectProtocol",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlprotocol",
+      "area": "Foundation/URLProtocol",
+      "compileProbe": "Foundation/URLProtocol/compile_conf_URLProtocol_NSObjectProtocol"
+    },
+    {
+      "name": "URLProtocol.init(request:cachedResponse:client:)",
+      "kind": "init",
+      "declaration": "init(request: URLRequest, cachedResponse: CachedURLResponse?, client: (any URLProtocolClient)?)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlprotocol/init(request:cachedresponse:client:)",
+      "area": "Foundation/URLProtocol",
+      "compileProbe": "Foundation/URLProtocol/compile_URLProtocol_init_request_cachedResponse_client"
+    },
+    {
+      "name": "URLProtocol.init(task:cachedResponse:client:)",
+      "kind": "init",
+      "declaration": "convenience init(task: URLSessionTask, cachedResponse: CachedURLResponse?, client: (any URLProtocolClient)?)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlprotocol/init(task:cachedresponse:client:)",
+      "area": "Foundation/URLProtocol",
+      "compileProbe": "Foundation/URLProtocol/compile_URLProtocol_init_task_cachedResponse_client"
+    },
+    {
+      "name": "URLProtocol.registerClass(_:)",
+      "kind": "method",
+      "declaration": "class func registerClass(_ protocolClass: AnyClass) -> Bool",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlprotocol/registerclass(_:)",
+      "area": "Foundation/URLProtocol",
+      "compileProbe": "Foundation/URLProtocol/compile_URLProtocol_registerClass"
+    },
+    {
+      "name": "URLProtocol.unregisterClass(_:)",
+      "kind": "method",
+      "declaration": "class func unregisterClass(_ protocolClass: AnyClass)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlprotocol/unregisterclass(_:)",
+      "area": "Foundation/URLProtocol",
+      "compileProbe": "Foundation/URLProtocol/compile_URLProtocol_unregisterClass"
+    },
+    {
+      "name": "URLProtocol.canInit(with:)",
+      "kind": "method",
+      "declaration": "class func canInit(with request: URLRequest) -> Bool",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlprotocol/caninit(with:)-76brg",
+      "area": "Foundation/URLProtocol",
+      "compileProbe": "Foundation/URLProtocol/compile_URLProtocol_canInit_request"
+    },
+    {
+      "name": "URLProtocol.canInit(with:)",
+      "kind": "method",
+      "declaration": "class func canInit(with task: URLSessionTask) -> Bool",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlprotocol/caninit(with:)-18gbo",
+      "area": "Foundation/URLProtocol",
+      "compileProbe": "Foundation/URLProtocol/compile_URLProtocol_canInit_task"
+    },
+    {
+      "name": "URLProtocol.property(forKey:in:)",
+      "kind": "method",
+      "declaration": "class func property(forKey key: String, in request: URLRequest) -> Any?",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlprotocol/property(forkey:in:)",
+      "area": "Foundation/URLProtocol",
+      "compileProbe": "Foundation/URLProtocol/compile_URLProtocol_property_forKey_in"
+    },
+    {
+      "name": "URLProtocol.setProperty(_:forKey:in:)",
+      "kind": "method",
+      "declaration": "class func setProperty(_ value: Any, forKey key: String, in request: NSMutableURLRequest)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlprotocol/setproperty(_:forkey:in:)",
+      "area": "Foundation/URLProtocol",
+      "compileProbe": "Foundation/URLProtocol/compile_URLProtocol_setProperty_forKey_in"
+    },
+    {
+      "name": "URLProtocol.removeProperty(forKey:in:)",
+      "kind": "method",
+      "declaration": "class func removeProperty(forKey key: String, in request: NSMutableURLRequest)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlprotocol/removeproperty(forkey:in:)",
+      "area": "Foundation/URLProtocol",
+      "compileProbe": "Foundation/URLProtocol/compile_URLProtocol_removeProperty_forKey_in"
+    },
+    {
+      "name": "URLProtocol.canonicalRequest(for:)",
+      "kind": "method",
+      "declaration": "class func canonicalRequest(for request: URLRequest) -> URLRequest",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlprotocol/canonicalrequest(for:)",
+      "area": "Foundation/URLProtocol",
+      "compileProbe": "Foundation/URLProtocol/compile_URLProtocol_canonicalRequest"
+    },
+    {
+      "name": "URLProtocol.requestIsCacheEquivalent(_:to:)",
+      "kind": "method",
+      "declaration": "class func requestIsCacheEquivalent(_ a: URLRequest, to b: URLRequest) -> Bool",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlprotocol/requestiscacheequivalent(_:to:)",
+      "area": "Foundation/URLProtocol",
+      "compileProbe": "Foundation/URLProtocol/compile_URLProtocol_requestIsCacheEquivalent"
+    },
+    {
+      "name": "URLProtocol.startLoading()",
+      "kind": "method",
+      "declaration": "func startLoading()",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlprotocol/startloading()",
+      "area": "Foundation/URLProtocol",
+      "compileProbe": "Foundation/URLProtocol/compile_URLProtocol_startLoading"
+    },
+    {
+      "name": "URLProtocol.stopLoading()",
+      "kind": "method",
+      "declaration": "func stopLoading()",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlprotocol/stoploading()",
+      "area": "Foundation/URLProtocol",
+      "compileProbe": "Foundation/URLProtocol/compile_URLProtocol_stopLoading"
+    },
+    {
+      "name": "URLProtocol.cachedResponse",
+      "kind": "property",
+      "declaration": "@NSCopying var cachedResponse: CachedURLResponse? { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlprotocol/cachedresponse",
+      "area": "Foundation/URLProtocol",
+      "compileProbe": "Foundation/URLProtocol/compile_URLProtocol_cachedResponse"
+    },
+    {
+      "name": "URLProtocol.client",
+      "kind": "property",
+      "declaration": "var client: (any URLProtocolClient)? { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlprotocol/client",
+      "area": "Foundation/URLProtocol",
+      "compileProbe": "Foundation/URLProtocol/compile_URLProtocol_client"
+    },
+    {
+      "name": "URLProtocol.request",
+      "kind": "property",
+      "declaration": "var request: URLRequest { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlprotocol/request",
+      "area": "Foundation/URLProtocol",
+      "compileProbe": "Foundation/URLProtocol/compile_URLProtocol_request"
+    },
+    {
+      "name": "URLProtocol.task",
+      "kind": "property",
+      "declaration": "@NSCopying var task: URLSessionTask? { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlprotocol/task",
+      "area": "Foundation/URLProtocol",
+      "compileProbe": "Foundation/URLProtocol/compile_URLProtocol_task"
+    },
+    {
+      "name": "URLProtocolClient",
+      "kind": "protocol",
+      "declaration": "protocol URLProtocolClient : NSObjectProtocol, Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlprotocolclient",
+      "area": "Foundation/URLProtocol",
+      "compileProbe": "Foundation/URLProtocol/compile_type_URLProtocolClient"
+    },
+    {
+      "name": "URLProtocolClient.urlProtocol(_:didReceive:cacheStoragePolicy:)",
+      "kind": "method",
+      "declaration": "func urlProtocol(_ protocol: URLProtocol, didReceive response: URLResponse, cacheStoragePolicy policy: URLCache.StoragePolicy)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlprotocolclient/urlprotocol(_:didreceive:cachestoragepolicy:)",
+      "area": "Foundation/URLProtocol",
+      "compileProbe": "Foundation/URLProtocol/compile_URLProtocolClient_didReceive_cacheStoragePolicy"
+    },
+    {
+      "name": "URLProtocolClient.urlProtocol(_:wasRedirectedTo:redirectResponse:)",
+      "kind": "method",
+      "declaration": "func urlProtocol(_ protocol: URLProtocol, wasRedirectedTo request: URLRequest, redirectResponse: URLResponse)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlprotocolclient/urlprotocol(_:wasredirectedto:redirectresponse:)",
+      "area": "Foundation/URLProtocol",
+      "compileProbe": "Foundation/URLProtocol/compile_URLProtocolClient_wasRedirectedTo"
+    },
+    {
+      "name": "URLProtocolClient.urlProtocol(_:cachedResponseIsValid:)",
+      "kind": "method",
+      "declaration": "func urlProtocol(_ protocol: URLProtocol, cachedResponseIsValid cachedResponse: CachedURLResponse)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlprotocolclient/urlprotocol(_:cachedresponseisvalid:)",
+      "area": "Foundation/URLProtocol",
+      "compileProbe": "Foundation/URLProtocol/compile_URLProtocolClient_cachedResponseIsValid"
+    },
+    {
+      "name": "URLProtocolClient.urlProtocol(_:didCancel:)",
+      "kind": "method",
+      "declaration": "func urlProtocol(_ protocol: URLProtocol, didCancel challenge: URLAuthenticationChallenge)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlprotocolclient/urlprotocol(_:didcancel:)",
+      "area": "Foundation/URLProtocol",
+      "compileProbe": "Foundation/URLProtocol/compile_URLProtocolClient_didCancel"
+    },
+    {
+      "name": "URLProtocolClient.urlProtocol(_:didReceive:)",
+      "kind": "method",
+      "declaration": "func urlProtocol(_ protocol: URLProtocol, didReceive challenge: URLAuthenticationChallenge)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlprotocolclient/urlprotocol(_:didreceive:)",
+      "area": "Foundation/URLProtocol",
+      "compileProbe": "Foundation/URLProtocol/compile_URLProtocolClient_didReceive_challenge"
+    },
+    {
+      "name": "URLProtocolClient.urlProtocol(_:didFailWithError:)",
+      "kind": "method",
+      "declaration": "func urlProtocol(_ protocol: URLProtocol, didFailWithError error: any Error)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlprotocolclient/urlprotocol(_:didfailwitherror:)",
+      "area": "Foundation/URLProtocol",
+      "compileProbe": "Foundation/URLProtocol/compile_URLProtocolClient_didFailWithError"
+    },
+    {
+      "name": "URLProtocolClient.urlProtocol(_:didLoad:)",
+      "kind": "method",
+      "declaration": "func urlProtocol(_ protocol: URLProtocol, didLoad data: Data)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlprotocolclient/urlprotocol(_:didload:)",
+      "area": "Foundation/URLProtocol",
+      "compileProbe": "Foundation/URLProtocol/compile_URLProtocolClient_didLoad"
+    },
+    {
+      "name": "URLProtocolClient.urlProtocolDidFinishLoading(_:)",
+      "kind": "method",
+      "declaration": "func urlProtocolDidFinishLoading(_ protocol: URLProtocol)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlprotocolclient/urlprotocoldidfinishloading(_:)",
+      "area": "Foundation/URLProtocol",
+      "compileProbe": "Foundation/URLProtocol/compile_URLProtocolClient_didFinishLoading"
     }
   ]
 }

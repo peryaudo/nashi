@@ -375,6 +375,8 @@ Public probes whose golden the toolchain's Foundation does not match on Linux (F
   masks outside the recorded table trap as unimplemented. The memo lists the
   coverage and the observations needed to extend the table.
 
+- 2026-12-14 `Foundation/URLProtocol` (spec): `URLSessionTask`, `CachedURLResponse`, `URLCache` and `URLAuthenticationChallenge` are declared as empty `NSObject` subclasses so that the signatures of `URLProtocol` and `URLProtocolClient` compile; their type entries stay in `Foundation/TypeIndex` with members not transcribed, for `Foundation/URLSession` and later items. `URLCache.StoragePolicy` is declared with its cases and has `api-docs` entries under the area `Foundation/URLCache`, which no line lists yet: `tools/api-docs-check` refuses a member of `URLCache` in a listed area while the type entry is in the index. Its raw values are U12 of [the memo](spec/Foundation/URLProtocol.md).
+
 ## Foundation/ProcessInfo
 
 `Foundation/ProcessInfo/a5_expiring_entry_order` varies because it compares the
