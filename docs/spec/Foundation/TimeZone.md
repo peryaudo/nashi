@@ -544,6 +544,12 @@ Only what the cited goldens record (R70); everything else is open above.
   in `names_en_us_antarctica_arctic_atlantic` also gives `Greenwich Mean Time`.
 - U46. Both revised switches compile (`compile_switch_NameStyle_without_default`
   and `compile_switch_NameStyle_unknown_default`).
+- U47. In Spanish (Spain), German (Germany), Arabic (Egypt), and US English
+  (POSIX), the eight UK and Irish identifiers and aliases still use the short
+  standard name in both standard styles. The recorded name is `غرينتش` in
+  Arabic and `GMT` in the other three locales. Troll uses the full localized
+  Greenwich Mean Time name in the standard style and the same short name as
+  the other zones in the short standard style (`names_greenwich_zones_more_locales`).
 
 ## On the target
 
