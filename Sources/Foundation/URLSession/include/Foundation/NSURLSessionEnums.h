@@ -5,36 +5,42 @@
 
 #if defined(__OBJC__)
 // The open enumerations preserve unnamed raw values (URLSession.md, U1).
-typedef enum __attribute__((enum_extensibility(open), swift_private)) NSURLSessionResponseDisposition : NSInteger NSURLSessionResponseDisposition;
-enum NSURLSessionResponseDisposition : NSInteger {
-    NSURLSessionResponseDispositionCancel __attribute__((swift_name("cancel"))) = 0,
-    NSURLSessionResponseDispositionAllow __attribute__((swift_name("allow"))) = 1,
-    NSURLSessionResponseDispositionBecomeDownload __attribute__((swift_name("becomeDownload"))) = 2,
-    NSURLSessionResponseDispositionBecomeStream __attribute__((swift_name("becomeStream"))) = 3,
+#define NASHI_SESSION_ENUM(name) \
+    typedef enum __attribute__((enum_extensibility(open), swift_private)) name : NSInteger name; \
+    enum name : NSInteger
+
+#define NASHI_SESSION_CASE(prefix, suffix, swiftCase, value) \
+    prefix##suffix __attribute__((swift_name(#swiftCase))) = value
+
+NASHI_SESSION_ENUM(NSURLSessionResponseDisposition) {
+    NASHI_SESSION_CASE(NSURLSessionResponseDisposition, Cancel, cancel, 0),
+    NASHI_SESSION_CASE(NSURLSessionResponseDisposition, Allow, allow, 1),
+    NASHI_SESSION_CASE(NSURLSessionResponseDisposition, BecomeDownload, becomeDownload, 2),
+    NASHI_SESSION_CASE(NSURLSessionResponseDisposition, BecomeStream, becomeStream, 3),
 };
 
-typedef enum __attribute__((enum_extensibility(open), swift_private)) NSURLSessionAuthChallengeDisposition : NSInteger NSURLSessionAuthChallengeDisposition;
-enum NSURLSessionAuthChallengeDisposition : NSInteger {
-    NSURLSessionAuthChallengeDispositionUseCredential __attribute__((swift_name("useCredential"))) = 0,
-    NSURLSessionAuthChallengeDispositionPerformDefaultHandling __attribute__((swift_name("performDefaultHandling"))) = 1,
-    NSURLSessionAuthChallengeDispositionCancelAuthenticationChallenge __attribute__((swift_name("cancelAuthenticationChallenge"))) = 2,
-    NSURLSessionAuthChallengeDispositionRejectProtectionSpace __attribute__((swift_name("rejectProtectionSpace"))) = 3,
+NASHI_SESSION_ENUM(NSURLSessionAuthChallengeDisposition) {
+    NASHI_SESSION_CASE(NSURLSessionAuthChallengeDisposition, UseCredential, useCredential, 0),
+    NASHI_SESSION_CASE(NSURLSessionAuthChallengeDisposition, PerformDefaultHandling, performDefaultHandling, 1),
+    NASHI_SESSION_CASE(NSURLSessionAuthChallengeDisposition, CancelAuthenticationChallenge, cancelAuthenticationChallenge, 2),
+    NASHI_SESSION_CASE(NSURLSessionAuthChallengeDisposition, RejectProtectionSpace, rejectProtectionSpace, 3),
 };
 
-typedef enum __attribute__((enum_extensibility(open), swift_private)) NSURLSessionDelayedRequestDisposition : NSInteger NSURLSessionDelayedRequestDisposition;
-enum NSURLSessionDelayedRequestDisposition : NSInteger {
-    NSURLSessionDelayedRequestDispositionContinueLoading __attribute__((swift_name("continueLoading"))) = 0,
-    NSURLSessionDelayedRequestDispositionUseNewRequest __attribute__((swift_name("useNewRequest"))) = 1,
-    NSURLSessionDelayedRequestDispositionCancel __attribute__((swift_name("cancel"))) = 2,
+NASHI_SESSION_ENUM(NSURLSessionDelayedRequestDisposition) {
+    NASHI_SESSION_CASE(NSURLSessionDelayedRequestDisposition, ContinueLoading, continueLoading, 0),
+    NASHI_SESSION_CASE(NSURLSessionDelayedRequestDisposition, UseNewRequest, useNewRequest, 1),
+    NASHI_SESSION_CASE(NSURLSessionDelayedRequestDisposition, Cancel, cancel, 2),
 };
 
-typedef enum __attribute__((enum_extensibility(open), swift_private)) NSURLSessionTaskState : NSInteger NSURLSessionTaskState;
-enum NSURLSessionTaskState : NSInteger {
-    NSURLSessionTaskStateRunning __attribute__((swift_name("running"))) = 0,
-    NSURLSessionTaskStateSuspended __attribute__((swift_name("suspended"))) = 1,
-    NSURLSessionTaskStateCanceling __attribute__((swift_name("canceling"))) = 2,
-    NSURLSessionTaskStateCompleted __attribute__((swift_name("completed"))) = 3,
+NASHI_SESSION_ENUM(NSURLSessionTaskState) {
+    NASHI_SESSION_CASE(NSURLSessionTaskState, Running, running, 0),
+    NASHI_SESSION_CASE(NSURLSessionTaskState, Suspended, suspended, 1),
+    NASHI_SESSION_CASE(NSURLSessionTaskState, Canceling, canceling, 2),
+    NASHI_SESSION_CASE(NSURLSessionTaskState, Completed, completed, 3),
 };
+
+#undef NASHI_SESSION_CASE
+#undef NASHI_SESSION_ENUM
 
 #endif
 #endif

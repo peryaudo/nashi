@@ -7,14 +7,18 @@ import ObjectiveC
 import FoundationEssentials
 internal import Synchronization
 
+// docs/spec/Foundation/URLSession.md U2 records the unknown-size sentinel.
 public var NSURLSessionTransferSizeUnknown: Int64 { -1 }
 
 @objc(NSURLSessionTask)
 open class URLSessionTask: NSObject, NSCopying, @unchecked Sendable {
     public typealias State = __NSURLSessionTaskState
 
+    // docs/spec/Foundation/URLSession.md U2 records the default priority.
     public static var defaultPriority: Float { 0.5 }
+    // docs/spec/Foundation/URLSession.md U2 records the low priority.
     public static var lowPriority: Float { 0.25 }
+    // docs/spec/Foundation/URLSession.md U2 records the high priority.
     public static var highPriority: Float { 0.75 }
 
     internal struct Status {
@@ -46,6 +50,7 @@ open class URLSessionTask: NSObject, NSCopying, @unchecked Sendable {
     open var currentRequest: URLRequest? { status.withLock { $0.currentRequest } }
     open var response: URLResponse? { status.withLock { $0.response } }
     open var countOfBytesReceived: Int64 { status.withLock { $0.received } }
+    // Custom protocol transfers record zero bytes sent (docs/spec/Foundation/URLSession.md U21).
     open var countOfBytesSent: Int64 { 0 }
     open var countOfBytesExpectedToSend: Int64 { status.withLock { $0.expectedToSend } }
     open var countOfBytesExpectedToReceive: Int64 { response?.expectedContentLength ?? 0 }
