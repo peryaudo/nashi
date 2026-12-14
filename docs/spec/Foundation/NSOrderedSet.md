@@ -394,8 +394,8 @@ themselves are the probe author's stage.
 
 ### Y: archiving, unspecified by the sources
 
-Unspecified: confirm with a probe — every item below. Each lists the answers the probe must tell
-apart.
+The questions below describe the inputs and candidate answers. See “Oracle answers of archiving”
+for the public observations and “Not probed” for the remaining questions.
 
 - Y1. The keyed form of an `NSOrderedSet(array: ["c", "a", "b"])` archived with secure coding off,
   binary: `$archiver`, `$version`, `$top` keys; the keys of the root dictionary; which of these
@@ -468,9 +468,53 @@ apart.
 
 ### Oracle answers of archiving
 
-The oracle confirmed the unkeyed encoding precondition in Y16. See “Ended the process” for
-the call and its keyed boundary cases. The keyed archive layout probes still need oracle
-goldens after converting property-list metadata to Swift values for the recorder.
+- Y1–Y2 (`y1_immutable_binary`, `y2_mutable_binary`). The binary envelope names
+  `NSKeyedArchiver`, has version 100000 and has one top-level key, `root`. The six object-table
+  entries are `$null`, the root dictionary, the string leaves `c`, `a`, `b` in that order, and
+  the class dictionary. The root has `$class` and three member references under `NS.object.0`
+  through `NS.object.2`. The immutable class hierarchy is `NSOrderedSet`, `NSObject`. The mutable
+  hierarchy starts with `NSMutableOrderedSet` followed by the same two names. `$classname` is
+  the first name of the respective hierarchy.
+- Y3 (`y3_immutable_empty`, `y3_mutable_empty`). Each root has only `$class`. The three table
+  entries are `$null`, the root dictionary and the corresponding class dictionary.
+- Y4 (`y4_distinct_numeric_leaves`, `y4_mixed_leaves`, `y4_number_and_string`). The first archive
+  preserves the integer 7, string `a`, real 2.5 and Boolean true as distinct leaves in that order.
+  In the second, integer 1 comes before the equivalent Boolean, so the leaves are integer 1,
+  string `a` and real 2.5. Integer 1 and string `1` are separate leaves in the third.
+- Y5 (`y5_xml`). The reader reports XML and the same envelope, member layout and class as Y1.
+- Y6 (`y6_shared_reference`). The ordered-set field and the outer array share the reference to
+  the mutable string. The table contains seven entries.
+- Y7–Y8 (`y7_{immutable,mutable,immutable_empty,mutable_empty}` and
+  `y8_{immutable_replay,mutable_replay,immutable_from_mutable_log}`). Both classes make one keyed
+  object encode call per member in numerical index order. An empty set makes no calls. Each
+  replay alternates a presence check and an object decode starting at index zero and ends on the
+  first absent key. The resulting set has the mutability of the initializer's class.
+- Y9–Y11 (`y9_{secure_immutable,secure_mutable}`, `y10_{mutable_base_only,mutable_subclass,immutable_subclass}`,
+  `y11_{omit_string,omit_number}`). Both roots round trip with their original order and
+  mutability. The mutable result accepts another member. Either public ordered-set class in the
+  root allowlist admits either archived ordered-set class in the tested reads. Direct string
+  and number leaves decode when their classes are omitted.
+- Y12 (`y12_scrambled_numbers`). Twenty indexed numeric references preserve insertion order in
+  the 23-entry table and decode to an equal mutable ordered set.
+- Y13 (`y13_secure_support`). Both classes report secure coding support.
+- Y14 (`y14_insecure_nested`). The insecure read preserves the inner array, inner ordered set
+  and string in index order.
+- Y15 (`y15_{duplicate,empty,missing,null}`). Each edited XML archive throws Cocoa error 4864.
+  The record contains no diagnostic locating the failure within archive parsing or set decoding.
+- Y16 (`y16_keyed_immutable_singleton`, `y16_keyed_mutable_singleton`). Each keyed singleton
+  writes one object under `NS.object.0`. See “Ended the process” for the unkeyed encoding case.
+
+### Not probed
+
+- Read a valid binary archive with a gap followed by another indexed field, or with all indexed
+  fields removed and the original table left intact. The edited XML results do not establish
+  how numbered keys are scanned in these cases.
+- Replay duplicate members or a present key returning nil directly through a recording coder,
+  and decode a valid binary archive with a repeated or null member reference. The edited XML
+  records give no stage for the errors.
+- Decode with a recording coder whose `allowsKeyedCoding` is false. Y16 exercises encoding.
+- Securely decode custom member and ordered-set subclasses with different allowlists. The
+  recorded class equivalence covers the two public ordered-set classes.
 
 ## Means of observation
 

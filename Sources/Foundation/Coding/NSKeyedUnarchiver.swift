@@ -201,6 +201,10 @@ open class NSKeyedUnarchiver: NSCoder {
     private func accepts(_ cls: AnyClass) -> Bool {
         guard secure else { return true }
         guard let allowed else { return false }
+        // NSOrderedSet.md Y10. The two public ordered-set classes share an allowlist entry.
+        if cls == NSOrderedSet.self && allowed.contains(where: { $0 == NSMutableOrderedSet.self }) {
+            return NSOrderedSet.supportsSecureCoding
+        }
         var current: AnyClass? = cls
         while let type = current {
             if allowed.contains(where: { $0 == type }) {

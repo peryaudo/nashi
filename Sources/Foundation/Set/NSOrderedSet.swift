@@ -144,15 +144,35 @@ open class NSOrderedSet: NSObject, NSCopying, NSMutableCopying, NSSecureCoding, 
         self.init(array: elements)
     }
 
-    // NSSecureCoding (docs/spec/Foundation/NSCoding.md D2). Archives are outside this area.
     open class var supportsSecureCoding: Bool { true }
 
     public required init?(coder: NSCoder) {
-        nashiUnimplemented("NSOrderedSet.init(coder:)")
+        super.init()
+        var decoded = OrderedMembers()
+        // Y8. Read in numerical order up to the first absent key.
+        while true {
+            let key = "NS.object.\(decoded.order.count)"
+            guard coder.containsValue(forKey: key) else { break }
+            guard let object = decodeMember(coder, forKey: key), coder.error == nil else {
+                if coder.error == nil { coder.failWithError(codingError()) }
+                return nil
+            }
+            let member = Member(object)
+            guard decoded.index(of: member) == nil else {
+                coder.failWithError(codingError())
+                return nil
+            }
+            decoded.insertUnique(member, at: decoded.order.count)
+        }
+        guard coder.error == nil else { return nil }
+        members = decoded
     }
 
     open func encode(with coder: NSCoder) {
-        nashiUnimplemented("NSOrderedSet.encode(with:)")
+        precondition(coder.allowsKeyedCoding, "Ordered-set encoding requires a keyed coder")
+        for (index, object) in array.enumerated() {
+            coder.encode(object, forKey: "NS.object.\(index)")
+        }
     }
 
     fileprivate func insertIfAbsent(_ object: Any, at index: Int) {
@@ -366,7 +386,7 @@ open class NSMutableOrderedSet: NSOrderedSet {
     }
 
     public required init?(coder: NSCoder) {
-        nashiUnimplemented("NSMutableOrderedSet.init(coder:)")
+        super.init(coder: coder)
     }
 
     open override func copy(with zone: NSZone? = nil) -> Any {
