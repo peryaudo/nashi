@@ -672,16 +672,27 @@ Nothing recorded yet.
   the supported spellings.
 - N6 (settled by O21a.)
 - N7 (settled by O7 and `http_status_reduction`.)
-- N8 O9 and O9a record selected canonical spellings. Probe lower- and upper-case
-  spellings of other standard names such as `accept-ranges`, `retry-after`, and `via`
-  in separate one-field responses to extend the table.
-- N9 O3 through O3b record selected preferred extensions. Probe an extensionless URL
-  with other registered types such as `application/wasm` and `image/svg+xml`.
-- N10 O6 records archive key sets and property round trips. The typed XML archive
-  probe `response_secure_coding_slots` is quarantined because three oracle runs
-  disagreed. Stable measurements of the slots for distinct MIME and encoding strings,
-  negative and large lengths, and two HTTP versions with empty and nonempty headers
-  are still needed, along with decoding simulator-produced archives on the target.
+- N8 O9 and O9a record selected canonical spellings. The public
+  `http_header_spelling_standard` probe expands the sample with one-field responses for
+  conditional and range requests, authentication, caching, CORS, transport, and security
+  headers. It checks lower- and upper-case input plus a mixed-case ETag. Apple's
+  [allHeaderFields documentation](https://developer.apple.com/documentation/foundation/httpurlresponse/allheaderfields)
+  does not enumerate the simulator's canonicalization table, so there is no documented
+  finite range to use for an exhaustive sweep.
+- N9 O3 through O3b record selected preferred extensions. The public
+  `plain_mime_filename_extension_registered` probe adds document, text, archive, font,
+  image, audio, video, and model types. Apple's
+  [suggestedFilename documentation](https://developer.apple.com/documentation/foundation/urlresponse/suggestedfilename)
+  does not enumerate a supported MIME set or the preferred-extension mapping.
+  Observations are scoped to the selected inputs on the oracle runtime.
+- N10 O6 records archive key sets and property round trips.
+  `response_secure_coding_slot_values` follows archive references without recording
+  their indices. It records plist scalar types and values by slot and dictionary entries
+  by their string keys, using empty and single-field HTTP header dictionaries.
+  `plain_secure_coding_fixture_capture` records an XML archive for fixed plain-response
+  inputs. Once the oracle records stable bytes, a decode probe can use those bytes as
+  fixed input on both hosts and compare the decoded properties. Local round trips
+  cannot establish that interchange behavior.
 - N11 O14 records decimal strings. Probe Content-Length with a nonfinite spelling, a
   fraction, and a nonnumeric prefix to distinguish prefix parsing from strict validation.
   For reason accessors, probe boxed NaN, infinity, fractions, and integers outside Int.
