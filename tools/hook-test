@@ -541,8 +541,10 @@ def python_read_cases():
             r'open(\"tools/check\").read()', r'Path(\"tools/check\").write_text(\"x\")'), harness_reason),
     ]
     for role in ("implementer", "probe-author"):
-        cases = snippets + ([('open("conformance/holdout/Demo/Area/example.swift")', "must not read or run the holdout")]
-                            if role == "implementer" else [])
+        cases = list(snippets)
+        if role == "implementer":
+            cases.append(('from pathlib import Path; list(Path("conformance/holdout").iterdir())',
+                          "must not read or run the holdout"))
         commands = [
             ("tools/build --build-tests && " + shlex.join(["/usr/bin/time", "-v", "python3", "-c", snippet]), reason)
             for snippet, reason in cases
