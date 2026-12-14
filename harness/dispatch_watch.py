@@ -285,6 +285,28 @@ def normalized_reason(row):
     return " ".join(reason.casefold().split())
 
 
+def names_hook_refusal(value):
+    if not isinstance(value, str):
+        return False
+    reason = " ".join(value.casefold().split())
+    return any(phrase in reason for phrase in (
+        "refused by the hook", "hook refused", "hook refusal", "hook rejection",
+        "pre-tool hook", "rejected by .claude/hooks", "pretooluse hook", "hook rule:",
+    ))
+
+
+def alarm_result_runs(evidence):
+    if isinstance(evidence, dict):
+        if evidence.get("event") == "item-ended" and isinstance(evidence.get("run_id"), str):
+            yield evidence["run_id"]
+        else:
+            for value in evidence.values():
+                yield from alarm_result_runs(value)
+    elif isinstance(evidence, list):
+        for value in evidence:
+            yield from alarm_result_runs(value)
+
+
 def evidence_times(alarm, stuck_times):
     kind, evidence = alarm["kind"], alarm["evidence"]
     if kind.startswith("slow-"):
@@ -337,7 +359,7 @@ def detect(now, events, changes, nightlies, status, timings, work, load, results
                 required += ("role", "message")
             if row.get("run_id") is not None:
                 required += ("item",)
-            optional = ("session", "command", "role", "message", "item", "run_id")
+            optional = ("session", "command", "role", "message", "item", "run_id", "step_id")
             if (any(not isinstance(row.get(field), str) for field in required)
                     or any(row.get(field) is not None and not isinstance(row[field], str) for field in optional)):
                 raise ValueError(f"{name}: invalid rejection fields")
@@ -352,9 +374,14 @@ def detect(now, events, changes, nightlies, status, timings, work, load, results
         elif name == "item-ended":
             item = row["item"]
             latest[item] = row
-            refusals = worker_rejections.get((item, row.get("run_id")))
-            if refusals and row.get("status") in ("stuck", "blocked"):
-                alarm("worker-hook-rejection", row["run_id"], end=row, rejections=refusals.copy())
+            run_id = row.get("run_id")
+            if run_id and row.get("status") in ("stuck", "blocked"):
+                refusals = worker_rejections.get((item, run_id), [])
+                step_id = row.get("step_id")
+                matching = [refusal for refusal in refusals if step_id and refusal.get("step_id") == step_id]
+                named = any(names_hook_refusal(row.get(field)) for field in ("reason", "unmet"))
+                if named or matching:
+                    alarm("worker-hook-rejection", run_id, end=row, rejections=matching)
             if row.get("status") == "landed":
                 ends[item].append(row)
                 landing_times[item].append(timestamp)

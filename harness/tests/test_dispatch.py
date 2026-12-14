@@ -3399,6 +3399,7 @@ else:
             self.assertEqual(result["status"], "landed", result)
         else:
             self.assertEqual(result, dict(status="stuck", item=ITEM, branch="item/Foundation_Demo",
+                                          step_id=records[0]["step_id"],
                                           reason=second["unmet"] + "\nHook rule: " + message))
 
     def test_work_hook_refusal_hands_rule_back_and_lands_after_work(self):
@@ -5615,11 +5616,11 @@ class DispatcherWatchTest(Scratch):
         expected = []
         loop = self.dispatcher.Loop()
         for status in ("landed", "stuck", "blocked"):
-            result = self.worker_hook("git push origin main", run_id=status)
+            result = self.worker_hook("git push origin main", run_id=status, NASHI_WORK_STEP_ID=status)
             self.assertEqual(result.returncode, 2, result.stderr)
             refusal = self.events()[-1]
             run = {"meta": {"id": ITEM, "run_id": status},
-                   "result": {"item": ITEM, "status": status, "reason": "worker stopped"}}
+                   "result": {"item": ITEM, "status": status, "reason": "worker stopped", "step_id": status}}
             with patch.object(self.dispatcher, "tool", return_value=Mock(returncode=0)):
                 self.assertTrue(loop.record(ITEM.replace("/", "_"), run))
             end = self.events()[-1]
@@ -5633,6 +5634,19 @@ class DispatcherWatchTest(Scratch):
         self.assertEqual(alarms, expected)
         requests = [row for row in loop.inbox() if row.get("source") == "dispatcher-alarm"]
         self.assertEqual(len(requests), len(expected))
+
+    def test_worker_hook_alarm_uses_explicit_stop_reason_or_unmet(self):
+        for field in ("reason", "unmet"):
+            with self.subTest(field=field):
+                row = dict(item=ITEM, run_id=field, status="blocked", reason="worker stopped")
+                row[field] = "The command was refused by the hook"
+                end = self.row("2026-12-14T03:00:00-08:00", "item-ended", **row)
+                self.assertEqual(self.collect(events=[end]), {
+                    "worker-hook-rejection:" + field: {
+                        "kind": "worker-hook-rejection", "subject": field,
+                        "evidence": {"end": end[1], "rejections": []},
+                    },
+                })
 
     def test_events_print_exactly_the_tail_and_fail_on_invalid_input(self):
         journal = Path(self.root, "harness/state/dispatch/events.jsonl")
@@ -6178,6 +6192,50 @@ class PlannerBatchTest(Scratch):
         self.plan(idle=True).assert_not_called()
         self.assertEqual([row["cause"] for row in self.events() if row["event"] == "planner-started"],
                          ["starved"])
+
+    def test_worker_refusal_and_stuck_result_start_the_planner_once(self):
+        d = self.dispatcher
+        for refused_step, cause in (("earlier", "starved"), ("final", "request")):
+            with self.subTest(refused_step=refused_step):
+                with patch.object(d.time, "time", return_value=self.now), \
+                        patch.object(d, "tool", return_value=Mock(returncode=0)):
+                    d.event("worker-hook-rejection", rejection_id=refused_step, tool="Bash", role="implementer",
+                            message="rule message", run_id=refused_step, item=ITEM, step_id=refused_step)
+                    self.assertTrue(self.loop.record(ITEM.replace("/", "_"), {
+                        "meta": {"id": ITEM, "run_id": refused_step},
+                        "result": {"item": ITEM, "status": "stuck", "reason": "worker stopped", "step_id": "final"},
+                    }))
+                result, = self.loop.inbox()
+                alarms = self.watch_starvation()
+                requests = [line for line in self.loop.inbox() if "request" in line]
+                self.assertEqual([alarm["alarm"]["kind"] for alarm in alarms],
+                                 ["worker-hook-rejection"] if cause == "request" else [])
+                self.assertEqual([line["alarm_id"] for line in requests], [alarm["alarm_id"] for alarm in alarms])
+                meta = self.assert_plan(self.plan(idle=True), cause, requests=requests, results=[result])
+                self.finish(meta, 0)
+                self.assertEqual(self.loop.inbox(), [])
+                self.plan(idle=True).assert_not_called()
+        self.assertEqual([row["cause"] for row in self.events() if row["event"] == "planner-started"],
+                         ["starved", "request"])
+
+    def test_reason_phrase_alarm_delivers_its_waiting_run(self):
+        d = self.dispatcher
+        with patch.object(d.time, "time", return_value=self.now), \
+                patch.object(d, "tool", return_value=Mock(returncode=0)):
+            self.assertTrue(self.loop.record(ITEM.replace("/", "_"), {
+                "meta": {"id": ITEM, "run_id": "blocked-run"},
+                "result": {"item": ITEM, "status": "blocked", "reason": "Errno 28",
+                           "forPlanner": {"status": "blocked"}},
+            }))
+        result, = self.loop.inbox()
+        alarm, = self.watch_starvation()
+        self.assertEqual(alarm["alarm"]["kind"], "reason-phrase")
+        request, = [line for line in self.loop.inbox() if "request" in line]
+        self.assertEqual(request["alarm_id"], alarm["alarm_id"])
+        meta = self.assert_plan(self.plan(), "request", requests=[request], results=[result])
+        self.finish(meta, 0)
+        self.assertEqual(self.loop.inbox(), [])
+        self.plan(idle=True).assert_not_called()
 
     def test_missed_starved_start_raises_one_alarm_and_delivers_its_result(self):
         result = self.queue_stuck_result()

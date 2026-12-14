@@ -51,8 +51,12 @@ without consulting the queue, processes or load itself.
   the planner's inbox with holdout names redacted.
 
 Each inbox entry records its arrival time. On the next eligible tick a human
-request takes priority and the planner receives only requests. A successful
-request run removes only the requests it received. When starved, the dispatcher
+request takes priority and the planner receives only requests. A dispatcher
+alarm also carries the waiting results and stuck lines if it reports
+starvation or includes an `item-ended` event for a run with a waiting result.
+The inbox records the run ID on the result and the evidence's run IDs on the
+alarm request. A successful planner run removes the entries it received.
+When starved, the dispatcher
 starts the planner if results are waiting or the committed backlog changed since
 the last backlog pass, even while other runs are active. A starvation run gets
 all waiting results and stuck lines. A temporary hold still counts as runnable

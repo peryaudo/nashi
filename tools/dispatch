@@ -42,7 +42,7 @@ A tick (every NASHI_DISPATCH_TICK_S seconds, default 20):
     to the planner and wait an hour before retrying. After three consecutive failures also wait
     for main to advance. `release nightly` clears both holds and the count.
  4. Run the planner (harness/agent-run planner) on the next tick for new requests alone,
-    except that a starvation alarm also carries waiting results and stuck lines.
+    except that alarms with waiting results also carry results and stuck lines.
     Otherwise, every 24 hours (NASHI_DISPATCH_PLANNER_REVIEW_S), give it the daily review
     with all waiting results and stuck lines. The interval runs from the last review start,
     or the first planning tick. A failed review is due again when the planner hold ends.
@@ -531,10 +531,16 @@ class Loop:
         for_planner = result.get("forPlanner") if isinstance(result, dict) else None
         if status == "stuck" and not for_planner:
             for_planner = {"status": status, "reason": reason}
+        run_id = meta.get("run_id")
         if for_planner:
-            self.add_inbox({"from": item, "forPlanner": for_planner})
+            entry = {"from": item, "forPlanner": for_planner}
+            if run_id:
+                entry["run_id"] = run_id
+            self.add_inbox(entry)
+        end_details = {field: result[field] for field in ("step_id", "unmet")
+                       if isinstance(result, dict) and field in result}
         self.said.discard("record:" + item)
-        event("item-ended", item=item, status=status, reason=reason[:400], run_id=meta.get("run_id"))
+        event("item-ended", item=item, status=status, reason=reason[:400], run_id=run_id, **end_details)
         return True
 
     # -- the planner's inbox
@@ -669,7 +675,8 @@ class Loop:
             self.save()
             request = f"Investigate this dispatcher alarm: {json.dumps(row, sort_keys=True)}"
             add_inbox({"source": "dispatcher-alarm", "alarm_id": alarm_id,
-                       "alarm_kind": delivery["alarm"]["kind"], "request": request})
+                       "alarm_kind": delivery["alarm"]["kind"], "request": request,
+                       "result_runs": sorted(set(dispatch_watch.alarm_result_runs(delivery["alarm"]["evidence"])))})
             delivered[alarm_key(delivery["alarm"])] = now
             del pending[alarm_id]
             self.save()
@@ -816,7 +823,10 @@ class Loop:
         if cause in ("waiting-for-batch", "nothing-new"):
             return
         meta = {"flow": PLANNER, "id": "backlog", "exit_file": True, "cause": cause}
-        if any(line.get("source") == "dispatcher-alarm" and line.get("alarm_kind") == "starvation"
+        waiting_runs = {line.get("run_id") for line in results if line.get("run_id")}
+        if any(line.get("source") == "dispatcher-alarm"
+               and (line.get("alarm_kind") == "starvation"
+                    or waiting_runs.intersection(line.get("result_runs", [])))
                for line in requests):
             meta["includes_results"] = True
         requests_only = planner_requests_only(meta)

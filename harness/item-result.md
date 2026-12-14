@@ -6,6 +6,8 @@ on one line and writes it to the run's `result.json`. The strings `item`
 and `branch` identify the backlog ID and its item branch. The string
 `reason` gives the commit on success or explains why the run stopped.
 An optional `forPlanner` object goes to the planner's inbox.
+When an implementer Work step ends the run with an exception, `step_id`
+identifies the step for the [dispatcher event journal](dispatch-journal.md).
 
 `tools/dispatch` matches `item` to the run and records its `status` as follows.
 

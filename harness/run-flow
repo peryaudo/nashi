@@ -344,8 +344,9 @@ class Driver:
         env = dict(self.env)
         env.pop("NASHI_WORK_STEP_ID", None)
         work_step = role == "implementer" and phase == "Work" and owned is None and self.name != "nightly"
+        self.worker_step_id = uuid4().hex if work_step else None
         if work_step:
-            env["NASHI_WORK_STEP_ID"] = uuid4().hex
+            env["NASHI_WORK_STEP_ID"] = self.worker_step_id
         if owned is not None:
             env["NASHI_REBASE_PATHS"] = self.common.compact(owned)
             env["NASHI_REBASE_INPUTS"] = self.common.compact(list(rebase_inputs))
@@ -431,6 +432,7 @@ class Driver:
                     self.owner_only_sessions.add(role)
                 if guarded and phase == "Work" and not answer.get("unmet"):
                     self.update_metadata(lambda meta: meta.update(workFinished=True))
+                self.worker_step_id = None
                 return answer
             if refusal is not None:
                 if holdout_refused:
@@ -817,6 +819,7 @@ class Driver:
         print(line)
 
     def execute(self, args):
+        self.worker_step_id = None
         try:
             return self.workflow(self.name, args)
         except Exception as error:
@@ -826,6 +829,8 @@ class Driver:
                 result = dict(status="failed", item=self.item, reason=reason)
             else:
                 result = dict(status="stuck", item=self.item, branch="item/" + self.slug, reason=reason)
+                if self.worker_step_id:
+                    result["step_id"] = self.worker_step_id
                 if isinstance(error, HarnessDefect):
                     result["_end_kind"] = "outside"
         return result
