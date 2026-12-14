@@ -324,26 +324,25 @@ original order. The recorder implements the keyed and sequential entry points de
 `docs/spec/Foundation/NSCoding.md` D4 and D5.
 https://developer.apple.com/documentation/foundation/nscoder
 
-- U-R1. For the unstable cases and stable XML controls, compare the direct call and the
-  dictionary's field names, value kinds and values with the archive. When a payload has paired
-  `keys` and `vals`, record their contents and list each shared index with its source key and
-  value tag. For mixed user info, the string key `z` and integer key `attemptCount` distinguish
-  slot assignments by source key and by value tag. Sorting the report by index preserves that
-  assignment.
-- U-R2. The original root goldens show the simulator accepts the recording coder. The original
-  HTTP traces that invoked nested coders disagreed across oracle runs, so their traversal
-  order is unverified. The new payload reports canonical field order separately from the
-  order of calls made by the challenge itself.
-- U-R3. Restore the two HTTP response cases and the two-entry error through secure keyed
-  archiving. For a plain `URLResponse`, record its payload separately and check the restored
-  URL, MIME type, text encoding and expected content length. The plain response uses
-  `text/plain`, UTF-8 and a nonzero length to distinguish a restored response from defaults.
+- U-R1. The root probes observe the challenge's object encoding call and the names
+  of the top-level dictionary fields. For the stable payload cases, compare the
+  dictionary's value kinds and values with the XML capture. For paired `keys` and
+  `vals` dictionaries, the record includes each shared index, source key and value tag.
+- U-R2. The simulator accepts the recording coder. The full response payloads and
+  multi-entry error slot traces varied across oracle runs even with sorted dictionary
+  fields. The unstable captures and traces were discarded.
+- U-R3. The secure round trips restore both HTTP response cases and the two-entry
+  error. The plain `URLResponse` round trip records the restored URL, MIME type,
+  text encoding and expected content length.
   https://developer.apple.com/documentation/foundation/urlresponse
 
 ## Ended the process
 
-No process termination was observed in the public goldens. Archiving a challenge with a
-non-coding sender completed successfully (`a_challenge_nonsecure_sender`).
+Archiving a challenge with a non-coding sender completed successfully
+(`a_challenge_nonsecure_sender`). The oracle reported that two recorder probes
+ended in their JSON boolean classifier when it tried to serialize boxed NaN
+and positive infinity. The classifier now records nonfinite values as strings
+before calling JSON serialization. This was a failure in the recorder.
 
 ## Oracle answers
 
@@ -545,17 +544,17 @@ Probe IDs below are relative to `Foundation/URLCredential`.
   keys, so this observation establishes membership. The original two-string nested
   trace traverses version, space, count, error and kind, and each side of the
   error's paired dictionaries traverses count, slot 0 and slot 1
-  (`a_record_calls_challenge_error_two_short_strings`). Nashi assigns the slots
+  (from the first oracle run of the since-discarded trace). Nashi assigns the slots
   in sorted user-info key order because the trace records the lengths of the
   keys and values but leaves the mapping to individual slots unresolved.
 
 ## Not probed
 
-- Stable full XML remains unavailable for both HTTP 401 cases and the two-entry
-  error. The three XML captures and both nested HTTP traces are quarantined after
-  disagreement across oracle runs. Full traversal order and object sharing in these
-  cases remain unverified. The direct coder calls and canonical payloads of U-R1
-  observe the supplied fields independently of traversal order.
+- A stable archive layout for the two HTTP cases, the plain response payload, and
+  the exact slot assignments for a multi-entry error remains unavailable. The oracle
+  runs disagreed on the full captures or payload records for those cases, and the
+  unstable probes were discarded. The HTTP root calls and secure round trips still
+  observe the response field and the restored fields, respectively.
 - Decoding a challenge with a URL or underlying error in user info. Restore
   the two captured archives and record the value type and absolute URL or
   nested error domain, code and user info. A nested error with nonempty user
@@ -586,18 +585,15 @@ can name `SecTrust` and `SecIdentity`, as recorded in `docs/known-gaps.md`. Thes
 and `compile_URLProtectionSpace_serverTrust`.
 
 The direct-call probes (`a_record_root_calls_challenge_*`) record public value kinds
-and sorted field names. The payload probes (`a_record_calls_challenge_*` and
-`a_record_payload_challenge_*`) read the passed values directly and report paired slots.
-The two new HTTP payload probes use the same inputs as their quarantined nested traces.
+and sorted field names. The stable payload probes (`a_record_calls_challenge_*`)
+read the supplied values directly and report paired slots.
 The secure round trips `a_restore_challenge_response_only`,
 `a_restore_challenge_all_members`, `a_restore_challenge_error_user_info_two_strings`
 and `a_restore_challenge_plain_response` check restoration independently.
 
-The holdout also observes the coder's calls with different inputs for the absent
-optional fields, the response alone, a response with both credential and error,
-and the two-entry error. The holdout repeats public observations with other inputs
-for password credentials (empty
-strings, Unicode, persistence and certificates), invalid persistence integers, host and proxy
+The holdout also observes coder calls for a challenge with absent optional fields.
+The holdout repeats public observations with other inputs for password credentials
+(empty strings, Unicode, persistence and certificates), invalid persistence integers, host and proxy
 fields, scheme spelling and defaults, proxy security, distinguished names, equality, copying,
 description, challenge fields and reference identity, sender replacement, and secure coding of
 credentials, proxy spaces and challenges. The sources are under `conformance/holdout/`.

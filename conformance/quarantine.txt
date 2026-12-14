@@ -1,11 +1,1 @@
 Foundation/URLResponse/plain_secure_coding_fixture_capture oracle: 3 runs did not agree
-Foundation/URLCredential/a_capture_xml_challenge_error_two_short_strings oracle: 3 runs did not agree
-Foundation/URLCredential/a_capture_xml_challenge_http_401_only oracle: 3 runs did not agree
-Foundation/URLCredential/a_capture_xml_challenge_http_401_with_credential_and_error oracle: 3 runs did not agree
-Foundation/URLCredential/a_record_calls_challenge_http_401_only oracle: 3 runs did not agree
-Foundation/URLCredential/a_record_calls_challenge_http_401_with_credential_and_error oracle: 3 runs did not agree
-Foundation/URLCredential/a_record_calls_challenge_error_two_short_strings oracle: 3 runs did not agree
-Foundation/URLCredential/a_record_payload_challenge_error_mixed_user_info oracle: 3 runs did not agree
-Foundation/URLCredential/a_record_payload_challenge_http_401_only oracle: 3 runs did not agree
-Foundation/URLCredential/a_record_payload_challenge_http_401_with_credential_and_error oracle: 3 runs did not agree
-Foundation/URLCredential/a_record_payload_challenge_plain_response oracle: 3 runs did not agree

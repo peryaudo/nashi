@@ -40,6 +40,10 @@ private final class ChallengeRecordingCoder: NSCoder {
         case let string as NSString:
             return ["kind": "string", "value": string as String]
         case let number as NSNumber:
+            let real = number.doubleValue
+            if !real.isFinite {
+                return ["kind": "real", "value": String(real)]
+            }
             // JSON serialization distinguishes boxed booleans from the integers 0 and 1.
             if let data = try? JSONSerialization.data(withJSONObject: [number]) {
                 switch String(decoding: data, as: UTF8.self) {
@@ -50,9 +54,7 @@ private final class ChallengeRecordingCoder: NSCoder {
             }
             let type = String(cString: number.objCType)
             if type == "f" || type == "d" {
-                let real = number.doubleValue
                 let scaled = real * 1_000_000
-                if !real.isFinite { return ["kind": "real", "value": String(real)] }
                 return ["kind": "real", "value": scaled.isFinite ? scaled.rounded() / 1_000_000 : real]
             }
             if type == "Q" {

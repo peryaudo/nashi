@@ -1,6 +1,1 @@
 Foundation/UserDefaults/persistent_replacement_variant oracle: 3 runs did not agree
-Foundation/URLCredential/a_record_calls_alternative_challenge_error_two_short_strings oracle: 3 runs did not agree
-Foundation/URLCredential/a_record_calls_alternative_challenge_http_401_only oracle: 3 runs did not agree
-Foundation/URLCredential/a_record_calls_alternative_challenge_http_401_with_credential_and_error oracle: 3 runs did not agree
-Foundation/URLCredential/a_record_payload_alternative_challenge_http_401_only oracle: 3 runs did not agree
-Foundation/URLCredential/a_record_payload_alternative_challenge_http_401_with_credential_and_error oracle: 3 runs did not agree
