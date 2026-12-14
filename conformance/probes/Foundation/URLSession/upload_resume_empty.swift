@@ -40,22 +40,43 @@ private func sessionConfiguration() -> URLSessionConfiguration {
     return configuration
 }
 
-private func awaitSignal(_ signal: DispatchSemaphore) {
-    precondition(signal.wait(timeout: .now() + .milliseconds(280)) == .success, "Fixture callback did not arrive")
+private struct ResumeResult: Sendable {
+    let hasValue: Bool?
+    let status: Int?
+    let domain: String?
+    let code: Int?
+}
+
+private final class ResumeCompletion: @unchecked Sendable {
+    private let signal = DispatchSemaphore(value: 0)
+    private let lock = NSLock()
+    private var result: ResumeResult?
+
+    func finish(_ result: ResumeResult) {
+        lock.lock()
+        self.result = result
+        lock.unlock()
+        signal.signal()
+    }
+
+    func wait() -> ResumeResult? {
+        guard signal.wait(timeout: .now() + .milliseconds(250)) == .success else { return nil }
+        lock.lock()
+        defer { lock.unlock() }
+        return result
+    }
 }
 
 func probe_Foundation_URLSession_upload_resume_empty(_ r: Recorder) {
     let session = URLSession(configuration: sessionConfiguration())
     defer { session.invalidateAndCancel() }
     let token = Data()
-    let completed = DispatchSemaphore(value: 0)
+    let completion = ResumeCompletion()
     r.record("beforeFactory", true)
     let task: URLSessionUploadTask = session.uploadTask(withResumeData: token) { value, response, error in
-        r.record("completionHasValue", value != nil)
-        r.record("completionStatus", (response as? HTTPURLResponse)?.statusCode)
-        r.record("completionErrorDomain", error.map { ($0 as NSError).domain })
-        r.record("completionErrorCode", error.map { ($0 as NSError).code })
-        completed.signal()
+        completion.finish(ResumeResult(hasValue: value != nil, status: (response as? HTTPURLResponse)?.statusCode,
+                                       domain: error.map { ($0 as NSError).domain },
+                                       code: error.map { ($0 as NSError).code }))
     }
     r.record("returnedTask", true)
     r.record("originalScheme", task.originalRequest?.url?.scheme)
@@ -64,10 +85,19 @@ func probe_Foundation_URLSession_upload_resume_empty(_ r: Recorder) {
     r.record("currentPath", task.currentRequest?.url?.path)
     r.record("initialState", task.state.rawValue)
     task.resume()
-    let didComplete = completed.wait(timeout: .now() + .milliseconds(280)) == .success
-    r.record("completed", didComplete)
-    if !didComplete {
+    let result = completion.wait()
+    r.record("completedAfterResume", result != nil)
+    if let result {
+        r.record("completionHasValue", result.hasValue)
+        r.record("completionStatus", result.status)
+        r.record("completionErrorDomain", result.domain)
+        r.record("completionErrorCode", result.code)
+    } else {
         task.cancel()
-        awaitSignal(completed)
+        let cancellation = completion.wait()
+        r.record("completedAfterCancel", cancellation != nil)
+        r.record("cancelErrorDomain", cancellation?.domain)
+        r.record("cancelErrorCode", cancellation?.code)
     }
+    r.record("finalState", task.state.rawValue)
 }

@@ -482,6 +482,16 @@ to the async return. The failure goldens record the two session-task error key n
 recording their value types. To settle their representation, record the types and their
 relationship to the failing task.
 
+### Bounded callback observations
+
+In oracle request `001797289622915-f2cc7c6f`, the suspension fixture and both empty upload
+resume-data probes stopped at their own callback preconditions. The suspension probe now
+records whether the initial chunk arrived before release and whether completion arrived after
+release or cancellation. The upload probes record completion separately after resume and
+after cancellation, and snapshot the task state at the end. These records are bounded
+observations of callback delivery. The failed run did not establish the terminal behavior
+of any of these tasks.
+
 ### Authentication challenge fixture
 
 The challenge notification and delegate callback have signature probes. A runtime fixture needs

@@ -3,10 +3,6 @@ import Dispatch
 import Foundation
 import ProbeKit
 
-private func awaitSignal(_ signal: DispatchSemaphore) {
-    precondition(signal.wait(timeout: .now() + .milliseconds(280)) == .success, "Fixture callback did not arrive")
-}
-
 private final class ChunkLog: @unchecked Sendable {
     private let lock = NSLock()
     private var events: [String] = []
@@ -100,17 +96,21 @@ func probe_Foundation_URLSession_suspend_resume_between_chunks(_ r: Recorder) {
     defer { session.invalidateAndCancel() }
     let task = session.dataTask(with: URL(string: "nashi-chunks://session-review.invalid/body")!)
     task.resume()
-    awaitSignal(observer.first)
+    let receivedFirst = observer.first.wait(timeout: .now() + .milliseconds(220)) == .success
+    r.record("receivedFirstBeforeRelease", receivedFirst)
     task.suspend()
     r.record("stateBetweenChunks", task.state.rawValue)
     r.record("bytesBetweenChunks", task.countOfBytesReceived)
     task.resume()
     r.record("stateBeforeRelease", task.state.rawValue)
     Fixture_suspend_resume_between_chunks.log.release()
-    if observer.complete.wait(timeout: .now() + .milliseconds(280)) == .timedOut {
+    let completed = observer.complete.wait(timeout: .now() + .milliseconds(220)) == .success
+    r.record("completedAfterRelease", completed)
+    if !completed {
         task.cancel()
-        awaitSignal(observer.complete)
+        r.record("completedAfterCancel", observer.complete.wait(timeout: .now() + .milliseconds(220)) == .success)
     }
+    r.record("finalState", task.state.rawValue)
     r.record("protocolCalls", Fixture_suspend_resume_between_chunks.log.snapshot())
     r.record("delegateCalls", observer.log.snapshot())
 }
