@@ -583,12 +583,17 @@ upper limit for positive infinity during formatting. The property retains the
 assigned date. The non-finite interval argument precondition is recorded under
 “Ended the process.”
 
+Pending oracle verification, the `nonfinite_date_pair_*` public probes
+compare two non-finite endpoints. Opposite infinities distinguish a signed
+span from a shared endpoint, and NaN paired with negative infinity tests
+whether they resolve to the same endpoint. The
+`nonfinite_date_reference_backward_*` public probes format negative one-day
+intervals and components from each non-finite reference date to measure
+backward arithmetic at the calendar limits. Holdout coverage samples these
+same behaviors with different inputs.
+
 ## Not probed
 
-- Date pairs with both endpoints non-finite, and negative durations from a
-  non-finite reference date. Pairs of NaN and both infinities would verify
-  their ordering. A negative day component and a negative one-day interval
-  from each non-finite reference would verify arithmetic at the two limits.
 - Arbitrary locale keywords and unit combinations outside the inventory
   masks. The list inputs exercise script fallback where the formatter
   produces it. Numbering-system overrides would
