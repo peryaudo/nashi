@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLProtocol/property_remove_absent",
+  "records": [
+    {
+      "key": "present",
+      "kind": "value",
+      "value": "keep"
+    },
+    {
+      "key": "absent",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1fe72e6098d5707591945c5e6556778acf69e5786a3e1da3dbebcd498373dc12"
+}

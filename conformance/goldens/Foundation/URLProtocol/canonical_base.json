@@ -1,0 +1,88 @@
+{
+  "probe": "Foundation/URLProtocol/canonical_base",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "url",
+      "kind": "value",
+      "value": "https://example.invalid/resource"
+    },
+    {
+      "key": "method",
+      "kind": "value",
+      "value": "PATCH"
+    },
+    {
+      "key": "headers",
+      "kind": "value",
+      "value": {
+        "Accept": "*/*",
+        "Accept-Encoding": "gzip, deflate, br",
+        "Accept-Language": "en-US,en;q=0.9",
+        "X-Probe": "payload"
+      }
+    },
+    {
+      "key": "body",
+      "kind": "value",
+      "value": [3, 1]
+    },
+    {
+      "key": "hasBodyStream",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "cachePolicy",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "timeout",
+      "kind": "value",
+      "value": 17.0
+    },
+    {
+      "key": "mainDocumentURL",
+      "kind": "value",
+      "value": "https://example.invalid/index"
+    },
+    {
+      "key": "networkServiceType",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "handlesCookies",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "usesPipelining",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "allowsCellular",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "allowsExpensive",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "allowsConstrained",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aea2aa4ecaeb7dfcc45fef91f78f740a65233128371d3d936aba554f2d799fe9"
+}

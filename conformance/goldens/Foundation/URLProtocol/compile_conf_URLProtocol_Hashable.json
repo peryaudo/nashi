@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLProtocol/compile_conf_URLProtocol_Hashable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4e390b6283809657d4782b889481ea5d4e87357bbb222d89edd8f56f12ea0b55"
+}

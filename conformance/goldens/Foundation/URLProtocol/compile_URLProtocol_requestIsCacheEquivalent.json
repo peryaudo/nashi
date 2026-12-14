@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLProtocol/compile_URLProtocol_requestIsCacheEquivalent",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9c3200a93ed65f85f9e037e6187abaff27857c560e401059b07d1f8db2cd7d49"
+}

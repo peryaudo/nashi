@@ -1,0 +1,50 @@
+{
+  "probe": "Foundation/URLProtocol/init_attributes_alternate",
+  "records": [
+    {
+      "key": "requestEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "url",
+      "kind": "value",
+      "value": "nashi-test://other.invalid/source"
+    },
+    {
+      "key": "method",
+      "kind": "value",
+      "value": "POST"
+    },
+    {
+      "key": "headers",
+      "kind": "value",
+      "value": {
+        "X-Probe": "other"
+      }
+    },
+    {
+      "key": "sameClient",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hasClient",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hasCachedResponse",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hasTask",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8549c888e3b78f6a7c064ee7f90ba1fe0dc278d4e398d4d4033fd29c26fa9425"
+}

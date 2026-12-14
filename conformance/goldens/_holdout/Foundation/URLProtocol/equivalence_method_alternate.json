@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLProtocol/equivalence_method_alternate",
+  "records": [
+    {
+      "key": "equivalent",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2e3bcf73aee65d091f10b6a488ed4f17d25fcb61a34e992f63fc61df7e41147d"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLProtocol/property_case_sensitive",
+  "records": [
+    {
+      "key": "lower",
+      "kind": "value",
+      "value": "lower"
+    },
+    {
+      "key": "upper",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f84f6ee295e79265465337569ec4d8ed3cdc1b945b000c34309e8c1260fab13d"
+}

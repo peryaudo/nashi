@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLProtocol/compile_URLProtocolClient_didFinishLoading",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d2c4983a6677bcc34efd0ef6ce96d8dd2b48b18dc8c46a26f2a9921fff43c210"
+}

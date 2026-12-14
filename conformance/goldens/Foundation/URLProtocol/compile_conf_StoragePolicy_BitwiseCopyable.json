@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLProtocol/compile_conf_StoragePolicy_BitwiseCopyable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8fb9e5b9a086f246f9e39d4c6265ee91aa7ef4cce83f806a5626e7b56914f046"
+}

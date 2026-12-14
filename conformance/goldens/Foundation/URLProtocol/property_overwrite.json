@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLProtocol/property_overwrite",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "second"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f97149a480e3556a5e5a82bb1fcf474c6efad04b49593c246f844153a1056127"
+}

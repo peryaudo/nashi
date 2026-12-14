@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLProtocol/register_subclass",
+  "records": [
+    {
+      "key": "registered",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "22fe1ed1ef0a5f0c95f4fb013250acd33709b2ea2b5a76bba82582e5695d4f9d"
+}

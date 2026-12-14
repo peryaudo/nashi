@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLProtocol/equivalence_identical",
+  "records": [
+    {
+      "key": "equivalent",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8de4e0f6f0aab98bc00f37069ee5a8cac6f27c2707be91f5a198ae3f5d72c300"
+}

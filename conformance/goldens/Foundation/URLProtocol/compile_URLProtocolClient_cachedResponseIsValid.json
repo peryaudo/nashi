@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLProtocol/compile_URLProtocolClient_cachedResponseIsValid",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "78c26fd8fb36261113769fc9d84ac0fa77e3cb7f67121108f1225070a31ad69f"
+}

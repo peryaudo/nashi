@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLProtocol/compile_conf_URLProtocol_NSObjectProtocol",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "77bf35b263a7e804a27712df1252fd99ffb0ac13c579e99d921fca0e11bf0db5"
+}

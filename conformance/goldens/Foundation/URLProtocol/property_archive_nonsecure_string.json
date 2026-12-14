@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/URLProtocol/property_archive_nonsecure_string",
+  "records": [
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "decodeError",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "saved"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4d1b944221cc5f757a42c569f611528fd3a11a7c9fa3bca05715e39c387701f3"
+}

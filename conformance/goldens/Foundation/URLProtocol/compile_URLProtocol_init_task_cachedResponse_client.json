@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLProtocol/compile_URLProtocol_init_task_cachedResponse_client",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b3aeeccbd575b5eeba05c80588b1f3966742b7bb0ce08c87dcd2ccc08273b23"
+}

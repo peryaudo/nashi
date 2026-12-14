@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLProtocol/description_base",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "<NSURLProtocol: <address>>"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "17ae4e0091a23808fd607a3aa9d5a90297f246232482b361b0b2dde3d25d7ba3"
+}

@@ -1,0 +1,45 @@
+{
+  "probe": "Foundation/URLProtocol/property_visibility",
+  "records": [
+    {
+      "key": "objectDescriptionMentionsKey",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "objectDescriptionMentionsValue",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "valueDescriptionMentionsKey",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "valueDescriptionMentionsValue",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "headers",
+      "kind": "value",
+      "value": {
+        "X-Probe-Control": "visible"
+      }
+    },
+    {
+      "key": "objectMirrorMentionsProperty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "valueMirrorMentionsProperty",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9d661fed3692a38da54db77cdb34d86a0f08b9ee7cb6adf32ef03623acd60f5c"
+}

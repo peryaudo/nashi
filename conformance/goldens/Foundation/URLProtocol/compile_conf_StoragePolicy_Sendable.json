@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLProtocol/compile_conf_StoragePolicy_Sendable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "652617cd8ea6054f9d494113a138f0348917e98c8bb32803a87da9084e25f0f6"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLProtocol/property_identity",
+  "records": [
+    {
+      "key": "sameObject",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalValue",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c624335e0200b5c5b133425bb1fbaa89e715159d9e45d744aa89cc0e256d831c"
+}

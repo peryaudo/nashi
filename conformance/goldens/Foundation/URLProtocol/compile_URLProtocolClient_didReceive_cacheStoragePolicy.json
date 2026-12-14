@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLProtocol/compile_URLProtocolClient_didReceive_cacheStoragePolicy",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8d7c8c0d554320a8f67b17a577271524aeb26c8fe4723b30c6b73443ffdadadb"
+}

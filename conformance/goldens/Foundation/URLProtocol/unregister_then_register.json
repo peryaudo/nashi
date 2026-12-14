@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLProtocol/unregister_then_register",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterUnregister",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f66d4b7d3a642a34a63fd7904d8726b72ea44eaf12f2ff3e02657dcf273a5a11"
+}

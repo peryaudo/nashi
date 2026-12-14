@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/URLProtocol/raw_policy_other_boundaries",
+  "records": [
+    {
+      "key": "rawValues",
+      "kind": "value",
+      "value": ["0", "1", "2"]
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": "1"
+    },
+    {
+      "key": "2",
+      "kind": "value",
+      "value": "2"
+    },
+    {
+      "key": "4",
+      "kind": "value",
+      "value": "4"
+    },
+    {
+      "key": "18446744073709551614",
+      "kind": "value",
+      "value": "18446744073709551614"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b35b2517a69b76e5d601d39ba573d9c493526da7bce9ec2678d9e14c79217ac4"
+}

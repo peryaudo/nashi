@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLProtocol/compile_conf_StoragePolicy_Equatable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f4efac6b9aee8ec65e7a73e1b6c7140cdd68cb5cfbbf5ebed10d464134cb02e0"
+}

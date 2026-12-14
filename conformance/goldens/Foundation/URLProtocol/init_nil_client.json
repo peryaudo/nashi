@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLProtocol/init_nil_client",
+  "records": [
+    {
+      "key": "hasClient",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f0349c0c39c735b9038ae620291e72d47ceee972b7b3060ebf8ce5bd098a495d"
+}

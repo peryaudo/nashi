@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLProtocol/init_canonical_override",
+  "records": [
+    {
+      "key": "url",
+      "kind": "value",
+      "value": "https://example.invalid/original"
+    },
+    {
+      "key": "method",
+      "kind": "value",
+      "value": "GET"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9bd73325ebff283b5e086831560b7a3f56f464c8e7d19fb4f50202e20bf17836"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/URLProtocol/property_archive_secure_string_alternate",
+  "records": [
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "decodeError",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "alternate"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9cc2766bae95741196557195ae70b7d2eb20366b1b7dbf8bee8e3dc9a18baf7f"
+}

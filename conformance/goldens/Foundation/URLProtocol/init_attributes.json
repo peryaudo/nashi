@@ -1,0 +1,50 @@
+{
+  "probe": "Foundation/URLProtocol/init_attributes",
+  "records": [
+    {
+      "key": "requestEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "url",
+      "kind": "value",
+      "value": "https://example.invalid/resource"
+    },
+    {
+      "key": "method",
+      "kind": "value",
+      "value": "PUT"
+    },
+    {
+      "key": "headers",
+      "kind": "value",
+      "value": {
+        "X-Probe": "origin"
+      }
+    },
+    {
+      "key": "sameClient",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hasClient",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hasCachedResponse",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hasTask",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8a224a938bb87787a3bac3076b021a1306ce61affb8ff1cf023df50d6f2c9ebb"
+}

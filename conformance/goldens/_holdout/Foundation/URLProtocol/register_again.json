@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLProtocol/register_again",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9d73d97668d80b9b5500db27b845600b1e5d3c7086db09bf28d1eb75099d3ad4"
+}

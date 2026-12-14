@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLProtocol/objc_class_name",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "NSURLProtocol"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5e2f11f57ec80604265a940ffc96aa40ddb81fd3632710c47f4f4b5f24c713e6"
+}

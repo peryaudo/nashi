@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLProtocol/unregister_absent",
+  "records": [
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7507965575a8e60bcfbbbbbaebf847ef0222f994742ac964199e97eca4a5ef2d"
+}

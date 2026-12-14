@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLProtocol/compile_rawValue_StoragePolicy",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1edea41d711d4757e1aefabbef17385015e406c06e56196eee52b05cf8a86110"
+}

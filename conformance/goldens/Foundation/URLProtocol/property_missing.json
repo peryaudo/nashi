@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLProtocol/property_missing",
+  "records": [
+    {
+      "key": "missing",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2571e1811f3c22b3cb1601727e588e707c4f604ee01cd869da04591e4348dce8"
+}

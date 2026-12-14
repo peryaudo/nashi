@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLProtocol/property_remove_present",
+  "records": [
+    {
+      "key": "removed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "other",
+      "kind": "value",
+      "value": "retained"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d99d020d7c10fe26464e1b7f4ff112e9baeefdd276ee3ebffcf1f65dc5e22c1a"
+}

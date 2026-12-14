@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLProtocol/property_equality",
+  "records": [
+    {
+      "key": "valueEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "objectEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "objectHashEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5db84e28d279a0cd2c62d959196c520dc1243b3950ef816141341d8fe8af6c94"
+}

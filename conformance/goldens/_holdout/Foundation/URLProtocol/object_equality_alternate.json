@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/URLProtocol/object_equality_alternate",
+  "records": [
+    {
+      "key": "selfEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameRequestEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "differentRequestEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "selfHashStable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashSetCount",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0a3442a32b501d260dd981a3d5765620b5fcc39c396d5aac3dd9ce62201a35f1"
+}

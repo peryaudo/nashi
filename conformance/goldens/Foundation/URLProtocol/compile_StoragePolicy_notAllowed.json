@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLProtocol/compile_StoragePolicy_notAllowed",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3d65ce95f9246a902764cc63c5860f1ba62be75a29cf6031299ace0173b0e489"
+}

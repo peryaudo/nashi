@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLProtocol/compile_StoragePolicy_allowedInMemoryOnly",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0085d5d073d71e2f097a7f140122f17cfbf509c5f1eefa196d472edb2faa7336"
+}

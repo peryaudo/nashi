@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLProtocol/register_base",
+  "records": [
+    {
+      "key": "registered",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7c655e23c210644b40f0b2836175bf4abcef3b0672e9228b42314fcf5d89fc02"
+}

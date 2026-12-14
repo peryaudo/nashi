@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLProtocol/property_empty_key",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "empty"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cdba593b34494b48512b85f74454f8be9e48e0ca5b433e3c418db42a8c6693ee"
+}

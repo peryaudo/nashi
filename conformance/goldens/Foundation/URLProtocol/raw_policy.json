@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/URLProtocol/raw_policy",
+  "records": [
+    {
+      "key": "rawValues",
+      "kind": "value",
+      "value": ["0", "1", "2"]
+    },
+    {
+      "key": "0",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": "1"
+    },
+    {
+      "key": "2",
+      "kind": "value",
+      "value": "2"
+    },
+    {
+      "key": "3",
+      "kind": "value",
+      "value": "3"
+    },
+    {
+      "key": "18446744073709551615",
+      "kind": "value",
+      "value": "18446744073709551615"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2e4d0bafa384329fd98156fcf4fe8d124b81d1b19de0c2723439769b67834fea"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLProtocol/description_subclass",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "<OracleHost.DescriptionProbeProtocol: <address>>"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f39759bb15a13a9edea163ebafe8fa55598c043625511a2274b4cc2b11445ba0"
+}

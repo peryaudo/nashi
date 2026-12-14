@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLProtocol/policy_reflection",
+  "records": [
+    {
+      "key": "caseNames",
+      "kind": "value",
+      "value": ["__C.NSURLCacheStoragePolicy(rawValue: 0)", "__C.NSURLCacheStoragePolicy(rawValue: 1)", "__C.NSURLCacheStoragePolicy(rawValue: 2)"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2db2339cfd64072c4d3d9ed0645852fb965753a569bab910be599ec688bb25a7"
+}

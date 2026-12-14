@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLProtocol/property_value_data",
+  "records": [
+    {
+      "key": "present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dd2f6e8dc0d46f956eb757724685b30cbfba21835919a581114febcaf9cdb87b"
+}

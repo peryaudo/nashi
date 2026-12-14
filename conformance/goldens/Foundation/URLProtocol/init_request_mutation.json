@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/URLProtocol/init_request_mutation",
+  "records": [
+    {
+      "key": "protocolURL",
+      "kind": "value",
+      "value": "https://example.invalid/original"
+    },
+    {
+      "key": "protocolHeader",
+      "kind": "value",
+      "value": "original"
+    },
+    {
+      "key": "inputURL",
+      "kind": "value",
+      "value": "https://example.invalid/changed"
+    },
+    {
+      "key": "inputHeader",
+      "kind": "value",
+      "value": "changed"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "982d134a80fb0ab0e266b5106c3b20521a6983f2ea568ab525b93896eff1bd41"
+}

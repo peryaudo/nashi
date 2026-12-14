@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLProtocol/property_mutate_url",
+  "records": [
+    {
+      "key": "original",
+      "kind": "value",
+      "value": "initial"
+    },
+    {
+      "key": "changed",
+      "kind": "value",
+      "value": "initial"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "86e309fe66fba963b92a97335100c456e41c057f85dbe2ac0fcf3c895ebb1ea5"
+}

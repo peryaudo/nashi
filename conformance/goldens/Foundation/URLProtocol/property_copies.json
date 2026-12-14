@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLProtocol/property_copies",
+  "records": [
+    {
+      "key": "bridge",
+      "kind": "value",
+      "value": "initial"
+    },
+    {
+      "key": "copy",
+      "kind": "value",
+      "value": "initial"
+    },
+    {
+      "key": "mutableCopy",
+      "kind": "value",
+      "value": "initial"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "84732430b2a537bbd4a137140a64296813855a6be3ba344447f3cceaab0141b4"
+}
