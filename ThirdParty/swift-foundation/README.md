@@ -608,6 +608,9 @@ unsigned magnitude for integer powers so that extreme arguments stay within
 the existing calculation and error paths.
 Bound the rounding work by the 128-bit mantissa and the maximum stored exponent.
 
+Files changed: `Sources/FoundationEssentials/Decimal/Decimal.swift`,
+`Sources/FoundationEssentials/Decimal/Decimal+Math.swift`.
+
 ### `decimal-coarse-rounding-exponent`
 
 Keep the maximum stored exponent for zero or NaN results at scales beyond
@@ -621,10 +624,10 @@ Files changed: `Sources/FoundationEssentials/Decimal/Decimal+Math.swift`.
 Import the rounding modes and calculation errors as open C enums, so Swift
 switches recognize both their named cases and unknown values. For zero and
 NaN, coarsening writes the requested exponent up to the storage limit while
-preserving the value. See U5, U12 and U13 in the Decimal memo.
+preserving the value. The C enums live in `decimal_shims.h`, added in
+`jsondecoder-framework-build`. See U5, U12 and U13 in the Decimal memo.
 
-Files changed: `Sources/_FoundationCShims/include/decimal_shims.h`,
-`Sources/FoundationEssentials/Decimal/Decimal.swift`,
+Files changed: `Sources/FoundationEssentials/Decimal/Decimal.swift`,
 `Sources/FoundationEssentials/Decimal/Decimal+Compatibility.swift`,
 `Sources/FoundationEssentials/Decimal/Decimal+Math.swift`.
 
@@ -633,4 +636,4 @@ Files changed: `Sources/_FoundationCShims/include/decimal_shims.h`,
 Match the free Decimal power function's minimum-exponent precondition
 (Foundation/Decimal memo, E5). Zero and NaN still return NaN for that exponent.
 
-File changed: `Sources/FoundationEssentials/Decimal/Decimal+Compatibility.swift`.
+Files changed: `Sources/FoundationEssentials/Decimal/Decimal+Compatibility.swift`.

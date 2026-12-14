@@ -35,7 +35,7 @@ extension NSLocale {
 }
 
 public var NSDecimalMaxSize: Int32 {
-    8
+    Int32(MemoryLayout<Decimal.Mantissa>.size / MemoryLayout<UInt16>.stride)
 }
 
 public var NSDecimalNoScale: Int32 {

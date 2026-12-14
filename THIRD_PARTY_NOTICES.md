@@ -160,6 +160,7 @@ without a row of a vendored kind holds recorded adaptations only. `tools/license
 - `Sources/Foundation/Calendar/Internationalization/CalendarEngine.swift`: cites without adapting: `swiftlang/swift-foundation` (`Sources/FoundationInternationalization/Calendar/Calendar_ICU.swift`)
 - `Sources/Foundation/DateComponents/DateComponentsBridging.swift`: cites without adapting: `swiftlang/swift-foundation` (`Sources/FoundationEssentials/Calendar/DateComponents.swift`)
 - `Sources/Foundation/Coding/NSKeyedArchiver.swift`: cites without adapting: `swiftlang/swift` (`stdlib/public/stubs/SwiftNativeNSXXXBase.mm.gyb`), `swiftlang/swift-foundation` (`Sources/FoundationEssentials/PropertyList/PlistEncoder.swift`)
+- `Sources/Foundation/Decimal/DecimalBridging.swift`: cites without adapting: `swiftlang/swift-foundation` (`Sources/FoundationEssentials/Decimal/Decimal+Compatibility.swift`)
 - `Sources/Foundation/Dictionary/NSDictionary.m`: cites without adapting: `swiftlang/swift` (`stdlib/public/core/DictionaryBridging.swift`)
 - `ThirdParty/swift-overlay/Sources/Foundation/ErrorBridging.swift`: cites without adapting: `swiftlang/swift` (`stdlib/public/core/ErrorType.swift`, `stdlib/public/runtime/ErrorObject.mm`)
 - `Sources/Foundation/Error/ErrorSupport.m`: cites without adapting: `swiftlang/swift` (`stdlib/public/runtime/ErrorObject.mm`)
