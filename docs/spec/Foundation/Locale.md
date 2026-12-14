@@ -816,6 +816,12 @@ All probe names in this section are under `Foundation/Locale`.
   scripts with `fr`. An explicit US or GB region controls the recorded `en` examples.
   The target uses the region from ICU likely subtags when there is an explicit script
   and no region override.
+- U55. `compile_Components_region_writable` records that `Components.region` is writable.
+  `components_region_override` records GB after assignment over language region US.
+  `components_region_clear_override` records GB from the parsed override and US after
+  clearing it. `components_region_clear_override_with_currency` records that the explicit
+  `jpy` currency survives clearing the region override. The vendored implementation
+  already matches these results.
 
 - `CharacterSet.contains(_:)` is in `api-docs/Foundation.json` under `Foundation/CharacterSet`. Its behavior is not specified here.
 
