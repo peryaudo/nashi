@@ -427,16 +427,13 @@ entries, not as members.
   receiver excludes the first scalar in all samples and includes the
   remaining ones.
 
-## Not probed
-
-- The inverted-string insertion samples all start with U+1F600. Insert
-  U+10400 followed by U+1F600 into the inverse of the string set for "ab".
-  Record both memberships and the plane-one bitmap to distinguish the
-  first input scalar from a storage-order choice.
+  `inverted_string_insertion_order` tests U+10400 and U+1F600 in both
+  orders. In each order the first scalar is absent and the second is
+  present. The recorded plane-one bitmaps distinguish the two orders.
 
 ## Probe coverage
 
-`make conform FILTER=Foundation/CharacterSet` reported 548/548 public probes
+`make conform FILTER=Foundation/CharacterSet` reported 549/549 public probes
 passing on the Nashi target. The related runs reported 2071/2071 for
 Foundation/NSString, 464/464 for Foundation/Locale, and 1010/1132 for Foundation/String.
 None of the String failures appear in the recorded passing list.
