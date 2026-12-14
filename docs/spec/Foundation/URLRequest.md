@@ -45,11 +45,15 @@ The iOS 26.2 observations below cite public goldens in
   (https://developer.apple.com/documentation/foundation/inputstream/init(data:)).
   The declaration and initializer compile on the oracle in `compile_class_InputStream`
   and `compile_InputStream_init_data`. General stream operations are outside this area.
-- The `api-docs` entries of the four types `URLRequest`, `NSURLRequest`,
-  `NSMutableURLRequest` and `InputStream`, and of `InputStream.init(data:)`, are main's
-  unchanged (areas `Foundation/TypeIndex` and `Foundation/PropertyList`, with their compile
-  probes), so that the entry merge of the file sees one entry for each (ADR-0137). The members
-  this area adds keep the area `Foundation/URLRequest`.
+- `api-docs` holds one entry for each identity. The entries of `InputStream` and
+  `InputStream.init(data:)` are main's and stay in `Foundation/PropertyList` with that area's
+  compile probes; this area's two `InputStream` compile probes are not named by an entry.
+- The type entries of `URLRequest`, `NSURLRequest` and `NSMutableURLRequest` came from
+  `Foundation/TypeIndex`. ADR-0137 left them unchanged for the rebase, to be moved by an item
+  whose base holds them. They are now in this area, with the members transcribed and
+  `compile_type_URLRequest`, `compile_type_NSURLRequest` and `compile_type_NSMutableURLRequest`
+  as their compile probes. Every current entry of the area names its compile probe except the
+  three `httpBodyStream` properties, which have no compile probe yet.
 - `NSMutableURLRequest.bind(to:)` takes an `NEHotspotHelperCommand`, a NetworkExtension type. It
   is out of this area and is not recorded in `api-docs`.
 - The `init(URL:)` and `init(URL:cachePolicy:timeoutInterval:)` pages under `NSURLRequest` list
