@@ -338,6 +338,12 @@ Each item names the inputs and what to record; the possible answers are listed w
   whether the load's completion gets that same error (domain and code) or a wrapped one.
 - U-L9: a registered handler that never calls its completion: whether the load's completion runs
   within a bounded wait (expected not).
+- U-L10: representation selection is unspecified. `data_load_exact_or_conforming` asks for
+  plain text when a conforming UTF-8 representation was registered ahead of the exact match.
+  `data_load_conforming_order` and `item_load_conforming_order` ask for plain text with UTF-8 and
+  UTF-16 representations registered in both orders. `object_load_conforming_order` loads
+  NSString with the same two types in both orders, distinguishing registration order from a
+  fixed type preference for those inputs. These probes record distinguishable payloads or errors.
 
 ### Errors and raw values (U-R)
 
@@ -765,8 +771,6 @@ The process does not end on such a query.
   `public.c-source` conforms to source code, plain text and text, and returns false for image.
 - `contents_identifiers_aiff` records `public.aiff-audio`, `public.file-url` and `public.url`, in
   that order, for an existing `.aiff` file.
-- A load that has to choose a representation takes an exact match first, then the first registered
-  representation that conforms, in registration order.
 
 ## Not probed
 
