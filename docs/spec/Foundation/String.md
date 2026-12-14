@@ -188,8 +188,12 @@ library or ICU, at their Unicode version.
   (https://developer.apple.com/documentation/foundation/characterset/letters).
 - `alphanumerics`: L*, M* and N*
   (https://developer.apple.com/documentation/foundation/characterset/alphanumerics).
-- `decimalDigits`: the decimal numbers. The page does not give the category code, so the
-  implementer reads it as Nd (https://developer.apple.com/documentation/foundation/characterset/decimaldigits).
+- `decimalDigits`: use the Swift standard library's `.decimalNumber` category (Nd) for the
+  documented decimal numbers
+  (https://developer.apple.com/documentation/foundation/characterset/decimaldigits).
+  The public NSString probes `a19_decimalDigits_arabic_indic_5`,
+  `a19_decimalDigits_roman_numeral_1` and `a19_decimalDigits_superscript_2` record
+  membership for the Arabic-Indic digit and exclusion for the letter number and other number.
 - `punctuationCharacters`: P*
   (https://developer.apple.com/documentation/foundation/characterset/punctuationcharacters).
 - `whitespaces`: Zs and U+0009
@@ -1576,6 +1580,10 @@ With the mixed character-set and regex replacement bounds changes,
 
 The current public conformance result and enabled failures are tracked by
 member and kind of text difference in [Known gaps](../../known-gaps.md#foundationstring).
+
+The String change adds no whole-domain oracle tables. Japanese legacy encodings
+share the ICU decoder used by property lists, and locale separators and grouping
+widths come from the ICU number formatter.
 
 Main at `bd9328b78ae2` lists 496 protected String probes. The item branch has
 byte-identical sources and goldens for 477. The comparator judged all 19
