@@ -426,6 +426,16 @@ can acquire it first. The simulator golden records `returned` followed by
   Foundation provides `URLSessionDataTask` and the four documented overloads. The direct
   request cache does not require a session. An argument-less `URLCache()` remains unprobed.
   See `docs/spec/Foundation/URLCache.md`.
+- 2026-12-14 `Foundation/URLCredential` (spec): five members that need a certificate, an identity or a
+  server trust are in `api-docs` but not declared, since their types `SecTrust` and `SecIdentity`
+  belong to the Security framework, which Nashi lacks: `URLCredential.init(trust:)`,
+  `URLCredential.init(forTrust:)`, `URLCredential.init(identity:certificates:persistence:)`,
+  `URLCredential.identity` and `URLProtectionSpace.serverTrust`. Their compile probes cannot pass
+  on the target until a `Security` module exists. `URLCredential.certificates` and
+  `URLProtectionSpace.distinguishedNames` need no Security type and are declared; a credential or
+  protection space that carries certificates can only be made through the undeclared members or
+  a real TLS challenge, so their non-empty answers are not reachable on the target. See
+  `docs/spec/Foundation/URLCredential.md`.
 
 ## ObjC runtime (`ThirdParty/objc4`, the ELF port)
 

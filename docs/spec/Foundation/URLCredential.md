@@ -1,0 +1,336 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+# Foundation/URLCredential
+
+Spec memo for the classes `URLCredential` (with its enum `URLCredential.Persistence`),
+`URLProtectionSpace` (with its 15 string constants of protocols, proxy types and authentication
+methods) and `URLAuthenticationChallenge`, and the protocol `URLAuthenticationChallengeSender`
+(BACKLOG.md `## M4`, ADR-0142). Every statement under "Documented behavior" is an own-words summary
+of the cited page; nothing is quoted. "Questions posed to the oracle" lists what the pages leave
+open, each item with the inputs that tell the possible answers apart.
+
+None of these objects needs the network to be made: a probe builds credentials, protection spaces
+and challenges with their public initializers and reads them back. `URLCredentialStorage` is not in
+this area (it keeps its own entry in `Foundation/TypeIndex`).
+
+## Sources
+
+Fetched 2026-12-14, one page at a time, more than one second apart, as the page data the
+documentation site renders (`https://developer.apple.com/tutorials/data/documentation/<path>.json`
+for the page `https://developer.apple.com/documentation/<path>`). The exact URL of each symbol is in
+`api-docs/Foundation.json` under `url`. The Objective-C names in the declarations come from the
+Objective-C variant those pages carry.
+
+| Tag | Source |
+|---|---|
+| [Cred] | https://developer.apple.com/documentation/foundation/urlcredential (overview, topics, inheritance, conformances) |
+| [CInit] | https://developer.apple.com/documentation/foundation/urlcredential/init(user:password:persistence:) |
+| [CUser] | https://developer.apple.com/documentation/foundation/urlcredential/user |
+| [CPw] | https://developer.apple.com/documentation/foundation/urlcredential/password |
+| [CHas] | https://developer.apple.com/documentation/foundation/urlcredential/haspassword |
+| [CPers] | https://developer.apple.com/documentation/foundation/urlcredential/persistence-swift.property |
+| [CCert] | https://developer.apple.com/documentation/foundation/urlcredential/certificates |
+| [CId] | https://developer.apple.com/documentation/foundation/urlcredential/identity |
+| [CTrust] | https://developer.apple.com/documentation/foundation/urlcredential/init(trust:) and .../init(fortrust:) |
+| [CIdInit] | https://developer.apple.com/documentation/foundation/urlcredential/init(identity:certificates:persistence:) |
+| [CCoder] | https://developer.apple.com/documentation/foundation/urlcredential/init(coder:) |
+| [Pers] | https://developer.apple.com/documentation/foundation/urlcredential/persistence-swift.enum and the pages of its four cases and `init(rawvalue:)` |
+| [Space] | https://developer.apple.com/documentation/foundation/urlprotectionspace (overview, topics, conformances) |
+| [SInit] | https://developer.apple.com/documentation/foundation/urlprotectionspace/init(host:port:protocol:realm:authenticationmethod:) |
+| [SProxy] | https://developer.apple.com/documentation/foundation/urlprotectionspace/init(proxyhost:port:type:realm:authenticationmethod:) |
+| [SProps] | the pages `authenticationmethod`, `host`, `port`, `protocol`, `proxytype`, `realm`, `receivescredentialsecurely`, `isproxy()`, `init(coder:)` under https://developer.apple.com/documentation/foundation/urlprotectionspace/ |
+| [SDN] | https://developer.apple.com/documentation/foundation/urlprotectionspace/distinguishednames |
+| [STrust] | https://developer.apple.com/documentation/foundation/urlprotectionspace/servertrust |
+| [Proto] | https://developer.apple.com/documentation/foundation/nsurlprotectionspace-protocol-types and the pages of its three constants |
+| [PxT] | https://developer.apple.com/documentation/foundation/nsurlprotectionspace-proxy-types and the pages of its four constants |
+| [AuthM] | https://developer.apple.com/documentation/foundation/nsurlprotectionspace-authentication-method-constants and the pages of its eight constants |
+| [Chal] | https://developer.apple.com/documentation/foundation/urlauthenticationchallenge (overview, topics, conformances) |
+| [ChInit] | https://developer.apple.com/documentation/foundation/urlauthenticationchallenge/init(protectionspace:proposedcredential:previousfailurecount:failureresponse:error:sender:) |
+| [ChCopy] | https://developer.apple.com/documentation/foundation/urlauthenticationchallenge/init(authenticationchallenge:sender:) |
+| [ChProps] | the pages `protectionspace`, `proposedcredential`, `previousfailurecount`, `failureresponse`, `error`, `sender`, `init(coder:)` under https://developer.apple.com/documentation/foundation/urlauthenticationchallenge/ |
+| [Send] | https://developer.apple.com/documentation/foundation/urlauthenticationchallengesender and the pages of its five methods |
+
+The Swift toolchain's corelibs Foundation (swiftlang/swift-corelibs-foundation) has Linux versions
+of these classes; they are not the iOS implementation, and nothing in this memo rests on them.
+
+## Scope
+
+### The declarations
+
+`api-docs/Foundation.json` holds 110 entries with `"area": "Foundation/URLCredential"`: the four type
+entries `URLCredential`, `URLProtectionSpace`, `URLAuthenticationChallenge` and
+`URLAuthenticationChallengeSender`, which move here from `Foundation/TypeIndex` (ADR-0131 Decision 1,
+ADR-0142, ADR-0186), and 106 entries for their members:
+
+- `URLCredential`: four initializers besides `init(coder:)`, six properties, the three coding and
+  copying requirements (`copy(with:)`, `encode(with:)`, `supportsSecureCoding`) and 11 conformances
+  [Cred]; `URLCredential.Persistence` with four cases, `init(rawValue:)`, `rawValue` and six
+  conformances [Pers].
+- `URLProtectionSpace`: two initializers besides `init(coder:)`, nine properties, `isProxy()`, the
+  three coding and copying requirements and 11 conformances [Space]; the 15 global constants
+  [Proto][PxT][AuthM].
+- `URLAuthenticationChallenge`: two initializers besides `init(coder:)`, six properties,
+  `encode(with:)`, `supportsSecureCoding` and 10 conformances [Chal] (the page lists no
+  `NSCopying`).
+- `URLAuthenticationChallengeSender`: five methods, of which `performDefaultHandling(for:)` and
+  `rejectProtectionSpaceAndContinue(with:)` are optional requirements [Send].
+
+### What Nashi declares
+
+`Sources/Foundation/URLCredential/URLCredential.swift` declares every entry with a
+`nashiUnimplemented` body except five whose signatures name a Security type, which Nashi lacks
+(`docs/known-gaps.md`): `URLCredential.init(trust:)`, `init(forTrust:)`,
+`init(identity:certificates:persistence:)`, `identity` (`SecIdentity`, `SecTrust`) and
+`URLProtectionSpace.serverTrust` (`SecTrust`). Their compile probes fail on the target until a
+`Security` module exists; this is the same situation as `URLError.failureURLPeerTrust`
+(`Foundation/URLResponse`). `URLCredential.certificates` (`[Any]`) and
+`URLProtectionSpace.distinguishedNames` (`[Data]?`) name no Security type and are declared.
+
+The integers of `URLCredential.Persistence` are not documented, so the enum is declared with a
+written `RawRepresentable` conformance whose members trap, rather than with invented integers
+(U-K1). The 15 constants are declared as global computed `String` properties whose bodies trap,
+since their values are not documented (U-K2).
+
+### Not in this area
+
+- `URLCredentialStorage` and the storing side of persistence (keychain, `synchronizable`): a later
+  item; this area only records the `persistence` value a credential carries.
+- Delivery of real challenges by `URLSession` (`urlSession(_:task:didReceive:completionHandler:)`)
+  and `URLSession.AuthChallengeDisposition`: they belong to `Foundation/URLSession` and need a
+  server.
+
+## Documented behavior
+
+### URLCredential
+
+- A credential holds what one kind of authentication needs: a user name and password, a client
+  certificate identity, or an accepted server trust, plus how long it should be kept [Cred].
+- The class inherits from `NSObject` and conforms to `CVarArg`, `CustomDebugStringConvertible`,
+  `CustomStringConvertible`, `Equatable`, `Hashable`, `NSCoding`, `NSCopying`, `NSObjectProtocol`,
+  `NSSecureCoding`, `Sendable` and `SendableMetatype` [Cred]. No page says what equality, hashing,
+  copying or the description compare or show (U-E, U-D).
+- `init(user:password:persistence:)` makes a password credential with the given user, password and
+  persistence. With `.permanent` the credential is put in the keychain, with `.synchronizable` also
+  on the user's other devices [CInit]. The page does not say whether creating the credential alone
+  stores it, or whether that happens only when it is used or handed to `URLCredentialStorage`
+  (Not probed).
+- `user` and `password` are optional strings [CUser][CPw]. Reading `password` may ask the user for
+  keychain access; `hasPassword` reports whether a password exists without fetching it, and a
+  keychain-backed credential can answer `true` there while `password` gives `nil` [CPw][CHas].
+- `persistence` is the setting the credential was made with [CPers].
+- Permanent storage applies only to password credentials; TLS credentials are never stored
+  permanently [Cred].
+- `certificates` holds the intermediate certificates (`SecCertificate`) of a client certificate
+  credential; the page says the value is `nil` for any other credential, while the declared type
+  is a non-optional array [CCert] (U-C3).
+- `identity` is `nil` for a credential that is not a client certificate credential [CId].
+- `init(identity:certificates:persistence:)` ignores its persistence argument; `forSession` is the
+  value that matches what happens [CIdInit]. `init(trust:)` and `init(forTrust:)` wrap a server
+  trust the caller has evaluated [CTrust].
+
+### URLCredential.Persistence
+
+Cases `none` (not stored), `forSession` (kept for this session), `permanent` (kept in the
+keychain) and `synchronizable` (iOS 6; also shared with the user's other devices); a failable
+`init?(rawValue: UInt)`. It conforms to `BitwiseCopyable`, `Equatable`, `Hashable`,
+`RawRepresentable`, `Sendable`, `SendableMetatype` [Pers]. On iOS the stored credentials go into
+the app's keychain [Pers]. The integers are not documented (U-K1).
+
+### URLProtectionSpace
+
+- A protection space is the set of matching constraints (host, port, protocol, realm,
+  authentication method) that select a credential [Space].
+- Plain `init()` always gives `nil`; one of the two documented initializers must be used [Space].
+- `init(host:port:protocol:realm:authenticationMethod:)`: a port of 0 means the protocol's default
+  port (80 for HTTP); the protocol is a URL scheme such as `http`; the realm may be `nil`; a `nil`
+  method means `NSURLAuthenticationMethodDefault` [SInit]. Whether 0 is replaced at creation or
+  kept and read back as 0 is not stated (U-S2).
+- `init(proxyHost:port:type:realm:authenticationMethod:)` makes a proxy space; `type` is one of the
+  proxy type constants; port 0 and a `nil` method as above [SProxy].
+- `authenticationMethod` (non-optional `String`), `host`, `port`, `realm` (`nil` when none was
+  set; mostly used with HTTP and HTTPS) [SProps].
+- `protocol` is `nil` for a proxy space; `proxyType` is `nil` for a space that is not a proxy
+  [SProps].
+- `receivesCredentialSecurely` reports whether credentials for the space can be sent securely
+  [SProps]; the rule (scheme, method, proxy type) is not stated (U-S4).
+- `isProxy()` has no description on its page [SProps] (U-S3).
+- `distinguishedNames` is `nil` unless the method is client certificate; otherwise it holds the
+  acceptable issuers in DER [SDN]. `serverTrust` is `nil` unless the method is server trust
+  [STrust].
+- Conformances as for `URLCredential` [Space].
+
+### The constants
+
+- Protocols [Proto]: `NSURLProtectionSpaceHTTP`, `NSURLProtectionSpaceHTTPS`,
+  `NSURLProtectionSpaceFTP` (deprecated in iOS 18.4).
+- Proxy types [PxT]: `NSURLProtectionSpaceHTTPProxy`, `NSURLProtectionSpaceHTTPSProxy`,
+  `NSURLProtectionSpaceFTPProxy` (deprecated in iOS 18.4), `NSURLProtectionSpaceSOCKSProxy`.
+- Authentication methods [AuthM]: `NSURLAuthenticationMethodDefault`, `...HTTPBasic`,
+  `...HTTPDigest`, `...HTMLForm` (never issued by the loading system; for storing credentials of a
+  form login), `...Negotiate` (Kerberos or NTLM), `...NTLM`, `...ClientCertificate` (iOS 3; any
+  protocol), `...ServerTrust` (iOS 3; any protocol, mostly to override TLS chain validation).
+- No page gives any of the 15 string values (U-K2).
+
+### URLAuthenticationChallenge
+
+- A challenge carries what a client needs to answer a server's demand for authentication; at its
+  core is a protection space [Chal].
+- It inherits from `NSObject` and conforms to `CVarArg`, `CustomDebugStringConvertible`,
+  `CustomStringConvertible`, `Equatable`, `Hashable`, `NSCoding`, `NSObjectProtocol`,
+  `NSSecureCoding`, `Sendable`, `SendableMetatype` [Chal].
+- `init(protectionSpace:proposedCredential:previousFailureCount:failureResponse:error:sender:)`
+  makes a challenge with the given values; the failure count counts earlier failures of the
+  request across all protection spaces; the response and error may be `nil` [ChInit].
+- `init(authenticationChallenge:sender:)` copies an existing challenge with a new sender [ChCopy].
+- `protectionSpace`, `proposedCredential` and `failureResponse` are declared `@NSCopying`
+  [ChProps]: the challenge keeps copies, so whether the object read back is the one passed in is a
+  question (U-H2). `proposedCredential` is `nil` when there is no default credential; after a
+  failure it is the last credential that failed [ChProps].
+- `failureResponse` and `error` are `nil` when the protocol does not use them [ChProps].
+- `sender` is optional; with `URLSession` it is informational only [ChProps].
+
+### URLAuthenticationChallengeSender
+
+A protocol for the legacy `NSURLConnection` and `NSURLDownload` APIs, refining `NSObjectProtocol`
+and `Sendable`, with `use(_:for:)`, `continueWithoutCredential(for:)`, `cancel(_:)` and the optional
+`performDefaultHandling(for:)` and `rejectProtectionSpaceAndContinue(with:)`; using a credential or
+continuing without one has no effect on a challenge already handled [Send]. A probe implements it
+with its own `NSObject` subclass that records calls; the challenge itself never calls the sender
+(U-H5).
+
+## Means of observation
+
+A probe reads back values: each property of a credential, protection space and challenge; whether
+a value is `nil`; `rawValue` integers; the strings of the constants; `==`, `isEqual(_:)` and whether
+two `hash` values are equal (recorded as a truth, never the hash itself); `===` identity of objects
+read back against the objects passed in; `type(of:)` names of copies and of decoded objects; and
+for coding, the result of `NSKeyedArchiver.archivedData(withRootObject:requiringSecureCoding: true)`
+followed by `NSKeyedUnarchiver.unarchivedObject(ofClass:from:)` (each property of the result, and
+whether it is `nil`). Archive bytes are never recorded: they need not be stable between runs
+(the `Foundation/URLResponse` quarantine shows that). The sender in a probe is a probe-defined
+`NSObject` subclass conforming to `URLAuthenticationChallengeSender`.
+
+No probe uses `.permanent` or `.synchronizable` with a credential handed to `URLCredentialStorage`;
+making such a credential with the initializer alone is allowed (see Not probed).
+
+## Questions posed to the oracle
+
+Unspecified: confirm with a probe. Each item names the inputs and the answers a probe tells apart.
+
+### C: URLCredential
+
+- U-C1. `URLCredential(user: "u", password: "p", persistence: p)` for each of the four cases:
+  `user`, `password`, `hasPassword`, `persistence` read back (the same case, or `forSession` for
+  some).
+- U-C2. Empty strings: user `""` with password `"p"`, user `"u"` with password `""`, both `""`:
+  `user` (`""` or `nil`), `password` (`""` or `nil`), `hasPassword` (true or false). Non-ASCII and
+  long values (user `"ü"`, a 1000-character password): read back unchanged or not.
+- U-C3. `certificates` of a password credential: `[]` (count 0) or something else; `identity` is
+  not declared on the target (Scope) and is probed only on the oracle, as `nil` or not.
+- U-C4. `URLCredential.supportsSecureCoding`: true or false.
+
+### K: raw values and constants
+
+- U-K1. `rawValue` of `none`, `forSession`, `permanent`, `synchronizable`;
+  `URLCredential.Persistence(rawValue:)` for 0, 1, 2, 3, 4 and `UInt.max`: a case or `nil`.
+- U-K2. The string of each of the 15 constants. The domain is the fixed list of documented
+  constants, which no rule generates; it must be recorded whole, one value per constant.
+
+### S: URLProtectionSpace
+
+- U-S1. `URLProtectionSpace(host: "example.com", port: 443, protocol: NSURLProtectionSpaceHTTPS,
+  realm: "r", authenticationMethod: NSURLAuthenticationMethodHTTPBasic)`: every property, and
+  `isProxy()`.
+- U-S2. Defaults. Port 0 with protocol `http`, `https`, `ftp`, `"x-unknown"` and `nil`: `port`
+  read back (0, 80, 443, 21, ...). Authentication method `nil`: `authenticationMethod` read back
+  (the string of `NSURLAuthenticationMethodDefault`, `""`, or other). Realm `nil`: `realm` `nil`.
+  Protocol `nil`: `protocol` `nil` or `""`.
+- U-S3. Proxy spaces: `URLProtectionSpace(proxyHost: "proxy.example.com", port: 8080, type: t,
+  realm: nil, authenticationMethod: nil)` for each of the four proxy types and `nil`: `host`,
+  `port` (and port 0 for each type), `protocol`, `proxyType`, `isProxy()`. A host space made with
+  a proxy type string as its protocol (`protocol: NSURLProtectionSpaceHTTPProxy`): `isProxy()`.
+- U-S4. `receivesCredentialSecurely` for: `http` with each method of [AuthM], `https` with
+  `HTTPBasic`, each proxy type with `HTTPBasic` and with `HTTPDigest`, protocol `nil`.
+- U-S5. Letter case and form: host `"Example.COM"`, protocol `"HTTPS"`, realm with spaces and
+  non-ASCII: read back unchanged, lowercased, or other. Negative port `-1`: read back.
+- U-S6. `distinguishedNames` for methods `ClientCertificate`, `ServerTrust`, `HTTPBasic` on a
+  space made with the initializer: `nil`, `[]` or other.
+- U-S7. `URLProtectionSpace.supportsSecureCoding`.
+
+### E: equality, hashing and copying
+
+- U-E1. Two credentials from the same user, password and persistence: `==`, `isEqual(_:)`, equal
+  `hash`. Pairs differing only in password, only in persistence, only in the letter case of user:
+  equal or not.
+- U-E2. Two protection spaces from the same arguments: equal, equal `hash`. Pairs differing only in
+  realm, only in method, only in port, only in the letter case of host or of protocol, a host
+  space against a proxy space with the same host and port, `nil` realm against `""`, `nil` method
+  against `NSURLAuthenticationMethodDefault`, port 0 against 80 for `http`: equal or not.
+- U-E3. `copy()` of a credential and of a protection space: `===` the original or a new object,
+  `==` the original, the class name of the copy.
+- U-E4. Two challenges made from the same space, credential, count, response, error and sender:
+  `==` or not; a challenge against itself: `==` (true expected of `NSObject` identity).
+
+### D: description
+
+- U-D1. Whether `description` of a credential contains the user, and whether it contains the
+  password (record only these truths). Whether `description` of a protection space contains its
+  host.
+
+### H: URLAuthenticationChallenge
+
+- U-H1. A challenge from a space, a password credential, count 2, an `HTTPURLResponse` (status
+  401) and an `NSError` (domain `NSURLErrorDomain`, code -1012): `previousFailureCount`,
+  `proposedCredential?.user`, `failureResponse` status and URL, `(error as NSError?)` domain and
+  code, `protectionSpace.host`, `sender` non-`nil`.
+- U-H2. Identity: `protectionSpace === space`, `proposedCredential === credential`,
+  `failureResponse === response`, `(error as AnyObject?) === error`, `sender === sender`: each
+  true or false.
+- U-H3. `nil` credential, response and error; negative count `-1`: read back.
+- U-H4. `init(authenticationChallenge:sender:)` with a second sender: each property of the copy
+  equals the original's, `sender` is the new sender, and the identity questions of U-H2 against
+  the original's objects.
+- U-H5. No method of the probe's sender is called by making or reading a challenge (count of
+  recorded calls 0).
+- U-H6. `URLAuthenticationChallenge.supportsSecureCoding`.
+
+### A: coding
+
+- U-A1. Secure keyed round trip of a password credential for each persistence: a credential or
+  `nil`; then `user`, `password`, `hasPassword`, `persistence`, and `==` to the original.
+- U-A2. The same for a host and a proxy protection space (every property, `isProxy()`, `==`).
+- U-A3. The same for a challenge with a space, a credential and `nil` response and error, and
+  with a response and an error: `nil` or a challenge; then each property and whether `sender` is
+  `nil` after decoding.
+- U-A4. Non-secure `NSKeyedArchiver.archivedData(withRootObject:requiringSecureCoding: false)` and
+  `unarchiveTopLevelObjectWithData` (or `unarchivedObject(ofClasses:from:)` with the class) of a
+  challenge whose sender is the probe's object (not `NSCoding`): archive made or error thrown
+  (record the `NSError` domain and code only).
+
+## Ended the process
+
+None observed yet: the area has no goldens. Calls that may end the process and must be bounded by
+probes: archiving a challenge whose sender does not conform to `NSCoding` (U-A4).
+
+## Oracle answers
+
+None yet; no golden of this area exists. Every item above stays open until a cited golden records
+it.
+
+## Not probed
+
+- Whether `.permanent` or `.synchronizable` puts the credential in the keychain at creation:
+  would need reading the keychain or `URLCredentialStorage`, which this area does not cover;
+  settled by a probe of `URLCredentialStorage.shared.credentials(for:)` after making such a
+  credential, in that area.
+- Keychain prompts on reading `password` [CPw]: no prompt is possible in the probe app.
+- Credentials with a client identity or a server trust, `serverTrust` and non-`nil`
+  `distinguishedNames`: need a `SecIdentity` or `SecTrust` (a PKCS#12 file or a TLS handshake) and
+  a Security module on the target; settled by probes that import such an identity from bundled
+  test data, once the target has Security.
+- Challenges delivered by `URLSession` (the protection space a real 401 or TLS handshake yields):
+  needs a server; belongs to `Foundation/URLSession`.
+
+## Probes
+
+None yet. Probe names will use the prefixes `c_`, `k_`, `s_`, `e_`, `d_`, `h_` and `a_` after the
+groups above.

@@ -61230,9 +61230,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlauthenticationchallenge",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_URLAuthenticationChallenge",
-      "membersTranscribed": false
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_URLAuthenticationChallenge"
     },
     {
       "name": "URLCredential",
@@ -61249,9 +61248,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlcredential",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_URLCredential",
-      "membersTranscribed": false
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_URLCredential"
     },
     {
       "name": "URLCredentialStorage",
@@ -61287,9 +61285,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlprotectionspace",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_URLProtectionSpace",
-      "membersTranscribed": false
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_URLProtectionSpace"
     },
     {
       "name": "HTTPCookie",
@@ -62665,9 +62662,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlauthenticationchallengesender",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_URLAuthenticationChallengeSender",
-      "membersTranscribed": false
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_URLAuthenticationChallengeSender"
     },
     {
       "name": "CFBridgingRetain(_:)",
@@ -118046,6 +118042,1941 @@
       "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
       "area": "Foundation/NSItemProvider",
       "compileProbe": "Foundation/NSItemProvider/compile_NSItemProvider_ErrorCode_rawValue"
+    },
+    {
+      "name": "URLCredential.init(user:password:persistence:)",
+      "kind": "init",
+      "declaration": "init(user: String, password: String, persistence: URLCredential.Persistence)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlcredential/init(user:password:persistence:)",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_URLCredential_init_user_password_persistence"
+    },
+    {
+      "name": "URLCredential.init(identity:certificates:persistence:)",
+      "kind": "init",
+      "declaration": "init(identity: SecIdentity, certificates certArray: [Any]?, persistence: URLCredential.Persistence)",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlcredential/init(identity:certificates:persistence:)",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_URLCredential_init_identity_certificates_persistence"
+    },
+    {
+      "name": "URLCredential.init(trust:)",
+      "kind": "init",
+      "declaration": "init(trust: SecTrust)",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlcredential/init(trust:)",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_URLCredential_init_trust"
+    },
+    {
+      "name": "URLCredential.init(forTrust:)",
+      "kind": "init",
+      "declaration": "init(forTrust trust: SecTrust)",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlcredential/init(fortrust:)",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_URLCredential_init_forTrust"
+    },
+    {
+      "name": "URLCredential.init(coder:)",
+      "kind": "init",
+      "declaration": "init?(coder: NSCoder)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlcredential/init(coder:)",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_URLCredential_init_coder"
+    },
+    {
+      "name": "URLCredential.user",
+      "kind": "property",
+      "declaration": "var user: String? { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlcredential/user",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_URLCredential_user"
+    },
+    {
+      "name": "URLCredential.password",
+      "kind": "property",
+      "declaration": "var password: String? { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlcredential/password",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_URLCredential_password"
+    },
+    {
+      "name": "URLCredential.hasPassword",
+      "kind": "property",
+      "declaration": "var hasPassword: Bool { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlcredential/haspassword",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_URLCredential_hasPassword"
+    },
+    {
+      "name": "URLCredential.certificates",
+      "kind": "property",
+      "declaration": "var certificates: [Any] { get }",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlcredential/certificates",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_URLCredential_certificates"
+    },
+    {
+      "name": "URLCredential.identity",
+      "kind": "property",
+      "declaration": "var identity: SecIdentity? { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlcredential/identity",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_URLCredential_identity"
+    },
+    {
+      "name": "URLCredential.persistence",
+      "kind": "property",
+      "declaration": "var persistence: URLCredential.Persistence { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlcredential/persistence-swift.property",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_URLCredential_persistence"
+    },
+    {
+      "name": "URLCredential.copy(with:)",
+      "kind": "method",
+      "declaration": "func copy(with zone: NSZone? = nil) -> Any",
+      "requirementOf": "NSCopying",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscopying/copy(with:)",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_URLCredential_copy_with"
+    },
+    {
+      "name": "URLCredential.encode(with:)",
+      "kind": "method",
+      "declaration": "func encode(with coder: NSCoder)",
+      "requirementOf": "NSCoding",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoding/encode(with:)",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_URLCredential_encode_with"
+    },
+    {
+      "name": "URLCredential.supportsSecureCoding",
+      "kind": "property",
+      "declaration": "class var supportsSecureCoding: Bool { get }",
+      "requirementOf": "NSSecureCoding",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nssecurecoding/supportssecurecoding",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_URLCredential_supportsSecureCoding"
+    },
+    {
+      "name": "URLCredential:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension URLCredential : CVarArg",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlcredential",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_conforms_URLCredential_CVarArg"
+    },
+    {
+      "name": "URLCredential:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension URLCredential : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlcredential",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_conforms_URLCredential_CustomDebugStringConvertible"
+    },
+    {
+      "name": "URLCredential:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension URLCredential : CustomStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlcredential",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_conforms_URLCredential_CustomStringConvertible"
+    },
+    {
+      "name": "URLCredential:Equatable",
+      "kind": "conformance",
+      "declaration": "extension URLCredential : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlcredential",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_conforms_URLCredential_Equatable"
+    },
+    {
+      "name": "URLCredential:Hashable",
+      "kind": "conformance",
+      "declaration": "extension URLCredential : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlcredential",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_conforms_URLCredential_Hashable"
+    },
+    {
+      "name": "URLCredential:NSCoding",
+      "kind": "conformance",
+      "declaration": "extension URLCredential : NSCoding",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlcredential",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_conforms_URLCredential_NSCoding"
+    },
+    {
+      "name": "URLCredential:NSCopying",
+      "kind": "conformance",
+      "declaration": "extension URLCredential : NSCopying",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlcredential",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_conforms_URLCredential_NSCopying"
+    },
+    {
+      "name": "URLCredential:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension URLCredential : NSObjectProtocol",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlcredential",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_conforms_URLCredential_NSObjectProtocol"
+    },
+    {
+      "name": "URLCredential:NSSecureCoding",
+      "kind": "conformance",
+      "declaration": "extension URLCredential : NSSecureCoding",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlcredential",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_conforms_URLCredential_NSSecureCoding"
+    },
+    {
+      "name": "URLCredential:Sendable",
+      "kind": "conformance",
+      "declaration": "extension URLCredential : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlcredential",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_conforms_URLCredential_Sendable"
+    },
+    {
+      "name": "URLCredential:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension URLCredential : SendableMetatype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlcredential",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_conforms_URLCredential_SendableMetatype"
+    },
+    {
+      "name": "URLCredential.Persistence",
+      "kind": "enum",
+      "declaration": "enum Persistence",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlcredential/persistence-swift.enum",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_type_URLCredential_Persistence"
+    },
+    {
+      "name": "URLCredential.Persistence.none",
+      "kind": "case",
+      "declaration": "case none",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlcredential/persistence-swift.enum/none",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_Persistence_none"
+    },
+    {
+      "name": "URLCredential.Persistence.forSession",
+      "kind": "case",
+      "declaration": "case forSession",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlcredential/persistence-swift.enum/forsession",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_Persistence_forSession"
+    },
+    {
+      "name": "URLCredential.Persistence.permanent",
+      "kind": "case",
+      "declaration": "case permanent",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlcredential/persistence-swift.enum/permanent",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_Persistence_permanent"
+    },
+    {
+      "name": "URLCredential.Persistence.synchronizable",
+      "kind": "case",
+      "declaration": "case synchronizable",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlcredential/persistence-swift.enum/synchronizable",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_Persistence_synchronizable"
+    },
+    {
+      "name": "URLCredential.Persistence.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: UInt)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlcredential/persistence-swift.enum/init(rawvalue:)",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_Persistence_init_rawValue"
+    },
+    {
+      "name": "URLCredential.Persistence.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: UInt { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_Persistence_rawValue"
+    },
+    {
+      "name": "URLCredential.Persistence:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension URLCredential.Persistence : BitwiseCopyable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlcredential/persistence-swift.enum",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_conforms_Persistence_BitwiseCopyable"
+    },
+    {
+      "name": "URLCredential.Persistence:Equatable",
+      "kind": "conformance",
+      "declaration": "extension URLCredential.Persistence : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlcredential/persistence-swift.enum",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_conforms_Persistence_Equatable"
+    },
+    {
+      "name": "URLCredential.Persistence:Hashable",
+      "kind": "conformance",
+      "declaration": "extension URLCredential.Persistence : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlcredential/persistence-swift.enum",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_conforms_Persistence_Hashable"
+    },
+    {
+      "name": "URLCredential.Persistence:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension URLCredential.Persistence : RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlcredential/persistence-swift.enum",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_conforms_Persistence_RawRepresentable"
+    },
+    {
+      "name": "URLCredential.Persistence:Sendable",
+      "kind": "conformance",
+      "declaration": "extension URLCredential.Persistence : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlcredential/persistence-swift.enum",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_conforms_Persistence_Sendable"
+    },
+    {
+      "name": "URLCredential.Persistence:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension URLCredential.Persistence : SendableMetatype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlcredential/persistence-swift.enum",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_conforms_Persistence_SendableMetatype"
+    },
+    {
+      "name": "URLProtectionSpace.init(host:port:protocol:realm:authenticationMethod:)",
+      "kind": "init",
+      "declaration": "init(host: String, port: Int, protocol: String?, realm: String?, authenticationMethod: String?)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlprotectionspace/init(host:port:protocol:realm:authenticationmethod:)",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_URLProtectionSpace_init_host_port_protocol_realm_authenticationMethod"
+    },
+    {
+      "name": "URLProtectionSpace.init(proxyHost:port:type:realm:authenticationMethod:)",
+      "kind": "init",
+      "declaration": "init(proxyHost host: String, port: Int, type: String?, realm: String?, authenticationMethod: String?)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlprotectionspace/init(proxyhost:port:type:realm:authenticationmethod:)",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_URLProtectionSpace_init_proxyHost_port_type_realm_authenticationMethod"
+    },
+    {
+      "name": "URLProtectionSpace.init(coder:)",
+      "kind": "init",
+      "declaration": "init?(coder: NSCoder)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlprotectionspace/init(coder:)",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_URLProtectionSpace_init_coder"
+    },
+    {
+      "name": "URLProtectionSpace.authenticationMethod",
+      "kind": "property",
+      "declaration": "var authenticationMethod: String { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlprotectionspace/authenticationmethod",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_URLProtectionSpace_authenticationMethod"
+    },
+    {
+      "name": "URLProtectionSpace.distinguishedNames",
+      "kind": "property",
+      "declaration": "var distinguishedNames: [Data]? { get }",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlprotectionspace/distinguishednames",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_URLProtectionSpace_distinguishedNames"
+    },
+    {
+      "name": "URLProtectionSpace.host",
+      "kind": "property",
+      "declaration": "var host: String { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlprotectionspace/host",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_URLProtectionSpace_host"
+    },
+    {
+      "name": "URLProtectionSpace.port",
+      "kind": "property",
+      "declaration": "var port: Int { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlprotectionspace/port",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_URLProtectionSpace_port"
+    },
+    {
+      "name": "URLProtectionSpace.protocol",
+      "kind": "property",
+      "declaration": "var `protocol`: String? { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlprotectionspace/protocol",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_URLProtectionSpace_protocol"
+    },
+    {
+      "name": "URLProtectionSpace.proxyType",
+      "kind": "property",
+      "declaration": "var proxyType: String? { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlprotectionspace/proxytype",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_URLProtectionSpace_proxyType"
+    },
+    {
+      "name": "URLProtectionSpace.realm",
+      "kind": "property",
+      "declaration": "var realm: String? { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlprotectionspace/realm",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_URLProtectionSpace_realm"
+    },
+    {
+      "name": "URLProtectionSpace.receivesCredentialSecurely",
+      "kind": "property",
+      "declaration": "var receivesCredentialSecurely: Bool { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlprotectionspace/receivescredentialsecurely",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_URLProtectionSpace_receivesCredentialSecurely"
+    },
+    {
+      "name": "URLProtectionSpace.serverTrust",
+      "kind": "property",
+      "declaration": "var serverTrust: SecTrust? { get }",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlprotectionspace/servertrust",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_URLProtectionSpace_serverTrust"
+    },
+    {
+      "name": "URLProtectionSpace.isProxy()",
+      "kind": "method",
+      "declaration": "func isProxy() -> Bool",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlprotectionspace/isproxy()",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_URLProtectionSpace_isProxy"
+    },
+    {
+      "name": "URLProtectionSpace.copy(with:)",
+      "kind": "method",
+      "declaration": "func copy(with zone: NSZone? = nil) -> Any",
+      "requirementOf": "NSCopying",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscopying/copy(with:)",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_URLProtectionSpace_copy_with"
+    },
+    {
+      "name": "URLProtectionSpace.encode(with:)",
+      "kind": "method",
+      "declaration": "func encode(with coder: NSCoder)",
+      "requirementOf": "NSCoding",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoding/encode(with:)",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_URLProtectionSpace_encode_with"
+    },
+    {
+      "name": "URLProtectionSpace.supportsSecureCoding",
+      "kind": "property",
+      "declaration": "class var supportsSecureCoding: Bool { get }",
+      "requirementOf": "NSSecureCoding",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nssecurecoding/supportssecurecoding",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_URLProtectionSpace_supportsSecureCoding"
+    },
+    {
+      "name": "URLProtectionSpace:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension URLProtectionSpace : CVarArg",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlprotectionspace",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_conforms_URLProtectionSpace_CVarArg"
+    },
+    {
+      "name": "URLProtectionSpace:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension URLProtectionSpace : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlprotectionspace",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_conforms_URLProtectionSpace_CustomDebugStringConvertible"
+    },
+    {
+      "name": "URLProtectionSpace:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension URLProtectionSpace : CustomStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlprotectionspace",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_conforms_URLProtectionSpace_CustomStringConvertible"
+    },
+    {
+      "name": "URLProtectionSpace:Equatable",
+      "kind": "conformance",
+      "declaration": "extension URLProtectionSpace : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlprotectionspace",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_conforms_URLProtectionSpace_Equatable"
+    },
+    {
+      "name": "URLProtectionSpace:Hashable",
+      "kind": "conformance",
+      "declaration": "extension URLProtectionSpace : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlprotectionspace",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_conforms_URLProtectionSpace_Hashable"
+    },
+    {
+      "name": "URLProtectionSpace:NSCoding",
+      "kind": "conformance",
+      "declaration": "extension URLProtectionSpace : NSCoding",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlprotectionspace",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_conforms_URLProtectionSpace_NSCoding"
+    },
+    {
+      "name": "URLProtectionSpace:NSCopying",
+      "kind": "conformance",
+      "declaration": "extension URLProtectionSpace : NSCopying",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlprotectionspace",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_conforms_URLProtectionSpace_NSCopying"
+    },
+    {
+      "name": "URLProtectionSpace:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension URLProtectionSpace : NSObjectProtocol",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlprotectionspace",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_conforms_URLProtectionSpace_NSObjectProtocol"
+    },
+    {
+      "name": "URLProtectionSpace:NSSecureCoding",
+      "kind": "conformance",
+      "declaration": "extension URLProtectionSpace : NSSecureCoding",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlprotectionspace",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_conforms_URLProtectionSpace_NSSecureCoding"
+    },
+    {
+      "name": "URLProtectionSpace:Sendable",
+      "kind": "conformance",
+      "declaration": "extension URLProtectionSpace : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlprotectionspace",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_conforms_URLProtectionSpace_Sendable"
+    },
+    {
+      "name": "URLProtectionSpace:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension URLProtectionSpace : SendableMetatype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlprotectionspace",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_conforms_URLProtectionSpace_SendableMetatype"
+    },
+    {
+      "name": "NSURLAuthenticationMethodDefault",
+      "kind": "property",
+      "declaration": "let NSURLAuthenticationMethodDefault: String",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsurlauthenticationmethoddefault",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_constant_NSURLAuthenticationMethodDefault"
+    },
+    {
+      "name": "NSURLAuthenticationMethodHTTPBasic",
+      "kind": "property",
+      "declaration": "let NSURLAuthenticationMethodHTTPBasic: String",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsurlauthenticationmethodhttpbasic",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_constant_NSURLAuthenticationMethodHTTPBasic"
+    },
+    {
+      "name": "NSURLAuthenticationMethodHTTPDigest",
+      "kind": "property",
+      "declaration": "let NSURLAuthenticationMethodHTTPDigest: String",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsurlauthenticationmethodhttpdigest",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_constant_NSURLAuthenticationMethodHTTPDigest"
+    },
+    {
+      "name": "NSURLAuthenticationMethodHTMLForm",
+      "kind": "property",
+      "declaration": "let NSURLAuthenticationMethodHTMLForm: String",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsurlauthenticationmethodhtmlform",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_constant_NSURLAuthenticationMethodHTMLForm"
+    },
+    {
+      "name": "NSURLAuthenticationMethodNegotiate",
+      "kind": "property",
+      "declaration": "let NSURLAuthenticationMethodNegotiate: String",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsurlauthenticationmethodnegotiate",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_constant_NSURLAuthenticationMethodNegotiate"
+    },
+    {
+      "name": "NSURLAuthenticationMethodNTLM",
+      "kind": "property",
+      "declaration": "let NSURLAuthenticationMethodNTLM: String",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsurlauthenticationmethodntlm",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_constant_NSURLAuthenticationMethodNTLM"
+    },
+    {
+      "name": "NSURLAuthenticationMethodClientCertificate",
+      "kind": "property",
+      "declaration": "let NSURLAuthenticationMethodClientCertificate: String",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsurlauthenticationmethodclientcertificate",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_constant_NSURLAuthenticationMethodClientCertificate"
+    },
+    {
+      "name": "NSURLAuthenticationMethodServerTrust",
+      "kind": "property",
+      "declaration": "let NSURLAuthenticationMethodServerTrust: String",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsurlauthenticationmethodservertrust",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_constant_NSURLAuthenticationMethodServerTrust"
+    },
+    {
+      "name": "NSURLProtectionSpaceHTTP",
+      "kind": "property",
+      "declaration": "let NSURLProtectionSpaceHTTP: String",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsurlprotectionspacehttp",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_constant_NSURLProtectionSpaceHTTP"
+    },
+    {
+      "name": "NSURLProtectionSpaceHTTPS",
+      "kind": "property",
+      "declaration": "let NSURLProtectionSpaceHTTPS: String",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsurlprotectionspacehttps",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_constant_NSURLProtectionSpaceHTTPS"
+    },
+    {
+      "name": "NSURLProtectionSpaceFTP",
+      "kind": "property",
+      "declaration": "let NSURLProtectionSpaceFTP: String",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "18.4",
+        "iPadOS": "18.4",
+        "macCatalyst": "18.4",
+        "macOS": "15.4",
+        "tvOS": "18.4",
+        "visionOS": "2.4",
+        "watchOS": "11.4"
+      },
+      "url": "https://developer.apple.com/documentation/foundation/nsurlprotectionspaceftp",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_constant_NSURLProtectionSpaceFTP"
+    },
+    {
+      "name": "NSURLProtectionSpaceHTTPProxy",
+      "kind": "property",
+      "declaration": "let NSURLProtectionSpaceHTTPProxy: String",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsurlprotectionspacehttpproxy",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_constant_NSURLProtectionSpaceHTTPProxy"
+    },
+    {
+      "name": "NSURLProtectionSpaceHTTPSProxy",
+      "kind": "property",
+      "declaration": "let NSURLProtectionSpaceHTTPSProxy: String",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsurlprotectionspacehttpsproxy",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_constant_NSURLProtectionSpaceHTTPSProxy"
+    },
+    {
+      "name": "NSURLProtectionSpaceFTPProxy",
+      "kind": "property",
+      "declaration": "let NSURLProtectionSpaceFTPProxy: String",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "18.4",
+        "iPadOS": "18.4",
+        "macCatalyst": "18.4",
+        "macOS": "15.4",
+        "tvOS": "18.4",
+        "visionOS": "2.4",
+        "watchOS": "11.4"
+      },
+      "url": "https://developer.apple.com/documentation/foundation/nsurlprotectionspaceftpproxy",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_constant_NSURLProtectionSpaceFTPProxy"
+    },
+    {
+      "name": "NSURLProtectionSpaceSOCKSProxy",
+      "kind": "property",
+      "declaration": "let NSURLProtectionSpaceSOCKSProxy: String",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsurlprotectionspacesocksproxy",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_constant_NSURLProtectionSpaceSOCKSProxy"
+    },
+    {
+      "name": "URLAuthenticationChallenge.init(authenticationChallenge:sender:)",
+      "kind": "init",
+      "declaration": "init(authenticationChallenge challenge: URLAuthenticationChallenge, sender: any URLAuthenticationChallengeSender)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlauthenticationchallenge/init(authenticationchallenge:sender:)",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_URLAuthenticationChallenge_init_authenticationChallenge_sender"
+    },
+    {
+      "name": "URLAuthenticationChallenge.init(protectionSpace:proposedCredential:previousFailureCount:failureResponse:error:sender:)",
+      "kind": "init",
+      "declaration": "init(protectionSpace space: URLProtectionSpace, proposedCredential credential: URLCredential?, previousFailureCount: Int, failureResponse response: URLResponse?, error: (any Error)?, sender: any URLAuthenticationChallengeSender)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlauthenticationchallenge/init(protectionspace:proposedcredential:previousfailurecount:failureresponse:error:sender:)",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_URLAuthenticationChallenge_init_protectionSpace_proposedCredential_previousFailureCount_failureResponse_error_sender"
+    },
+    {
+      "name": "URLAuthenticationChallenge.init(coder:)",
+      "kind": "init",
+      "declaration": "init?(coder: NSCoder)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlauthenticationchallenge/init(coder:)",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_URLAuthenticationChallenge_init_coder"
+    },
+    {
+      "name": "URLAuthenticationChallenge.protectionSpace",
+      "kind": "property",
+      "declaration": "@NSCopying var protectionSpace: URLProtectionSpace { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlauthenticationchallenge/protectionspace",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_URLAuthenticationChallenge_protectionSpace"
+    },
+    {
+      "name": "URLAuthenticationChallenge.proposedCredential",
+      "kind": "property",
+      "declaration": "@NSCopying var proposedCredential: URLCredential? { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlauthenticationchallenge/proposedcredential",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_URLAuthenticationChallenge_proposedCredential"
+    },
+    {
+      "name": "URLAuthenticationChallenge.previousFailureCount",
+      "kind": "property",
+      "declaration": "var previousFailureCount: Int { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlauthenticationchallenge/previousfailurecount",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_URLAuthenticationChallenge_previousFailureCount"
+    },
+    {
+      "name": "URLAuthenticationChallenge.failureResponse",
+      "kind": "property",
+      "declaration": "@NSCopying var failureResponse: URLResponse? { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlauthenticationchallenge/failureresponse",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_URLAuthenticationChallenge_failureResponse"
+    },
+    {
+      "name": "URLAuthenticationChallenge.error",
+      "kind": "property",
+      "declaration": "var error: (any Error)? { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlauthenticationchallenge/error",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_URLAuthenticationChallenge_error"
+    },
+    {
+      "name": "URLAuthenticationChallenge.sender",
+      "kind": "property",
+      "declaration": "var sender: (any URLAuthenticationChallengeSender)? { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlauthenticationchallenge/sender",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_URLAuthenticationChallenge_sender"
+    },
+    {
+      "name": "URLAuthenticationChallenge.encode(with:)",
+      "kind": "method",
+      "declaration": "func encode(with coder: NSCoder)",
+      "requirementOf": "NSCoding",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoding/encode(with:)",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_URLAuthenticationChallenge_encode_with"
+    },
+    {
+      "name": "URLAuthenticationChallenge.supportsSecureCoding",
+      "kind": "property",
+      "declaration": "class var supportsSecureCoding: Bool { get }",
+      "requirementOf": "NSSecureCoding",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nssecurecoding/supportssecurecoding",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_URLAuthenticationChallenge_supportsSecureCoding"
+    },
+    {
+      "name": "URLAuthenticationChallenge:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension URLAuthenticationChallenge : CVarArg",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlauthenticationchallenge",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_conforms_URLAuthenticationChallenge_CVarArg"
+    },
+    {
+      "name": "URLAuthenticationChallenge:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension URLAuthenticationChallenge : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlauthenticationchallenge",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_conforms_URLAuthenticationChallenge_CustomDebugStringConvertible"
+    },
+    {
+      "name": "URLAuthenticationChallenge:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension URLAuthenticationChallenge : CustomStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlauthenticationchallenge",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_conforms_URLAuthenticationChallenge_CustomStringConvertible"
+    },
+    {
+      "name": "URLAuthenticationChallenge:Equatable",
+      "kind": "conformance",
+      "declaration": "extension URLAuthenticationChallenge : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlauthenticationchallenge",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_conforms_URLAuthenticationChallenge_Equatable"
+    },
+    {
+      "name": "URLAuthenticationChallenge:Hashable",
+      "kind": "conformance",
+      "declaration": "extension URLAuthenticationChallenge : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlauthenticationchallenge",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_conforms_URLAuthenticationChallenge_Hashable"
+    },
+    {
+      "name": "URLAuthenticationChallenge:NSCoding",
+      "kind": "conformance",
+      "declaration": "extension URLAuthenticationChallenge : NSCoding",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlauthenticationchallenge",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_conforms_URLAuthenticationChallenge_NSCoding"
+    },
+    {
+      "name": "URLAuthenticationChallenge:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension URLAuthenticationChallenge : NSObjectProtocol",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlauthenticationchallenge",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_conforms_URLAuthenticationChallenge_NSObjectProtocol"
+    },
+    {
+      "name": "URLAuthenticationChallenge:NSSecureCoding",
+      "kind": "conformance",
+      "declaration": "extension URLAuthenticationChallenge : NSSecureCoding",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlauthenticationchallenge",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_conforms_URLAuthenticationChallenge_NSSecureCoding"
+    },
+    {
+      "name": "URLAuthenticationChallenge:Sendable",
+      "kind": "conformance",
+      "declaration": "extension URLAuthenticationChallenge : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlauthenticationchallenge",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_conforms_URLAuthenticationChallenge_Sendable"
+    },
+    {
+      "name": "URLAuthenticationChallenge:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension URLAuthenticationChallenge : SendableMetatype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlauthenticationchallenge",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_conforms_URLAuthenticationChallenge_SendableMetatype"
+    },
+    {
+      "name": "URLAuthenticationChallengeSender.cancel(_:)",
+      "kind": "method",
+      "declaration": "func cancel(_ challenge: URLAuthenticationChallenge)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlauthenticationchallengesender/cancel(_:)",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_URLAuthenticationChallengeSender_cancel"
+    },
+    {
+      "name": "URLAuthenticationChallengeSender.continueWithoutCredential(for:)",
+      "kind": "method",
+      "declaration": "func continueWithoutCredential(for challenge: URLAuthenticationChallenge)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlauthenticationchallengesender/continuewithoutcredential(for:)",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_URLAuthenticationChallengeSender_continueWithoutCredential_for"
+    },
+    {
+      "name": "URLAuthenticationChallengeSender.use(_:for:)",
+      "kind": "method",
+      "declaration": "func use(_ credential: URLCredential, for challenge: URLAuthenticationChallenge)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlauthenticationchallengesender/use(_:for:)",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_URLAuthenticationChallengeSender_use_for"
+    },
+    {
+      "name": "URLAuthenticationChallengeSender.performDefaultHandling(for:)",
+      "kind": "method",
+      "declaration": "optional func performDefaultHandling(for challenge: URLAuthenticationChallenge)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlauthenticationchallengesender/performdefaulthandling(for:)",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_URLAuthenticationChallengeSender_performDefaultHandling_for"
+    },
+    {
+      "name": "URLAuthenticationChallengeSender.rejectProtectionSpaceAndContinue(with:)",
+      "kind": "method",
+      "declaration": "optional func rejectProtectionSpaceAndContinue(with challenge: URLAuthenticationChallenge)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlauthenticationchallengesender/rejectprotectionspaceandcontinue(with:)",
+      "area": "Foundation/URLCredential",
+      "compileProbe": "Foundation/URLCredential/compile_URLAuthenticationChallengeSender_rejectProtectionSpaceAndContinue_with"
     }
   ]
 }
