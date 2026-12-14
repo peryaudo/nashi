@@ -1090,6 +1090,7 @@ class StartRebaseTest(Scratch):
         return prior if kept else None, main
 
     def run_kind(self, kind):
+        self.flow_commit = git(self.root, "rev-parse", "main").strip()
         return self.flow("area" if kind == "baseline" else kind, dict(ARGS, kind=kind))
 
     def events_in_order(self, events):
@@ -1125,7 +1126,7 @@ class StartRebaseTest(Scratch):
         if records:
             meta = json.loads(path.read_text())
             self.assertEqual(meta["id"], ITEM)
-            self.assertEqual(meta["flowCommit"], git(self.root, "rev-parse", "main").strip())
+            self.assertEqual(meta["flowCommit"], self.flow_commit)
             self.assertEqual(meta["start_rebases"], records)
         elif path.exists():
             self.assertNotIn("start_rebases", json.loads(path.read_text()))
