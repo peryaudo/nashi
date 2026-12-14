@@ -463,6 +463,8 @@ The probe names below are relative to Foundation/NSItemProvider.
   with registration order breaking ties for each identifier.
 - For U-R1–R4, `visibility_raw_values` records 0, 1 and 3 and retains unknown raw value 99.
   `error_raw_values` records -1, -1000, -1100 and -1200 and retains raw value 0.
+  `compile_NSItemProvider_ErrorCode_init_rawValue` and `compile_NSItemProvider_ErrorCode_rawValue`
+  confirm that both raw-value declarations compile on iOS.
   `file_option_raw_value` records 1. `error_domain` records NSItemProviderErrorDomain.
   `error_descriptions` records the standard NSError fallback description for each code.
 - For U-N1–N2, `suggested_name_default` and `suggested_name_file` report nil.
