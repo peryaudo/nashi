@@ -365,16 +365,15 @@ entries, not as members.
   the supplementary singleton and appending BMP text yields Bitmap and
   preserves the supplementary scalar throughout the sampled lengths.
 
-## Not probed
-
-- The append sweeps do not distinguish counting all original receiver units
-  from counting only its unique members when the receiver alone approaches
-  the transition. Start with 63 repetitions of "a" and append "b" by string
-  insertion and set union. Record description, archive keys, and membership.
+  In `repeated_receiver_storage_threshold`, a receiver built from 63 copies
+  of "a" remains in Items storage and archives with NSString after adding
+  "b" through either insert(charactersIn:) or formUnion(_:). Both results
+  contain "a" and "b" and exclude the sampled "c". This confirms that the
+  receiver's repeated original units do not consume append capacity.
 
 ## Probe coverage
 
-`make conform FILTER=Foundation/CharacterSet` reported 532/532 public probes
+`make conform FILTER=Foundation/CharacterSet` reported 533/533 public probes
 passing on the Nashi target. The related runs reported 2071/2071 for
 Foundation/NSString, 464/464 for Foundation/Locale, and 1010/1132 for Foundation/String.
 None of the String failures appear in the recorded passing list.
