@@ -1167,16 +1167,18 @@ def check_discard_history(root, probe_id):
             raise ConformError("the history lists it as passing on the branch or main")
 
 
-def discard(root, probe_id, forget):
+def discard(root, probe_id, forget, *, cache_only=False):
     """Discard under §2.3 item 3. Only a quarantine line allows a missing source or an
     unconditional cache removal. Remove that line last so an interrupted discard can resume."""
     if type(probe_id) is not str or not PROBE_ID.match(probe_id):
         raise ConformError("--discard takes one probe id <Module>/<Area>/<name>")
     check_layout(root)
     name = tuple(probe_id.split("/"))
-    lock = os.open(os.path.join(root, "conformance"), os.O_RDONLY)
+    # A supervised cache call repeats these checks while the requesting discard holds the lock.
+    lock = None if cache_only else os.open(os.path.join(root, "conformance"), os.O_RDONLY)
     try:
-        fcntl.flock(lock, fcntl.LOCK_EX)
+        if lock is not None:
+            fcntl.flock(lock, fcntl.LOCK_EX)
         holders = [kind for kind in (PUBLIC, HOLDOUT) if probe_id in discover(root, kind)]
         if len(holders) > 1:
             raise ConformError("the probe is not discarded: its id exists in both the public set and the holdout")
@@ -1215,6 +1217,8 @@ def discard(root, probe_id, forget):
                 raise ConformError("the probe is not discarded: %s does not list it, nor does %s, and %s" %
                                    ("/".join(QUARANTINE_FILES[PUBLIC]), "/".join(QUARANTINE_FILES[HOLDOUT]), error))
         forgotten = forget(probe_id, digest)
+        if cache_only:
+            return forgotten
         try:
             for kind in holders:
                 directory = os.path.join(root, *PROBE_DIRS[kind] + name[:2])
@@ -1236,7 +1240,8 @@ def discard(root, probe_id, forget):
             raise DiscardFailed("the discard stopped half-way (%s); the probe is still quarantined, and running the command "
                                 "again carries it on" % (getattr(error, "strerror", None) or error))
     finally:
-        os.close(lock)
+        if lock is not None:
+            os.close(lock)
     return {"source": bool(holders), "cache": forgotten, "list": listing}
 
 

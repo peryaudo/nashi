@@ -456,6 +456,24 @@ def await_long_run_start(child, deadline):
     return 1, "", "long-run: timed out waiting for the command to start"
 
 
+def discard_cache(request, role, deadline, scratch):
+    if (role != "probe-author" or scratch is not None or len(request) != 2
+            or not isinstance(request[1], str)
+            or not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", request[1])):
+        return 2, "", "oracle-daemon: invalid supervised discard request"
+    worktree = item_worktree()
+    if worktree is None:
+        return 2, "", "oracle-daemon: supervised discard requires an item worktree"
+    try:
+        done = subprocess.run([sys.executable, "-B", os.path.join(ROOT, "harness", "oracle-daemon"),
+                               "--discard-cache", worktree, request[1]],
+                              stdin=subprocess.DEVNULL, capture_output=True, text=True,
+                              timeout=max(0.01, deadline - time.monotonic()))
+    except subprocess.TimeoutExpired:
+        return 1, "", "oracle-daemon: supervised cache discard timed out"
+    return done.returncode, done.stdout, done.stderr
+
+
 def serve_long_run(listener, role, deadline, sandboxed, scratch=None, diagnostics=None):
     try:
         connection, _ = listener.accept()
@@ -467,8 +485,13 @@ def serve_long_run(listener, role, deadline, sandboxed, scratch=None, diagnostic
             request = connection.recv(MAX_REQUEST + 1)
             if not request or len(request) > MAX_REQUEST:
                 raise ValueError("invalid long-run request size")
-            result = start_long_run(parse_json(request), role, min(deadline, time.monotonic() + 15),
-                                    sandboxed, scratch, diagnostics)
+            command = parse_json(request)
+            limit = min(deadline, time.monotonic() + 20)
+            if isinstance(command, list) and command[:1] == ["discard-cache"]:
+                result = discard_cache(command, role, limit, scratch)
+            else:
+                result = start_long_run(command, role, min(deadline, time.monotonic() + 15),
+                                        sandboxed, scratch, diagnostics)
         except (OSError, ValueError, RecursionError, subprocess.SubprocessError, ContinuationFailed) as error:
             result = (1, "", f"long-run: {error}\n")
         if diagnostics is not None:

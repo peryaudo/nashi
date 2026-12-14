@@ -122,9 +122,18 @@ trusting the id, then considers answers for this id and source across both sets 
 environments. The newest file modification
 time in nanoseconds marks the last write. A cache hit leaves that time unchanged. At least
 one matching entry must exist and every entry tied for newest must say `crash` or `timeout`.
-Refusal exits 2 and removes nothing. On stderr the daemon writes `oracle-daemon: ` followed
-by a fixed reason. The comparator relays only recognized reasons so unexpected diagnostics
-cannot disclose a probe name.
+Refusal exits 2 and removes nothing. Read failures identify the cache entry
+by its hashed filename where valid, and say why it could not be checked.
+An unlink failure says which file failed, the filesystem error, and how many
+entries were already removed. The comparator forwards the daemon's diagnostic.
+Cache diagnostics omit probe IDs and arbitrary JSON keys and filenames.
+
+At daemon startup, unreadable or invalid entries move into uniquely named
+directories beneath `oracle/cache/rejected`. Rejected holdout entries stay
+beneath the existing private cache directory. The daemon logs what it moved
+and why. If an entry still cannot be read when a discard runs, the daemon
+refuses before removing any entry. Codex probe authors request cache removal
+through the supervisor protocol in [agent-step.md](../harness/agent-step.md).
 
 ## Result
 

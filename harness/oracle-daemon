@@ -47,6 +47,7 @@ import subprocess
 import sys
 import tarfile
 import time
+import tempfile
 
 sys.dont_write_bytecode = True
 
@@ -449,7 +450,7 @@ def cache_store(probe, environment):
     os.replace(temporary, path)
 
 
-def oracle_files(directory):
+def oracle_files(directory, *, inspect_bad_names=False):
     """Published jobs and cache entries only. A missing directory holds none."""
     parent = ROOT
     for part in os.path.relpath(directory, ROOT).split(os.sep):
@@ -464,7 +465,7 @@ def oracle_files(directory):
             raise ValueError("%s is not a directory" % os.path.relpath(parent, ROOT))
     for name in sorted(os.listdir(directory)):
         if name.casefold().endswith(".json"):
-            if not name.endswith(".json") or name.startswith("."):
+            if not inspect_bad_names and (not name.endswith(".json") or name.startswith(".")):
                 raise ValueError("invalid oracle entry name")
             yield os.path.join(directory, name)
 
@@ -529,29 +530,83 @@ def require_ended(found, answers):
     raise Refused(2, "the last oracle answer was neither a crash nor a timeout")
 
 
+def cache_location(path):
+    relative = os.path.relpath(path, os.path.join(ROOT, "oracle", "cache"))
+    if re.fullmatch(r"[0-9a-f]{64}\.json", os.path.basename(path)):
+        return "oracle/cache/" + relative
+    return "an invalid entry name in oracle/cache/" + os.path.dirname(relative)
+
+
+def read_cache_identity(run, path):
+    name = os.path.basename(path)
+    if not name.endswith(".json") or name.startswith("."):
+        raise ValueError("invalid oracle entry name")
+    try:
+        data = run.read_regular(path, "the cache entry")
+    except ValueError as error:
+        raise ValueError(str(error).removeprefix(path + ": ")) from None
+    try:
+        entry = run.strict_json(data, "the cache entry")
+    except ValueError as error:
+        # Duplicate keys can contain a holdout name.
+        reason = str(error)
+        if reason.startswith("the cache entry states the key ") and reason != "the cache entry states the key 'id' twice":
+            reason = "the cache entry states a key twice"
+        raise ValueError(reason) from None
+    if not isinstance(entry, dict) or not isinstance(entry.get("id"), str) or not run.PROBE_ID.fullmatch(entry["id"]):
+        raise ValueError("the cache entry does not say which probe it is of")
+    return entry
+
+
+def set_aside_broken_cache():
+    run = run_module()
+    for directory in (CACHE_PUBLIC, CACHE_HOLDOUT):
+        try:
+            for path in oracle_files(directory, inspect_bad_names=True):
+                try:
+                    cached_answer(run, path, read_cache_identity(run, path))
+                except (ValueError, OSError) as error:
+                    where = cache_location(path)
+                    try:
+                        # Keep the original entry intact, even if it is a directory or a symlink.
+                        home = os.path.join(directory if directory == CACHE_HOLDOUT else
+                                            os.path.join(ROOT, "oracle", "cache"), "rejected")
+                        os.makedirs(home, exist_ok=True)
+                        if not stat.S_ISDIR(os.lstat(home).st_mode):
+                            raise OSError("rejected cache location is not a directory")
+                        saved = tempfile.mkdtemp(dir=home)
+                        os.rename(path, os.path.join(saved, "entry"))
+                    except OSError as move_error:
+                        print("oracle-daemon: could not set aside %s (%s): %s"
+                              % (where, error, move_error.strerror or move_error), file=sys.stderr, flush=True)
+                    else:
+                        print("oracle-daemon: set aside %s (%s) in %s"
+                              % (where, error, os.path.relpath(saved, ROOT)), file=sys.stderr, flush=True)
+        except (ValueError, OSError) as error:
+            print("oracle-daemon: could not inspect the cache directory at startup (%s)"
+                  % (getattr(error, "strerror", None) or error), file=sys.stderr, flush=True)
+
+
 def forget(identifier, digest=None):
     """Removes the cache entries of one probe and returns how many there were. Every entry is
     read before any is removed: one that cannot say whose it is might be the probe's."""
     run = run_module()
     if not run.PROBE_ID.match(identifier):
         raise Refused(2, "the argument of --forget is not a probe id <Module>/<Area>/<name>")
-    cache = os.path.join(ROOT, "oracle", "cache")
     if digest is not None:
         if not re.fullmatch("[0-9a-f]{64}", digest):
             raise Refused(2, "invalid source digest")
         check_pending(run, identifier)
     found, answers = [], []
     for directory in (CACHE_PUBLIC, CACHE_HOLDOUT):
-        for path in oracle_files(directory):
-            where = "oracle/cache/%s" % os.path.relpath(path, cache)
+        for path in oracle_files(directory, inspect_bad_names=True):
             try:
-                entry = run.strict_json(run.read_regular(path, "the cache entry"), "the cache entry")
-            except ValueError as error:
-                raise ValueError("%s: %s" % (where, str(error).replace(path + ": ", "")))
-            if not isinstance(entry, dict) or not isinstance(entry.get("id"), str):
-                raise ValueError("%s: the cache entry does not say which probe it is of" % where)
+                entry = read_cache_identity(run, path)
+                if digest is not None:
+                    source, status = cached_answer(run, path, entry)
+            except (ValueError, OSError) as error:
+                raise ValueError("%s: %s" % (cache_location(path), error)) from None
             if digest is not None:
-                source, status = cached_answer(run, path, entry)
                 if entry["id"] == identifier and source == digest:
                     answers.append((os.lstat(path).st_mtime_ns, status))
             if entry["id"] == identifier:
@@ -562,8 +617,8 @@ def forget(identifier, digest=None):
         try:
             os.unlink(path)
         except OSError as error:
-            raise Refused(1, "%d of the probe's %d cache entries were removed and the next could not be (%s); run the command again"
-                          % (number, len(found), error.strerror))
+            raise Refused(1, "%d of the probe's %d cache entries were removed and the next could not be unlinked (%s: %s); run the command again"
+                          % (number, len(found), cache_location(path), error.strerror))
     return len(found)
 
 
@@ -969,7 +1024,35 @@ def idle_seconds():
     return seconds_of("NASHI_ORACLE_IDLE_SECONDS", IDLE_LIMIT, 86400)
 
 
+def supervised_forget(worktree, identifier):
+    sys.path.insert(0, os.path.join(ROOT, "tools", "comparator"))
+    import judge
+
+    def forget_checked(probe_id, digest):
+        try:
+            return forget(probe_id, digest)
+        except (ValueError, OSError) as error:
+            if digest is not None:
+                raise Refused(2, "the oracle cache cannot be read: %s" % (getattr(error, "strerror", None) or error)) from None
+            raise
+
+    try:
+        return judge.discard(worktree, identifier, forget_checked, cache_only=True)
+    except judge.ConformError:
+        raise Refused(2, "the discard no longer satisfies the conformance checks") from None
+
+
 def main():
+    if len(sys.argv) == 4 and sys.argv[1] == "--discard-cache":
+        try:
+            print(json.dumps({"forgotten": supervised_forget(sys.argv[2], sys.argv[3])}))
+        except Refused as error:
+            print("oracle-daemon: %s" % error, file=sys.stderr)
+            return error.status
+        except (ValueError, OSError) as error:
+            print("oracle-daemon: nothing was forgotten: %s" % (getattr(error, "strerror", None) or error), file=sys.stderr)
+            return 1
+        return 0
     if len(sys.argv) > 1:
         conditional = len(sys.argv) == 5 and sys.argv[3] == "--if-ended"
         if sys.argv[1] != "--forget" or (len(sys.argv) != 3 and not conditional):
@@ -982,9 +1065,9 @@ def main():
             return refused.status
         except (ValueError, OSError) as error:
             if conditional:
-                print("oracle-daemon: the oracle cache cannot be read", file=sys.stderr)
+                print("oracle-daemon: the oracle cache cannot be read: %s" % (getattr(error, "strerror", None) or error), file=sys.stderr)
                 return 2
-            print("oracle-daemon: nothing was forgotten: %s" % error, file=sys.stderr)
+            print("oracle-daemon: nothing was forgotten: %s" % (getattr(error, "strerror", None) or error), file=sys.stderr)
             return 1
         return 0
     retry = retry_seconds()
@@ -999,6 +1082,12 @@ def main():
     lock.truncate(0)
     lock.write("%d\n" % os.getpid())
     lock.flush()
+    oracle_lock = os.open(os.path.join(ROOT, "oracle"), os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    try:
+        fcntl.flock(oracle_lock, fcntl.LOCK_EX)
+        set_aside_broken_cache()
+    finally:
+        os.close(oracle_lock)
     idle_since = time.monotonic()
     while True:
         jobs = sorted(glob.glob(os.path.join(QUEUE, "*.json")))

@@ -135,7 +135,7 @@ files under the item's `.harness/long-run/`, including when the branch
 predates the protocol. Tests started by `make test` or `make check` can
 exercise the worktree's own script.
 
-## Codex long-run protocol, version 1
+## Codex supervisor protocol, version 1
 
 The runner gives a Codex session a private Unix sequenced-packet socket in
 `NASHI_LONG_RUN_SOCKET`. A `long-run start` sends one UTF-8 JSON packet of
@@ -148,6 +148,15 @@ and path commands read the worktree's run files directly. The step cap
 includes these workers and the runner reaps them before continuing or
 returning an answer. `harness/tests/test_long_run.py` exercises the exchange
 through separate tool calls and verifies cleanup at the step deadline.
+
+For `tools/conform --discard`, the same socket accepts
+`["discard-cache", "<Module>/<Area>/<name>"]` from the probe author of an item.
+The reply has the same shape as a start reply. The supervisor runs the root
+checkout's oracle daemon with the session's assigned worktree while the
+calling comparator holds the oracle and conformance locks. The daemon
+revalidates discard eligibility there and handles only the cache. The
+comparator removes the source and quarantine line after the daemon confirms
+completion. The request takes no command or path from the session.
 
 `harness/agent-run --check-long-run` uses direct Codex shell tools and the
 active sandbox setting. It requires a

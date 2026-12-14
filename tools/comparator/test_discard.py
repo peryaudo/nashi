@@ -625,12 +625,54 @@ class Again(Case):
         broken = os.path.join(self.cache, "results", "0" * 64 + ".json")
         with open(broken, "w") as f:
             f.write("{")
-        self.refused("M/A/p", "harness/oracle-daemon --forget ended with status 1, so nothing of the tree was changed", code=5)
-        os.remove(broken)
+        self.refused("M/A/p", "ended with status 1 (nothing was forgotten: oracle/cache/results/" + os.path.basename(broken) + ": the cache entry is not JSON", code=5)
+        env = dict(os.environ, NASHI_ORACLE_IDLE_SECONDS="0.01")
+        done = subprocess.run([sys.executable, "-B", self.daemon], capture_output=True, text=True, timeout=10, env=env)
+        self.assertEqual(done.returncode, 0, done.stderr)
+        self.assertIn("set aside oracle/cache/results/" + os.path.basename(broken), done.stderr)
+        rejected = os.path.join(self.cache, "rejected")
+        self.assertEqual(len(os.listdir(rejected)), 1)
+        with open(os.path.join(rejected, os.listdir(rejected)[0], "entry")) as f:
+            self.assertEqual(f.read(), "{")
         code, out = self.discard("M/A/p")
         self.assertEqual(code, 0, out)
         self.assertIn("the oracle cache held 1 entry of it", out)
         self.assertEqual(os.listdir(os.path.join(self.cache, "results")), [])
+
+    def test_a_failed_cache_unlink_names_the_entry_and_keeps_the_tree(self):
+        self.quarantined("M/A/p")
+        relative = self.cached("M/A/p")
+        with open(self.daemon) as f:
+            script = f.read()
+        with open(self.daemon, "w") as f:
+            f.write(script.replace('            os.unlink(path)',
+                                   '            raise PermissionError(13, "Permission denied", path)'))
+        self.refused("M/A/p", "0 of the probe's 1 cache entries were removed and the next could not be unlinked "
+                     "(oracle/cache/" + relative + ": Permission denied)", code=5)
+        status, out, error = self.forget("--forget", "M/A/p")
+        self.assertEqual((status, out), (1, ""))
+        self.assertIn("(oracle/cache/" + relative + ": Permission denied)", error)
+
+    def test_supervised_daemon_rechecks_eligibility_and_only_writes_cache(self):
+        target = os.path.join(self.main, "tools", "comparator")
+        os.makedirs(target)
+        for name in ("judge.py", "compare.py"):
+            shutil.copy(os.path.join(HERE, name), target)
+        probe = "M/A/p"
+        entry = os.path.join(self.cache, self.cached(probe))
+        self.quarantined(probe)
+        self.tree.listing(PUBLIC, [probe])
+        before = files(self.tree.root)
+        status, out, error = self.forget("--discard-cache", self.tree.root, probe)
+        self.assertEqual((status, out), (2, ""), error)
+        self.assertIn("the discard no longer satisfies the conformance checks", error)
+        self.assertTrue(os.path.isfile(entry))
+        self.assertEqual(files(self.tree.root), before)
+        self.tree.listing(PUBLIC, [])
+        before = files(self.tree.root)
+        self.assertEqual(self.forget("--discard-cache", self.tree.root, probe), (0, '{"forgotten": 1}\n', ""))
+        self.assertFalse(os.path.lexists(entry))
+        self.assertEqual(files(self.tree.root), before)
 
     def test_a_daemon_that_does_not_answer_as_agreed_stops_it(self):
         self.quarantined("M/A/p")
