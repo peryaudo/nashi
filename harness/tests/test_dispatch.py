@@ -5171,6 +5171,18 @@ class DispatcherWatchTest(Scratch):
         self.assertEqual(self.collect(work=work, events=[(row[0], row[1] | {"status": "landed"})]), {})
         self.assert_report(self.collect(work=work, events=[row]), "reason-phrase:Errno", {"items": [row[1]]})
 
+    def test_hook_refusal_phrases_raise_alarms_for_stuck_items(self):
+        for phrase in ("pre-tool hook", "REJECTED by .claude/hooks"):
+            with self.subTest(phrase=phrase):
+                reason = "Command failed: %s refused the search" % phrase
+                line = "- [!] fix A/One -- repair -- stuck: " + reason
+                alarms = self.collect(work=dict(stuck=[line], listed=["A/One"]))
+                self.assertEqual(list(alarms), ["reason-phrase:" + phrase])
+                alarm = alarms["reason-phrase:" + phrase]
+                self.assertEqual((alarm["kind"], alarm["subject"]), ("reason-phrase", phrase))
+                self.assertEqual(alarm["evidence"]["items"], [
+                    dict(item="A/One", status="stuck", reason=reason, line=line)])
+
     def test_starvation_compares_cpu_to_recent_starts(self):
         start = self.row("2026-12-14T03:00:00-08:00", "item-started", item="A/One",
                          load=dict(room=True, cpu_busy=40))
@@ -7862,6 +7874,34 @@ class CodexHookTest(unittest.TestCase):
             with self.subTest(event=event):
                 ran = self.hook(event)
                 self.assertEqual((ran.returncode, ran.stderr), (0, ""))
+
+    def test_implementer_can_filter_piped_input_without_a_search_place(self):
+        for command in (
+            'rg --files tools harness | rg "dispatch|watch"',
+            'rg --files tools harness |\n rg "dispatch|watch"',
+            'rg --files tools harness | ag "dispatch|watch"',
+            'rg --files tools harness | grep -r "dispatch|watch" -',
+        ):
+            with self.subTest(command=command):
+                ran = self.hook(self.bash(command))
+                self.assertEqual((ran.returncode, ran.stderr), (0, ""))
+
+    def test_implementer_searches_that_can_reach_the_holdout_are_refused(self):
+        for command in (
+            'rg --files tools harness | rg --files',
+            'rg --files tools harness | rg --type-list',
+            'rg --files tools harness | rg --files conformance',
+            'rg --files tools harness | rg dispatch conformance',
+            'rg --files tools harness | rg -edispatch conformance',
+            'rg --files tools harness | ag -g dispatch',
+            'rg --files tools harness | grep -r dispatch',
+            'rg --files tools harness || rg dispatch',
+            'rg dispatch',
+        ):
+            with self.subTest(command=command):
+                ran = self.hook(self.bash(command))
+                self.assertEqual(ran.returncode, 2, ran.stderr)
+                self.assertIn("implementers must scope file commands", ran.stderr)
 
     def test_what_the_rules_forbid_the_implementer_is_rejected_with_status_2(self):
         cases = [

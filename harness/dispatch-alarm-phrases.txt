@@ -4,3 +4,5 @@ cannot import name
 refused by the hook
 no rebase owner
 gave no answer
+pre-tool hook
+REJECTED by .claude/hooks

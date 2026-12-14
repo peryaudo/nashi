@@ -313,10 +313,12 @@ def simple_commands(command, depth=0, scope=(), executable=True):
             tokens += line_tokens + ["\n"]
     commands, current, nested = [], [], substitutions(command) if depth < 4 else []
     current_scope = scope
+    piped = False
     for tok in tokens:
         if tok in SEPARATORS or (tok in RESERVED and not current) or (tok and set(tok) <= set(";&|()\n")):
             if current:
-                commands.append((current, current_scope))
+                commands.append((current, current_scope, piped))
+            piped = bool(re.fullmatch(r"\|&?\n*", tok)) or (not current and piped and tok == "\n")
             current = []
             for separator in tok:
                 if separator == "(":
@@ -325,6 +327,11 @@ def simple_commands(command, depth=0, scope=(), executable=True):
                     current_scope = current_scope[:-1]
             continue
         literal = bool(re.fullmatch(r"'[^']*'", tok))
+        # Expansion or redirection can change the search's operands or stdin.
+        if piped and not literal and (
+                re.search(r"[$`<>]", tok) or
+                (not re.fullmatch(r'"(?:[^"\\]|\\.)*"', tok) and re.search(r"[*?\[{~]", tok))):
+            piped = False
         word = tok
         if any(quote in tok for quote in ("'", '"', "\\")):
             try:
@@ -336,10 +343,10 @@ def simple_commands(command, depth=0, scope=(), executable=True):
                 nested.append(inner[0] or inner[1])
         current.append(word)
     if current:
-        commands.append((current, current_scope))
+        commands.append((current, current_scope, piped))
     result = []
-    for words, current_scope in commands:
-        result.append((words, current_scope, executable))
+    for words, current_scope, piped in commands:
+        result.append((words, current_scope, executable, piped))
         start, prog = program(words)
         payload = start + 3
         if executable and depth < 4 and prog == "long-run" and words[start + 1:start + 2] == ["start"] and payload < len(words):
@@ -659,7 +666,7 @@ def check_transcript_path(path, cwd, roots, *, recursive=False, pattern=False):
 
 def check_transcript_commands(commands, cwd, roots):
     scopes = {(): cwd}
-    for words, scope, _ in commands:
+    for words, scope, _, _ in commands:
         for depth in range(1, len(scope) + 1):
             scopes.setdefault(scope[:depth], scopes[scope[:depth - 1]])
         cwd = scopes[scope]
@@ -983,7 +990,7 @@ def check_bash(event, role):
         (True, None if role in PRIVILEGED_ROLES else HARNESS_PROTECTED, HARNESS_MESSAGE),
     ]
     scope_cwds = {(): cwd}
-    for words, scope, executable in commands:
+    for words, scope, executable, piped in commands:
         # Only the long-run rule uses shell-local directories. Keep the existing
         # conservative directory tracking for the other rules.
         for depth in range(1, len(scope) + 1):
@@ -1090,11 +1097,28 @@ def check_bash(event, role):
                 if prog in {"rg", "ag", "grep", "egrep", "fgrep"}:
                     # Read again without the values of options: a filter is no place to search, and
                     # a pattern given by an option leaves every positional argument a place.
-                    valued = {i + 1 for i, a in enumerate(args) if a in FILTER_OPTIONS | PATTERN_OPTIONS}
-                    places = [a for i, a in enumerate(args) if i not in valued and not a.startswith("-")]
-                    if not any(a in PATTERN_OPTIONS for a in args):
+                    options = args[:args.index("--")] if "--" in args else args
+                    valued = {i + 1 for i, a in enumerate(options) if a in FILTER_OPTIONS | PATTERN_OPTIONS}
+                    places = [a for i, a in enumerate(options) if i not in valued
+                              and (not a.startswith("-") or (a == "-" and prog != "ag"))]
+                    places += args[len(options) + 1:]
+                    files = prog == "rg" and "--files" in options
+                    pattern_option = any(
+                        a.partition("=")[0] in PATTERN_OPTIONS or re.match(r"^-[^-]*[ef]", a)
+                        for i, a in enumerate(options) if i not in valued and a.startswith("-"))
+                    if not files and not pattern_option:
                         places = places[1:]
-                    targets = targets + [a for a in places if a not in targets] + ([] if places or not recursive else ["."])
+                    # GNU recursive grep defaults to the working directory even with a pipe.
+                    flags = {a.partition("=")[0] for a in options}
+                    stdin_search = piped and start == 0 and not flags & {"--help", "--version", "-V"} and (
+                        (prog == "rg" and not flags & {"--files", "--type-list", "--generate", "--no-stdin", "-h"}) or
+                        (prog == "ag" and not flags & {"--search-files", "--parallel", "--list-file-types"}
+                         and not any(re.match(r"^-[^-]*g", a) for a in options)))
+                    if stdin_search and not places:
+                        recursive = False
+                    targets += [a for a in places if a not in targets]
+                    if recursive and not places:
+                        targets.append(".")
                     unexpanded = places
                 else:
                     unexpanded = targets
