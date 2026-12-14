@@ -49,12 +49,12 @@
     {
       "key": "systemExpanded",
       "kind": "value",
-      "value": ["OUT:Printers/PPDs", "OUT:Printers/PPDs"]
+      "value": ["OUT:/System/Library/Printers/PPDs", "OUT:/System/Cryptexes/App/System/Library/Printers/PPDs"]
     },
     {
       "key": "systemLiteral",
       "kind": "value",
-      "value": ["OUT:Printers/PPDs", "OUT:Printers/PPDs"]
+      "value": ["OUT:/System/Library/Printers/PPDs", "OUT:/System/Cryptexes/App/System/Library/Printers/PPDs"]
     },
     {
       "key": "systemMatchesURL",
@@ -64,12 +64,12 @@
     {
       "key": "allExpanded",
       "kind": "value",
-      "value": ["OUT:Printers/PPDs", "OUT:Printers/PPDs", "OUT:Printers/PPDs"]
+      "value": ["OUT:/System/Cryptexes/App/System/Library/Printers/PPDs", "OUT:/System/Cryptexes/OS/System/Library/Printers/PPDs", "OUT:/System/Library/Printers/PPDs"]
     },
     {
       "key": "allLiteral",
       "kind": "value",
-      "value": ["OUT:Printers/PPDs", "OUT:Printers/PPDs", "OUT:Printers/PPDs"]
+      "value": ["OUT:/System/Cryptexes/App/System/Library/Printers/PPDs", "OUT:/System/Cryptexes/OS/System/Library/Printers/PPDs", "OUT:/System/Library/Printers/PPDs"]
     },
     {
       "key": "allMatchesURL",
@@ -94,5 +94,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "1d4a6ca03de3eac2a4889a23136214cb27a1337445f60a967a1b4367574d0b1e"
+  "source_sha256": "0fba061a0f4be2b398038b3dcfbd9e5f01b15ae9373bedf154f52ad2d23d655f"
 }

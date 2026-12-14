@@ -33,7 +33,7 @@
         "hasDirectoryPath": true,
         "isFileURL": true,
         "matchesFileURLSpelling": true,
-        "path": "OUT:Library/Input Methods"
+        "path": "OUT:/Library/Input Methods"
       }
     },
     {
@@ -58,7 +58,7 @@
         "hasDirectoryPath": true,
         "isFileURL": true,
         "matchesFileURLSpelling": true,
-        "path": "OUT:Library/Input Methods"
+        "path": "OUT:/System/Library/Input Methods"
       }
     },
     {
@@ -79,5 +79,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "501f204d7da08cbc06e01b957a5ca8d6a5df60a0cd9895a409877cffe26df5a3"
+  "source_sha256": "3a6c22e69a976f6aaffaa99d632fb40fd59b204e4744aa2b609d83b88ae2763f"
 }

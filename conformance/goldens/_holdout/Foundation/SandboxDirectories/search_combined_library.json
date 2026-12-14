@@ -4,12 +4,12 @@
     {
       "key": "userSystemExpanded",
       "kind": "value",
-      "value": ["~H/Library", "OUT:System/Library", "OUT:System/Library"]
+      "value": ["~H/Library", "OUT:/System/Library", "OUT:/System/Cryptexes/App/System/Library"]
     },
     {
       "key": "userSystemLiteral",
       "kind": "value",
-      "value": ["~/Library", "OUT:System/Library", "OUT:System/Library"]
+      "value": ["~/Library", "OUT:/System/Library", "OUT:/System/Cryptexes/App/System/Library"]
     },
     {
       "key": "userSystemMatchesURL",
@@ -19,12 +19,12 @@
     {
       "key": "localNetworkExpanded",
       "kind": "value",
-      "value": ["OUT:Library", "OUT:Network/Library"]
+      "value": ["OUT:/Library", "OUT:/Network/Library"]
     },
     {
       "key": "localNetworkLiteral",
       "kind": "value",
-      "value": ["OUT:Library", "OUT:Network/Library"]
+      "value": ["OUT:/Library", "OUT:/Network/Library"]
     },
     {
       "key": "localNetworkMatchesURL",
@@ -34,5 +34,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "acf5c711b5ddb5bee57f2c133e0ea07ef0aa7a4a2a31ea6d1b6ad79026fe3807"
+  "source_sha256": "cebde9dac48759add7837be975aa6d3b76f061b2c8cb5653d83a2e0f71dfc621"
 }

@@ -33,7 +33,7 @@
         "hasDirectoryPath": true,
         "isFileURL": true,
         "matchesFileURLSpelling": true,
-        "path": "OUT:Applications/Utilities"
+        "path": "OUT:/Applications/Utilities"
       }
     },
     {
@@ -58,7 +58,7 @@
         "hasDirectoryPath": true,
         "isFileURL": true,
         "matchesFileURLSpelling": true,
-        "path": "OUT:Applications/Utilities"
+        "path": "OUT:/Applications/Utilities"
       }
     },
     {
@@ -79,5 +79,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "afef2fcd20f7d507326bf598923241419ffe27b538d86b7f218a924690d7320c"
+  "source_sha256": "7b0bd0e3626fa5e6ad8c255eaab5058fa2804d38479b1b71c52b5e081671853a"
 }

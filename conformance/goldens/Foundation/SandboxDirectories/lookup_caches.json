@@ -33,7 +33,7 @@
         "hasDirectoryPath": true,
         "isFileURL": true,
         "matchesFileURLSpelling": true,
-        "path": "OUT:Library/Caches"
+        "path": "OUT:/Library/Caches"
       }
     },
     {
@@ -58,7 +58,7 @@
         "hasDirectoryPath": true,
         "isFileURL": true,
         "matchesFileURLSpelling": true,
-        "path": "OUT:Library/Caches"
+        "path": "OUT:/System/Library/Caches"
       }
     },
     {
@@ -79,5 +79,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "410e360bf53a8bbb0e18cb866bc95756af71366d1d12327cf4e67c98ba95c5d3"
+  "source_sha256": "c6858bd8e7e291ae19cead7fd3daeaed0fecd26e39e359a2743e5f28e943bab7"
 }

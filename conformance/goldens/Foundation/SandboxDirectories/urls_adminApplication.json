@@ -31,7 +31,7 @@
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Applications/Utilities"
+          "path": "OUT:/Applications/Utilities"
         }
       ]
     },
@@ -48,7 +48,7 @@
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Applications/Utilities"
+          "path": "OUT:/Network/Applications/Utilities"
         }
       ]
     },
@@ -65,13 +65,13 @@
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Applications/Utilities"
+          "path": "OUT:/Applications/Utilities"
         },
         {
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Applications/Utilities"
+          "path": "OUT:/System/Cryptexes/App/System/Applications/Utilities"
         }
       ]
     },
@@ -94,25 +94,25 @@
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Applications/Utilities"
+          "path": "OUT:/Applications/Utilities"
         },
         {
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Applications/Utilities"
+          "path": "OUT:/Network/Applications/Utilities"
         },
         {
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Applications/Utilities"
+          "path": "OUT:/System/Cryptexes/App/System/Applications/Utilities"
         },
         {
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Applications/Utilities"
+          "path": "OUT:/System/Cryptexes/OS/System/Applications/Utilities"
         }
       ]
     },
@@ -129,5 +129,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "4e409406e91eb9d0f1829440b035ed7b72864cf15d1b8b8825d713096d837362"
+  "source_sha256": "a6bfa291362c5fe3541fa6264f06eeb4e25e0c407a9c87b6f56dcafad16ffd05"
 }

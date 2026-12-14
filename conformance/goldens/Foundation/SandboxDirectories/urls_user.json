@@ -24,7 +24,7 @@
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Users"
+          "path": "OUT:/Users"
         }
       ]
     },
@@ -41,7 +41,7 @@
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Network/Users"
+          "path": "OUT:/Network/Users"
         }
       ]
     },
@@ -68,13 +68,13 @@
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Users"
+          "path": "OUT:/Users"
         },
         {
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Network/Users"
+          "path": "OUT:/Network/Users"
         }
       ]
     },
@@ -91,5 +91,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "e25eaadb993e0fc0c28477546f352356aa4c9423a2389108479fad74c5545bd5"
+  "source_sha256": "6f9c5982ff211e5728c002aaaa0cbc590dfb84d84edb710c053af7ddeda7e1ab"
 }

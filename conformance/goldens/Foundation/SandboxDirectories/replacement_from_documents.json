@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/SandboxDirectories/replacement_from_documents",
+  "records": [
+    {
+      "key": "firstParent",
+      "kind": "value",
+      "value": "~H/tmp"
+    },
+    {
+      "key": "firstExistsAsDirectory",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "firstSameVolume",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "secondParent",
+      "kind": "value",
+      "value": "~H/tmp"
+    },
+    {
+      "key": "secondExistsAsDirectory",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "secondSameVolume",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "distinctPaths",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8731dad49936aa91a3c74e00611fb595960fab57c34344ccbbdbb8d5c467aa8a"
+}

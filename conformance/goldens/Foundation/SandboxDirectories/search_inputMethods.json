@@ -19,12 +19,12 @@
     {
       "key": "localExpanded",
       "kind": "value",
-      "value": ["OUT:Library/Input Methods"]
+      "value": ["OUT:/Library/Input Methods"]
     },
     {
       "key": "localLiteral",
       "kind": "value",
-      "value": ["OUT:Library/Input Methods"]
+      "value": ["OUT:/Library/Input Methods"]
     },
     {
       "key": "localMatchesURL",
@@ -34,12 +34,12 @@
     {
       "key": "networkExpanded",
       "kind": "value",
-      "value": ["OUT:Library/Input Methods"]
+      "value": ["OUT:/Network/Library/Input Methods"]
     },
     {
       "key": "networkLiteral",
       "kind": "value",
-      "value": ["OUT:Library/Input Methods"]
+      "value": ["OUT:/Network/Library/Input Methods"]
     },
     {
       "key": "networkMatchesURL",
@@ -49,12 +49,12 @@
     {
       "key": "systemExpanded",
       "kind": "value",
-      "value": ["OUT:Library/Input Methods", "OUT:Library/Input Methods"]
+      "value": ["OUT:/System/Library/Input Methods", "OUT:/System/Cryptexes/App/System/Library/Input Methods"]
     },
     {
       "key": "systemLiteral",
       "kind": "value",
-      "value": ["OUT:Library/Input Methods", "OUT:Library/Input Methods"]
+      "value": ["OUT:/System/Library/Input Methods", "OUT:/System/Cryptexes/App/System/Library/Input Methods"]
     },
     {
       "key": "systemMatchesURL",
@@ -64,12 +64,12 @@
     {
       "key": "allExpanded",
       "kind": "value",
-      "value": ["~H/Library/Input Methods", "OUT:Library/Input Methods", "OUT:Library/Input Methods", "OUT:Library/Input Methods", "OUT:Library/Input Methods", "OUT:Library/Input Methods"]
+      "value": ["~H/Library/Input Methods", "OUT:/Library/Input Methods", "OUT:/Network/Library/Input Methods", "OUT:/System/Cryptexes/App/System/Library/Input Methods", "OUT:/System/Cryptexes/OS/System/Library/Input Methods", "OUT:/System/Library/Input Methods"]
     },
     {
       "key": "allLiteral",
       "kind": "value",
-      "value": ["~/Library/Input Methods", "OUT:Library/Input Methods", "OUT:Library/Input Methods", "OUT:Library/Input Methods", "OUT:Library/Input Methods", "OUT:Library/Input Methods"]
+      "value": ["~/Library/Input Methods", "OUT:/Library/Input Methods", "OUT:/Network/Library/Input Methods", "OUT:/System/Cryptexes/App/System/Library/Input Methods", "OUT:/System/Cryptexes/OS/System/Library/Input Methods", "OUT:/System/Library/Input Methods"]
     },
     {
       "key": "allMatchesURL",
@@ -94,5 +94,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "68048cdf81b39113b595e4e802514d1f94499173b38b8bda904865569f610739"
+  "source_sha256": "c835b9623568ddb9308d8e9113baac564dfc8311ff6fba39aeb3d19e214bcc7f"
 }

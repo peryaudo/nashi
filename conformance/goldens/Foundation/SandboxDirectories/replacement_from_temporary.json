@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/SandboxDirectories/replacement_from_temporary",
+  "records": [
+    {
+      "key": "firstParent",
+      "kind": "value",
+      "value": "~H/tmp"
+    },
+    {
+      "key": "firstExistsAsDirectory",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "firstSameVolume",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "secondParent",
+      "kind": "value",
+      "value": "~H/tmp"
+    },
+    {
+      "key": "secondExistsAsDirectory",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "secondSameVolume",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "distinctPaths",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8a2771e18505348f7e9ec89306dd4cead04c8f290b7d7f76eae5a44b8be9c570"
+}

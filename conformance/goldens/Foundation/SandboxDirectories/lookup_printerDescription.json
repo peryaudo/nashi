@@ -36,7 +36,7 @@
         "hasDirectoryPath": true,
         "isFileURL": true,
         "matchesFileURLSpelling": true,
-        "path": "OUT:Printers/PPDs"
+        "path": "OUT:/System/Library/Printers/PPDs"
       }
     },
     {
@@ -57,5 +57,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "2f31313e62ebab4c1f4a755030566c08a5c884660e8ed634edc04e5128b310e7"
+  "source_sha256": "ecd2caedf6955d3b87c3c02ab11d14093ca39e3859ab5ab6faa7f4f9b2ec213a"
 }

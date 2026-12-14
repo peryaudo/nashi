@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/SandboxDirectories/replacement_from_caches",
+  "records": [
+    {
+      "key": "firstParent",
+      "kind": "value",
+      "value": "~H/tmp"
+    },
+    {
+      "key": "firstExistsAsDirectory",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "firstSameVolume",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "secondParent",
+      "kind": "value",
+      "value": "~H/tmp"
+    },
+    {
+      "key": "secondExistsAsDirectory",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "secondSameVolume",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "distinctPaths",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4ec5368bb74385622b5cd4768dd6cb75862f133d908a7f42192edde12e63e4c3"
+}

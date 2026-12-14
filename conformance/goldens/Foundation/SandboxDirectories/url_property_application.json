@@ -8,7 +8,7 @@
         "hasDirectoryPath": true,
         "isFileURL": true,
         "matchesFileURLSpelling": true,
-        "path": "OUT:Applications"
+        "path": "OUT:/Applications"
       }
     },
     {
@@ -19,5 +19,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "d23363e97ab856d29cd7093781432ef24a5682301da2a6943df451de02b39752"
+  "source_sha256": "8378a88cb37a52fbd38f6045879bbdff4da0d7abec1bc84315f3b0a527a1824c"
 }

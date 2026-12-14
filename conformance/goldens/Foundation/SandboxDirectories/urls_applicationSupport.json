@@ -31,7 +31,7 @@
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Library/Application Support"
+          "path": "OUT:/Library/Application Support"
         }
       ]
     },
@@ -48,7 +48,7 @@
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Library/Application Support"
+          "path": "OUT:/Network/Library/Application Support"
         }
       ]
     },
@@ -65,7 +65,7 @@
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Library/Application Support"
+          "path": "OUT:/Library/Application Support"
         }
       ]
     },
@@ -88,13 +88,13 @@
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Library/Application Support"
+          "path": "OUT:/Library/Application Support"
         },
         {
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Library/Application Support"
+          "path": "OUT:/Network/Library/Application Support"
         }
       ]
     },
@@ -111,5 +111,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "599ba9151c41b022fe88273e82db7c720921756aaa6f2fac5fb197e47cfc9f07"
+  "source_sha256": "921a73ddade18014a2df1d2d964ae9f6989daf6b1af9f5822199ec50c99d1d92"
 }

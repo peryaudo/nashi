@@ -4,12 +4,12 @@
     {
       "key": "userSystemExpanded",
       "kind": "value",
-      "value": ["~H/Library/Caches", "OUT:Library/Caches"]
+      "value": ["~H/Library/Caches", "OUT:/System/Library/Caches"]
     },
     {
       "key": "userSystemLiteral",
       "kind": "value",
-      "value": ["~/Library/Caches", "OUT:Library/Caches"]
+      "value": ["~/Library/Caches", "OUT:/System/Library/Caches"]
     },
     {
       "key": "userSystemMatchesURL",
@@ -19,12 +19,12 @@
     {
       "key": "localNetworkExpanded",
       "kind": "value",
-      "value": ["OUT:Library/Caches"]
+      "value": ["OUT:/Library/Caches"]
     },
     {
       "key": "localNetworkLiteral",
       "kind": "value",
-      "value": ["OUT:Library/Caches"]
+      "value": ["OUT:/Library/Caches"]
     },
     {
       "key": "localNetworkMatchesURL",
@@ -34,5 +34,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "f5c8765d7a3c19f2fef72ec2d7592d9a8ea4f079aa7d53f5effba51eada13a87"
+  "source_sha256": "a57e1a6919daaa1fe910eae894415eada296e327538caa9f792e3d09d1fb5abe"
 }

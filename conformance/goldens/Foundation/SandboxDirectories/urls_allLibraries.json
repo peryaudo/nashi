@@ -37,13 +37,13 @@
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Library"
+          "path": "OUT:/Library"
         },
         {
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Developer"
+          "path": "OUT:/Developer"
         }
       ]
     },
@@ -60,13 +60,13 @@
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Network/Library"
+          "path": "OUT:/Network/Library"
         },
         {
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Network/Developer"
+          "path": "OUT:/Network/Developer"
         }
       ]
     },
@@ -83,25 +83,25 @@
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:System/Library"
+          "path": "OUT:/System/Library"
         },
         {
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Developer"
+          "path": "OUT:/Developer"
         },
         {
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:System/Library"
+          "path": "OUT:/System/Cryptexes/App/System/Library"
         },
         {
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:System/Developer"
+          "path": "OUT:/System/Cryptexes/App/System/Developer"
         }
       ]
     },
@@ -130,61 +130,61 @@
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Library"
+          "path": "OUT:/Library"
         },
         {
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Developer"
+          "path": "OUT:/Developer"
         },
         {
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Network/Library"
+          "path": "OUT:/Network/Library"
         },
         {
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Network/Developer"
+          "path": "OUT:/Network/Developer"
         },
         {
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:System/Library"
+          "path": "OUT:/System/Cryptexes/App/System/Library"
         },
         {
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:System/Developer"
+          "path": "OUT:/System/Cryptexes/App/System/Developer"
         },
         {
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:System/Library"
+          "path": "OUT:/System/Cryptexes/OS/System/Library"
         },
         {
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:System/Developer"
+          "path": "OUT:/System/Cryptexes/OS/System/Developer"
         },
         {
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:System/Library"
+          "path": "OUT:/System/Library"
         },
         {
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Developer"
+          "path": "OUT:/Developer"
         }
       ]
     },
@@ -201,5 +201,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "2945e0c7fc8a1dd2dccdb8750cdd19ea0b5e344729118e75097f02e6fa35a4e3"
+  "source_sha256": "5d11ddb23af3be8ef084bdebc805c8602728d6284a74db25ceb2de5124f033f0"
 }

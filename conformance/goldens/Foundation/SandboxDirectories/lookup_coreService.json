@@ -36,7 +36,7 @@
         "hasDirectoryPath": true,
         "isFileURL": true,
         "matchesFileURLSpelling": true,
-        "path": "OUT:Library/CoreServices"
+        "path": "OUT:/System/Library/CoreServices"
       }
     },
     {
@@ -57,5 +57,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "b9a976e6e8a7aef90bc6de3f9a7042c4328a711ff2dacb90b7af1f7809aaec2a"
+  "source_sha256": "1ee0a06ca70bf938338d0ac2974caa8ba0e1915ecdd715a6c242dbb04fbc285a"
 }

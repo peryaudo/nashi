@@ -31,7 +31,7 @@
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Developer/Applications"
+          "path": "OUT:/Developer/Applications"
         }
       ]
     },
@@ -48,7 +48,7 @@
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Developer/Applications"
+          "path": "OUT:/Network/Developer/Applications"
         }
       ]
     },
@@ -65,7 +65,7 @@
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Developer/Applications"
+          "path": "OUT:/Developer/Applications"
         }
       ]
     },
@@ -88,13 +88,13 @@
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Developer/Applications"
+          "path": "OUT:/Developer/Applications"
         },
         {
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Developer/Applications"
+          "path": "OUT:/Network/Developer/Applications"
         }
       ]
     },
@@ -111,5 +111,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "f2ce39a94aa8a70c3d37246bff97100c4629250c0c3fdc898360bec22c155274"
+  "source_sha256": "e6cf7d1a0f1a059aa885b1fd5258e81aa1e2695ec7806b596a3959a4c668676d"
 }

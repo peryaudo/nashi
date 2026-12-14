@@ -49,12 +49,12 @@
     {
       "key": "systemExpanded",
       "kind": "value",
-      "value": ["OUT:Library/CoreServices", "OUT:Library/CoreServices"]
+      "value": ["OUT:/System/Library/CoreServices", "OUT:/System/Cryptexes/App/System/Library/CoreServices"]
     },
     {
       "key": "systemLiteral",
       "kind": "value",
-      "value": ["OUT:Library/CoreServices", "OUT:Library/CoreServices"]
+      "value": ["OUT:/System/Library/CoreServices", "OUT:/System/Cryptexes/App/System/Library/CoreServices"]
     },
     {
       "key": "systemMatchesURL",
@@ -64,12 +64,12 @@
     {
       "key": "allExpanded",
       "kind": "value",
-      "value": ["OUT:Library/CoreServices", "OUT:Library/CoreServices", "OUT:Library/CoreServices"]
+      "value": ["OUT:/System/Cryptexes/App/System/Library/CoreServices", "OUT:/System/Cryptexes/OS/System/Library/CoreServices", "OUT:/System/Library/CoreServices"]
     },
     {
       "key": "allLiteral",
       "kind": "value",
-      "value": ["OUT:Library/CoreServices", "OUT:Library/CoreServices", "OUT:Library/CoreServices"]
+      "value": ["OUT:/System/Cryptexes/App/System/Library/CoreServices", "OUT:/System/Cryptexes/OS/System/Library/CoreServices", "OUT:/System/Library/CoreServices"]
     },
     {
       "key": "allMatchesURL",
@@ -94,5 +94,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "9322351cafe9985b6a700ac3e1f90cac5fadba630ede91af869b2b830c4c7781"
+  "source_sha256": "70ab63fb269b5ab55ccd0ac6fb0f8b0a5fd76905f7df4ddd349bd6f140997c3b"
 }

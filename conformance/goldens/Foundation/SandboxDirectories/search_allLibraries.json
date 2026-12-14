@@ -19,12 +19,12 @@
     {
       "key": "localExpanded",
       "kind": "value",
-      "value": ["OUT:Library", "OUT:Developer"]
+      "value": ["OUT:/Library", "OUT:/Developer"]
     },
     {
       "key": "localLiteral",
       "kind": "value",
-      "value": ["OUT:Library", "OUT:Developer"]
+      "value": ["OUT:/Library", "OUT:/Developer"]
     },
     {
       "key": "localMatchesURL",
@@ -34,12 +34,12 @@
     {
       "key": "networkExpanded",
       "kind": "value",
-      "value": ["OUT:Network/Library", "OUT:Network/Developer"]
+      "value": ["OUT:/Network/Library", "OUT:/Network/Developer"]
     },
     {
       "key": "networkLiteral",
       "kind": "value",
-      "value": ["OUT:Network/Library", "OUT:Network/Developer"]
+      "value": ["OUT:/Network/Library", "OUT:/Network/Developer"]
     },
     {
       "key": "networkMatchesURL",
@@ -49,12 +49,12 @@
     {
       "key": "systemExpanded",
       "kind": "value",
-      "value": ["OUT:System/Library", "OUT:Developer", "OUT:System/Library", "OUT:System/Developer"]
+      "value": ["OUT:/System/Library", "OUT:/Developer", "OUT:/System/Cryptexes/App/System/Library", "OUT:/System/Cryptexes/App/System/Developer"]
     },
     {
       "key": "systemLiteral",
       "kind": "value",
-      "value": ["OUT:System/Library", "OUT:Developer", "OUT:System/Library", "OUT:System/Developer"]
+      "value": ["OUT:/System/Library", "OUT:/Developer", "OUT:/System/Cryptexes/App/System/Library", "OUT:/System/Cryptexes/App/System/Developer"]
     },
     {
       "key": "systemMatchesURL",
@@ -64,12 +64,12 @@
     {
       "key": "allExpanded",
       "kind": "value",
-      "value": ["~H/Library", "~H/Developer", "OUT:Library", "OUT:Developer", "OUT:Network/Library", "OUT:Network/Developer", "OUT:System/Library", "OUT:System/Developer", "OUT:System/Library", "OUT:System/Developer", "OUT:System/Library", "OUT:Developer"]
+      "value": ["~H/Library", "~H/Developer", "OUT:/Library", "OUT:/Developer", "OUT:/Network/Library", "OUT:/Network/Developer", "OUT:/System/Cryptexes/App/System/Library", "OUT:/System/Cryptexes/App/System/Developer", "OUT:/System/Cryptexes/OS/System/Library", "OUT:/System/Cryptexes/OS/System/Developer", "OUT:/System/Library", "OUT:/Developer"]
     },
     {
       "key": "allLiteral",
       "kind": "value",
-      "value": ["~/Library", "~/Developer", "OUT:Library", "OUT:Developer", "OUT:Network/Library", "OUT:Network/Developer", "OUT:System/Library", "OUT:System/Developer", "OUT:System/Library", "OUT:System/Developer", "OUT:System/Library", "OUT:Developer"]
+      "value": ["~/Library", "~/Developer", "OUT:/Library", "OUT:/Developer", "OUT:/Network/Library", "OUT:/Network/Developer", "OUT:/System/Cryptexes/App/System/Library", "OUT:/System/Cryptexes/App/System/Developer", "OUT:/System/Cryptexes/OS/System/Library", "OUT:/System/Cryptexes/OS/System/Developer", "OUT:/System/Library", "OUT:/Developer"]
     },
     {
       "key": "allMatchesURL",
@@ -94,5 +94,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "8f718696ed72315d14c15ddf6c14eb322a5eef73028b8cedc7fb45423f403db6"
+  "source_sha256": "34c4e3df7f165c0358925280b92d4dcf58e6d90f3c98a9723607351bd75ffebb"
 }

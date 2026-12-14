@@ -4,12 +4,12 @@
     {
       "key": "userSystemExpanded",
       "kind": "value",
-      "value": ["~H/Applications", "OUT:Applications", "OUT:System/Applications"]
+      "value": ["~H/Applications", "OUT:/Applications", "OUT:/System/Cryptexes/App/System/Applications"]
     },
     {
       "key": "userSystemLiteral",
       "kind": "value",
-      "value": ["~/Applications", "OUT:Applications", "OUT:System/Applications"]
+      "value": ["~/Applications", "OUT:/Applications", "OUT:/System/Cryptexes/App/System/Applications"]
     },
     {
       "key": "userSystemMatchesURL",
@@ -19,12 +19,12 @@
     {
       "key": "localNetworkExpanded",
       "kind": "value",
-      "value": ["OUT:Applications", "OUT:Network/Applications"]
+      "value": ["OUT:/Applications", "OUT:/Network/Applications"]
     },
     {
       "key": "localNetworkLiteral",
       "kind": "value",
-      "value": ["OUT:Applications", "OUT:Network/Applications"]
+      "value": ["OUT:/Applications", "OUT:/Network/Applications"]
     },
     {
       "key": "localNetworkMatchesURL",
@@ -34,5 +34,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "b33a2516004a592809ecbed758bc1ae6a04d0a18c225b4f57d39e90aec72bd8f"
+  "source_sha256": "79a207db76d8ba0e630070909ccd5d9bf2872a5e9949239842508c8f3e0cb033"
 }

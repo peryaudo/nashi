@@ -19,12 +19,12 @@
     {
       "key": "localExpanded",
       "kind": "value",
-      "value": ["OUT:Library"]
+      "value": ["OUT:/Library"]
     },
     {
       "key": "localLiteral",
       "kind": "value",
-      "value": ["OUT:Library"]
+      "value": ["OUT:/Library"]
     },
     {
       "key": "localMatchesURL",
@@ -34,12 +34,12 @@
     {
       "key": "networkExpanded",
       "kind": "value",
-      "value": ["OUT:Network/Library"]
+      "value": ["OUT:/Network/Library"]
     },
     {
       "key": "networkLiteral",
       "kind": "value",
-      "value": ["OUT:Network/Library"]
+      "value": ["OUT:/Network/Library"]
     },
     {
       "key": "networkMatchesURL",
@@ -49,12 +49,12 @@
     {
       "key": "systemExpanded",
       "kind": "value",
-      "value": ["OUT:System/Library", "OUT:System/Library"]
+      "value": ["OUT:/System/Library", "OUT:/System/Cryptexes/App/System/Library"]
     },
     {
       "key": "systemLiteral",
       "kind": "value",
-      "value": ["OUT:System/Library", "OUT:System/Library"]
+      "value": ["OUT:/System/Library", "OUT:/System/Cryptexes/App/System/Library"]
     },
     {
       "key": "systemMatchesURL",
@@ -64,12 +64,12 @@
     {
       "key": "allExpanded",
       "kind": "value",
-      "value": ["~H/Library", "OUT:Library", "OUT:Network/Library", "OUT:System/Library", "OUT:System/Library", "OUT:System/Library"]
+      "value": ["~H/Library", "OUT:/Library", "OUT:/Network/Library", "OUT:/System/Cryptexes/App/System/Library", "OUT:/System/Cryptexes/OS/System/Library", "OUT:/System/Library"]
     },
     {
       "key": "allLiteral",
       "kind": "value",
-      "value": ["~/Library", "OUT:Library", "OUT:Network/Library", "OUT:System/Library", "OUT:System/Library", "OUT:System/Library"]
+      "value": ["~/Library", "OUT:/Library", "OUT:/Network/Library", "OUT:/System/Cryptexes/App/System/Library", "OUT:/System/Cryptexes/OS/System/Library", "OUT:/System/Library"]
     },
     {
       "key": "allMatchesURL",
@@ -94,5 +94,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "df02694047385975fed68e96466e9492edb4a91949f2985b0ed9587e727de5d8"
+  "source_sha256": "a1369afd56d4b9bc783cd4217aa5044d61f8ce5c4de5ed76d8f615c045bdfc18"
 }

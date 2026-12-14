@@ -20,13 +20,13 @@
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:System/Library"
+          "path": "OUT:/System/Library"
         },
         {
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:System/Library"
+          "path": "OUT:/System/Cryptexes/App/System/Library"
         }
       ]
     },
@@ -43,18 +43,18 @@
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Library"
+          "path": "OUT:/Library"
         },
         {
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Network/Library"
+          "path": "OUT:/Network/Library"
         }
       ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "0c094524eb572b5366f7d139665acdd6b7cfb5d6f9f797ea53c0850190e40966"
+  "source_sha256": "ba68565d6b7a63f8245d5f4170ecc695899accd6f1077f7b48f15c6c6b419794"
 }

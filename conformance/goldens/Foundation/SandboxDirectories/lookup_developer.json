@@ -33,7 +33,7 @@
         "hasDirectoryPath": true,
         "isFileURL": true,
         "matchesFileURLSpelling": true,
-        "path": "OUT:Developer"
+        "path": "OUT:/Developer"
       }
     },
     {
@@ -58,7 +58,7 @@
         "hasDirectoryPath": true,
         "isFileURL": true,
         "matchesFileURLSpelling": true,
-        "path": "OUT:Developer"
+        "path": "OUT:/Developer"
       }
     },
     {
@@ -79,5 +79,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "14653c2d824d8146619283fe923b50c8a1cc81dca49171006fb7c46f4f3e99ed"
+  "source_sha256": "d3c2792632095c32121004cfc492c8cf3727cc9b6a31dfacc6437a8a605b0993"
 }

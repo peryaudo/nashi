@@ -19,12 +19,12 @@
     {
       "key": "localExpanded",
       "kind": "value",
-      "value": ["OUT:Library/PreferencePanes"]
+      "value": ["OUT:/Library/PreferencePanes"]
     },
     {
       "key": "localLiteral",
       "kind": "value",
-      "value": ["OUT:Library/PreferencePanes"]
+      "value": ["OUT:/Library/PreferencePanes"]
     },
     {
       "key": "localMatchesURL",
@@ -49,12 +49,12 @@
     {
       "key": "systemExpanded",
       "kind": "value",
-      "value": ["OUT:Library/PreferencePanes", "OUT:Library/PreferencePanes"]
+      "value": ["OUT:/System/Library/PreferencePanes", "OUT:/System/Cryptexes/App/System/Library/PreferencePanes"]
     },
     {
       "key": "systemLiteral",
       "kind": "value",
-      "value": ["OUT:Library/PreferencePanes", "OUT:Library/PreferencePanes"]
+      "value": ["OUT:/System/Library/PreferencePanes", "OUT:/System/Cryptexes/App/System/Library/PreferencePanes"]
     },
     {
       "key": "systemMatchesURL",
@@ -64,12 +64,12 @@
     {
       "key": "allExpanded",
       "kind": "value",
-      "value": ["~H/Library/PreferencePanes", "OUT:Library/PreferencePanes", "OUT:Library/PreferencePanes", "OUT:Library/PreferencePanes", "OUT:Library/PreferencePanes"]
+      "value": ["~H/Library/PreferencePanes", "OUT:/Library/PreferencePanes", "OUT:/System/Cryptexes/App/System/Library/PreferencePanes", "OUT:/System/Cryptexes/OS/System/Library/PreferencePanes", "OUT:/System/Library/PreferencePanes"]
     },
     {
       "key": "allLiteral",
       "kind": "value",
-      "value": ["~/Library/PreferencePanes", "OUT:Library/PreferencePanes", "OUT:Library/PreferencePanes", "OUT:Library/PreferencePanes", "OUT:Library/PreferencePanes"]
+      "value": ["~/Library/PreferencePanes", "OUT:/Library/PreferencePanes", "OUT:/System/Cryptexes/App/System/Library/PreferencePanes", "OUT:/System/Cryptexes/OS/System/Library/PreferencePanes", "OUT:/System/Library/PreferencePanes"]
     },
     {
       "key": "allMatchesURL",
@@ -94,5 +94,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "99cae2b72fb384503de3a16727b8794bab3eee8f71553c50b89fe91d54ca5177"
+  "source_sha256": "1a5da58d60880856819e006f5024ebf6036f5ac620e23904b0a8cdd3ad9671c9"
 }

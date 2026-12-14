@@ -19,12 +19,12 @@
     {
       "key": "localExpanded",
       "kind": "value",
-      "value": ["OUT:Applications"]
+      "value": ["OUT:/Applications"]
     },
     {
       "key": "localLiteral",
       "kind": "value",
-      "value": ["OUT:Applications"]
+      "value": ["OUT:/Applications"]
     },
     {
       "key": "localMatchesURL",
@@ -34,12 +34,12 @@
     {
       "key": "networkExpanded",
       "kind": "value",
-      "value": ["OUT:Network/Applications"]
+      "value": ["OUT:/Network/Applications"]
     },
     {
       "key": "networkLiteral",
       "kind": "value",
-      "value": ["OUT:Network/Applications"]
+      "value": ["OUT:/Network/Applications"]
     },
     {
       "key": "networkMatchesURL",
@@ -49,12 +49,12 @@
     {
       "key": "systemExpanded",
       "kind": "value",
-      "value": ["OUT:Applications", "OUT:System/Applications"]
+      "value": ["OUT:/Applications", "OUT:/System/Cryptexes/App/System/Applications"]
     },
     {
       "key": "systemLiteral",
       "kind": "value",
-      "value": ["OUT:Applications", "OUT:System/Applications"]
+      "value": ["OUT:/Applications", "OUT:/System/Cryptexes/App/System/Applications"]
     },
     {
       "key": "systemMatchesURL",
@@ -64,12 +64,12 @@
     {
       "key": "allExpanded",
       "kind": "value",
-      "value": ["~H/Applications", "OUT:Applications", "OUT:Network/Applications", "OUT:System/Applications", "OUT:System/Applications"]
+      "value": ["~H/Applications", "OUT:/Applications", "OUT:/Network/Applications", "OUT:/System/Cryptexes/App/System/Applications", "OUT:/System/Cryptexes/OS/System/Applications"]
     },
     {
       "key": "allLiteral",
       "kind": "value",
-      "value": ["~/Applications", "OUT:Applications", "OUT:Network/Applications", "OUT:System/Applications", "OUT:System/Applications"]
+      "value": ["~/Applications", "OUT:/Applications", "OUT:/Network/Applications", "OUT:/System/Cryptexes/App/System/Applications", "OUT:/System/Cryptexes/OS/System/Applications"]
     },
     {
       "key": "allMatchesURL",
@@ -94,5 +94,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "161e9714d587575222210d64da8152db5429f5674b78c588b839b81d8f24da70"
+  "source_sha256": "d732f60f6deadf31fc2c9fe48c68ebe3ab2e64ba9096eede740fbc4759891d35"
 }

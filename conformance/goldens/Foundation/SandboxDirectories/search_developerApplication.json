@@ -19,12 +19,12 @@
     {
       "key": "localExpanded",
       "kind": "value",
-      "value": ["OUT:Developer/Applications"]
+      "value": ["OUT:/Developer/Applications"]
     },
     {
       "key": "localLiteral",
       "kind": "value",
-      "value": ["OUT:Developer/Applications"]
+      "value": ["OUT:/Developer/Applications"]
     },
     {
       "key": "localMatchesURL",
@@ -34,12 +34,12 @@
     {
       "key": "networkExpanded",
       "kind": "value",
-      "value": ["OUT:Developer/Applications"]
+      "value": ["OUT:/Network/Developer/Applications"]
     },
     {
       "key": "networkLiteral",
       "kind": "value",
-      "value": ["OUT:Developer/Applications"]
+      "value": ["OUT:/Network/Developer/Applications"]
     },
     {
       "key": "networkMatchesURL",
@@ -49,12 +49,12 @@
     {
       "key": "systemExpanded",
       "kind": "value",
-      "value": ["OUT:Developer/Applications"]
+      "value": ["OUT:/Developer/Applications"]
     },
     {
       "key": "systemLiteral",
       "kind": "value",
-      "value": ["OUT:Developer/Applications"]
+      "value": ["OUT:/Developer/Applications"]
     },
     {
       "key": "systemMatchesURL",
@@ -64,12 +64,12 @@
     {
       "key": "allExpanded",
       "kind": "value",
-      "value": ["~H/Developer/Applications", "OUT:Developer/Applications", "OUT:Developer/Applications"]
+      "value": ["~H/Developer/Applications", "OUT:/Developer/Applications", "OUT:/Network/Developer/Applications"]
     },
     {
       "key": "allLiteral",
       "kind": "value",
-      "value": ["~/Developer/Applications", "OUT:Developer/Applications", "OUT:Developer/Applications"]
+      "value": ["~/Developer/Applications", "OUT:/Developer/Applications", "OUT:/Network/Developer/Applications"]
     },
     {
       "key": "allMatchesURL",
@@ -94,5 +94,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "dee728473b8748c0dc42243f2c4e541e79688cd562beacf17a7fb036166c8f25"
+  "source_sha256": "523395f25557accb812a94f899e69cef9d9c4080f853f7b143b469b3607cbd54"
 }

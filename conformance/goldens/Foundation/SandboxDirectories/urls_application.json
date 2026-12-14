@@ -31,7 +31,7 @@
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Applications"
+          "path": "OUT:/Applications"
         }
       ]
     },
@@ -48,7 +48,7 @@
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Network/Applications"
+          "path": "OUT:/Network/Applications"
         }
       ]
     },
@@ -65,13 +65,13 @@
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Applications"
+          "path": "OUT:/Applications"
         },
         {
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:System/Applications"
+          "path": "OUT:/System/Cryptexes/App/System/Applications"
         }
       ]
     },
@@ -94,25 +94,25 @@
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Applications"
+          "path": "OUT:/Applications"
         },
         {
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Network/Applications"
+          "path": "OUT:/Network/Applications"
         },
         {
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:System/Applications"
+          "path": "OUT:/System/Cryptexes/App/System/Applications"
         },
         {
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:System/Applications"
+          "path": "OUT:/System/Cryptexes/OS/System/Applications"
         }
       ]
     },
@@ -129,5 +129,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "b2958f1ed765531e6dd4842bc57ba9a44b052b23bc4e2f4426cece8172212c9f"
+  "source_sha256": "0422c374011ae859fee1a6b26fa37ca76d50dbff84c3a9e2ddcc073baf19abd1"
 }

@@ -19,12 +19,12 @@
     {
       "key": "localExpanded",
       "kind": "value",
-      "value": ["OUT:Developer"]
+      "value": ["OUT:/Developer"]
     },
     {
       "key": "localLiteral",
       "kind": "value",
-      "value": ["OUT:Developer"]
+      "value": ["OUT:/Developer"]
     },
     {
       "key": "localMatchesURL",
@@ -34,12 +34,12 @@
     {
       "key": "networkExpanded",
       "kind": "value",
-      "value": ["OUT:Network/Developer"]
+      "value": ["OUT:/Network/Developer"]
     },
     {
       "key": "networkLiteral",
       "kind": "value",
-      "value": ["OUT:Network/Developer"]
+      "value": ["OUT:/Network/Developer"]
     },
     {
       "key": "networkMatchesURL",
@@ -49,12 +49,12 @@
     {
       "key": "systemExpanded",
       "kind": "value",
-      "value": ["OUT:Developer"]
+      "value": ["OUT:/Developer"]
     },
     {
       "key": "systemLiteral",
       "kind": "value",
-      "value": ["OUT:Developer"]
+      "value": ["OUT:/Developer"]
     },
     {
       "key": "systemMatchesURL",
@@ -64,12 +64,12 @@
     {
       "key": "allExpanded",
       "kind": "value",
-      "value": ["~H/Developer", "OUT:Developer", "OUT:Network/Developer"]
+      "value": ["~H/Developer", "OUT:/Developer", "OUT:/Network/Developer"]
     },
     {
       "key": "allLiteral",
       "kind": "value",
-      "value": ["~/Developer", "OUT:Developer", "OUT:Network/Developer"]
+      "value": ["~/Developer", "OUT:/Developer", "OUT:/Network/Developer"]
     },
     {
       "key": "allMatchesURL",
@@ -94,5 +94,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "5adc52c79492abadd33c08dc1f980acf5d803ac71d1f4090e87221b06cfd3781"
+  "source_sha256": "be4a58f077dff2aa7ce46bc57cbf2e9820dfbc1c2f1b8cd2a209cd3ac98ed680"
 }

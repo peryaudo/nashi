@@ -24,18 +24,18 @@
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Users"
+          "path": "OUT:/Users"
         },
         {
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Network/Users"
+          "path": "OUT:/Network/Users"
         }
       ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "b20de5b8006a2faba358697872df6cfba71d71b3784ed82106ae2b906e5740f1"
+  "source_sha256": "7d4cfdd07f734266483ac47fb75f27be8c710c6337ca9261837894006459a325"
 }

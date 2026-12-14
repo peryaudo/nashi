@@ -19,12 +19,12 @@
     {
       "key": "localNetworkExpanded",
       "kind": "value",
-      "value": ["OUT:Users", "OUT:Network/Users"]
+      "value": ["OUT:/Users", "OUT:/Network/Users"]
     },
     {
       "key": "localNetworkLiteral",
       "kind": "value",
-      "value": ["OUT:Users", "OUT:Network/Users"]
+      "value": ["OUT:/Users", "OUT:/Network/Users"]
     },
     {
       "key": "localNetworkMatchesURL",
@@ -34,5 +34,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "6026473b3c1b1394e36f0d38ed6ae4658efce3ec9b848fbdb46a0706ec110e8b"
+  "source_sha256": "72d3feb507e0108e1fbf27bfdaf367a229e851a8c32333d1aca83840a718ce39"
 }

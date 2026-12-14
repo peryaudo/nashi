@@ -4,10 +4,10 @@
     {
       "key": "parent",
       "kind": "value",
-      "value": "OUT:Data/Application"
+      "value": "OUT:/Users/tetsui/Library/Developer/CoreSimulator/Devices/<UUID>/data/Containers/Data/Application"
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "f10ceb1525ad86bcb99eea973528055e1ab5f823e5bc2461eed5a46b4e630d77"
+  "source_sha256": "cf60a57acd9fa4d2920b099c7489f44ac65658fe19080adf0203f8e78f9f4cfb"
 }

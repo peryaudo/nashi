@@ -31,7 +31,7 @@
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Library/Input Methods"
+          "path": "OUT:/Library/Input Methods"
         }
       ]
     },
@@ -48,7 +48,7 @@
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Library/Input Methods"
+          "path": "OUT:/Network/Library/Input Methods"
         }
       ]
     },
@@ -65,13 +65,13 @@
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Library/Input Methods"
+          "path": "OUT:/System/Library/Input Methods"
         },
         {
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Library/Input Methods"
+          "path": "OUT:/System/Cryptexes/App/System/Library/Input Methods"
         }
       ]
     },
@@ -94,31 +94,31 @@
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Library/Input Methods"
+          "path": "OUT:/Library/Input Methods"
         },
         {
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Library/Input Methods"
+          "path": "OUT:/Network/Library/Input Methods"
         },
         {
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Library/Input Methods"
+          "path": "OUT:/System/Cryptexes/App/System/Library/Input Methods"
         },
         {
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Library/Input Methods"
+          "path": "OUT:/System/Cryptexes/OS/System/Library/Input Methods"
         },
         {
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Library/Input Methods"
+          "path": "OUT:/System/Library/Input Methods"
         }
       ]
     },
@@ -135,5 +135,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "9aaffba23e98bd67a43d5e3ed0265048438ebb1c3efdda926f6d7c859f2e6896"
+  "source_sha256": "d4475cfb279c5495831309453e47902967504ac8f8c6ad5f79d4e1413575c3f9"
 }

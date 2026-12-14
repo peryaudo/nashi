@@ -19,12 +19,12 @@
     {
       "key": "localExpanded",
       "kind": "value",
-      "value": ["OUT:Library/Application Support"]
+      "value": ["OUT:/Library/Application Support"]
     },
     {
       "key": "localLiteral",
       "kind": "value",
-      "value": ["OUT:Library/Application Support"]
+      "value": ["OUT:/Library/Application Support"]
     },
     {
       "key": "localMatchesURL",
@@ -34,12 +34,12 @@
     {
       "key": "networkExpanded",
       "kind": "value",
-      "value": ["OUT:Library/Application Support"]
+      "value": ["OUT:/Network/Library/Application Support"]
     },
     {
       "key": "networkLiteral",
       "kind": "value",
-      "value": ["OUT:Library/Application Support"]
+      "value": ["OUT:/Network/Library/Application Support"]
     },
     {
       "key": "networkMatchesURL",
@@ -49,12 +49,12 @@
     {
       "key": "systemExpanded",
       "kind": "value",
-      "value": ["OUT:Library/Application Support"]
+      "value": ["OUT:/Library/Application Support"]
     },
     {
       "key": "systemLiteral",
       "kind": "value",
-      "value": ["OUT:Library/Application Support"]
+      "value": ["OUT:/Library/Application Support"]
     },
     {
       "key": "systemMatchesURL",
@@ -64,12 +64,12 @@
     {
       "key": "allExpanded",
       "kind": "value",
-      "value": ["~H/Library/Application Support", "OUT:Library/Application Support", "OUT:Library/Application Support"]
+      "value": ["~H/Library/Application Support", "OUT:/Library/Application Support", "OUT:/Network/Library/Application Support"]
     },
     {
       "key": "allLiteral",
       "kind": "value",
-      "value": ["~/Library/Application Support", "OUT:Library/Application Support", "OUT:Library/Application Support"]
+      "value": ["~/Library/Application Support", "OUT:/Library/Application Support", "OUT:/Network/Library/Application Support"]
     },
     {
       "key": "allMatchesURL",
@@ -94,5 +94,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "986b2446670a8a16ddc89d05e54e26a4ec4c67856ec18144882d53990e36abfa"
+  "source_sha256": "c8990972f1d42841b971cbc55a35cd1d5ad6ff8198f2841644152e2bda74ae59"
 }

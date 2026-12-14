@@ -33,7 +33,7 @@
         "hasDirectoryPath": true,
         "isFileURL": true,
         "matchesFileURLSpelling": true,
-        "path": "OUT:Library"
+        "path": "OUT:/Library"
       }
     },
     {
@@ -58,7 +58,7 @@
         "hasDirectoryPath": true,
         "isFileURL": true,
         "matchesFileURLSpelling": true,
-        "path": "OUT:System/Library"
+        "path": "OUT:/System/Library"
       }
     },
     {
@@ -79,5 +79,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "d158c792facd9f2c3298209df350d86b8f9d544afc512c80b986cdd3f31632fe"
+  "source_sha256": "3607b9479bf4a54c530f0bafd803006e7fab5dcc5398a82cebdb614fc61d5e8e"
 }

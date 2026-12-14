@@ -22,7 +22,7 @@
         "hasDirectoryPath": true,
         "isFileURL": true,
         "matchesFileURLSpelling": true,
-        "path": "OUT:Users"
+        "path": "OUT:/Users"
       }
     },
     {
@@ -57,5 +57,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "0fc07f25f31eb6f80d94598fee4d87d3077470c58c8c498d532b8610ff28dd06"
+  "source_sha256": "6e5284a2867bddcea4253eb890a01c7fc39f8710777353cd765ce212b2484e2b"
 }

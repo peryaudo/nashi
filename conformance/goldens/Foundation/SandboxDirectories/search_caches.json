@@ -19,12 +19,12 @@
     {
       "key": "localExpanded",
       "kind": "value",
-      "value": ["OUT:Library/Caches"]
+      "value": ["OUT:/Library/Caches"]
     },
     {
       "key": "localLiteral",
       "kind": "value",
-      "value": ["OUT:Library/Caches"]
+      "value": ["OUT:/Library/Caches"]
     },
     {
       "key": "localMatchesURL",
@@ -49,12 +49,12 @@
     {
       "key": "systemExpanded",
       "kind": "value",
-      "value": ["OUT:Library/Caches"]
+      "value": ["OUT:/System/Library/Caches"]
     },
     {
       "key": "systemLiteral",
       "kind": "value",
-      "value": ["OUT:Library/Caches"]
+      "value": ["OUT:/System/Library/Caches"]
     },
     {
       "key": "systemMatchesURL",
@@ -64,12 +64,12 @@
     {
       "key": "allExpanded",
       "kind": "value",
-      "value": ["~H/Library/Caches", "OUT:Library/Caches", "OUT:Library/Caches"]
+      "value": ["~H/Library/Caches", "OUT:/Library/Caches", "OUT:/System/Library/Caches"]
     },
     {
       "key": "allLiteral",
       "kind": "value",
-      "value": ["~/Library/Caches", "OUT:Library/Caches", "OUT:Library/Caches"]
+      "value": ["~/Library/Caches", "OUT:/Library/Caches", "OUT:/System/Library/Caches"]
     },
     {
       "key": "allMatchesURL",
@@ -94,5 +94,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "224960e4c58fe77e7370d9043ffe5bd6f8b902ac1f97f16a527a82c6e918d3b9"
+  "source_sha256": "9bee44e7352b2cc538bd08960e09d3fe80c35fbd684fd2d573fd6dfbe5cbae09"
 }

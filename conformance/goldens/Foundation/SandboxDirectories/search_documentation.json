@@ -19,12 +19,12 @@
     {
       "key": "localExpanded",
       "kind": "value",
-      "value": ["OUT:Library/Documentation"]
+      "value": ["OUT:/Library/Documentation"]
     },
     {
       "key": "localLiteral",
       "kind": "value",
-      "value": ["OUT:Library/Documentation"]
+      "value": ["OUT:/Library/Documentation"]
     },
     {
       "key": "localMatchesURL",
@@ -34,12 +34,12 @@
     {
       "key": "networkExpanded",
       "kind": "value",
-      "value": ["OUT:Library/Documentation"]
+      "value": ["OUT:/Network/Library/Documentation"]
     },
     {
       "key": "networkLiteral",
       "kind": "value",
-      "value": ["OUT:Library/Documentation"]
+      "value": ["OUT:/Network/Library/Documentation"]
     },
     {
       "key": "networkMatchesURL",
@@ -49,12 +49,12 @@
     {
       "key": "systemExpanded",
       "kind": "value",
-      "value": ["OUT:Library/Documentation", "OUT:Library/Documentation"]
+      "value": ["OUT:/System/Library/Documentation", "OUT:/System/Cryptexes/App/System/Library/Documentation"]
     },
     {
       "key": "systemLiteral",
       "kind": "value",
-      "value": ["OUT:Library/Documentation", "OUT:Library/Documentation"]
+      "value": ["OUT:/System/Library/Documentation", "OUT:/System/Cryptexes/App/System/Library/Documentation"]
     },
     {
       "key": "systemMatchesURL",
@@ -64,12 +64,12 @@
     {
       "key": "allExpanded",
       "kind": "value",
-      "value": ["~H/Library/Documentation", "OUT:Library/Documentation", "OUT:Library/Documentation", "OUT:Library/Documentation", "OUT:Library/Documentation", "OUT:Library/Documentation"]
+      "value": ["~H/Library/Documentation", "OUT:/Library/Documentation", "OUT:/Network/Library/Documentation", "OUT:/System/Cryptexes/App/System/Library/Documentation", "OUT:/System/Cryptexes/OS/System/Library/Documentation", "OUT:/System/Library/Documentation"]
     },
     {
       "key": "allLiteral",
       "kind": "value",
-      "value": ["~/Library/Documentation", "OUT:Library/Documentation", "OUT:Library/Documentation", "OUT:Library/Documentation", "OUT:Library/Documentation", "OUT:Library/Documentation"]
+      "value": ["~/Library/Documentation", "OUT:/Library/Documentation", "OUT:/Network/Library/Documentation", "OUT:/System/Cryptexes/App/System/Library/Documentation", "OUT:/System/Cryptexes/OS/System/Library/Documentation", "OUT:/System/Library/Documentation"]
     },
     {
       "key": "allMatchesURL",
@@ -94,5 +94,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "51cfe176863fe3fa8fa8749355a18a61b12c405779181410f8cf44ae5ab38d6a"
+  "source_sha256": "b26f4ff7ba42278ce1990cef266929d345cb407dbd9897482a5c9ec3f58e333d"
 }

@@ -44,13 +44,13 @@
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Library/CoreServices"
+          "path": "OUT:/System/Library/CoreServices"
         },
         {
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Library/CoreServices"
+          "path": "OUT:/System/Cryptexes/App/System/Library/CoreServices"
         }
       ]
     },
@@ -67,19 +67,19 @@
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Library/CoreServices"
+          "path": "OUT:/System/Cryptexes/App/System/Library/CoreServices"
         },
         {
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Library/CoreServices"
+          "path": "OUT:/System/Cryptexes/OS/System/Library/CoreServices"
         },
         {
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Library/CoreServices"
+          "path": "OUT:/System/Library/CoreServices"
         }
       ]
     },
@@ -96,5 +96,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "c269b33bbd9d104445b69f574eef93c5c2add0495ba686669b6f7960d24e67af"
+  "source_sha256": "76849977d116f0564c6d1e7dcb24fe8f599559ce3013d0a071d28b818e195cee"
 }

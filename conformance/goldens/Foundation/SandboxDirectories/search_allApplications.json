@@ -19,12 +19,12 @@
     {
       "key": "localExpanded",
       "kind": "value",
-      "value": ["OUT:Applications", "OUT:Applications/Utilities", "OUT:Developer/Applications", "OUT:Applications/Demos"]
+      "value": ["OUT:/Applications", "OUT:/Applications/Utilities", "OUT:/Developer/Applications", "OUT:/Applications/Demos"]
     },
     {
       "key": "localLiteral",
       "kind": "value",
-      "value": ["OUT:Applications", "OUT:Applications/Utilities", "OUT:Developer/Applications", "OUT:Applications/Demos"]
+      "value": ["OUT:/Applications", "OUT:/Applications/Utilities", "OUT:/Developer/Applications", "OUT:/Applications/Demos"]
     },
     {
       "key": "localMatchesURL",
@@ -34,12 +34,12 @@
     {
       "key": "networkExpanded",
       "kind": "value",
-      "value": ["OUT:Network/Applications", "OUT:Applications/Utilities", "OUT:Developer/Applications", "OUT:Applications/Demos"]
+      "value": ["OUT:/Network/Applications", "OUT:/Network/Applications/Utilities", "OUT:/Network/Developer/Applications", "OUT:/Network/Applications/Demos"]
     },
     {
       "key": "networkLiteral",
       "kind": "value",
-      "value": ["OUT:Network/Applications", "OUT:Applications/Utilities", "OUT:Developer/Applications", "OUT:Applications/Demos"]
+      "value": ["OUT:/Network/Applications", "OUT:/Network/Applications/Utilities", "OUT:/Network/Developer/Applications", "OUT:/Network/Applications/Demos"]
     },
     {
       "key": "networkMatchesURL",
@@ -49,12 +49,12 @@
     {
       "key": "systemExpanded",
       "kind": "value",
-      "value": ["OUT:Applications", "OUT:Applications/Utilities", "OUT:Developer/Applications", "OUT:Applications/Demos", "OUT:System/Applications", "OUT:Applications/Utilities", "OUT:Developer/Applications", "OUT:Applications/Demos"]
+      "value": ["OUT:/Applications", "OUT:/Applications/Utilities", "OUT:/Developer/Applications", "OUT:/Applications/Demos", "OUT:/System/Cryptexes/App/System/Applications", "OUT:/System/Cryptexes/App/System/Applications/Utilities", "OUT:/System/Cryptexes/App/System/Developer/Applications", "OUT:/System/Cryptexes/App/System/Applications/Demos"]
     },
     {
       "key": "systemLiteral",
       "kind": "value",
-      "value": ["OUT:Applications", "OUT:Applications/Utilities", "OUT:Developer/Applications", "OUT:Applications/Demos", "OUT:System/Applications", "OUT:Applications/Utilities", "OUT:Developer/Applications", "OUT:Applications/Demos"]
+      "value": ["OUT:/Applications", "OUT:/Applications/Utilities", "OUT:/Developer/Applications", "OUT:/Applications/Demos", "OUT:/System/Cryptexes/App/System/Applications", "OUT:/System/Cryptexes/App/System/Applications/Utilities", "OUT:/System/Cryptexes/App/System/Developer/Applications", "OUT:/System/Cryptexes/App/System/Applications/Demos"]
     },
     {
       "key": "systemMatchesURL",
@@ -64,12 +64,12 @@
     {
       "key": "allExpanded",
       "kind": "value",
-      "value": ["~H/Applications", "~H/Applications/Utilities", "~H/Developer/Applications", "~H/Applications/Demos", "OUT:Applications", "OUT:Applications/Utilities", "OUT:Developer/Applications", "OUT:Applications/Demos", "OUT:Network/Applications", "OUT:Applications/Utilities", "OUT:Developer/Applications", "OUT:Applications/Demos", "OUT:System/Applications", "OUT:Applications/Utilities", "OUT:Developer/Applications", "OUT:Applications/Demos", "OUT:System/Applications", "OUT:Applications/Utilities", "OUT:Developer/Applications", "OUT:Applications/Demos"]
+      "value": ["~H/Applications", "~H/Applications/Utilities", "~H/Developer/Applications", "~H/Applications/Demos", "OUT:/Applications", "OUT:/Applications/Utilities", "OUT:/Developer/Applications", "OUT:/Applications/Demos", "OUT:/Network/Applications", "OUT:/Network/Applications/Utilities", "OUT:/Network/Developer/Applications", "OUT:/Network/Applications/Demos", "OUT:/System/Cryptexes/App/System/Applications", "OUT:/System/Cryptexes/App/System/Applications/Utilities", "OUT:/System/Cryptexes/App/System/Developer/Applications", "OUT:/System/Cryptexes/App/System/Applications/Demos", "OUT:/System/Cryptexes/OS/System/Applications", "OUT:/System/Cryptexes/OS/System/Applications/Utilities", "OUT:/System/Cryptexes/OS/System/Developer/Applications", "OUT:/System/Cryptexes/OS/System/Applications/Demos"]
     },
     {
       "key": "allLiteral",
       "kind": "value",
-      "value": ["~/Applications", "~/Applications/Utilities", "~/Developer/Applications", "~/Applications/Demos", "OUT:Applications", "OUT:Applications/Utilities", "OUT:Developer/Applications", "OUT:Applications/Demos", "OUT:Network/Applications", "OUT:Applications/Utilities", "OUT:Developer/Applications", "OUT:Applications/Demos", "OUT:System/Applications", "OUT:Applications/Utilities", "OUT:Developer/Applications", "OUT:Applications/Demos", "OUT:System/Applications", "OUT:Applications/Utilities", "OUT:Developer/Applications", "OUT:Applications/Demos"]
+      "value": ["~/Applications", "~/Applications/Utilities", "~/Developer/Applications", "~/Applications/Demos", "OUT:/Applications", "OUT:/Applications/Utilities", "OUT:/Developer/Applications", "OUT:/Applications/Demos", "OUT:/Network/Applications", "OUT:/Network/Applications/Utilities", "OUT:/Network/Developer/Applications", "OUT:/Network/Applications/Demos", "OUT:/System/Cryptexes/App/System/Applications", "OUT:/System/Cryptexes/App/System/Applications/Utilities", "OUT:/System/Cryptexes/App/System/Developer/Applications", "OUT:/System/Cryptexes/App/System/Applications/Demos", "OUT:/System/Cryptexes/OS/System/Applications", "OUT:/System/Cryptexes/OS/System/Applications/Utilities", "OUT:/System/Cryptexes/OS/System/Developer/Applications", "OUT:/System/Cryptexes/OS/System/Applications/Demos"]
     },
     {
       "key": "allMatchesURL",
@@ -94,5 +94,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "504656ee9ee346970c6e27c7298a792626413b870d941e006cd724fc77ae757d"
+  "source_sha256": "d2db77f9c6496433f65e2012fbcf51c07db13198b2b93decd92e8fd372e06d22"
 }

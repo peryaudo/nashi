@@ -19,12 +19,12 @@
     {
       "key": "localExpanded",
       "kind": "value",
-      "value": ["OUT:Applications/Utilities"]
+      "value": ["OUT:/Applications/Utilities"]
     },
     {
       "key": "localLiteral",
       "kind": "value",
-      "value": ["OUT:Applications/Utilities"]
+      "value": ["OUT:/Applications/Utilities"]
     },
     {
       "key": "localMatchesURL",
@@ -34,12 +34,12 @@
     {
       "key": "networkExpanded",
       "kind": "value",
-      "value": ["OUT:Applications/Utilities"]
+      "value": ["OUT:/Network/Applications/Utilities"]
     },
     {
       "key": "networkLiteral",
       "kind": "value",
-      "value": ["OUT:Applications/Utilities"]
+      "value": ["OUT:/Network/Applications/Utilities"]
     },
     {
       "key": "networkMatchesURL",
@@ -49,12 +49,12 @@
     {
       "key": "systemExpanded",
       "kind": "value",
-      "value": ["OUT:Applications/Utilities", "OUT:Applications/Utilities"]
+      "value": ["OUT:/Applications/Utilities", "OUT:/System/Cryptexes/App/System/Applications/Utilities"]
     },
     {
       "key": "systemLiteral",
       "kind": "value",
-      "value": ["OUT:Applications/Utilities", "OUT:Applications/Utilities"]
+      "value": ["OUT:/Applications/Utilities", "OUT:/System/Cryptexes/App/System/Applications/Utilities"]
     },
     {
       "key": "systemMatchesURL",
@@ -64,12 +64,12 @@
     {
       "key": "allExpanded",
       "kind": "value",
-      "value": ["~H/Applications/Utilities", "OUT:Applications/Utilities", "OUT:Applications/Utilities", "OUT:Applications/Utilities", "OUT:Applications/Utilities"]
+      "value": ["~H/Applications/Utilities", "OUT:/Applications/Utilities", "OUT:/Network/Applications/Utilities", "OUT:/System/Cryptexes/App/System/Applications/Utilities", "OUT:/System/Cryptexes/OS/System/Applications/Utilities"]
     },
     {
       "key": "allLiteral",
       "kind": "value",
-      "value": ["~/Applications/Utilities", "OUT:Applications/Utilities", "OUT:Applications/Utilities", "OUT:Applications/Utilities", "OUT:Applications/Utilities"]
+      "value": ["~/Applications/Utilities", "OUT:/Applications/Utilities", "OUT:/Network/Applications/Utilities", "OUT:/System/Cryptexes/App/System/Applications/Utilities", "OUT:/System/Cryptexes/OS/System/Applications/Utilities"]
     },
     {
       "key": "allMatchesURL",
@@ -94,5 +94,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "896e54460f6ec0c7ffd7408feabef29797900e0063e607b1e87c3d0c117a506c"
+  "source_sha256": "1c77fb7f4b1f5a2998670e8322e0f89aaf226dd6a847d314ae4e8ebc7a4969e8"
 }

@@ -19,12 +19,12 @@
     {
       "key": "localExpanded",
       "kind": "value",
-      "value": ["OUT:Applications/Demos"]
+      "value": ["OUT:/Applications/Demos"]
     },
     {
       "key": "localLiteral",
       "kind": "value",
-      "value": ["OUT:Applications/Demos"]
+      "value": ["OUT:/Applications/Demos"]
     },
     {
       "key": "localMatchesURL",
@@ -34,12 +34,12 @@
     {
       "key": "networkExpanded",
       "kind": "value",
-      "value": ["OUT:Applications/Demos"]
+      "value": ["OUT:/Network/Applications/Demos"]
     },
     {
       "key": "networkLiteral",
       "kind": "value",
-      "value": ["OUT:Applications/Demos"]
+      "value": ["OUT:/Network/Applications/Demos"]
     },
     {
       "key": "networkMatchesURL",
@@ -49,12 +49,12 @@
     {
       "key": "systemExpanded",
       "kind": "value",
-      "value": ["OUT:Applications/Demos"]
+      "value": ["OUT:/Applications/Demos"]
     },
     {
       "key": "systemLiteral",
       "kind": "value",
-      "value": ["OUT:Applications/Demos"]
+      "value": ["OUT:/Applications/Demos"]
     },
     {
       "key": "systemMatchesURL",
@@ -64,12 +64,12 @@
     {
       "key": "allExpanded",
       "kind": "value",
-      "value": ["~H/Applications/Demos", "OUT:Applications/Demos", "OUT:Applications/Demos"]
+      "value": ["~H/Applications/Demos", "OUT:/Applications/Demos", "OUT:/Network/Applications/Demos"]
     },
     {
       "key": "allLiteral",
       "kind": "value",
-      "value": ["~/Applications/Demos", "OUT:Applications/Demos", "OUT:Applications/Demos"]
+      "value": ["~/Applications/Demos", "OUT:/Applications/Demos", "OUT:/Network/Applications/Demos"]
     },
     {
       "key": "allMatchesURL",
@@ -94,5 +94,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "04d95af7b74f860b5058838e12c683a3f6457f02a29d436c7767833e2014ec08"
+  "source_sha256": "8fe0b767bf9264cba0d14d5faa9339fa5028258d9b679410bc1429106dd5ba25"
 }

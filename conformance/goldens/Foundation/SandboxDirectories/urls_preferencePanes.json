@@ -31,7 +31,7 @@
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Library/PreferencePanes"
+          "path": "OUT:/Library/PreferencePanes"
         }
       ]
     },
@@ -58,13 +58,13 @@
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Library/PreferencePanes"
+          "path": "OUT:/System/Library/PreferencePanes"
         },
         {
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Library/PreferencePanes"
+          "path": "OUT:/System/Cryptexes/App/System/Library/PreferencePanes"
         }
       ]
     },
@@ -87,25 +87,25 @@
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Library/PreferencePanes"
+          "path": "OUT:/Library/PreferencePanes"
         },
         {
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Library/PreferencePanes"
+          "path": "OUT:/System/Cryptexes/App/System/Library/PreferencePanes"
         },
         {
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Library/PreferencePanes"
+          "path": "OUT:/System/Cryptexes/OS/System/Library/PreferencePanes"
         },
         {
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Library/PreferencePanes"
+          "path": "OUT:/System/Library/PreferencePanes"
         }
       ]
     },
@@ -122,5 +122,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "c4b8663748839c39bd20dee377638efdc9e55f1ca5675d3f0dac0d89ad3d823f"
+  "source_sha256": "2096194e4c5b6c54dfce7b2c6ed02fedaabeb90854d6e52e506b71cccc91ba94"
 }

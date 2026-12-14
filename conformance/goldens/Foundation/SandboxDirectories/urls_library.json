@@ -31,7 +31,7 @@
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Library"
+          "path": "OUT:/Library"
         }
       ]
     },
@@ -48,7 +48,7 @@
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Network/Library"
+          "path": "OUT:/Network/Library"
         }
       ]
     },
@@ -65,13 +65,13 @@
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:System/Library"
+          "path": "OUT:/System/Library"
         },
         {
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:System/Library"
+          "path": "OUT:/System/Cryptexes/App/System/Library"
         }
       ]
     },
@@ -94,31 +94,31 @@
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Library"
+          "path": "OUT:/Library"
         },
         {
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Network/Library"
+          "path": "OUT:/Network/Library"
         },
         {
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:System/Library"
+          "path": "OUT:/System/Cryptexes/App/System/Library"
         },
         {
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:System/Library"
+          "path": "OUT:/System/Cryptexes/OS/System/Library"
         },
         {
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:System/Library"
+          "path": "OUT:/System/Library"
         }
       ]
     },
@@ -135,5 +135,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "a550ac1c164b66c9309632df8bc0652fd675ae71a230293711666d9a6a1d97bf"
+  "source_sha256": "b750c6aeb9233eb0922ba6e6593f7d7587f6dc935343dff00ab9cbaf96be535d"
 }

@@ -49,25 +49,25 @@
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Applications"
+          "path": "OUT:/Applications"
         },
         {
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Applications/Utilities"
+          "path": "OUT:/Applications/Utilities"
         },
         {
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Developer/Applications"
+          "path": "OUT:/Developer/Applications"
         },
         {
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Applications/Demos"
+          "path": "OUT:/Applications/Demos"
         }
       ]
     },
@@ -84,25 +84,25 @@
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Network/Applications"
+          "path": "OUT:/Network/Applications"
         },
         {
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Applications/Utilities"
+          "path": "OUT:/Network/Applications/Utilities"
         },
         {
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Developer/Applications"
+          "path": "OUT:/Network/Developer/Applications"
         },
         {
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Applications/Demos"
+          "path": "OUT:/Network/Applications/Demos"
         }
       ]
     },
@@ -119,49 +119,49 @@
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Applications"
+          "path": "OUT:/Applications"
         },
         {
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Applications/Utilities"
+          "path": "OUT:/Applications/Utilities"
         },
         {
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Developer/Applications"
+          "path": "OUT:/Developer/Applications"
         },
         {
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Applications/Demos"
+          "path": "OUT:/Applications/Demos"
         },
         {
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:System/Applications"
+          "path": "OUT:/System/Cryptexes/App/System/Applications"
         },
         {
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Applications/Utilities"
+          "path": "OUT:/System/Cryptexes/App/System/Applications/Utilities"
         },
         {
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Developer/Applications"
+          "path": "OUT:/System/Cryptexes/App/System/Developer/Applications"
         },
         {
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Applications/Demos"
+          "path": "OUT:/System/Cryptexes/App/System/Applications/Demos"
         }
       ]
     },
@@ -202,97 +202,97 @@
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Applications"
+          "path": "OUT:/Applications"
         },
         {
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Applications/Utilities"
+          "path": "OUT:/Applications/Utilities"
         },
         {
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Developer/Applications"
+          "path": "OUT:/Developer/Applications"
         },
         {
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Applications/Demos"
+          "path": "OUT:/Applications/Demos"
         },
         {
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Network/Applications"
+          "path": "OUT:/Network/Applications"
         },
         {
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Applications/Utilities"
+          "path": "OUT:/Network/Applications/Utilities"
         },
         {
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Developer/Applications"
+          "path": "OUT:/Network/Developer/Applications"
         },
         {
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Applications/Demos"
+          "path": "OUT:/Network/Applications/Demos"
         },
         {
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:System/Applications"
+          "path": "OUT:/System/Cryptexes/App/System/Applications"
         },
         {
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Applications/Utilities"
+          "path": "OUT:/System/Cryptexes/App/System/Applications/Utilities"
         },
         {
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Developer/Applications"
+          "path": "OUT:/System/Cryptexes/App/System/Developer/Applications"
         },
         {
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Applications/Demos"
+          "path": "OUT:/System/Cryptexes/App/System/Applications/Demos"
         },
         {
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:System/Applications"
+          "path": "OUT:/System/Cryptexes/OS/System/Applications"
         },
         {
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Applications/Utilities"
+          "path": "OUT:/System/Cryptexes/OS/System/Applications/Utilities"
         },
         {
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Developer/Applications"
+          "path": "OUT:/System/Cryptexes/OS/System/Developer/Applications"
         },
         {
           "hasDirectoryPath": true,
           "isFileURL": true,
           "matchesFileURLSpelling": true,
-          "path": "OUT:Applications/Demos"
+          "path": "OUT:/System/Cryptexes/OS/System/Applications/Demos"
         }
       ]
     },
@@ -309,5 +309,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "f6c5e68be5600c2cc1b8266eeaf805945c53e971e9f9b2445143f7e4bd844b08"
+  "source_sha256": "aec072df4d6ce132f3d35c6c22e744066cba54d74408a1813b1622a44d657efc"
 }
