@@ -446,19 +446,25 @@ can acquire it first. The simulator golden records `returned` followed by
   runtime with the Swift names `URLCredential` and `URLProtectionSpace`. Their identity,
   equality and `NSStringFromClass` records match. The area judge passes
   `e_copy_credential_class` and `e_copy_space_class`, which record those three values.
-- 2026-12-14 `Foundation/URLCredential`: Simulator runs disagreed on the keyed
-  XML captures of a challenge with a failure response (alone, and with a
-  proposed credential and an error) and of an error whose `userInfo` has two
-  entries; those captures are quarantined with no golden. Their layout is
-  taken from probes that record, through a probe-defined coder, the keys,
-  value kinds and order of the calls `encode(with:)` makes
-  (`docs/spec/Foundation/URLCredential.md`, U-R1). Until those probes have
-  goldens, the implementation may trap when encoding these cases; no such
-  trap is allowed once the area lands. If the simulator refuses a coder that
-  is not a keyed archiver (U-R2), the archive layout of these cases is not
-  observable and Nashi's layout is its own, required only to restore what it
-  archived.
+- 2026-12-14 `Foundation/URLCredential`: Simulator runs disagreed on three
+  keyed XML captures, for a failure response alone, a response with a proposed
+  credential and error, and an error with two user-info entries. Those captures
+  remain quarantined. The simulator accepts the recording coder and encodes a
+  mutable dictionary under the challenge key. The nested HTTP traces also
+  varied between runs, so Nashi stores the response under the observed
+  `response` key using the response's existing secure coding. The stable
+  two-entry error trace supplies the traversal of the error's paired
+  dictionaries. See U-R1–U-R3 in `docs/spec/Foundation/URLCredential.md`.
 
+
+- 2026-12-14 `Foundation/URLCredential`: The public judge reported 261 of 293
+  passing and five quarantined. All challenge archive and restore cases with
+  goldens passed. The four root recorder comparisons fail on the concrete
+  mutable-dictionary class name, and the fifteen nested recorder comparisons
+  fail on trace length. The nested recorders call each dictionary or scalar
+  object's own `encode(with:)`, so these comparisons include the platforms'
+  collection and scalar coding behavior. The eight Security and reflected-name
+  failures listed above account for the other failures.
 
 ## ObjC runtime (`ThirdParty/objc4`, the ELF port)
 

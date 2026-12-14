@@ -544,22 +544,36 @@ Probe IDs below are relative to `Foundation/URLCredential`.
   string, and both halves of the nested empty user info share their zero count
   (`a_capture_xml_challenge_error_single_underlying_error`).
 
+- U-R1–U-R2. The simulator accepts the recording coder. Each of the four
+  `a_record_root_calls_challenge_*` goldens records one object call under
+  `__nsurlauthenticationchallenge_proto_plist`, with a mutable dictionary.
+  The response adds `response` to the root dictionary, and a proposed credential
+  and error add `proposed` and `error`. The root recorder sorts the dictionary
+  keys, so this observation establishes membership. The two-string nested
+  trace traverses version, space, count, error and kind, and each side of the
+  error's paired dictionaries traverses count, slot 0 and slot 1
+  (`a_record_calls_challenge_error_two_short_strings`). Nashi assigns the slots
+  in sorted user-info key order because the trace records the lengths of the
+  keys and values but leaves the mapping to individual slots unresolved.
+
 ## Not probed
 
-- Stable full XML for multiple error user-info entries and for challenges
-  carrying a response remains unavailable: three oracle runs of
-  `a_capture_xml_challenge_error_two_short_strings`,
-  `a_capture_xml_challenge_http_401_only` and
-  `a_capture_xml_challenge_http_401_with_credential_and_error` did not agree,
-  and they are quarantined with no golden. Those captures stay as they are;
-  the recorded coder calls of U-R1 stand in for them. Until a golden of U-R1
-  exists, which keys these cases encode, in which order, and which values are
-  one shared object is not known from the oracle. Whatever the answer, encoding
-  these cases must not end the process on Nashi, and an archive Nashi makes of
-  them must restore what was archived (U-R3). If U-R2 shows that the simulator
-  refuses a coder that is not a keyed archiver, the keyed layout of these cases
-  is not observable and Nashi's layout is its own, named as such in
-  `docs/known-gaps.md`.
+- Stable full XML remains unavailable for both HTTP 401 cases and the two-entry
+  error. The three XML captures are quarantined because the oracle's runs
+  disagreed. The nested recordings of both HTTP cases are also quarantined
+  for this reason. To settle the response representation, record the value
+  under the root `response` key and its keyed fields and scalar values for
+  HTTP 401 alone and with a proposed credential and NSError. Record the
+  dictionary contents in a canonical order to isolate the payload from
+  traversal differences, and record traversal separately if repeatable.
+  Nashi stores the response under the observed `response` key using the
+  existing secure coding of `URLResponse` and `HTTPURLResponse`.
+- Slot assignment for error user info with distinct key lengths and mixed value
+  types. Encode a challenge whose error has one string entry and one integer
+  entry, then record which source key and value tag appear at each index.
+- A challenge with a plain `URLResponse`. Record the `response` payload and
+  restore the URL, MIME type, encoding and content length. The HTTP 401
+  round trips observe the HTTP subclass.
 - Decoding a challenge with a URL or underlying error in user info. Restore
   the two captured archives and record the value type and absolute URL or
   nested error domain, code and user info. A nested error with nonempty user

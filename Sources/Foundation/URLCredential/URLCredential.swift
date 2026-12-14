@@ -22,7 +22,7 @@ private enum AuthenticationArchive {
     static let urlTag = 2686979
 
     static func fields(_ coder: NSCoder, key: String, kind: String) -> NSDictionary? {
-        let classes: [AnyClass] = [NSDictionary.self, NSString.self, NSNumber.self]
+        let classes: [AnyClass] = [NSDictionary.self, NSString.self, NSNumber.self, URLResponse.self]
         guard let fields = coder.decodeObject(of: classes, forKey: key) as? NSDictionary,
               fields["_kind"] as? String == kind, integer(fields["_version"]) == 3
         else { return nil }
@@ -93,48 +93,49 @@ private enum AuthenticationArchive {
 
         func errorFields(_ error: NSError, allowsUserInfo: Bool = true) -> NSMutableDictionary? {
             let info = error.userInfo
-            guard info.count <= 1, allowsUserInfo || info.isEmpty else { return nil }
+            guard allowsUserInfo || info.isEmpty else { return nil }
             var fields: [(String, Any)] = []
-            var tag: Int?
-            if let (key, value) = info.first {
+            for key in info.keys.sorted() {
+                let value = info[key]
                 if let text = value as? String {
-                    fields = [(key, NSString(string: text))]
+                    fields.append((key, NSString(string: text)))
                 } else if let numeric = value as? NSNumber {
-                    fields = [(key, AuthenticationArchive.integer(numeric).map(number) ?? numeric)]
+                    fields.append((key, AuthenticationArchive.integer(numeric).map(number) ?? numeric))
                 } else if let url = value as? URL {
-                    fields = [(key, NSString(string: url.absoluteString))]
-                    tag = AuthenticationArchive.urlTag
+                    fields.append((key, (AuthenticationArchive.urlTag, NSString(string: url.absoluteString))))
                 } else if let nested = value as? NSError,
                           let archived = errorFields(nested, allowsUserInfo: false) {
-                    fields = [(key, archived)]
-                    tag = AuthenticationArchive.errorTag
+                    fields.append((key, (AuthenticationArchive.errorTag, archived)))
                 } else {
                     return nil
                 }
             }
             return dictionary([
                 ("code", number(error.code)),
-                ("userinfo", pairedFields(fields, countFirst: true, valueTag: tag)),
+                ("userinfo", pairedFields(fields, countFirst: true)),
                 ("domain", string(error.domain)),
             ])
         }
 
-        func pairedFields(_ fields: [(String, Any)], countFirst: Bool = false,
-                          valueTag: Int? = nil) -> NSMutableDictionary {
+        func pairedFields(_ fields: [(String, Any)], countFirst: Bool = false) -> NSMutableDictionary {
             var keys: [(String, Any)] = []
             var values: [(String, Any)] = []
             for (index, field) in fields.enumerated() {
                 let slot = "ix\(index)"
                 keys.append((slot, dictionary([("kind", number(2031619)), ("valu", string(field.0))])))
                 let tag: Int
-                if let valueTag {
-                    tag = valueTag
+                let value: Any
+                if let (explicitTag, payload) = field.1 as? (Int, Any) {
+                    tag = explicitTag
+                    value = payload
                 } else if let scalar = field.1 as? NSNumber {
                     tag = scalar.isBoolean ? 1900547 : 1966083
+                    value = scalar
                 } else {
                     tag = 2031619
+                    value = field.1
                 }
-                values.append((slot, dictionary([("kind", number(tag)), ("valu", field.1)])))
+                values.append((slot, dictionary([("kind", number(tag)), ("valu", value)])))
             }
             let count = ("count", number(fields.count))
             // The paired dictionaries traverse the same indexed slots.
@@ -177,8 +178,12 @@ private enum AuthenticationArchive {
               var info = unpairFields(paired) as? [String: Any],
               allowsUserInfo || info.isEmpty
         else { return nil }
-        if info.count == 1, let (key, value) = info.first,
-           let slot = (paired["vals"] as? NSDictionary)?["ix0"] as? NSDictionary {
+        for index in 0..<info.count {
+            let slotKey = "ix\(index)"
+            guard let key = ((paired["keys"] as? NSDictionary)?[slotKey] as? NSDictionary)?["valu"] as? String,
+                  let slot = (paired["vals"] as? NSDictionary)?[slotKey] as? NSDictionary,
+                  let value = info[key]
+            else { return nil }
             switch integer(slot["kind"]) {
             case urlTag:
                 guard let text = value as? String, let url = URL(string: text) else { return nil }
@@ -191,8 +196,6 @@ private enum AuthenticationArchive {
             default:
                 guard value is String || value is NSNumber else { return nil }
             }
-        } else if !info.values.allSatisfy({ $0 is String || $0 is NSNumber }) {
-            return nil
         }
         return NSError(domain: domain, code: code, userInfo: info)
     }
@@ -618,12 +621,14 @@ open class URLAuthenticationChallenge: NSObject, NSSecureCoding {
             else { return nil }
             decodedError = decoded
         }
+        let decodedResponse = archive["response"] as? URLResponse
         let expectedCount = 4 + (proposed == nil ? 0 : 1) + (decodedError == nil ? 0 : 1)
+            + (decodedResponse == nil ? 0 : 1)
         guard archive.count == expectedCount else { return nil }
         self.space = space
         credential = proposed
         failureCount = count
-        response = nil
+        response = decodedResponse
         failure = decodedError
         challengeSender = nil
         super.init()
@@ -633,7 +638,7 @@ open class URLAuthenticationChallenge: NSObject, NSSecureCoding {
 
     open func encode(with coder: NSCoder) {
         let archive = AuthenticationArchive.Builder()
-        guard response == nil, let fields = space.archiveFields(archive)
+        guard let fields = space.archiveFields(archive)
         else { nashiUnimplemented("URLAuthenticationChallenge.encode(with:)") }
         var archivedError: NSDictionary?
         if let failure {
@@ -653,6 +658,9 @@ open class URLAuthenticationChallenge: NSObject, NSSecureCoding {
         entries.append(("count", archive.number(failureCount)))
         if credential == nil, let archivedError {
             entries.append(("error", archivedError))
+        }
+        if let response {
+            entries.append(("response", response))
         }
         entries.append(("_kind", archive.string("auth_challenge")))
         archive.encode(archive.dictionary(entries), forKey: AuthenticationArchive.challengeKey, with: coder)
