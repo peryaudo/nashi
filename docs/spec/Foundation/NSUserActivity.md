@@ -79,21 +79,16 @@ declaration until the target has main-bundle metadata lookup. The area is regist
 `conformance/TARGET_AREAS.txt`.
 
 The target judge (`make conform FILTER=Foundation/NSUserActivity`) reports 234 of 235
-public probes passing. The sole failure is `c3_info_types_absent`, whose oracle golden records
-`absent: true`.
-The target judge reports `build_error` with `cannot find 'Bundle' in scope` at
-`Bundle.main.object(forInfoDictionaryKey:)`.
-The probe checks the app bundle used for the deprecated initializer's precondition.
-The golden establishes the absence of the key in that bundle. It records no call to
-the initializer itself.
-The API inventory lists `Bundle` under `Foundation/TypeIndex` with its members pending
-transcription. The queued `Foundation/Bundle` area covers both `main` and
-`object(forInfoDictionaryKey:)`.
-The queued Bundle work must expose both members before the target can compile this
-probe and compare its result with the existing oracle golden.
-The probe stays as it is: the oracle built it and wrote its golden, so the build error is the
-target's alone and calls for no repair and no new oracle request. Reading the key some other way
-would fit the probe to the implementation, and a probe that has a golden cannot be discarded.
+public probes passing. The sole failure, `c3_info_types_absent`, is a target compile error
+(`cannot find 'Bundle' in scope`). The probe reads the running app's bundle metadata through
+`Bundle.main.object(forInfoDictionaryKey:)`. Its oracle golden records `absent: true` for
+`NSUserActivityTypes`. The probe makes no call to the deprecated initializer.
+
+Both Bundle members are pending transcription and implementation in the queued
+`Foundation/Bundle` item. Once those APIs are available, the area judge can compare the
+probe's result against the existing golden. That comparison covers the probe app's metadata.
+Testing the initializer with a populated array requires the separate oracle setup described
+under "Not probed".
 
 ### Not in this area
 
