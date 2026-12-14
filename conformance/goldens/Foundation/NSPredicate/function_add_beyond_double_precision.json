@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSPredicate/function_add_beyond_double_precision",
+  "records": [
+    {
+      "key": "beforeEvaluation",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "9007199254740993"
+    },
+    {
+      "key": "objCType",
+      "kind": "value",
+      "value": "q"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d020f53a746705b9db537935ed7aa51a1a080215130f89aceaa97b1a99fcc5dd"
+}

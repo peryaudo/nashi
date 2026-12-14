@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSPredicate/function_divide_min_neg_two",
+  "records": [
+    {
+      "key": "beforeEvaluation",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "4611686018427387904"
+    },
+    {
+      "key": "objCType",
+      "kind": "value",
+      "value": "q"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "51c671fa7637dbee2531324ce8bf82ade530afb799f9a754b914c613d5f76c52"
+}

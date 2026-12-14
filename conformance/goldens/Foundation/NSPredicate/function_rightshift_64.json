@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSPredicate/function_rightshift_64",
+  "records": [
+    {
+      "key": "beforeEvaluation",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "3"
+    },
+    {
+      "key": "objCType",
+      "kind": "value",
+      "value": "q"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "02c09c69022628e822b9a12ec38e192fcd0f87d6e9a21e9770c36ba6670a0028"
+}

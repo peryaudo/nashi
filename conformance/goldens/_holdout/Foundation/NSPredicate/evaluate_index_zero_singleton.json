@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/evaluate_index_zero_singleton",
+  "records": [
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f200b101a5e581ac2c9d7ff27241f6cc7d476370da21f08e43621d589e9c4837"
+}

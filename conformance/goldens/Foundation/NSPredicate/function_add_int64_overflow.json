@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSPredicate/function_add_int64_overflow",
+  "records": [
+    {
+      "key": "beforeEvaluation",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "-9223372036854775808"
+    },
+    {
+      "key": "objCType",
+      "kind": "value",
+      "value": "q"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ddf1cb2c7d9758590fd7ed515e9fa2fd9a9f6446e95a658053440e69ddd557dc"
+}

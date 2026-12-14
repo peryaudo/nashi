@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/NSPredicate/number_nan_less_finite",
+  "records": [
+    {
+      "key": "nan_to_belowNegativeOne",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "belowNegativeOne_to_nan",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nan_to_negativeOne",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "negativeOne_to_nan",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nan_to_negativeFraction",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "negativeFraction_to_nan",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nan_to_zero",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "zero_to_nan",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nan_to_positiveOne",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "positiveOne_to_nan",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "64e4a654e4d2d6c85e3867df787f4a2250b887465f43db5f62f10c23e9cf8207"
+}
