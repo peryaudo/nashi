@@ -61,7 +61,7 @@ extension CharacterSet: SetAlgebra, Hashable {
         return result
     }
 
-    public mutating func formIntersection(_ other: Self) { combine(other, &) }
+    public mutating func formIntersection(_ other: Self) { intersect(other) }
 
     public func subtracting(_ other: Self) -> Self {
         var result = self

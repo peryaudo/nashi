@@ -323,10 +323,33 @@ entries, not as members.
   input. The probes record the value description, reference class, bitmap,
   sampled membership, and keyed-archive fields.
 
+- Q21. The `long_input_*` probes record Bitmap descriptions and the NSBitmap
+  archive key for their 66-unit ASCII and 70-unit mixed strings, across value
+  and reference initialization and insertion into an empty value. The mixed
+  string retains U+1F600 and U+20001 without their low-16-bit projections.
+  The tested references cast to NSMutableCharacterSet and reflect a private
+  concrete class name.
+- Q22. `supplementary_planes_range` reports only plane 1 for a range confined
+  to that plane. `supplementary_planes_string` reports planes 0, 1 and 2 for
+  its two supplementary string scalars.
+- Q23. The `explicit_plane_*` probes round-trip a zero plane-one block through
+  Codable and keyed archiving. The sampled subtraction and symmetric difference
+  retain that block, while intersection with the empty set drops it. Inversion
+  produces populated blocks in all supplementary planes. The populated
+  plane-one bitmap compares equal to the corresponding supplementary singleton.
+
+## Not probed
+
+- The string storage transition is unlocated. Probe increasing UTF-16 lengths
+  up to 66 with distinct BMP units, repeated BMP units, and mixed strings
+  containing supplementary scalars. Record description, membership, bitmap,
+  archive keys and cast to NSMutableCharacterSet on value initialization,
+  reference initialization and insertion into an empty value.
+
 ## Probe coverage
 
-`make conform FILTER=Foundation/CharacterSet` reported 504/504 public probes
-passing on the Nashi target. The related runs reported 2071/2071 for
+`make conform FILTER=Foundation/CharacterSet` reported 513/519 public probes
+passing on the Nashi target. The six long-input probes still fail (Q21). The related runs reported 2071/2071 for
 Foundation/NSString, 464/464 for Foundation/Locale, and 1010/1132 for Foundation/String.
 None of the String failures appear in the recorded passing list.
 

@@ -226,7 +226,11 @@ public struct CharacterSet: Sendable {
 
     public func hasMember(inPlane plane: UInt8) -> Bool {
         guard plane <= 16 else { return false }
-        if plane == 0, storedPlanes != 0 { return true }
+        if plane == 0 {
+            if storedPlanes != 0 { return true }
+            if case .string = representation, case .points(let points) = membership,
+               points.contains(where: { $0 > 0xFFFF }) { return true }
+        }
         if storedPlanes & (UInt32(1) << plane) != 0 { return true }
         return hasSetBits(inPlane: plane)
     }
@@ -311,6 +315,17 @@ public struct CharacterSet: Sendable {
         bridgeCache = BridgeCache()
         representation = .bitmap
         isInverted = false
+    }
+
+    mutating func intersect(_ other: Self) {
+        let previousPlanes = storedPlanes
+        for plane in UInt8(1)...16 where storedPlanes & (UInt32(1) << plane) != 0 {
+            if !other.hasMember(inPlane: plane) {
+                storedPlanes &= ~(UInt32(1) << plane)
+            }
+        }
+        if storedPlanes != previousPlanes { bridgeCache = BridgeCache() }
+        combine(other, &)
     }
 
     mutating func removeRange(_ other: Self) {
