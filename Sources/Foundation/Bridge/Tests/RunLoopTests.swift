@@ -27,7 +27,7 @@ final class RunLoopTests: XCTestCase {
     /// A block queued for no mode ends the process in the call, as the precondition of the spec
     /// memo says ("Ended the process", B5), and is not an unimplemented member.
     func testABlockForNoModeEndsTheProcess() throws {
-        let ended = try execute([try FrameworkBuild.made().program("Loops", in: loopPrograms).path, "empty-modes"], seconds: 120)
+        let ended = try execute([try FrameworkBuild.made().program("Loops", in: loopPrograms).path, "empty-modes"])
         XCTAssertTrue(ended.signalled, "status \(ended.status)")
         XCTAssertEqual(ended.output, "")
         XCTAssertTrue(ended.errors.contains("RunLoop.perform(inModes:block:): the modes of a block must have at least one element"), ended.errors)

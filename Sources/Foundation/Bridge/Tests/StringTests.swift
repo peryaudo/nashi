@@ -45,7 +45,7 @@ final class StringTests: XCTestCase {
                                 ("encoding-convert", "NSString.canBeConverted(to:)"), ("encoding-cstring", "NSString.cString(using:)")] {
             try expectUnimplemented(api, of: program, reaching: argument)
         }
-        let ended = try execute([program.path, "nothing"], seconds: 120)
+        let ended = try execute([program.path, "nothing"])
         XCTAssertEqual(ended.output, "returned from nothing\n")
         XCTAssertEqual(ended.status, 0)
     }
@@ -55,7 +55,7 @@ final class StringTests: XCTestCase {
     func testAnIndexBeyondTheTextEndsTheProcess() throws {
         let program = try stringProgram()
         for argument in ["sequence-index", "sequence-index-long", "sequence-index-negative", "sequence-index-mutable"] {
-            let ended = try execute([program.path, argument], seconds: 120)
+            let ended = try execute([program.path, argument])
             XCTAssertTrue(ended.signalled, "\(argument): status \(ended.status)")
             XCTAssertEqual(ended.output, "", argument)
             XCTAssertTrue(ended.errors.contains("Fatal error: NSString.rangeOfComposedCharacterSequence(at:): the index must be less than the length"), "\(argument): \(ended.errors)")

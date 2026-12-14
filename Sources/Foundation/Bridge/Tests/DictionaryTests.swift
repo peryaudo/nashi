@@ -32,7 +32,7 @@ final class DictionaryTests: XCTestCase {
                                 ("file-size-object", "NSDictionary.fileSize()")] {
             try expectUnimplemented(api, of: program, reaching: argument)
         }
-        let ended = try execute([program.path, "nothing"], seconds: 120)
+        let ended = try execute([program.path, "nothing"])
         XCTAssertEqual(ended.output, "returned from nothing\n")
         XCTAssertEqual(ended.status, 0)
     }

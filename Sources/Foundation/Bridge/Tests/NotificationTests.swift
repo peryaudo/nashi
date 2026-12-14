@@ -23,7 +23,7 @@ final class NotificationTests: XCTestCase {
     /// A queued block can post to the same serial queue and is gone after removal.
     func testQueuedDeliveryAndNestedPost() throws {
         let program = try FrameworkBuild.made().program("Notifications", in: notificationPrograms)
-        let ended = try execute([program.path, "queue"], seconds: 120)
+        let ended = try execute([program.path, "queue"])
         XCTAssertFalse(ended.signalled)
         XCTAssertEqual(ended.status, 0)
         XCTAssertEqual(ended.errors, "")

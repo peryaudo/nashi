@@ -21,7 +21,7 @@ final class PropertyListTests: XCTestCase {
 
     func testOpenStepStreamWriteEndsTheProcess() throws {
         let program = try FrameworkBuild.made().program("PropertyLists", in: propertyListPrograms)
-        let ended = try execute([program.path, "openstep-stream"], seconds: 120)
+        let ended = try execute([program.path, "openstep-stream"])
         XCTAssertTrue(ended.signalled)
         XCTAssertEqual(ended.output, "")
     }
@@ -33,7 +33,7 @@ final class PropertyListTests: XCTestCase {
         for argument in ["x-mac-japanese", "x-nextstep", "cp10002"] {
             try expectUnimplemented("PropertyListSerialization.propertyList(from:options:format:)", of: program, reaching: argument)
         }
-        let ended = try execute([program.path, "nothing"], seconds: 120)
+        let ended = try execute([program.path, "nothing"])
         XCTAssertEqual(ended.output, "returned from nothing\n")
         XCTAssertEqual(ended.status, 0)
     }

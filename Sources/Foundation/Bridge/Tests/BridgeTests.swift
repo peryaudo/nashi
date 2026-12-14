@@ -47,7 +47,7 @@ final class BridgeTests: XCTestCase {
                                 ("array-type-id", "CFGetTypeID"), ("object-type-id", "CFGetTypeID")] {
             try expectUnimplemented(api, of: program, reaching: argument)
         }
-        let ended = try execute([program.path, "nothing"], seconds: 120)
+        let ended = try execute([program.path, "nothing"])
         XCTAssertEqual(ended.output, "returned from nothing\n")
         XCTAssertEqual(ended.status, 0)
     }
@@ -60,7 +60,7 @@ final class BridgeTests: XCTestCase {
         let program = try FrameworkBuild.made().program("Bridge", in: bridgePrograms)
         for argument in ["array-hash", "array-copy-hash", "swift-array-hash", "mutable-array-capacity", "mutable-array-capacity-zero", "swift-mutable-array-capacity",
                          "mutable-array-add", "swift-mutable-array-add", "mutable-array-insert", "mutable-array-remove-last"] {
-            let ended = try execute([program.path, argument], seconds: 120)
+            let ended = try execute([program.path, argument])
             XCTAssertEqual(ended.output, "returned from \(argument)\n", argument)
             XCTAssertEqual(ended.errors, "", argument)
             XCTAssertTrue(ended.status == 0 && !ended.signalled, "\(argument): status \(ended.status)")
@@ -202,7 +202,7 @@ final class BridgeTests: XCTestCase {
         command += frameworks.flags.swiftc_flags.map { "--swiftc-flag=" + $0 }
         command += frameworks.flags.clang_flags.map { "--clang-flag=" + $0 }
         command += frameworks.flags.link_flags.map { "--link-flag=" + $0 }
-        let ended = try execute(command, seconds: 1800)
+        let ended = try executeAcceptance(command)
         let lines = ended.output.split(separator: "\n").map(String.init)
         XCTAssertEqual(lines.count, 5, ended.everything)
         XCTAssertEqual(lines.filter { $0.hasPrefix("1 ") || $0.hasPrefix("2 ") || $0.hasPrefix("3 ") },

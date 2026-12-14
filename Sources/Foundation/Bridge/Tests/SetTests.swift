@@ -31,7 +31,7 @@ final class SetTests: XCTestCase {
                                 ("set-value-of-string", "NSObject.setValue(_:forUndefinedKey:)")] {
             try expectUnimplemented(api, of: program, reaching: argument)
         }
-        let ended = try execute([program.path, "nothing"], seconds: 120)
+        let ended = try execute([program.path, "nothing"])
         XCTAssertEqual(ended.output, "returned from nothing\n")
         XCTAssertEqual(ended.status, 0)
     }
@@ -44,7 +44,7 @@ final class SetTests: XCTestCase {
         try expectAbstractCoder("decodeInt64(forKey:)", of: program, reaching: "counted-init-coder")
         try expectAbstractCoder("encode(_:forKey:)", of: program, reaching: "encode-with")
         for argument in ["null-init-coder", "null-encode-with"] {
-            let ended = try execute([program.path, argument], seconds: 120)
+            let ended = try execute([program.path, argument])
             XCTAssertEqual(ended.status, 0)
             XCTAssertEqual(ended.output, "returned from \(argument)\n")
             XCTAssertEqual(ended.errors, "")

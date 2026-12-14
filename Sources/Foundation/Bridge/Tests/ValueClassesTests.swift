@@ -26,7 +26,7 @@ final class ValueClassesTests: XCTestCase {
     /// an unimplemented member.
     private func expectEnds(_ program: URL, _ cases: [(String, String)], file: StaticString = #filePath, line: UInt = #line) throws {
         for (argument, message) in cases {
-            let ended = try execute([program.path, argument], seconds: 120)
+            let ended = try execute([program.path, argument])
             XCTAssertTrue(ended.signalled, "\(argument): status \(ended.status)", file: file, line: line)
             XCTAssertEqual(ended.output, "", argument, file: file, line: line)
             XCTAssertTrue(ended.errors.contains("Fatal error: " + message + "\n"), "\(argument): \(ended.errors)", file: file, line: line)

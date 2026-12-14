@@ -1,76 +1,13 @@
 // SPDX-License-Identifier: Apache-2.0
 
-// What the tests of the bridge build and run with: the modules as
-// Sources/ObjCRuntime/build-frameworks makes them, once for the run of this target, and the
-// commands that compile a program or a source text against them with the flags that build states
-// (flags.json).
+// The bridge tests reuse the checkout's target frameworks when available and compile
+// programs and source text against them with the flags in flags.json.
 
 import Foundation
 import XCTest
 
 let repository = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
     .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
-
-struct Ended {
-    var status: Int32
-    var signalled: Bool
-    var output: String
-    var errors: String
-
-    var everything: String { output + errors }
-}
-
-struct TestFailure: Error, CustomStringConvertible {
-    var description: String
-}
-
-/// Runs a command to its end and answers how it ended; a command that outlives `seconds` is killed.
-func execute(_ command: [String], in directory: URL? = nil, seconds: TimeInterval = 900) throws -> Ended {
-    let process = Process()
-    process.executableURL = URL(fileURLWithPath: command[0])
-    process.arguments = Array(command.dropFirst())
-    process.currentDirectoryURL = directory
-    process.standardInput = FileHandle.nullDevice
-    let pipes = [Pipe(), Pipe()]
-    process.standardOutput = pipes[0]
-    process.standardError = pipes[1]
-    let read = Read()
-    let readers = DispatchGroup()
-    for (index, pipe) in pipes.enumerated() {
-        readers.enter()
-        DispatchQueue.global().async {
-            read.set(index, pipe.fileHandleForReading.readDataToEndOfFile())
-            readers.leave()
-        }
-    }
-    try process.run()
-    let child = process.processIdentifier
-    let watchdog = DispatchWorkItem { kill(child, SIGKILL) }
-    DispatchQueue.global().asyncAfter(deadline: .now() + seconds, execute: watchdog)
-    process.waitUntilExit()
-    watchdog.cancel()
-    readers.wait()
-    return Ended(status: process.terminationStatus, signalled: process.terminationReason == .uncaughtSignal,
-                 output: String(decoding: read.get(0), as: UTF8.self), errors: String(decoding: read.get(1), as: UTF8.self))
-}
-
-/// What the two readers of `execute` read, each on a thread of its own.
-private final class Read: @unchecked Sendable {
-    private let lock = NSLock()
-    private var data = [Data(), Data()]
-
-    func set(_ index: Int, _ value: Data) {
-        lock.lock()
-        data[index] = value
-        lock.unlock()
-    }
-
-    func get(_ index: Int) -> Data {
-        lock.lock()
-        defer { lock.unlock() }
-        return data[index]
-    }
-}
 
 nonisolated(unsafe) private var workDirectory: String?
 
@@ -86,6 +23,7 @@ final class FrameworkBuild: @unchecked Sendable {
     }
 
     let directory: URL
+    let built: URL
     let flags: Flags
     private let lock = NSLock()
     private var places = 0
@@ -97,15 +35,11 @@ final class FrameworkBuild: @unchecked Sendable {
         atexit { if let path = workDirectory { try? FileManager.default.removeItem(atPath: path) } }
         do {
             try FileManager.default.createDirectory(at: work, withIntermediateDirectories: true)
-            let built = work.appendingPathComponent("frameworks")
-            let ended = try execute([repository.appendingPathComponent("Sources/ObjCRuntime/build-frameworks").path, "--out", built.path])
-            guard ended.status == 0, !ended.signalled, ended.everything.isEmpty else {
-                return .failure(TestFailure(description: "build-frameworks ended with status \(ended.status) and said:\n\(ended.everything)"))
-            }
+            let built = try TargetTestBuild.frameworks(in: repository, scratch: work)
             let flags = try JSONDecoder().decode(Flags.self, from: Data(contentsOf: built.appendingPathComponent("flags.json")))
-            return .success(FrameworkBuild(directory: work, flags: flags))
+            return .success(FrameworkBuild(directory: work, built: built, flags: flags))
         } catch {
-            return .failure(TestFailure(description: "build-frameworks could not be run: \(error)"))
+            return .failure(TestFailure(description: "the framework build could not be loaded: \(error)"))
         }
     }()
 
@@ -113,12 +47,11 @@ final class FrameworkBuild: @unchecked Sendable {
         try shared.get()
     }
 
-    private init(directory: URL, flags: Flags) {
+    private init(directory: URL, built: URL, flags: Flags) {
         self.directory = directory
+        self.built = built
         self.flags = flags
     }
-
-    var built: URL { directory.appendingPathComponent("frameworks") }
 
     private func fresh(_ name: String) throws -> URL {
         lock.lock()
@@ -183,7 +116,7 @@ extension XCTestCase {
     /// Runs a program that must end with status 0, write nothing to standard error, and print
     /// exactly `checks: <count>`.
     func expectChecks(_ count: Int, of program: URL, file: StaticString = #filePath, line: UInt = #line) throws {
-        let ended = try execute([program.path], seconds: 120)
+        let ended = try execute([program.path])
         XCTAssertEqual(ended.output, "checks: \(count)\n", file: file, line: line)
         XCTAssertEqual(ended.errors, "", file: file, line: line)
         XCTAssertTrue(ended.status == 0 && !ended.signalled, "status \(ended.status)", file: file, line: line)
@@ -192,7 +125,7 @@ extension XCTestCase {
     /// Runs a program with an argument that makes it reach an unimplemented member: it must end
     /// by the trap of `nashiUnimplemented` naming exactly `api`, and never come back from the member.
     func expectUnimplemented(_ api: String, of program: URL, reaching argument: String, file: StaticString = #filePath, line: UInt = #line) throws {
-        let ended = try execute([program.path, argument], seconds: 120)
+        let ended = try execute([program.path, argument])
         XCTAssertTrue(ended.signalled, "\(argument): the process ended with status \(ended.status), not by a trap", file: file, line: line)
         XCTAssertEqual(ended.output, "", "\(argument): the member returned", file: file, line: line)
         XCTAssertTrue(ended.errors.contains("nashi: unimplemented API reached: \(api) (declared at "), "\(argument): \(ended.errors)", file: file, line: line)

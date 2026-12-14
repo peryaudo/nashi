@@ -193,7 +193,8 @@ final class ValueTypesTests: XCTestCase {
              + "public func current() -> Bool { !Locale.current.identifier.isEmpty }\n")
             .write(to: further.deletingLastPathComponent().appendingPathComponent("Shimmed.swift"), atomically: true, encoding: .utf8)
         let out = top.appendingPathComponent("out")
-        let ended = try execute([buildFrameworks, "--out", out.path, "--foundation", foundation.path, "--value-types", frameworks.built.path])
+        let ended = try execute([buildFrameworks, "--out", out.path, "--foundation", foundation.path, "--value-types", frameworks.built.path,
+                                 "--timeout", String(hungBuildSeconds)])
         XCTAssertEqual(ended.status, 0, ended.everything)
         XCTAssertFalse(ended.signalled)
         XCTAssertEqual(ended.everything, "")
@@ -396,7 +397,7 @@ private func clientAnswer(of out: URL, printing expression: String, in top: URL)
     guard compiled.status == 0, compiled.everything.isEmpty else {
         throw TestFailure(description: "the client was not compiled:\n\(compiled.everything)")
     }
-    let ran = try execute([program.path], seconds: 120)
+    let ran = try execute([program.path])
     guard ran.status == 0, !ran.signalled, ran.errors.isEmpty else {
         throw TestFailure(description: "the client ended with status \(ran.status):\n\(ran.everything)")
     }
@@ -460,7 +461,8 @@ private final class StandIn {
     }
 
     func run(_ more: [String] = []) throws -> Ended {
-        try execute([buildFrameworks, "--out", out.path, "--third-party", thirdParty.path, "--foundation", foundation.path] + more)
+        try execute([buildFrameworks, "--out", out.path, "--third-party", thirdParty.path, "--foundation", foundation.path,
+                     "--timeout", String(hungBuildSeconds)] + more)
     }
 
     /// Runs the build, which must succeed without a word.

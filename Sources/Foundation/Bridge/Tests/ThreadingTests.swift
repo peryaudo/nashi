@@ -23,7 +23,7 @@ final class ThreadingTests: XCTestCase {
     /// An unlock by a thread that does not hold the lock is reported and leaves the lock held
     /// (the memo's D2 and "Not probed").
     func testAnUnlockByAnotherThreadIsReportedAndChangesNothing() throws {
-        let ended = try execute([try FrameworkBuild.made().program("Threads", in: threadPrograms).path, "unlock-not-held"], seconds: 120)
+        let ended = try execute([try FrameworkBuild.made().program("Threads", in: threadPrograms).path, "unlock-not-held"])
         XCTAssertEqual(ended.status, 0, ended.everything)
         XCTAssertEqual(ended.output, "held by the other: true\n")
         XCTAssertTrue(ended.errors.contains("*** -[NSLock unlock]: <NSLock: 0x"), ended.errors)
@@ -47,7 +47,7 @@ final class ThreadingTests: XCTestCase {
             ("start-unready", "Operation.start(): the operation is not ready"),
             ("execution-block-read", "BlockOperation.executionBlocks: an element of the array cannot be read"),
         ] {
-            let ended = try execute([program.path, argument], seconds: 120)
+            let ended = try execute([program.path, argument])
             XCTAssertTrue(ended.signalled, "\(argument): status \(ended.status)")
             XCTAssertEqual(ended.output, "", argument)
             XCTAssertTrue(ended.errors.contains(message), "\(argument): \(ended.errors)")
@@ -66,7 +66,7 @@ final class ThreadingTests: XCTestCase {
             ("own-state-wait", "finished: true\n"),
             ("started-in-queue", "count: 0\nfinished: true\n"),
         ] {
-            let ended = try execute([program.path, argument], seconds: 120)
+            let ended = try execute([program.path, argument])
             XCTAssertEqual(ended.status, 0, "\(argument): \(ended.everything)")
             XCTAssertEqual(ended.output, output + "returned from \(argument)\n", argument)
         }

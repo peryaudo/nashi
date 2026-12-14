@@ -35,7 +35,7 @@ final class NumberTests: XCTestCase {
             cases.append(("encoding:" + text, encoding))
         }
         for (argument, message) in cases {
-            let ended = try execute([program.path, argument], seconds: 120)
+            let ended = try execute([program.path, argument])
             XCTAssertTrue(ended.signalled, "\(argument): status \(ended.status)")
             XCTAssertEqual(ended.output, "", argument)
             XCTAssertTrue(ended.errors.contains("Fatal error: " + message), "\(argument): \(ended.errors)")

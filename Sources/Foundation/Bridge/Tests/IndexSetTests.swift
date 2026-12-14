@@ -29,7 +29,7 @@ final class IndexSetTests: XCTestCase {
                      NSMutableIndexSet(indexSet: disjoint)]
         for original in cases {
             let archive = try NSKeyedArchiver.archivedData(withRootObject: original, requiringSecureCoding: true)
-            let ended = try execute([program.path, "rearchive", archive.base64EncodedString()], seconds: 120)
+            let ended = try execute([program.path, "rearchive", archive.base64EncodedString()])
             XCTAssertFalse(ended.signalled)
             XCTAssertEqual(ended.status, 0, ended.errors)
             XCTAssertEqual(ended.errors, "")
@@ -65,7 +65,7 @@ final class IndexSetTests: XCTestCase {
                      ("indexset-decode-ending-below-zero", "IndexSet.insert(integersIn:): a non-empty range must end at 0 or above"),
                      ("indexset-insert-length-overflow", "IndexSet.insert(integersIn:): the length of the range must fit in Int")]
         for (argument, message) in cases {
-            let ended = try execute([program.path, argument], seconds: 120)
+            let ended = try execute([program.path, argument])
             XCTAssertTrue(ended.signalled, "\(argument): status \(ended.status)")
             XCTAssertEqual(ended.output, "", argument)
             XCTAssertTrue(ended.errors.contains("Fatal error: " + message), "\(argument): \(ended.errors)")
@@ -79,7 +79,7 @@ final class IndexSetTests: XCTestCase {
         let cases = [("init-coder", "decodeValue(ofObjCType:at:)"), ("mutable-init-coder", "decodeValue(ofObjCType:at:)"),
                      ("encode-with", "encodeValue(ofObjCType:at:)")]
         for (argument, api) in cases {
-            let ended = try execute([program.path, argument], seconds: 120)
+            let ended = try execute([program.path, argument])
             XCTAssertTrue(ended.signalled, "\(argument): status \(ended.status)")
             XCTAssertEqual(ended.output, "", argument)
             XCTAssertTrue(ended.errors.contains("Fatal error: NSCoder.\(api) must be overridden by a concrete coder"), "\(argument): \(ended.errors)")

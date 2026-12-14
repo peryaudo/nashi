@@ -19,7 +19,7 @@ final class URLComponentsTests: XCTestCase {
     func testPortRejectsNegativeIntegerConversions() throws {
         let program = try FrameworkBuild.made().program("URLComponents", in: urlComponentsPrograms)
         for argument in ["negative-port", "negative-infinity-port", "unsigned-overflow-port"] {
-            let ended = try execute([program.path, argument], seconds: 120)
+            let ended = try execute([program.path, argument])
             XCTAssertTrue(ended.signalled, "\(argument): status \(ended.status)")
             XCTAssertEqual(ended.output, "", argument)
             XCTAssertTrue(ended.errors.split(separator: "\n").contains {
@@ -32,7 +32,7 @@ final class URLComponentsTests: XCTestCase {
         let program = try FrameworkBuild.made().program("URLComponents", in: urlComponentsPrograms)
         for (argument, member) in [("invalid-scheme", "scheme"), ("invalid-user", "percentEncodedUser"),
                                    ("invalid-host", "percentEncodedHost")] {
-            let ended = try execute([program.path, argument], seconds: 120)
+            let ended = try execute([program.path, argument])
             XCTAssertTrue(ended.signalled, "\(argument): status \(ended.status)")
             XCTAssertEqual(ended.output, "", argument)
             XCTAssertTrue(ended.errors.split(separator: "\n").contains {
@@ -43,7 +43,7 @@ final class URLComponentsTests: XCTestCase {
 
     func testQueryItemDescriptionIncludesAddressAndFields() throws {
         let program = try FrameworkBuild.made().program("URLComponents", in: urlComponentsPrograms)
-        let ended = try execute([program.path, "item-description"], seconds: 120)
+        let ended = try execute([program.path, "item-description"])
         XCTAssertTrue(ended.status == 0 && !ended.signalled, "status \(ended.status)")
         XCTAssertEqual(ended.output, "checks: 5\n")
         XCTAssertEqual(ended.errors, "")
@@ -53,7 +53,7 @@ final class URLComponentsTests: XCTestCase {
     /// and casts (A33) but did not measure the direct AnyObject reference bits (N9).
     func testSubclassCopyIsANullReference() throws {
         let program = try FrameworkBuild.made().program("URLComponents", in: urlComponentsPrograms)
-        let ended = try execute([program.path, "subclass-copy"], seconds: 120)
+        let ended = try execute([program.path, "subclass-copy"])
         XCTAssertTrue(ended.status == 0 && !ended.signalled, "status \(ended.status)")
         XCTAssertEqual(ended.output, "returned\n[true, false, false, true]\n[false, false, false, false, false]\n")
         XCTAssertEqual(ended.errors, "")
@@ -62,7 +62,7 @@ final class URLComponentsTests: XCTestCase {
     /// The default object and its bridge match docs/spec/Foundation/NSURL.md C8 and B9.
     func testURLObjectInitializerAndBridge() throws {
         let program = try FrameworkBuild.made().program("URLComponents", in: urlComponentsPrograms)
-        let ended = try execute([program.path, "url-init"], seconds: 120)
+        let ended = try execute([program.path, "url-init"])
         XCTAssertTrue(ended.status == 0 && !ended.signalled, "status \(ended.status)")
         XCTAssertEqual(ended.output, "checks: 6\n")
         XCTAssertEqual(ended.errors, "")
@@ -81,7 +81,7 @@ final class URLComponentsTests: XCTestCase {
     /// The unconditional conversion of a nil NSURLQueryItem ends the process in that call.
     func testNilQueryItemEndsTheProcess() throws {
         let program = try FrameworkBuild.made().program("URLComponents", in: urlComponentsPrograms)
-        let ended = try execute([program.path, "nil-item"], seconds: 120)
+        let ended = try execute([program.path, "nil-item"])
         XCTAssertTrue(ended.signalled, "status \(ended.status)")
         XCTAssertEqual(ended.output, "")
         XCTAssertTrue(ended.errors.contains("Fatal error: URLQueryItem._unconditionallyBridgeFromObjectiveC(_:): the object must not be nil"), ended.errors)

@@ -24,7 +24,7 @@ final class FormatterTests: XCTestCase {
         let program = try FrameworkBuild.made().program("Formatters", in: formatterPrograms)
         let message = "Fatal error: ISO8601DateFormatter.formatOptions: the value must be empty or made of the named options only"
         for argument in ["unlisted-bit-3", "unlisted-bit-20"] {
-            let ended = try execute([program.path, argument], seconds: 120)
+            let ended = try execute([program.path, argument])
             XCTAssertTrue(ended.signalled, "\(argument): status \(ended.status)")
             XCTAssertEqual(ended.output, "", argument)
             XCTAssertTrue(ended.errors.contains(message), "\(argument): \(ended.errors)")
@@ -36,7 +36,7 @@ final class FormatterTests: XCTestCase {
         let program = try FrameworkBuild.made().program("Formatters", in: formatterPrograms)
         for argument in ["number-too-long", "number-past-end", "number-range-overflow",
                          "number-negative-start", "number-negative-length"] {
-            let ended = try execute([program.path, argument], seconds: 120)
+            let ended = try execute([program.path, argument])
             XCTAssertTrue(ended.signalled, "\(argument): status \(ended.status)")
             XCTAssertEqual(ended.output, "", argument)
             XCTAssertTrue(ended.errors.contains("NumberFormatter.getObjectValue: range outside the string"), ended.errors)

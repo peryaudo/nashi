@@ -2,8 +2,8 @@
 
 // Tests of the module UIKit as Sources/UIKit/build-module builds it for the Nashi target, beside
 // the modules Sources/ObjCRuntime/build-frameworks makes with the compilers toolchain/build kept.
-// Both are built once for the run; every test compiles against them with the flags the builds
-// state (flags.json). A machine without Nashi's toolchain fails these tests: nothing is skipped.
+// The fixtures use the checkout build when available, with the flags in its flags.json files.
+// A machine without Nashi's toolchain fails these tests: nothing is skipped.
 //
 // What is held: `canImport(UIKit)` is true and `import UIKit` resolves exactly when the module is
 // on the search path, acceptance test 4 of toolchain/acceptance passes with it and fails without
@@ -14,72 +14,8 @@ import XCTest
 
 private let repository = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
     .deletingLastPathComponent().deletingLastPathComponent()
-private let frameworksTool = repository.appendingPathComponent("Sources/ObjCRuntime/build-frameworks").path
 private let moduleTool = repository.appendingPathComponent("Sources/UIKit/build-module").path
 private let acceptanceRunner = repository.appendingPathComponent("toolchain/acceptance/run").path
-
-struct Ended {
-    var status: Int32
-    var signalled: Bool
-    var output: String
-    var errors: String
-
-    var everything: String { output + errors }
-    /// Ended with status 0 and without a word.
-    var silentSuccess: Bool { status == 0 && !signalled && everything.isEmpty }
-}
-
-struct TestFailure: Error, CustomStringConvertible {
-    var description: String
-}
-
-/// Runs a command to its end and answers how it ended; a command that outlives `seconds` is killed.
-func execute(_ command: [String], in directory: URL? = nil, seconds: TimeInterval = 900) throws -> Ended {
-    let process = Process()
-    process.executableURL = URL(fileURLWithPath: command[0])
-    process.arguments = Array(command.dropFirst())
-    process.currentDirectoryURL = directory
-    process.standardInput = FileHandle.nullDevice
-    let pipes = [Pipe(), Pipe()]
-    process.standardOutput = pipes[0]
-    process.standardError = pipes[1]
-    let read = Read()
-    let readers = DispatchGroup()
-    for (index, pipe) in pipes.enumerated() {
-        readers.enter()
-        DispatchQueue.global().async {
-            read.set(index, pipe.fileHandleForReading.readDataToEndOfFile())
-            readers.leave()
-        }
-    }
-    try process.run()
-    let child = process.processIdentifier
-    let watchdog = DispatchWorkItem { kill(child, SIGKILL) }
-    DispatchQueue.global().asyncAfter(deadline: .now() + seconds, execute: watchdog)
-    process.waitUntilExit()
-    watchdog.cancel()
-    readers.wait()
-    return Ended(status: process.terminationStatus, signalled: process.terminationReason == .uncaughtSignal,
-                 output: String(decoding: read.get(0), as: UTF8.self), errors: String(decoding: read.get(1), as: UTF8.self))
-}
-
-/// What the two readers of `execute` read, each on a thread of its own.
-private final class Read: @unchecked Sendable {
-    private let lock = NSLock()
-    private var data = [Data(), Data()]
-
-    func set(_ index: Int, _ value: Data) {
-        lock.lock()
-        data[index] = value
-        lock.unlock()
-    }
-
-    func get(_ index: Int) -> Data {
-        lock.lock()
-        defer { lock.unlock() }
-        return data[index]
-    }
-}
 
 struct Flags: Codable, Equatable, Sendable {
     var version: Int
@@ -125,6 +61,8 @@ nonisolated(unsafe) private var workDirectory: String?
 
 final class ModuleBuild: @unchecked Sendable {
     let directory: URL
+    let frameworks: URL
+    let module: URL
     /// The flags of the modules below UIKit alone, and of all the modules with UIKit.
     let below: Flags
     let flags: Flags
@@ -138,16 +76,23 @@ final class ModuleBuild: @unchecked Sendable {
         atexit { if let path = workDirectory { try? FileManager.default.removeItem(atPath: path) } }
         do {
             try FileManager.default.createDirectory(at: work, withIntermediateDirectories: true)
-            let frameworks = work.appendingPathComponent("frameworks"), module = work.appendingPathComponent("uikit")
-            for command in [[frameworksTool, "--out", frameworks.path], [moduleTool, "--frameworks", frameworks.path, "--out", module.path]] {
-                let ended = try execute(command)
-                guard ended.silentSuccess else {
-                    return .failure(TestFailure(description: "\(command.joined(separator: " ")) ended with status \(ended.status) and said:\n\(ended.everything)"))
+            let frameworks: URL
+            let module: URL
+            if let output = try TargetTestBuild.existing("UIKit", in: repository) {
+                guard let below = try TargetTestBuild.existing("frameworks", in: repository) else {
+                    throw TestFailure(description: "the UIKit build at \(output.path) has no sibling frameworks build")
                 }
+                frameworks = below
+                module = output
+            } else {
+                frameworks = try TargetTestBuild.frameworks(in: repository, scratch: work)
+                module = work.appendingPathComponent("UIKit")
+                try TargetTestBuild.build([moduleTool, "--frameworks", frameworks.path, "--out", module.path])
             }
-            return .success(ModuleBuild(directory: work, below: try Flags.read(frameworks), flags: try Flags.read(module)))
+            return .success(ModuleBuild(directory: work, frameworks: frameworks, module: module,
+                                        below: try Flags.read(frameworks), flags: try Flags.read(module)))
         } catch {
-            return .failure(TestFailure(description: "the modules could not be built: \(error)"))
+            return .failure(TestFailure(description: "the module builds could not be loaded: \(error)"))
         }
     }()
 
@@ -155,14 +100,13 @@ final class ModuleBuild: @unchecked Sendable {
         try shared.get()
     }
 
-    private init(directory: URL, below: Flags, flags: Flags) {
+    private init(directory: URL, frameworks: URL, module: URL, below: Flags, flags: Flags) {
         self.directory = directory
+        self.frameworks = frameworks
+        self.module = module
         self.below = below
         self.flags = flags
     }
-
-    var frameworks: URL { directory.appendingPathComponent("frameworks") }
-    var module: URL { directory.appendingPathComponent("uikit") }
 
     func fresh(_ name: String) throws -> URL {
         lock.lock()
@@ -189,7 +133,7 @@ final class ModuleBuild: @unchecked Sendable {
         command += flags.swiftc_flags.map { "--swiftc-flag=" + $0 }
         command += flags.clang_flags.map { "--clang-flag=" + $0 }
         command += flags.link_flags.map { "--link-flag=" + $0 }
-        let ended = try execute(command, seconds: 1800)
+        let ended = try executeAcceptance(command)
         return (ended.output.split(separator: "\n").map(String.init), ended)
     }
 
@@ -201,7 +145,8 @@ final class ModuleBuild: @unchecked Sendable {
         for (file, text) in sources {
             try text.write(to: directory.appendingPathComponent(file), atomically: true, encoding: .utf8)
         }
-        let ended = try execute([moduleTool, "--frameworks", (given ?? frameworks).path, "--out", out.path, "--sources", directory.path])
+        let ended = try execute([moduleTool, "--frameworks", (given ?? frameworks).path, "--out", out.path,
+                                 "--sources", directory.path, "--timeout", String(hungBuildSeconds)])
         return (ended, out)
     }
 }
@@ -223,7 +168,7 @@ final class UIKitImportTests: XCTestCase {
         let build = try ModuleBuild.made()
         let with = try build.compile(conditional, name: "with", with: build.flags)
         XCTAssertTrue(with.ended.silentSuccess, with.ended.everything)
-        let ran = try execute([with.program.path], seconds: 120)
+        let ran = try execute([with.program.path])
         XCTAssertEqual(ran.output, "canImport(UIKit) is true\n")
         XCTAssertEqual(ran.errors, "")
         XCTAssertTrue(ran.status == 0 && !ran.signalled, "status \(ran.status)")
@@ -235,7 +180,7 @@ final class UIKitImportTests: XCTestCase {
         let build = try ModuleBuild.made()
         let without = try build.compile(conditional, name: "without", with: build.below)
         XCTAssertTrue(without.ended.silentSuccess, without.ended.everything)
-        let ran = try execute([without.program.path], seconds: 120)
+        let ran = try execute([without.program.path])
         XCTAssertEqual(ran.output, "canImport(UIKit) is false\n")
         XCTAssertTrue(ran.status == 0 && !ran.signalled, "status \(ran.status)")
     }
@@ -438,7 +383,8 @@ final class UIKitBuildToolTests: XCTestCase {
         let source = sources.appendingPathComponent("One.swift"), kept = out.appendingPathComponent("kept.txt")
         try "public func nashiBefore() {}\n".write(to: source, atomically: true, encoding: .utf8)
         try "someone's\n".write(to: kept, atomically: true, encoding: .utf8)
-        let command = [moduleTool, "--frameworks", build.frameworks.path, "--out", out.path, "--sources", sources.path]
+        let command = [moduleTool, "--frameworks", build.frameworks.path, "--out", out.path, "--sources", sources.path,
+                       "--timeout", String(hungBuildSeconds)]
 
         expectFailure(try execute(command), saying: "holds something this tool did not make")
         XCTAssertEqual(try FileManager.default.contentsOfDirectory(atPath: out.path), ["kept.txt"])
