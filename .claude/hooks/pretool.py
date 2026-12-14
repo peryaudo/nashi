@@ -473,7 +473,7 @@ PATH_WRITES = {"touch", "mkdir", "rmdir", "replace", "symlink_to", "hardlink_to"
 OS_READS = {"access", "stat", "lstat", "readlink", "listdir", "scandir"}
 OS_PATH_READS = {"exists", "lexists", "isfile", "isdir", "islink", "ismount",
                  "getsize", "getatime", "getmtime", "getctime"}
-PYTHON_FILE_CALLS = re.compile(r"\bopen\s*\(|\bshutil\s*\.|\.(?:"
+PYTHON_FILE_CALLS = re.compile(r"\bopen\s*\(|\bshutil\s*\.\s*(?:chown|unpack_archive|make_archive)\s*\(|\.(?:"
                                + "|".join(sorted(PATH_WRITES)) + r")\s*\(")
 HARNESS_DIRECTORY = re.compile(r"(?:[\w./-]*/)?(?:\.claude|harness|tools)/?")
 PATH_MUTATORS = PATH_WRITES | {"write_text", "write_bytes", "unlink", "rename"}
@@ -553,6 +553,12 @@ def write_operands(call):
         return []
     receiver = func.value
     if isinstance(receiver, ast.Name):
+        if receiver.id == "shutil":
+            if func.attr == "unpack_archive":
+                return call.args[1:2] + [kw.value for kw in call.keywords if kw.arg == "extract_dir"]
+            if func.attr in {"chown", "make_archive"}:
+                keyword = "path" if func.attr == "chown" else "base_name"
+                return call.args[:1] + [kw.value for kw in call.keywords if kw.arg == keyword]
         if receiver.id == "shutil" and func.attr in SHUTIL_TRANSFERS:
             return call.args[1:2] + [kw.value for kw in call.keywords if kw.arg == "dst"]
         if receiver.id == "os" and func.attr in {"symlink", "link"}:
@@ -580,19 +586,10 @@ def mask_python_reads(source, legacy_write):
         return (source if legacy_write else ""), []
     data = bytearray(source, "utf-8")
     offsets = [0, *(m.end() for m in re.finditer(rb"\r\n?|\n", data))]
-    file_call = False
-    directories = []
+    paths = []
     for call in ast.walk(tree):
         if not isinstance(call, ast.Call):
             continue
-        func = call.func
-        if isinstance(func, ast.Attribute):
-            receiver = func.value
-            file_call |= (func.attr in (PATH_WRITES - {"replace"}) | {"open"}
-                          or func.attr == "replace" and is_file_replace(receiver)
-                          or isinstance(receiver, ast.Name) and receiver.id == "shutil")
-        elif isinstance(func, ast.Name):
-            file_call |= func.id == "open"
         path = literal_read_path(call)
         if isinstance(path, ast.Constant) and isinstance(path.value, str):
             start = offsets[path.lineno - 1] + path.col_offset
@@ -602,8 +599,12 @@ def mask_python_reads(source, legacy_write):
             for operand in write_operands(call):
                 directory = directory_base(operand)
                 if directory:
-                    directories.append(directory)
-    return (data.decode("utf-8"), directories) if legacy_write or file_call else ("", [])
+                    paths.append(directory)
+                elif not legacy_write:
+                    segment = ast.get_source_segment(source, operand)
+                    if segment is not None:
+                        paths.extend(word.rstrip("/") or "/" for word in re.findall(r"[\w./-]+", segment))
+    return (data.decode("utf-8") if legacy_write else ""), paths
 
 
 def inline_writes(prog, args, harness_rule):

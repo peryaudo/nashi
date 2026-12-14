@@ -521,6 +521,8 @@ def python_read_cases():
         ('from pathlib import Path; Path("tools/check").rename("tools/old")', harness_reason),
         ('import os; os.remove("tools/check")', harness_reason),
         ('import shutil; shutil.rmtree("tools/subdir")', harness_reason),
+        ('import shutil; shutil.chown("tools/check", user="worker")', harness_reason),
+        ('import shutil; shutil.unpack_archive("input.zip", "tools")', harness_reason),
         ('open("tools/check").read(); open("tools/check", "w")', harness_reason),
     ]
     timed_suites = (
@@ -547,6 +549,8 @@ def python_read_cases():
         ]
         commands.extend(substitution_cases)
         commands.extend((shlex.join(["python3", "-c", snippet]), "") for snippet in (
+            'import shutil; print(shutil.which("tools/check"))',
+            'import os, subprocess; os.mkdir("/tmp/o"); subprocess.run(["tools/check"])',
             'import sys; s = sys.stdin.read(); print(s.replace("tools/check", "T"))',
             'import sys; print(sys.argv[1].replace("harness/env.sh", "x"))',
             'import sys; print(sys.stdin.read().replace("tools/check", "T"))',
