@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSItemProvider/open_in_place_conformance_image_types",
+  "records": [
+    {
+      "key": "public.gif",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "public.tiff",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "52b49577db0bdacf2a7570cb0c6ea3f347daea5d423257dd57ff5de4a4a64831"
+}

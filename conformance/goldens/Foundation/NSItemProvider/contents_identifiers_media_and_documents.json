@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/NSItemProvider/contents_identifiers_media_and_documents",
+  "records": [
+    {
+      "key": "a.gif",
+      "kind": "value",
+      "value": ["com.compuserve.gif", "public.file-url", "public.url"]
+    },
+    {
+      "key": "a.tiff",
+      "kind": "value",
+      "value": ["public.tiff", "public.file-url", "public.url"]
+    },
+    {
+      "key": "a.bmp",
+      "kind": "value",
+      "value": ["com.microsoft.bmp", "public.file-url", "public.url"]
+    },
+    {
+      "key": "a.mp3",
+      "kind": "value",
+      "value": ["public.mp3", "public.file-url", "public.url"]
+    },
+    {
+      "key": "a.mp4",
+      "kind": "value",
+      "value": ["public.mpeg-4", "public.file-url", "public.url"]
+    },
+    {
+      "key": "a.zip",
+      "kind": "value",
+      "value": ["public.zip-archive", "public.file-url", "public.url"]
+    },
+    {
+      "key": "a.xml",
+      "kind": "value",
+      "value": ["public.xml", "public.file-url", "public.url"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fac4459fc8c0ea760e2cfbbd3d09adea11f0e385bb5661c2a31d4c16f94b666b"
+}
