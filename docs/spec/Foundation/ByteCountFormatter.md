@@ -290,7 +290,8 @@ English (`environment_language`).
 - U33, a count style that no case names. `unknown_style_four`, `unknown_style_negative`,
   `unknown_style_max` and `unknown_style_class_method` show the decimal radix for the sampled
   styles. Raw value 4 reads back as 4; the negative value of `unknown_style_negative` and
-  `Int.max` both read back as -1.
+  `Int.max` both read back as -1. `unknown_style_upper_bits` compares the stored raw value
+  and formatting of styles made from 1 and 2³² + 1, which differ only above the low 32 bits.
 - U34, unnamed bits and part of `useYBOrHigher`. `mask_unknown_bit*` show that bit 20 alone
   formats the sampled counts as automatic selection does, and that bit 20 with `useMB` formats
   them in MB. `mask_partial_yb_*` show that bit 8 or bit 9 alone gives “0 YB” for the sampled
@@ -305,10 +306,15 @@ English (`environment_language`).
   `Int32` values `NSFormattingContext`, `NSKBSize`, `NSUnits`. `coder_decode_keyed_empty`
   shows that a coder holding none of them is asked for all nine and yields a formatter with
   the default settings. `archive_keys` shows the class name `NSByteCountFormatter` and only
-  the changed settings' keys. These are the facts Apple-archive interoperability rests on;
-  decoding an archive produced by Apple Foundation is not probed. Nashi also accepts the
-  earlier Nashi key layout when reading a keyed archive. An unkeyed coder ends the process
-  ("Ended the process").
+  the changed settings' keys. These are the facts Apple-archive interoperability rests on.
+  Nashi also accepts the earlier Nashi key layout when reading a keyed archive. An unkeyed
+  coder ends the process ("Ended the process").
+- Decoding an archive in Apple Foundation's layout. `archive_apple_layout_decodes` reads an
+  XML keyed archive written out by hand with the class names, keys and values of that layout
+  (not bytes captured from Apple Foundation) and records the settings and output.
+  `archive_apple_layout_matches` records the class chain the archiver writes and whether its
+  class chain and formatter entry equal the hand-written ones, so the simulator's golden
+  says whether the decoded text is what Apple Foundation itself would have written.
 
 - `coder_encode_keyed_binary_mb` records only `NSNoAdaptive` (true), `NSKBSize` (3),
   and `NSUnits` (4). `coder_unkeyed_before_encode` and
@@ -333,9 +339,6 @@ probe was removed. Precondition for both: the coder's `allowsKeyedCoding` is tru
 
 ## Not probed
 
-- Count styles with upper bits that differ from the sign extension of the low 32 bits,
-  beyond the sampled `Int.max`. Compare the stored raw value and formatting for styles
-  constructed from 1 and 2³² + 1.
 - Number formatting and unit labels in other locales. The class page [C] lists no locale
   setting, and a probe may not depend on or change the host's defaults (R20), so output is
   observed only in the recorded English (`environment_language`).
