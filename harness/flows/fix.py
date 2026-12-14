@@ -369,28 +369,21 @@ class Item:
         def validate(answer):
             return work_error(answer) or finding_number_error(answer, RAISED_AGAIN, given)
 
-        findings, prompt = [], task
-        while True:
-            prompt = with_history(prompt, "Earlier implementer handoffs:", self.work_history)
-            if self.open_points and self.steps.names_holdout(self.wt, "\n".join(self.open_points)):
-                self.stuck("an open goal point names a holdout probe")
-            task_text = self.prompt(self.with_open_points(prompt), IMPLEMENTER_GOAL)
-            done = self.steps.agent("nashi-implementer", task_text, self.phase, f"implementer: {self.item}",
-                                    HANDOFF_WORK, validate=validate)
-            if unmet := done.get("unmet"):
-                self.stuck(unmet)
-            self.open_points.extend(open_points("implementer", done))
-            self.stop_on_answered(done.get(RAISED_AGAIN, []), given)
-            if self.review_pending:
-                response = {"summary": done["summary"], "probeFindings": done.get("probeFindings", [])}
-                self.review_history[-1].append("Implementer's answer:\n" + work_answer_text(response))
-                self.review_pending = False
-            findings.extend(done.get("probeFindings", []))
-            repair = self.check_long_run(after_implementer=True)
-            if not repair:
-                break
-            prompt = f"{task}\n{repair}"
-        return findings, given
+        prompt = with_history(task, "Earlier implementer handoffs:", self.work_history)
+        if self.open_points and self.steps.names_holdout(self.wt, "\n".join(self.open_points)):
+            self.stuck("an open goal point names a holdout probe")
+        task_text = self.prompt(self.with_open_points(prompt), IMPLEMENTER_GOAL)
+        done = self.steps.agent("nashi-implementer", task_text, self.phase, f"implementer: {self.item}",
+                                HANDOFF_WORK, validate=validate)
+        if unmet := done.get("unmet"):
+            self.stuck(unmet)
+        self.open_points.extend(open_points("implementer", done))
+        self.stop_on_answered(done.get(RAISED_AGAIN, []), given)
+        if self.review_pending:
+            response = {"summary": done["summary"], "probeFindings": done.get("probeFindings", [])}
+            self.review_history[-1].append("Implementer's answer:\n" + work_answer_text(response))
+            self.review_pending = False
+        return done.get("probeFindings", []), given
 
     def record_long_run_failure(self, detail):
         self.long_run_failures += 1
