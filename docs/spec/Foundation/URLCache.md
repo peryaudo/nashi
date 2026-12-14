@@ -296,9 +296,12 @@ in this area.
 - Compare consecutive inserts whose total size exceeds capacity, replacement with a larger
   response and lookups before subsequent inserts to determine eviction. The implementation
   rejects inserts that exceed the remaining budget.
-- With an explicit directory and an allowed entry that fits in memory, look up the entry in a
-  second cache before the writer's first lookup. Record the result, directory existence, and
-  disk usage before and after both lookups. Reopen in a separate process to check persistence.
+- `directory_visibility_first_lookup` awaits an oracle result. It records the second cache's
+  hit or miss before the writer's first lookup, and records directory existence and both
+  caches' disk usage after the store and after each lookup.
+- Cross-process persistence remains open. The probe interface executes a recorder callback
+  inside the iOS test app. Checking persistence requires the oracle runner to launch a second
+  process with access to the first launch's cache directory and carry the result back.
 - Test disk-only caches across capacities, payload sizes and wait intervals, checking storage
   and reopening.
 - Inspect archive keys and decode a fixed simulator archive to determine cross-platform
