@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/URLCredential/a_unknown_persistence_4",
+  "records": [
+    {
+      "key": "constructedPersistence",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "encoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "returnedPersistence",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b6300fc2f437116d307ca73ff88f96bf08678fd2298b4a83d30ac4a0af6574e6"
+}
