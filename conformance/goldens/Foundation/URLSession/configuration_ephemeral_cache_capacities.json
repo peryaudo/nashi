@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLSession/configuration_ephemeral_cache_capacities",
+  "records": [
+    {
+      "key": "memoryCapacity",
+      "kind": "value",
+      "value": 512000
+    },
+    {
+      "key": "diskCapacity",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "55cdc212f4d70d50e969143e181dd53774c37a55ac727529263dfd6d783e14e5"
+}
