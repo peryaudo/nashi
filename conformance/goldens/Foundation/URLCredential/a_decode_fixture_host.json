@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/URLCredential/a_decode_fixture_host",
+  "records": [
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "host",
+      "kind": "value",
+      "value": "archive.example.com"
+    },
+    {
+      "key": "port",
+      "kind": "value",
+      "value": 443
+    },
+    {
+      "key": "protocol",
+      "kind": "value",
+      "value": "https"
+    },
+    {
+      "key": "proxyType",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "realm",
+      "kind": "value",
+      "value": "members"
+    },
+    {
+      "key": "authenticationMethod",
+      "kind": "value",
+      "value": "NSURLAuthenticationMethodDefault"
+    },
+    {
+      "key": "isProxy",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "receivesCredentialSecurely",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "distinguishedNameLengths",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5a6e45b3cd06f59c880b9c81cf929b4d2ab926f19239aaf16c80c7030cea8f28"
+}

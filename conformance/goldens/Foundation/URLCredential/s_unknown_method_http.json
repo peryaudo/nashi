@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLCredential/s_unknown_method_http",
+  "records": [
+    {
+      "key": "authenticationMethod",
+      "kind": "value",
+      "value": "NSURLAuthenticationMethodDefault"
+    },
+    {
+      "key": "receivesCredentialSecurely",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "90d8e0467626474001c525713cbc662450106437ffe0751384b387eb2a2d0737"
+}

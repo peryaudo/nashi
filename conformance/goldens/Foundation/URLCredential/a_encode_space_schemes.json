@@ -1,0 +1,268 @@
+{
+  "probe": "Foundation/URLCredential/a_encode_space_schemes",
+  "records": [
+    {
+      "key": "host.http.hasFields",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "host.http._kind",
+      "kind": "value",
+      "value": "\"protection_space\""
+    },
+    {
+      "key": "host.http._version",
+      "kind": "value",
+      "value": "3"
+    },
+    {
+      "key": "host.http.host",
+      "kind": "value",
+      "value": "\"archive.example.com\""
+    },
+    {
+      "key": "host.http.port",
+      "kind": "value",
+      "value": "8080"
+    },
+    {
+      "key": "host.http.realm",
+      "kind": "value",
+      "value": "\"members\""
+    },
+    {
+      "key": "host.http.scheme",
+      "kind": "value",
+      "value": "2"
+    },
+    {
+      "key": "host.http.type",
+      "kind": "value",
+      "value": "1"
+    },
+    {
+      "key": "host.https.hasFields",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "host.https._kind",
+      "kind": "value",
+      "value": "\"protection_space\""
+    },
+    {
+      "key": "host.https._version",
+      "kind": "value",
+      "value": "3"
+    },
+    {
+      "key": "host.https.host",
+      "kind": "value",
+      "value": "\"archive.example.com\""
+    },
+    {
+      "key": "host.https.port",
+      "kind": "value",
+      "value": "8080"
+    },
+    {
+      "key": "host.https.realm",
+      "kind": "value",
+      "value": "\"members\""
+    },
+    {
+      "key": "host.https.scheme",
+      "kind": "value",
+      "value": "2"
+    },
+    {
+      "key": "host.https.type",
+      "kind": "value",
+      "value": "2"
+    },
+    {
+      "key": "host.ftp.hasFields",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "host.ftp._kind",
+      "kind": "value",
+      "value": "\"protection_space\""
+    },
+    {
+      "key": "host.ftp._version",
+      "kind": "value",
+      "value": "3"
+    },
+    {
+      "key": "host.ftp.host",
+      "kind": "value",
+      "value": "\"archive.example.com\""
+    },
+    {
+      "key": "host.ftp.port",
+      "kind": "value",
+      "value": "8080"
+    },
+    {
+      "key": "host.ftp.realm",
+      "kind": "value",
+      "value": "\"members\""
+    },
+    {
+      "key": "host.ftp.scheme",
+      "kind": "value",
+      "value": "2"
+    },
+    {
+      "key": "host.ftp.type",
+      "kind": "value",
+      "value": "3"
+    },
+    {
+      "key": "proxy.http.hasFields",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "proxy.http._kind",
+      "kind": "value",
+      "value": "\"protection_space\""
+    },
+    {
+      "key": "proxy.http._version",
+      "kind": "value",
+      "value": "3"
+    },
+    {
+      "key": "proxy.http.host",
+      "kind": "value",
+      "value": "\"proxy.example.com\""
+    },
+    {
+      "key": "proxy.http.port",
+      "kind": "value",
+      "value": "8080"
+    },
+    {
+      "key": "proxy.http.scheme",
+      "kind": "value",
+      "value": "2"
+    },
+    {
+      "key": "proxy.http.type",
+      "kind": "value",
+      "value": "5"
+    },
+    {
+      "key": "proxy.https.hasFields",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "proxy.https._kind",
+      "kind": "value",
+      "value": "\"protection_space\""
+    },
+    {
+      "key": "proxy.https._version",
+      "kind": "value",
+      "value": "3"
+    },
+    {
+      "key": "proxy.https.host",
+      "kind": "value",
+      "value": "\"proxy.example.com\""
+    },
+    {
+      "key": "proxy.https.port",
+      "kind": "value",
+      "value": "8080"
+    },
+    {
+      "key": "proxy.https.scheme",
+      "kind": "value",
+      "value": "2"
+    },
+    {
+      "key": "proxy.https.type",
+      "kind": "value",
+      "value": "6"
+    },
+    {
+      "key": "proxy.ftp.hasFields",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "proxy.ftp._kind",
+      "kind": "value",
+      "value": "\"protection_space\""
+    },
+    {
+      "key": "proxy.ftp._version",
+      "kind": "value",
+      "value": "3"
+    },
+    {
+      "key": "proxy.ftp.host",
+      "kind": "value",
+      "value": "\"proxy.example.com\""
+    },
+    {
+      "key": "proxy.ftp.port",
+      "kind": "value",
+      "value": "8080"
+    },
+    {
+      "key": "proxy.ftp.scheme",
+      "kind": "value",
+      "value": "2"
+    },
+    {
+      "key": "proxy.ftp.type",
+      "kind": "value",
+      "value": "7"
+    },
+    {
+      "key": "proxy.SOCKS.hasFields",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "proxy.SOCKS._kind",
+      "kind": "value",
+      "value": "\"protection_space\""
+    },
+    {
+      "key": "proxy.SOCKS._version",
+      "kind": "value",
+      "value": "3"
+    },
+    {
+      "key": "proxy.SOCKS.host",
+      "kind": "value",
+      "value": "\"proxy.example.com\""
+    },
+    {
+      "key": "proxy.SOCKS.port",
+      "kind": "value",
+      "value": "8080"
+    },
+    {
+      "key": "proxy.SOCKS.scheme",
+      "kind": "value",
+      "value": "2"
+    },
+    {
+      "key": "proxy.SOCKS.type",
+      "kind": "value",
+      "value": "8"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "006a984af26ac8145dacac1df562b55323c10c110946e2ed8149520c684e9fea"
+}

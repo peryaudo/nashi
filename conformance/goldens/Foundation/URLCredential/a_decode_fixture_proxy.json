@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/URLCredential/a_decode_fixture_proxy",
+  "records": [
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "host",
+      "kind": "value",
+      "value": "proxy.example.com"
+    },
+    {
+      "key": "port",
+      "kind": "value",
+      "value": 8080
+    },
+    {
+      "key": "protocol",
+      "kind": "value",
+      "value": "https"
+    },
+    {
+      "key": "proxyType",
+      "kind": "value",
+      "value": "https"
+    },
+    {
+      "key": "realm",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "authenticationMethod",
+      "kind": "value",
+      "value": "NSURLAuthenticationMethodHTTPDigest"
+    },
+    {
+      "key": "isProxy",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "receivesCredentialSecurely",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "distinguishedNameLengths",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "19b1876af5435634661bea9d55456b475a9dc39bd88365bc03c8fdcc3f35807c"
+}

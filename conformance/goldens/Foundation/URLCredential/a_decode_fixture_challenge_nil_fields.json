@@ -1,0 +1,83 @@
+{
+  "probe": "Foundation/URLCredential/a_decode_fixture_challenge_nil_fields",
+  "records": [
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "previousFailureCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "hasProposedCredential",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hasFailureResponse",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hasError",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hasSender",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "host",
+      "kind": "value",
+      "value": "archive.example.com"
+    },
+    {
+      "key": "port",
+      "kind": "value",
+      "value": 443
+    },
+    {
+      "key": "protocol",
+      "kind": "value",
+      "value": "https"
+    },
+    {
+      "key": "proxyType",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "realm",
+      "kind": "value",
+      "value": "members"
+    },
+    {
+      "key": "authenticationMethod",
+      "kind": "value",
+      "value": "NSURLAuthenticationMethodDefault"
+    },
+    {
+      "key": "isProxy",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "receivesCredentialSecurely",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "distinguishedNameLengths",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "efaa131fcf574ad8b2d6f9c17e9b363db3fe271ca799ae04afc01d5f41744b69"
+}

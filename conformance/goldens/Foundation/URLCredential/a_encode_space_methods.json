@@ -1,0 +1,328 @@
+{
+  "probe": "Foundation/URLCredential/a_encode_space_methods",
+  "records": [
+    {
+      "key": "NSURLAuthenticationMethodDefault.hasFields",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "NSURLAuthenticationMethodDefault._kind",
+      "kind": "value",
+      "value": "\"protection_space\""
+    },
+    {
+      "key": "NSURLAuthenticationMethodDefault._version",
+      "kind": "value",
+      "value": "3"
+    },
+    {
+      "key": "NSURLAuthenticationMethodDefault.host",
+      "kind": "value",
+      "value": "\"archive.example.com\""
+    },
+    {
+      "key": "NSURLAuthenticationMethodDefault.port",
+      "kind": "value",
+      "value": "443"
+    },
+    {
+      "key": "NSURLAuthenticationMethodDefault.realm",
+      "kind": "value",
+      "value": "\"members\""
+    },
+    {
+      "key": "NSURLAuthenticationMethodDefault.scheme",
+      "kind": "value",
+      "value": "1"
+    },
+    {
+      "key": "NSURLAuthenticationMethodDefault.type",
+      "kind": "value",
+      "value": "2"
+    },
+    {
+      "key": "NSURLAuthenticationMethodHTTPBasic.hasFields",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "NSURLAuthenticationMethodHTTPBasic._kind",
+      "kind": "value",
+      "value": "\"protection_space\""
+    },
+    {
+      "key": "NSURLAuthenticationMethodHTTPBasic._version",
+      "kind": "value",
+      "value": "3"
+    },
+    {
+      "key": "NSURLAuthenticationMethodHTTPBasic.host",
+      "kind": "value",
+      "value": "\"archive.example.com\""
+    },
+    {
+      "key": "NSURLAuthenticationMethodHTTPBasic.port",
+      "kind": "value",
+      "value": "443"
+    },
+    {
+      "key": "NSURLAuthenticationMethodHTTPBasic.realm",
+      "kind": "value",
+      "value": "\"members\""
+    },
+    {
+      "key": "NSURLAuthenticationMethodHTTPBasic.scheme",
+      "kind": "value",
+      "value": "2"
+    },
+    {
+      "key": "NSURLAuthenticationMethodHTTPBasic.type",
+      "kind": "value",
+      "value": "2"
+    },
+    {
+      "key": "NSURLAuthenticationMethodHTTPDigest.hasFields",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "NSURLAuthenticationMethodHTTPDigest._kind",
+      "kind": "value",
+      "value": "\"protection_space\""
+    },
+    {
+      "key": "NSURLAuthenticationMethodHTTPDigest._version",
+      "kind": "value",
+      "value": "3"
+    },
+    {
+      "key": "NSURLAuthenticationMethodHTTPDigest.host",
+      "kind": "value",
+      "value": "\"archive.example.com\""
+    },
+    {
+      "key": "NSURLAuthenticationMethodHTTPDigest.port",
+      "kind": "value",
+      "value": "443"
+    },
+    {
+      "key": "NSURLAuthenticationMethodHTTPDigest.realm",
+      "kind": "value",
+      "value": "\"members\""
+    },
+    {
+      "key": "NSURLAuthenticationMethodHTTPDigest.scheme",
+      "kind": "value",
+      "value": "3"
+    },
+    {
+      "key": "NSURLAuthenticationMethodHTTPDigest.type",
+      "kind": "value",
+      "value": "2"
+    },
+    {
+      "key": "NSURLAuthenticationMethodHTMLForm.hasFields",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "NSURLAuthenticationMethodHTMLForm._kind",
+      "kind": "value",
+      "value": "\"protection_space\""
+    },
+    {
+      "key": "NSURLAuthenticationMethodHTMLForm._version",
+      "kind": "value",
+      "value": "3"
+    },
+    {
+      "key": "NSURLAuthenticationMethodHTMLForm.host",
+      "kind": "value",
+      "value": "\"archive.example.com\""
+    },
+    {
+      "key": "NSURLAuthenticationMethodHTMLForm.port",
+      "kind": "value",
+      "value": "443"
+    },
+    {
+      "key": "NSURLAuthenticationMethodHTMLForm.realm",
+      "kind": "value",
+      "value": "\"members\""
+    },
+    {
+      "key": "NSURLAuthenticationMethodHTMLForm.scheme",
+      "kind": "value",
+      "value": "4"
+    },
+    {
+      "key": "NSURLAuthenticationMethodHTMLForm.type",
+      "kind": "value",
+      "value": "2"
+    },
+    {
+      "key": "NSURLAuthenticationMethodNTLM.hasFields",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "NSURLAuthenticationMethodNTLM._kind",
+      "kind": "value",
+      "value": "\"protection_space\""
+    },
+    {
+      "key": "NSURLAuthenticationMethodNTLM._version",
+      "kind": "value",
+      "value": "3"
+    },
+    {
+      "key": "NSURLAuthenticationMethodNTLM.host",
+      "kind": "value",
+      "value": "\"archive.example.com\""
+    },
+    {
+      "key": "NSURLAuthenticationMethodNTLM.port",
+      "kind": "value",
+      "value": "443"
+    },
+    {
+      "key": "NSURLAuthenticationMethodNTLM.realm",
+      "kind": "value",
+      "value": "\"members\""
+    },
+    {
+      "key": "NSURLAuthenticationMethodNTLM.scheme",
+      "kind": "value",
+      "value": "5"
+    },
+    {
+      "key": "NSURLAuthenticationMethodNTLM.type",
+      "kind": "value",
+      "value": "2"
+    },
+    {
+      "key": "NSURLAuthenticationMethodNegotiate.hasFields",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "NSURLAuthenticationMethodNegotiate._kind",
+      "kind": "value",
+      "value": "\"protection_space\""
+    },
+    {
+      "key": "NSURLAuthenticationMethodNegotiate._version",
+      "kind": "value",
+      "value": "3"
+    },
+    {
+      "key": "NSURLAuthenticationMethodNegotiate.host",
+      "kind": "value",
+      "value": "\"archive.example.com\""
+    },
+    {
+      "key": "NSURLAuthenticationMethodNegotiate.port",
+      "kind": "value",
+      "value": "443"
+    },
+    {
+      "key": "NSURLAuthenticationMethodNegotiate.realm",
+      "kind": "value",
+      "value": "\"members\""
+    },
+    {
+      "key": "NSURLAuthenticationMethodNegotiate.scheme",
+      "kind": "value",
+      "value": "6"
+    },
+    {
+      "key": "NSURLAuthenticationMethodNegotiate.type",
+      "kind": "value",
+      "value": "2"
+    },
+    {
+      "key": "NSURLAuthenticationMethodClientCertificate.hasFields",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "NSURLAuthenticationMethodClientCertificate._kind",
+      "kind": "value",
+      "value": "\"protection_space\""
+    },
+    {
+      "key": "NSURLAuthenticationMethodClientCertificate._version",
+      "kind": "value",
+      "value": "3"
+    },
+    {
+      "key": "NSURLAuthenticationMethodClientCertificate.host",
+      "kind": "value",
+      "value": "\"archive.example.com\""
+    },
+    {
+      "key": "NSURLAuthenticationMethodClientCertificate.port",
+      "kind": "value",
+      "value": "443"
+    },
+    {
+      "key": "NSURLAuthenticationMethodClientCertificate.realm",
+      "kind": "value",
+      "value": "\"members\""
+    },
+    {
+      "key": "NSURLAuthenticationMethodClientCertificate.scheme",
+      "kind": "value",
+      "value": "7"
+    },
+    {
+      "key": "NSURLAuthenticationMethodClientCertificate.type",
+      "kind": "value",
+      "value": "2"
+    },
+    {
+      "key": "NSURLAuthenticationMethodServerTrust.hasFields",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "NSURLAuthenticationMethodServerTrust._kind",
+      "kind": "value",
+      "value": "\"protection_space\""
+    },
+    {
+      "key": "NSURLAuthenticationMethodServerTrust._version",
+      "kind": "value",
+      "value": "3"
+    },
+    {
+      "key": "NSURLAuthenticationMethodServerTrust.host",
+      "kind": "value",
+      "value": "\"archive.example.com\""
+    },
+    {
+      "key": "NSURLAuthenticationMethodServerTrust.port",
+      "kind": "value",
+      "value": "443"
+    },
+    {
+      "key": "NSURLAuthenticationMethodServerTrust.realm",
+      "kind": "value",
+      "value": "\"members\""
+    },
+    {
+      "key": "NSURLAuthenticationMethodServerTrust.scheme",
+      "kind": "value",
+      "value": "8"
+    },
+    {
+      "key": "NSURLAuthenticationMethodServerTrust.type",
+      "kind": "value",
+      "value": "2"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9157b749ff1710aa6e8993dcc97565eb265bd5d7ee7adf07eb56985e2e66fd3e"
+}
