@@ -64,6 +64,7 @@ open class NSMeasurement: NSObject, NSCopying, NSSecureCoding {
     }
 
     // The oracle records identity for copies (nsmeasurement_copy_identity).
+    // See also swift-corelibs-foundation (Sources/Foundation/NSMeasurement.swift).
     @objc(copyWithZone:)
     open func copy(with zone: NSZone? = nil) -> Any {
         self

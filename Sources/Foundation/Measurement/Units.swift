@@ -115,6 +115,7 @@ open class Unit: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
 
 @objc(NSDimension)
 open class Dimension: Unit, @unchecked Sendable {
+    // docs/spec/Foundation/Measurement.md U5.
     open override class var supportsSecureCoding: Bool { true }
 
     private let storedConverter: UnitConverter
@@ -278,6 +279,7 @@ open class UnitConverterLinear: UnitConverter, NSSecureCoding {
 // UnitLength: tables of the class page.
 @objc(NSUnitLength)
 open class UnitLength: Dimension, @unchecked Sendable {
+    // docs/spec/Foundation/Measurement.md U5.
     open override class var supportsSecureCoding: Bool { true }
 
     open override class func baseUnit() -> Self {
@@ -340,6 +342,7 @@ open class UnitLength: Dimension, @unchecked Sendable {
 // UnitMass: tables of the class page.
 @objc(NSUnitMass)
 open class UnitMass: Dimension, @unchecked Sendable {
+    // docs/spec/Foundation/Measurement.md U3.
     open override class var supportsSecureCoding: Bool { true }
 
     open override class func baseUnit() -> Self {
@@ -390,6 +393,7 @@ open class UnitMass: Dimension, @unchecked Sendable {
 // UnitDuration: tables of the class page.
 @objc(NSUnitDuration)
 open class UnitDuration: Dimension, @unchecked Sendable {
+    // docs/spec/Foundation/Measurement.md U3.
     open override class var supportsSecureCoding: Bool { true }
 
     open override class func baseUnit() -> Self {
@@ -422,6 +426,7 @@ open class UnitDuration: Dimension, @unchecked Sendable {
 // UnitTemperature: table of the class page; the converters have a constant.
 @objc(NSUnitTemperature)
 open class UnitTemperature: Dimension, @unchecked Sendable {
+    // docs/spec/Foundation/Measurement.md U5.
     open override class var supportsSecureCoding: Bool { true }
 
     open override class func baseUnit() -> Self {
