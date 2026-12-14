@@ -900,6 +900,9 @@ https://developer.apple.com/documentation/foundation/nsstring/localizedcompare(_
 
 ## Declarations
 
+The public target judge reported 458/458 PASS for `Foundation/Locale`, which is
+listed in `conformance/TARGET_AREAS.txt`.
+
 On the target, `Locale`, its nested types and their members are swift-foundation's [SF], built
 from `ThirdParty/swift-foundation/` without `FOUNDATION_FRAMEWORK`. That build leaves out the
 whole of `Locale_ObjC.swift`. Nashi supplies the reference bridge and reference class in
