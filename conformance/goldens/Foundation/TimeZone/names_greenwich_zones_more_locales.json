@@ -1,0 +1,233 @@
+{
+  "probe": "Foundation/TimeZone/names_greenwich_zones_more_locales",
+  "records": [
+    {
+      "key": "Antarctica/Troll.known",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Antarctica/Troll.es_ES",
+      "kind": "value",
+      "value": ["hora del meridiano de Greenwich", "GMT", "GMT+02:00", "GMT+2", "hora de Troll", "hora de Troll"]
+    },
+    {
+      "key": "Antarctica/Troll.de_DE",
+      "kind": "value",
+      "value": ["Mittlere Greenwich-Zeit", "GMT", "GMT+02:00", "GMT+2", "Troll (Ortszeit)", "Troll (Ortszeit)"]
+    },
+    {
+      "key": "Antarctica/Troll.ar_EG",
+      "kind": "value",
+      "value": ["توقيت غرينتش", "غرينتش", "غرينتش+٠٢:٠٠", "غرينتش+٢", "توقيت ترول", "توقيت ترول"]
+    },
+    {
+      "key": "Antarctica/Troll.en_US_POSIX",
+      "kind": "value",
+      "value": ["Greenwich Mean Time", "GMT", "GMT+02:00", "GMT+2", "Troll Time", "Troll Time"]
+    },
+    {
+      "key": "Europe/Dublin.known",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Europe/Dublin.es_ES",
+      "kind": "value",
+      "value": ["GMT", "GMT", "hora de verano de Irlanda", "GMT+1", "hora de Irlanda", "hora de Irlanda"]
+    },
+    {
+      "key": "Europe/Dublin.de_DE",
+      "kind": "value",
+      "value": ["GMT", "GMT", "Irische Sommerzeit", "GMT+1", "Irland (Ortszeit)", "Irland (Ortszeit)"]
+    },
+    {
+      "key": "Europe/Dublin.ar_EG",
+      "kind": "value",
+      "value": ["غرينتش", "غرينتش", "توقيت أيرلندا الرسمي", "غرينتش+١", "توقيت أيرلندا", "توقيت أيرلندا"]
+    },
+    {
+      "key": "Europe/Dublin.en_US_POSIX",
+      "kind": "value",
+      "value": ["GMT", "GMT", "Irish Standard Time", "GMT+1", "Ireland Time", "Ireland Time"]
+    },
+    {
+      "key": "Europe/Guernsey.known",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Europe/Guernsey.es_ES",
+      "kind": "value",
+      "value": ["GMT", "GMT", "GMT+01:00", "GMT+1", "hora de Guernesey", "hora de Guernesey"]
+    },
+    {
+      "key": "Europe/Guernsey.de_DE",
+      "kind": "value",
+      "value": ["GMT", "GMT", "GMT+01:00", "GMT+1", "Guernsey (Ortszeit)", "Guernsey (Ortszeit)"]
+    },
+    {
+      "key": "Europe/Guernsey.ar_EG",
+      "kind": "value",
+      "value": ["غرينتش", "غرينتش", "غرينتش+٠١:٠٠", "غرينتش+١", "توقيت غيرنزي", "توقيت غيرنزي"]
+    },
+    {
+      "key": "Europe/Guernsey.en_US_POSIX",
+      "kind": "value",
+      "value": ["GMT", "GMT", "GMT+01:00", "GMT+1", "Guernsey Time", "Guernsey Time"]
+    },
+    {
+      "key": "Europe/Isle_of_Man.known",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Europe/Isle_of_Man.es_ES",
+      "kind": "value",
+      "value": ["GMT", "GMT", "GMT+01:00", "GMT+1", "hora de Isla de Man", "hora de Isla de Man"]
+    },
+    {
+      "key": "Europe/Isle_of_Man.de_DE",
+      "kind": "value",
+      "value": ["GMT", "GMT", "GMT+01:00", "GMT+1", "Isle of Man (Ortszeit)", "Isle of Man (Ortszeit)"]
+    },
+    {
+      "key": "Europe/Isle_of_Man.ar_EG",
+      "kind": "value",
+      "value": ["غرينتش", "غرينتش", "غرينتش+٠١:٠٠", "غرينتش+١", "توقيت جزيرة مان", "توقيت جزيرة مان"]
+    },
+    {
+      "key": "Europe/Isle_of_Man.en_US_POSIX",
+      "kind": "value",
+      "value": ["GMT", "GMT", "GMT+01:00", "GMT+1", "Isle of Man Time", "Isle of Man Time"]
+    },
+    {
+      "key": "Europe/Jersey.known",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Europe/Jersey.es_ES",
+      "kind": "value",
+      "value": ["GMT", "GMT", "GMT+01:00", "GMT+1", "hora de Jersey", "hora de Jersey"]
+    },
+    {
+      "key": "Europe/Jersey.de_DE",
+      "kind": "value",
+      "value": ["GMT", "GMT", "GMT+01:00", "GMT+1", "Jersey (Ortszeit)", "Jersey (Ortszeit)"]
+    },
+    {
+      "key": "Europe/Jersey.ar_EG",
+      "kind": "value",
+      "value": ["غرينتش", "غرينتش", "غرينتش+٠١:٠٠", "غرينتش+١", "توقيت جيرسي", "توقيت جيرسي"]
+    },
+    {
+      "key": "Europe/Jersey.en_US_POSIX",
+      "kind": "value",
+      "value": ["GMT", "GMT", "GMT+01:00", "GMT+1", "Jersey Time", "Jersey Time"]
+    },
+    {
+      "key": "Europe/London.known",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Europe/London.es_ES",
+      "kind": "value",
+      "value": ["GMT", "GMT", "hora de verano británica", "GMT+1", "hora de Reino Unido", "hora de Reino Unido"]
+    },
+    {
+      "key": "Europe/London.de_DE",
+      "kind": "value",
+      "value": ["GMT", "GMT", "Britische Sommerzeit", "GMT+1", "Vereinigtes Königreich (Ortszeit)", "Vereinigtes Königreich (Ortszeit)"]
+    },
+    {
+      "key": "Europe/London.ar_EG",
+      "kind": "value",
+      "value": ["غرينتش", "غرينتش", "توقيت بريطانيا الصيفي", "غرينتش+١", "توقيت المملكة المتحدة", "توقيت المملكة المتحدة"]
+    },
+    {
+      "key": "Europe/London.en_US_POSIX",
+      "kind": "value",
+      "value": ["GMT", "GMT", "British Summer Time", "GMT+1", "United Kingdom Time", "United Kingdom Time"]
+    },
+    {
+      "key": "Europe/Belfast.known",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Europe/Belfast.es_ES",
+      "kind": "value",
+      "value": ["GMT", "GMT", "hora de verano británica", "GMT+1", "hora de Reino Unido", "hora de Reino Unido"]
+    },
+    {
+      "key": "Europe/Belfast.de_DE",
+      "kind": "value",
+      "value": ["GMT", "GMT", "Britische Sommerzeit", "GMT+1", "Vereinigtes Königreich (Ortszeit)", "Vereinigtes Königreich (Ortszeit)"]
+    },
+    {
+      "key": "Europe/Belfast.ar_EG",
+      "kind": "value",
+      "value": ["غرينتش", "غرينتش", "توقيت بريطانيا الصيفي", "غرينتش+١", "توقيت المملكة المتحدة", "توقيت المملكة المتحدة"]
+    },
+    {
+      "key": "Europe/Belfast.en_US_POSIX",
+      "kind": "value",
+      "value": ["GMT", "GMT", "British Summer Time", "GMT+1", "United Kingdom Time", "United Kingdom Time"]
+    },
+    {
+      "key": "Eire.known",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Eire.es_ES",
+      "kind": "value",
+      "value": ["GMT", "GMT", "hora de verano de Irlanda", "GMT+1", "hora de Irlanda", "hora de Irlanda"]
+    },
+    {
+      "key": "Eire.de_DE",
+      "kind": "value",
+      "value": ["GMT", "GMT", "Irische Sommerzeit", "GMT+1", "Irland (Ortszeit)", "Irland (Ortszeit)"]
+    },
+    {
+      "key": "Eire.ar_EG",
+      "kind": "value",
+      "value": ["غرينتش", "غرينتش", "توقيت أيرلندا الرسمي", "غرينتش+١", "توقيت أيرلندا", "توقيت أيرلندا"]
+    },
+    {
+      "key": "Eire.en_US_POSIX",
+      "kind": "value",
+      "value": ["GMT", "GMT", "Irish Standard Time", "GMT+1", "Ireland Time", "Ireland Time"]
+    },
+    {
+      "key": "GB.known",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "GB.es_ES",
+      "kind": "value",
+      "value": ["GMT", "GMT", "hora de verano británica", "GMT+1", "hora de Reino Unido", "hora de Reino Unido"]
+    },
+    {
+      "key": "GB.de_DE",
+      "kind": "value",
+      "value": ["GMT", "GMT", "Britische Sommerzeit", "GMT+1", "Vereinigtes Königreich (Ortszeit)", "Vereinigtes Königreich (Ortszeit)"]
+    },
+    {
+      "key": "GB.ar_EG",
+      "kind": "value",
+      "value": ["غرينتش", "غرينتش", "توقيت بريطانيا الصيفي", "غرينتش+١", "توقيت المملكة المتحدة", "توقيت المملكة المتحدة"]
+    },
+    {
+      "key": "GB.en_US_POSIX",
+      "kind": "value",
+      "value": ["GMT", "GMT", "British Summer Time", "GMT+1", "United Kingdom Time", "United Kingdom Time"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9559208992ebb4d6ced777cf797a10d5ce8c5c6b2656e01a21942a2f69c325d9"
+}
