@@ -1328,11 +1328,10 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
   and belong to the backlog item `area Foundation/JSONSerialization` (the writer, its options
   and its errors), whose memo states the documented rules and which of the inputs may end the
   process. Writing unsupported values or arrays at depth 512 or greater reaches
-  `nashiUnimplemented`. Reading malformed input or a top-level scalar with empty options reaches
-  `nashiUnimplemented` pending an observation of the error. Writing a dictionary, either
-  at the top level or inside an array, also reaches `nashiUnimplemented` pending observation
-  of the encoded output. Try a top-level dictionary with multiple string keys and an array
-  containing such a dictionary to observe the output key order.
+  `nashiUnimplemented`. Reading malformed input or a top-level scalar with empty options, and
+  writing a dictionary, either at the top level or inside an array, also reach
+  `nashiUnimplemented`. The read errors and the written key order are the items R1 to R3 and W1
+  to W4 of `docs/spec/Foundation/JSONSerialization.md`, probed in that area.
 
 - N1. The exceptions the sources document: `init(set:copyItems: true)` with a member that does
   not adopt `NSCopying` (D12); changing a set while an enumerator or a `for`-`in` loop runs

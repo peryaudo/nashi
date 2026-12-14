@@ -39,9 +39,35 @@ From [JS], in own words:
   conversion decides.
 - The class is safe to use from several threads on iOS 7 and later.
 
+## Unspecified
+
+The pages of [JS] used here give neither the error values of a rejected read nor the order of the
+written keys. Each item has public probes; the simulator's answer is their golden, and until a
+golden exists the item stays open.
+
+- R1. Malformed input read with empty options: whether it is rejected, and the error's domain and
+  code. Inputs: an array ending after a comma, empty data, an array followed by other text, and an
+  array with a comma before its end, which may be accepted (`r1_` probes).
+- R2. A top-level number, string or null read with empty options: whether it is rejected, and the
+  error's domain and code (`r2_` probes).
+- R3. The `userInfo` of those errors, once for malformed input and once for a scalar (`r3_`
+  probes).
+- W1. The text written for an empty dictionary and for a dictionary of one key, empty options
+  (`w1_` probes).
+- W2. The members written for several keys and the length of the text, apart from their order
+  (`w2_members`).
+- W3. The order of the keys of a top-level dictionary: compared with the order of insertion, the
+  sorted order and `allKeys`, and between two dictionaries filled in opposite orders (`w3_`
+  probes).
+- W4. The order of the keys of a dictionary inside an array, compared with the same candidates
+  and with the order at the top level (`w4_order_in_array`).
+
+The dictionaries are `NSMutableDictionary` objects with `NSString` keys, not Swift dictionaries,
+whose order may differ from one process to the next.
+
 ## What is observed
 
-The goldens of this area are those of compile probes only: they show that the recorded
-declarations build against the simulator's SDK. No probe of this area observes behavior. The one
-behavior observed so far, the round trip of JSON null, is recorded by Z8 of
-`Foundation/NSSet`. Every behavior a holdout probe of this area observes also has a public probe.
+The goldens of this area so far are those of compile probes: they show that the recorded
+declarations build against the simulator's SDK. The `r` and `w` probes above observe behavior and
+have no golden yet. The round trip of JSON null is recorded by Z8 of `Foundation/NSSet`. Every
+behavior a holdout probe of this area observes also has a public probe.
