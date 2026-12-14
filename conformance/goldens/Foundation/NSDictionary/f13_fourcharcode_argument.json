@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSDictionary/f13_fourcharcode_argument",
+  "records": [
+    {
+      "key": "type",
+      "kind": "value",
+      "value": [65, 66, 67, 68]
+    },
+    {
+      "key": "creator",
+      "kind": "value",
+      "value": [255, 254, 128, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "538431e1afba137a37354ebec33bd670384903363db94574121ff639b3da5469"
+}

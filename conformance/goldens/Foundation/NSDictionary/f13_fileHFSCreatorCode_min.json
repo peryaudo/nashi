@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/f13_fileHFSCreatorCode_min",
+  "records": [
+    {
+      "key": "answer",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9a4258e8677eef6d554499296a8f1fd5f52624999d130ae780636b136eeb988b"
+}

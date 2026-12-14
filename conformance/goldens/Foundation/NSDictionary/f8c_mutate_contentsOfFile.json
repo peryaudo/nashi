@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSDictionary/f8c_mutate_contentsOfFile",
+  "records": [
+    {
+      "key": "read",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "added",
+      "kind": "value",
+      "value": "z"
+    },
+    {
+      "key": "removed_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "file_unchanged",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "de2f0834427692aac1d50e44c0727c1f51e9d6eabedb02052a34a9e26d3d3837"
+}

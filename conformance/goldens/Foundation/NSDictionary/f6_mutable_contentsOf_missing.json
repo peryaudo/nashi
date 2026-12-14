@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/f6_mutable_contentsOf_missing",
+  "records": [
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bf845091d5c448bbeec61852d4538afefd4e1a62f6b127a330b625ee831e7c45"
+}

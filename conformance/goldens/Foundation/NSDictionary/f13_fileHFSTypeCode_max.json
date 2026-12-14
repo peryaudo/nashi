@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/f13_fileHFSTypeCode_max",
+  "records": [
+    {
+      "key": "answer",
+      "kind": "value",
+      "value": 4294967295
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "21f0551cb634bdeee3634c34e2cff2bfaf3958c001a89f404c1159cbd5f2ef34"
+}

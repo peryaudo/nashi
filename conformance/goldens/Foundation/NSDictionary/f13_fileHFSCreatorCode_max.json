@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/f13_fileHFSCreatorCode_max",
+  "records": [
+    {
+      "key": "answer",
+      "kind": "value",
+      "value": 4294967295
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e7daba08e387ffbc730adf6ce8e73f8291d811a263f26b9ff82a285d48786ace"
+}
