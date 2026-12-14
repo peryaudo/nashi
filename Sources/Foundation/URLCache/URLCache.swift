@@ -132,7 +132,7 @@ open class URLCache: NSObject, @unchecked Sendable {
 
     @available(iOS 8.0, macOS 10.10, *)
     open func removeCachedResponses(since date: Date) {
-        // O14: date-based removal leaves the directly stored memory entries in place.
+        // docs/spec/Foundation/URLCache.md (O14): date removal leaves direct memory entries in place.
     }
 
     open func removeAllCachedResponses() {
@@ -149,7 +149,7 @@ open class URLCache: NSObject, @unchecked Sendable {
     }
 
     open var currentDiskUsage: Int {
-        // Direct stores use memory in Nashi. O5 records zero disk usage.
+        // docs/spec/Foundation/URLCache.md (O5): direct stores use memory and leave disk usage zero.
         0
     }
 
