@@ -657,12 +657,17 @@ The option, policy and message types named by the signatures ([D-sig])
 - U46. `SearchPathDirectory_raw_values` records 1 through 22 and 99 through 102
   for the named iOS cases, with the mapping in the golden. The failable
   initializer preserves the tested unnamed inputs 0 and 103.
+  `SearchPathDirectory_unnamed_raw_boundaries` records that 24 and `UInt.max`
+  also round-trip.
 - U47. `URLRelationship_raw_values` records 0, 1 and 2 for contains, same and
   other. `NSFileManagerResumeSyncBehavior_raw_values` records 0, 1 and 2 for
   preserve local changes, upload with fail-on-conflict and drop local changes.
   `NSFileManagerUploadLocalVersionConflictPolicy_raw_values` records 0 and 1
   for default and fail-on-conflict. All three initializers preserve the tested
   input -1 and the integer immediately above their highest named raw value.
+  `URLRelationship_raw_extremes`, `NSFileManagerResumeSyncBehavior_raw_extremes`
+  and `NSFileManagerUploadLocalVersionConflictPolicy_raw_extremes` record that
+  their respective initializers preserve both `Int.min` and `Int.max`.
 - U48. `NSFileProviderServiceName_init_forms` records raw value `"x"` from
   the unlabeled initializer and equal values with equal hashes across the two
   initializer forms for that string.
@@ -966,9 +971,9 @@ The option, policy and message types named by the signatures ([D-sig])
 
 ## Not probed
 
-- The oracle examples in U46–U47 do not establish the result for every
-  unnamed raw value. The new boundary probes ask whether the initializers
-  return nil or preserve unnamed values at the integer limits.
+- The oracle examples in U46–U47 sample unnamed raw values. Inputs immediately
+  inside the integer limits, such as `UInt.max - 1`, would extend the public
+  coverage of those values.
 
 
 - `isExecutableFile` and `isDeletableFile` on items of other owners, `setAttributes` of owner and
@@ -1746,3 +1751,12 @@ probes for the File Provider service lookup, resuming sync, and uploading a
 local version. Their signatures require the inventory entries listed under
 "What Nashi declares". The judge could not open the shared compile-failure
 record lock.
+
+At `f1e5e52d6`, the public comparison of the target run's saved results
+reported `Foundation/FileManager: public 447/449 PASS (2 FAIL)`. Both failures
+were the compile gaps named under "Probes". The full `make conform` command
+exited with status 2 after the Foundation fuzz interpreter rejected its input
+with `NASHI_PROBE_INPUT must name a regular file`. The interpreter casts the
+item type attribute to `FileAttributeType`, while the
+`attributes_value_kinds` golden records a `String` for that attribute on a
+regular file. The shared compile-failure record lock could not be opened.
