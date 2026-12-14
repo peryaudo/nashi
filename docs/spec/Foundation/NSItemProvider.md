@@ -508,47 +508,268 @@ The probe names below are relative to Foundation/NSItemProvider.
 
 ## Type declarations and registry coverage
 
-[System-Declared Uniform Type Identifiers (archived)](https://developer.apple.com/library/archive/documentation/Miscellaneous/Reference/UTIRef/Articles/System-DeclaredUniformTypeIdentifiers.html)
-lists JPEG, HTML, PDF and RTF extensions and describes their ancestry. The recorded
-relationships include JPEG under image, HTML and RTF under text, PDF under data and
-composite content, composite content under content, and URL under data. The U-T5
-observations above cover TXT, PNG, JSON and the recorded dynamic filename tags.
+Conformance between identifiers (`hasItemConformingToTypeIdentifier`,
+`hasRepresentationConforming(toTypeIdentifier:fileOptions:)`, `canLoadObject(ofClass:)` and the
+choice of a representation by a load) and the type that `init(contentsOf:)` derives from a file
+name both need the registry of uniform type identifiers. Per ADR-0223 Nashi answers them from an
+internal table under `Sources/Foundation/` of the system-declared types as Apple's documentation
+lists them. The table is not recorded from the oracle. Probes check a sample of its entries through
+the provider's public members.
 
-The follow-up U-T5 probe `contents_identifiers_declared_extensions` records
-`public.jpeg` for JPG and JPEG, `public.html` for HTM and HTML, `com.adobe.pdf`
-for PDF and `public.rtf` for RTF. Each registration list starts with that type and
-ends with `public.file-url` and then `public.url`.
+### Sources of the table
 
-The follow-up U-Q1 and U-Q3 probes `item_conformance_declared_types` and
-`open_in_place_conformance_declared_types` both record true for HTML and RTF
-queried as `public.text` and for URL queried as `public.data`. Each query uses
-a fresh provider with a single representation. These booleans establish
-conformance, which may be transitive.
+| Tag | Source |
+|---|---|
+| [UTIRef] | https://developer.apple.com/library/archive/documentation/Miscellaneous/Reference/UTIRef/Articles/System-DeclaredUniformTypeIdentifiers.html (archived reference: one table of identifiers with their parents, filename extensions and MIME types) |
+| [UTSys] | https://developer.apple.com/documentation/uniformtypeidentifiers/system-declared-uniform-type-identifiers (current list of the `UTType` constants; its summaries give no identifiers) |
+| [UTJson] | https://developer.apple.com/documentation/uniformtypeidentifiers/uttype-swift.struct/json |
+| [UTZip] | https://developer.apple.com/documentation/uniformtypeidentifiers/uttype-swift.struct/zip |
+| [UTHeic] | https://developer.apple.com/documentation/uniformtypeidentifiers/uttype-swift.struct/heic |
+| [UTWebP] | https://developer.apple.com/documentation/uniformtypeidentifiers/uttype-swift.struct/webp |
+| [UTSvg] | https://developer.apple.com/documentation/uniformtypeidentifiers/uttype-swift.struct/svg |
+| [UTCsv] | https://developer.apple.com/documentation/uniformtypeidentifiers/uttype-swift.struct/commaseparatedtext |
 
-The target treats a missing source declaration in the `public.*` namespace as an
-unresolved conformance query. An exact match, a recorded positive match, or a file
-option that rules out the representation can settle an availability query without
-resolving that source. A load that needs to select a representation also preserves
-registration order after checking for an exact match.
+Fetched 2026-12-14, one page at a time. The `UTType` constant pages name the identifier and the
+types it conforms to. They give no filename extensions or MIME types.
 
-The follow-up U-T5 probe `contents_identifiers_media_and_documents` records
-`com.compuserve.gif` for GIF, `public.tiff` for TIFF, `com.microsoft.bmp` for BMP,
-`public.mp3` for MP3, `public.mpeg-4` for MP4, `public.zip-archive` for ZIP and
-`public.xml` for XML. Each list starts with the filename-derived identifier and ends
-with `public.file-url` and then `public.url`. The archived declarations also list
-TIF as an alias for TIFF and describe GIF, TIFF and BMP as image types and XML as text.
+### The table
 
-The follow-up U-Q1 and U-Q3 probes `item_conformance_image_types` and
-`open_in_place_conformance_image_types` both record true for `public.tiff` queried
-as `public.image` and false for the same query with the literal identifier
-`public.gif`. The false answer applies to that pair. The simulator uses
-`com.compuserve.gif` for GIF filenames.
+The rows below are the data of [UTIRef], one per declared identifier. "Conforms to" lists the
+direct parents. Conformance is the reflexive and transitive closure of this relation. Extensions are
+given without the dot and are matched without regard to case, as the oracle answers above show.
 
-Neither the archived declarations nor the oracle answers supply a complete registry for
-the simulator. In particular, an initializer that receives a filename cannot distinguish an
-unregistered tag from a missing system declaration using the available data. A conformance
-query for an unrecorded relationship has the same limitation. See the FileManager memo,
-“Documented package types” and “Not probed,” for the limits of public registry enumeration.
+| Identifier | Conforms to | Extensions | MIME types |
+|---|---|---|---|
+| `public.item` | — | — | — |
+| `public.content` | — | — | — |
+| `public.composite-content` | `public.content` | — | — |
+| `public.data` | `public.item` | — | — |
+| `public.database` | — | — | — |
+| `public.calendar-event` | — | — | — |
+| `public.message` | — | — | — |
+| `public.presentation` | `public.composite-content` | — | — |
+| `public.contact` | — | — | — |
+| `public.archive` | — | — | — |
+| `public.disk-image` | `public.archive` | — | — |
+| `public.text` | `public.content`, `public.data` | — | — |
+| `public.plain-text` | `public.text` | txt | text/plain |
+| `public.utf8-plain-text` | `public.plain-text` | — | — |
+| `public.utf16-external-plain-text` | `public.plain-text` | — | — |
+| `public.utf16-plain-text` | `public.plain-text` | — | — |
+| `com.apple.traditional-mac-plain-text` | `public.plain-text` | — | — |
+| `public.rtf` | `public.text` | rtf | text/rtf |
+| `com.apple.ink.inktext` | `public.data` | — | — |
+| `public.html` | `public.text` | html, htm | text/html |
+| `public.xml` | `public.text` | xml | text/xml |
+| `public.source-code` | `public.plain-text` | — | — |
+| `public.c-source` | `public.source-code` | c | — |
+| `public.objective-c-source` | `public.source-code` | m | — |
+| `public.c-plus-plus-source` | `public.source-code` | cp, cpp, c++, cc, cxx | — |
+| `public.objective-c-plus-plus-source` | `public.source-code` | mm | — |
+| `public.c-header` | `public.source-code` | h | — |
+| `public.c-plus-plus-header` | `public.source-code` | hpp, h++, hxx | — |
+| `com.sun.java-source` | `public.source-code` | java, jav | — |
+| `public.script` | `public.source-code` | — | — |
+| `public.assembly-source` | `public.source-code` | s | — |
+| `com.apple.rez-source` | `public.source-code` | r | — |
+| `public.mig-source` | `public.source-code` | defs, mig | — |
+| `com.apple.symbol-export` | `public.source-code` | exp | — |
+| `com.netscape.javascript-source` | `public.source-code`, `public.executable` | js, jscript, javascript | text/javascript |
+| `public.shell-script` | `public.script` | sh, command | — |
+| `public.csh-script` | `public.shell-script` | csh | — |
+| `public.perl-script` | `public.shell-script` | pl, pm | text/x-perl-script |
+| `public.python-script` | `public.shell-script` | py | text/x-python-script |
+| `public.ruby-script` | `public.shell-script` | rb, rbw | text/ruby-script |
+| `public.php-script` | `public.shell-script` | php, php3, php4, ph3, ph4, phtml | text/x-php-script, text/php, application/php |
+| `com.sun.java-web-start` | `public.xml` | jnlp | application/x-java, application/jnlp |
+| `com.apple.applescript.text` | `public.script` | applescript | — |
+| `com.apple.applescript.script` | `public.data` | scpt | — |
+| `public.object-code` | `public.data`, `public.executable` | o | — |
+| `com.apple.mach-o-binary` | `public.data`, `public.executable` | — | — |
+| `com.apple.pef-binary` | `public.data`, `public.executable` | — | — |
+| `com.microsoft.windows-executable` | `public.data`, `public.executable` | exe | application/x-msdownload |
+| `com.microsoft.windows-dynamic-link-library` | `public.data`, `public.executable` | dll | application/x-msdownload |
+| `com.sun.java-class` | `public.data`, `public.executable` | class | — |
+| `com.sun.java-archive` | `public.data`, `public.executable`, `public.archive` | jar | application/java-archive |
+| `com.apple.quartz-composer-composition` | `public.data`, `public.executable` | qtz | application/x-quartzcomposer |
+| `org.gnu.gnu-tar-archive` | `public.data`, `public.archive` | gtar | application/x-gtar |
+| `public.tar-archive` | `org.gnu.gnu-tar-archive` | tar | application/x-tar, application/tar |
+| `org.gnu.gnu-zip-archive` | `public.data`, `public.archive` | gz, gzip | application/x-gzip, application/gzip |
+| `org.gnu.gnu-zip-tar-archive` | `org.gnu.gnu-zip-archive` (a) | tgz | — |
+| `com.apple.binhex-archive` | `public.data`, `public.archive` | hqx | application/mac-binhex40, application/mac-binhex, application/binhex |
+| `com.apple.macbinary-archive` | `public.data`, `public.archive` | bin | application/x-macbinary, application/macbinary |
+| `public.url` | `public.data` | — | — |
+| `public.file-url` | `public.url` | — | — |
+| `public.url-name` | — | — | — |
+| `public.vcard` | `public.data`, `public.content` | vcf, vcard | text/directory, text/vcard, text/x-vcard |
+| `public.image` | `public.data`, `public.content` | — | — |
+| `public.fax` | `public.image` | — | — |
+| `public.jpeg` | `public.image` | jpg, jpeg | image/jpeg |
+| `public.jpeg-2000` | `public.image` | jp2 | image/jp2 |
+| `public.tiff` | `public.image` | tif, tiff | image/tiff |
+| `public.camera-raw-image` | `public.image` | — | — |
+| `com.apple.pict` | `public.image` | pic, pct, pict | image/pict, image/x-pict, image/x-macpict |
+| `com.apple.macpaint-image` | `public.image` | pntg | — |
+| `public.png` | `public.image` | png | image/png |
+| `public.xbitmap-image` | `public.image` | xbm | image/x-quicktime (b) |
+| `com.apple.quicktime-image` | `public.image` | qif, qtif | image/x-quicktime |
+| `com.apple.icns` | `public.image` | icns | — |
+| `com.apple.txn.text-multimedia-data` | `public.data`, `public.composite-content` | — | — |
+| `public.audiovisual-content` | `public.data`, `public.content` | — | — |
+| `public.movie` | `public.audiovisual-content` | — | — |
+| `public.video` | `public.movie` | — | — |
+| `com.apple.quicktime-movie` | `public.movie` | mov, qt | video/quicktime |
+| `public.avi` | `public.movie` | avi, vfw | video/avi, video/msvideo, video/x-msvideo |
+| `public.mpeg` | `public.movie` | mpg, mpeg, m75, m15 | video/mpg, video/mpeg, video/x-mpg, video/x-mpeg |
+| `public.mpeg-4` | `public.movie` | mp4 | video/mp4, video/mp4v |
+| `public.3gpp` | `public.movie` | 3gp, 3gpp | video/3gpp, audio/3gpp |
+| `public.3gpp2` | `public.movie` | 3g2, 3gp2 | video/3gpp2, audio/3gpp2 |
+| `public.audio` | `public.audiovisual-content` | — | — |
+| `public.mp3` | `public.audio` | mp3 | audio/mpeg, audio/mpeg3, audio/mpg, audio/mp3, audio/x-mpeg, audio/x-mpeg3, audio/x-mpg, audio/x-mp3 |
+| `public.mpeg-4-audio` | `public.audio`, `public.mpeg4` (c) | m4a | — |
+| `com.apple.protected-mpeg-4-audio` | `public.audio` | m4p, m4b | — |
+| `public.ulaw-audio` | `public.audio` | au, ulw, snd | audio/basic, audio/au, audio/snd |
+| `public.aifc-audio` | `public.audio` | aifc, aiff, aif | audio/aiff, audio/x-aiff |
+| `public.aiff-audio` | `public.audio` | aiff, aif | audio/aiff, audio/x-aiff |
+| `com.apple.coreaudio-format` | `public.audio` | caf | — |
+| `public.directory` | `public.item` | — | — |
+| `public.folder` | `public.directory` | — | — |
+| `public.volume` | `public.folder` | — | — |
+| `com.apple.package` | `public.directory` | — | — |
+| `com.apple.bundle` | `public.directory` | bundle | — |
+| `public.executable` | — | — | — |
+| `com.apple.application` | `public.executable` | — | — |
+| `com.apple.application-bundle` | `com.apple.package`, `com.apple.bundle`, `com.apple.application` | app | — |
+| `com.apple.application-file` | `com.apple.application`, `public.data` | — | — |
+| `com.apple.deprecated-application-file` | `com.apple.application-file` | — | — |
+| `com.apple.plugin` | `com.apple.bundle`, `com.apple.package` | plugin | — |
+| `com.apple.metadata-importer` | `com.apple.plugin` | mdimporter | — |
+| `com.apple.dashboard-widget` | `com.apple.bundle`, `com.apple.package` | wdgt | — |
+| `public.cpio-archive` | `public.data` | cpio | — |
+| `com.pkware.zip-archive` | `public.data`, `public.archive` | zip (d) | application/zip |
+| `com.apple.webarchive` | `public.data`, `public.composite-content` | — | — |
+| `com.apple.framework` | `com.apple.bundle` | framework | — |
+| `com.apple.rtfd` | `com.apple.package`, `public.composite-content` | rtfd | — |
+| `com.apple.flat-rtfd` | `public.data`, `public.composite-content` | — | — |
+| `com.apple.resolvable` | — | — | — |
+| `public.symlink` | `public.item`, `com.apple.resolvable` | — | — |
+| `com.apple.mount-point` | `public.item`, `com.apple.resolvable` | — | — |
+| `com.apple.alias-record` | `public.data`, `com.apple.resolvable` | — | — |
+| `com.apple.alias-file` | `public.data`, `com.apple.resolvable` | — | — |
+| `public.font` | `public.data` | — | — |
+| `public.truetype-font` | `public.font` | — | — |
+| `com.adobe.postscript-font` | `public.font` | — | — |
+| `com.apple.truetype-datafork-suitcase-font` | `public.truetype-font` | dfont | — |
+| `public.opentype-font` | `public.font` | otf | — |
+| `public.truetype-ttf-font` | `public.truetype-font` | ttf | — |
+| `public.truetype-collection-font` | `public.font` | ttc | — |
+| `com.apple.font-suitcase` | `public.font` | suit | — |
+| `com.adobe.postscript-lwfn-font` | `com.adobe.postscript-font` | — | — |
+| `com.adobe.postscript-pfb-font` | `com.adobe.postscript-font` | pfb | — |
+| `com.adobe.postscript.pfa-font` | `com.adobe.postscript-font` | pfa | — |
+| `com.apple.colorsync-profile` | `public.data` | icc, icm, pf | — |
+| `public.filename-extension` | `public.case-insensitive-text` | — | — |
+| `public.mime-type` | `public.case-insensitive-text` | — | — |
+| `com.apple.ostype` | `public.text` | — | — |
+| `com.apple.nspboard-type` | `public.text` | — | — |
+| `com.adobe.pdf` | `public.data`, `public.composite-content` | pdf | application/pdf |
+| `com.adobe.postscript` | `public.data` | ps | application/postscript |
+| `com.adobe.encapsulated-postscript` | `com.adobe.postscript` | eps | — |
+| `com.adobe.photoshop-image` | `public.image` | psd | image/x-photoshop, image/photoshop, image/psd, application/photoshop |
+| `com.adobe.illustrator.ai-image` | `public.image` | ai | — |
+| `com.compuserve.gif` | `public.image` | gif | image/gif |
+| `com.microsoft.bmp` | `public.image` | bmp | — |
+| `com.microsoft.ico` | `public.image` | ico | — |
+| `com.microsoft.word.doc` | `public.data` | doc | application/msword |
+| `com.microsoft.excel.xls` | `public.data` | xls | application/vnd.ms-excel |
+| `com.microsoft.powerpoint.ppt` | `public.data`, `public.presentation` | ppt | application/mspowerpoint |
+| `com.microsoft.waveform-audio` | `public.audio` | wav, wave | audio/wav, audio/wave |
+| `com.microsoft.advanced-systems-format` | `public.audiovisual-content` | asf | video/x-ms-asf |
+| `com.microsoft.windows-media-wm` | `public.movie`, `com.microsoft.advanced-systems-format` | wm | video/x-ms-wm |
+| `com.microsoft.windows-media-wmv` | `public.movie`, `com.microsoft.advanced-systems-format` | wmv | video/x-ms-wmv |
+| `com.microsoft.windows-media-wmp` | `public.movie`, `com.microsoft.advanced-systems-format` | wmp | video/x-ms-wmp |
+| `com.microsoft.windows-media-wma` | `public.audio`, `com.microsoft.advanced-systems-format` | wma | video/x-ms-wma |
+| `com.microsoft.advanced-stream-redirector` | `public.xml`, `public.audiovisual-content` | asx | video/x-ms-asx |
+| `com.microsoft.windows-media-wmx` | `public.audio`, `com.microsoft.advanced-stream-redirector` | wmx | video-x-ms-wmx (b) |
+| `com.microsoft.windows-media-wvx` | `public.audio`, `com.microsoft.advanced-stream-redirector` | wvx | video-x-ms-wvx (b) |
+| `com.microsoft.windows-media-wax` | `public.audio`, `com.microsoft.advanced-stream-redirector` | wax | video-x-ms-wax (b) |
+| `com.apple.keynote.key` | `com.apple.package`, `public.presentation` | key | — |
+| `com.apple.keynote.kth` | `com.apple.package`, `public.composite-content` | kth | — |
+| `com.truevision.tga-image` | `public.image` | tga | image/targa, image/tga, application/tga |
+| `com.sgi.sgi-image` | `public.image` | sgi | image/sgi |
+| `com.ilm.openexr-image` | `public.image` | exr | — |
+| `com.kodak.flashpix.image` | `public.image` | fpx | image/fpx, application/vnd.fpx |
+| `com.j2.jfx-fax` | `public.fax` | jfx | — |
+| `com.js.efx-fax` | `public.fax` | efx | image/efax |
+| `com.digidesign.sd2-audio` | `public.audio` | sd2 | — |
+| `com.real.realmedia` | `public.movie` | rm | application/vnd.rn-realmedia |
+| `com.real.realaudio` | `public.audio` | ram, ra | audio/vnd.rn-realaudio, audio/x-pn-realaudio |
+| `com.real.smil` | `public.xml` | smil | application/smil |
+| `com.allume.stuffit-archive` | `public.data`, `public.archive` | sit, sitx | application/x-stuffit, application/x-sit, application/stuffit |
+
+Notes on the rows:
+
+- (a) [UTIRef] misspells this parent. The table reads it as `org.gnu.gnu-zip-archive`, the entry
+  declared two rows above it.
+- (b) The MIME types are given as the page prints them. They are malformed or copied from another
+  row, and no probe depends on them.
+- (c) [UTIRef] names `public.mpeg4`, which it does not declare. The parent is kept as printed. A
+  query against it is answered as for an undeclared identifier.
+- (d) The oracle overrides this row. `contents_identifiers_media_and_documents` records
+  `public.zip-archive` for a `.zip` file. [UTZip] declares `public.zip-archive` as conforming to
+  `public.data` and `public.archive`. The table gives `zip` to `public.zip-archive` and keeps
+  `com.pkware.zip-archive` without that extension.
+
+Entries that the current pages add and [UTIRef] lacks:
+
+| Identifier | Conforms to | Extensions | Source |
+|---|---|---|---|
+| `public.json` | `public.text` | `json` (oracle: `contents_identifiers_json`) | [UTJson] |
+| `public.zip-archive` | `public.data`, `public.archive` | `zip` (oracle: `contents_identifiers_media_and_documents`) | [UTZip] |
+| `public.heic` | `public.heif-standard`, `public.image` | — | [UTHeic] |
+| `org.webmproject.webp` | `public.image` | — | [UTWebP] |
+| `public.svg-image` | `public.image` | — | [UTSvg] |
+| `public.comma-separated-values-text` | the delimited-text type of [UTSys] (its identifier was not fetched) | — | [UTCsv] |
+
+[UTJson] also states that `public.json` does not conform to the JavaScript type. Other constants
+of [UTSys] are not in the table. Their pages were not fetched (ADR-0223 bounds the table to what
+the documentation gives). Such an identifier is answered as an undeclared one.
+
+### Answers outside the table
+
+As ADR-0223 (2) and ADR-0192 (1) decide, an identifier or filename extension outside the table is
+answered as the goldens show for an undeclared one:
+
+- A filename extension that no row lists gives the dynamic identifier recorded for unknown
+  extensions (U-T5 and its follow-ups above). It is `dyn.a` followed by a base-32 encoding of the
+  filename-extension tag (`1=` and the extension, lowercased and canonically decomposed). The
+  rule reproduces every recorded dynamic identifier. An empty extension gives `dyn.age8u`
+  (`contents_identifiers_extensionless`). The exact tag string and alphabet are inferred from the
+  goldens, so a new extension's identifier stays a prediction until a probe records it.
+- An identifier that no row declares, `public.*` among them, conforms only to itself. Equality is
+  compared without regard to case (`type_conformance_custom`). It does not conform to
+  `public.data`, `public.item` or `public.content`.
+
+No probe proves that an entry is absent from Apple's registry, and none is asked for (ADR-0223 (2)).
+The process does not end on such a query.
+
+### Oracle samples of the table
+
+- `contents_identifiers_txt`, `_png`, `_json`, `contents_identifiers_declared_extensions` and
+  `contents_identifiers_media_and_documents` record the identifiers derived from `txt`, `png`,
+  `json`, `jpg`/`jpeg`, `htm`/`html`, `pdf`, `rtf`, `gif`, `tiff`, `bmp`, `mp3`, `mp4`, `zip` and
+  `xml`. Each list starts with the derived identifier and ends with `public.file-url` and
+  `public.url`. They agree with the table except for row (d).
+- `type_conformance_text` records the chain `public.utf8-plain-text` → `public.plain-text` →
+  `public.text` → `public.data`/`public.content` → `public.item`. It also records that
+  `public.url` is not an ancestor of text.
+- `item_conformance_declared_types` and `open_in_place_conformance_declared_types` record HTML and
+  RTF conforming to `public.text`, and URL conforming to `public.data`.
+- `item_conformance_image_types` and `open_in_place_conformance_image_types` record `public.tiff`
+  conforming to `public.image`. They record `false` for the undeclared literal `public.gif`, which
+  is answered as above. The declared GIF type is `com.compuserve.gif`.
+- A load that has to choose a representation takes an exact match first, then the first registered
+  representation that conforms, in registration order.
 
 ## Not probed
 
@@ -566,7 +787,10 @@ recorded for the oracle's configured locale.
 
 Apple’s documentation for the string-based APIs describes registry lookups without
 defining a closed list of extensions, reverse mappings or ancestry pairs
-[InitURL][Has][HasRep][Can]. The complete registry still needs a declaration source.
+[InitURL][Has][HasRep][Can]. The registry is the documented table of "Type declarations and
+registry coverage" (ADR-0223). Its rows beyond the oracle samples listed there are not probed.
+Any one of them is settled by a `contents_identifiers_*` probe with the row's extension, or by a
+conformance query between the row and its parent.
 
 The activity probe establishes the binary plist signature and public round trip. It does not
 establish the plist schema or cross-platform interchange. The attributed-string payload

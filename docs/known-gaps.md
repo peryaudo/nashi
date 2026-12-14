@@ -327,9 +327,11 @@ Public probes whose golden the toolchain's Foundation does not match on Linux (F
   `Foundation/NSItemProvider/activity_protocol_round_trip` need such a payload and stay failing,
   unskipped and unedited, until the `NSAttributedString` and `NSUserActivity` areas implement
   the formats; no further probe of these payloads is written or asked for in this area.
-  Filename tags and type ancestry use a partial registry. Unmatched tags receive dynamic
-  identifiers. Unresolved conformance queries from undeclared `public.*` types trap
-  when the query needs their ancestry. Other identifiers can still give false negatives. See the memo’s
+  Filename tags and type ancestry come from the table of system-declared types in Apple's
+  documentation (ADR-0223), not from the full registry of the simulator. An identifier or
+  extension outside the table is answered as the goldens show for an undeclared one: a
+  dynamic identifier for the extension, and conformance only to itself. Where the simulator
+  declares more than the documentation lists, the answer can differ. See the memo's
   “Type declarations and registry coverage.”
 
 - 2026-12-14 `Foundation/Bundle` (listed in `conformance/TARGET_AREAS.txt`): the public probe `class_bundle_uikit_identifier` names `UIView`, which Nashi's UIKit declares in M5; it stays unchanged and fails to compile on the target until then, and every other public probe of the area is expected to pass there. Its golden records the identifier `com.apple.UIKitCore` (memo A-C9).
