@@ -1,1 +1,2 @@
 Foundation/URLResponse/plain_secure_coding_fixture_capture oracle: 3 runs did not agree
+Foundation/URLCache/directory_visibility_first_lookup oracle: 3 runs did not agree
