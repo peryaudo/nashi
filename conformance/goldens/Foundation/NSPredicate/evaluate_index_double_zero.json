@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSPredicate/evaluate_index_double_zero",
+  "records": [
+    {
+      "key": "beforeEvaluation",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isNSNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": "7"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7d2a9aa06c96b9104f6254b239c638f2cf9fa27fa82d960d7aebce098b837cd4"
+}

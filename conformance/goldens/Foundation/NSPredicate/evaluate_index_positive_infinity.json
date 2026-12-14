@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/evaluate_index_positive_infinity",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "a[inf]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b9a3227f0424ed3ee1c3436a59924f4f6f8729bb426172885e108317b0fb127f"
+}

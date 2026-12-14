@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/evaluate_index_uint64_max",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "a[18446744073709551615]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0bb8bc5da4ed024da85f6e41b04522c9039e94bfad371ea1d824139d0713f63a"
+}
