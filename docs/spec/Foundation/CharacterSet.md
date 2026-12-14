@@ -409,6 +409,12 @@ entries, not as members.
   before inversion. Both union forms record the same plane-one bitmap
   for the two receiver constructions.
 
+- Inverted predefined, string, range, and bitmap receivers are combined
+  with supplementary-only input of 2, 4, 62, 64, and 66 UTF-16 units.
+  The probes compare value and mutable union, both symmetric difference
+  forms, and string insertion. They record incoming membership, description,
+  plane-one bitmap bytes as runs, and keyed-archive keys.
+
 ## Probe coverage
 
 `make conform FILTER=Foundation/CharacterSet` reported 542/542 public probes
