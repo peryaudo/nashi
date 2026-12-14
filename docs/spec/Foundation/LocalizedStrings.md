@@ -329,6 +329,11 @@ by the probe (see "Means of observation"); the oracle's language is English.
   raw result and its formatting with fr-CA locale and integer argument 2. These values
   distinguish selection of the regional text from selection and expansion of the Base rule.
 
+- U-G follow-up: Put `regionalCount` only in `fr-CA.lproj/Localizable.strings` and
+  `baseCount` only in `Base.lproj/Localizable.stringsdict`. Resolve `baseCount` for fr-CA
+  and record the raw result and its formatting with fr-CA locale and integer argument 2.
+  The raw key and the Base plural format distinguish a miss from fallback to the Base table.
+
 ## Means of observation
 
 Probes make their bundles below a fresh directory of their own under
