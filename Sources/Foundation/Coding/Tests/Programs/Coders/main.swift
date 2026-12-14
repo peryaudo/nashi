@@ -167,8 +167,10 @@ func read() throws -> NSKeyedUnarchiver { try NSKeyedUnarchiver(forReadingFrom: 
 let configurable = try read()
 configurable.requiresSecureCoding = false
 check(!configurable.requiresSecureCoding && configurable.decodeInteger(forKey: "answer") == 42)
-configurable.requiresSecureCoding = true
-check(configurable.requiresSecureCoding)
+let reenabled = try read()
+reenabled.requiresSecureCoding = false
+reenabled.requiresSecureCoding = true
+check(reenabled.requiresSecureCoding)
 // S6, Y10b. Configure the fresh reader before the first read.
 let configured = try read()
 check(configured.requiresSecureCoding)

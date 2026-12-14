@@ -134,11 +134,14 @@ final class SelfArchivingNumber: AppNumber, @unchecked Sendable {
 }
 final class SelfArchivingMutableString: AppMutableString {
     override var classForKeyedArchiver: AnyClass? { SelfArchivingMutableString.self }
+    override class var supportsSecureCoding: Bool { true }
 }
 final class SelfArchivingEmptyString: EmptyString {
     override var classForKeyedArchiver: AnyClass? { SelfArchivingEmptyString.self }
+    override class var supportsSecureCoding: Bool { true }
 }
 final class AppArray: NSArray {
+    override class var supportsSecureCoding: Bool { true }
     let items: NSArray
     override init() { items = NSArray(); super.init() }
     override init(objects: UnsafePointer<AnyObject>?, count: Int) {
@@ -149,6 +152,7 @@ final class AppArray: NSArray {
     override func object(at index: Int) -> Any { items.object(at: index) }
 }
 final class AppDictionary: NSDictionary {
+    override class var supportsSecureCoding: Bool { true }
     let entries: NSDictionary
     override init() { entries = NSDictionary(); super.init() }
     override init(objects: UnsafePointer<AnyObject>?, forKeys keys: UnsafePointer<any NSCopying>?, count: Int) {
@@ -160,7 +164,16 @@ final class AppDictionary: NSDictionary {
     override func object(forKey key: Any) -> Any? { entries.object(forKey: key) }
 }
 
-check(try roundTrip(AppError(domain: "app", code: 41)).code == 41)
+// Y15. The secure reader rejects inherited support. An insecure reader still decodes the payload.
+let appErrorData = try NSKeyedArchiver.archivedData(
+    withRootObject: AppError(domain: "app", code: 41), requiringSecureCoding: false)
+expectError(NSCoderReadCorruptError) {
+    try NSKeyedUnarchiver.unarchivedObject(ofClass: AppError.self, from: appErrorData)
+}
+let appErrorReader = try NSKeyedUnarchiver(forReadingFrom: appErrorData)
+appErrorReader.requiresSecureCoding = false
+let appError = appErrorReader.decodeObject(of: AppError.self, forKey: NSKeyedArchiveRootObjectKey)
+check(appError?.domain == "app" && appError?.code == 41 && appErrorReader.error == nil)
 // Y15. Substitution must still honor the class's secure coding flag.
 let errorWriter = NSKeyedArchiver(requiringSecureCoding: true)
 errorWriter.setClassName("renamed", for: SecureError.self)
@@ -195,7 +208,7 @@ check(try roundTrip(SelfArchivingNumber(value: UInt64.max)).uint64Value == UInt6
 check(try roundTrip(SelfArchivingMutableString(string: "text")) as String == "text")
 check(try roundTrip(SelfArchivingEmptyString()).length == 0)
 
-// A class substitution must preserve the object's fields, including reentrant writes.
+// Y3. A compatible class substitution preserves the fields and reentrant references.
 class ArchiveSubstitutionBase: NSObject, NSSecureCoding {
     static var supportsSecureCoding: Bool { true }
     required init?(coder: NSCoder) { super.init() }
@@ -205,11 +218,13 @@ class ArchiveSubstitutionBase: NSObject, NSSecureCoding {
 
 final class Substituted: ArchiveSubstitutionBase {
     weak var writer: NSKeyedArchiver?
-    private var getterCalls = 0
+    var getterCalls = 0
+    var sawOwner = false
 
     init(_ writer: NSKeyedArchiver) { self.writer = writer; super.init() }
     required init?(coder: NSCoder) {
         super.init()
+        sawOwner = coder.containsValue(forKey: "owner")
     }
     override var classForKeyedArchiver: AnyClass? {
         getterCalls += 1
@@ -224,19 +239,22 @@ final class Substituted: ArchiveSubstitutionBase {
 
 let substituting = NSKeyedArchiver(requiringSecureCoding: false)
 substituting.setClassName("archive-substitution-base", for: ArchiveSubstitutionBase.self)
-substituting.encode(Substituted(substituting), forKey: "object")
+let original = Substituted(substituting)
+substituting.encode(original, forKey: "object")
 let envelope = try PropertyListSerialization.propertyList(from: substituting.encodedData, format: nil) as! NSDictionary
 let top = envelope["$top"] as! NSDictionary
 let table = envelope["$objects"] as! NSArray
 check(top.count == 3 && top["object"] != nil && top["owner"] != nil && top["inGetter"] as? Bool == true)
 check(table.count == 3)
 let fields = table[1] as! NSDictionary
-check(fields["inGetter"] == nil && fields["owner"] == nil && fields["inEncoder"] as? Bool == true)
+check(original.getterCalls == 2 && fields["inGetter"] == nil && fields["owner"] == nil && fields["inEncoder"] as? Bool == true)
 check(fields["$class"] != nil && (table[2] as! NSDictionary)["$classname"] as? String == "archive-substitution-base")
 let restoring = try NSKeyedUnarchiver(forReadingFrom: substituting.encodedData)
+restoring.requiresSecureCoding = false
 restoring.setClass(Substituted.self, forClassName: "archive-substitution-base")
 let restored = restoring.decodeObject(of: Substituted.self, forKey: "object")
-check(restored != nil && restoring.decodeObject(of: Substituted.self, forKey: "owner") === restored)
+let owner = restoring.decodeObject(of: Substituted.self, forKey: "owner")
+check(restored?.sawOwner == false && owner === restored && restoring.error == nil)
 restoring.finishDecoding()
 
 let owned = OwnedText()
@@ -245,8 +263,8 @@ owned.text.removeAll()
 let restoredText = try NSKeyedUnarchiver.unarchivedObject(ofClass: NSMutableString.self, from: textData)
 check(restoredText as String? == "café" && !(restoredText is OwnedText))
 
-// Y15. The archived collection class is the base. Mapping it back exercises the
-// inherited initializers of the application classes with the same contents.
+// Y15. The secure read rejects the archived base if only the subclass is allowed.
+// Mapping to a subclass with explicit secure support exercises its inherited initializer.
 func inheritedCollection<T: NSObject & NSSecureCoding>(_ object: T, base: AnyClass) throws -> T {
     let data = try archive(object)
     expectError(NSCoderReadCorruptError) {
@@ -255,7 +273,9 @@ func inheritedCollection<T: NSObject & NSSecureCoding>(_ object: T, base: AnyCla
     let reader = try NSKeyedUnarchiver(forReadingFrom: data)
     reader.setClass(T.self, forClassName: NSStringFromClass(base))
     defer { reader.finishDecoding() }
-    return reader.decodeObject(of: T.self, forKey: NSKeyedArchiveRootObjectKey)!
+    guard let decoded = reader.decodeObject(of: T.self, forKey: NSKeyedArchiveRootObjectKey),
+          reader.error == nil else { fatalError("Could not decode \(T.self): \(String(describing: reader.error))") }
+    return decoded
 }
 check(try inheritedCollection(AppArray(array: ["item"]), base: NSArray.self).firstObject as? String == "item")
 check(try inheritedCollection(AppDictionary(dictionary: ["key": 8]), base: NSDictionary.self).object(forKey: "key") as? Int == 8)
