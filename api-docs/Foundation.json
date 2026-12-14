@@ -87223,7 +87223,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/failureurlpeertrust",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_failureURLPeerTrust"
     },
     {
       "name": "URLError.failureURLString",
