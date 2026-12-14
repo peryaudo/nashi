@@ -111,7 +111,8 @@ Entries of `api-docs/Foundation.json` with `"area": "Foundation/LocalizedStrings
 - When the key is not found: if `value` is `nil` or empty the answer is `key`; otherwise it is
   `value`. (The page also covers a `nil` key, which the Swift signature cannot pass.)
 - The user default `NSShowNonLocalizedStrings`, when true, makes a missed lookup log a message and
-  answer the key in upper case. The diagnostic probe enables it for one lookup and restores the prior app setting.
+  answer the key in upper case. In the tested case the simulator uppercases the supplied
+  nonempty fallback (U-K follow-up).
 
 ### `NSLocalizedString` [NSL]
 
@@ -343,6 +344,9 @@ directory's name. Lookups in `Bundle.main` only use keys no table of the probe a
 - U-K and U-D: A hit wins. A miss returns the supplied nonempty default or the key,
   including for an empty key. The explicit String initializer also uses the key when
   the documented fallback value is empty. [G:bundle_fallback] [G:string_main_defaults] [G:string_named_table]
+- U-K follow-up: With `NSShowNonLocalizedStrings` enabled, the tested miss returns
+  `DEFAULT` for the fallback `default`. The captured standard error contains no match
+  for the missing key. This observation covers standard error only. [G:bundle_missing_diagnostic]
 - U-T: Nil and empty names select the default. Case variants, names already carrying
   the extension, and missing tables miss. A nested name works. [G:table_names]
 - U-L: The selected table does not fall through by key to Base or the development
@@ -386,6 +390,9 @@ directory's name. Lookups in `Bundle.main` only use keys no table of the probe a
   [G:string_lookup_locale] [G:resource_lookup_locale]
 - U-G follow-up: When the bundle has fr-CA, fr and en tables containing the same
   key, a resource with locale fr-CA reads the fr-CA table. [G:resource_exact_region]
+- U-G follow-up: For the key present in both the fr-CA plain table and the Base
+  plural table, the fr-CA resource returns `regional %d`, which formats to
+  `regional 2`. [G:resource_base_plural_collision]
 - U-B: File URL resolution reads the fixture. A missing file URL, the tested class
   bundle and a nil Bundle in the direct initializer use the fallback. A resource
   retains a supplied file URL. A standalone description retains a non-file URL.
@@ -431,6 +438,9 @@ depend on the simulator installation.
 
 ## Not probed
 
+- Give the fr-CA plain table a different key from the Base plural table. Resolve the
+  Base-only key for fr-CA and format the result with integer argument 2 to distinguish
+  per-key precedence from selection of a single source directory for both file types.
 - Interpolated arguments remain outside the documented API surface. See docs/known-gaps.md.
 
 ## Implementation status
@@ -438,5 +448,7 @@ depend on the simulator installation.
 The target interns each distinct plural format and its rules with its own UTF-8
 storage for the process lifetime. This preserves the lookup text and lets the formatter
 distinguish a lookup result from an equal literal. ICU selects the category using
-the formatting locale. Resource coding records the actual bundle URL on the target,
+the formatting locale. The target applies directory precedence to collisions between
+the selected plain and plural tables and sends missing-string diagnostics to syslog.
+Resource coding records the actual bundle URL on the target,
 which has no iOS sandbox extension token.

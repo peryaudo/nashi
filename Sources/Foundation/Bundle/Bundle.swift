@@ -450,17 +450,28 @@ open class Bundle: NSObject {
                                   locale: Locale?) -> String {
         let name = tableName.flatMap { $0.isEmpty ? nil : $0 } ?? "Localizable"
         let fallback = value.flatMap { $0.isEmpty ? nil : $0 } ?? key
-        guard !name.hasPrefix("/"), Self.isRelativeResourcePath(name) else { return fallback }
-        let tableKey = StringTableKey(name: name, locale: locale?.identifier)
-        if !name.hasSuffix(".nocache"), let cached = stringTables.withLock({ $0[tableKey] }) {
-            return cached[key] ?? fallback
+        if !name.hasPrefix("/"), Self.isRelativeResourcePath(name),
+           let translation = stringTable(StringTableKey(name: name, locale: locale?.identifier))[key] {
+            return translation
+        }
+        guard UserDefaults.standard.bool(forKey: "NSShowNonLocalizedStrings") else { return fallback }
+        let message = "Missing localized string '\(key)' in table '\(name)' of bundle '\(bundlePath)'"
+        message.withCString { pointer in
+            withVaList([pointer]) { vsyslog(LOG_WARNING, "%s", $0) }
+        }
+        return fallback.uppercased()
+    }
+
+    private func stringTable(_ tableKey: StringTableKey) -> [String: String] {
+        if tableKey.name.hasSuffix(".nocache") { return loadStringTable(tableKey) }
+        if let cached = stringTables.withLock({ $0[tableKey] }) {
+            return cached
         }
         let table = loadStringTable(tableKey)
-        if name.hasSuffix(".nocache") { return table[key] ?? fallback }
         return stringTables.withLock { cache in
-            if let cached = cache[tableKey] { return cached[key] ?? fallback }
+            if let cached = cache[tableKey] { return cached }
             cache[tableKey] = table
-            return table[key] ?? fallback
+            return table
         }
     }
 
@@ -473,24 +484,28 @@ open class Bundle: NSObject {
             guard let name, Self.isRelativeResourcePath(name), !name.contains("/") else { return nil }
             return Self.child(name + ".lproj", of: location.resources)
         }
-        func read(_ suffix: String) -> [String: Any] {
-            for directory in directories {
+        func read(_ suffix: String) -> (rank: Int, entries: [String: Any])? {
+            for (rank, directory) in directories.enumerated() {
                 let path = Self.child(table.name + suffix, of: directory)
                 guard Self.isRegularFile(path) else { continue }
-                guard let data = try? Data(contentsOf: URL(fileURLWithPath: path)) else { return [:] }
+                guard let data = try? Data(contentsOf: URL(fileURLWithPath: path)) else { return (rank, [:]) }
                 // String tables use BOM-marked UTF-16 or UTF-8, apart from binary property lists.
                 if suffix == ".strings", !data.starts(with: [0xFF, 0xFE]),
                    !data.starts(with: [0xFE, 0xFF]), !data.starts(with: "bplist".utf8),
                    data.contains(0) {
-                    return [:]
+                    return (rank, [:])
                 }
-                return (try? PropertyListSerialization.propertyList(from: data, format: nil)) as? [String: Any] ?? [:]
+                let entries = (try? PropertyListSerialization.propertyList(from: data, format: nil)) as? [String: Any]
+                return (rank, entries ?? [:])
             }
-            return [:]
+            return nil
         }
 
-        var strings = read(".strings").compactMapValues { $0 as? String }
-        for (key, entry) in read(".stringsdict") {
+        let plain = read(".strings")
+        var strings = plain?.entries.compactMapValues { $0 as? String } ?? [:]
+        guard let plural = read(".stringsdict") else { return strings }
+        for (key, entry) in plural.entries {
+            if let plain, plain.rank < plural.rank, strings[key] != nil { continue }
             if let dictionary = entry as? [String: Any],
                let format = dictionary["NSStringLocalizedFormatKey"] as? String {
                 strings[key] = LocalizedPluralFormat.register(format, dictionary: dictionary)
