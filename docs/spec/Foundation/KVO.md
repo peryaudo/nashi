@@ -278,8 +278,9 @@ say `null` for visionOS.
   (`NSNumber` true / absent in the second).
 - U7. Values of an optional object property going nil → "a" → nil with `[.old, .new]`: is the
   nil value given as `NSNull` or as an absent key?
-- U8. Relative order of several observers of one key remains unspecified. The two-observer
-  probe records each observer’s deliveries in its own log under R65.
+- U8. Relative order of several observers of one key is unspecified by the documentation.
+  The two-observer probe records each observer’s deliveries in its own log under R65.
+  See the fuzzer's simulator records under “Oracle answers” for KVC assignment order.
 - U9. Registering the same observer twice with the same key path and context: one or two
   notifications per change; then one `removeObserver(_:forKeyPath:context:)`: does one remain?
 - U10. `removeObserver(_:forKeyPath:)` with two registrations of different contexts: which one
@@ -411,6 +412,11 @@ Probe IDs below refer to public goldens under `conformance/goldens/Foundation/KV
 | A7 | Overrides of `willChangeValue(forKey:)`/`didChangeValue(forKey:)` that call `super` were each called once for an explicit pair, and the observer got its one delivery. | `a7_override_calls_super` |
 | S1, S3 | Two `observe` tokens on one property each get their own handler calls; invalidating one stops only its calls. With `.new` only, a nonoptional `oldValue` is nil and the handler gets the observed object. Assigning a whole `NSArray` property through `observe` gives kind 1, the old and new arrays and nil indexes. | `s1_two_observations`, `s4_observe_new_only`, `s4_observe_array_set` |
 
+The Foundation fuzzer's simulator records in `conformance/regressions/Foundation/s0.json`
+and `s1.json` supplement U8. For two string registrations on the same key, a KVC assignment
+delivered the final notifications newest registration first. In `s1.json`, both registrations
+requested prior delivery and received the prior notifications oldest registration first.
+
 ## Not probed
 
 - Automatic notification when a dependency introduces the first registration for a key.
@@ -419,8 +425,10 @@ Probe IDs below refer to public goldens under `conformance/goldens/Foundation/KV
   Assign to the dynamic property and record each observer's new values separately. The
   implementation applies the same automatic setting to both links.
 
-- Relative order across different observers. R65 requires separate observer logs, so the
-  public probes leave relative order unspecified.
+- Relative order across observers of different key paths affected by one change. For example,
+  register one observer of a computed property and another of its dependency, then assign to
+  the dependency. The public two-observer probe uses separate logs, and the fuzzer records above
+  cover two registrations on the same key.
 - Delivery after a string observer has deallocated with a registration still active. B7
   requires removing it first. A process probe would distinguish delivery failure from survival.
 - Indexed changes with an unnamed change kind or indexes outside the relationship bounds.

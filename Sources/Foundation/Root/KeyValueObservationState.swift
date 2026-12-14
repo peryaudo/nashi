@@ -470,7 +470,7 @@ internal func endKVO(_ object: NSObject, _ key: NSString) {
         }
         return (registration, change)
     }
-    for (registration, change) in completed {
+    for (registration, change) in completed.reversed() {
         registration.send(change)
     }
 }
