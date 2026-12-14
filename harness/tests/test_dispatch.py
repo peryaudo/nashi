@@ -1023,10 +1023,15 @@ class FixStartTest(Scratch):
 
 class FlowCommandTest(Scratch):
     def test_flow_command_timeout_kills_the_group_and_reaps_the_leader(self):
-        with patch.object(sys, "path", [os.path.join(self.root, "harness"), *sys.path]):
+        with (patch.object(sys, "path", [os.path.join(self.root, "harness"), *sys.path]),
+              patch.object(sys, "dont_write_bytecode", True),
+              patch.dict(sys.modules),
+              patch.dict(os.environ, scratch_env(), clear=True)):
+            for helper in ("flow_common", "checkout_env", "holdout_names"):
+                sys.modules.pop(helper, None)
             module = self.load_script("harness/run-flow")
-        with patch.dict(os.environ, scratch_env(), clear=True):
             driver = module.Driver("fix", ITEM)
+            driver.load()
         driver.run_dir.mkdir(parents=True)
         child = Mock(pid=1234)
         child.wait.side_effect = [subprocess.TimeoutExpired("demo", 8 * 3600), -signal.SIGKILL]
