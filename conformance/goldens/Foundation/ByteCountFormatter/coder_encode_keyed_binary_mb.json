@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteCountFormatter/coder_encode_keyed_binary_mb",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["Bool NSNoAdaptive true", "Int32 NSKBSize 3", "Int32 NSUnits 4"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "188a993833d69182585a8374da97c8b8e7867d4e0e16fb19ee02f6a893558b87"
+}

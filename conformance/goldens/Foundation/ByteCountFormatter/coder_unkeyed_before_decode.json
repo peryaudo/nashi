@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/ByteCountFormatter/coder_unkeyed_before_decode",
+  "records": [
+    {
+      "key": "keyed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "1.6 MB"
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b778e78665a103cd768f4730baabdd58dbf7b805c1afddbdc88917b7738b9b9a"
+}
