@@ -494,6 +494,7 @@ def python_read_cases():
         ('print("tools/check".replace("a", "b"))', ""),
         ('import os; os.replace("tools/check", "temp")', harness_reason),
         ('from pathlib import Path; Path("tools/check").replace("temp")', harness_reason),
+        ('import pathlib; pathlib.Path("tools/check").replace("temp")', harness_reason),
         ('import os; os.stat("tools/check"); os.chmod("tools/check", 0o644)', harness_reason),
         ('from pathlib import Path; Path("tools/check").open("rb").read()', ""),
         ('open("tools/check", "w")', harness_reason),
@@ -546,6 +547,10 @@ def python_read_cases():
         ]
         commands.extend(substitution_cases)
         commands.extend((shlex.join(["python3", "-c", snippet]), "") for snippet in (
+            'import sys; s = sys.stdin.read(); print(s.replace("tools/check", "T"))',
+            'import sys; print(sys.argv[1].replace("harness/env.sh", "x"))',
+            'import sys; print(sys.stdin.read().replace("tools/check", "T"))',
+            'import sys; sys.stdout.write(sys.argv[1].replace("tools", "x"))',
             'from pathlib import Path; p = Path("tools/check"); print(p.read_text())',
             'import json; d = json.load(open("conformance/x.json")); print(d["tools"])',
             'import sys; from pathlib import Path; [sys.stdout.write(p.name) for p in Path("tools").iterdir()]',

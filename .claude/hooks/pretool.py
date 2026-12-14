@@ -504,18 +504,25 @@ def literal_read_path(call):
                 or isinstance(module, ast.Attribute) and module.attr == "path"
                 and isinstance(module.value, ast.Name) and module.value.id == "os" and func.attr in OS_PATH_READS):
             return call.args[0] if call.args else next((kw.value for kw in call.keywords if kw.arg == "path"), None)
-    if not isinstance(func, ast.Attribute) or not isinstance(func.value, ast.Call):
+    if not isinstance(func, ast.Attribute) or not is_path_constructor(func.value):
         return None
     path = func.value
-    constructor = path.func
-    if not (isinstance(constructor, ast.Name) and constructor.id == "Path"
-            or isinstance(constructor, ast.Attribute) and constructor.attr == "Path"
-            and isinstance(constructor.value, ast.Name) and constructor.value.id == "pathlib"):
-        return None
     if len(path.args) == 1 and not path.keywords:
         if func.attr in PATH_READS or (func.attr == "open" and len(call.args) <= 5 and read_mode(call, 0)):
             return path.args[0]
     return None
+
+
+def is_path_constructor(node):
+    match node:
+        case ast.Call(func=ast.Name(id="Path") | ast.Attribute(value=ast.Name(id="pathlib"), attr="Path")):
+            return True
+        case _:
+            return False
+
+
+def is_file_replace(receiver):
+    return is_path_constructor(receiver) or isinstance(receiver, ast.Name) and receiver.id == "os"
 
 
 def directory_base(path):
@@ -554,7 +561,7 @@ def write_operands(call):
                 or receiver.id == "os" and func.attr in OS_MUTATORS | TWO_PATH_OS_MUTATORS):
             count = 2 if func.attr in TWO_PATH_OS_MUTATORS | {"move"} else 1
             return call.args[:count] + [kw.value for kw in call.keywords if kw.arg in {"src", "dst", "path"}]
-    if func.attr == "replace" and isinstance(receiver, ast.Constant):
+    if func.attr == "replace" and not is_file_replace(receiver):
         return []
     if func.attr in {"rename", "replace"}:
         return [receiver, *call.args[:1]]
@@ -570,7 +577,7 @@ def mask_python_reads(source, legacy_write):
     try:
         tree = ast.parse(source)
     except (SyntaxError, ValueError, RecursionError):
-        return source, []
+        return (source if legacy_write else ""), []
     data = bytearray(source, "utf-8")
     offsets = [0, *(m.end() for m in re.finditer(rb"\r\n?|\n", data))]
     file_call = False
@@ -581,9 +588,8 @@ def mask_python_reads(source, legacy_write):
         func = call.func
         if isinstance(func, ast.Attribute):
             receiver = func.value
-            string_replace = (func.attr == "replace" and isinstance(receiver, ast.Constant)
-                              and isinstance(receiver.value, (str, bytes)))
-            file_call |= (not string_replace and func.attr in PATH_WRITES | {"open"}
+            file_call |= (func.attr in (PATH_WRITES - {"replace"}) | {"open"}
+                          or func.attr == "replace" and is_file_replace(receiver)
                           or isinstance(receiver, ast.Name) and receiver.id == "shutil")
         elif isinstance(func, ast.Name):
             file_call |= func.id == "open"
