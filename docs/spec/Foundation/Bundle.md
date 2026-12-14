@@ -225,8 +225,21 @@ bundle with `init(path:)` or `init(url:)`, and remove the directory at the end. 
 - for `Bundle.main` and `init(for:)` only what the probe app fixes: the identifier, the relation
   of each path to `bundlePath` (the suffix after it), whether `infoDictionary` holds a key.
 
-A call that may end the process (a non-file URL, a malformed input) is a probe of its own with a
-sibling that differs only in that input and returns normally.
+## Ended the process
+
+The Foundation/Bundle oracle run `001797231333244-2c09c96a` observed these terminations:
+
+- `Bundle(url:)` raised an invalid-argument exception when given `https://example.com/x`.
+  The initializer has no existing bundle receiver and requires a file URL. The public probes
+  check the input's file-URL status before calling the initializer and exercise a file URL for
+  an existing directory named `x` under the temporary fixture.
+- The identifier probe raised an invalid-argument exception while constructing or inspecting a
+  `Bundle` for an existing `Sample.bundle` directory whose `Info.plist` contains only the
+  integer `CFBundleIdentifier` value `42`. The probe called `Bundle(path:)` and then attempted
+  to read `infoDictionary` and `bundleIdentifier`. The result does not isolate the call.
+  When supplying `CFBundleIdentifier`, use a property-list string. The public probes verify
+  the malformed value's type before constructing a bundle and read `bundleIdentifier` with the
+  same digits supplied as a string.
 
 ### Probe coverage
 
@@ -256,9 +269,8 @@ Every item is "Unspecified: confirm with a probe".
 - U-C4 Reuse: two `init(path:)` calls with the same path are `===` (documented; confirm); a
   bundle from `init(path:)` and one from `init(url:)` of the same directory are `===` or not;
   after the directory is removed and made again, a new call answers the old object or a new one.
-- U-C5 `init(url:)` with a URL that is not a file URL (`https://example.com/x`): `nil`, a bundle,
-  or the process ends. With a file URL lacking the trailing slash: `bundleURL.absoluteString`
-  ends in `/` or not.
+- U-C5 With a file URL lacking the trailing slash: does `bundleURL.absoluteString` end in `/`?
+  See “Ended the process” for non-file URLs.
 - U-C6 `init(for:)` with a class defined in the probe app: `=== Bundle.main` (documented;
   confirm). With `NSObject.self` and `NSString.self`: `bundleIdentifier` of the answer, and whether
   it is `=== Bundle.main`.
@@ -284,8 +296,9 @@ Every item is "Unspecified: confirm with a probe".
   the same content as an XML one. Tells apart `nil`, empty, the file's keys alone, and the file's
   keys plus added ones (record the added keys' names and, for string values, whether each is the
   bundle path or a fixed string).
-- U-I2 `bundleIdentifier` when `CFBundleIdentifier` is absent, is an empty string, and is a
-  number: `nil`, `""`, or a string.
+- U-I2 `bundleIdentifier` when `CFBundleIdentifier` is absent, is an empty string, or is a
+  string of digits: `nil`, `""`, or a nonempty string. See “Ended the process” for a numeric
+  property-list value.
 - U-I3 Caching: read `infoDictionary`, rewrite `Info.plist` with another identifier, read again
   from the same object and from a new `init(path:)` of the same path.
 - U-I4 `object(forInfoDictionaryKey:)` for a missing key (`nil` expected), and for a key that
