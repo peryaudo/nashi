@@ -1,0 +1,136 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""Check changed target areas for type and compile-probe coverage (ADR-0142).
+
+Compare the worktree with its merge base with main, as tools/check does. An area
+is selected by a new target listing or an entry added, changed, moved or removed.
+The check examines all current entries of a selected area for missing compile
+probe references, and all its member entries for type metadata left incomplete.
+"""
+import argparse
+from collections import defaultdict
+from pathlib import Path
+import runpy
+import subprocess
+import sys
+from types import SimpleNamespace
+from urllib.parse import urlsplit
+
+coverage = SimpleNamespace(**runpy.run_path(str(Path(__file__).with_name("api-coverage"))))
+judge = coverage.judge
+TYPE_KINDS = {"actor", "class", "enum", "protocol", "struct", "typealias"}
+
+
+def git(*args):
+    command = ["git", *args]
+    result = subprocess.run(command, capture_output=True)
+    if result.returncode:
+        message = result.stderr.decode("utf-8", errors="replace").strip()
+        raise coverage.Unusable(f"{' '.join(command)} failed ({result.returncode}): {message}")
+    return result.stdout
+
+
+def listed(data, label):
+    if data is None:
+        raise coverage.Unusable(f"{label} is missing")
+    return set(judge.parse_target_areas(coverage.decoded(data, label)))
+
+
+def json_value(value):
+    """A hashable JSON value that preserves the types of scalars."""
+    if isinstance(value, dict):
+        return frozenset((key, json_value(item)) for key, item in value.items())
+    if isinstance(value, list):
+        return tuple(map(json_value, value))
+    return type(value), value
+
+
+def entries_by_area(entries):
+    areas = defaultdict(set)
+    for entry in entries:
+        areas[entry["area"]].add(json_value(entry))
+    return areas
+
+
+def documentation_page(entry):
+    url = entry.get("url")
+    if not isinstance(url, str) or not url:
+        raise coverage.Unusable(f"{entry['area']}: {entry['name']} has no valid url")
+    page = urlsplit(url)
+    return (page.scheme == "https" and page.netloc == "developer.apple.com"
+            and page.path.startswith("/documentation/"))
+
+
+def findings(module, entries, areas):
+    types = defaultdict(list)
+    for entry in entries:
+        if entry["kind"] in TYPE_KINDS:
+            types[entry["name"]].append(entry)
+    failures = set()
+    for entry in entries:
+        area, name = entry["area"], entry["name"]
+        if area not in areas:
+            continue
+        owner = name.partition("(")[0].rpartition(".")[0]
+        for parent in types.get(owner, ()):
+            if parent["area"] == f"{module}/TypeIndex":
+                failures.add(f"{area}: {owner} type entry is still in {parent['area']}")
+            if parent.get("membersTranscribed") is False:
+                failures.add(f"{area}: {owner} type entry has membersTranscribed false")
+        if coverage.is_current(entry) and documentation_page(entry) and not entry.get("compileProbe"):
+            failures.add(f"{area}: {name} has no compile probe")
+    return failures
+
+
+def check(root):
+    base = git("merge-base", "main", "HEAD").decode("ascii").strip()
+    targets = listed(coverage.read(root, judge.TARGET_AREAS_FILE, judge.TARGET_AREAS),
+                     judge.TARGET_AREAS)
+    added = targets - listed(git("show", f"{base}:{judge.TARGET_AREAS}"), f"{base}:{judge.TARGET_AREAS}")
+    changed = (set(git("diff", "--no-renames", "--name-only", "-z", base, "--", "api-docs/").split(b"\0"))
+               | set(git("ls-files", "--others", "--exclude-standard", "-z", "--", "api-docs/").split(b"\0")))
+    old_modes = {}
+    for record in git("ls-tree", "-z", base, "api-docs/").split(b"\0"):
+        if record:
+            metadata, path = record.split(b"\t", 1)
+            old_modes[path] = metadata.split()[0]
+    failures = set()
+    for module in sorted({area.split("/")[0] for area in targets}):
+        path = f"api-docs/{module}.json"
+        key = path.encode()
+        modified = any(name.lower() == key.lower() for name in changed)
+        selected = {area for area in added if area.startswith(module + "/")}
+        if not modified and not selected:
+            continue
+        entries = coverage.load_symbols(root, module)
+        if modified:
+            before = []
+            if key in old_modes:
+                label = f"{base}:{path}"
+                if old_modes[key] not in (b"100644", b"100755"):
+                    raise coverage.Unusable(f"{label} is not a regular file")
+                before = coverage.parse_symbols(git("show", label), module, label)
+            old, new = entries_by_area(before), entries_by_area(entries)
+            selected.update(area for area in (old.keys() | new.keys()) & targets
+                            if old.get(area) != new.get(area))
+        failures.update(findings(module, entries, selected))
+    return failures
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", required=True, help="check the current worktree")
+    parser.parse_args()
+    try:
+        root = git("rev-parse", "--show-toplevel").decode("utf-8").rstrip("\n")
+        failures = check(root)
+    except (coverage.Unusable, judge.ConformError, OSError, ValueError, RecursionError) as error:
+        print(f"api-docs-check: {error}", file=sys.stderr)
+        return 2
+    for failure in sorted(failures):
+        print(f"api-docs-check: {failure}", file=sys.stderr)
+    return int(bool(failures))
+
+
+if __name__ == "__main__":
+    sys.exit(main())

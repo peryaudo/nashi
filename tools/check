@@ -43,7 +43,7 @@ BASH_CHECK = "bash -n "
 # The checkout-local worker uses these commands and phase() for harness/preland-lints.
 INTEGRITY, LICENSE, SIMILARITY = PRELAND_LINTS = ("tools/lint-integrity", "tools/license-check", "tools/thirdparty-similarity")
 LINT = ["harness/adr-purpose", "tools/claudemd-check", INTEGRITY, LICENSE, "tools/hook-test", "tools/gen-registry --check",
-        "tools/conform --target-areas", "tools/conform --goldens", "tools/clone-apps --check", "tools/readme-check",
+        "tools/conform --target-areas", "tools/api-docs-check --check", "tools/conform --goldens", "tools/clone-apps --check", "tools/readme-check",
         "harness/holdout-names-check", SIMILARITY]
 # The self-tests of the tools and judges, run when a path of TOOL_PATHS changed.
 TOOL_PATHS = re.compile(r"(tools/|harness/|\.claude/|Makefile|conformance/ProbeKit/|oracle/|fuzz/)")
@@ -51,7 +51,8 @@ TOOL_PATHS = re.compile(r"(tools/|harness/|\.claude/|Makefile|conformance/ProbeK
 # Nashi target is built from and the tools that build it.
 UNIT_PATHS = re.compile(r"(Sources/|ThirdParty/|toolchain/|conformance/ProbeKit/|oracle/OracleHost/|tools/api-usage/"
                         r"|tools/swift-decls/|tools/build$|tools/check$|harness/env\.sh$|Package\.(swift|resolved)$)")
-TOOL_TESTS = ["python3 -B tools/api-usage/Tests/test_coverage.py", "tools/gen-registry --self-test", "tools/clone-apps --self-test", "conformance/ProbeKit/check-suites --self-test",
+TOOL_TESTS = ["python3 -B tools/api-usage/Tests/test_coverage.py", "python3 -B harness/tests/test_api_docs_check.py",
+              "tools/gen-registry --self-test", "tools/clone-apps --self-test", "conformance/ProbeKit/check-suites --self-test",
               "python3 harness/tests/test_api_docs_merge.py", "python3 harness/tests/test_lines_merge.py", "python3 harness/tests/test_appends_merge.py", "python3 harness/tests/test_adr_number.py", "python3 harness/tests/test_adr_purpose.py", "python3 harness/tests/test_long_run.py", "python3 harness/tests/test_next_work.py", "python3 harness/tests/test_oracle_goldens.py", "python3 harness/tests/test_findings_holdout.py", "python3 harness/tests/test_holdout_names_check.py", "python3 harness/tests/test_r2_exists.py", "python3 harness/tests/test_quarantined_probe_repair.py", "python3 harness/tests/test_thirdparty_similarity.py", "python3 harness/tests/test_dispatch.py", "python3 harness/tests/test_profiler.py",
               "python3 harness/tests/test_role_handoffs.py", "python3 harness/tests/test_flaky_tests.py", "python3 harness/tests/test_flaky_loop.py",
               "python3 -B harness/tests/test_module_cache.py",

@@ -138,6 +138,11 @@ def load_symbols(root, module):
     data = read(root, ("api-docs", module + ".json"), what)
     if data is None:
         raise Unusable("%s does not exist" % what)
+    return parse_symbols(data, module, what)
+
+
+def parse_symbols(data, module, what):
+    """Validate the document independently of where its bytes came from."""
     document = parsed(data, what)
     if type(document) is not dict or document.get("module") != module or type(document.get("symbols")) is not list:
         raise Unusable("%s must be an object with \"module\": \"%s\" and the array \"symbols\"" % (what, module))
