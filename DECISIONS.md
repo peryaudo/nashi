@@ -1265,3 +1265,21 @@ M0 was recorded complete on 2026-11-23 (cycle 1): `make build` and `make check` 
 - Decision: the third case goes with the second: the probe stays as it is, fails to compile on the target until the module exists, and is named in `docs/known-gaps.md` with the module. The goal of `Combine/FoundationIntegration` names the three probes; the goal changed, so the item starts from its first phase. Scheduling in the built-in modes is covered by the area's other probes. A CoreFoundation module is not queued for three probes; the completion check of the milestone reads the line.
 - Rejected: deleting the three probes (§2.3.3; they have goldens); a `CoreFoundation` module with the one function now (a module and a `Package.swift` change for a setup call); queueing the item again unchanged.
 - Not verified: nothing was run; that Foundation offers no public way to add a common mode is the probe author's finding and the planner's knowledge of the documentation, not a fresh reading of it.
+
+## ADR-0222 — Keep application defaults out of the visible preferences plist
+
+- Date: 2026-12-14.
+- Purpose: reproduce the observed application and suite preference files while preserving
+  application defaults across Nashi launches.
+- Situation: the UserDefaults memo's U22 cites `storage_application` and
+  `storage_application_location`. The simulator exposes a synchronized application write in
+  the persistent domain. The visible bundle-identifier plist decodes without the new key, and
+  the bounded preferences scan finds no plist containing it. The suite probe finds its write in
+  the visible suite plist.
+- Decision: apply PROMPT.md §3 and match those file observations. Keep the visible application
+  plist as a binary dictionary and back application-domain values with a separate binary plist
+  in the sandbox's `SystemData/Preferences`. Keep suite values in `Library/Preferences`.
+- Rationale: the scan does not identify the simulator's backing store. A sandbox-private
+  Nashi path preserves persistent settings and leaves the observed preferences files intact.
+- Rejected alternatives: putting application writes into the visible plist, which disagrees
+  with the oracle, and keeping them only in memory, which would lose settings on relaunch.

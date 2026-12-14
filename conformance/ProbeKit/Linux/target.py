@@ -27,6 +27,7 @@ What is built, into --out, which is created or emptied of what an earlier run of
                                                             below include/ and lib/ the module
                                                             ProbeStage made of them
     bin/ProbeHost                                           Host/main.swift
+    bin/Info.plist                                          the host bundle identifier
     self-check/                                             the launches of the self-probes
     flags.json                                              --flags with the search paths of
                                                             ProbeKit added, written last
@@ -43,6 +44,7 @@ not end as written; 2 for a wrong command line. What failed is on standard error
 import argparse
 import json
 import os
+import plistlib
 import shutil
 import stat
 import subprocess
@@ -232,6 +234,8 @@ def build(flags_path, out, kit, timeout, host=None):
     command([flags["swiftc"], "-target", flags["triple"], "-swift-version", SWIFT_VERSION, "-module-name", "ProbeHost", "-Onone",
              *flags["swiftc_flags"], os.path.join(kit, "Linux", "Host", "main.swift"), "-o", os.path.join(out, "bin", "ProbeHost"), *flags["link_flags"]],
             timeout, "the build of the probe host for %s" % flags["triple"])
+    with open(os.path.join(out, "bin", "Info.plist"), "wb") as f:
+        plistlib.dump({"CFBundleIdentifier": "org.nashi.ProbeHost"}, f)
     try:
         made.self_check(own, token, timezone, without)
     except runner.Stop as stop:

@@ -333,6 +333,9 @@ private struct DefaultsStore {
     private let directory = DefaultsStore.home
         .appendingPathComponent("Library", isDirectory: true)
         .appendingPathComponent("Preferences", isDirectory: true)
+    private let applicationDirectory = DefaultsStore.home
+        .appendingPathComponent("SystemData", isDirectory: true)
+        .appendingPathComponent("Preferences", isDirectory: true)
     private var domains: [String: [String: Any]] = [:]
     private(set) var pending: Set<String> = []
     var registration: [String: Any] = [:]
@@ -343,7 +346,7 @@ private struct DefaultsStore {
         return list as? [String: Any] ?? [:]
     }
 
-    private func file(for name: String) -> URL {
+    private func file(for name: String, in directory: URL) -> URL {
         let filename = name.replacingOccurrences(of: "%", with: "%25")
             .replacingOccurrences(of: "/", with: "%2F")
             .replacingOccurrences(of: "\u{0}", with: "%00")
@@ -352,7 +355,8 @@ private struct DefaultsStore {
 
     mutating func domain(_ name: String) -> [String: Any] {
         if let cached = domains[name] { return cached }
-        let values = Self.read(file(for: name))
+        let storage = name == Self.application ? applicationDirectory : directory
+        let values = Self.read(file(for: name, in: storage))
         domains[name] = values
         return values
     }
@@ -367,8 +371,19 @@ private struct DefaultsStore {
         guard pending.contains(name), let values = domains[name] else { return }
         do {
             let bytes = try PropertyListSerialization.data(fromPropertyList: values, format: .binary, options: 0)
-            try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-            try bytes.write(to: file(for: name), options: .atomic)
+            let manager = FileManager.default
+            let storage = name == Self.application ? applicationDirectory : directory
+            try manager.createDirectory(at: storage, withIntermediateDirectories: true)
+            if name == Self.application {
+                // The visible app plist exists without the new settings (U22, ADR-0222).
+                let visible = file(for: name, in: directory)
+                if !manager.fileExists(atPath: visible.path) {
+                    let empty = try PropertyListSerialization.data(
+                        fromPropertyList: [String: Any](), format: .binary, options: 0)
+                    try empty.write(to: visible, options: .atomic)
+                }
+            }
+            try bytes.write(to: file(for: name, in: storage), options: .atomic)
             pending.remove(name)
         } catch {
             // Keep the in-memory values and retry on synchronize().

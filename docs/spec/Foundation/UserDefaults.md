@@ -82,10 +82,9 @@ name `NSUserDefaults`. The two members unavailable on iOS retain unimplemented b
 
 Probes that locate the app's files read `Bundle.main.bundleIdentifier` and `NSHomeDirectory()`;
 on the target they depend on the Foundation/Bundle and Foundation/SandboxDirectories areas.
-The target probe host needs main-bundle metadata with a bundle identifier. The host builder in
-`conformance/ProbeKit/Linux/target.py` emits `bin/ProbeHost` without an Info.plist. Supplying
-that metadata belongs in the host setup. It lets the probes obtain the actual application
-domain through `Bundle.main.bundleIdentifier` and use the same calls and record fields as on iOS.
+The target host builder in `conformance/ProbeKit/Linux/target.py` emits an Info.plist next to
+`bin/ProbeHost` so probes obtain the application domain through `Bundle.main.bundleIdentifier`
+on both platforms.
 
 ### Not in this area
 
@@ -384,8 +383,9 @@ Probe names below are relative to the public Foundation/UserDefaults area.
   from the location described in D28 for the tested write. After successful synchronization,
   `storage_application_location` reads its marker from the persistent domain and completes a
   bounded scan of `Library/Preferences` with no matching property-list dictionaries. The scan
-  does not establish which storage, if any, a fresh launch reads. Nashi currently writes the key
-  to the bundle-identifier plist (D28).
+  does not establish which storage, if any, a fresh launch reads. Nashi keeps the visible
+  bundle-identifier plist and saves application settings separately in its sandbox-private
+  store. Suite settings go to their plists in `Library/Preferences` (ADR-0222).
 - U23. `object_copy` records an immutable copy of the array and shared identity across reads.
 - D22 (replacement). `persistent_replacement_synchronized` records that, after synchronizing,
   the named suite initially has no persistent domain, the first write exposes both keys, and a

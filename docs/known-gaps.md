@@ -303,16 +303,9 @@ Public probes whose golden the toolchain's Foundation does not match on Linux (F
 
 ## Foundation on the target (for `M4/probe-stage-on-target`)
 
-- 2026-12-14 `Foundation/UserDefaults` is listed in `conformance/TARGET_AREAS.txt`. The target
-  probe executable supplies no main-bundle identifier, which blocks the application-domain
-  assertions in `forced_keys`, `persistent_app_after_removal`, `persistent_names`,
-  `storage_application`, `storage_application_location`, `suite_init_bundle`, `suite_search`,
-  and `volatile_app`.
-  The expanded `storage_application` golden finds the written value in the persistent domain
-  before and after synchronization. The bundle-identifier plist decodes successfully and
-  contains no entry for the new key at either point. The bounded `storage_application_location`
-  scan finds no property-list dictionary containing the synchronized marker. Nashi currently
-  writes application settings to the bundle-identifier plist.
+- 2026-12-14 `Foundation/UserDefaults`: the application storage probes establish which
+  files expose the synchronized value during the writer launch. An oracle writer and fresh
+  reader in the same sandbox are still needed to establish cross-launch behavior (ADR-0222).
 
 - 2026-12-14 `Foundation/Bundle` (listed in `conformance/TARGET_AREAS.txt`): the public probe `class_bundle_uikit_identifier` names `UIView`, which Nashi's UIKit declares in M5; it stays unchanged and fails to compile on the target until then, and every other public probe of the area is expected to pass there. Its golden records the identifier `com.apple.UIKitCore` (memo A-C9).
 - 2026-11-30 `M4/foundation-value-types` (ADR-0041): Nashi's `Foundation` for the target now exports swift-foundation (`Data`, `Date`, `URL`, `URLComponents`, `TimeZone`, `Locale`, `Calendar`, `JSONEncoder`, `JSONDecoder`, the property-list coders, `UUID`, `Decimal`, `IndexPath`, `AttributedString`, the format styles, `FileManager`, `ProcessInfo`) and the C library. Not yet provided, each checked by compiling `import Foundation` and the name for the target:

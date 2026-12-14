@@ -10,6 +10,7 @@ Run by `tools/conform --selftest`, and so by `make check`.
 """
 import json
 import os
+import plistlib
 import shutil
 import subprocess
 import sys
@@ -210,6 +211,11 @@ class Step(Scratch):
         self.assertIn("target.py: the self-probe run_loop is not run: it needs the source set main-queue", lines)
         self.assertEqual(lines[-1], "target.py: OK aarch64-nashi-linux-gnu: ProbeKit (core, run-loop) and the probe host are built, and 6 self-probes ended as written: "
                                     "crash, environment, modules, ok, timeout, trap")
+
+    def test_target_host_has_main_bundle_metadata(self):
+        self.build()
+        with open(os.path.join(self.out, "bin", "Info.plist"), "rb") as f:
+            self.assertEqual(plistlib.load(f), {"CFBundleIdentifier": "org.nashi.ProbeHost"})
 
     def test_each_architecture_is_built_for_the_triple_the_flags_name(self):
         # The step takes the triple from flags.json, which build-frameworks writes for the machine:
