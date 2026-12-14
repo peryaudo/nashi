@@ -1287,7 +1287,8 @@ def record_rejection(event, role, message):
         inp = event.get("tool_input")
         command = inp.get("command") if tool == "Bash" and isinstance(inp, dict) else None
         # A command can name a probe without naming its path.
-        if (is_implementer(role) and is_implementer(os.environ.get("NASHI_ROLE"))
+        command_roles = {"implementer", PLANNER, HARNESS_MONITOR}
+        if (role in command_roles and os.environ.get("NASHI_ROLE") in command_roles
                 and "§7.4" not in message and "holdout" not in message.casefold()):
             cwd = event.get("cwd")
             cwd = cwd if isinstance(cwd, str) and cwd else ROOT

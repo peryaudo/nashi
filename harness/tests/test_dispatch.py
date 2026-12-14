@@ -5459,8 +5459,8 @@ class DispatcherWatchTest(Scratch):
                                 capture_output=True, text=True, env=env, timeout=5)
         self.assertEqual(result.returncode, 2, result.stderr)
         rejection, = self.events()
-        self.assertEqual((rejection["event"], rejection["session"]), ("monitor-hook-rejection", session))
-        self.assertNotIn("command", rejection)
+        self.assertEqual((rejection["event"], rejection["session"], rejection["command"]),
+                         ("monitor-hook-rejection", session, command))
 
         work = {"listed": [], "stuck": []}
         loop = self.dispatcher.Loop()
@@ -5473,7 +5473,7 @@ class DispatcherWatchTest(Scratch):
         self.assertEqual(notification["event"], "dispatcher-alarm")
         self.assertEqual(notification["alarm"], {
             "kind": "monitor-hook-rejection", "subject": rejection["rejection_id"],
-            "evidence": {"session": session, "tool": "Bash", "t": rejection["t"],
+            "evidence": {"session": session, "tool": "Bash", "command": command, "t": rejection["t"],
                          "role": "harness-monitor", "item": None, "message": rejection["message"]},
         })
         request, = loop.inbox()
@@ -5512,6 +5512,13 @@ class DispatcherWatchTest(Scratch):
         for record in (broad, direct, other_rule):
             self.assertNotIn("command", record)
             self.assertNotIn(HELD, json.dumps(record))
+
+    def test_planner_hook_records_safe_command(self):
+        command = "git push origin main"
+        result = self.worker_hook(command, role="planner")
+        self.assertEqual(result.returncode, 2, result.stderr)
+        record, = self.events()
+        self.assertEqual((record["role"], record["command"]), ("planner", command))
 
     def test_worker_hook_withholds_bare_names_for_roles_with_holdout_access(self):
         synthetic_name = "synthetic_probe_identifier"
