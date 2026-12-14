@@ -710,10 +710,10 @@ a fresh formatter's object archive in `coding_round_trip_settings`.
 
 ## Not probed
 
-- A keyed archive supplied to `init(coder:)` with an unrecognized integer in the
-  `formattingContext` attribute, such as 265 or `Int.max`. A keyed coder can supply these
-  integers and record whether initialization succeeds and the decoded public raw value.
-  Nashi uses `.unknown` for an unrecognized integer.
+- The full integer conversion rule for the archived `formattingContext` in `init(coder:)`.
+  Supply 65,796 and 4,294,967,556, which have the same low 16 bits as 260 and differ in
+  their low 32 bits. Record initialization success and the decoded context's public raw
+  value. The current implementation narrows to 32 bits before looking up the context.
 - The text of `localizedString(from:dateStyle:timeStyle:)` and of a relative phrase such as the
   one for tomorrow: they depend on the current locale, time zone, and date (PROMPT.md §7.1).
 - The defaults of `locale`, `timeZone`, and `calendar` as values, for the same reason; only the
@@ -936,7 +936,7 @@ Not probed (R62):
   flag, and one that sets the format, the flag, then `false`, each recording the text, settle
   them.
 
-On 2026-12-14, `make conform FILTER=Foundation/DateFormatter` reported 495 of 495 public
+On 2026-12-14, `make conform FILTER=Foundation/DateFormatter` reported 496 of 496 public
 probes passing on the Nashi target, including all six original coding round trips and the
 normalized archive layout. The object `getObjectValue(_:for:range:)` stores is the `Date`
 bridged to the target's `NSDate`.

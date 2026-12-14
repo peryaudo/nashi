@@ -346,7 +346,8 @@ private extension DateFormatter {
                 settings.timeStyle = style
             }
             if let raw = attributes["formattingContext"] as? Int {
-                settings.assignedFormattingContext = contexts.first { archivedContext($0) == raw } ?? .unknown
+                let context = Int(Int32(truncatingIfNeeded: raw))
+                settings.assignedFormattingContext = contexts.first { archivedContext($0) == context } ?? .unknown
             }
             if let raw = attributes["formatterBehavior"] as? UInt, let behavior = Behavior(rawValue: raw) {
                 settings.formatterBehavior = DateFormatter.stored(behavior)
