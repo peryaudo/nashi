@@ -649,6 +649,10 @@ if args[0] == "sandbox":
 assert args[0] == "exec" and args[args.index("-s") + 1] == "workspace-write"
 assert [args[index + 1] for index, arg in enumerate(args) if arg == "--add-dir"] == expected_roots
 assert [args[i + 1] for i, arg in enumerate(args) if arg == "--disable"] == ["code_mode", "code_mode_only"]
+# Simulate a host configured for human approval in a noninteractive session.
+if 'approval_policy="never"' not in args:
+    print("Human approval is unavailable in codex exec", file=sys.stderr)
+    sys.exit(0)
 assert "--dangerously-bypass-approvals-and-sandbox" not in args
 assert args[args.index("-m") + 1] == "test-implementer-model"
 assert "--output-schema" in args and "--json" in args
