@@ -108411,7 +108411,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlcache/getcachedresponse(for:completionhandler:)",
-      "area": "Foundation/URLCache"
+      "area": "Foundation/URLCache",
+      "compileProbe": "Foundation/URLCache/compile_URLCache_getCachedResponse_for_completionHandler"
     },
     {
       "name": "URLCache.cachedResponse(for:)",
@@ -108428,7 +108429,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlcache/getcachedresponse(for:completionhandler:)",
-      "area": "Foundation/URLCache"
+      "area": "Foundation/URLCache",
+      "compileProbe": "Foundation/URLCache/compile_URLCache_cachedResponse_for_dataTask"
     },
     {
       "name": "URLCache.storeCachedResponse(_:for:)",
@@ -108445,7 +108447,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlcache/storecachedresponse(_:for:)-8uq91",
-      "area": "Foundation/URLCache"
+      "area": "Foundation/URLCache",
+      "compileProbe": "Foundation/URLCache/compile_URLCache_storeCachedResponse_for_dataTask"
     },
     {
       "name": "URLCache.removeCachedResponse(for:)",
@@ -108480,7 +108483,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlcache/removecachedresponse(for:)-1zwp6",
-      "area": "Foundation/URLCache"
+      "area": "Foundation/URLCache",
+      "compileProbe": "Foundation/URLCache/compile_URLCache_removeCachedResponse_for_dataTask"
     },
     {
       "name": "URLCache.removeCachedResponses(since:)",
