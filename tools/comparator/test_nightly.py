@@ -325,6 +325,12 @@ class Record(Case):
 
 
 class Nightly(unittest.TestCase):
+    def test_worktree_status_failure_does_not_expose_its_input_path(self):
+        command = nightly()
+        with mock.patch.object(command.subprocess, "run", return_value=subprocess.CompletedProcess([], 128, "", SECRET)):
+            with self.assertRaisesRegex(SystemExit, r"^nightly: git status failed \(status 128\)$"):
+                command.git("status", "--porcelain")
+
     def test_bad_reports_and_runner_errors_are_not_clean_runs(self):
         command = nightly()
         valid = '{"ok":true,"nightly":{"version":1,"regressed":[],"varying":[]}}'

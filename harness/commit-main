@@ -27,7 +27,9 @@ if [ -n "$nightly" ]; then
     [ "$nightly_tip" = "$main_tip" ] || {
         echo "commit-main: main advanced during the nightly" >&2; exit 1;
     }
-    dirty="$(GIT_OPTIONAL_LOCKS=0 git status --porcelain)"
+    dirty="$(GIT_OPTIONAL_LOCKS=0 git status --porcelain 2>/dev/null)" || {
+        echo "commit-main: cannot check the root tree before installing the nightly record" >&2; exit 1;
+    }
     [ -z "$dirty" ] || {
         echo "commit-main: the root tree is dirty before installing the nightly record" >&2; exit 1;
     }

@@ -36,7 +36,8 @@ DAY = 24 * 3600
 def git(*args, where=ROOT, ok=(0,)):
     done = subprocess.run(["git", "-C", where] + list(args), capture_output=True, text=True)
     if done.returncode not in ok:
-        sys.exit("nightly: git %s failed (status %d): %s" % (args[0], done.returncode, done.stderr.strip()))
+        detail = "" if args[0] == "status" else ": " + done.stderr.strip()
+        sys.exit("nightly: git %s failed (status %d)%s" % (args[0], done.returncode, detail))
     return done.stdout.strip()
 
 
