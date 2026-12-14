@@ -354,7 +354,12 @@ explicitly; no probe depends on the default locale (PROMPT.md §7.1). The oracle
   (`names_greenwich_standard_zones`).
 - U46. Whether a `switch` over `NameStyle` that lists the six cases builds without a default, and
   with only `@unknown default` (`compile_switch_NameStyle_without_default`,
-  `compile_switch_NameStyle_unknown_default`).
+  `compile_switch_NameStyle_unknown_default`). Without any further case it does not build: the
+  oracle run `001797206387634-0d2cfd6b` rejected it with the error that the switch covers the
+  known cases but the enumeration may have additional unknown values, and a note to handle them
+  with `@unknown default`. A probe that does not build records nothing, so
+  `compile_switch_NameStyle_without_default` now ends the six cases with `@unknown case _`,
+  which has no `default` keyword.
 
 ## Not probed
 
