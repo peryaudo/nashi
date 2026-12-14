@@ -7,5 +7,5 @@ func probe_Foundation_UserDefaults_dictionary_round_trip(_ r: Recorder) {
     let key = "nashi.defaults.dictionary_round_trip.value"
     defer { d.removeObject(forKey: key) }
     d.set(["k": ["v"]], forKey: key)
-    r.record("value", d.dictionary(forKey: key))
+    r.record("value", d.dictionary(forKey: key) as? [String: [String]])
 }

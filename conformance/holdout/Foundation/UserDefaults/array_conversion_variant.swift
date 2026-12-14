@@ -9,6 +9,20 @@ func probe_Foundation_UserDefaults_array_conversion_variant(_ r: Recorder) {
     let inputs: [Any] = [["other", ["k": 8]] as [Any], false]
     for (index, input) in inputs.enumerated() {
         d.set(input, forKey: key)
-        r.record(String(index), d.array(forKey: key))
+        recordDefaultsCollection(String(index), d.array(forKey: key), in: r)
     }
+}
+
+private func recordDefaultsCollection(_ key: String, _ value: Any?, in recorder: Recorder) {
+    guard let value else {
+        recorder.record(key, nil)
+        return
+    }
+    // Serialize the Foundation collection without passing bridged members to ProbeKit.
+    guard JSONSerialization.isValidJSONObject(value),
+          let data = try? JSONSerialization.data(withJSONObject: value, options: .sortedKeys) else {
+        recorder.record(key, "invalid JSON collection")
+        return
+    }
+    recorder.record(key, String(decoding: data, as: UTF8.self))
 }

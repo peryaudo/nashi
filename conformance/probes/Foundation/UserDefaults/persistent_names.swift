@@ -10,7 +10,7 @@ func probe_Foundation_UserDefaults_persistent_names(_ r: Recorder) {
     }
     let key = "nashi.defaults.persistent-names"
     defer { d.removeObject(forKey: key) }
-    r.record("before", d.persistentDomainNames().contains { $0 as? String == app })
+    r.record("before", d.persistentDomain(forName: app)?[key] as? Int)
     d.set(7, forKey: key)
-    r.record("after", d.persistentDomainNames().contains { $0 as? String == app })
+    r.record("after", d.persistentDomain(forName: app)?[key] as? Int)
 }

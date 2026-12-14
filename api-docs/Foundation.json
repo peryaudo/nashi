@@ -111762,7 +111762,7 @@
       "kind": "init",
       "declaration": "convenience init?(user username: String)",
       "availability": {
-        "iOS": "2.0",
+        "iOS": null,
         "iPadOS": "2.0",
         "macCatalyst": "2.0",
         "macOS": null,
@@ -111772,7 +111772,6 @@
       },
       "deprecated": true,
       "deprecatedAt": {
-        "iOS": "7.0",
         "iPadOS": "7.0",
         "macCatalyst": "7.0",
         "tvOS": "9.0",
@@ -111780,8 +111779,7 @@
         "watchOS": "2.0"
       },
       "url": "https://developer.apple.com/documentation/foundation/userdefaults/init(user:)",
-      "area": "Foundation/UserDefaults",
-      "compileProbe": "Foundation/UserDefaults/compile_init_user"
+      "area": "Foundation/UserDefaults"
     },
     {
       "name": "UserDefaults.synchronize()",
@@ -111824,7 +111822,7 @@
       "kind": "method",
       "declaration": "func persistentDomainNames() -> [Any]",
       "availability": {
-        "iOS": "2.0",
+        "iOS": null,
         "iPadOS": "2.0",
         "macCatalyst": "2.0",
         "macOS": null,
@@ -111834,7 +111832,6 @@
       },
       "deprecated": true,
       "deprecatedAt": {
-        "iOS": "7.0",
         "iPadOS": "7.0",
         "macCatalyst": "7.0",
         "tvOS": "9.0",
@@ -111842,8 +111839,7 @@
         "watchOS": "2.0"
       },
       "url": "https://developer.apple.com/documentation/foundation/userdefaults/persistentdomainnames()",
-      "area": "Foundation/UserDefaults",
-      "compileProbe": "Foundation/UserDefaults/compile_persistentDomainNames"
+      "area": "Foundation/UserDefaults"
     },
     {
       "name": "UserDefaults.completedInitialCloudSyncNotification",

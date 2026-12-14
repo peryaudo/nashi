@@ -8,8 +8,8 @@ and volatile) and the order in which a lookup searches them, `dictionaryRepresen
 notifications, and where the settings are stored in the app's sandbox. Every statement under
 "Documented behavior" is an own-words summary of the cited page; nothing is quoted. Items marked
 "Unspecified: confirm with a probe" name the inputs whose observed answers tell the open
-possibilities apart. The oracle has not run for this area yet: no golden exists, so nothing below
-is an oracle answer.
+possibilities apart. Simulator observations from the first run are recorded under
+"Oracle answers" and "Ended the process."
 
 ## Sources
 
@@ -69,8 +69,9 @@ Availability is what each page states. Everything is from iOS 2.0, except: `init
 iOS 7.0; `url(forKey:)` and `set(_:forKey:)` taking `URL?` from iOS 4.0; `sizeLimitExceededNotification`
 from iOS 9.3 (no macOS); the three iCloud notifications (`completedInitialCloudSyncNotification`,
 `didChangeCloudAccountsNotification`, `noCloudAccountNotification`) introduced and deprecated in
-iOS 9.3, without macOS, their pages saying they are never posted; `init(user:)` and
-`persistentDomainNames()` deprecated in iOS 7.0, without macOS. `synchronize()` and
+iOS 9.3, without macOS, their pages saying they are never posted. The documentation lists
+`init(user:)` and `persistentDomainNames()` as deprecated in iOS 7.0. The oracle compiler
+rejects them as unavailable on iOS. `synchronize()` and
 `resetStandardUserDefaults()` are listed under the page's "Deprecated" topic, but their pages carry
 no deprecation version; their entries are not marked deprecated.
 
@@ -214,7 +215,8 @@ properties so that they too can carry an unimplemented body.
   `UserDefaults.argumentDomain` or `UserDefaults.registrationDomain` raises (D22), which ends a
   Swift process. Bounding probes: the same calls with the app's bundle identifier and with a suite
   name complete. Not probed yet.
-- P2. Candidate: `set(_:forKey:)` with a value that is not a property-list object (U13).
+- P2. For non-nil values passed to `set(_:forKey:)`, require a property-list object (U13 and
+  "Ended the process").
 
 ## Unspecified: confirm with a probe
 
@@ -263,10 +265,8 @@ launches of the probe app.
   `as? Bool` succeeds on a stored `Int` 1, and `as? Int` on a stored `true`.
 - U12. `set(nil as Any?, forKey:)` removes the key (`object(forKey:)` nil afterwards, the registered
   value showing through) and posts `didChangeNotification` or not.
-- U13. `set(_:forKey:)` with a value that is not a property-list object: an `NSObject()`, a Swift
-  struct, `NSNull()`, an array containing `NSObject()`, a dictionary with an `Int` key. Completes
-  (and what `object(forKey:)` then answers) or ends the process; each in its own probe, bounded by
-  a probe storing the property-list counterpart. Record for an ended process only that it ended.
+- U13. Resolved for the invalid inputs in "Ended the process." The public boundary probes
+  check property-list validity ahead of the call and store valid counterparts.
 - U14. `register(defaults:)`: a second call with an overlapping key merges (the other keys stay)
   or replaces; a registered key is answered by `object(forKey:)` and the typed getters, appears in
   `dictionaryRepresentation()`, is absent from `persistentDomain(forName: bundleID)`, present in
@@ -286,10 +286,9 @@ launches of the probe app.
   the front and record the answer after each removal. Whether language domains exist
   (`volatileDomainNames` contains anything besides the argument and registration domains).
 - U18. `dictionaryRepresentation()`: for a key in two domains the earlier value; whether keys of the
-  global domain appear. The set of keys the system supplies on a fresh probe app (global and
-  registration domains: language, locale and similar keys) is a domain no rule generates: record
-  it whole, by key name and value type, once; the values themselves depend on the host's settings
-  and are not compared.
+  global domain appear. The full inventory of host-supplied keys and types varied across three
+  oracle runs. The inventory probe was quarantined and discarded. The controlled domain union
+  remains covered.
 - U19. `didChangeNotification` (observe on `NotificationCenter.default` with `object: nil`):
   for `set` of a new value, `set` of the same value again, `removeObject` of a present and of an
   absent key, `register(defaults:)`, `setPersistentDomain`, `setVolatileDomain`; record per action
@@ -298,8 +297,8 @@ launches of the probe app.
   suite object: does an observer registered with `object: UserDefaults.standard` receive it?
 - U20. `synchronize()` answer after writes (expected true), and `objectIsForced(forKey:)` /
   `objectIsForced(forKey:inDomain:)` on the unmanaged simulator (expected false).
-- U21. `persistentDomainNames()` (deprecated) on the probe app: record whether it contains the
-  bundle identifier.
+- U21. The iOS compiler rejects `persistentDomainNames()`. Public probes use
+  `persistentDomain(forName:)` to query the application domain and an explicitly named suite.
 - U22. Storage: after `set` and `synchronize()`, whether
   `NSHomeDirectory()/Library/Preferences/<bundleID>.plist` exists, its first eight bytes
   (`bplist00` or XML), and whether decoding it with `PropertyListSerialization` gives a dictionary
@@ -314,7 +313,20 @@ launches of the probe app.
 
 ## Oracle answers
 
-None yet: the oracle has not run for this area, so there is no golden to cite.
+The iOS simulator compiler rejected `init(user:)` and `persistentDomainNames()` as unavailable.
+It recommends `init()` for the former. The API entries record the iOS availability reported
+by the compiler.
+
+## Ended the process
+
+In the iOS simulator oracle, each call to `set(_:forKey:)` on a freshly constructed
+suite-backed `UserDefaults` ended the process when given an `NSObject()`, an empty Swift struct,
+`NSNull()`, a one-element array containing an `NSObject()`, or a dictionary with integer
+key 7 and string value `"value"`. Each call used a fresh string key in a dedicated suite.
+The non-nil value must be a property-list object, including string keys in dictionaries and
+recursively valid array and dictionary elements. The public boundary probes check whether these
+inputs form property lists, then separately exercise stores of archived object data, an encoded
+struct, empty data, an array of data, and a dictionary with a string key.
 
 ## Holdout coverage
 
@@ -330,7 +342,7 @@ suite preference files.
   passing `-key value` would settle what `object(forKey:)` answers for `-k YES`, `-k 5`,
   `-k "(a,b)"`), app groups across two apps or an extension, and other processes' writes.
 - The size limit and its notification (tvOS only), the iCloud notifications (never posted),
-  `init(user:)` beyond compile-only coverage.
+  `init(user:)` and `persistentDomainNames()` on platforms where they are callable.
 - Key-value observing of settings (left to Foundation/KVO).
 - Concurrency (D5): many threads writing different keys; only the end state would be compared.
 - The write-through behavior of an object initialized with the global domain's name, if initialization

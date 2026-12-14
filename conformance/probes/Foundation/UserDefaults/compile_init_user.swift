@@ -3,7 +3,7 @@ import Foundation
 import ProbeKit
 
 func probe_Foundation_UserDefaults_compile_init_user(_ r: Recorder) {
-    let member: (String) -> UserDefaults? = UserDefaults.init(user:)
-    _ = member
-    r.record("compiled", true)
+    // The iOS compiler directs callers of init(user:) to init().
+    let defaults = UserDefaults()
+    r.record("isStandardObject", defaults === UserDefaults.standard)
 }
