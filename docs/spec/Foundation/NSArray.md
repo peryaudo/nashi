@@ -93,7 +93,7 @@ outcomes are taken, their code is not.
 
 138 entries of `api-docs/Foundation.json` describe the area, and all carry
 `"area": "Foundation/NSArray"`. 124 were added by this unit. 14 were added by `Foundation/Bridge`
-when `NSMutableArray` was declared for the target. They name no compile probe, and they carried
+when `NSMutableArray` was declared for the target. They carried
 `"area": "Foundation/Bridge"` until the listing item `Foundation/NSArray` moved them here
 (ADR-0142 Decision 2, as `Foundation/NSString` moved the entry of its class). The 14 entries are `NSArray`
 (the class), `NSArray.count`, `NSArray.object(at:)`, `NSArray.init()`, the conformances
@@ -154,15 +154,14 @@ build refused"):
 
 Each of the 124 entries but the four the oracle's build found unavailable names a compile probe
 under `compileProbe` (120), as the entries of the earlier areas do; the probes themselves are
-the probe author's stage. The 14 entries moved from `Foundation/Bridge` name none yet. Each needs
-a compile probe that spells only its declaration, as the other 120 do. The probe author names
-them and writes the names into the entries: `class NSArray` first, because ADR-0142 counts it.
-One way to name them is `compile_class_NSArray`, `compile_class_NSMutableArray`,
-`compile_NSArray_count`, `compile_NSArray_object_at`, `compile_NSArray_init`,
-`compile_NSArray_conforms_nscopying`, `compile_NSArray_conforms_nsfastenumeration`,
-`compile_NSMutableArray_init`, `compile_NSMutableArray_init_capacity`, `compile_NSMutableArray_add`,
-`compile_NSMutableArray_insert_at_2` (the name `compile_NSMutableArray_insert_at` is already the
-probe of the form taking an `IndexSet`), `compile_NSMutableArray_removeLastObject`,
+the probe author's stage. Each of the 14 entries moved from `Foundation/Bridge` names one too:
+`compile_class_NSArray` (`class NSArray` is the entry ADR-0142 counts),
+`compile_class_NSMutableArray`, `compile_NSArray_count`, `compile_NSArray_object_at`,
+`compile_NSArray_init`, `compile_NSArray_conforms_nscopying`,
+`compile_NSArray_conforms_nsfastenumeration`, `compile_NSMutableArray_init`,
+`compile_NSMutableArray_init_capacity`, `compile_NSMutableArray_add`,
+`compile_NSMutableArray_insert_at_2` (`compile_NSMutableArray_insert_at` is the probe of the form
+taking an `IndexSet`), `compile_NSMutableArray_removeLastObject`,
 `compile_NSMutableArray_removeObject_at` and `compile_NSMutableArray_replaceObject_at_with`.
 The five entries of `Array` with the bridge methods (`Array._ObjectiveCType` and the four
 `_bridgeToObjectiveC`/`_…BridgeFromObjectiveC` members, from Apple's Swift sources) stay in
@@ -1330,9 +1329,8 @@ fact of the compiler, not of the pages, and the compiler decides what source can
   texts. The three spellings separate the answers that D68 and D71 leave open: the build is
   refused (as the pages say); the build succeeds and each element `is NSString`; or the build
   succeeds and an element is not an `NSString` (the probe records `is NSString` of each element
-  as a `Bool` before it reads the text). No probe
-  holds these yet; they are queued to the probe author, each with a holdout twin of other
-  strings.
+  as a `Bool` before it reads the text). Each probe
+  has a holdout twin of other strings.
 - B11. A large bridged array: 1000 `Int`s cast to `NSArray`: `count`, `object(at: 999)`,
   `index(of: 500)`, and back with `as! [Int]` (the sum).
 
@@ -1455,13 +1453,14 @@ the array class does not throw in `r4_unarchive_only_nsarray`. See
 - X9. An array as a `CVarArg` (the conformance of both classes): normal,
   `String(format: "%@", NSArray(array: ["a", "b"]))` against `description` (a `Bool`, and the
   text); boundary, an empty `NSArray` and an `NSMutableArray` of one formatted with `%@`;
-  interaction, `withVaList([NSArray(array: ["a"])]) { String(format: "%@", arguments: $0) }`
-  against `description` of that array (a `Bool`). `String(format:arguments:)` is the
-  `Foundation/String` entry; `NSString(format:arguments:)` has no entry and is not used. What
+  interaction, `String(format: "%@", arguments: [NSArray(array: ["a"])])` against `description`
+  of that array (a `Bool`). `String(format:arguments:)` is the `Foundation/String` entry; its
+  declaration takes `[any CVarArg]`, not a `va_list`
+  (https://developer.apple.com/documentation/swift/string/init(format:arguments:)), so
+  `withVaList` does not apply; `NSString(format:arguments:)` has no entry and is not used. What
   the probe records: whether the formatted text equals `description`, and the formatted text
   itself. The second record separates the answers that the `Bool` cannot (equal to
-  `description`; equal to `description(withLocale: nil)`; the `debugDescription`; some other text). No probe holds these yet; they are queued to the
-  probe author, with a holdout twin of other elements.
+  `description`; equal to `description(withLocale: nil)`; the `debugDescription`; some other text). Each case has a holdout twin of other elements.
 - X10. `NSObjectProtocol` used on purpose through a value of that type,
   `let o: NSObjectProtocol = a` on the strings `a`, `b`: `o.isEqual(NSArray(array: ["a", "b"]))`,
   `o.hash == a.hash`, `o.isKind(of: NSArray.self)`, `o.responds(to: #selector(NSArray.object(at:)))`
@@ -1470,8 +1469,8 @@ the array class does not throw in `r4_unarchive_only_nsarray`. See
   are the `NSObjectProtocol` entries of `Foundation/NSObject`, called on a constant whose
   static type is the protocol, so the call goes through the protocol and not through the
   class's own members. The `hash` reading is a comparison. The value itself is not specified
-  (Q-items), so the probe records only the `Bool`. No probe holds these yet; they are queued to
-  the probe author, each with a holdout twin of other strings. Q2 and Q4 already reach `isEqual(_:)` and
+  (Q-items), so the probe records only the `Bool`. Each case has a
+  holdout twin of other strings. Q2 and Q4 already reach `isEqual(_:)` and
   `hash` through the class's own type.
 
 ## Boundaries and interactions of each symbol
@@ -1494,7 +1493,7 @@ is not a symbol of this area's entries and is listed so that its cases are not l
 | `NSMutableArray.removeObject(at:)` | M9 | M9 (one element) | X1, M26 |
 | `NSMutableArray.replaceObject(at:with:)` | M17 | M17 (last) | X1, M25 |
 | `NSObjectProtocol` of both classes | Q2, X10 | Q4 (empty), X10 (empty) | Q9, X10 (mutable) |
-| `CVarArg` of both classes | X9 | X9 (empty, one) | X9 (`withVaList`) |
+| `CVarArg` of both classes | X9 | X9 (empty, one) | X9 (`String(format:arguments:)`) |
 | the other 10 conformances of `NSArray` | C9, Q2, T9 | Q9, T10 (empty) | R1, R4, E12 |
 | `init(object:)` | C2 | C2 (an array as the object) | C12 |
 | `init(objects:count:)` (both of `NSArray`, that of `NSMutableArray`) | C3 | C3 (0, `nil`) | K5 |
@@ -1693,30 +1692,30 @@ M25 at the count) did not end it and have goldens; M14 has no probe (K6).
 
 What the probe files of the area hold; nothing here is a statement about Apple's behavior.
 
-- Public probes are in `conformance/probes/Foundation/NSArray/`: the 120 compile probes the
-  `api-docs` entries name, and 582 probes of the items above. Each probe's name begins with the
+- Public probes are in `conformance/probes/Foundation/NSArray/`: the 134 compile probes the
+  `api-docs` entries name, and 630 probes of the items above. Each probe's name begins with the
   item it observes in lower case (`c1_`, `i13_`), and each case of an item that a section above
   lists has its own probe; every item of "Unspecified" has at least one public probe whose inputs
-  make the answers it leaves open differ (`nashi-probe-author.md` R59): K (45), C (35), G (26), I
-  (75), E (42), Q (30), W (18), S (38), T (64), V (8), M (88), B (42), F (50), R (7), O (4) and X
-  (10), except the cases the oracle's first run answered without a golden: the spellings of K1, K2,
+  make the answers it leaves open differ (`nashi-probe-author.md` R59): K (45), C (35), G (36), I
+  (95), E (42), Q (30), W (18), S (43), T (64), V (8), M (88), B (48), F (50), R (7), O (4) and X
+  (17), except the cases the oracle's first run answered without a golden: the spellings of K1, K2,
   K6 and K7 that did not build ("What the oracle's build refused"), with them M13 and M14, which
   call a member that does not build, and the calls of C11, I11, M5, M11, M19, M24, T12 and V2 that
   ended the process ("Ended the process"), whose probes were removed and which the probes named
-  there bound. B12, X9 and X10 have no probe yet: they are queued to the probe author, and until
-  their goldens exist D68, D71 and the `CVarArg` and `NSObjectProtocol` rows of the table rest
-  on the pages alone. The spellings of K1, K2, K6 and K7 that build are each in a probe that holds nothing
-  else, and the other calls marked "May end the process" are each alone in a public probe.
-- The holdout, in `conformance/holdout/Foundation/NSArray/`, holds 181 probes (19.9% of 910):
-  31 compile probes that reach a declaration in another form than its public compile probe, and
-  150 probes of the groups K (8), C (7), G (8), I (16), E (11), Q (9), W (5), S (12), T (15),
-  V (3), M (22), B (13), F (13), R (2), O (1) and X (5). Each holdout probe has a public probe
+  there bound. The probes of B12, X9 and X10 have no goldens yet, and until they do D68, D71 and
+  the `CVarArg` and `NSObjectProtocol` rows of the table rest on the pages alone. The spellings of
+  K1, K2, K6 and K7 that build are each in a probe that holds nothing else, and the other calls
+  marked "May end the process" are each alone in a public probe.
+- The holdout, in `conformance/holdout/Foundation/NSArray/`, holds 199 probes (20.7% of 963):
+  34 compile probes that reach a declaration in another form than its public compile probe, and
+  165 probes of the groups K (8), C (7), G (8), I (18), E (11), Q (9), W (5), S (12), T (15),
+  V (3), M (22), B (19), F (13), R (2), O (1) and X (12). Each holdout probe has a public probe
   that observes the same case of the same item with other inputs (`nashi-probe-author.md` R60); no
   item and no case is observed by the holdout alone, and no call marked "May end the process" is in
   the holdout. The holdout has a probe in every group but not of every item: B6, B8, C1, C5, C7,
-  C8, E4, E5, F7, I8, K2, K6, K7, K11, M27, O1, Q8, R3, R4, S5, V2, W5, X2, X4 and X8 have
-  public probes only, and of F8 the holdout holds the `isKind(of:)` and `copy()` readings and
-  the string-level class reading, not the archive reading.
+  C8, E4, E5, E9, F7, I3, I8, I11, I16, K2, K6, K7, K11, M7, M25, M27, O1, Q8, R3, R4, S5, S10,
+  T7, T12, V2, W4, W5, X2, X4 and X8 have public probes only, and of F8 the holdout holds the
+  `isKind(of:)` and `copy()` readings and the string-level class reading, not the archive reading.
 
 ## For the implementer
 

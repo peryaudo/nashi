@@ -18840,7 +18840,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsarray",
-      "area": "Foundation/NSArray"
+      "area": "Foundation/NSArray",
+      "compileProbe": "Foundation/NSArray/compile_class_NSArray"
     },
     {
       "name": "NSArray.count",
@@ -18857,7 +18858,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsarray/count",
-      "area": "Foundation/NSArray"
+      "area": "Foundation/NSArray",
+      "compileProbe": "Foundation/NSArray/compile_NSArray_count"
     },
     {
       "name": "NSArray.object(at:)",
@@ -18874,7 +18876,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsarray/object(at:)",
-      "area": "Foundation/NSArray"
+      "area": "Foundation/NSArray",
+      "compileProbe": "Foundation/NSArray/compile_NSArray_object_at"
     },
     {
       "name": "NSArray.init()",
@@ -18891,7 +18894,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsarray/init()",
-      "area": "Foundation/NSArray"
+      "area": "Foundation/NSArray",
+      "compileProbe": "Foundation/NSArray/compile_NSArray_init"
     },
     {
       "name": "NSArray:NSCopying",
@@ -18908,7 +18912,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsarray",
-      "area": "Foundation/NSArray"
+      "area": "Foundation/NSArray",
+      "compileProbe": "Foundation/NSArray/compile_NSArray_conforms_nscopying"
     },
     {
       "name": "NSArray:NSFastEnumeration",
@@ -18925,7 +18930,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsarray",
-      "area": "Foundation/NSArray"
+      "area": "Foundation/NSArray",
+      "compileProbe": "Foundation/NSArray/compile_NSArray_conforms_nsfastenumeration"
     },
     {
       "name": "NSFastEnumeration",
@@ -27594,7 +27600,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsmutablearray",
-      "area": "Foundation/NSArray"
+      "area": "Foundation/NSArray",
+      "compileProbe": "Foundation/NSArray/compile_class_NSMutableArray"
     },
     {
       "name": "NSMutableArray.init()",
@@ -27611,7 +27618,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsmutablearray/init()",
-      "area": "Foundation/NSArray"
+      "area": "Foundation/NSArray",
+      "compileProbe": "Foundation/NSArray/compile_NSMutableArray_init"
     },
     {
       "name": "NSMutableArray.init(capacity:)",
@@ -27628,7 +27636,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsmutablearray/init(capacity:)",
-      "area": "Foundation/NSArray"
+      "area": "Foundation/NSArray",
+      "compileProbe": "Foundation/NSArray/compile_NSMutableArray_init_capacity"
     },
     {
       "name": "NSMutableArray.add(_:)",
@@ -27645,7 +27654,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsmutablearray/add(_:)",
-      "area": "Foundation/NSArray"
+      "area": "Foundation/NSArray",
+      "compileProbe": "Foundation/NSArray/compile_NSMutableArray_add"
     },
     {
       "name": "NSMutableArray.insert(_:at:)",
@@ -27662,7 +27672,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsmutablearray/insert(_:at:)-5dbx5",
-      "area": "Foundation/NSArray"
+      "area": "Foundation/NSArray",
+      "compileProbe": "Foundation/NSArray/compile_NSMutableArray_insert_at_2"
     },
     {
       "name": "NSMutableArray.removeLastObject()",
@@ -27679,7 +27690,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsmutablearray/removelastobject()",
-      "area": "Foundation/NSArray"
+      "area": "Foundation/NSArray",
+      "compileProbe": "Foundation/NSArray/compile_NSMutableArray_removeLastObject"
     },
     {
       "name": "NSMutableArray.removeObject(at:)",
@@ -27696,7 +27708,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsmutablearray/removeobject(at:)",
-      "area": "Foundation/NSArray"
+      "area": "Foundation/NSArray",
+      "compileProbe": "Foundation/NSArray/compile_NSMutableArray_removeObject_at"
     },
     {
       "name": "NSMutableArray.replaceObject(at:with:)",
@@ -27713,7 +27726,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsmutablearray/replaceobject(at:with:)",
-      "area": "Foundation/NSArray"
+      "area": "Foundation/NSArray",
+      "compileProbe": "Foundation/NSArray/compile_NSMutableArray_replaceObject_at_with"
     },
     {
       "name": "Error._domain",
