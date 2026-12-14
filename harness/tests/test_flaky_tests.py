@@ -33,7 +33,8 @@ class FlakyCheckTest(unittest.TestCase):
             path = self.root / name
             path.parent.mkdir(exist_ok=True)
             shutil.copy2(ROOT / name, path)
-        for path in ("conformance/probes", "conformance/holdout", ".claude/hooks", "harness/git-hooks"):
+        for path in ("conformance/probes", "conformance/holdout", ".claude/hooks",
+                     "harness/git-hooks", "fuzz/Combine", "fuzz/minimize/tests"):
             (self.root / path).mkdir(parents=True)
         self.list = self.root / "harness/flaky-tests.txt"
         self.list.write_text(ENTRY)
@@ -65,7 +66,7 @@ class FlakyCheckTest(unittest.TestCase):
 
         stdout = io.StringIO()
         with patch.dict(main.__globals__, phase=phase, step=lambda name: (name, 0, ""),
-                        git=lambda *args: "main" if args[0] == "symbolic-ref" else ""), \
+                        git=lambda *args, check=False: "main" if args[0] == "symbolic-ref" else ""), \
                 patch.dict("os.environ", FULL="1"), patch.object(sys, "argv", ["tools/check"]), redirect_stdout(stdout):
             status = main()
         self.assertIn(command, ran)
