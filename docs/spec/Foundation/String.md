@@ -1138,6 +1138,13 @@ Format initializers
   `Sources/Foundation/Bridge/StringFormat.swift`. NSLog supplies the argument words
   and object descriptions through callbacks. The formatter uses the vendored
   CFString adaptation for localized numbers and ICU for locale symbols.
+- The public `format_locale_long_precision` and `format_locale_long_width` goldens
+  on main each record a length of 802 in de_DE. The precision result is
+  `1,5` followed by zeros. The width result ends in `1.234,50]`.
+  The localized formatter retries with the capacity reported by ICU on overflow.
+- The public `format_locale_hex_float` golden on main records a comma for
+  de_DE and fr_FR and U+066B for ar_EG, including when `#` leaves a bare
+  radix point. The corresponding nil-locale fields use a period.
 - Width 6 on `%@` adds no padding to either two-letter string with or without
   left alignment (`format_object_width`). A final percent sign disappears
   (`format_trailing_percent`).
