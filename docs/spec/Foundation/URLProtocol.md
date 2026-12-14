@@ -232,11 +232,10 @@ Storage policy (D-policy and its case pages)
   the standing state (ADR-0227 (1)). Its current golden records `fr-CA,fr;q=0.9` without the
   placeholder, which means the leading tag was not the standing first preference when it
   ran; it was recorded in a process where an override probe had already canonicalized. A
-  golden recorded with no earlier override in the process settles it. Unspecified: confirm
-  with a probe — under the standing list, whether the leading tag is the first preferred
-  language exactly (the placeholder appears) or a reduced form of it (as `ja` for `ja-JP`
-  in the Japanese goldens); the two answers differ in whether `headers` shows
-  `<preferred language>`.
+  golden recorded with no earlier override in the process settles it. Unspecified: under the standing list, is the leading tag the first preferred language
+  exactly or a reduced form of it? The revised `canonical_base` records
+  `leadingTagMatchesPreferredLanguage` and uses `<preferred language>` in `headers` when the
+  comparison succeeds. The existing golden predates this comparison record.
 - U4. `equivalence_identical`, `equivalence_method`, `equivalence_header`, `equivalence_body` and
   `equivalence_policy` return true. `equivalence_host_case`, `equivalence_scheme_case`,
   `equivalence_root_slash` and `equivalence_relative` also return true. `equivalence_path` and

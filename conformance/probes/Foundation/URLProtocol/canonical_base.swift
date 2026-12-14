@@ -21,15 +21,18 @@ func probe_Foundation_URLProtocol_canonical_base(_ r: Recorder) {
     r.record("url", canonical.url?.absoluteString)
     r.record("method", canonical.httpMethod)
     var headers = canonical.allHTTPHeaderFields
+    var leadingTagMatchesPreferredLanguage = false
     if let key = headers?.keys.first(where: { $0.caseInsensitiveCompare("Accept-Language") == .orderedSame }),
        let value = headers?[key],
        let preferred = Locale.preferredLanguages.first {
         let end = value.firstIndex(of: ",") ?? value.endIndex
-        if value[..<end] == preferred {
+        leadingTagMatchesPreferredLanguage = value[..<end] == preferred
+        if leadingTagMatchesPreferredLanguage {
             headers?[key] = "<preferred language>" + value[end...]
         }
     }
     r.record("headers", headers)
+    r.record("leadingTagMatchesPreferredLanguage", leadingTagMatchesPreferredLanguage)
     r.record("body", canonical.httpBody.map { Array($0) })
     r.record("hasBodyStream", canonical.httpBodyStream != nil)
     r.record("cachePolicy", canonical.cachePolicy.rawValue)
