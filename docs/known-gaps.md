@@ -118,7 +118,7 @@ Public probes whose golden the toolchain's Foundation does not match on Linux (F
 
 ## Foundation/String
 
-`make conform FILTER=Foundation/String` reported **917/1063 PASS (146 FAIL)** on the Nashi target. All 477 probes listed for this area in `conformance/PASSING.txt` passed. The enabled failures below are general text differences under ADR-0155 and ADR-0156.
+`make conform FILTER=Foundation/String` reported **933/1080 PASS (147 FAIL)** on the Nashi target. None of the 496 probes listed for this area in `conformance/PASSING.txt` appeared among the failures. The enabled failures below are general text differences under ADR-0155 and ADR-0156.
 
 - `canBeConverted(to:)`. Legacy encoding repertoire and decomposed inputs.
 
@@ -202,6 +202,7 @@ Public probes whose golden the toolchain's Foundation does not match on Linux (F
   - `format_locale_grouping_swiss_unsigned`
   - `format_locale_grouping_swiss_zero_fixed`
   - `format_locale_integer_grouping_swiss`
+  - `format_locale_swiss_french_separators`
   - `format_locale_swiss_separators_french`
   - `format_locale_symbols_domain_3`
   - `format_locale_symbols_domain_4`
