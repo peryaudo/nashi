@@ -73,26 +73,38 @@ private extension AttributedStringKey {
     }
 }
 
+private enum AttributeConversion {
+    case strict
+    case omitInvalid
+
+    func convert<Value>(_ operation: () throws -> Value?) throws -> Value? {
+        switch self {
+        case .strict: return try operation()
+        case .omitInvalid: return try? operation()
+        }
+    }
+}
+
 extension AttributedString {
     public init(_ nsStr: NSAttributedString) {
-        try! self.init(nsStr, keys: foundationAttributeKeys, droppingErrors: true)
+        try! self.init(nsStr, keys: foundationAttributeKeys, conversion: .omitInvalid)
     }
 
     public init<S: AttributeScope>(_ nsStr: NSAttributedString, including scope: KeyPath<AttributeScopes, S.Type>) throws {
-        try self.init(nsStr, including: S.self)
+        try self.init(nsStr, keys: S.nashiAttributeKeyTypes())
     }
 
     public init<S: AttributeScope>(_ nsStr: NSAttributedString, including scope: S.Type) throws {
         try self.init(nsStr, keys: scope.nashiAttributeKeyTypes())
     }
 
-    private init(_ source: NSAttributedString, keys: AttributeKeyTable, droppingErrors: Bool = false) throws {
+    private init(_ source: NSAttributedString, keys: AttributeKeyTable, conversion: AttributeConversion = .strict) throws {
         let text = source.string
         var runs: [(length: Int, attributes: AttributeContainer)] = []
         var error: Error?
         source.enumerateAttributes(in: NSRange(location: 0, length: source.length)) { attributes, range, stop in
             do {
-                let container = try AttributeContainer(attributes, keys: keys, droppingErrors: droppingErrors)
+                let container = try AttributeContainer(attributes, keys: keys, conversion: conversion)
                 runs.append((range.length, container))
             } catch let caught {
                 error = caught
@@ -106,24 +118,24 @@ extension AttributedString {
 
 extension NSAttributedString {
     public convenience init(_ attrStr: AttributedString) {
-        try! self.init(attrStr, keys: foundationAttributeKeys, droppingErrors: true)
+        try! self.init(attrStr, keys: foundationAttributeKeys, conversion: .omitInvalid)
     }
 
     public convenience init<S: AttributeScope>(_ attrStr: AttributedString, including scope: KeyPath<AttributeScopes, S.Type>) throws {
-        try self.init(attrStr, including: S.self)
+        try self.init(attrStr, keys: S.nashiAttributeKeyTypes())
     }
 
     public convenience init<S: AttributeScope>(_ attrStr: AttributedString, including scope: S.Type) throws {
         try self.init(attrStr, keys: scope.nashiAttributeKeyTypes())
     }
 
-    private convenience init(_ source: AttributedString, keys: AttributeKeyTable, droppingErrors: Bool = false) throws {
+    private convenience init(_ source: AttributedString, keys: AttributeKeyTable, conversion: AttributeConversion = .strict) throws {
         let text = String(source.characters)
         let result = NSMutableAttributedString(string: text)
         var location = 0
         for run in source.runs {
             let length = source.nashiUTF16Count(in: run.range)
-            let attributes = try Dictionary(run.attributes, keys: keys, droppingErrors: droppingErrors)
+            let attributes = try Dictionary(run.attributes, keys: keys, conversion: conversion)
             if !attributes.isEmpty {
                 result.setAttributes(attributes, range: NSRange(location: location, length: length))
             }
@@ -135,25 +147,22 @@ extension NSAttributedString {
 
 extension AttributeContainer {
     public init(_ dictionary: [NSAttributedString.Key: Any]) {
-        try! self.init(dictionary, keys: foundationAttributeKeys, droppingErrors: true)
+        try! self.init(dictionary, keys: foundationAttributeKeys, conversion: .omitInvalid)
     }
 
     public init<S: AttributeScope>(_ dictionary: [NSAttributedString.Key: Any], including scope: KeyPath<AttributeScopes, S.Type>) throws {
-        try self.init(dictionary, including: S.self)
+        try self.init(dictionary, keys: S.nashiAttributeKeyTypes())
     }
 
     public init<S: AttributeScope>(_ dictionary: [NSAttributedString.Key: Any], including scope: S.Type) throws {
         try self.init(dictionary, keys: scope.nashiAttributeKeyTypes())
     }
 
-    fileprivate init(_ dictionary: [NSAttributedString.Key: Any], keys: AttributeKeyTable, droppingErrors: Bool = false) throws {
-        self.init()
-        for (name, value) in dictionary {
-            guard let key = keys[name.rawValue] else { continue }
-            do {
-                try key.read(value, into: &self)
-            } catch {
-                if !droppingErrors { throw error }
+    fileprivate init(_ dictionary: [NSAttributedString.Key: Any], keys: AttributeKeyTable, conversion: AttributeConversion = .strict) throws {
+        self = try dictionary.reduce(into: AttributeContainer()) { attributes, entry in
+            guard let key = keys[entry.key.rawValue] else { return }
+            let _: Void? = try conversion.convert {
+                try key.read(entry.value, into: &attributes)
             }
         }
     }
@@ -161,26 +170,24 @@ extension AttributeContainer {
 
 extension Dictionary where Key == NSAttributedString.Key, Value == Any {
     public init(_ container: AttributeContainer) {
-        try! self.init(container, keys: foundationAttributeKeys, droppingErrors: true)
+        try! self.init(container, keys: foundationAttributeKeys, conversion: .omitInvalid)
     }
 
     public init<S: AttributeScope>(_ container: AttributeContainer, including scope: KeyPath<AttributeScopes, S.Type>) throws {
-        try self.init(container, including: S.self)
+        try self.init(container, keys: S.nashiAttributeKeyTypes())
     }
 
     public init<S: AttributeScope>(_ container: AttributeContainer, including scope: S.Type) throws {
         try self.init(container, keys: scope.nashiAttributeKeyTypes())
     }
 
-    fileprivate init(_ container: AttributeContainer, keys: AttributeKeyTable, droppingErrors: Bool = false) throws {
-        self.init()
-        for (name, key) in keys {
-            do {
-                self[NSAttributedString.Key(name)] = try key.write(container)
-            } catch {
-                if !droppingErrors { throw error }
+    fileprivate init(_ container: AttributeContainer, keys: AttributeKeyTable, conversion: AttributeConversion = .strict) throws {
+        let entries: [(Key, Value)] = try keys.compactMap { name, key in
+            try conversion.convert { try key.write(container) }.map {
+                (NSAttributedString.Key(name), $0)
             }
         }
+        self.init(uniqueKeysWithValues: entries)
     }
 }
 

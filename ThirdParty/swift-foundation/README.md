@@ -1020,3 +1020,11 @@ indices, and scalar-aligned run construction. Use checked addition for the UTF-1
 range end, as in the upstream framework branch. Strip diacritics with Swift's
 canonical decomposition and the upstream framework branch's cutoff. See
 `docs/spec/Foundation/AttributedString.md` and ADR-0099.
+
+Files changed: `Sources/FoundationEssentials/AttributedString/AttributeContainer.swift`,
+`Sources/FoundationEssentials/AttributedString/AttributeScope.swift`,
+`Sources/FoundationEssentials/AttributedString/AttributedString.swift`,
+`Sources/FoundationEssentials/AttributedString/AttributedStringAttributeStorage.swift`,
+`Sources/FoundationEssentials/AttributedString/AttributedStringCodable.swift`,
+`Sources/FoundationEssentials/AttributedString/Conversion.swift`,
+`Sources/FoundationEssentials/String/UnicodeScalar.swift`.
