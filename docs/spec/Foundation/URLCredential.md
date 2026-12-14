@@ -411,10 +411,13 @@ Probe IDs below are relative to `Foundation/URLCredential`.
   (`a_unknown_persistence_4`, `a_unknown_persistence_max`). These probes record
   the round trip. Nashi uses its earlier keyed representation for unknown values.
 
+The public probes `a_capture_xml_unknown_persistence_4` and
+`a_capture_xml_unknown_persistence_max` capture the full keyed XML separately from
+the round trips. Oracle results are pending for the keyed representation of these
+two raw values.
+
 ## Not probed
 
-- The archive representation of unknown persistence values. Record the keyed
-  persistence field for raw values 4 and `UInt.max` separately from the round trip.
 - The version 3 challenge layout with a proposed credential, failure response, or
   error present. The simulator's three runs of `a_resolved_archive_fields` disagreed,
   so the probe is quarantined. It grouped the resolved archive records with the
