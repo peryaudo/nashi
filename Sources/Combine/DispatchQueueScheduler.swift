@@ -197,6 +197,7 @@ extension DispatchQueue: Scheduler {
     }
 
     public func schedule(after date: DispatchQueue.SchedulerTimeType, interval: DispatchQueue.SchedulerTimeType.Stride, tolerance: DispatchQueue.SchedulerTimeType.Stride, options: DispatchQueue.SchedulerOptions?, _ action: @escaping () -> Void) -> any Cancellable {
+        precondition(interval.magnitude >= 0, "A repeating DispatchQueue interval must be nonnegative")
         let source = DispatchSource.makeTimerSource(queue: self)
         source.schedule(deadline: date.dispatchTime, repeating: .nanoseconds(max(1, interval.magnitude)),
                         leeway: .nanoseconds(max(0, tolerance.magnitude)))

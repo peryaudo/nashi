@@ -625,15 +625,18 @@ Probe names below are relative to `Combine/FoundationIntegration`.
   options received an interval constructed by `.nanoseconds(-1)`. The adjacent
   zero interval returned and delivered twice, and the one-nanosecond interval
   has its own golden. `dispatch_stride_minus_one_nanosecond` records the stride's
-  magnitude as −1 without making the scheduling call. These observations leave the general
-  precondition for repeating intervals unspecified.
+  magnitude as −1 without making the scheduling call.
 - D25. The simulator process also ended during
   `schedule(after:interval:tolerance:options:_:)` on a fresh serial
   `DispatchQueue` with an interval of `.nanoseconds(-2)`, a deadline 20 ms ahead,
   zero tolerance and nil options. The oracle reported a crash and produced no
   golden. D24 records the adjacent −1 ns crash and the zero and +1 ns delivery
-  observations. No general precondition for negative intervals follows from
-  the tested inputs.
+  observations.
+
+Nashi requires a nonnegative stride magnitude when scheduling a repeating DispatchQueue
+action. This uses the sign boundary observed in D23–D25 as the precondition for a repeat
+duration. The oracle observations cover the listed inputs. Zero remains valid, and negative
+strides remain valid for time arithmetic.
 
 ## Not probed
 
