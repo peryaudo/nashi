@@ -87,7 +87,7 @@ outcomes are taken, their code is not.
 
 ### The declarations
 
-138 entries of `api-docs/Foundation.json` describe the area, and all carry
+141 entries of `api-docs/Foundation.json` describe the area, and all carry
 `"area": "Foundation/NSArray"`. 124 were added by this unit. 14 were added by `Foundation/Bridge`
 when `NSMutableArray` was declared for the target. They carried
 `"area": "Foundation/Bridge"` until the listing item `Foundation/NSArray` moved them here
@@ -162,6 +162,18 @@ taking an `IndexSet`), `compile_NSMutableArray_removeLastObject`,
 The five entries of `Array` with the bridge methods (`Array._ObjectiveCType` and the four
 `_bridgeToObjectiveC`/`_…BridgeFromObjectiveC` members, from Apple's Swift sources) stay in
 `Foundation/Bridge`, because they are members of `Array` and not of these classes.
+
+Three entries of the area are in neither group. `NSArray:_HasCustomAnyHashableRepresentation`
+and `NSArray._toCustomAnyHashable()` were added later by the work on `AnyHashable` of
+`Foundation/NSDictionary`. `NSObject.classForCoder` was added because the probes of F8 and F10
+call it: its page
+(https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforcoder)
+declares `var classForCoder: AnyClass { get }`, names the platforms without the versions that
+introduced it (so the entry records no availability), says that `NSObject` answers the
+receiver's class, that subclasses override it to substitute another class during coding, and
+that the private classes of a class cluster substitute their public superclass. Its compile
+probe is `compile_NSObject_classForCoder`, its behavior is F10, and no other use of the
+substitution is taken here (`Foundation/NSCoding` leaves it to an area of its own).
 
 ### Decisions taken from the pages
 
@@ -1590,6 +1602,7 @@ is not a symbol of this area's entries and is listed so that its cases are not l
 | `sort(_:context:)`, `sort(using:)` | S14 | S12 (empty) | K10 |
 | `sort(comparator:)`, `sort(options:usingComparator:)` | S12, S13 | S12 (empty, one) | X6 |
 | `NSBinarySearchingOptions`, `firstEqual`, `lastEqual`, `insertionIndex`, `init(rawValue:)`, the 8 conformances | O1 | O2 | I12, I13, I16 |
+| `NSObject.classForCoder` | F10 (arrays), F10 (plain subclass) | F10 (empty array) | F10 (`classForKeyedArchiver` with an override), F8 (strings of an array read from a file) |
 | the bridge between `Array` and `NSArray` (D68 to D71) | B1, B2, B3 | B2 (empty), B8, B10 | B4, B5, B6, B7, B9, B11, X8 |
 
 ## Not probed
@@ -1750,7 +1763,7 @@ What the probe files of the area hold; nothing here is a statement about Apple's
   item and no case is observed by the holdout alone, and no call marked "May end the process" is in
   the holdout. The holdout has a probe in every group but not of every item: B6, B8, C1, C5, C7,
   C8, E4, E5, E9, F7, I3, I8, I11, I16, K2, K6, K7, K11, M7, M25, M27, O1, Q8, R3, R4, S5, S10,
-  T7, T12, V2, W4, W5, X2, X4 and X8 have public probes only, and of F8 the holdout holds the
+  T7, T12, V2, W4, W5, X2, X4 and X8 have public probes only, as has F10,, and of F8 the holdout holds the
   `isKind(of:)` and `copy()` readings and the string-level class reading, not the archive reading.
 
 ## For the implementer
@@ -1765,9 +1778,9 @@ Not a statement about Apple's behavior.
   ("What the oracle's build refused"), are not asked of the target.
 - The F8 string-class probes and the F10 probes call `NSObject.classForCoder`
   (https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforcoder),
-  which has no entry in `api-docs/Foundation.json` yet: the entry needs the page's declaration
-  and availability, which have not been read. F10 observes its substitution behavior. These probes
-  require that catalog entry and a target declaration before the area can be listed.
+  an entry of this area ("The declarations"). The target has to declare it, overridable, with
+  the answers the F8 and F10 goldens record, and `classForKeyedArchiver` has to follow an
+  override of it (`f10_class_for_coder_override`), before the area can be listed.
 - The K10, S11 and S14 number selector probes call `compare:` on numbers on the simulator, and
   their goldens sort the numbers. The target exposes its existing `NSNumber.compare(_:)` as
   `compare:` for selector dispatch.

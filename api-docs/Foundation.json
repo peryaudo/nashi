@@ -79132,6 +79132,16 @@
       "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
       "area": "Foundation/JSONSerialization",
       "compileProbe": "Foundation/JSONSerialization/compile_WritingOptions_rawValue"
+    },
+    {
+      "name": "NSObject.classForCoder",
+      "kind": "property",
+      "declaration": "var classForCoder: AnyClass { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforcoder",
+      "area": "Foundation/NSArray",
+      "compileProbe": "Foundation/NSArray/compile_NSObject_classForCoder"
     }
   ]
 }
