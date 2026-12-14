@@ -502,6 +502,9 @@ public struct CharacterSet: Sendable {
                   ($0 >> 16) >= (range.lowerBound >> 16) &&
                   ($0 >> 16) <= ((range.upperBound - 1) >> 16)
               }) else { return false }
+        for plane in UInt8(1)...16 where hasMember(inPlane: plane) {
+            storedPlanes |= UInt32(1) << plane
+        }
         let planeWidth = Self.planeBytes / 8
         var result = words
         result.replaceSubrange(planeWidth..<result.count,
