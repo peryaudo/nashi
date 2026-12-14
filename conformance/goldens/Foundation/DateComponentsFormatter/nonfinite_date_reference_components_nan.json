@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/nonfinite_date_reference_components_nan",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "1mo"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a62e8f4981c920ed216e47292e203be1ec4791f09ab9af72ca0db8194a8057eb"
+}

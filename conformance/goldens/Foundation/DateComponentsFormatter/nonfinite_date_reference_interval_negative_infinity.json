@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/nonfinite_date_reference_interval_negative_infinity",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "1mo"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "502d2c9334881389fcece3aeff2858cc66ef77b45a75b93037f2ea932487c2ac"
+}

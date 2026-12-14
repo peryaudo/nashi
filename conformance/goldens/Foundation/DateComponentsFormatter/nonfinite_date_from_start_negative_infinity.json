@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/nonfinite_date_from_start_negative_infinity",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "80,556mo 30d"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e44e7b545b031e1a97c948e32a467058c435fedd282c2609524ce86f6789af13"
+}
