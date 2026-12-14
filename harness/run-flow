@@ -618,7 +618,10 @@ def main(argv):
     try:
         name, text = argv
         args = json.loads(text)
-        item = "nightly-" + args["date"] if name == "nightly" else args["id"]
+        if name == "nightly":
+            item = "varying-confirm" if "confirm" in args else "nightly-" + args["date"]
+        else:
+            item = args["id"]
         if name not in NAMES or not isinstance(item, str):
             raise ValueError
     except (ValueError, TypeError, KeyError, RecursionError):

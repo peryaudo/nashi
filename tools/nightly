@@ -25,6 +25,7 @@ import time
 import uuid
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
 RECORD = ["conformance/STATUS.json"] + [
     os.path.join(directory, filename)
     for directory in ("conformance", "conformance/goldens/_holdout")
@@ -84,9 +85,14 @@ def conform(wt, selected=None):
                 raise ValueError
             if selected is not None and set(areas) - set(selected.split(",")):
                 raise ValueError
+        taken_off = decision["taken_off"] if selected is not None else []
+        if (not isinstance(taken_off, list) or taken_off != sorted(set(taken_off)) or any(
+                not re.fullmatch(rf"{AREA.pattern}(?:/[A-Za-z0-9_]+)?", unit)
+                or "/".join(unit.split("/")[:2]) not in decision["varying"] for unit in taken_off)):
+            raise ValueError
     except (ValueError, TypeError, KeyError):
         sys.exit("nightly: invalid tools/conform nightly report (status %d): %s" % (done.returncode, done.stderr[-2000:]))
-    return decision["regressed"], decision["varying"]
+    return decision["regressed"], decision["varying"], taken_off
 
 
 def main():
@@ -121,7 +127,7 @@ def main():
         commit = git("rev-parse", "HEAD", where=wt)
         if commit != git("rev-parse", "refs/heads/main") or git("status", "--porcelain", where=wt):
             sys.exit("nightly: the worktree must be clean and at main's tip")
-        regressed, varying = conform(wt, selected)
+        regressed, varying, taken_off = conform(wt, selected)
         paths = list(RECORD)
         install = [os.path.join(ROOT, "harness", "commit-main"), "--from-nightly", wt]
         good = git("rev-parse", "--short", "-q", "--verify", "nightly-good^{commit}", ok=(0, 1))
@@ -152,7 +158,11 @@ def main():
         subprocess.run([os.path.join(ROOT, "harness", "push-main")], cwd=ROOT, capture_output=True, check=True)
     finally:
         subprocess.run([os.path.join(ROOT, "harness", "item"), "abandon", item], cwd=ROOT, check=True)
-    print(json.dumps({"status": "regressed" if regressed else "clean", "item": item, "commit": commit[:8], "areas": regressed, "varying": varying}))
+    result = dict(status="regressed" if regressed else "clean", item=item, commit=commit[:8],
+                  areas=regressed, varying=varying)
+    if selected is not None:
+        result["taken_off"] = taken_off
+    print(json.dumps(result))
     return 0
 
 

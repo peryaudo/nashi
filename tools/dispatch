@@ -24,15 +24,20 @@ A tick (every NASHI_DISPATCH_TICK_S seconds, default 20):
     and leave the failure count unchanged (ADR-0105); root-dirty at landing, or no
     result for this item -> park, the item stays queued and is held for five minutes, and after three
     such runs in a row it is marked stuck. What a result carries for the planner goes to its inbox.
-    Run results wait while the planner runs, since recording them can write BACKLOG.md.
-    Run harness/flaky sync before reading the queue. The loop owns the listed unit tests' repair
-    lines. The planner may reword their goals and reorder them among process items, keeping
-    every line after the product items until the corresponding tests leave the list.
+    Item results wait while the planner runs, since recording them can write BACKLOG.md.
+    Run harness/flaky sync before reading the queue. It restores missing repairs after product
+    items for listed flaky tests, varying probes and probes quarantined for disagreeing oracle
+    runs. The planner may reword or reorder repairs after product items. A landed varying repair
+    is confirmed on main before sync restores its line if it is still needed.
  2. Unless paused or short of disk space (less than 10% free): start the first runnable item of
     tools/next-work from main's committed BACKLOG.md that is not held, when tools/load says there
     is room; one item per tick. Kind area or baseline runs the flow `area`, kind fix, fuzz or app
     the flow `fix`.
- 3. Start the nightly when tools/nightly --due says so and none runs or is held. Report failures
+ 3. Confirm newly observed varying probe areas on main with tools/nightly --confirm. This run
+    can accompany items, is exclusive with the nightly and other confirmations, and starts at
+    most once per area every six hours. Its start and end events name areas and the end event
+    names probes taken off the passing lists (only areas for holdout probes).
+    Otherwise start the nightly when tools/nightly --due says so and none runs or is held. Report failures
     to the planner and wait an hour before retrying. After three consecutive failures also wait
     for main to advance. `release nightly` clears both holds and the count.
  4. Run the planner (harness/agent-run planner) on the next tick for human requests alone.
@@ -64,11 +69,16 @@ import sys
 import tempfile
 import time
 from contextlib import contextmanager
+from pathlib import Path
 
 sys.dont_write_bytecode = True
 
 SCRIPT = os.path.abspath(__file__)
 ROOT = os.path.dirname(os.path.dirname(SCRIPT))
+sys.path.insert(0, os.path.join(ROOT, "harness"))
+from check_details import AREA
+from flaky_observations import record_areas
+
 MAIN_LOCK = os.path.join(ROOT, ".git", "nashi-main.lock")
 STATE = os.environ.get("NASHI_STATE_DIR") or os.path.join(ROOT, "harness", "state")
 DISPATCH, RUNS, HISTORY = os.path.join(STATE, "dispatch"), os.path.join(STATE, "runs"), os.path.join(STATE, "history")
@@ -91,6 +101,9 @@ except ValueError:
 HISTORY_KEPT = 100
 PLANNER = "_planner"
 NIGHTLY = "nightly"
+CONFIRM = "varying-confirm"
+CONFIRM_INTERVAL_NS = 6 * 3600 * 10**9
+PROBE_AREA = re.compile(AREA)
 NIGHTLY_HOLD_S, NIGHTLY_FAILURE_LIMIT = 3600, 3
 FOREVER = 1e18
 SLICE = "nashi.slice"  # Same aggregate ceiling as builds and tests (harness/limited).
@@ -145,8 +158,8 @@ def tool(*argv, **more):
     return subprocess.run([os.path.join(ROOT, argv[0])] + list(argv[1:]), cwd=ROOT, capture_output=True, text=True, **more)
 
 
-def flaky_records(mode):
-    answer = tool("harness/flaky", mode)
+def flaky_records(mode, *areas):
+    answer = tool("harness/flaky", mode, *areas)
     if answer.returncode:
         raise ValueError(answer.stderr.strip() or f"harness/flaky exited {answer.returncode}")
     rows = json.loads(answer.stdout)
@@ -157,6 +170,11 @@ def flaky_records(mode):
     def valid(row):
         if mode == "status":
             return fields(row, "repair", "command", "case")
+        if mode == "probe-status":
+            return (fields(row, "area", "kind", "repair") and row["kind"] in ("varying", "quarantined")
+                    and (row.get("line") is None or isinstance(row["line"], str)))
+        if fields(row, "area"):
+            return PROBE_AREA.fullmatch(row["area"]) and type(row.get("time_ns")) is int and 0 < row["time_ns"] < 2**63
         return (fields(row, "repair") and isinstance(row.get("tests"), list) and row["tests"]
                 and all(fields(test, "command", "case") for test in row["tests"]))
 
@@ -186,7 +204,6 @@ def record_cancel(item, flow, pid):
     sys.path.insert(0, os.path.join(ROOT, "harness"))
     try:
         from phase_resume import cancel
-        from pathlib import Path
         cancel(Path(STATE), item, flow, pid)
     finally:
         sys.path.pop(0)
@@ -237,7 +254,7 @@ def stop_run(run):
 class Loop:
     def __init__(self):
         self.memory = read_json(path("memory.json"), {})
-        for key in ("fails", "hold"):
+        for key in ("fails", "hold", "confirm_started", "confirm_seen", "confirm_repairs"):
             self.memory.setdefault(key, {})
         self.said = set()
 
@@ -271,6 +288,15 @@ class Loop:
         status = result.get("status") if isinstance(result, dict) else None
         if status in ("clean", "regressed"):
             self.release(NIGHTLY)
+            areas = result.get("varying", [])
+            try:
+                if (not isinstance(areas, list) or any(not isinstance(area, str)
+                        or not PROBE_AREA.fullmatch(area) for area in areas) or len(set(areas)) != len(areas)):
+                    raise ValueError("invalid varying areas in nightly result")
+                if areas:
+                    record_areas(Path(ROOT), time.time_ns(), "nightly", areas)
+            except (OSError, ValueError) as error:
+                event("nightly-observation-failed", error=str(error))
         else:
             reason = "the run ended without a result"
             if isinstance(result, dict):
@@ -284,6 +310,44 @@ class Loop:
             self.memory["hold"][NIGHTLY] = until
             self.add_inbox({"from": item, "forPlanner": {"status": "failed", "reason": reason, "failures": fails}})
         event("nightly-ended", result=result if isinstance(result, dict) else None)
+
+    def record_confirm(self, meta, result):
+        areas = meta["areas"]
+        taken_off = result.get("taken_off") if isinstance(result, dict) else None
+        ok = (isinstance(taken_off, list) and result.get("status") in ("clean", "regressed")
+              and all(isinstance(unit, str) and re.fullmatch(rf"{PROBE_AREA.pattern}(/[A-Za-z0-9_]+)?", unit)
+                      and "/".join(unit.split("/")[:2]) in areas for unit in taken_off)
+              and len(set(taken_off)) == len(taken_off))
+        if ok:
+            for area in areas:
+                self.memory["confirm_seen"][area] = meta["observed"][area]
+                pending = self.memory["confirm_repairs"]
+                if area in pending and pending[area] == meta["repairs"].get(area):
+                    del pending[area]
+        self.save()
+        event("varying-confirm-ended", areas=areas, ok=ok, taken_off=taken_off if ok else [])
+
+    def start_confirm(self, found, observed):
+        if any(run["meta"].get("flow") in (NIGHTLY, CONFIRM) for run in found.values()):
+            return False
+        repairs = self.memory["confirm_repairs"]
+        seen = self.memory["confirm_seen"]
+        started = self.memory["confirm_started"]
+        now = time.time_ns()
+        areas = sorted(area for area in observed.keys() | repairs.keys()
+                       if (area in repairs or observed[area] > seen.get(area, 0))
+                       and (area not in started or now - started[area] >= CONFIRM_INTERVAL_NS))
+        if not areas:
+            return False
+        meta = dict(flow=CONFIRM, id=CONFIRM, areas=areas, started_ns=now,
+                    observed={area: observed.get(area, seen.get(area, 0)) for area in areas},
+                    repairs={area: repairs[area] for area in areas if area in repairs})
+        pid = start(CONFIRM, meta, [os.path.join(ROOT, "harness", "run-flow"), NIGHTLY,
+                                    json.dumps({"confirm": areas})])
+        started.update(dict.fromkeys(areas, now))
+        self.save()
+        event("varying-confirm-started", areas=areas, pid=pid)
+        return True
 
     def record(self, slug, run):
         meta, result = run["meta"], run["result"]
@@ -330,6 +394,13 @@ class Loop:
             event("planner-ended", ok=bool(ok), answer=answer_line[-600:])
             return True
         item = meta["id"]
+        if meta.get("flow") == CONFIRM:
+            # Recover the cooldown if the dispatcher restarted after starting the child.
+            for area in meta["areas"]:
+                started = self.memory["confirm_started"]
+                started[area] = max(started.get(area, 0), meta["started_ns"])
+            self.record_confirm(meta, result)
+            return True
         if meta.get("flow") == NIGHTLY:
             self.record_nightly(item, result)
             return True
@@ -339,10 +410,23 @@ class Loop:
         status = result.get("status") if isinstance(result, dict) else None
         reason = str(result.get("reason") or "") if isinstance(result, dict) else "the run ended without a result"
         if status == "landed":
+            area = item.removesuffix("Varying")
+            varying_repair = area != item and PROBE_AREA.fullmatch(area)
+            if varying_repair:
+                # Save before closing the backlog line so a restart still defers its restoration.
+                self.memory["confirm_repairs"].setdefault(area, time.time_ns())
+                self.save()
             done = tool("tools/next-work", "--done", item)
             if done.returncode != 0:
-                self.once("record:" + item, "record-failed", item=item, error=(done.stderr or done.stdout).strip()[-300:])
-                return False
+                closed = False
+                if varying_repair:
+                    try:
+                        closed = item not in next_work()["listed"]
+                    except ValueError:
+                        pass
+                if not closed:
+                    self.once("record:" + item, "record-failed", item=item, error=(done.stderr or done.stdout).strip()[-300:])
+                    return False
             self.memory["fails"].pop(item, None)
         else:
             parked = tool("harness/item", "park", item)
@@ -406,7 +490,7 @@ class Loop:
 
     # -- 3. nightly
     def nightly_due(self, found):
-        if NIGHTLY in self.memory["hold"] or any(run["meta"].get("flow") == NIGHTLY for run in found.values()):
+        if NIGHTLY in self.memory["hold"] or any(run["meta"].get("flow") in (NIGHTLY, CONFIRM) for run in found.values()):
             return False
         try:
             check = tool("tools/nightly", "--due")
@@ -508,7 +592,7 @@ class Loop:
             found = runs()
         planning = PLANNER in found and found[PLANNER]["alive"]
         for slug, run in list(found.items()):
-            if run["alive"] or (planning and slug != PLANNER):
+            if run["alive"] or (planning and run["meta"].get("flow") not in (PLANNER, NIGHTLY, CONFIRM)):
                 continue
             if self.record(slug, run):
                 retire(run)
@@ -516,10 +600,17 @@ class Loop:
         live = {slug for slug, run in found.items() if run["alive"]}
         self.save()
 
+        observed = None
         try:
-            for listing in flaky_records("sync"):
-                event("flaky-listed", tests=listing["tests"], repair=listing["repair"])
+            observed = {}
+            cursor = json.dumps(self.memory["confirm_seen"], separators=(",", ":"))
+            for listing in flaky_records("sync", "--seen", cursor, *sorted(self.memory["confirm_repairs"])):
+                if "area" in listing:
+                    observed[listing["area"]] = listing["time_ns"]
+                else:
+                    event("flaky-listed", tests=listing["tests"], repair=listing["repair"])
         except (OSError, ValueError) as error:
+            observed = None
             self.once("flaky-sync", "flaky-sync-failed", error=str(error)[-300:])
         else:
             self.said.discard("flaky-sync")
@@ -551,7 +642,10 @@ class Loop:
                 event("item-started", item=item["id"], kind=item["kind"], pid=pid)
                 live.add(slug)
                 break
-            if self.nightly_due(found):
+            confirming = observed is not None and self.start_confirm(found, observed)
+            if confirming:
+                live.add(CONFIRM)
+            elif self.nightly_due(found):
                 date = time.strftime("%Y-%m-%d")
                 pid = start("nightly-" + date, {"flow": NIGHTLY, "id": "nightly-" + date},
                             [os.path.join(ROOT, "harness", "run-flow"), NIGHTLY, json.dumps({"date": date})])
@@ -566,8 +660,11 @@ class Loop:
         removed otherwise; the item stays in the backlog."""
         found = runs()
         listed = subprocess.run(["git", "-C", ROOT, "worktree", "list", "--porcelain"], capture_output=True, text=True).stdout
+        confirming = found.get(CONFIRM, {}).get("alive")
         for slug in re.findall(r"^branch refs/heads/item/(\S+)$", listed, re.M):
-            if slug in found:
+            # A confirmation uses a fresh nightly worktree for each attempt.
+            confirm_tree = re.fullmatch(r"nightly-\d{4}-\d{2}-\d{2}-confirm-[0-9a-f]{12}-[0-9a-f]{12}", slug)
+            if slug in found or (confirming and confirm_tree):
                 continue
             ahead = subprocess.run(["git", "-C", ROOT, "log", "--oneline", "main..item/" + slug], capture_output=True, text=True).stdout.strip()
             tool("harness/item", "park" if ahead else "abandon", slug)
@@ -947,6 +1044,7 @@ def status(as_json):
         sys.exit("dispatch: %s" % error)
     try:
         flaky = flaky_records("status")
+        probe_repairs = flaky_records("probe-status")
     except (OSError, ValueError) as error:
         sys.exit("dispatch: %s" % error)
     results = [line for line in inbox if "forPlanner" in line]
@@ -969,6 +1067,7 @@ def status(as_json):
         "planner_review_answer": review.get("answer"),
         "events": events,
         "flaky_tests": flaky,
+        "flaky_probes": probe_repairs,
     }
     if as_json:
         print(json.dumps(answer))
@@ -995,6 +1094,11 @@ def status(as_json):
     print("flaky unit tests:" + ("" if flaky else " none"))
     for row in flaky:
         print("  {case} ({command}) → {repair}".format(**row))
+    for kind in ("varying", "quarantined"):
+        rows = [row for row in probe_repairs if row["kind"] == kind]
+        print(kind + " probes:" + ("" if rows else " none"))
+        for row in rows:
+            print(f'  {row["area"]} → {row["line"] or row["repair"] + " (no backlog line)"}')
     print("last events:")
     for line in answer["events"]:
         print("  " + json.dumps(line))

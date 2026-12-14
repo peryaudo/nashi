@@ -237,6 +237,7 @@ import sys
 import tempfile
 import threading
 import time
+from pathlib import Path
 import traceback
 
 sys.dont_write_bytecode = True
@@ -246,6 +247,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(HERE), "conformance", "ProbeKit"
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), "conformance", "verification"))
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), "fuzz", "minimize"))
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), "harness"))
+from flaky_observations import record_areas  # noqa: E402
 from checkout_env import checkout_env  # noqa: E402
 import compare  # noqa: E402
 import fuzzlib  # noqa: E402
@@ -1021,7 +1023,8 @@ def run_probes(root, args, mode, modules=None, listed=frozenset(), *, toolchain_
 
 def nightly_record(root, args, listed):
     """Every observation must be fresh, even if the caller supplied a runner session."""
-    if os.path.lexists(os.path.join(root, ".git")):
+    repository = os.path.lexists(os.path.join(root, ".git"))
+    if repository:
         def git(*arguments):
             done = subprocess.run(["git", "-C", root, *arguments], capture_output=True, text=True)
             if done.returncode:
@@ -1044,9 +1047,17 @@ def nightly_record(root, args, listed):
         return session
 
     report, regressed, varying = judge.rebaseline(root, listed, launch, args.confirm or ())
+    if repository and varying:
+        common = git("rev-parse", "--path-format=absolute", "--git-common-dir")
+        try:
+            record_areas(Path(common).parent, time.time_ns(), "confirm" if args.confirm else "conform", varying)
+        except (OSError, ValueError) as error:
+            raise judge.ConformError(f"cannot record varying areas: {error}") from error
     if args.json:
         document = as_json(report, "plain")
         document["nightly"] = {"version": 1, "regressed": regressed, "varying": varying}
+        if args.confirm:
+            document["nightly"]["taken_off"] = report.taken_off
         print(json.dumps(document, sort_keys=True))
     else:
         print_report(report, "plain", args.verbose)

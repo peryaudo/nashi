@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: Apache-2.0
 # Nightly invocation is documented in tools/comparator/README.md, "Nightly record".
-# --from-flaky <directory> <main-tip> installs the staged list and backlog under the lock.
+# --from-flaky <directory> <main-tip> installs the backlog and optional flaky test list under the lock.
 # Takes the lock every write to main takes (harness/land's fast-forward too), requires the root
 # tree to be clean but for the paths given, and commits exactly those paths.
 set -euo pipefail
@@ -11,9 +11,10 @@ nightly=
 regression=
 flaky=
 if [[ ${1:-} == --from-flaky ]]; then
-    [ $# -eq 7 ] && [[ -n $2 && $4 == harness/flaky-tests.txt && $5 == BACKLOG.md ]] || {
-        echo "commit-main: expected the flaky list and backlog" >&2; exit 2;
-    }
+    if ! { [[ $# == 7 && $4 == harness/flaky-tests.txt && $5 == BACKLOG.md ]] ||
+           [[ $# == 6 && $4 == BACKLOG.md ]]; } || [[ -z $2 ]]; then
+        echo "commit-main: expected the backlog and optional flaky test list" >&2; exit 2;
+    fi
     flaky=$2
     flaky_tip=$3
     shift 3

@@ -238,5 +238,219 @@ class FlakySyncTest(dispatch_tests.Scratch):
         self.assertEqual(events[1]["error"], "refused")
 
 
+AREA = dispatch_tests.ITEM
+PROBE = AREA + "/varying"
+VARYING = "conformance/VARYING.txt"
+QUARANTINE = "conformance/quarantine.txt"
+
+
+class ProbeLoopTest(dispatch_tests.Scratch):
+    def setUp(self):
+        super().setUp()
+        self.path = Path(self.root)
+        self.dispatcher = self.load_script("tools/dispatch")
+        self.now = time.time_ns()
+        # A waiting product item still takes priority in the queue.
+        self.dispatcher.write_json(self.dispatcher.path("memory.json"), {"hold": {AREA: 1e18}})
+        dispatch_tests.write(self.path / "tools/load", "#!/bin/sh\necho '{\"room\":false}'\n", 0o755)
+
+        self.git("commit", "-qm", "load fixture", "--", "tools/load")
+
+    def git(self, *args):
+        return dispatch_tests.git(self.root, *args).strip()
+
+    def commit(self, name, contents):
+        dispatch_tests.write(self.path / name, contents)
+        self.git("add", "--", name)
+        self.git("commit", "-qm", "fixture record", "--", name)
+
+    def observe(self, source, area=AREA):
+        ledger = self.path / LEDGER
+        ledger.parent.mkdir(parents=True, exist_ok=True)
+        with ledger.open("a") as stream:
+            stream.write(json.dumps(dict(time_ns=self.now, source=source, area=area)) + "\n")
+
+    def tick(self):
+        d = self.dispatcher
+        with patch.object(d.time, "time_ns", return_value=self.now), patch.object(d, "start", return_value=123) as start:
+            d.Loop().tick()
+        return [call.args for call in start.call_args_list if call.args[1]["flow"] == d.CONFIRM]
+
+    def end(self, flow, meta, result):
+        d = self.dispatcher
+        folder = Path(d.RUNS, flow)
+        d.write_json(str(folder / "meta.json"), dict(meta, started=int(self.now / 10**9)))
+        d.write_json(str(folder / "result.json"), result)
+
+    def repair_lines(self, suffix):
+        return [line for line in self.backlog().splitlines() if line.startswith(f"- [ ] fix {AREA}{suffix} -- ")]
+
+    def test_nightly_observation_starts_confirmation_and_second_observation_is_throttled(self):
+        item = "nightly-2026-12-14"
+        self.end(item, dict(flow=self.dispatcher.NIGHTLY, id=item),
+                 dict(status="clean", item=item, varying=[AREA]))
+        started, = self.tick()
+        ledger = self.path / LEDGER
+        observed, = [json.loads(line) for line in ledger.read_text().splitlines()]
+        self.assertEqual(observed, dict(time_ns=self.now, source="nightly", area=AREA))
+        self.assertEqual(started[1]["areas"], [AREA])
+        self.end(self.dispatcher.CONFIRM, started[1], dict(status="clean", taken_off=[]))
+        self.now += 10**9
+        self.observe("landing")
+        self.assertEqual(self.tick(), [])
+        self.assertEqual([e["event"] for e in self.events() if e["event"].startswith("varying-confirm")],
+                         ["varying-confirm-started", "varying-confirm-ended"])
+        self.now += self.dispatcher.CONFIRM_INTERVAL_NS
+        self.assertEqual(len(self.tick()), 1)
+
+    def test_confirm_and_nightly_are_exclusive_but_items_are_allowed(self):
+        self.observe("conform")
+        d = self.dispatcher
+        dir_name = Path(d.RUNS, "test-run")
+        d.write_json(str(dir_name / "meta.json"), {"id": "test-run", "flow": d.NIGHTLY, "pid": os.getpid()})
+        self.assertEqual(self.tick(), [])
+        d.write_json(str(dir_name / "meta.json"), {"id": AREA, "flow": "fix", "pid": os.getpid()})
+        started, = self.tick()
+        folder = Path(d.RUNS, d.CONFIRM)
+        d.write_json(str(folder / "meta.json"), dict(started[1], pid=os.getpid()))
+        self.assertEqual(self.tick(), [])
+        self.assertFalse(d.Loop().nightly_due(d.runs()))
+
+    def test_confirm_adds_one_repair_with_one_commit_and_displays_it(self):
+        self.observe("landing")
+        started, = self.tick()
+        self.commit(VARYING, f"{PROBE} 2026-12-14 2 3\n")
+        self.commit("conformance/TARGET_AREAS.txt", AREA + "\n")
+        measured = self.git("rev-parse", "HEAD")
+        self.end(self.dispatcher.CONFIRM, started[1], dict(status="clean", taken_off=[PROBE]))
+        self.assertEqual(self.tick(), [])
+        line, = self.repair_lines("Varying")
+        self.assertIn(PROBE, line)
+        self.assertIn("`Sources/`", line)
+        self.assertIn("Do not change a probe or golden", line)
+        self.assertGreater(self.backlog().index(line), self.backlog().index(dispatch_tests.LINE))
+        self.assertEqual(self.git("rev-list", "--count", f"{measured}..HEAD"), "1")
+        self.assertEqual(self.tick(), [])
+        self.assertEqual(self.git("rev-list", "--count", f"{measured}..HEAD"), "1")
+        ended, = [event for event in self.events() if event["event"] == "varying-confirm-ended"]
+        self.assertEqual(ended["taken_off"], [PROBE])
+        answer = self.dispatch("status", "--json")
+        self.assertEqual(answer.returncode, 0, answer.stderr)
+        self.assertEqual(json.loads(answer.stdout)["flaky_probes"],
+                         [dict(area=AREA, kind="varying", repair=AREA + "Varying", line=line)])
+
+    def test_landed_repair_is_deferred_until_confirmation_and_restored_only_if_still_varying(self):
+        for still_varying in (False, True):
+            with self.subTest(still_varying=still_varying):
+                if not (self.path / VARYING).exists() or not (self.path / VARYING).read_text():
+                    self.commit(VARYING, f"{PROBE} 2026-12-14 2 3\n")
+                self.assertEqual(self.tick(), [])
+                line, = self.repair_lines("Varying")
+                self.assertIn("`docs/known-gaps.md`", line)
+                item = AREA + "Varying"
+                self.now += self.dispatcher.CONFIRM_INTERVAL_NS
+                self.end(item.replace("/", "_"), dict(flow="fix", id=item), dict(status="landed", item=item))
+                started, = self.tick()
+                self.assertEqual(started[1]["areas"], [AREA])
+                self.assertEqual(self.repair_lines("Varying"), [])
+                if not still_varying:
+                    self.commit(VARYING, "")
+                self.end(self.dispatcher.CONFIRM, started[1], dict(status="clean", taken_off=[]))
+                head = self.git("rev-parse", "HEAD")
+                self.assertEqual(self.tick(), [])
+                self.assertEqual(self.repair_lines("Varying"), [line] if still_varying else [])
+                self.assertEqual(self.git("rev-list", "--count", f"{head}..HEAD"), str(int(still_varying)))
+
+    def test_sync_keeps_existing_planner_wording_and_recreates_a_missing_line(self):
+        self.commit(VARYING, f"{PROBE} 2026-12-14 2 3\n")
+        custom = f"- [ ] fix {AREA}Varying -- planner goal"
+        self.commit("BACKLOG.md", self.backlog() + custom + "\n")
+        head = self.git("rev-parse", "HEAD")
+        self.assertEqual(self.tick(), [])
+        self.assertEqual(self.repair_lines("Varying"), [custom])
+        self.assertEqual(self.git("rev-parse", "HEAD"), head)
+        self.commit("BACKLOG.md", self.backlog().replace(custom + "\n", ""))
+        self.assertEqual(self.tick(), [])
+        line, = self.repair_lines("Varying")
+        self.assertIn(PROBE, line)
+
+    def test_only_quarantine_for_disagreeing_simulator_runs_queues_a_repair(self):
+        self.commit(QUARANTINE, f"{AREA}/different oracle: 3 runs did not agree\n"
+                               "Foundation/Other/crash oracle: timed out\n")
+        self.assertEqual(self.tick(), [])
+        line, = self.repair_lines("Quarantined")
+        self.assertIn(f"{AREA}/different", line)
+        self.assertIn("§7.2", line)
+        self.assertEqual(self.backlog().count("Quarantined -- "), 1)
+        self.assertEqual(self.repair_lines("Varying"), [])
+
+    def test_holdout_varying_and_quarantined_repairs_show_area_only(self):
+        # This fresh identifier exists only in the test fixture's holdout records.
+        name = "private_" + os.urandom(8).hex()
+        records = "/".join(["conformance", "goldens", "_holdout"])
+        self.commit(records + "/VARYING.txt", f"{AREA}/{name} 2026-12-14 2 3\n")
+        self.commit(records + "/quarantine.txt", f"{AREA}/{name} oracle: 3 runs did not agree\n")
+        self.assertEqual(self.tick(), [])
+        self.assertEqual(len(self.repair_lines("Varying")), 1)
+        self.assertEqual(len(self.repair_lines("Quarantined")), 1)
+        status = self.dispatch("status", "--json")
+        self.assertEqual(status.returncode, 0, status.stderr)
+        for text in (self.backlog(), status.stdout, status.stderr, json.dumps(self.events())):
+            self.assertNotIn(name, text)
+        self.assertEqual(self.backlog().count("some holdout probes"), 2)
+
+    def test_bad_committed_record_paths_report_failure_without_a_repair(self):
+        file = self.path / VARYING
+        for kind in ("symlink", "directory", "wrong-case"):
+            with self.subTest(kind=kind):
+                if kind == "symlink":
+                    file.symlink_to("quarantine.txt")
+                    path = VARYING
+                elif kind == "directory":
+                    path = VARYING
+                    dispatch_tests.write(file / "entry", "irrelevant\n")
+                else:
+                    path = VARYING.lower()
+                    dispatch_tests.write(self.path / path, "")
+                self.git("add", "--", path)
+                self.git("commit", "-qm", "invalid record path", "--", path)
+                head = self.git("rev-parse", "HEAD")
+                status = self.dispatch("status", "--json")
+                self.assertEqual((status.returncode, status.stdout), (1, ""))
+                self.assertIn("conformance/VARYING.txt:", status.stderr)
+                self.assertEqual(self.tick(), [])
+                self.assertEqual(self.git("rev-parse", "HEAD"), head)
+                self.git("rm", "-r", "--", path)
+                self.git("commit", "-qm", "remove invalid record", "--", path)
+
+    def test_untracked_hidden_fifo_is_outside_the_committed_record(self):
+        hidden = (self.path / VARYING).with_name(".VARYING.txt")
+        os.mkfifo(hidden)
+        answer = self.dispatch("status", "--json")
+        self.assertEqual(answer.returncode, 0, answer.stderr)
+        self.assertEqual(json.loads(answer.stdout)["flaky_probes"], [])
+
+    def test_confirm_flow_invokes_the_scoped_nightly(self):
+        dispatch_tests.write(self.path / "tools/nightly",
+                             "#!/bin/sh\n"
+                             f'test "$*" = "--confirm {AREA}" || exit 2\n'
+                             "echo '{\"status\":\"clean\",\"taken_off\":[]}'\n", 0o755)
+        result = self.flow("nightly", {"confirm": [AREA]})
+        self.assertEqual(result, dict(status="clean", taken_off=[]))
+
+    def test_failed_confirm_keeps_tick_running_and_retries_after_the_interval(self):
+        self.observe("conform")
+        started, = self.tick()
+        self.end(self.dispatcher.CONFIRM, started[1], dict(status="failed", reason="build failed"))
+        self.commit(QUARANTINE, f"{AREA}/different oracle: 3 runs did not agree\n")
+        self.assertEqual(self.tick(), [])
+        self.assertEqual(len(self.repair_lines("Quarantined")), 1)
+        ended, = [event for event in self.events() if event["event"] == "varying-confirm-ended"]
+        self.assertEqual((ended["ok"], ended["taken_off"]), (False, []))
+        self.now += self.dispatcher.CONFIRM_INTERVAL_NS
+        resumed, = self.tick()
+        self.assertEqual(resumed[1]["areas"], [AREA])
+
+
 if __name__ == "__main__":
     unittest.main()

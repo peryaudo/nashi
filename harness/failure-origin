@@ -89,7 +89,7 @@ def classify(item):
     repeated = original & branch
     varying = sorted(original - branch)
     try:
-        record(ROOT, item, branch_tip, main_tip, landing_time, varying)
+        record(ROOT, item, branch_tip, main_tip, landing_time, varying, commands)
     except (OSError, ValueError) as error:
         print(f"failure-origin: flaky observations: {error}", file=sys.stderr)
     return dict(item=sorted(repeated - baseline), main=sorted(repeated & baseline), varying=varying)

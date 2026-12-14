@@ -71,3 +71,18 @@ sync failure once as `flaky-sync-failed` and continues the tick.
 The dispatcher loop owns these repair lines. The planner may reword
 goals and reorder the lines among process items. Every line stays after
 the product items and deletion belongs to the loop's repair workflow.
+
+## Flaky probe repairs
+
+- `flaky_probes` lists varying and quarantined areas and their repairs.
+  Each row has `area`, `kind` (`varying` or `quarantined`), `repair`
+  (the item ID), and `line` (the committed backlog line or null).
+  Quarantined areas here are those with disagreeing simulator runs.
+- An active `varying-confirm` run confirms observed areas on main alongside
+  item runs. It is exclusive with the nightly and other confirmations,
+  with at most one start per area in six hours.
+  `varying-confirm-started` has `areas` and `pid`.
+  `varying-confirm-ended` has `areas`, `ok`, and `taken_off` (public probe
+  IDs and holdout areas for entries taken off the passing lists).
+  Sync puts missing repairs after product work, deferring a landed
+  varying repair until confirmation shows whether it is still needed.

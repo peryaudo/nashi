@@ -92,3 +92,42 @@ reword goals and reorder these lines among process items. Every line
 stays after the product items and deletion belongs to the loop's repair
 workflow. While a test remains listed, sync restores a missing or closed
 repair line.
+
+## Probe observations, version 1
+
+The same ledger and lock also carry probe records with integer `time_ns`
+and string fields `source` and `area`. A `landing` record for a varying
+public `tools/conform` probe unit also has `probe`, its public ID. For
+holdout failures the record gives the area alone, including when a check
+report used a redacted probe token. `tools/conform` and the full
+`tools/nightly` result contribute their varying areas with sources `conform`
+and `nightly`. The dispatcher records the nightly result when it ends.
+A scoped confirmation's conform observation uses `confirm` and does not
+start another confirmation.
+
+`harness/flaky sync [--seen <cursor-json>] [<deferred-area> ...]` also
+reports the latest actionable observation for each area newer than the
+cursor as a row with `area` and `time_ns`. The cursor maps each area to
+its last completed observation time. The dispatcher tracks completed observations and starts one
+`tools/nightly --confirm` run on main for eligible areas, alongside item
+runs and exclusive with any nightly or other confirmation. Starts for an
+area are at least six hours apart. A failure leaves observations pending
+for retry after the interval. The two confirmation events are described
+in [dispatcher status](dispatch-status.md).
+
+Sync queues a `Varying` fix per area on either varying list and a
+`Quarantined` fix per area whose quarantine entries record disagreeing
+oracle runs. Goals name public probes and indicate when the holdout has
+some. The varying repair makes the Linux result steady on one tree,
+through the source implementation in a listed area or through area
+listing or a known gap in an unlisted area. It changes neither probes
+nor goldens to achieve steadiness. The quarantine repair has the probe
+author record observations that are steady on the simulator and obtain
+a new oracle answer under §7.2, or documents why in known gaps.
+
+New repair lines follow the last item. Sync restores missing lines and
+preserves existing planner wording and order. After a varying repair
+lands, the dispatcher defers restoring its line until a confirmation
+finishes successfully, then sync restores it only if the area remains
+on a varying list. `harness/flaky probe-status` returns the current areas,
+kinds, repair IDs, and committed repair lines (null if absent).

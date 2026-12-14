@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""Reconcile varying unit tests with the quarantine and repair queue."""
+"""Reconcile flaky tests and probes with the repair queue (failure-origin.md)."""
 from collections import defaultdict
 from datetime import datetime, timezone
+from functools import lru_cache
 import json
 from pathlib import Path, PurePosixPath
+import re
 import shlex
 import subprocess
 import sys
@@ -12,8 +14,12 @@ import tempfile
 import time
 
 sys.dont_write_bytecode = True
+from check_worker import unique_fields
 from flaky_observations import eligible, history
 from flaky_tests import LIST, parse
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools/comparator"))
+import judge
 
 ROOT = Path(__file__).resolve().parent.parent
 BACKLOG = "BACKLOG.md"
@@ -89,10 +95,19 @@ def line_for(repair, tests, evidence):
             "and assert at least what they asserted.")
 
 
-def sync(tip, raw_list, entries, commands):
+def queue_snapshot(backlog):
+    answer = subprocess.run([str(ROOT / "tools/next-work"), "--stdin"], cwd=ROOT,
+                            input=backlog, capture_output=True)
+    if answer.returncode:
+        raise ValueError(answer.stderr.decode().strip() or f"next-work exited {answer.returncode}")
+    return json.loads(answer.stdout)
+
+
+def sync(tip, raw_list, entries, commands, observations, deferred, seen):
     evidence = defaultdict(list)
-    for row in history(ROOT):
-        evidence[row["command"], row["case"]].append(row)
+    for row in observations:
+        if "command" in row:
+            evidence[row["command"], row["case"]].append(row)
     repairs = defaultdict(set)
     for command, case, repair in entries:
         repairs[repair].add((command, case))
@@ -121,46 +136,152 @@ def sync(tip, raw_list, entries, commands):
             added[repair].append(dict(command=command, case=case))
             repairs[repair].add((command, case))
             raw_list += f"{command}\t{case}\t{repair}\n".encode()
-    if not repairs:
-        return []
     parse(raw_list, commands)
+    probe_repairs = probe_goals(tip)
+    pending = {}
+    for row in observations:
+        if "area" in row and row["source"] != "confirm":
+            area = row["area"]
+            if row["time_ns"] > seen.get(area, 0):
+                pending[area] = max(pending.get(area, 0), row["time_ns"])
 
     backlog = blob(tip, BACKLOG)
-    queue = subprocess.run([str(ROOT / "tools/next-work"), "--stdin"], cwd=ROOT,
-                           input=backlog, capture_output=True)
-    if queue.returncode:
-        raise ValueError(queue.stderr.decode().strip() or f"next-work exited {queue.returncode}")
-    # Use the queue's item positions (harness/next-work.md).
-    snapshot = json.loads(queue.stdout)
+    snapshot = queue_snapshot(backlog)
+    positions = snapshot["item_lines"]
     missing = repairs.keys() - set(snapshot["listed"])
-    if missing:
+    deferred_repairs = {area + "Varying" for area in deferred}
+    probe_missing = [row["line"] for row in probe_repairs
+                     if row["repair"] not in positions and row["repair"] not in deferred_repairs]
+    if missing or probe_missing:
         lines = backlog.decode().split("\n")
-        positions = snapshot["item_lines"]
         insertion = max(positions.values(), default=len(lines) - 1 - (lines[-1] == "")) + 1
-        lines[insertion:insertion] = [line_for(repair, repairs[repair], evidence) for repair in sorted(missing)]
+        lines[insertion:insertion] = [
+            line_for(repair, repairs[repair], evidence) for repair in sorted(missing)
+        ] + probe_missing
         for index in sorted((positions[repair] for repair in missing & positions.keys()), reverse=True):
             del lines[index]
         backlog = "\n".join(lines).encode()
-    if added or missing:
+    if added or missing or probe_missing:
         with tempfile.TemporaryDirectory(prefix="nashi-flaky-") as parent:
             staged = Path(parent)
-            (staged / "flaky-tests.txt").write_bytes(raw_list)
             (staged / BACKLOG).write_bytes(backlog)
+            paths = [BACKLOG]
+            message = "[M4][harness] Queue flaky probe repairs\n\nKeep repairs queued for varying and quarantined probes."
+            if added or missing:
+                (staged / "flaky-tests.txt").write_bytes(raw_list)
+                paths.insert(0, LIST)
+                message = MESSAGE
             subprocess.run([str(ROOT / "harness/commit-main"), "--from-flaky", parent, tip,
-                            LIST, BACKLOG, "-m", MESSAGE], cwd=ROOT, check=True, stdout=sys.stderr)
-    return [dict(repair=repair, tests=tests) for repair, tests in sorted(added.items())]
+                            *paths, "-m", message], cwd=ROOT, check=True, stdout=sys.stderr)
+    return ([dict(repair=repair, tests=tests) for repair, tests in sorted(added.items())]
+            + [dict(area=area, time_ns=stamp) for area, stamp in sorted(pending.items())])
+
+
+@lru_cache(maxsize=None)
+def tree_entries(ref):
+    return [entry.split(b"\t", 1) for entry in git("ls-tree", "-z", ref).split(b"\0") if entry]
+
+
+def optional_list(tip, parts):
+    path = "/".join(parts)
+    # A list may be absent before its first record. Reject other spellings and non-file entries.
+    ref = tip
+    for part in parts:
+        basename = part.encode()
+        matching = [(metadata, name) for metadata, name in tree_entries(ref) if name.lower() == basename.lower()]
+        if not matching:
+            return ""
+        if len(matching) != 1 or matching[0][1] != basename:
+            raise ValueError(f"{path}: invalid list spelling")
+        mode, kind, ref = matching[0][0].decode().split()
+        if kind != ("blob" if part == parts[-1] else "tree"):
+            raise ValueError(f"{path}: invalid list entry")
+    if mode not in ("100644", "100755"):
+        raise ValueError(f"{path}: expected a committed regular file")
+    try:
+        return git("cat-file", "blob", ref).decode("utf-8")
+    except UnicodeError:
+        raise ValueError(f"{path}: invalid UTF-8") from None
+
+
+def probe_goals(tip):
+    listed = set(judge.parse_target_areas(optional_list(tip, judge.TARGET_AREAS_FILE) or "\n"))
+    public = defaultdict(list)
+    holdout = set()
+    seen = set()
+    for kind in (judge.PUBLIC, judge.HOLDOUT):
+        held = kind == judge.HOLDOUT
+        for suffix, parts in (("Varying", judge.VARYING_FILES[kind]),
+                              ("Quarantined", judge.QUARANTINE_FILES[kind])):
+            contents = optional_list(tip, parts)
+            label = "/".join(parts)
+            if suffix == "Varying":
+                identifiers = judge.parse_varying_list(contents, label)
+            else:
+                judge.parse_id_list(contents, label, secret=True)
+                identifiers = [match[1] for line in contents.split("\n")
+                               if (match := re.fullmatch(r"\s*(\S+)\s+oracle: [1-9][0-9]* runs did not agree\s*",
+                                                         line.split("#", 1)[0]))]
+            for probe in sorted(identifiers):
+                area = judge.area_of(probe)
+                if (suffix, probe) in seen:
+                    raise ValueError(f"{label}: probe is listed in both sets")
+                seen.add((suffix, probe))
+                if held:
+                    holdout.add((area, suffix))
+                else:
+                    public[area, suffix].append(probe)
+    goals = []
+    for area, suffix in sorted(public.keys() | holdout):
+        repair = area + suffix
+        scope = ", ".join(f"`{probe}`" for probe in public[area, suffix])
+        if (area, suffix) in holdout:
+            scope = f"{scope} and some holdout probes" if scope else "some holdout probes"
+        if suffix == "Varying":
+            action = ("Repair what varies under `Sources/`" if area in listed else
+                      "List the area or explain why it cannot be listed in `docs/known-gaps.md`")
+            goal = (f"Make each varying probe of `{area}` give the same result in every run on one tree "
+                    f"({scope}). {action}. Do not change a probe or golden to achieve this.")
+        else:
+            goal = (f"Have the probe author make each quarantined probe of `{area}` record what does not vary "
+                    f"between simulator runs ({scope}). Have the oracle answer again and clear quarantine "
+                    "by §7.2, or explain why it cannot in `docs/known-gaps.md`.")
+        goals.append(dict(area=area, kind=suffix.lower(), repair=repair,
+                          line=f"- [ ] fix {repair} -- {goal}"))
+    return goals
 
 
 def main():
-    mode, = sys.argv[1:]
-    if mode not in ("sync", "status") or Path.cwd() != ROOT or not (ROOT / ".git").is_dir():
-        raise ValueError("run harness/flaky sync or status from the root checkout")
+    mode, *deferred = sys.argv[1:]
+    seen = {}
+    if mode == "sync" and deferred[:1] == ["--seen"]:
+        if len(deferred) < 2:
+            raise ValueError("missing observation cursor")
+        seen = json.loads(deferred[1], object_pairs_hook=unique_fields)
+        deferred = deferred[2:]
+        if not isinstance(seen, dict) or any(not judge.AREA.fullmatch(area)
+                or type(stamp) is not int or not 0 <= stamp < 2**63 for area, stamp in seen.items()):
+            raise ValueError("invalid observation cursor")
+    if (mode != "sync" and deferred) or any(not judge.AREA.fullmatch(area) for area in deferred):
+        raise ValueError("expected areas to defer during sync")
+    if mode not in ("sync", "status", "probe-status") or Path.cwd() != ROOT or not (ROOT / ".git").is_dir():
+        raise ValueError("run harness/flaky sync, status or probe-status from the root checkout")
     tip = git("rev-parse", "refs/heads/main").decode().strip()
+    if mode == "probe-status":
+        backlog = blob(tip, BACKLOG)
+        lines = backlog.decode().split("\n")
+        positions = queue_snapshot(backlog)["item_lines"]
+        answer = probe_goals(tip)
+        for row in answer:
+            position = positions.get(row["repair"])
+            row["line"] = lines[position] if position is not None else None
+        print(json.dumps(answer))
+        return
     raw = blob(tip, LIST)
     commands = eligible(ROOT)
     entries = parse(raw, commands)
     if mode == "sync":
-        answer = sync(tip, raw, entries, commands)
+        answer = sync(tip, raw, entries, commands, history(ROOT), deferred, seen)
     else:
         answer = [dict(command=command, case=case, repair=repair) for command, case, repair in sorted(entries)]
     print(json.dumps(answer))
@@ -169,5 +290,5 @@ def main():
 if __name__ == "__main__":
     try:
         main()
-    except (OSError, ValueError, subprocess.CalledProcessError) as error:
+    except (OSError, ValueError, judge.ConformError, subprocess.CalledProcessError) as error:
         sys.exit(f"flaky: {error}")

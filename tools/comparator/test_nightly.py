@@ -149,6 +149,24 @@ class Record(Case):
         lines = self.command.judge.varying_lists(self.tree.root)[kind]
         return {name: tuple(map(int, line.split()[2:])) for name, line in lines.items()}
 
+    def test_conform_records_a_varying_area_in_the_root_checkout_ledger(self):
+        self.probe("M/A/mixed", "PPF", True)
+        self.tree.write(self.tree.path("harness", ".keep"), "")
+        root = self.tree.root
+
+        def git(*args):
+            subprocess.run(["git", *args], cwd=root, env=git_env(root), check=True, capture_output=True)
+
+        git("init", "-q", "-b", "main")
+        git("add", "--", "conformance", "harness")
+        git("commit", "-qm", "record fixture")
+        git("checkout", "-qb", "item/nightly-test")
+        self.assertEqual(self.decision(0)["varying"], ["M/A"])
+        with open(self.tree.path("harness", "state", "flaky", "observations.jsonl")) as stream:
+            observed, = [json.loads(line) for line in stream]
+        self.assertEqual(observed, dict(time_ns=observed["time_ns"], area="M/A", source="conform"))
+        self.assertGreater(observed["time_ns"], 0)
+
     def test_confirm_moves_mixed_probes_and_keeps_a_steady_regression(self):
         self.probe("T/B/fine", "PPPPP")
         self.probe("T/B/mixed", "FPPFP", True)
@@ -160,7 +178,8 @@ class Record(Case):
             clock.now.return_value = datetime(2026, 12, 13, 0, 1, tzinfo=timezone.utc)
             decision = self.decision(1, "--confirm", "M/A,T/B")
             clock.now.assert_called_once_with(timezone.utc)
-        self.assertEqual(decision, {"version": 1, "regressed": ["T/B"], "varying": ["M/A", "T/B"]})
+        self.assertEqual(decision, {"version": 1, "regressed": ["T/B"], "varying": ["M/A", "T/B"],
+                                    "taken_off": ["M/A", "M/A/visible", "T/B/mixed"]})
         self.assertEqual(self.calls, [("toolchain", None), ("target", None)])
         self.assertEqual(self.tree.listed(), ["N/C/untouched", "T/B/broken", "T/B/fine"])
         self.assertEqual(self.tree.listed(HOLDOUT), [])
@@ -434,6 +453,7 @@ sys.exit(int(os.environ["CONFORM_STATUS"]))
         self.assertEqual(self.varying(PUBLIC), {})
         self.assertEqual(self.tree.listed(HOLDOUT), [])
         self.assertEqual(self.varying(HOLDOUT), {"M/A/" + SECRET: (3, 2)})
+        self.assertEqual(result["taken_off"], ["M/A"])
 
     def test_nightly_queues_only_the_regression(self):
         self.probe("M/A/mixed", "FPF", True)

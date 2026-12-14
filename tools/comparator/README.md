@@ -383,6 +383,10 @@ public diagnostics identify holdout variation by area only.
 Version 1 of the `nightly` object in the comparator's JSON report has integer `version`
 equal to 1 and two sorted arrays of distinct area names, `regressed` and `varying`.
 The nightly's JSON line calls those arrays `areas` and `varying`, respectively.
+In confirmation mode both reports also include `taken_off`, a sorted array of distinct
+public probe IDs and holdout area names for entries moved from passing to varying.
+The dispatcher uses this array in its confirmation-ended event. The comparator records
+varying areas in the [observation ledger](../../harness/failure-origin.md#probe-observations-version-1).
 An area can appear in both for different probes. Only `areas` determines whether the
 nightly queues a regression. `test_nightly.py` exercises both commands.
 

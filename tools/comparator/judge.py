@@ -266,6 +266,25 @@ def parse_id_list(text, label, secret):
     return ids
 
 
+def parse_varying_list(content, label):
+    lines = {}
+    if content:
+        if not content.endswith("\n"):
+            raise ConformError("%s: missing final newline" % label)
+        for number, line in enumerate(content[:-1].split("\n"), 1):
+            words = line.split(" ")
+            try:
+                if (len(words) != 4 or not PROBE_ID.fullmatch(words[0]) or words[0] in lines
+                        or date.fromisoformat(words[1]).isoformat() != words[1]
+                        or not all(re.fullmatch(r"[1-4]", count) for count in words[2:])
+                        or sum(map(int, words[2:])) > 5):
+                    raise ValueError
+            except ValueError:
+                raise ConformError("%s:%d: invalid or duplicate varying probe entry" % (label, number))
+            lines[words[0]] = line
+    return lines
+
+
 def varying_lists(root):
     """Read the nightly's evidence of mixed outcomes, with no holdout IDs in diagnostics."""
     lists = {}
@@ -275,22 +294,7 @@ def varying_lists(root):
             content = read_text(root, parts)
         except (OSError, ValueError) as error:
             raise ConformError("%s cannot be read: %s" % (label, getattr(error, "strerror", None) or error))
-        lines = {}
-        if content:
-            if not content.endswith("\n"):
-                raise ConformError("%s: missing final newline" % label)
-            for number, line in enumerate(content[:-1].split("\n"), 1):
-                words = line.split(" ")
-                try:
-                    if (len(words) != 4 or not PROBE_ID.fullmatch(words[0]) or words[0] in lines
-                            or date.fromisoformat(words[1]).isoformat() != words[1]
-                            or not all(re.fullmatch(r"[1-4]", count) for count in words[2:])
-                            or sum(map(int, words[2:])) > 5):
-                        raise ValueError
-                except ValueError:
-                    raise ConformError("%s:%d: invalid or duplicate varying probe entry" % (label, number))
-                lines[words[0]] = line
-        lists[kind] = lines
+        lists[kind] = parse_varying_list(content, label)
     if lists[PUBLIC].keys() & lists[HOLDOUT].keys():
         raise ConformError("the varying lists contain the same probe in both sets")
     return lists
@@ -963,6 +967,10 @@ def rebaseline(root, listed, launch, requested=()):
     report.target_areas = target
     record(root, report, None, sets, quarantine, probes, target,
            rebaseline=(before, previous, passing, varying), scope=requested)
+    report.taken_off = sorted({
+        probe_id if kind == PUBLIC else area_of(probe_id)
+        for kind in sets for probe_id in before[kind] & varying[kind].keys()
+    })
     return report, sorted(regressed), sorted(varied)
 
 

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Unit-test observations shared by failure-origin and flaky (failure-origin.md)."""
+"""Unit-test and probe observations shared by failure-origin and flaky (failure-origin.md)."""
 from contextlib import contextmanager
 import fcntl
 import json
@@ -10,6 +10,7 @@ import subprocess
 import stat
 import tempfile
 
+from check_details import AREA, AREA_FAILED, PROBE as PROBE_FAILURE, REDACTED_PROBE
 from check_worker import unique_fields
 from flaky_tests import CASE_ID, ITEM_ID
 
@@ -68,6 +69,34 @@ def ledger(root, writing=False):
                 yield stream
 
 
+PROBE = re.compile(rf"{AREA}/[A-Za-z0-9_]+")
+SOURCES = {"landing", "nightly", "conform", "confirm"}
+
+
+def identity_of(row):
+    if (not isinstance(row, dict) or type(row.get("time_ns")) is not int
+            or not 0 < row["time_ns"] < 2**63):
+        raise ValueError("invalid fields")
+    if "area" in row:
+        fields = {"time_ns", "source", "area"}
+        if row["source"] == "landing" and "probe" in row:
+            fields.add("probe")
+            if not PROBE.fullmatch(row["probe"]) or row["probe"].rsplit("/", 1)[0] != row["area"]:
+                raise ValueError("invalid public probe")
+        if (set(row) != fields or row["source"] not in SOURCES
+                or not re.fullmatch(AREA, row["area"])):
+            raise ValueError("invalid probe observation")
+        return tuple(row[key] for key in sorted(fields))
+    if (set(row) != {"time_ns", "item", "branch", "main", "command", "case"}
+            or not ITEM_ID.fullmatch(row["item"])
+            or not all(TIP.fullmatch(row[key]) for key in ("branch", "main"))
+            or not isinstance(row["command"], str) or not row["command"]
+            or any(c in row["command"] for c in "\r\n\t\0")
+            or not CASE_ID.fullmatch(row["case"])):
+        raise ValueError("invalid fields")
+    return tuple(row[key] for key in ("time_ns", "item", "command", "case"))
+
+
 def observations(stream):
     rows = {}
     problem = None
@@ -76,20 +105,13 @@ def observations(stream):
     for number, line in enumerate(stream, 1):
         try:
             row = json.loads(line, object_pairs_hook=unique_fields)
-            if (not isinstance(row, dict)
-                    or set(row) != {"time_ns", "item", "branch", "main", "command", "case"}
-                    or type(row["time_ns"]) is not int or not 0 < row["time_ns"] < 2**63
-                    or not ITEM_ID.fullmatch(row["item"])
-                    or not all(TIP.fullmatch(row[key]) for key in ("branch", "main"))
-                    or not isinstance(row["command"], str) or not row["command"]
-                    or any(c in row["command"] for c in "\r\n\t\0")
-                    or not CASE_ID.fullmatch(row["case"]) or not line.endswith(b"\n")):
+            if not line.endswith(b"\n"):
                 raise ValueError("invalid fields")
-            identity = tuple(row[key] for key in ("time_ns", "item", "command", "case"))
+            identity = identity_of(row)
             if identity in rows:
-                raise ValueError("duplicate landing and test")
+                raise ValueError("duplicate observation" if "area" in row else "duplicate landing and test")
             rows[identity] = row
-        except (TypeError, ValueError, RecursionError) as error:
+        except (KeyError, TypeError, ValueError, RecursionError) as error:
             if problem is None:
                 problem = f"{LEDGER}:{number}: {error}"
     return rows, problem
@@ -121,20 +143,50 @@ def history(root):
     return rows.values()
 
 
-def record(root, item, branch, main, time_ns, varying):
-    if not varying:
-        return
-    commands = eligible(root)
-    units = {(unit[0], unit[1]) for unit in varying
-             if len(unit) == 2 and unit[0] in commands and CASE_ID.fullmatch(unit[1])}
-    if not units:
+def append(root, rows):
+    if not rows:
         return
     with ledger(root, writing=True) as stream:
         previous, problem = observations(stream)
-        pending = [dict(time_ns=time_ns, item=item, branch=branch, main=main,
-                        command=command, case=case)
-                   for command, case in sorted(units)
-                   if (time_ns, item, command, case) not in previous]
+        pending = [row for row in rows if identity_of(row) not in previous]
         if problem is not None:
             repair(root, [*previous.values(), *pending], problem)
         write_rows(stream, pending)
+
+
+def probe_areas(lines):
+    areas = {}
+    for line in lines:
+        if match := REDACTED_PROBE.fullmatch(line):
+            areas[match[2]] = match[1]
+        elif match := AREA_FAILED.fullmatch(line) or PROBE_FAILURE.match(line):
+            if re.fullmatch(AREA, match[1]):
+                areas[match[1]] = match[1]
+    return areas
+
+
+def record(root, item, branch, main, time_ns, varying, commands):
+    if not varying:
+        return
+    cases = {(unit[0], unit[1]) for unit in varying if len(unit) == 2 and CASE_ID.fullmatch(unit[1])}
+    tested = eligible(root) if cases else set()
+    units = {(command, case) for command, case in cases if command in tested}
+    rows = [dict(time_ns=time_ns, item=item, branch=branch, main=main,
+                 command=command, case=case) for command, case in sorted(units)]
+    area_units = {command: probe_areas(lines) for command, lines in commands.items()
+                  if command.split()[0] == "tools/conform"}
+    for unit in varying:
+        command = unit[0]
+        if command not in area_units or len(unit) != 2:
+            continue
+        name = unit[1]
+        if PROBE.fullmatch(name):
+            rows.append(dict(time_ns=time_ns, source="landing", area=name.rsplit("/", 1)[0], probe=name))
+        elif re.fullmatch(AREA, area_units[command].get(name, "")):
+            rows.append(dict(time_ns=time_ns, source="landing", area=area_units[command][name]))
+    # Multiple holdout failure units can collapse to the same area on one landing.
+    append(root, list({identity_of(row): row for row in rows}.values()))
+
+
+def record_areas(root, time_ns, source, areas):
+    append(root, [dict(time_ns=time_ns, source=source, area=area) for area in sorted(set(areas))])

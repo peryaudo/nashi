@@ -38,6 +38,7 @@ COPIED = ["tools/dispatch", "tools/next-work", "tools/check", "harness/run-flow"
           "harness/checkout_env.py", "harness/check_worker.py", "harness/phase_resume.py",
           "harness/item", "harness/land", "harness/commit-main", "harness/check-signature", "harness/check_details.py",
           "harness/flaky_tests.py", "harness/flaky_observations.py", "harness/flaky", "harness/flaky-tests.txt",
+          "tools/comparator/judge.py", "tools/comparator/compare.py",
           "harness/failure-origin", "harness/holdout_names.py", "harness/long_run_client.py",
           "harness/preland-lints", "harness/rebase_owners.py", "harness/flows/area.py", "harness/flows/fix.py", "harness/flows/nightly.py", ".claude/hooks/pretool.py"]
 LINTS = ("tools/lint-integrity", "tools/license-check", "tools/thirdparty-similarity")
@@ -2465,6 +2466,46 @@ sys.exit(1)
         self.assertEqual(json.loads(repair.splitlines()[1]), expected)
         self.assertNotIn("These failures are not yours. Leave them alone.", repair.splitlines())
 
+    def test_varying_public_landing_unit_starts_one_confirmation(self):
+        result = self.run_reports([self.report(["variation"])] * 2)
+        self.assertEqual(result["status"], "blocked", result)
+        ledger = self.path / "harness/state/flaky/observations.jsonl"
+        rows = [json.loads(line) for line in ledger.read_text().splitlines()]
+        self.assertEqual(len(rows), 2)
+        for row in rows:
+            self.assertEqual(row, dict(time_ns=row["time_ns"], source="landing",
+                                       area=ITEM, probe=ITEM + "/variation"))
+        with patch.object(self.dispatcher, "start", return_value=123) as start:
+            self.dispatcher.Loop().tick()
+            self.dispatcher.Loop().tick()
+        confirmations = [call.args for call in start.call_args_list
+                         if call.args[1]["flow"] == "varying-confirm"]
+        self.assertEqual(len(confirmations), 1)
+        self.assertEqual(confirmations[0][1]["areas"], [ITEM])
+        self.assertEqual(json.loads(confirmations[0][2][-1]), {"confirm": [ITEM]})
+
+    def test_varying_holdout_landing_unit_records_only_its_area(self):
+        name = Path(HELD).stem
+        full = "Demo/Zed/" + name
+        digest = "sha256:" + hashlib.sha256(full.encode()).hexdigest()
+        body = "FAIL: Demo/Zed/" + digest
+        result = self.run_reports([CheckSignatureTest.check([(self.command, body)])] * 2)
+        self.assertEqual(result["status"], "blocked", result)
+        ledger = self.path / "harness/state/flaky/observations.jsonl"
+        rows = [json.loads(line) for line in ledger.read_text().splitlines()]
+        self.assertEqual(len(rows), 2)
+        for row in rows:
+            self.assertEqual(row, dict(time_ns=row["time_ns"], source="landing", area="Demo/Zed"))
+        with patch.object(self.dispatcher, "start", return_value=123):
+            self.dispatcher.Loop().tick()
+        self.assertEqual([event["areas"] for event in self.events()
+                          if event["event"] == "varying-confirm-started"], [["Demo/Zed"]])
+        self.assertNotIn(name, json.dumps(self.events()))
+        self.assertNotIn(name, self.backlog())
+        for file in Path(self.dispatcher.STATE).rglob("*"):
+            if file.is_file():
+                self.assertNotIn(os.fsencode(name), file.read_bytes(), file.name)
+
     def test_two_varying_landings_block_without_an_intervening_worker(self):
         result = self.run_reports([self.report(["flaky"])] * 2)
         self.record_blocked(result, 1000, [], [[self.command, ITEM + "/flaky"]])
@@ -4173,7 +4214,7 @@ class CommittedBacklogTest(Scratch):
             "runnable": [ITEM], "held": {ITEM: "until released"}, "stuck": [],
             "planner_inbox": 0, "planner_results": 0, "planner_batch_due": None,
             "planner_review_started": None, "planner_review_due": None, "planner_review_answer": None,
-            "events": [], "flaky_tests": [],
+            "events": [], "flaky_tests": [], "flaky_probes": [],
         })
 
     def test_status_shows_the_phase_the_run_began_from_and_why(self):
@@ -4207,7 +4248,7 @@ class CommittedBacklogTest(Scratch):
                 self.assertEqual(status.stderr, "")
                 tail = [f"stuck: {stuck}   planner inbox: {inbox}", "planner results: 0   batch due: none",
                         "planner review: last started none   next due none", "planner review answer: none",
-                        "flaky unit tests: none", "last events:"]
+                        "flaky unit tests: none", "varying probes: none", "quarantined probes: none", "last events:"]
                 tail.extend("  " + line for line in events)
                 self.assertEqual(status.stdout.splitlines()[-len(tail):], tail)
 
