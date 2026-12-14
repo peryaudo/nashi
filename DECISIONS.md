@@ -1252,3 +1252,15 @@ M0 was recorded complete on 2026-11-23 (cycle 1): `make build` and `make check` 
 - 2026-12-14 (supervisor). Situation: from about 16:00 to 19:00 the dispatcher ran two to five items at 10–20% CPU with nothing runnable, and its planner decision stayed `nothing-new`. PROMPT.md §4.6 ran the planner on starvation only when no run was alive and `BACKLOG.md` had changed, so nobody was asked for more work while one long run remained. M4 still has unmet conditions (public pass rate about 97% against 99%, failing probes in landed areas, gaps in `docs/known-gaps.md`) and the backlog held three lines.
 - Decision: the dispatcher also runs the planner, with the cause `underfilled`, when nothing has been runnable for 30 minutes while `tools/load` shows room, whether or not runs are alive. When a run for this cause adds no line to `BACKLOG.md`, the next waits 1 h, then 2 h, doubling; a change of `BACKLOG.md` resets the wait to 30 minutes. Run for this cause, the planner refills the backlog from the current milestone's unmet completion conditions (§9.1), including failing probes of landed areas and the gaps kept in `docs/known-gaps.md`; it is not limited to new requests and results. PROMPT.md §4.6 is amended accordingly; the dispatcher and the planner's definition change through a `fix harness/...` item.
 - Rejected: the supervisor sending `tools/dispatch plan` on a timer (the supervisor runs no loop); routing it through the `starvation` alarm and the harness monitor (the monitor looks for harness breakage, not for work, and adds a model call); a fixed number of parallel items (PROMPT.md §4.6 drives parallelism by utilization); calling without a backoff (a planner with nothing to add would be woken every tick).
+
+## ADR-0212 — Use libffi for object selector evaluation in NSExpression
+
+- The `expression_object_selector_four_arguments` oracle record shows that
+  NSExpression can invoke an object-returning selector with four object arguments.
+  The initializer accepts a list of expressions. Use system libffi for calls beyond
+  NSObject's built-in perform methods so dispatch follows the method's arity on
+  Linux x86_64 and arm64.
+- Resolve libffi with pkg-config during the target build. libffi is maintained,
+  widely distributed for both architectures, licensed under MIT, and needs no
+  network at runtime. Nashi supplies the receiver, selector, and validated object
+  arguments and leaves calling convention details to libffi.

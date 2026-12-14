@@ -225,6 +225,10 @@ internal func predicateCast(_ value: Any?, to name: String) -> Any? {
     }
 }
 
+@_silgen_name("_NashiInvokePredicateMethod")
+private func invokePredicateMethod(_ method: Method, _ object: NSObject, _ selector: Selector,
+                                   _ arguments: UnsafePointer<UnsafeMutableRawPointer?>) -> Unmanaged<AnyObject>?
+
 internal func predicateInvoke(_ value: Any?, _ name: String, _ args: [Any?]) -> Any? {
     guard let object = value as? NSObject else { return nil }
     let selector = Selector(name)
@@ -240,13 +244,14 @@ internal func predicateInvoke(_ value: Any?, _ name: String, _ args: [Any?]) -> 
     case 0: return object.perform(selector)?.takeUnretainedValue()
     case 1: return object.perform(selector, with: args[0])?.takeUnretainedValue()
     case 2: return object.perform(selector, with: args[0], with: args[1])?.takeUnretainedValue()
-    case 3:
-        typealias Call = @convention(c) (AnyObject, Selector, AnyObject?, AnyObject?, AnyObject?)
-            -> Unmanaged<AnyObject>?
-        let call = unsafeBitCast(method_getImplementation(method), to: Call.self)
+    default:
         let objects = args.map { $0.map { $0 as AnyObject } }
-        return call(object, selector, objects[0], objects[1], objects[2])?.takeUnretainedValue()
-    default: nashiUnimplemented("NSExpression.expressionValue(with:context:)")
+        let arguments = objects.map { $0.map { Unmanaged.passUnretained($0).toOpaque() } }
+        return withExtendedLifetime(objects) {
+            arguments.withUnsafeBufferPointer {
+                invokePredicateMethod(method, object, selector, $0.baseAddress!).map { $0.takeUnretainedValue() }
+            }
+        }
     }
 }
 

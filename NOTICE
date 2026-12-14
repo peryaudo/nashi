@@ -294,3 +294,7 @@ Test fonts (conformance/fonts/, not part of the product):
 
 Profiler page tests only (not bundled):
   GNOME GJS, MIT or LGPL-2.0-or-later, installed by the system.
+
+libffi (system library, linked by the Linux target Foundation):
+  Copyright (c) 1996-2024 Red Hat, Inc., Anthony Green, and contributors.
+  MIT (Expat), https://github.com/libffi/libffi/blob/master/LICENSE

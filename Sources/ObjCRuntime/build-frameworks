@@ -118,6 +118,7 @@ import os
 import platform
 import re
 import resource
+import shlex
 import shutil
 import stat
 import subprocess
@@ -350,6 +351,17 @@ def run(command, timeout, *, progress=False, cache=True):
         raise Failed("%s\n%sexit status %d" % (" ".join(command), said, done.returncode))
     if said.strip():
         raise Failed("%s\n%sthe compiler said something; the modules must build without a word" % (" ".join(command), said))
+
+
+def pkg_config_flags(option, package, timeout):
+    command = ["pkg-config", option, package]
+    try:
+        result = subprocess.run(command, text=True, capture_output=True, check=True, timeout=timeout)
+        return shlex.split(result.stdout)
+    except subprocess.CalledProcessError as error:
+        raise Failed("%s exited with status %d: %s" % (" ".join(command), error.returncode, error.stderr.strip()))
+    except (OSError, subprocess.TimeoutExpired, ValueError) as error:
+        raise Failed("%s: %s" % (" ".join(command), error))
 
 
 def regular_files(directory, suffix):
@@ -811,6 +823,8 @@ def build(out, swiftc, timeout, third_party, official, foundation_sources, earli
     third_party = os.path.abspath(third_party)
     derived = derived_sources(third_party)
     threads = allowed_threads()
+    ffi_cflags = pkg_config_flags("--cflags", "libffi", timeout)
+    ffi_libraries = pkg_config_flags("--libs", "libffi", timeout)
     empty(out)
     include, lib, objects = (os.path.join(out, name) for name in ("include", "lib", "obj"))
     os.makedirs(lib)
@@ -841,13 +855,15 @@ def build(out, swiftc, timeout, third_party, official, foundation_sources, earli
         commands, made = [], []
         for source in regular_files(directory, ".m") + assembly:
             target = os.path.join(objects, "%s-%s.o" % (prefix, os.path.basename(source)))
-            commands.append(compiled(source, target))
+            flags = ffi_cflags if source == ffi_source else []
+            commands.append(compiled(source, target, *flags))
             made.append(target)
         return commands, made
 
     def compiling(commands, after=()):
         return [Step(lambda command=command: run(command, timeout), 1, after) for command in commands]
 
+    ffi_source = os.path.join(foundation_sources, "Predicate", "PredicateInvocation.m")
     runtime_commands, runtime_objects = objective_c(HERE, "ObjectiveC")
     foundation_swift = [source for source in derived["Foundation"] if source.endswith(".swift")]
     foundation_commands, foundation_objects = [], []
@@ -898,7 +914,7 @@ def build(out, swiftc, timeout, third_party, official, foundation_sources, earli
     steps.append(Step(lambda: swift_library("Foundation", "Foundation", foundation_swift + foundation_objects,
                                             ["-import-underlying-module", "-lBlocksRuntime", "-l_FoundationICU", "-lNashiPSL",
                                              "-Xcc", "-DNASHI_FOUNDATION_BUNDLE_INITIALIZER",
-                                             "-package-name", "SwiftFoundation"]), threads, list(steps)))
+                                             "-package-name", "SwiftFoundation", *ffi_libraries]), threads, list(steps)))
     at_once(steps, threads)
 
     os.makedirs(os.path.join(out, "toolchain"))

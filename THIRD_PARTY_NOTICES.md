@@ -446,3 +446,8 @@ into `FoundationInternationalization` (`Sources/ObjCRuntime/build-frameworks`). 
 Unicode License V3 notice in `NOTICE` covers them; `ThirdParty/icu/LICENSE` is the license file of
 that tag, with the earlier ICU License of International Business Machines Corporation and others,
 whose copyright the upstream files also state. `vietnamesecal.cpp` is Copyright (C) 2025 Apple Inc.
+
+libffi, MIT (Expat), https://github.com/libffi/libffi.
+The Linux target build discovers the system installation through pkg-config and
+links it into Foundation to call Objective-C methods with object arguments
+(ADR-0212).
