@@ -830,4 +830,4 @@ Open ICU's collator with the locale's collator identifier so comparisons honor i
 collation and language preferences. Fixed locales without preferences use their
 identifier. See U57 in `docs/spec/Foundation/Locale.md`.
 
-File changed: `Sources/FoundationInternationalization/String/String+SortComparator.swift`.
+Files changed: `Sources/FoundationInternationalization/String/String+SortComparator.swift`.
