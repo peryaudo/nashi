@@ -25,10 +25,11 @@ class HandoffSteps(Steps):
             "nashi-reviewer": iter(reviews + [{"findings": []}]),
         }
         self.findings = []
+        self.held = []
         self.lands = iter(lands)
 
-    def agent(self, role, prompt, phase, label, schema=None, *, validate=None):
-        answer = super().agent(role, prompt, phase, label, schema, validate=validate)
+    def agent(self, role, prompt, phase, label, schema=None, *, validate=None, fresh_task=None):
+        answer = super().agent(role, prompt, phase, label, schema, validate=validate, fresh_task=fresh_task)
         if problem := validate(answer):
             raise AssertionError(f"{role}: {problem}")
         return answer
@@ -44,7 +45,7 @@ class HandoffSteps(Steps):
             expected = digest(canonical(self.findings))
             if command.split()[-1] != expected:
                 raise AssertionError(command)
-            return dict(exit=0, json=json.dumps(dict(count=len(self.findings), digest=expected, holdout=[])))
+            return dict(exit=0, json=json.dumps(dict(count=len(self.findings), digest=expected, holdout=self.held)))
         if command == "../../harness/carrier-areas":
             return dict(exit=0, json=json.dumps(dict(sources=False, listed=[])))
         if command.startswith("harness/land ") and (report := next(self.lands, None)):
@@ -77,15 +78,19 @@ class RoleHandoffs(unittest.TestCase):
         self.assert_exchange(repair, 1, FINDING, REFUSAL)
         self.assertIn("probeFindings[0]:\nCurrent runtime excludes the API.\nareas:\n[]", repair)
 
-    def test_new_finding_goes_to_author_and_both_answers_reach_third_implementer(self):
+    def test_new_finding_goes_to_each_continued_worker(self):
         self.run_flow([work(probeFindings=[FINDING]), work(probeFindings=[NEXT]), work()],
                       [work(REFUSAL), work(SECOND)])
         self.assertEqual(self.result["status"], "landed")
         _, author = self.tasks("probe-author")
         self.assertEqual(json.loads(author.splitlines()[1]), [NEXT])
-        self.assert_exchange(author, 1, FINDING, REFUSAL)
-        _, _, repair = self.tasks("implementer")
-        self.assert_exchange(repair, 1, FINDING, REFUSAL)
+        self.assertNotIn(REFUSAL, author)
+        self.assertNotIn("Goal of the item:", author)
+        _, second, repair = self.tasks("implementer")
+        self.assert_exchange(second, 1, FINDING, REFUSAL)
+        self.assertNotIn(SECOND, second)
+        self.assertNotIn(REFUSAL, repair)
+        self.assertNotIn("Goal of the item:", repair)
         self.assert_exchange(repair, 2, NEXT, SECOND)
 
     def test_reviewer_receives_previous_findings_and_implementer_answer(self):
@@ -97,8 +102,12 @@ class RoleHandoffs(unittest.TestCase):
         self.assertIn("\nReview findings:\n" + compact([REVIEW]), reviewer)
         self.assertIn(f"Implementer's answer:\nsummary:\n{summary}\nprobeFindings[0]:\n{FINDING}",
                       reviewer)
-        _, _, implementer = self.tasks("implementer")
-        self.assertIn(REVIEW["problem"], implementer)
+        _, review_repair, implementer = self.tasks("implementer")
+        self.assertIn(REVIEW["problem"], review_repair)
+        self.assertNotIn(REVIEW["problem"], implementer)
+        reviewers = [event for event in self.events if event["type"] == "nashi-reviewer"]
+        self.assertEqual([(event["mode"], event["handoff"]) for event in reviewers],
+                         [("fresh", None), ("fresh", None)])
 
     def assert_answered_stop(self):
         self.assertEqual(self.result["status"], "stuck")
@@ -117,14 +126,19 @@ class RoleHandoffs(unittest.TestCase):
         self.assertEqual(len(self.tasks("probe-author")), 2)
 
     def test_author_identifies_finding_whose_answer_implementer_never_received(self):
-        self.run_flow([work(), work(probeFindings=[FINDING]), work()],
-                      [work(REFUSAL), work("Same question", alreadyAnswered=[1])],
-                      [{"findings": [PROBE_REVIEW]}])
+        steps = HandoffSteps([work(), work(probeFindings=[FINDING]), work()],
+                             [work(REFUSAL), work("Same question", alreadyAnswered=[1])],
+                             [{"findings": [PROBE_REVIEW]}], [])
+        steps.held = [0]
+        steps.names_holdout = lambda directory, task: compact(PROBE_REVIEW) in task
+        run = steps.run(dict(id="Foundation/Demo", kind="fix", milestone=4, goal="Demo"))
+        self.result, self.events = run["result"], run["events"]
+        # The author can identify a finding even when its first answer was withheld.
         self.assertEqual(self.result["status"], "landed")
         _, before_answer, after_answer = self.tasks("implementer")
         self.assertNotIn(REFUSAL, before_answer)
         self.assert_exchange(after_answer, 2, FINDING, "Same question")
-        self.assertIn(REFUSAL, self.tasks("probe-author")[1])
+        self.assertNotIn(REFUSAL, self.tasks("probe-author")[1])
 
 
     def test_landing_diagnostic_survives_later_probe_handoff(self):
@@ -135,7 +149,9 @@ class RoleHandoffs(unittest.TestCase):
         _, landing_repair, probe_repair = self.tasks("implementer")
         diagnostic = 'Landing found uncommitted changes in ["Sources/Demo.swift"].'
         self.assertIn(diagnostic, landing_repair)
-        self.assertIn(diagnostic, probe_repair)
+        self.assertNotIn(diagnostic, probe_repair)
+        self.assertIn(diagnostic, [event for event in self.events
+                                   if event["type"] == "nashi-implementer"][-1]["handoff"])
         self.assert_exchange(probe_repair, 1, FINDING, REFUSAL)
 
     def test_finding_numbers_must_be_distinct_integers_from_the_task(self):

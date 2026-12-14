@@ -64,13 +64,26 @@ if role != "planner":
 with open(os.path.join(root, ".git", "agent-calls.jsonl"), "a+") as f:
     f.seek(0)
     turn = sum(json.loads(line)["role"] == role for line in f)
-    f.write(json.dumps({"role": role, "phase": phase, "task": task, "argv": sys.argv[1:], "nashi_item": os.environ.get("NASHI_ITEM")}) + "\n")
+    session_path = None
+    mode = "fresh"
+    handoff = None
+    delta = task
+    if "--task-pair" in sys.argv:
+        session_path = os.path.join(os.environ["NASHI_RUN_DIR"], sys.argv[sys.argv.index("--session-file") + 1])
+        delta, handoff = json.loads(task)
+        task = delta
+        lost = turn < len(how.get("turns", [])) and how["turns"][turn].get("loseSession")
+        if os.path.exists(session_path) and not lost:
+            mode = "continued"
+        else:
+            task = handoff
+    f.write(json.dumps({"role": role, "phase": phase, "task": task, "argv": sys.argv[1:], "nashi_item": os.environ.get("NASHI_ITEM"), "mode": mode, "handoff": handoff, "delta": delta}) + "\n")
 if turn < len(how.get("turns", [])):
     how = how["turns"][turn]
 if how.get("fail"):
     sys.stderr.write("stand-in: %s fails\n" % role)
     sys.exit(how["fail"])
-item = (re.findall(r"^ITEM: (\S+)$", task, re.M) or [""])[-1]
+item = (re.findall(r"^ITEM: (\S+)$", task, re.M) or [os.environ.get("NASHI_ITEM", "")])[-1]
 wt = os.path.join(root, ".worktrees", item.replace("/", "_"))
 if role == "implementer":
     path = os.path.join(wt, how.get("write", "Sources/demo.txt"))
@@ -104,10 +117,23 @@ if role == "spec-author" and (path := how.get("align")):
     with open(os.path.join(wt, path), "wb") as f:
         f.write(contents)
     subprocess.run(["git", "-C", wt, "commit", "-qm", "align with main", "--", path], check=True)
+def emit(answer):
+    if session_path is not None:
+        if mode == "fresh":
+            with open(session_path, "w") as f:
+                f.write(f"{role}-{turn}\n")
+        answer = dict(answer=answer, session_mode=mode)
+    print(json.dumps(answer))
+
 if "output" in how:
-    sys.stdout.write(how["output"])
+    raw = how["output"]
+    if session_path is not None and raw.strip() and "\n" not in raw.removesuffix("\n"):
+        print('{"answer":' + raw.rstrip("\n") + ',"session_mode":' + json.dumps(mode) + '}')
+    else:
+        sys.stdout.write(raw)
 elif role == "implementer":
-    print(json.dumps({"summary": "s", "probeFindings": how.get("probeFindings", [])}))
+    emit({"summary": how.get("summary", "s"), "probeFindings": how.get("probeFindings", []),
+          "open": how.get("open", [])})
 elif role == "reviewer":
     if "mainEdit" in how:
         path, contents = how["mainEdit"]
@@ -128,7 +154,7 @@ elif role == "reviewer":
 elif role == "spec-author" and "--schema" in sys.argv:
     print(json.dumps({"summary": "s"}))
 elif role == "probe-author" and "--schema" in sys.argv:
-    print(json.dumps({"summary": "s", "areas": how.get("areas", [])}))
+    emit({"summary": how.get("summary", "s"), "areas": how.get("areas", [])})
 elif role == "planner":
     if how.get("add"):
         with open(os.path.join(root, "BACKLOG.md"), "a") as f:
@@ -141,7 +167,7 @@ else:
 
 
 def current_repair(task):
-    return task.partition("\n\nEarlier implementer handoffs:\n")[0]
+    return task.partition("\n\nLast judge output:\n")[0]
 
 
 def git(where, *argv):
@@ -291,9 +317,17 @@ class Scratch(ScratchDirectory):
 
     def assert_retry(self, first, retry, cause):
         suffix = "\nITEM: " + ITEM
-        self.assertTrue(first["task"].endswith(suffix))
         notice = f"\nThe previous session gave no valid answer ({cause})."
-        self.assertEqual(retry, dict(first, task=first["task"].removesuffix(suffix) + notice + suffix))
+        def updated(prompt):
+            if prompt is None:
+                return None
+            if prompt.endswith(suffix):
+                return prompt.removesuffix(suffix) + notice + suffix
+            return prompt + notice
+        handoff = updated(first["handoff"])
+        delta = updated(first["delta"])
+        self.assertEqual(retry, dict(first, mode=retry["mode"], delta=delta, handoff=handoff,
+                                     task=handoff if handoff and retry["mode"] == "fresh" else delta))
 
     def assert_owners(self):
         owners = {"spec-author": "Spec and probes", "probe-author": "Spec and probes",
@@ -683,6 +717,52 @@ class RunFlowTest(Scratch):
         log = Path(self.root, "harness/state/runs/Foundation_Demo/log").read_text()
         self.assertLess(log.index(" agent reviewer end "), log.index(f" shell start [.] harness/land {ITEM}\n"))
 
+    def test_worker_sessions_are_scoped_to_a_run_and_recover_with_the_handoff(self):
+        shutil.copy2(Path(HARNESS, "findings-holdout"), Path(self.root, "harness"))
+        git(self.root, "add", "--", "harness/findings-holdout")
+        git(self.root, "commit", "-qm", "install review checker")
+        review = dict(file="Sources/demo.txt", line=1, problem="Repair the state transition",
+                      mustFix=True, where="code")
+        self.scenario({
+            "implementer": {"turns": [{"probeFindings": ["First ambiguity"]},
+                                      {"probeFindings": ["Second ambiguity"]},
+                                      {}, {"loseSession": True}]},
+            "probe-author": {"turns": [{"summary": "First resolution"}, {"summary": "Second resolution"}]},
+            "reviewer": {"turns": [{"findings": [review]}, {"findings": []}]},
+        })
+        result = self.flow("fix", ARGS)
+        self.assertEqual(result["status"], "landed", result)
+        calls = self.calls()
+        first, second, third, replacement = [call for call in calls if call["role"] == "implementer"]
+        self.assertEqual([call["mode"] for call in (first, second, third, replacement)],
+                         ["fresh", "continued", "continued", "fresh"])
+        self.assertIn("Goal of the item:", first["task"])
+        for call, new, old in ((second, "First resolution", "Second resolution"),
+                               (third, "Second resolution", "First resolution")):
+            self.assertIn(new, call["task"])
+            self.assertNotIn(old, call["task"])
+            self.assertNotIn("Goal of the item:", call["task"])
+        self.assertIn("Goal of the item:", replacement["task"])
+        for text in ("First ambiguity", "First resolution", "Second ambiguity", "Second resolution",
+                     review["problem"]):
+            self.assertIn(text, replacement["task"])
+        authors = [call for call in calls if call["role"] == "probe-author"]
+        self.assertEqual([call["mode"] for call in authors], ["fresh", "continued"])
+        self.assertIn("Second ambiguity", authors[1]["task"])
+        self.assertNotIn("First ambiguity", authors[1]["task"])
+        reviewers = [call for call in calls if call["role"] == "reviewer"]
+        self.assertEqual([call["mode"] for call in reviewers], ["fresh", "fresh"])
+        self.assertTrue(all("--session-file" not in call["argv"] for call in reviewers))
+
+        self.scenario({"implementer": {"turns": [{}, {}, {}, {}, {"probeFindings": ["New run"]}]}})
+        result = self.flow("fix", ARGS)
+        self.assertEqual(result["status"], "landed", result)
+        second_run = self.calls()[len(calls):]
+        self.assertEqual([(call["role"], call["mode"]) for call in second_run],
+                         [("implementer", "fresh"), ("probe-author", "fresh"),
+                          ("implementer", "continued"), ("reviewer", "fresh")])
+        self.assertTrue(all("First resolution" not in call["task"] for call in second_run))
+
     def test_a_protected_edit_stops_either_session_even_without_an_answer(self):
         probe = "conformance/probes/Foundation/Demo/p.swift"
         for session in (1, 2):
@@ -875,7 +955,8 @@ with open(".git/tasks", "a+") as log:
 if index in (0, 2):
     print(json.dumps({"is_error": True, "result": "usage limit" if index == 0 else "overloaded"}))
 else:
-    print(json.dumps({"structured_output": {} if index == 1 else {"summary": "s", "areas": 7}}))
+    print(json.dumps({"session_id": "test-session",
+                      "structured_output": {} if index == 1 else {"summary": "s", "areas": 7}}))
 """, 0o755)
         with patch.dict(os.environ, PATH=self.root + os.pathsep + os.environ["PATH"],
                         NASHI_LIMIT_WAIT_S="0", NASHI_LIMIT_TRIES="1"):
@@ -885,7 +966,8 @@ else:
                           "second: expected an array of strings in areas)"))
         tasks = [json.loads(line) for line in (root / ".git/tasks").read_text().splitlines()]
         self.assertEqual(tasks, [tasks[0], tasks[0], tasks[2], tasks[2]])
-        self.assert_retry(dict(task=tasks[0]), dict(task=tasks[2]), "missing or invalid summary")
+        self.assertEqual(tasks[2], "Do the item: implement it in the item worktree and commit.\n"
+                         "The previous session gave no valid answer (missing or invalid summary).")
         log = (root / "harness/state/runs/Foundation_Demo/log").read_text()
         self.assertEqual(log.count(" waited on a limit\n"), 2)
 
@@ -2715,7 +2797,7 @@ if [ "$lines" -le {failures} ]; then exit 1; fi
         self.assertEqual(result["status"], "landed", result)
         tasks = self.assert_rounds(5)
         self.assertEqual([self.repeat in current_repair(task) for task in tasks], [False, False, True, False, True])
-        self.assertIn(current_repair(tasks[2]), tasks[3].split("Earlier implementer handoffs:\n", 1)[1])
+        self.assertNotIn(self.repeat, tasks[3])
 
     def test_eight_different_failures_do_not_start_a_ninth_landing(self):
         result = self.run_item([dict(self.check, probes=[f"demo{i}"]) for i in range(8)])
@@ -2815,7 +2897,7 @@ exit 2
         self.assertIn(json.dumps(fourth), current_repair(tasks[5]))
         for task in tasks[4:]:
             self.assertNotIn(self.repeat, current_repair(task))
-            self.assertIn(current_repair(tasks[3]), task.split("Earlier implementer handoffs:\n", 1)[1])
+            self.assertNotIn(current_repair(tasks[3]), task)
 
     def test_same_dirty_paths_three_times_warn_then_stop(self):
         paths = ["Sources/a.txt", "Sources/b.txt"]
@@ -2896,8 +2978,9 @@ echo '{{"id":"job"}}'
         points = {"spec-author": "The simulator still has to decide the default.",
                   "probe-author": "The first oracle run must supply the golden.",
                   "implementer": "Landing must judge the affected modules."}
-        self.scenario({role: {"output": json.dumps(dict(summary="s", open=[point]))}
-                       for role, point in points.items()} | {
+        self.scenario({role: {"output": json.dumps(dict(summary="s", open=[points[role]]))}
+                       for role in ("spec-author", "probe-author")} | {
+            "implementer": {"open": [points["implementer"]]},
             "reviewer": {"turns": [{"findings": [
                 dict(file="Sources/demo.txt", problem="Repair the implementation.", where="code", mustFix=True)
             ]}]}
@@ -2908,9 +2991,11 @@ echo '{{"id":"job"}}'
         _, _, work, review, repair, final_review = self.calls()
         for role in ("spec-author", "probe-author"):
             self.assertIn(f"{role}:\n{points[role]}\n", work["task"])
-        for call in (review, repair, final_review):
-            for role, point in points.items():
-                self.assertIn(f"{role}:\n{point}\n", call["task"])
+        for role, point in points.items():
+            formatted = f"{role}:\n{point}\n"
+            for prompt in (review["task"], repair["handoff"], final_review["task"]):
+                self.assertIn(formatted, prompt)
+            self.assertNotIn(formatted, repair["task"])
 
     def test_open_goal_finding_goes_to_implementer_and_lands_when_closed(self):
         point = "The implementation still needs to handle the behavior recorded in the new golden."
@@ -2921,8 +3006,10 @@ echo '{{"id":"job"}}'
         self.assertEqual(result["status"], "landed", result)
         self.assert_route(self.work + self.review + ["findings-holdout"] + self.clean)
         review, repair, next_review = self.calls()[-3:]
-        for call in (review, repair, next_review):
-            self.assertIn(f"probe-author:\n{point}\n", call["task"])
+        formatted = f"probe-author:\n{point}\n"
+        for prompt in (review["task"], repair["handoff"], next_review["task"]):
+            self.assertIn(formatted, prompt)
+        self.assertNotIn(formatted, repair["task"])
         self.assertEqual(json.loads(repair["task"].splitlines()[1]), [finding])
 
     def test_open_goal_finding_twice_stops_before_landing(self):
@@ -2977,7 +3064,11 @@ echo '{{"id":"job"}}'
         self.assert_owners()
         self.assert_route(self.review + ["findings-holdout"] + self.work
                           + (self.repair + self.review + self.land + self.work) * 2)
-        _, first, second = [c["task"] for c in self.calls() if c["role"] == "probe-author"]
+        initial, first_call, second_call = [c for c in self.calls() if c["role"] == "probe-author"]
+        self.assertEqual([c["mode"] for c in (initial, first_call, second_call)],
+                         ["fresh", "continued", "continued"])
+        self.assertNotIn("--session-file", self.calls()[0]["argv"])
+        first, second = first_call["task"], second_call["task"]
         for task in (first, second):
             self.assertEqual(json.loads(task.splitlines()[1]), ["missing case"])
         self.assertNotIn(self.repeat, first)
@@ -4710,14 +4801,14 @@ session = "new-session"
 case = os.environ["CASE"]
 if resume:
     assert (args[-2] if codex else args[args.index("--resume") + 1]) == "new-session"
-    assert task == "follow-up"
+    assert task == os.environ.get("EXPECTED", "follow-up")
     session = "new-session" if case == "continued" else "different-session"
     if case in ("refused", "lost", "context"):
         detail = {"refused": "session not found", "lost": "no answer",
                   "context": "context_length_exceeded"}[case]
         sys.exit(detail)
 elif case != "initial":
-    assert task.endswith("follow-up")
+    assert task.endswith("run hand-off")
     session = "replacement-session"
     if codex:
         assert task.startswith("You work in the Nashi repository")
@@ -4743,13 +4834,17 @@ else:
                 with self.subTest(program=program, case=case):
                     session_file.unlink(missing_ok=True)
                     args = [role, "--session-file", "worker-session"]
-                    first = self.run_it(*args, stdin="initial task", env=dict(env, CASE="initial"))
+                    first = self.run_it(*args, "--task-pair",
+                                        stdin=json.dumps(["continuation only", "initial task"]),
+                                        env=dict(env, CASE="initial"))
                     self.assertEqual(first.returncode, 0, first.stderr)
                     self.assertEqual(json.loads(first.stdout), dict(answer="initial task", session_mode="fresh"))
                     self.assertEqual(session_file.read_text(), "new-session\n")
-                    second = self.run_it(*args, stdin="follow-up", env=dict(env, CASE=case))
+                    second = self.run_it(*args, "--task-pair", stdin=json.dumps(["follow-up", "run hand-off"]),
+                                         env=dict(env, CASE=case))
                     self.assertEqual(second.returncode, 0, second.stderr)
-                    expected = dict(answer="follow-up", session_mode="continued" if diagnostic is None else "fresh")
+                    expected = (dict(answer="follow-up", session_mode="continued") if diagnostic is None
+                                else dict(answer="run hand-off", session_mode="fresh"))
                     session = "new-session" if diagnostic is None else "replacement-session"
                     if diagnostic is not None:
                         expected["fresh_reason"] = f"{program.title()} {diagnostic}"
@@ -4758,8 +4853,28 @@ else:
                     first_step, second_step = map(json.loads, (root / "steps.jsonl").read_text().splitlines()[-2:])
                     self.assertEqual(first_step["session_mode"], "fresh")
                     self.assertEqual(second_step["session"], session)
+                    self.assertEqual(first_step["session_step"], 1)
+                    self.assertEqual(second_step["session_step"], 2 if diagnostic is None else 1)
                     self.assertEqual(second_step["session_mode"], expected["session_mode"])
                     self.assertEqual(second_step.get("fresh_reason"), expected.get("fresh_reason"))
+                    if diagnostic is None:
+                        third = self.run_it(*args, "--task-pair", stdin=json.dumps(["third task", "unused"]),
+                                            env=dict(env, CASE=case, EXPECTED="third task"))
+                        self.assertEqual(third.returncode, 0, third.stderr)
+                        self.assertEqual(json.loads(third.stdout),
+                                         dict(answer="third task", session_mode="continued"))
+                        step = json.loads((root / "steps.jsonl").read_text().splitlines()[-1])
+                        self.assertEqual((step["session"], step["session_step"]), ("new-session", 3))
+
+    def test_worker_task_pair_rejects_invalid_input_before_starting_the_client(self):
+        for payload in ("{}", "[]", '["only one"]', '[null, "fresh"]', '["next", " "]',
+                        '["next", "fresh", "extra"]', "bad JSON"):
+            with self.subTest(payload=payload):
+                result = self.run_it("implementer", "--session-file", "worker", "--task-pair", stdin=payload)
+                self.assertEqual(result.returncode, 2, result.stderr)
+                self.assertIn("--task-pair expects two nonblank JSON strings", result.stderr)
+                self.assertFalse(Path(self.root, "worker").exists())
+                self.assertFalse(Path(self.root, "steps.jsonl").exists())
 
     def test_worker_session_file_requires_a_regular_file_inside_the_run(self):
         root = Path(self.root)

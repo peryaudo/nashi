@@ -24,8 +24,8 @@ answer, which carries neither field.
 
 The optional
 `raisedAgain` (implementer) and `alreadyAnswered` (probe author) fields
-are arrays of distinct finding numbers from the earlier exchanges in
-the task. An absent field and an empty array both report no repeats.
+are arrays of distinct finding numbers from earlier exchanges in the
+session or its hand-off. An absent field and an empty array both report no repeats.
 Codex's strict schema requires all fields, so give an empty array for
 each unused field.
 
@@ -34,7 +34,8 @@ still raises and leaves that finding out of `probeFindings`. The probe
 author uses `alreadyAnswered` to identify the earlier finding number
 for any current finding it has already answered, including reworded
 findings. The [item result](item-result.md) defines when this stops the
-flow. The tasks carry the exchanges regardless of session continuity.
+flow. The continuation includes newly available exchanges. A fresh task includes
+the exchanges available to the role from the run's record.
 Each reviewer starts fresh and receives its previous findings and the
 implementer's following summary and probe findings, when available.
 Before an author's answer enters implementer history, the driver checks
@@ -60,15 +61,26 @@ file containing one valid session id. The runner atomically saves the id
 from a successful answer. Codex uses `codex exec resume` and Claude uses
 `claude --resume`, sending only the new task. A refused or lost session,
 exhausted context, or answer from a different session triggers a fresh
-attempt with the same task, including when the session is lost during a
+attempt, including when the session is lost during a
 follow-up after a running command. Usage limits and external service errors
 follow the usual error path.
+
+The fix and area flows use one file per role for the implementer and the
+probe author. Starting a new run clears both files. With `--task-pair`,
+stdin is one JSON array of two nonblank strings, the continuation task and
+the fresh task in that order. The runner sends the fresh task when the file
+is absent or a saved session cannot be continued. The fresh task includes
+the goal, the role's finding exchanges, the last review and the last judge
+diagnostic available to that role. Without `--task-pair` the runner uses
+the stdin task in either case.
 
 With this option, stdout contains an object with `answer` and
 `session_mode` (`continued` or `fresh`). After a fallback it also contains
 `fresh_reason`. The mode and any fallback reason are also recorded in
 `steps.jsonl`. Without the option, worker steps start fresh and stdout
-contains the answer directly.
+contains the answer directly. Each step record has a one-based
+`session_step` for its role and session. A fresh session starts at 1.
+Continuations after a running command are part of the same step.
 
 The Claude planner keeps its last successful session id in the ignored
 `harness/state/planner-session` file. Each invocation uses `claude -p`

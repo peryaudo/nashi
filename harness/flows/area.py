@@ -55,10 +55,10 @@ def run_area(startup):
             spec = {}
         if spec.get("unmet"):
             return spec["unmet"], []
-        probes = steps.agent("nashi-probe-author",
-                             "Write the compile probes and the public and holdout probes of the area from its spec memo, and commit.\n"
-                             + QUARANTINED + "\n" + conflict + INITIAL_AUTHOR_GOAL + suffix,
-                             "Spec and probes", f"probes: {item}", WORK, validate=author_error)
+        task = ("Write the compile probes and the public and holdout probes of the area from its spec memo, and commit.\n"
+                + QUARANTINED)
+        probes = steps.agent("nashi-probe-author", task, "Spec and probes", f"probes: {item}", WORK,
+                             validate=author_error, fresh_task=task + "\n" + conflict + INITIAL_AUTHOR_GOAL + suffix)
         return probes.get("unmet"), open_points("spec-author", spec) + open_points("probe-author", probes)
 
     resume = startup.resume_from()

@@ -215,7 +215,8 @@ class ItemStart:
         self.probe_answers = {}
         self.work_probe_numbers = set()
         self.open_points = list(args.get("open_points", []))
-        self.work_history = []
+        self.sent_exchanges = 0
+        self.last_review = ""
         self.review_history = []
         self.review_pending = False
         startup = args.get("startup", {})
@@ -224,7 +225,7 @@ class ItemStart:
         self.last_dirty = startup.get("last_dirty")
         self.dirty_warned = startup.get("dirty_warned", False)
         self.start_findings = list(startup.get("start_findings", []))
-        self.work_history.extend(startup.get("work_history", []))
+        self.last_judge = startup.get("last_judge", "")
         self.codex_checks = startup.get("codex_checks")
         if self.codex_checks is None:
             self.codex_checks = {"long-run": CodexCheck(LONG_RUN_PATHS), "resume": CodexCheck(RESUME_PATHS)}
@@ -273,6 +274,12 @@ class ItemStart:
         return (f"{task}\nGoal of the item: {self.goal}\nMilestone (for commit subjects): M{self.milestone}"
                 f"\n{guidance}\nITEM: {self.item}")
 
+    def worker_handoff(self, task, exchanges, guidance):
+        task = with_history(task, "Probe findings and answers:", exchanges)
+        task = with_history(task, "Last review:", [self.last_review] if self.last_review else [])
+        task = with_history(task, "Last judge output:", [self.last_judge] if self.last_judge else [])
+        return self.prompt(self.with_open_points(task), guidance)
+
     def with_open_points(self, task):
         return with_history(task, "Open goal points reported by workers:", self.open_points)
 
@@ -283,19 +290,22 @@ class ItemStart:
 
     def implement(self, task):
         self.enter("Work")
-        if self.args.get("baseline"):
-            task += "\nThis is a baseline repair. Write nothing under Sources/."
         given = frozenset(self.work_probe_numbers)
 
         def validate(answer):
             return work_error(answer) or finding_number_error(answer, RAISED_AGAIN, given)
 
-        prompt = with_history(task, "Earlier implementer handoffs:", self.work_history)
+        exchanges = [f"Probe finding {number}:\n{self.probe_answers[number]}"
+                     for number in self.probe_answers if number in given]
+        delta = with_history(task, "New probe findings and answers:", exchanges[self.sent_exchanges:])
         if self.open_points and self.steps.names_holdout(self.wt, "\n".join(self.open_points)):
             self.stuck("an open goal point names a holdout probe")
-        task_text = self.prompt(self.with_open_points(prompt), IMPLEMENTER_GOAL)
-        done = self.steps.agent("nashi-implementer", task_text, self.phase, f"implementer: {self.item}",
-                                HANDOFF_WORK, validate=validate)
+        if self.args.get("baseline"):
+            task += "\nThis is a baseline repair. Write nothing under Sources/."
+        done = self.steps.agent("nashi-implementer", delta, self.phase, f"implementer: {self.item}",
+                                HANDOFF_WORK, validate=validate,
+                                fresh_task=self.worker_handoff(task, exchanges, IMPLEMENTER_GOAL))
+        self.sent_exchanges = len(exchanges)
         if unmet := done.get("unmet"):
             self.stuck(unmet)
         self.open_points.extend(open_points("implementer", done))
@@ -371,7 +381,7 @@ class ItemStart:
         """Carry Start repairs and their counters into the area's Work and Land phases."""
         return dict(step=self.step, conflicts=self.conflicts, last_dirty=self.last_dirty,
                     dirty_warned=self.dirty_warned, start_findings=self.start_findings,
-                    work_history=self.work_history, codex_checks=self.codex_checks)
+                    last_judge=self.last_judge, codex_checks=self.codex_checks)
 
     def start_worktree(self):
         self.kept = self.steps.kept_branch(self.slug)
@@ -405,13 +415,13 @@ class ItemStart:
             self.steps.repaired_start()
             if status == "conflict" and land["protected"] and defer_protected:
                 return land["paths"]
-            task = self.rebase_repair(land)
-            findings, _ = self.implement(task)
+            self.last_judge = self.rebase_repair(land)
+            findings, _ = self.implement(self.last_judge)
             self.start_findings.extend(findings)
             while repair := self.check_codex_sessions(after_implementer=True):
-                findings, _ = self.implement(f"{task}\n{repair}")
+                self.last_judge = repair
+                findings, _ = self.implement(repair)
                 self.start_findings.extend(findings)
-            self.work_history.append(task)
             self.enter("Start")
 
     def landing_error(self, tool, result, output=None):

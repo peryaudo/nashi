@@ -2,8 +2,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """harness/run-flow <area|fix|nightly> '<args as JSON>'
 
-Flows decide, Driver performs their steps. Each agent-run starts a fresh session
-and appends to steps.jsonl. Keep prompts and answers out of the log (§7.4).
+Flows decide, Driver performs their steps. Each agent-run appends to steps.jsonl. Keep prompts and answers out of the log (§7.4).
 Publish one JSON line to result.json and stdout, including for a stuck item.
 Exit 0 with a result, 1 on driver failure, 2 on usage, 143 on cancellation.
 """
@@ -39,6 +38,9 @@ class Stuck(Exception):
 
 def regular(path):
     return path.is_file() and not path.is_symlink()
+
+
+SESSION_ROLES = ("implementer", "probe-author")
 
 
 def elapsed(start):
@@ -276,7 +278,7 @@ class Driver:
         if changed:
             raise Stuck("the implementer changed paths it may not change: " + ", ".join(changed[:5]))
 
-    def agent(self, agent_type, task, phase, label, schema=None, *, validate=None):
+    def agent(self, agent_type, task, phase, label, schema=None, *, validate=None, fresh_task=None):
         role = agent_type.removeprefix("nashi-")
         if not re.fullmatch("[a-z][a-z-]*", role):
             raise Stuck(f"a flow step names no role: {agent_type}")
@@ -284,15 +286,35 @@ class Driver:
         if schema is not None:
             argv.extend(["--schema", self.common.compact(schema)])
         if role == "implementer" and self.previous_failure:
-            body, newline, item_line = task.rpartition("\n")
-            task = f"{body}{newline}Previous run's failure:\n{self.previous_failure}\n{item_line}"
+            failure = f"Previous run's failure:\n{self.previous_failure}"
+            if fresh_task is None:
+                body, newline, item_line = task.rpartition("\n")
+                task = f"{body}{newline}{failure}\n{item_line}"
+            else:
+                task = f"{failure}\n\n{task}"
+                fresh_task = f"{failure}\n\n{fresh_task}"
             self.previous_failure = ""
+        if fresh_task is not None:
+            if role not in SESSION_ROLES:
+                raise Stuck(f"no worker session for {role}")
+            argv.extend(["--session-file", f"{role}.session", "--task-pair"])
+
+        def validate_session(result):
+            if (not isinstance(result, dict) or result.get("session_mode") not in ("continued", "fresh")
+                    or "answer" not in result):
+                return "invalid worker session answer"
+            answer = result["answer"]
+            if isinstance(answer, dict) and answer.get("cappedCommand", "") != "":
+                return "run the command through harness/long-run in your session"
+            return validate(answer)
+
         first = None
         while True:
             before = self.protected_state() if role == "implementer" and self.name != "nightly" else None
             start = time.monotonic()
             self.log(f"agent {role} start")
-            code, out, err = self.session(argv, task)
+            payload = self.common.compact([task, fresh_task]) if fresh_task is not None else task
+            code, out, err = self.session(argv, payload)
             if code == os.EX_TEMPFAIL:
                 outcome = "waited on a limit"
             elif code:
@@ -300,7 +322,8 @@ class Driver:
                 reason = f"exit {code}" + (f": {why}" if why else "")
                 outcome = "no answer: " + reason
             else:
-                answer, reason = read_answer(out, validate, self.common.parse_json)
+                answer, reason = read_answer(out, validate_session if fresh_task is not None else validate,
+                                             self.common.parse_json)
                 outcome = "no answer: " + reason if reason else "ok"
             self.log(f"agent {role} end {elapsed(start)}s {outcome}")
             if before is not None:
@@ -308,12 +331,19 @@ class Driver:
             if code == os.EX_TEMPFAIL:
                 continue
             if not reason:
-                return answer
+                return answer["answer"] if fresh_task is not None else answer
             if first is not None:
                 raise HarnessDefect(f"the {role} gave no answer twice (first: {first}, second: {reason})")
             first = reason
-            body, newline, item_line = task.rpartition("\n")
-            task = f"{body}{newline}The previous session gave no valid answer ({reason}).\n{item_line}"
+            def retry(prompt):
+                body, newline, item_line = prompt.rpartition("\n")
+                if item_line.startswith("ITEM: "):
+                    return f"{body}{newline}The previous session gave no valid answer ({reason}).\n{item_line}"
+                return f"{prompt}\nThe previous session gave no valid answer ({reason})."
+
+            task = retry(task)
+            if fresh_task is not None:
+                fresh_task = retry(fresh_task)
 
     def session(self, argv, task):
         try:
@@ -506,7 +536,7 @@ class Driver:
         self.run_dir.mkdir(parents=True, exist_ok=True)
         target = self.run_dir / "result.json"
         target.unlink(missing_ok=True)
-        for name in ("pid", "log"):
+        for name in ("pid", "log", *(f"{role}.session" for role in SESSION_ROLES)):
             (self.run_dir / name).unlink(missing_ok=True)
         self.log(f"flow commit {self.flow_commit or 'unavailable'}")
         try:

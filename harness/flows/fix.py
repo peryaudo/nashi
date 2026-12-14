@@ -105,10 +105,10 @@ class Item(ItemStart):
         def validate(answer):
             return author_error(answer) or finding_number_error(answer, ALREADY_ANSWERED, self.probe_answers)
 
-        task = with_history(task, "Earlier probe findings and your answers:",
-                            (f"Probe finding {number}:\n{exchange}" for number, exchange in self.probe_answers.items()))
-        answer = self.steps.agent("nashi-probe-author", self.prompt(f"{task}\n{QUARANTINED}", AUTHOR_GOAL),
-                                self.phase, f"probe-author: {self.item}", HANDOFF_WORK, validate=validate)
+        exchanges = (f"Probe finding {number}:\n{exchange}" for number, exchange in self.probe_answers.items())
+        answer = self.steps.agent("nashi-probe-author", task, self.phase, f"probe-author: {self.item}",
+                                  HANDOFF_WORK, validate=validate,
+                                  fresh_task=self.worker_handoff(f"{task}\n{QUARANTINED}", exchanges, AUTHOR_GOAL))
         if unmet := answer.get("unmet"):
             self.stuck(unmet)
         self.open_points.extend(open_points("probe-author", answer))
@@ -230,7 +230,7 @@ class Item(ItemStart):
         authored = self.author("Answer these findings in the probes or the spec memo of the item (repair, add, or say why not), and commit. "
                                "Return every Module/Area needing an oracle request in areas. "
                                "In alreadyAnswered, give the earlier numbers of any findings here that you have already answered.\n"
-                               + compact(findings) + warning)
+                               + compact(findings) + f"\nNumber these findings starting at {len(self.probe_answers) + 1}." + warning)
         answer = work_answer_text(authored)
         if given is not None:
             if self.steps.names_holdout(self.wt, answer):
@@ -242,8 +242,7 @@ class Item(ItemStart):
             exchange = f"{original}\nProbe author's answer:\n{answer}"
             self.probe_answers[number] = exchange
             # Findings routed directly to the author can include protected review text.
-            if given is not None:
-                self.work_history.append(f"Probe finding {number}:\n{exchange}")
+            if given is not None or not self.steps.names_holdout(self.wt, exchange):
                 self.work_probe_numbers.add(number)
         self.request_goldens(authored.get("areas", []))
         self.require_goldens(self.check_goldens())
@@ -351,9 +350,11 @@ class Item(ItemStart):
         must = [(i, f) for i, f in enumerate(findings) if f.get("mustFix")]
         if not must:
             self.previous_goal_finding = False
+            self.last_review = compact([f for f in findings if not self.steps.names_holdout(self.wt, compact(f))])
             return None, []
         # Keep indexes in the complete review, including findings that need no repair.
         held = self.naming_holdout(findings)
+        self.last_review = compact([f for i, f in enumerate(findings) if i not in held])
         probes = [(i, f) for i, f in must if f.get("where") == "probe" or i in held]
         code = [f for i, f in must if f.get("where") != "probe" and i not in held]
         goal_finding = next((f["problem"] for f in code
@@ -449,10 +450,12 @@ class Item(ItemStart):
                         f"{output}\n{REPEAT if state == 'warn' else ''}")
                 if state == "stuck":
                     self.stuck(f"pre-landing lints repeated three times in a row: {output}", failure=task)
+                self.last_judge = task
                 return task, []
             if land["status"] == "passed":
                 # Pre-landing lints may have rebased the branch.
                 if repair := self.check_codex_sessions():
+                    self.last_judge = repair
                     return repair, []
                 ran = self.run(".", f"harness/land {self.item}")
                 land = parsed(ran)
@@ -469,7 +472,8 @@ class Item(ItemStart):
             if status in ("dirty", "conflict"):
                 if code != 1 or not valid_paths(land, self.item):
                     self.defect(f"invalid {status} report from harness/land")
-                return self.rebase_repair(land), []
+                self.last_judge = self.rebase_repair(land)
+                return self.last_judge, []
             elif status == "check-failed":
                 if code != 1:
                     self.defect("invalid check-failed report from harness/land")
@@ -489,12 +493,12 @@ class Item(ItemStart):
                     self.finish("blocked", "check also failed on main" if main else "only varying failures on two consecutive landings")
                 state = self.checks.record(origin["item"])
                 task, probes = self.check_tasks(land["output"], origin, state)
-                failure = "\n".join(([task] if task else []) + probes)
                 if state == "stuck":
-                    self.stuck("check-failed: same failure three times in a row", failure=failure)
+                    self.stuck("check-failed: same failure three times in a row", failure=task)
                 self.failed_landings += 1
                 if self.failed_landings == MAX_FAILED_LANDINGS:
-                    self.stuck(f"{MAX_FAILED_LANDINGS} failed landings, failed differently each time", failure=failure)
+                    self.stuck(f"{MAX_FAILED_LANDINGS} failed landings, failed differently each time", failure=task)
+                self.last_judge = task
                 return task, probes
             elif status == "judge-changed":
                 paths = land.get("paths")
@@ -516,10 +520,8 @@ class Item(ItemStart):
         if self.start_findings:
             task = self.probes(self.start_findings, task, given=frozenset())
         probes = []
-        repair = None
         if self.resume == "Land":
             task, probes = self.land()
-            repair = task
         reported = History()
         while True:
             if probes:
@@ -528,11 +530,9 @@ class Item(ItemStart):
                 work = True
                 findings, given = self.implement(task)
                 while session_repair := self.check_codex_sessions(after_implementer=True):
-                    more_findings, _ = self.implement(f"{task}\n{session_repair}")
+                    self.last_judge = session_repair
+                    more_findings, _ = self.implement(session_repair)
                     findings.extend(more_findings)
-                if repair:
-                    self.work_history.append(repair)
-                    repair = None
                 if not findings:
                     break
                 state = reported.record((finding,) for finding in findings)
@@ -541,7 +541,8 @@ class Item(ItemStart):
                 task = self.probes(findings, warn=state == "warn", given=given)
             if self.resume != "Review" or work:
                 if task := self.check_codex_sessions():
-                    repair, probes = task, []
+                    self.last_judge = task
+                    probes = []
                     continue
             if work:
                 self.completed("Work")
@@ -551,7 +552,6 @@ class Item(ItemStart):
             if not task and not probes:
                 self.completed("Review")
                 task, probes = self.land()
-            repair = task
 
 
 def flow(args, steps):

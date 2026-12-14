@@ -12,9 +12,11 @@ class Steps:
     def __init__(self, path):
         self.path = Path(path)
         self.events = []
+        self.sessions = set()
         self.implementers = 0
 
     def run(self, args):
+        self.sessions.clear()
         result = runpy.run_path(str(self.path))["flow"](args, self)
         return {"events": self.events, "result": result}
 
@@ -52,8 +54,15 @@ class Steps:
     def follow(self, name, args):
         return runpy.run_path(str(self.path.with_name(name + ".py")))["flow"](args, self)
 
-    def agent(self, role, prompt, phase, label, schema=None, *, validate=None):
-        self.events.append(dict(type=role, prompt=prompt))
+    def agent(self, role, prompt, phase, label, schema=None, *, validate=None, fresh_task=None):
+        mode = "fresh"
+        if fresh_task is not None:
+            if role in self.sessions:
+                mode = "continued"
+            else:
+                prompt = fresh_task
+                self.sessions.add(role)
+        self.events.append(dict(type=role, prompt=prompt, mode=mode, handoff=fresh_task))
         return self.answer(role, prompt)
 
     def answer(self, role, prompt):

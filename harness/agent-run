@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """Runs one agent step in its role's harness and prints its answer.
 
-  harness/agent-run <role> [--schema <JSON Schema>] [--session-file <path>] [--print-command]     (the task on stdin)
+  harness/agent-run <role> [--schema <JSON Schema>] [--session-file <path> [--task-pair]] [--print-command]     (the task on stdin)
 
 <role> is a definition .claude/agents/nashi-<role>.md. Its front matter names the model (`model:`),
 the harness (`harness: claude` by default, or `codex`) and optionally the effort (`effort:`); no
@@ -1032,7 +1032,7 @@ def run_resume_check(scratch):
                NASHI_AGENT_STEP_CAP_S=str(min(STEP_CAP_S, 95)))
     env.pop("NASHI_ITEM", None)
     command = [sys.executable, str(Path(__file__).resolve()), "implementer",
-               "--schema", json.dumps(WORK), "--session-file", "session"]
+               "--schema", json.dumps(WORK), "--session-file", "session", "--task-pair"]
     for mode, task in (
         ("fresh", f"This is a session continuation check with no item or commit. Use no tools and write no files. "
                   f"Remember this token for the next message: {token}. Put only READY in the summary now. "
@@ -1041,7 +1041,8 @@ def run_resume_check(scratch):
                       "Put only the token from the previous message in the summary. "
                       "Give empty probeFindings, areas, open and unmet."),
     ):
-        done = subprocess.run(command, cwd=scratch, env=env, input=task, capture_output=True,
+        handoff = task if mode == "fresh" else "The continuation check lost its previous session. Reply LOST."
+        done = subprocess.run(command, cwd=scratch, env=env, input=json.dumps([task, handoff]), capture_output=True,
                               text=True, timeout=min(STEP_CAP_S, 95) + 10)
         if done.returncode:
             detail = done.stderr.strip().replace(token, "<token>")[-800:]
@@ -1087,10 +1088,30 @@ def note(role, front, record, seconds, ok):
     line = dict(record, t=int(time.time()), role=role, harness=front.get("harness", "claude"), model=front["model"],
                 seconds=round(seconds), ok=ok, item=os.environ.get("NASHI_ITEM"))
     try:
-        with open(os.path.join(run_dir, "steps.jsonl"), "a") as f:
+        path = Path(run_dir, "steps.jsonl")
+        try:
+            if not S_ISREG(path.lstat().st_mode):
+                raise ValueError("steps.jsonl must be a regular file")
+        except FileNotFoundError:
+            pass
+        line["session_step"] = 1
+        if record.get("session_mode") in ("continued", "resumed") and record.get("session"):
+            try:
+                with path.open(encoding="utf-8") as stream:
+                    for previous in map(parse_json, stream):
+                        if not isinstance(previous, dict):
+                            raise ValueError("steps.jsonl contains a non-object record")
+                        if previous.get("role") == role and previous.get("session") == record["session"]:
+                            number = previous.get("session_step", 1)
+                            if type(number) is not int or number < 1:
+                                raise ValueError("steps.jsonl contains an invalid session_step")
+                            line["session_step"] = number + 1
+            except FileNotFoundError:
+                pass
+        with path.open("a", encoding="utf-8") as f:
             f.write(json.dumps(line) + "\n")
-    except OSError as error:
-        sys.stderr.write("agent-run: the step was not recorded (%s)\n" % error)
+    except (OSError, ValueError, RecursionError) as error:
+        sys.exit(f"agent-run: the step was not recorded ({error})")
 
 
 def main():
@@ -1105,6 +1126,7 @@ def main():
     parser.add_argument("role")
     parser.add_argument("--schema", action="append", default=[])
     parser.add_argument("--session-file", action="append", default=[])
+    parser.add_argument("--task-pair", action="store_true")
     parser.add_argument("--show", "--print-command", action="store_true")
     options = parser.parse_args(args)
     role = options.role
@@ -1112,6 +1134,8 @@ def main():
         parser.error("invalid role")
     if len(options.schema) > 1 or len(options.session_file) > 1:
         parser.error("--schema and --session-file can each be given only once")
+    if options.task_pair and not options.session_file:
+        parser.error("--task-pair requires --session-file")
     try:
         schema = parse_json(options.schema[0]) if options.schema else None
     except (ValueError, RecursionError):
@@ -1139,6 +1163,16 @@ def main():
     task = sys.stdin.read()
     if not task.strip():
         sys.exit("agent-run: no task on stdin")
+    fresh_task = task
+    if options.task_pair:
+        try:
+            pair = parse_json(task)
+            if (not isinstance(pair, list) or len(pair) != 2
+                    or any(not isinstance(prompt, str) or not prompt.strip() for prompt in pair)):
+                raise ValueError
+            task, fresh_task = pair
+        except (ValueError, RecursionError):
+            parser.error("--task-pair expects two nonblank JSON strings on stdin")
     reason = "not run"
     session_mode = {}
     if worker:
@@ -1149,11 +1183,14 @@ def main():
         started = time.time()
         deadline = time.monotonic() + STEP_CAP_S
         cleanup = dict(session_mode)
+        if saved_session is not None:
+            cleanup["session"] = saved_session
         replacing_session = False
         def run(session):
+            prompt = fresh_task if worker and session is None else task
             if harness == "claude":
-                return run_claude(role, front, schema, task, cleanup, deadline, session, worker=worker)
-            return run_codex(role, front, body, schema, task, cleanup, deadline, session, scratch=scratch)
+                return run_claude(role, front, schema, prompt, cleanup, deadline, session, worker=worker)
+            return run_codex(role, front, body, schema, prompt, cleanup, deadline, session, scratch=scratch)
 
         try:
             try:
