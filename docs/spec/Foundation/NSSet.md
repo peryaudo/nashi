@@ -961,7 +961,10 @@ The secure archives succeed in all these cases.
 - Z9. `NSNull().value(forKey: "x")`: an answer, or the call ends the process. May end the
   process, alone in its probe. `NSNull().value(forKey: "description")`, a key that names an
   accessor of the receiver: the accessor's text (D48 gives `<null>`) or the null object, told
-  apart by `is NSNull` and `as? String` (`z9_null_value_forkey_description`).
+  apart by `is NSNull` and `as? String` (`z9_null_value_forkey_description`). The entry point
+  `value(forUndefinedKey: "missing")` of `NSNull()` called directly: the null object, `nil`, or
+  the process ends, since the default of `NSObject` raises (`docs/spec/Foundation/KVC.md`, U1)
+  (`z9_null_value_forundefinedkey`). May end the process, alone in its probe.
 
 ### X: together
 
@@ -1313,13 +1316,17 @@ Where the three kinds of case of §7.6 step 4 lie for each symbol; the item name
 Each case is left unobserved on purpose; the inputs that would settle it are named.
 
 - Z9 beyond the recorded keys. NSNull uses the same null result for other key lookups.
-  Looking up `debugDescription` would test another inherited accessor. A direct call to
-  `NSNull().value(forUndefinedKey: "missing")` would settle the behavior of that entry point.
+  Looking up `debugDescription` would test another inherited accessor.
 - Z8 beyond the null round trip. Inputs for the separate JSONSerialization area include
   a top-level scalar, malformed input such as `[null,`, a nested dictionary containing null,
   a nonempty option, and arrays containing NaN, infinity, or integers at and beyond the
   signed and unsigned 64-bit boundaries. For writing, also try a dictionary with a numeric key,
   an array containing a plain `NSObject`, and arrays with nesting depths around 512.
+  These are not probed here: they are contract of `JSONSerialization`, no symbol of this area,
+  and belong to the backlog item `area Foundation/JSONSerialization` (the writer, its options
+  and its errors), whose memo states the documented rules and which of the inputs may end the
+  process. For these writing inputs (the depths from 512 up) the code under `Sources/` declares
+  the call unimplemented and answers nothing.
 
 - N1. The exceptions the sources document: `init(set:copyItems: true)` with a member that does
   not adopt `NSCopying` (D12); changing a set while an enumerator or a `for`-`in` loop runs
@@ -1560,7 +1567,7 @@ What the probe files of the area hold; nothing here is a statement about Apple's
   holdout twins of the first nine are each matched by public cases with other inputs).
 - The other calls marked "May end the process" are each alone in a probe and come after a
   `before` record: `m3_remove_absent`, `m3_remove_on_empty`, `v3_value_forkey_at_count`,
-  `z9_null_value_forkey`.
+  `z9_null_value_forkey`, `z9_null_value_forundefinedkey`.
 - The five `v5_` probes bound the V5 calls that ended the process; they were added after the
   first run and have the goldens of the oracle's second run of the area.
 - The holdout, `conformance/holdout/Foundation/NSSet/`, held 174 files when its items were last listed
