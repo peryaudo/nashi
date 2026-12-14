@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLResponse/http_charset_precedence",
+  "records": [
+    {
+      "key": "encodings",
+      "kind": "value",
+      "value": ["utf-8", "iso-8859-1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6990c511412b471e76b9e9dd6599229dd8db784f28d4478b42ec0b944659d287"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLResponse/http_charset_precedence_variant",
+  "records": [
+    {
+      "key": "encodings",
+      "kind": "value",
+      "value": ["windows-1252", "utf-16"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f891bdb1b213899386b20b38c2981a271c998dc5bb5f2aea5c50a82fb7ccb26f"
+}

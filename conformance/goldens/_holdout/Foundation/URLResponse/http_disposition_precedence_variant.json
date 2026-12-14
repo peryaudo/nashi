@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLResponse/http_disposition_precedence_variant",
+  "records": [
+    {
+      "key": "filenames",
+      "kind": "value",
+      "value": ["été.csv", "été.csv"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d1e73a1f9479684a253cb5fdddc2a862d96f250fb9387cb7f5dc6915f3dab6b5"
+}

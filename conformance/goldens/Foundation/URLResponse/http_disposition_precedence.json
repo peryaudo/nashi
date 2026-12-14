@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLResponse/http_disposition_precedence",
+  "records": [
+    {
+      "key": "filenames",
+      "kind": "value",
+      "value": ["café.txt", "café.txt"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9ce21d1a080db7e72762e44d7aa6ffca3e6ff3f2118e6794b35bc5ca6c195256"
+}
