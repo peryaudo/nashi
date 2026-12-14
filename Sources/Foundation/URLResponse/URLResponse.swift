@@ -16,11 +16,6 @@ open class URLResponse: NSObject, NSSecureCoding, NSCopying, @unchecked Sendable
         nashiUnimplemented("URLResponse.init(url:mimeType:expectedContentLength:textEncodingName:)")
     }
 
-    public convenience init(URL: URL, MIMEType: String?, expectedContentLength length: Int,
-                            textEncodingName name: String?) {
-        nashiUnimplemented("URLResponse.init(URL:MIMEType:expectedContentLength:textEncodingName:)")
-    }
-
     public required init?(coder: NSCoder) {
         nashiUnimplemented("URLResponse.init(coder:)")
     }
@@ -63,11 +58,6 @@ open class HTTPURLResponse: URLResponse, @unchecked Sendable {
     public init?(url: URL, statusCode: Int, httpVersion HTTPVersion: String?,
                  headerFields: [String: String]?) {
         nashiUnimplemented("HTTPURLResponse.init(url:statusCode:httpVersion:headerFields:)")
-    }
-
-    public convenience init?(URL url: URL, statusCode: Int, HTTPVersion: String?,
-                             headerFields: [String: String]?) {
-        nashiUnimplemented("HTTPURLResponse.init(URL:statusCode:HTTPVersion:headerFields:)")
     }
 
     public required init?(coder: NSCoder) {

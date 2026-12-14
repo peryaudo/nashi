@@ -488,10 +488,6 @@ public var NSURLErrorFailingURLStringErrorKey: String {
     nashiUnimplemented("NSURLErrorFailingURLStringErrorKey")
 }
 
-public var NSErrorFailingURLStringKey: String {
-    nashiUnimplemented("NSErrorFailingURLStringKey")
-}
-
 public var NSURLErrorFailingURLPeerTrustErrorKey: String {
     nashiUnimplemented("NSURLErrorFailingURLPeerTrustErrorKey")
 }

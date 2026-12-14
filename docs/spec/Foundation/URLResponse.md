@@ -110,7 +110,8 @@ Left out, with the reason:
 - The iOS 26.2 oracle compiler reports that the older initializer spellings listed in [Rinit]
   and [Hinit] were obsoleted in Swift 3 and diagnoses their current spellings. It also reports
   that `NSErrorFailingURLStringKey` is unavailable in iOS and points to
-  `NSURLErrorFailingURLErrorKey`. These three declarations are excluded from the Swift API index.
+  `NSURLErrorFailingURLErrorKey`. These diagnostics come from the oracle's build log, not from a
+  golden. The three names are therefore not in the Swift API index, and Nashi does not declare them.
 - `CachedURLResponse` belongs to `Foundation/URLCache`; `URLSessionDownloadTaskResumeData`, the key
   `downloadTaskResumeData` reads, to the URLSession areas.
 - `URLError.failureURLPeerTrust` is in `api-docs` but not declared: its type `SecTrust` is from
@@ -127,7 +128,7 @@ Left out, with the reason:
 
 `Sources/Foundation/URLResponse/URLResponse.swift` (the two classes, Objective-C names
 `NSURLResponse` and `NSHTTPURLResponse`) and `Sources/Foundation/URLResponse/URLError.swift`
-(the structure, its nested types, the two static lists of codes, the 59 globals). Every body is
+(the structure, its nested types, the two static lists of codes, the 58 globals). Every body is
 `nashiUnimplemented("<Type.member>")`. The string constants are declared as read-only computed
 `var`s so that their bodies can be `nashiUnimplemented`; client code cannot tell that from a `let`
 except in a key path or an `inout` use, which no probe needs. `URLError.Code` stores its
@@ -393,8 +394,9 @@ unless an item says otherwise.
   TLS range (S6) and gives `NSURLErrorFileOutsideSafeArea`.
 - U19 the string constants: record `NSURLErrorDomain` and the five Swift-accessible key
   constants, including the deprecated `NSURLErrorFailingURLStringErrorKey`. This distinguishes S5
-  from other values. The compiler diagnosed the older `NSErrorFailingURLStringKey` as unavailable,
-  so D20's equality claim cannot be tested by referencing both names in Swift on iOS.
+  from other values. The compiler rejected the older `NSErrorFailingURLStringKey` as unavailable,
+  so the probe cannot name both constants in Swift on iOS to check D20's equality claim. It checks
+  the claim through the value of `NSURLErrorFailingURLStringErrorKey` instead.
 - U20 the reason enumerations: record `rawValue` of each case, `init(rawValue:)` for `-1` through
   `5`, and, for `ultraConstrained`, its raw value on the simulator (iOS 26.2 per the oracle's
   runtime). Tells apart [Ovl]'s numbering from 0 (S4) and where `ultraConstrained` falls.
@@ -446,8 +448,12 @@ record only that the four names compile.
 
 ### Compile probes
 
-- Every `compile_*` probe of this area that has a golden records that it compiled. The
-  `compile_*` probes with no golden are listed under "Not probed".
+- Every `compile_*` probe of this area that has a golden records that it compiled. This includes
+  the three probes repaired after the first oracle run:
+  `compile_URLResponse_alternate_initializer` (`URLResponse(url:mimeType:expectedContentLength:textEncodingName:)`),
+  `compile_HTTPURLResponse_alternate_initializer` (`HTTPURLResponse(url:statusCode:httpVersion:headerFields:)`)
+  and `compile_NSErrorFailingURLStringKey`. Despite its name, that last probe now builds a
+  `URLError` whose user info is keyed by `NSURLErrorFailingURLErrorKey`.
 
 ### The classes
 
@@ -585,6 +591,12 @@ record only that the four names compile.
   `String` under `NSErrorFailingURLStringKey` and under `NSLocalizedDescription`); no key is added.
   These are the key strings of `NSURLErrorFailingURLErrorKey`,
   `NSURLErrorFailingURLStringErrorKey` and `NSLocalizedDescriptionKey`.
+- O21a (`error_string_constants`, settles U19) `NSURLErrorDomain` is `"NSURLErrorDomain"`;
+  `NSURLErrorFailingURLErrorKey` is `"NSErrorFailingURLKey"`; `NSURLErrorFailingURLStringErrorKey`
+  is `"NSErrorFailingURLStringKey"`. That string is the name of the older constant, which agrees
+  with D20 and S5. `NSURLErrorFailingURLPeerTrustErrorKey`,
+  `NSURLErrorBackgroundTaskCancelledReasonKey` and `NSURLErrorNetworkUnavailableReasonKey` are
+  each their own name.
 - O22 (`error_failing_url`, part of U21) `failingURL` is the `URL` under its key and `nil` when
   the key is missing or holds a `String`; `failureURLString` is the `String` under its own key
   and `nil` when that key is missing or holds a number; neither reader falls back to the other
@@ -640,10 +652,10 @@ Nothing recorded yet.
   belongs to `Foundation/URLProtocol` and the URLSession areas.
 - N3 `failureURLPeerTrust` needs `SecTrust`, which Nashi does not have.
 - N4 U23 requires the undocumented URL error code matcher. U24 and U25 use Swift's cast syntax.
-- N5 The compile probes rejected by the oracle now exercise direct call sites with the current
-  initializer spellings and the recommended URL key. A new oracle run is needed for their goldens.
-- N6 The repaired `error_string_constants` probe (U19) needs an oracle golden. O21 and S5
-  provide the existing evidence for the key strings.
+- N5 No golden records the diagnostics for the obsoleted initializer spellings or for the
+  unavailable `NSErrorFailingURLStringKey` (see Scope). A compile-failure probe for each name
+  would record them, if the probe format admits expected diagnostics.
+- N6 (settled by O21a.)
 - N7 the status code reduction of O7: whether `statusCode` is the input modulo 1024 or another
   map that agrees on the recorded inputs. Inputs that tell them apart: `1023`, `1024`, `1025`,
   `2047`, `2048`, `-2`, `-1024`, `-1025`; record `statusCode` (modulo 1024 gives `1023`, `0`,
