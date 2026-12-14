@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSOrderedSet/y17_xml_uid",
+  "records": [
+    {
+      "key": "read",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "wrote_xml",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "key",
+      "kind": "value",
+      "value": "CF$UID"
+    },
+    {
+      "key": "index",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "361fde98abec37ae667b16dca603a6fe6d92fc7dd3ce0b3586bfebc1ac525601"
+}

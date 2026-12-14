@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSOrderedSet/y17_xml_scalar_types_other",
+  "records": [
+    {
+      "key": "elements",
+      "kind": "value",
+      "value": [
+        {
+          "element": "false",
+          "text": ""
+        },
+        {
+          "element": "true",
+          "text": ""
+        },
+        {
+          "element": "integer",
+          "text": "0"
+        },
+        {
+          "element": "integer",
+          "text": "0"
+        },
+        {
+          "element": "real",
+          "text": "3.25"
+        },
+        {
+          "element": "string",
+          "text": "z"
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b71349ba14cfdd09913acefd23a07ff73a54bbcea22b640c8bac287201e06bae"
+}

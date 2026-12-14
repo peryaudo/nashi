@@ -7,17 +7,9 @@
       "value": true
     },
     {
-      "key": "decode_error",
-      "kind": "value",
-      "value": {
-        "code": 4864,
-        "domain": "NSCocoaErrorDomain"
-      }
-    },
-    {
       "key": "result_is_nil",
       "kind": "value",
-      "value": true
+      "value": false
     },
     {
       "key": "is_array",
@@ -32,10 +24,20 @@
     {
       "key": "is_ordered_set",
       "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_mutable",
+      "kind": "value",
       "value": false
+    },
+    {
+      "key": "members",
+      "kind": "value",
+      "value": []
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "f3787c69279eee3169e29edf29b206b5aa4753de69cc3eb7311455d028ccb657"
+  "source_sha256": "4dc5e4dfb2d97a83bb31b0d1c08766ca9079c71cb2b500bd0cca5556ccdb5683"
 }
