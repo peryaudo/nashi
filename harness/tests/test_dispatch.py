@@ -6226,7 +6226,7 @@ class CommittedBacklogTest(Scratch):
             "planner_inbox": 0, "planner_results": 0, "planner_batch_due": None,
             "planner_review_started": None, "planner_review_due": None, "planner_review_answer": None,
             "monitor": {"last": None, "next": None, "running": False},
-            "events": [], "flaky_tests": [], "flaky_probes": [], "alarms": [],
+            "events": [], "planner_cancellations": [], "flaky_tests": [], "flaky_probes": [], "alarms": [],
         })
 
     def test_status_shows_the_phase_the_run_began_from_and_why(self):

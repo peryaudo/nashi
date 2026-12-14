@@ -220,9 +220,10 @@ class FlakySyncTest(dispatch_tests.Scratch):
         seen = []
         next_work = dispatcher.next_work
 
-        def read_work():
-            seen.append(REPAIR in next_work()["listed"])
-            return next_work()
+        def read_work(tip):
+            work = next_work(tip)
+            seen.append(REPAIR in work["listed"])
+            return work
 
         with patch.object(dispatcher, "next_work", side_effect=read_work), patch.object(dispatcher, "start", return_value=123):
             runner = dispatcher.Loop()
