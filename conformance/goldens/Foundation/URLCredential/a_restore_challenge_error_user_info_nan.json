@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/URLCredential/a_restore_challenge_error_user_info_nan",
+  "records": [
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hasError",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hasNumber",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isNaN",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cac318c5e14a5d264d906549de80ea39d55f7c1c0710548488e8bc9fd1830f9c"
+}

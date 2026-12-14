@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/URLCredential/a_restore_challenge_error_user_info_positive_infinity",
+  "records": [
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hasError",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hasNumber",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isPositiveInfinity",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "60172f0ae57c602dccaba4f9c89e6e62ee2ba7f5ea02ac8676aefaadb3747e1b"
+}
