@@ -16,9 +16,10 @@ as the alarm subject and includes the recorded evidence in the alarm.
 Launched sessions record the role, item (null outside an item), tool and
 rule message. Worker refusals use the event name `worker-hook-rejection`
 and have a unique `rejection_id`. New records include a session ID when
-the hook event supplies one. Both types omit `command` when a holdout
-rule refused the call or the command names a holdout path. A journal
-write failure leaves the hook's verdict unchanged.
+the hook event supplies one. New records include `command` only for
+implementers, and omit it when a holdout rule refused the call or the
+command names a holdout path. Other roles can refer to holdout probes by
+bare name. A journal write failure leaves the hook's verdict unchanged.
 
 For dispatcher-launched items, a generated `run_id` is passed to the
 flow as `NASHI_DISPATCH_RUN_ID` and included in its refusal records and

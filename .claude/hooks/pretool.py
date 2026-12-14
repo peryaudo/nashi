@@ -1286,7 +1286,9 @@ def record_rejection(event, role, message):
             fields["run_id"] = run_id
         inp = event.get("tool_input")
         command = inp.get("command") if tool == "Bash" and isinstance(inp, dict) else None
-        if "§7.4" not in message and "holdout" not in message.casefold():
+        # A command can name a probe without naming its path.
+        if (is_implementer(role) and is_implementer(os.environ.get("NASHI_ROLE"))
+                and "§7.4" not in message and "holdout" not in message.casefold()):
             cwd = event.get("cwd")
             cwd = cwd if isinstance(cwd, str) and cwd else ROOT
             if not isinstance(command, str) or not command_names_holdout(command, cwd):

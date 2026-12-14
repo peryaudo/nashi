@@ -5459,8 +5459,8 @@ class DispatcherWatchTest(Scratch):
                                 capture_output=True, text=True, env=env, timeout=5)
         self.assertEqual(result.returncode, 2, result.stderr)
         rejection, = self.events()
-        self.assertEqual((rejection["event"], rejection["session"], rejection["command"]),
-                         ("monitor-hook-rejection", session, command))
+        self.assertEqual((rejection["event"], rejection["session"]), ("monitor-hook-rejection", session))
+        self.assertNotIn("command", rejection)
 
         work = {"listed": [], "stuck": []}
         loop = self.dispatcher.Loop()
@@ -5473,17 +5473,17 @@ class DispatcherWatchTest(Scratch):
         self.assertEqual(notification["event"], "dispatcher-alarm")
         self.assertEqual(notification["alarm"], {
             "kind": "monitor-hook-rejection", "subject": rejection["rejection_id"],
-            "evidence": {"session": session, "tool": "Bash", "command": command, "t": rejection["t"],
+            "evidence": {"session": session, "tool": "Bash", "t": rejection["t"],
                          "role": "harness-monitor", "item": None, "message": rejection["message"]},
         })
         request, = loop.inbox()
         self.assertEqual(request["alarm_id"], notification["alarm_id"])
 
-    def worker_hook(self, command, *, run_id="run-under-test", hook="pretool.py", **extra_env):
-        env = dict(scratch_env(), NASHI_ROLE="implementer", NASHI_AGENT_SESSION="1",
+    def worker_hook(self, command, *, run_id="run-under-test", hook="pretool.py", role="implementer", **extra_env):
+        env = dict(scratch_env(), NASHI_ROLE=role, NASHI_AGENT_SESSION="1",
                    NASHI_ITEM=ITEM, NASHI_DISPATCH_RUN_ID=run_id, CLAUDE_PROJECT_DIR=self.root,
                    **extra_env)
-        event = dict(cwd=self.root, session_id="worker-session", agent_type="nashi-implementer",
+        event = dict(cwd=self.root, session_id="worker-session", agent_type="nashi-" + role,
                      tool_name="Bash", tool_input={"command": command})
         return subprocess.run([sys.executable, Path(self.root, ".claude/hooks", hook)],
                               input=json.dumps(event), capture_output=True, text=True, env=env, timeout=5)
@@ -5512,6 +5512,20 @@ class DispatcherWatchTest(Scratch):
         for record in (broad, direct, other_rule):
             self.assertNotIn("command", record)
             self.assertNotIn(HELD, json.dumps(record))
+
+    def test_worker_hook_withholds_bare_names_for_roles_with_holdout_access(self):
+        synthetic_name = "synthetic_probe_identifier"
+        command = "git push origin " + synthetic_name
+        for role in ("probe-author", "reviewer"):
+            with self.subTest(role=role):
+                result = self.worker_hook(command, role=role)
+                self.assertEqual(result.returncode, 2, result.stderr)
+        rows = self.events()
+        self.assertEqual([row["role"] for row in rows], ["probe-author", "reviewer"])
+        for row in rows:
+            self.assertIn("git push is prohibited", row["message"])
+            self.assertNotIn("command", row)
+            self.assertNotIn(synthetic_name, json.dumps(row))
 
     def test_worker_hook_record_failure_keeps_refusal_verdict(self):
         state = Path(self.root, "broken-state")
