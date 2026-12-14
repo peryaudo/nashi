@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONSerialization/encoding_utf_16_le",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": [1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "416ec97a88f42e2dd76e6856b4300b674e6a60d4885b0f3dedbc4cd994e1bbe2"
+}

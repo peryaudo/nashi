@@ -1,0 +1,15 @@
+{
+  "probe": "Foundation/JSONSerialization/json5_unquoted_key_enabled",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "a": 1
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "030090ebc6d3912fe8a59f4174b0b881ec565d1148b2a765b769bd3c7b7c8c32"
+}

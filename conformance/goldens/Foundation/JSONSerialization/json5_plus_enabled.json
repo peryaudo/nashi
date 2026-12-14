@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONSerialization/json5_plus_enabled",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": [1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "060f3ea2438c248e4d272d2de1849f137b248ccc54fb0a085d721b7b2ca54835"
+}

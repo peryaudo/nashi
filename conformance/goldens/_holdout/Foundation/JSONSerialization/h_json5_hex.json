@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONSerialization/h_json5_hex",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": [42]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0b80762dab0caeaf8b0b30e472652934e39558666219475d1a5b60805e611bc3"
+}

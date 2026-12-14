@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONSerialization/json5_leading_point_enabled",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": [0.5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b7793f7fd35e91120189ddb7678e8f1db95c81d857449cfde935a7131b88af95"
+}

@@ -1,0 +1,26 @@
+{
+  "probe": "Foundation/JSONSerialization/h_read_stream_open",
+  "records": [
+    {
+      "key": "stream",
+      "kind": "value",
+      "value": {
+        "value": {
+          "a": 2
+        }
+      }
+    },
+    {
+      "key": "data",
+      "kind": "value",
+      "value": {
+        "value": {
+          "a": 2
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5eaa7f9b8a52951b1422cd636e4ea706f410a1f21626c84bd3b11fb74cc1c268"
+}

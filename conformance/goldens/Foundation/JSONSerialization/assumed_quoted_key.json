@@ -1,0 +1,15 @@
+{
+  "probe": "Foundation/JSONSerialization/assumed_quoted_key",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "a": 1
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "196784e640a9405cd94e2658f2d24658be3f4c380b7afbb52cd6f4a1fdbea3b6"
+}

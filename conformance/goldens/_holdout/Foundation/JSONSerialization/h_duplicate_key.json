@@ -1,0 +1,15 @@
+{
+  "probe": "Foundation/JSONSerialization/h_duplicate_key",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "x": 8
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "44b6f1c2d20bcdab40b32dd4972c7ef4e57ca99bd6d5887bee61f969a9c3e4a1"
+}

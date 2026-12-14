@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONSerialization/json5_line_continuation_enabled",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": ["a\nb"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b8bfb717cdb130ec67bb1ab5d55333b9dc90d40b2a90c886a1754d8019bb4d34"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONSerialization/json5_block_comment_enabled",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": [1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "56c8f318493f7c84ea005949de6b49543aee34716ce9316b011b2015e3ac4f5a"
+}

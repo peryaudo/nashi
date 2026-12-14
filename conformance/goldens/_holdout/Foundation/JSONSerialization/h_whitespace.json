@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONSerialization/h_whitespace",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": [7]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "27b6c0d3c78451a01a2e67304706d20b0b559f3c5e541f5a7137f73a9d675d88"
+}

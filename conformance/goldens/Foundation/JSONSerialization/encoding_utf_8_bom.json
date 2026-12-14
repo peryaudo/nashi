@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONSerialization/encoding_utf_8_bom",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": [1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "77baf565dd6d892cba961159e217187e2588828284a48a3f47b8554761cb7fd2"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/JSONSerialization/write_stream_invalid_date",
+  "records": [
+    {
+      "key": "isValidWithoutFragments",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "neighborCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "neighborErrorDomain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "neighborErrorCode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "neighborBytes",
+      "kind": "value",
+      "value": [91, 48, 93]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1762a4b95538003adb4611d58a304ab6604e64117a86ffd4f135bc9106a1dd4d"
+}

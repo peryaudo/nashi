@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/JSONSerialization/read_stream_unopened",
+  "records": [
+    {
+      "key": "statusBeforeOpen",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "openedStreamValue",
+      "kind": "value",
+      "value": [1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "28054535478b2be4951e9a15fabe91f547a7bbd86c724ec44c662467337394ce"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONSerialization/encoding_utf_16_le_bom",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": [1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ceb0fd4b33fb8f333568bc29a603672cbddebe359f951dd786403b02fd07c45d"
+}

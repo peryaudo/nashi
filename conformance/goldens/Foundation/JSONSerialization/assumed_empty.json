@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONSerialization/assumed_empty",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {}
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8f5123c71d1782043f16c6c354911ce9c9f1af5f0e6728f9ead759adefc11af3"
+}

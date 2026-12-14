@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONSerialization/escape_values",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": ["/", "\u0000", "é", "😀", "😀"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8c25e1a4d9ab5eb0be5fb89593c3ea7bfcadb9ae887aac78dd88baece6071b4d"
+}

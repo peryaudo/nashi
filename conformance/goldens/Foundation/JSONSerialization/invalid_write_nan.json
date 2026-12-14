@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/JSONSerialization/invalid_write_nan",
+  "records": [
+    {
+      "key": "isValidWithoutFragments",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "neighborBytes",
+      "kind": "value",
+      "value": [91, 48, 46, 53, 93]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dfd8bb1d91105a804d1a643598d22e510c328cd8e8d6df152462c4d2ea8e46b4"
+}

@@ -1,0 +1,15 @@
+{
+  "probe": "Foundation/JSONSerialization/assumed_braced",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "a": 1
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e3d43f93c4037d442a9cb71724ba71573f1c9acdbd726970b01e029f966d6fa5"
+}

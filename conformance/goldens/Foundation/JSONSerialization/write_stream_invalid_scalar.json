@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/JSONSerialization/write_stream_invalid_scalar",
+  "records": [
+    {
+      "key": "isValidWithoutFragments",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "neighborCount",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "neighborErrorDomain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "neighborErrorCode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "neighborBytes",
+      "kind": "value",
+      "value": [91, 34, 97, 34, 93]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "82343ee2457f0ed2c28ea7eec387f23080897aab2ae8211153fe4e8dd4b14605"
+}

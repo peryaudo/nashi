@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONSerialization/h_fragment_number",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 24
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5461e7c3fff172e5b05d68767eb371bb74df91f5e176fbaaf3a192b2d6469462"
+}

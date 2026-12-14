@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONSerialization/fragment_whitespace",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "32f246fc3dbe8f29e8dffd7784b76e9b809cb1b290f74fe8dc836edd122ab11c"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/JSONSerialization/write_stream_unopened",
+  "records": [
+    {
+      "key": "statusBeforeOpen",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "neighborCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "neighborErrorDomain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "neighborErrorCode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "neighborBytes",
+      "kind": "value",
+      "value": [91, 49, 93]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0401bec0704e5353521289d13fcd3b17c82f23da6961f2bffe16d22c022392bc"
+}

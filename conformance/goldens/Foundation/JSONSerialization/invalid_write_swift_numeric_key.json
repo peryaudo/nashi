@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/JSONSerialization/invalid_write_swift_numeric_key",
+  "records": [
+    {
+      "key": "isValidWithoutFragments",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "neighborBytes",
+      "kind": "value",
+      "value": [123, 34, 49, 34, 58, 116, 114, 117, 101, 125]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c6344a8c9d0d22aba551a8d58cf637ab02a9ff90017edb67544cdce4ea3e6e85"
+}

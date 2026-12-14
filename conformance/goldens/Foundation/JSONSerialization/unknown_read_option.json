@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONSerialization/unknown_read_option",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": [1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "85d42453453eacdccba2ee5a597e9d154fcd6b263360facacbc7d8a1196e7518"
+}

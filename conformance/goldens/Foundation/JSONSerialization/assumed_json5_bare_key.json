@@ -1,0 +1,15 @@
+{
+  "probe": "Foundation/JSONSerialization/assumed_json5_bare_key",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "a": 1
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eeb6ff3172a283251eaaa79c8125206b4e36007b4fe0681b4d484ad55758280a"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONSerialization/h_json5_single_quote",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": ["beta"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f06baa3db2ee9db0b6779377b0b2bed475f137298ca0fa291b27c0e6e7f202fe"
+}

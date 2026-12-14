@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/JSONSerialization/write_disallowed_null",
+  "records": [
+    {
+      "key": "isValidWithoutFragments",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "neighborBytes",
+      "kind": "value",
+      "value": [110, 117, 108, 108]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "550df119de3e96e0663788db3cacefc577e1ca4276f48463ecd9cdb470cc620c"
+}

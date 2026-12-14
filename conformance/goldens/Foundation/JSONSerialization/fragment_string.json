@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONSerialization/fragment_string",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "a"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "86b799c0219f84a3e416da5faa80b8f8ededbecbe6aca02f18431d956907b155"
+}

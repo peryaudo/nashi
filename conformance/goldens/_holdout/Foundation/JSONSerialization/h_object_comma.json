@@ -1,0 +1,15 @@
+{
+  "probe": "Foundation/JSONSerialization/h_object_comma",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "z": 8
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9aa52e3e29192c350a963206ebf15edaf61769cc38f44f2510dfa554c0e577d3"
+}

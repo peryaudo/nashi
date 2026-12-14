@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONSerialization/json5_trailing_point_enabled",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": [5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "60bd845c782e99fb567a67085cfce25fa45b351eb8b9085d6c16571fcd333a16"
+}
