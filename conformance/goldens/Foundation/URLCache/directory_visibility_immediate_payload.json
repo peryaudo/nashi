@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLCache/directory_visibility_immediate_payload",
+  "records": [
+    {
+      "key": "readerReturnedExactPayload",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "56327cb5506c7046e17e4dcd6888c5b46097835080412c8be7896ff9d6069282"
+}
