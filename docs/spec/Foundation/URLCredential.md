@@ -463,15 +463,19 @@ Probe IDs below are relative to `Foundation/URLCredential`.
   18446744073709551615. These observations confirm signed 32-bit storage of
   the offset code and sign extension before removing the offset.
 
+## Pending user-info observations
+
+The `a_capture_xml_challenge_error_user_info_two_strings` and
+`a_capture_xml_challenge_error_user_info_integer` probes capture the full archive
+for two string entries and one integer entry, respectively. The corresponding
+`a_restore_challenge_error_user_info_*` probes record restored user info as JSON
+with sorted keys. The XML captures retain the encoded entry order.
+
 ## Not probed
 
 - Stable full XML for challenges carrying a response. The response-only and
   all-member XML captures are quarantined after three simulator runs disagreed.
   Nashi uses its earlier keyed representation for a challenge with a response.
-- The version 3 user-info layout for multiple entries and non-string values.
-  Capture full XML and restored user info for two string entries and for a
-  single integer entry. Nashi orders string entries by key and uses its
-  earlier keyed representation for user info containing non-string values.
 - Whether `.permanent` or `.synchronizable` puts the credential in the keychain at creation:
   would need reading the keychain or `URLCredentialStorage`, which this area does not cover;
   settled by a probe of `URLCredentialStorage.shared.credentials(for:)` after making such a
