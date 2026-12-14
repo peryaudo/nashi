@@ -232,7 +232,7 @@ def normalized_reason(row):
     return " ".join(reason.casefold().split())
 
 
-def detect(now, events, changes, nightlies, status, timings, work, load, results, phrases, *, starved):
+def detect(now, events, changes, nightlies, status, timings, work, load, results, phrases, *, starved, nightly_due_since=None):
     """Evaluate one snapshot. Each key identifies a standing condition, not a notification."""
     alarms = {}
 
@@ -240,6 +240,7 @@ def detect(now, events, changes, nightlies, status, timings, work, load, results
         alarms[f"{kind}:{key}"] = dict(kind=kind, subject=key, evidence=evidence)
 
     ends = defaultdict(list)
+    item_starts = defaultdict(list)
     latest = {}
     past_reasons = defaultdict(set)
     nightly_start = None
@@ -256,10 +257,12 @@ def detect(now, events, changes, nightlies, status, timings, work, load, results
                 reason = normalized_reason(row)
                 if reason:
                     past_reasons[reason].add(item)
-        elif name == "item-started" and "load" in row:
-            if not isinstance(row["load"], dict):
-                raise ValueError("item-started load must be an object")
-            starts.append(row)
+        elif name == "item-started":
+            item_starts[row["item"]].append(row)
+            if "load" in row:
+                if not isinstance(row["load"], dict):
+                    raise ValueError("item-started load must be an object")
+                starts.append(row)
         elif name == "nightly-started":
             nightly_start = (timestamp, row)
         elif name == "nightly-ended":
@@ -280,15 +283,14 @@ def detect(now, events, changes, nightlies, status, timings, work, load, results
                 result = row.get("result")
                 if result is not None and not isinstance(result, dict):
                     raise ValueError("nightly-ended result must be an object or null")
-                end = {"t": row["t"], "status": result.get("status") if result else None,
-                       "reason": result.get("reason") if result else None}
-                uncommitted.append(dict(start=start_row, end=end))
+                uncommitted.append(dict(start=start_row, end=row, backlog_changes=[
+                    change for change in changes if started <= change["at"] <= timestamp]))
             nightly_start = None
     if uncommitted:
         alarm("nightly-uncommitted", "nightly", attempts=uncommitted, last_status=status)
-    if status and now - status["at"] > NIGHTLY_PERIOD:
-        alarm("nightly-status-stale", "STATUS.json", record=status,
-              age=now - status["at"], period=NIGHTLY_PERIOD)
+    if status and nightly_due_since is not None and now - nightly_due_since > NIGHTLY_PERIOD:
+        alarm("nightly-status-stale", "STATUS.json", record=status, due_since=nightly_due_since,
+              due_for=now - nightly_due_since, period=NIGHTLY_PERIOD)
 
     closes = defaultdict(list)
     requeues = {}
@@ -309,7 +311,7 @@ def detect(now, events, changes, nightlies, status, timings, work, load, results
     for item in sorted(ends.keys() | closes.keys() | requeues.keys()):
         if len(ends[item]) > 1 or len(closes[item]) > 1 or item in requeues:
             pair, cadence = requeues.get(item, (None, None))
-            alarm("repeated-item", item, landed=ends[item], backlog_closes=closes[item],
+            alarm("repeated-item", item, landed=ends[item], started=item_starts[item], backlog_closes=closes[item],
                   close_and_requeue=pair, backlog_median_gap=cadence)
 
     reasons = {item: row for item, row in latest.items()

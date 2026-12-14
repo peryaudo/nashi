@@ -263,6 +263,7 @@ class Loop:
         self.said = set()
         self.watch_events = dispatch_watch.EventReader()
         self.watch_tip = None
+        self.nightly_due_check = "unchecked"
         self.watch_timings = {}
 
     def save(self):
@@ -532,14 +533,17 @@ class Loop:
                     results = [row for row in read_inbox() if "forPlanner" in row]
                 if results or work["stuck"]:
                     load = current_load()
+            due_since, due_known = self.nightly_due_since(now, status_record)
             alarms = dispatch_watch.detect(now, events, changes, nightlies, status_record,
-                                           timings or [], work, load, results, phrases, starved=starved)
+                                           timings or [], work, load, results, phrases, starved=starved,
+                                           nightly_due_since=due_since)
             for alarm in alarms.values():
                 if alarm["kind"].startswith("nightly-"):
                     alarm["evidence"]["checked_main"] = tip
             for key, alarm in self.memory.get("alarms", {}).items():
                 kind = alarm["kind"]
-                if (timings is None and kind.startswith("slow-")
+                if (not due_known and kind == "nightly-status-stale"
+                        or timings is None and kind.startswith("slow-")
                         or not have_work and kind in ("shared-reason", "reason-phrase", "starvation")):
                     alarms[key] = alarm
             self.publish_alarms(alarms, events)
@@ -573,16 +577,44 @@ class Loop:
     def nightly_due(self, found):
         if NIGHTLY in self.memory["hold"] or any(run["meta"].get("flow") in (NIGHTLY, CONFIRM) for run in found.values()):
             return False
+        return self.check_nightly_due() is True
+
+    def nightly_due_since(self, now, status):
+        """Track continuous eligibility for the same committed status record."""
+        if status is None:
+            self.memory.pop("nightly_due", None)
+            return None, True
+        tracker = self.memory.get("nightly_due")
+        if tracker is not None and tracker["record"] != status["commit"]:
+            self.memory.pop("nightly_due")
+            tracker = None
+        due = self.check_nightly_due()
+        if due is None:
+            return None, tracker is None
+        if not due:
+            self.memory.pop("nightly_due", None)
+            return None, True
+        if tracker is None:
+            tracker = {"record": status["commit"], "since": now}
+            self.memory["nightly_due"] = tracker
+        return tracker["since"], True
+
+    def check_nightly_due(self):
+        if self.nightly_due_check == "unchecked":
+            self.nightly_due_check = self.read_nightly_due()
+        return self.nightly_due_check
+
+    def read_nightly_due(self):
         try:
             check = tool("tools/nightly", "--due")
         except OSError as error:
             self.once("nightly-due", "nightly-due-failed", error=str(error))
-            return False
+            return None
         answer = check.stdout.strip()
         if check.returncode or answer not in ("due", "not due"):
             self.once("nightly-due", "nightly-due-failed", exit=check.returncode,
                       error=(check.stderr.strip() or answer or "no answer")[-300:])
-            return False
+            return None
         self.said.discard("nightly-due")
         return answer == "due"
 
@@ -650,6 +682,7 @@ class Loop:
         event("planner-started", pid=pid, cause=cause, requests=len(requests), results=len(results), starved=starved)
 
     def tick(self):
+        self.nightly_due_check = "unchecked"
         os.makedirs(RUNS, exist_ok=True)
         control = read_json(path("control.json"), {})
         found = runs()

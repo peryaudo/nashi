@@ -4827,53 +4827,117 @@ class DispatcherWatchTest(Scratch):
         self.assertEqual(json.loads(status.stdout)["alarms"], [alarm])
         self.assertEqual(json.loads(status.stdout)["held"], {})
 
+    def december_14_records(self):
+        # Verbatim journal rows and the matching first-parent Git observations.
+        fixtures = Path(HARNESS, "tests", "fixtures")
+        records = json.loads((fixtures / "dispatch-watch-2026-12-14.git.json").read_text())
+        events = self.watch.EventReader().read(fixtures / "dispatch-watch-2026-12-14.jsonl", 0)
+        return records, events
+
     def test_december_14_repair_queue_replay(self):
-        # BACKLOG.md first-parent history. Close and immediate restoration of the
-        # same line, then another close (the incident fixed by ADR-0182).
+        records, events = self.december_14_records()
         item = "Foundation/ThreadingQuarantined"
-        line = f"- [ ] fix {item} -- repair"
-        changes = []
-        for sha, stamp, sign, changed in [
-            ("9678d87e5", "2026-12-14T02:54:06-08:00", "+", line.replace("Threading", "IndexSet")),
-            ("ed02cb7fa", "2026-12-14T02:56:59-08:00", "-", line),
-            ("3dfddfc6b", "2026-12-14T02:57:02-08:00", "+", line),
-            ("6a9bf5356", "2026-12-14T03:09:00-08:00", "-", line),
-        ]:
-            title = f"[M4][backlog] Close {item}" if sign == "-" else "[M4][harness] Queue flaky probe repairs"
-            changes.extend(self.watch.backlog_changes(
-                f"\x1e{sha} {int(self.watch.epoch(stamp))} {title}\n{sign}{changed}"))
-        # An ordinary close by itself is quiet. Requeue fires before another landing.
-        self.assertEqual(self.collect(changes=changes[:2]), {})
         key = "repeated-item:" + item
-        immediate = self.collect(changes=changes[:3])
-        self.assertEqual(immediate[key]["evidence"]["close_and_requeue"], changes[1:3])
-        landed = [self.row(stamp, "item-ended", item=item, status="landed", reason=sha)
-                  for stamp, sha in [("2026-12-14T02:56:59-08:00", "first"),
-                                     ("2026-12-14T03:09:00-08:00", "second")]]
-        self.assertEqual(self.collect(events=landed[:1]), {})
-        self.assertEqual(self.collect(events=landed)[key]["evidence"]["landed"], [row for _, row in landed])
-        self.assert_report(self.collect(changes=changes, events=landed), key,
-                           {"backlog_closes": [changes[1], changes[3]]})
+        rows = [(timestamp, row) for timestamp, row in events if row.get("item") == item]
+        changes = records["changes"]
+        close, requeue = [next(row for row in changes if row["commit"].startswith(sha))
+                          for sha in ("ed02cb7fa", "3dfddfc6b")]
+        ticks = sorted({timestamp for timestamp, _ in rows} | {row["at"] for row in changes})
+        for now in ticks:
+            at_tick = self.collect(now=now, events=[entry for entry in rows if entry[0] <= now],
+                                   changes=[row for row in changes if row["at"] <= now])
+            incident = {key: at_tick[key]} if key in at_tick else {}
+            self.assertEqual(bool(incident), now >= requeue["at"])
+            self.dispatcher.Loop().publish_alarms(incident, [])
+        alarm_event, = self.events()
+        evidence = alarm_event["alarm"]["evidence"]
+        self.assertEqual(evidence["close_and_requeue"], [close, requeue])
+        self.assertEqual(evidence["landed"], [rows[1][1]])
+        self.assertEqual(evidence["started"], [rows[0][1]])
+        request, = self.dispatcher.Loop().inbox()
+        self.assertEqual(request["alarm_id"], alarm_event["alarm_id"])
+        standing = self.dispatcher.Loop().memory["alarms"][key]["evidence"]
+        self.assertEqual(standing["landed"], [row for _, row in rows if row["event"] == "item-ended"])
+        self.assertEqual(standing["started"], [row for _, row in rows if row["event"] == "item-started"])
+        self.assertEqual([row["reason"] for row in standing["landed"]],
+                         ["c045a546d", "4bceaddd0", "fe0352815", "fc912c1d3"])
+        self.assertEqual(len(standing["started"]), 4)
+        self.assertEqual([row["commit"][:9] for row in standing["backlog_closes"]],
+                         ["ed02cb7fa", "6a9bf5356", "ea3a70d0a", "9a585ec1b"])
 
     def test_december_14_nightly_replay(self):
-        # ADR-0179 records the attempt from 00:25 to 00:44 and f92c5468a.
-        start = self.row("2026-12-14T00:25:00-08:00", "nightly-started", date="2026-12-14")
-        end = self.row("2026-12-14T00:44:00-08:00", "nightly-ended",
-                       result=dict(status="failed", reason="main advanced during the nightly"))
-        status = dict(at=1797204616, commit="f92c5468a")
-        self.assertEqual(self.collect(events=[start], status=status), {})
-        # A failed action after a record commit (such as a tag or push) is quiet.
-        commit = dict(at=end[0] - 1, date="2026-12-14", commit="recorded")
-        self.assertEqual(self.collect(events=[start, end], nightlies=[commit], status=status), {})
-        self.assert_report(self.collect(events=[start, end], status=status), "nightly-uncommitted:nightly",
-                           {"attempts": [dict(start=start[1], end=dict(t=end[1]["t"], **end[1]["result"]))],
-                            "last_status": status})
+        records, events = self.december_14_records()
+        rows = [(timestamp, row) for timestamp, row in events if row["event"].startswith("nightly-")]
+        start, failed, retried, recovered = rows
+        key = "nightly-uncommitted:nightly"
+        for count, (now, _) in enumerate(rows, 1):
+            nightlies = [record for record in records["nightlies"] if record["at"] <= now]
+            status = records["new_status"] if nightlies else records["old_status"]
+            changes = [row for row in records["nightly_backlog"] if row["at"] <= now]
+            alarms = self.collect(now=now, events=rows[:count], changes=changes, nightlies=nightlies, status=status)
+            self.assertEqual(list(alarms), [key] if count in (2, 3) else [])
+            self.dispatcher.Loop().publish_alarms(alarms, [])
+        alarm_event, = self.events()
+        concurrent = [row for row in records["nightly_backlog"] if row["at"] <= failed[0]]
+        self.assertTrue(concurrent)
+        self.assertEqual(alarm_event["alarm"]["evidence"],
+                         dict(attempts=[dict(start=start[1], end=failed[1], backlog_changes=concurrent)],
+                              last_status=records["old_status"]))
+        request, = self.dispatcher.Loop().inbox()
+        self.assertEqual(request["alarm_id"], alarm_event["alarm_id"])
+        self.assertEqual(self.dispatcher.Loop().memory["alarms"], {})
+        self.assertLess(retried[0], records["nightlies"][0]["at"])
+        self.assertLess(records["nightlies"][0]["at"], recovered[0])
 
-    def test_stale_status_uses_nightly_period(self):
-        status = dict(at=self.now - self.watch.NIGHTLY_PERIOD, commit="status-commit")
-        self.assertEqual(self.collect(status=status), {})
-        self.assert_report(self.collect(now=self.now + 1, status=status), "nightly-status-stale:STATUS.json",
-                           {"record": status, "period": self.watch.NIGHTLY_PERIOD})
+    def test_status_stays_quiet_without_due_work_and_during_normal_nightly(self):
+        period = self.watch.NIGHTLY_PERIOD
+        record = dict(at=self.now, commit="previous-status")
+        became_due = self.now + 2 * period
+        recorded = became_due + 20 * 60
+        stamp = datetime.fromtimestamp(became_due, timezone.utc).isoformat()
+        start = self.row(stamp, "nightly-started", date=stamp[:10])
+        end = self.row(datetime.fromtimestamp(recorded, timezone.utc).isoformat(), "nightly-ended",
+                       result={"status": "clean"})
+        new_record = dict(at=recorded, commit="new-status")
+        nightly_commit = dict(new_record, date=stamp[:10])
+        loop = self.dispatcher.Loop()
+        for now, due, status, events, commits in [
+            (self.now, False, record, [], []),
+            (self.now + period + 1, False, record, [], []),
+            (became_due, True, record, [start], []),
+            (recorded - 1, True, record, [start], []),
+            (recorded, False, new_record, [start, end], [nightly_commit]),
+        ]:
+            loop.nightly_due_check = "unchecked"
+            with self.subTest(now=now), patch.object(self.dispatcher, "tool") as tool:
+                tool.return_value = subprocess.CompletedProcess([], 0, "due\n" if due else "not due\n", "")
+                since, known = loop.nightly_due_since(now, status)
+                self.assertEqual(loop.nightly_due({}), due)
+                tool.assert_called_once_with("tools/nightly", "--due")
+                self.assertTrue(known)
+                self.assertEqual(self.collect(now=now, status=status, nightly_due_since=since,
+                                              events=events, nightlies=commits), {})
+        self.assertNotIn("nightly_due", loop.memory)
+
+    def test_stale_status_requires_a_full_period_after_nightly_became_due(self):
+        period = self.watch.NIGHTLY_PERIOD
+        status = dict(at=self.now - 3 * period, commit="status-commit")
+        loop = self.dispatcher.Loop()
+        with patch.object(loop, "check_nightly_due", return_value=True):
+            since, _ = loop.nightly_due_since(self.now, status)
+            loop.save()
+        loop = self.dispatcher.Loop()
+        with patch.object(loop, "check_nightly_due", return_value=True):
+            restored, _ = loop.nightly_due_since(self.now + period, status)
+        self.assertEqual(restored, since)
+        self.assertEqual(self.collect(now=self.now + period, status=status, nightly_due_since=restored), {})
+        self.assert_report(self.collect(now=self.now + period + 1, status=status, nightly_due_since=restored),
+                           "nightly-status-stale:STATUS.json",
+                           {"record": status, "period": period, "due_since": self.now, "due_for": period + 1})
+        updated = dict(at=self.now + period + 2, commit="updated-status")
+        with patch.object(loop, "check_nightly_due", return_value=None):
+            self.assertEqual(loop.nightly_due_since(updated["at"], updated), (None, True))
+        self.assertNotIn("nightly_due", loop.memory)
 
     def test_shared_reason_counts_distinct_stuck_and_blocked_items(self):
         line = "- [!] fix A/One -- repair -- stuck: checkout unavailable"

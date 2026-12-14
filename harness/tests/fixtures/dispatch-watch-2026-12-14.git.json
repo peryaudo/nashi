@@ -1,0 +1,351 @@
+{
+  "changes": [
+    {
+      "commit": "0b19c9011e4f2967c6e3cbb7f3769391c175d961",
+      "at": 1797245282,
+      "closed": [],
+      "queued": [
+        "harness/rebase-every-path",
+        "Foundation/String",
+        "Foundation/NSCodingListing",
+        "Foundation/UUID"
+      ]
+    },
+    {
+      "commit": "ba00f8d8457c7956ca811404577e395af66a9d1b",
+      "at": 1797245370,
+      "closed": [
+        "harness/api-docs-type-moved"
+      ],
+      "queued": []
+    },
+    {
+      "commit": "43da570de0c0b95aeff2f874aa957b4d13ab20e5",
+      "at": 1797245436,
+      "closed": [],
+      "queued": []
+    },
+    {
+      "commit": "b2ae901313dc142b095013ba676caf2d8760d682",
+      "at": 1797245646,
+      "closed": [
+        "Foundation/IndexSetQuarantined"
+      ],
+      "queued": []
+    },
+    {
+      "commit": "9678d87e5a9b96ad9a7c7e38a95c3479b6e86e4c",
+      "at": 1797245646,
+      "closed": [],
+      "queued": [
+        "Foundation/IndexSetQuarantined"
+      ]
+    },
+    {
+      "commit": "ed02cb7faebee23295f854b3f39e03d8f09a616b",
+      "at": 1797245819,
+      "closed": [
+        "Foundation/ThreadingQuarantined"
+      ],
+      "queued": []
+    },
+    {
+      "commit": "3dfddfc6b6cfaadc984533f1fbdedcb2cc7f04d0",
+      "at": 1797245822,
+      "closed": [],
+      "queued": [
+        "Foundation/ThreadingQuarantined"
+      ]
+    },
+    {
+      "commit": "7fbd8c0518168821c9085a15f2c4422300de0dcb",
+      "at": 1797245866,
+      "closed": [],
+      "queued": []
+    },
+    {
+      "commit": "b95599987ec838d39091ffb9b728d68bd010ab43",
+      "at": 1797246097,
+      "closed": [
+        "Foundation/NSErrorQuarantined"
+      ],
+      "queued": []
+    },
+    {
+      "commit": "e41fd6c767dc1ead72cc7eca51e88918c6e46be5",
+      "at": 1797246200,
+      "closed": [
+        "Foundation/fuzz-1"
+      ],
+      "queued": []
+    },
+    {
+      "commit": "ee2d0ab1e197f7fae5c43a04f05e02bb69f7cd6f",
+      "at": 1797246511,
+      "closed": [],
+      "queued": [
+        "harness/flaky-repair-once"
+      ]
+    },
+    {
+      "commit": "6a9bf53569c463af50ee34d80d76d802e75fd4a0",
+      "at": 1797246540,
+      "closed": [
+        "Foundation/ThreadingQuarantined"
+      ],
+      "queued": []
+    },
+    {
+      "commit": "0a6fbad759bce62d16c610d3b19c2e33cfb69574",
+      "at": 1797246542,
+      "closed": [],
+      "queued": [
+        "Foundation/ThreadingQuarantined"
+      ]
+    },
+    {
+      "commit": "1645f6d9328b1f4a80440333f3d3a5858585c444",
+      "at": 1797246687,
+      "closed": [
+        "Foundation/IndexSetQuarantined"
+      ],
+      "queued": []
+    },
+    {
+      "commit": "2d564691612a23d297347a08888b5d182678aa42",
+      "at": 1797247062,
+      "closed": [
+        "harness/rebase-every-path"
+      ],
+      "queued": []
+    },
+    {
+      "commit": "ea3a70d0a4f75c516e190d5c84677758d8d15038",
+      "at": 1797247103,
+      "closed": [
+        "Foundation/ThreadingQuarantined"
+      ],
+      "queued": []
+    },
+    {
+      "commit": "4be925aa0cb5abdc137683665497932f6aac3292",
+      "at": 1797247104,
+      "closed": [],
+      "queued": [
+        "Foundation/ThreadingQuarantined"
+      ]
+    },
+    {
+      "commit": "495962c10e5d92ea0b60a397a26710cbaae25dce",
+      "at": 1797247168,
+      "closed": [],
+      "queued": []
+    },
+    {
+      "commit": "3db30c76d542d0a25602ee0a410d1612cdc014fe",
+      "at": 1797247473,
+      "closed": [],
+      "queued": [
+        "harness/rebase-driver-stop",
+        "Foundation/NSCodingListing"
+      ]
+    },
+    {
+      "commit": "eddbf0234aa175a5304228481c6270cc194c1ae6",
+      "at": 1797247753,
+      "closed": [],
+      "queued": []
+    },
+    {
+      "commit": "9a585ec1b4d37605794b1555f6bf683f9dacd96e",
+      "at": 1797248171,
+      "closed": [
+        "Foundation/ThreadingQuarantined"
+      ],
+      "queued": []
+    }
+  ],
+  "nightlies": [
+    {
+      "commit": "029afea15eb282f412ec4f4e8d122468fc7368b9",
+      "at": 1797242764,
+      "date": "2026-12-14"
+    }
+  ],
+  "old_status": {
+    "at": 1797204616,
+    "commit": "f92c5468a73397c5ea564058460ba8d512ca84d6"
+  },
+  "new_status": {
+    "at": 1797242764,
+    "commit": "029afea15eb282f412ec4f4e8d122468fc7368b9"
+  },
+  "nightly_backlog": [
+    {
+      "commit": "990187a5c7e67275930a94dc423d5bcd2c759b97",
+      "at": 1797236727,
+      "closed": [
+        "harness/varying-probe-record"
+      ],
+      "queued": []
+    },
+    {
+      "commit": "973927f3e473f6a8f2d51b3547a6b3f86b45ccc9",
+      "at": 1797236891,
+      "closed": [],
+      "queued": []
+    },
+    {
+      "commit": "e60ca7808a457dea56f4346cf41f2226d3924b61",
+      "at": 1797236891,
+      "closed": [
+        "harness/start-rebase"
+      ],
+      "queued": []
+    },
+    {
+      "commit": "fc5eadcd5998421a38c5cfe95cf84b02a2f25ca7",
+      "at": 1797237853,
+      "closed": [],
+      "queued": []
+    },
+    {
+      "commit": "3e8f300bdc84622aa001cf76189816dc88c315b1",
+      "at": 1797237858,
+      "closed": [],
+      "queued": []
+    },
+    {
+      "commit": "47c15189852572f465edf1e1e42509a0f59de9b7",
+      "at": 1797238169,
+      "closed": [],
+      "queued": [
+        "harness/nightly-record-on-main"
+      ]
+    },
+    {
+      "commit": "0bdd922dbd8226535582781ccf0cb48ef7b5f993",
+      "at": 1797238204,
+      "closed": [],
+      "queued": []
+    },
+    {
+      "commit": "4a4101f274f1adbba7ec974e4de4b61e42ac0a85",
+      "at": 1797238204,
+      "closed": [
+        "harness/adr-citations"
+      ],
+      "queued": []
+    },
+    {
+      "commit": "43c6ec21c98f9daad4e27529aa9b0be649658b5c",
+      "at": 1797238205,
+      "closed": [
+        "harness/lints-own-modules"
+      ],
+      "queued": []
+    },
+    {
+      "commit": "af1a05fd1b1fd86ea7d2dd89a82022d44c3801b7",
+      "at": 1797238418,
+      "closed": [],
+      "queued": [
+        "harness/libpsl-vendored",
+        "harness/fuzz-check-in-check",
+        "Combine/FoundationIntegration",
+        "Foundation/HTTPCookie",
+        "Foundation/Fuzzer"
+      ]
+    },
+    {
+      "commit": "a67b0931e2938e823f3cfd52a5723a0b9f3c7fe1",
+      "at": 1797239187,
+      "closed": [],
+      "queued": []
+    },
+    {
+      "commit": "1b1e6ee166bb4e8abe07f0d628cee9e51a6a2524",
+      "at": 1797239698,
+      "closed": [
+        "harness/flaky-list"
+      ],
+      "queued": []
+    },
+    {
+      "commit": "d85cea525a7ff70751a3c8d995940caf548ec3a3",
+      "at": 1797239760,
+      "closed": [
+        "harness/nightly-record-on-main"
+      ],
+      "queued": []
+    },
+    {
+      "commit": "a976a9bb02130fe6bf2f261559ccbe377842be0d",
+      "at": 1797239861,
+      "closed": [
+        "harness/phase-resume"
+      ],
+      "queued": []
+    },
+    {
+      "commit": "163d288233a891d4c268c8e03c48e11fd55b621e",
+      "at": 1797240208,
+      "closed": [
+        "harness/libpsl-vendored"
+      ],
+      "queued": []
+    },
+    {
+      "commit": "897916db1d7bc8a741c9d030d852199ae3face53",
+      "at": 1797240514,
+      "closed": [],
+      "queued": []
+    },
+    {
+      "commit": "ad659fda3b7fe820a91a1c76e83cc8595010888b",
+      "at": 1797241387,
+      "closed": [
+        "harness/fuzz-check-in-check"
+      ],
+      "queued": []
+    },
+    {
+      "commit": "41db04d2df9e4416b2b4976bdee449b6fd476ed8",
+      "at": 1797241994,
+      "closed": [],
+      "queued": [
+        "harness/oracle-forget-reason",
+        "Foundation/RunLoopMainQueue",
+        "Combine/FoundationIntegration",
+        "Foundation/UserDefaults",
+        "Foundation/URLResponse",
+        "Foundation/Bundle",
+        "Foundation/DateComponentsFormatter"
+      ]
+    },
+    {
+      "commit": "04f05ffede4542f77d0f7b2daf663e8f2dfeef63",
+      "at": 1797242226,
+      "closed": [
+        "Foundation/HTTPCookie"
+      ],
+      "queued": []
+    },
+    {
+      "commit": "438a2deb83e5a2fc8ba02d52aa58afbf05fe68b1",
+      "at": 1797242229,
+      "closed": [
+        "harness/worker-session"
+      ],
+      "queued": []
+    },
+    {
+      "commit": "d85ae5378115553216585080b82f960dd2de9449",
+      "at": 1797242477,
+      "closed": [
+        "harness/flaky-loop"
+      ],
+      "queued": []
+    }
+  ]
+}

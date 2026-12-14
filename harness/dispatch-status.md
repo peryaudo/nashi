@@ -132,9 +132,11 @@ each source.
 - `nightly-uncommitted` compares a completed nightly's start and end events
   with full-run record commits for that date on main. A later completed
   nightly with a matching commit clears the condition. `nightly-status-stale`
-  reports the last commit that changed `conformance/STATUS.json` when it is
-  older than the nightly period. It uses main's history so a checkout cannot
-  make an old record appear fresh.
+  reports a status record when `tools/nightly --due` has continuously found
+  the nightly due for longer than one nightly period without a new
+  `conformance/STATUS.json` commit on main. The dispatcher persists when it
+  first observed the nightly due for that record. A new record or a
+  `not due` verdict clears the timer.
 - `slow-Land` and `slow-failure-origin` compare completed or in-progress run
   intervals with earlier complete intervals of the same kind. They use the
   nearest recorded load, measured by other runs overlapping the start.
