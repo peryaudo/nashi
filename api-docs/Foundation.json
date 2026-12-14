@@ -60972,9 +60972,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/userdefaults",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_UserDefaults",
-      "membersTranscribed": false
+      "area": "Foundation/UserDefaults",
+      "compileProbe": "Foundation/TypeIndex/compile_UserDefaults"
     },
     {
       "name": "NSUbiquitousKeyValueStore",
@@ -110947,6 +110946,930 @@
       "url": "https://developer.apple.com/documentation/foundation/nsstring/enumerationoptions/bydeletionclusters",
       "area": "Foundation/String",
       "compileProbe": "Foundation/String/compile_NSString_EnumerationOptions_byDeletionClusters"
+    },
+    {
+      "name": "UserDefaults:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension UserDefaults : CVarArg",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/userdefaults",
+      "area": "Foundation/UserDefaults"
+    },
+    {
+      "name": "UserDefaults:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension UserDefaults : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/userdefaults",
+      "area": "Foundation/UserDefaults"
+    },
+    {
+      "name": "UserDefaults:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension UserDefaults : CustomStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/userdefaults",
+      "area": "Foundation/UserDefaults"
+    },
+    {
+      "name": "UserDefaults:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UserDefaults : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/userdefaults",
+      "area": "Foundation/UserDefaults"
+    },
+    {
+      "name": "UserDefaults:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UserDefaults : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/userdefaults",
+      "area": "Foundation/UserDefaults"
+    },
+    {
+      "name": "UserDefaults:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension UserDefaults : NSObjectProtocol",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/userdefaults",
+      "area": "Foundation/UserDefaults"
+    },
+    {
+      "name": "UserDefaults.standard",
+      "kind": "property",
+      "declaration": "class var standard: UserDefaults { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/userdefaults/standard",
+      "area": "Foundation/UserDefaults"
+    },
+    {
+      "name": "UserDefaults.init()",
+      "kind": "init",
+      "declaration": "convenience init()",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/userdefaults/init()",
+      "area": "Foundation/UserDefaults"
+    },
+    {
+      "name": "UserDefaults.init(suiteName:)",
+      "kind": "init",
+      "declaration": "init?(suiteName suitename: String?)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/userdefaults/init(suitename:)",
+      "area": "Foundation/UserDefaults"
+    },
+    {
+      "name": "UserDefaults.register(defaults:)",
+      "kind": "method",
+      "declaration": "func register(defaults registrationDictionary: [String : Any])",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/userdefaults/register(defaults:)",
+      "area": "Foundation/UserDefaults"
+    },
+    {
+      "name": "UserDefaults.bool(forKey:)",
+      "kind": "method",
+      "declaration": "func bool(forKey defaultName: String) -> Bool",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/userdefaults/bool(forkey:)",
+      "area": "Foundation/UserDefaults"
+    },
+    {
+      "name": "UserDefaults.integer(forKey:)",
+      "kind": "method",
+      "declaration": "func integer(forKey defaultName: String) -> Int",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/userdefaults/integer(forkey:)",
+      "area": "Foundation/UserDefaults"
+    },
+    {
+      "name": "UserDefaults.float(forKey:)",
+      "kind": "method",
+      "declaration": "func float(forKey defaultName: String) -> Float",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/userdefaults/float(forkey:)",
+      "area": "Foundation/UserDefaults"
+    },
+    {
+      "name": "UserDefaults.double(forKey:)",
+      "kind": "method",
+      "declaration": "func double(forKey defaultName: String) -> Double",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/userdefaults/double(forkey:)",
+      "area": "Foundation/UserDefaults"
+    },
+    {
+      "name": "UserDefaults.url(forKey:)",
+      "kind": "method",
+      "declaration": "func url(forKey defaultName: String) -> URL?",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/userdefaults/url(forkey:)",
+      "area": "Foundation/UserDefaults"
+    },
+    {
+      "name": "UserDefaults.string(forKey:)",
+      "kind": "method",
+      "declaration": "func string(forKey defaultName: String) -> String?",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/userdefaults/string(forkey:)",
+      "area": "Foundation/UserDefaults"
+    },
+    {
+      "name": "UserDefaults.stringArray(forKey:)",
+      "kind": "method",
+      "declaration": "func stringArray(forKey defaultName: String) -> [String]?",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/userdefaults/stringarray(forkey:)",
+      "area": "Foundation/UserDefaults"
+    },
+    {
+      "name": "UserDefaults.data(forKey:)",
+      "kind": "method",
+      "declaration": "func data(forKey defaultName: String) -> Data?",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/userdefaults/data(forkey:)",
+      "area": "Foundation/UserDefaults"
+    },
+    {
+      "name": "UserDefaults.object(forKey:)",
+      "kind": "method",
+      "declaration": "func object(forKey defaultName: String) -> Any?",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/userdefaults/object(forkey:)",
+      "area": "Foundation/UserDefaults"
+    },
+    {
+      "name": "UserDefaults.array(forKey:)",
+      "kind": "method",
+      "declaration": "func array(forKey defaultName: String) -> [Any]?",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/userdefaults/array(forkey:)",
+      "area": "Foundation/UserDefaults"
+    },
+    {
+      "name": "UserDefaults.dictionary(forKey:)",
+      "kind": "method",
+      "declaration": "func dictionary(forKey defaultName: String) -> [String : Any]?",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/userdefaults/dictionary(forkey:)",
+      "area": "Foundation/UserDefaults"
+    },
+    {
+      "name": "UserDefaults.dictionaryRepresentation()",
+      "kind": "method",
+      "declaration": "func dictionaryRepresentation() -> [String : Any]",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/userdefaults/dictionaryrepresentation()",
+      "area": "Foundation/UserDefaults"
+    },
+    {
+      "name": "UserDefaults.set(_:forKey:)",
+      "kind": "method",
+      "declaration": "func set(_ value: Bool, forKey defaultName: String)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/userdefaults/set(_:forkey:)-3nn5m",
+      "area": "Foundation/UserDefaults"
+    },
+    {
+      "name": "UserDefaults.set(_:forKey:)",
+      "kind": "method",
+      "declaration": "func set(_ value: Int, forKey defaultName: String)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/userdefaults/set(_:forkey:)-3v852",
+      "area": "Foundation/UserDefaults"
+    },
+    {
+      "name": "UserDefaults.set(_:forKey:)",
+      "kind": "method",
+      "declaration": "func set(_ value: Float, forKey defaultName: String)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/userdefaults/set(_:forkey:)-1t5ec",
+      "area": "Foundation/UserDefaults"
+    },
+    {
+      "name": "UserDefaults.set(_:forKey:)",
+      "kind": "method",
+      "declaration": "func set(_ value: Double, forKey defaultName: String)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/userdefaults/set(_:forkey:)-2w22f",
+      "area": "Foundation/UserDefaults"
+    },
+    {
+      "name": "UserDefaults.set(_:forKey:)",
+      "kind": "method",
+      "declaration": "func set(_ url: URL?, forKey defaultName: String)",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/userdefaults/set(_:forkey:)-2bqjt",
+      "area": "Foundation/UserDefaults"
+    },
+    {
+      "name": "UserDefaults.set(_:forKey:)",
+      "kind": "method",
+      "declaration": "func set(_ value: Any?, forKey defaultName: String)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/userdefaults/set(_:forkey:)-8ab6d",
+      "area": "Foundation/UserDefaults"
+    },
+    {
+      "name": "UserDefaults.didChangeNotification",
+      "kind": "property",
+      "declaration": "class let didChangeNotification: NSNotification.Name",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/userdefaults/didchangenotification",
+      "area": "Foundation/UserDefaults"
+    },
+    {
+      "name": "UserDefaults.sizeLimitExceededNotification",
+      "kind": "property",
+      "declaration": "class let sizeLimitExceededNotification: NSNotification.Name",
+      "availability": {
+        "iOS": "9.3",
+        "iPadOS": "9.3",
+        "macCatalyst": "13.1",
+        "macOS": null,
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/userdefaults/sizelimitexceedednotification",
+      "area": "Foundation/UserDefaults"
+    },
+    {
+      "name": "UserDefaults.removeObject(forKey:)",
+      "kind": "method",
+      "declaration": "func removeObject(forKey defaultName: String)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/userdefaults/removeobject(forkey:)",
+      "area": "Foundation/UserDefaults"
+    },
+    {
+      "name": "UserDefaults.addSuite(named:)",
+      "kind": "method",
+      "declaration": "func addSuite(named suiteName: String)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/userdefaults/addsuite(named:)",
+      "area": "Foundation/UserDefaults"
+    },
+    {
+      "name": "UserDefaults.removeSuite(named:)",
+      "kind": "method",
+      "declaration": "func removeSuite(named suiteName: String)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/userdefaults/removesuite(named:)",
+      "area": "Foundation/UserDefaults"
+    },
+    {
+      "name": "UserDefaults.argumentDomain",
+      "kind": "property",
+      "declaration": "class let argumentDomain: String",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/userdefaults/argumentdomain",
+      "area": "Foundation/UserDefaults"
+    },
+    {
+      "name": "UserDefaults.globalDomain",
+      "kind": "property",
+      "declaration": "class let globalDomain: String",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/userdefaults/globaldomain",
+      "area": "Foundation/UserDefaults"
+    },
+    {
+      "name": "UserDefaults.registrationDomain",
+      "kind": "property",
+      "declaration": "class let registrationDomain: String",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/userdefaults/registrationdomain",
+      "area": "Foundation/UserDefaults"
+    },
+    {
+      "name": "UserDefaults.volatileDomainNames",
+      "kind": "property",
+      "declaration": "var volatileDomainNames: [String] { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/userdefaults/volatiledomainnames",
+      "area": "Foundation/UserDefaults"
+    },
+    {
+      "name": "UserDefaults.persistentDomain(forName:)",
+      "kind": "method",
+      "declaration": "func persistentDomain(forName domainName: String) -> [String : Any]?",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/userdefaults/persistentdomain(forname:)",
+      "area": "Foundation/UserDefaults"
+    },
+    {
+      "name": "UserDefaults.setPersistentDomain(_:forName:)",
+      "kind": "method",
+      "declaration": "func setPersistentDomain(_ domain: [String : Any], forName domainName: String)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/userdefaults/setpersistentdomain(_:forname:)",
+      "area": "Foundation/UserDefaults"
+    },
+    {
+      "name": "UserDefaults.volatileDomain(forName:)",
+      "kind": "method",
+      "declaration": "func volatileDomain(forName domainName: String) -> [String : Any]",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/userdefaults/volatiledomain(forname:)",
+      "area": "Foundation/UserDefaults"
+    },
+    {
+      "name": "UserDefaults.setVolatileDomain(_:forName:)",
+      "kind": "method",
+      "declaration": "func setVolatileDomain(_ domain: [String : Any], forName domainName: String)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/userdefaults/setvolatiledomain(_:forname:)",
+      "area": "Foundation/UserDefaults"
+    },
+    {
+      "name": "UserDefaults.removePersistentDomain(forName:)",
+      "kind": "method",
+      "declaration": "func removePersistentDomain(forName domainName: String)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/userdefaults/removepersistentdomain(forname:)",
+      "area": "Foundation/UserDefaults"
+    },
+    {
+      "name": "UserDefaults.removeVolatileDomain(forName:)",
+      "kind": "method",
+      "declaration": "func removeVolatileDomain(forName domainName: String)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/userdefaults/removevolatiledomain(forname:)",
+      "area": "Foundation/UserDefaults"
+    },
+    {
+      "name": "UserDefaults.objectIsForced(forKey:)",
+      "kind": "method",
+      "declaration": "func objectIsForced(forKey key: String) -> Bool",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/userdefaults/objectisforced(forkey:)",
+      "area": "Foundation/UserDefaults"
+    },
+    {
+      "name": "UserDefaults.objectIsForced(forKey:inDomain:)",
+      "kind": "method",
+      "declaration": "func objectIsForced(forKey key: String, inDomain domain: String) -> Bool",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/userdefaults/objectisforced(forkey:indomain:)",
+      "area": "Foundation/UserDefaults"
+    },
+    {
+      "name": "UserDefaults.init(user:)",
+      "kind": "init",
+      "declaration": "convenience init?(user username: String)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "2.0",
+        "macOS": null,
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "url": "https://developer.apple.com/documentation/foundation/userdefaults/init(user:)",
+      "area": "Foundation/UserDefaults"
+    },
+    {
+      "name": "UserDefaults.synchronize()",
+      "kind": "method",
+      "declaration": "func synchronize() -> Bool",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/userdefaults/synchronize()",
+      "area": "Foundation/UserDefaults"
+    },
+    {
+      "name": "UserDefaults.resetStandardUserDefaults()",
+      "kind": "method",
+      "declaration": "class func resetStandardUserDefaults()",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/userdefaults/resetstandarduserdefaults()",
+      "area": "Foundation/UserDefaults"
+    },
+    {
+      "name": "UserDefaults.persistentDomainNames()",
+      "kind": "method",
+      "declaration": "func persistentDomainNames() -> [Any]",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "2.0",
+        "macOS": null,
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "url": "https://developer.apple.com/documentation/foundation/userdefaults/persistentdomainnames()",
+      "area": "Foundation/UserDefaults"
+    },
+    {
+      "name": "UserDefaults.completedInitialCloudSyncNotification",
+      "kind": "property",
+      "declaration": "class let completedInitialCloudSyncNotification: NSNotification.Name",
+      "availability": {
+        "iOS": "9.3",
+        "iPadOS": "9.3",
+        "macCatalyst": "13.1",
+        "macOS": null,
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "9.3",
+        "iPadOS": "9.3",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "url": "https://developer.apple.com/documentation/foundation/userdefaults/completedinitialcloudsyncnotification",
+      "area": "Foundation/UserDefaults"
+    },
+    {
+      "name": "UserDefaults.didChangeCloudAccountsNotification",
+      "kind": "property",
+      "declaration": "class let didChangeCloudAccountsNotification: NSNotification.Name",
+      "availability": {
+        "iOS": "9.3",
+        "iPadOS": "9.3",
+        "macCatalyst": "13.1",
+        "macOS": null,
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "9.3",
+        "iPadOS": "9.3",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "url": "https://developer.apple.com/documentation/foundation/userdefaults/didchangecloudaccountsnotification",
+      "area": "Foundation/UserDefaults"
+    },
+    {
+      "name": "UserDefaults.noCloudAccountNotification",
+      "kind": "property",
+      "declaration": "class let noCloudAccountNotification: NSNotification.Name",
+      "availability": {
+        "iOS": "9.3",
+        "iPadOS": "9.3",
+        "macCatalyst": "13.1",
+        "macOS": null,
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "9.3",
+        "iPadOS": "9.3",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "url": "https://developer.apple.com/documentation/foundation/userdefaults/nocloudaccountnotification",
+      "area": "Foundation/UserDefaults"
     }
   ]
 }

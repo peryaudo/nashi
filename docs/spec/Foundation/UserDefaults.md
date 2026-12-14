@@ -1,0 +1,328 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+# Foundation/UserDefaults
+
+Spec memo for the class `UserDefaults`: the shared object `standard` and the two ways to make
+another one, the typed getters and setters, `object(forKey:)`, `register(defaults:)`,
+`removeObject(forKey:)`, the domains (argument, application, suites, global, registration; persistent
+and volatile) and the order in which a lookup searches them, `dictionaryRepresentation()`, the
+notifications, and where the settings are stored in the app's sandbox. Every statement under
+"Documented behavior" is an own-words summary of the cited page; nothing is quoted. Items marked
+"Unspecified: confirm with a probe" name the inputs whose observed answers tell the open
+possibilities apart. The oracle has not run for this area yet: no golden exists, so nothing below
+is an oracle answer.
+
+## Sources
+
+(`...` stands for `https://developer.apple.com/documentation/foundation/userdefaults`; pages read
+2026-12-14.)
+
+- The class, its overview, the domain table and the sandbox notes:
+  https://developer.apple.com/documentation/foundation/userdefaults
+- Making objects: .../standard, .../init(), .../init(suitename:), .../init(user:),
+  .../resetstandarduserdefaults()
+- Registration: .../register(defaults:)
+- Getters: .../bool(forkey:), .../integer(forkey:), .../float(forkey:), .../double(forkey:),
+  .../url(forkey:), .../string(forkey:), .../stringarray(forkey:), .../data(forkey:),
+  .../object(forkey:), .../array(forkey:), .../dictionary(forkey:),
+  .../dictionaryrepresentation()
+- Setters: .../set(_:forkey:)-3nn5m (Bool), .../set(_:forkey:)-3v852 (Int),
+  .../set(_:forkey:)-1t5ec (Float), .../set(_:forkey:)-2w22f (Double),
+  .../set(_:forkey:)-2bqjt (URL?), .../set(_:forkey:)-8ab6d (Any?)
+- Removal: .../removeobject(forkey:)
+- Suites: .../addsuite(named:), .../removesuite(named:)
+- Domain names: .../argumentdomain, .../globaldomain, .../registrationdomain,
+  .../volatiledomainnames
+- Domain contents: .../persistentdomain(forname:), .../setpersistentdomain(_:forname:),
+  .../volatiledomain(forname:), .../setvolatiledomain(_:forname:),
+  .../removepersistentdomain(forname:), .../removevolatiledomain(forname:),
+  .../persistentdomainnames()
+- Managed keys: .../objectisforced(forkey:), .../objectisforced(forkey:indomain:)
+- Notifications: .../didchangenotification, .../sizelimitexceedednotification,
+  .../completedinitialcloudsyncnotification, .../didchangecloudaccountsnotification,
+  .../nocloudaccountnotification
+- Saving: .../synchronize()
+- Preferences and Settings Programming Guide (archived), "About the User Defaults System" —
+  the domains, their order and the location of the application domain's file:
+  https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/UserDefaults/AboutPreferenceDomains/AboutPreferenceDomains.html
+- File System Programming Guide (archived), "File System Basics" — the role of
+  `Library/Preferences` in an iOS container:
+  https://developer.apple.com/library/archive/documentation/FileManagement/Conceptual/FileSystemProgrammingGuide/FileSystemOverview/FileSystemOverview.html
+- [CL] Apple's official OSS swift-corelibs-foundation, `Sources/Foundation/UserDefaults.swift`
+  (main, read 2026-12-14):
+  https://github.com/swiftlang/swift-corelibs-foundation/blob/main/Sources/Foundation/UserDefaults.swift
+  It is the implementation for platforms other than Apple's; it is cited only for the string
+  values of the constants and as one candidate answer of open points, never as iOS behavior.
+
+## Scope
+
+### The declarations
+
+`api-docs/Foundation.json` holds the area's entries: the class itself (its entry, made by
+`Foundation/TypeIndex`, keeps its compile probe `Foundation/TypeIndex/compile_UserDefaults` and now
+carries this area), the six conformances the class page lists (`CVarArg`,
+`CustomDebugStringConvertible`, `CustomStringConvertible`, `Equatable`, `Hashable`,
+`NSObjectProtocol`; it inherits from `NSObject`; the page lists no `Sendable` conformance even though
+the overview calls the class thread-safe), and 46 members: every member under the class page's
+topics except the two typed messages named below.
+
+Availability is what each page states. Everything is from iOS 2.0, except: `init(suiteName:)` from
+iOS 7.0; `url(forKey:)` and `set(_:forKey:)` taking `URL?` from iOS 4.0; `sizeLimitExceededNotification`
+from iOS 9.3 (no macOS); the three iCloud notifications (`completedInitialCloudSyncNotification`,
+`didChangeCloudAccountsNotification`, `noCloudAccountNotification`) introduced and deprecated in
+iOS 9.3, without macOS, their pages saying they are never posted; `init(user:)` and
+`persistentDomainNames()` deprecated in iOS 7.0, without macOS. `synchronize()` and
+`resetStandardUserDefaults()` are listed under the page's "Deprecated" topic, but their pages carry
+no deprecation version; their entries are not marked deprecated.
+
+### What Nashi declares
+
+`Sources/Foundation/UserDefaults/UserDefaults.swift` declares the open class (Objective-C name
+`NSUserDefaults`) with every member above; each body is `nashiUnimplemented("UserDefaults.<member>")`.
+The five type-level string and notification-name constants are declared as class computed
+properties so that they too can carry an unimplemented body.
+
+### Not in this area
+
+- `UserDefaults.DidChangeMessage` and `UserDefaults.SizeLimitExceededMessage` (iOS 26.0, the typed
+  messages of `NotificationCenter`), as in Foundation/ProcessInfo: left to the area of the typed
+  messages.
+- The language-dependent information constants the class page links
+  (https://developer.apple.com/documentation/foundation/language-dependent-information-constants):
+  macOS-era keys of the global domain, not part of the goal.
+- Key-value observing of a setting through the defaults object (the overview recommends it); it
+  belongs with Foundation/KVO and is not probed here.
+
+## Documented behavior
+
+### Objects
+
+- D1. `standard` makes the app's shared object the first time it is read and answers that same
+  object afterwards (.../standard). Writes through it go to the app's settings; suites it is given
+  with `addSuite(named:)` stay in its search list until removed or until the app ends.
+- D2. `init()` makes a new object over the app's own settings; it writes to the app's settings
+  (.../init()).
+- D3. `init(suiteName:)` makes an object that reads and writes the named suite (an app group
+  identifier, for instance). With `nil` it behaves as the app's own settings. The page says not to
+  pass the global domain's name or the app's own bundle identifier; it does not say what happens
+  then (U4). All objects share one argument domain and one registration domain
+  (.../init(suitename:)).
+- D4. `init(user:)` was only ever able to answer the current user's defaults (.../init(user:)).
+  `resetStandardUserDefaults()` does nothing (.../resetstandarduserdefaults()).
+- D5. The class is safe to use from several threads at once; it must not be subclassed (class page).
+
+### Values
+
+- D6. A key is a string; a value is a property-list object: numbers (including `Bool`, `Int`,
+  `Float`, `Double` as `NSNumber`), strings, `Date`, `Data`, and arrays and dictionaries made of
+  these. Anything else is to be archived into `Data` first (class page, .../set(_:forkey:)-8ab6d,
+  the archived guide).
+- D7. `object(forKey:)` answers the value found for the key, or `nil` when no domain has it; the
+  answer is immutable even when a mutable value was stored (.../object(forkey:)). `array`,
+  `dictionary`, `data` and `stringArray(forKey:)` answer `nil` also when the found value is of the
+  wrong kind; `stringArray` also when an element is not a string. Their answers are immutable.
+- D8. `bool(forKey:)` answers `false` for a missing key and turns the numbers 1 and 1.0 and the
+  strings `"true"`, `"YES"` and `"1"` into `true` (.../bool(forkey:)). Which other values give
+  `true` is U6.
+- D9. `integer(forKey:)` answers 0 for a missing key; `true`/`false` become 1/0; a floating-point
+  value becomes the greatest integer below it (2.67 gives 2); a numeric string becomes its integer
+  (.../integer(forkey:)).
+- D10. `float(forKey:)` and `double(forKey:)` answer 0.0 for a missing key; `true`/`false` become
+  1.0/0.0; an integer becomes the same value; a numeric string such as `"123.4"` becomes its value
+  (.../float(forkey:), .../double(forkey:)).
+- D11. `string(forKey:)` answers `nil` for a missing key; it turns some values into strings (the
+  integer 123 becomes `"123"`), and answers `nil` when the found value cannot become one
+  (.../string(forkey:)).
+- D12. `url(forKey:)` builds a URL from the stored value and answers `nil` when it cannot; a tilde in
+  a file URL's path is expanded to the home directory (.../url(forkey:)). `set(_:forKey:)` with a
+  `URL` stores it archived as the root object of a `Data`; for a file URL inside the home directory,
+  the home part of the path is replaced by a tilde first (.../set(_:forkey:)-2bqjt).
+- D13. The `Bool`, `Int`, `Float` and `Double` setters wrap the value in an `NSNumber` before storing
+  it. Every setter, `removeObject(forKey:)`, `setPersistentDomain`, `setVolatileDomain`,
+  `removePersistentDomain` and `removeVolatileDomain` post `didChangeNotification` afterwards
+  (the setter pages and the domain pages).
+- D14. `set(_:forKey:)` with `Any?` stores a property-list object; arrays and dictionaries must hold
+  only property-list objects (.../set(_:forkey:)-8ab6d). What a non-property-list value does is
+  U13.
+- D15. `removeObject(forKey:)` removes the key only from the object's target domain (the app's
+  settings or the suite it writes); a value for the same key in another domain (global,
+  registration) stays and becomes visible (.../removeobject(forkey:)).
+
+### Domains and the search order
+
+- D16. A lookup searches the domains in this order and stops at the first that has the key (class
+  page, the archived guide): managed (only on administered devices), the argument domain
+  (volatile), the educational managed domain (only on such devices), the app's domain (persistent),
+  added suites in the order they were added (persistent), the global domain (persistent), the
+  registration domain (volatile). The archived guide also places one volatile domain per preferred
+  language between the global and the registration domain; the current class page does not list
+  them (U17).
+- D17. The argument domain holds settings given on the command line as `-<key> <value>`; it is
+  rebuilt at every launch and overrides the app's settings (.../argumentdomain, the archived guide).
+- D18. The global domain holds settings for every app (the current language among them); apps read
+  it but should not write to it (.../globaldomain).
+- D19. `register(defaults:)` puts the pairs into the registration domain, normally the last in the
+  search list; that domain is not saved, so an app registers at every launch
+  (.../register(defaults:), .../registrationdomain). Whether a second call merges with or replaces
+  the first is U14.
+- D20. `addSuite(named:)` inserts a suite's domain after the app domain and before the global
+  domain; several suites are searched in the order added. It does not change where writes go
+  (.../addsuite(named:)). `removeSuite(named:)` takes it out of the search list.
+- D21. `persistentDomain(forName:)` answers only that domain's pairs, or `nil` when it has none or
+  the name is of a volatile domain (.../persistentdomain(forname:)). `volatileDomain(forName:)`
+  answers only that volatile domain's pairs; its page says it answers `nil` for an empty or
+  persistent domain, but its Swift type is not optional (U16). `volatileDomainNames` lists the
+  volatile domains the object searches (.../volatiledomainnames).
+- D22. `setPersistentDomain(_:forName:)` and `setVolatileDomain(_:forName:)` replace the whole
+  content of the named domain. `setPersistentDomain` and `removePersistentDomain` given the name of
+  the argument or the registration domain raise an exception (P1).
+- D23. `dictionaryRepresentation()` answers the union of all domains the object searches; for a key
+  present in several, the value from the domain earliest in the search order wins. Its values are
+  property-list objects (.../dictionaryrepresentation()).
+- D24. `objectIsForced(forKey:)` and `objectIsForced(forKey:inDomain:)` answer whether an
+  administrator set the key (the managed domain) (their pages).
+
+### Notifications
+
+- D25. `didChangeNotification` is posted when the current process writes or removes a setting, on the
+  thread that made the change; changes by other processes do not post it (.../didchangenotification).
+- D26. `sizeLimitExceededNotification` is posted only on tvOS (its page). The three iCloud
+  notifications are never posted (their deprecation notes).
+
+### Storage
+
+- D27. Writes update the object's in-memory values at once and reach the disk asynchronously
+  (class page). `synchronize()` waits for pending writes and answers whether saving succeeded; the
+  page calls it unnecessary (.../synchronize()).
+- D28. The app domain is saved as the property-list file `<bundle identifier>.plist` in
+  `Library/Preferences` under the app's home directory (the sandbox's home for a sandboxed app)
+  (the archived Preferences guide). In an iOS container, `Library/Preferences` holds the app's
+  preference files, apps must not create files there themselves but use `UserDefaults`, and the
+  directory is backed up (the archived File System guide). The class page warns against reading or
+  editing these files directly. Where a suite's file lives is U22.
+
+### From Apple's official OSS ([CL], non-Apple platforms)
+
+- The constants' strings: `argumentDomain` is `"NSArgumentDomain"`, `globalDomain` is
+  `"NSGlobalDomain"`, `registrationDomain` is `"NSRegistrationDomain"`, and the raw value of
+  `didChangeNotification` is `"NSUserDefaultsDidChangeNotification"`. U1 confirms them on iOS.
+- [CL] ends the process on a non-property-list value given to `set(_:forKey:)` and stores a URL as
+  its path string; both are candidates of U10/U13 only.
+
+## Preconditions (documented; not yet observed)
+
+- P1. `setPersistentDomain(_:forName:)` or `removePersistentDomain(forName:)` with
+  `UserDefaults.argumentDomain` or `UserDefaults.registrationDomain` raises (D22), which ends a
+  Swift process. Bounding probes: the same calls with the app's bundle identifier and with a suite
+  name complete. Not probed yet.
+- P2. Candidate: `set(_:forKey:)` with a value that is not a property-list object (U13).
+
+## Unspecified: confirm with a probe
+
+Each item names the inputs and what the answers that differ look like. Probes should run on fresh
+keys (a unique prefix per probe) and remove them at the end, since the app domain persists between
+launches of the probe app.
+
+- U1. The strings of `argumentDomain`, `globalDomain`, `registrationDomain` and the `rawValue` of
+  `didChangeNotification`, `sizeLimitExceededNotification` and the three iCloud notifications.
+  Record each string.
+- U2. Identity: `standard === standard`; `UserDefaults() === standard` (expected false); a value
+  set through `UserDefaults()` read at once through `standard` and the reverse (same app domain:
+  visible or not).
+- U3. `init(suiteName:)` with `nil`: is a value set through it visible through `standard`, and the
+  reverse?
+- U4. `init(suiteName:)` with the app's bundle identifier, with `UserDefaults.globalDomain`, with
+  `""`, and with an ordinary name such as `"nashi.probe.suite"`: `nil` or an object; for each object,
+  whether a value set through it is visible through `standard` and through a second object made
+  with the same name.
+- U5. Suites: a value set in suite S is not visible through `standard` until
+  `standard.addSuite(named: S)` (expected), visible after; a value for the same key in the app
+  domain wins over S; two suites S1, S2 with the same key answer the first added; after
+  `removeSuite(named:)` it is gone. A write through `standard` after `addSuite` lands in the app
+  domain (`persistentDomain(forName: bundleID)` has it, S's object does not).
+- U6. `bool(forKey:)` for stored: `"true"`, `"YES"`, `"1"` (documented true), `"yes"`, `"TRUE"`,
+  `"Y"`, `"no"`, `"NO"`, `"0"`, `"abc"`, `""`, `2`, `-1`, `0`, `0.5`, `0.0`, a `Date`, a `Data`, an
+  array. Record the Bool per input.
+- U7. `integer(forKey:)` for stored: `2.67`, `-2.67` (floor gives -3, truncation -2), `2.5`,
+  `1e30`, `Double.nan`, `"123"`, `" 123"`, `"123abc"`, `"12.7"`, `"1e3"`, `"0x10"`, `"abc"`, a
+  `Date`, `Int.max`, `Int64.min`. Record the Int per input.
+- U8. `float(forKey:)` / `double(forKey:)` for stored: `"123.4"`, `"1e3"`, `" 1.5"`, `"1.5x"`,
+  `"inf"`, `"nan"`, `"abc"`, a `Date`, `Int.max`; and `double(forKey:)` after
+  `set(Float(0.1), forKey:)` (0.10000000149011612 versus 0.1) and `float(forKey:)` after
+  `set(1e300 as Double, ...)`. Record the bit patterns.
+- U9. `string(forKey:)` for stored: `123`, `-0`, `1.5`, `0.1` as `Double`, `Float(0.1)`, `true`,
+  `false`, a `Date`, a `Data` holding UTF-8 `"abc"`, an array. `nil` or the exact string.
+- U10. URLs: after `set(URL(string: "https://example.com/a?b=1")!, ...)`, what `object(forKey:)`
+  holds (is it `Data`, its first bytes as a binary property list or not) and what `url(forKey:)`
+  answers; same for a file URL inside the home directory (does the stored archive contain `~`;
+  does `url(forKey:)` answer the full path) and outside it (`/tmp/x`). `url(forKey:)` for a stored
+  string `"https://example.com"`, `"/tmp/x"`, `"~/x"`, `"not a url"`, and for a `Data` that is not an
+  archive: `nil` or which absolute string. `set(nil as URL?, ...)` removes the key or not.
+- U11. Round trips through `object(forKey:)`: the Swift types the answer casts to after storing
+  `Int`, `Bool`, `Float`, `Double`, `Int8`, `UInt64.max`, `Date` (exact `timeIntervalSinceReferenceDate`
+  for a value with sub-microsecond digits), `Data`, nested arrays and dictionaries; whether
+  `as? Bool` succeeds on a stored `Int` 1, and `as? Int` on a stored `true`.
+- U12. `set(nil as Any?, forKey:)` removes the key (`object(forKey:)` nil afterwards, the registered
+  value showing through) and posts `didChangeNotification` or not.
+- U13. `set(_:forKey:)` with a value that is not a property-list object: an `NSObject()`, a Swift
+  struct, `NSNull()`, an array containing `NSObject()`, a dictionary with an `Int` key. Completes
+  (and what `object(forKey:)` then answers) or ends the process; each in its own probe, bounded by
+  a probe storing the property-list counterpart. Record for an ended process only that it ended.
+- U14. `register(defaults:)`: a second call with an overlapping key merges (the other keys stay)
+  or replaces; a registered key is answered by `object(forKey:)` and the typed getters, appears in
+  `dictionaryRepresentation()`, is absent from `persistentDomain(forName: bundleID)`, present in
+  `volatileDomain(forName: registrationDomain)`; a set value hides it and `removeObject` brings it
+  back; a registration made through `UserDefaults(suiteName: S)` is visible through `standard`
+  (D3 says the domain is shared). Whether `register` posts `didChangeNotification`.
+- U15. `volatileDomainNames` of `standard`, of `UserDefaults()` and of a suite object, at launch of
+  the probe app: record the arrays whole, in order. After `setVolatileDomain(["k": 1], forName:
+  "nashi.v")`: is `"nashi.v"` added, and does `object(forKey: "k")` see it, and at what position
+  relative to the app domain and the registration domain (store the same key in both)?
+- U16. `volatileDomain(forName:)` for an unknown name and for the bundle identifier: `[:]` or the
+  process ends. `persistentDomain(forName:)` for an unknown name (`nil` or `[:]`), and for the
+  bundle identifier after every key of the probe was removed. `removeVolatileDomain(forName:
+  registrationDomain)` clears the registered values or not.
+- U17. The search order: one key stored in the registration domain, the app domain, a suite added
+  with `addSuite`, and a volatile domain made with `setVolatileDomain`; remove them one by one from
+  the front and record the answer after each removal. Whether language domains exist
+  (`volatileDomainNames` contains anything besides the argument and registration domains).
+- U18. `dictionaryRepresentation()`: for a key in two domains the earlier value; whether keys of the
+  global domain appear. The set of keys the system supplies on a fresh probe app (global and
+  registration domains: language, locale and similar keys) is a domain no rule generates: record
+  it whole, by key name and value type, once; the values themselves depend on the host's settings
+  and are not compared.
+- U19. `didChangeNotification` (observe on `NotificationCenter.default` with `object: nil`):
+  for `set` of a new value, `set` of the same value again, `removeObject` of a present and of an
+  absent key, `register(defaults:)`, `setPersistentDomain`, `setVolatileDomain`; record per action
+  how many posts arrive, whether before the setter returns, `notification.object` identity
+  (the writing object, `standard`, or nil) and `userInfo`. A write through `UserDefaults()` or a
+  suite object: does an observer registered with `object: UserDefaults.standard` receive it?
+- U20. `synchronize()` answer after writes (expected true), and `objectIsForced(forKey:)` /
+  `objectIsForced(forKey:inDomain:)` on the unmanaged simulator (expected false).
+- U21. `persistentDomainNames()` (deprecated) on the probe app: record whether it contains the
+  bundle identifier.
+- U22. Storage: after `set` and `synchronize()`, whether
+  `NSHomeDirectory()/Library/Preferences/<bundleID>.plist` exists, its first eight bytes
+  (`bplist00` or XML), and whether decoding it with `PropertyListSerialization` gives a dictionary
+  containing the key; whether it exists before `synchronize()`; for `UserDefaults(suiteName: S)`
+  whether `Library/Preferences/S.plist` exists afterwards; after `removeObject` of every key,
+  whether the file remains. Whether `Library/Preferences` exists at launch.
+- U23. Copy on store and on read: store an `NSMutableArray`, mutate it, read back (old or new
+  content); read an array, check `is NSMutableArray`; two reads of the same key `===` or not.
+- U24. The empty key `""` and a key containing `.` or `/`: stored and read back normally or not.
+- U25. `resetStandardUserDefaults()` followed by reads: the values and the registration stay
+  (D4 says no effect); `standard` is still the same object.
+
+## Oracle answers
+
+None yet: the oracle has not run for this area, so there is no golden to cite.
+
+## Not probed
+
+- The managed and educational managed domains (need an administered device), the argument domain
+  filled by launch arguments (the probe app's launch arguments are fixed by the harness; a probe
+  passing `-key value` would settle what `object(forKey:)` answers for `-k YES`, `-k 5`,
+  `-k "(a,b)"`), app groups across two apps or an extension, and other processes' writes.
+- The size limit and its notification (tvOS only), the iCloud notifications (never posted),
+  `init(user:)` beyond compile-only coverage.
+- Key-value observing of settings (left to Foundation/KVO).
+- Concurrency (D5): many threads writing different keys; only the end state would be compared.
