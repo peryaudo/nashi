@@ -1,0 +1,19 @@
+{
+  "probe": "Foundation/JSONSerialization/syntax_empty_details",
+  "records": [
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 3840,
+        "domain": "NSCocoaErrorDomain",
+        "userInfo": {
+          "NSDebugDescription": "Unable to parse empty data."
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "95d45a5144e8b6b6dda640f9ff8c90b240e21eb2d0a6f28a658dd290cfecbf42"
+}

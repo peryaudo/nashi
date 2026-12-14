@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONSerialization/h_validity_nested",
+  "records": [
+    {
+      "key": "valid",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1eae201c48f888dac754e262dcff5cff0184c1c7d8248f3ce192574128ac839b"
+}

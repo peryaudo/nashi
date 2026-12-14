@@ -1,0 +1,21 @@
+{
+  "probe": "Foundation/JSONSerialization/syntax_raw_tab",
+  "records": [
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 3840,
+        "domain": "NSCocoaErrorDomain",
+        "index": 3,
+        "userInfo": {
+          "NSDebugDescription": "Unescaped control character around line 1, column 3.",
+          "NSJSONSerializationErrorIndex": "3"
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3d1ceb52182813ca27a10bcef27a099cf3a273748e21801b5f5b2ebfb612f40b"
+}

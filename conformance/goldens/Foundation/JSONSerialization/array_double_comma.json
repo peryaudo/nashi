@@ -1,0 +1,21 @@
+{
+  "probe": "Foundation/JSONSerialization/array_double_comma",
+  "records": [
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 3840,
+        "domain": "NSCocoaErrorDomain",
+        "index": 3,
+        "userInfo": {
+          "NSDebugDescription": "Invalid value around line 1, column 3.",
+          "NSJSONSerializationErrorIndex": "3"
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "16a49ad3fb2bb011076882c6de927a70945b03556127fc1ea7b538b8fe96dd6a"
+}

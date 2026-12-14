@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/JSONSerialization/write_swift_array",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "[\"oak\",3,1.25,true]"
+    },
+    {
+      "key": "byteCount",
+      "kind": "value",
+      "value": 19
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b64e2c9b4080167576ce0986de6f10729f578027e29812adebcc2ccdad280bf2"
+}

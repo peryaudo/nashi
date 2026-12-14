@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/JSONSerialization/h_write_stream_pretty",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 30
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "streamBytes",
+      "kind": "value",
+      "value": [123, 10, 32, 32, 34, 122, 34, 32, 58, 32, 91, 10, 32, 32, 32, 32, 53, 44, 10, 32, 32, 32, 32, 54, 10, 32, 32, 93, 10, 125]
+    },
+    {
+      "key": "dataBytes",
+      "kind": "value",
+      "value": [123, 10, 32, 32, 34, 122, 34, 32, 58, 32, 91, 10, 32, 32, 32, 32, 53, 44, 10, 32, 32, 32, 32, 54, 10, 32, 32, 93, 10, 125]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1df7b9fe687c87c33eecf3d1c870913720a49f96eb6f7e604393581a3e84db80"
+}

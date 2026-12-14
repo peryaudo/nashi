@@ -1,0 +1,21 @@
+{
+  "probe": "Foundation/JSONSerialization/syntax_scalar_details",
+  "records": [
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 3840,
+        "domain": "NSCocoaErrorDomain",
+        "index": 0,
+        "userInfo": {
+          "NSDebugDescription": "JSON text did not start with array or object and option to allow fragments not set. around line 1, column 0.",
+          "NSJSONSerializationErrorIndex": "0"
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "caf57e89775ce15c01546887935e08fb38b6962dab8513dfadc1dc34440b4636"
+}

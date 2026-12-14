@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/JSONSerialization/boolean_classes",
+  "records": [
+    {
+      "key": "trueIdentity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "falseIdentity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "trueType",
+      "kind": "value",
+      "value": "c"
+    },
+    {
+      "key": "falseType",
+      "kind": "value",
+      "value": "c"
+    },
+    {
+      "key": "trueCastsToBool",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "oneCastsToBool",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cc2a05c5b4e395f6cbcfccbb1900114ba6cde8c8c18f702ff2ed5b8a68ddbfb3"
+}

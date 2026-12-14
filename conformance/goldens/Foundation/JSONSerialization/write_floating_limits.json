@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/JSONSerialization/write_floating_limits",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "[1.7976931348623157e+308,4.9406564584124654e-324]"
+    },
+    {
+      "key": "byteCount",
+      "kind": "value",
+      "value": 49
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0ad515d8393b324e825fd8a42a85aa5daf4f0bb9aa932d41df7083daa30bd06d"
+}

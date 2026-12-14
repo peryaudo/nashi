@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/JSONSerialization/write_fragment_double",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "1.25"
+    },
+    {
+      "key": "byteCount",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "04ad95a9a1e54937d441c1520edc069166db6d142249d165fcae1bfb05336506"
+}

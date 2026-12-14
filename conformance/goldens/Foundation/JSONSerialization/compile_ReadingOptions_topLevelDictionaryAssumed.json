@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONSerialization/compile_ReadingOptions_topLevelDictionaryAssumed",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9842cfff38695d71e72c5292bbf0cccbcc1c398507c3b73a7a5c66859a6d6ebc"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/JSONSerialization/mutable_container_and_leaves",
+  "records": [
+    {
+      "key": "mutableArray",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mutableString",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "297d0b8d401ab97465542ba0d186adabfa8e93ac79bc15f9cad4796b9f4e0b64"
+}

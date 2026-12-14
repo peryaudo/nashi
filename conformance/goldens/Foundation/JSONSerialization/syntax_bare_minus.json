@@ -1,0 +1,21 @@
+{
+  "probe": "Foundation/JSONSerialization/syntax_bare_minus",
+  "records": [
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 3840,
+        "domain": "NSCocoaErrorDomain",
+        "index": 2,
+        "userInfo": {
+          "NSDebugDescription": "Number with minus sign but no digits around line 1, column 2.",
+          "NSJSONSerializationErrorIndex": "2"
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8e8b4cb2f7c6b1d43ee2d47aacda9b7e91114757f644842fe1aeed73b170d99d"
+}

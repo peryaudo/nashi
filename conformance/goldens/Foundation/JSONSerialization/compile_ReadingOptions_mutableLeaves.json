@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONSerialization/compile_ReadingOptions_mutableLeaves",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "345f0e989f86ea144d962dbd297a700dff3dba8acd2df932c092027ef44f6ef1"
+}

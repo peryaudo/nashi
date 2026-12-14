@@ -1,0 +1,21 @@
+{
+  "probe": "Foundation/JSONSerialization/json5_trailing_point_strict",
+  "records": [
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 3840,
+        "domain": "NSCocoaErrorDomain",
+        "index": 3,
+        "userInfo": {
+          "NSDebugDescription": "Number with decimal point but no additional digits around line 1, column 3.",
+          "NSJSONSerializationErrorIndex": "3"
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "af91fad5ad5792d998e6ce39020bfd31da2396af14950f6e2d0d2b12b0a68223"
+}

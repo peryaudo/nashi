@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/JSONSerialization/h_optional_nil",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "[4,null]"
+    },
+    {
+      "key": "byteCount",
+      "kind": "value",
+      "value": 8
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d31dbcd30853140416578a2989a293f5d9f8dcb835a10d30c4d2b112e5278833"
+}

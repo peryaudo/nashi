@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/JSONSerialization/mutable_leaves_dictionary",
+  "records": [
+    {
+      "key": "mutableKey",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "mutableValue",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "012335e53c244259a7e3b227f429d18dadd96a16a4f9a50007a2141f382d1da6"
+}

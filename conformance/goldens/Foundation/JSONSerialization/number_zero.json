@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/JSONSerialization/number_zero",
+  "records": [
+    {
+      "key": "isNumber",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "objCType",
+      "kind": "value",
+      "value": "q"
+    },
+    {
+      "key": "decimal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "double",
+      "kind": "value",
+      "value": "0.0"
+    },
+    {
+      "key": "int64",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "uint64",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "222d994ccda3562010358536320351f79a62c19ddf22d249a0dee032a5c1df8b"
+}

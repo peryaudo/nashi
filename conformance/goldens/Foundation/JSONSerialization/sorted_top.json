@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/JSONSerialization/sorted_top",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "{\"_\":8,\"9\":4,\"10\":3,\"a\":1,\"ä\":7,\"a b\":10,\"aa\":9,\"b\":0,\"B\":2,\"e\":6,\"é\":5}"
+    },
+    {
+      "key": "byteCount",
+      "kind": "value",
+      "value": 74
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0712352aff30d3b71bc66bf143192db6e772ec3505e5c93d15f2d9001681e9e8"
+}

@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/JSONSerialization/number_above_uint64",
+  "records": [
+    {
+      "key": "isNumber",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "objCType",
+      "kind": "value",
+      "value": "d"
+    },
+    {
+      "key": "decimal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "double",
+      "kind": "value",
+      "value": "1.8446744073709552e+19"
+    },
+    {
+      "key": "int64",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "uint64",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "18446744073709551616"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4b2bcaba435574e48721a3c84e1154c03ddcb482897eb4d6238da9ea15353f66"
+}

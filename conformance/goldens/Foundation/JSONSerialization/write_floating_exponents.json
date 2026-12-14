@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/JSONSerialization/write_floating_exponents",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "[1e+20,1e+21,9.9999999999999995e-08]"
+    },
+    {
+      "key": "byteCount",
+      "kind": "value",
+      "value": 36
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "472126823701fc8d7858950ab6aaa55c8f2ddd837c0979a72bcfc09e69985611"
+}

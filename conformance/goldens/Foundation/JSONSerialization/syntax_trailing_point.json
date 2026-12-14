@@ -1,0 +1,21 @@
+{
+  "probe": "Foundation/JSONSerialization/syntax_trailing_point",
+  "records": [
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 3840,
+        "domain": "NSCocoaErrorDomain",
+        "index": 3,
+        "userInfo": {
+          "NSDebugDescription": "Number with decimal point but no additional digits around line 1, column 3.",
+          "NSJSONSerializationErrorIndex": "3"
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a4fa4d95b9f5570a46f380818197f345fb2c04b018f0ca0eb3c12fa62933d097"
+}

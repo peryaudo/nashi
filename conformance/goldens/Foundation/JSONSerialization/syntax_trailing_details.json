@@ -1,0 +1,21 @@
+{
+  "probe": "Foundation/JSONSerialization/syntax_trailing_details",
+  "records": [
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 3840,
+        "domain": "NSCocoaErrorDomain",
+        "index": 3,
+        "userInfo": {
+          "NSDebugDescription": "Garbage at end around line 1, column 3.",
+          "NSJSONSerializationErrorIndex": "3"
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "65f3a078285bbafc1c0ef668062269104003999da8074cf1617adb850e40657a"
+}

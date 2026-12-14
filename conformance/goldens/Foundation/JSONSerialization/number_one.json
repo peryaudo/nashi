@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/JSONSerialization/number_one",
+  "records": [
+    {
+      "key": "isNumber",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "objCType",
+      "kind": "value",
+      "value": "q"
+    },
+    {
+      "key": "decimal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "double",
+      "kind": "value",
+      "value": "1.0"
+    },
+    {
+      "key": "int64",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "uint64",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b9927c6d712bc66ca729fc895ba61d017add169aa5e941e30c427cd5028c1ca3"
+}

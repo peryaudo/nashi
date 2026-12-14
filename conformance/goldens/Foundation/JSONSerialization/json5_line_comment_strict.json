@@ -1,0 +1,21 @@
+{
+  "probe": "Foundation/JSONSerialization/json5_line_comment_strict",
+  "records": [
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 3840,
+        "domain": "NSCocoaErrorDomain",
+        "index": 3,
+        "userInfo": {
+          "NSDebugDescription": "Badly formed array around line 1, column 3.",
+          "NSJSONSerializationErrorIndex": "3"
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d3af759a4e130aa916d21d0a17596c93d82ad50f39840026b5c27c949409a4d6"
+}

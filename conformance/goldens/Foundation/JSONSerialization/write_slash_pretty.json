@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/JSONSerialization/write_slash_pretty",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "[\n  \"a/b\"\n]"
+    },
+    {
+      "key": "byteCount",
+      "kind": "value",
+      "value": 11
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3f8da8d9efda8d394e7e9450618854ae408c1e1d069c943fa152a42ccb639029"
+}

@@ -1,0 +1,21 @@
+{
+  "probe": "Foundation/JSONSerialization/json5_single_quote_strict",
+  "records": [
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 3840,
+        "domain": "NSCocoaErrorDomain",
+        "index": 1,
+        "userInfo": {
+          "NSDebugDescription": "Invalid value around line 1, column 1.",
+          "NSJSONSerializationErrorIndex": "1"
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5cb79e6f6b996afe3dfd7b77959aad5a145c143783e21132e3e8eee119f32b13"
+}

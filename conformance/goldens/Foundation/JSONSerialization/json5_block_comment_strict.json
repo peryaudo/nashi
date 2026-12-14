@@ -1,0 +1,21 @@
+{
+  "probe": "Foundation/JSONSerialization/json5_block_comment_strict",
+  "records": [
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 3840,
+        "domain": "NSCocoaErrorDomain",
+        "index": 1,
+        "userInfo": {
+          "NSDebugDescription": "Invalid value around line 1, column 1.",
+          "NSJSONSerializationErrorIndex": "1"
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "197b0972cacf166edd7f4eb55b2d6c6573e89a432b133bfd31edc07f796b450e"
+}

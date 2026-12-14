@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/JSONSerialization/mutable_dictionary",
+  "records": [
+    {
+      "key": "array",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "dictionary",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mutableArray",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "mutableDictionary",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nestedMutableArray",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nestedMutableDictionary",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "512cc77cdc394e51a6f7feda104fdd87da5b4a0fd3fab09872eb4d86e5bdc4af"
+}

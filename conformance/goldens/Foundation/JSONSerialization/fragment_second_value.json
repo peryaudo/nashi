@@ -1,0 +1,21 @@
+{
+  "probe": "Foundation/JSONSerialization/fragment_second_value",
+  "records": [
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 3840,
+        "domain": "NSCocoaErrorDomain",
+        "index": 2,
+        "userInfo": {
+          "NSDebugDescription": "Garbage at end around line 1, column 2.",
+          "NSJSONSerializationErrorIndex": "2"
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2e47aa9c4dea706f2484030897ca1f7651e704dd785b486ec71e06ce5f03d4c0"
+}

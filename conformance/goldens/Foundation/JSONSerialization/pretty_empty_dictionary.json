@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/JSONSerialization/pretty_empty_dictionary",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "{\n\n}"
+    },
+    {
+      "key": "byteCount",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c5deb1c2d78ae90702768ec65605bad0bd0737fa0fb8c4de721f760379ed119f"
+}

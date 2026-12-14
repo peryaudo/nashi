@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONSerialization/validity_numeric_key",
+  "records": [
+    {
+      "key": "valid",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "63dcffc07e9fee43fa1c817d6b29455a34064d37f356c424b3dbbfc950eea8b3"
+}

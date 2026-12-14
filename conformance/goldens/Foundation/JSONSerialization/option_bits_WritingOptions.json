@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/JSONSerialization/option_bits_WritingOptions",
+  "records": [
+    {
+      "key": "prettyPrinted",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "sortedKeys",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "fragmentsAllowed",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "withoutEscapingSlashes",
+      "kind": "value",
+      "value": 8
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4f0ead0b9d334f8d4cd1da9a24f77d6f0d19a17fb1db5895370630e0bced4f61"
+}

@@ -1,0 +1,21 @@
+{
+  "probe": "Foundation/JSONSerialization/number_double_overflow",
+  "records": [
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 3840,
+        "domain": "NSCocoaErrorDomain",
+        "index": 1,
+        "userInfo": {
+          "NSDebugDescription": "Number wound up as NaN around line 1, column 1.",
+          "NSJSONSerializationErrorIndex": "1"
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1ff5c3d8e09b8513ca48c40c027d2c7f0fd8852a3c938167edd79e2596629305"
+}

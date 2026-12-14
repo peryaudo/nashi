@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONSerialization/validity_infinity",
+  "records": [
+    {
+      "key": "valid",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "16b505765db8c19635615b2341874e2fa3e71138b8bee51e1c30a85b3515b720"
+}

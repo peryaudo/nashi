@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONSerialization/compile_isValidJSONObject",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8105fbf46b3f4dcda11f2b4fff1cc10615795e73c9a1c35a32e93e95795bfae1"
+}

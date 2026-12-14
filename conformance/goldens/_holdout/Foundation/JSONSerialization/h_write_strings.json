@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/JSONSerialization/h_write_strings",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "[\"a\\/b\",\"a\\\"b\",\"a\\\\b\",\"漢\",\"🌲\"]"
+    },
+    {
+      "key": "byteCount",
+      "kind": "value",
+      "value": 35
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "634d20d720a021bf3c8ce014e5840f172f730718be4e8a29d8df29ed98a156ad"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/JSONSerialization/sorted_nested",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "{\"nested\":{\"_\":8,\"9\":4,\"10\":3,\"a\":1,\"ä\":7,\"a b\":10,\"aa\":9,\"b\":0,\"B\":2,\"e\":6,\"é\":5}}"
+    },
+    {
+      "key": "byteCount",
+      "kind": "value",
+      "value": 85
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "247d30f207c6bdfe3900447a78da75c9b4239a6f6a348dbdc26381e26cab37a2"
+}

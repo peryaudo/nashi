@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/JSONSerialization/number_tenth",
+  "records": [
+    {
+      "key": "isNumber",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "objCType",
+      "kind": "value",
+      "value": "d"
+    },
+    {
+      "key": "decimal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "double",
+      "kind": "value",
+      "value": "0.1"
+    },
+    {
+      "key": "int64",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "uint64",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "0.1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "313bf10196a6acd2cc0d149d7bff73d7f9b6b5889cc428b8418003cfefa9a2d0"
+}

@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/JSONSerialization/immutable_empty_array",
+  "records": [
+    {
+      "key": "array",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dictionary",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "mutableArray",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "mutableDictionary",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nestedMutableArray",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nestedMutableDictionary",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f148972d844b9f4c843649e96cba2d67ae83ebf683e89ff4f474c3294c54939b"
+}

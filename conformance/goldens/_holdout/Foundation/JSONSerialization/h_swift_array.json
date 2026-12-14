@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/JSONSerialization/h_swift_array",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "[\"pine\",8,2.5,false]"
+    },
+    {
+      "key": "byteCount",
+      "kind": "value",
+      "value": 20
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0d1c9f8da9e8da952301b0a16decf68a479424c54bc878d0b2e9d767076c7f68"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONSerialization/validity_empty_dictionary",
+  "records": [
+    {
+      "key": "valid",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "64b830bd093ceed4e58cdc790c58d0fb06813b3176fb36303becbe4899b2c3cf"
+}

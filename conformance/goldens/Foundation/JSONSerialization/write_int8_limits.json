@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/JSONSerialization/write_int8_limits",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "[-128,127]"
+    },
+    {
+      "key": "byteCount",
+      "kind": "value",
+      "value": 10
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b4bbbf454c9cf9021936c40ca89ca0698d4986ee53589f194620e8546052bf28"
+}

@@ -1,0 +1,21 @@
+{
+  "probe": "Foundation/JSONSerialization/json5_unquoted_key_strict",
+  "records": [
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 3840,
+        "domain": "NSCocoaErrorDomain",
+        "index": 1,
+        "userInfo": {
+          "NSDebugDescription": "No string key for value in object around line 1, column 1.",
+          "NSJSONSerializationErrorIndex": "1"
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "35c874b1af4975e1a788f568be6fe4f74fa4183b713426355288105ef259fcca"
+}

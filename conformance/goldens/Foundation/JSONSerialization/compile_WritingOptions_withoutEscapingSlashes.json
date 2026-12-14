@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONSerialization/compile_WritingOptions_withoutEscapingSlashes",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0f9992487c543c545d8f38baae93364fe0d739be09e56a2d5e696fd87184e783"
+}

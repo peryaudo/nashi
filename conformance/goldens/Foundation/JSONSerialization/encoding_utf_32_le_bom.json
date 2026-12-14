@@ -1,0 +1,21 @@
+{
+  "probe": "Foundation/JSONSerialization/encoding_utf_32_le_bom",
+  "records": [
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 3840,
+        "domain": "NSCocoaErrorDomain",
+        "index": 0,
+        "userInfo": {
+          "NSDebugDescription": "JSON text did not start with array or object and option to allow fragments not set. around line 1, column 0.",
+          "NSJSONSerializationErrorIndex": "0"
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9063ef6c2bc8b45456ad929dbfd5107d48a31f1de485fa07e4997bf7f3d5a680"
+}

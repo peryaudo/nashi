@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/JSONSerialization/read_stream_garbage",
+  "records": [
+    {
+      "key": "stream",
+      "kind": "value",
+      "value": {
+        "error": {
+          "code": 3840,
+          "domain": "NSCocoaErrorDomain",
+          "index": 4,
+          "userInfo": {
+            "NSDebugDescription": "Garbage at end around line 1, column 4.",
+            "NSJSONSerializationErrorIndex": "4"
+          }
+        }
+      }
+    },
+    {
+      "key": "hasBytesAvailable",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "452f6c202ceba02b661926360e3c4a6b47b012591954a1b67cf77bd46951eb33"
+}

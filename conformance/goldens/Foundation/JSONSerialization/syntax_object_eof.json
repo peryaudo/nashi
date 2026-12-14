@@ -1,0 +1,21 @@
+{
+  "probe": "Foundation/JSONSerialization/syntax_object_eof",
+  "records": [
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 3840,
+        "domain": "NSCocoaErrorDomain",
+        "index": 6,
+        "userInfo": {
+          "NSDebugDescription": "Unexpected end of file around line 1, column 6.",
+          "NSJSONSerializationErrorIndex": "6"
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f90ac4af9fbbdd4ee360b5f2c92e08cf735e2bca45ad344e62428c47e5240659"
+}

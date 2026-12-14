@@ -1,0 +1,21 @@
+{
+  "probe": "Foundation/JSONSerialization/array_leading_comma",
+  "records": [
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 3840,
+        "domain": "NSCocoaErrorDomain",
+        "index": 1,
+        "userInfo": {
+          "NSDebugDescription": "Invalid value around line 1, column 1.",
+          "NSJSONSerializationErrorIndex": "1"
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a7ffe125acd9630c07b4cf098c150ef9803460c43f77d7f0889c7ace69f57d12"
+}

@@ -1,0 +1,21 @@
+{
+  "probe": "Foundation/JSONSerialization/syntax_invalid_escape",
+  "records": [
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 3840,
+        "domain": "NSCocoaErrorDomain",
+        "index": 2,
+        "userInfo": {
+          "NSDebugDescription": "Invalid escape sequence around line 1, column 2.",
+          "NSJSONSerializationErrorIndex": "2"
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3dfcac9a21a69033240f68cf1f228280148c5c614ead7a064a9e301d07e3ffa8"
+}

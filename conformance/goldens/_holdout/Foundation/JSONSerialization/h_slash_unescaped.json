@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/JSONSerialization/h_slash_unescaped",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "[\"c/d/e\"]"
+    },
+    {
+      "key": "byteCount",
+      "kind": "value",
+      "value": 9
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e5b0faa689fb78a296eab5dc7c723c713ad6446a7fa2280b7edb511ac170fd65"
+}

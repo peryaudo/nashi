@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONSerialization/compile_ReadingOptions_allowFragments",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cee4404b96313ddd3ba6c55c496b36e5496f677ac54199a04985e42858a657ae"
+}

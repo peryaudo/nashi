@@ -1,0 +1,21 @@
+{
+  "probe": "Foundation/JSONSerialization/syntax_missing_colon",
+  "records": [
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 3840,
+        "domain": "NSCocoaErrorDomain",
+        "index": 5,
+        "userInfo": {
+          "NSDebugDescription": "No value for key in object around line 1, column 5.",
+          "NSJSONSerializationErrorIndex": "5"
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0c5db902e35b679fdcf482b876d9f32c405ff316b31a1567242d05c48e3fdc4e"
+}

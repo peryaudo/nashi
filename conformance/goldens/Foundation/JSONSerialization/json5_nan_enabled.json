@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONSerialization/json5_nan_enabled",
+  "records": [
+    {
+      "key": "number",
+      "kind": "value",
+      "value": "nan"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7c0f2affd9dda18330e6820bf9f286b31fb027d3b581e6bbf3e3807989a5fe95"
+}

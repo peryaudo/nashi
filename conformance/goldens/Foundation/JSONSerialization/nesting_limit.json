@@ -1,0 +1,26 @@
+{
+  "probe": "Foundation/JSONSerialization/nesting_limit",
+  "records": [
+    {
+      "key": "firstRejectedDepth",
+      "kind": "value",
+      "value": 513
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 3840,
+        "domain": "NSCocoaErrorDomain",
+        "index": 513,
+        "userInfo": {
+          "NSDebugDescription": "Too many nested arrays or dictionaries around line 1, column 513.",
+          "NSJSONSerializationErrorIndex": "513"
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b71966078c2a4eb4bfa561bf18f5b371cc9fd24a2fdc1f39c81d45299f6ec71"
+}

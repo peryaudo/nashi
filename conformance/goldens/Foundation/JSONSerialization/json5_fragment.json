@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONSerialization/json5_fragment",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "leaf"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "00614f96cab77552b946973b528f991ca7e9cff1d24a63368c237b7a6253f145"
+}

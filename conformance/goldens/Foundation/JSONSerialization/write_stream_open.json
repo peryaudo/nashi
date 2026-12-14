@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/JSONSerialization/write_stream_open",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "streamBytes",
+      "kind": "value",
+      "value": [91, 49, 44, 50, 93]
+    },
+    {
+      "key": "dataBytes",
+      "kind": "value",
+      "value": [91, 49, 44, 50, 93]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "294f442d6df3b8763f96ce960cab41b9dfbe83fca48f42395c4d531b640d01ef"
+}

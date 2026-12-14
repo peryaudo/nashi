@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/JSONSerialization/h_pretty_empty_array",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "[\n\n]"
+    },
+    {
+      "key": "byteCount",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7a96147756f446c7e9216681710d1b5e9461c844216455b7de911fa7b6c66840"
+}

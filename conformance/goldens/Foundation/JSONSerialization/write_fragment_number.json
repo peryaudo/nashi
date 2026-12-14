@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/JSONSerialization/write_fragment_number",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "1"
+    },
+    {
+      "key": "byteCount",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "65e7d972c93b6d9a89d80e27adade8f173c17c942de4703d58772cda83c5b65a"
+}

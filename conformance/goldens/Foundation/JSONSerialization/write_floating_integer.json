@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/JSONSerialization/write_floating_integer",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "[1,-0]"
+    },
+    {
+      "key": "byteCount",
+      "kind": "value",
+      "value": 6
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fe499a603acfcbda37fa9fd1da07da6f806c95060171a13c65c78d00400c30dd"
+}

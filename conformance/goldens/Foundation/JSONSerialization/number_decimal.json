@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/JSONSerialization/number_decimal",
+  "records": [
+    {
+      "key": "isNumber",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "objCType",
+      "kind": "value",
+      "value": "d"
+    },
+    {
+      "key": "decimal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "double",
+      "kind": "value",
+      "value": "1.5"
+    },
+    {
+      "key": "int64",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "uint64",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "1.5"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "78ef659bffc3ab5edc01a137e08ee46c5c401d12868a4218f1584d84796cd9ae"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/JSONSerialization/write_decimal",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "[12.34]"
+    },
+    {
+      "key": "byteCount",
+      "kind": "value",
+      "value": 7
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1d2a350a18f93d2792128172da0d60c948917806c3cce620d7277d5f912fea07"
+}

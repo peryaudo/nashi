@@ -1,0 +1,21 @@
+{
+  "probe": "Foundation/JSONSerialization/syntax_string_eof",
+  "records": [
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 3840,
+        "domain": "NSCocoaErrorDomain",
+        "index": 1,
+        "userInfo": {
+          "NSDebugDescription": "Unterminated string around line 1, column 1.",
+          "NSJSONSerializationErrorIndex": "1"
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9b2633ab68cefd8374e0f065db13f438537d7b9cec40d686fadca53bf0eb950b"
+}

@@ -1,0 +1,21 @@
+{
+  "probe": "Foundation/JSONSerialization/assumed_bare_key",
+  "records": [
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 3840,
+        "domain": "NSCocoaErrorDomain",
+        "index": 0,
+        "userInfo": {
+          "NSDebugDescription": "No string key for value in object around line 1, column 0.",
+          "NSJSONSerializationErrorIndex": "0"
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d207080306ff5ff757aad00905ca7a612b8d3b01c25bdfda0087cd51e67e4872"
+}

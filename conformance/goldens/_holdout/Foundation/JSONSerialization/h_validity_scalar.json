@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONSerialization/h_validity_scalar",
+  "records": [
+    {
+      "key": "valid",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2f5dd50d57291fb5c21a3c9f8ef3b55dd1d0dbcea368eeae48bd80ef7e59f2ee"
+}

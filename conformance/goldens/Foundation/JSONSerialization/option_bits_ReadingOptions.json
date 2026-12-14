@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/JSONSerialization/option_bits_ReadingOptions",
+  "records": [
+    {
+      "key": "mutableContainers",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "mutableLeaves",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "fragmentsAllowed",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "allowFragments",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "json5Allowed",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "topLevelDictionaryAssumed",
+      "kind": "value",
+      "value": 16
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "09011216428b907aa36de02d2f06143909be4f8e1533485e6d11afb2d897af1a"
+}

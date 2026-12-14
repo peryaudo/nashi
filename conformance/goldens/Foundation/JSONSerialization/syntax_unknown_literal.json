@@ -1,0 +1,21 @@
+{
+  "probe": "Foundation/JSONSerialization/syntax_unknown_literal",
+  "records": [
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 3840,
+        "domain": "NSCocoaErrorDomain",
+        "index": 1,
+        "userInfo": {
+          "NSDebugDescription": "Something looked like a 'null' but wasn't around line 1, column 1.",
+          "NSJSONSerializationErrorIndex": "1"
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cbc0a836f03d20aa72f64e0dbc7c096a5c0c2f72ef4ebc1bd5cec515eaf67ff2"
+}

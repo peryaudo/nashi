@@ -1,0 +1,21 @@
+{
+  "probe": "Foundation/JSONSerialization/json5_line_continuation_strict",
+  "records": [
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 3840,
+        "domain": "NSCocoaErrorDomain",
+        "index": 1,
+        "userInfo": {
+          "NSDebugDescription": "Invalid value around line 1, column 1.",
+          "NSJSONSerializationErrorIndex": "1"
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "532fd50866e623acd6c52c383385dfcb9dd772bedc83bf8330a366b55f6e61a6"
+}

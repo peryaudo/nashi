@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/JSONSerialization/unknown_write_option",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "[1]"
+    },
+    {
+      "key": "byteCount",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "924026f4bddad16e5b54d64e160c329252bb0824eabdb67d2cee014dfa451a5f"
+}

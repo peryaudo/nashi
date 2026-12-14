@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/JSONSerialization/write_slash_unescaped",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "[\"a/b\"]"
+    },
+    {
+      "key": "byteCount",
+      "kind": "value",
+      "value": 7
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cf232756e01006bab9fc8ca2f43b64b69782d97f59222b67210ba901c87057cc"
+}

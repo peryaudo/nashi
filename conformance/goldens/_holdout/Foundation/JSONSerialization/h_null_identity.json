@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/JSONSerialization/h_null_identity",
+  "records": [
+    {
+      "key": "isNull",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "identity",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5b24b8914c021fb418dcfd3aa55b51270d23bf15bee71abad51ef37537946a1e"
+}

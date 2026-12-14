@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/JSONSerialization/h_number_large",
+  "records": [
+    {
+      "key": "isNumber",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "objCType",
+      "kind": "value",
+      "value": "Q"
+    },
+    {
+      "key": "decimal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "double",
+      "kind": "value",
+      "value": "9.223372036854776e+18"
+    },
+    {
+      "key": "int64",
+      "kind": "value",
+      "value": -9223372036854775806
+    },
+    {
+      "key": "uint64",
+      "kind": "value",
+      "value": 9223372036854775810
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "9223372036854775810"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d1b9738ee3163920bd082f9bf87ae3704cf296b5caf173fc76465ec874469ec8"
+}

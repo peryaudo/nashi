@@ -1,0 +1,21 @@
+{
+  "probe": "Foundation/JSONSerialization/invalid_utf8",
+  "records": [
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 3840,
+        "domain": "NSCocoaErrorDomain",
+        "index": 1,
+        "userInfo": {
+          "NSDebugDescription": "Unable to convert data to string around line 1, column 1.",
+          "NSJSONSerializationErrorIndex": "1"
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cd67f62d23bc49b4404c322e00403f07bf9c30a43eb98f3aba13f0a7bc4f8f81"
+}

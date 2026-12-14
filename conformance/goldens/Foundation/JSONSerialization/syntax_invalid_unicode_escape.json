@@ -1,0 +1,21 @@
+{
+  "probe": "Foundation/JSONSerialization/syntax_invalid_unicode_escape",
+  "records": [
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 3840,
+        "domain": "NSCocoaErrorDomain",
+        "index": 6,
+        "userInfo": {
+          "NSDebugDescription": "Invalid hex digit in unicode escape sequence around line 1, column 6.",
+          "NSJSONSerializationErrorIndex": "6"
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bdf8637f1fba4516077a8c6d840762cde36a6a607ec2da07e843dac55e951db3"
+}

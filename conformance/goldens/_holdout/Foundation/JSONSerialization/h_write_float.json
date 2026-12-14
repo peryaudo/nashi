@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/JSONSerialization/h_write_float",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "[0.20000000000000001,0.20000000298023224]"
+    },
+    {
+      "key": "byteCount",
+      "kind": "value",
+      "value": 41
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fae58ea8131649cf42b6d33df13d6bd7c74a2a2cc386bfe9f98f3e02cae21344"
+}

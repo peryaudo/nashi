@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONSerialization/pretty_fragments",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "\"a\\/b\""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "48c4b8e804585ba0b4988d15165ed362f67cab75a34d3f190eeefa5a76e765e0"
+}

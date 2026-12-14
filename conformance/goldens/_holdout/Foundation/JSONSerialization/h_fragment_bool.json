@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/JSONSerialization/h_fragment_bool",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "byteCount",
+      "kind": "value",
+      "value": 5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "62aa4e87eefb0aa984aa473a8274655a095aab4c9a14f90322429af1a48ce50a"
+}

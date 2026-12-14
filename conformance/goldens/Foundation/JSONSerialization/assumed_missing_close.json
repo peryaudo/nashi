@@ -1,0 +1,21 @@
+{
+  "probe": "Foundation/JSONSerialization/assumed_missing_close",
+  "records": [
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 3840,
+        "domain": "NSCocoaErrorDomain",
+        "index": 6,
+        "userInfo": {
+          "NSDebugDescription": "Unexpected end of file around line 1, column 6.",
+          "NSJSONSerializationErrorIndex": "6"
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "88df112dda41d867dd5779b12763a95706f8d3d0d6e3a20b0c798b318baf8239"
+}

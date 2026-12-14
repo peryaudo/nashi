@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/JSONSerialization/h_pretty_nested",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "{\n  \"x\" : [\n    3,\n    {\n      \"z\" : 5\n    }\n  ]\n}"
+    },
+    {
+      "key": "byteCount",
+      "kind": "value",
+      "value": 50
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f423a19353c190cfd54ed3ef07d718e86f1b94a1b182478ea36be6a14067fa68"
+}

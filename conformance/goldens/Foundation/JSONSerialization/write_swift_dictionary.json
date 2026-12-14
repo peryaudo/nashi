@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/JSONSerialization/write_swift_dictionary",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "{\"boolean\":true,\"integer\":3,\"text\":\"oak\"}"
+    },
+    {
+      "key": "byteCount",
+      "kind": "value",
+      "value": 41
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ba9b964c482b5d2eb938712833d7b6783fdfcfaf29de36255555cb4476845454"
+}

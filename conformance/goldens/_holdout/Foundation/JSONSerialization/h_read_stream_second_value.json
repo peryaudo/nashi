@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/JSONSerialization/h_read_stream_second_value",
+  "records": [
+    {
+      "key": "stream",
+      "kind": "value",
+      "value": {
+        "error": {
+          "code": 3840,
+          "domain": "NSCocoaErrorDomain",
+          "index": 4,
+          "userInfo": {
+            "NSDebugDescription": "Garbage at end around line 1, column 4.",
+            "NSJSONSerializationErrorIndex": "4"
+          }
+        }
+      }
+    },
+    {
+      "key": "hasBytesAvailable",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c64e4da1ba5620bfbd30f58bbbf12f3ecce4ef83aaf238f891191b5e6b96c92d"
+}

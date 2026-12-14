@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/JSONSerialization/number_int64_max",
+  "records": [
+    {
+      "key": "isNumber",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "objCType",
+      "kind": "value",
+      "value": "q"
+    },
+    {
+      "key": "decimal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "double",
+      "kind": "value",
+      "value": "9.223372036854776e+18"
+    },
+    {
+      "key": "int64",
+      "kind": "value",
+      "value": 9223372036854775807
+    },
+    {
+      "key": "uint64",
+      "kind": "value",
+      "value": 9223372036854775807
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "9223372036854775807"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "81519180bf59a72806c20eb99019afca75d77286930e0162830650fca25d42a3"
+}

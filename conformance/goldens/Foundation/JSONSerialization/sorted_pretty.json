@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/JSONSerialization/sorted_pretty",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "{\n  \"_\" : 8,\n  \"9\" : 4,\n  \"10\" : 3,\n  \"a\" : 1,\n  \"ä\" : 7,\n  \"a b\" : 10,\n  \"aa\" : 9,\n  \"b\" : 0,\n  \"B\" : 2,\n  \"e\" : 6,\n  \"é\" : 5\n}"
+    },
+    {
+      "key": "byteCount",
+      "kind": "value",
+      "value": 130
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "121513ca77eb478304128427fba53157daf6de6109006f54976fb2600a8e6bc7"
+}

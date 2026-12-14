@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONSerialization/compile_writeJSONObject_to_options_error",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d8fd8a02a4113beb8100c179bac22cc7fd94616ee3b5cdb3347a0bf501215a83"
+}

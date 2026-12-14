@@ -1,0 +1,21 @@
+{
+  "probe": "Foundation/JSONSerialization/assumed_missing_open",
+  "records": [
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 3840,
+        "domain": "NSCocoaErrorDomain",
+        "index": 5,
+        "userInfo": {
+          "NSDebugDescription": "Badly formed object around line 1, column 5.",
+          "NSJSONSerializationErrorIndex": "5"
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aa64ab1b88145f445317c184ddf1428a66f31219c66a06dbe4aed31ab4cce12a"
+}

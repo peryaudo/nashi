@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONSerialization/json5_negative_infinity_enabled",
+  "records": [
+    {
+      "key": "number",
+      "kind": "value",
+      "value": "-inf"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a33f9d03cfe51d3425627a482b6444442e98fd1f3f8308bb29394fe61124153b"
+}

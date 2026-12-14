@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/JSONSerialization/write_int64_limits",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "[-9223372036854775808,9223372036854775807]"
+    },
+    {
+      "key": "byteCount",
+      "kind": "value",
+      "value": 42
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "80e9f492ff4eac13ac08c93053a410692b2d8a3ec89e52b17d42d0b899d745fa"
+}

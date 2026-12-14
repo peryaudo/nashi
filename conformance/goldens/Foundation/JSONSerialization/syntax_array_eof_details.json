@@ -1,0 +1,21 @@
+{
+  "probe": "Foundation/JSONSerialization/syntax_array_eof_details",
+  "records": [
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 3840,
+        "domain": "NSCocoaErrorDomain",
+        "index": 5,
+        "userInfo": {
+          "NSDebugDescription": "Unexpected end of file during JSON parse. around line 1, column 5.",
+          "NSJSONSerializationErrorIndex": "5"
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0dfe69c64168a9e6bd80a1d83421ffabe549df72c29608c2485ea3362ef9fad7"
+}

@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/JSONSerialization/number_exponent",
+  "records": [
+    {
+      "key": "isNumber",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "objCType",
+      "kind": "value",
+      "value": "d"
+    },
+    {
+      "key": "decimal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "double",
+      "kind": "value",
+      "value": "100.0"
+    },
+    {
+      "key": "int64",
+      "kind": "value",
+      "value": 100
+    },
+    {
+      "key": "uint64",
+      "kind": "value",
+      "value": 100
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "100"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1bee468eaf48ee23cfaae8618ed98f3b4ea439431d0e4d44f6cbde3e38660bc4"
+}
