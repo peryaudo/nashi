@@ -1016,6 +1016,7 @@ Files changed: `Sources/FoundationEssentials/Codable.swift`.
 
 Enable scoped initialization and ordinary Codable on Nashi using reflected Swift
 scope fields. Give the Objective-C bridge SPI access to typed storage, UTF-16
-indices, and scalar-aligned run construction. Strip diacritics with Swift's
+indices, and scalar-aligned run construction. Use checked addition for the UTF-16
+range end, as in the upstream framework branch. Strip diacritics with Swift's
 canonical decomposition and the upstream framework branch's cutoff. See
 `docs/spec/Foundation/AttributedString.md` and ADR-0099.

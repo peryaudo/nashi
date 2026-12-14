@@ -299,8 +299,11 @@ and `MarkdownParsingOptions` (`allowsExtendedAttributes`, `interpretedSyntax` wi
 `returnPartiallyParsedIfPossible`, `languageCode`, and from iOS 16
 `appliesSourcePositionAttributes`). The parser, the presentation-intent attributes it produces and
 the source positions are not in the vendored build. The initializers and option accessors have trap bodies and are named in
-`docs/known-gaps.md`. The public probes check their declarations. The two enums are documented as
-`RawRepresentable` without a stated raw type; they are declared without it (known gap). The two
+`docs/known-gaps.md`. The public probes check their declarations. The oracle reports `Int` raw values for both enums. `FailurePolicy` uses 0 for `throwError` and 1 for
+`returnPartiallyParsedIfPossible`. `InterpretedSyntax` uses 0 for `full`, 1 for `inlineOnly`,
+and 2 for `inlineOnlyPreservingWhitespace`. See `markdown_failure_policy_raw_values` and
+`markdown_interpreted_syntax_raw_values`. The target declarations need API inventory
+entries for the raw-value conformances before they can expose the corresponding members. The two
 initializers of `MarkdownParsingOptions` both take only defaulted parameters, so `.init()` must
 resolve to one of them; the build of the declarations is the check.
 
@@ -356,19 +359,22 @@ coding uses the vendored run encoder and decoder with the Foundation scope (OSS,
 - U25–U26. The original survives edits through the copy's text, attributes and
   views. The five key names match d25. See `u25_copy_on_write_*` and `u26_key_name_*`.
 
-### Not probed
-
-- Exercise d28 with a scoped custom key whose converters change the value's type
-  and can throw. Record both directions and the scoped error.
-- Exercise `Range.init(_:in:)` with a negative location and with a negative
-  length. Record whether each gives nil or ends the process. (An end offset that
-  overflows `Int` ends the process; see "Ends of the process".)
-- Bridge an NSAttributedString whose attributes change between the surrogate
-  halves of a supplementary scalar. Record the resulting scalar's attributes.
-- Record the default and scoped `AttributeContainer` conversions of
-  `NSReplacementIndex` given an NSNumber containing NaN, either infinity,
-  a fractional value, or an integer beyond Int.max. For each, record the
-  accepted integer or the omitted value and any scoped error.
+- U27. Scalar insertion at the start extends the first run, at a boundary extends
+  the preceding run, and at the end extends the last run. See
+  `u27_scalar_insertion_start`, `u27_scalar_insertion_boundary` and `u27_scalar_insertion_end`.
+- D-objc. The scoped dictionary and container bridges use the custom converters
+  in both directions and propagate their errors. See `d28_dictionary_to_container_value`,
+  `d28_container_to_dictionary_value`, `d28_dictionary_to_container_throw` and
+  `d28_container_to_dictionary_throw`.
+- U21. A scalar split between UTF-16 runs takes the leading half's language
+  in the tested cases, including when only the trailing half has a language.
+  See `u21_bridge_surrogate_both_attributed` and `u21_bridge_surrogate_trailing_only`.
+- U22. NaN, either infinity, a fractional number and the first unsigned integer
+  above Int.max produce no replacement index in the default dictionary initializer
+  and throw NSCocoaErrorDomain 4866 in the scoped initializer. See
+  `u22_replacement_number_*`.
+- U23. Negative locations and negative lengths return nil. See
+  `u23_nsrange_negative_location` and `u23_nsrange_negative_length`.
 
 ## Holdout coverage
 
@@ -377,22 +383,9 @@ writes, container operations, run boundaries and equality, searching and index c
 descriptions and hashing, scope filtering, copy on write, and the Objective-C conversions.
 Each behavior also has a public probe.
 
-## Follow-up oracle questions
+## Description order
 
-- U1: Attribute order in a run's description varied across oracle runs. The order-sensitive
-  probes were discarded. The surviving replacements record the opening and closing lines and
-  sort the verbatim attribute lines, preserving each line's spacing, key, and value.
-- D-objc and U22: Use a scoped custom key whose Swift value is an `Int` and whose Objective-C
-  value is an `NSString` with a prefix. Probe the two conversion directions independently,
-  including a converter throwing in each direction.
-- U23: Check whether a negative UTF-16 location or a negative length gives a nil range or
-  ends the process.
-- U21: Put a Foundation attribute boundary between the UTF-16 halves of a supplementary
-  scalar. Record the Swift scalar and its attributes when both halves have different values
-  and when only the trailing half has a value.
-- U22: Give the default and Foundation-scoped container initializers an `NSNumber` holding
-  NaN, positive infinity, negative infinity, a fractional value, or the first unsigned
-  integer above `Int.max`. Record the optional converted integer and any scoped error.
-- D-md: Record each Markdown option case's raw value and the raw type on the oracle. The
-  target declarations need the documented `RawRepresentable` conformances for these probes
-  to compile there. The probes exercise the enum values without initializing a parser.
+Attribute order in a run's description varied across oracle runs. The order-sensitive
+probes were discarded. Their replacements, `u1_description_lines_five_keys` and
+`u1_description_lines_two_keys`, record the opening and closing lines and sort the verbatim
+attribute lines, preserving each line's spacing, key, and value.

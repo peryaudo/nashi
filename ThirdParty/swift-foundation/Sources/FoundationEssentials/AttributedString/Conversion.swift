@@ -535,8 +535,8 @@ extension Range where Bound == AttributedString.Index {
 
     @_spi(NashiAttributedString)
     public init?<S: AttributedStringProtocol>(nashiUTF16Location location: Int, length: Int, in string: S) {
-        let (endOffset, overflow) = location.addingReportingOverflow(length)
-        guard !overflow, location >= 0, length >= 0 else { return nil }
+        guard location >= 0, length >= 0 else { return nil }
+        let endOffset = location + length
         let bounds = string.startIndex._value ..< string.endIndex._value
         let view = string.__guts.string[bounds].utf16
         guard endOffset <= view.count else { return nil }

@@ -118,7 +118,10 @@ check(immutableArray?.count == 1 && !(immutableArray is NSMutableArray))
 let swiftText = AttributedString("a😀b")
 check(Range(NSRange(location: -1, length: 1), in: swiftText) == nil)
 check(Range(NSRange(location: 0, length: -1), in: swiftText) == nil)
-check(Range(NSRange(location: 2, length: Int.max), in: swiftText) == nil)
+check(Range(NSRange(location: 1, length: Int.max - 1), in: swiftText) == nil)
+check(rangeConversionTraps {
+    _ = Range(NSRange(location: 2, length: Int.max), in: AttributedString("a😀b"))
+})
 
 struct NumberAttribute: ObjectiveCConvertibleAttributedStringKey {
     typealias Value = Int
