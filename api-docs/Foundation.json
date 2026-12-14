@@ -26918,6 +26918,43 @@
       "area": "Foundation/NSNumber"
     },
     {
+      "name": "NSLocale",
+      "kind": "class",
+      "declaration": "class NSLocale",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nslocale",
+      "area": "Foundation/Locale",
+      "compileProbe": "Foundation/Locale/compile_class_NSLocale",
+      "membersTranscribed": true
+    },
+    {
+      "name": "NSLocale.init(localeIdentifier:)",
+      "kind": "init",
+      "declaration": "init(localeIdentifier string: String)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nslocale/init(localeidentifier:)",
+      "area": "Foundation/Locale",
+      "compileProbe": "Foundation/Locale/compile_NSLocale_init_localeIdentifier"
+    },
+    {
       "name": "Int8:_ObjectiveCBridgeable",
       "kind": "conformance",
       "declaration": "extension Int8 : _ObjectiveCBridgeable",
@@ -97180,25 +97217,6 @@
       "area": "Foundation/Locale"
     },
     {
-      "name": "NSLocale",
-      "kind": "class",
-      "declaration": "class NSLocale",
-      "availability": {
-        "iOS": "2.0",
-        "iPadOS": "2.0",
-        "macCatalyst": "13.0",
-        "macOS": "10.0",
-        "tvOS": "9.0",
-        "visionOS": "1.0",
-        "watchOS": "2.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/foundation/nslocale",
-      "area": "Foundation/Locale",
-      "compileProbe": "Foundation/Locale/compile_class_NSLocale",
-      "membersTranscribed": true
-    },
-    {
       "name": "NSLocale:NSCoding",
       "kind": "conformance",
       "declaration": "extension NSLocale : NSCoding",
@@ -97710,24 +97728,6 @@
       "url": "https://developer.apple.com/documentation/foundation/nslocale/init(coder:)",
       "area": "Foundation/Locale",
       "compileProbe": "Foundation/Locale/compile_NSLocale_init_coder"
-    },
-    {
-      "name": "NSLocale.init(localeIdentifier:)",
-      "kind": "init",
-      "declaration": "init(localeIdentifier string: String)",
-      "availability": {
-        "iOS": "2.0",
-        "iPadOS": "2.0",
-        "macCatalyst": "13.0",
-        "macOS": "10.0",
-        "tvOS": "9.0",
-        "visionOS": "1.0",
-        "watchOS": "2.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/foundation/nslocale/init(localeidentifier:)",
-      "area": "Foundation/Locale",
-      "compileProbe": "Foundation/Locale/compile_NSLocale_init_localeIdentifier"
     },
     {
       "name": "NSLocale.isoCountryCodes",
