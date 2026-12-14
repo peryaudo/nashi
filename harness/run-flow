@@ -52,25 +52,27 @@ def read_answer(out, validate, parse_json, *, worker=False):
     # agent-run, unlike a shell command, prints only the answer (agent-step.md v1).
     line = out.removesuffix(b"\n").removesuffix(b"\r")
     if not line.strip():
-        return None, "empty output"
+        return None, "empty output", None
     try:
         if b"\n" in line or b"\r" in line:
             raise ValueError
         answer = parse_json(line.decode("utf-8"))
     except (ValueError, RecursionError):
-        return None, "the answer was not one JSON line"
+        return None, "the answer was not one JSON line", None
+    mode = None
     if worker:
         if (not isinstance(answer, dict) or answer.get("session_mode") not in ("fresh", "continued")
                 or "answer" not in answer):
-            return None, "invalid worker session envelope"
+            return None, "invalid worker session answer", None
+        mode = answer["session_mode"]
         answer = answer["answer"]
     if isinstance(answer, dict) and answer.get("cappedCommand", "") != "":
-        return answer, "run the command through harness/long-run in your session"
+        return answer, "run the command through harness/long-run in your session", mode
     if validate:
-        return answer, validate(answer)
+        return answer, validate(answer), mode
     if not isinstance(answer, str) or not answer.strip():
-        return None, "expected a non-empty JSON string"
-    return answer, None
+        return None, "expected a non-empty JSON string", mode
+    return answer, None, mode
 
 
 class HarnessDefect(Stuck):
@@ -83,6 +85,7 @@ class Driver:
         self.slug = item.replace("/", "_")
         self.run_dir = Path(os.environ.get("NASHI_RUN_DIR") or ROOT / "harness/state/runs" / self.slug)
         self.env = dict(os.environ, NASHI_RUN_DIR=str(self.run_dir), NASHI_ITEM=item)
+        self.owner_only_sessions = set()
         self.flow_commit = None
         self.children = {}
         self.sessions = set()
@@ -312,6 +315,8 @@ class Driver:
         if owned is not None:
             env["NASHI_REBASE_PATHS"] = self.common.compact(owned)
             fresh_task = task
+        elif role in self.owner_only_sessions and fresh_task is not None:
+            task = fresh_task
         if fresh_task is not None:
             if role not in SESSION_ROLES:
                 raise Stuck(f"no worker session for {role}")
@@ -332,7 +337,8 @@ class Driver:
                 reason = f"exit {code}" + (f": {why}" if why else "")
                 outcome = "no answer: " + reason
             else:
-                answer, reason = read_answer(out, validate, self.common.parse_json, worker=fresh_task is not None)
+                answer, reason, answer_mode = read_answer(out, validate, self.common.parse_json,
+                                                         worker=fresh_task is not None)
                 outcome = "no answer: " + reason if reason else "ok"
             self.log(f"agent {role} end {elapsed(start)}s {outcome}")
             if before is not None:
@@ -340,6 +346,10 @@ class Driver:
             if code == os.EX_TEMPFAIL:
                 continue
             if not reason:
+                if owned is None:
+                    self.owner_only_sessions.discard(role)
+                elif answer_mode == "fresh":
+                    self.owner_only_sessions.add(role)
                 if guarded and phase == "Work" and not answer.get("unmet"):
                     self.update_metadata(lambda meta: meta.update(workFinished=True))
                 return answer

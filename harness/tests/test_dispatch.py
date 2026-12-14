@@ -1338,6 +1338,10 @@ class StartRebaseTest(Scratch):
         first = self.calls()[0]["task"]
         self.assertIn('Your paths are ["Sources/demo.txt"]', first)
         self.assertIn("Run no git rebase command yourself.", first)
+        owner, work = [call for call in self.calls() if call["role"] == "implementer"]
+        self.assertEqual((owner["mode"], work["mode"]), ("fresh", "continued"))
+        self.assertNotIn("Goal of the item:", owner["task"])
+        self.assertIn("Goal of the item:", work["task"])
         self.assertEqual(git(self.root, "show", f"{tip}:{self.source}"), "both sides resolved\n")
 
     def test_fix_repairs_editable_conflict_before_first_build(self):
