@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSItemProvider/item_conformance_declared_types",
+  "records": [
+    {
+      "key": "public.html",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "public.rtf",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "public.url",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bbbc2150176fb2ccc69f8f4b2a5301c50a61dd2827d8409393d318bfafb91ec4"
+}

@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSItemProvider/contents_identifiers_declared_extensions",
+  "records": [
+    {
+      "key": "a.jpg",
+      "kind": "value",
+      "value": ["public.jpeg", "public.file-url", "public.url"]
+    },
+    {
+      "key": "a.jpeg",
+      "kind": "value",
+      "value": ["public.jpeg", "public.file-url", "public.url"]
+    },
+    {
+      "key": "a.htm",
+      "kind": "value",
+      "value": ["public.html", "public.file-url", "public.url"]
+    },
+    {
+      "key": "a.html",
+      "kind": "value",
+      "value": ["public.html", "public.file-url", "public.url"]
+    },
+    {
+      "key": "a.pdf",
+      "kind": "value",
+      "value": ["com.adobe.pdf", "public.file-url", "public.url"]
+    },
+    {
+      "key": "a.rtf",
+      "kind": "value",
+      "value": ["public.rtf", "public.file-url", "public.url"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "25a5b3be8a80e93ec663a96bbf22d82560ac7360e9ee924db525dafe92057e82"
+}

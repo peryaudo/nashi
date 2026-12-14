@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSItemProvider/open_in_place_conformance_declared_types",
+  "records": [
+    {
+      "key": "public.html",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "public.rtf",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "public.url",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c0d5cd4cae84c33f54835dd22110537a576ea262b1353c6faaeba79fd5ceb81d"
+}
