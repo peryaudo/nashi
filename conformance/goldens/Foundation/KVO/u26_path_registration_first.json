@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/KVO/u26_path_registration_first",
+  "records": [
+    {
+      "key": "path_new_values",
+      "kind": "value",
+      "value": [2]
+    },
+    {
+      "key": "typed_new_leaf_numbers",
+      "kind": "value",
+      "value": [2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f69cf2aea8d7361604ae44349bae33ce5c0752a7bd9e2b3389146d868e13c615"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVO/u26_remove_string_first",
+  "records": [
+    {
+      "key": "typed_new_values",
+      "kind": "value",
+      "value": [2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "95ca3db72f5bb6b6faf34f0ed3a3b8bde3765429d5fdef4feb305b93ae3d0a26"
+}
