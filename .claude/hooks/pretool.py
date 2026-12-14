@@ -1108,12 +1108,11 @@ def check_bash(event, role):
                         for i, a in enumerate(options) if i not in valued and a.startswith("-"))
                     if not files and not pattern_option:
                         places = places[1:]
-                    # GNU recursive grep defaults to the working directory even with a pipe.
+                    # Keep the working-directory default for ag and GNU recursive grep.
                     flags = {a.partition("=")[0] for a in options}
-                    stdin_search = piped and start == 0 and not flags & {"--help", "--version", "-V"} and (
-                        (prog == "rg" and not flags & {"--files", "--type-list", "--generate", "--no-stdin", "-h"}) or
-                        (prog == "ag" and not flags & {"--search-files", "--parallel", "--list-file-types"}
-                         and not any(re.match(r"^-[^-]*g", a) for a in options)))
+                    stdin_search = prog == "rg" and piped and start == 0 and not flags & {
+                        "--files", "--type-list", "--generate", "--no-stdin", "--help", "-h", "--version", "-V",
+                    }
                     if stdin_search and not places:
                         recursive = False
                     targets += [a for a in places if a not in targets]
