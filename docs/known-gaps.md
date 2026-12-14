@@ -306,9 +306,12 @@ Public probes whose golden the toolchain's Foundation does not match on Linux (F
   - `windows_1252_encode_scalars_0000_02ff`
   - `windows_1252_encode_scalars_0300_ffff`
 
-- `lengthOfBytes(using:)`. Strict Mac Roman conversion and non-lossy ASCII byte widths.
+- `lengthOfBytes(using:)`. Strict Mac Roman conversion.
 
   - `lengthOfBytes_mac_roman`
+
+- `data(using:allowLossyConversion:)`. Strict non-lossy ASCII conversion returns nil for the tested slice and generic receivers.
+
   - `lengthOfBytes_non_lossy_ascii_receivers`
 
 ## Foundation on the target (for `M4/probe-stage-on-target`)
