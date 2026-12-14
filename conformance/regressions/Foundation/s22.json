@@ -1,0 +1,125 @@
+{
+ "case": {
+  "id": "s22",
+  "ops": [
+   {
+    "id": 1,
+    "initial": false,
+    "key": "label",
+    "op": "observe",
+    "prior": true
+   },
+   {
+    "id": 0,
+    "initial": false,
+    "key": "label",
+    "op": "observe",
+    "prior": true
+   },
+   {
+    "key": "label",
+    "op": "kvcSet",
+    "text": "A"
+   }
+  ]
+ },
+ "differences": [
+  "case.value[5].observer: expected 0, got 1",
+  "case.value[6].observer: expected 1, got 0"
+ ],
+ "expected": {
+  "kind": "value",
+  "value": [
+   {
+    "op": "observe"
+   },
+   {
+    "op": "observe"
+   },
+   {
+    "op": "kvcSet"
+   },
+   {
+    "key": "label",
+    "kind": 1,
+    "observer": 1,
+    "old": "a",
+    "prior": true
+   },
+   {
+    "key": "label",
+    "kind": 1,
+    "observer": 0,
+    "old": "a",
+    "prior": true
+   },
+   {
+    "key": "label",
+    "kind": 1,
+    "new": "A",
+    "observer": 0,
+    "old": "a"
+   },
+   {
+    "key": "label",
+    "kind": 1,
+    "new": "A",
+    "observer": 1,
+    "old": "a"
+   }
+  ]
+ },
+ "interpreter_sha256": "d129aec447fe0d41cb8c9f54884a8a920d3d8d5a69085c3b1880d8c01967a72e",
+ "linux": {
+  "record": {
+   "kind": "value",
+   "value": [
+    {
+     "op": "observe"
+    },
+    {
+     "op": "observe"
+    },
+    {
+     "op": "kvcSet"
+    },
+    {
+     "key": "label",
+     "kind": 1,
+     "observer": 1,
+     "old": "a",
+     "prior": true
+    },
+    {
+     "key": "label",
+     "kind": 1,
+     "observer": 0,
+     "old": "a",
+     "prior": true
+    },
+    {
+     "key": "label",
+     "kind": 1,
+     "new": "A",
+     "observer": 1,
+     "old": "a"
+    },
+    {
+     "key": "label",
+     "kind": 1,
+     "new": "A",
+     "observer": 0,
+     "old": "a"
+    }
+   ]
+  },
+  "status": "ok"
+ },
+ "module": "Foundation",
+ "oracle_env_sha256": "549b181107a6e0b776acf2bdf61b64b39a1ec3e628b39c5e1d201efaa4bcfcd4",
+ "origin": {
+  "id": "s22"
+ },
+ "origin_ops": 36,
+ "regression": 1
+}
