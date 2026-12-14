@@ -220,16 +220,48 @@ Class [C]
 
 The `names_*` and `phraseNames_*` goldens cover all seven units and six styles for
 `en_US`, `en_US_POSIX`, `fr_FR`, `de_DE`, and `ja_JP`. The language list probes record
-the four-unit lists in French, German and Japanese. The implementation uses the pinned ICU
-data (ADR-0041) for numbers, spell-out, unit patterns and list joining.
+the four-unit lists in French, German and Japanese.
+
+Source of the localized data (ADR-0197, ADR-0199). Two data sets are in play:
+
+- Apple's ICU, apple-oss-distributions/ICU at tag ICU-76142.2
+  (https://github.com/apple-oss-distributions/ICU/tree/ICU-76142.2/icu/icu4c/source/data),
+  official OSS under the Unicode license. Its `unit/` directory (unit patterns per width and
+  plural category, and the units list patterns) and its `rbnf/` directory (spell-out rules)
+  are vendored unmodified as `ThirdParty/icu/LocaleData/unit/` and
+  `ThirdParty/icu/LocaleData/rbnf/` and embedded in `libFoundation.so` as ICU resource
+  bundles (`ThirdParty/icu/README.md`).
+- The toolchain's ICU (ADR-0041), for everything those two directories do not hold: number
+  symbols and grouping, plural rules, the clock patterns of the positional style, and the
+  general list patterns.
+
+Rule for the implementation: the unit pattern of each units style and the words of a
+spelled-out number come from the vendored Apple data wherever it has an entry for the locale
+(after ICU's own alias and parent fallback inside that data); where it holds nothing
+different, the toolchain's ICU answers. Style to width as the goldens show it: `full` and
+`spellOut` use the long unit patterns, `short` and `abbreviated` the short ones, and `brief`
+the short label compacted as described below with the narrow units list; `spellOut` writes
+the number with the locale's spell-out rules. No table recorded from the oracle goes under
+`Sources/`, and no probe is added to widen a locale's coverage; a public probe that still
+differs after this stays unchanged and failing and is named in `docs/known-gaps.md` with its
+locale and style.
+
+Unspecified: confirm with a probe (no new probe; the existing goldens settle it): whether
+`spellOut` for the Indic and Urdu locales below uses the `%spellout-numbering` or the
+`%spellout-cardinal` rule set of Apple's `rbnf/` files where the two give different words for
+counts one to three (`lists_locale_inventory_spellOut_*` tell them apart); and whether the
+brief label follows Apple's narrow unit pattern directly or the short one compacted, which the
+paired `names_brief_languages_*` and short inventories decide per locale against the vendored
+files.
 
 The `lists_locale_inventory_spellOut_*` goldens record lunar day names at
 counts one through three in Bengali, Kannada, Malayalam, Odia, Telugu,
 Punjabi (Gurmukhi), and Urdu (`ur` and `ur_Aran` variants), and different
-number words in Marathi. The pinned ICU spell-out formatter resolves these
-language locales to English rule data. Nashi uses the pinned data under the
-Text row of `PROMPT.md` §3 and ADR-0155. `docs/known-gaps.md` names the
-affected public shards.
+number words in Marathi. The toolchain's ICU spell-out formatter resolves these
+language locales to English rule data. Apple's `rbnf/` directory has a rule file for each of
+`bn`, `kn`, `ml`, `or`, `te`, `pa`, `ur` and `mr`, so the words come from those files
+(ADR-0197 replaces ADR-0181 (4)). `docs/known-gaps.md` names any public shard that still
+differs.
 
 Positional formatting uses the narrow ICU units list for calendar labels and
 appends any clock with a space. Clock fields use the pinned ICU duration
@@ -258,13 +290,13 @@ identifiers in the paired brief and short inventories, each brief label equals
 its short counterpart or that counterpart with ASCII spaces removed outside
 the printed number. Every observable choice is consistent for a given locale
 and unit across all recorded quantities, including numberless labels. The
-formatter uses pinned ICU's short pattern for the label and its narrow pattern
-to guide ASCII space compaction. It compacts the short label when the narrow
+formatter uses the short pattern for the label and the narrow pattern
+to guide ASCII space compaction, both from Apple's `unit/` data where it has them. It compacts the short label when the narrow
 pattern has no whitespace outside its number and both patterns agree on
 whether they print a number. It preserves the number's grouping separators and
-non-ASCII spaces. The pinned patterns yield different spacing from the
-simulator for some locale and unit combinations. The affected public probes
-are listed in `docs/known-gaps.md`.
+non-ASCII spaces. The toolchain's patterns yield different spacing from the
+simulator for some locale and unit combinations; with Apple's `unit/` data in their place,
+the public probes that still differ are listed in `docs/known-gaps.md`.
 
 In the short and brief inventories, `cst`, `hch`, `ht`, `isc`, `nez` and `shp`
 match pinned ICU's root unit labels, number grouping and list patterns. The
@@ -690,6 +722,7 @@ other zero), `components_opposing_moderate` (opposite signs, small magnitudes).
 ## Implementation
 
 `Sources/Foundation/Formatter/DateComponentsFormatter.swift` applies settings and calendar
-arithmetic. `DateComponentsFormatterText.swift` renders the resulting fields using the pinned
-ICU data and the duration formats described above. The class has Objective-C name
+arithmetic. `DateComponentsFormatterText.swift` renders the resulting fields using Apple's
+vendored `unit/` and `rbnf/` data, the toolchain's ICU elsewhere, and the duration formats
+described above. The class has Objective-C name
 `NSDateComponentsFormatter` as recorded by the TypeIndex probe.
