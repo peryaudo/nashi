@@ -3,8 +3,6 @@
 // https://developer.apple.com/documentation/objectivec/nskeyvalueobserving and the pages of its
 // members (docs/spec/Foundation/KVO.md).
 //
-// The integer values are recorded by the U1 goldens in the memo.
-//
 // What Objective-C cannot express here is Swift's own (Sources/Foundation/Root/KeyValueObserving.swift):
 // the members taking `IndexSet`, the constants of NSKeyValueChangeKey, NSKeyValueObservation,
 // NSKeyValueObservedChange, NSKeyValueObservingCustomization and the key-path members.
