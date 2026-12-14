@@ -130,13 +130,7 @@ open class NSItemProvider: NSObject, NSCopying {
         let snapshot = representations
         let key = identifier.lowercased()
         if let exact = snapshot.first(where: { $0.identifier.lowercased() == key }) { return exact }
-        for entry in snapshot {
-            guard let conforms = ItemProviderTypes.conformance(entry.identifier, to: identifier) else {
-                nashiUnimplemented("NSItemProvider.representation(for:)")
-            }
-            if conforms { return entry }
-        }
-        return nil
+        return snapshot.first { ItemProviderTypes.conformance($0.identifier, to: identifier) }
     }
 
     private static func unavailable(_ identifier: String) -> NSError {
@@ -211,18 +205,11 @@ open class NSItemProvider: NSObject, NSCopying {
     }
 
     private func hasMatchingRepresentation(for identifiers: [String], fileOptions: NSItemProviderFileOptions) -> Bool {
-        var requiresRegistry = false
-        for entry in representations where entry.options.isSuperset(of: fileOptions) {
-            for identifier in identifiers {
-                switch ItemProviderTypes.conformance(entry.identifier, to: identifier) {
-                case true?: return true
-                case false?: break
-                case nil: requiresRegistry = true
-                }
+        representations.contains { entry in
+            entry.options.isSuperset(of: fileOptions) && identifiers.contains {
+                ItemProviderTypes.conformance(entry.identifier, to: $0)
             }
         }
-        if requiresRegistry { nashiUnimplemented("NSItemProvider.hasMatchingRepresentation(for:fileOptions:)") }
-        return false
     }
 
     // Registering data, files and objects

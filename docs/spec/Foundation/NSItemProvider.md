@@ -133,26 +133,12 @@ Left out, each with its reason; none has an entry here:
   `registerDataRepresentation(for:…)`, `registerFileRepresentation(for:visibility:openInPlace:…)`,
   `registeredContentTypes`, `registeredContentTypesForOpenInPlace`,
   `registeredContentTypes(conformingTo:)`.
-- The platform's filename-tag and type-conformance registries, including declarations supplied
-  by other applications, are outside this area's implementation scope. The string-based APIs
-  have the following limits until a registry is available:
-  - `init(contentsOf:)` resolves the documented and observed mappings described in
-    “Type declarations and registry coverage.” The dynamic-identifier rule applies to the empty
-    tag and tags recorded as dynamic in U-T5, including their normalized equivalents.
-    Lookup of any other extension outside the recorded mappings is `nashiUnimplemented`.
-    Absence from the local table cannot establish that an extension is unregistered on iOS.
-  - When a temporary representation has neither a usable suggested name nor a source
-    filename, the target uses the preferred extension recorded for
-    `public.utf8-plain-text`. Preferred extension lookup for other identifiers traps
-    with `nashiUnimplemented`.
-  - Identifier queries support case-insensitive equality, the file-option filter, and the
-    conformance relationships from “Type declarations and registry coverage.” Object queries also
-    support the registered class and its declared identifiers. Return a Boolean when the
-    registration, option filter, declared identifiers, or recorded conformance facts settle
-    the answer. Any remaining registry-dependent lookup outside the recorded relationships
-    is `nashiUnimplemented` in `hasItemConformingToTypeIdentifier`,
-    `hasRepresentationConforming`, and `canLoadObject(ofClass:)`. A missing edge in the
-    recorded graph cannot by itself settle such a lookup.
+- The string-based APIs use the internal table and undeclared-type rules in “Type declarations and
+  registry coverage.” The simulator's full registry and declarations supplied by other applications
+  are outside this area's scope.
+- When a temporary representation has neither a usable suggested name nor a source filename, the
+  target uses the preferred extension recorded for `public.utf8-plain-text`. Preferred extension
+  lookup for other identifiers traps with `nashiUnimplemented`.
 - CloudKit shares (`registerCloudKitShare…`, `registerCKShare…`), group activities
   (`registerGroupActivity…`), `Transferable` (`loadTransferable(type:…)`, `register(_:)`), the
   preview image (`previewImageHandler`, `loadPreviewImage(options:…)`), the presentation size and
@@ -537,6 +523,8 @@ types it conforms to. They give no filename extensions or MIME types.
 The rows below are the data of [UTIRef], one per declared identifier. "Conforms to" lists the
 direct parents. Conformance is the reflexive and transitive closure of this relation. Extensions are
 given without the dot and are matched without regard to case, as the oracle answers above show.
+For a tag shared by several rows, the target uses the first row unless an oracle result settles
+the choice, as for zip. The preferred identifier for shared tags such as `aiff` is unprobed.
 
 | Identifier | Conforms to | Extensions | MIME types |
 |---|---|---|---|
@@ -768,6 +756,10 @@ The process does not end on such a query.
 - `item_conformance_image_types` and `open_in_place_conformance_image_types` record `public.tiff`
   conforming to `public.image`. They record `false` for the undeclared literal `public.gif`, which
   is answered as above. The declared GIF type is `com.compuserve.gif`.
+- `contents_identifiers_source_files` records `.c`, `.CPP` and `.mm` as
+  `public.c-source`, `public.c-plus-plus-source` and `public.objective-c-plus-plus-source`,
+  followed by the two URL identifiers. `item_conformance_source_code` records that
+  `public.c-source` conforms to source code, plain text and text, and returns false for image.
 - A load that has to choose a representation takes an exact match first, then the first registered
   representation that conforms, in registration order.
 
@@ -782,8 +774,10 @@ The inline observation is limited to main-thread callbacks so that it does not d
 whether a background callback races the return of the load method.
 
 Temporary-file probes record the extension, the match with the supplied name, the bytes,
-and removal. They do not compare a generated filename literally. Error descriptions are
-recorded for the oracle's configured locale.
+and removal. They do not compare a generated filename literally. For an unnamed provider
+with a `public.png` data representation and no source URL, `loadFileRepresentation` has
+not been probed for successful materialization or the resulting filename extension.
+Error descriptions are recorded for the oracle's configured locale.
 
 Apple’s documentation for the string-based APIs describes registry lookups without
 defining a closed list of extensions, reverse mappings or ancestry pairs
