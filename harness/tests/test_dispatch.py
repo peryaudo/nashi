@@ -1836,7 +1836,8 @@ class PhaseResumeTest(Scratch):
 
     def assert_lands(self, flow, start, roles, *, goal=ARGS["goal"]):
         status, actual_roles, events, meta = self.run_item(flow, goal=goal)
-        self.assertEqual((status, meta["start_phase"], actual_roles), ("landed", start, roles))
+        self.assertEqual((status, meta["start_phase"], actual_roles), ("landed", start, roles),
+                         (self.run_dir / "result.json").read_text())
         self.assertEqual(events.count(f"shell start [.] harness/land {ITEM}"), 1)
         phases = ("Spec and probes", "Oracle", "Work", "Review", "Land") if flow == "area" else ("Work", "Review", "Land")
         skipped = phases[:phases.index(start)]
@@ -2023,7 +2024,8 @@ class PhaseResumeTest(Scratch):
         state["end"] = None
         self.record.write_text(json.dumps(state))
         dispatch = self.load_script("tools/dispatch")
-        dispatch.record_cancel(ITEM, "fix", state["pid"])
+        with patch.object(sys, "dont_write_bytecode", True):
+            dispatch.record_cancel(ITEM, "fix", state["pid"])
         self.assertEqual(self.read_record()["end"], dict(kind="outside", failure="cancelled by the dispatcher"))
         self.item("park")
         self.assert_lands("fix", "Land", [])
