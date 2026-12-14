@@ -2,6 +2,7 @@
 // Foundation/LocalizedStrings. See docs/spec/Foundation/LocalizedStrings.md for the public behavior.
 
 import FoundationEssentials
+import ObjectiveC
 
 public func NSLocalizedString(_ key: String, tableName: String? = nil, bundle: Bundle = Bundle.main, value: String = "", comment: String) -> String {
     bundle.localizedString(forKey: key, value: value, table: tableName)
