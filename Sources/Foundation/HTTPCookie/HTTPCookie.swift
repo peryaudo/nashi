@@ -347,7 +347,7 @@ open class HTTPCookieStorage: NSObject {
     @objc(removeCookiesSinceDate:)
     open func removeCookies(since date: Date) {
         let cutoff = date.timeIntervalSinceReferenceDate
-        lock.withLock { stored.removeAll { $0.creationTime.rounded(.down) > cutoff } }
+        lock.withLock { stored.removeAll { $0.creationTime.rounded(.down) >= cutoff } }
         notifyMutation()
     }
 

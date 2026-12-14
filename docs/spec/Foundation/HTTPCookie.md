@@ -439,13 +439,19 @@ Probe names below refer to the public goldens for this area.
   and sibling subdomains. For the suffix pairs without a label boundary it accepts
   `notexample.com` as the document for `example.com` and rejects the reverse.
 - `s_remove_time_basis` retains all three cookies across its subsecond cutoff,
-  including the cookie constructed and inserted after that cutoff. The result leaves
-  the time basis and resolution of [Since] open.
+  including the cookie constructed and inserted after that cutoff.
+  `s_remove_whole_second` retains all three just above the whole-second boundary.
+  At the boundary it removes the cookie created after it, keeping both cookies
+  created before it, including the one inserted after it. The cutoff just below
+  the boundary removes no further cookies. These observations support comparing
+  creation time rounded down to whole seconds against the supplied cutoff, including
+  equality. This differs from the insertion basis described in [Since].
 - Three oracle runs disagreed on the discarded `n_batch_acceptance` probe.
   `s_batch_acceptance` reads stored cookie names without observing notifications.
-  `n_batch_settled` counts deliveries after driving the run loop. Both cover empty,
-  short, partially accepted and refused batches. The immediate delivery count for
-  these inputs remains open.
+  For its partially accepted batches, `s_batch_acceptance` retains only the cookies
+  matching the request host. The empty and refused batches store nothing.
+  `n_batch_settled` records one delivery per accepted cookie after driving the run
+  loop and zero for the empty and refused batches.
 
 ## Not probed
 
@@ -457,12 +463,9 @@ Probe names below refer to the public goldens for this area.
 - Site matching across multi-label public suffixes, private suffixes, IP literals,
   and single-label hosts. The implementation uses the rightmost two request labels
   for the document suffix comparison when the hosts are different.
-- The clock basis and precision of removal across a whole-second boundary await
-  oracle results from `s_remove_whole_second`. It constructs two cookies before
-  the boundary and inserts one of them after it, alongside a newly constructed
-  cookie. The surviving names for descending cutoffs above, at and below the
-  boundary can distinguish construction from insertion and fractional from
-  whole-second comparisons.
+- Immediate notification counts for batches containing one or two matching cookies,
+  a mix of matching and nonmatching cookies, and a batch refused under `.never`.
+  The settled counts for these inputs are recorded in `n_batch_settled`.
 - Accept-policy notifications originating in another process [NPol].
 
 ## Probes
