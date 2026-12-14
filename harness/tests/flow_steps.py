@@ -21,6 +21,9 @@ class Steps:
     def phase(self, title):
         pass
 
+    def kept_branch(self, slug):
+        return False
+
     def branch_changes(self, directory, paths):
         return False
 

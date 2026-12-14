@@ -80,6 +80,33 @@ class Driver:
         with (self.run_dir / "log").open("a", encoding="utf-8", errors="backslashreplace") as log:
             log.write(f"{stamp} {text}\n")
 
+    def start_git(self, directory, *args, exits=(0,)):
+        done = subprocess.run(["git", *args], cwd=ROOT / directory, capture_output=True,
+                              text=True, errors="replace", timeout=10)
+        if done.returncode not in exits:
+            raise Stuck(f"git {' '.join(args)} failed (exit {done.returncode}): "
+                        + self.common.utf16_tail(done.stderr.strip()))
+        return done
+
+    def kept_branch(self, slug):
+        ref = f"refs/heads/item/{slug}"
+        return ref in self.start_git(".", "for-each-ref", "--format=%(refname)", ref).stdout.splitlines()
+
+    def behind_main(self, directory):
+        return self.start_git(directory, "merge-base", "--is-ancestor", "main", "HEAD",
+                              exits=(0, 1)).returncode == 1
+
+    def branch_tip(self, directory):
+        # Read the branch ref even if an error left HEAD detached.
+        return self.start_git(directory, "rev-parse", "--verify", f"refs/heads/item/{self.slug}").stdout.strip()
+
+    def record_start_rebase(self, before, after):
+        self.log(f"start rebase {before} -> {after}")
+        def append_rebase(meta):
+            meta.setdefault("start_rebases", []).append(dict(before=before, after=after))
+
+        self.update_metadata(append_rebase)
+
     def branch_changes(self, directory, paths):
         """Whether the committed branch diff from main touches any of these paths."""
         command = ["git", "diff", "--quiet", "--no-ext-diff", "main...HEAD", "--", *paths]
@@ -342,7 +369,7 @@ class Driver:
         except (Exception, SystemExit) as error:
             raise Stuck(f"could not load {path}: {error}") from error
 
-    def record_flow_commit(self):
+    def update_metadata(self, update):
         path = self.run_dir / "meta.json"
         # item-result.md v1: dispatch registers the child before it adds its flow commit.
         with (self.run_dir / "meta.lock").open("a") as lock:
@@ -355,9 +382,13 @@ class Driver:
                     raise Stuck(f"expected a JSON object in {path}")
             else:
                 meta = {}
-            tmp = path.with_suffix(".flow.tmp")
-            tmp.write_text(json.dumps(dict(meta, flowCommit=self.flow_commit)) + "\n", encoding="utf-8")
+            update(meta)
+            tmp = path.with_suffix(".update.tmp")
+            tmp.write_text(json.dumps(meta) + "\n", encoding="utf-8")
             tmp.replace(path)
+
+    def record_flow_commit(self):
+        self.update_metadata(lambda meta: meta.update(flowCommit=self.flow_commit))
 
     def run(self, args, startup_error):
         self.run_dir.mkdir(parents=True, exist_ok=True)

@@ -18,13 +18,13 @@ An optional `forPlanner` object goes to the planner's inbox.
   receives `forPlanner.failures` with the redacted `main` and `varying` arrays from
   [failure origin](failure-origin.md). On a retry, varying units from
   both landings appear once each. Other planner fields are preserved.
-  A rebase error from either landing command also ends `blocked` for
+  A rebase error during Start or from either landing command also ends `blocked` for
   `git-lock`, `rebase-in-progress` or `merge-driver`, as defined in
   [landing results](land-result.md). The planner receives the command's
   bounded, redacted diagnostic in `forPlanner.reason`. Every other
   rebase error ends `stuck` with the diagnostic in `reason`.
-- `conflict-limit` means a fourth editable conflict stopped the run
-  (ADR-0105). The dispatcher parks the branch, records `requeued` and leaves
+- `conflict-limit` means the run reached four editable rebase conflicts
+  across Start, pre-landing lints and landing (ADR-0105 and ADR-0175). The dispatcher parks the branch, records `requeued` and leaves
   the backlog line and missing-result count unchanged. The next run can
   start after the normal retry hold with a fresh conflict count.
 
@@ -48,6 +48,25 @@ The driver still executes commands such as `harness/land`,
 from the live root checkout. The area and fix flows run
 `tools/conform --goldens` from the item worktree. The existing versioned
 contracts govern the results these processes return.
+
+## Start rebase (ADR-0175)
+
+After `harness/item start` and before the first build, both flows rebase a
+kept branch that lacks main's tip using the [pre-landing rebase command](preland-lints.md).
+A new branch or a kept branch containing main's tip skips this step.
+Each attempt logs the branch tips and appends a `{before, after}` record to
+`start_rebases` in the run's `meta.json`. An aborted rebase keeps the original tip.
+
+An editable conflict sends the landing conflict task to Work. Start then retries
+the rebase before proceeding. A protected conflict stops a fix run with the
+paths. For area and baseline runs, it defers the rebase until after Spec and
+probes. Both authors' first tasks give the paths and tell
+them to do first what the goal says to bring in line with main. The first build
+and these author steps run from the kept branch. The flow retries the rebase
+after both authors and before Oracle. At that point a protected conflict stops
+the run with the paths and an editable conflict goes to Work and is retried.
+Dirty and error reports follow the landing rules. Start and landing share the
+dirty history and the conflict count.
 
 ## Repeated failures within one run (ADR-0122)
 
@@ -76,16 +95,17 @@ a new streak. Goal findings have the separate stopping rule below.
   stops the run before another probe repair, even if the author returned
   no areas for the oracle.
 - Editable `dirty` reports go to the implementer. Compare the exact
-  path sets from both commands, ignoring order.
+  path sets from Start and both landing commands, ignoring order.
 - For each probe missing a golden, compare its [repair key](repair-sources.md).
   For an oracle refusal, compare the two committed probe trees of the
   refused area. After one unchanged repair the next probe author must
   change each named probe, discard it with `tools/conform --discard`
   where allowed, or explain why neither is possible.
 
-Invalid command results, protected edits by an implementer, protected
-conflicts or dirty paths, dirty baseline items and `judge-changed` still
-stop the run immediately.
+Invalid command results, protected edits by an implementer, protected dirty
+paths, dirty baseline items and `judge-changed` stop the run immediately.
+Protected conflicts stop the run immediately except for the initial area or
+baseline deferral described above.
 
 Baseline items skip initial implementation and go straight to Review
 after probe-only repairs. Explicit code findings, lint failures,

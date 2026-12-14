@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 from flow_common import (INITIAL_AUTHOR_GOAL, QUARANTINED, WORK, author_error,
-                         open_points, text, utf16_tail, work_error)
+                         compact, open_points, text, utf16_tail, work_error)
+from flows.fix import Finished, Item
 
 META = {
     'name': 'area',
@@ -18,6 +19,15 @@ def spec_error(answer):
 
 
 def flow(args, steps):
+    item = Item(dict(args, baseline=args["kind"] == "baseline"), steps)
+    try:
+        return run_area(item)
+    except Finished as end:
+        return end.args[0]
+
+
+def run_area(startup):
+    args, steps = startup.args, startup.steps
     item, kind, goal, milestone = (args[k] for k in ("id", "kind", "goal", "milestone"))
     slug = item.replace("/", "_")
     wt = f".worktrees/{slug}"
@@ -29,17 +39,16 @@ def flow(args, steps):
     def run(name, directory, command, phase):
         return steps.shell(f"{slug}-{name}", directory, command, phase, capture=phase == "Oracle")
 
-    steps.phase("Start")
-    started = run("start", ".", f"harness/item start {item}", "Start")
-    if not started or started["exit"] != 0:
-        return result("stuck", "harness/item start failed: " + (utf16_tail(started["tail"]) if started else "no answer"))
+    paths = startup.start_rebase(defer_protected=True) if startup.start_worktree() else []
+    conflict = (f"The Start rebase encountered conflicts in {compact(paths)}. "
+                "Do first what the goal tells you to bring in line with main.\n") if paths else ""
 
     def write_area():
         extra = " This is a baseline area: write nothing under Sources/." if baseline else ""
         suffix = f"\nGoal of the item: {goal}\nMilestone (for commit subjects): M{milestone}\nITEM: {item}"
         spec = steps.agent("nashi-spec-author",
                            "Write the spec memo, the api-docs entries and the API declarations of the area, and commit."
-                           + extra + "\n" + INITIAL_AUTHOR_GOAL + suffix,
+                           + extra + "\n" + conflict + INITIAL_AUTHOR_GOAL + suffix,
                            "Spec and probes", f"spec: {item}", WORK, validate=spec_error)
         if isinstance(spec, str):
             spec = {}
@@ -47,7 +56,7 @@ def flow(args, steps):
             return spec["unmet"], []
         probes = steps.agent("nashi-probe-author",
                              "Write the compile probes and the public and holdout probes of the area from its spec memo, and commit.\n"
-                             + QUARANTINED + "\n" + INITIAL_AUTHOR_GOAL + suffix,
+                             + QUARANTINED + "\n" + conflict + INITIAL_AUTHOR_GOAL + suffix,
                              "Spec and probes", f"probes: {item}", WORK, validate=author_error)
         return probes.get("unmet"), open_points("spec-author", spec) + open_points("probe-author", probes)
 
@@ -56,11 +65,15 @@ def flow(args, steps):
     if unmet:
         return result("stuck", unmet)
 
+    startup.open_points.extend(points)
+    if paths:
+        startup.start_rebase()
     steps.phase("Oracle")
     oracle = run("oracle", wt, f"harness/oracle-request --area {item}", "Oracle")
     if not oracle:
         return result("stuck", "the oracle run gave no answer")
-    follow = dict(id=item, kind=kind, goal=goal, milestone=milestone, started=True, baseline=baseline, open_points=points)
+    follow = dict(id=item, kind=kind, goal=goal, milestone=milestone, started=True, baseline=baseline,
+                  open_points=startup.open_points, startup=startup.startup_state())
     if oracle["exit"] == 2:
         return steps.workflow("fix", dict(follow, refused=oracle))
     if oracle["exit"] == 6:

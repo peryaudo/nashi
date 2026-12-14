@@ -7,6 +7,8 @@
 #                               the repository's own exclude file (info/exclude of the common git
 #                               directory, read in every worktree whatever its branch holds) keep
 #                               the review findings file out of git status (harness/review-findings.md)
+#                               The flow's Start phase rebases a kept branch that lacks main before
+#                               the first build and routes conflicts. See harness/item-result.md.
 #   harness/item park <id>      remove the worktree, keep the branch (a stuck item)
 #   harness/item abandon <id>   remove the worktree and delete the branch
 set -euo pipefail

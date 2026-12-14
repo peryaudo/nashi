@@ -29,7 +29,7 @@ def regular(name):
     return str(path)
 
 
-def main(item):
+def main(item, rebase_only):
     root = Path(__file__).resolve().parent.parent
     slug = item.replace("/", "_")
     wt = root / ".worktrees" / slug
@@ -53,6 +53,9 @@ def main(item):
     if stopped := land["rebase"](root, wt, item):
         status, fields = stopped
         return report(1 if status == "conflict" else 2, status, item=item, **fields)
+
+    if rebase_only:
+        return report(0, "clean")
 
     build = wt / ".build"
     build.mkdir(exist_ok=True)
@@ -82,9 +85,13 @@ def main(item):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2 or not re.fullmatch(r"[A-Za-z0-9_./+-]+", sys.argv[1]):
-        sys.exit("usage: harness/preland-lints <id>")
+    args = sys.argv[1:]
+    rebase_only = args[:1] == ["--rebase-only"]
+    if rebase_only:
+        args.pop(0)
+    if len(args) != 1 or not re.fullmatch(r"[A-Za-z0-9_./+-]+", args[0]):
+        sys.exit("usage: harness/preland-lints [--rebase-only] <id>")
     try:
-        sys.exit(main(sys.argv[1]))
+        sys.exit(main(args[0], rebase_only))
     except (OSError, ValueError, KeyError, TypeError, SyntaxError, subprocess.CalledProcessError) as error:
         sys.exit(report(2, "error", reason=str(error)))

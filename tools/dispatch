@@ -176,10 +176,10 @@ def start(slug, meta, argv, stdin=None):
             child = subprocess.Popen(argv, cwd=ROOT, stdin=subprocess.PIPE if stdin is not None else subprocess.DEVNULL,
                                      stdout=out, stderr=subprocess.STDOUT, start_new_session=True,
                                      env=dict(os.environ, NASHI_RUN_DIR=where))
-        if stdin is not None:
-            child.stdin.write(stdin.encode())
-            child.stdin.close()
         write_json(os.path.join(where, "meta.json"), dict(meta, pid=child.pid, started=int(time.time())))
+    if stdin is not None:
+        child.stdin.write(stdin.encode())
+        child.stdin.close()
     return child.pid
 
 
