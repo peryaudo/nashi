@@ -504,11 +504,14 @@ Probe IDs below are relative to `Foundation/URLCredential`.
 ## Not probed
 
 - Stable full XML for multiple error user-info entries and for challenges
-  carrying a response. The simulator runs disagreed, and the unstable probes
-  were discarded. To settle the layout, capture the keyed archive for a
-  challenge with an HTTP failure response and for an error with two string
-  entries, recording field order and shared objects. The same archive capture
-  is needed for a single URL or underlying error in user info. Nashi traps
+  carrying a response still needs oracle confirmation. Earlier simulator
+  runs disagreed and those captures were discarded. The new probes capture
+  the full XML for a minimal HTTP 401 alone and with a proposed credential
+  and error. The two-string fixture uses distinct keys and equal values so
+  that key and slot order and value reference sharing are visible. Two
+  separate fixtures capture a single URL or underlying error in user info.
+  Full XML retains the dictionary count position, slot traversal and object
+  references; the existing restore probes exercise decoding. Nashi traps
   when encoding these cases.
 - Whether `.permanent` or `.synchronizable` puts the credential in the keychain at creation:
   would need reading the keychain or `URLCredentialStorage`, which this area does not cover;
