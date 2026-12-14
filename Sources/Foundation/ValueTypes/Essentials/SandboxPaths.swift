@@ -1,37 +1,53 @@
 // SPDX-License-Identifier: Apache-2.0
 
 @preconcurrency import Glibc
+internal import NashiRuntime
 
 // Directory layout and domain ordering are documented in the SandboxDirectories memo.
 package enum SandboxPaths {
     package typealias Directory = FileManager.SearchPathDirectory
     package typealias Domain = FileManager.SearchPathDomainMask
 
-    private static let container: (root: URL, home: String) = {
+    private static let container: (home: String, standaloneRoot: URL?) = {
         let manager = FileManager.default
-        let parent = URL(filePath: String.temporaryDirectoryPath, directoryHint: .isDirectory)
-        let root = parent.appending(path: UUID().uuidString, directoryHint: .isDirectory)
-        let home = root.appending(path: "Containers/Data/Application/" + UUID().uuidString,
+        let configuredPath = Platform.getEnvSecure("NASHI_DATA_CONTAINER")
+        let temporaryRoot: URL?
+        let home: URL
+        if let configuredPath {
+            precondition(configuredPath.hasPrefix("/"), "NASHI_DATA_CONTAINER must be absolute")
+            temporaryRoot = nil
+            home = URL(filePath: configuredPath, directoryHint: .isDirectory)
+        } else {
+            let parent = URL(filePath: String.temporaryDirectoryPath, directoryHint: .isDirectory)
+            let root = parent.appending(component: UUID().uuidString, directoryHint: .isDirectory)
+            temporaryRoot = root
+            home = root.appending(path: "Containers/Data/Application/" + UUID().uuidString,
                                   directoryHint: .isDirectory)
+        }
         do {
-            try manager.createDirectory(at: root, withIntermediateDirectories: false,
-                                        attributes: [.posixPermissions: 0o700])
-            do {
-                for path in ["Documents", "Library/Caches", "Library/Preferences", "tmp", "SystemData"] {
-                    try manager.createDirectory(at: home.appending(path: path, directoryHint: .isDirectory),
-                                                withIntermediateDirectories: true,
-                                                attributes: [.posixPermissions: 0o755])
-                }
-            } catch {
-                try? manager.removeItem(at: root)
-                throw error
+            if let temporaryRoot {
+                try manager.createDirectory(at: temporaryRoot, withIntermediateDirectories: false,
+                                            attributes: [.posixPermissions: 0o700])
+            }
+            for path in ["Documents", "Library/Caches", "Library/Preferences", "tmp", "SystemData"] {
+                try manager.createDirectory(at: home.appending(path: path, directoryHint: .isDirectory),
+                                            withIntermediateDirectories: true,
+                                            attributes: [.posixPermissions: 0o755])
             }
         } catch {
             preconditionFailure("Unable to initialize the application data container: \(error)")
         }
-        atexit { try? FileManager.default.removeItem(at: SandboxPaths.container.root) }
-        return (root, home.path)
+        if temporaryRoot != nil {
+            atexit { SandboxPaths.cleanStandaloneContainer() }
+        }
+        return (home.path, temporaryRoot)
     }()
+
+    private static func cleanStandaloneContainer() {
+        if let root = container.standaloneRoot {
+            try? FileManager.default.removeItem(at: root)
+        }
+    }
 
     package static var home: String { container.home }
     static var temporary: String { home + "/tmp/" }
@@ -62,17 +78,18 @@ package enum SandboxPaths {
 
     private static func locations(for directory: Directory) -> Locations {
         let system = "/System"
-        let cryptex = "/System/Cryptexes/OS"
+        let app = "/System/Cryptexes/App/System"
+        let os = "/System/Cryptexes/OS/System"
         switch directory {
         case .applicationDirectory:
             return Locations("Applications", local: true, network: true,
-                             system: ["/Applications", system + "/Applications"],
-                             allDomainSystem: [cryptex + "/System/Applications", system + "/Applications"])
+                             system: ["/Applications", app + "/Applications"],
+                             allDomainSystem: [app + "/Applications", os + "/Applications"])
         case .adminApplicationDirectory:
             return Locations("Applications/Utilities", local: true, network: true,
-                             system: ["/Applications/Utilities", system + "/Applications/Utilities"],
-                             allDomainSystem: [cryptex + "/System/Applications/Utilities",
-                                               system + "/Applications/Utilities"])
+                             system: ["/Applications/Utilities", app + "/Applications/Utilities"],
+                             allDomainSystem: [app + "/Applications/Utilities",
+                                               os + "/Applications/Utilities"])
         case .developerApplicationDirectory:
             return Locations("Developer/Applications", local: true, network: true,
                              system: ["/Developer/Applications"], allDomainSystem: [])
@@ -84,23 +101,23 @@ package enum SandboxPaths {
                          "Applications/Demos"]
             return Locations(user: paths.map { "~/" + $0 }, local: paths.map { "/" + $0 },
                              network: paths.map { "/Network/" + $0 },
-                             system: paths.map { "/" + $0 } + paths.map { system + "/" + $0 },
-                             allDomainSystem: paths.map { cryptex + "/System/" + $0 }
-                                 + paths.map { system + "/" + $0 })
+                             system: paths.map { "/" + $0 } + paths.map { app + "/" + $0 },
+                             allDomainSystem: paths.map { app + "/" + $0 }
+                                 + paths.map { os + "/" + $0 })
         case .libraryDirectory:
             return Locations("Library", local: true, network: true,
-                             system: [system + "/Library", cryptex + "/System/Library"],
-                             allDomainSystem: ["/System/Cryptexes/App/System/Library",
-                                               cryptex + "/System/Library", system + "/Library"])
+                             system: [system + "/Library", app + "/Library"],
+                             allDomainSystem: [app + "/Library",
+                                               os + "/Library", system + "/Library"])
         case .developerDirectory:
             return Locations("Developer", local: true, network: true, system: ["/Developer"], allDomainSystem: [])
         case .allLibrariesDirectory:
             return Locations(user: ["~/Library", "~/Developer"], local: ["/Library", "/Developer"],
                              network: ["/Network/Library", "/Network/Developer"],
                              system: [system + "/Library", "/Developer",
-                                      cryptex + "/System/Library", system + "/Developer"],
-                             allDomainSystem: [cryptex + "/System/Library", cryptex + "/System/Developer",
-                                               system + "/Library", system + "/Developer",
+                                      app + "/Library", app + "/Developer"],
+                             allDomainSystem: [app + "/Library", app + "/Developer",
+                                               os + "/Library", os + "/Developer",
                                                system + "/Library", "/Developer"])
         case .userDirectory:
             return Locations(local: ["/Users"], network: ["/Network/Users"])
@@ -116,7 +133,7 @@ package enum SandboxPaths {
             return libraryLocations("Printers/PPDs", user: false, local: false)
         case .applicationSupportDirectory:
             return Locations("Library/Application Support", local: true, network: true,
-                             system: [system + "/Library/Application Support"], allDomainSystem: [])
+                             system: ["/Library/Application Support"], allDomainSystem: [])
         case .cachesDirectory:
             return Locations("Library/Caches", local: true, system: [system + "/Library/Caches"])
         case .autosavedInformationDirectory: return Locations("Library/Autosave Information")
@@ -136,10 +153,11 @@ package enum SandboxPaths {
     ) -> Locations {
         let path = "/Library/" + name
         let base = "/System" + path
-        let overlay = "/System/Cryptexes/OS/System" + path
+        let app = "/System/Cryptexes/App/System" + path
+        let os = "/System/Cryptexes/OS/System" + path
         return Locations(user: user ? ["~" + path] : [], local: local ? [path] : [],
                          network: network ? ["/Network" + path] : [],
-                         system: [base, overlay], allDomainSystem: ["/System/Cryptexes/App/System" + path, overlay, base])
+                         system: [base, app], allDomainSystem: [app, os, base])
     }
 
     package static func search(_ directory: Directory, in domain: Domain, expandTilde: Bool) -> [String] {
@@ -157,7 +175,7 @@ package enum SandboxPaths {
     }
 
     static func replacementDirectory(for reference: URL, using manager: FileManager) throws -> URL {
-        guard reference.isFileURL else { throw CocoaError(.fileReadUnsupportedScheme) }
+        guard reference.isFileURL else { unsupportedLookup() }
 
         var location = reference.path
         while !location.isEmpty, location != "/", !manager.fileExists(atPath: location) {
@@ -167,13 +185,16 @@ package enum SandboxPaths {
         let referenceVolume = try manager.attributesOfFileSystem(forPath: location)[.systemNumber] as? UInt
         let temporaryVolume = try manager.attributesOfFileSystem(forPath: temporaryDirectory.path)[.systemNumber] as? UInt
         guard let referenceVolume, referenceVolume == temporaryVolume else {
-            throw CocoaError.errorWithFilePath(.fileWriteNoPermission, location)
+            unsupportedLookup()
         }
 
         let directory = temporaryDirectory.appending(component: UUID().uuidString, directoryHint: .isDirectory)
-        try manager.createDirectory(at: directory, withIntermediateDirectories: false,
-                                    attributes: [.posixPermissions: 0o700])
+        try manager.createDirectory(at: directory, withIntermediateDirectories: false)
         return directory
+    }
+
+    static func unsupportedLookup() -> Never {
+        nashiUnimplemented("FileManager.url(for:in:appropriateFor:create:)")
     }
 
     static func systemLookup(_ directory: Directory) -> String? {

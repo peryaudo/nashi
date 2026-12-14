@@ -108,7 +108,7 @@ extension _FileManagerImpl {
         if shouldCreate {
             #if !FOUNDATION_FRAMEWORK
             guard url.path.hasPrefix(SandboxPaths.home + "/") else {
-                throw CocoaError.errorWithFilePath(.fileWriteNoPermission, url.path)
+                SandboxPaths.unsupportedLookup()
             }
             #endif
             #if FOUNDATION_FRAMEWORK

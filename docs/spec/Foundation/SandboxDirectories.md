@@ -196,7 +196,10 @@ for the ASCII path characters. It escapes semicolon as documented in [OSS]
 `Sources/FoundationEssentials/URL/URLParser.swift`.
 The shape of `H` itself is recorded as its last four components with UUIDs replaced, and the count
 of components replaced; the probe also records whether `H` starts with `/` and ends with `/`.
-The comparison on the target is therefore of the container's shape, not of its location.
+The comparison on the target is therefore of the container's shape, not of its location. The
+refreshed `url_home_parent` golden still retains the simulator host prefix above
+the app container. That probe needs an explicit device-root mask to compare
+the parent suffix across hosts.
 
 The oracle runs every probe three times in one container (`oracle/OracleHost/README.md`); the
 container keeps what an earlier run wrote. A probe that creates a directory therefore records
@@ -302,8 +305,10 @@ Crashes
 - U6. `user_name` and `full_user_name` record empty strings. `openstep_root`
   records `/`.
 - U7 and U8. The paired `urls_*` and `search_*` goldens give the full ordered table
-  for the public directories. Those goldens predate full outside-path recording and need
-  a rerun for the anchored components. User-domain results use a literal tilde when expansion is
+  for the public directories, including the refreshed absolute outside paths. For example,
+  `search_application` gives the system list rooted at `/Applications` and
+  `/System/Cryptexes/App/System/Applications`, and its all-domain list includes the
+  app and OS Cryptex paths in that order. User-domain results use a literal tilde when expansion is
   disabled. With expansion enabled the URL paths agree with the search strings.
   `search_allApplications`, `search_allLibraries` and `search_developer` show that
   the all-domains mask can select and order system results differently from the standalone
@@ -321,7 +326,10 @@ Crashes
   `create_caches` record mode 0755 for the pre-existing directories and the same URLs
   as the non-creating lookups.
 - U12. `lookup_itemReplacement` records code 256 when the reference is nil.
-  The new parent and same-volume records for a non-nil reference await the oracle.
+  `replacement_from_documents` and `replacement_from_temporary` record that two
+  calls with `create: false` each create an existing directory directly below
+  `~H/tmp`, on the reference volume, with different paths. The records do not
+  specify the generated names or file permissions.
 - U13. `lookup_document_allDomainsMask` returns the user document directory despite
   D7. `lookup_document_empty` and `lookup_desktop_networkDomainMask` throw code 256,
   with the latter contradicting the documented exception in D9.
@@ -355,7 +363,10 @@ leading tilde for U8 and replaces username components outside the home.
 
 ## Not probed
 
-- Cross-volume replacement-directory behavior (U12) needs another mounted volume.
+- Cross-volume replacement-directory behavior (U12) needs a reference on another
+  mounted volume. A non-file reference such as an HTTPS URL needs a separate
+  probe of the returned result, thrown error or process exit. Both routes are
+  unimplemented on the target until observed.
 
 - What `Documents/Inbox` holds and the rule that the app may not create files there (D3): it needs
   another app to hand over a file. Settled by: a document handed in by `open-url` or a share, which
@@ -368,23 +379,22 @@ leading tilde for U8 and replaces username components outside the home.
 - `trashDirectory` with an `appropriateFor` URL (D17): U7 and U10
   record the plain lookups only. Probe a reference inside the sandbox to see whether
   this lookup throws the same file-read error as the nil reference.
-- The masks and paths are compared after redaction. The outer path components and
-  exact equality across masks are unresolved. A probe can record equality between
-  each standalone domain's paths and the all-domain results without recording the
-  unmasked system paths. Cross-mask lookups other than the recorded masks use the
-  selected public domains in their documented order.
-- Creation outside the data container has no oracle record. The target returns a
-  permission error for outside creation. A probe can request creation for a local-
-  or system-domain path and record the error or the resulting URL.
+- Cross-mask lookups other than the recorded masks use the selected public domains
+  in their documented order. A probe can compare the order and path equality for
+  each combination of the public domain bits.
+- Creation outside the data container is unimplemented pending an oracle record.
+  A probe can request creation for a local- or system-domain path and record the
+  error, resulting URL or process exit.
 
 ## Notes for the target
 
-- The current target creates a process-local data container below the platform
-  temporary root and removes it on normal exit. The on-disk layout is shared by
-  the Foundation lookup APIs. A launcher-managed persistent sandbox as described
-  by `nashi fs path` (PROMPT.md §8.1) remains future integration.
-- The logical system and network paths must match the anchored component records and ordering.
-  The anchored records need fresh simulator goldens before target paths can be verified.
+- The Foundation lookup APIs share the data container identified by the absolute
+  `NASHI_DATA_CONTAINER` path when supplied. Foundation leaves this directory on
+  disk after exit. Standalone processes without this setting use a disposable
+  container below the platform temporary root. Launcher allocation and reuse
+  through `nashi fs path` (PROMPT.md §8.1) are queued as `Foundation/PersistentSandbox`.
+- The system and network path table uses the components and ordering in the
+  refreshed `search_*`, `urls_*` and `lookup_*` goldens.
 - Nashi has no application-group entitlements. All app-group lookup requests
   follow the unentitled behavior recorded in U14.
 
@@ -394,3 +404,14 @@ Before the outside-path and replacement-directory probe updates, after the simul
 refreshed the goldens for the portable recorder,
 `make conform FILTER=Foundation/SandboxDirectories` reported 177/177 public
 probes passing on the Nashi target and 10/10 regression cases passing.
+
+With the refreshed outside-path and replacement-directory goldens,
+`make conform FILTER=Foundation/SandboxDirectories` reported 178/179 public
+probes and 10/10 regression cases passing. Both replacement-directory probes
+passed. The sole failure was `url_home_parent`, whose golden still includes the
+simulator host's installation prefix.
+
+In a configured-container smoke check, the target passed `home_directories`
+and `home_shape` in separate launches using the same `NASHI_DATA_CONTAINER`.
+Files written to Documents and Library/Preferences between launches remained
+readable after the second launch exited.

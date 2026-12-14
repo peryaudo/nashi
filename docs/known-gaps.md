@@ -149,12 +149,19 @@ Public probes whose golden the toolchain's Foundation does not match on Linux (F
 - 2026-12-14 `Foundation/FileManager` ([package classification](spec/Foundation/FileManager.md#package-classification)): `URLResourceValues.isPackage` and `FileManager.DirectoryEnumerationOptions.skipsPackageDescendants` use the package extensions recorded in the area's oracle goldens. The simulator may declare package types that Apple's documentation does not list and the goldens do not record. For those extensions, Nashi reports false and visits directory children. The Nashi target also lacks the running app's `Info.plist` package declarations.
 - 2026-12-14 `Foundation/FileManager` ([scope](spec/Foundation/FileManager.md#scope)): the entries of `URLResourceKey` and `URLResourceValues` (the types, `isPackageKey`, `isPackage`, the key's conformances) carry the area `Foundation/URLResourceValues`. No line of `BACKLOG.md` names that area, and it is not listed. The two types' other documented members are not transcribed (`membersTranscribed` false), and the target lacks them.
 
-- `Foundation/SandboxDirectories` (replacement directories). The simulator's
-  three runs disagreed for `replacement_documents` and `replacement_tmp`.
-  Both probes were discarded under §7.2. Stable replacement coverage is queued
-  as `Foundation/SandboxReplacementProbe`. The target supports creating a
-  replacement directory on the sandbox volume. Its placement with a non-nil
-  reference still needs oracle verification.
+- `Foundation/SandboxDirectories`: `replacement_from_documents` and
+  `replacement_from_temporary` have stable same-volume oracle records and supersede
+  the discarded `replacement_documents` and `replacement_tmp`. Non-file URLs and
+  cross-volume references still need oracle coverage.
+- `Foundation/SandboxDirectories`: a configured `NASHI_DATA_CONTAINER` is
+  preserved across process exits. Automatic allocation and reuse by the app
+  launcher, including `nashi fs path`, is queued as `Foundation/PersistentSandbox`.
+  Standalone processes without a configured container use disposable storage.
+- `Foundation/SandboxDirectories/url_home_parent` retains the simulator host's
+  account and install prefix in its refreshed golden. The parent-path recorder
+  needs to mask the simulator device root and retain the app-container suffix
+  so it can compare the layout on Linux.
+
 
 ## Foundation/ProcessInfo
 
