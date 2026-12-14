@@ -111,7 +111,7 @@ Entries of `api-docs/Foundation.json` with `"area": "Foundation/LocalizedStrings
 - When the key is not found: if `value` is `nil` or empty the answer is `key`; otherwise it is
   `value`. (The page also covers a `nil` key, which the Swift signature cannot pass.)
 - The user default `NSShowNonLocalizedStrings`, when true, makes a missed lookup log a message and
-  answer the key in upper case. Probes never set it.
+  answer the key in upper case. The diagnostic probe enables it for one lookup and restores the prior app setting.
 
 ### `NSLocalizedString` [NSL]
 
@@ -319,6 +319,15 @@ by the probe (see "Means of observation"); the oracle's language is English.
   tables. Record the translation to distinguish exact regional selection from language or
   development-region fallback.
 
+- U-K follow-up: With `NSShowNonLocalizedStrings` enabled, look up an absent key with
+  fallback `default`. Record the returned string and whether standard error contains the key
+  during the lookup. A diagnostic delivered only to another logging sink is outside this
+  observation.
+- U-G follow-up: Give `count` distinct translations in `fr-CA.lproj/Localizable.strings`
+  and `Base.lproj/Localizable.stringsdict`. Resolve a resource for fr-CA and record the
+  raw result and its formatting with fr-CA locale and integer argument 2. These values
+  distinguish selection of the regional text from selection and expansion of the Base rule.
+
 ## Means of observation
 
 Probes make their bundles below a fresh directory of their own under
@@ -422,11 +431,6 @@ depend on the simulator installation.
 
 ## Not probed
 
-- With `NSShowNonLocalizedStrings` true, look up the missing key `missing` with fallback
-  `default` and record the return value and whether a diagnostic is emitted.
-- Put `count` in `fr-CA.lproj/Localizable.strings` and a plural rule for the same key in
-  `Base.lproj/Localizable.stringsdict`. Resolve a resource for fr-CA and record the raw
-  string and its formatted result with integer argument 2.
 - Interpolated arguments remain outside the documented API surface. See docs/known-gaps.md.
 
 ## Implementation status
