@@ -200,6 +200,8 @@ def codex_command(role, front, schema_file, answer_file, session=None, *, cwd=RO
             command += ["--add-dir", writable]
     if session:
         command += ["resume"]
+    # Use direct shell tools so the long-run judge can verify individual command results.
+    command += ["--disable", "code_mode", "--disable", "code_mode_only"]
     command += ["-m", front["model"], "--json", "-o", answer_file,
                 "--dangerously-bypass-hook-trust", "-c", hook]
     if listener is not None:
@@ -889,8 +891,6 @@ def run_long_run_check(scratch):
           LongRunDiagnostics() as diagnostics):
         command = codex_command(role, front, schema_file, os.path.join(tmp, "answer-0"), cwd=scratch,
                                 listener=listener)
-        # The exec JSON stream must expose individual shell commands for the judge.
-        command += ["--disable", "code_mode", "--disable", "code_mode_only"]
         cleanup = {}
         try:
             done, _, _ = run_session(command, task, role, cleanup, time.monotonic() + min(STEP_CAP_S, 200),

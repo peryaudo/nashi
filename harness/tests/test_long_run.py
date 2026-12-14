@@ -78,6 +78,7 @@ mode, case, script, repo = (os.environ[k] for k in
                           ("NASHI_CODEX_SANDBOX", "TEST_CASE", "TEST_LONG_RUN", "TEST_REPO"))
 assert ("-s" in args) == (mode == "on"), args
 assert ("--dangerously-bypass-approvals-and-sandbox" in args) == (mode == "off"), args
+assert [args[i + 1] for i, arg in enumerate(args) if arg == "--disable"] == ["code_mode", "code_mode_only"]
 prompt = sys.stdin.read()
 
 def run(*argv):
