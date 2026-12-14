@@ -35,6 +35,19 @@ takes nothing from it.
 None yet. No golden of this area exists. Every point below is either stated by the documentation
 or is open ("Unspecified: confirm with a probe"). No sentence of this memo is an oracle answer.
 
+### Probe coverage
+
+Compile probes check the declared types, conformances, initializers, methods, properties and
+client callback signatures. The runtime probes cover the observations in U1–U8 and U10–U14 that
+can be made with direct calls and a request-based initializer. The task overloads and the client
+callbacks have compile coverage here. Loading-system behavior, task-based initialization behavior
+and a non-nil cached response are deferred as described under "Not probed".
+
+The holdout samples duplicate registration, inherited request admission and canonicalization,
+cache equivalence, property identity, copying, mutation, removal and secure archiving,
+request-based initialization, inherited cancellation, description, equality and storage-policy
+raw values. The public probes cover the same behaviors with independent inputs.
+
 ## Scope
 
 - In scope, declared under `Sources/Foundation/URLProtocol/`:
