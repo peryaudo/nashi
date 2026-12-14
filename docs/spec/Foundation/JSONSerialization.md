@@ -105,6 +105,9 @@ Each item cites the public golden under `conformance/goldens/Foundation/JSONSeri
   `allKeys` order (`w4_order_in_array`).
 - The round trip of JSON `null` inside an array is recorded by Z8 of `Foundation/NSSet`; the
   write gives `[null]`.
+- The SortDescriptor coding fixture uses the default data entry points with a nested
+  dictionary and scalar members (`Foundation/SortDescriptor/decode_reject_descriptor`).
+  The fixture reads those members independently of dictionary order.
 
 ## Oracle answers for U1–U32
 
