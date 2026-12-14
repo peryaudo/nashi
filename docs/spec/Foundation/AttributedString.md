@@ -291,10 +291,12 @@ subscript, `insert(_:at:)` or `index(_:offsetBy…:)`; a range of one string use
 unrelated string; `index(afterCharacter: endIndex)`. Each needs a bounding probe that stays inside
 the bounds and returns normally.
 
-The public boundary probes slice at the empty range at `endIndex`, offset by exactly the
-character count, and step forward from the final character. See `d11_slice_at_end`,
-`d16_index_character_offset_to_end` and `d16_index_character_after_last`. Insertion at
-`endIndex` is already covered by `d19_insert_end`.
+The public boundary probes record that slicing at the empty range at `endIndex` gives
+empty text with both bounds equal to the original `endIndex` (`d11_slice_at_end`).
+Offsetting from `startIndex` by exactly the character count
+(`d16_index_character_offset_to_end`) and stepping forward from the final character
+(`d16_index_character_after_last`) both reach `endIndex`. Insertion at `endIndex` is
+covered by `d19_insert_end`.
 
 ## Markdown
 
