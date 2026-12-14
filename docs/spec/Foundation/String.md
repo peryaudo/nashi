@@ -234,7 +234,7 @@ the category-based sets.
 | E13, E14, E15, X13, X21, "Shift JIS `data(using:)` of half-width katakana ...", "Shift JIS voicing marks", "Split bounds, Japanese marks ...", "Japanese voicing runs", "Japanese EUC slices": Shift JIS and Japanese EUC bytes in both directions, code sets 2 and 3, lossy substitutions | G | ICU converters (ADR-0134). `StringJapaneseTables.swift` is removed under ADR-0156; where ICU differs, the difference is a known gap |
 | E17 `forcedOrdering` with a locale | A as an option ([CmpOpt]); G for the order it gives | ICU collation |
 | X1 an out-of-range `padding` argument traps | A | [pad] names an exception |
-| X2, Y11, Y16 non-lossy ASCII escape widths and receiver dispatch | G | swift-foundation gives both overloads the same ASCII conversion |
+| X2, Y11, Y16 non-lossy ASCII escape widths and receiver dispatch | G | swift-corelibs-foundation supplies the query escape widths; swift-foundation supplies the data conversion |
 | X6 `localized` enumeration | A | [EnumOpt] |
 | X7, Y3 `newlines` | A | the `newlines` page above |
 | Y5, Y6 `alphanumerics`, `letters` and `punctuationCharacters` beyond their categories | G | Unicode version of the general categories |
@@ -1744,11 +1744,13 @@ The unlocalized comparison and percent-encoding files live under `ThirdParty/swi
   data conversion and shares it across String and StringProtocol receivers.
   The simulator's ISO Latin 1 queries accept `"e\u{301}"` and count one byte
   (`canBeConverted_decomposed`, `lengthOfBytes_decomposed`), consistent with
-  composing the base and mark before counting.
+  composing the base and mark before counting. The target retries a failed
+  strict ISO Latin 1 query with ICU canonical composition.
   For non-lossy ASCII, the simulator reports `"\u{3042}\u{1F600}"` as convertible
   (`canBeConverted_non_lossy_ascii`). A separate receiver probe records a byte
   count of 25 for a mixed string whose concrete `String.data(using:)` returns
-  nil with strict conversion (`lengthOfBytes_non_lossy_ascii_receivers`).
+  nil with strict conversion (`lengthOfBytes_non_lossy_ascii_receivers`). The
+  queries use the Core Foundation escape representation described in X2.
   ICU supplies Windows Latin 1, Mac OS Roman, Shift JIS and Japanese EUC.
   Windows Latin 1 decoding uses the shared strict ICU-backed decoder.
   The latter two report maximum widths of two and three bytes respectively.

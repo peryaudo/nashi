@@ -9,7 +9,8 @@
 // `Sources/CoreFoundation/CFStringTransform.c` (transliterator names),
 // `Sources/CoreFoundation/CFUniChar.c` (newlines),
 // `Sources/CoreFoundation/CFString.c` (padding, folding, normalization and formatting),
-// `Sources/CoreFoundation/CFStringUtilities.c` (localized comparison).
+// `Sources/CoreFoundation/CFStringUtilities.c` (localized comparison),
+// `Sources/CoreFoundation/CFStringEncodings.c` (non-lossy ASCII escape widths).
 // Changed by Nashi to use Swift code unit arrays, the module's comparison flags
 // and the ICU services of StringICU.swift.
 
@@ -121,16 +122,29 @@ extension StringProtocol {
         return String(decoding: result, as: UTF16.self)
     }
 
+    /// __CFStringEncodeByteStream counts escapes separately for each UTF-16 unit.
+    func nonLossyASCIILength() -> Int {
+        utf16.reduce(0) { length, unit in
+            switch unit {
+            case 0x5C: return length + 2
+            case 0x20...0x7E, 0x09, 0x0A, 0x0D: return length + 1
+            case 0...0xFF: return length + 4
+            default: return length + 6
+            }
+        }
+    }
+
     /// CFStringGetMaximumSizeForEncoding: the length in code units times 3 for UTF-8, 2 for
     /// UTF-16 and Shift JIS (maximumLengthOfBytes_shift_jis), 3 for Japanese EUC
-    /// (maximumLengthOfBytes_euc_jp), 4 for UTF-32, and 1 for single-byte encodings.
+    /// (maximumLengthOfBytes_euc_jp), 4 for UTF-32, 6 for non-lossy ASCII, and 1 for single-byte encodings.
     public func maximumLengthOfBytes(using encoding: String.Encoding) -> Int {
         let count = utf16.count
         switch StringConversion(encoding, for: "StringProtocol.maximumLengthOfBytes(using:)") {
         case .standard(.utf8): return count * 3
         case .standard(.utf16): return count * 2
         case .standard(.utf32): return count * 4
-        case .standard, .nonLossyASCII: return count
+        case .standard: return count
+        case .nonLossyASCII: return count * 6
         case .legacy(let encoding): return count * encoding.maximumBytesPerUnit
         }
     }

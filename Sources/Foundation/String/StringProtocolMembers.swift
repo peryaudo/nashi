@@ -192,15 +192,29 @@ extension StringProtocol {
 
     public func lengthOfBytes(using encoding: String.Encoding) -> Int {
         let conversion = StringConversion(encoding, for: "StringProtocol.lengthOfBytes(using:)")
-        return conversion.encode(nashiUnits, lossy: false, external: false)?.count ?? 0
+        if case .nonLossyASCII = conversion {
+            return nonLossyASCIILength()
+        }
+        return strictByteCount(using: conversion) ?? 0
     }
 
     public func canBeConverted(to encoding: String.Encoding) -> Bool {
         let conversion = StringConversion(encoding, for: "StringProtocol.canBeConverted(to:)")
         switch conversion {
-        case .standard(.utf8): return true
-        default: return conversion.encode(nashiUnits, lossy: false, external: false) != nil
+        case .standard(.utf8), .nonLossyASCII: return true
+        default: return strictByteCount(using: conversion) != nil
         }
+    }
+
+    private func strictByteCount(using conversion: StringConversion) -> Int? {
+        if let bytes = conversion.encode(nashiUnits, lossy: false, external: false) {
+            return bytes.count
+        }
+        if case .standard(.latin1) = conversion {
+            let composed = precomposedStringWithCanonicalMapping
+            return conversion.encode(Array(composed.utf16), lossy: false, external: false)?.count
+        }
+        return nil
     }
 
     public func appending(_ other: some StringProtocol) -> String {
