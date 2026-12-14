@@ -222,16 +222,20 @@ Storage policy (D-policy and its case pages)
     one process, first with `[fr-CA, en-GB]` and then with `[ja-JP, en-GB]`. Both calls
     canonicalize newly constructed requests for the same URL.
 
-  Compare the two fresh-process headers to test the effect of the second preference.
-  Compare the Japanese pair's fresh-process header with the second header from the switch
-  probe to test whether prior French canonicalization affects the result. These results
-  are pending.
+  The two fresh-case goldens record `ja` and confirm that the effective lists differ by
+  the presence of `en-GB`. The switch golden records `ja` on both calls, including the
+  first call with effective preferences `[fr-CA, en-GB]`. That differs from
+  `canonical_accept_language_short`, which records `fr-CA,fr;q=0.9` with those preferences.
+  Likewise, `canonical_accept_language_short_ja` records `fr-CA,fr;q=0.9` with the same
+  preferences for which the fresh-pair golden records `ja`. The switch result does not
+  establish whether a French header produced earlier in the process survives the switch,
+  since its first recorded header was already Japanese.
 
   The target uses the standard `UserDefaults` volatile argument domain's `AppleLanguages`
   override for `Locale.preferredLanguages`. This lets the explicit-list probes use the
   same preference fixture as the simulator.
-  Target conformance matches the two French-first explicit lists. The three Japanese-first
-  cases all produce `ja-JP,ja;q=0.9` on the target.
+  The target computes the header from the effective list at each call. The oracle records
+  above do not establish a rule for header lifetime or when to omit a regional subtag.
   `canonical_explicit_accept` records that an explicit `Accept: application/json` survives
   canonicalization.
 - U4. `equivalence_identical`, `equivalence_method`, `equivalence_header`, `equivalence_body` and
@@ -328,9 +332,9 @@ Additional direct-call cases remain unprobed.
   preferred language and adds its primary subtag at weight 0.9 for a compound tag. This follows
   the form observed for `canonical_accept_language_short`. When the preferred list is empty,
   canonicalization leaves the header absent. The oracle sometimes reduces `ja-JP` to `ja`, and
-  the short Japanese-first probe records a French header. The follow-up probes in U3 test
-  the effect of an earlier canonicalization. Script tags and additional regional tags are
-  needed to determine when the exact tag is kept.
+  the short Japanese-first probe records a French header. The follow-up results in U3
+  leave the effect of an earlier canonicalization open. Script tags and additional
+  regional tags are needed to determine when the exact tag is kept.
 - Base canonicalization of a request with a custom scheme. The implementation applies the
   observed defaults only to HTTP and HTTPS.
 - Base cache equivalence for nil URLs and escapes in paths, queries or hosts. Normalization is
