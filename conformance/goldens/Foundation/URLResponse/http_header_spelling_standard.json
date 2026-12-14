@@ -1,0 +1,733 @@
+{
+  "probe": "Foundation/URLResponse/http_header_spelling_standard",
+  "records": [
+    {
+      "key": "accept-charset",
+      "kind": "value",
+      "value": ["accept-charset"]
+    },
+    {
+      "key": "ACCEPT-CHARSET",
+      "kind": "value",
+      "value": ["ACCEPT-CHARSET"]
+    },
+    {
+      "key": "accept-encoding",
+      "kind": "value",
+      "value": ["Accept-Encoding"]
+    },
+    {
+      "key": "ACCEPT-ENCODING",
+      "kind": "value",
+      "value": ["Accept-Encoding"]
+    },
+    {
+      "key": "accept-language",
+      "kind": "value",
+      "value": ["Accept-Language"]
+    },
+    {
+      "key": "ACCEPT-LANGUAGE",
+      "kind": "value",
+      "value": ["Accept-Language"]
+    },
+    {
+      "key": "accept-patch",
+      "kind": "value",
+      "value": ["accept-patch"]
+    },
+    {
+      "key": "ACCEPT-PATCH",
+      "kind": "value",
+      "value": ["ACCEPT-PATCH"]
+    },
+    {
+      "key": "accept-post",
+      "kind": "value",
+      "value": ["accept-post"]
+    },
+    {
+      "key": "ACCEPT-POST",
+      "kind": "value",
+      "value": ["ACCEPT-POST"]
+    },
+    {
+      "key": "accept-ranges",
+      "kind": "value",
+      "value": ["Accept-Ranges"]
+    },
+    {
+      "key": "ACCEPT-RANGES",
+      "kind": "value",
+      "value": ["Accept-Ranges"]
+    },
+    {
+      "key": "access-control-allow-credentials",
+      "kind": "value",
+      "value": ["access-control-allow-credentials"]
+    },
+    {
+      "key": "ACCESS-CONTROL-ALLOW-CREDENTIALS",
+      "kind": "value",
+      "value": ["ACCESS-CONTROL-ALLOW-CREDENTIALS"]
+    },
+    {
+      "key": "access-control-allow-headers",
+      "kind": "value",
+      "value": ["access-control-allow-headers"]
+    },
+    {
+      "key": "ACCESS-CONTROL-ALLOW-HEADERS",
+      "kind": "value",
+      "value": ["ACCESS-CONTROL-ALLOW-HEADERS"]
+    },
+    {
+      "key": "access-control-allow-methods",
+      "kind": "value",
+      "value": ["access-control-allow-methods"]
+    },
+    {
+      "key": "ACCESS-CONTROL-ALLOW-METHODS",
+      "kind": "value",
+      "value": ["ACCESS-CONTROL-ALLOW-METHODS"]
+    },
+    {
+      "key": "access-control-allow-origin",
+      "kind": "value",
+      "value": ["Access-Control-Allow-Origin"]
+    },
+    {
+      "key": "ACCESS-CONTROL-ALLOW-ORIGIN",
+      "kind": "value",
+      "value": ["Access-Control-Allow-Origin"]
+    },
+    {
+      "key": "access-control-expose-headers",
+      "kind": "value",
+      "value": ["access-control-expose-headers"]
+    },
+    {
+      "key": "ACCESS-CONTROL-EXPOSE-HEADERS",
+      "kind": "value",
+      "value": ["ACCESS-CONTROL-EXPOSE-HEADERS"]
+    },
+    {
+      "key": "access-control-max-age",
+      "kind": "value",
+      "value": ["access-control-max-age"]
+    },
+    {
+      "key": "ACCESS-CONTROL-MAX-AGE",
+      "kind": "value",
+      "value": ["ACCESS-CONTROL-MAX-AGE"]
+    },
+    {
+      "key": "access-control-request-headers",
+      "kind": "value",
+      "value": ["access-control-request-headers"]
+    },
+    {
+      "key": "ACCESS-CONTROL-REQUEST-HEADERS",
+      "kind": "value",
+      "value": ["ACCESS-CONTROL-REQUEST-HEADERS"]
+    },
+    {
+      "key": "access-control-request-method",
+      "kind": "value",
+      "value": ["access-control-request-method"]
+    },
+    {
+      "key": "ACCESS-CONTROL-REQUEST-METHOD",
+      "kind": "value",
+      "value": ["ACCESS-CONTROL-REQUEST-METHOD"]
+    },
+    {
+      "key": "alt-svc",
+      "kind": "value",
+      "value": ["Alt-Svc"]
+    },
+    {
+      "key": "ALT-SVC",
+      "kind": "value",
+      "value": ["Alt-Svc"]
+    },
+    {
+      "key": "authorization",
+      "kind": "value",
+      "value": ["Authorization"]
+    },
+    {
+      "key": "AUTHORIZATION",
+      "kind": "value",
+      "value": ["Authorization"]
+    },
+    {
+      "key": "cache-control",
+      "kind": "value",
+      "value": ["Cache-Control"]
+    },
+    {
+      "key": "CACHE-CONTROL",
+      "kind": "value",
+      "value": ["Cache-Control"]
+    },
+    {
+      "key": "clear-site-data",
+      "kind": "value",
+      "value": ["clear-site-data"]
+    },
+    {
+      "key": "CLEAR-SITE-DATA",
+      "kind": "value",
+      "value": ["CLEAR-SITE-DATA"]
+    },
+    {
+      "key": "content-digest",
+      "kind": "value",
+      "value": ["content-digest"]
+    },
+    {
+      "key": "CONTENT-DIGEST",
+      "kind": "value",
+      "value": ["CONTENT-DIGEST"]
+    },
+    {
+      "key": "content-location",
+      "kind": "value",
+      "value": ["Content-Location"]
+    },
+    {
+      "key": "CONTENT-LOCATION",
+      "kind": "value",
+      "value": ["Content-Location"]
+    },
+    {
+      "key": "content-md5",
+      "kind": "value",
+      "value": ["content-md5"]
+    },
+    {
+      "key": "CONTENT-MD5",
+      "kind": "value",
+      "value": ["CONTENT-MD5"]
+    },
+    {
+      "key": "content-range",
+      "kind": "value",
+      "value": ["content-range"]
+    },
+    {
+      "key": "CONTENT-RANGE",
+      "kind": "value",
+      "value": ["CONTENT-RANGE"]
+    },
+    {
+      "key": "content-security-policy",
+      "kind": "value",
+      "value": ["content-security-policy"]
+    },
+    {
+      "key": "CONTENT-SECURITY-POLICY",
+      "kind": "value",
+      "value": ["CONTENT-SECURITY-POLICY"]
+    },
+    {
+      "key": "content-security-policy-report-only",
+      "kind": "value",
+      "value": ["content-security-policy-report-only"]
+    },
+    {
+      "key": "CONTENT-SECURITY-POLICY-REPORT-ONLY",
+      "kind": "value",
+      "value": ["CONTENT-SECURITY-POLICY-REPORT-ONLY"]
+    },
+    {
+      "key": "cookie",
+      "kind": "value",
+      "value": ["Cookie"]
+    },
+    {
+      "key": "COOKIE",
+      "kind": "value",
+      "value": ["Cookie"]
+    },
+    {
+      "key": "cross-origin-embedder-policy",
+      "kind": "value",
+      "value": ["cross-origin-embedder-policy"]
+    },
+    {
+      "key": "CROSS-ORIGIN-EMBEDDER-POLICY",
+      "kind": "value",
+      "value": ["CROSS-ORIGIN-EMBEDDER-POLICY"]
+    },
+    {
+      "key": "cross-origin-opener-policy",
+      "kind": "value",
+      "value": ["cross-origin-opener-policy"]
+    },
+    {
+      "key": "CROSS-ORIGIN-OPENER-POLICY",
+      "kind": "value",
+      "value": ["CROSS-ORIGIN-OPENER-POLICY"]
+    },
+    {
+      "key": "cross-origin-resource-policy",
+      "kind": "value",
+      "value": ["cross-origin-resource-policy"]
+    },
+    {
+      "key": "CROSS-ORIGIN-RESOURCE-POLICY",
+      "kind": "value",
+      "value": ["CROSS-ORIGIN-RESOURCE-POLICY"]
+    },
+    {
+      "key": "digest",
+      "kind": "value",
+      "value": ["digest"]
+    },
+    {
+      "key": "DIGEST",
+      "kind": "value",
+      "value": ["DIGEST"]
+    },
+    {
+      "key": "etag",
+      "kind": "value",
+      "value": ["Etag"]
+    },
+    {
+      "key": "ETAG",
+      "kind": "value",
+      "value": ["Etag"]
+    },
+    {
+      "key": "expect",
+      "kind": "value",
+      "value": ["Expect"]
+    },
+    {
+      "key": "EXPECT",
+      "kind": "value",
+      "value": ["Expect"]
+    },
+    {
+      "key": "forwarded",
+      "kind": "value",
+      "value": ["forwarded"]
+    },
+    {
+      "key": "FORWARDED",
+      "kind": "value",
+      "value": ["FORWARDED"]
+    },
+    {
+      "key": "from",
+      "kind": "value",
+      "value": ["from"]
+    },
+    {
+      "key": "FROM",
+      "kind": "value",
+      "value": ["FROM"]
+    },
+    {
+      "key": "if-match",
+      "kind": "value",
+      "value": ["if-match"]
+    },
+    {
+      "key": "IF-MATCH",
+      "kind": "value",
+      "value": ["IF-MATCH"]
+    },
+    {
+      "key": "if-modified-since",
+      "kind": "value",
+      "value": ["If-Modified-Since"]
+    },
+    {
+      "key": "IF-MODIFIED-SINCE",
+      "kind": "value",
+      "value": ["If-Modified-Since"]
+    },
+    {
+      "key": "if-none-match",
+      "kind": "value",
+      "value": ["If-None-Match"]
+    },
+    {
+      "key": "IF-NONE-MATCH",
+      "kind": "value",
+      "value": ["If-None-Match"]
+    },
+    {
+      "key": "if-range",
+      "kind": "value",
+      "value": ["If-Range"]
+    },
+    {
+      "key": "IF-RANGE",
+      "kind": "value",
+      "value": ["If-Range"]
+    },
+    {
+      "key": "if-unmodified-since",
+      "kind": "value",
+      "value": ["if-unmodified-since"]
+    },
+    {
+      "key": "IF-UNMODIFIED-SINCE",
+      "kind": "value",
+      "value": ["IF-UNMODIFIED-SINCE"]
+    },
+    {
+      "key": "keep-alive",
+      "kind": "value",
+      "value": ["Keep-Alive"]
+    },
+    {
+      "key": "KEEP-ALIVE",
+      "kind": "value",
+      "value": ["Keep-Alive"]
+    },
+    {
+      "key": "last-modified",
+      "kind": "value",
+      "value": ["Last-Modified"]
+    },
+    {
+      "key": "LAST-MODIFIED",
+      "kind": "value",
+      "value": ["Last-Modified"]
+    },
+    {
+      "key": "link",
+      "kind": "value",
+      "value": ["Link"]
+    },
+    {
+      "key": "LINK",
+      "kind": "value",
+      "value": ["Link"]
+    },
+    {
+      "key": "max-forwards",
+      "kind": "value",
+      "value": ["max-forwards"]
+    },
+    {
+      "key": "MAX-FORWARDS",
+      "kind": "value",
+      "value": ["MAX-FORWARDS"]
+    },
+    {
+      "key": "origin",
+      "kind": "value",
+      "value": ["Origin"]
+    },
+    {
+      "key": "ORIGIN",
+      "kind": "value",
+      "value": ["Origin"]
+    },
+    {
+      "key": "permissions-policy",
+      "kind": "value",
+      "value": ["permissions-policy"]
+    },
+    {
+      "key": "PERMISSIONS-POLICY",
+      "kind": "value",
+      "value": ["PERMISSIONS-POLICY"]
+    },
+    {
+      "key": "priority",
+      "kind": "value",
+      "value": ["Priority"]
+    },
+    {
+      "key": "PRIORITY",
+      "kind": "value",
+      "value": ["Priority"]
+    },
+    {
+      "key": "proxy-authenticate",
+      "kind": "value",
+      "value": ["Proxy-Authenticate"]
+    },
+    {
+      "key": "PROXY-AUTHENTICATE",
+      "kind": "value",
+      "value": ["Proxy-Authenticate"]
+    },
+    {
+      "key": "proxy-authorization",
+      "kind": "value",
+      "value": ["Proxy-Authorization"]
+    },
+    {
+      "key": "PROXY-AUTHORIZATION",
+      "kind": "value",
+      "value": ["Proxy-Authorization"]
+    },
+    {
+      "key": "range",
+      "kind": "value",
+      "value": ["Range"]
+    },
+    {
+      "key": "RANGE",
+      "kind": "value",
+      "value": ["Range"]
+    },
+    {
+      "key": "referer",
+      "kind": "value",
+      "value": ["Referer"]
+    },
+    {
+      "key": "REFERER",
+      "kind": "value",
+      "value": ["Referer"]
+    },
+    {
+      "key": "referrer-policy",
+      "kind": "value",
+      "value": ["referrer-policy"]
+    },
+    {
+      "key": "REFERRER-POLICY",
+      "kind": "value",
+      "value": ["REFERRER-POLICY"]
+    },
+    {
+      "key": "refresh",
+      "kind": "value",
+      "value": ["refresh"]
+    },
+    {
+      "key": "REFRESH",
+      "kind": "value",
+      "value": ["REFRESH"]
+    },
+    {
+      "key": "retry-after",
+      "kind": "value",
+      "value": ["retry-after"]
+    },
+    {
+      "key": "RETRY-AFTER",
+      "kind": "value",
+      "value": ["RETRY-AFTER"]
+    },
+    {
+      "key": "sec-fetch-dest",
+      "kind": "value",
+      "value": ["sec-fetch-dest"]
+    },
+    {
+      "key": "SEC-FETCH-DEST",
+      "kind": "value",
+      "value": ["SEC-FETCH-DEST"]
+    },
+    {
+      "key": "sec-fetch-mode",
+      "kind": "value",
+      "value": ["sec-fetch-mode"]
+    },
+    {
+      "key": "SEC-FETCH-MODE",
+      "kind": "value",
+      "value": ["SEC-FETCH-MODE"]
+    },
+    {
+      "key": "sec-fetch-site",
+      "kind": "value",
+      "value": ["sec-fetch-site"]
+    },
+    {
+      "key": "SEC-FETCH-SITE",
+      "kind": "value",
+      "value": ["SEC-FETCH-SITE"]
+    },
+    {
+      "key": "sec-fetch-user",
+      "kind": "value",
+      "value": ["sec-fetch-user"]
+    },
+    {
+      "key": "SEC-FETCH-USER",
+      "kind": "value",
+      "value": ["SEC-FETCH-USER"]
+    },
+    {
+      "key": "sec-websocket-accept",
+      "kind": "value",
+      "value": ["Sec-WebSocket-Accept"]
+    },
+    {
+      "key": "SEC-WEBSOCKET-ACCEPT",
+      "kind": "value",
+      "value": ["Sec-WebSocket-Accept"]
+    },
+    {
+      "key": "sec-websocket-extensions",
+      "kind": "value",
+      "value": ["Sec-WebSocket-Extensions"]
+    },
+    {
+      "key": "SEC-WEBSOCKET-EXTENSIONS",
+      "kind": "value",
+      "value": ["Sec-WebSocket-Extensions"]
+    },
+    {
+      "key": "sec-websocket-key",
+      "kind": "value",
+      "value": ["Sec-WebSocket-Key"]
+    },
+    {
+      "key": "SEC-WEBSOCKET-KEY",
+      "kind": "value",
+      "value": ["Sec-WebSocket-Key"]
+    },
+    {
+      "key": "sec-websocket-protocol",
+      "kind": "value",
+      "value": ["Sec-WebSocket-Protocol"]
+    },
+    {
+      "key": "SEC-WEBSOCKET-PROTOCOL",
+      "kind": "value",
+      "value": ["Sec-WebSocket-Protocol"]
+    },
+    {
+      "key": "sec-websocket-version",
+      "kind": "value",
+      "value": ["Sec-WebSocket-Version"]
+    },
+    {
+      "key": "SEC-WEBSOCKET-VERSION",
+      "kind": "value",
+      "value": ["Sec-WebSocket-Version"]
+    },
+    {
+      "key": "set-cookie",
+      "kind": "value",
+      "value": ["Set-Cookie"]
+    },
+    {
+      "key": "SET-COOKIE",
+      "kind": "value",
+      "value": ["Set-Cookie"]
+    },
+    {
+      "key": "strict-transport-security",
+      "kind": "value",
+      "value": ["Strict-Transport-Security"]
+    },
+    {
+      "key": "STRICT-TRANSPORT-SECURITY",
+      "kind": "value",
+      "value": ["Strict-Transport-Security"]
+    },
+    {
+      "key": "te",
+      "kind": "value",
+      "value": ["te"]
+    },
+    {
+      "key": "TE",
+      "kind": "value",
+      "value": ["TE"]
+    },
+    {
+      "key": "timing-allow-origin",
+      "kind": "value",
+      "value": ["timing-allow-origin"]
+    },
+    {
+      "key": "TIMING-ALLOW-ORIGIN",
+      "kind": "value",
+      "value": ["TIMING-ALLOW-ORIGIN"]
+    },
+    {
+      "key": "trailer",
+      "kind": "value",
+      "value": ["trailer"]
+    },
+    {
+      "key": "TRAILER",
+      "kind": "value",
+      "value": ["TRAILER"]
+    },
+    {
+      "key": "upgrade",
+      "kind": "value",
+      "value": ["Upgrade"]
+    },
+    {
+      "key": "UPGRADE",
+      "kind": "value",
+      "value": ["Upgrade"]
+    },
+    {
+      "key": "via",
+      "kind": "value",
+      "value": ["Via"]
+    },
+    {
+      "key": "VIA",
+      "kind": "value",
+      "value": ["Via"]
+    },
+    {
+      "key": "warning",
+      "kind": "value",
+      "value": ["warning"]
+    },
+    {
+      "key": "WARNING",
+      "kind": "value",
+      "value": ["WARNING"]
+    },
+    {
+      "key": "www-authenticate",
+      "kind": "value",
+      "value": ["Www-Authenticate"]
+    },
+    {
+      "key": "WWW-AUTHENTICATE",
+      "kind": "value",
+      "value": ["Www-Authenticate"]
+    },
+    {
+      "key": "x-content-type-options",
+      "kind": "value",
+      "value": ["x-content-type-options"]
+    },
+    {
+      "key": "X-CONTENT-TYPE-OPTIONS",
+      "kind": "value",
+      "value": ["X-CONTENT-TYPE-OPTIONS"]
+    },
+    {
+      "key": "x-frame-options",
+      "kind": "value",
+      "value": ["x-frame-options"]
+    },
+    {
+      "key": "X-FRAME-OPTIONS",
+      "kind": "value",
+      "value": ["X-FRAME-OPTIONS"]
+    },
+    {
+      "key": "eTaG",
+      "kind": "value",
+      "value": ["Etag"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6c3f71886c3215f7a34d2f6a2aea1edf7de66baf666f526ec516a2f361d4370b"
+}

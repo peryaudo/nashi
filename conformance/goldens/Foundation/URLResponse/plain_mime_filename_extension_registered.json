@@ -1,0 +1,298 @@
+{
+  "probe": "Foundation/URLResponse/plain_mime_filename_extension_registered",
+  "records": [
+    {
+      "key": "application/epub+zip",
+      "kind": "value",
+      "value": "download.epub"
+    },
+    {
+      "key": "application/gzip",
+      "kind": "value",
+      "value": "download.gz"
+    },
+    {
+      "key": "application/java-archive",
+      "kind": "value",
+      "value": "download.jar"
+    },
+    {
+      "key": "application/ld+json",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/msword",
+      "kind": "value",
+      "value": "download.doc"
+    },
+    {
+      "key": "application/octet-stream",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/ogg",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/pkcs7-mime",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/rtf",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/sql",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/vnd.apple.mpegurl",
+      "kind": "value",
+      "value": "download.m3u"
+    },
+    {
+      "key": "application/vnd.ms-excel",
+      "kind": "value",
+      "value": "download.xls"
+    },
+    {
+      "key": "application/vnd.ms-powerpoint",
+      "kind": "value",
+      "value": "download.ppt"
+    },
+    {
+      "key": "application/vnd.oasis.opendocument.spreadsheet",
+      "kind": "value",
+      "value": "download.ods"
+    },
+    {
+      "key": "application/vnd.oasis.opendocument.text",
+      "kind": "value",
+      "value": "download.odt"
+    },
+    {
+      "key": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+      "kind": "value",
+      "value": "download.pptx"
+    },
+    {
+      "key": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "kind": "value",
+      "value": "download.xlsx"
+    },
+    {
+      "key": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "kind": "value",
+      "value": "download.docx"
+    },
+    {
+      "key": "application/wasm",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "application/x-7z-compressed",
+      "kind": "value",
+      "value": "download.7z"
+    },
+    {
+      "key": "application/x-tar",
+      "kind": "value",
+      "value": "download.tar"
+    },
+    {
+      "key": "application/xhtml+xml",
+      "kind": "value",
+      "value": "download.xhtml"
+    },
+    {
+      "key": "application/yaml",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "audio/aac",
+      "kind": "value",
+      "value": "download.aac"
+    },
+    {
+      "key": "audio/flac",
+      "kind": "value",
+      "value": "download.flac"
+    },
+    {
+      "key": "audio/mp4",
+      "kind": "value",
+      "value": "download.mp4"
+    },
+    {
+      "key": "audio/ogg",
+      "kind": "value",
+      "value": "download.ogg"
+    },
+    {
+      "key": "audio/wav",
+      "kind": "value",
+      "value": "download.wav"
+    },
+    {
+      "key": "audio/wave",
+      "kind": "value",
+      "value": "download.wav"
+    },
+    {
+      "key": "audio/x-wav",
+      "kind": "value",
+      "value": "download.wav"
+    },
+    {
+      "key": "font/otf",
+      "kind": "value",
+      "value": "download.otf"
+    },
+    {
+      "key": "font/ttf",
+      "kind": "value",
+      "value": "download.ttf"
+    },
+    {
+      "key": "font/woff",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "font/woff2",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "image/avif",
+      "kind": "value",
+      "value": "download.avif"
+    },
+    {
+      "key": "image/bmp",
+      "kind": "value",
+      "value": "download.bmp"
+    },
+    {
+      "key": "image/heic",
+      "kind": "value",
+      "value": "download.heic"
+    },
+    {
+      "key": "image/heic-sequence",
+      "kind": "value",
+      "value": "download.heics"
+    },
+    {
+      "key": "image/heif",
+      "kind": "value",
+      "value": "download.heif"
+    },
+    {
+      "key": "image/svg+xml",
+      "kind": "value",
+      "value": "download.svg"
+    },
+    {
+      "key": "image/tiff",
+      "kind": "value",
+      "value": "download.tiff"
+    },
+    {
+      "key": "image/vnd.microsoft.icon",
+      "kind": "value",
+      "value": "download.ico"
+    },
+    {
+      "key": "image/x-icon",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "model/gltf+json",
+      "kind": "value",
+      "value": "download.gltf"
+    },
+    {
+      "key": "model/gltf-binary",
+      "kind": "value",
+      "value": "download.glb"
+    },
+    {
+      "key": "model/usdz+zip",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/calendar",
+      "kind": "value",
+      "value": "download.ics"
+    },
+    {
+      "key": "text/css",
+      "kind": "value",
+      "value": "download.css"
+    },
+    {
+      "key": "text/csv",
+      "kind": "value",
+      "value": "download.csv"
+    },
+    {
+      "key": "text/javascript",
+      "kind": "value",
+      "value": "download.js"
+    },
+    {
+      "key": "text/markdown",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "text/tab-separated-values",
+      "kind": "value",
+      "value": "download.tsv"
+    },
+    {
+      "key": "text/vcard",
+      "kind": "value",
+      "value": "download.vcf"
+    },
+    {
+      "key": "text/xml",
+      "kind": "value",
+      "value": "download.xml"
+    },
+    {
+      "key": "video/mpeg",
+      "kind": "value",
+      "value": "download.mpg"
+    },
+    {
+      "key": "video/ogg",
+      "kind": "value",
+      "value": "download"
+    },
+    {
+      "key": "video/quicktime",
+      "kind": "value",
+      "value": "download.mov"
+    },
+    {
+      "key": "video/webm",
+      "kind": "value",
+      "value": "download.webm"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2381a58e01237ba605400a65cfe0367e8101ff4d545229fe9d353cb41eaefeb4"
+}
