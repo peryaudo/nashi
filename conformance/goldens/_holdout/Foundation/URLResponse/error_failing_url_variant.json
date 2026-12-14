@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLResponse/error_failing_url_variant",
+  "records": [
+    {
+      "key": "case0",
+      "kind": "value",
+      "value": ["https://files.example.org/file", "separate"]
+    },
+    {
+      "key": "case1",
+      "kind": "value",
+      "value": [null, "https://files.example.org/file"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "993d3abca1b37ecd4d4a1b4bb8c06c3eb4bc7b4c5d7e87896f482763ce1b8250"
+}

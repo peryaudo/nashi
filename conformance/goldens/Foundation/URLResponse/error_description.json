@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLResponse/error_description",
+  "records": [
+    {
+      "key": "error",
+      "kind": "value",
+      "value": ["URLError(_nsError: Error Domain=NSURLErrorDomain Code=-999 \"(null)\")", "Foundation.URLError(_nsError: Error Domain=NSURLErrorDomain Code=-999 \"(null)\")"]
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": ["Code(rawValue: -999)", "Foundation.URLError.Code(rawValue: -999)"]
+    },
+    {
+      "key": "networkReason",
+      "kind": "value",
+      "value": ["cellular", "Foundation.URLError.NetworkUnavailableReason.cellular"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bfc9b343070d70c8381a36c9c7da334ff4f99f3652eebc480169bc8e4df8c56e"
+}

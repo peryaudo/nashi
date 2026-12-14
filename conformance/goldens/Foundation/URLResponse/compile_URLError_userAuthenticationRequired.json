@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLResponse/compile_URLError_userAuthenticationRequired",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "20c301f1b47b407cec9c92564340c58cf0540c39e194d13599dae8cf57af2d0c"
+}

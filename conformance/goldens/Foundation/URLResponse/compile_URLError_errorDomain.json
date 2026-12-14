@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLResponse/compile_URLError_errorDomain",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e084c81afdf0d077cec9008be64a443497e2fab1b0838b0f67ed44e395c9ae75"
+}

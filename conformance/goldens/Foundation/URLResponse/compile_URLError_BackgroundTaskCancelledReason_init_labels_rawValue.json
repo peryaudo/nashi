@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLResponse/compile_URLError_BackgroundTaskCancelledReason_init_labels_rawValue",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "101e392fd124423c76a584adeaa2e414633e6c9f4da1816a87bfd96d748698c3"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLResponse/compile_URLError_Code_zeroByteResource",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c7fd1df6505e6470b52008d1bcb52281d67cf978b09104412ea9f9dc2771d0e5"
+}

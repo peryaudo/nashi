@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLResponse/compile_NSURLErrorNetworkUnavailableReasonKey",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "480d415b76e9578e93537d3d27105c37e37791cab8db65e107635145df5eb50b"
+}

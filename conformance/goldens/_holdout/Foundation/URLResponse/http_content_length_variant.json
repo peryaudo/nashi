@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLResponse/http_content_length_variant",
+  "records": [
+    {
+      "key": "lengths",
+      "kind": "value",
+      "value": [34, -1, 0, 34, 9223372036854775807, -1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "19daa6af57f14c21880127d1a139dba16ea894af9df30d3e1ec58547f77cbc6d"
+}

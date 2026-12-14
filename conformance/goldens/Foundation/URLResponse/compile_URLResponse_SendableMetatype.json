@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLResponse/compile_URLResponse_SendableMetatype",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a6eeef87d9d76cc6fdd6f80ed0f67fe31a345ceacd84f245ded692446ebb2a02"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLResponse/compile_NSURLErrorCannotWriteToFile",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3c131abfc68542d37a610d49d0803086e1bc455c8069973dfb551233dc5437aa"
+}

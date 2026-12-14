@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLResponse/compile_URLError_cannotDecodeRawData",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ff1e476f6c7da8a67e43d6797f4737c4601f6308ec5d95c794034ec0344ec9f8"
+}

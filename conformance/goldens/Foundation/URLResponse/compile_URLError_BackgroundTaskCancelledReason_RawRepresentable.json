@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLResponse/compile_URLError_BackgroundTaskCancelledReason_RawRepresentable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c1cb23d9822579ecf95130bd60729cd5a544931b9e261ef0b8f0f8034a344047"
+}

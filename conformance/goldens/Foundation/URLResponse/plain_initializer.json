@@ -1,0 +1,63 @@
+{
+  "probe": "Foundation/URLResponse/plain_initializer",
+  "records": [
+    {
+      "key": "case0",
+      "kind": "value",
+      "value": {
+        "encoding": "utf-8",
+        "filename": "b.txt",
+        "length": 12,
+        "mime": "text/plain",
+        "url": "https://example.com/a/b.txt"
+      }
+    },
+    {
+      "key": "case1",
+      "kind": "value",
+      "value": {
+        "encoding": null,
+        "filename": "b.txt",
+        "length": -1,
+        "mime": "application/octet-stream",
+        "url": "https://example.com/a/b.txt"
+      }
+    },
+    {
+      "key": "case2",
+      "kind": "value",
+      "value": {
+        "encoding": "UTF-8",
+        "filename": "b.txt",
+        "length": 0,
+        "mime": "TEXT/HTML",
+        "url": "https://example.com/a/b.txt"
+      }
+    },
+    {
+      "key": "case3",
+      "kind": "value",
+      "value": {
+        "encoding": "",
+        "filename": "b.txt",
+        "length": 9223372036854775807,
+        "mime": "",
+        "url": "https://example.com/a/b.txt"
+      }
+    },
+    {
+      "key": "case4",
+      "kind": "value",
+      "value": {
+        "encoding": "bogus",
+        "filename": "b.txt",
+        "length": -5,
+        "mime": "x",
+        "url": "https://example.com/a/b.txt"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9b51bd672b546b4f08d949fba163d7846aba4be1d8cea7ed9ea5498f2bbbfe61"
+}

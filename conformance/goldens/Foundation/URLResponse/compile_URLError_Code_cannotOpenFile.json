@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLResponse/compile_URLError_Code_cannotOpenFile",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "142bea76f94b3e35849b7cba12391b362a6c6a106b77c044ae498f0610937c05"
+}

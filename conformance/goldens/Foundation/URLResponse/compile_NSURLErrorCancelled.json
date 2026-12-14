@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLResponse/compile_NSURLErrorCancelled",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "32199ba110235bb5e0ca9b0c27ed57feeb9cd5f6cdd5905c80022ba714d7222d"
+}

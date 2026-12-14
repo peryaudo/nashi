@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/URLResponse/error_failing_url",
+  "records": [
+    {
+      "key": "case0",
+      "kind": "value",
+      "value": [null, null]
+    },
+    {
+      "key": "case1",
+      "kind": "value",
+      "value": ["https://example.com/a/b.txt", null]
+    },
+    {
+      "key": "case2",
+      "kind": "value",
+      "value": [null, null]
+    },
+    {
+      "key": "case3",
+      "kind": "value",
+      "value": [null, "different"]
+    },
+    {
+      "key": "case4",
+      "kind": "value",
+      "value": ["https://example.com/a/b.txt", "different"]
+    },
+    {
+      "key": "case5",
+      "kind": "value",
+      "value": [null, null]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d5d622455eeb579d9b5d128fa067724884ce6de5a1bf2d8a9157eb704203808c"
+}

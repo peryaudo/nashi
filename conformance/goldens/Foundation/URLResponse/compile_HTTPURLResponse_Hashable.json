@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLResponse/compile_HTTPURLResponse_Hashable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "095ee1c8ccbf0fd74ccbcf7004f479dbc61026bf15cf1f27c6695f8f6db74ce9"
+}

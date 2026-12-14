@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLResponse/compile_URLError_NetworkUnavailableReason_Equatable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fa9c8b97e0cf157f6e5ea0cf0a5a583b838d99cac8135b558791fe2e50d36dd8"
+}

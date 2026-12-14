@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLResponse/compile_URLError_Code_cannotLoadFromNetwork",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "07e60bcbb0eafe6f202e084ce7499e1236c117ccb4435e53e37cd88da127f781"
+}

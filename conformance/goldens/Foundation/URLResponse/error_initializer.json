@@ -1,0 +1,51 @@
+{
+  "probe": "Foundation/URLResponse/error_initializer",
+  "records": [
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": "NSURLErrorDomain"
+    },
+    {
+      "key": "case0",
+      "kind": "value",
+      "value": {
+        "code": -999,
+        "errorCode": -999,
+        "errorUserInfo": {},
+        "userInfo": {}
+      }
+    },
+    {
+      "key": "case1",
+      "kind": "value",
+      "value": {
+        "code": -1001,
+        "errorCode": -1001,
+        "errorUserInfo": {
+          "NSErrorFailingURLKey": ["URL", "https://example.com/a/b.txt"],
+          "NSErrorFailingURLStringKey": ["String", "https://example.com/a/b.txt"],
+          "NSLocalizedDescription": ["String", "x"]
+        },
+        "userInfo": {
+          "NSErrorFailingURLKey": ["URL", "https://example.com/a/b.txt"],
+          "NSErrorFailingURLStringKey": ["String", "https://example.com/a/b.txt"],
+          "NSLocalizedDescription": ["String", "x"]
+        }
+      }
+    },
+    {
+      "key": "case2",
+      "kind": "value",
+      "value": {
+        "code": 12345,
+        "errorCode": 12345,
+        "errorUserInfo": {},
+        "userInfo": {}
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "912fabefdec4dead2bca9b3796b164d2c60a4da56eda9ac0cdf3a039b47b83f3"
+}

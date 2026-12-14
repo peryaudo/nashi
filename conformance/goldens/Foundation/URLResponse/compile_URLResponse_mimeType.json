@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLResponse/compile_URLResponse_mimeType",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8d254b40d944f4fe925e9917f25aae77dfbd726abb0421eef48def6c252d9b8c"
+}

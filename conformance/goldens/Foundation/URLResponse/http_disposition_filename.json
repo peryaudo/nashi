@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/URLResponse/http_disposition_filename",
+  "records": [
+    {
+      "key": "case0",
+      "kind": "value",
+      "value": ["report.pdf", "report.pdf"]
+    },
+    {
+      "key": "case1",
+      "kind": "value",
+      "value": ["report.pdf", "report.pdf"]
+    },
+    {
+      "key": "case2",
+      "kind": "value",
+      "value": ["a_b_c.txt", "a_b_c.txt"]
+    },
+    {
+      "key": "case3",
+      "kind": "value",
+      "value": ["_x.txt", "_x.txt"]
+    },
+    {
+      "key": "case4",
+      "kind": "value",
+      "value": ["download", "download.txt"]
+    },
+    {
+      "key": "case5",
+      "kind": "value",
+      "value": ["✓.txt", "✓.txt"]
+    },
+    {
+      "key": "case6",
+      "kind": "value",
+      "value": ["up.txt", "up.txt"]
+    },
+    {
+      "key": "case7",
+      "kind": "value",
+      "value": ["download", "download.txt"]
+    },
+    {
+      "key": "case8",
+      "kind": "value",
+      "value": ["a\"b.txt", "a\"b.txt"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a14380192fd061738869aab304c2a33b762d869fd4c7cbe3f1461fb32e2f5b61"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLResponse/compile_URLResponse_encode_labels_with",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dde0b58f6a34b1ceb8327fc05ec4be41ac6236c57397c1f774fc2b72988580f7"
+}

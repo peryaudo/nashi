@@ -1,0 +1,51 @@
+{
+  "probe": "Foundation/URLResponse/plain_secure_coding",
+  "records": [
+    {
+      "key": "supportsSecureCoding",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "objectKeys",
+      "kind": "value",
+      "value": [
+        ["$0", "$1", "$2", "$class", "__nsurlrequest_proto_prop_obj_0", "__nsurlrequest_proto_prop_obj_1", "__nsurlrequest_proto_prop_obj_2", "__nsurlrequest_proto_prop_obj_3", "__nsurlrequest_proto_prop_obj_4", "__nsurlrequest_proto_prop_obj_5", "__nsurlrequest_proto_prop_obj_6"],
+        ["$class", "NS.base", "NS.relative"]
+      ]
+    },
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "url",
+      "kind": "value",
+      "value": "https://example.com/a/b.txt"
+    },
+    {
+      "key": "mime",
+      "kind": "value",
+      "value": "text/plain"
+    },
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 12
+    },
+    {
+      "key": "encoding",
+      "kind": "value",
+      "value": "utf-8"
+    },
+    {
+      "key": "filename",
+      "kind": "value",
+      "value": "b.txt"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8746af5499f7f73ceb535ceb45f091e03a4c76e420e723fd894f640c2fc5981d"
+}

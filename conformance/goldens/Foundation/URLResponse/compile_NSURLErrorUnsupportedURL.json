@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLResponse/compile_NSURLErrorUnsupportedURL",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "72e73b6a27d686bec688839b108847b49c4909b1a3b261155fdfb3a28968f214"
+}

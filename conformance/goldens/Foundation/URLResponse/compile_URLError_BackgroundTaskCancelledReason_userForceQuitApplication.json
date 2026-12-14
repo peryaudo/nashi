@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLResponse/compile_URLError_BackgroundTaskCancelledReason_userForceQuitApplication",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cb6d17619dbf0e9a51edf2681140f15a35dc8e82e801d46240d0ed33d0d1a2ec"
+}

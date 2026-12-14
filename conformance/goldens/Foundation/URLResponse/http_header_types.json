@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLResponse/http_header_types",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 17
+    },
+    {
+      "key": "stringKeys",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "stringValues",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "26784b2f2900596445805d5713e24740abcb0fe89fe746d9ea122ae0970fa1c1"
+}

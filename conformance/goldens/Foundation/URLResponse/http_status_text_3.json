@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLResponse/http_status_text_3",
+  "records": [
+    {
+      "key": "texts",
+      "kind": "value",
+      "value": ["multiple choices", "moved permanently", "found", "see other", "not modified", "needs proxy", "redirected", "temporarily redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected", "redirected"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "568fa1ce8d842a9ebb10096fafce1bd6f43bc8b31212e5fbd290607d993b2d81"
+}

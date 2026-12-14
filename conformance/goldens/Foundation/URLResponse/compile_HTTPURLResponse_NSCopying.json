@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLResponse/compile_HTTPURLResponse_NSCopying",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "663edb4dfe10f43729c10f3c15295140f0ce2638588988e07f38db395eb9c656"
+}

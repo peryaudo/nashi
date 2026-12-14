@@ -1,0 +1,63 @@
+{
+  "probe": "Foundation/URLResponse/plain_filename",
+  "records": [
+    {
+      "key": "url0",
+      "kind": "value",
+      "value": ["b.txt", "b.txt", "b.txt", "b.txt", "b.txt", "b.txt"]
+    },
+    {
+      "key": "url1",
+      "kind": "value",
+      "value": ["b.html", "b.txt", "b.json", "b.png", "b", "b"]
+    },
+    {
+      "key": "url2",
+      "kind": "value",
+      "value": ["example.com.html", "example.com.txt", "example.com.json", "example.com.png", "example.com", "example.com"]
+    },
+    {
+      "key": "url3",
+      "kind": "value",
+      "value": ["example.com.html", "example.com.txt", "example.com.json", "example.com.png", "example.com", "example.com"]
+    },
+    {
+      "key": "url4",
+      "kind": "value",
+      "value": ["a.html", "a.txt", "a.json", "a.png", "a", "a"]
+    },
+    {
+      "key": "url5",
+      "kind": "value",
+      "value": ["x.json", "x.json", "x.json", "x.json", "x.json", "x.json"]
+    },
+    {
+      "key": "url6",
+      "kind": "value",
+      "value": [",hello.html", ",hello.txt", ",hello.json", ",hello.png", ",hello", ",hello"]
+    },
+    {
+      "key": "url7",
+      "kind": "value",
+      "value": ["exa mple.com.html", "exa mple.com.txt", "exa mple.com.json", "exa mple.com.png", "exa mple.com", "exa mple.com"]
+    },
+    {
+      "key": "url8",
+      "kind": "value",
+      "value": ["✓.txt", "✓.txt", "✓.txt", "✓.txt", "✓.txt", "✓.txt"]
+    },
+    {
+      "key": "url9",
+      "kind": "value",
+      "value": ["a_b.html", "a_b.txt", "a_b.json", "a_b.png", "a_b", "a_b"]
+    },
+    {
+      "key": "url10",
+      "kind": "value",
+      "value": ["hidden.html", "hidden.txt", "hidden.json", "hidden.png", "hidden", "hidden"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bdb796f04602cb519b05f3f94f49ddd4e89b373bd6a1f317f934cd17a72f6ed3"
+}

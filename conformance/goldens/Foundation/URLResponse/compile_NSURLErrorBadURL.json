@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLResponse/compile_NSURLErrorBadURL",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "971f5863ef17cf6c806122965ab0b23251ce6514e5782810de6c70ba82975a12"
+}

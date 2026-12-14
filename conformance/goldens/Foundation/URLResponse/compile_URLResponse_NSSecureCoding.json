@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLResponse/compile_URLResponse_NSSecureCoding",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ff51c8b71b71e89a15459ef276b02de1fdeb4b39f45ea9716b5fe0a854b6f0a9"
+}

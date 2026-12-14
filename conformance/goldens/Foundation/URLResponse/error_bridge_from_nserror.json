@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/URLResponse/error_bridge_from_nserror",
+  "records": [
+    {
+      "key": "NSURLErrorDomain.code",
+      "kind": "value",
+      "value": -1001
+    },
+    {
+      "key": "NSURLErrorDomain.marker",
+      "kind": "value",
+      "value": "original"
+    },
+    {
+      "key": "Other.code",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "Other.marker",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "61d19649049eb6bc8d33ba8fe3b4e19a0f510f1485a7767bc51204190766a26e"
+}

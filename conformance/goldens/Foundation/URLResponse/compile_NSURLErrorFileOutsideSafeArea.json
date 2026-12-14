@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLResponse/compile_NSURLErrorFileOutsideSafeArea",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ab27ea3b04e186540a9d96d7e81f3c68faa2568c5639ed281c08b90edbe2b471"
+}

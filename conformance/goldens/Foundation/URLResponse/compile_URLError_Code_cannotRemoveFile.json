@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLResponse/compile_URLError_Code_cannotRemoveFile",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "93f84a24f5c17e5d0c7972b3cca3827e5768ec682cd1d766cd2aa6bdafb8a478"
+}

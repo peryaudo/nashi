@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/URLResponse/http_content_type_variant",
+  "records": [
+    {
+      "key": "case0",
+      "kind": "value",
+      "value": ["image/svg+xml", "\"utf-16\""]
+    },
+    {
+      "key": "case1",
+      "kind": "value",
+      "value": ["text/css", "\"a"]
+    },
+    {
+      "key": "case2",
+      "kind": "value",
+      "value": ["not/a", null]
+    },
+    {
+      "key": "case3",
+      "kind": "value",
+      "value": [null, null]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cd396bd5b8b91a9d0ca6518d073eeb7a67eb308336065206707350612c678bb8"
+}

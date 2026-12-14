@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLResponse/http_initializer_variant",
+  "records": [
+    {
+      "key": "statuses",
+      "kind": "value",
+      "value": [1022, 98, 101, 418, 598, 601, 998, 1002]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8704c863b86cf6a886d4aa8ac3659e0ae2487e1c83c3247a5c36ce5b570d72f7"
+}

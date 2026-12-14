@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/URLResponse/error_code_equality",
+  "records": [
+    {
+      "key": "rawValue",
+      "kind": "value",
+      "value": 12345
+    },
+    {
+      "key": "knownEqualsCancelled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "knownHashesAgree",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unknownEqualsCancelled",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "unknownRoundTrips",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5caee78fff2fc595875f572f0b73ce529e9f4a93324d2e92e049c0cb03dff7ad"
+}

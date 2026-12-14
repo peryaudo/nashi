@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLResponse/compile_URLError_BackgroundTaskCancelledReason_Equatable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "af6ff8f0e399395f60d6bf7364f2201fe4eeefce1d1a76d06142c7d23e372eb2"
+}

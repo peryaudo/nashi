@@ -1,0 +1,116 @@
+{
+  "probe": "Foundation/URLResponse/error_localized_text_36",
+  "records": [
+    {
+      "key": "-1008",
+      "kind": "value",
+      "value": [
+        ["The operation couldn’t be completed. (NSURLErrorDomain error -1008.)", "The operation couldn’t be completed. (NSURLErrorDomain error -1008.)", null, null],
+        ["override", "override", null, null],
+        ["The operation couldn’t be completed. (NSURLErrorDomain error -1008.)", "The operation couldn’t be completed. (NSURLErrorDomain error -1008.)", null, null]
+      ]
+    },
+    {
+      "key": "-1200",
+      "kind": "value",
+      "value": [
+        ["The operation couldn’t be completed. (NSURLErrorDomain error -1200.)", "The operation couldn’t be completed. (NSURLErrorDomain error -1200.)", null, null],
+        ["override", "override", null, null],
+        ["The operation couldn’t be completed. (NSURLErrorDomain error -1200.)", "The operation couldn’t be completed. (NSURLErrorDomain error -1200.)", null, null]
+      ]
+    },
+    {
+      "key": "-1201",
+      "kind": "value",
+      "value": [
+        ["The operation couldn’t be completed. (NSURLErrorDomain error -1201.)", "The operation couldn’t be completed. (NSURLErrorDomain error -1201.)", null, null],
+        ["override", "override", null, null],
+        ["The operation couldn’t be completed. (NSURLErrorDomain error -1201.)", "The operation couldn’t be completed. (NSURLErrorDomain error -1201.)", null, null]
+      ]
+    },
+    {
+      "key": "-1203",
+      "kind": "value",
+      "value": [
+        ["The operation couldn’t be completed. (NSURLErrorDomain error -1203.)", "The operation couldn’t be completed. (NSURLErrorDomain error -1203.)", null, null],
+        ["override", "override", null, null],
+        ["The operation couldn’t be completed. (NSURLErrorDomain error -1203.)", "The operation couldn’t be completed. (NSURLErrorDomain error -1203.)", null, null]
+      ]
+    },
+    {
+      "key": "-1204",
+      "kind": "value",
+      "value": [
+        ["The operation couldn’t be completed. (NSURLErrorDomain error -1204.)", "The operation couldn’t be completed. (NSURLErrorDomain error -1204.)", null, null],
+        ["override", "override", null, null],
+        ["The operation couldn’t be completed. (NSURLErrorDomain error -1204.)", "The operation couldn’t be completed. (NSURLErrorDomain error -1204.)", null, null]
+      ]
+    },
+    {
+      "key": "-1202",
+      "kind": "value",
+      "value": [
+        ["The operation couldn’t be completed. (NSURLErrorDomain error -1202.)", "The operation couldn’t be completed. (NSURLErrorDomain error -1202.)", null, null],
+        ["override", "override", null, null],
+        ["The operation couldn’t be completed. (NSURLErrorDomain error -1202.)", "The operation couldn’t be completed. (NSURLErrorDomain error -1202.)", null, null]
+      ]
+    },
+    {
+      "key": "-1001",
+      "kind": "value",
+      "value": [
+        ["The operation couldn’t be completed. (NSURLErrorDomain error -1001.)", "The operation couldn’t be completed. (NSURLErrorDomain error -1001.)", null, null],
+        ["override", "override", null, null],
+        ["The operation couldn’t be completed. (NSURLErrorDomain error -1001.)", "The operation couldn’t be completed. (NSURLErrorDomain error -1001.)", null, null]
+      ]
+    },
+    {
+      "key": "-1",
+      "kind": "value",
+      "value": [
+        ["The operation couldn’t be completed. (NSURLErrorDomain error -1.)", "The operation couldn’t be completed. (NSURLErrorDomain error -1.)", null, null],
+        ["override", "override", null, null],
+        ["The operation couldn’t be completed. (NSURLErrorDomain error -1.)", "The operation couldn’t be completed. (NSURLErrorDomain error -1.)", null, null]
+      ]
+    },
+    {
+      "key": "-1002",
+      "kind": "value",
+      "value": [
+        ["The operation couldn’t be completed. (NSURLErrorDomain error -1002.)", "The operation couldn’t be completed. (NSURLErrorDomain error -1002.)", null, null],
+        ["override", "override", null, null],
+        ["The operation couldn’t be completed. (NSURLErrorDomain error -1002.)", "The operation couldn’t be completed. (NSURLErrorDomain error -1002.)", null, null]
+      ]
+    },
+    {
+      "key": "-1013",
+      "kind": "value",
+      "value": [
+        ["The operation couldn’t be completed. (NSURLErrorDomain error -1013.)", "The operation couldn’t be completed. (NSURLErrorDomain error -1013.)", null, null],
+        ["override", "override", null, null],
+        ["The operation couldn’t be completed. (NSURLErrorDomain error -1013.)", "The operation couldn’t be completed. (NSURLErrorDomain error -1013.)", null, null]
+      ]
+    },
+    {
+      "key": "-1012",
+      "kind": "value",
+      "value": [
+        ["The operation couldn’t be completed. (NSURLErrorDomain error -1012.)", "The operation couldn’t be completed. (NSURLErrorDomain error -1012.)", null, null],
+        ["override", "override", null, null],
+        ["The operation couldn’t be completed. (NSURLErrorDomain error -1012.)", "The operation couldn’t be completed. (NSURLErrorDomain error -1012.)", null, null]
+      ]
+    },
+    {
+      "key": "-1014",
+      "kind": "value",
+      "value": [
+        ["The operation couldn’t be completed. (NSURLErrorDomain error -1014.)", "The operation couldn’t be completed. (NSURLErrorDomain error -1014.)", null, null],
+        ["override", "override", null, null],
+        ["The operation couldn’t be completed. (NSURLErrorDomain error -1014.)", "The operation couldn’t be completed. (NSURLErrorDomain error -1014.)", null, null]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5bd6a3478eb2427197e3bbb54f012855eb5564f5b22e8d5de8e25e1438ab3013"
+}

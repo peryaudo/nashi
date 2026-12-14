@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/URLResponse/http_equality",
+  "records": [
+    {
+      "key": "case0",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "case1",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "case2",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "case3",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "case4",
+      "kind": "value",
+      "value": [false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "134bb5d0968b2e393570d58d175aba87a1cdb07881537fea4cac97e315575731"
+}

@@ -1,0 +1,63 @@
+{
+  "probe": "Foundation/URLResponse/http_status",
+  "records": [
+    {
+      "key": "case0",
+      "kind": "value",
+      "value": 1023
+    },
+    {
+      "key": "case1",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "case2",
+      "kind": "value",
+      "value": 99
+    },
+    {
+      "key": "case3",
+      "kind": "value",
+      "value": 100
+    },
+    {
+      "key": "case4",
+      "kind": "value",
+      "value": 200
+    },
+    {
+      "key": "case5",
+      "kind": "value",
+      "value": 599
+    },
+    {
+      "key": "case6",
+      "kind": "value",
+      "value": 600
+    },
+    {
+      "key": "case7",
+      "kind": "value",
+      "value": 999
+    },
+    {
+      "key": "case8",
+      "kind": "value",
+      "value": 1000
+    },
+    {
+      "key": "case9",
+      "kind": "value",
+      "value": 1023
+    },
+    {
+      "key": "case10",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4aa6965bc19b86341258065bdb26a0fefe4d9ef7089c33c604bb96c0a38fafec"
+}

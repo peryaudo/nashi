@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLResponse/compile_NSURLErrorServerCertificateHasBadDate",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "091c855cab01e8ef354196c250d39bd7c6b8ccdb3cd9b92230d5a8370813122c"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLResponse/compile_URLError_NetworkUnavailableReason_expensive",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "20102ca29d5e0a9eff34e44357d8a7a678e55cd56c2c2ab172371d2b4212f7a4"
+}

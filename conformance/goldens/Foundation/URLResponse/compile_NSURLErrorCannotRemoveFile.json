@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLResponse/compile_NSURLErrorCannotRemoveFile",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4df0dc7e1319862ab833158de9b5e8cfa50eb93e2b1439d43b3c78b0e72eda3f"
+}

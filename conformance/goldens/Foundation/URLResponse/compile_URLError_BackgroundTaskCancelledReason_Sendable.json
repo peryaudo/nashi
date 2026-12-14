@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLResponse/compile_URLError_BackgroundTaskCancelledReason_Sendable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "26813d6e99a11b1c2974bc476d2f98da09ff796221aecaf775b2625c97d32a9d"
+}

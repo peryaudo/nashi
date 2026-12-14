@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLResponse/compile_URLError_Code_downloadDecodingFailedMidStream",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "46f6f9848d9bb7752770d4ed0c32a440cc2caf783d594361daae95a2a8a5ded5"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLResponse/compile_URLError_Code_appTransportSecurityRequiresSecureConnection",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "646482caec0189c7eebbd6b1202e4b3a90761527ffbb50e868670de402f95615"
+}

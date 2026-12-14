@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLResponse/compile_HTTPURLResponse_allHeaderFields",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cb59454f343a622479eab4b38547a2e241c7dff7dc8f0abb37343beced1441f3"
+}

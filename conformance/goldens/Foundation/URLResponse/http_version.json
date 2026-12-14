@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/URLResponse/http_version",
+  "records": [
+    {
+      "key": "version0",
+      "kind": "value",
+      "value": [200, 200]
+    },
+    {
+      "key": "version1",
+      "kind": "value",
+      "value": [200, 200]
+    },
+    {
+      "key": "version2",
+      "kind": "value",
+      "value": [200, 200]
+    },
+    {
+      "key": "version3",
+      "kind": "value",
+      "value": [200, 200]
+    },
+    {
+      "key": "version4",
+      "kind": "value",
+      "value": [200, 200]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "92247ec723468516d6fb67b53b978ba7f9e7499b6a82ec833481cb61b055d166"
+}

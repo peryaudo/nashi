@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/URLResponse/error_code_values_24",
+  "records": [
+    {
+      "key": "dnsLookupFailed",
+      "kind": "value",
+      "value": [-1006, -1006, -1006]
+    },
+    {
+      "key": "downloadDecodingFailedMidStream",
+      "kind": "value",
+      "value": [-3006, -3006, -3006]
+    },
+    {
+      "key": "downloadDecodingFailedToComplete",
+      "kind": "value",
+      "value": [-3007, -3007, -3007]
+    },
+    {
+      "key": "fileDoesNotExist",
+      "kind": "value",
+      "value": [-1100, -1100, -1100]
+    },
+    {
+      "key": "fileIsDirectory",
+      "kind": "value",
+      "value": [-1101, -1101, -1101]
+    },
+    {
+      "key": "httpTooManyRedirects",
+      "kind": "value",
+      "value": [-1007, -1007, -1007]
+    },
+    {
+      "key": "internationalRoamingOff",
+      "kind": "value",
+      "value": [-1018, -1018, -1018]
+    },
+    {
+      "key": "networkConnectionLost",
+      "kind": "value",
+      "value": [-1005, -1005, -1005]
+    },
+    {
+      "key": "noPermissionsToReadFile",
+      "kind": "value",
+      "value": [-1102, -1102, -1102]
+    },
+    {
+      "key": "notConnectedToInternet",
+      "kind": "value",
+      "value": [-1009, -1009, -1009]
+    },
+    {
+      "key": "redirectToNonExistentLocation",
+      "kind": "value",
+      "value": [-1010, -1010, -1010]
+    },
+    {
+      "key": "requestBodyStreamExhausted",
+      "kind": "value",
+      "value": [-1021, -1021, -1021]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f907f9d6c438b5c84d950b7bbe40cd926eb5a34f1d3e685712b349404fce070d"
+}

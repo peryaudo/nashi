@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/URLResponse/error_reason_variant",
+  "records": [
+    {
+      "key": "case0",
+      "kind": "value",
+      "value": [1, 1]
+    },
+    {
+      "key": "case1",
+      "kind": "value",
+      "value": [2, 2]
+    },
+    {
+      "key": "case2",
+      "kind": "value",
+      "value": [null, null]
+    },
+    {
+      "key": "case3",
+      "kind": "value",
+      "value": [null, null]
+    },
+    {
+      "key": "case4",
+      "kind": "value",
+      "value": [null, null]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aec5c399fc6c1e1ec7e0e2393354bb8fd9247942ba37172f2f252beab70b806b"
+}

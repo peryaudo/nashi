@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLResponse/compile_URLError_backgroundSessionRequiresSharedContainer",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4916ff2ef9670d529e7e94ff77dda0a01067e671101089c24be2dbce62f37cf3"
+}

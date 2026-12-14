@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLResponse/compile_NSURLErrorCancelledReasonInsufficientSystemResources",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4ced6a793db8dd6fd3e3000d7e23b61a34a316073066944bb554258058e6d684"
+}

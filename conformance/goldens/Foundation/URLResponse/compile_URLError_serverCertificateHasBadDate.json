@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLResponse/compile_URLError_serverCertificateHasBadDate",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6d77bca2d7e29a4f63f3f5885777b962cf4730dadb047ba7840ba6d92b80f001"
+}

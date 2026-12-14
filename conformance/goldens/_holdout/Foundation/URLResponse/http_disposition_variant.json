@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLResponse/http_disposition_variant",
+  "records": [
+    {
+      "key": "filenames",
+      "kind": "value",
+      "value": ["folder_notes.csv", "café.csv", "a.csv", "a\"b.csv"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "adeaa425a1a1c116ea69c84564373a21e1d1dce3cf4b601c0c63975c3e5e3d44"
+}

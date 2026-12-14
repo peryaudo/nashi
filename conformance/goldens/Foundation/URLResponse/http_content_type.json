@@ -1,0 +1,73 @@
+{
+  "probe": "Foundation/URLResponse/http_content_type",
+  "records": [
+    {
+      "key": "case0",
+      "kind": "value",
+      "value": ["text/html", null]
+    },
+    {
+      "key": "case1",
+      "kind": "value",
+      "value": ["text/html", "utf-8"]
+    },
+    {
+      "key": "case2",
+      "kind": "value",
+      "value": ["text/html", "\"iso-8859-1\""]
+    },
+    {
+      "key": "case3",
+      "kind": "value",
+      "value": ["application/json", "utf-8"]
+    },
+    {
+      "key": "case4",
+      "kind": "value",
+      "value": ["text/plain", null]
+    },
+    {
+      "key": "case5",
+      "kind": "value",
+      "value": ["text/plain", null]
+    },
+    {
+      "key": "case6",
+      "kind": "value",
+      "value": ["\"text/plain\"", null]
+    },
+    {
+      "key": "case7",
+      "kind": "value",
+      "value": ["text/plain\\", null]
+    },
+    {
+      "key": "case8",
+      "kind": "value",
+      "value": [null, "utf-8"]
+    },
+    {
+      "key": "case9",
+      "kind": "value",
+      "value": ["text/css", null]
+    },
+    {
+      "key": "case10",
+      "kind": "value",
+      "value": ["multipart/form-data", null]
+    },
+    {
+      "key": "case11",
+      "kind": "value",
+      "value": [null, null]
+    },
+    {
+      "key": "case12",
+      "kind": "value",
+      "value": ["garbage", null]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ed786bea9e9e45c989affd4eee59a859258db93cab9a36ca7c5ffabd2d9caf4d"
+}

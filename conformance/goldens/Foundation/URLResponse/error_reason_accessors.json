@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/URLResponse/error_reason_accessors",
+  "records": [
+    {
+      "key": "case0",
+      "kind": "value",
+      "value": [null, null, null, null]
+    },
+    {
+      "key": "case1",
+      "kind": "value",
+      "value": [0, 0, 0, 0]
+    },
+    {
+      "key": "case2",
+      "kind": "value",
+      "value": [2, 2, 2, 2]
+    },
+    {
+      "key": "case3",
+      "kind": "value",
+      "value": [null, null, 3, 3]
+    },
+    {
+      "key": "case4",
+      "kind": "value",
+      "value": [null, null, null, null]
+    },
+    {
+      "key": "case5",
+      "kind": "value",
+      "value": [1, 1, 1, 1]
+    },
+    {
+      "key": "case6",
+      "kind": "value",
+      "value": [null, null, null, null]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "28ec5ee61b290b79c45e219b31db9ae58aef3ab1efae01e079ce8d76d80d0539"
+}

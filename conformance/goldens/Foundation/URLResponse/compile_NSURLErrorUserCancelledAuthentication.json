@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLResponse/compile_NSURLErrorUserCancelledAuthentication",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "340002d25b79c5bfcd601cf14ca4b42da176fb87067bd577b04f9b9d41d64115"
+}

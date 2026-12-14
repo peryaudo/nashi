@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLResponse/compile_URLError_Code_backgroundSessionWasDisconnected",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "12d85c8bf6f4bad9629e95d16ec01c3844f0a483c8d82a83e6de68256274b8e2"
+}

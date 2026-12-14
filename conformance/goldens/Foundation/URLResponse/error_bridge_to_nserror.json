@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/URLResponse/error_bridge_to_nserror",
+  "records": [
+    {
+      "key": "domain0",
+      "kind": "value",
+      "value": "NSURLErrorDomain"
+    },
+    {
+      "key": "code0",
+      "kind": "value",
+      "value": -1000
+    },
+    {
+      "key": "keys0",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "marker0",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "domain1",
+      "kind": "value",
+      "value": "NSURLErrorDomain"
+    },
+    {
+      "key": "code1",
+      "kind": "value",
+      "value": -1001
+    },
+    {
+      "key": "keys1",
+      "kind": "value",
+      "value": ["marker"]
+    },
+    {
+      "key": "marker1",
+      "kind": "value",
+      "value": "original"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1885c3678c1445f56492f93de64e1fc0e87e51fcdbd3b81b7dff4954c98c4439"
+}

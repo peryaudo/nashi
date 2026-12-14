@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLResponse/compile_URLError_uploadTaskResumeData",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cb6d5b5a788a8381eb55b0c2b35fb04801b28826b8ee9bd5933a3df0e8007cc5"
+}

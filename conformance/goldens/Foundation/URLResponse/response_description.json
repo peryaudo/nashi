@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLResponse/response_description",
+  "records": [
+    {
+      "key": "case0",
+      "kind": "value",
+      "value": "<NSURLResponse: <address>> { URL: https://example.com/a/b.txt }"
+    },
+    {
+      "key": "case1",
+      "kind": "value",
+      "value": "<NSURLResponse: <address>> { URL: https://example.com/a/b.txt }"
+    },
+    {
+      "key": "case2",
+      "kind": "value",
+      "value": "<NSHTTPURLResponse: <address>> { URL: https://example.com/a/b.txt } { Status Code: 200, Headers {\n    \"X-Test\" =     (\n        one\n    );\n} }"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3eaafcb8a185672457925f764ead2e20ed31210bfcd1bd9ba68314f2f601acbc"
+}

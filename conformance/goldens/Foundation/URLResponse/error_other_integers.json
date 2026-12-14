@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/URLResponse/error_other_integers",
+  "records": [
+    {
+      "key": "NSURLErrorCancelledReasonUserForceQuitApplication",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "NSURLErrorCancelledReasonBackgroundUpdatesDisabled",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "NSURLErrorCancelledReasonInsufficientSystemResources",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "NSURLErrorFileOutsideSafeArea",
+      "kind": "value",
+      "value": -1104
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c6571e92cfdbaca3a7455322b4c048fc3f484dfc74149980b3d4378093ad22a8"
+}

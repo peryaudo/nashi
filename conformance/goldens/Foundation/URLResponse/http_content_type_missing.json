@@ -1,0 +1,63 @@
+{
+  "probe": "Foundation/URLResponse/http_content_type_missing",
+  "records": [
+    {
+      "key": "case0",
+      "kind": "value",
+      "value": [null, null]
+    },
+    {
+      "key": "case1",
+      "kind": "value",
+      "value": [null, null]
+    },
+    {
+      "key": "case2",
+      "kind": "value",
+      "value": [null, null]
+    },
+    {
+      "key": "case3",
+      "kind": "value",
+      "value": [null, null]
+    },
+    {
+      "key": "case4",
+      "kind": "value",
+      "value": [null, null]
+    },
+    {
+      "key": "case5",
+      "kind": "value",
+      "value": [null, null]
+    },
+    {
+      "key": "case6",
+      "kind": "value",
+      "value": [null, null]
+    },
+    {
+      "key": "case7",
+      "kind": "value",
+      "value": [null, null]
+    },
+    {
+      "key": "case8",
+      "kind": "value",
+      "value": [null, null]
+    },
+    {
+      "key": "case9",
+      "kind": "value",
+      "value": [null, null]
+    },
+    {
+      "key": "case10",
+      "kind": "value",
+      "value": [null, null]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "18eaf1ec5a89513b3db3c2ef499a60ee1b7a52f3827f7fd3a8cbdfe2693d8116"
+}

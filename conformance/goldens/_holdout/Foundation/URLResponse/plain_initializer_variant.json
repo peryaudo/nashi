@@ -1,0 +1,83 @@
+{
+  "probe": "Foundation/URLResponse/plain_initializer_variant",
+  "records": [
+    {
+      "key": "url0",
+      "kind": "value",
+      "value": "https://files.example.org/readme"
+    },
+    {
+      "key": "mime0",
+      "kind": "value",
+      "value": "APPLICATION/JSON"
+    },
+    {
+      "key": "length0",
+      "kind": "value",
+      "value": 27
+    },
+    {
+      "key": "encoding0",
+      "kind": "value",
+      "value": "UTF-16"
+    },
+    {
+      "key": "filename0",
+      "kind": "value",
+      "value": "readme.json"
+    },
+    {
+      "key": "url1",
+      "kind": "value",
+      "value": "https://files.example.org/readme"
+    },
+    {
+      "key": "mime1",
+      "kind": "value",
+      "value": "application/octet-stream"
+    },
+    {
+      "key": "length1",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "encoding1",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "filename1",
+      "kind": "value",
+      "value": "readme"
+    },
+    {
+      "key": "url2",
+      "kind": "value",
+      "value": "https://files.example.org/readme"
+    },
+    {
+      "key": "mime2",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "length2",
+      "kind": "value",
+      "value": -2
+    },
+    {
+      "key": "encoding2",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "filename2",
+      "kind": "value",
+      "value": "readme"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b910ebbcf68da8906281518014ef9f88e0f8464ed753750bcb535e4990db28e0"
+}

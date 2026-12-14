@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLResponse/compile_URLError_NetworkUnavailableReason_cellular",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "59973f21eaab9bf8e243984a448c69dc2ac23d59c8865da22857fdbf302415e2"
+}

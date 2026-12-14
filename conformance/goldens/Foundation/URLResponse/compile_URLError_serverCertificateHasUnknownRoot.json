@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLResponse/compile_URLError_serverCertificateHasUnknownRoot",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "74b248c7eeb9077308c0e54fd9b00c4122d51699d77441e376902b6ae57f2183"
+}

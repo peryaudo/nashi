@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLResponse/compile_URLError_networkConnectionLost",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7f2d5d2a38f4d6cb4501cb53ecc16f2e3714c320440d6ec9a30aef468372cc68"
+}

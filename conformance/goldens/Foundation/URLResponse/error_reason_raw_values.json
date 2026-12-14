@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/URLResponse/error_reason_raw_values",
+  "records": [
+    {
+      "key": "background",
+      "kind": "value",
+      "value": [0, 1, 2]
+    },
+    {
+      "key": "network",
+      "kind": "value",
+      "value": [0, 1, 2]
+    },
+    {
+      "key": "ultraConstrained",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "backgroundFromRaw",
+      "kind": "value",
+      "value": [null, 0, 1, 2, null, null, null]
+    },
+    {
+      "key": "networkFromRaw",
+      "kind": "value",
+      "value": [null, 0, 1, 2, 3, null, null]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fe55e51680e15357885d4386eb79fa7219f1d6cb0892d1b880a554416c468978"
+}

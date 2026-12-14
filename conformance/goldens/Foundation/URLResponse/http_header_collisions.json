@@ -1,0 +1,30 @@
+{
+  "probe": "Foundation/URLResponse/http_header_collisions",
+  "records": [
+    {
+      "key": "case0",
+      "kind": "value",
+      "value": {
+        "bothValuesRetained": false,
+        "count": 1,
+        "lookupsAgree": true,
+        "lookupsReturnInputValues": true,
+        "retainedValuesAreInputs": true
+      }
+    },
+    {
+      "key": "case1",
+      "kind": "value",
+      "value": {
+        "bothValuesRetained": false,
+        "count": 1,
+        "lookupsAgree": true,
+        "lookupsReturnInputValues": true,
+        "retainedValuesAreInputs": true
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5a4132595f28bbc9ad2dd58aa96e2a860a742304b062206d5994563855bf6f0c"
+}

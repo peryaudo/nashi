@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/URLResponse/error_code_values_12",
+  "records": [
+    {
+      "key": "cannotDecodeRawData",
+      "kind": "value",
+      "value": [-1015, -1015, -1015]
+    },
+    {
+      "key": "cannotFindHost",
+      "kind": "value",
+      "value": [-1003, -1003, -1003]
+    },
+    {
+      "key": "cannotLoadFromNetwork",
+      "kind": "value",
+      "value": [-2000, -2000, -2000]
+    },
+    {
+      "key": "cannotMoveFile",
+      "kind": "value",
+      "value": [-3005, -3005, -3005]
+    },
+    {
+      "key": "cannotOpenFile",
+      "kind": "value",
+      "value": [-3001, -3001, -3001]
+    },
+    {
+      "key": "cannotParseResponse",
+      "kind": "value",
+      "value": [-1017, -1017, -1017]
+    },
+    {
+      "key": "cannotRemoveFile",
+      "kind": "value",
+      "value": [-3004, -3004, -3004]
+    },
+    {
+      "key": "cannotWriteToFile",
+      "kind": "value",
+      "value": [-3003, -3003, -3003]
+    },
+    {
+      "key": "clientCertificateRejected",
+      "kind": "value",
+      "value": [-1205, -1205, -1205]
+    },
+    {
+      "key": "clientCertificateRequired",
+      "kind": "value",
+      "value": [-1206, -1206, -1206]
+    },
+    {
+      "key": "dataLengthExceedsMaximum",
+      "kind": "value",
+      "value": [-1103, -1103, -1103]
+    },
+    {
+      "key": "dataNotAllowed",
+      "kind": "value",
+      "value": [-1020, -1020, -1020]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6a17db2b4d33a45915156715a791bcdb366b7eb9b4bf2f510eb7cb5c81020e71"
+}

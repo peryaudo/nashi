@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLResponse/compile_NSURLErrorCancelledReasonBackgroundUpdatesDisabled",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ba2d60a516923e27d039c574bf0be35ea2b96762b6f2d73504b010d8c623d406"
+}

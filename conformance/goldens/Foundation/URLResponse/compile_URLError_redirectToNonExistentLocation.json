@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLResponse/compile_URLError_redirectToNonExistentLocation",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d53ba4b7c523c4f70729ae4160b64b088eda2496e0c4fe3d178c5b7c680157fc"
+}

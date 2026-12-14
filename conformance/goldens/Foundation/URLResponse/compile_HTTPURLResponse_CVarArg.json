@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLResponse/compile_HTTPURLResponse_CVarArg",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5811f06f77bca0a9cddda16cd2190759e83333d21b8c8dd06020a94016b32a1e"
+}

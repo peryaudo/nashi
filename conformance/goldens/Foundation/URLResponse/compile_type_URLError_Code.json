@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLResponse/compile_type_URLError_Code",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9ab09e90b79507b76b7453849e3fe47fc5314ffbd34a7b5b7718a974ace269e0"
+}

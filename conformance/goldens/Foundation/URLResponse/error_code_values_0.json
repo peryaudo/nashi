@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/URLResponse/error_code_values_0",
+  "records": [
+    {
+      "key": "appTransportSecurityRequiresSecureConnection",
+      "kind": "value",
+      "value": [-1022, -1022, -1022]
+    },
+    {
+      "key": "backgroundSessionInUseByAnotherProcess",
+      "kind": "value",
+      "value": [-996, -996, -996]
+    },
+    {
+      "key": "backgroundSessionRequiresSharedContainer",
+      "kind": "value",
+      "value": [-995, -995, -995]
+    },
+    {
+      "key": "backgroundSessionWasDisconnected",
+      "kind": "value",
+      "value": [-997, -997, -997]
+    },
+    {
+      "key": "badServerResponse",
+      "kind": "value",
+      "value": [-1011, -1011, -1011]
+    },
+    {
+      "key": "badURL",
+      "kind": "value",
+      "value": [-1000, -1000, -1000]
+    },
+    {
+      "key": "callIsActive",
+      "kind": "value",
+      "value": [-1019, -1019, -1019]
+    },
+    {
+      "key": "cancelled",
+      "kind": "value",
+      "value": [-999, -999, -999]
+    },
+    {
+      "key": "cannotCloseFile",
+      "kind": "value",
+      "value": [-3002, -3002, -3002]
+    },
+    {
+      "key": "cannotConnectToHost",
+      "kind": "value",
+      "value": [-1004, -1004, -1004]
+    },
+    {
+      "key": "cannotCreateFile",
+      "kind": "value",
+      "value": [-3000, -3000, -3000]
+    },
+    {
+      "key": "cannotDecodeContentData",
+      "kind": "value",
+      "value": [-1016, -1016, -1016]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ec7dbec1fd7cac8461dcb17b29b8c698854ce4ab124f0eeea6efc3d30146f817"
+}

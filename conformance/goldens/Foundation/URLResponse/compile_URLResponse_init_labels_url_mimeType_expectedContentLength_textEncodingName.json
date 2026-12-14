@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLResponse/compile_URLResponse_init_labels_url_mimeType_expectedContentLength_textEncodingName",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b3d2c70a86b483c3edb1135ffc5bec40665835c3523e8e833e0669d0985fc713"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLResponse/http_header_lookup",
+  "records": [
+    {
+      "key": "lookups",
+      "kind": "value",
+      "value": ["text/html", "text/html", "text/html", null, null, null, "  padded  ", ""]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f58fa58d8f060963ae8e575053f8002bf8c6cf547a6b880fb4aa6ab3f3da2ec9"
+}

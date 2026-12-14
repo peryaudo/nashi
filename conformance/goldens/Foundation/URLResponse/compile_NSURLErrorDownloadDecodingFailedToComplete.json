@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLResponse/compile_NSURLErrorDownloadDecodingFailedToComplete",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "67b1a0e06b2809e3de22d2913d4e119fb3755eadec26775e4915d6b51fb78ff9"
+}

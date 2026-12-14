@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/URLResponse/error_code_values_36",
+  "records": [
+    {
+      "key": "resourceUnavailable",
+      "kind": "value",
+      "value": [-1008, -1008, -1008]
+    },
+    {
+      "key": "secureConnectionFailed",
+      "kind": "value",
+      "value": [-1200, -1200, -1200]
+    },
+    {
+      "key": "serverCertificateHasBadDate",
+      "kind": "value",
+      "value": [-1201, -1201, -1201]
+    },
+    {
+      "key": "serverCertificateHasUnknownRoot",
+      "kind": "value",
+      "value": [-1203, -1203, -1203]
+    },
+    {
+      "key": "serverCertificateNotYetValid",
+      "kind": "value",
+      "value": [-1204, -1204, -1204]
+    },
+    {
+      "key": "serverCertificateUntrusted",
+      "kind": "value",
+      "value": [-1202, -1202, -1202]
+    },
+    {
+      "key": "timedOut",
+      "kind": "value",
+      "value": [-1001, -1001, -1001]
+    },
+    {
+      "key": "unknown",
+      "kind": "value",
+      "value": [-1, -1, -1]
+    },
+    {
+      "key": "unsupportedURL",
+      "kind": "value",
+      "value": [-1002, -1002, -1002]
+    },
+    {
+      "key": "userAuthenticationRequired",
+      "kind": "value",
+      "value": [-1013, -1013, -1013]
+    },
+    {
+      "key": "userCancelledAuthentication",
+      "kind": "value",
+      "value": [-1012, -1012, -1012]
+    },
+    {
+      "key": "zeroByteResource",
+      "kind": "value",
+      "value": [-1014, -1014, -1014]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "17d80171e13ba75124213f7528725a131179b381e90ff608c21496f46b44636a"
+}

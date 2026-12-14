@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/URLResponse/class_identity",
+  "records": [
+    {
+      "key": "plainClass",
+      "kind": "value",
+      "value": "NSURLResponse"
+    },
+    {
+      "key": "httpClass",
+      "kind": "value",
+      "value": "NSHTTPURLResponse"
+    },
+    {
+      "key": "plainExactType",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "httpExactType",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a33862a741a064890342ddbba3c1ba334a83c269aace9fc3d35d5cd769b8db36"
+}

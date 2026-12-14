@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLResponse/compile_HTTPURLResponse_NSObjectProtocol",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f6e16f8e308a69943f1bbc90803e9a36cd7929b756b4e76a0a0ac32ce333b129"
+}

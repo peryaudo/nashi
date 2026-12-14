@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLResponse/compile_NSURLErrorInternationalRoamingOff",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "634fddb9850952e930f0dfba8e37e4972a7b24348140bba1763bf7ad53ad5e8f"
+}

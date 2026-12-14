@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLResponse/error_equality",
+  "records": [
+    {
+      "key": "case0",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "case1",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "case2",
+      "kind": "value",
+      "value": [false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cfd5c74e448807c94ddf1f92a3e6369757f4d0f48449c176c35288ef88976442"
+}

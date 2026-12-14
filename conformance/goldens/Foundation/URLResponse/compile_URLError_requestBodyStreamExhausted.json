@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLResponse/compile_URLError_requestBodyStreamExhausted",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "24683b37cd01e9e20172c8638b17adcb0428b49e36df8230f8ad9e49fbb261f9"
+}

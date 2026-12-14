@@ -1,0 +1,36 @@
+{
+  "probe": "Foundation/URLResponse/http_header_spelling",
+  "records": [
+    {
+      "key": "headers",
+      "kind": "value",
+      "value": {
+        "": "13",
+        "Cache-Control": "6",
+        "Content-Length": "12",
+        "Content-Type": "text/html",
+        "Etag": "tag",
+        "Has Space": "14",
+        "Last-Modified": "5",
+        "Set-Cookie": "4",
+        "Www-Authenticate": "3",
+        "X-UPPER": "2",
+        "a-b-c": "11",
+        "content-md5": "7",
+        "dnt": "9",
+        "my_header": "10",
+        "te": "8",
+        "x": "12",
+        "x-custom-thing": "1"
+      }
+    },
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["", "Cache-Control", "Content-Length", "Content-Type", "Etag", "Has Space", "Last-Modified", "Set-Cookie", "Www-Authenticate", "X-UPPER", "a-b-c", "content-md5", "dnt", "my_header", "te", "x", "x-custom-thing"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "571ab70eed055449828a2f0d6f5400c4732c2ecfd96c6bba7ad4ac0312f1cb51"
+}

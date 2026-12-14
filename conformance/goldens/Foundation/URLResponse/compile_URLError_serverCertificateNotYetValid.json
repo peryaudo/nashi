@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLResponse/compile_URLError_serverCertificateNotYetValid",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3ac60d2704d17944c4414d86cd8e47ecdc6c62fb2dc9e35f4ed9f06eed3f22a3"
+}

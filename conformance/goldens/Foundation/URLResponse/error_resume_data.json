@@ -1,0 +1,34 @@
+{
+  "probe": "Foundation/URLResponse/error_resume_data",
+  "records": [
+    {
+      "key": "case0",
+      "kind": "value",
+      "value": [null, null]
+    },
+    {
+      "key": "case1",
+      "kind": "value",
+      "value": [
+        [0, 1, 255],
+        null
+      ]
+    },
+    {
+      "key": "case2",
+      "kind": "value",
+      "value": [
+        null,
+        [0, 1, 255]
+      ]
+    },
+    {
+      "key": "case3",
+      "kind": "value",
+      "value": [null, null]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c05d3ed823ee46039d788a2043466352b811561290b2c978391a20e47e36eed6"
+}

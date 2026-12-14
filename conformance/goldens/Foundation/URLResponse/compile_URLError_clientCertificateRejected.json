@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLResponse/compile_URLError_clientCertificateRejected",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8a5f8460e977a3a0fe7113a805c60aeeddf1188ee12d26d6e88d2140d40312fd"
+}

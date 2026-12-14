@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLResponse/plain_filename_variant",
+  "records": [
+    {
+      "key": "filenames",
+      "kind": "value",
+      "value": ["files.example.org.jpeg", "café.jpeg", "a_b.jpeg"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b0a57a195cf454a8e0cc7cb860ae9ebc02401098d277dfdfda71ca5620c09cbc"
+}

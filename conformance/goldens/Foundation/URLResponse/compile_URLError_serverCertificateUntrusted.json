@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLResponse/compile_URLError_serverCertificateUntrusted",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e3ff385db3e4f5e92af68aaf8a3bd09bcab7b44b1655bedd31c507d9dc8ef742"
+}

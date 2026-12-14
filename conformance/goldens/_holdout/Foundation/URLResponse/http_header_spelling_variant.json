@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLResponse/http_header_spelling_variant",
+  "records": [
+    {
+      "key": "headers",
+      "kind": "value",
+      "value": {
+        "Accept-Ranges": "bytes",
+        "Etag": "revision",
+        "Www-Authenticate": "Basic",
+        "x-mIXed": "extension"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ec72eb0ea198fe1ce22da062490a6775d57c9e25cd3353469bd9f52065f76fe5"
+}

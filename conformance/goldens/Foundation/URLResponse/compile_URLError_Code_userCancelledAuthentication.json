@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLResponse/compile_URLError_Code_userCancelledAuthentication",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "81955adcc3d3340d955a9e7ee6eaa5f77cc0a42aeca6f9d55bc159d90bd01e9b"
+}
