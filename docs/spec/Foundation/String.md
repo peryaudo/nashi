@@ -143,7 +143,14 @@ goldens and the probe names below stay as they were recorded.
   named in `docs/known-gaps.md` under the area, with its member and the kind of difference,
   and stays failing, unskipped and unedited.
 
-Any rule this section does not mark [A] is [G], or else it follows the vendored Apple OSS that
+- **[K] Kept difference.** One rule is neither documented nor needed by an app, yet Nashi
+  keeps it against ICU because main already has it and a public probe records it: canonical
+  composition leaves a trailing conjoining consonant (U+11A8 to U+11C2) separate after a
+  preformed syllable of leading consonant and vowel, such as U+AC00 (E16, public probe
+  `precomposedCanonical_hangul_lv_trailing`). ICU's NFC ([nfc]) would combine the two into one
+  syllable. Nashi keeps the recorded answer, so this rule is not a known gap.
+
+Any rule this section does not mark [A] or [K] is [G], or else it follows the vendored Apple OSS that
 main uses for the member.
 
 Every app file and line cited below was read again on 2026-12-13 at the pinned commits; each
@@ -235,7 +242,8 @@ the category-based sets.
 | E2 where a word or sentence ends, CR LF as two sequences, which punctuation a word encloses | G | ICU segmentation |
 | E3 `range(of:)` with `regularExpression` ignores `backwards`; empty matches; anchored replacement; an invalid pattern leaves the string unchanged; X15 and X24 template and option combinations | A | swift-corelibs-foundation `NSString.swift` and `NSRegularExpression.swift` (the vendored implementation); `apps/kickstarter-ios-oss/src/Library/Sources/Library/Library/Format.swift:317` |
 | E4, Y4 URL allowed sets, and the colon and bracket rules of the path and host sets | A | swift-foundation `URLEncoder.swift`, `URLParser.swift`; `apps/raivo-otp-ios-application/src/Raivo/Models/Password.swift:97`, `apps/dimeApp/src/app/dime/Models/SupportEmail.swift:26` |
-| E5, E16, "E16 follow-up": compatibility and canonical composition of half-width kana, starter pairs and Hangul LV plus a trailing jamo | G | normalization |
+| E5, E16, "E16 follow-up": compatibility and canonical composition of half-width kana, starter pairs, and conjoining jamo into a syllable | G | normalization |
+| E16: a preformed LV syllable (U+AC00 and its kind) followed by trailing jamo stays as it is, and the trailing jamo are not composed into it | K | public probe `precomposedCanonical_hangul_lv_trailing` and main's behavior; differs from [nfc] |
 | E6, E19, Y9, Y12, "Lossy `data(using:)` after a successful composition", "Conversion with a supplementary combining mark between two marks", "E6 and E19 follow-up": receiver dispatch, Latin precomposition and loss bytes | G | swift-foundation and ICU legacy converters |
 | Single-byte encoding repertoire and canonical composition | G | ICU legacy converters and swift-foundation. The existing NSString Mac OS Roman table is tracked under `Foundation/NSStringTables` (ADR-0156 (3)). |
 | E7, E18, X8 (now E18), "Bounds, mark runs and dotted I ordering": Turkic folding and search by language code, Swedish and German order | G | ICU case folding and collation |
@@ -2016,7 +2024,8 @@ Answered by the oracle run (public goldens), as the implementation uses them:
   leading consonant and vowel. Canonical composition leaves it unchanged
   with U+11A8, U+11AB or two U+11A8 following it, preserving the trailing
   units separately (`precomposedCanonical_hangul_lv_trailing`). This differs
-  from [nfc]. Canonical decomposition gives U+1100 U+1161 for U+AC00 alone
+  from [nfc]. Nashi keeps it as a [K] difference ("Classification under ADR-0155"), not as a
+  known gap. Canonical decomposition gives U+1100 U+1161 for U+AC00 alone
   and U+1100 U+1161 U+11A8 for U+AC00 U+11A8
   (`decomposedCanonical_hangul_lv_trailing`).
 - E17. `compare` with a locale and `forcedOrdering` (X5): Oracle answers: with `en_US`, `"a"` and
