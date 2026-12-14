@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/LocalizedStrings/resource_base_plural_fallback",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": "baseCount"
+    },
+    {
+      "key": "formatted",
+      "kind": "value",
+      "value": "baseCount"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e3bd50b03e56e373eba842dd7b5d2e0619d6fc597ca3d51abbc257d308f15898"
+}
