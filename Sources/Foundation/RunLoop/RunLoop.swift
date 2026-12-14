@@ -8,8 +8,7 @@
 //
 // A run is one call of `pass(in:before:)`. Each iteration of it sends the messages scheduled
 // for the mode, runs the queued blocks, waits, fires the timers that are due and runs the blocks
-// again, until the limit is reached or the mode holds nothing. Nothing can signal a
-// port yet (Port has no member), so no run ends because an input source was handled.
+// again, until the limit is reached, the mode holds nothing, or the main queue is serviced.
 
 import ObjectiveC
 import FoundationEssentials
@@ -46,6 +45,7 @@ internal enum RunLoopPassEnd {
     case notStarted
     /// The mode held nothing any more after something was handled.
     case finished
+    case handledSource
     case limitReached
 }
 
@@ -65,6 +65,10 @@ open class RunLoop: NSObject {
         pthread_cond_init(condition, nil)
         return condition
     }()
+
+    private static let mainWakeFD = runLoopMakeWakeFD()
+    private var waitingForDispatch = false
+    private var drainingDispatch = false
 
     private static let mainLoop = RunLoop()
 
@@ -140,7 +144,7 @@ open class RunLoop: NSObject {
             timer.modeNames.append(name)
             insert(timer, into: name)
         }
-        pthread_cond_broadcast(condition)
+        signalWaiters()
     }
 
     open func add(_ aPort: Port, forMode mode: RunLoop.Mode) {
@@ -212,7 +216,7 @@ open class RunLoop: NSObject {
         // messages now: one scheduled by a performed method waits for the next iteration.
         if !sendingMessages {
             wakePending = true
-            pthread_cond_broadcast(condition)
+            signalWaiters()
         }
     }
 
@@ -238,12 +242,19 @@ open class RunLoop: NSObject {
 
     // MARK: - The loop
 
+    private func signalWaiters() {
+        pthread_cond_broadcast(condition)
+        if waitingForDispatch {
+            runLoopSignalWakeFD(Self.mainWakeFD)
+        }
+    }
+
     /// Queues a block and wakes the loop, so that a run that is waiting goes round for it.
     private func queue(_ block: @escaping @Sendable () -> Void, for modes: [String]) {
         RunLoopLock.lock()
         blocks.append(RunLoopBlock(modes: modes, body: block))
         wakePending = true
-        pthread_cond_broadcast(condition)
+        signalWaiters()
         RunLoopLock.unlock()
     }
 
@@ -281,17 +292,31 @@ open class RunLoop: NSObject {
         defer { (currentModeName, sendingMessages) = outer }
         // A wake from before the run is for nothing the first iteration does not do anyway.
         wakePending = false
+        let servicesDispatch = isMain && runLoopOnMainThread() != 0
+            && commonModes.contains(name) && !drainingDispatch
         while true {
             sendMessages(in: name)
             runBlocks(in: name)
             var limitReached = false
             while true {
-                let now = RunLoopClock.now()
+                var now = RunLoopClock.now()
+                var next = nextFire(in: name)
+                if servicesDispatch {
+                    // An expired limit still allows an already-ready input source.
+                    let deadline = wakePending || !(now.seconds < limit)
+                        ? now.nanoseconds : RunLoopClock.nanoseconds(limit - now.seconds, after: now)
+                    if waitForDispatch(until: min(deadline, next ?? deadline), from: now) {
+                        drainDispatch()
+                        runBlocks(in: name)
+                        return .handledSource
+                    }
+                    now = RunLoopClock.now()
+                    next = nextFire(in: name)
+                }
                 if wakePending {
                     wakePending = false
                     break
                 }
-                let next = nextFire(in: name)
                 if let next, next <= now.nanoseconds {
                     break
                 }
@@ -299,8 +324,10 @@ open class RunLoop: NSObject {
                     limitReached = true
                     break
                 }
-                let deadline = RunLoopClock.nanoseconds(limit - now.seconds, after: now)
-                RunLoopClock.wait(on: condition, until: min(deadline, next ?? deadline))
+                if !servicesDispatch {
+                    let deadline = RunLoopClock.nanoseconds(limit - now.seconds, after: now)
+                    RunLoopClock.wait(on: condition, until: min(deadline, next ?? deadline))
+                }
             }
             fireTimers(in: name)
             runBlocks(in: name)
@@ -311,6 +338,20 @@ open class RunLoop: NSObject {
                 return .finished
             }
         }
+    }
+
+    private func waitForDispatch(until deadline: Int64, from now: RunLoopInstant) -> Bool {
+        waitingForDispatch = true
+        defer { waitingForDispatch = false }
+        return RunLoopClock.waitForDispatch(wakeFD: Self.mainWakeFD, until: deadline, from: now)
+    }
+
+    private func drainDispatch() {
+        drainingDispatch = true
+        RunLoopLock.unlock()
+        runLoopDrainDispatch()
+        RunLoopLock.lock()
+        drainingDispatch = false
     }
 
     /// Sends the messages that are scheduled for the mode now, lowest order first. One that is
@@ -397,7 +438,7 @@ open class RunLoop: NSObject {
             modes[name]?.timers.removeAll { $0 === timer }
             insert(timer, into: name)
         }
-        pthread_cond_broadcast(condition)
+        signalWaiters()
     }
 
     /// Takes a timer out of every mode it is in.

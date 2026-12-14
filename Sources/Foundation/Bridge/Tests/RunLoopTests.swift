@@ -14,9 +14,9 @@ private let loopPrograms = repository.appendingPathComponent("Sources/Foundation
 final class RunLoopTests: XCTestCase {
     /// The loops of two threads, waking a loop from another thread, the schedule of a repeating
     /// timer, messages scheduled during a run, the limit date inside a timer's block, times that
-    /// are no number, and the descriptions.
+    /// are no number, descriptions, and main-queue Dispatch work.
     func testLoopsOfThreadsSchedulesOddTimesAndDescriptions() throws {
-        try expectChecks(45, of: try FrameworkBuild.made().program("Loops", in: loopPrograms))
+        try expectChecks(48, of: try FrameworkBuild.made().program("Loops", in: loopPrograms))
     }
 
     /// `getCFRunLoop()` is declared and unimplemented.

@@ -78,6 +78,7 @@ pages named. The exact URL of each symbol is in `api-docs/Foundation.json` under
 | [CFadd] | https://developer.apple.com/documentation/corefoundation/cfrunloopaddtimer(_:_:_:) |
 | [CFpb] | https://developer.apple.com/documentation/corefoundation/cfrunloopperformblock(_:_:_:) |
 | [CFsrc] | `Sources/CoreFoundation/CFRunLoop.c` of https://github.com/swiftlang/swift-corelibs-foundation (Apple's official OSS, Apache-2.0), read 2026-12-02 for what no page and no golden decides: which timer the next fire date of a mode is read from, when a repeating timer's date moves, the order of timers with one fire time, the bounds of a tolerance, and the limits of a fire date. Nothing of its text is in the repository. |
+| [DispatchSrc] | The pinned Linux Dispatch implementation in Apple's official Swift toolchain sources, [queue.c](https://github.com/swiftlang/swift-corelibs-libdispatch/blob/2017c8a7ed86a201604cec55cd648b725afadab5/src/queue.c) and [private.h](https://github.com/swiftlang/swift-corelibs-libdispatch/blob/2017c8a7ed86a201604cec55cd648b725afadab5/private/private.h). |
 | [Libc] | `stdio/FreeBSD/vfprintf.c` of https://github.com/apple-oss-distributions/Libc (Apple's official OSS), read 2026-12-02 for how `%p` prints a pointer, the null one included. Nothing of its text is in the repository. |
 | [CFT] | https://developer.apple.com/documentation/corefoundation/cfrunlooptimer (overview) and the pages of six of its functions: `cfrunlooptimercreate(_:_:_:_:_:_:_:)`, `cfrunlooptimergetnextfiredate(_:)`, `cfrunlooptimersetnextfiredate(_:_:)`, `cfrunlooptimergetinterval(_:)`, `cfrunlooptimerisvalid(_:)`, `cfrunlooptimerinvalidate(_:)` |
 
@@ -1099,9 +1100,15 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
   scheduled while that loop itself is sending, and looks at what the mode holds only when an
   iteration ends. Needs `Thread` for the first; the last is settled by a performed method that
   removes the only port of its mode, recording (margin) whether the run came back early.
-- X17. The main queue of Dispatch and the jobs of the main actor: the run loop of the main
-  thread does not drain them yet, since the target has no module `Dispatch`
-  (`docs/known-gaps.md`).
+- X17. The main thread's main run loop services the Dispatch main queue in common modes,
+  outside a Dispatch main-queue callout, following the main-queue source in [CFsrc]. Servicing
+  that source ends the pass as in D9. The Linux implementation uses the queue notification
+  and drain callback in the pinned [DispatchSrc].
+  Public oracle coverage is missing for FIFO execution on the main thread, delayed submission,
+  and a block that submits another, with both run entry points. Interactions with an already-due
+  timer, a custom mode, and a nested run from a main-queue block can be observed by recording the
+  order of labeled callbacks. Main-actor jobs need their own observation with a queued main-actor
+  task while the main loop runs.
 - X18. `%p` of `String(format:)` for a null pointer, a member of `Foundation/String`: no probe
   of either area uses `%p`. Nashi prints `0x0`, and the width, the flags and the precision
   apply as to any other address ([Libc]). Settled by `String(format: "%p|%6p|%.3p", 0, 0, 0)`

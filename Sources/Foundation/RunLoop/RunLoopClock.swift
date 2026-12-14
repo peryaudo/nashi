@@ -11,6 +11,18 @@ import Glibc
 @_silgen_name("_NashiRunLoopOnMainThread")
 internal func runLoopOnMainThread() -> Int32
 
+@_silgen_name("_NashiRunLoopMakeWakeFD")
+internal func runLoopMakeWakeFD() -> Int32
+
+@_silgen_name("_NashiRunLoopSignalWakeFD")
+internal func runLoopSignalWakeFD(_ fd: Int32)
+
+@_silgen_name("_NashiRunLoopWaitForDispatch")
+private func runLoopWaitForDispatch(_ fd: Int32, _ nanoseconds: Int64) -> Int32
+
+@_silgen_name("_NashiRunLoopDrainDispatch")
+internal func runLoopDrainDispatch()
+
 /// One reading of the clock.
 internal struct RunLoopInstant {
     /// Whole nanoseconds since the reference date: the scale timers are ordered and waited for on.
@@ -48,6 +60,15 @@ internal enum RunLoopClock {
             return now.nanoseconds + intervalLimitNanoseconds
         }
         return now.nanoseconds + Int64((seconds * 1.0e9).rounded(.up))
+    }
+
+    /// Waits for the main queue, a run-loop wake, or the deadline. The caller
+    /// publishes the wake fd under the lock before letting other threads signal it.
+    static func waitForDispatch(wakeFD: Int32, until deadline: Int64, from now: RunLoopInstant) -> Bool {
+        RunLoopLock.unlock()
+        let ready = runLoopWaitForDispatch(wakeFD, max(0, deadline - now.nanoseconds))
+        RunLoopLock.lock()
+        return ready != 0
     }
 
     /// Waits on `condition`, with the lock of the run loops held, until it is signalled or the

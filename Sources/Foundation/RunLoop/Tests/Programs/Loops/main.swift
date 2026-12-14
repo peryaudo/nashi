@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
-// The program Loops: what the probes of Foundation/RunLoop cannot observe of RunLoop and Timer
-// on the Nashi target (docs/spec/Foundation/RunLoop.md, "Not probed"): the loops of two threads,
-// a loop that another thread wakes, the schedule of a repeating timer against the clock, times
-// that are no number, and the descriptions. Without an argument it prints one line for every
+// The program Loops exercises cases beyond the public RunLoop and Timer probes on the
+// Nashi target (docs/spec/Foundation/RunLoop.md, "Not probed"): the loops of two threads,
+// wakeups, the schedule of a repeating timer against the clock, times that are no number,
+// descriptions, and the main Dispatch queue. Without an argument it prints one line for every
 // check that fails and, last, the number of checks made, which the test states. With an argument
 // it reaches the call the argument names and must not come back.
 
@@ -392,6 +392,28 @@ do {
     check(String(format: "%@", timer) == timer.description && String(format: "%@", loop).hasPrefix("<NSRunLoop: 0x"), "%@ prints the description")
     check(String(describing: RunLoop.Mode("m")) == "NSRunLoopMode(_rawValue: m)" && String(reflecting: RunLoop.Mode.default) == "__C.NSRunLoopMode(_rawValue: kCFRunLoopDefaultMode)",
           "a mode is described as the structure Swift imports for the string type")
+}
+
+// Dispatch work uses the process main thread and preserves the order of submissions.
+do {
+    let shared = Shared()
+    let record: @Sendable (Double) -> Void = { value in
+        shared[number: "dispatchOrder"] = 10 * shared[number: "dispatchOrder"] + value
+        if !Thread.isMainThread {
+            shared[flag: "wrongDispatchThread"] = true
+        }
+    }
+    DispatchQueue.main.async {
+        record(1)
+        DispatchQueue.main.async { record(3) }
+    }
+    DispatchQueue.main.async { record(2) }
+    loop.run(until: Date(timeIntervalSinceNow: 0.1))
+    check(shared[number: "dispatchOrder"] == 123, "main-queue work preserves FIFO order across drains")
+    DispatchQueue.main.asyncAfter(deadline: .now() + .milliseconds(20)) { record(4) }
+    let ran = loop.run(mode: .default, before: Date(timeIntervalSinceNow: 1))
+    check(ran && shared[number: "dispatchOrder"] == 1234, "delayed main-queue work wakes a waiting run")
+    check(!shared[flag: "wrongDispatchThread"], "main-queue work runs on the main thread")
 }
 
 print("checks:", checks)
