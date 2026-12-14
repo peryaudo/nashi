@@ -15,16 +15,11 @@ is quoted. "Unspecified" marks what the sources do not say; each such item state
 make the open answers differ and the value that tells them apart. The statements that rest on an
 observation are those of "What the oracle's build refused", "Ended the process" and the answers
 added to K1, K2, K5, K6, C9, L4 and O2, all from the oracle's first run of this area, and the
-answers added to F8 and T3, each citing its golden; the goldens answer the rest. Where a
-documented statement and a
-golden later disagree, the golden decides (PROMPT.md §3), and the statement is then marked so.
+answers under "Unspecified" that cite their goldens. Where a documented statement
+and a golden disagree, the golden decides (PROMPT.md §3).
 
-This is a baseline area (PROMPT.md §7.6): `Foundation` has no target in
-`Package.swift` and the area is not listed in `conformance/TARGET_AREAS.txt` (PROMPT.md §6.3), so
-the unit is this memo, the `api-docs` entries, the probes, and their goldens, and nothing under
-`Sources/`. The implementing line that follows it in BACKLOG.md is needed by
-`Foundation/Threading`, whose `threadDictionary` is an `NSMutableDictionary` read and written by
-subscript and `removeObject(forKey:)`.
+The public probes of this area are judged on the Nashi target through
+`conformance/TARGET_AREAS.txt`.
 
 The reference pages say that keys are unique under `isEqual(_:)`, that keys are copied and
 values are kept by strong reference, that neither may be `nil`, which initializers raise on
@@ -345,8 +340,8 @@ the probes themselves are the probe author's stage.
   `description(withLocale:indent:)`, else its `description(withLocale:)`, else its
   `description`. When every key responds to `compare:`, the entries are in ascending key order;
   otherwise the order is undefined [NDm]. For `description` with `NSNumber` keys the golden of
-  `t3_number_keys` records the entries unsorted (see T3); whether the locale forms sort them is
-  T11.
+  `t3_number_keys` records the entries unsorted (see T3). The locale forms also disagree
+  with the documented sorting rule for the keys in T11.
 - D38. `descriptionInStringsFileFormat` is the contents in the format of a `.strings` file, in an
   undefined order, and fails when the dictionary cannot be written in that format [NDm].
 
@@ -360,8 +355,8 @@ the probes themselves are the probe author's stage.
 - D40. The `init(contentsOf...)` and `init(contentsOfFile:)` members read a property list whose
   root is a dictionary and hold only property-list objects; the deprecated ones answer `nil` and
   the throwing ones throw when the file cannot be read or does not hold such a dictionary; the
-  objects inside are immutable even when the dictionary is mutable [NDm]. The golden of
-  `f8_mutable_contentsOf` disagrees for the nested dictionary and decides (see F8).
+  objects inside are immutable even when the dictionary is mutable [NDm]. The F8 and F8a
+  goldens disagree for the nested containers in the XML file they read.
 - D41. Each file-attribute accessor answers the value under one key of a file-attribute
   dictionary, or, when the key is missing, `0` (`fileSize()`, `filePosixPermissions()`,
   `fileSystemFileNumber()`, `fileSystemNumber()`, `fileHFSTypeCode()`, `fileHFSCreatorCode()`),
@@ -643,8 +638,8 @@ fact of the compiler, not of the pages, and the compiler decides what source can
 - S3. In S1, whether every argument the comparator receives is one of the values (and never a
   key) (a `Bool`).
 - S4. `keysSortedByValue(using: #selector(NSNumber.compare(_:)))` on NSNumber values and
-  `#selector(NSString.compare(_:))` on string values: the keys in order. (On Linux whether
-  `#selector` builds is found with `harness/build-request`.)
+  `#selector(NSString.compare(_:))` on string values: the keys in order. The goldens of
+  `s4_selector_numbers` and `s4_selector_strings` both record `["b", "c", "a"]`.
 - S5. `keysSortedByValue(options: .concurrent, usingComparator:)` on 50 entries with distinct
   values: the keys in order.
 - S6. `keysOfEntries(passingTest:)` on `{"a": 1, "b": 2, "c": 3, "d": 4}` keeping even values: the
@@ -773,11 +768,11 @@ fact of the compiler, not of the pages, and the compiler decides what source can
 - T11. `description(withLocale:)` with `nil` and with `Locale(identifier: "en_US_POSIX")`, and
   `description(withLocale: nil, indent: 0)` and `indent: 1`, of the dictionary of
   `t3_number_keys` (the `NSNumber` keys 3, 1, 2 inserted in that order, the values `"v3"`,
-  `"v1"`, `"v2"`): each exact string. The open answers: the entries in the order 3, 1, 2 (as
-  `description` gives them, T3), in ascending order 1, 2, 3 (D37, since `NSNumber` responds to
-  `compare:`), or another order; and whether the number keys are rendered as `description`
-  renders them. A second dictionary with the keys 10, 9, 100 inserted in that order tells an
-  ascending numeric sort (9, 10, 100) from a sort of the rendered text (10, 100, 9).
+  `"v1"`, `"v2"`): each exact string.
+  The goldens of `t11_locale_nil`, `t11_locale_posix`, `t11_indent_0` and `t11_indent_1`
+  record 3, 1, 2 in that order. The golden of `t11_numeric_order` for the keys 10, 9, 100
+  records 9, 10, 100. The outputs alone do not establish numeric sorting for either locale
+  form.
 
 ### F: files
 
@@ -807,14 +802,15 @@ fact of the compiler, not of the pages, and the compiler decides what source can
   `NSDictionary(contentsOf:error:)` of the file F1 writes: for each, whether the result
   `isKind(of: NSMutableDictionary.self)`, and whether the nested dictionary under `"dict"` and
   the array under `"array"` are mutable (`isKind(of: NSMutableDictionary.self)`,
-  `isKind(of: NSMutableArray.self)`). The open answers: everything immutable (D40 for the
-  immutable reader); the nested containers mutable as under F8 while the root is not; or the
-  root mutable too. Also `NSMutableDictionary(contentsOfFile:)` of the same file: the same three
-  `Bool`s, which tell whether the path reader of the mutable class behaves as F8 does.
+  `isKind(of: NSMutableArray.self)`). The same checks apply to
+  `NSMutableDictionary(contentsOfFile:)`. The goldens of `f8a_contentsOf`, `f8a_contentsOfFile`, `f8a_contentsOf_error` and
+  `f8a_mutable_contentsOfFile` each record a successful read, a mutable root, a mutable
+  nested dictionary and a mutable nested array for this XML file.
 - F8b. After `NSMutableDictionary(contentsOf:)` of the same file, `setObject(_:forKey:)` of
   `"z"` under `"zk"` on the nested dictionary when F8 says it is mutable (reached through
   `as! NSMutableDictionary`): the nested count afterwards and whether the root `isEqual(_:)` a
-  second read of the file (a `Bool`; `false` when the change is held only by the first read).
+  second read of the file. The golden of `f8b_mutate_nested` records a nested count of two,
+  a successful second read and unequal dictionaries.
 - F9. The file-attribute accessors on a dictionary built by hand under the raw values of the
   `FileAttributeKey` constants (`FileAttributeKey.size.rawValue` and the like, the dictionary
   made with those strings as keys): each of the sixteen accessors with its key holding an
@@ -834,7 +830,7 @@ fact of the compiler, not of the pages, and the compiler decides what source can
   (equal to `FileAttributeType.typeRegular.rawValue`, a `Bool`).
 
 - F12. A third case for each file-attribute accessor other than `fileSize()` and `fileType()`
-  (fourteen accessors; `tools/api-coverage` counts two probes for each): on an
+  (fourteen accessors, observed by the `f12_` probes): on an
   `NSMutableDictionary` made by `mutableCopy()` of the F9 dictionary, after
   `setObject(_:forKey:)` puts under the accessor's key a second value no other key holds (the
   permissions `384`, the owner and group IDs `502` and `21`, the file and system numbers `8888`
@@ -964,6 +960,10 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
   members.
 - N7. The values of `fileOwnerAccountID()` and the other accessors for a real file beyond its size
   and type (F11): they depend on the host's users, file system and clock.
+- N8. The class of an empty XML dictionary and the classes of the root and nested containers
+  when these dictionary initializers read binary or OpenStep files. Read an empty XML
+  dictionary, a binary dictionary with nested containers, and an OpenStep dictionary with
+  nested containers, then check each container's class.
 
 ## Ended the process
 
@@ -1007,17 +1007,10 @@ What the probe files of the area hold; nothing here is a statement about Apple's
   observes the same case of the same item with other inputs (`nashi-probe-author.md` R60); no item
   and no case is observed by the holdout alone.
 
-## For the implementer
+## Target implementation
 
-Not a statement about Apple's behavior.
-
-- The area is a baseline area; nothing under `Sources/` is written for it. The implementing line
-  of BACKLOG.md that follows it lists the area in `conformance/TARGET_AREAS.txt` and is judged by
-  the goldens of these probes; `Foundation/Threading` waits for it.
-- `NSMutableDictionary.init(contentsOf:)` got an `api-docs` entry but no new Swift declaration:
-  `NSMutableDictionary(contentsOf:)` should resolve to the convenience initializer that the
-  class inherits from `NSDictionary` (not checked by a build at this stage), and a second declaration in an extension of the subclass
-  would shadow it. If the build of its compile probe fails, the declaration to add is
-  `public convenience init?(contentsOf url: URL)` on `NSMutableDictionary`, with the body
-  `nashiUnimplemented("NSMutableDictionary.init(contentsOf:)")` until it is implemented. F8 and
-  F8a need it to answer a mutable root.
+The compile probe `compile_NSMutableDictionary_init_contentsOf` reaches the inherited
+convenience initializer on the target. The two HFS accessors return `UInt32` on the target.
+Their compile probes spell that type `OSType`, which has no declaration entry in
+`api-docs/Foundation.json`. The NSNumber unit test asserts that the class has no
+`compare:` selector, contrary to the selector used successfully in `s4_selector_numbers`.

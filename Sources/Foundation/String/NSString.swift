@@ -96,6 +96,7 @@ extension NSString {
         }
     }
 
+    @objc(compare:)
     @discardableResult
     public func compare(_ string: String) -> ComparisonResult {
         compare(string, options: [], range: NSRange(location: 0, length: length))

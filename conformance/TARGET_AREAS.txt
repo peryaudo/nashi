@@ -51,3 +51,4 @@ Foundation/NSLog
 Foundation/KVC
 Foundation/NSUserActivity
 Foundation/Decimal
+Foundation/NSDictionary
