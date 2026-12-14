@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/decoding_written_keys_other",
+  "records": [
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unitsStyle",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "allowedUnits",
+      "kind": "value",
+      "value": 240
+    },
+    {
+      "key": "zeroBehavior",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "maximumUnitCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "fractional",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "collapses",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "approximation",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "remaining",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hasCalendar",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5b78f1e9739631115be153c8f4d110b5e29f56c3659610a51bc1c5011d05a9a0"
+}
