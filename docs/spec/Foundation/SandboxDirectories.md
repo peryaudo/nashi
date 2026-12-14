@@ -399,16 +399,10 @@ leading tilde for U8 and replaces username components outside the home.
 
 ## Target conformance
 
-Before the outside-path and replacement-directory probe updates, after the simulator
-refreshed the goldens for the portable recorder,
-`make conform FILTER=Foundation/SandboxDirectories` reported 177/177 public
-probes passing on the Nashi target and 10/10 regression cases passing.
-
-With the refreshed outside-path and replacement-directory goldens,
-`make conform FILTER=Foundation/SandboxDirectories` reported 178/179 public
-probes and 10/10 regression cases passing. Both replacement-directory probes
-passed. The sole failure was `url_home_parent`, whose golden still includes the
-simulator host's installation prefix.
+With the refreshed system paths, replacement-directory goldens and masked
+`url_home_parent` golden, `make conform FILTER=Foundation/SandboxDirectories`
+reported 179/179 public probes and 10/10 regression cases passing on the Nashi
+target.
 
 In a configured-container smoke check, the target passed `home_directories`
 and `home_shape` in separate launches using the same `NASHI_DATA_CONTAINER`.

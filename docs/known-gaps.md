@@ -157,11 +157,6 @@ Public probes whose golden the toolchain's Foundation does not match on Linux (F
   preserved across process exits. Automatic allocation and reuse by the app
   launcher, including `nashi fs path`, is queued as `Foundation/PersistentSandbox`.
   Standalone processes without a configured container use disposable storage.
-- `Foundation/SandboxDirectories/url_home_parent` retains the simulator host's
-  account and install prefix in its refreshed golden. The parent-path recorder
-  needs to mask the simulator device root and retain the app-container suffix
-  so it can compare the layout on Linux.
-
 
 ## Foundation/ProcessInfo
 
