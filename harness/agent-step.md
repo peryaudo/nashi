@@ -52,6 +52,23 @@ For a missing or invalid answer the driver retries that step,
 adding a sentence identifying the failure just before the
 final `ITEM:` line.
 
+Workers can opt into cross-process continuation with `--session-file <path>`
+(ADR-0153 and ADR-0154). Relative paths are resolved inside
+`NASHI_RUN_DIR`. An absolute path must also stay inside that directory.
+An absent file starts a fresh session. An existing file must be a regular
+file containing one valid session id. The runner atomically saves the id
+from a successful answer. Codex uses `codex exec resume` and Claude uses
+`claude --resume`, sending only the new task. A refused or lost session,
+exhausted context, or answer from a different session triggers a fresh
+attempt with the same task. Usage limits and external service errors
+follow the usual error path.
+
+With this option, stdout contains an object with `answer` and
+`session_mode` (`continued` or `fresh`). After a fallback it also contains
+`fresh_reason`. The mode and any fallback reason are also recorded in
+`steps.jsonl`. Without the option, worker steps start fresh and stdout
+contains the answer directly.
+
 The Claude planner keeps its last successful session id in the ignored
 `harness/state/planner-session` file. Each invocation uses `claude -p`
 with the usual flags, adds `--resume <id>` when there is a saved id, and
@@ -63,7 +80,7 @@ before the fresh attempt. An answer without a valid session id fails the
 step. An answer with a valid id saves it atomically.
 Usage limits, other API errors, the cap and signals leave the saved id
 in place. If the fresh attempt hits a usage limit, the runner waits and
-returns 75 so the caller can retry. Other roles never use the file.
+returns 75 so the caller can retry. Other roles never use that planner file.
 
 Planner records in `steps.jsonl` include `session_mode` with value
 `resumed` or `fresh`. A fallback also records `fresh_reason`.
@@ -125,3 +142,20 @@ by the run's files. On failure it reports socket ownership and mode and the
 supervised launch's exit status or terminating signal, with its stderr.
 Dispatcher preflight refuses a failed check and prints a warning for an
 undetermined check.
+
+## Codex resume check (ADR-0154)
+
+`harness/agent-run --check-resume` runs two Codex implementer step processes
+in a scratch Git directory under `.harness/`, using this checkout's hook,
+the implementer's model and the active sandbox setting. The first task
+gives Codex a random token to remember. The judge keeps its copy in memory.
+After that process exits, the second step reads the session file and asks
+for the token. The check prints one JSON line with `status` and `reason`.
+It exits 0 for `works` when the second step reports `continued` and returns
+the token, 1 for `fails` when the check observes a failure, and 75 for
+`undetermined` when an external cause prevents a verdict.
+
+The fix flow runs the item worktree's check at the long-run check points
+when the branch changes `harness/agent-run` or `.claude/hooks/codex.py`.
+Landing requires `works` for the commit sent to `harness/land` as specified
+in `harness/item-result.md`.

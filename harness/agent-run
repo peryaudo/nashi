@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """Runs one agent step in its role's harness and prints its answer.
 
-  harness/agent-run <role> [--schema <JSON Schema>] [--print-command]     (the task on stdin)
+  harness/agent-run <role> [--schema <JSON Schema>] [--session-file <path>] [--print-command]     (the task on stdin)
 
 <role> is a definition .claude/agents/nashi-<role>.md. Its front matter names the model (`model:`),
 the harness (`harness: claude` by default, or `codex`) and optionally the effort (`effort:`); no
@@ -33,6 +33,11 @@ other place names a role's model. The session starts in the root checkout, as ev
                                       branches changing its long-run dependency paths
                                       (harness/item-result.md, ADR-0151).
 
+  harness/agent-run --check-resume   checks recall across two Codex implementer step processes
+                                    in scratch under .harness/. Prints {status, reason} with exits
+                                    0 (works), 1 (fails), 75 (undetermined). The fix flow requires
+                                    works for branches changing agent-run or the Codex hook.
+
 Prints one line: the answer as JSON (the object the schema asks for, or a JSON string). Exit 0 with
 an answer, 1 without one (the reason on stderr), 2 for a bad command line, 75 after a batch of
 limit waits (harness/agent-step.md, version 1). A step stopped by a usage
@@ -40,14 +45,19 @@ limit or an overloaded service waits and is tried again with the same model, nev
 If a session answers while its commands are still running, the step waits and resumes that session
 with their results. The wait and continuations share the step's time cap.
 With NASHI_RUN_DIR set, one line per step is appended to its steps.jsonl: role, harness, model,
-session, seconds, cost. The Claude planner resumes its last successful session.
+session, seconds, cost. --session-file names a file under NASHI_RUN_DIR. With this option
+the output wraps the answer in {answer, session_mode, fresh_reason?}, and steps.jsonl
+records the same mode (continued or fresh) and fallback reason. The Claude planner
+keeps its existing automatic session when the option is omitted.
 --show (also --print-command) prints the command line as JSON and runs nothing.
 """
+import argparse
 import ctypes
 from contextlib import ExitStack, contextmanager
 import json
 import os
 import re
+import secrets
 import select
 import shlex
 import shutil
@@ -75,7 +85,8 @@ LIMIT = re.compile(r"usage limit|rate.?limit|limit reached|hit your limit|overlo
 SESSION_REFUSED = re.compile(
     r"no (?:conversation|session) found|(?:invalid|unknown) (?:conversation|session)(?: id)?"
     r"|(?:conversation|session)(?: id)? (?:not found|does not exist|cannot be resumed)"
-    r"|(?:cannot|could not|failed to|unable to) (?:find|resume) (?:the |this )?(?:conversation|session)",
+    r"|(?:cannot|could not|failed to|unable to) (?:find|resume) (?:the |this )?(?:conversation|session)"
+    r"|no rollout found for (?:conversation|session)",
     re.I)
 CONTEXT_EXHAUSTED = re.compile(
     r"context[_ ](?:length[_ ]exceeded|window (?:is )?(?:full|exceeded))"
@@ -264,6 +275,10 @@ class ContinuationFailed(Exception):
     pass
 
 
+class StoredSessionLost(Exception):
+    pass
+
+
 class PlannerSessionLost(Exception):
     pass
 
@@ -280,8 +295,7 @@ def valid_session_id(session):
     return isinstance(session, str) and re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_-]*", session) is not None
 
 
-def read_planner_session():
-    path = planner_session_path()
+def read_session(path):
     try:
         metadata = path.lstat()
     except FileNotFoundError:
@@ -294,8 +308,7 @@ def read_planner_session():
     return session
 
 
-def save_planner_session(session):
-    path = planner_session_path()
+def save_session(path, session):
     path.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as stream:
         temporary = Path(stream.name)
@@ -322,6 +335,46 @@ def check_planner_session_loss(done, answer, reason, record):
         SESSION_REFUSED.search(detail) for detail in diagnostics
     ):
         raise PlannerSessionLost("Claude refused the stored session id")
+
+
+def check_stored_session(harness, session, done, answer, reason, record):
+    if answer is not None and (not isinstance(answer, str) or answer.strip()):
+        reported = record.get("session")
+        if reported is None:
+            raise StoredSessionLost(f"{harness} answered without the stored session id")
+        if reported != session:
+            raise StoredSessionLost(f"{harness} resumed a different session")
+        return
+    diagnostic = f"{reason}\n{done.stderr}"
+    if not done.stdout.lstrip().startswith(("{", "[")):
+        diagnostic += "\n" + done.stdout[-400:]
+    if LIMIT.search(diagnostic) or CHECK_EXTERNAL.search(diagnostic):
+        return
+    if CONTEXT_EXHAUSTED.search(diagnostic):
+        raise StoredSessionLost(f"{harness} exhausted the session context")
+    if SESSION_REFUSED.search(diagnostic):
+        raise StoredSessionLost(f"{harness} refused the stored session id")
+    raise StoredSessionLost(f"{harness} lost the stored session or gave no answer")
+
+
+def worker_session_path(argument):
+    run_dir = os.environ.get("NASHI_RUN_DIR")
+    if not run_dir:
+        raise ValueError("--session-file requires NASHI_RUN_DIR")
+    root = Path(run_dir).resolve(strict=True)
+    path = root / argument
+    if not root.is_dir():
+        raise ValueError("NASHI_RUN_DIR must be a directory")
+    try:
+        parent = path.parent.resolve()
+    except RuntimeError as error:
+        raise ValueError(f"cannot resolve the session file parent: {error}") from error
+    if not parent.is_relative_to(root) or path.name in ("", ".."):
+        raise ValueError("--session-file must name a file under NASHI_RUN_DIR")
+    path = parent / path.name
+    if path == root / "steps.jsonl":
+        raise ValueError("--session-file must differ from steps.jsonl")
+    return path
 
 
 def start_long_run(request, role, deadline, sandboxed, scratch=None, diagnostics=None):
@@ -444,29 +497,37 @@ def run_session(command, task, role, cleanup, deadline, listener=None, *, scratc
     previous = {sig: signal.signal(sig, stop) for sig in signals}
     try:
         # Inherited output pipes would keep communicate() waiting after the leader exits.
-        with (tempfile.TemporaryFile(mode="w+", encoding="utf-8") as stdin,
-              tempfile.TemporaryFile(mode="w+", encoding="utf-8", errors="replace") as stdout,
+        with (tempfile.TemporaryFile(mode="w+", encoding="utf-8", errors="replace") as stdout,
               tempfile.TemporaryFile(mode="w+", encoding="utf-8", errors="replace") as stderr):
-            stdin.write(task)
-            stdin.seek(0)
+            pending = memoryview(task.encode("utf-8"))
             env = checkout_env(scratch or item_worktree() or ROOT, child_env(role))
             if scratch is not None:
                 env.pop("NASHI_ITEM", None)
             if listener is not None:
                 env[SOCKET_ENV] = listener.getsockname()
-            child = subprocess.Popen(command, stdin=stdin, stdout=stdout, stderr=stderr,
+            child = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=stdout, stderr=stderr,
                                      cwd=scratch or ROOT, env=env, start_new_session=True)
             sandboxed = "--dangerously-bypass-approvals-and-sandbox" not in command
             try:
+                os.set_blocking(child.stdin.fileno(), False)
                 while child.poll() is None and not stopped:
                     remaining = deadline - time.monotonic()
                     if remaining <= 0:
                         break
-                    if listener is None:
-                        time.sleep(min(0.05, remaining))
-                    elif select.select([listener], [], [], min(0.05, remaining))[0]:
+                    if not pending and not child.stdin.closed:
+                        child.stdin.close()
+                    readers = [listener] if listener is not None else []
+                    writers = [child.stdin] if not child.stdin.closed else []
+                    readable, writable, _ = select.select(readers, writers, [], min(0.05, remaining))
+                    if writable:
+                        try:
+                            pending = pending[os.write(child.stdin.fileno(), pending):]
+                        except BrokenPipeError:
+                            child.stdin.close()
+                    if readable:
                         serve_long_run(listener, role, deadline, sandboxed, scratch, diagnostics)
             finally:
+                child.stdin.close()
                 if child.returncode is None:
                     child.kill()
                     child.wait()
@@ -545,7 +606,7 @@ def names_file(path):
         return False
 
 
-def run_claude(role, front, schema, task, cleanup, deadline, saved_session=None):
+def run_claude(role, front, schema, task, cleanup, deadline, saved_session=None, *, worker=False):
     session = saved_session
     prompt = worker_task(role, task)
     for turn in range(MAX_CONTINUATIONS + 1):
@@ -554,7 +615,9 @@ def run_claude(role, front, schema, task, cleanup, deadline, saved_session=None)
         answer, reason, record = claude_answer(done, schema)
         reported_session = record.get("session")
         different_session = reported_session is not None and reported_session != session
-        if saved_session is not None:
+        if worker and saved_session is not None:
+            check_stored_session("Claude", saved_session, done, answer, reason, record)
+        elif saved_session is not None:
             check_planner_session_loss(done, answer, reason, record)
             if different_session and (answer is not None or not reason):
                 raise PlannerSessionLost("Claude resumed a different session")
@@ -692,17 +755,22 @@ def codex_files(schema):
         yield tmp, listener, schema_file
 
 
-def run_codex(role, front, body, schema, task, cleanup, deadline):
+def run_codex(role, front, body, schema, task, cleanup, deadline, saved_session=None, *, scratch=None):
     with codex_files(schema) as (tmp, listener, schema_file):
-        session = None
+        session = saved_session
         conflict_continued = False
         continuations = []
-        prompt = codex_task(role, body, task)
+        prompt = task if session else codex_task(role, body, task)
         for turn in range(MAX_CONTINUATIONS + 1):
             answer_file = os.path.join(tmp, f"answer-{turn}")
-            command = codex_command(role, front, schema_file, answer_file, session, listener=listener)
-            done, results, waited = run_session(command, prompt, role, cleanup, deadline, listener)
+            command = codex_command(role, front, schema_file, answer_file, session, cwd=str(scratch or ROOT),
+                                    listener=listener)
+            done, results, waited = run_session(command, prompt, role, cleanup, deadline, listener, scratch=scratch)
             answer, reason, record = codex_answer(done, answer_file, schema)
+            if saved_session is not None:
+                check_stored_session("Codex", saved_session, done, answer, reason, record)
+                if answer is None:
+                    return answer, reason, record
             if session:
                 if record.get("session", session) != session:
                     raise ContinuationFailed("Codex resumed a different session")
@@ -713,7 +781,7 @@ def run_codex(role, front, body, schema, task, cleanup, deadline):
                 if session:
                     cleanup["session"] = session
 
-            path = item_worktree() if answer is not None or waited is not None else None
+            path = scratch or (item_worktree() if answer is not None or waited is not None else None)
             operation = git_operation(path, deadline) if path else None
             if waited is not None:
                 cause = "running command"
@@ -740,7 +808,8 @@ CHECK_PAYLOAD = f"sleep 20 && echo {CHECK_TOKEN} && exit 7"
 CHECK_EXIT = {"works": 0, "fails": 1, "undetermined": 75}
 CHECK_EXTERNAL = re.compile(
     r"unauthorized|authentication|invalid api key|not logged in|connection (?:refused|reset)"
-    r"|failed to connect|stream disconnected|model .*not (?:found|available)", re.I)
+    r"|failed to connect|stream disconnected|model .*not (?:found|available)"
+    r"|session could not be run \(\[Errno 2\]", re.I)
 
 
 def check_command(command):
@@ -945,6 +1014,66 @@ def check_long_run():
     return CHECK_EXIT[status]
 
 
+def run_resume_check(scratch):
+    from flows.fix import WORK, work_error
+
+    subprocess.run(["git", "init", "-q"], cwd=scratch, check=True, timeout=10, capture_output=True)
+    token = secrets.token_hex(24)
+    env = dict(os.environ, NASHI_RUN_DIR=str(scratch), NASHI_RESUME_CHECK_SCRATCH=str(scratch),
+               NASHI_LIMIT_TRIES="1", NASHI_LIMIT_WAIT_S="0",
+               NASHI_AGENT_STEP_CAP_S=str(min(STEP_CAP_S, 95)))
+    env.pop("NASHI_ITEM", None)
+    if shutil.which("codex", path=env.get("PATH")) is None:
+        return "undetermined", "codex is not installed"
+    command = [sys.executable, str(Path(__file__).resolve()), "implementer",
+               "--schema", json.dumps(WORK), "--session-file", "session"]
+    for mode, task in (
+        ("fresh", f"This is a session continuation check with no item or commit. Use no tools and write no files. "
+                  f"Remember this token for the next message: {token}. Put only READY in the summary now. "
+                  "Give empty probeFindings, areas and cappedCommand."),
+        ("continued", "This is the next message of the session check. Use no tools and write no files. "
+                      "Put only the token from the previous message in the summary. "
+                      "Give empty probeFindings, areas and cappedCommand."),
+    ):
+        done = subprocess.run(command, cwd=scratch, env=env, input=task, capture_output=True,
+                              text=True, timeout=min(STEP_CAP_S, 95) + 10)
+        if done.returncode:
+            detail = done.stderr.strip().replace(token, "<token>")[-800:]
+            if done.returncode in (75, 143) or CHECK_EXTERNAL.search(detail):
+                return "undetermined", detail or f"{mode} step exited {done.returncode}"
+            return "fails", detail or f"{mode} step exited {done.returncode}"
+        result = parse_json(done.stdout)
+        answer = result.get("answer") if isinstance(result, dict) else None
+        if error := work_error(answer):
+            return "fails", f"{mode} step gave an invalid answer ({error})"
+        if result.get("session_mode") != mode:
+            reason = result.get("fresh_reason")
+            if isinstance(reason, str):
+                return "fails", f"expected a {mode} step: {reason.replace(token, '<token>')}"
+            return "fails", f"expected a {mode} step"
+        if mode == "continued" and answer["summary"].strip() != token:
+            return "fails", "the continued step did not return the token"
+    return "works", "the continued step returned the token from the first process"
+
+
+def check_resume():
+    parent = Path(ROOT, ".harness")
+    try:
+        parent.mkdir(exist_ok=True)
+        if parent.is_symlink():
+            raise OSError(".harness must be a directory in this checkout")
+        with tempfile.TemporaryDirectory(dir=parent, prefix="codex-resume-check-") as directory:
+            try:
+                status, reason = run_resume_check(Path(directory))
+            except (ValueError, RecursionError):
+                status, reason = "fails", "invalid resume check output"
+            reason = reason.replace(directory, "<scratch>")
+    except (OSError, subprocess.SubprocessError) as error:
+        status, reason = "undetermined", f"could not complete the Codex resume check: {error}"
+    print(json.dumps(dict(status=status, reason=reason)))
+    return CHECK_EXIT[status]
+
+
 def note(role, front, record, seconds, ok):
     run_dir = os.environ.get("NASHI_RUN_DIR")
     if not run_dir:
@@ -964,66 +1093,83 @@ def main():
         return preflight()
     if args == ["--check-long-run"]:
         return check_long_run()
-    show = any(a in ("--show", "--print-command") for a in args)
-    args = [a for a in args if a not in ("--show", "--print-command")]
-    schema = None
-    if len(args) == 3 and args[1] == "--schema":
-        try:
-            schema = json.loads(args[2])
-        except ValueError:
-            sys.exit("agent-run: --schema is not JSON")
-        args = args[:1]
-    if len(args) != 1 or not re.match(r"^[a-z][a-z-]*$", args[0]):
-        sys.stderr.write("usage: harness/agent-run <role> [--schema <JSON Schema>] [--show]   (the task on stdin)\n")
-        return 2
-    role = args[0]
+    if args == ["--check-resume"]:
+        return check_resume()
+    parser = argparse.ArgumentParser(prog="harness/agent-run", allow_abbrev=False)
+    parser.add_argument("role")
+    parser.add_argument("--schema", action="append", default=[])
+    parser.add_argument("--session-file", action="append", default=[])
+    parser.add_argument("--show", "--print-command", action="store_true")
+    options = parser.parse_args(args)
+    role = options.role
+    if not re.fullmatch(r"[a-z][a-z-]*", role):
+        parser.error("invalid role")
+    if len(options.schema) > 1 or len(options.session_file) > 1:
+        parser.error("--schema and --session-file can each be given only once")
+    try:
+        schema = parse_json(options.schema[0]) if options.schema else None
+    except (ValueError, RecursionError):
+        parser.error("--schema is not JSON")
     front, body = definition(role)
     harness = front.get("harness", "claude")
     if harness not in ("claude", "codex"):
         sys.exit("agent-run: the definition of %s names the harness %s; it is claude or codex" % (role, harness))
-    keep_session = role == "planner" and harness == "claude"
+    worker = bool(options.session_file)
+    keep_session = not worker and role == "planner" and harness == "claude"
     try:
-        saved_session = read_planner_session() if keep_session else None
+        path = worker_session_path(options.session_file[0]) if worker else planner_session_path() if keep_session else None
+        saved_session = read_session(path) if path is not None else None
     except (OSError, ValueError) as error:
-        sys.exit(f"agent-run: cannot read planner session ({error})")
-    if show:
-        command = claude_command(role, front, schema, saved_session) if harness == "claude" else codex_command(role, front, "<schema file>" if schema is not None else None, "<answer file>")
+        label = "worker" if worker else "planner"
+        sys.exit(f"agent-run: cannot read {label} session ({error})")
+    if options.show:
+        command = (claude_command(role, front, schema, saved_session) if harness == "claude" else
+                   codex_command(role, front, "<schema file>" if schema is not None else None,
+                                 "<answer file>", saved_session))
         print(json.dumps({"harness": harness, "model": front["model"], "cwd": ROOT, "env": {"NASHI_ROLE": role}, "command": command}))
         return 0
+    scratch_env = os.environ.pop("NASHI_RESUME_CHECK_SCRATCH", None)
+    scratch = Path(scratch_env) if scratch_env else None
     task = sys.stdin.read()
     if not task.strip():
         sys.exit("agent-run: no task on stdin")
     reason = "not run"
     session_mode = {}
-    if keep_session:
+    if worker:
+        session_mode["session_mode"] = "continued" if saved_session else "fresh"
+    elif keep_session:
         session_mode["session_mode"] = "resumed" if saved_session else "fresh"
     for attempt in range(1, LIMIT_TRIES + 1):
         started = time.time()
         deadline = time.monotonic() + STEP_CAP_S
         cleanup = dict(session_mode)
         replacing_session = False
-        try:
+        def run(session):
             if harness == "claude":
-                try:
-                    answer, reason, record = run_claude(role, front, schema, task, cleanup, deadline, saved_session)
-                except PlannerSessionLost as error:
-                    if isinstance(error, PlannerContextExhausted):
-                        planner_session_path().unlink(missing_ok=True)
-                    session_mode = dict(session_mode="fresh", fresh_reason=str(error))
-                    cleanup.update(session_mode)
-                    cleanup.pop("session", None)
-                    replacing_session = True
-                    answer, reason, record = run_claude(role, front, schema, task, cleanup, deadline)
-                if keep_session and answer is not None:
-                    session = record.get("session")
-                    if isinstance(answer, str) and not answer.strip():
-                        answer, reason = None, "empty answer"
-                    elif not valid_session_id(session):
-                        answer, reason = None, "Claude answered without a valid planner session id"
-                    else:
-                        save_planner_session(session)
-            else:
-                answer, reason, record = run_codex(role, front, body, schema, task, cleanup, deadline)
+                return run_claude(role, front, schema, task, cleanup, deadline, session, worker=worker)
+            return run_codex(role, front, body, schema, task, cleanup, deadline, session, scratch=scratch)
+
+        try:
+            try:
+                answer, reason, record = run(saved_session)
+            except (PlannerSessionLost, StoredSessionLost) as error:
+                if isinstance(error, PlannerContextExhausted):
+                    path.unlink(missing_ok=True)
+                if worker:
+                    saved_session = None
+                session_mode = dict(session_mode="fresh", fresh_reason=str(error))
+                cleanup = dict(session_mode)
+                replacing_session = True
+                answer, reason, record = run(None)
+            if path is not None and answer is not None:
+                session = record.get("session")
+                if isinstance(answer, str) and not answer.strip():
+                    answer, reason = None, "empty answer"
+                elif not valid_session_id(session):
+                    label = "worker" if worker else "planner"
+                    answer, reason = None, f"{harness.title()} answered without a valid {label} session id"
+                else:
+                    save_session(path, session)
         except SessionStopped:
             note(role, front, cleanup, time.time() - started, False)
             print("agent-run: the session was stopped by a signal", file=sys.stderr)
@@ -1041,7 +1187,7 @@ def main():
             reason = "missing or null answer"
         note(role, front, dict(record, **cleanup), time.time() - started, answer is not None)
         if answer is not None:
-            print(json.dumps(answer))
+            print(json.dumps(dict(answer=answer, **session_mode) if worker else answer))
             return 0
         if (cleanup.get("continuations") and not replacing_session) or not LIMIT.search(reason):
             break

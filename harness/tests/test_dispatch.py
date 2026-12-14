@@ -3810,6 +3810,92 @@ class AgentRunTest(ScratchDirectory):
         self.assertEqual(ran.returncode, 0, ran.stderr)
         return json.loads(ran.stdout)
 
+    def test_worker_session_continues_or_replaces_the_recorded_session(self):
+        client = """#!/usr/bin/env python3
+import json, os, sys
+from pathlib import Path
+
+args = sys.argv[1:]
+task = sys.stdin.read().strip()
+codex = args[0] == "exec"
+resume = "resume" in args if codex else "--resume" in args
+session = "new-session"
+case = os.environ["CASE"]
+if resume:
+    assert (args[-2] if codex else args[args.index("--resume") + 1]) == "new-session"
+    assert task == "follow-up"
+    session = "new-session" if case == "continued" else "different-session"
+    if case in ("refused", "lost", "context"):
+        detail = {"refused": "session not found", "lost": "no answer",
+                  "context": "context_length_exceeded"}[case]
+        sys.exit(detail)
+elif case != "initial":
+    assert task.endswith("follow-up")
+    session = "replacement-session"
+    if codex:
+        assert task.startswith("You work in the Nashi repository")
+missing = resume and case == "missing-id"
+if codex:
+    if not missing:
+        print(json.dumps(dict(type="thread.started", thread_id=session)))
+    Path(args[args.index("-o") + 1]).write_text(task.splitlines()[-1])
+else:
+    print(json.dumps(dict(session_id=None if missing else session, result=task)))
+"""
+        root = Path(self.root)
+        session_file = root / "worker-session"
+        env = {"PATH": self.root + os.pathsep + os.environ["PATH"]}
+        for program, role in (("codex", "implementer"), ("claude", "reviewer")):
+            write(root / program, client, 0o755)
+            for case, diagnostic in (
+                    ("continued", None), ("refused", "refused the stored session id"),
+                    ("lost", "lost the stored session or gave no answer"),
+                    ("context", "exhausted the session context"),
+                    ("different", "resumed a different session"),
+                    ("missing-id", "answered without the stored session id")):
+                with self.subTest(program=program, case=case):
+                    session_file.unlink(missing_ok=True)
+                    args = [role, "--session-file", "worker-session"]
+                    first = self.run_it(*args, stdin="initial task", env=dict(env, CASE="initial"))
+                    self.assertEqual(first.returncode, 0, first.stderr)
+                    self.assertEqual(json.loads(first.stdout), dict(answer="initial task", session_mode="fresh"))
+                    self.assertEqual(session_file.read_text(), "new-session\n")
+                    second = self.run_it(*args, stdin="follow-up", env=dict(env, CASE=case))
+                    self.assertEqual(second.returncode, 0, second.stderr)
+                    expected = dict(answer="follow-up", session_mode="continued" if diagnostic is None else "fresh")
+                    session = "new-session" if diagnostic is None else "replacement-session"
+                    if diagnostic is not None:
+                        expected["fresh_reason"] = f"{program.title()} {diagnostic}"
+                    self.assertEqual(json.loads(second.stdout), expected)
+                    self.assertEqual(session_file.read_text(), session + "\n")
+                    first_step, second_step = map(json.loads, (root / "steps.jsonl").read_text().splitlines()[-2:])
+                    self.assertEqual(first_step["session_mode"], "fresh")
+                    self.assertEqual(second_step["session"], session)
+                    self.assertEqual(second_step["session_mode"], expected["session_mode"])
+                    self.assertEqual(second_step.get("fresh_reason"), expected.get("fresh_reason"))
+
+    def test_worker_session_file_requires_a_regular_file_inside_the_run(self):
+        root = Path(self.root)
+        (root / "nested").mkdir()
+        (root / "linked-dir").symlink_to(root.parent, target_is_directory=True)
+        (root / "linked-file").symlink_to(root / "missing")
+        os.mkfifo(root / "fifo")
+        (root / "bad").write_text("session\nsession\n")
+        for argument in ("../outside", str(root.parent / "outside"), "linked-dir/file",
+                         "linked-file", "fifo", "nested", "bad", "steps.jsonl"):
+            with self.subTest(argument=argument):
+                result = self.run_it("implementer", "--session-file", argument, "--show")
+                self.assertEqual(result.returncode, 1, result.stderr)
+                self.assertEqual(result.stdout, "")
+                self.assertIn("cannot read worker session", result.stderr)
+        for argument in ("nested/.session", "nested/.Session"):
+            command = self.command("implementer", "--session-file", argument)
+            self.assertNotIn("resume", command["command"])
+        result = self.run_it("implementer", "--session-file", "first", "--session-file", "second", "--show")
+        self.assertEqual(result.returncode, 2, result.stderr)
+        self.assertEqual(result.stdout, "")
+        self.assertIn("can each be given only once", result.stderr)
+
     def test_an_agent_step_leaves_the_inherited_run_untouched(self):
         write(os.path.join(self.root, "claude"), """#!/bin/sh
 echo '{"result":"reviewed"}'

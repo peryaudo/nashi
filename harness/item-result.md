@@ -117,7 +117,7 @@ before raising it, the run ends `stuck` with a reason starting
 finding and whole answer for the planner. The flow uses the roles'
 numbers for this decision. The separate three-in-a-row rule still applies.
 
-## Codex long-run check (ADR-0151)
+## Codex session checks (ADR-0151 and ADR-0154)
 
 After every implementer step, the fix flow checks the committed branch diff
 from the merge base with main. If it changes any path in `LONG_RUN_PATHS`
@@ -125,15 +125,26 @@ from the merge base with main. If it changes any path in `LONG_RUN_PATHS`
 `harness/long_run_worker.py`, `harness/agent-run`, or `.claude/hooks/codex.py`),
 the flow runs the item worktree's `harness/agent-run --check-long-run`
 before review. With no changes in those paths, it starts no check session.
-For a branch that changes those paths, the commit sent to `harness/land`
-must have a `works` result, including after a rebase by pre-landing lints.
+At the same points, the flow runs the worktree's
+`harness/agent-run --check-resume` if the branch changes `harness/agent-run`
+or `.claude/hooks/codex.py`. The commit sent to `harness/land` must have a
+`works` result for every applicable check, including after a rebase by
+pre-landing lints.
 
-The command starts one Codex implementer session in a scratch Git directory
+The long-run check starts one Codex implementer session in a scratch Git directory
 under `.harness/`, using the checkout's hook, long-run scripts and supervisor,
 the implementer's model and the active sandbox setting. The fixed task starts a
 roughly twenty-second command that prints a token and exits 7, then waits in
-later tool calls. The judge reads the command events and run files and prints
-one JSON line with string fields `status` and `reason`.
+later tool calls. The judge reads the command events and run files.
+
+The resume check uses a scratch Git directory under `.harness/`, this
+checkout's hook, the implementer's model and the active sandbox setting.
+It gives the first step a random token that the judge keeps in memory.
+After that process exits, it asks a second step to continue the recorded
+session and return the token. A `works` verdict requires both
+`session_mode: continued` and the token (`harness/agent-step.md`).
+
+Each check prints one JSON line with string fields `status` and `reason`.
 
 - `works` (exit 0) allows review and landing for the checked commit.
 - `fails` (exit 1) returns the printed result to the implementer for repair.
@@ -141,8 +152,8 @@ one JSON line with string fields `status` and `reason`.
 - `undetermined` (exit 75) means a usage limit, a stop signal, or another
   external cause prevented a verdict. The run ends `blocked`.
 
-Failed checks and dirty watched-path reports share a limit of eight per item
-run. The eighth ends the run `stuck` with the latest diagnostic.
+For each check, failed verdicts and dirty watched-path reports share a
+limit of eight per item run. The eighth ends the run `stuck` with the latest diagnostic.
 
 ## Missing results across runs
 

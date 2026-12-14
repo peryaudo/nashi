@@ -926,8 +926,114 @@ class CodexSessionCheckTest(unittest.TestCase):
                 self.assertIn("stderr before deadline", answer["reason"])
         self.assertEqual(list((self.repo / ".harness").iterdir()), [])
 
-    def flow_case(self, case, *, watched=True, rebase=False, dirty=False):
-        path = "harness/long_run_client.py" if watched else "unrelated.txt"
+    def install_resume_client(self):
+        codex = self.repo / "bin/codex"
+        codex.write_text(codex.read_text().replace(
+            'assert "--output-schema" in args and "--json" in args',
+            """if Path.cwd().name.startswith("codex-resume-check-"):
+    assert "--json" in args
+    schema = json.loads(Path(args[args.index("--output-schema") + 1]).read_text())
+    assert set(schema["required"]) == {"summary", "probeFindings", "areas", "cappedCommand"}
+    cwd = Path.cwd()
+    assert cwd == Path(args[args.index("-C") + 1])
+    assert cwd.parent == root / ".harness" and cwd.name.startswith("codex-resume-check-")
+    assert (cwd / ".git").is_dir() and "NASHI_ITEM" not in os.environ
+    assert os.environ["NASHI_ROLE"] == "implementer"
+    assert any(str(root / ".claude/hooks/codex.py") in arg for arg in args)
+    # The fake service stores its transcript outside the check's scratch directory.
+    transcript = root / "fake-codex-transcript"
+    task = sys.stdin.read()
+    resume = "resume" in args
+    print(json.dumps(dict(type="thread.started", thread_id="fake-thread")))
+    with (root / "resume-processes").open("a") as calls:
+        calls.write(("resume" if resume else "fresh") + chr(10))
+    if resume:
+        assert args[-3:] == ["--", "fake-thread", "-"]
+        assert (cwd / "session").read_text().strip() == "fake-thread"
+        token = transcript.read_text()
+        assert task.startswith("This is the next message") and token not in task
+        if case == "resume-limit":
+            print(json.dumps(dict(type="turn.failed", error="usage limit reached")))
+            sys.exit(1)
+        if case == "resume-refused":
+            sys.exit("session not found")
+        answer = token if case == "works" else "wrong-token"
+    elif "Remember this token for the next message:" in task:
+        transcript.write_text(re.search(r"next message: ([a-f0-9]{48})", task)[1])
+        assert not (cwd / "session").exists()
+        answer = "READY"
+    else:
+        assert case == "resume-refused"
+        answer = transcript.read_text()
+    Path(args[args.index("-o") + 1]).write_text(json.dumps(
+        dict(summary=answer, probeFindings=[], areas=[], cappedCommand="")))
+    sys.exit(0)
+assert "--json" in args"""))
+
+    def test_resume_check_judges_two_steps_and_requires_continuation_and_recall(self):
+        self.install_resume_client()
+        calls = self.repo / "resume-processes"
+        for case, code, status, reason, launches in (
+            ("works", 0, "works", "returned the token", ["fresh", "resume"]),
+            ("wrong-token", 1, "fails", "did not return the token", ["fresh", "resume"]),
+            ("resume-refused", 1, "fails", "refused the stored session id", ["fresh", "resume", "fresh"]),
+            ("resume-limit", 75, "undetermined", "usage limit reached", ["fresh", "resume"]),
+        ):
+            with self.subTest(case=case):
+                calls.unlink(missing_ok=True)
+                done = subprocess.run(["harness/agent-run", "--check-resume"], cwd=self.repo,
+                                      env=dict(self.env, TEST_CHECK_CASE=case),
+                                      capture_output=True, text=True, timeout=15)
+                self.assertEqual(done.stderr, "")
+                self.assertEqual(len(done.stdout.splitlines()), 1)
+                answer = json.loads(done.stdout)
+                self.assertEqual((done.returncode, answer["status"]), (code, status), answer)
+                self.assertEqual(set(answer), {"status", "reason"})
+                self.assertIn(reason, answer["reason"])
+                self.assertEqual(calls.read_text().splitlines(), launches)
+                self.assertEqual(list((self.repo / ".harness").iterdir()), [])
+
+    def test_resume_check_is_undetermined_without_codex(self):
+        path = self.repo / "git-only"
+        path.mkdir()
+        (path / "git").symlink_to(shutil.which("git"))
+        done = subprocess.run([sys.executable, "harness/agent-run", "--check-resume"], cwd=self.repo,
+                              env=dict(self.env, PATH=str(path)), capture_output=True, text=True, timeout=15)
+        self.assertEqual((done.returncode, done.stderr), (75, ""))
+        self.assertEqual(len(done.stdout.splitlines()), 1)
+        self.assertEqual(json.loads(done.stdout), dict(status="undetermined", reason="codex is not installed"))
+
+    def test_resume_flow_rechecks_after_preland_rebase(self):
+        self.install_resume_client()
+        run = self.flow_case("works", path="harness/agent-run", rebase=True)
+        self.assertEqual(run["result"]["status"], "landed", run["result"])
+        events = [event.get("command", event["type"]) for event in run["events"]]
+        first, second = [i for i, event in enumerate(events) if event == "harness/agent-run --check-resume"]
+        self.assertLess(first, events.index("nashi-reviewer"))
+        self.assertLess(events.index("harness/preland-lints harness/fixture"), second)
+        self.assertLess(second, events.index("harness/land harness/fixture"))
+
+    def test_resume_flow_blocks_or_repairs_a_check_that_does_not_work(self):
+        self.install_resume_client()
+        for case, status, attempts, reason, path in (
+            ("resume-limit", "blocked", 1, "usage limit reached", ".claude/hooks/codex.py"),
+            ("wrong-token", "stuck", 3, "did not return the token", "harness/agent-run"),
+        ):
+            with self.subTest(case=case):
+                run = self.flow_case(case, path=path)
+                self.assertEqual(run["result"]["status"], status, run["result"])
+                self.assertIn(reason, run["result"]["reason"])
+                self.assert_no_review_or_land(run)
+                events = [event.get("command", event["type"]) for event in run["events"]]
+                self.assertEqual(events.count("harness/agent-run --check-resume"), attempts)
+                if status == "stuck":
+                    prompts = [event["prompt"] for event in run["events"] if event["type"] == "nashi-implementer"]
+                    self.assertEqual(len(prompts), 3)
+                    self.assertIn(reason, prompts[1])
+                    self.assertIn("This failure repeated.", prompts[2])
+
+    def flow_case(self, case, *, watched=True, rebase=False, dirty=False, path=None):
+        path = path or ("harness/long_run_client.py" if watched else "unrelated.txt")
         with (self.repo / path).open("a") as stream:
             stream.write("# fixture branch change\n")
         self.git("add", "--", path)
@@ -1014,8 +1120,10 @@ class CodexSessionCheckTest(unittest.TestCase):
         run = self.flow_case("fails", watched=False)
         self.assertEqual(run["result"]["status"], "landed")
         self.assertFalse(self.sessions.exists())
-        self.assertNotIn("harness/agent-run --check-long-run",
-                         [event.get("command") for event in run["events"]])
+        commands = [event.get("command") for event in run["events"]]
+        self.assertNotIn("harness/agent-run --check-long-run", commands)
+        self.assertNotIn("harness/agent-run --check-resume", commands)
+        self.assertFalse((self.repo / "resume-processes").exists())
 
     def assert_no_review_or_land(self, run):
         self.assertNotIn("nashi-reviewer", [event["type"] for event in run["events"]])

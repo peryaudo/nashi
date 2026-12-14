@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 """Implement, review, repair and land one item (harness/item-result.md, version 1)."""
+from dataclasses import dataclass
 import re
 
 from flow_common import (AREA, AUTHOR_GOAL, IMPLEMENTER_GOAL, QUARANTINED, WORK,
@@ -37,7 +38,7 @@ AREA_OF_FILE = re.compile(
     r"(?:^|/)(?:conformance/(?:probes|holdout|goldens(?:/_holdout)?|regressions)/([A-Za-z0-9_][^/\s]*/[A-Za-z0-9_][^/\s]*)/"
     r"|docs/spec/([A-Za-z0-9_][^/\s]*/[A-Za-z0-9_][^/\s]*)\.md\Z)")
 MAX_FAILED_LANDINGS = 8
-MAX_LONG_RUN_FAILURES = 8
+MAX_CODEX_CHECK_FAILURES = 8
 LONG_RUN_PATHS = (
     "harness/long-run",
     "harness/long_run_client.py",
@@ -45,6 +46,18 @@ LONG_RUN_PATHS = (
     "harness/agent-run",
     ".claude/hooks/codex.py",
 )
+RESUME_PATHS = ("harness/agent-run", ".claude/hooks/codex.py")
+
+
+@dataclass
+class CodexCheck:
+    paths: tuple[str, ...]
+    commit: str | None = None
+    failure: str | None = None
+    repeats: int = 0
+    failures: int = 0
+
+
 REPEAT = "This failure repeated. The previous repair changed nothing of this failure. Reconsider the cause before trying again."
 PROBE_REPEAT = ("The previous repair changed nothing of this failure. Each named probe must be changed, "
                 "discarded with `tools/conform --discard` when allowed below, or answered with the reason it cannot be.")
@@ -177,8 +190,7 @@ class Item:
         self.checks, self.lints = History(), History()
         self.failed_landings = self.conflicts = 0
         self.last_dirty, self.dirty_warned = None, False
-        self.long_run_commit = self.long_run_failure = None
-        self.long_run_repeats = self.long_run_failures = 0
+        self.codex_checks = {"long-run": CodexCheck(LONG_RUN_PATHS), "resume": CodexCheck(RESUME_PATHS)}
         self.oracle_paths = [oracle_path(args["initial"]["oracle"])] if args.get("initial") else []
 
     def finish(self, status, reason):
@@ -385,59 +397,66 @@ class Item:
             self.review_pending = False
         return done.get("probeFindings", []), given
 
-    def record_long_run_failure(self, detail):
-        self.long_run_failures += 1
-        if self.long_run_failures >= MAX_LONG_RUN_FAILURES:
-            self.stuck(f"Codex long-run check reached the limit of {MAX_LONG_RUN_FAILURES} failures.\n{detail}")
+    def record_codex_check_failure(self, name, check, detail):
+        check.failures += 1
+        if check.failures >= MAX_CODEX_CHECK_FAILURES:
+            self.stuck(f"Codex {name} check reached the limit of {MAX_CODEX_CHECK_FAILURES} failures.\n{detail}")
 
-    def check_long_run(self, *, after_implementer=False):
-        """ADR-0151 and harness/item-result.md. A pass applies to one commit."""
-        if not self.steps.branch_changes(self.wt, LONG_RUN_PATHS):
-            self.long_run_commit = self.long_run_failure = None
-            self.long_run_repeats = 0
+    def check_codex_sessions(self, *, after_implementer=False):
+        for name, check in self.codex_checks.items():
+            if repair := self.check_codex_session(name, check, after_implementer):
+                return repair
+        return None
+
+    def check_codex_session(self, name, check, after_implementer):
+        """ADR-0151, ADR-0154 and harness/item-result.md. A pass applies to one commit."""
+        if not self.steps.branch_changes(self.wt, check.paths):
+            check.commit = check.failure = None
+            check.repeats = 0
             return None
 
         head = self.run(self.wt, "git rev-parse --verify HEAD", True)
         commit = head and head.get("output")
         if not head or head.get("exit") != 0 or not isinstance(commit, str) or not re.fullmatch(
                 r"[0-9a-f]{40}|[0-9a-f]{64}", commit):
-            self.stuck("git rev-parse could not identify the commit for the Codex long-run check")
-        status = self.run(self.wt, "git status --porcelain --untracked-files=all -- " + " ".join(LONG_RUN_PATHS), True)
+            self.stuck(f"git rev-parse could not identify the commit for the Codex {name} check")
+        status = self.run(self.wt, "git status --porcelain --untracked-files=all -- " + " ".join(check.paths), True)
         if not status or status.get("exit") != 0 or not isinstance(status.get("output"), str):
-            self.stuck("git status could not verify the Codex long-run paths are clean")
+            self.stuck(f"git status could not verify the Codex {name} paths are clean")
         if status["output"]:
-            detail = ("Commit or remove uncommitted changes to the Codex long-run paths before judging them.\n"
+            detail = (f"Commit or remove uncommitted changes to the Codex {name} paths before judging them.\n"
                       + status["output"])
-            self.record_long_run_failure(detail)
+            self.record_codex_check_failure(name, check, detail)
             return detail
-        if not after_implementer and self.long_run_commit == commit:
+        if not after_implementer and check.commit == commit:
             return None
 
-        self.long_run_commit = None
-        ran = self.run(self.wt, "harness/agent-run --check-long-run", True)
+        check.commit = None
+        command = f"harness/agent-run --check-{name}"
+        ran = self.run(self.wt, command, True)
         answer = parsed(ran) if ran else None
         exits = {"works": 0, "fails": 1, "undetermined": 75}
         if (not answer or answer.keys() != {"status", "reason"} or not text(answer["reason"])
                 or not isinstance(answer["status"], str) or answer["status"] not in exits
                 or ran["exit"] != exits[answer["status"]] or ran.get("output") != ran.get("json")):
-            self.stuck("harness/agent-run --check-long-run gave no valid result: " +
+            self.stuck(f"{command} gave no valid result: " +
                        (utf16_tail(ran["tail"]) if ran else "no answer"))
         if answer["status"] == "works":
-            self.long_run_commit = commit
-            self.long_run_failure = None
-            self.long_run_repeats = 0
+            check.commit = commit
+            check.failure = None
+            check.repeats = 0
             return None
-        detail = "harness/agent-run --check-long-run printed:\n" + ran["output"]
+        detail = f"{command} printed:\n" + ran["output"]
         if answer["status"] == "undetermined":
             self.finish("blocked", detail)
         reason = answer["reason"]
-        self.long_run_repeats = self.long_run_repeats + 1 if reason == self.long_run_failure else 1
-        self.long_run_failure = reason
-        if self.long_run_repeats == 3:
-            self.stuck("Codex long-run check failed the same way three times in a row. " + detail)
-        self.record_long_run_failure(detail)
-        return ("Fix the Codex long-run failure in the item worktree and commit.\n" + detail
-                + ("\n" + REPEAT if self.long_run_repeats == 2 else ""))
+        check.repeats = check.repeats + 1 if reason == check.failure else 1
+        check.failure = reason
+        if check.repeats == 3:
+            self.stuck(f"Codex {name} check failed the same way three times in a row. " + detail)
+        self.record_codex_check_failure(name, check, detail)
+        return (f"Fix the Codex {name} failure in the item worktree and commit.\n" + detail
+                + ("\n" + REPEAT if check.repeats == 2 else ""))
 
     def start(self):
         if not self.args.get("started"):
@@ -667,7 +686,7 @@ class Item:
                 return task, []
             if land["status"] == "passed":
                 # Pre-landing lints may have rebased the branch.
-                if repair := self.check_long_run():
+                if repair := self.check_codex_sessions():
                     return repair, []
                 ran = self.run(".", f"harness/land {self.item}")
                 land = parsed(ran)
@@ -738,8 +757,8 @@ class Item:
                 task = self.probes(probes, task)
             while task:
                 findings, given = self.implement(task)
-                while long_run_repair := self.check_long_run(after_implementer=True):
-                    more_findings, _ = self.implement(f"{task}\n{long_run_repair}")
+                while session_repair := self.check_codex_sessions(after_implementer=True):
+                    more_findings, _ = self.implement(f"{task}\n{session_repair}")
                     findings.extend(more_findings)
                 if repair:
                     self.work_history.append(repair)
@@ -750,7 +769,7 @@ class Item:
                 if state == "stuck":
                     self.stuck("implementer probe findings repeated three times in a row")
                 task = self.probes(findings, warn=state == "warn", given=given)
-            if task := self.check_long_run():
+            if task := self.check_codex_sessions():
                 repair, probes = task, []
                 continue
             task, probes = self.review()
