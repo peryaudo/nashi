@@ -244,8 +244,10 @@ The search paths
   so it must be recorded whole: every directory with every mask, one probe per directory so that
   a missing case stays one failing line. The public partial-mask probes record the ordered
   results for application, library, all applications, all libraries, and developer directories
-  with local plus system and user plus network masks. These cases distinguish whether adding
-  another domain keeps the standalone system results or selects the all-domains results.
+  with local plus system, user plus network, user plus system, network plus system,
+  and the explicit union of the four public domain bits. These cases distinguish
+  the system result lists selected with and without the local bit, and compare the
+  explicit four-bit union with the separate `allDomainsMask` case.
 - U8. `NSSearchPathForDirectoriesInDomains` over the same table, with `expandTilde` true and
   false: the recorded strings. With false in the user domain, is the answer `"~/Documents"`, the
   expanded path, or something else? With true, does every answer equal the `path` of the
@@ -360,8 +362,8 @@ same domain. The public `url_property_caches` probe records the corresponding ge
 ## Probe coverage
 
 The public tables cover U7–U10. For partial masks, the public URL and string probes record
-ordered local-plus-system and user-plus-network results. The holdout exercises the same
-search-path behavior with other combinations of domain masks, initializer parity with a non-nil reference for ordinary lookups,
+ordered results for the five masks listed in U7. The holdout exercises the same
+search-path behavior with other directory and mask inputs, initializer parity with a non-nil reference for ordinary lookups,
 replacement-directory creation with a different reference parent, and unentitled app-group
 lookup with different identifiers. Oracle feedback for this area is under
 `conformance/goldens/_holdout/`.
