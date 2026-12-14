@@ -812,12 +812,23 @@ nested values. It checks secure-coding support on the decoded class, and the
 generic overload casts the decoded object to its result type. See [NSC] D30
 and its oracle notes.
 
-### Not probed
+### W12 admission scope pending oracle observation
 
-- Reverse admission through more than one Foundation superclass link, or a
-  Foundation superclass pair that does not represent mutable and immutable
-  variants. An NSSet archive read with only NSCountedSet listed and a
-  corresponding one-link read would distinguish those broader rules.
+The `w12_admission_scope_manual_*` probes use a secure unarchiver created with
+`init(forReadingFrom:)` and set its failure policy to `.setErrorAndReturn`.
+They read immutable attributed strings and arrays with their mutable counterpart
+as the sole allowed class, both at the root and inside a probe-owned secure
+class's `init(coder:)`. The result and the unarchiver's error distinguish admission
+during convenience reads from admission through direct keyed reads. The nested
+probes also record whether the enclosing object and its member decode.
+
+The `w12_admission_scope_counted_set_*` probes name only NSCountedSet in
+the convenience read. Reading an NSSet archive tests reverse admission over
+two superclass links ([NSC], Y16). Reading an NSMutableSet archive tests one
+link outside an immutable and mutable class pair. Each probe records the returned class and
+equality with the original, nil, or the error domain and code.
+
+### Not probed
 - Unkeyed coding: iOS gives no public sequential archiver for a probe to pass, so a call of
   `encode(with:)` on a coder that does not allow keyed coding has no input. [SCF] ends the process
   there; nothing is known of iOS.
