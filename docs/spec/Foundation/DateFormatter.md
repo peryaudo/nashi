@@ -673,9 +673,9 @@ Conformances of the class (no member pages under [DF])
 - `coding_decode_unrecognized_context` supplies `NS.attributes` directly to
   `DateFormatter.init(coder:)` and records initialization success and the public
   context raw value. The oracle initialized successfully for 260, 265, and `Int.max`,
-  returning raw values 2, 0, and 1 respectively. The probe also supplies 65,796 and
-  4,294,967,556 to distinguish 16-bit and 32-bit narrowing. These are 260 plus
-  2¹⁶ and 260 plus 2³² respectively. Both new inputs await the oracle.
+  returning raw values 2, 0, and 1 respectively. The extended oracle run also initialized
+  successfully with 65,796 and 4,294,967,556, returning raw values 0 and 2 respectively.
+  These results match Nashi's signed 32-bit narrowing before the context lookup.
 - `coding_round_trip_settings` compares a decoded fresh formatter's environment-dependent
   settings to the original. It also records decoded behavior, context, styles, pattern,
   leniency, calendar and week rules, date overrides, relative formatting, calendar-date
