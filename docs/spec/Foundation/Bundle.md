@@ -538,9 +538,15 @@ Every item is "Unspecified: confirm with a probe".
 
 - Equal-key ordering for non-ASCII names. Compare two colliding filenames whose raw
   UTF-8 order differs from their canonical decomposition order, in both creation orders.
+  `resources_equal_key_unicode_order` uses a composed `é` name and a composed `fö`
+  name with the same key (`0x156332`). Raw UTF-8 puts the `fö` name first and
+  canonical decomposition puts the `é` name first. It records the returned UTF-8 bytes.
 - Localized information and implicit resource and localization matching with French as the
   first user preference. The oracle configuration pins English.
 - Implicit plural lookup with a selected localization directory and a matching resource
-  only in the development localization. Compare single and plural lookup for that resource.
+  only in the development localization. `resources_development_fallback` uses the
+  oracle's English preference and a French development region. It records the preferred
+  localizations and compares single and plural lookup for a French-only resource.
 - Regional tie-breaking beyond the English pair in A-N6. Compare other sets of sibling
-  locales with reversed available arrays.
+  locales with reversed available arrays. `preferred_spanish_region_tie` compares
+  `es-PE` and `es-CO` in both orders for the explicit preference `es-EC`.
