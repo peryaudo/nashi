@@ -1,0 +1,98 @@
+{
+  "probe": "Foundation/NSRegularExpression/e6_value_double_forms",
+  "records": [
+    {
+      "key": "native_integral_localized",
+      "kind": "value",
+      "value": "The value -37 is invalid."
+    },
+    {
+      "key": "native_integral_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value -37 is invalid.\" UserInfo={NSInvalidValue=-37}"
+    },
+    {
+      "key": "native_integral_failureReason",
+      "kind": "value",
+      "value": "The value -37 is invalid."
+    },
+    {
+      "key": "boxed_integral_localized",
+      "kind": "value",
+      "value": "The value -37 is invalid."
+    },
+    {
+      "key": "boxed_integral_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value -37 is invalid.\" UserInfo={NSInvalidValue=-37}"
+    },
+    {
+      "key": "boxed_integral_failureReason",
+      "kind": "value",
+      "value": "The value -37 is invalid."
+    },
+    {
+      "key": "native_large_localized",
+      "kind": "value",
+      "value": "The value 3E+18 is invalid."
+    },
+    {
+      "key": "native_large_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 3E+18 is invalid.\" UserInfo={NSInvalidValue=3e+18}"
+    },
+    {
+      "key": "native_large_failureReason",
+      "kind": "value",
+      "value": "The value 3E+18 is invalid."
+    },
+    {
+      "key": "boxed_large_localized",
+      "kind": "value",
+      "value": "The value 3E+18 is invalid."
+    },
+    {
+      "key": "boxed_large_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 3E+18 is invalid.\" UserInfo={NSInvalidValue=3e+18}"
+    },
+    {
+      "key": "boxed_large_failureReason",
+      "kind": "value",
+      "value": "The value 3E+18 is invalid."
+    },
+    {
+      "key": "native_small_localized",
+      "kind": "value",
+      "value": "The value 2.5E-09 is invalid."
+    },
+    {
+      "key": "native_small_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 2.5E-09 is invalid.\" UserInfo={NSInvalidValue=2.5000000000000001e-09}"
+    },
+    {
+      "key": "native_small_failureReason",
+      "kind": "value",
+      "value": "The value 2.5E-09 is invalid."
+    },
+    {
+      "key": "boxed_small_localized",
+      "kind": "value",
+      "value": "The value 2.5E-09 is invalid."
+    },
+    {
+      "key": "boxed_small_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 2.5E-09 is invalid.\" UserInfo={NSInvalidValue=2.5000000000000001e-09}"
+    },
+    {
+      "key": "boxed_small_failureReason",
+      "kind": "value",
+      "value": "The value 2.5E-09 is invalid."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "02f8aa57d3c4c29591f9bbad21f422ed03d7c37a74b584133b158b9f3dbe77c5"
+}

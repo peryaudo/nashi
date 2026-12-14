@@ -1,0 +1,98 @@
+{
+  "probe": "Foundation/NSRegularExpression/e6_value_double_large",
+  "records": [
+    {
+      "key": "native_1e15_localized",
+      "kind": "value",
+      "value": "The value 1000000000000000 is invalid."
+    },
+    {
+      "key": "native_1e15_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 1000000000000000 is invalid.\" UserInfo={NSInvalidValue=1000000000000000}"
+    },
+    {
+      "key": "native_1e15_failureReason",
+      "kind": "value",
+      "value": "The value 1000000000000000 is invalid."
+    },
+    {
+      "key": "boxed_1e15_localized",
+      "kind": "value",
+      "value": "The value 1000000000000000 is invalid."
+    },
+    {
+      "key": "boxed_1e15_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 1000000000000000 is invalid.\" UserInfo={NSInvalidValue=1000000000000000}"
+    },
+    {
+      "key": "boxed_1e15_failureReason",
+      "kind": "value",
+      "value": "The value 1000000000000000 is invalid."
+    },
+    {
+      "key": "native_1e16_localized",
+      "kind": "value",
+      "value": "The value 10000000000000000 is invalid."
+    },
+    {
+      "key": "native_1e16_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 10000000000000000 is invalid.\" UserInfo={NSInvalidValue=10000000000000000}"
+    },
+    {
+      "key": "native_1e16_failureReason",
+      "kind": "value",
+      "value": "The value 10000000000000000 is invalid."
+    },
+    {
+      "key": "boxed_1e16_localized",
+      "kind": "value",
+      "value": "The value 10000000000000000 is invalid."
+    },
+    {
+      "key": "boxed_1e16_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 10000000000000000 is invalid.\" UserInfo={NSInvalidValue=10000000000000000}"
+    },
+    {
+      "key": "boxed_1e16_failureReason",
+      "kind": "value",
+      "value": "The value 10000000000000000 is invalid."
+    },
+    {
+      "key": "native_1e20_localized",
+      "kind": "value",
+      "value": "The value 1E+20 is invalid."
+    },
+    {
+      "key": "native_1e20_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 1E+20 is invalid.\" UserInfo={NSInvalidValue=1e+20}"
+    },
+    {
+      "key": "native_1e20_failureReason",
+      "kind": "value",
+      "value": "The value 1E+20 is invalid."
+    },
+    {
+      "key": "boxed_1e20_localized",
+      "kind": "value",
+      "value": "The value 1E+20 is invalid."
+    },
+    {
+      "key": "boxed_1e20_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 1E+20 is invalid.\" UserInfo={NSInvalidValue=1e+20}"
+    },
+    {
+      "key": "boxed_1e20_failureReason",
+      "kind": "value",
+      "value": "The value 1E+20 is invalid."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a359d31fbd4dc0693243389eb82b3638bac70e723c38a191545d39fe533cbb94"
+}

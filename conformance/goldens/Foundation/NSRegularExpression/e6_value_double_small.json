@@ -1,0 +1,128 @@
+{
+  "probe": "Foundation/NSRegularExpression/e6_value_double_small",
+  "records": [
+    {
+      "key": "native_tenth_localized",
+      "kind": "value",
+      "value": "The value 0.1 is invalid."
+    },
+    {
+      "key": "native_tenth_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 0.1 is invalid.\" UserInfo={NSInvalidValue=0.10000000000000001}"
+    },
+    {
+      "key": "native_tenth_failureReason",
+      "kind": "value",
+      "value": "The value 0.1 is invalid."
+    },
+    {
+      "key": "boxed_tenth_localized",
+      "kind": "value",
+      "value": "The value 0.1 is invalid."
+    },
+    {
+      "key": "boxed_tenth_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 0.1 is invalid.\" UserInfo={NSInvalidValue=0.10000000000000001}"
+    },
+    {
+      "key": "boxed_tenth_failureReason",
+      "kind": "value",
+      "value": "The value 0.1 is invalid."
+    },
+    {
+      "key": "native_1e_minus4_localized",
+      "kind": "value",
+      "value": "The value 0.0001 is invalid."
+    },
+    {
+      "key": "native_1e_minus4_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 0.0001 is invalid.\" UserInfo={NSInvalidValue=0.0001}"
+    },
+    {
+      "key": "native_1e_minus4_failureReason",
+      "kind": "value",
+      "value": "The value 0.0001 is invalid."
+    },
+    {
+      "key": "boxed_1e_minus4_localized",
+      "kind": "value",
+      "value": "The value 0.0001 is invalid."
+    },
+    {
+      "key": "boxed_1e_minus4_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 0.0001 is invalid.\" UserInfo={NSInvalidValue=0.0001}"
+    },
+    {
+      "key": "boxed_1e_minus4_failureReason",
+      "kind": "value",
+      "value": "The value 0.0001 is invalid."
+    },
+    {
+      "key": "native_1e_minus5_localized",
+      "kind": "value",
+      "value": "The value 1E-05 is invalid."
+    },
+    {
+      "key": "native_1e_minus5_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 1E-05 is invalid.\" UserInfo={NSInvalidValue=1.0000000000000001e-05}"
+    },
+    {
+      "key": "native_1e_minus5_failureReason",
+      "kind": "value",
+      "value": "The value 1E-05 is invalid."
+    },
+    {
+      "key": "boxed_1e_minus5_localized",
+      "kind": "value",
+      "value": "The value 1E-05 is invalid."
+    },
+    {
+      "key": "boxed_1e_minus5_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 1E-05 is invalid.\" UserInfo={NSInvalidValue=1.0000000000000001e-05}"
+    },
+    {
+      "key": "boxed_1e_minus5_failureReason",
+      "kind": "value",
+      "value": "The value 1E-05 is invalid."
+    },
+    {
+      "key": "native_1e_minus7_localized",
+      "kind": "value",
+      "value": "The value 1E-07 is invalid."
+    },
+    {
+      "key": "native_1e_minus7_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 1E-07 is invalid.\" UserInfo={NSInvalidValue=9.9999999999999995e-08}"
+    },
+    {
+      "key": "native_1e_minus7_failureReason",
+      "kind": "value",
+      "value": "The value 1E-07 is invalid."
+    },
+    {
+      "key": "boxed_1e_minus7_localized",
+      "kind": "value",
+      "value": "The value 1E-07 is invalid."
+    },
+    {
+      "key": "boxed_1e_minus7_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 1E-07 is invalid.\" UserInfo={NSInvalidValue=9.9999999999999995e-08}"
+    },
+    {
+      "key": "boxed_1e_minus7_failureReason",
+      "kind": "value",
+      "value": "The value 1E-07 is invalid."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4a40f488d228476db003ef413657c1ba8fe7f78be70a164de3846b0c6e7dd1f7"
+}

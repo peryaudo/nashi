@@ -1,0 +1,98 @@
+{
+  "probe": "Foundation/NSRegularExpression/e6_value_double_integral",
+  "records": [
+    {
+      "key": "native_two_localized",
+      "kind": "value",
+      "value": "The value 2 is invalid."
+    },
+    {
+      "key": "native_two_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 2 is invalid.\" UserInfo={NSInvalidValue=2}"
+    },
+    {
+      "key": "native_two_failureReason",
+      "kind": "value",
+      "value": "The value 2 is invalid."
+    },
+    {
+      "key": "boxed_two_localized",
+      "kind": "value",
+      "value": "The value 2 is invalid."
+    },
+    {
+      "key": "boxed_two_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 2 is invalid.\" UserInfo={NSInvalidValue=2}"
+    },
+    {
+      "key": "boxed_two_failureReason",
+      "kind": "value",
+      "value": "The value 2 is invalid."
+    },
+    {
+      "key": "native_negative_zero_localized",
+      "kind": "value",
+      "value": "The value -0 is invalid."
+    },
+    {
+      "key": "native_negative_zero_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value -0 is invalid.\" UserInfo={NSInvalidValue=0.0}"
+    },
+    {
+      "key": "native_negative_zero_failureReason",
+      "kind": "value",
+      "value": "The value -0 is invalid."
+    },
+    {
+      "key": "boxed_negative_zero_localized",
+      "kind": "value",
+      "value": "The value -0 is invalid."
+    },
+    {
+      "key": "boxed_negative_zero_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value -0 is invalid.\" UserInfo={NSInvalidValue=0.0}"
+    },
+    {
+      "key": "boxed_negative_zero_failureReason",
+      "kind": "value",
+      "value": "The value -0 is invalid."
+    },
+    {
+      "key": "native_float_two_localized",
+      "kind": "value",
+      "value": "The value 2 is invalid."
+    },
+    {
+      "key": "native_float_two_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 2 is invalid.\" UserInfo={NSInvalidValue=2}"
+    },
+    {
+      "key": "native_float_two_failureReason",
+      "kind": "value",
+      "value": "The value 2 is invalid."
+    },
+    {
+      "key": "boxed_float_two_localized",
+      "kind": "value",
+      "value": "The value 2 is invalid."
+    },
+    {
+      "key": "boxed_float_two_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 2 is invalid.\" UserInfo={NSInvalidValue=2}"
+    },
+    {
+      "key": "boxed_float_two_failureReason",
+      "kind": "value",
+      "value": "The value 2 is invalid."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ab24946cc67664f91ee661e01877580b7da25d2753765740e2bb2d841a1fe9e6"
+}
