@@ -320,6 +320,15 @@ Public probes whose golden the toolchain's Foundation does not match on Linux (F
   writer. The oracle recorded a nonempty flat RTFD payload and the keys of its decoded
   attributes, leaving the payload format and the default font and paragraph-style values
   open. See the follow-up oracle answers in `docs/spec/Foundation/NSItemProvider.md`.
+  Scope (item goal): the payloads that `NSAttributedString` and `NSUserActivity` write and
+  read as item-provider objects (rich text, RTFD, HTML, web archive and UIKit archive data of an
+  attributed string; the archive of an activity) are document formats of those types and not
+  this area's. Their type-identifier lists and `canLoadObject(ofClass:)` are implemented;
+  producing or reading such a payload is `nashiUnimplemented`. The public probes
+  `Foundation/NSItemProvider/attributed_protocol_round_trip` and
+  `Foundation/NSItemProvider/activity_protocol_round_trip` need such a payload and stay failing,
+  unskipped and unedited, until the `NSAttributedString` and `NSUserActivity` areas implement
+  the formats; no further probe of these payloads is written or asked for in this area.
 
 - 2026-12-14 `Foundation/Bundle` (listed in `conformance/TARGET_AREAS.txt`): the public probe `class_bundle_uikit_identifier` names `UIView`, which Nashi's UIKit declares in M5; it stays unchanged and fails to compile on the target until then, and every other public probe of the area is expected to pass there. Its golden records the identifier `com.apple.UIKitCore` (memo A-C9).
 - 2026-11-30 `M4/foundation-value-types` (ADR-0041): Nashi's `Foundation` for the target now exports swift-foundation (`Data`, `Date`, `URL`, `URLComponents`, `TimeZone`, `Locale`, `Calendar`, `JSONEncoder`, `JSONDecoder`, the property-list coders, `UUID`, `Decimal`, `IndexPath`, `AttributedString`, the format styles, `FileManager`, `ProcessInfo`) and the C library. Not yet provided, each checked by compiling `import Foundation` and the name for the target:

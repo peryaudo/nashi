@@ -141,6 +141,21 @@ Left out, each with its reason; none has an entry here:
 - The `async` form of `loadItem` [LItem] and the `init(contentsOfURL:)` listed under
   "Initializers" of [IP]: not named by the goal; a later item may add them.
 - `NSExtensionContext` and `NSExtensionRequestHandling`: they need a running extension.
+- The payloads that `NSAttributedString` and `NSUserActivity` produce in their
+  `loadData(withTypeIdentifier:forItemProviderCompletionHandler:)` and accept in
+  `object(withItemProviderData:typeIdentifier:)`: the rich-text, flat and directory RTFD, HTML,
+  web-archive and UIKit archive data of an attributed string, and the archive of an activity.
+  These are document formats of those two types, owned by their own areas
+  (`docs/spec/Foundation/NSAttributedString.md`, `docs/spec/Foundation/NSUserActivity.md`), not
+  by this one. What stays in this area for both classes: their conformances, the readable and
+  writable type-identifier lists, `writableTypeIdentifiersForItemProvider` of an instance, the
+  visibility answer, and `canLoadObject(ofClass:)` for providers made from them or asked about
+  them. Producing or reading one of their payloads, directly or through a provider made from
+  such an object, is `nashiUnimplemented` in Nashi. The two probes that need a payload,
+  `attributed_protocol_round_trip` and `activity_protocol_round_trip`, stay as written and fail
+  until those areas implement the formats (`docs/known-gaps.md`); no further probe of these
+  payloads is written or requested here. The other probes of the area build providers only from
+  `NSString`, `NSURL`, data, file URLs and classes the probes define.
 
 ## Documented behavior
 
@@ -495,6 +510,10 @@ does not establish its archive schema.
 The attributed-string comparison reports attribute names. The default font and paragraph
 style classes and values, the flat RTFD payload structure, and reader behavior for
 independently supplied RTF, HTML, and web archives remain open.
+These open points, and the activity plist schema above, belong to the areas of
+`NSAttributedString` and `NSUserActivity` (see "Not in this area"); this area asks the oracle
+nothing further about them. The golden answers recorded above for the two round-trip probes stay
+as recorded and are the reference those areas start from.
 
 ## Ended the process
 
