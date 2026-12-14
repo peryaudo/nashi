@@ -1,7 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
-from flow_common import (INITIAL_AUTHOR_GOAL, QUARANTINED, WORK, author_error,
-                         compact, open_points, text, utf16_tail, work_error)
-from flows.fix import Finished, Item
+from flow_common import (INITIAL_AUTHOR_GOAL, QUARANTINED, WORK, Finished, ItemStart,
+                         author_error, compact, open_points, text, utf16_tail, work_error)
 
 META = {
     'name': 'area',
@@ -19,7 +18,7 @@ def spec_error(answer):
 
 
 def flow(args, steps):
-    item = Item(dict(args, baseline=args["kind"] == "baseline"), steps)
+    item = ItemStart(dict(args, baseline=args["kind"] == "baseline"), steps)
     try:
         return run_area(item)
     except Finished as end:

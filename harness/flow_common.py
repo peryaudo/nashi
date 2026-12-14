@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Pure helpers shared by the flows and the review findings check."""
+"""Shared flow decisions and helpers for the review findings check."""
 import json
 import re
 
@@ -120,3 +120,332 @@ def digest(text):
     for i in range(0, len(data), 2):
         h = ((h ^ (data[i] | data[i + 1] << 8)) * 0x100000001B3) & 0xFFFFFFFFFFFFFFFF
     return "%016x" % h
+
+
+RAISED_AGAIN = "raisedAgain"
+ALREADY_ANSWERED = "alreadyAnswered"
+HANDOFF_WORK = {
+    **WORK,
+    'properties': {
+        **WORK['properties'],
+        RAISED_AGAIN: { 'type': 'array', 'items': { 'type': 'integer' }, 'description': 'implementer only: numbers of answered probe findings you still raise, empty when none' },
+        ALREADY_ANSWERED: { 'type': 'array', 'items': { 'type': 'integer' }, 'description': 'probe author only: prior finding numbers that the present findings raise again' },
+    },
+}
+
+MAX_CODEX_CHECK_FAILURES = 8
+LONG_RUN_PATHS = (
+    "harness/long-run",
+    "harness/long_run_client.py",
+    "harness/long_run_worker.py",
+    "harness/agent-run",
+    ".claude/hooks/codex.py",
+)
+RESUME_PATHS = ("harness/agent-run", ".claude/hooks/codex.py")
+
+REPEAT = "This failure repeated. The previous repair changed nothing of this failure. Reconsider the cause before trying again."
+
+
+class CodexCheck:
+    def __init__(self, paths):
+        self.paths = paths
+        self.commit = None
+        self.failure = None
+        self.repeats = 0
+        self.failures = 0
+
+
+def parsed(ran):
+    try:
+        value = parse_json(ran["json"])
+        return value if isinstance(value, dict) else None
+    except (KeyError, TypeError, ValueError):
+        return None
+
+
+def finding_number_error(answer, key, available):
+    numbers = answer.get(key, [])
+    if not isinstance(numbers, list) or any(type(n) is not int or n not in available for n in numbers):
+        return f"expected an array of available finding numbers in {key}"
+    if len(set(numbers)) != len(numbers):
+        return f"duplicate finding number in {key}"
+
+
+def work_answer_text(answer):
+    fields = []
+    for key, value in answer.items():
+        if key == "probeFindings" and value:
+            fields.extend(f"probeFindings[{index}]:\n{finding}" for index, finding in enumerate(value))
+        else:
+            fields.append(f"{key}:\n{value if isinstance(value, str) else compact(value)}")
+    return "\n".join(fields).encode("utf-8", "backslashreplace").decode("utf-8")
+
+
+def with_history(task, heading, entries):
+    history = "\n\n".join(entries)
+    return f"{task}\n\n{heading}\n{history}" if history else task
+
+
+def valid_paths(report, item):
+    """harness/land-result.md, version 1."""
+    paths = report.get("paths")
+    return (report.get("item") == item and type(report.get("protected")) is bool
+            and isinstance(paths, list) and paths
+            and all(isinstance(p, str) and "\0" not in p and
+                    all(part not in ("", ".", "..") for part in p.split("/")) for p in paths)
+            and len(set(paths)) == len(paths))
+
+
+class Finished(Exception):
+    """End this item, including from inside a repair loop."""
+
+
+class ItemStart:
+    """Shared item state and repairs for Start and prelanding."""
+
+    def __init__(self, args, steps):
+        self.args, self.steps = args, steps
+        self.item, self.kind = args["id"], args["kind"]
+        self.goal, self.milestone = args["goal"], args["milestone"]
+        self.slug = self.item.replace("/", "_")
+        self.wt = f".worktrees/{self.slug}"
+        # area.py hands over in Oracle, including on a refused request.
+        self.phase = "Oracle" if args.get("started") else None
+        self.planner = {}
+        self.probe_answers = {}
+        self.work_probe_numbers = set()
+        self.open_points = list(args.get("open_points", []))
+        self.work_history = []
+        self.review_history = []
+        self.review_pending = False
+        startup = args.get("startup", {})
+        self.step = startup.get("step", 0)
+        self.conflicts = startup.get("conflicts", 0)
+        self.last_dirty = startup.get("last_dirty")
+        self.dirty_warned = startup.get("dirty_warned", False)
+        self.start_findings = list(startup.get("start_findings", []))
+        self.work_history.extend(startup.get("work_history", []))
+        self.codex_checks = startup.get("codex_checks")
+        if self.codex_checks is None:
+            self.codex_checks = {"long-run": CodexCheck(LONG_RUN_PATHS), "resume": CodexCheck(RESUME_PATHS)}
+
+    def finish(self, status, reason):
+        result = dict(status=status, item=self.item, branch=f"item/{self.slug}", reason=reason)
+        if self.planner:
+            result["forPlanner"] = self.planner
+        raise Finished(result)
+
+    def stuck(self, reason):
+        self.finish("stuck", reason)
+
+    def enter(self, phase):
+        self.phase = phase
+        self.steps.phase(phase)
+
+    def step_name(self):
+        return f"{self.slug}-{self.step}"
+
+    def run(self, directory, command, capture=False):
+        self.step += 1
+        return self.steps.shell(self.step_name(), directory, command, self.phase,
+                                capture=capture)
+
+    def prompt(self, task, guidance):
+        return (f"{task}\nGoal of the item: {self.goal}\nMilestone (for commit subjects): M{self.milestone}"
+                f"\n{guidance}\nITEM: {self.item}")
+
+    def with_open_points(self, task):
+        return with_history(task, "Open goal points reported by workers:", self.open_points)
+
+    def stop_on_answered(self, numbers, given):
+        for number in numbers:
+            if number in given:
+                self.stuck("answered probe finding raised again: " + self.probe_answers[number])
+
+    def implement(self, task):
+        self.enter("Work")
+        if self.args.get("baseline"):
+            task += "\nThis is a baseline repair. Write nothing under Sources/."
+        given = frozenset(self.work_probe_numbers)
+
+        def validate(answer):
+            return work_error(answer) or finding_number_error(answer, RAISED_AGAIN, given)
+
+        prompt = with_history(task, "Earlier implementer handoffs:", self.work_history)
+        if self.open_points and self.steps.names_holdout(self.wt, "\n".join(self.open_points)):
+            self.stuck("an open goal point names a holdout probe")
+        task_text = self.prompt(self.with_open_points(prompt), IMPLEMENTER_GOAL)
+        done = self.steps.agent("nashi-implementer", task_text, self.phase, f"implementer: {self.item}",
+                                HANDOFF_WORK, validate=validate)
+        if unmet := done.get("unmet"):
+            self.stuck(unmet)
+        self.open_points.extend(open_points("implementer", done))
+        self.stop_on_answered(done.get(RAISED_AGAIN, []), given)
+        if self.review_pending:
+            response = {"summary": done["summary"], "probeFindings": done.get("probeFindings", [])}
+            self.review_history[-1].append("Implementer's answer:\n" + work_answer_text(response))
+            self.review_pending = False
+        return done.get("probeFindings", []), given
+
+    def record_codex_check_failure(self, name, check, detail):
+        check.failures += 1
+        if check.failures >= MAX_CODEX_CHECK_FAILURES:
+            self.stuck(f"Codex {name} check reached the limit of {MAX_CODEX_CHECK_FAILURES} failures.\n{detail}")
+
+    def check_codex_sessions(self, *, after_implementer=False):
+        for name, check in self.codex_checks.items():
+            if repair := self.check_codex_session(name, check, after_implementer):
+                return repair
+        return None
+
+    def check_codex_session(self, name, check, after_implementer):
+        """ADR-0151, ADR-0154 and harness/item-result.md. A pass applies to one commit."""
+        if not self.steps.branch_changes(self.wt, check.paths):
+            check.commit = check.failure = None
+            check.repeats = 0
+            return None
+
+        head = self.run(self.wt, "git rev-parse --verify HEAD", True)
+        commit = head and head.get("output")
+        if not head or head.get("exit") != 0 or not isinstance(commit, str) or not re.fullmatch(
+                r"[0-9a-f]{40}|[0-9a-f]{64}", commit):
+            self.stuck(f"git rev-parse could not identify the commit for the Codex {name} check")
+        status = self.run(self.wt, "git status --porcelain --untracked-files=all -- " + " ".join(check.paths), True)
+        if not status or status.get("exit") != 0 or not isinstance(status.get("output"), str):
+            self.stuck(f"git status could not verify the Codex {name} paths are clean")
+        if status["output"]:
+            detail = (f"Commit or remove uncommitted changes to the Codex {name} paths before judging them.\n"
+                      + status["output"])
+            self.record_codex_check_failure(name, check, detail)
+            return detail
+        if not after_implementer and check.commit == commit:
+            return None
+
+        check.commit = None
+        command = f"harness/agent-run --check-{name}"
+        ran = self.run(self.wt, command, True)
+        answer = parsed(ran) if ran else None
+        exits = {"works": 0, "fails": 1, "undetermined": 75}
+        if (not answer or answer.keys() != {"status", "reason"} or not text(answer["reason"])
+                or not isinstance(answer["status"], str) or answer["status"] not in exits
+                or ran["exit"] != exits[answer["status"]] or ran.get("output") != ran.get("json")):
+            self.stuck(f"{command} gave no valid result: " +
+                       (utf16_tail(ran["tail"]) if ran else "no answer"))
+        if answer["status"] == "works":
+            check.commit = commit
+            check.failure = None
+            check.repeats = 0
+            return None
+        detail = f"{command} printed:\n" + ran["output"]
+        if answer["status"] == "undetermined":
+            self.finish("blocked", detail)
+        reason = answer["reason"]
+        check.repeats = check.repeats + 1 if reason == check.failure else 1
+        check.failure = reason
+        if check.repeats == 3:
+            self.stuck(f"Codex {name} check failed the same way three times in a row. " + detail)
+        self.record_codex_check_failure(name, check, detail)
+        return (f"Fix the Codex {name} failure in the item worktree and commit.\n" + detail
+                + ("\n" + REPEAT if check.repeats == 2 else ""))
+
+    def startup_state(self):
+        """Carry Start repairs and their counters into the area's Work and Land phases."""
+        return dict(step=self.step, conflicts=self.conflicts, last_dirty=self.last_dirty,
+                    dirty_warned=self.dirty_warned, start_findings=self.start_findings,
+                    work_history=self.work_history, codex_checks=self.codex_checks)
+
+    def start_worktree(self):
+        kept = self.steps.kept_branch(self.slug)
+        self.enter("Start")
+        # Check stdout separately before the driver combines it with diagnostics.
+        command = (f'worktree=$(harness/item start {self.item}) || '
+                   '{ code=$?; echo "$worktree"; exit "$code"; }; '
+                   '[[ -n "$worktree" ]] || { echo "no worktree printed"; exit 1; }; '
+                   f'[[ "$worktree" == "$PWD/{self.wt}" && ! -L "$worktree" && -f "$worktree/.git" ]] || '
+                   f'{{ echo "expected worktree {self.wt}"; exit 1; }}')
+        started = self.run(".", command)
+        if not started:
+            self.stuck("harness/item start gave no answer")
+        if started["exit"] != 0:
+            self.stuck(f"harness/item start failed (exit {started['exit']}): {utf16_tail(started['tail'])}")
+        return kept and self.steps.behind_main(self.wt)
+
+    def start_rebase(self, *, defer_protected=False):
+        if self.phase != "Start":
+            self.enter("Start")
+        while True:
+            before = self.steps.branch_tip(self.wt)
+            try:
+                _, land = self.preland(rebase_only=True)
+            finally:
+                self.steps.record_start_rebase(before, self.steps.branch_tip(self.wt))
+            status = land["status"]
+            if status == "clean":
+                return []
+            if status == "conflict" and land["protected"] and defer_protected:
+                return land["paths"]
+            task = self.rebase_repair(land)
+            findings, _ = self.implement(task)
+            self.start_findings.extend(findings)
+            while repair := self.check_codex_sessions(after_implementer=True):
+                findings, _ = self.implement(f"{task}\n{repair}")
+                self.start_findings.extend(findings)
+            self.work_history.append(task)
+            self.enter("Start")
+
+    def landing_error(self, tool, result, output=None):
+        reason = f"{tool}: {result['reason']}" + (": " + output if output else "")
+        if result.get("cause") in ("git-lock", "rebase-in-progress", "merge-driver"):
+            self.planner.update(status="blocked", reason=reason)
+            self.finish("blocked", reason)
+        self.stuck(reason)
+
+    def preland(self, *, rebase_only=False):
+        """Read a result from the shared Start and pre-landing rebase command."""
+        option = "--rebase-only " if rebase_only else ""
+        ran = self.run(".", f"harness/preland-lints {option}{self.item}", True)
+        land = parsed(ran)
+        if land is None or ran.get("output") != ran.get("json"):
+            detail = f"exit {ran['exit']}: {utf16_tail(ran['tail'])}" if ran else "no answer"
+            self.stuck(f"harness/preland-lints gave no valid result: {detail}")
+        output = text(land.get("output"))
+        if output and "\0" in output:
+            output = None
+        status, code = land.get("status"), ran["exit"]
+        if status == "error" and code == 2 and text(land.get("reason")):
+            self.landing_error("harness/preland-lints", land, output)
+        if rebase_only and status == "clean" and code == 0:
+            return code, land
+        if not rebase_only and status == "failed" and code == 1 and output:
+            return code, land
+        if not rebase_only and status == "passed" and code == 0 and output:
+            return code, land
+        if code != 1 or status not in ("dirty", "conflict") or not valid_paths(land, self.item):
+            self.stuck(f"invalid report from harness/preland-lints (exit {code})")
+        return code, land
+
+    def count_conflict(self):
+        self.conflicts += 1
+        if self.conflicts == 4:
+            self.finish("conflict-limit", "four rebase conflicts in one run")
+
+    def rebase_repair(self, land):
+        paths = compact(land["paths"])
+        if land["status"] == "conflict":
+            if land["protected"]:
+                self.stuck("conflict: " + ", ".join(land["paths"]))
+            self.count_conflict()
+            return (f"Landing stopped at a rebase conflict in {paths}. In the item worktree run `git rebase main`, "
+                    "resolve the conflict by hand keeping both sides' intent, continue the rebase, check that it builds, and leave the worktree clean.")
+
+        if land["protected"]:
+            self.stuck(f"dirty: protected path among {paths}")
+        if self.args.get("baseline"):
+            self.stuck(f"dirty: baseline item {paths}")
+        key = set(land["paths"])
+        if self.dirty_warned and key == self.last_dirty:
+            self.stuck(f"dirty: same paths three times in a row {paths}")
+        self.dirty_warned, self.last_dirty = key == self.last_dirty, key
+        task = (f"Landing found uncommitted changes in {paths}. Inspect them in the item worktree. "
+                "Commit work that belongs to the item and drop any unintended changes, leaving the worktree clean.")
+        return task + ("\n" + REPEAT if self.dirty_warned else "")
