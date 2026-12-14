@@ -48267,7 +48267,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nscalendar",
-      "area": "Foundation/Calendar"
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_conforms_NSCalendar_NSCopying"
     },
     {
       "name": "NSCalendar.copy(with:)",
@@ -48285,7 +48286,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nscopying/copy(with:)",
-      "area": "Foundation/Calendar"
+      "area": "Foundation/Calendar",
+      "compileProbe": "Foundation/Calendar/compile_NSCalendar_copy_with"
     },
     {
       "name": "Calendar:_ObjectiveCBridgeable",
