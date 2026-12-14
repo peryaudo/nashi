@@ -92,15 +92,11 @@ open class ISO8601DateFormatter: Formatter, NSSecureCoding {
             else { return nil }
             zone = decodedZone.value
         }
-        if coder.containsValue(forKey: "NS.formatOptions") {
-            let decodedOptions = Options(rawValue: UInt(truncatingIfNeeded: coder.decodeInt64(forKey: "NS.formatOptions")))
-            guard Options.named.isSuperset(of: decodedOptions) else {
-                if coder.error == nil { coder.failWithError(codingError()) }
-                return nil
-            }
-            options = decodedOptions
-        }
+        let rawOptions = coder.decodeInt64(forKey: "NS.formatOptions")
         guard coder.error == nil else { return nil }
+        options = ISO8601DateFormatter.validatedOptions(
+            Options(rawValue: UInt(truncatingIfNeeded: rawOptions))
+        )
         super.init()
     }
 
@@ -125,12 +121,16 @@ open class ISO8601DateFormatter: Formatter, NSSecureCoding {
     open var formatOptions: ISO8601DateFormatter.Options {
         get { options }
         set {
-            if !Options.named.isSuperset(of: newValue) {
-                fatalError("ISO8601DateFormatter.formatOptions: the value must be empty or made of the named options only")
-            }
-            options = newValue
+            options = ISO8601DateFormatter.validatedOptions(newValue)
             cached = nil
         }
+    }
+
+    private static func validatedOptions(_ options: Options) -> Options {
+        guard Options.named.isSuperset(of: options) else {
+            fatalError("ISO8601DateFormatter.formatOptions: the value must be empty or made of the named options only")
+        }
+        return options
     }
 
     /// U14: assigning nil gives GMT again (`timeZone_set_nil`).

@@ -470,6 +470,13 @@ U21. The conformances, of which [I] lists the names only.
   week-date text (`secureCoding_supportsSecureCoding`, `secureCoding_round_trip`). A secure
   archive is made successfully and yields no DateFormatter when decoded as that class
   (`secureCoding_decoding_as_other_class_fails`).
+- `coding_keyed_field_types` records `NS.formatOptions` as an integer and `NS.timeZone` as an
+  object reference for Europe/Paris and `[.withFullDate]`. In `coding_missing_keyed_field`, removing
+  the options field decodes to raw value 0 and keeps Europe/Paris. Removing the zone field restores
+  GMT and keeps raw value 275. `coding_keyed_options_replace_with_named_bit` records 275 for the
+  original mask and 307 with `.withTime` added, both with Europe/Paris.
+  `coding_keyed_options_bit_three` records 283 when read as a scalar by the unarchiver. Decoding
+  that archive as a formatter ended the process in the oracle run described below.
 - `Equatable`: by identity or by settings. `equal_fresh_formatters` and
   `equal_distinct_with_same_settings` compare two objects with the same settings,
   `equal_distinct_with_other_formatOptions` and `equal_distinct_with_other_timeZone` two that
@@ -522,14 +529,6 @@ U22. Agreement with the neighbours that claim the same format.
   probe `formatOptions_unlisted_bit_on_formatter` (the default options with bit 20 added)
   ended the process in the simulator in oracle job `001795585648118-0ef9715b`, in the
   setter, so it got no golden and was discarded (PROMPT.md §7.2 item 5). The option set itself keeps such a bit: `Options_init_rawValue_unlisted_bit`.
-- The keyed archive fields and their stored value types are observed by `coding_keyed_field_types`,
-  using `encode(with:)` on a formatter configured with Europe/Paris and `[.withFullDate]`.
-  `coding_missing_keyed_field` removes each field individually from that archive.
-  `coding_keyed_options_bit_three` adds bit 3 to the archived mask and reads the integer directly.
-  It stops before the call described under “Ended the process.” The omission probe and
-  `coding_keyed_options_replace_with_named_bit` call `init(coder:)` and record the restored zone and
-  raw options or the decoder's error domain and code. The latter checks the original mask and
-  the mask with `.withTime` added.
 - Thread safety, of which the pages say nothing.
 - The text of `description` beyond the yes/no facts named under U21.
 - `CVarArg`, `NSObjectProtocol`, and for `Options` `BitwiseCopyable` and `Sendable`, have a
@@ -551,7 +550,7 @@ U22. Agreement with the neighbours that claim the same format.
 
 ## Probes
 
-330 public probes, and 83 holdout at the last count. Every entry of `api-docs` for the area names one
+334 public probes, and 83 holdout at the last count. Every entry of `api-docs` for the area names one
 of the 35 public compile probes (`compile_*`, PROMPT.md §7.5 item 2) under `compileProbe`: one
 per member, constant, type, and class conformance, and one for the conformances of `Options`.
 A property's compile probe binds a `ReferenceWritableKeyPath` of the documented value type,
@@ -637,11 +636,12 @@ each from the golden named:
 - `supportsSecureCoding` is true (`secureCoding_supportsSecureCoding`).
 
 The area is listed in `conformance/TARGET_AREAS.txt`. On 2026-12-14,
-`make conform FILTER=Foundation/ISO8601DateFormatter` printed `public 330/330 PASS` on the
-Nashi target. The target's keyed coder stores the time zone as an `NSTimeZone` and the option set
-as its integer raw value. An omitted field
-keeps the corresponding initializer default. The decoder rejects unknown option bits and
-uses the coder's secure class check for the time zone.
+`make conform FILTER=Foundation/ISO8601DateFormatter` printed `public 333/334 PASS (1 FAIL)` on
+the Nashi target. `coding_keyed_field_types` failed to build because its field classifier
+imports CoreFoundation, which the target lacks. The target's keyed coder stores the time zone as an `NSTimeZone` and the option set
+as its integer raw value. The keyed initializer uses an empty option set when the options
+field is omitted and GMT when the time zone field is omitted. It applies the same option
+validation as the setter and uses the coder's secure class check for the time zone.
 
 What the pages give for the target:
 
