@@ -177,7 +177,7 @@ extension NSString {
 
     @discardableResult
     public func components(separatedBy separator: CharacterSet) -> [String] {
-        components(where: separator.holds)
+        components(where: separator.holdsForNSString)
     }
 
     func components(where isSeparator: (UInt32) -> Bool) -> [String] {
@@ -204,14 +204,14 @@ extension NSString {
         var end = units.count
         while start < end {
             let current = scalar(in: units, at: start)
-            guard set.holds(current.value) else {
+            guard set.holdsForNSString(current.value) else {
                 break
             }
             start += current.count
         }
         while end > start {
             let last = scalar(in: Array(units[start..<end]), before: end - start)
-            guard set.holds(last.value) else {
+            guard set.holdsForNSString(last.value) else {
                 break
             }
             end -= last.count
@@ -288,7 +288,7 @@ extension NSString {
         while backwards ? index > 0 : index < units.count {
             let current = backwards ? scalar(in: units, before: index) : scalar(in: units, at: index)
             let start = backwards ? index - current.count : index
-            if searchSet.holds(current.value) {
+            if searchSet.holdsForNSString(current.value) {
                 return NSRange(location: range.lowerBound + start, length: current.count)
             }
             if anchored {

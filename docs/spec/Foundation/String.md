@@ -206,7 +206,11 @@ records Todhri letters U+105C0 to U+105F3, which are Lo, as no members of `lette
 `alphanumerics`. That difference comes from the Unicode version, which is general text
 behavior. The Swift sets use the standard library's categories. The existing
 `NSString` methods retain their membership rules from the public probes in
-[NSString.md](NSString.md), A19 and A38.
+[NSString.md](NSString.md), A19 and A38. Swift trimming continues to delegate
+to `NSString` and therefore trims U+200B at the edges with
+`whitespacesAndNewlines` (public probe `trimming_unicode_spaces`).
+Swift `CharacterSet.contains(_:)`, set splitting, and character search use
+the category-based sets.
 
 ### Unspecified, oracle answers and the target's notes
 
@@ -2373,12 +2377,6 @@ Unspecified: confirm with a probe (target declarations; probes named per item):
   (`init_data_non_lossy_ascii_raw_bytes`).
 
 ### Not probed
-
-String and NSString share the membership rules for whitespace, decimal digits
-and letters recorded through NSString (NSString.md, A19 and A38). A public probe
-could check agreement across `contains`, trimming, splitting and character
-search using U+200B with both whitespace sets, a post-Unicode-16 decimal digit
-with `decimalDigits`, and U+105C0 with `letters`.
 
 The three questions on split-bound backwards search, spacing voicing marks in Japanese EUC
 and tr_TR ordering of supplementary digits now have probes; they are listed under
