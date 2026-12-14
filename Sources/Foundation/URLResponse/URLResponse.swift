@@ -94,11 +94,13 @@ open class URLResponse: NSObject, NSSecureCoding, NSCopying, @unchecked Sendable
         return dot != name.startIndex && name.index(after: dot) != name.endIndex
     }
 
-    // Preferred extensions observed in O3 and O3a.
+    // Preferred extensions observed in O3 through O3b.
     private static let filenameExtensions = [
         "application/json": "json", "application/pdf": "pdf", "application/zip": "zip",
-        "image/jpeg": "jpeg", "image/png": "png",
+        "application/xml": "xml", "audio/mpeg": "mp3",
+        "image/gif": "gif", "image/jpeg": "jpeg", "image/png": "png", "image/webp": "webp",
         "text/css": "css", "text/csv": "csv", "text/html": "html", "text/plain": "txt",
+        "video/mp4": "mp4",
     ]
 
     open override var description: String {
@@ -168,10 +170,12 @@ open class HTTPURLResponse: URLResponse, @unchecked Sendable {
         return "\(super.description) { Status Code: \(statusCode), Headers \(headers.description) }"
     }
 
-    // O9 identifies these canonical spellings. Other names keep their supplied spelling.
+    // O9 and O9a identify these canonical spellings. Other names keep their supplied spelling.
     private static let canonicalNames = Dictionary(uniqueKeysWithValues: [
         "Content-Type", "Content-Length", "Etag", "Www-Authenticate", "Set-Cookie",
-        "Last-Modified", "Cache-Control",
+        "Last-Modified", "Cache-Control", "Accept", "Age", "Connection",
+        "Content-Disposition", "Content-Encoding", "Content-Language", "Date",
+        "Expires", "Host", "Location", "Pragma", "Server", "Transfer-Encoding", "User-Agent", "Vary",
     ].map { ($0.lowercased(), $0) })
 
     private static func normalizedHeaders(_ headers: [String: String]) -> [String: String] {

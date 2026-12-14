@@ -482,6 +482,10 @@ record only that the four names compile.
   MIME types `text/css`, `image/jpeg`, `application/pdf`, `application/zip`, and
   `text/csv`, the extensions are `.css`, `.jpeg`, `.pdf`, `.zip`, and `.csv`.
   An input of `x/y` gives `b` unchanged.
+- O3b (`plain_mime_filename_extension_additional`, extends O3a) for a path ending in
+  `download`, MIME types `image/gif`, `image/webp`, `audio/mpeg`, `video/mp4`, and
+  `application/xml` append `.gif`, `.webp`, `.mp3`, `.mp4`, and `.xml` respectively.
+  The two synthetic types in the golden leave `download` unchanged.
 - O4 (`plain_equality`, `http_equality`, settles U5) for every recorded pair, including a pair
   built from identical inputs, `==` and `isEqual(_:)` were `false` and the two `hash` values
   differed: equality of both classes is object identity on the simulator, against S1's
@@ -515,6 +519,11 @@ record only that the four names compile.
   `my_header`, `a-b-c`, `x`, the empty name, and `Has Space`. So S2's capitalization of every
   word does not hold, and the set of canonical names is a table: which other names it holds is
   Unspecified (see "Not probed").
+- O9a (`http_header_spelling_isolated`, extends O9) both lower- and upper-case inputs
+  produce the keys `Accept`, `Content-Encoding`, `Content-Disposition`, `Date`, `Expires`,
+  `Host`, `Location`, `Server`, `User-Agent`, `Vary`, `Connection`, `Transfer-Encoding`,
+  `Content-Language`, `Pragma`, and `Age` in one-field responses. `allow` and `ALLOW`
+  retain their input spelling.
 - O10 (`http_header_collisions`, settles U10) for both pairs (`X-foo`/`X-Foo` and
   `content-type`/`Content-Type`), `allHeaderFields` keeps one key and one of the two input
   values, and every lookup returns that retained input value.
@@ -663,23 +672,16 @@ Nothing recorded yet.
   the supported spellings.
 - N6 (settled by O21a.)
 - N7 (settled by O7 and `http_status_reduction`.)
-- N8 the canonical header names of O9 beyond the 17 recorded: whether other well-known names
-  (`accept`, `content-encoding`, `content-disposition`, `date`, `expires`, `host`, `location`,
-  `server`, `user-agent`, `vary`, `connection`, `transfer-encoding`, `content-language`,
-  `pragma`, `age`, `allow`) are rewritten, and to what spelling.
-  `http_header_spelling_isolated` records the sorted keys for every listed name in lower
-  case and upper case, using a fresh one-field response per spelling. It replaces the discarded
-  grouped probe, whose oracle runs disagreed. The replacement awaits oracle confirmation.
-- N9 O3 and O3a record preferred extensions for the tested MIME types.
-  `plain_mime_filename_extension_additional` records the filename for `image/gif`,
-  `image/webp`, `audio/mpeg`, `video/mp4`, `application/xml`, and two synthetic types
-  with the same URL path lacking an extension. The additional mappings await oracle confirmation.
-- N10 O6 records archive keys and property round trips. `response_secure_coding_slots`
-  records typed values in the secure XML keyed archive, following references from the root
-  and pairing archived dictionary keys and values so object indices and enumeration order
-  can vary. It covers distinct nonempty MIME and encoding strings, negative and large
-  lengths, and two HTTP versions with empty and nonempty headers. Oracle slot values and
-  decoding of archives across the simulator and target remain to be verified.
+- N8 O9 and O9a record selected canonical spellings. Probe lower- and upper-case
+  spellings of other standard names such as `accept-ranges`, `retry-after`, and `via`
+  in separate one-field responses to extend the table.
+- N9 O3 through O3b record selected preferred extensions. Probe an extensionless URL
+  with other registered types such as `application/wasm` and `image/svg+xml`.
+- N10 O6 records archive key sets and property round trips. The typed XML archive
+  probe `response_secure_coding_slots` is quarantined because three oracle runs
+  disagreed. Stable measurements of the slots for distinct MIME and encoding strings,
+  negative and large lengths, and two HTTP versions with empty and nonempty headers
+  are still needed, along with decoding simulator-produced archives on the target.
 - N11 O14 records decimal strings. Probe Content-Length with a nonfinite spelling, a
   fraction, and a nonnumeric prefix to distinguish prefix parsing from strict validation.
   For reason accessors, probe boxed NaN, infinity, fractions, and integers outside Int.
