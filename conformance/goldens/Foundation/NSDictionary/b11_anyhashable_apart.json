@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSDictionary/b11_anyhashable_apart",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal_hash_values",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8291d523d921923c9c7eb3fbce518016cc37ca95648f7cb6dc78875f2e4bae17"
+}

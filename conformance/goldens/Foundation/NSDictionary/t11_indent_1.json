@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/t11_indent_1",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "    {\n        3 = v3;\n        1 = v1;\n        2 = v2;\n    }"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0d94d7fff2e5cd7925c8161babfbb66e3aa68fa3cdf0b2c98f86d4c52143fcad"
+}

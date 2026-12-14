@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSDictionary/b11_anyhashable_swift",
+  "records": [
+    {
+      "key": "equals_swift",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "base_is_swift_dictionary",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "base_is_nsdictionary",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e996618c0cd40915d9d4fb7f95c411b2dfe075efdb8bec02b5493e2bd1fa3fed"
+}

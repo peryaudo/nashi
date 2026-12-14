@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSDictionary/f12_fileIsImmutable",
+  "records": [
+    {
+      "key": "replaced",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "removed",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "70438bd88878caf9f0432cc63daff45ca084821df3cfdbf0f2a3a9ee31a4fa0f"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSDictionary/f8b_mutate_nested",
+  "records": [
+    {
+      "key": "inner_is_mutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "inner_count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "read_again",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal_to_second_read",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "020b52eb271961a5fa4201221f2d0cbfca91adfd6fe4388de4f08c6e9bac5e83"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSDictionary/f12_fileHFSCreatorCode",
+  "records": [
+    {
+      "key": "replaced",
+      "kind": "value",
+      "value": 1296977744
+    },
+    {
+      "key": "removed",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "42c3b752cf789b21862ed7fa80d89b8dd045071029218c9e03b7b4b574bab691"
+}

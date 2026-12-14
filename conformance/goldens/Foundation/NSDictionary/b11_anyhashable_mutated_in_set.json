@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/b11_anyhashable_mutated_in_set",
+  "records": [
+    {
+      "key": "contains_old",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a72d459fe4277a559303764d24e0342b1a7488572963c8672460e6be4d8619e1"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/t11_locale_nil",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "{\n    3 = v3;\n    1 = v1;\n    2 = v2;\n}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7b558b9c5763115ec38a0f761cab7e568ad510648b568e6e757c7872aa3ee710"
+}

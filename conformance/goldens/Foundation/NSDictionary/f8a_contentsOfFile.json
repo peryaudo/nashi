@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSDictionary/f8a_contentsOfFile",
+  "records": [
+    {
+      "key": "read",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_mutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "inner_is_mutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "array_is_mutable",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6b05dc3d003e07d359b00df0c310e8af3a0654324547327671efe35a88119c78"
+}

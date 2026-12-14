@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/t11_locale_posix",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "{\n    3 = v3;\n    1 = v1;\n    2 = v2;\n}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9820f4fd11ef55446fd167dcc84698682d52ac98aadea4a36ef394fabec194cc"
+}

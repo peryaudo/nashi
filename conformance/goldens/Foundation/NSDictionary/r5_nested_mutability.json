@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSDictionary/r5_nested_mutability",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "inner_is_mutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "plain_is_mutable",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "451f9cfc98acee95343707182b160d91c0a4d1e70e0db90ef9b64b314e6a392f"
+}

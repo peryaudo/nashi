@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSDictionary/f12_fileModificationDate_other",
+  "records": [
+    {
+      "key": "replaced",
+      "kind": "value",
+      "value": 66.0
+    },
+    {
+      "key": "removed",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "364b300aebfda355b1eb06a2d81824d446a747c9035bfda23749480930c0a834"
+}

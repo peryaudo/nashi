@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSDictionary/f12_fileGroupOwnerAccountName",
+  "records": [
+    {
+      "key": "replaced",
+      "kind": "value",
+      "value": "group2"
+    },
+    {
+      "key": "removed",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e38e241ab6a2325119d0ca41ad308d5514a63984d13c57ea6a8fa45a24a8e986"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSDictionary/f12_filePosixPermissions",
+  "records": [
+    {
+      "key": "replaced",
+      "kind": "value",
+      "value": 384
+    },
+    {
+      "key": "removed",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e99b1ca33a114c949d55e5ad5c4507a88c995eacb3a2161f67b5b89e66a6e3e2"
+}

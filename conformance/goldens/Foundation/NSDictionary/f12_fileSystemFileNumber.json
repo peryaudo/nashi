@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSDictionary/f12_fileSystemFileNumber",
+  "records": [
+    {
+      "key": "replaced",
+      "kind": "value",
+      "value": 8888
+    },
+    {
+      "key": "removed",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2e631bcf30618c889d409022a6040fc214bc6ff125c7aeedafeeeda03aa0c5a5"
+}

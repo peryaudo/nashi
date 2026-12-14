@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSDictionary/f12_fileExtensionHidden",
+  "records": [
+    {
+      "key": "replaced",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "removed",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a45b6f610c5ae164cabc20f7fd6679ff9884c25e6210638c71c663a49daf29d7"
+}

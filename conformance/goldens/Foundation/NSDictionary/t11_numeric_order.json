@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/t11_numeric_order",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "{\n    9 = v9;\n    10 = v10;\n    100 = v100;\n}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "008cc8ece7acdd494f6ce8ee61c9cad1f774cba091b668e5ff82179bcece35a9"
+}
