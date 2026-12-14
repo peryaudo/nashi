@@ -35,7 +35,7 @@ from unittest.mock import Mock, call, patch
 
 HARNESS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(HARNESS)
-COPIED = ["tools/dispatch", "harness/dispatch_watch.py", "harness/dispatch-alarm-phrases.txt", "tools/next-work", "tools/check", "harness/run-flow", "harness/flow_common.py",
+COPIED = ["tools/dispatch", "harness/dispatch_watch.py", "harness/dispatch_journal.py", "harness/dispatch-alarm-phrases.txt", "tools/next-work", "tools/check", "harness/run-flow", "harness/flow_common.py",
           "harness/checkout_env.py", "harness/check_worker.py", "harness/phase_resume.py",
           "harness/item", "harness/land", "harness/commit-main", "harness/commit-goldens",
           "harness/check-signature", "harness/check_details.py",
@@ -5362,6 +5362,59 @@ class DispatcherWatchTest(Scratch):
         self.assertEqual(json.loads(alarm_line.split(": ", 1)[1]), [evidence])
         self.assertIn("Dispatcher alarms:\n- " + request["request"], planner.kwargs["stdin"])
         self.assertNotIn("The human asks:", planner.kwargs["stdin"])
+
+    def test_monitor_hook_rejection_raises_one_alarm_across_watch_restarts(self):
+        command = "ls harness/state/runs | tee BACKLOG.md"
+        session = "monitor-session-under-test"
+        event = dict(cwd=self.root, session_id=session, tool_name="Bash",
+                     tool_input={"command": command})
+        env = dict(scratch_env(), NASHI_ROLE="harness-monitor", NASHI_AGENT_SESSION="1",
+                   CLAUDE_PROJECT_DIR=self.root)
+        hook = Path(self.root, ".claude/hooks/pretool.py")
+        result = subprocess.run([sys.executable, hook], input=json.dumps(event),
+                                capture_output=True, text=True, env=env, timeout=5)
+        self.assertEqual(result.returncode, 2, result.stderr)
+        rejection, = self.events()
+        self.assertEqual((rejection["event"], rejection["session"], rejection["command"]),
+                         ("monitor-hook-rejection", session, command))
+
+        work = {"listed": [], "stuck": []}
+        loop = self.dispatcher.Loop()
+        loop.watch({}, work, False)
+        loop.watch({}, work, False)
+        self.dispatcher.Loop().watch({}, work, False)
+
+        recorded, notification = self.events()
+        self.assertEqual(recorded, rejection)
+        self.assertEqual(notification["event"], "dispatcher-alarm")
+        self.assertEqual(notification["alarm"], {
+            "kind": "monitor-hook-rejection", "subject": rejection["rejection_id"],
+            "evidence": {"session": session, "tool": "Bash", "command": command, "t": rejection["t"]},
+        })
+        request, = loop.inbox()
+        self.assertEqual(request["alarm_id"], notification["alarm_id"])
+
+    def test_events_print_exactly_the_tail_and_fail_on_invalid_input(self):
+        journal = Path(self.root, "harness/state/dispatch/events.jsonl")
+        absent = self.dispatch("events")
+        self.assertEqual(absent.returncode, 1, absent.stderr)
+        self.assertIn("cannot read events", absent.stderr)
+        rows = [self.dispatcher.event("test-event", index=index) for index in range(22)]
+        for args, expected in (((), rows[-20:]), (("-n", "2"), rows[-2:]), (("-n", "0"), [])):
+            with self.subTest(args=args):
+                result = self.dispatch("events", *args)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(result.stdout.splitlines(), [json.dumps(row) for row in expected])
+        for count in ("-1", "NaN", "inf"):
+            with self.subTest(count=count):
+                result = self.dispatch("events", "-n", count)
+                self.assertEqual(result.returncode, 2, result.stderr)
+        with journal.open("a") as stream:
+            stream.write('{"t":"2026-12-14T00:00:00Z","event":"a","event":"b"}\n')
+        invalid = self.dispatch("events", "-n", "1")
+        self.assertEqual(invalid.returncode, 1)
+        self.assertIn("duplicate JSON key", invalid.stderr)
+        self.assertEqual(invalid.stdout, "")
 
     def test_watch_record_paths_require_exact_regular_files(self):
         root = Path(self.root)

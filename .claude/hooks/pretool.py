@@ -1222,6 +1222,50 @@ def check_read(event, role, path, recursive):
             deny("implementers must give searches a path below conformance/probes, conformance/goldens/<Module>, or Sources/ so the holdout is not read (PROMPT.md §7.4).")
 
 
+# Only horizontal whitespace separates words. Unquoted shell syntax has no place in a word.
+MONITOR_WORD = r"(?:[a-zA-Z0-9_./:+,=@%-]|'[^']*'|\"[^\"\x24\x60\\]*\")+"
+MONITOR_READ = re.compile(r"(ls|grep|rg)(?:[ \t]+" + MONITOR_WORD + r")+")
+
+MONITOR_READ_FLAGS = {
+    "ls": {"-a", "-A", "-l", "-al", "-la", "-d", "-ld", "-1", "-h", "-lh", "-t", "-lt"},
+    "grep": {"-F", "-n", "-Fn", "-nF", "-i", "-w", "-l", "-c", "-r", "-rn", "-rF"},
+    "rg": {"-F", "-n", "-Fn", "-nF", "-i", "-w", "-l", "-c", "--fixed-strings", "--line-number"},
+}
+
+
+def check_monitor_read(event, raw):
+    prog, *words = shlex.split(raw)
+    recursive = prog == "rg"
+    while words and words[0].startswith("-"):
+        option = words.pop(0)
+        if option == "--":
+            break
+        if option not in MONITOR_READ_FLAGS[prog]:
+            deny(MONITOR_MESSAGE)
+        recursive |= prog == "grep" and option.startswith("-r")
+    paths = words if prog == "ls" else words[1:]
+    if not paths or any(not path or path == "-" or path.startswith("-") for path in paths):
+        deny(MONITOR_MESSAGE)
+    for path in paths:
+        check_read(event, HARNESS_MONITOR, path, recursive)
+        check_read(event, HARNESS_MONITOR, os.path.realpath(os.path.join(ROOT, path)), recursive)
+
+
+def record_monitor_rejection(event):
+    session = event.get("session_id")
+    if not isinstance(session, str) or not session or not os.environ.get("NASHI_AGENT_SESSION"):
+        return
+    from dispatch_journal import append_event
+    tool = event.get("tool_name") or "(unknown tool)"
+    command = (event.get("tool_input") or {}).get("command") if tool == "Bash" else None
+    state = os.environ.get("NASHI_STATE_DIR") or os.path.join(ROOT, "harness", "state")
+    try:
+        append_event(os.path.join(state, "dispatch"), "monitor-hook-rejection", session=session, tool=tool,
+                     command=command if isinstance(command, str) else tool)
+    except (OSError, ValueError) as error:
+        sys.stderr.write(f"pretool: cannot record monitor hook rejection: {error}\n")
+
+
 def check_monitor_bash(event):
     inp = event.get("tool_input") or {}
     timeout = inp.get("timeout")
@@ -1231,6 +1275,11 @@ def check_monitor_bash(event):
         deny(MONITOR_MESSAGE)
     raw = (inp.get("command") or "").strip()
     if raw in {"tools/dispatch status", "tools/dispatch status --json"}:
+        return
+    if re.fullmatch(r"tools/dispatch events(?: -n [0-9]+)?", raw):
+        return
+    if MONITOR_READ.fullmatch(raw):
+        check_monitor_read(event, raw)
         return
     if re.fullmatch(r"tools/dispatch plan --from harness-monitor " + MONITOR_LITERAL, raw):
         return
@@ -1251,11 +1300,22 @@ def main():
             raise ValueError
     except ValueError:
         deny("hook input was not valid JSON; failing closed.")
-    tool = event.get("tool_name") or ""
-    inp = event.get("tool_input") or {}
     role = role_of(event)
     if role == HARNESS_MONITOR or os.environ.get("NASHI_ROLE") == HARNESS_MONITOR:
-        role = HARNESS_MONITOR
+        try:
+            check_tool(event, HARNESS_MONITOR)
+        except SystemExit as exit:
+            if exit.code == 2:
+                record_monitor_rejection(event)
+            raise
+    else:
+        check_tool(event, role)
+
+
+def check_tool(event, role):
+    tool = event.get("tool_name") or ""
+    inp = event.get("tool_input") or {}
+    if role == HARNESS_MONITOR:
         if tool == "Bash":
             check_monitor_bash(event)
             sys.exit(0)

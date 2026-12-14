@@ -49,6 +49,11 @@ RECORD_NOTE = "harness/commit-main --append-note 'the evidence' -m 'Record evide
 MONITOR_CASES = [
     (ALLOW, MONITOR, at(bash(command), ROOT), "monitor runs " + command)
     for command in ("tools/dispatch status", "tools/dispatch status --json",
+                    "tools/dispatch events", "tools/dispatch events -n 5",
+                    "ls -la harness/state/runs/example",
+                    "grep -Fn 'fixed string' harness/state/runs/example/log",
+                    "rg -F 'fixed string' 'harness/state/history/example with spaces/log'",
+                    "rg -F 'fixed string' harness/state/history",
                     "tools/dispatch plan --from harness-monitor 'Repair the cause; see run log:10'",
                     RECORD_NOTE,)
 ] + [
@@ -77,7 +82,14 @@ MONITOR_CASES = [
         APPEND_NOTE + " 2> DECISIONS.md", APPEND_NOTE.replace("'the evidence'", '"$USER"'),
         COMMIT_NOTE.replace("NOTES_FOR_HUMAN.md", "NOTES_FOR_HUMAN.md BACKLOG.md"),
         "git commit -m x -- NOTES_FOR_HUMAN.md", "sed -i s/a/b/ NOTES_FOR_HUMAN.md",
-        "python3 -c 'open(\"arbitrary\", \"w\")'", "make check")
+        "python3 -c 'open(\"arbitrary\", \"w\")'", "make check",
+        "touch harness/state/runs/example/log",
+        "ls harness/state/runs > BACKLOG.md", "ls harness/state/runs | tee BACKLOG.md",
+        "ls harness/state/runs; touch BACKLOG.md", "ls harness/state/runs/*",
+        'ls "$PWD/harness/state/runs"', "ls $(pwd)", "ls harness/state/runs\ntouch BACKLOG.md",
+        "rg --pre touch x harness/state/runs", "rg x --pre=touch",
+        "rg x", "grep -F x -", "ls", "find harness/state/runs",
+        "tools/dispatch events -n -1", "tools/dispatch events | tee BACKLOG.md")
 ]
 PLANNER_DENIED_FILES = [
     "Sources/Foundation/NSString.swift", "conformance/probes/Combine/Operators/map_basic.swift",

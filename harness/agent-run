@@ -266,6 +266,8 @@ def codex_task(role, body, task):
 def child_env(role):
     """The environment of the session: nothing of a Claude Code session this script may run under."""
     env = {k: v for k, v in os.environ.items() if not (k == "CLAUDECODE" or k.startswith("CLAUDE_CODE_") or k in ("CLAUDE_PID", "CLAUDE_EFFORT"))}
+    if role == "harness-monitor":
+        env.pop("RIPGREP_CONFIG_PATH", None)
     env["NASHI_ROLE"] = role
     env["NASHI_AGENT_SESSION"] = "1"
     return env

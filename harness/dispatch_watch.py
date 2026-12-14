@@ -51,6 +51,19 @@ def record_file(path):
         yield stream
 
 
+def parse_event(raw, where):
+    # harness/dispatch-journal.md, version 1.
+    try:
+        if not raw.endswith(b"\n"):
+            raise ValueError("incomplete event")
+        row = json.loads(raw, object_pairs_hook=unique)
+        if not isinstance(row, dict) or not isinstance(row.get("event"), str):
+            raise ValueError("expected an event object")
+        return epoch(row["t"]), row
+    except (TypeError, KeyError, ValueError) as error:
+        raise ValueError(f"{where}: {error}") from error
+
+
 class EventReader:
     """Remember the offset of complete records. Reopen when the journal is replaced."""
 
@@ -68,15 +81,7 @@ class EventReader:
             stream.seek(self.offset)
             added = []
             for raw in stream:
-                if not raw.endswith(b"\n"):
-                    raise ValueError(f"{path} at byte {stream.tell() - len(raw)}: incomplete event")
-                try:
-                    row = json.loads(raw, object_pairs_hook=unique)
-                    if not isinstance(row, dict) or not isinstance(row.get("event"), str):
-                        raise ValueError("expected an event object")
-                    added.append((epoch(row["t"]), row))
-                except (TypeError, KeyError, ValueError) as error:
-                    raise ValueError(f"{path} at byte {stream.tell() - len(raw)}: {error}") from error
+                added.append(parse_event(raw, f"{path} at byte {stream.tell() - len(raw)}"))
             self.offset = stream.tell()
         self.records = [entry for entry in (*self.records, *added) if entry[0] >= since]
         return self.records
@@ -299,7 +304,16 @@ def detect(now, events, changes, nightlies, status, timings, work, load, results
     starts = []
     for timestamp, row in events:
         name = row["event"]
-        if name == "item-ended":
+        if name == "monitor-hook-rejection":
+            fields = ("rejection_id", "session", "tool", "command")
+            if any(not isinstance(row.get(field), str) for field in fields):
+                raise ValueError("monitor-hook-rejection: expected string rejection_id, session, tool and command")
+            key = row["rejection_id"]
+            if f"monitor-hook-rejection:{key}" in alarms:
+                raise ValueError(f"duplicate monitor hook rejection ID {key}")
+            alarm("monitor-hook-rejection", key, session=row["session"], tool=row["tool"],
+                  command=row["command"], t=row["t"])
+        elif name == "item-ended":
             item = row["item"]
             latest[item] = row
             if row.get("status") == "landed":
