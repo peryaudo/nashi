@@ -271,12 +271,16 @@ class WorkflowsKeepHoldoutNamesFromTheImplementerTest(Scratch):
                 self.assertEqual(len(review), 1)
                 self.assertEqual(json.loads(review[0].split("\n")[1]), [FINDINGS[1]])
 
+    def run_with_holdout_check(self, steps, args):
+        driver_type = runpy.run_path(os.path.join(HARNESS, "run-flow"))["Driver"]
+        driver = driver_type(steps.path.stem, args["id"])
+        driver.holdout_names = driver.load_helper("holdout_names").HoldoutNames
+        steps.names_holdout = driver.names_holdout
+        with patch.dict(driver_type.names_holdout.__globals__, ROOT=Path(self.root)):
+            return steps.run(args)
+
     def test_author_cannot_quote_held_review_text_in_a_later_handoff(self):
-        check = runpy.run_path(os.path.join(HARNESS, "run-flow"))["Driver"].names_holdout
-
         class QuotingSteps(ReviewSteps):
-            names_holdout = check
-
             def answer(self, role, prompt):
                 if role == "nashi-implementer" and self.reviews == 1:
                     return dict(summary="Committed", probeFindings=["Missing public coverage"])
@@ -287,8 +291,7 @@ class WorkflowsKeepHoldoutNamesFromTheImplementerTest(Scratch):
 
         steps = QuotingSteps(os.path.join(WORKFLOWS, "fix.py"),
                              dict(root=self.root, findings=FINDINGS[:2], unwritten=False))
-        with patch.dict(check.__globals__, ROOT=Path(self.root)):
-            out = steps.run(FIX_ARGS)
+        out = self.run_with_holdout_check(steps, FIX_ARGS)
         self.assertEqual(out["result"]["status"], "stuck")
         self.assertEqual(out["result"]["reason"], "the probe author's answer names a holdout probe")
         first_author, second_author = prompts(out, "nashi-probe-author")
@@ -298,11 +301,7 @@ class WorkflowsKeepHoldoutNamesFromTheImplementerTest(Scratch):
         self.assert_no_leak(out)
 
     def test_open_point_naming_a_holdout_probe_stops_before_implementation(self):
-        check = runpy.run_path(os.path.join(HARNESS, "run-flow"))["Driver"].names_holdout
-
         class OpenPointSteps(ReviewSteps):
-            names_holdout = check
-
             def answer(self, role, prompt):
                 if role == "nashi-probe-author":
                     return dict(summary="Committed", open=[FINDINGS[0]["problem"]])
@@ -310,8 +309,7 @@ class WorkflowsKeepHoldoutNamesFromTheImplementerTest(Scratch):
 
         steps = OpenPointSteps(os.path.join(WORKFLOWS, "area.py"),
                                dict(root=self.root, findings=[], unwritten=False))
-        with patch.dict(check.__globals__, ROOT=Path(self.root)):
-            out = steps.run(AREA_ARGS)
+        out = self.run_with_holdout_check(steps, AREA_ARGS)
         self.assertEqual(out["result"]["status"], "stuck")
         self.assertEqual(out["result"]["reason"], "an open goal point names a holdout probe")
         self.assertEqual(len(prompts(out, "nashi-probe-author")), 1)

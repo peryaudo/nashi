@@ -756,7 +756,8 @@ class CheckFlowSteps(Steps):
     def branch_changes(self, directory, paths):
         if directory != ".worktrees/harness_fixture":
             raise AssertionError(directory)
-        driver = runpy.run_path(str(Path(HARNESS, "run-flow")))["Driver"]
+        driver = runpy.run_path(str(Path(HARNESS, "run-flow")))["Driver"]("fix", "harness/fixture")
+        driver.common = driver.load_helper("flow_common")
         return driver.branch_changes(self.repo, paths)
 
     def answer(self, role, prompt):
