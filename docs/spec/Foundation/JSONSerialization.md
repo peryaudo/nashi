@@ -222,9 +222,7 @@ scalar, a nesting too deep), recording domain, code, the full `userInfo` and the
   and code (D6 names the property-list write-invalid code), or the process ends.
 - U32. An invalid object (as in U28): return 0 with an error, or the process ends.
 
-## Not probed
-
-D2 (thread safety) has no probe: a race cannot be decided by a single deterministic record.
+## Prior coverage
 
 The NSSet Z8 write probe records `[null]` with empty options. To settle scalar
 formatting in arrays, record the UTF-8 output for strings containing a slash,
@@ -259,3 +257,24 @@ which reads the dictionary members without relying on their order. Read
 diagnostics and invalid-object writes remain unimplemented. To settle invalid-write diagnostics,
 try a non-string dictionary key, a nonfinite number, a scalar root with empty
 options, and nested arrays on either side of the supported depth limit.
+
+## Not probed
+
+Nothing beyond the U items above is known to be open. D2 (thread safety) has no probe: a race
+cannot be decided by a single deterministic record.
+
+## Probe coverage
+
+The public set includes declaration checks and the U1–U32 experiments. Potential process exits
+are isolated in individual public probes, so another case can still return its records. The
+depth search caps each input at 10,000 levels, and the string escaping probe covers all 32 C0
+control scalars. The number probes preserve integer values and record a string representation
+of the double to retain overflow and signed-zero distinctions. The stream probes use fixed
+in-memory bytes. They compare both reading overloads and compare stream output with data output.
+
+The holdout set repeats public behaviors with different inputs. For reading it covers malformed
+syntax, whitespace, trailing commas, duplicate keys, selected encodings, fragments, JSON5,
+assumed dictionaries, container classes, number representations, null identity, and stream
+reading. For writing it covers escaping, number formatting, pretty printing, sorted keys,
+fragments, unknown flags, Swift values, validity checks, and memory stream output. The probe
+sources are under conformance/holdout/.
