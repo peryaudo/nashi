@@ -285,25 +285,51 @@ English (`environment_language`).
   positive boundary formats as “999,999,999,999,999 KB”. Its negative
   counterpart formats as “17,014,398,509,481,984 KB”.
 
-## Awaiting the oracle
-
-These public probes have no golden yet, so the behavior they observe is not established.
+## Answers on unnamed values, small quotients and coders
 
 - U33, a count style that no case names. `unknown_style_four`, `unknown_style_negative`,
-  `unknown_style_max` and `unknown_style_class_method` format counts that decimal and binary
-  radices write differently (1000, 1023, 1024, 1_000_000).
-- U34, a mask with only unnamed bits, or only part of `useYBOrHigher`. `mask_unknown_bit*`
-  (bit 20, alone and with `useMB`) and `mask_partial_yb_*` (bit 8, bit 9, and bit 9 with
-  `useKB`) format counts from 1 to `Int64.max`; the `*_zero` probes record zero with the word
-  form on and off.
+  `unknown_style_max` and `unknown_style_class_method` show the decimal radix for the sampled
+  styles. Raw value 4 reads back as 4; the negative value of `unknown_style_negative` and
+  `Int.max` both read back as -1.
+- U34, unnamed bits and part of `useYBOrHigher`. `mask_unknown_bit*` show that bit 20 alone
+  formats the sampled counts as automatic selection does, and that bit 20 with `useMB` formats
+  them in MB. `mask_partial_yb_*` show that bit 8 or bit 9 alone gives “0 YB” for the sampled
+  counts, and that bit 9 with `useKB` gives KB. With the word form on, zero is “Zero KB” in
+  every sampled mask.
 - U35, nonadaptive precision below one of the smallest permitted unit. `nonadaptive_below_*`
-  format such counts in KB (padded and not), MB and binary GB.
-- U36, coders. `coder_encode_unkeyed` and `coder_decode_unkeyed` record what a formatter
-  sends to and asks of an unkeyed recording coder. `coder_encode_keyed_default` and
-  `coder_encode_keyed_changed` record the keys, types and scalar values the formatter writes,
-  `coder_decode_keyed_empty` the keys it reads when the coder holds none, and `archive_keys`
-  the class names and keys in an `NSKeyedArchiver` archive. These are the facts Apple-archive
-  interoperability rests on; decoding an archive produced by Apple Foundation is not probed.
+  show three significant digits in KB, MB and binary GB, with trailing zeros only when
+  padding is requested. 999,999 bytes in padded MB is “1.000 MB”.
+- U36, coders. `coder_encode_keyed_default` shows that a default formatter writes no value.
+  `coder_encode_keyed_changed` shows the keys, with every setting changed: the Booleans
+  `NSActual`, `NSNoAdaptive`, `NSNoCount`, `NSNoNonnumeric`, `NSNoUnit`, `NSZeroPad` and the
+  `Int32` values `NSFormattingContext`, `NSKBSize`, `NSUnits`. `coder_decode_keyed_empty`
+  shows that a coder holding none of them is asked for all nine and yields a formatter with
+  the default settings. `archive_keys` shows the class name `NSByteCountFormatter` and only
+  the changed settings' keys. These are the facts Apple-archive interoperability rests on;
+  decoding an archive produced by Apple Foundation is not probed. An unkeyed coder ends the
+  process ("Ended the process").
+
+## Awaiting the oracle
+
+These public probes have no golden yet, so the behavior they observe is not established:
+`coder_unkeyed_before_encode`, `coder_unkeyed_before_decode` and
+`coder_encode_keyed_binary_mb`.
+
+## Ended the process
+
+Each case below ended the oracle host's process (`nashi-probe-author.md` R64) with an
+`NSInvalidArgumentException` whose reason is that the formatter needs a keyed archiver. The
+probe was removed. Precondition for both: the coder's `allowsKeyedCoding` is true.
+
+- `encode(with:)` on a `ByteCountFormatter` with `countStyle` `.binary`, `allowedUnits`
+  `.useMB` and `isAdaptive` false, given an `NSCoder` subclass whose `allowsKeyedCoding` is
+  false (probe `coder_encode_unkeyed`, removed). Bounded by `coder_unkeyed_before_encode` (one
+  step short: the same formatter and coder, no call), `coder_encode_keyed_binary_mb` (the same
+  formatter, a keyed coder) and `coder_encode_keyed_default`.
+- `init(coder:)`, given an `NSCoder` subclass whose `allowsKeyedCoding` is false and whose
+  decoding methods would yield only zeros and nil (probe `coder_decode_unkeyed`, removed).
+  Bounded by `coder_unkeyed_before_decode` (one step short: the coder is made, no call) and
+  `coder_decode_keyed_empty` (the same values from a keyed coder).
 
 ## Not probed
 
