@@ -1343,18 +1343,15 @@ fact of the compiler, not of the pages, and the compiler decides what source can
   parameter of type `[Any]` (`x.isEqual(to: y as! [Any])`, a `Bool`).
 - B10. `Array(slice) as NSArray` and `Array(contiguous) as NSArray` (the counts and
   elements): the spellings that build whatever B12 answers.
-- B12. What D68 and D71 say of the three types. The compiler's part: `let s: [String?] =
-  ["a", nil]; let a = s as NSArray` builds, and its run probe records the count, whether the
-  second element `is NSNull` (D2: `nil` is not an element), `is NSString` of each element and the
-  texts. The same coercion of a `ContiguousArray` or an `ArraySlice` of two strings is refused
-  ("What the oracle's build refused"), so for those two the run probes ask at run time. The
-  `b12_contiguous` and `b12_slice` probes hold the value as `Any` and cast it with
-  `as? NSArray`: whether the result is `nil` and, if not, its count, `is NSString` of each
-  element and the texts. The `_builds` probes of the two record whether `s as AnyObject`
-  `is NSArray`. The oracle records `nil` for both conditional casts in `b12_contiguous` and
-  `b12_slice`, and `false` for both type checks in `b12_contiguous_builds` and
-  `b12_slice_builds`. In `b12_optional_strings`, the first element is an `NSString` with text
-  `a` and the second is `NSNull`. Each probe has a holdout twin of other strings.
+- B12. `b12_optional_strings_builds` confirms the direct `as NSArray` coercion of
+  `["a", nil] as [String?]`. In `b12_optional_strings`, the array has two elements. The
+  first is an `NSString` with text `a`, and the second is an `NSNull` with no string value.
+  The compiler refused direct coercion of both `ContiguousArray<String>` and
+  `ArraySlice<String>` ("What the oracle's build refused"). The public probes
+  `b12_contiguous` and `b12_slice` cast through `Any` and record `nil` for both casts
+  with `as? NSArray`. The public probes `b12_contiguous_builds` and `b12_slice_builds`
+  bridge through `AnyObject` and record `false` for both `is NSArray` checks.
+  Each case has a holdout twin.
 - B11. A large bridged array: 1000 `Int`s cast to `NSArray`: `count`, `object(at: 999)`,
   `index(of: 500)`, and back with `as! [Int]` (the sum).
 
@@ -1650,6 +1647,10 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
   primitive methods (D4), and whether the other members then work through them. It would be
   settled by such a subclass counting the calls of `count` and `object(at:)` under
   `index(of:)`, `contains(_:)` and `for`-`in`.
+- Read both coding class properties on an application-defined `NSArray` subclass, first
+  inheriting `classForCoder` and then overriding it to return the subclass itself. This
+  would settle whether a self-class override takes precedence over the keyed archiver's
+  array cluster class.
 - N12. `description` of very large or very deeply nested arrays, and the locale's effect on
   element classes other than numbers (dates, for one): the areas of those classes.
 - N13. The class of the array that `adding(_:)`, `addingObjects(from:)`, `subarray(with:)`,
@@ -1780,7 +1781,9 @@ Not a statement about Apple's behavior.
   (https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforcoder),
   an entry of this area ("The declarations"). The target has to declare it, overridable, with
   the answers the F8 and F10 goldens record, and `classForKeyedArchiver` has to follow an
-  override of it (`f10_class_for_coder_override`), before the area can be listed.
+  override of it (`f10_class_for_coder_override`). Nashi's string storage uses the
+  `NSMutableString` class for both frozen and mutable strings. Both coding class properties
+  report `NSString` for the frozen instances used by the F8 probes.
 - The K10, S11 and S14 number selector probes call `compare:` on numbers on the simulator, and
   their goldens sort the numbers. The target exposes its existing `NSNumber.compare(_:)` as
   `compare:` for selector dispatch.

@@ -17,10 +17,29 @@ private final class EncodingScope {
     }
 }
 
-// PropertyList.md M1. Report the same class the keyed writer uses for the object.
+@_silgen_name("_NashiStringHasFrozenStorage")
+private func stringHasFrozenStorage(_ string: NSString) -> CInt
+
 extension NSObject {
+    // NSArray.md F8 and F10. Concrete cluster instances report their public class.
+    @objc open var classForCoder: AnyClass {
+        let dynamicClass: AnyClass = type(of: self)
+        switch String(cString: class_getName(dynamicClass)) {
+        case "_NashiObjectArray": return NSArray.self
+        case "_NashiMutableObjectArray": return NSMutableArray.self
+        case "_NashiUTF16String": return NSString.self
+        default: break
+        }
+        if let string = self as? NSString, stringHasFrozenStorage(string) != 0 {
+            return NSString.self
+        }
+        return dynamicClass
+    }
+
     @objc open var classForKeyedArchiver: AnyClass? {
-        NSKeyedArchiver.archiveClass(self)
+        let codingClass: AnyClass = classForCoder
+        if codingClass != type(of: self) { return codingClass }
+        return NSKeyedArchiver.archiveClass(self)
     }
 }
 

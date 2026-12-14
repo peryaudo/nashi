@@ -193,6 +193,11 @@ int _NashiStringEverWide(NSString *string) {
     return [string isKindOfClass:[NSMutableString class]] && ((NSMutableString *)string)->_wide;
 }
 
+__attribute__((visibility("hidden")))
+int _NashiStringHasFrozenStorage(NSString *string) {
+    return [string isKindOfClass:[NSMutableString class]] && ((NSMutableString *)string)->_frozen;
+}
+
 @end
 
 @interface _NashiStringBytes : NSObject
