@@ -78,7 +78,7 @@ requirements are optional. The deprecated zero-argument initializer remains an u
 declaration until the target has main-bundle metadata lookup. The area is registered in
 `conformance/TARGET_AREAS.txt`.
 
-The target judge (`make conform FILTER=Foundation/NSUserActivity`) reports 232 of 233
+The target judge (`make conform FILTER=Foundation/NSUserActivity`) reports 234 of 235
 public probes passing. The sole failure is `c3_info_types_absent`, whose oracle golden records
 `absent: true`.
 The target judge reports `build_error` with `cannot find 'Bundle' in scope` at
@@ -475,6 +475,10 @@ observed.
   `g4_rewrite_twice_read`). Each of these five sequences delivers one callback and
   ends with the flag false (the `_settled` probe of each of these five). The flag also
   clears by the end of the spin without a delegate (`g4_rewrite_no_delegate_settled`).
+  When activation starts with `needsSave = false`, writing true and then replacing the
+  activity before the queued save clears the flag immediately
+  (`g4_rewrite_replace_clean_read`). The queued save delivers one will-save callback
+  and leaves the flag false (`g4_rewrite_replace_clean_settled`).
 - U-S1: The class name is `NSUserActivity`. The tested descriptions omit the
   activity type, title and user-info contents (`s1_*`). The instance reports the
   expected class membership and answers the tested selectors (`s2_object_protocol`).
