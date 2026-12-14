@@ -379,30 +379,27 @@ Probe IDs below are relative to `Foundation/URLCredential`.
 - The oracle supplied keyed XML captures for the password credential, host and proxy
   spaces, and challenge with absent optional fields (`a_capture_xml_password`,
   `a_capture_xml_host`, `a_capture_xml_proxy`, `a_capture_xml_challenge_nil_fields`).
-  These captures record encoding output. Fixed-input decode probes still need to
-  record which fields the simulator and target recover.
   The captured root objects wrap dictionaries under
   `__nsurlcredential_proto_plist`, `__nsurlprotectionspace_proto_plist`, and
   `__nsurlauthenticationchallenge_proto_plist`, respectively. The password sample
-  archives persistence as 2 for the public `forSession` raw value 1. The samples
-  establish individual values, and the complete archive mappings for persistence,
-  space schemes and authentication methods still need observations.
+  archives persistence as 2 for the public `forSession` raw value 1.
+
+## Follow-up probes awaiting oracle answers
+
+- The four `a_decode_fixture_*` probes feed the captured simulator archives to the
+  secure keyed unarchiver, which dispatches to each root class's `init(coder:)`.
+  They record decode success and public fields, including the challenge's nested
+  protection space and the presence of its optional fields.
+- The three `a_encode_*` probes call `encode(with:)` and read the emitted keyed
+  dictionaries for all four password persistence cases, the three host and four proxy
+  schemes, and all eight authentication methods. They record dictionary fields by key
+  independently of XML order and archive object numbering. The original XML captures
+  remain available as fixture provenance.
+- `s_unknown_method_http` and `s_unknown_method_https` pass the same unknown method
+  to the host initializer and record the returned method and credential security.
 
 ## Not probed
 
-- Cross-runtime decoding of the four captured keyed XML archives. For the password
-  credential, record user, password, password presence, and persistence. For the host
-  and proxy spaces, record host, port, protocol, proxy type, realm, authentication method,
-  proxy status, and credential security. For the challenge with absent optional fields,
-  record the nested space fields, failure count, and presence of the optional fields.
-- Archive field mappings. Record the decoded plist fields by key for each password
-  persistence case, every supported host and proxy scheme, and all eight authentication
-  methods. The captured XML includes dictionary ordering and object references, so the
-  area judge's raw string comparison does not isolate the archive field mappings.
-
-- Unknown methods on host spaces: read `authenticationMethod` and
-  `receivesCredentialSecurely` for an unknown method with HTTP and HTTPS. The target
-  uses the same method normalization for host and proxy spaces.
 - Whether `.permanent` or `.synchronizable` puts the credential in the keychain at creation:
   would need reading the keychain or `URLCredentialStorage`, which this area does not cover;
   settled by a probe of `URLCredentialStorage.shared.credentials(for:)` after making such a
@@ -423,7 +420,10 @@ initializer boundaries, each of the 15 string constants, and the host and proxy 
 The compile probes that name Security types and the password credential's identity probe
 also import Security. Their subject is a Security-typed API, so they require the Security module
 on the target. The six probes compiled on the simulator. They stay in place until the target
-can name `SecTrust` and `SecIdentity`, as recorded in `docs/known-gaps.md`.
+can name `SecTrust` and `SecIdentity`, as recorded in `docs/known-gaps.md`. These are
+`c_identity_password`, `compile_URLCredential_identity`, `compile_URLCredential_init_trust`,
+`compile_URLCredential_init_forTrust`, `compile_URLCredential_init_identity_certificates_persistence`,
+and `compile_URLProtectionSpace_serverTrust`.
 
 The holdout repeats public observations with other inputs for password credentials (empty
 strings, Unicode, persistence and certificates), invalid persistence integers, host and proxy
