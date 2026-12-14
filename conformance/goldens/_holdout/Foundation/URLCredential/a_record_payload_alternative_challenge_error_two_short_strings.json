@@ -52,151 +52,32 @@
                     {
                       "key": "userinfo",
                       "value": {
-                        "fields": [
+                        "entries": [
                           {
-                            "key": "keys",
-                            "value": {
-                              "fields": [
-                                {
-                                  "key": "count",
-                                  "value": {
-                                    "kind": "integer",
-                                    "value": "2"
-                                  }
-                                },
-                                {
-                                  "key": "ix0",
-                                  "value": {
-                                    "fields": [
-                                      {
-                                        "key": "kind",
-                                        "value": {
-                                          "kind": "integer",
-                                          "value": "2031619"
-                                        }
-                                      },
-                                      {
-                                        "key": "valu",
-                                        "value": {
-                                          "kind": "string",
-                                          "value": "reason"
-                                        }
-                                      }
-                                    ],
-                                    "kind": "dictionary"
-                                  }
-                                },
-                                {
-                                  "key": "ix1",
-                                  "value": {
-                                    "fields": [
-                                      {
-                                        "key": "kind",
-                                        "value": {
-                                          "kind": "integer",
-                                          "value": "2031619"
-                                        }
-                                      },
-                                      {
-                                        "key": "valu",
-                                        "value": {
-                                          "kind": "string",
-                                          "value": "hint"
-                                        }
-                                      }
-                                    ],
-                                    "kind": "dictionary"
-                                  }
-                                }
-                              ],
-                              "kind": "dictionary"
+                            "sourceKey": "hint",
+                            "valueTag": {
+                              "kind": "integer",
+                              "value": "2031619"
                             }
                           },
                           {
-                            "key": "vals",
-                            "value": {
-                              "fields": [
-                                {
-                                  "key": "count",
-                                  "value": {
-                                    "kind": "integer",
-                                    "value": "2"
-                                  }
-                                },
-                                {
-                                  "key": "ix0",
-                                  "value": {
-                                    "fields": [
-                                      {
-                                        "key": "kind",
-                                        "value": {
-                                          "kind": "integer",
-                                          "value": "2031619"
-                                        }
-                                      },
-                                      {
-                                        "key": "valu",
-                                        "value": {
-                                          "kind": "string",
-                                          "value": "denied"
-                                        }
-                                      }
-                                    ],
-                                    "kind": "dictionary"
-                                  }
-                                },
-                                {
-                                  "key": "ix1",
-                                  "value": {
-                                    "fields": [
-                                      {
-                                        "key": "kind",
-                                        "value": {
-                                          "kind": "integer",
-                                          "value": "2031619"
-                                        }
-                                      },
-                                      {
-                                        "key": "valu",
-                                        "value": {
-                                          "kind": "string",
-                                          "value": "expired"
-                                        }
-                                      }
-                                    ],
-                                    "kind": "dictionary"
-                                  }
-                                }
-                              ],
-                              "kind": "dictionary"
+                            "sourceKey": "reason",
+                            "valueTag": {
+                              "kind": "integer",
+                              "value": "2031619"
                             }
                           }
                         ],
+                        "fieldNames": ["keys", "vals"],
+                        "keyCount": {
+                          "kind": "integer",
+                          "value": "2"
+                        },
                         "kind": "dictionary",
-                        "slots": [
-                          {
-                            "index": "ix0",
-                            "sourceKey": {
-                              "kind": "string",
-                              "value": "reason"
-                            },
-                            "valueTag": {
-                              "kind": "integer",
-                              "value": "2031619"
-                            }
-                          },
-                          {
-                            "index": "ix1",
-                            "sourceKey": {
-                              "kind": "string",
-                              "value": "hint"
-                            },
-                            "valueTag": {
-                              "kind": "integer",
-                              "value": "2031619"
-                            }
-                          }
-                        ]
+                        "valueCount": {
+                          "kind": "integer",
+                          "value": "2"
+                        }
                       }
                     }
                   ],
@@ -206,371 +87,60 @@
               {
                 "key": "space",
                 "value": {
-                  "fields": [
+                  "entries": [
                     {
-                      "key": "keys",
-                      "value": {
-                        "fields": [
-                          {
-                            "key": "count",
-                            "value": {
-                              "kind": "integer",
-                              "value": "6"
-                            }
-                          },
-                          {
-                            "key": "ix0",
-                            "value": {
-                              "fields": [
-                                {
-                                  "key": "kind",
-                                  "value": {
-                                    "kind": "integer",
-                                    "value": "2031619"
-                                  }
-                                },
-                                {
-                                  "key": "valu",
-                                  "value": {
-                                    "kind": "string",
-                                    "value": "port"
-                                  }
-                                }
-                              ],
-                              "kind": "dictionary"
-                            }
-                          },
-                          {
-                            "key": "ix1",
-                            "value": {
-                              "fields": [
-                                {
-                                  "key": "kind",
-                                  "value": {
-                                    "kind": "integer",
-                                    "value": "2031619"
-                                  }
-                                },
-                                {
-                                  "key": "valu",
-                                  "value": {
-                                    "kind": "string",
-                                    "value": "_version"
-                                  }
-                                }
-                              ],
-                              "kind": "dictionary"
-                            }
-                          },
-                          {
-                            "key": "ix2",
-                            "value": {
-                              "fields": [
-                                {
-                                  "key": "kind",
-                                  "value": {
-                                    "kind": "integer",
-                                    "value": "2031619"
-                                  }
-                                },
-                                {
-                                  "key": "valu",
-                                  "value": {
-                                    "kind": "string",
-                                    "value": "host"
-                                  }
-                                }
-                              ],
-                              "kind": "dictionary"
-                            }
-                          },
-                          {
-                            "key": "ix3",
-                            "value": {
-                              "fields": [
-                                {
-                                  "key": "kind",
-                                  "value": {
-                                    "kind": "integer",
-                                    "value": "2031619"
-                                  }
-                                },
-                                {
-                                  "key": "valu",
-                                  "value": {
-                                    "kind": "string",
-                                    "value": "type"
-                                  }
-                                }
-                              ],
-                              "kind": "dictionary"
-                            }
-                          },
-                          {
-                            "key": "ix4",
-                            "value": {
-                              "fields": [
-                                {
-                                  "key": "kind",
-                                  "value": {
-                                    "kind": "integer",
-                                    "value": "2031619"
-                                  }
-                                },
-                                {
-                                  "key": "valu",
-                                  "value": {
-                                    "kind": "string",
-                                    "value": "scheme"
-                                  }
-                                }
-                              ],
-                              "kind": "dictionary"
-                            }
-                          },
-                          {
-                            "key": "ix5",
-                            "value": {
-                              "fields": [
-                                {
-                                  "key": "kind",
-                                  "value": {
-                                    "kind": "integer",
-                                    "value": "2031619"
-                                  }
-                                },
-                                {
-                                  "key": "valu",
-                                  "value": {
-                                    "kind": "string",
-                                    "value": "_kind"
-                                  }
-                                }
-                              ],
-                              "kind": "dictionary"
-                            }
-                          }
-                        ],
-                        "kind": "dictionary"
+                      "sourceKey": "_kind",
+                      "valueTag": {
+                        "kind": "integer",
+                        "value": "2031619"
                       }
                     },
                     {
-                      "key": "vals",
-                      "value": {
-                        "fields": [
-                          {
-                            "key": "count",
-                            "value": {
-                              "kind": "integer",
-                              "value": "6"
-                            }
-                          },
-                          {
-                            "key": "ix0",
-                            "value": {
-                              "fields": [
-                                {
-                                  "key": "kind",
-                                  "value": {
-                                    "kind": "integer",
-                                    "value": "1966083"
-                                  }
-                                },
-                                {
-                                  "key": "valu",
-                                  "value": {
-                                    "kind": "integer",
-                                    "value": "443"
-                                  }
-                                }
-                              ],
-                              "kind": "dictionary"
-                            }
-                          },
-                          {
-                            "key": "ix1",
-                            "value": {
-                              "fields": [
-                                {
-                                  "key": "kind",
-                                  "value": {
-                                    "kind": "integer",
-                                    "value": "1966083"
-                                  }
-                                },
-                                {
-                                  "key": "valu",
-                                  "value": {
-                                    "kind": "integer",
-                                    "value": "3"
-                                  }
-                                }
-                              ],
-                              "kind": "dictionary"
-                            }
-                          },
-                          {
-                            "key": "ix2",
-                            "value": {
-                              "fields": [
-                                {
-                                  "key": "kind",
-                                  "value": {
-                                    "kind": "integer",
-                                    "value": "2031619"
-                                  }
-                                },
-                                {
-                                  "key": "valu",
-                                  "value": {
-                                    "kind": "string",
-                                    "value": "retry.example"
-                                  }
-                                }
-                              ],
-                              "kind": "dictionary"
-                            }
-                          },
-                          {
-                            "key": "ix3",
-                            "value": {
-                              "fields": [
-                                {
-                                  "key": "kind",
-                                  "value": {
-                                    "kind": "integer",
-                                    "value": "1966083"
-                                  }
-                                },
-                                {
-                                  "key": "valu",
-                                  "value": {
-                                    "kind": "integer",
-                                    "value": "2"
-                                  }
-                                }
-                              ],
-                              "kind": "dictionary"
-                            }
-                          },
-                          {
-                            "key": "ix4",
-                            "value": {
-                              "fields": [
-                                {
-                                  "key": "kind",
-                                  "value": {
-                                    "kind": "integer",
-                                    "value": "1966083"
-                                  }
-                                },
-                                {
-                                  "key": "valu",
-                                  "value": {
-                                    "kind": "integer",
-                                    "value": "1"
-                                  }
-                                }
-                              ],
-                              "kind": "dictionary"
-                            }
-                          },
-                          {
-                            "key": "ix5",
-                            "value": {
-                              "fields": [
-                                {
-                                  "key": "kind",
-                                  "value": {
-                                    "kind": "integer",
-                                    "value": "2031619"
-                                  }
-                                },
-                                {
-                                  "key": "valu",
-                                  "value": {
-                                    "kind": "string",
-                                    "value": "protection_space"
-                                  }
-                                }
-                              ],
-                              "kind": "dictionary"
-                            }
-                          }
-                        ],
-                        "kind": "dictionary"
+                      "sourceKey": "_version",
+                      "valueTag": {
+                        "kind": "integer",
+                        "value": "1966083"
+                      }
+                    },
+                    {
+                      "sourceKey": "host",
+                      "valueTag": {
+                        "kind": "integer",
+                        "value": "2031619"
+                      }
+                    },
+                    {
+                      "sourceKey": "port",
+                      "valueTag": {
+                        "kind": "integer",
+                        "value": "1966083"
+                      }
+                    },
+                    {
+                      "sourceKey": "scheme",
+                      "valueTag": {
+                        "kind": "integer",
+                        "value": "1966083"
+                      }
+                    },
+                    {
+                      "sourceKey": "type",
+                      "valueTag": {
+                        "kind": "integer",
+                        "value": "1966083"
                       }
                     }
                   ],
+                  "fieldNames": ["keys", "vals"],
+                  "keyCount": {
+                    "kind": "integer",
+                    "value": "6"
+                  },
                   "kind": "dictionary",
-                  "slots": [
-                    {
-                      "index": "ix0",
-                      "sourceKey": {
-                        "kind": "string",
-                        "value": "port"
-                      },
-                      "valueTag": {
-                        "kind": "integer",
-                        "value": "1966083"
-                      }
-                    },
-                    {
-                      "index": "ix1",
-                      "sourceKey": {
-                        "kind": "string",
-                        "value": "_version"
-                      },
-                      "valueTag": {
-                        "kind": "integer",
-                        "value": "1966083"
-                      }
-                    },
-                    {
-                      "index": "ix2",
-                      "sourceKey": {
-                        "kind": "string",
-                        "value": "host"
-                      },
-                      "valueTag": {
-                        "kind": "integer",
-                        "value": "2031619"
-                      }
-                    },
-                    {
-                      "index": "ix3",
-                      "sourceKey": {
-                        "kind": "string",
-                        "value": "type"
-                      },
-                      "valueTag": {
-                        "kind": "integer",
-                        "value": "1966083"
-                      }
-                    },
-                    {
-                      "index": "ix4",
-                      "sourceKey": {
-                        "kind": "string",
-                        "value": "scheme"
-                      },
-                      "valueTag": {
-                        "kind": "integer",
-                        "value": "1966083"
-                      }
-                    },
-                    {
-                      "index": "ix5",
-                      "sourceKey": {
-                        "kind": "string",
-                        "value": "_kind"
-                      },
-                      "valueTag": {
-                        "kind": "integer",
-                        "value": "2031619"
-                      }
-                    }
-                  ]
+                  "valueCount": {
+                    "kind": "integer",
+                    "value": "6"
+                  }
                 }
               }
             ],
@@ -587,5 +157,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "0e8c7a734a675c72f9c2a6e724ad62898b328d2df7360e8b4cc1260fc033c5b3"
+  "source_sha256": "da408c2e6477cf828ada2dcb1a01c7f7ac190c1ddfa891e73bcdbb163e6c665f"
 }
