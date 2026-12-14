@@ -262,7 +262,7 @@ English (`environment_language`).
   rounding away from zero at the sampled half steps from 2^30 through 2^49 KB.
   One byte below the half step also rounds away from zero in the samples from
   2^43 through 2^49 KB, where conversion to a double can erase that difference.
-- From the samples at 2^51 KB through the signed endpoints, positive results
+- From the samples near 2^50 KB through the signed endpoints, positive results
   match the exact integer quotient. Negative results match dividing the unsigned
   bit pattern by 1024 and then converting that quotient to a double. This also
   accounts for the repeated positive output in `binary_limit_kb_negative`.
@@ -272,13 +272,16 @@ English (`environment_language`).
   endpoints retain their signs and match rounding the scaled double to the
   nearest whole MB with ties away from zero. See `binary_limit_mb_quarter_*`
   and `binary_limit_mb_nonadaptive_*`.
-- Where binary KB changes to the integer quotient is sampled by
-  `binary_limit_kb_transition_positive` and `binary_limit_kb_transition_negative`:
-  counts one byte and more below, at, and above ±2^60 and ±2^61 bytes. One byte
-  below 2^61, rounding a double and truncating the integer give different KB
-  values.
+- `binary_limit_kb_transition_positive` and `binary_limit_kb_transition_negative`
+  show the quotient behavior on both sides of ±2^60 and ±2^61 bytes. For example,
+  one byte below either positive power formats as one KB below the power's value.
 
 ## Not probed
+
+- The precise transition from rounding to integer quotient for whole binary KB.
+  The implementation switches at 10^15 scaled units, the limit of Double's 15
+  guaranteed decimal digits. Try ±(10^15 × 1024 + offset) bytes with offsets
+  −513, −512, −511, −1, 0, 1, 511, 512, and 513 and `.useKB`.
 
 - Coding with an unkeyed coder or interoperability with keyed archives written by Apple
   Foundation. Try a round trip through an unkeyed coder and decoding a keyed archive

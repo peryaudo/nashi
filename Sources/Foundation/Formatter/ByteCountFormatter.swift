@@ -214,9 +214,8 @@ open class ByteCountFormatter: Formatter {
             number = count
         } else if useBinary, digits == 0, case .integer(let bytes) = count.contents,
                   let step = UInt64(exactly: divisor) {
-            // Once binary floating-point spacing reaches half a unit, the
-            // whole-unit path uses the integer quotient before formatting.
-            if value.ulp >= divisor / 2 {
+            // Use the integer quotient beyond Double's guaranteed 15 decimal digits.
+            if abs(scaled) >= 1e15 {
                 let quotient = UInt64(bitPattern: bytes) / step
                 number = bytes < 0 ? NSNumber(value: Double(quotient)) : NSNumber(value: quotient)
             } else {
