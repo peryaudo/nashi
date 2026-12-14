@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/LocalizedStrings/format_literal_plural_marker",
+  "records": [
+    {
+      "key": "formatted",
+      "kind": "value",
+      "value": "%#@v@"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a6650e1150de1630da0cbb8d33608fdca38ac8809237272dcb320ffb2e06ca28"
+}

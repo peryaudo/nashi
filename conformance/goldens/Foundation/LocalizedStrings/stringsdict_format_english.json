@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/LocalizedStrings/stringsdict_format_english",
+  "records": [
+    {
+      "key": "formatted",
+      "kind": "value",
+      "value": ["0 other", "1 one", "2 other"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9ea61d6756954c136c6aa4f738d9b61a56a1aafbb470cbb20fcd91e4e8d79e9f"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/LocalizedStrings/stringsdict_format_russian",
+  "records": [
+    {
+      "key": "formatted",
+      "kind": "value",
+      "value": ["1 one", "2 few", "5 many", "21 one"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d060fd7fc3041490c98d4297a47532923955638a188a427fcc1f4caedcbf61d4"
+}

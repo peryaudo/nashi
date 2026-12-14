@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/LocalizedStrings/stringsdict_format_regional_locale",
+  "records": [
+    {
+      "key": "formatted",
+      "kind": "value",
+      "value": ["11 many", "22 few", "25 many", "31 one"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "920b8143bd3da393dbb6420f0a9f001869ca1e73c6b8b2fe01627f40ce79c808"
+}
