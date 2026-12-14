@@ -345,15 +345,10 @@ extension NSKeyedUnarchiver {
         return try reader.topLevel { read(reader, NSKeyedArchiveRootObjectKey) }
     }
 
-    @nonobjc public static func unarchivedObject<T: NSObject & NSCoding>(ofClass cls: T.Type, from data: Data) throws -> T? {
-        // NSAttributedString.md W12. A mutable class argument can name the
-        // attributed-string family when the result type is its base class.
-        if T.self == NSAttributedString.self, cls == NSMutableAttributedString.self {
-            return try readRoot(data) {
-                $0.decodeObject(of: [NSAttributedString.self], forKey: $1) as? T
-            }
-        }
-        return try readRoot(data) { $0.decodeObject(of: cls, forKey: $1) }
+    @nonobjc public static func unarchivedObject<T: NSObject & NSCoding>(ofClass _: T.Type, from data: Data) throws -> T? {
+        // NSAttributedString.md W12 decodes an immutable result through a
+        // base-typed argument carrying the mutable metatype.
+        try readRoot(data) { $0.decodeObject(of: T.self, forKey: $1) }
     }
 
     @nonobjc public static func unarchivedObject(ofClasses classes: [AnyClass], from data: Data) throws -> Any? {

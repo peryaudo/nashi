@@ -84,4 +84,34 @@ split.removeAttribute(extra, range: middle)
 seen = []
 split.enumerateAttributes(in: whole) { _, part, _ in seen.append(part) }
 check(seen == [whole])
+
+// A range can hold a surrogate that Swift's String view replaces.
+final class ArchiveTextRecorder: NSCoder {
+    override var allowsKeyedCoding: Bool { true }
+    var text: NSString?
+
+    override func encode(_ object: Any?, forKey key: String) {
+        if key == "NSString" { text = object as? NSString }
+    }
+}
+
+func recordedArchiveText(_ value: NSAttributedString) -> [UInt16]? {
+    let coder = ArchiveTextRecorder()
+    value.encode(with: coder)
+    return coder.text.map { text in (0..<text.length).map { text.character(at: $0) } }
+}
+
+let half = NSAttributedString(string: "😀").attributedSubstring(from: NSMakeRange(0, 1))
+check(recordedArchiveText(half) == [0xD83D])
+let binary = try NSKeyedArchiver.archivedData(withRootObject: half, requiringSecureCoding: true)
+let restored = try NSKeyedUnarchiver.unarchivedObject(ofClass: NSAttributedString.self, from: binary)
+check(restored.flatMap(recordedArchiveText) == [0xD83D])
+
+func readArray(_ type: NSArray.Type, from archive: Data) throws -> NSArray? {
+    try NSKeyedUnarchiver.unarchivedObject(ofClass: type, from: archive)
+}
+
+let arrayArchive = try NSKeyedArchiver.archivedData(withRootObject: NSArray(array: ["entry"]), requiringSecureCoding: true)
+let immutableArray = try readArray(NSMutableArray.self, from: arrayArchive)
+check(immutableArray?.count == 1 && !(immutableArray is NSMutableArray))
 print("checks: \(checks)")

@@ -71,7 +71,10 @@ open class NSAttributedString: NSObject, NSCopying, NSMutableCopying, NSSecureCo
         guard coder.allowsKeyedCoding else {
             nashiUnimplemented("NSAttributedString.encode(with:)")
         }
-        let text = self is NSMutableAttributedString ? NSMutableString(string: string) : NSString(string: string)
+        let characters = textUnits
+        let text = self is NSMutableAttributedString
+            ? makeMutableString(characters)
+            : NSString(characters: characters, length: characters.count)
         let attributes = text.length == 0 ? nil : archiveAttributes(length: text.length)
         coder.encode(text, forKey: "NSString")
         if let attributes {
@@ -105,6 +108,12 @@ open class NSAttributedString: NSObject, NSCopying, NSMutableCopying, NSSecureCo
     open var string: String { String(decoding: units, as: UTF16.self) }
     open var length: Int { string.utf16.count }
 
+    // Honor a subclass's string override while retaining any unpaired UTF-16 units.
+    private var textUnits: [UInt16] {
+        let visible = string.utf16
+        return visible.elementsEqual(String(decoding: units, as: UTF16.self).utf16) ? units : Array(visible)
+    }
+
     internal func checked(_ range: NSRange) -> Range<Int> {
         let count = length
         precondition(range.location >= 0 && range.location <= count &&
@@ -114,7 +123,7 @@ open class NSAttributedString: NSObject, NSCopying, NSMutableCopying, NSSecureCo
 
     open func attributedSubstring(from range: NSRange) -> NSAttributedString {
         let span = checked(range)
-        let characters = Array(string.utf16.dropFirst(span.lowerBound).prefix(span.count))
+        let characters = Array(textUnits.dropFirst(span.lowerBound).prefix(span.count))
         let part = AttributeRuns(copying: self, in: span)
         // U6, N1. Both receiver classes produce a mutable substring.
         return NSMutableAttributedString(units: characters, runs: part)

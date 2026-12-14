@@ -777,21 +777,29 @@ written as one depends on A2's history; the W probes therefore build every multi
   distinct, and a nested attributed string decodes when reading with the base class alone
   or with an explicit list. See `w15_shared_references` and `w15_nested_*`.
 
-### Unspecified pending oracle observation
-
 - W16. Key and value reference order for a single run with three distinct attribute keys and
   distinct integer values. For each attributed-string class, insert the same pairs in forward
   and reverse order. The ASCII key, a private-use BMP key, and a supplementary key distinguish
   UTF-16 code-unit order from Unicode scalar order. The ordered reference arrays and their
   targets in the object table distinguish lexical or insertion order from other traversal
-  orders and show which value goes with each key. See `w16_key_order_*`. Check stability across
-  oracle launches before adopting any ordering rule.
+  orders and show which value goes with each key. For every `w16_key_order_*` case, three oracle
+  runs did not agree, and the probes were quarantined. These runs establish no stable order.
 
 ### Not probed
 
 - Unkeyed coding: iOS gives no public sequential archiver for a probe to pass, so a call of
   `encode(with:)` on a coder that does not allow keyed coding has no input. [SCF] ends the process
   there; nothing is known of iOS.
+- The mutable class argument in W12 has static type `NSAttributedString.Type`. The target
+  uses the static generic result type for class admission in the single-class convenience
+  method, while the class-list method still uses its explicit list (NSCoding.md D8).
+  To distinguish this interpretation from a class-family rule on iOS, read the same immutable
+  archive using an explicit mutable-only list and a statically mutable result type. Also read
+  an immutable array through an `NSArray.Type` argument carrying `NSMutableArray.self`.
+- Archived unpaired surrogates. N1 observes the Swift string view of a split surrogate, and
+  NSCoding.md R1 observes that keyed coding preserves the raw units of an NSString. The target
+  supplies those raw units for attributed text as well. An archive of the N1 substring, inspected
+  through its text record before and after a secure round trip, would settle the wire behavior.
 - Archives the class did not write: an `NSAttributeInfo` whose lengths add up to less or more than
   the text, a zero-length run, a truncated or overflowing integer, a slot past the end of the array,
   a missing or wrongly typed `NSAttributes`, or a missing `NSString`. The target rejects
@@ -831,8 +839,10 @@ written as one depends on A2's history; the W probes therefore build every multi
 ### Linux results
 
 `make conform FILTER=Foundation/NSAttributedString` reported
-`Foundation/NSAttributedString: public 421/421 PASS` on the Nashi target, including all 73
-archiving probes.
+`Foundation/NSAttributedString: public 421/425 PASS (4 QUARANTINED)` on the Nashi target.
+All 73 W1–W15 probes passed. The targeted `AttributedStringTests` also passed, including
+checks of a split high surrogate before and after a secure binary round trip and of a
+base-typed array class argument carrying the mutable metatype.
 
 ## Boundaries and interactions of each symbol
 
@@ -882,7 +892,8 @@ item (`u27`) means every probe whose name begins with it.
 What the probe files of the area hold; nothing here is a statement about Apple's behavior.
 
 - Public probes are in `conformance/probes/Foundation/NSAttributedString/`: 77 compile probes,
-  271 earlier behavior probes and 73 archiving probes. Behavior probe names begin with the item
+  271 earlier behavior probes and 77 archiving probes, four of them quarantined. Behavior probe
+  names begin with the item
   they observe in lower case (`c1_`, `u27_`); the enumeration probes `e3_reverse_*` also
   observe U18 and `e3_default_joins_*` U19. By group: C (16), S (8), A (13), L (10), E (13),
   Q (6), M (26), K (7), O (4), U (145), N (11) and X (12). Every item of "Unspecified" has at least one
