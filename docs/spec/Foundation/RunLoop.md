@@ -1104,10 +1104,13 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
   outside a Dispatch main-queue callout, following the main-queue source in [CFsrc]. Servicing
   that source ends the pass as in D9. The Linux implementation uses the queue notification
   and drain callback in the pinned [DispatchSrc].
-  Public oracle coverage is missing for FIFO execution on the main thread, delayed submission,
-  and a block that submits another, with both run entry points. Interactions with an already-due
-  timer, a custom mode, and a nested run from a main-queue block can be observed by recording the
-  order of labeled callbacks. Main-actor jobs need their own observation with a queued main-actor
+  Public probes record ordered callback labels and the main-thread check for each callback,
+  driving the default mode with `run(mode:before:)` and `run(until:)`. Each entry point has a
+  probe for immediate submissions, an immediate submission followed by a delayed one, and a
+  submission from inside a callback with another callback already queued. The holdout covers
+  the same cases with other inputs. Oracle observations for these additions are pending.
+  Interactions with an already-due timer, a custom mode, and a nested run from a main-queue
+  block can be observed by recording the order of labeled callbacks. Main-actor jobs need their own observation with a queued main-actor
   task while the main loop runs.
 - X18. `%p` of `String(format:)` for a null pointer, a member of `Foundation/String`: no probe
   of either area uses `%p`. Nashi prints `0x0`, and the width, the flags and the precision
@@ -1116,7 +1119,7 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
 
 ## Probes
 
-289 probes: 229 public and 60 holdout (20.8%), under `conformance/probes/Foundation/RunLoop/` and
+301 probes: 235 public and 66 holdout (21.9%), under `conformance/probes/Foundation/RunLoop/` and
 `conformance/holdout/Foundation/RunLoop/`.
 
 - Compile probes (PROMPT.md §7.5 item 2): one per entry of the area, 60 in all, each named in
