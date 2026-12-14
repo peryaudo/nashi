@@ -1,6 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-from flow_common import QUARANTINED, utf16_tail
-from flows.fix import WORK, author_error
+from flow_common import QUARANTINED, WORK, author_error, utf16_tail
 
 META = {
     'name': 'area',

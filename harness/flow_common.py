@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """Pure helpers shared by the flows and the review findings check."""
 import json
+import re
 
 # Git markers shared by the agent-step.md runner and driver.
 RESUMABLE_GIT_OPERATIONS = {
@@ -10,6 +11,52 @@ RESUMABLE_GIT_OPERATIONS = {
 }
 
 QUARANTINED = 'A probe listed in conformance/quarantine.txt, or for the holdout in conformance/goldens/_holdout/quarantine.txt, is never edited in place: the oracle refuses a golden for an id either list holds. Discard it with `tools/conform --discard <Module>/<Area>/<name>`, commit what the tool changed, and give up what it asked or ask it under a new name (ADR-0059, ADR-0075). For an unquarantined probe that crashed or timed out, repair it in place or discard it with the same command. Discard only if the last cached answer for the current source was a crash or timeout, no request for the probe or its area is outstanding, and neither set has ever held a golden or a passing line for the id, including in the history of the branch and main (ADR-0108, ADR-0109). Repair in place a probe that did not build.'
+
+
+WORK = {
+    'type': 'object',
+    'properties': {
+        'unmet': { 'type': 'string', 'description': 'what of the item goal could not be met or verified, and why; empty when none' },
+        'summary': { 'type': 'string', 'description': 'one or two sentences: what was committed' },
+        'probeFindings': { 'type': 'array', 'items': { 'type': 'string' }, 'description': 'what only a change of a probe, a golden or the memo coverage can settle; empty when nothing' },
+        'areas': { 'type': 'array', 'items': { 'type': 'string' }, 'description': 'probe author only: every <Module>/<Area> whose probes changed' },
+        'cappedCommand': { 'type': 'string', 'description': 'a command that hit the four-minute cap and must be run by the flow; empty when none' },
+    },
+    'required': ['summary'],
+}
+
+AREA = r"[A-Za-z][A-Za-z0-9_]*/[A-Za-z][A-Za-z0-9_]*"
+
+
+def text(value):
+    return isinstance(value, str) and value.strip()
+
+
+def area_error(areas):
+    if not isinstance(areas, list) or not all(isinstance(a, str) and re.fullmatch(AREA, a) for a in areas):
+        return "invalid Module/Area in areas"
+    if len(set(areas)) != len(areas):
+        return "duplicate Module/Area in areas"
+
+
+def work_error(answer):
+    if not isinstance(answer, dict) or not text(answer.get("summary")):
+        return "missing or invalid summary"
+    if not isinstance(answer.get("unmet", ""), str):
+        return "expected a string in unmet"
+    command = answer.get("cappedCommand", "")
+    if command != "" and (not text(command) or "\0" in command):
+        return "invalid cappedCommand"
+    for key in ("probeFindings", "areas"):
+        values = answer.get(key, [])
+        if not isinstance(values, list) or not all(isinstance(v, str) for v in values):
+            return f"expected an array of strings in {key}"
+
+
+def author_error(answer):
+    if error := work_error(answer):
+        return error
+    return area_error(answer.get("areas", []))
 
 
 def compact(value):

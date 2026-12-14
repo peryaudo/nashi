@@ -2,7 +2,8 @@
 """Implement, review, repair and land one item (harness/item-result.md, version 1)."""
 import re
 
-from flow_common import QUARANTINED, canonical, compact, digest, parse_json, utf16_tail
+from flow_common import (AREA, QUARANTINED, WORK, area_error, author_error, canonical,
+                         compact, digest, parse_json, text, utf16_tail, work_error)
 
 META = {
     'name': 'fix',
@@ -11,17 +12,6 @@ META = {
     'phases': [{ 'title': 'Start' }, { 'title': 'Spec and probes' }, { 'title': 'Oracle' }, { 'title': 'Work' }, { 'title': 'Review' }, { 'title': 'Land' }],
 }
 
-WORK = {
-    'type': 'object',
-    'properties': {
-        'unmet': { 'type': 'string', 'description': 'what of the item goal could not be met or verified, and why; empty when none' },
-        'summary': { 'type': 'string', 'description': 'one or two sentences: what was committed' },
-        'probeFindings': { 'type': 'array', 'items': { 'type': 'string' }, 'description': 'what only a change of a probe, a golden or the memo coverage can settle; empty when nothing' },
-        'areas': { 'type': 'array', 'items': { 'type': 'string' }, 'description': 'probe author only: every <Module>/<Area> whose probes changed' },
-        'cappedCommand': { 'type': 'string', 'description': 'a command that hit the four-minute cap and must be run by the flow; empty when none' },
-    },
-    'required': ['summary'],
-}
 FINDING_LOCATIONS = ['code', 'probe', 'other']
 REVIEW = {
     'type': 'object',
@@ -32,7 +22,6 @@ REVIEW = {
 }
 
 
-AREA = r"[A-Za-z][A-Za-z0-9_]*/[A-Za-z][A-Za-z0-9_]*"
 AREA_OF_FILE = re.compile(
     r"(?:^|/)(?:conformance/(?:probes|holdout|goldens(?:/_holdout)?|regressions)/([A-Za-z0-9_][^/\s]*/[A-Za-z0-9_][^/\s]*)/"
     r"|docs/spec/([A-Za-z0-9_][^/\s]*/[A-Za-z0-9_][^/\s]*)\.md\Z)")
@@ -56,37 +45,6 @@ def parsed(ran):
         return value if isinstance(value, dict) else None
     except (KeyError, TypeError, ValueError):
         return None
-
-
-def text(value):
-    return isinstance(value, str) and value.strip()
-
-
-def area_error(areas):
-    if not isinstance(areas, list) or not all(isinstance(a, str) and re.fullmatch(AREA, a) for a in areas):
-        return "invalid Module/Area in areas"
-    if len(set(areas)) != len(areas):
-        return "duplicate Module/Area in areas"
-
-
-def work_error(answer):
-    if not isinstance(answer, dict) or not text(answer.get("summary")):
-        return "missing or invalid summary"
-    if not isinstance(answer.get("unmet", ""), str):
-        return "expected a string in unmet"
-    command = answer.get("cappedCommand", "")
-    if command != "" and (not text(command) or "\0" in command):
-        return "invalid cappedCommand"
-    for key in ("probeFindings", "areas"):
-        values = answer.get(key, [])
-        if not isinstance(values, list) or not all(isinstance(v, str) for v in values):
-            return f"expected an array of strings in {key}"
-
-
-def author_error(answer):
-    if error := work_error(answer):
-        return error
-    return area_error(answer.get("areas", []))
 
 
 def review_error(answer):
