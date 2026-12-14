@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/SandboxDirectories/search_system_combinations_allLibraries",
+  "records": [
+    {
+      "key": "userSystemExpanded",
+      "kind": "value",
+      "value": ["~H/Library", "~H/Developer", "OUT:/System/Library", "OUT:/Developer", "OUT:/System/Cryptexes/App/System/Library", "OUT:/System/Cryptexes/App/System/Developer"]
+    },
+    {
+      "key": "userSystemLiteral",
+      "kind": "value",
+      "value": ["~/Library", "~/Developer", "OUT:/System/Library", "OUT:/Developer", "OUT:/System/Cryptexes/App/System/Library", "OUT:/System/Cryptexes/App/System/Developer"]
+    },
+    {
+      "key": "userSystemMatchesURL",
+      "kind": "value",
+      "value": [true, true, true, true, true, true]
+    },
+    {
+      "key": "networkSystemExpanded",
+      "kind": "value",
+      "value": ["OUT:/Network/Library", "OUT:/Network/Developer", "OUT:/System/Library", "OUT:/Developer", "OUT:/System/Cryptexes/App/System/Library", "OUT:/System/Cryptexes/App/System/Developer"]
+    },
+    {
+      "key": "networkSystemLiteral",
+      "kind": "value",
+      "value": ["OUT:/Network/Library", "OUT:/Network/Developer", "OUT:/System/Library", "OUT:/Developer", "OUT:/System/Cryptexes/App/System/Library", "OUT:/System/Cryptexes/App/System/Developer"]
+    },
+    {
+      "key": "networkSystemMatchesURL",
+      "kind": "value",
+      "value": [true, true, true, true, true, true]
+    },
+    {
+      "key": "explicitPublicDomainsExpanded",
+      "kind": "value",
+      "value": ["~H/Library", "~H/Developer", "OUT:/Library", "OUT:/Developer", "OUT:/Network/Library", "OUT:/Network/Developer", "OUT:/System/Library", "OUT:/Developer", "OUT:/System/Cryptexes/App/System/Library", "OUT:/System/Cryptexes/App/System/Developer"]
+    },
+    {
+      "key": "explicitPublicDomainsLiteral",
+      "kind": "value",
+      "value": ["~/Library", "~/Developer", "OUT:/Library", "OUT:/Developer", "OUT:/Network/Library", "OUT:/Network/Developer", "OUT:/System/Library", "OUT:/Developer", "OUT:/System/Cryptexes/App/System/Library", "OUT:/System/Cryptexes/App/System/Developer"]
+    },
+    {
+      "key": "explicitPublicDomainsMatchesURL",
+      "kind": "value",
+      "value": [true, true, true, true, true, true, true, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cdf8f7482f7feff8621075c3a065c554b47e7fcca5196c0963746abdcedaa48c"
+}

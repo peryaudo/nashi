@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/SandboxDirectories/search_system_combinations_allApplications",
+  "records": [
+    {
+      "key": "userSystemExpanded",
+      "kind": "value",
+      "value": ["~H/Applications", "~H/Applications/Utilities", "~H/Developer/Applications", "~H/Applications/Demos", "OUT:/Applications", "OUT:/Applications/Utilities", "OUT:/Developer/Applications", "OUT:/Applications/Demos", "OUT:/System/Cryptexes/App/System/Applications", "OUT:/System/Cryptexes/App/System/Applications/Utilities", "OUT:/System/Cryptexes/App/System/Developer/Applications", "OUT:/System/Cryptexes/App/System/Applications/Demos"]
+    },
+    {
+      "key": "userSystemLiteral",
+      "kind": "value",
+      "value": ["~/Applications", "~/Applications/Utilities", "~/Developer/Applications", "~/Applications/Demos", "OUT:/Applications", "OUT:/Applications/Utilities", "OUT:/Developer/Applications", "OUT:/Applications/Demos", "OUT:/System/Cryptexes/App/System/Applications", "OUT:/System/Cryptexes/App/System/Applications/Utilities", "OUT:/System/Cryptexes/App/System/Developer/Applications", "OUT:/System/Cryptexes/App/System/Applications/Demos"]
+    },
+    {
+      "key": "userSystemMatchesURL",
+      "kind": "value",
+      "value": [true, true, true, true, true, true, true, true, true, true, true, true]
+    },
+    {
+      "key": "networkSystemExpanded",
+      "kind": "value",
+      "value": ["OUT:/Network/Applications", "OUT:/Network/Applications/Utilities", "OUT:/Network/Developer/Applications", "OUT:/Network/Applications/Demos", "OUT:/Applications", "OUT:/Applications/Utilities", "OUT:/Developer/Applications", "OUT:/Applications/Demos", "OUT:/System/Cryptexes/App/System/Applications", "OUT:/System/Cryptexes/App/System/Applications/Utilities", "OUT:/System/Cryptexes/App/System/Developer/Applications", "OUT:/System/Cryptexes/App/System/Applications/Demos"]
+    },
+    {
+      "key": "networkSystemLiteral",
+      "kind": "value",
+      "value": ["OUT:/Network/Applications", "OUT:/Network/Applications/Utilities", "OUT:/Network/Developer/Applications", "OUT:/Network/Applications/Demos", "OUT:/Applications", "OUT:/Applications/Utilities", "OUT:/Developer/Applications", "OUT:/Applications/Demos", "OUT:/System/Cryptexes/App/System/Applications", "OUT:/System/Cryptexes/App/System/Applications/Utilities", "OUT:/System/Cryptexes/App/System/Developer/Applications", "OUT:/System/Cryptexes/App/System/Applications/Demos"]
+    },
+    {
+      "key": "networkSystemMatchesURL",
+      "kind": "value",
+      "value": [true, true, true, true, true, true, true, true, true, true, true, true]
+    },
+    {
+      "key": "explicitPublicDomainsExpanded",
+      "kind": "value",
+      "value": ["~H/Applications", "~H/Applications/Utilities", "~H/Developer/Applications", "~H/Applications/Demos", "OUT:/Applications", "OUT:/Applications/Utilities", "OUT:/Developer/Applications", "OUT:/Applications/Demos", "OUT:/Network/Applications", "OUT:/Network/Applications/Utilities", "OUT:/Network/Developer/Applications", "OUT:/Network/Applications/Demos", "OUT:/System/Cryptexes/App/System/Applications", "OUT:/System/Cryptexes/App/System/Applications/Utilities", "OUT:/System/Cryptexes/App/System/Developer/Applications", "OUT:/System/Cryptexes/App/System/Applications/Demos"]
+    },
+    {
+      "key": "explicitPublicDomainsLiteral",
+      "kind": "value",
+      "value": ["~/Applications", "~/Applications/Utilities", "~/Developer/Applications", "~/Applications/Demos", "OUT:/Applications", "OUT:/Applications/Utilities", "OUT:/Developer/Applications", "OUT:/Applications/Demos", "OUT:/Network/Applications", "OUT:/Network/Applications/Utilities", "OUT:/Network/Developer/Applications", "OUT:/Network/Applications/Demos", "OUT:/System/Cryptexes/App/System/Applications", "OUT:/System/Cryptexes/App/System/Applications/Utilities", "OUT:/System/Cryptexes/App/System/Developer/Applications", "OUT:/System/Cryptexes/App/System/Applications/Demos"]
+    },
+    {
+      "key": "explicitPublicDomainsMatchesURL",
+      "kind": "value",
+      "value": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bb5e0d9c6866317bbbdbacaaa59b6af27f64ab6895df3b18922fc171138bb6b9"
+}

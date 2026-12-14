@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/SandboxDirectories/search_system_combinations_application",
+  "records": [
+    {
+      "key": "userSystemExpanded",
+      "kind": "value",
+      "value": ["~H/Applications", "OUT:/Applications", "OUT:/System/Cryptexes/App/System/Applications"]
+    },
+    {
+      "key": "userSystemLiteral",
+      "kind": "value",
+      "value": ["~/Applications", "OUT:/Applications", "OUT:/System/Cryptexes/App/System/Applications"]
+    },
+    {
+      "key": "userSystemMatchesURL",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "networkSystemExpanded",
+      "kind": "value",
+      "value": ["OUT:/Network/Applications", "OUT:/Applications", "OUT:/System/Cryptexes/App/System/Applications"]
+    },
+    {
+      "key": "networkSystemLiteral",
+      "kind": "value",
+      "value": ["OUT:/Network/Applications", "OUT:/Applications", "OUT:/System/Cryptexes/App/System/Applications"]
+    },
+    {
+      "key": "networkSystemMatchesURL",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "explicitPublicDomainsExpanded",
+      "kind": "value",
+      "value": ["~H/Applications", "OUT:/Applications", "OUT:/Network/Applications", "OUT:/System/Cryptexes/App/System/Applications"]
+    },
+    {
+      "key": "explicitPublicDomainsLiteral",
+      "kind": "value",
+      "value": ["~/Applications", "OUT:/Applications", "OUT:/Network/Applications", "OUT:/System/Cryptexes/App/System/Applications"]
+    },
+    {
+      "key": "explicitPublicDomainsMatchesURL",
+      "kind": "value",
+      "value": [true, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "22e43f468b5d5460bd796fcfb4bb0bd418a53d79a9535bc9bbe1935f4238520d"
+}

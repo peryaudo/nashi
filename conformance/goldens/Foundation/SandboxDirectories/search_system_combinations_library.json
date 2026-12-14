@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/SandboxDirectories/search_system_combinations_library",
+  "records": [
+    {
+      "key": "userSystemExpanded",
+      "kind": "value",
+      "value": ["~H/Library", "OUT:/System/Library", "OUT:/System/Cryptexes/App/System/Library"]
+    },
+    {
+      "key": "userSystemLiteral",
+      "kind": "value",
+      "value": ["~/Library", "OUT:/System/Library", "OUT:/System/Cryptexes/App/System/Library"]
+    },
+    {
+      "key": "userSystemMatchesURL",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "networkSystemExpanded",
+      "kind": "value",
+      "value": ["OUT:/Network/Library", "OUT:/System/Library", "OUT:/System/Cryptexes/App/System/Library"]
+    },
+    {
+      "key": "networkSystemLiteral",
+      "kind": "value",
+      "value": ["OUT:/Network/Library", "OUT:/System/Library", "OUT:/System/Cryptexes/App/System/Library"]
+    },
+    {
+      "key": "networkSystemMatchesURL",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "explicitPublicDomainsExpanded",
+      "kind": "value",
+      "value": ["~H/Library", "OUT:/Library", "OUT:/Network/Library", "OUT:/System/Library", "OUT:/System/Cryptexes/App/System/Library"]
+    },
+    {
+      "key": "explicitPublicDomainsLiteral",
+      "kind": "value",
+      "value": ["~/Library", "OUT:/Library", "OUT:/Network/Library", "OUT:/System/Library", "OUT:/System/Cryptexes/App/System/Library"]
+    },
+    {
+      "key": "explicitPublicDomainsMatchesURL",
+      "kind": "value",
+      "value": [true, true, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9e3fa60b6c734635ad87e85f641f7867687df60f82ce9c03d7c53be67c7de5bd"
+}

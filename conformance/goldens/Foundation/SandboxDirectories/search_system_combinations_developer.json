@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/SandboxDirectories/search_system_combinations_developer",
+  "records": [
+    {
+      "key": "userSystemExpanded",
+      "kind": "value",
+      "value": ["~H/Developer", "OUT:/Developer"]
+    },
+    {
+      "key": "userSystemLiteral",
+      "kind": "value",
+      "value": ["~/Developer", "OUT:/Developer"]
+    },
+    {
+      "key": "userSystemMatchesURL",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "networkSystemExpanded",
+      "kind": "value",
+      "value": ["OUT:/Network/Developer", "OUT:/Developer"]
+    },
+    {
+      "key": "networkSystemLiteral",
+      "kind": "value",
+      "value": ["OUT:/Network/Developer", "OUT:/Developer"]
+    },
+    {
+      "key": "networkSystemMatchesURL",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "explicitPublicDomainsExpanded",
+      "kind": "value",
+      "value": ["~H/Developer", "OUT:/Developer", "OUT:/Network/Developer"]
+    },
+    {
+      "key": "explicitPublicDomainsLiteral",
+      "kind": "value",
+      "value": ["~/Developer", "OUT:/Developer", "OUT:/Network/Developer"]
+    },
+    {
+      "key": "explicitPublicDomainsMatchesURL",
+      "kind": "value",
+      "value": [true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "58e55ce48182e1a0286700840918144efdffb44ac9e799f3345fdf8cf00097bf"
+}
