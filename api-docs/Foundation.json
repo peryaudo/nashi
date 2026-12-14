@@ -101146,6 +101146,24 @@
       "url": "https://developer.apple.com/documentation/foundation/characterset/contains(_:)",
       "area": "Foundation/CharacterSet",
       "compileProbe": "Foundation/Locale/exemplar_character_set"
+    },
+    {
+      "name": "NSString.compare(_:options:range:locale:)",
+      "kind": "method",
+      "declaration": "func compare(_ string: String, options mask: NSString.CompareOptions = [], range rangeOfReceiverToCompare: NSRange, locale: Any?) -> ComparisonResult",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsstring/compare(_:options:range:locale:)",
+      "area": "Foundation/NSString",
+      "compileProbe": "Foundation/Locale/explicit_posix_nsstring_standard_width_ordering"
     }
   ]
 }

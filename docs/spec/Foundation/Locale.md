@@ -882,14 +882,6 @@ https://developer.apple.com/documentation/foundation/nsstring/localizedcompare(_
   locale data of this area and stay judged by their goldens as recorded under
   "Oracle observations".
 
-The target's focused `Foundation/SortDescriptor` judge reported 195/198 PASS
-with the comparator source matching `main`. It flagged three failures protected
-by `conformance/PASSING.txt`: `bridge_localized_standard_width_ordering`,
-`string_standard_forced_ordering`, and `string_standard_width_ordering`. The
-unchanged comparator uses the locale identifier to open ICU's collator. U6 pins
-the target's current identifier to `en_US_POSIX`, where main's target cache
-previously supplied `en_001`.
-
 ### Explicit `en_US_POSIX` against the pinned current locale
 
 Sources: https://developer.apple.com/documentation/swift/string/comparator,
@@ -913,33 +905,27 @@ and [SF] (`String+SortComparator.swift`, `SortDescriptor.swift`).
   `"a2"`. `bridge_localized_standard_width_ordering` gives 1 for `"Ａ2"` against `"A2"` through a
   `SortDescriptor` converted from an `NSSortDescriptor` with `localizedStandardCompare:`.
   On the oracle the current locale is `en_US_POSIX` (U6).
-- U57. Unspecified until the oracle answers. The public probes make the same three comparisons
-  with the same strings and option set under explicit `Locale(identifier: "en_US_POSIX")`. They use
-  `String.Comparator(options: [.numeric, .caseInsensitive, .widthInsensitive, .forcedOrdering],
-  locale: Locale(identifier: "en_US_POSIX"))` for the two `String` probes. For the bridged probe
-  they use `NSString.compare(_:options:range:locale:)` with the full range. Each pair is its own
-  record, the raw value -1, 0 or 1. The open answers are:
-  (a) every record is 1, as under the current locale, so strings under `en_US_POSIX` are collated
-  by one rule wherever the locale comes from;
-  (b) some record differs from the current locale's golden, so the explicit locale and the
-  current one collate differently.
-  The public probes are `explicit_posix_string_standard_width_ordering`,
-  `explicit_posix_string_standard_forced_ordering`, and
-  `explicit_posix_nsstring_standard_width_ordering`. The holdout covers the same width,
-  case and leading-zero comparisons through the same API entry points with different inputs.
-- The target judge rejected the `locale:` argument of
-  `NSString.compare(_:options:range:locale:)` in the explicit-locale probe.
-  The comparison needs a target overload that accepts a locale before the result can be judged.
-- Rule once answered. Under (a), Nashi uses one collation rule for `en_US_POSIX`, whether the
-  locale is `current` or explicit. The three `Foundation/SortDescriptor` probes pass as on `main`
-  with no change specific to the current locale. Under (b), the implementation reproduces the
-  difference that U57's goldens show between the current locale and the explicit one, and this
-  memo cites those goldens here.
+- U57. The explicit locale differs from the pinned current locale. The goldens of
+  `explicit_posix_string_standard_width_ordering` and
+  `explicit_posix_nsstring_standard_width_ordering` both record -1 for fullwidth A against
+  ASCII A. The golden of `explicit_posix_string_standard_forced_ordering` records -1 for
+  uppercase A against lowercase a and 1 for the leading-zero comparison. The String probes
+  use `String.Comparator` with the four options above and an explicit locale. The NSString
+  probe uses the same options and locale with the full receiver range.
+- Nashi uses the toolchain ICU's POSIX collation for the explicit locale. For the
+  localized-standard comparison under the pinned current locale, it uses ICU's ordinary
+  English collation (`en_001`), which the target used before the current identifier was
+  pinned. The current locale still reports `en_US_POSIX`.
 - No other collation probe is added. Any other order or equality is the toolchain ICU's (the text
   row of PROMPT.md §3). If a public probe of this area differs from its golden for another
   collation reason, it stays unchanged and failing, and `docs/known-gaps.md` names it.
 
 ## Not probed
+
+- The NSString locale overload with a nil locale, a bridged NSLocale, or a locale of a
+  different type, and a receiver range that splits a UTF-16 surrogate pair. Cases to compare
+  include `"Ａ2"` with a bridged POSIX locale and `"😀2"` with a one-unit range starting at
+  the low surrogate.
 
 - Aliases and script defaults beyond U39 to U43: inputs of more than three letters that no
   table of U40 lists, three-letter languages outside `iso_language_codes` and that source file in

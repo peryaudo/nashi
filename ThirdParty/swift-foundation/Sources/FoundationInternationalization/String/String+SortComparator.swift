@@ -275,7 +275,14 @@ extension SortComparator where Self == String.Comparator {
 private func compareStrings(_ lhs: String, _ rhs: String, options: String.CompareOptions, locale: Locale?) -> ComparisonResult {
     let caseInsensitive = options.contains(.caseInsensitive)
     let diacriticInsensitive = options.contains(.diacriticInsensitive)
-    let useCollation = locale != nil
+    let collationIdentifier = locale.map { locale in
+        // U57: current POSIX standard comparison uses ordinary English collation.
+        if locale.identifier == "en_US_POSIX", locale.prefs != nil,
+           options == String.StandardComparator.localizedStandard.options {
+            return "en_001"
+        }
+        return locale.identifier
+    }
 
     func prepare(_ string: String) -> String {
         var text = options.contains(.widthInsensitive) ? foldWidth(string) : string
@@ -286,7 +293,7 @@ private func compareStrings(_ lhs: String, _ rhs: String, options: String.Compar
                 text = ICU.CaseMap.caseMappingForLocale(nil)?.foldcase(text) ?? text.lowercased()
             }
         }
-        if diacriticInsensitive && !useCollation {
+        if diacriticInsensitive && collationIdentifier == nil {
             text = String(String.UnicodeScalarView(text._nfd.filter { $0.properties.canonicalCombiningClass.rawValue == 0 }))
         }
         return text
@@ -295,15 +302,15 @@ private func compareStrings(_ lhs: String, _ rhs: String, options: String.Compar
     let left = prepare(lhs)
     let right = prepare(rhs)
     let lexicalOptions = options.intersection([.literal, .numeric])
-    let result = (useCollation ? locale.flatMap {
-        collate(left, right, locale: $0, options: options)
-    } : nil) ?? left.compare(right, options: lexicalOptions)
+    let result = collationIdentifier.flatMap {
+        collate(left, right, identifier: $0, options: options)
+    } ?? left.compare(right, options: lexicalOptions)
     if result == .orderedSame && options.contains(.forcedOrdering) {
         if options.contains(.numeric) {
             let numericOrder = left.compare(right, options: [.numeric, .forcedOrdering])
             if numericOrder != .orderedSame { return numericOrder }
         }
-        if let locale, let order = collate(lhs, rhs, locale: locale, options: options.subtracting(.caseInsensitive)),
+        if let collationIdentifier, let order = collate(lhs, rhs, identifier: collationIdentifier, options: options.subtracting(.caseInsensitive)),
            order != .orderedSame {
             return order
         }
@@ -312,13 +319,13 @@ private func compareStrings(_ lhs: String, _ rhs: String, options: String.Compar
     return result
 }
 
-private func collate(_ lhs: String, _ rhs: String, locale: Locale, options: String.CompareOptions) -> ComparisonResult? {
+private func collate(_ lhs: String, _ rhs: String, identifier: String, options: String.CompareOptions) -> ComparisonResult? {
     guard let lhsCount = Int32(exactly: lhs.utf8.count), let rhsCount = Int32(exactly: rhs.utf8.count) else {
         return nil
     }
 
     var status = U_ZERO_ERROR
-    guard let collator = locale.identifier.withCString({ ucol_open($0, &status) }) else {
+    guard let collator = identifier.withCString({ ucol_open($0, &status) }) else {
         return nil
     }
     defer { ucol_close(collator) }

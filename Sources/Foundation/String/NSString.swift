@@ -10,6 +10,7 @@
 
 import ObjectiveC
 import FoundationEssentials
+import FoundationInternationalization
 internal import NashiRuntime
 
 public var NSASCIIStringEncoding: UInt { String.Encoding.ascii.rawValue }
@@ -114,6 +115,17 @@ extension NSString {
         let range = checkedRange(rangeOfReceiverToCompare, in: units.count, "NSString.compare(_:options:range:)")
         let order = compareText(StringUnits(units, start: range.lowerBound, count: range.count), StringUnits(unitsOf(string)), ComparisonFlags(mask))
         return order < 0 ? .orderedAscending : order > 0 ? .orderedDescending : .orderedSame
+    }
+
+    @discardableResult
+    public func compare(_ string: String, options mask: NSString.CompareOptions = [], range rangeOfReceiverToCompare: NSRange, locale: Any?) -> ComparisonResult {
+        guard let locale = locale as? Locale else {
+            return compare(string, options: mask, range: rangeOfReceiverToCompare)
+        }
+        let units = units
+        let range = checkedRange(rangeOfReceiverToCompare, in: units.count, "NSString.compare(_:options:range:locale:)")
+        let receiver = String(decoding: units[range], as: UTF16.self)
+        return String.Comparator(options: mask, locale: locale).compare(receiver, string)
     }
 
     @objc(caseInsensitiveCompare:)
