@@ -1,0 +1,1358 @@
+{
+  "probe": "Foundation/URLRequest/coding_archive_header_spelling_matrix",
+  "records": [
+    {
+      "key": "Accept_firstLower",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "Accept": "1"
+        },
+        "payload": {
+          "Accept": ["1"]
+        },
+        "public": {
+          "Accept": "1"
+        }
+      }
+    },
+    {
+      "key": "Accept_firstMixed",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "Accept": "1"
+        },
+        "payload": {
+          "Accept": ["1"]
+        },
+        "public": {
+          "Accept": "1"
+        }
+      }
+    },
+    {
+      "key": "Accept_appendMixed",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "Accept": "1,2"
+        },
+        "payload": {
+          "Accept": ["1,2"]
+        },
+        "public": {
+          "Accept": "1,2"
+        }
+      }
+    },
+    {
+      "key": "Accept-Charset_firstLower",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "accept-charset": "1"
+        },
+        "payload": {
+          "accept-charset": ["1"]
+        },
+        "public": {
+          "accept-charset": "1"
+        }
+      }
+    },
+    {
+      "key": "Accept-Charset_firstMixed",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "AcCePt-cHaRsEt": "1"
+        },
+        "payload": {
+          "AcCePt-cHaRsEt": ["1"]
+        },
+        "public": {
+          "AcCePt-cHaRsEt": "1"
+        }
+      }
+    },
+    {
+      "key": "Accept-Charset_appendMixed",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "AcCePt-cHaRsEt": "1,2"
+        },
+        "payload": {
+          "AcCePt-cHaRsEt": ["1,2"]
+        },
+        "public": {
+          "AcCePt-cHaRsEt": "1,2"
+        }
+      }
+    },
+    {
+      "key": "Accept-Encoding_firstLower",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "Accept-Encoding": "1"
+        },
+        "payload": {
+          "Accept-Encoding": ["1"]
+        },
+        "public": {
+          "Accept-Encoding": "1"
+        }
+      }
+    },
+    {
+      "key": "Accept-Encoding_firstMixed",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "Accept-Encoding": "1"
+        },
+        "payload": {
+          "Accept-Encoding": ["1"]
+        },
+        "public": {
+          "Accept-Encoding": "1"
+        }
+      }
+    },
+    {
+      "key": "Accept-Encoding_appendMixed",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "Accept-Encoding": "1,2"
+        },
+        "payload": {
+          "Accept-Encoding": ["1,2"]
+        },
+        "public": {
+          "Accept-Encoding": "1,2"
+        }
+      }
+    },
+    {
+      "key": "Accept-Language_firstLower",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "Accept-Language": "1"
+        },
+        "payload": {
+          "Accept-Language": ["1"]
+        },
+        "public": {
+          "Accept-Language": "1"
+        }
+      }
+    },
+    {
+      "key": "Accept-Language_firstMixed",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "Accept-Language": "1"
+        },
+        "payload": {
+          "Accept-Language": ["1"]
+        },
+        "public": {
+          "Accept-Language": "1"
+        }
+      }
+    },
+    {
+      "key": "Accept-Language_appendMixed",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "Accept-Language": "1,2"
+        },
+        "payload": {
+          "Accept-Language": ["1,2"]
+        },
+        "public": {
+          "Accept-Language": "1,2"
+        }
+      }
+    },
+    {
+      "key": "Authorization_firstLower",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "Authorization": "1"
+        },
+        "payload": {
+          "Authorization": ["1"]
+        },
+        "public": {
+          "Authorization": "1"
+        }
+      }
+    },
+    {
+      "key": "Authorization_firstMixed",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "Authorization": "1"
+        },
+        "payload": {
+          "Authorization": ["1"]
+        },
+        "public": {
+          "Authorization": "1"
+        }
+      }
+    },
+    {
+      "key": "Authorization_appendMixed",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "Authorization": "1,2"
+        },
+        "payload": {
+          "Authorization": ["1,2"]
+        },
+        "public": {
+          "Authorization": "1,2"
+        }
+      }
+    },
+    {
+      "key": "Cache-Control_firstLower",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "Cache-Control": "1"
+        },
+        "payload": {
+          "Cache-Control": ["1"]
+        },
+        "public": {
+          "Cache-Control": "1"
+        }
+      }
+    },
+    {
+      "key": "Cache-Control_firstMixed",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "Cache-Control": "1"
+        },
+        "payload": {
+          "Cache-Control": ["1"]
+        },
+        "public": {
+          "Cache-Control": "1"
+        }
+      }
+    },
+    {
+      "key": "Cache-Control_appendMixed",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "Cache-Control": "1,2"
+        },
+        "payload": {
+          "Cache-Control": ["1,2"]
+        },
+        "public": {
+          "Cache-Control": "1,2"
+        }
+      }
+    },
+    {
+      "key": "Connection_firstLower",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "Connection": "1"
+        },
+        "payload": {
+          "Connection": ["1"]
+        },
+        "public": {
+          "Connection": "1"
+        }
+      }
+    },
+    {
+      "key": "Connection_firstMixed",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "Connection": "1"
+        },
+        "payload": {
+          "Connection": ["1"]
+        },
+        "public": {
+          "Connection": "1"
+        }
+      }
+    },
+    {
+      "key": "Connection_appendMixed",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "Connection": "1,2"
+        },
+        "payload": {
+          "Connection": ["1,2"]
+        },
+        "public": {
+          "Connection": "1,2"
+        }
+      }
+    },
+    {
+      "key": "Content-Disposition_firstLower",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "Content-Disposition": "1"
+        },
+        "payload": {
+          "Content-Disposition": ["1"]
+        },
+        "public": {
+          "Content-Disposition": "1"
+        }
+      }
+    },
+    {
+      "key": "Content-Disposition_firstMixed",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "Content-Disposition": "1"
+        },
+        "payload": {
+          "Content-Disposition": ["1"]
+        },
+        "public": {
+          "Content-Disposition": "1"
+        }
+      }
+    },
+    {
+      "key": "Content-Disposition_appendMixed",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "Content-Disposition": "1,2"
+        },
+        "payload": {
+          "Content-Disposition": ["1,2"]
+        },
+        "public": {
+          "Content-Disposition": "1,2"
+        }
+      }
+    },
+    {
+      "key": "Content-Encoding_firstLower",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "Content-Encoding": "1"
+        },
+        "payload": {
+          "Content-Encoding": ["1"]
+        },
+        "public": {
+          "Content-Encoding": "1"
+        }
+      }
+    },
+    {
+      "key": "Content-Encoding_firstMixed",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "Content-Encoding": "1"
+        },
+        "payload": {
+          "Content-Encoding": ["1"]
+        },
+        "public": {
+          "Content-Encoding": "1"
+        }
+      }
+    },
+    {
+      "key": "Content-Encoding_appendMixed",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "Content-Encoding": "1,2"
+        },
+        "payload": {
+          "Content-Encoding": ["1,2"]
+        },
+        "public": {
+          "Content-Encoding": "1,2"
+        }
+      }
+    },
+    {
+      "key": "Content-Length_firstLower",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "Content-Length": "1"
+        },
+        "payload": {
+          "Content-Length": ["1"]
+        },
+        "public": {
+          "Content-Length": "1"
+        }
+      }
+    },
+    {
+      "key": "Content-Length_firstMixed",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "Content-Length": "1"
+        },
+        "payload": {
+          "Content-Length": ["1"]
+        },
+        "public": {
+          "Content-Length": "1"
+        }
+      }
+    },
+    {
+      "key": "Content-Length_appendMixed",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "Content-Length": "1,2"
+        },
+        "payload": {
+          "Content-Length": ["1,2"]
+        },
+        "public": {
+          "Content-Length": "1,2"
+        }
+      }
+    },
+    {
+      "key": "Content-Type_firstLower",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "Content-Type": "1"
+        },
+        "payload": {
+          "Content-Type": ["1"]
+        },
+        "public": {
+          "Content-Type": "1"
+        }
+      }
+    },
+    {
+      "key": "Content-Type_firstMixed",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "Content-Type": "1"
+        },
+        "payload": {
+          "Content-Type": ["1"]
+        },
+        "public": {
+          "Content-Type": "1"
+        }
+      }
+    },
+    {
+      "key": "Content-Type_appendMixed",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "Content-Type": "1,2"
+        },
+        "payload": {
+          "Content-Type": ["1,2"]
+        },
+        "public": {
+          "Content-Type": "1,2"
+        }
+      }
+    },
+    {
+      "key": "Cookie_firstLower",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "Cookie": "1"
+        },
+        "payload": {
+          "Cookie": ["1"]
+        },
+        "public": {
+          "Cookie": "1"
+        }
+      }
+    },
+    {
+      "key": "Cookie_firstMixed",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "Cookie": "1"
+        },
+        "payload": {
+          "Cookie": ["1"]
+        },
+        "public": {
+          "Cookie": "1"
+        }
+      }
+    },
+    {
+      "key": "Cookie_appendMixed",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "Cookie": "1,2"
+        },
+        "payload": {
+          "Cookie": ["1,2"]
+        },
+        "public": {
+          "Cookie": "1,2"
+        }
+      }
+    },
+    {
+      "key": "Date_firstLower",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "Date": "1"
+        },
+        "payload": {
+          "Date": ["1"]
+        },
+        "public": {
+          "Date": "1"
+        }
+      }
+    },
+    {
+      "key": "Date_firstMixed",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "Date": "1"
+        },
+        "payload": {
+          "Date": ["1"]
+        },
+        "public": {
+          "Date": "1"
+        }
+      }
+    },
+    {
+      "key": "Date_appendMixed",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "Date": "1,2"
+        },
+        "payload": {
+          "Date": ["1,2"]
+        },
+        "public": {
+          "Date": "1,2"
+        }
+      }
+    },
+    {
+      "key": "Expect_firstLower",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "Expect": "1"
+        },
+        "payload": {
+          "Expect": ["1"]
+        },
+        "public": {
+          "Expect": "1"
+        }
+      }
+    },
+    {
+      "key": "Expect_firstMixed",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "Expect": "1"
+        },
+        "payload": {
+          "Expect": ["1"]
+        },
+        "public": {
+          "Expect": "1"
+        }
+      }
+    },
+    {
+      "key": "Expect_appendMixed",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "Expect": "1,2"
+        },
+        "payload": {
+          "Expect": ["1,2"]
+        },
+        "public": {
+          "Expect": "1,2"
+        }
+      }
+    },
+    {
+      "key": "Host_firstLower",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "Host": "1"
+        },
+        "payload": {
+          "Host": ["1"]
+        },
+        "public": {
+          "Host": "1"
+        }
+      }
+    },
+    {
+      "key": "Host_firstMixed",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "Host": "1"
+        },
+        "payload": {
+          "Host": ["1"]
+        },
+        "public": {
+          "Host": "1"
+        }
+      }
+    },
+    {
+      "key": "Host_appendMixed",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "Host": "1,2"
+        },
+        "payload": {
+          "Host": ["1,2"]
+        },
+        "public": {
+          "Host": "1,2"
+        }
+      }
+    },
+    {
+      "key": "If-Modified-Since_firstLower",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "If-Modified-Since": "1"
+        },
+        "payload": {
+          "If-Modified-Since": ["1"]
+        },
+        "public": {
+          "If-Modified-Since": "1"
+        }
+      }
+    },
+    {
+      "key": "If-Modified-Since_firstMixed",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "If-Modified-Since": "1"
+        },
+        "payload": {
+          "If-Modified-Since": ["1"]
+        },
+        "public": {
+          "If-Modified-Since": "1"
+        }
+      }
+    },
+    {
+      "key": "If-Modified-Since_appendMixed",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "If-Modified-Since": "1,2"
+        },
+        "payload": {
+          "If-Modified-Since": ["1,2"]
+        },
+        "public": {
+          "If-Modified-Since": "1,2"
+        }
+      }
+    },
+    {
+      "key": "If-None-Match_firstLower",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "If-None-Match": "1"
+        },
+        "payload": {
+          "If-None-Match": ["1"]
+        },
+        "public": {
+          "If-None-Match": "1"
+        }
+      }
+    },
+    {
+      "key": "If-None-Match_firstMixed",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "If-None-Match": "1"
+        },
+        "payload": {
+          "If-None-Match": ["1"]
+        },
+        "public": {
+          "If-None-Match": "1"
+        }
+      }
+    },
+    {
+      "key": "If-None-Match_appendMixed",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "If-None-Match": "1,2"
+        },
+        "payload": {
+          "If-None-Match": ["1,2"]
+        },
+        "public": {
+          "If-None-Match": "1,2"
+        }
+      }
+    },
+    {
+      "key": "Origin_firstLower",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "Origin": "1"
+        },
+        "payload": {
+          "Origin": ["1"]
+        },
+        "public": {
+          "Origin": "1"
+        }
+      }
+    },
+    {
+      "key": "Origin_firstMixed",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "Origin": "1"
+        },
+        "payload": {
+          "Origin": ["1"]
+        },
+        "public": {
+          "Origin": "1"
+        }
+      }
+    },
+    {
+      "key": "Origin_appendMixed",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "Origin": "1,2"
+        },
+        "payload": {
+          "Origin": ["1,2"]
+        },
+        "public": {
+          "Origin": "1,2"
+        }
+      }
+    },
+    {
+      "key": "Pragma_firstLower",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "Pragma": "1"
+        },
+        "payload": {
+          "Pragma": ["1"]
+        },
+        "public": {
+          "Pragma": "1"
+        }
+      }
+    },
+    {
+      "key": "Pragma_firstMixed",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "Pragma": "1"
+        },
+        "payload": {
+          "Pragma": ["1"]
+        },
+        "public": {
+          "Pragma": "1"
+        }
+      }
+    },
+    {
+      "key": "Pragma_appendMixed",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "Pragma": "1,2"
+        },
+        "payload": {
+          "Pragma": ["1,2"]
+        },
+        "public": {
+          "Pragma": "1,2"
+        }
+      }
+    },
+    {
+      "key": "Proxy-Authenticate_firstLower",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "Proxy-Authenticate": "1"
+        },
+        "payload": {
+          "Proxy-Authenticate": ["1"]
+        },
+        "public": {
+          "Proxy-Authenticate": "1"
+        }
+      }
+    },
+    {
+      "key": "Proxy-Authenticate_firstMixed",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "Proxy-Authenticate": "1"
+        },
+        "payload": {
+          "Proxy-Authenticate": ["1"]
+        },
+        "public": {
+          "Proxy-Authenticate": "1"
+        }
+      }
+    },
+    {
+      "key": "Proxy-Authenticate_appendMixed",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "Proxy-Authenticate": "1,2"
+        },
+        "payload": {
+          "Proxy-Authenticate": ["1,2"]
+        },
+        "public": {
+          "Proxy-Authenticate": "1,2"
+        }
+      }
+    },
+    {
+      "key": "Proxy-Authorization_firstLower",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "Proxy-Authorization": "1"
+        },
+        "payload": {
+          "Proxy-Authorization": ["1"]
+        },
+        "public": {
+          "Proxy-Authorization": "1"
+        }
+      }
+    },
+    {
+      "key": "Proxy-Authorization_firstMixed",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "Proxy-Authorization": "1"
+        },
+        "payload": {
+          "Proxy-Authorization": ["1"]
+        },
+        "public": {
+          "Proxy-Authorization": "1"
+        }
+      }
+    },
+    {
+      "key": "Proxy-Authorization_appendMixed",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "Proxy-Authorization": "1,2"
+        },
+        "payload": {
+          "Proxy-Authorization": ["1,2"]
+        },
+        "public": {
+          "Proxy-Authorization": "1,2"
+        }
+      }
+    },
+    {
+      "key": "Range_firstLower",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "Range": "1"
+        },
+        "payload": {
+          "Range": ["1"]
+        },
+        "public": {
+          "Range": "1"
+        }
+      }
+    },
+    {
+      "key": "Range_firstMixed",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "Range": "1"
+        },
+        "payload": {
+          "Range": ["1"]
+        },
+        "public": {
+          "Range": "1"
+        }
+      }
+    },
+    {
+      "key": "Range_appendMixed",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "Range": "1,2"
+        },
+        "payload": {
+          "Range": ["1,2"]
+        },
+        "public": {
+          "Range": "1,2"
+        }
+      }
+    },
+    {
+      "key": "Referer_firstLower",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "Referer": "1"
+        },
+        "payload": {
+          "Referer": ["1"]
+        },
+        "public": {
+          "Referer": "1"
+        }
+      }
+    },
+    {
+      "key": "Referer_firstMixed",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "Referer": "1"
+        },
+        "payload": {
+          "Referer": ["1"]
+        },
+        "public": {
+          "Referer": "1"
+        }
+      }
+    },
+    {
+      "key": "Referer_appendMixed",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "Referer": "1,2"
+        },
+        "payload": {
+          "Referer": ["1,2"]
+        },
+        "public": {
+          "Referer": "1,2"
+        }
+      }
+    },
+    {
+      "key": "TE_firstLower",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "te": "1"
+        },
+        "payload": {
+          "te": ["1"]
+        },
+        "public": {
+          "te": "1"
+        }
+      }
+    },
+    {
+      "key": "TE_firstMixed",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "Te": "1"
+        },
+        "payload": {
+          "Te": ["1"]
+        },
+        "public": {
+          "Te": "1"
+        }
+      }
+    },
+    {
+      "key": "TE_appendMixed",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "Te": "1,2"
+        },
+        "payload": {
+          "Te": ["1,2"]
+        },
+        "public": {
+          "Te": "1,2"
+        }
+      }
+    },
+    {
+      "key": "Transfer-Encoding_firstLower",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "Transfer-Encoding": "1"
+        },
+        "payload": {
+          "Transfer-Encoding": ["1"]
+        },
+        "public": {
+          "Transfer-Encoding": "1"
+        }
+      }
+    },
+    {
+      "key": "Transfer-Encoding_firstMixed",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "Transfer-Encoding": "1"
+        },
+        "payload": {
+          "Transfer-Encoding": ["1"]
+        },
+        "public": {
+          "Transfer-Encoding": "1"
+        }
+      }
+    },
+    {
+      "key": "Transfer-Encoding_appendMixed",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "Transfer-Encoding": "1,2"
+        },
+        "payload": {
+          "Transfer-Encoding": ["1,2"]
+        },
+        "public": {
+          "Transfer-Encoding": "1,2"
+        }
+      }
+    },
+    {
+      "key": "Upgrade_firstLower",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "Upgrade": "1"
+        },
+        "payload": {
+          "Upgrade": ["1"]
+        },
+        "public": {
+          "Upgrade": "1"
+        }
+      }
+    },
+    {
+      "key": "Upgrade_firstMixed",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "Upgrade": "1"
+        },
+        "payload": {
+          "Upgrade": ["1"]
+        },
+        "public": {
+          "Upgrade": "1"
+        }
+      }
+    },
+    {
+      "key": "Upgrade_appendMixed",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "Upgrade": "1,2"
+        },
+        "payload": {
+          "Upgrade": ["1,2"]
+        },
+        "public": {
+          "Upgrade": "1,2"
+        }
+      }
+    },
+    {
+      "key": "User-Agent_firstLower",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "User-Agent": "1"
+        },
+        "payload": {
+          "User-Agent": ["1"]
+        },
+        "public": {
+          "User-Agent": "1"
+        }
+      }
+    },
+    {
+      "key": "User-Agent_firstMixed",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "User-Agent": "1"
+        },
+        "payload": {
+          "User-Agent": ["1"]
+        },
+        "public": {
+          "User-Agent": "1"
+        }
+      }
+    },
+    {
+      "key": "User-Agent_appendMixed",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "User-Agent": "1,2"
+        },
+        "payload": {
+          "User-Agent": ["1,2"]
+        },
+        "public": {
+          "User-Agent": "1,2"
+        }
+      }
+    },
+    {
+      "key": "Via_firstLower",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "Via": "1"
+        },
+        "payload": {
+          "Via": ["1"]
+        },
+        "public": {
+          "Via": "1"
+        }
+      }
+    },
+    {
+      "key": "Via_firstMixed",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "Via": "1"
+        },
+        "payload": {
+          "Via": ["1"]
+        },
+        "public": {
+          "Via": "1"
+        }
+      }
+    },
+    {
+      "key": "Via_appendMixed",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "Via": "1,2"
+        },
+        "payload": {
+          "Via": ["1,2"]
+        },
+        "public": {
+          "Via": "1,2"
+        }
+      }
+    },
+    {
+      "key": "WWW-Authenticate_firstLower",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "Www-Authenticate": "1"
+        },
+        "payload": {
+          "Www-Authenticate": ["1"]
+        },
+        "public": {
+          "Www-Authenticate": "1"
+        }
+      }
+    },
+    {
+      "key": "WWW-Authenticate_firstMixed",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "Www-Authenticate": "1"
+        },
+        "payload": {
+          "Www-Authenticate": ["1"]
+        },
+        "public": {
+          "Www-Authenticate": "1"
+        }
+      }
+    },
+    {
+      "key": "WWW-Authenticate_appendMixed",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "Www-Authenticate": "1,2"
+        },
+        "payload": {
+          "Www-Authenticate": ["1,2"]
+        },
+        "public": {
+          "Www-Authenticate": "1,2"
+        }
+      }
+    },
+    {
+      "key": "X-Probe-Field_firstLower",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "x-probe-field": "1"
+        },
+        "payload": {
+          "x-probe-field": ["1"]
+        },
+        "public": {
+          "x-probe-field": "1"
+        }
+      }
+    },
+    {
+      "key": "X-Probe-Field_firstMixed",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "X-PrObE-FiElD": "1"
+        },
+        "payload": {
+          "X-PrObE-FiElD": ["1"]
+        },
+        "public": {
+          "X-PrObE-FiElD": "1"
+        }
+      }
+    },
+    {
+      "key": "X-Probe-Field_appendMixed",
+      "kind": "value",
+      "value": {
+        "outer": {
+          "X-PrObE-FiElD": "1,2"
+        },
+        "payload": {
+          "X-PrObE-FiElD": ["1,2"]
+        },
+        "public": {
+          "X-PrObE-FiElD": "1,2"
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a9dc983d26476e5f48fe71eab92361b3d28dfa7f2045f5ba1b46d5cb9972488c"
+}
