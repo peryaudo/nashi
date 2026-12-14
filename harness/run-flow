@@ -291,8 +291,8 @@ class Driver:
                 body, newline, item_line = task.rpartition("\n")
                 task = f"{body}{newline}{failure}\n{item_line}"
             else:
-                task = f"{failure}\n\n{task}"
-                fresh_task = f"{failure}\n\n{fresh_task}"
+                body, newline, item_line = fresh_task.rpartition("\n")
+                fresh_task = f"{body}{newline}{failure}\n{item_line}"
             self.previous_failure = ""
         if fresh_task is not None:
             if role not in SESSION_ROLES:
