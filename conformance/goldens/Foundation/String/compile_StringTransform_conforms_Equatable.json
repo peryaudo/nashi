@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/compile_StringTransform_conforms_Equatable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "62e11faa3b1e7c5dc1376740ae82887b839640d546a3bc39f47d890aafbf5311"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/compile_NSString_EnumerationOptions_formIntersection",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "56638eb07f30b520e06194043b833292228c7a5bfff471272e3522874bbe99d7"
+}

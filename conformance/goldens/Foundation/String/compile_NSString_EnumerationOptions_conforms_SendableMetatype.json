@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/compile_NSString_EnumerationOptions_conforms_SendableMetatype",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fe3b38306e268bc648ec3956f421c0ca1bf745e1ad40888c125e6f49cfff0308"
+}

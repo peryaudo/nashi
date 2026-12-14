@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/compile_StringTransform_latinToCyrillic",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "53aa406c53828d0371dd79bf526f7e8e470a12ce04e7595bfe2241003605bb48"
+}

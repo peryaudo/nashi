@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/compile_StringTransform_stripCombiningMarks",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "723758aaf8aa5e75db87fe2515d865830a7bc567f6e817b46735dbef0bbb4400"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/compile_StringTransform_toLatin",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f12cf5605f64b498ff5a8fd21d344099a9fd7e59faf8cb1e531432985be1e9ff"
+}

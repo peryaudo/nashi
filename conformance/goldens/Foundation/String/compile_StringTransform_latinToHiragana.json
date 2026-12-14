@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/compile_StringTransform_latinToHiragana",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1b7fb49a321cbf3da1791007e0aa9efaaa368c715f5b6bf80ace27124b12ac13"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/compile_StringTransform_latinToArabic",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "910811987da9752e2a79059729d66ab9ef353f31996270651501ed37fd46d2c3"
+}

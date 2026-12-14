@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/compile_NSString_EnumerationOptions_reverse",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0843a784e90de11dc0d49f0728efb55d59dbfdc5c6e4b7c02860f72a376600b0"
+}

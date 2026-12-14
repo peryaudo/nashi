@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/compile_NSString_EnumerationOptions_formSymmetricDifference",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cbfe9fd7c6c369143fec40789e3e5e22bd5641cdf2e999bfb735e627974ef1d4"
+}

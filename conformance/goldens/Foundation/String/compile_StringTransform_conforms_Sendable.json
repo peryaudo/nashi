@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/compile_StringTransform_conforms_Sendable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cfff782f7555e461b2c43874d182ff5028877e36b59f4e5cdc06e42a0c5c41a0"
+}

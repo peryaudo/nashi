@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/compile_StringTransform_latinToKatakana",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5b694cdad9d616bc2c198a61ddc00e96543dfbcf59302d8d6dbb8deab34a8fdc"
+}

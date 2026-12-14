@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/compile_NSString_EnumerationOptions_conforms_RawRepresentable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0bbe78206fc5701b0cfd5e4ce8e9e1f781381d016b4ecfc1930454e9880de8d9"
+}

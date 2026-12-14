@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/compile_StringTransform_stripDiacritics",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d5ce369e5c5506e6a3daadaa60bd132c1db133a45d89f6df52da7055b43469ce"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/compile_StringTransform_latinToThai",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6c64b8e05a4b86e51e3f5f366add67df1bb1153bb2d96f822b77fba401144b15"
+}

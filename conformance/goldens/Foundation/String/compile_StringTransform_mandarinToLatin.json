@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/compile_StringTransform_mandarinToLatin",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7e6f84ed8e9e0bd0faa1b3ee8bda9dc2f23fae8f9f9513825e61fa6d34d156db"
+}

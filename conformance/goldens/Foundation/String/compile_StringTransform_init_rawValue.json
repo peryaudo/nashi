@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/compile_StringTransform_init_rawValue",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e64358ca0dd04ac66426782a93cc721df285fd3bd59861c1cca0fc6a1ff06277"
+}

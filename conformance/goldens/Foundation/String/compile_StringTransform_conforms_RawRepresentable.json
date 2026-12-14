@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/compile_StringTransform_conforms_RawRepresentable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "740a2d6ecafd4cd44452872b727d82ff217aba9b12e4d59c0349451a1bfe474b"
+}

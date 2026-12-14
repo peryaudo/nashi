@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/compile_StringTransform_toXMLHex",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4cfeea4022e0d88257607fc26c7d1989ea18e378fd9039528dc50606d35816f4"
+}

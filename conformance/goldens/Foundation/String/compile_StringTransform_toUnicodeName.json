@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/compile_StringTransform_toUnicodeName",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "17eeb68b0034e73d9b0ed26d5772e5974f7cb7737f1d7758ef004fe597c246c6"
+}

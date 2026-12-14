@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/compile_StringTransform_fullwidthToHalfwidth",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c2f582b0e3f050cd1c6358ef7c90ea81e381273243a7a7d6c4aa246ef28b39c3"
+}

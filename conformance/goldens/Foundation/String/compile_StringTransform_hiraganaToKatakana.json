@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/compile_StringTransform_hiraganaToKatakana",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5388074849a637a28f9dcdc4a6b5763b88caa88b8d73419dd27ba036d7fb2cf4"
+}
