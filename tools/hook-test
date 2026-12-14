@@ -45,16 +45,17 @@ MONITOR = "harness-monitor"
 MONITOR_DENY = "the harness monitor may only read"
 APPEND_NOTE = "printf '%s\\n' 'the evidence' >> NOTES_FOR_HUMAN.md"
 COMMIT_NOTE = "harness/commit-main NOTES_FOR_HUMAN.md -m 'Record evidence'"
+RECORD_NOTE = "harness/commit-main --append-note 'the evidence' -m 'Record evidence'"
 MONITOR_CASES = [
     (ALLOW, MONITOR, at(bash(command), ROOT), "monitor runs " + command)
     for command in ("tools/dispatch status", "tools/dispatch status --json",
                     "tools/dispatch plan --from harness-monitor 'Repair the cause; see run log:10'",
-                    APPEND_NOTE, "echo 'the evidence' >> NOTES_FOR_HUMAN.md", COMMIT_NOTE)
+                    RECORD_NOTE,)
 ] + [
     (ALLOW, MONITOR, at(tool("Read", file_path="harness/state/dispatch/events.jsonl"), ROOT),
      "monitor reads recorded dispatcher events"),
     (DENY, MONITOR, at(bash(APPEND_NOTE), ITEM), "monitor appends to worktree notes", MONITOR_DENY),
-    (DENY, MONITOR, at(bash(COMMIT_NOTE), ITEM), "monitor commits from a worktree", MONITOR_DENY),
+    (DENY, MONITOR, at(bash(RECORD_NOTE), ITEM), "monitor records notes from a worktree", MONITOR_DENY),
     (DENY, MONITOR, at(tool("Agent", prompt="repair it"), ROOT), "monitor delegates work", MONITOR_DENY),
     (DENY, MONITOR, at(tool("mcp__editor__write", path="notes"), ROOT), "monitor uses a write tool", MONITOR_DENY),
 ] + [
@@ -69,6 +70,9 @@ MONITOR_CASES = [
         "tools/dispatch status > BACKLOG.md", "tools/dispatch status; touch /tmp/nashi",
         'tools/dispatch plan --from harness-monitor "$(touch BACKLOG.md)"',
         "tools/dispatch plan --from harness-monitor 'request' extra",
+        APPEND_NOTE, COMMIT_NOTE, APPEND_NOTE + " && " + COMMIT_NOTE,
+        RECORD_NOTE + " > BACKLOG.md", RECORD_NOTE + " BACKLOG.md",
+        RECORD_NOTE.replace("'the evidence'", '"$(touch BACKLOG.md)"'),
         APPEND_NOTE.replace(">>", ">"), APPEND_NOTE.replace("NOTES_FOR_HUMAN.md", "BACKLOG.md"),
         APPEND_NOTE + " 2> DECISIONS.md", APPEND_NOTE.replace("'the evidence'", '"$USER"'),
         COMMIT_NOTE.replace("NOTES_FOR_HUMAN.md", "NOTES_FOR_HUMAN.md BACKLOG.md"),
@@ -728,16 +732,15 @@ def monitor_notes_cases(env):
         )
         for kind, create, remove in entries:
             create()
-            for command in (APPEND_NOTE, COMMIT_NOTE):
-                # A Claude session can also be identified by the runner's environment.
-                event = at(bash(command), root)
-                proc = subprocess.run([sys.executable, HOOK], input=json.dumps(event),
-                                      env=dict(env, CLAUDE_PROJECT_DIR=root, NASHI_ROLE=MONITOR),
-                                      text=True, capture_output=True)
-                ran += 1
-                if proc.returncode != DENY or MONITOR_DENY not in proc.stderr:
-                    failures += 1
-                    print(f"hook-test: FAIL monitor notes are a {kind}: {command}: {proc.stderr.strip()}")
+            # A Claude session can also be identified by the runner's environment.
+            event = at(bash(RECORD_NOTE), root)
+            proc = subprocess.run([sys.executable, HOOK], input=json.dumps(event),
+                                  env=dict(env, CLAUDE_PROJECT_DIR=root, NASHI_ROLE=MONITOR),
+                                  text=True, capture_output=True)
+            ran += 1
+            if proc.returncode != DENY or MONITOR_DENY not in proc.stderr:
+                failures += 1
+                print(f"hook-test: FAIL monitor notes are a {kind}: {proc.stderr.strip()}")
             remove()
     return ran, failures
 
@@ -754,9 +757,16 @@ def run_cases():
         cases.append(((expected, role, at(event, cwd), name, *reason), dict(env, CLAUDE_PROJECT_DIR=REVIEW_ROOT)))
     with open(os.path.join(REVIEW_ITEM, "NOTES_FOR_HUMAN.md"), "w"):
         pass
-    cases.append(((DENY, MONITOR, at(bash(APPEND_NOTE), REVIEW_ITEM),
-                   "monitor appends when the worktree is its project root", MONITOR_DENY),
+    cases.append(((DENY, MONITOR, at(bash(RECORD_NOTE), REVIEW_ITEM),
+                   "monitor records notes when the worktree is its project root", MONITOR_DENY),
                   dict(env, CLAUDE_PROJECT_DIR=REVIEW_ITEM)))
+    rebase_env = dict(env, NASHI_REBASE_PATHS='["harness/example"]')
+    cases.extend([
+        ((ALLOW, "spec-author", tool("StructuredOutput", summary="paths resolved"),
+          "spec author returns a structured rebase answer"), rebase_env),
+        ((DENY, "spec-author", tool("Agent", prompt="resolve the paths"),
+          "spec author delegates during rebase", "during a rebase resolution"), rebase_env),
+    ])
     for (expected, role, event, name, *reason), case_env in cases:
         # A role is a subagent type and arrives as agent_type; "" is the main session (the supervisor).
         # A subagent's own directory is its item worktree unless the case says otherwise.

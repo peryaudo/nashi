@@ -1177,8 +1177,7 @@ def check_monitor_bash(event):
         return
     if re.fullmatch(r"tools/dispatch plan --from harness-monitor " + MONITOR_LITERAL, raw):
         return
-    if (re.fullmatch(r"(?:echo|printf '%s\\n') " + MONITOR_LITERAL + r" >> NOTES_FOR_HUMAN\.md", raw)
-            or re.fullmatch(r"harness/commit-main NOTES_FOR_HUMAN\.md -m " + MONITOR_LITERAL, raw)):
+    if re.fullmatch(r"harness/commit-main --append-note " + MONITOR_LITERAL + r" -m " + MONITOR_LITERAL, raw):
         try:
             info = os.lstat(os.path.join(ROOT, MONITOR_NOTES))
         except FileNotFoundError:
@@ -1203,10 +1202,10 @@ def main():
         if tool == "Bash":
             check_monitor_bash(event)
             sys.exit(0)
-        if tool not in {"Read", "Grep", "Glob"}:
+        if tool not in {"Read", "Grep", "Glob", "StructuredOutput"}:
             deny(MONITOR_MESSAGE)
     if "NASHI_REBASE_PATHS" in os.environ and tool not in {
-        "Bash", "Read", "Edit", "Write", "MultiEdit", "NotebookEdit",
+        "Bash", "Read", "Edit", "Write", "MultiEdit", "NotebookEdit", "StructuredOutput",
     }:
         deny("during a rebase resolution, use only tools scoped to the assigned paths")
     if tool == "Bash":

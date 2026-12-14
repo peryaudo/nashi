@@ -4616,6 +4616,35 @@ if [ ! -e .git/refused ]; then
 fi
 """, 0o755)
 
+    def test_monitor_note_commit_restores_notes_on_refusal_and_can_retry(self):
+        notes = Path(self.root, "NOTES_FOR_HUMAN.md")
+        write(notes, "existing notes\n")
+        git(self.root, "add", "--", notes.name)
+        git(self.root, "commit", "-m", "track notes", "--", notes.name)
+        self.refuse_once()
+        args = ("harness/commit-main", "--append-note", "evidence\non two lines", "-m", "Record evidence")
+
+        pending = Path(self.root, "pending")
+        write(pending, "unrelated\n")
+        refused = self.dispatcher.tool(*args)
+        self.assertNotEqual(refused.returncode, 0)
+        self.assertIn("commit-main: the root tree is dirty before appending notes", refused.stderr.splitlines())
+        self.assertEqual(notes.read_text(), "existing notes\n")
+        self.assertEqual(git(self.root, "status", "--porcelain"), "?? pending\n")
+        pending.unlink()
+
+        refused = self.dispatcher.tool(*args)
+        self.assertNotEqual(refused.returncode, 0)
+        self.assertIn("refused once", refused.stderr.splitlines())
+        self.assertEqual(notes.read_text(), "existing notes\n")
+        self.assertEqual(git(self.root, "status", "--porcelain"), "")
+
+        committed = self.dispatcher.tool(*args)
+        self.assertEqual(committed.returncode, 0, committed.stderr)
+        self.assertEqual(git(self.root, "diff-tree", "--no-commit-id", "--name-only", "-r", "HEAD"), notes.name + "\n")
+        self.assertEqual(git(self.root, "show", "HEAD:NOTES_FOR_HUMAN.md"), "existing notes\nevidence\non two lines\n")
+        self.assertEqual(git(self.root, "status", "--porcelain"), "")
+
     def assert_repeatable(self, args, expected):
         original = git(self.root, "show", "main:BACKLOG.md")
         self.refuse_once()
