@@ -243,7 +243,7 @@ Left open under PROMPT.md §4.4 (a process item is queued only when a judge is w
   different number words in Marathi. Nashi uses the pinned ICU spell-out
   rules (the Text row of `PROMPT.md` §3 and ADR-0155).
   The target run of `make conform FILTER=Foundation/DateComponentsFormatter`
-  reported 843 of 858 public probes passing. It reported number-word
+  reported 758 of 858 public probes passing. It reported number-word
   differences in these 15 probes under `Foundation/DateComponentsFormatter`:
   - `lists_locale_inventory_spellOut_00`
   - `lists_locale_inventory_spellOut_01`
@@ -260,3 +260,92 @@ Left open under PROMPT.md §4.4 (a process item is queued only when a judge is w
   - `lists_locale_inventory_spellOut_23`
   - `lists_locale_inventory_spellOut_24`
   - `lists_locale_inventory_spellOut_25`
+
+  After removing the oracle-derived brief spacing table, the formatter uses
+  the pinned ICU narrow patterns to guide compaction of short unit labels.
+  The simulator differs on brief spacing in these 85 public probes:
+  - `lists_locale_inventory_00`
+  - `lists_locale_inventory_01`
+  - `lists_locale_inventory_02`
+  - `lists_locale_inventory_03`
+  - `lists_locale_inventory_04`
+  - `lists_locale_inventory_05`
+  - `lists_locale_inventory_06`
+  - `lists_locale_inventory_07`
+  - `lists_locale_inventory_08`
+  - `lists_locale_inventory_10`
+  - `lists_locale_inventory_11`
+  - `lists_locale_inventory_12`
+  - `lists_locale_inventory_14`
+  - `lists_locale_inventory_15`
+  - `lists_locale_inventory_21`
+  - `lists_locale_inventory_22`
+  - `lists_locale_inventory_27`
+  - `lists_locale_inventory_28`
+  - `lists_locale_inventory_29`
+  - `lists_locale_inventory_30`
+  - `lists_locale_inventory_31`
+  - `lists_locale_inventory_brief_01`
+  - `lists_locale_inventory_brief_02`
+  - `lists_locale_inventory_brief_03`
+  - `lists_locale_inventory_brief_04`
+  - `lists_locale_inventory_brief_05`
+  - `lists_locale_inventory_brief_06`
+  - `lists_locale_inventory_brief_07`
+  - `lists_locale_inventory_brief_08`
+  - `lists_locale_inventory_brief_11`
+  - `lists_locale_inventory_brief_12`
+  - `lists_locale_inventory_brief_21`
+  - `lists_locale_inventory_brief_22`
+  - `lists_locale_inventory_brief_27`
+  - `lists_locale_inventory_brief_28`
+  - `lists_locale_inventory_brief_29`
+  - `lists_locale_inventory_brief_30`
+  - `names_brief_languages_1`
+  - `names_brief_languages_2`
+  - `names_brief_languages_3`
+  - `names_brief_languages_4`
+  - `names_brief_languages_5`
+  - `names_brief_languages_6`
+  - `names_brief_locale_inventory_00`
+  - `names_brief_locale_inventory_01`
+  - `names_brief_locale_inventory_02`
+  - `names_brief_locale_inventory_03`
+  - `names_brief_locale_inventory_04`
+  - `names_brief_locale_inventory_05`
+  - `names_brief_locale_inventory_06`
+  - `names_brief_locale_inventory_07`
+  - `names_brief_locale_inventory_08`
+  - `names_brief_locale_inventory_09`
+  - `names_brief_locale_inventory_10`
+  - `names_brief_locale_inventory_11`
+  - `names_brief_locale_inventory_12`
+  - `names_brief_locale_inventory_13`
+  - `names_brief_locale_inventory_14`
+  - `names_brief_locale_inventory_15`
+  - `names_brief_locale_inventory_16`
+  - `names_brief_locale_inventory_17`
+  - `names_brief_locale_inventory_18`
+  - `names_brief_locale_inventory_19`
+  - `names_brief_locale_inventory_20`
+  - `names_brief_locale_inventory_21`
+  - `names_brief_locale_inventory_22`
+  - `names_brief_locale_inventory_23`
+  - `names_brief_locale_inventory_24`
+  - `names_brief_locale_inventory_25`
+  - `names_brief_locale_inventory_26`
+  - `names_brief_locale_inventory_27`
+  - `names_brief_locale_inventory_28`
+  - `names_brief_locale_inventory_29`
+  - `names_brief_locale_inventory_30`
+  - `names_brief_locale_inventory_31`
+  - `names_brief_spacing_arabic`
+  - `names_brief_spacing_filipino`
+  - `names_brief_spacing_hausa`
+  - `names_brief_spacing_irish`
+  - `names_brief_spacing_italian`
+  - `names_brief_spacing_kannada`
+  - `names_brief_spacing_locale_variants`
+  - `names_brief_spacing_tigrinya`
+  - `names_brief_spacing_welsh`
+  - `names_brief_spacing_zulu`
