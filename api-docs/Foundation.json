@@ -73374,6 +73374,30 @@
       "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
       "area": "Foundation/Decimal",
       "compileProbe": "Foundation/Decimal/compile_property_NSLocale_Key_rawValue"
+    },
+    {
+      "name": "FourCharCode",
+      "kind": "typealias",
+      "declaration": "typealias FourCharCode = UInt32",
+      "availability": {
+        "macOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/kernel/fourcharcode",
+      "area": "Foundation/NSDictionary",
+      "compileProbe": "Foundation/NSDictionary/compile_NSDictionary_typealias_FourCharCode"
+    },
+    {
+      "name": "OSType",
+      "kind": "typealias",
+      "declaration": "typealias OSType = FourCharCode",
+      "availability": {
+        "macOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/kernel/ostype",
+      "area": "Foundation/NSDictionary",
+      "compileProbe": "Foundation/NSDictionary/compile_NSDictionary_typealias_OSType"
     }
   ]
 }

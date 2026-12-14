@@ -59,6 +59,8 @@ pages named. The exact URL of each symbol is in `api-docs/Foundation.json` under
 | [En] | https://developer.apple.com/documentation/foundation/nsenumerator (overview) and its pages `allobjects`, `nextobject()`, `makeiterator()`; https://developer.apple.com/documentation/foundation/nsfastenumerationiterator and its page `init(_:)` |
 | [EO] | https://developer.apple.com/documentation/foundation/nsenumerationoptions and its pages `concurrent`, `reverse`, `init(rawvalue:)` |
 | [SO] | https://developer.apple.com/documentation/foundation/nssortoptions and its pages `concurrent`, `stable`, `init(rawvalue:)` |
+| [OST] | https://developer.apple.com/documentation/kernel/ostype (fetched 2026-12-13) |
+| [FCC] | https://developer.apple.com/documentation/kernel/fourcharcode (fetched 2026-12-13) |
 | [SwD] | https://developer.apple.com/documentation/swift/dictionary (section "Bridging Between Dictionary and NSDictionary") |
 | [WFT] | https://developer.apple.com/documentation/swift/working-with-foundation-types (the table of bridged value types, casting with `as`) |
 | [G-Di] | https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/Collections/Articles/Dictionaries.html (archived "Collections Programming Topics", chapter "Dictionaries": fundamentals, mutable dictionaries, sorting, custom keys) |
@@ -362,7 +364,11 @@ the probes themselves are the probe author's stage.
   `fileSystemFileNumber()`, `fileSystemNumber()`, `fileHFSTypeCode()`, `fileHFSCreatorCode()`),
   `nil` (`fileType()`, `fileCreationDate()`, `fileModificationDate()`, `fileOwnerAccountID()`,
   `fileOwnerAccountName()`, `fileGroupOwnerAccountID()`, `fileGroupOwnerAccountName()`) or
-  `false` (`fileExtensionHidden()`, `fileIsImmutable()`, `fileIsAppendOnly()`) [NDm].
+  `false` (`fileExtensionHidden()`, `fileIsImmutable()`, `fileIsAppendOnly()`) [NDm]. The type
+  of the two HFS accessors, `OSType`, is another name of `FourCharCode` [OST], an unsigned
+  integer of the C type `unsigned int` [FCC], which Swift calls `UInt32`. Both pages list
+  macOS alone, so the two `api-docs` entries state no iOS availability; that iOS source can
+  name the types is what their compile probes (`compile_NSDictionary_typealias_*`) ask.
 
 ### Bridging
 
@@ -991,8 +997,8 @@ is stated as a property of the receiver and the inputs, and the probes named bou
 
 What the probe files of the area hold; nothing here is a statement about Apple's behavior.
 
-- Public probes are in `conformance/probes/Foundation/NSDictionary/`: the 145 compile probes the
-  `api-docs` entries name, and 336 probes of the items above. Each probe's name begins with the
+- Public probes are in `conformance/probes/Foundation/NSDictionary/`: the 147 compile probes the
+  `api-docs` entries name, and 337 probes of the items above. Each probe's name begins with the
   item it observes in lower case (`c1_`, `t2_`), and each case of an item that a section above
   lists has its own probe; every item of "Unspecified" has at least one public probe
   (`nashi-probe-author.md` R59), except the cases the oracle's first run answered without a golden:
@@ -1000,8 +1006,8 @@ What the probe files of the area hold; nothing here is a statement about Apple's
   calls of C9, L4 and O2 that ended the process ("Ended the process"), whose probes were removed; O2
   is bounded by `k5_nsenumerator_init`. The other calls marked "May end the process" are each alone
   in a public probe.
-- The holdout, in `conformance/holdout/Foundation/NSDictionary/`, holds 125 probes (20.6% of
-  606): 40 compile probes that reach a declaration in another form than its public compile probe, and
+- The holdout, in `conformance/holdout/Foundation/NSDictionary/`, holds 125 probes (20.5% of
+  609): 40 compile probes that reach a declaration in another form than its public compile probe, and
   85 probes of the groups K (2), C (6), L (6), Y (4), V (2), A (2), E (7), S (4), M (9), Q (6),
   B (7), T (12), F (14), R (2), O (1) and X (1). Each holdout probe has a public probe that
   observes the same case of the same item with other inputs (`nashi-probe-author.md` R60); no item
@@ -1010,7 +1016,14 @@ What the probe files of the area hold; nothing here is a statement about Apple's
 ## Target implementation
 
 The compile probe `compile_NSMutableDictionary_init_contentsOf` reaches the inherited
-convenience initializer on the target. The two HFS accessors return `UInt32` on the target.
-Their compile probes spell that type `OSType`, which has no declaration entry in
-`api-docs/Foundation.json`. The NSNumber unit test asserts that the class has no
-`compare:` selector, contrary to the selector used successfully in `s4_selector_numbers`.
+convenience initializer on the target.
+
+- **HFS codes.** The two HFS accessors return `UInt32` on the target. Their `api-docs`
+  declarations and compile probes spell the type `OSType`, so the target declares `OSType` and
+  `FourCharCode` as their entries do (D41).
+- **`compare:` of `NSNumber`.** `keysSortedByValue(using:)` with
+  `#selector(NSNumber.compare(_:))` works on the simulator (golden of `s4_selector_numbers`), so
+  an `NSNumber` answers that selector on the target too; `s4_selector_numbers_responds` asks the
+  same of `responds(to:)`. A check that requires the selector to be absent states the target's
+  present limitation (the selector table of `Foundation/NSNumber`), not Apple's behavior, and
+  the golden decides (PROMPT.md §3): the code and that expectation change, never the probe.
