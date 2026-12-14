@@ -15,7 +15,7 @@ open class Bundle: NSObject {
 
         init(root: String, executable: String? = nil) {
             self.root = root
-            let candidate = root + "/Contents"
+            let candidate = Bundle.child("Contents", of: root)
             self.contents = Bundle.isDirectory(candidate) ? candidate : nil
             self.executable = executable
         }
@@ -31,7 +31,7 @@ open class Bundle: NSObject {
 
     private init(location: Location, identifier: String? = nil) {
         self.location = location
-        var info = Self.readDictionary(location.metadata + "/Info.plist") ?? [:]
+        var info = Self.readDictionary(Self.child("Info.plist", of: location.metadata)) ?? [:]
         if let identifier, info["CFBundleIdentifier"] == nil {
             info["CFBundleIdentifier"] = identifier
         }
@@ -126,13 +126,13 @@ open class Bundle: NSObject {
 
     open var resourcePath: String? { location.resources }
     open var resourceURL: URL? { resourcePath.map(Self.directoryURL) }
-    open var privateFrameworksPath: String? { location.metadata + "/Frameworks" }
+    open var privateFrameworksPath: String? { Self.child("Frameworks", of: location.metadata) }
     open var privateFrameworksURL: URL? { privateFrameworksPath.map(Self.directoryURL) }
-    open var sharedFrameworksPath: String? { location.metadata + "/SharedFrameworks" }
+    open var sharedFrameworksPath: String? { Self.child("SharedFrameworks", of: location.metadata) }
     open var sharedFrameworksURL: URL? { sharedFrameworksPath.map(Self.directoryURL) }
-    open var sharedSupportPath: String? { location.metadata + "/SharedSupport" }
+    open var sharedSupportPath: String? { Self.child("SharedSupport", of: location.metadata) }
     open var sharedSupportURL: URL? { sharedSupportPath.map(Self.directoryURL) }
-    open var builtInPlugInsPath: String? { location.metadata + "/PlugIns" }
+    open var builtInPlugInsPath: String? { Self.child("PlugIns", of: location.metadata) }
     open var builtInPlugInsURL: URL? { builtInPlugInsPath.map(Self.directoryURL) }
 
     open var executablePath: String? {
@@ -146,12 +146,16 @@ open class Bundle: NSObject {
     open func path(forAuxiliaryExecutable executableName: String) -> String? {
         guard !executableName.isEmpty, !executableName.hasPrefix("/"),
               Self.isRelativeResourcePath(executableName) else { return nil }
-        let path = location.executables + "/" + executableName
+        let path = Self.child(executableName, of: location.executables)
         return Self.isRegularFile(path) ? path : nil
     }
 
     open func url(forAuxiliaryExecutable executableName: String) -> URL? {
         path(forAuxiliaryExecutable: executableName).map { URL(fileURLWithPath: $0, isDirectory: false) }
+    }
+
+    private static func child(_ name: String, of path: String) -> String {
+        path == "/" ? "/" + name : path + "/" + name
     }
 
     private static func directoryURL(_ path: String) -> URL {
@@ -188,7 +192,6 @@ open class Bundle: NSObject {
         guard Self.isRelativeResourcePath(subpath) else { return [] }
         var suffix = subpath
         while suffix.hasSuffix("/") { suffix.removeLast() }
-        if !suffix.isEmpty { suffix = "/" + suffix }
 
         let languages: [String]
         switch language {
@@ -206,8 +209,8 @@ open class Bundle: NSObject {
         let localized = languages.filter {
             !$0.isEmpty && !$0.contains("/") && seen.insert($0).inserted
         }
-        return ([location.resources] + localized.map { location.resources + "/" + $0 + ".lproj" })
-            .map { $0 + suffix }
+        return ([location.resources] + localized.map { Self.child($0 + ".lproj", of: location.resources) })
+            .map { suffix.isEmpty ? $0 : Self.child(suffix, of: $0) }
     }
 
     private static func directoryEntries(_ path: String) -> [String] {
@@ -248,7 +251,7 @@ open class Bundle: NSObject {
         guard !name.hasPrefix("/"), Self.isRelativeResourcePath(name) else { return nil }
         let relative = ext.isEmpty ? name : name + "." + ext
         for directory in directories {
-            let candidate = directory + "/" + relative
+            let candidate = Self.child(relative, of: directory)
             if FileManager.default.fileExists(atPath: candidate) { return candidate }
         }
         return nil
@@ -257,7 +260,7 @@ open class Bundle: NSObject {
     private func firstResource(withExtension ext: String, in directories: [String]) -> String? {
         for directory in directories {
             if let name = Self.directoryEntries(directory).first(where: { $0.hasSuffix("." + ext) }) {
-                return directory + "/" + name
+                return Self.child(name, of: directory)
             }
         }
         return nil
@@ -270,7 +273,7 @@ open class Bundle: NSObject {
         return searchDirectories(subpath, language: language).flatMap { directory in
             Self.directoryEntries(directory).compactMap { name in
                 guard ext.isEmpty || name.hasSuffix("." + ext), seen.insert(name).inserted else { return nil }
-                return directory + "/" + name
+                return Self.child(name, of: directory)
             }
         }
     }
