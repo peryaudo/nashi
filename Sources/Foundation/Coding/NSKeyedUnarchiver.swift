@@ -21,7 +21,6 @@ open class NSKeyedUnarchiver: NSCoder {
     private var scope: DecodingScope
     private var decoded: [Int: Result<AnyObject, any Error>] = [:]
     private var allowed: [AnyClass]?
-    private var admitsFoundationSuperclasses = false
     // NotificationCenter C1/C3: the initial secure default can be changed before reading.
     // Once explicitly enabled or used, secure coding stays on (NSCoding D28).
     private var securitySetting: Bool?
@@ -223,13 +222,18 @@ open class NSKeyedUnarchiver: NSCoder {
             }
             current = class_getSuperclass(type)
         }
-        // NSCoding.md D30 and NSAttributedString.md W12. Convenience reads
-        // also admit the direct Foundation superclass of an allowed Foundation class.
-        guard admitsFoundationSuperclasses, let foundation = class_getImageName(NSKeyedUnarchiver.self),
+        // NSCoding.md D8/D30 and NSAttributedString.md W12. A Foundation
+        // mutable counterpart admits its immutable base, unlike other subclasses.
+        let name = String(cString: class_getName(cls))
+        guard name.hasPrefix("NS"), !name.hasPrefix("NSMutable"),
+              let foundation = class_getImageName(NSKeyedUnarchiver.self),
               let image = class_getImageName(cls), String(cString: image) == String(cString: foundation)
         else { return false }
+        let mutableName = "NSMutable" + name.dropFirst(2)
         return allowed.contains { candidate in
-            guard class_getSuperclass(candidate) == cls, let image = class_getImageName(candidate)
+            guard class_getSuperclass(candidate) == cls,
+                  String(cString: class_getName(candidate)) == mutableName,
+                  let image = class_getImageName(candidate)
             else { return false }
             return String(cString: image) == String(cString: foundation)
         }
@@ -366,10 +370,7 @@ extension NSKeyedUnarchiver {
     }
 
     @nonobjc public static func unarchivedObject(ofClasses classes: [AnyClass], from data: Data) throws -> Any? {
-        try readRoot(data) { reader, key in
-            reader.admitsFoundationSuperclasses = true
-            return reader.decodeObject(of: classes, forKey: key)
-        }
+        try readRoot(data) { $0.decodeObject(of: classes, forKey: $1) }
     }
 
     public class func unarchivedObject(ofClasses classes: Set<AnyHashable>, from data: Data) throws -> Any {

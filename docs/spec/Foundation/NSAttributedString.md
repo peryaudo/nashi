@@ -806,29 +806,31 @@ decodes unchanged when the class list names NSArray and NSMutableAttributedStrin
 `w12_reverse_admission_custom_superclass` rejects the app-defined superclass
 when only its secure subclass is listed, with Cocoa error 4864.
 
-The target admits a Foundation class through its direct Foundation subclass in
-the supplied class list during the secure object convenience reads, including
-nested values. It checks secure-coding support on the decoded class, and the
-generic overload casts the decoded object to its result type. See [NSC] D30
-and its oracle notes.
+### W12 admission scope
 
-### W12 admission scope pending oracle observation
+Direct secure keyed reads from an unarchiver created with `init(forReadingFrom:)`
+also admitted immutable attributed strings and arrays with only the respective
+mutable counterpart named for the value. That held for the root and for a value
+read inside a custom object's `init(coder:)`. The roots, enclosing objects and
+members decoded without error, and the recorded values remained equal and
+immutable. See `w12_admission_scope_manual_*`.
 
-The `w12_admission_scope_manual_*` probes use a secure unarchiver created with
-`init(forReadingFrom:)` and set its failure policy to `.setErrorAndReturn`.
-They read immutable attributed strings and arrays with their mutable counterpart
-as the sole allowed class, both at the root and inside a probe-owned secure
-class's `init(coder:)`. The result and the unarchiver's error distinguish admission
-during convenience reads from admission through direct keyed reads. The nested
-probes also record whether the enclosing object and its member decode.
+Listing NSCountedSet alone rejected both an NSMutableSet archive and an NSSet
+archive with Cocoa error 4864. The first is one superclass link away and the
+second is two links away. See `w12_admission_scope_counted_set_one_link` and
+`w12_admission_scope_counted_set_two_links`.
 
-The `w12_admission_scope_counted_set_*` probes name only NSCountedSet in
-the convenience read. Reading an NSSet archive tests reverse admission over
-two superclass links ([NSC], Y16). Reading an NSMutableSet archive tests one
-link outside an immutable and mutable class pair. Each probe records the returned class and
-equality with the original, nil, or the error domain and code.
+The target uses the same allowed-class check for direct and convenience reads.
+An allowed Foundation class whose name is the `NSMutable` counterpart of its
+direct `NS` superclass can admit that superclass. The decoded class must support
+secure coding, and the generic overload casts the result to its Swift type.
+See [NSC] D8 and D30.
 
 ### Not probed
+
+- Mutable counterpart admission for Foundation class pairs beyond those observed
+  in W12. Repeat the mutable-only class-list read with an immutable NSOrderedSet
+  archive and NSMutableOrderedSet named.
 - Unkeyed coding: iOS gives no public sequential archiver for a probe to pass, so a call of
   `encode(with:)` on a coder that does not allow keyed coding has no input. [SCF] ends the process
   there; nothing is known of iOS.
@@ -875,8 +877,8 @@ equality with the original, nil, or the error domain and code.
 ### Linux results
 
 `make conform FILTER=Foundation/NSAttributedString` reported
-`Foundation/NSAttributedString: public 432/436 PASS (4 QUARANTINED)` on the Nashi target.
-All 84 W1–W15 probes passed, including the additional W12 class-admission cases. The targeted
+`Foundation/NSAttributedString: public 438/442 PASS (4 QUARANTINED)` on the Nashi target.
+All 90 W1–W15 probes passed, including the W12 admission-scope cases. The targeted
 `AttributedStringTests` also passed, including
 checks of a split high surrogate before and after a secure binary round trip and of a
 base-typed array class argument carrying the mutable metatype.
@@ -929,7 +931,7 @@ item (`u27`) means every probe whose name begins with it.
 What the probe files of the area hold; nothing here is a statement about Apple's behavior.
 
 - Public probes are in `conformance/probes/Foundation/NSAttributedString/`: 77 compile probes,
-  271 earlier behavior probes and 88 archiving probes, four of them quarantined. Behavior probe
+  271 earlier behavior probes and 94 archiving probes, four of them quarantined. Behavior probe
   names begin with the item
   they observe in lower case (`c1_`, `u27_`); the enumeration probes `e3_reverse_*` also
   observe U18 and `e3_default_joins_*` U19. By group: C (16), S (8), A (13), L (10), E (13),
