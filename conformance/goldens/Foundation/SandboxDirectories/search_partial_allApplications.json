@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/SandboxDirectories/search_partial_allApplications",
+  "records": [
+    {
+      "key": "localSystemExpanded",
+      "kind": "value",
+      "value": ["OUT:/Applications", "OUT:/Applications/Utilities", "OUT:/Developer/Applications", "OUT:/Applications/Demos", "OUT:/System/Cryptexes/App/System/Applications", "OUT:/System/Cryptexes/App/System/Applications/Utilities", "OUT:/System/Cryptexes/App/System/Developer/Applications", "OUT:/System/Cryptexes/App/System/Applications/Demos"]
+    },
+    {
+      "key": "localSystemLiteral",
+      "kind": "value",
+      "value": ["OUT:/Applications", "OUT:/Applications/Utilities", "OUT:/Developer/Applications", "OUT:/Applications/Demos", "OUT:/System/Cryptexes/App/System/Applications", "OUT:/System/Cryptexes/App/System/Applications/Utilities", "OUT:/System/Cryptexes/App/System/Developer/Applications", "OUT:/System/Cryptexes/App/System/Applications/Demos"]
+    },
+    {
+      "key": "localSystemMatchesURL",
+      "kind": "value",
+      "value": [true, true, true, true, true, true, true, true]
+    },
+    {
+      "key": "userNetworkExpanded",
+      "kind": "value",
+      "value": ["~H/Applications", "~H/Applications/Utilities", "~H/Developer/Applications", "~H/Applications/Demos", "OUT:/Network/Applications", "OUT:/Network/Applications/Utilities", "OUT:/Network/Developer/Applications", "OUT:/Network/Applications/Demos"]
+    },
+    {
+      "key": "userNetworkLiteral",
+      "kind": "value",
+      "value": ["~/Applications", "~/Applications/Utilities", "~/Developer/Applications", "~/Applications/Demos", "OUT:/Network/Applications", "OUT:/Network/Applications/Utilities", "OUT:/Network/Developer/Applications", "OUT:/Network/Applications/Demos"]
+    },
+    {
+      "key": "userNetworkMatchesURL",
+      "kind": "value",
+      "value": [true, true, true, true, true, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dff2e2dcc952fa266d4b5a8c5a6775a775722b9961e8ceab04d0536092ade2ed"
+}

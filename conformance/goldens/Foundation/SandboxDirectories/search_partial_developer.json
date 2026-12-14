@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/SandboxDirectories/search_partial_developer",
+  "records": [
+    {
+      "key": "localSystemExpanded",
+      "kind": "value",
+      "value": ["OUT:/Developer"]
+    },
+    {
+      "key": "localSystemLiteral",
+      "kind": "value",
+      "value": ["OUT:/Developer"]
+    },
+    {
+      "key": "localSystemMatchesURL",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "userNetworkExpanded",
+      "kind": "value",
+      "value": ["~H/Developer", "OUT:/Network/Developer"]
+    },
+    {
+      "key": "userNetworkLiteral",
+      "kind": "value",
+      "value": ["~/Developer", "OUT:/Network/Developer"]
+    },
+    {
+      "key": "userNetworkMatchesURL",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d48d3666f3f66223ada3b849ea4eceac803cd523c4f96a5152d3cd768cc4fa49"
+}

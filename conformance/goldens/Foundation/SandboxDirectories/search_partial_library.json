@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/SandboxDirectories/search_partial_library",
+  "records": [
+    {
+      "key": "localSystemExpanded",
+      "kind": "value",
+      "value": ["OUT:/Library", "OUT:/System/Library", "OUT:/System/Cryptexes/App/System/Library"]
+    },
+    {
+      "key": "localSystemLiteral",
+      "kind": "value",
+      "value": ["OUT:/Library", "OUT:/System/Library", "OUT:/System/Cryptexes/App/System/Library"]
+    },
+    {
+      "key": "localSystemMatchesURL",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "userNetworkExpanded",
+      "kind": "value",
+      "value": ["~H/Library", "OUT:/Network/Library"]
+    },
+    {
+      "key": "userNetworkLiteral",
+      "kind": "value",
+      "value": ["~/Library", "OUT:/Network/Library"]
+    },
+    {
+      "key": "userNetworkMatchesURL",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dda76ca99559fde6d9b2b7ee661551e5a18b3bbd51282803ea39a1511d183a4a"
+}

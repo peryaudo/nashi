@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/SandboxDirectories/search_partial_application",
+  "records": [
+    {
+      "key": "localSystemExpanded",
+      "kind": "value",
+      "value": ["OUT:/Applications", "OUT:/System/Cryptexes/App/System/Applications"]
+    },
+    {
+      "key": "localSystemLiteral",
+      "kind": "value",
+      "value": ["OUT:/Applications", "OUT:/System/Cryptexes/App/System/Applications"]
+    },
+    {
+      "key": "localSystemMatchesURL",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "userNetworkExpanded",
+      "kind": "value",
+      "value": ["~H/Applications", "OUT:/Network/Applications"]
+    },
+    {
+      "key": "userNetworkLiteral",
+      "kind": "value",
+      "value": ["~/Applications", "OUT:/Network/Applications"]
+    },
+    {
+      "key": "userNetworkMatchesURL",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a3cc91b564be5be735f5012e71ec8bf3d6449308c4ffb85835af753d17f3af68"
+}

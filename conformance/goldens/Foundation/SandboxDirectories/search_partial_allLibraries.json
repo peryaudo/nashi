@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/SandboxDirectories/search_partial_allLibraries",
+  "records": [
+    {
+      "key": "localSystemExpanded",
+      "kind": "value",
+      "value": ["OUT:/Library", "OUT:/Developer", "OUT:/System/Library", "OUT:/Developer", "OUT:/System/Cryptexes/App/System/Library", "OUT:/System/Cryptexes/App/System/Developer"]
+    },
+    {
+      "key": "localSystemLiteral",
+      "kind": "value",
+      "value": ["OUT:/Library", "OUT:/Developer", "OUT:/System/Library", "OUT:/Developer", "OUT:/System/Cryptexes/App/System/Library", "OUT:/System/Cryptexes/App/System/Developer"]
+    },
+    {
+      "key": "localSystemMatchesURL",
+      "kind": "value",
+      "value": [true, true, true, true, true, true]
+    },
+    {
+      "key": "userNetworkExpanded",
+      "kind": "value",
+      "value": ["~H/Library", "~H/Developer", "OUT:/Network/Library", "OUT:/Network/Developer"]
+    },
+    {
+      "key": "userNetworkLiteral",
+      "kind": "value",
+      "value": ["~/Library", "~/Developer", "OUT:/Network/Library", "OUT:/Network/Developer"]
+    },
+    {
+      "key": "userNetworkMatchesURL",
+      "kind": "value",
+      "value": [true, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "37746170b7c9ab09712c53df9556002c5d907c43331a44d212cf483d1d46d72d"
+}

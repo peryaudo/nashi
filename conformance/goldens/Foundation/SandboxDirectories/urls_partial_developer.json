@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/SandboxDirectories/urls_partial_developer",
+  "records": [
+    {
+      "key": "localSystemCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "localSystem",
+      "kind": "value",
+      "value": [
+        {
+          "hasDirectoryPath": true,
+          "isFileURL": true,
+          "matchesFileURLSpelling": true,
+          "path": "OUT:/Developer"
+        }
+      ]
+    },
+    {
+      "key": "userNetworkCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "userNetwork",
+      "kind": "value",
+      "value": [
+        {
+          "hasDirectoryPath": true,
+          "isFileURL": true,
+          "matchesFileURLSpelling": true,
+          "path": "~H/Developer"
+        },
+        {
+          "hasDirectoryPath": true,
+          "isFileURL": true,
+          "matchesFileURLSpelling": true,
+          "path": "OUT:/Network/Developer"
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c648b0d0144eb0dfb4a565871bf34e4fe410e0cf72e80fbb9e2be9be9e9b5319"
+}

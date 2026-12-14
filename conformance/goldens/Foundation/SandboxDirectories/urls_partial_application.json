@@ -1,0 +1,54 @@
+{
+  "probe": "Foundation/SandboxDirectories/urls_partial_application",
+  "records": [
+    {
+      "key": "localSystemCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "localSystem",
+      "kind": "value",
+      "value": [
+        {
+          "hasDirectoryPath": true,
+          "isFileURL": true,
+          "matchesFileURLSpelling": true,
+          "path": "OUT:/Applications"
+        },
+        {
+          "hasDirectoryPath": true,
+          "isFileURL": true,
+          "matchesFileURLSpelling": true,
+          "path": "OUT:/System/Cryptexes/App/System/Applications"
+        }
+      ]
+    },
+    {
+      "key": "userNetworkCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "userNetwork",
+      "kind": "value",
+      "value": [
+        {
+          "hasDirectoryPath": true,
+          "isFileURL": true,
+          "matchesFileURLSpelling": true,
+          "path": "~H/Applications"
+        },
+        {
+          "hasDirectoryPath": true,
+          "isFileURL": true,
+          "matchesFileURLSpelling": true,
+          "path": "OUT:/Network/Applications"
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "18a1af7a2534188db07071dabb093ba841d825e67e8a3e774f75050cdbe5795d"
+}

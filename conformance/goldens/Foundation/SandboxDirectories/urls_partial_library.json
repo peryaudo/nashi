@@ -1,0 +1,60 @@
+{
+  "probe": "Foundation/SandboxDirectories/urls_partial_library",
+  "records": [
+    {
+      "key": "localSystemCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "localSystem",
+      "kind": "value",
+      "value": [
+        {
+          "hasDirectoryPath": true,
+          "isFileURL": true,
+          "matchesFileURLSpelling": true,
+          "path": "OUT:/Library"
+        },
+        {
+          "hasDirectoryPath": true,
+          "isFileURL": true,
+          "matchesFileURLSpelling": true,
+          "path": "OUT:/System/Library"
+        },
+        {
+          "hasDirectoryPath": true,
+          "isFileURL": true,
+          "matchesFileURLSpelling": true,
+          "path": "OUT:/System/Cryptexes/App/System/Library"
+        }
+      ]
+    },
+    {
+      "key": "userNetworkCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "userNetwork",
+      "kind": "value",
+      "value": [
+        {
+          "hasDirectoryPath": true,
+          "isFileURL": true,
+          "matchesFileURLSpelling": true,
+          "path": "~H/Library"
+        },
+        {
+          "hasDirectoryPath": true,
+          "isFileURL": true,
+          "matchesFileURLSpelling": true,
+          "path": "OUT:/Network/Library"
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "80fc404d7cfeb950ada150f21761548931ff128e545d9374f41bf81959bf0d0a"
+}
