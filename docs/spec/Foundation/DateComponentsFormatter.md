@@ -566,10 +566,10 @@ retain both units, and the exact month boundaries retain `1mo` and
   produces it. Numbering-system overrides would
   distinguish number symbols from unit-label fallback, including the grouping
   separator for `fr_CH` and the Fulah regions.
-- The mixed positional list separators when dropping zeros leaves a gap
-  among the displayed calendar units. For example, use a Bulgarian calendar
-  with month through minute allowed, drop the middle zero, and compare a
-  nonzero month and day followed by a clock with the same two labels alone.
+- Pending oracle observation: `positional_bulgarian_dropped_week` compares
+  the Bulgarian month and day labels with and without a following clock
+  after dropping a zero week. The holdout covers the same comparison with
+  different amounts.
 - Spell-out number words where the simulator's differ from pinned ICU's. The
   `lists_locale_inventory_spellOut_*` goldens record, at counts one through
   three, lunar day names in Bengali, Kannada, Malayalam, Odia, Telugu, Punjabi
