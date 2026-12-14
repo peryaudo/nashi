@@ -140,7 +140,8 @@ Of the row CFPropertyList, the codec of property lists:
 In `Sources/Foundation/String/`, what the Swift files here use: `StringComparison.swift` (the code
 units of a text, the properties of characters, the options), `StringClusters.swift` (the categories
 of characters, the sequences of pictographs), `StringCase.swift` (case mappings and categories
-for capitalizing and final sigma), `StringUnicodeData.swift` and
+for characters that are passed over), `StringCaseTables.swift` (the oracle's cased-letter set),
+`StringUnicodeData.swift` and
 `StringWidth.swift`. `Sources/Foundation/Bridge/Collections.h` declares the functions of
 `CFStringHash.m`, which `NSString.m` and `StandardLibrary.m` beside it call.
 

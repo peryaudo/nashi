@@ -79,14 +79,3 @@ func isPassedOverForCase(_ value: UInt32) -> Bool {
         return value == 0x0027 || value == 0x2019
     }
 }
-
-func isCasedLetter(_ value: UInt32) -> Bool {
-    guard let scalar = assignedScalar(value) else { return false }
-    switch scalar.properties.generalCategory {
-    case .uppercaseLetter, .lowercaseLetter, .titlecaseLetter:
-        return true
-    default:
-        // The simulator treats U+0295 as cased in context (NSString.md A11, A29).
-        return value == 0x0295
-    }
-}

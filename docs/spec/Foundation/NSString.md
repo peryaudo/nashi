@@ -298,9 +298,9 @@ without a selector is not reachable from Objective-C and a subclass cannot overr
   `StringEncodingTables.swift` (the lossy ASCII spellings from A5), `StringComparison.swift`
   with `StringWidth.swift`
   (its table is `ThirdParty/ucd/Sources/Foundation/HalfwidthFullwidthForms.swift`),
-  `StringClusters.swift`, `StringCase.swift` (case mappings and the Unicode category predicates
-  for A11 and A29), `StringNumbers.swift`,
-  `StringPaths.swift` (`path(withComponents:)` and `isAbsolutePath`; the other path members are in
+  `StringClusters.swift`, `StringCase.swift` (case mappings and the categories of characters
+  passed over for case), `StringCaseTables.swift` (cased letters from A11 and A29),
+  `StringNumbers.swift`, `StringPaths.swift` (`path(withComponents:)` and `isAbsolutePath`; the other path members are in
   `ThirdParty/swift-foundation/Sources/Foundation/PathStrings.swift`). What is adapted from Apple's
   CoreFoundation is in
   `ThirdParty/swift-corelibs-foundation/Sources/Foundation/`: `CFStringComparison.swift`,
@@ -345,7 +345,7 @@ for the characters version 16.0 of the Unicode Character Database assigns; a lat
 is unassigned (O-U, A32). CoreFoundation reads its own tables of character properties, which are data files of the
 system; where one of them differs from the standard library's property the goldens show it
 only for the characters they hold (N18). Capitalizing and final sigma use the standard library's
-general categories and the simulator's word rules (O-S).
+general categories for characters that are passed over and the recorded set for cased letters (O-S).
 
 - `Sources/Foundation/String/NSStringAdditions.swift` (ADR-0142): `NSRange.init(_:in:)` and
   `NSString.localizedStringWithFormat(_:_:)`, both without a selector. Range conversion uses
@@ -2131,13 +2131,16 @@ the item names unless stated.
     scalars: the second answer), and the characters that are passed over (2734 scalars: the
     first answer without the second). A character that is passed over and stands first, before
     the sigma, leaves it final: the search backwards that meets nothing else does not refuse,
-    which is what `CFUniCharGetConditionalCaseMappingFlags` does. `StringCase.swift` gets
-    the sets from the standard library's general categories for scalars assigned on the target
-    (N28): Lu, Ll and Lt are cased, and Mn, Me, Cf, Lm and Sk are passed over, as are U+0027
-    and U+2019. U+0295 is cased on the simulator even though the toolchain puts it in Lo.
-    In `a11_capitalized_c_b_0000_to_3FFF` it keeps the following `b` lowercase, and in
-    `a29_lowercased_A_sigma_c_0000_to_3FFF` it prevents the preceding sigma from taking its
-    final form. The two predicates match the previous sets on every Unicode code point.
+    which is what `CFUniCharGetConditionalCaseMappingFlags` does. `StringCase.swift` uses
+    the standard library's general categories Mn, Me, Cf, Lm and Sk for assigned scalars
+    (N28), plus U+0027 and U+2019, to decide what is passed over. This predicate matches the
+    previous set across all Unicode code points. The whole cased-letter set remains in
+    `StringCaseTables.swift`. Swift puts U+0295 in Lo, so using only Lu, Ll and Lt would
+    capitalize the following `b` in `a11_capitalized_a_c_b_0000_to_3FFF` and
+    `a11_capitalized_c_b_0000_to_3FFF`. It would give nonfinal sigma in
+    `a29_lowercased_A_c_sigma_0000_to_3FFF` and `a29_lowercased_c_sigma_0000_to_3FFF`,
+    and final sigma in `a29_lowercased_A_sigma_c_0000_to_3FFF`. The protected goldens record
+    the opposite results for U+0295.
 - O-U. What A30 to A33 recorded (fourth run).
   - A30. `init(string:)` of a `String` built from scalars at run time drops one U+FEFF that
     begins it at every size asked: the mark alone gives length 0 and no `NSMutableString`;
@@ -2350,7 +2353,8 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
 - N19. The characters that capitalizing and the final sigma pass over, and the cased letters,
   outside the ranges the sweeps of A11 and A29 hold (O-S): the planes from U+20000 to U+DFFFF,
   U+E1000 to U+10FFFF, and a surrogate without its partner. The standard library categories
-  put the assigned scalars outside both sets, and a lone surrogate has no scalar property.
+  put the assigned scalars outside the passed-over set, and a lone surrogate has no scalar
+  property. The recorded cased-letter set contains none of these inputs.
   Inputs: the five forms of A11 and A29 over those ranges, and with U+D800 and U+DC00
   as `c` through `init(characters:length:)`. Whether a character can be in both sets is not
   observable through the two members: the functions ask for the second set only where the

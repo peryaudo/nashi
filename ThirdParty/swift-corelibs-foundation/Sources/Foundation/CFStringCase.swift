@@ -9,7 +9,8 @@
 // `CFUniCharGetConditionalCaseMappingFlags` of `Sources/CoreFoundation/CFUniChar.c` and
 // `CFStringCapitalize` of `Sources/CoreFoundation/CFString.c`. Changed by Nashi: written in Swift,
 // without a locale and the path for text of eight bits; the mappings of characters come from
-// Nashi's StringCase.swift, as do the Unicode category predicates. The oracle's answers are in
+// Nashi's StringCase.swift, as does the predicate for characters that are passed over.
+// StringCaseTables.swift has the recorded cased-letter set. The oracle's answers are in
 // docs/spec/Foundation/NSString.md (O-T, A11, A29).
 
 /// Whether the capital sigma at `index` ends a word: it is not the first character, the nearest
