@@ -68,17 +68,18 @@ open class URLProtocol: NSObject {
 
     open class func canonicalRequest(for request: URLRequest) -> URLRequest {
         precondition(self == URLProtocol.self, "Subclass must override canonicalRequest(for:)")
+        guard let scheme = request.url?.scheme?.lowercased(), scheme == "http" || scheme == "https"
+        else { return request }
+
         var canonical = request
         canonical.disableHTTPPipelining()
-        if let scheme = request.url?.scheme?.lowercased(), scheme == "http" || scheme == "https" {
-            for (field, value) in [
-                ("Accept", "*/*"), ("Accept-Encoding", "gzip, deflate, br"),
-            ] where canonical.value(forHTTPHeaderField: field) == nil {
-                canonical.setValue(value, forHTTPHeaderField: field)
-            }
-            if canonical.value(forHTTPHeaderField: "Accept-Language") == nil {
-                canonical.setValue(preferredLanguageHeader, forHTTPHeaderField: "Accept-Language")
-            }
+        for (field, value) in [
+            ("Accept", "*/*"), ("Accept-Encoding", "gzip, deflate, br"),
+        ] where canonical.value(forHTTPHeaderField: field) == nil {
+            canonical.setValue(value, forHTTPHeaderField: field)
+        }
+        if canonical.value(forHTTPHeaderField: "Accept-Language") == nil {
+            canonical.setValue(preferredLanguageHeader, forHTTPHeaderField: "Accept-Language")
         }
         return canonical
     }
@@ -97,18 +98,21 @@ open class URLProtocol: NSObject {
     }
 
     open class func requestIsCacheEquivalent(_ a: URLRequest, to b: URLRequest) -> Bool {
-        cacheURL(a.url) == cacheURL(b.url)
+        guard let first = a.url, let second = b.url else { return false }
+        return cacheURLKey(first) == cacheURLKey(second)
     }
 
-    private static func cacheURL(_ url: URL?) -> URL? {
-        guard let url, var components = URLComponents(url: url, resolvingAgainstBaseURL: true)
-        else { return url }
+    private static func cacheURLKey(_ url: URL) -> String {
+        guard var components = URLComponents(url: url, resolvingAgainstBaseURL: true)
+        else { return url.absoluteString }
+        // Assigning the scheme can re-encode the host.
+        let host = components.encodedHost?.lowercased()
         components.scheme = components.scheme?.lowercased()
-        components.percentEncodedHost = components.percentEncodedHost?.lowercased()
+        components.encodedHost = host
         if components.percentEncodedPath.isEmpty, components.scheme == "http" || components.scheme == "https" {
             components.percentEncodedPath = "/"
         }
-        return components.url ?? url
+        return components.string ?? url.absoluteString
     }
 
     open func startLoading() {

@@ -195,7 +195,8 @@ Storage policy (D-policy and its case pages)
   HTTP pipelining and preserves the remaining recorded fields. The inherited subclass call ends the process. `canonical_override`
   records an idempotent concrete override.
   `canonical_explicit_accept` records that an explicit `Accept: application/json` survives
-  canonicalization.
+  canonicalization. `canonical_custom_scheme` returns an equal request with pipelining
+  still enabled and none of the three default headers added.
 
   Accept-Language. The documentation does not say that canonicalization adds this header or
   how it is formed; only the oracle records it. The baseline probe replaces the header's
@@ -241,7 +242,10 @@ Storage policy (D-policy and its case pages)
   `equivalence_policy` return true. `equivalence_host_case`, `equivalence_scheme_case`,
   `equivalence_root_slash` and `equivalence_relative` also return true. `equivalence_path` and
   `equivalence_fragment` return false. `equivalence_default_port` records false when one
-  URL spells the default port.
+  URL spells the default port. `equivalence_custom_root_slash` distinguishes a custom URL
+  with an empty path from one with a slash. `equivalence_nil_url` records false whenever
+  either or both URLs are missing. `equivalence_escaped_components` distinguishes literal
+  and percent-encoded spellings in the path, query and host independently.
 - U5. `property_identity` records the same retained mutable string. The `property_value_*`
   probes record strings, numbers, data, dates, arrays, dictionaries and custom objects surviving
   lookup. `property_case_sensitive` distinguishes case and `property_empty_key` accepts an empty
@@ -251,7 +255,10 @@ Storage policy (D-policy and its case pages)
   `property_equality` records unequal requests with equal object hashes when one request has an
   extra property. `property_archive_secure_string` and `property_archive_nonsecure_string`
   preserve the string. `property_archive_secure_object` and `property_archive_nonsecure_object`
-  successfully round-trip the request and drop the non-coding object. `property_mutate_url` keeps
+  successfully round-trip the request and drop the non-coding object.
+  `property_archive_secure_coding_value` drops the tested custom NSSecureCoding object
+  even with its class allowed for decoding. `property_archive_secure_nested` preserves
+  the date and bytes nested in property-list containers. `property_mutate_url` keeps
   a property after changing the URL. `property_visibility` finds no sign of the property in
   descriptions, headers or mirrors.
 - U6. `init_attributes` records an equal request, the identical client, nil cached response and
@@ -325,19 +332,7 @@ them, each by a session whose configuration's `protocolClasses` holds a probe su
 - N11. Challenges (C7).
 - N12. The class and identity of the client object the session passes.
 
-## Direct-call questions awaiting oracle answers
-
-- U3. `canonical_custom_scheme` passes a `nashi-test` request to the base class and records
-  whether it changes the request, adds default headers, or disables pipelining. It records
-  only the presence of Accept-Language and uses the standing preferences.
-- U4. `equivalence_custom_root_slash` tests whether a custom scheme treats an empty path as
-  a slash. `equivalence_nil_url` tests whether a missing URL is equivalent to another missing
-  URL or to a present URL, in either argument order. `equivalence_escaped_components`
-  compares literal and percent-encoded spellings in the path, query and host independently.
-- U5. `property_archive_secure_coding_value` tests whether secure archiving keeps a custom
-  NSSecureCoding value outside the property-list types. It allows the custom class when
-  decoding and records the decoded payload. `property_archive_secure_nested` tests whether
-  secure archiving preserves a date and bytes inside nested property-list containers.
-
-Equal-but-distinct custom property objects remain unprobed. Comparing requests holding
-those objects would test the effect of their equality implementations.
+The target uses dictionary equality for protocol properties. To check the effect of a
+custom equality implementation, compare otherwise identical requests with distinct
+custom NSObject instances that override isEqual and hash by payload. Record request
+equality both when the payloads match and when they differ.
