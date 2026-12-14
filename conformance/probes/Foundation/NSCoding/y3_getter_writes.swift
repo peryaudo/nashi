@@ -63,11 +63,11 @@ private func summary(_ data: Data) -> [String: Any] {
         if let d = o as? [String: Any] {
             var m: [String: Any] = [:]
             for (k, v) in d { m[k] = describe(v) }
-            objects.append(["keys": d.keys.sorted(), "values": m])
             if let name = d["$classname"] as? String {
                 classes.append(["classname": moduleFree(name),
                                 "classes": (d["$classes"] as? [String])?.map(moduleFree) as Any])
             }
+            objects.append(["keys": d.keys.sorted(), "values": m])
         } else {
             objects.append(describe(o))
         }

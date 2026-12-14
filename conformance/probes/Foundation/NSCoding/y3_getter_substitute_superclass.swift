@@ -49,7 +49,12 @@ func probe_Foundation_NSCoding_y3_getter_substitute_superclass(_ r: Recorder) {
             if let d = o as? [String: Any], let n = d["$classname"] as? String { names.append(moduleFree(n)) }
         }
     }
-    r.record("class_names", names)
+    // Use the oracle module spelling for class names from this probe's module.
+    let modulePrefix = String(reflecting: N.self).prefix { $0 != "." } + "."
+    r.record("class_names", names.map { name in
+        guard name.hasPrefix(modulePrefix) else { return name }
+        return "OracleHost." + name.dropFirst(modulePrefix.count)
+    })
     r.record("top_keys", topKeys)
     r.record("getter_calls", N.calls)
     guard let reader = try? NSKeyedUnarchiver(forReadingFrom: data) else { r.record("reader", false); return }
