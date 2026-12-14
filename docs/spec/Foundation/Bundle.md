@@ -493,8 +493,11 @@ A-R8, A-R9, A-N1 and A-R15. Those goldens establish the observed orders for thei
 
 Every item is "Unspecified: confirm with a probe".
 
-- Class bundle metadata for UIKit. Observe `Bundle(for: UIView.self)`, its identifier, and
-  whether repeated calls reuse the same object.
+- UIKit class bundle identifier. The public probe `class_bundle_uikit_identifier` records
+  `Bundle(for: UIView.self).bundleIdentifier` to distinguish a missing identifier from a string.
+  The oracle value is pending.
+- UIKit class bundle reuse. Compare the objects returned by two calls to
+  `Bundle(for: UIView.self)` using identity.
 
 - Filename hash collisions and Unicode case folding in enumeration. Use two distinct names
   with a colliding directory key, and filenames with composed and decomposed accents, to
