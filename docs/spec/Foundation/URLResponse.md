@@ -7,10 +7,11 @@ URL error domain (`NSURLErrorDomain`, the user-info keys, the background cancell
 the integer `NSURLError…` codes) (PROMPT.md §7.6 step 2, ADR-0142). Every statement under
 "Documented behavior" is an own-words summary of the cited page; nothing is quoted. What Apple's
 open-source repositories say is under "What Apple's open source states" and is repeated as an
-Unspecified item, since it describes an implementation and not the simulator. No golden of this
-area exists yet: "Oracle answers" is empty, and every open point is under "Unspecified" with the
-inputs and the values that tell its answers apart. Public probes will live under
-`conformance/probes/Foundation/URLResponse/`.
+Unspecified item, since it describes an implementation and not the simulator. The public probes
+under `conformance/probes/Foundation/URLResponse/` have goldens (commit ad7e756d0); what they
+record is under "Oracle answers", each with the golden it comes from, and where a golden and an
+earlier summary or OSS statement differ, the golden decides. Points no golden settles stay under
+"Unspecified" and "Not probed".
 
 ## Sources
 
@@ -438,9 +439,189 @@ behaviors. The protected coverage is under `conformance/holdout/`.
 
 ## Oracle answers
 
-None yet: no golden of `Foundation/URLResponse` exists. The TypeIndex goldens
-`compile_URLResponse`, `compile_HTTPURLResponse`, `compile_URLError` and
-`compile_URLError_NetworkUnavailableReason` record only that the four names compile.
+Each item names the golden under `conformance/goldens/Foundation/URLResponse/` it summarizes;
+the golden is authoritative and the tables it holds are not repeated in full here. `u` is
+`https://example.com/a/b.txt`. The TypeIndex goldens `compile_URLResponse`,
+`compile_HTTPURLResponse`, `compile_URLError` and `compile_URLError_NetworkUnavailableReason`
+record only that the four names compile.
+
+### Compile probes
+
+- Every `compile_*` probe of this area that has a golden records that it compiled. The
+  `compile_*` probes with no golden are listed under "Not probed".
+
+### The classes
+
+- O1 (`class_identity`, settles U1) `NSStringFromClass` gives `NSURLResponse` and
+  `NSHTTPURLResponse`; a value from each initializer has exactly the declared type.
+- O2 (`plain_initializer`, settles U3) the initializer keeps URL, MIME type, length and encoding as
+  given: no case change (`TEXT/HTML`, `UTF-8` kept), an empty string stays empty, `Int.max` and
+  `-5` are kept as the length. One exception: a `nil` MIME type reads back as
+  `application/octet-stream`; a `nil` encoding stays `nil`. `suggestedFilename` was `b.txt` in
+  every case.
+- O3 (`plain_filename`, settles U4) `suggestedFilename` of a plain response, over the eleven URLs
+  of U4 and the six MIME types `text/html`, `text/plain`, `application/json`, `image/png`,
+  `application/octet-stream`, `nil`:
+  - a last path component that has an extension is used unchanged whatever the MIME type
+    (`b.txt`, `x.json` from the file URL, `✓.txt` percent-decoded from `%E2%9C%93.txt`);
+  - a component with no extension gets the extension of the MIME type: `.html`, `.txt`,
+    `.json`, `.png` for the first four, nothing for `application/octet-stream` and for `nil`
+    (`b.html` … `b`);
+  - with an empty path (`https://example.com/` and `https://example.com`) the host is used,
+    then the same extension rule (`example.com.html`, …, `example.com`); the host
+    `exa%20mple.com` gives `exa mple.com` (percent-decoded);
+  - `https://example.com/a/` gives `a` plus the extension;
+  - `data:,hello` gives `,hello` plus the extension;
+  - `:` is replaced by `_` (`a:b` gives `a_b` plus the extension);
+  - a leading dot is removed and the rest counts as having no extension (`.hidden` gives
+    `hidden.html`, …, `hidden`).
+- O4 (`plain_equality`, `http_equality`, settles U5) for every recorded pair, including a pair
+  built from identical inputs, `==` and `isEqual(_:)` were `false` and the two `hash` values
+  differed: equality of both classes is object identity on the simulator, against S1's
+  value comparison. The `HTTPURLResponse` pairs (identical, other status, other header value,
+  other HTTP version, a plain `URLResponse` with the same four values) all gave `false`.
+- O5 (`plain_copy`, `http_copy`, settles U6) `copy()` returns the same object (`===` is `true`)
+  for both classes, with all values unchanged.
+- O6 (`plain_secure_coding`, `http_secure_coding`, settles U7) `supportsSecureCoding` is `true`;
+  a secure keyed archive round trip succeeds and keeps every property, `statusCode` and
+  `allHeaderFields`. The archived response object does not use S1's `NS.<property>` keys: its
+  keys are `$0`, `$1`, `$2` (plain) or `$0` … `$4` (HTTP), `$class`, and
+  `__nsurlrequest_proto_prop_obj_0` … `__nsurlrequest_proto_prop_obj_6`; the other archived
+  objects carry the URL (`NS.base`, `NS.relative`), a dictionary (`NS.keys`, `NS.objects`) and a
+  string (`NS.string`). The golden records only the key sets; what each slot holds is not
+  recorded.
+- O7 (`http_status`, part of U8) with HTTP version `HTTP/1.1` and no header fields, no status
+  code gave `nil`. The stored `statusCode`: `-1` → `1023`, `0` → `0`, `99` → `99`, `100`,
+  `200`, `599`, `600`, `999`, `1000` unchanged, `Int.max` → `1023`, `Int.min` → `0`. Every
+  answer fits the low ten bits of the input (a reduction modulo 1024), but no input from 1024
+  through `Int.max - 1` was recorded; see "Not probed".
+- O8 (`http_version`, rest of U8) the HTTP versions `nil`, `""`, `HTTP/1.1`, `HTTP/2`, `garbage`,
+  each with header fields `nil` and `[:]`, all gave a response with status `200`.
+- O9 (`http_header_spelling`, `http_header_types`, settles U9 and U17) `allHeaderFields` has 17
+  keys, all `String` keys with `String` values, each with its input value. Names in a fixed set
+  are rewritten to a canonical spelling: `content-type` → `Content-Type`, `CONTENT-LENGTH` →
+  `Content-Length`, `etag` → `Etag`, `www-authenticate` → `Www-Authenticate`, `set-cookie` →
+  `Set-Cookie`, `last-modified` → `Last-Modified`, `cache-control` → `Cache-Control`. All other
+  names are kept exactly as given: `x-custom-thing`, `X-UPPER`, `content-md5`, `te`, `dnt`,
+  `my_header`, `a-b-c`, `x`, the empty name, and `Has Space`. So S2's capitalization of every
+  word does not hold, and the set of canonical names is a table: which other names it holds is
+  Unspecified (see "Not probed").
+- O10 (`http_header_collisions`, settles U10) for both pairs (`X-foo`/`X-Foo` and
+  `content-type`/`Content-Type`), `allHeaderFields` keeps one key and one of the two input
+  values, and every lookup returns that retained input value.
+- O11 (`http_header_lookup`, settles U11) with fields `Content-Type: text/html`,
+  `X-Spaces: "  padded  "`, `X-Empty: ""`: `content-type`, `CONTENT-TYPE` and `Content-Type`
+  find `text/html`; `content-typ`, the empty name and ` content-type` (leading space) give
+  `nil`; `x-spaces` gives the value with its spaces kept; `x-empty` gives `""`. The lookup
+  ignores case and nothing else.
+- O12 (`http_content_type`, settles the first half of U12) `(mimeType, textEncodingName)` for
+  each `Content-Type` value:
+  - `text/html` → (`text/html`, `nil`);
+  - `text/html; charset=UTF-8` → (`text/html`, `utf-8`);
+  - `Text/HTML;Charset="ISO-8859-1"` → (`text/html`, `"iso-8859-1"` with the quotes kept):
+    both are lower-cased, the parameter name is matched without case, quotes are not removed;
+  - `application/json;charset=utf-8;q=1` → (`application/json`, `utf-8`);
+  - `text/plain; charset=` and `text/plain; foo=bar` → (`text/plain`, `nil`);
+  - `"text/plain"` → (`"text/plain"` with the quotes, `nil`);
+  - `text/plain\;x` → (`text/plain\` with the backslash, `nil`): the split at `;` ignores the
+    backslash;
+  - `;charset=utf-8` → (`nil`, `utf-8`);
+  - `  text/css  ` → (`text/css`, `nil`): surrounding spaces are trimmed;
+  - `multipart/form-data; boundary="a;b"` → (`multipart/form-data`, `nil`);
+  - the empty value → (`nil`, `nil`); `garbage` → (`garbage`, `nil`).
+- O13 (`http_content_type_missing`, second half of U12) an `HTTPURLResponse` with no header
+  fields has `mimeType` and `textEncodingName` `nil` for each of the eleven URLs of U4, even
+  `.txt` and `.json` paths: no type is guessed, and unlike O2 no `application/octet-stream`.
+- O14 (`http_content_length`, settles U13) `expectedContentLength` for the `Content-Length`
+  values `"0"`, `"12"`, `" 12 "`, `"+12"`, `"-3"`, `"12abc"`, `"9223372036854775807"`,
+  `"9223372036854775808"`, `""` and no field: `0`, `12`, `12`, `12`, `-1`, `12`,
+  `9223372036854775807`, `9223372036854775807`, `0`, `-1`. The parse is lenient: spaces and a
+  `+` are accepted, digits are read up to the first other character, an overflow saturates at
+  `Int64.max`, the empty string gives `0`, a negative number gives `-1`, and a missing field gives
+  `-1`.
+- O15 (`http_disposition_filename`, settles U14) with URL `https://example.com/download`,
+  `suggestedFilename` without and with `Content-Type: text/plain`:
+  - `filename="report.pdf"` and `filename=report.pdf` → `report.pdf` (both);
+  - `filename="a/b/c.txt"` → `a_b_c.txt`; `filename="../x.txt"` → `_x.txt` (separators become
+    `_`, then the leading dots are removed);
+  - `filename=""` and a bare `attachment` → `download` / `download.txt`: the last path
+    component of the URL, with the MIME type's extension;
+  - `filename*=UTF-8''%E2%9C%93.txt` → `✓.txt`; `FILENAME="up.txt"` → `up.txt`;
+  - `filename="a\"b.txt"` → `a"b.txt` (the backslash escape is resolved);
+  - a header name that already has an extension never gets the MIME type's extension.
+- O16 (`http_status_text_0` … `http_status_text_9`, `http_status_text_outside`, settles U15) the
+  text of `localizedString(forStatusCode:)` for every code 0 through 999 and for `-1`, `1000`,
+  `1001`, `Int.max`, `Int.min`, in the oracle's pinned locale. This is a table (R68): the goldens
+  hold it whole and an implementation takes it from them, not from a rule. Its shape: specific
+  lower-case texts for 100–101, 200–206, 300–305, 307, 400–417 and 500–505; every other code
+  of 100–199 gives a generic informational text, of 200–299 a generic success text, of 300–399
+  a generic redirection text, of 400–499 a generic client-error text, of 500–599 a generic
+  server-error text; every code below 100, from 601 up, and every code outside 0…999 gives the
+  same text as the generic 5xx one; code 600 alone gives the empty string.
+- O17 (`response_description`, settles U16) `description` with the address replaced by a token:
+  for a plain response, the class name and address in angle brackets followed by the URL in
+  braces, the same whether MIME type, length and encoding are set or `nil`; for an
+  `HTTPURLResponse` the same followed by a second brace group with the status code and the
+  headers printed as an old-style property-list dictionary whose values are one-element arrays.
+  The golden holds the exact texts, line breaks and indentation included.
+
+### URLError
+
+- O18 (`error_code_values_0` … `error_code_values_36`, settles U18 except the reason globals) for
+  each of the 48 codes, `URLError.Code.<name>.rawValue`, `URLError.<name>.rawValue` and
+  `NSURLError<Name>` are equal; the golden gives each number (for example `cancelled`
+  `-999`, `timedOut` `-1001`, `appTransportSecurityRequiresSecureConnection` `-1022`,
+  `clientCertificateRequired` `-1206`, `downloadDecodingFailedToComplete` `-3007`). The golden
+  is the table.
+- O19 (`error_other_integers`) the three cancellation reason globals are `0`, `1`, `2`
+  (`UserForceQuitApplication`, `BackgroundUpdatesDisabled`, `InsufficientSystemResources`), and
+  `NSURLErrorFileOutsideSafeArea` is `-1104`.
+- O20 (`error_reason_raw_values`, settles U20) both reason enumerations number their cases from
+  `0` in declaration order; `ultraConstrained` is `3`. `init(rawValue:)` accepts `0`…`2` for the
+  background reason and `0`…`3` for the network reason and gives `nil` for `-1`, `4`, `5` (and
+  `3` for the background reason).
+- O21 (`error_initializer`, part of U21) `URLError.errorDomain` is `NSURLErrorDomain`. `code`
+  and `errorCode` equal the raw value, including `12345`. `userInfo` and `errorUserInfo` are equal
+  and hold exactly the input entries with their types (a `URL` under `NSErrorFailingURLKey`, a
+  `String` under `NSErrorFailingURLStringKey` and under `NSLocalizedDescription`); no key is added.
+  These are the key strings of `NSURLErrorFailingURLErrorKey`,
+  `NSURLErrorFailingURLStringErrorKey` and `NSLocalizedDescriptionKey`.
+- O22 (`error_failing_url`, part of U21) `failingURL` is the `URL` under its key and `nil` when
+  the key is missing or holds a `String`; `failureURLString` is the `String` under its own key
+  and `nil` when that key is missing or holds a number; neither reader falls back to the other
+  key.
+- O23 (`error_reason_accessors`, part of U21) with both reason keys set to the same value on
+  errors with codes `cancelled`, `notConnectedToInternet` and `badURL`: the readers do not depend
+  on the code (the `badURL` error gives the same answer as the matching code). Value `nil` → both
+  `nil`; `0` → `0` and `0`; `2` → `2` and `2`; `3` → background `nil`, network `3`; `99` → both
+  `nil`; `NSNumber(1)` → `1` and `1`; the string `"1"` → both `nil`.
+- O24 (`error_resume_data`) `downloadTaskResumeData` and `uploadTaskResumeData` read `Data` under
+  the keys `NSURLSessionDownloadTaskResumeData` and `NSURLSessionUploadTaskResumeData`; each
+  reads only its own key, and a `String` under the key gives `nil`.
+- O25 (`error_bridge_from_nserror`, settles the second half of U24) an `NSError` in
+  `NSURLErrorDomain` with code `-1001` casts to `URLError`, keeping the code and the user info;
+  one in the domain `Other` gives `nil` from `as? URLError`, and the process continues.
+- O26 (`error_bridge_to_nserror`, settles U25) `URLError(.badURL) as NSError` has domain
+  `NSURLErrorDomain`, code `-1000`, and an empty user info; a `URLError` with user info keeps
+  exactly those keys.
+- O27 (`error_localized_text_0` … `error_localized_text_48`, settles U26) for every one of the 48
+  codes, `NSURLErrorFileOutsideSafeArea` and the codes `0`, `-2`, `-998`, `-1023`, `-9999`:
+  `localizedDescription` of the `URLError` and of the bridged `NSError` is the generic
+  Foundation text that names the domain `NSURLErrorDomain` and the code number, with a typographic
+  apostrophe; it is the same with `NSURLErrorFailingURLErrorKey` set (the URL does not enter
+  the text); with `NSLocalizedDescriptionKey` set it is that value. `localizedFailureReason` and
+  `localizedRecoverySuggestion` are `nil` in every case. The goldens hold each text whole.
+- O28 (`error_equality`, settles U27) equal codes with equal user info: `==` `true`, hashes equal;
+  equal codes with different user info: `==` `false`, hashes equal; different codes: `==`
+  `false`, hashes differ. Equality compares the user info, the hash does not.
+- O29 (`error_code_equality`, settles U28) `Code(rawValue: -999) == .cancelled` and their hashes
+  agree; `Code(rawValue: 12345)` is accepted, keeps `12345`, differs from `.cancelled` and
+  round-trips through `init(rawValue:)`.
+- O30 (`error_description`, settles U29) the golden records `description` and
+  `String(reflecting:)` of `URLError(.cancelled)` (the wrapped `NSError` in a `_nsError:` label,
+  `(null)` as its description), of `URLError.Code.cancelled` (`Code(rawValue: -999)`) and of
+  `NetworkUnavailableReason.cellular` (`cellular`), the reflecting forms with the module and
+  type prefix.
 
 ## Ended the process
 
@@ -462,3 +643,21 @@ Nothing recorded yet.
 - N4 U23 requires the undocumented URL error code matcher. U24 and U25 use Swift's cast syntax.
 - N5 U2 has compile probes for both alternate spellings. Comparing their values requires
   confirmation that the spellings compile on the oracle.
+- N6 no golden: the compile probes `compile_URLResponse_alternate_initializer`,
+  `compile_HTTPURLResponse_alternate_initializer` and `compile_NSErrorFailingURLStringKey`, and
+  the value probe `error_string_constants` (U19), have no golden, so U2, U19 and the deprecation
+  diagnostics stay open. A re-run of the oracle on these probes settles them; until then the
+  string values come only from O21 (the three key strings it shows) and S5.
+- N7 the status code reduction of O7: whether `statusCode` is the input modulo 1024 or another
+  map that agrees on the recorded inputs. Inputs that tell them apart: `1023`, `1024`, `1025`,
+  `2047`, `2048`, `-2`, `-1024`, `-1025`; record `statusCode` (modulo 1024 gives `1023`, `0`,
+  `1`, `1023`, `0`, `1022`, `0`, `1023`) and whether any of them gives `nil`.
+- N8 the canonical header names of O9 beyond the 17 recorded: whether other well-known names
+  (`accept`, `content-encoding`, `content-disposition`, `date`, `expires`, `host`, `location`,
+  `server`, `user-agent`, `vary`, `connection`, `transfer-encoding`, `content-language`,
+  `pragma`, `age`, `allow`) are rewritten, and to what spelling. Record the sorted keys for
+  these names given in lower case and in upper case. The set is a table (R68) and must be
+  recorded whole for the names a probe can list.
+- N9 which MIME types give which extension in O3 and O15 beyond the six recorded types (for
+  example `text/css`, `image/jpeg`, `application/pdf`, `application/zip`, `text/csv`, an unknown
+  `x/y`): record `suggestedFilename` of `https://example.com/a/b` for each.
