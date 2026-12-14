@@ -8,7 +8,7 @@ func probe_Foundation_DateComponentsFormatter_zero_amount_other_units_pad(_ r: R
     calendar.timeZone = TimeZone(identifier: "GMT")!
     let f = DateComponentsFormatter()
     f.calendar = calendar
-    f.allowedUnits = [.month, .day, .minute]
+    f.allowedUnits = [.day, .hour, .minute]
     f.zeroFormattingBehavior = .pad
     let styles: [(String, DateComponentsFormatter.UnitsStyle)] = [("positional", .positional), ("abbreviated", .abbreviated), ("short", .short), ("full", .full), ("spellOut", .spellOut), ("brief", .brief)]
     for (name, style) in styles {

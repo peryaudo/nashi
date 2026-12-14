@@ -10,6 +10,8 @@ func probe_Foundation_DateComponentsFormatter_positional_non_adjacent_units(_ r:
     f.calendar = calendar
     f.unitsStyle = .positional
     f.allowedUnits = [.hour, .second]
+    f.unitsStyle = .abbreviated
+    r.record("units", f.allowedUnits.rawValue)
     r.record("s3725", f.string(from: TimeInterval(3725)))
     f.allowedUnits = [.day, .minute]
     r.record("dayMinute", f.string(from: TimeInterval(90061)))

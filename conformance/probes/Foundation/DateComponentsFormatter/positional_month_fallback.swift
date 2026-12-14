@@ -9,7 +9,7 @@ func probe_Foundation_DateComponentsFormatter_positional_month_fallback(_ r: Rec
     let f = DateComponentsFormatter()
     f.calendar = calendar
     f.unitsStyle = .positional
-    f.allowedUnits = [.month, .day, .hour, .minute, .second]
+    f.allowedUnits = [.month, .weekOfMonth, .day, .hour, .minute, .second]
     r.record("s2678400", f.string(from: TimeInterval(2678400)))
     r.record("s34560000", f.string(from: TimeInterval(34560000)))
 }

@@ -11,6 +11,6 @@ func probe_Foundation_DateComponentsFormatter_positional_week_month_other(_ r: R
     f.unitsStyle = .positional
     f.allowedUnits = [.weekOfMonth, .day]
     r.record("s1000000", f.string(from: TimeInterval(1000000)))
-    f.allowedUnits = [.month, .day]
+    f.allowedUnits = [.month, .weekOfMonth, .day]
     r.record("monthDay", f.string(from: TimeInterval(8000000)))
 }

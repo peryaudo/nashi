@@ -338,7 +338,27 @@ against the pinned ICU data, never from a list written by hand.
 
 ## Ended the process
 
-None observed yet: no oracle job has run a probe of this area.
+Oracle job 001797206429448-ae9990c8: an `NSInvalidArgumentException` ("Specifying positional
+units with gaps is ambiguous, and therefore unsupported") ended the process.
+
+Precondition: `unitsStyle` is `positional` and the non-empty `allowedUnits` is not an unbroken run
+of the sequence year, month, weekOfMonth, day, hour, minute, second. Such a set is assigned
+without harm; a `string` call raises. So `[.year, .month, .day]` has a gap (weekOfMonth).
+
+Receiver in each case: a new formatter, `calendar` Gregorian, `en_US`, GMT, style positional.
+
+| Probe | Call | `allowedUnits` |
+|---|---|---|
+| `positional_day_components` | `string(from: DateComponents(year: 1, month: 2, day: 3))` | `[.year, .month, .day]` |
+| `positional_month_fallback` | `string(from: TimeInterval(2678400))` or `(34560000)` | `[.month, .day, .hour, .minute, .second]` |
+| `positional_non_adjacent_units` | `string(from: TimeInterval(3725))` or `(90061)` | `[.hour, .second]`, `[.day, .minute]` |
+
+(Where a row names two calls, the stack does not say which raised.) The three probes were
+repaired in place. The first two now fill the gap; the third keeps the gapped sets and formats
+them in the abbreviated style. `positional_gap_unformatted` stops one step short: the gapped set
+assigned to a positional formatter and read back, with no `string` call. Other styles with gapped
+sets return: `allowedUnits_non_adjacent_abbreviated`. Not observed: whether `string(from:to:)`
+raises under the same precondition.
 
 ## Declarations
 

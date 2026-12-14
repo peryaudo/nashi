@@ -9,6 +9,6 @@ func probe_Foundation_DateComponentsFormatter_positional_day_components(_ r: Rec
     let f = DateComponentsFormatter()
     f.calendar = calendar
     f.unitsStyle = .positional
-    f.allowedUnits = [.year, .month, .day]
+    f.allowedUnits = [.year, .month, .weekOfMonth, .day]
     r.record("a", f.string(from: DateComponents(year: 1, month: 2, day: 3)))
 }
