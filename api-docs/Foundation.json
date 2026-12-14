@@ -86319,7 +86319,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlresponse",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLResponse_CVarArg"
     },
     {
       "name": "URLResponse:CustomDebugStringConvertible",
@@ -86336,7 +86337,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlresponse",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLResponse_CustomDebugStringConvertible"
     },
     {
       "name": "URLResponse:CustomStringConvertible",
@@ -86353,7 +86355,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlresponse",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLResponse_CustomStringConvertible"
     },
     {
       "name": "URLResponse:Equatable",
@@ -86370,7 +86373,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlresponse",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLResponse_Equatable"
     },
     {
       "name": "URLResponse:Hashable",
@@ -86387,7 +86391,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlresponse",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLResponse_Hashable"
     },
     {
       "name": "URLResponse:NSCoding",
@@ -86404,7 +86409,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlresponse",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLResponse_NSCoding"
     },
     {
       "name": "URLResponse:NSCopying",
@@ -86421,7 +86427,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlresponse",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLResponse_NSCopying"
     },
     {
       "name": "URLResponse:NSObjectProtocol",
@@ -86438,7 +86445,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlresponse",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLResponse_NSObjectProtocol"
     },
     {
       "name": "URLResponse:NSSecureCoding",
@@ -86455,7 +86463,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlresponse",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLResponse_NSSecureCoding"
     },
     {
       "name": "URLResponse:Sendable",
@@ -86472,7 +86481,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlresponse",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLResponse_Sendable"
     },
     {
       "name": "URLResponse:SendableMetatype",
@@ -86489,7 +86499,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlresponse",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLResponse_SendableMetatype"
     },
     {
       "name": "URLResponse.init(url:mimeType:expectedContentLength:textEncodingName:)",
@@ -86506,7 +86517,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlresponse/init(url:mimetype:expectedcontentlength:textencodingname:)-4s2s1",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLResponse_init_labels_url_mimeType_expectedContentLength_textEncodingName"
     },
     {
       "name": "URLResponse.init(URL:MIMEType:expectedContentLength:textEncodingName:)",
@@ -86523,7 +86535,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlresponse/init(url:mimetype:expectedcontentlength:textencodingname:)-3n1n4",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLResponse_alternate_initializer"
     },
     {
       "name": "URLResponse.init(coder:)",
@@ -86540,7 +86553,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlresponse/init(coder:)",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLResponse_init_labels_coder"
     },
     {
       "name": "URLResponse.url",
@@ -86557,7 +86571,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlresponse/url",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLResponse_url"
     },
     {
       "name": "URLResponse.mimeType",
@@ -86574,7 +86589,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlresponse/mimetype",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLResponse_mimeType"
     },
     {
       "name": "URLResponse.expectedContentLength",
@@ -86591,7 +86607,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlresponse/expectedcontentlength",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLResponse_expectedContentLength"
     },
     {
       "name": "URLResponse.textEncodingName",
@@ -86608,7 +86625,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlresponse/textencodingname",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLResponse_textEncodingName"
     },
     {
       "name": "URLResponse.suggestedFilename",
@@ -86625,7 +86643,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlresponse/suggestedfilename",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLResponse_suggestedFilename"
     },
     {
       "name": "URLResponse.copy(with:)",
@@ -86643,7 +86662,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nscopying/copy(with:)",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLResponse_copy_labels_with"
     },
     {
       "name": "URLResponse.encode(with:)",
@@ -86661,7 +86681,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nscoding/encode(with:)",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLResponse_encode_labels_with"
     },
     {
       "name": "URLResponse.supportsSecureCoding",
@@ -86679,7 +86700,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nssecurecoding/supportssecurecoding",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLResponse_supportsSecureCoding"
     },
     {
       "name": "HTTPURLResponse:CVarArg",
@@ -86696,7 +86718,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/httpurlresponse",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_HTTPURLResponse_CVarArg"
     },
     {
       "name": "HTTPURLResponse:CustomDebugStringConvertible",
@@ -86713,7 +86736,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/httpurlresponse",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_HTTPURLResponse_CustomDebugStringConvertible"
     },
     {
       "name": "HTTPURLResponse:CustomStringConvertible",
@@ -86730,7 +86754,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/httpurlresponse",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_HTTPURLResponse_CustomStringConvertible"
     },
     {
       "name": "HTTPURLResponse:Equatable",
@@ -86747,7 +86772,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/httpurlresponse",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_HTTPURLResponse_Equatable"
     },
     {
       "name": "HTTPURLResponse:Hashable",
@@ -86764,7 +86790,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/httpurlresponse",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_HTTPURLResponse_Hashable"
     },
     {
       "name": "HTTPURLResponse:NSCoding",
@@ -86781,7 +86808,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/httpurlresponse",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_HTTPURLResponse_NSCoding"
     },
     {
       "name": "HTTPURLResponse:NSCopying",
@@ -86798,7 +86826,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/httpurlresponse",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_HTTPURLResponse_NSCopying"
     },
     {
       "name": "HTTPURLResponse:NSObjectProtocol",
@@ -86815,7 +86844,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/httpurlresponse",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_HTTPURLResponse_NSObjectProtocol"
     },
     {
       "name": "HTTPURLResponse:NSSecureCoding",
@@ -86832,7 +86862,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/httpurlresponse",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_HTTPURLResponse_NSSecureCoding"
     },
     {
       "name": "HTTPURLResponse:Sendable",
@@ -86849,7 +86880,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/httpurlresponse",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_HTTPURLResponse_Sendable"
     },
     {
       "name": "HTTPURLResponse:SendableMetatype",
@@ -86866,7 +86898,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/httpurlresponse",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_HTTPURLResponse_SendableMetatype"
     },
     {
       "name": "HTTPURLResponse.init(url:statusCode:httpVersion:headerFields:)",
@@ -86883,7 +86916,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/httpurlresponse/init(url:statuscode:httpversion:headerfields:)-21j4x",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_HTTPURLResponse_init_labels_url_statusCode_httpVersion_headerFields"
     },
     {
       "name": "HTTPURLResponse.init(URL:statusCode:HTTPVersion:headerFields:)",
@@ -86900,7 +86934,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/httpurlresponse/init(url:statuscode:httpversion:headerfields:)-3kiww",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_HTTPURLResponse_alternate_initializer"
     },
     {
       "name": "HTTPURLResponse.statusCode",
@@ -86917,7 +86952,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/httpurlresponse/statuscode",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_HTTPURLResponse_statusCode"
     },
     {
       "name": "HTTPURLResponse.allHeaderFields",
@@ -86934,7 +86970,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/httpurlresponse/allheaderfields",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_HTTPURLResponse_allHeaderFields"
     },
     {
       "name": "HTTPURLResponse.value(forHTTPHeaderField:)",
@@ -86951,7 +86988,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/httpurlresponse/value(forhttpheaderfield:)",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_HTTPURLResponse_value_labels_forHTTPHeaderField"
     },
     {
       "name": "HTTPURLResponse.localizedString(forStatusCode:)",
@@ -86968,7 +87006,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/httpurlresponse/localizedstring(forstatuscode:)",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_HTTPURLResponse_localizedString_labels_forStatusCode"
     },
     {
       "name": "URLError:CustomNSError",
@@ -86985,7 +87024,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_CustomNSError"
     },
     {
       "name": "URLError:Equatable",
@@ -87002,7 +87042,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_Equatable"
     },
     {
       "name": "URLError:Error",
@@ -87019,7 +87060,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_Error"
     },
     {
       "name": "URLError:Hashable",
@@ -87036,7 +87078,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_Hashable"
     },
     {
       "name": "URLError:Sendable",
@@ -87053,7 +87096,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_Sendable"
     },
     {
       "name": "URLError:SendableMetatype",
@@ -87070,7 +87114,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_SendableMetatype"
     },
     {
       "name": "URLError.init(_:userInfo:)",
@@ -87087,7 +87132,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/init(_:userinfo:)",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_init_labels__userInfo"
     },
     {
       "name": "URLError.code",
@@ -87104,7 +87150,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/code-swift.property",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_code"
     },
     {
       "name": "URLError.userInfo",
@@ -87121,7 +87168,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/userinfo",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_userInfo"
     },
     {
       "name": "URLError.errorCode",
@@ -87138,7 +87186,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/errorcode",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_errorCode"
     },
     {
       "name": "URLError.errorUserInfo",
@@ -87155,7 +87204,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/erroruserinfo",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_errorUserInfo"
     },
     {
       "name": "URLError.errorDomain",
@@ -87173,7 +87223,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/customnserror/errordomain",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_errorDomain"
     },
     {
       "name": "URLError.failingURL",
@@ -87190,7 +87241,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/failingurl",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_failingURL"
     },
     {
       "name": "URLError.failureURLPeerTrust",
@@ -87233,7 +87285,8 @@
         "watchOS": "11.4"
       },
       "url": "https://developer.apple.com/documentation/foundation/urlerror/failureurlstring",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_failureURLString"
     },
     {
       "name": "URLError.downloadTaskResumeData",
@@ -87250,7 +87303,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/downloadtaskresumedata",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_downloadTaskResumeData"
     },
     {
       "name": "URLError.uploadTaskResumeData",
@@ -87267,7 +87321,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/uploadtaskresumedata",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_uploadTaskResumeData"
     },
     {
       "name": "URLError.backgroundTaskCancelledReason",
@@ -87284,7 +87339,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/backgroundtaskcancelledreason-swift.property",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_backgroundTaskCancelledReason"
     },
     {
       "name": "URLError.networkUnavailableReason",
@@ -87301,7 +87357,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/networkunavailablereason-swift.property",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_networkUnavailableReason"
     },
     {
       "name": "URLError.==(_:_:)",
@@ -87319,7 +87376,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_equal_labels_"
     },
     {
       "name": "URLError.hash(into:)",
@@ -87337,7 +87395,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/hashable/hash(into:)",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_hash_labels_into"
     },
     {
       "name": "URLError.appTransportSecurityRequiresSecureConnection",
@@ -87354,7 +87413,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/apptransportsecurityrequiressecureconnection",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_appTransportSecurityRequiresSecureConnection"
     },
     {
       "name": "URLError.backgroundSessionInUseByAnotherProcess",
@@ -87371,7 +87431,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/backgroundsessioninusebyanotherprocess",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_backgroundSessionInUseByAnotherProcess"
     },
     {
       "name": "URLError.backgroundSessionRequiresSharedContainer",
@@ -87388,7 +87449,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/backgroundsessionrequiressharedcontainer",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_backgroundSessionRequiresSharedContainer"
     },
     {
       "name": "URLError.backgroundSessionWasDisconnected",
@@ -87405,7 +87467,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/backgroundsessionwasdisconnected",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_backgroundSessionWasDisconnected"
     },
     {
       "name": "URLError.badServerResponse",
@@ -87422,7 +87485,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/badserverresponse",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_badServerResponse"
     },
     {
       "name": "URLError.badURL",
@@ -87439,7 +87503,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/badurl",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_badURL"
     },
     {
       "name": "URLError.callIsActive",
@@ -87456,7 +87521,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/callisactive",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_callIsActive"
     },
     {
       "name": "URLError.cancelled",
@@ -87473,7 +87539,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/cancelled",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_cancelled"
     },
     {
       "name": "URLError.cannotCloseFile",
@@ -87490,7 +87557,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/cannotclosefile",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_cannotCloseFile"
     },
     {
       "name": "URLError.cannotConnectToHost",
@@ -87507,7 +87575,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/cannotconnecttohost",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_cannotConnectToHost"
     },
     {
       "name": "URLError.cannotCreateFile",
@@ -87524,7 +87593,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/cannotcreatefile",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_cannotCreateFile"
     },
     {
       "name": "URLError.cannotDecodeContentData",
@@ -87541,7 +87611,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/cannotdecodecontentdata",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_cannotDecodeContentData"
     },
     {
       "name": "URLError.cannotDecodeRawData",
@@ -87558,7 +87629,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/cannotdecoderawdata",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_cannotDecodeRawData"
     },
     {
       "name": "URLError.cannotFindHost",
@@ -87575,7 +87647,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/cannotfindhost",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_cannotFindHost"
     },
     {
       "name": "URLError.cannotLoadFromNetwork",
@@ -87592,7 +87665,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/cannotloadfromnetwork",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_cannotLoadFromNetwork"
     },
     {
       "name": "URLError.cannotMoveFile",
@@ -87609,7 +87683,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/cannotmovefile",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_cannotMoveFile"
     },
     {
       "name": "URLError.cannotOpenFile",
@@ -87626,7 +87701,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/cannotopenfile",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_cannotOpenFile"
     },
     {
       "name": "URLError.cannotParseResponse",
@@ -87643,7 +87719,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/cannotparseresponse",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_cannotParseResponse"
     },
     {
       "name": "URLError.cannotRemoveFile",
@@ -87660,7 +87737,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/cannotremovefile",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_cannotRemoveFile"
     },
     {
       "name": "URLError.cannotWriteToFile",
@@ -87677,7 +87755,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/cannotwritetofile",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_cannotWriteToFile"
     },
     {
       "name": "URLError.clientCertificateRejected",
@@ -87694,7 +87773,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/clientcertificaterejected",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_clientCertificateRejected"
     },
     {
       "name": "URLError.clientCertificateRequired",
@@ -87711,7 +87791,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/clientcertificaterequired",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_clientCertificateRequired"
     },
     {
       "name": "URLError.dataLengthExceedsMaximum",
@@ -87728,7 +87809,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/datalengthexceedsmaximum",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_dataLengthExceedsMaximum"
     },
     {
       "name": "URLError.dataNotAllowed",
@@ -87745,7 +87827,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/datanotallowed",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_dataNotAllowed"
     },
     {
       "name": "URLError.dnsLookupFailed",
@@ -87762,7 +87845,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/dnslookupfailed",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_dnsLookupFailed"
     },
     {
       "name": "URLError.downloadDecodingFailedMidStream",
@@ -87779,7 +87863,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/downloaddecodingfailedmidstream",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_downloadDecodingFailedMidStream"
     },
     {
       "name": "URLError.downloadDecodingFailedToComplete",
@@ -87796,7 +87881,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/downloaddecodingfailedtocomplete",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_downloadDecodingFailedToComplete"
     },
     {
       "name": "URLError.fileDoesNotExist",
@@ -87813,7 +87899,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/filedoesnotexist",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_fileDoesNotExist"
     },
     {
       "name": "URLError.fileIsDirectory",
@@ -87830,7 +87917,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/fileisdirectory",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_fileIsDirectory"
     },
     {
       "name": "URLError.httpTooManyRedirects",
@@ -87847,7 +87935,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/httptoomanyredirects",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_httpTooManyRedirects"
     },
     {
       "name": "URLError.internationalRoamingOff",
@@ -87864,7 +87953,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/internationalroamingoff",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_internationalRoamingOff"
     },
     {
       "name": "URLError.networkConnectionLost",
@@ -87881,7 +87971,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/networkconnectionlost",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_networkConnectionLost"
     },
     {
       "name": "URLError.noPermissionsToReadFile",
@@ -87898,7 +87989,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/nopermissionstoreadfile",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_noPermissionsToReadFile"
     },
     {
       "name": "URLError.notConnectedToInternet",
@@ -87915,7 +88007,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/notconnectedtointernet",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_notConnectedToInternet"
     },
     {
       "name": "URLError.redirectToNonExistentLocation",
@@ -87932,7 +88025,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/redirecttononexistentlocation",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_redirectToNonExistentLocation"
     },
     {
       "name": "URLError.requestBodyStreamExhausted",
@@ -87949,7 +88043,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/requestbodystreamexhausted",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_requestBodyStreamExhausted"
     },
     {
       "name": "URLError.resourceUnavailable",
@@ -87966,7 +88061,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/resourceunavailable",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_resourceUnavailable"
     },
     {
       "name": "URLError.secureConnectionFailed",
@@ -87983,7 +88079,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/secureconnectionfailed",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_secureConnectionFailed"
     },
     {
       "name": "URLError.serverCertificateHasBadDate",
@@ -88000,7 +88097,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/servercertificatehasbaddate",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_serverCertificateHasBadDate"
     },
     {
       "name": "URLError.serverCertificateHasUnknownRoot",
@@ -88017,7 +88115,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/servercertificatehasunknownroot",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_serverCertificateHasUnknownRoot"
     },
     {
       "name": "URLError.serverCertificateNotYetValid",
@@ -88034,7 +88133,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/servercertificatenotyetvalid",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_serverCertificateNotYetValid"
     },
     {
       "name": "URLError.serverCertificateUntrusted",
@@ -88051,7 +88151,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/servercertificateuntrusted",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_serverCertificateUntrusted"
     },
     {
       "name": "URLError.timedOut",
@@ -88068,7 +88169,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/timedout",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_timedOut"
     },
     {
       "name": "URLError.unknown",
@@ -88085,7 +88187,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/unknown",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_unknown"
     },
     {
       "name": "URLError.unsupportedURL",
@@ -88102,7 +88205,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/unsupportedurl",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_unsupportedURL"
     },
     {
       "name": "URLError.userAuthenticationRequired",
@@ -88119,7 +88223,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/userauthenticationrequired",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_userAuthenticationRequired"
     },
     {
       "name": "URLError.userCancelledAuthentication",
@@ -88136,7 +88241,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/usercancelledauthentication",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_userCancelledAuthentication"
     },
     {
       "name": "URLError.zeroByteResource",
@@ -88153,7 +88259,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/zerobyteresource",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_zeroByteResource"
     },
     {
       "name": "URLError.Code",
@@ -88170,7 +88277,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/code",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_type_URLError_Code"
     },
     {
       "name": "URLError.Code:Equatable",
@@ -88187,7 +88295,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/code",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_Code_Equatable"
     },
     {
       "name": "URLError.Code:Hashable",
@@ -88204,7 +88313,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/code",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_Code_Hashable"
     },
     {
       "name": "URLError.Code:RawRepresentable",
@@ -88221,7 +88331,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/code",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_Code_RawRepresentable"
     },
     {
       "name": "URLError.Code:Sendable",
@@ -88238,7 +88349,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/code",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_Code_Sendable"
     },
     {
       "name": "URLError.Code:SendableMetatype",
@@ -88255,7 +88367,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/code",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_Code_SendableMetatype"
     },
     {
       "name": "URLError.Code.rawValue",
@@ -88273,7 +88386,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_Code_rawValue"
     },
     {
       "name": "URLError.Code.init(rawValue:)",
@@ -88291,7 +88405,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/rawrepresentable/init(rawvalue:)",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_Code_init_labels_rawValue"
     },
     {
       "name": "URLError.Code.appTransportSecurityRequiresSecureConnection",
@@ -88308,7 +88423,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/code/apptransportsecurityrequiressecureconnection",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_Code_appTransportSecurityRequiresSecureConnection"
     },
     {
       "name": "URLError.Code.backgroundSessionInUseByAnotherProcess",
@@ -88325,7 +88441,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/code/backgroundsessioninusebyanotherprocess",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_Code_backgroundSessionInUseByAnotherProcess"
     },
     {
       "name": "URLError.Code.backgroundSessionRequiresSharedContainer",
@@ -88342,7 +88459,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/code/backgroundsessionrequiressharedcontainer",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_Code_backgroundSessionRequiresSharedContainer"
     },
     {
       "name": "URLError.Code.backgroundSessionWasDisconnected",
@@ -88359,7 +88477,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/code/backgroundsessionwasdisconnected",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_Code_backgroundSessionWasDisconnected"
     },
     {
       "name": "URLError.Code.badServerResponse",
@@ -88376,7 +88495,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/code/badserverresponse",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_Code_badServerResponse"
     },
     {
       "name": "URLError.Code.badURL",
@@ -88393,7 +88513,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/code/badurl",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_Code_badURL"
     },
     {
       "name": "URLError.Code.callIsActive",
@@ -88410,7 +88531,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/code/callisactive",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_Code_callIsActive"
     },
     {
       "name": "URLError.Code.cancelled",
@@ -88427,7 +88549,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/code/cancelled",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_Code_cancelled"
     },
     {
       "name": "URLError.Code.cannotCloseFile",
@@ -88444,7 +88567,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/code/cannotclosefile",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_Code_cannotCloseFile"
     },
     {
       "name": "URLError.Code.cannotConnectToHost",
@@ -88461,7 +88585,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/code/cannotconnecttohost",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_Code_cannotConnectToHost"
     },
     {
       "name": "URLError.Code.cannotCreateFile",
@@ -88478,7 +88603,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/code/cannotcreatefile",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_Code_cannotCreateFile"
     },
     {
       "name": "URLError.Code.cannotDecodeContentData",
@@ -88495,7 +88621,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/code/cannotdecodecontentdata",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_Code_cannotDecodeContentData"
     },
     {
       "name": "URLError.Code.cannotDecodeRawData",
@@ -88512,7 +88639,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/code/cannotdecoderawdata",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_Code_cannotDecodeRawData"
     },
     {
       "name": "URLError.Code.cannotFindHost",
@@ -88529,7 +88657,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/code/cannotfindhost",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_Code_cannotFindHost"
     },
     {
       "name": "URLError.Code.cannotLoadFromNetwork",
@@ -88546,7 +88675,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/code/cannotloadfromnetwork",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_Code_cannotLoadFromNetwork"
     },
     {
       "name": "URLError.Code.cannotMoveFile",
@@ -88563,7 +88693,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/code/cannotmovefile",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_Code_cannotMoveFile"
     },
     {
       "name": "URLError.Code.cannotOpenFile",
@@ -88580,7 +88711,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/code/cannotopenfile",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_Code_cannotOpenFile"
     },
     {
       "name": "URLError.Code.cannotParseResponse",
@@ -88597,7 +88729,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/code/cannotparseresponse",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_Code_cannotParseResponse"
     },
     {
       "name": "URLError.Code.cannotRemoveFile",
@@ -88614,7 +88747,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/code/cannotremovefile",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_Code_cannotRemoveFile"
     },
     {
       "name": "URLError.Code.cannotWriteToFile",
@@ -88631,7 +88765,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/code/cannotwritetofile",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_Code_cannotWriteToFile"
     },
     {
       "name": "URLError.Code.clientCertificateRejected",
@@ -88648,7 +88783,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/code/clientcertificaterejected",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_Code_clientCertificateRejected"
     },
     {
       "name": "URLError.Code.clientCertificateRequired",
@@ -88665,7 +88801,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/code/clientcertificaterequired",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_Code_clientCertificateRequired"
     },
     {
       "name": "URLError.Code.dataLengthExceedsMaximum",
@@ -88682,7 +88819,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/code/datalengthexceedsmaximum",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_Code_dataLengthExceedsMaximum"
     },
     {
       "name": "URLError.Code.dataNotAllowed",
@@ -88699,7 +88837,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/code/datanotallowed",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_Code_dataNotAllowed"
     },
     {
       "name": "URLError.Code.dnsLookupFailed",
@@ -88716,7 +88855,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/code/dnslookupfailed",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_Code_dnsLookupFailed"
     },
     {
       "name": "URLError.Code.downloadDecodingFailedMidStream",
@@ -88733,7 +88873,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/code/downloaddecodingfailedmidstream",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_Code_downloadDecodingFailedMidStream"
     },
     {
       "name": "URLError.Code.downloadDecodingFailedToComplete",
@@ -88750,7 +88891,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/code/downloaddecodingfailedtocomplete",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_Code_downloadDecodingFailedToComplete"
     },
     {
       "name": "URLError.Code.fileDoesNotExist",
@@ -88767,7 +88909,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/code/filedoesnotexist",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_Code_fileDoesNotExist"
     },
     {
       "name": "URLError.Code.fileIsDirectory",
@@ -88784,7 +88927,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/code/fileisdirectory",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_Code_fileIsDirectory"
     },
     {
       "name": "URLError.Code.httpTooManyRedirects",
@@ -88801,7 +88945,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/code/httptoomanyredirects",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_Code_httpTooManyRedirects"
     },
     {
       "name": "URLError.Code.internationalRoamingOff",
@@ -88818,7 +88963,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/code/internationalroamingoff",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_Code_internationalRoamingOff"
     },
     {
       "name": "URLError.Code.networkConnectionLost",
@@ -88835,7 +88981,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/code/networkconnectionlost",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_Code_networkConnectionLost"
     },
     {
       "name": "URLError.Code.noPermissionsToReadFile",
@@ -88852,7 +88999,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/code/nopermissionstoreadfile",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_Code_noPermissionsToReadFile"
     },
     {
       "name": "URLError.Code.notConnectedToInternet",
@@ -88869,7 +89017,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/code/notconnectedtointernet",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_Code_notConnectedToInternet"
     },
     {
       "name": "URLError.Code.redirectToNonExistentLocation",
@@ -88886,7 +89035,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/code/redirecttononexistentlocation",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_Code_redirectToNonExistentLocation"
     },
     {
       "name": "URLError.Code.requestBodyStreamExhausted",
@@ -88903,7 +89053,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/code/requestbodystreamexhausted",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_Code_requestBodyStreamExhausted"
     },
     {
       "name": "URLError.Code.resourceUnavailable",
@@ -88920,7 +89071,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/code/resourceunavailable",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_Code_resourceUnavailable"
     },
     {
       "name": "URLError.Code.secureConnectionFailed",
@@ -88937,7 +89089,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/code/secureconnectionfailed",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_Code_secureConnectionFailed"
     },
     {
       "name": "URLError.Code.serverCertificateHasBadDate",
@@ -88954,7 +89107,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/code/servercertificatehasbaddate",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_Code_serverCertificateHasBadDate"
     },
     {
       "name": "URLError.Code.serverCertificateHasUnknownRoot",
@@ -88971,7 +89125,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/code/servercertificatehasunknownroot",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_Code_serverCertificateHasUnknownRoot"
     },
     {
       "name": "URLError.Code.serverCertificateNotYetValid",
@@ -88988,7 +89143,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/code/servercertificatenotyetvalid",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_Code_serverCertificateNotYetValid"
     },
     {
       "name": "URLError.Code.serverCertificateUntrusted",
@@ -89005,7 +89161,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/code/servercertificateuntrusted",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_Code_serverCertificateUntrusted"
     },
     {
       "name": "URLError.Code.timedOut",
@@ -89022,7 +89179,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/code/timedout",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_Code_timedOut"
     },
     {
       "name": "URLError.Code.unknown",
@@ -89039,7 +89197,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/code/unknown",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_Code_unknown"
     },
     {
       "name": "URLError.Code.unsupportedURL",
@@ -89056,7 +89215,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/code/unsupportedurl",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_Code_unsupportedURL"
     },
     {
       "name": "URLError.Code.userAuthenticationRequired",
@@ -89073,7 +89233,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/code/userauthenticationrequired",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_Code_userAuthenticationRequired"
     },
     {
       "name": "URLError.Code.userCancelledAuthentication",
@@ -89090,7 +89251,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/code/usercancelledauthentication",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_Code_userCancelledAuthentication"
     },
     {
       "name": "URLError.Code.zeroByteResource",
@@ -89107,7 +89269,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/code/zerobyteresource",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_Code_zeroByteResource"
     },
     {
       "name": "URLError.BackgroundTaskCancelledReason",
@@ -89124,7 +89287,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/backgroundtaskcancelledreason-swift.enum",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_type_URLError_BackgroundTaskCancelledReason"
     },
     {
       "name": "URLError.BackgroundTaskCancelledReason:Equatable",
@@ -89141,7 +89305,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/backgroundtaskcancelledreason-swift.enum",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_BackgroundTaskCancelledReason_Equatable"
     },
     {
       "name": "URLError.BackgroundTaskCancelledReason:Hashable",
@@ -89158,7 +89323,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/backgroundtaskcancelledreason-swift.enum",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_BackgroundTaskCancelledReason_Hashable"
     },
     {
       "name": "URLError.BackgroundTaskCancelledReason:RawRepresentable",
@@ -89175,7 +89341,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/backgroundtaskcancelledreason-swift.enum",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_BackgroundTaskCancelledReason_RawRepresentable"
     },
     {
       "name": "URLError.BackgroundTaskCancelledReason:Sendable",
@@ -89192,7 +89359,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/backgroundtaskcancelledreason-swift.enum",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_BackgroundTaskCancelledReason_Sendable"
     },
     {
       "name": "URLError.BackgroundTaskCancelledReason:SendableMetatype",
@@ -89209,7 +89377,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/backgroundtaskcancelledreason-swift.enum",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_BackgroundTaskCancelledReason_SendableMetatype"
     },
     {
       "name": "URLError.BackgroundTaskCancelledReason.rawValue",
@@ -89227,7 +89396,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_BackgroundTaskCancelledReason_rawValue"
     },
     {
       "name": "URLError.BackgroundTaskCancelledReason.init(rawValue:)",
@@ -89245,7 +89415,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/rawrepresentable/init(rawvalue:)",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_BackgroundTaskCancelledReason_init_labels_rawValue"
     },
     {
       "name": "URLError.BackgroundTaskCancelledReason.userForceQuitApplication",
@@ -89262,7 +89433,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/backgroundtaskcancelledreason-swift.enum/userforcequitapplication",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_BackgroundTaskCancelledReason_userForceQuitApplication"
     },
     {
       "name": "URLError.BackgroundTaskCancelledReason.backgroundUpdatesDisabled",
@@ -89279,7 +89451,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/backgroundtaskcancelledreason-swift.enum/backgroundupdatesdisabled",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_BackgroundTaskCancelledReason_backgroundUpdatesDisabled"
     },
     {
       "name": "URLError.BackgroundTaskCancelledReason.insufficientSystemResources",
@@ -89296,7 +89469,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/backgroundtaskcancelledreason-swift.enum/insufficientsystemresources",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_BackgroundTaskCancelledReason_insufficientSystemResources"
     },
     {
       "name": "URLError.NetworkUnavailableReason:Equatable",
@@ -89313,7 +89487,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/networkunavailablereason-swift.enum",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_NetworkUnavailableReason_Equatable"
     },
     {
       "name": "URLError.NetworkUnavailableReason:Hashable",
@@ -89330,7 +89505,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/networkunavailablereason-swift.enum",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_NetworkUnavailableReason_Hashable"
     },
     {
       "name": "URLError.NetworkUnavailableReason:RawRepresentable",
@@ -89347,7 +89523,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/networkunavailablereason-swift.enum",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_NetworkUnavailableReason_RawRepresentable"
     },
     {
       "name": "URLError.NetworkUnavailableReason:Sendable",
@@ -89364,7 +89541,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/networkunavailablereason-swift.enum",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_NetworkUnavailableReason_Sendable"
     },
     {
       "name": "URLError.NetworkUnavailableReason:SendableMetatype",
@@ -89381,7 +89559,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/networkunavailablereason-swift.enum",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_NetworkUnavailableReason_SendableMetatype"
     },
     {
       "name": "URLError.NetworkUnavailableReason.rawValue",
@@ -89399,7 +89578,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_NetworkUnavailableReason_rawValue"
     },
     {
       "name": "URLError.NetworkUnavailableReason.init(rawValue:)",
@@ -89417,7 +89597,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/rawrepresentable/init(rawvalue:)",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_NetworkUnavailableReason_init_labels_rawValue"
     },
     {
       "name": "URLError.NetworkUnavailableReason.cellular",
@@ -89434,7 +89615,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/networkunavailablereason-swift.enum/cellular",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_NetworkUnavailableReason_cellular"
     },
     {
       "name": "URLError.NetworkUnavailableReason.expensive",
@@ -89451,7 +89633,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/networkunavailablereason-swift.enum/expensive",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_NetworkUnavailableReason_expensive"
     },
     {
       "name": "URLError.NetworkUnavailableReason.constrained",
@@ -89468,7 +89651,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/networkunavailablereason-swift.enum/constrained",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_NetworkUnavailableReason_constrained"
     },
     {
       "name": "URLError.NetworkUnavailableReason.ultraConstrained",
@@ -89485,7 +89669,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlerror/networkunavailablereason-swift.enum/ultraconstrained",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_URLError_NetworkUnavailableReason_ultraConstrained"
     },
     {
       "name": "NSURLErrorDomain",
@@ -89502,7 +89687,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlerrordomain",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_NSURLErrorDomain"
     },
     {
       "name": "NSURLErrorFailingURLErrorKey",
@@ -89519,7 +89705,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlerrorfailingurlerrorkey",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_NSURLErrorFailingURLErrorKey"
     },
     {
       "name": "NSURLErrorFailingURLStringErrorKey",
@@ -89545,7 +89732,8 @@
         "watchOS": "11.4"
       },
       "url": "https://developer.apple.com/documentation/foundation/nsurlerrorfailingurlstringerrorkey",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_NSURLErrorFailingURLStringErrorKey"
     },
     {
       "name": "NSErrorFailingURLStringKey",
@@ -89569,7 +89757,8 @@
         "watchOS": "2.0"
       },
       "url": "https://developer.apple.com/documentation/foundation/nserrorfailingurlstringkey",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_NSErrorFailingURLStringKey"
     },
     {
       "name": "NSURLErrorFailingURLPeerTrustErrorKey",
@@ -89586,7 +89775,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlerrorfailingurlpeertrusterrorkey",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_NSURLErrorFailingURLPeerTrustErrorKey"
     },
     {
       "name": "NSURLErrorBackgroundTaskCancelledReasonKey",
@@ -89603,7 +89793,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlerrorbackgroundtaskcancelledreasonkey",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_NSURLErrorBackgroundTaskCancelledReasonKey"
     },
     {
       "name": "NSURLErrorNetworkUnavailableReasonKey",
@@ -89620,7 +89811,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlerrornetworkunavailablereasonkey",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_NSURLErrorNetworkUnavailableReasonKey"
     },
     {
       "name": "NSURLErrorCancelledReasonUserForceQuitApplication",
@@ -89637,7 +89829,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlerrorcancelledreasonuserforcequitapplication",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_NSURLErrorCancelledReasonUserForceQuitApplication"
     },
     {
       "name": "NSURLErrorCancelledReasonBackgroundUpdatesDisabled",
@@ -89654,7 +89847,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlerrorcancelledreasonbackgroundupdatesdisabled",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_NSURLErrorCancelledReasonBackgroundUpdatesDisabled"
     },
     {
       "name": "NSURLErrorCancelledReasonInsufficientSystemResources",
@@ -89671,7 +89865,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlerrorcancelledreasoninsufficientsystemresources",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_NSURLErrorCancelledReasonInsufficientSystemResources"
     },
     {
       "name": "NSURLErrorAppTransportSecurityRequiresSecureConnection",
@@ -89688,7 +89883,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlerrorapptransportsecurityrequiressecureconnection-swift.var",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_NSURLErrorAppTransportSecurityRequiresSecureConnection"
     },
     {
       "name": "NSURLErrorBackgroundSessionInUseByAnotherProcess",
@@ -89705,7 +89901,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlerrorbackgroundsessioninusebyanotherprocess-swift.var",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_NSURLErrorBackgroundSessionInUseByAnotherProcess"
     },
     {
       "name": "NSURLErrorBackgroundSessionRequiresSharedContainer",
@@ -89722,7 +89919,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlerrorbackgroundsessionrequiressharedcontainer-swift.var",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_NSURLErrorBackgroundSessionRequiresSharedContainer"
     },
     {
       "name": "NSURLErrorBackgroundSessionWasDisconnected",
@@ -89739,7 +89937,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlerrorbackgroundsessionwasdisconnected-swift.var",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_NSURLErrorBackgroundSessionWasDisconnected"
     },
     {
       "name": "NSURLErrorBadServerResponse",
@@ -89756,7 +89955,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlerrorbadserverresponse-swift.var",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_NSURLErrorBadServerResponse"
     },
     {
       "name": "NSURLErrorBadURL",
@@ -89773,7 +89973,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlerrorbadurl-swift.var",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_NSURLErrorBadURL"
     },
     {
       "name": "NSURLErrorCallIsActive",
@@ -89790,7 +89991,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlerrorcallisactive-swift.var",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_NSURLErrorCallIsActive"
     },
     {
       "name": "NSURLErrorCancelled",
@@ -89807,7 +90009,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlerrorcancelled-swift.var",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_NSURLErrorCancelled"
     },
     {
       "name": "NSURLErrorCannotCloseFile",
@@ -89824,7 +90027,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlerrorcannotclosefile-swift.var",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_NSURLErrorCannotCloseFile"
     },
     {
       "name": "NSURLErrorCannotConnectToHost",
@@ -89841,7 +90045,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlerrorcannotconnecttohost-swift.var",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_NSURLErrorCannotConnectToHost"
     },
     {
       "name": "NSURLErrorCannotCreateFile",
@@ -89858,7 +90063,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlerrorcannotcreatefile-swift.var",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_NSURLErrorCannotCreateFile"
     },
     {
       "name": "NSURLErrorCannotDecodeContentData",
@@ -89875,7 +90081,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlerrorcannotdecodecontentdata-swift.var",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_NSURLErrorCannotDecodeContentData"
     },
     {
       "name": "NSURLErrorCannotDecodeRawData",
@@ -89892,7 +90099,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlerrorcannotdecoderawdata-swift.var",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_NSURLErrorCannotDecodeRawData"
     },
     {
       "name": "NSURLErrorCannotFindHost",
@@ -89909,7 +90117,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlerrorcannotfindhost-swift.var",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_NSURLErrorCannotFindHost"
     },
     {
       "name": "NSURLErrorCannotLoadFromNetwork",
@@ -89926,7 +90135,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlerrorcannotloadfromnetwork-swift.var",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_NSURLErrorCannotLoadFromNetwork"
     },
     {
       "name": "NSURLErrorCannotMoveFile",
@@ -89943,7 +90153,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlerrorcannotmovefile-swift.var",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_NSURLErrorCannotMoveFile"
     },
     {
       "name": "NSURLErrorCannotOpenFile",
@@ -89960,7 +90171,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlerrorcannotopenfile-swift.var",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_NSURLErrorCannotOpenFile"
     },
     {
       "name": "NSURLErrorCannotParseResponse",
@@ -89977,7 +90189,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlerrorcannotparseresponse-swift.var",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_NSURLErrorCannotParseResponse"
     },
     {
       "name": "NSURLErrorCannotRemoveFile",
@@ -89994,7 +90207,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlerrorcannotremovefile-swift.var",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_NSURLErrorCannotRemoveFile"
     },
     {
       "name": "NSURLErrorCannotWriteToFile",
@@ -90011,7 +90225,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlerrorcannotwritetofile-swift.var",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_NSURLErrorCannotWriteToFile"
     },
     {
       "name": "NSURLErrorClientCertificateRejected",
@@ -90028,7 +90243,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlerrorclientcertificaterejected-swift.var",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_NSURLErrorClientCertificateRejected"
     },
     {
       "name": "NSURLErrorClientCertificateRequired",
@@ -90045,7 +90261,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlerrorclientcertificaterequired-swift.var",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_NSURLErrorClientCertificateRequired"
     },
     {
       "name": "NSURLErrorDataLengthExceedsMaximum",
@@ -90062,7 +90279,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlerrordatalengthexceedsmaximum-swift.var",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_NSURLErrorDataLengthExceedsMaximum"
     },
     {
       "name": "NSURLErrorDataNotAllowed",
@@ -90079,7 +90297,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlerrordatanotallowed-swift.var",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_NSURLErrorDataNotAllowed"
     },
     {
       "name": "NSURLErrorDNSLookupFailed",
@@ -90096,7 +90315,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlerrordnslookupfailed-swift.var",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_NSURLErrorDNSLookupFailed"
     },
     {
       "name": "NSURLErrorDownloadDecodingFailedMidStream",
@@ -90113,7 +90333,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlerrordownloaddecodingfailedmidstream-swift.var",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_NSURLErrorDownloadDecodingFailedMidStream"
     },
     {
       "name": "NSURLErrorDownloadDecodingFailedToComplete",
@@ -90130,7 +90351,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlerrordownloaddecodingfailedtocomplete-swift.var",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_NSURLErrorDownloadDecodingFailedToComplete"
     },
     {
       "name": "NSURLErrorFileDoesNotExist",
@@ -90147,7 +90369,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlerrorfiledoesnotexist-swift.var",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_NSURLErrorFileDoesNotExist"
     },
     {
       "name": "NSURLErrorFileIsDirectory",
@@ -90164,7 +90387,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlerrorfileisdirectory-swift.var",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_NSURLErrorFileIsDirectory"
     },
     {
       "name": "NSURLErrorFileOutsideSafeArea",
@@ -90181,7 +90405,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlerrorfileoutsidesafearea-swift.var",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_NSURLErrorFileOutsideSafeArea"
     },
     {
       "name": "NSURLErrorHTTPTooManyRedirects",
@@ -90198,7 +90423,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlerrorhttptoomanyredirects-swift.var",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_NSURLErrorHTTPTooManyRedirects"
     },
     {
       "name": "NSURLErrorInternationalRoamingOff",
@@ -90215,7 +90441,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlerrorinternationalroamingoff-swift.var",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_NSURLErrorInternationalRoamingOff"
     },
     {
       "name": "NSURLErrorNetworkConnectionLost",
@@ -90232,7 +90459,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlerrornetworkconnectionlost-swift.var",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_NSURLErrorNetworkConnectionLost"
     },
     {
       "name": "NSURLErrorNoPermissionsToReadFile",
@@ -90249,7 +90477,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlerrornopermissionstoreadfile-swift.var",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_NSURLErrorNoPermissionsToReadFile"
     },
     {
       "name": "NSURLErrorNotConnectedToInternet",
@@ -90266,7 +90495,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlerrornotconnectedtointernet-swift.var",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_NSURLErrorNotConnectedToInternet"
     },
     {
       "name": "NSURLErrorRedirectToNonExistentLocation",
@@ -90283,7 +90513,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlerrorredirecttononexistentlocation-swift.var",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_NSURLErrorRedirectToNonExistentLocation"
     },
     {
       "name": "NSURLErrorRequestBodyStreamExhausted",
@@ -90300,7 +90531,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlerrorrequestbodystreamexhausted-swift.var",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_NSURLErrorRequestBodyStreamExhausted"
     },
     {
       "name": "NSURLErrorResourceUnavailable",
@@ -90317,7 +90549,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlerrorresourceunavailable-swift.var",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_NSURLErrorResourceUnavailable"
     },
     {
       "name": "NSURLErrorSecureConnectionFailed",
@@ -90334,7 +90567,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlerrorsecureconnectionfailed-swift.var",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_NSURLErrorSecureConnectionFailed"
     },
     {
       "name": "NSURLErrorServerCertificateHasBadDate",
@@ -90351,7 +90585,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlerrorservercertificatehasbaddate-swift.var",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_NSURLErrorServerCertificateHasBadDate"
     },
     {
       "name": "NSURLErrorServerCertificateHasUnknownRoot",
@@ -90368,7 +90603,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlerrorservercertificatehasunknownroot-swift.var",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_NSURLErrorServerCertificateHasUnknownRoot"
     },
     {
       "name": "NSURLErrorServerCertificateNotYetValid",
@@ -90385,7 +90621,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlerrorservercertificatenotyetvalid-swift.var",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_NSURLErrorServerCertificateNotYetValid"
     },
     {
       "name": "NSURLErrorServerCertificateUntrusted",
@@ -90402,7 +90639,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlerrorservercertificateuntrusted-swift.var",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_NSURLErrorServerCertificateUntrusted"
     },
     {
       "name": "NSURLErrorTimedOut",
@@ -90419,7 +90657,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlerrortimedout-swift.var",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_NSURLErrorTimedOut"
     },
     {
       "name": "NSURLErrorUnknown",
@@ -90436,7 +90675,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlerrorunknown-swift.var",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_NSURLErrorUnknown"
     },
     {
       "name": "NSURLErrorUnsupportedURL",
@@ -90453,7 +90693,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlerrorunsupportedurl-swift.var",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_NSURLErrorUnsupportedURL"
     },
     {
       "name": "NSURLErrorUserAuthenticationRequired",
@@ -90470,7 +90711,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlerroruserauthenticationrequired-swift.var",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_NSURLErrorUserAuthenticationRequired"
     },
     {
       "name": "NSURLErrorUserCancelledAuthentication",
@@ -90487,7 +90729,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlerrorusercancelledauthentication-swift.var",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_NSURLErrorUserCancelledAuthentication"
     },
     {
       "name": "NSURLErrorZeroByteResource",
@@ -90504,7 +90747,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlerrorzerobyteresource-swift.var",
-      "area": "Foundation/URLResponse"
+      "area": "Foundation/URLResponse",
+      "compileProbe": "Foundation/URLResponse/compile_NSURLErrorZeroByteResource"
     }
   ]
 }

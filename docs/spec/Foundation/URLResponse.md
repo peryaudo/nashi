@@ -345,9 +345,9 @@ unless an item says otherwise.
   example) / capitalizing every word (S2) / dropping the empty name.
 - U10 two spellings of one name: header fields `["X-foo": "1", "X-Foo": "2"]` and
   `["content-type": "a/b", "Content-Type": "c/d"]` (a Swift dictionary, so the order of insertion
-  is not under the probe's control: record the count of keys and the set of values, and each
-  value `value(forHTTPHeaderField:)` returns for both spellings, then only claim what does not
-  depend on order).
+  is not under the probe's control: record the count of keys, whether both input values remain,
+  whether retained values came from the input, whether the lookups agree, and whether their
+  answers come from the input).
 - U11 `value(forHTTPHeaderField:)`: lookups of `content-type`, `CONTENT-TYPE`, `Content-Type`,
   `content-typ`, `""`, `" content-type"` against fields `["Content-Type": "text/html"]`; record
   each result. Also a value with leading and trailing spaces and one that is empty: record whether
@@ -374,7 +374,7 @@ unless an item says otherwise.
   extension.
 - U15 `localizedString(forStatusCode:)`: the answer is one text per code with no rule to generate
   it (R68), so the domain is recorded whole: every code from `0` through `999`, plus `-1`,
-  `1000`, `1001`, `Int.max`, `Int.min`, in the simulator's locale (`en_US`) as the oracle runs.
+  `1000`, `1001`, `Int.max`, `Int.min`, in the oracle's pinned locale (`en_US_POSIX`).
   Record each string. The goldens are the table; nothing in the implementation may be derived
   from S3's structure where they differ.
 - U16 `description` of each class: record the text with the object address replaced by a fixed
@@ -418,7 +418,7 @@ unless an item says otherwise.
   codes, `NSURLErrorFileOutsideSafeArea`, the codes `0`, `-2`, `-998`, `-1023`, `-9999`, and with
   and without `NSLocalizedDescriptionKey`: one text per code with no rule (R68), so the 49 known
   codes are recorded whole, with `localizedFailureReason` and `localizedRecoverySuggestion` of
-  each, in the oracle's locale. Also with `NSURLErrorFailingURLErrorKey` set, to tell whether the
+  each, in the oracle's pinned locale (`en_US_POSIX`). Also with `NSURLErrorFailingURLErrorKey` set, to tell whether the
   URL enters the text.
 - U27 equality and hash of `URLError`: equal codes and equal user infos; equal codes and
   different user infos; different codes; record `==` and whether the hashes are equal. Tells
@@ -428,6 +428,13 @@ unless an item says otherwise.
   structure from [CLE]'s closed enumeration.
 - U29 `description`/`String(describing:)` and `String(reflecting:)` of `URLError(.cancelled)`, of
   `URLError.Code.cancelled` and of `URLError.NetworkUnavailableReason.cellular`: record the texts.
+
+## Holdout coverage
+
+Alternate inputs cover response construction and filename fallback, HTTP status acceptance,
+header spelling and lookup, content length, content type and encoding, disposition filenames,
+and URL error equality, failure URLs and reason accessors. The public set covers each of these
+behaviors. The protected coverage is under `conformance/holdout/`.
 
 ## Oracle answers
 
@@ -452,3 +459,6 @@ Nothing recorded yet.
   guessed MIME types, the error codes of real failures) needs a network or `URLProtocol`, and
   belongs to `Foundation/URLProtocol` and the URLSession areas.
 - N3 `failureURLPeerTrust` needs `SecTrust`, which Nashi does not have.
+- N4 U23 requires the undocumented URL error code matcher. U24 and U25 use Swift's cast syntax.
+- N5 U2 has compile probes for both alternate spellings. Comparing their values requires
+  confirmation that the spellings compile on the oracle.
