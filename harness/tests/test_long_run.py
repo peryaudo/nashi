@@ -719,9 +719,10 @@ class CodexSessionCheckTest(unittest.TestCase):
     def git(self, *args):
         subprocess.run(["git", *args], cwd=self.repo, env=self.env, check=True, capture_output=True, timeout=5)
 
-    def check(self, case, cap="10"):
-        result = subprocess.run(["harness/agent-run", "--check-long-run"], cwd=self.repo,
-                                env=dict(self.env, TEST_CHECK_CASE=case, NASHI_AGENT_STEP_CAP_S=cap),
+    def check(self, case, cap="10", checkout=None):
+        result = subprocess.run(["harness/agent-run", "--check-long-run"], cwd=checkout or self.repo,
+                                env=dict(self.env, TEST_CHECK_CASE=case, NASHI_AGENT_STEP_CAP_S=cap,
+                                         TEST_CHECK_ROOT=str(checkout or self.repo)),
                                 capture_output=True, text=True, timeout=15)
         self.assertEqual(result.stderr, "")
         self.assertEqual(len(result.stdout.splitlines()), 1)
@@ -826,11 +827,8 @@ class CodexSessionCheckTest(unittest.TestCase):
         linked = self.repo / "linked"
         self.git("worktree", "add", "--detach", str(linked))
         self.assertTrue((linked / ".git").is_file())
-        done = subprocess.run(["harness/agent-run", "--check-long-run"], cwd=linked,
-                              env=dict(self.env, TEST_CHECK_ROOT=str(linked), TEST_CHECK_CASE="works"),
-                              capture_output=True, text=True, timeout=15)
-        self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
-        self.assertEqual(json.loads(done.stdout)["status"], "works")
+        code, answer = self.check("works", checkout=linked)
+        self.assertEqual((code, answer["status"]), (0, "works"), answer)
 
     def test_judge_reports_deadline_failures_with_captured_output(self):
         for case, reason in (("deadline", "Codex exceeded the session deadline"),
