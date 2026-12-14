@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVO/u11_manual_pairs_closed_in_opening_order",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["before closing amount", "amount 12 17", "before closing count", "count 3 8", "after closing count"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d9823f0cbebc1867a5bdc63d90ce1c7629844529cfab0bfc846e6cd0380a9582"
+}

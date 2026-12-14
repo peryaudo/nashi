@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/KVO/u2_change_key_raw_values",
+  "records": [
+    {
+      "key": "indexes",
+      "kind": "value",
+      "value": "indexes"
+    },
+    {
+      "key": "kind",
+      "kind": "value",
+      "value": "kind"
+    },
+    {
+      "key": "new",
+      "kind": "value",
+      "value": "new"
+    },
+    {
+      "key": "prior",
+      "kind": "value",
+      "value": "notificationIsPrior"
+    },
+    {
+      "key": "old",
+      "kind": "value",
+      "value": "old"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c6d923eb462fb10151d9d02f5ef6c8e4d1e2209e71de26d4d39f48cdaf16d758"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVO/compile_NSObject_observeValue_forKeyPath_of_change_context",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "06080bbedd5bfcd226d8ef445895c7a000f2040ac21952fe55a30632125cf48a"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVO/compile_NSKeyValueObservation_conforms_sendable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0b463a6b94c751a2eb883f06508a5cc00a1262cbc568a4f30807bc505b044105"
+}

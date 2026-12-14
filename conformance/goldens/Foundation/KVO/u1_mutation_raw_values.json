@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/KVO/u1_mutation_raw_values",
+  "records": [
+    {
+      "key": "union",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "minus",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "intersect",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "set",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "439b7df5ad153b0940e85d6e704a6d45227fa986c019d3b701dc67c66dd6ff7a"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVO/compile_protocol__KeyValueCodingAndObserving",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4701567c893a7ae253d1e154cd1502f88b72b2447af3ffe5bff9a91fd46561d6"
+}

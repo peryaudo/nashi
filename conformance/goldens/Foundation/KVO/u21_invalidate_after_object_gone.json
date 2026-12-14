@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/KVO/u21_invalidate_after_object_gone",
+  "records": [
+    {
+      "key": "released",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["new 2", "survived"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "df98b21e0f449bc890769fdeb8ff0e89ad62a04de9341bd418f3f5e11270b2de"
+}

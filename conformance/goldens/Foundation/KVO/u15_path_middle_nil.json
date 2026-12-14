@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVO/u15_path_middle_nil",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["a.b same=true ctx=nil {kind=number:1;new=NSNull;old=number:1}", "a.b same=true ctx=nil {kind=number:1;new=number:3;old=NSNull}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a410cdb79bef4269cb04c50ecf00fe6b42db022c8cc20160ef03b6a2945283bd"
+}

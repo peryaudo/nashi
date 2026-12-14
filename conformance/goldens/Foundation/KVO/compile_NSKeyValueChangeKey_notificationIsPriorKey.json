@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVO/compile_NSKeyValueChangeKey_notificationIsPriorKey",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5d7d55c1e0539ed1f67a2871e6e5777bdbc4d3e70a4178e77f93765c6991e86e"
+}

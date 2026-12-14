@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVO/u12_manual_two_removals_other",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["rows same=true ctx=nil {indexes=indexes:[1,3];kind=number:3;old=array:[string:q,string:s]}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b4706ea52a03e808ab1fb6bfd5702dd95681dafa198967acd9b26dad74ddb3db"
+}

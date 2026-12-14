@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVO/compile_NSKeyValueSetMutationKind_conforms_hashable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e4b5322a40ec039415beac547a109b08524c5603c2483fb48ecc315b65bda74b"
+}

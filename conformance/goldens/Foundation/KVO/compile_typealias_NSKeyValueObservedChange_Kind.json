@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVO/compile_typealias_NSKeyValueObservedChange_Kind",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "707ee32ede8792337bb4f6c69f37e85d52c928e5a3333c84f9dc7310b7a9515c"
+}

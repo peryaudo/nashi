@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVO/u12_proxy_insert_end_other",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["rows same=true ctx=nil {indexes=indexes:[2];kind=number:2;new=array:[string:o]}", "rows same=true ctx=nil {indexes=indexes:[0];kind=number:3}", "rows same=true ctx=nil {indexes=indexes:[0];kind=number:4;new=array:[string:k]}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "07ea151a17aeb24459f5406dbe72fa7844d213b01d023a9c6f20dc27396eea07"
+}

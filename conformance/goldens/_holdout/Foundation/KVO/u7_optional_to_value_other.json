@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVO/u7_optional_to_value_other",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["label same=true ctx=h {kind=number:1;new=string:q;old=NSNull}", "label same=true ctx=h {kind=number:1;new=string:s;old=string:q}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "70deb37148bacab4514c5ef8f7bf666d0cfd743ffbd253e2f02a1e4e612b9d55"
+}

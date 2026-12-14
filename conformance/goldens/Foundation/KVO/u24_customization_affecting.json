@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/KVO/u24_customization_affecting",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["kind=1 old=some(number:20) new=some(number:22) indexes=nil prior=false"]
+    },
+    {
+      "key": "paths_consulted",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7cd230abafabe6488c2558e2a7a1917c9562a5dd4bc7663c8e899f934d942996"
+}

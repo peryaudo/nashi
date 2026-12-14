@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVO/u21_invalidate_twice",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["survived"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6812da909cf001a01c6816cb19514694baf453f0a5e828fcf884c172a4dd87b1"
+}

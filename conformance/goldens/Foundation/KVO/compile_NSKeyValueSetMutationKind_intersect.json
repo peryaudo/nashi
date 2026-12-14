@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVO/compile_NSKeyValueSetMutationKind_intersect",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5706d4447e7b473f1071daed7fb4cad4cf744af6d2f4ed8d8d338a60853f3e91"
+}

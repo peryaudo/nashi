@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVO/s4_observe_new_only",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["registered", "same=true kind=1 old=nil new=some(number:2) indexes=nil prior=false", "same=true kind=1 old=nil new=some(number:3) indexes=nil prior=false"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f020ea7d43dd9dba0694073f47249d56bcd730c422f37e0b33b37bc7244748eb"
+}

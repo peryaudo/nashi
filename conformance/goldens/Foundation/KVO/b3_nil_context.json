@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVO/b3_nil_context",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["value same=true ctx=nil {kind=number:1;new=number:9}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6f64ccf6911f0e5cdebeecbf9650c172e630b3ea76b0f6f9a43fff047ef9f992"
+}

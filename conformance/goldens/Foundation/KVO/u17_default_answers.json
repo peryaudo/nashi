@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/KVO/u17_default_answers",
+  "records": [
+    {
+      "key": "auto_x",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "auto_value",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "root_auto",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "paths_x",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "root_paths",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9a7c831ab875761b5c084218e3d187f26a04b4fe7290da87166b850615244aba"
+}

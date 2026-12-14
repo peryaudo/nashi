@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/KVO/b2_observer_not_retained",
+  "records": [
+    {
+      "key": "observer_released",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "observed_released",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5829dde5575ca1291806020792e5ce1e5b431a6987e22eb99bffb20f27593d06"
+}

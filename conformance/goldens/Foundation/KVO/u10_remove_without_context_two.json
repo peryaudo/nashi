@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVO/u10_remove_without_context_two",
+  "records": [
+    {
+      "key": "remaining",
+      "kind": "value",
+      "value": ["value same=true ctx=a {kind=number:1}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aff34d001d937f075263dee33f542d85d444c0a0db2ed26410d76e9ecca5d5a5"
+}

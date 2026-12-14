@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVO/u15_path_prior",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["a.b same=true ctx=nil {kind=number:1;notificationIsPrior=number:1;old=number:1}", "a.b same=true ctx=nil {kind=number:1;new=number:2;old=number:1}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0b1408c7c1bdab398a4959aee10357c0a9f05282b00714f1b538a62e14d8889e"
+}

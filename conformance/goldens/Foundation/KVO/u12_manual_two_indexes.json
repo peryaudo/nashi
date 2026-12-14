@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/KVO/u12_manual_two_indexes",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["items same=true ctx=nil {indexes=indexes:[0,2];kind=number:4;new=array:[string:x,string:y];old=array:[string:a,string:c]}"]
+    },
+    {
+      "key": "store",
+      "kind": "value",
+      "value": ["x", "b", "y"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3724ce4cf815f44f06a07d4d9dbe3f9e73e0c61c07e4162570cc645862cc0a81"
+}

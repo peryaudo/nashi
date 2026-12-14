@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVO/u11_manual_with_automatic",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["auto same=true ctx=nil {kind=number:1;new=number:30;old=number:3}", "inside", "auto same=true ctx=nil {kind=number:1;new=number:30;old=number:3}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a2fcff24451f398d8bc37ce2df71115aece2b8d6282d75bee7ee12c971b7e3d5"
+}

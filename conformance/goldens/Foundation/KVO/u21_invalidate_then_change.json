@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVO/u21_invalidate_then_change",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["new 2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e881e710b019b764e7a4535471a1723cbe17ed8b62b7c7db4e0b2103dd9ec096"
+}

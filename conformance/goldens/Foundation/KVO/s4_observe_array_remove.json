@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVO/s4_observe_array_remove",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["kind=3 old=some(array:[string:a]) new=nil indexes=[0] prior=false"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "095909619202066a22170750f13cd70c63122785d4acb09b0fc615d932323aed"
+}

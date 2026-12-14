@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/KVO/n2_set_value_for_key",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["value same=true ctx=a {kind=number:1;new=number:7;old=number:1}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5e88506b29e8acf3736380298291bc51189f894e0ceab2623b139fafbc9a05cb"
+}

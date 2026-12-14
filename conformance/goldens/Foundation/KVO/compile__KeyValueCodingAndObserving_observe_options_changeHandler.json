@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVO/compile__KeyValueCodingAndObserving_observe_options_changeHandler",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "03515c33f8bcf0e222f1ba406f32088faa017e8a0d81cc3f2084278fd62ba4a6"
+}

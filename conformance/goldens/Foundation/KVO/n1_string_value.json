@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVO/n1_string_value",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["name same=true ctx=a {kind=number:1;new=string:second;old=string:n}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2ac7e348ef7336ec778705147af61b341eeba1995c30213ac4579efb034a181d"
+}

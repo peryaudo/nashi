@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/KVO/e3_did_without_will",
+  "records": [
+    {
+      "key": "survived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a197ccb06d8bc09da73a588190a71b6a6b329e827506f975aab6ca00c5931f45"
+}

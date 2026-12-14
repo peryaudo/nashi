@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVO/u14_dependent_override",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["fullName same=true ctx=nil {kind=number:1;new=string:f m;old=string:f l}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e11528f28ba00cbd6b42a6b149595f4c8090c9469a4ccf83186e35abf113303e"
+}

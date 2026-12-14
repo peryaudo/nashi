@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVO/b6_no_calls_after_removal",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["value same=true ctx=nil {kind=number:1;new=number:2}", "other same=true ctx=nil {kind=number:1;new=number:4}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cc80392ace881b9e2bef3ad45676af5166cbd4c42a2a1b112add986b1cd222f4"
+}

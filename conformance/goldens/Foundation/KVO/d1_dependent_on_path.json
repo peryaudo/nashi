@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVO/d1_dependent_on_path",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["title same=true ctx=nil {kind=number:1;new=string:title d;old=string:title c}", "title same=true ctx=nil {kind=number:1;new=string:title c;old=string:title d}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "db3aa3b6b77563b36de3669f950a75e95d7603364b75dcf0652707daa0df3418"
+}

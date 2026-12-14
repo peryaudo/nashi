@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVO/compile_NSObject_automaticallyNotifiesObservers_forKey",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5a1cf5a00e2c252adbc90662433acc7412c91eca1b7efd159fdfa005f8c259df"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVO/u13_intersect_two_other",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["marks same=true ctx=nil {kind=number:3;old=set:[string:n]}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b485af1aa8f2104be665700661cc3b908df1f4f05523fd753505a7624e35ee6e"
+}

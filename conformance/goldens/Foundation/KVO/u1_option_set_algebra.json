@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/KVO/u1_option_set_algebra",
+  "records": [
+    {
+      "key": "union_raw",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "empty_raw",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "has_new",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "has_prior",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "intersection_raw",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "from_raw_equals",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ffe7e8fb19276c90b93368b4d246b7fd43cb1eb7a70519f2326f2a6edaef0ab8"
+}

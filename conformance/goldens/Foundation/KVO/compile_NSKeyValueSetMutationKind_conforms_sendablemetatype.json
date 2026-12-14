@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVO/compile_NSKeyValueSetMutationKind_conforms_sendablemetatype",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "54f9034c98b50cf5f46214b87a0b4869ad58fd6a559ea0edd69cedb8ed84c74e"
+}

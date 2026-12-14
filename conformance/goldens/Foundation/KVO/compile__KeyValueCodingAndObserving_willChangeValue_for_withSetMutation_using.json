@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVO/compile__KeyValueCodingAndObserving_willChangeValue_for_withSetMutation_using",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "242ecc50e7605ec8f28fbffe08d16e904e52264a68a2b0ecb8b25a9ca0e5a1b0"
+}

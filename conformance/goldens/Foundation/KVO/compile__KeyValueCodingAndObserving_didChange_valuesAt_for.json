@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVO/compile__KeyValueCodingAndObserving_didChange_valuesAt_for",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eb80367ceb9b756703baebc8119a1ed6d4a755312ecbda5a70f29c25fc70e7fa"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/KVO/u1_option_raw_values",
+  "records": [
+    {
+      "key": "new",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "old",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "prior",
+      "kind": "value",
+      "value": 8
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "24068b34fde6585c27cbf75d752f8058979c7593c49d4980cec946b47569cc0f"
+}

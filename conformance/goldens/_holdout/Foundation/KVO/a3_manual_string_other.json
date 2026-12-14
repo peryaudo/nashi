@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVO/a3_manual_string_other",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["right same=true ctx=nil {kind=number:1;new=string:r;old=string:q}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "35bf93660f8766ba801985dab344187e865c347ab418549a063f24ce90aa3f65"
+}

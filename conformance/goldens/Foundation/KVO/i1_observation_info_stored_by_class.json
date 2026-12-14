@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/KVO/i1_observation_info_stored_by_class",
+  "records": [
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "set_called",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cleared",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["value same=true ctx=nil {kind=number:1;new=number:2}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f2b55e7f94c57d90c54fd36318bd2170f3458059ca09be11fbc84cc0cc8cb366"
+}

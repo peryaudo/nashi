@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/KVO/u8_two_observers",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": ["value same=true ctx=nil {kind=number:1;new=number:2}"]
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": ["value same=true ctx=nil {kind=number:1;old=number:1}", "value same=true ctx=nil {kind=number:1;old=number:2}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0c884598640495c901c5e648caed501333cd2a20426aa92362e659550601f789"
+}

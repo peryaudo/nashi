@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVO/b4_remove_with_context",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["value same=true ctx=b {kind=number:1;new=number:2}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "09bd808842f5d845dd21b9549fa6791c8e049d5633982ef41ce8cb9373a37ac9"
+}

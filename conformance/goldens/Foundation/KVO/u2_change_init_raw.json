@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/KVO/u2_change_init_raw",
+  "records": [
+    {
+      "key": "raw_0",
+      "kind": "value",
+      "value": "unnamed"
+    },
+    {
+      "key": "raw_1",
+      "kind": "value",
+      "value": "setting"
+    },
+    {
+      "key": "raw_2",
+      "kind": "value",
+      "value": "insertion"
+    },
+    {
+      "key": "raw_3",
+      "kind": "value",
+      "value": "removal"
+    },
+    {
+      "key": "raw_4",
+      "kind": "value",
+      "value": "replacement"
+    },
+    {
+      "key": "raw_5",
+      "kind": "value",
+      "value": "unnamed"
+    },
+    {
+      "key": "raw_6",
+      "kind": "value",
+      "value": "unnamed"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1f87088f600ad399eedc4ee00c0b7cfd5fb379832a8469f6076a21a27882f466"
+}

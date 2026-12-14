@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVO/u5_initial_none",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["before add", "value same=true ctx=a {kind=number:1}", "after add", "value same=true ctx=a {kind=number:1}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "81ea99c76ffa2ab6caa3f7ee1eb3d9a856c5ecc4d76568bc5609931f64e8fe55"
+}

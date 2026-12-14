@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/KVO/u12_manual_no_values",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["items same=true ctx=nil {indexes=indexes:[0];kind=number:3}"]
+    },
+    {
+      "key": "store",
+      "kind": "value",
+      "value": ["b", "c"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bf5004d953d77ac6958647935ff0914a4a5fd3832affaec73301844175934c18"
+}

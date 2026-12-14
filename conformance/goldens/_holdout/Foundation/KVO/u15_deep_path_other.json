@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVO/u15_deep_path_other",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["mid.leaf.text same=true ctx=nil {kind=number:1;new=string:t;old=string:s}", "mid.leaf.text same=true ctx=nil {kind=number:1;new=string:u;old=string:t}", "mid.leaf.text same=true ctx=nil {kind=number:1;new=string:v;old=string:u}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9aad30a86c664afb5c2455bdcff1cf20278592da3d4d9de5c9090b0608f0c81c"
+}

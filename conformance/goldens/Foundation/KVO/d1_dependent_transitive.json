@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVO/d1_dependent_transitive",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["c same=true ctx=nil {kind=number:1;new=number:11;old=number:3}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8919d7cfaed5aa1aee942f326e078443a174a7d45034fa3cdec7bb07c3828167"
+}

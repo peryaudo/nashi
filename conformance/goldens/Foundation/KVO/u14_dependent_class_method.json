@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVO/u14_dependent_class_method",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["fullName same=true ctx=nil {kind=number:1;new=string:g l;old=string:f l}", "fullName same=true ctx=nil {kind=number:1;new=string:g m;old=string:g l}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bc22648300793606dd435f907eda80aaec23992c85739b85b3c61a7d02c512ec"
+}

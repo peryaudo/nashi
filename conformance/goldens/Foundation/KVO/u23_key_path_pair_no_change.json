@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVO/u23_key_path_pair_no_change",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["first same=true ctx=nil {kind=number:1;notificationIsPrior=number:1}", "first same=true ctx=nil {kind=number:1;new=number:1}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fe3bc32d30ba93180ef22dabe4120da49f04a8888a2d2282a84687ac6c4917bd"
+}

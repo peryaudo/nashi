@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/KVO/u2_change_key_init_raw",
+  "records": [
+    {
+      "key": "equals_new",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equals_old",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "empty_raw",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "empty_equals_kind",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "lookup",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2e5e1deb7c069300566c15e1b11e3305e9f49871b4c98dda43cb68844056db3f"
+}

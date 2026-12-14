@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/KVO/u12_manual_insert",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["items same=true ctx=nil {indexes=indexes:[1];kind=number:2;new=array:[string:x]}"]
+    },
+    {
+      "key": "store",
+      "kind": "value",
+      "value": ["a", "x", "b", "c"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8fe78ab8f2408d0e48742e0057a9f60135c4caddb6c37a2fdbcac052eb2c23a7"
+}

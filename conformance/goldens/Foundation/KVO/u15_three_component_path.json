@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVO/u15_three_component_path",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["original leaf", "branch.leaf.number 11 15", "replace leaf", "branch.leaf.number 15 24", "detached leaf", "replacement leaf", "branch.leaf.number 24 29"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6a52735f0b8811909f7ed36532f5d7b9dc39b299adb50881f666266f017066ac"
+}

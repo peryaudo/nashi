@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVO/u21_discarded_observation",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7f754741cb8ffd8b62a315a8c791b2b139ec35333ae849b159ca751da5216369"
+}

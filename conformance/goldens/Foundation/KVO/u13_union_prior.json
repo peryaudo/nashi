@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVO/u13_union_prior",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["tags same=true ctx=nil {kind=number:2;new=set:[string:x];notificationIsPrior=number:1}", "tags same=true ctx=nil {kind=number:2;new=set:[string:x]}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "26df9250617916320e20969ecf9988d2160e51407e372abba8f2ceaea95d99f4"
+}

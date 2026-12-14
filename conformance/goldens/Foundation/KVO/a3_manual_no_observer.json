@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVO/a3_manual_no_observer",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1ecab63cae65a4d0d49395d23dd2a488653383cfb6a8b30163ccda6c9142e128"
+}

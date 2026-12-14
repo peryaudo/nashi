@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVO/u22_handler_synchronous",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["before", "handler same_thread=true", "after"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fa55975dd0e0594eeb9697b39e4c246281a55bf09f2d9a947edec9ec73a528af"
+}

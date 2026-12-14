@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVO/u14_dependent_three_other",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["volume same=true ctx=nil {kind=number:1;new=number:24;old=number:6}", "volume same=true ctx=nil {kind=number:1;new=number:60;old=number:24}", "volume same=true ctx=nil {kind=number:1;new=number:120;old=number:60}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ede6cee92fa2af7ed12ae0196a9ab4961140d696963ee03f5dd58f20a78b2722"
+}

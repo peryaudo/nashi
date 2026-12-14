@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVO/u11_nested_same_key",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["first same=true ctx=nil {kind=number:1;new=number:10;old=number:1}", "after inner", "first same=true ctx=nil {kind=number:1;new=number:10;old=number:1}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "846d1eb1cdd8db2843f4bf1367b5d10279ab4d9ace922b899b57fcb1f2014033"
+}

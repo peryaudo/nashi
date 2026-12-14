@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/KVO/u24_customization_string",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["value same=true ctx=nil {kind=number:1;new=number:2}"]
+    },
+    {
+      "key": "auto_consulted",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3f33ead4b750cc3c07657e2d2c18c8547ac489bf6449b3df777ea0493fbd4240"
+}

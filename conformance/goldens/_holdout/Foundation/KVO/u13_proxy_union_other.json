@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVO/u13_proxy_union_other",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["marks same=true ctx=nil {kind=number:2;new=set:[string:n,string:o]}", "marks same=true ctx=nil {kind=number:3;old=set:[string:m]}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f0eaf604a6f7156e812243371a8c56e8584028859e39eb77c0ace9ac6091f0d8"
+}

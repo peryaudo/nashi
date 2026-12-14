@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/KVO/u16_override_false",
+  "records": [
+    {
+      "key": "automatic_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["other same=true ctx=nil {kind=number:1;new=number:3}", "value same=true ctx=nil {kind=number:1;new=number:4;old=number:2}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "31f7539207f5ad2becc244bd93885f26608a407b9115f49e4d08b2695b4affce"
+}

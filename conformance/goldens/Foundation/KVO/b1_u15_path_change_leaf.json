@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVO/b1_u15_path_change_leaf",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["a.b same=true ctx=nil {kind=number:1;new=number:2;old=number:1}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "664dfc37ddc18d9c503549b62912c1f2d3972e2ae6bc9bcfe82b40edb859d63d"
+}

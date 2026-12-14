@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVO/compile_NSObject_conforms__keyvaluecodingandobserving",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "91853c69d801fb4c8eb47269340ca5b92d1646bfdadbb7c1c23cf9fce21297b4"
+}

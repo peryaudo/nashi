@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVO/u15_path_replace_middle",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["a.b same=true ctx=nil {kind=number:1;new=number:5;old=number:1}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d0837cf37d8f7388347b44c58878f1a75891cd75b469641c64ac9603919f3c52"
+}

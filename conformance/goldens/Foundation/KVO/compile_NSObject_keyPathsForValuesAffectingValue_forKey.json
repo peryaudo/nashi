@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVO/compile_NSObject_keyPathsForValuesAffectingValue_forKey",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b811cb57464bc46af4a00f334b5edc951c327c4bb1940bad45434a5f8d5bbfd"
+}

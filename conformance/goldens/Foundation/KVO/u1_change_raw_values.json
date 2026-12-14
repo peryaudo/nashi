@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/KVO/u1_change_raw_values",
+  "records": [
+    {
+      "key": "setting",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "insertion",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "removal",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "replacement",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f05aea1267e4c156c6c7af38c7a1da55449267e632165d0e04e7aaa8fa0ddca2"
+}

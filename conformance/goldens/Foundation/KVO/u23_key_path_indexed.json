@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVO/u23_key_path_indexed",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["items same=true ctx=nil {indexes=indexes:[2];kind=number:2;new=array:[string:c]}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5fa19974e62d1a38598b738d9b696beda75ff93eef83e8cba35b0961af0fb020"
+}

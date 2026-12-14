@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/KVO/u1_option_combined_other",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 12
+    },
+    {
+      "key": "has_initial",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "has_new",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c1d0427ca25a0ea3f68ce9b3fbc82973b168a776a5d22f6f4682a131edbdf381"
+}

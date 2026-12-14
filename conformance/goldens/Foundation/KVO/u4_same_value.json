@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/KVO/u4_same_value",
+  "records": [
+    {
+      "key": "count_after_same",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["value same=true ctx=a {kind=number:1;new=number:1;old=number:1}", "value same=true ctx=a {kind=number:1;new=number:1;old=number:1}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f0351c863d10df20da039bccaec845e49d17dee0dbac9e2ecac5745e476b437f"
+}

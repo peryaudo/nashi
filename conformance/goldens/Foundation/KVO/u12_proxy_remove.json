@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/KVO/u12_proxy_remove",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["items same=true ctx=nil {indexes=indexes:[1];kind=number:3;old=array:[string:b]}"]
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9b5943337256a02be2a0784e1af988f90cb9496e15b35e2c0921a2fa0c1676c8"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVO/u11_crossed_pairs_other",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["left same=true ctx=nil {kind=number:1;new=string:1}", "mid", "right same=true ctx=nil {kind=number:1;new=string:2}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d4b3310a49984f99551a86b59c2e56c096953834af98bf633d430d254f4ca302"
+}

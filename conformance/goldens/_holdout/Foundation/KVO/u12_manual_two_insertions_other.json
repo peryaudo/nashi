@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVO/u12_manual_two_insertions_other",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["rows same=true ctx=nil {indexes=indexes:[0,5];kind=number:2;new=array:[string:a,string:z]}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1e1e9bbedf128d1f5faad3dfb736c8cc8c7e6887cae2cd93e2bb14c73f5f2d87"
+}

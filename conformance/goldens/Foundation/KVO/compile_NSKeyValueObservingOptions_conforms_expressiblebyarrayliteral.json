@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVO/compile_NSKeyValueObservingOptions_conforms_expressiblebyarrayliteral",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "57a2a51ca4c2965b9eceaabb5b20cf501aab211ce5060156ad81dd3b3b6fe27d"
+}

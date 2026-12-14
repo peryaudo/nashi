@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/KVO/a2_default_reads_class_methods",
+  "records": [
+    {
+      "key": "auto_value",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "auto_other",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "paths_full",
+      "kind": "value",
+      "value": ["first", "last"]
+    },
+    {
+      "key": "paths_other",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "abb0854579b719f013496009d8a9ae5d3981c9faf3645617ae375fa36a8dd933"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVO/u11_nested_prior",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["first same=true ctx=nil {kind=number:1;notificationIsPrior=number:1}", "mid", "second same=true ctx=nil {kind=number:1;notificationIsPrior=number:1}", "second same=true ctx=nil {kind=number:1;new=number:20}", "first same=true ctx=nil {kind=number:1;new=number:10}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "05f63e222d728dd9bc988ed9c0e003b6ed540b11329f4cb5da08b6918f5e67ab"
+}

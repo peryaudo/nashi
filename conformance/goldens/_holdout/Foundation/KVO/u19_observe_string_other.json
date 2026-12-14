@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVO/u19_observe_string_other",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["kind=1 old=nil new=some(string:n) indexes=nil prior=false", "kind=1 old=nil new=some(string:yy) indexes=nil prior=false"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d0cc374df997bb98eefd27b40aab9eff1145004b0ee97a7a17fda05b55f31cf5"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/KVO/u17_observation_info_other_instance",
+  "records": [
+    {
+      "key": "observed_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "other_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "observer_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a755d094ba205f0245e558acbf6f6a4e59ae0d170d9f636c5425808a57e8da8e"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVO/u20_observe_optional_old_new",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["kind=1 old=some(nil) new=some(a) prior=false", "kind=1 old=some(a) new=some(nil) prior=false"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7370a3d2a6219704a5cd478f0fa8086290677fea3006dfd60c9fab35bab77c1e"
+}

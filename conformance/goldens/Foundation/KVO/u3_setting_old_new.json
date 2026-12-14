@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVO/u3_setting_old_new",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["value same=true ctx=a {kind=number:1;new=number:2;old=number:1}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1ddfce4abefb89643f86b26ec57eec13b2e1e59782e87103eb8cd785c1e77ecc"
+}

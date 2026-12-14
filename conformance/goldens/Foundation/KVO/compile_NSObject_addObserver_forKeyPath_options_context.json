@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVO/compile_NSObject_addObserver_forKeyPath_options_context",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2c6e98d5b151ad1aab6d819436662e6d278b2444d6e7ac7066fbc0a7c735710e"
+}

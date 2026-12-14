@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/KVO/n2_collection_accessor_remove",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["items same=true ctx=nil {indexes=indexes:[0];kind=number:3;old=array:[string:a]}"]
+    },
+    {
+      "key": "store",
+      "kind": "value",
+      "value": ["b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8573adcbe518b673381b6a45b01064ec6fd01156445a20174ce52f1e89fc3449"
+}

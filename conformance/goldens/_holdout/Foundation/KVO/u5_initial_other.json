@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVO/u5_initial_other",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["other same=true ctx=h {kind=number:1;new=number:100}", "other same=true ctx=h {kind=number:1;new=number:101}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9ade3c4c7029088a9289ab3c6ac8804abdb7864cdfbdc49a952dceab63c77044"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVO/compile_NSKeyValueObservingCustomization_keyPathsAffectingValue_for",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e87801b3d17db0294e776b74d01545303d284ca16de553d5e04ca40ac808dbcd"
+}

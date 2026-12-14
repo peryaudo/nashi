@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/KVO/n2_collection_accessor_insert",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["items same=true ctx=nil {indexes=indexes:[1];kind=number:2;new=array:[string:x]}"]
+    },
+    {
+      "key": "store",
+      "kind": "value",
+      "value": ["a", "x", "b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "67d41ab9cbe3328deabd8b2c590cd2ac7d4ca228c3788d85c6be1ff93cf87494"
+}

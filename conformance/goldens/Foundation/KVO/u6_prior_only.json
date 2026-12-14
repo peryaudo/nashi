@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVO/u6_prior_only",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["before set", "value same=true ctx=a {kind=number:1;notificationIsPrior=number:1}", "value same=true ctx=a {kind=number:1}", "after set"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ff6086a7160259857045d91dcc6b178d3ccd7505d6b1b980222d8a166b3bd4aa"
+}

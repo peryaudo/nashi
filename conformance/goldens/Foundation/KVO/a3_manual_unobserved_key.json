@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVO/a3_manual_unobserved_key",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0262de43fc662a287b81652fcfab50c7231465c80665f35b4d3e7726ba778597"
+}

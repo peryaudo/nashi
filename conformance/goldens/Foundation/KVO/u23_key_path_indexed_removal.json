@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVO/u23_key_path_indexed_removal",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["items same=true ctx=nil {indexes=indexes:[0];kind=number:3;old=array:[string:a]}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c85e34f0d297e70875abb1ee758c7678b732d4ecfc92bd1c178f42a4cd1375ac"
+}

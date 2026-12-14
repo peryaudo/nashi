@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/KVO/u16_class_method_true",
+  "records": [
+    {
+      "key": "automatic_count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["value same=true ctx=nil {kind=number:1;new=number:2;old=number:1}", "other same=true ctx=nil {kind=number:1;new=number:3}", "value same=true ctx=nil {kind=number:1;new=number:4;old=number:2}", "value same=true ctx=nil {kind=number:1;new=number:4;old=number:2}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "30cd5479345bae1d5e07215e34ba60d79d495d53ce5db24b52e2e48bcad72428"
+}

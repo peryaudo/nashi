@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVO/compile_NSObject_removeObserver_forKeyPath_context",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7aa6f7dbf778b120315a6956088963a44df79ff15ef497cf3da0da874c5f8c79"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVO/u21_release_observation",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["new 2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "565b689ce2e6a0ae7b7313aa9472745d8d05809ceae84688f6c45064d5d8f4f4"
+}

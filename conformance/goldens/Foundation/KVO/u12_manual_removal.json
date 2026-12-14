@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/KVO/u12_manual_removal",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["items same=true ctx=nil {indexes=indexes:[2];kind=number:3;old=array:[string:c]}"]
+    },
+    {
+      "key": "store",
+      "kind": "value",
+      "value": ["a", "b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7d0007ae4ed89a329c05446aa220a59bc8be03e5716f396f49806e2dff4bb14b"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVO/a3_manual_pair",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["inside", "first same=true ctx=nil {kind=number:1;new=number:10;old=number:1}", "after"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "82c0dd7e1f1ad30b72260605bff7fa92144e663a375e5ad533cdb722deea6a3b"
+}

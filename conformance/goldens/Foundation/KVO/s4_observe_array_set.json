@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVO/s4_observe_array_set",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["kind=1 old=some(array:[string:a,string:b]) new=some(array:[string:q]) indexes=nil prior=false"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fa9e1fbb33a93eefb01c850c9f61ab1bc5bc117e5822ccd5168ae7fd896c6c8f"
+}

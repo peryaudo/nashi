@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVO/n3_wrapped_scalars",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["flag true", "ratio 2.25", "range 3 4"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9cc9532e1edd3402f998ca64178c9307152cb0b38b1ad7a2db688a4f9bf09bac"
+}

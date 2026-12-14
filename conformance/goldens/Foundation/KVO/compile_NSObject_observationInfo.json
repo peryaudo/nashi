@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVO/compile_NSObject_observationInfo",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bb65dac4aa887532ead6abf636d85fa6a0de98815a104c65e15d789dc7d617eb"
+}

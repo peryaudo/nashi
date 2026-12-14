@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/KVO/u15_path_old_middle_after_replace",
+  "records": [
+    {
+      "key": "count_after_replace",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "count_after_old_change",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["a.b same=true ctx=nil {kind=number:1;new=number:5;old=number:1}", "a.b same=true ctx=nil {kind=number:1;new=number:6;old=number:5}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fa54a695e687a4027bf362e2e324c81f4abc358350a61881482f9837fc3ed125"
+}

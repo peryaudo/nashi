@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/KVO/u18_class_after_observe",
+  "records": [
+    {
+      "key": "type_before",
+      "kind": "value",
+      "value": "NashiKVOClassProbe"
+    },
+    {
+      "key": "type_after",
+      "kind": "value",
+      "value": "NashiKVOClassProbe"
+    },
+    {
+      "key": "isa_changed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_kind",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_member",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isa_restored",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4c5b56bea865eb76fb346f55ae0b336b5caf64d9e4cabb6fb7e7b80a40b48551"
+}

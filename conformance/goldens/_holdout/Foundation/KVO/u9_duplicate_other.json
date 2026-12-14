@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/KVO/u9_duplicate_other",
+  "records": [
+    {
+      "key": "three",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "after_one",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "12299351b022c16bd9e13a3a53327b495b85b024168fac74e3821974e66bfa6f"
+}

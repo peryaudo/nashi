@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/KVO/u13_proxy_add_remove",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["tags same=true ctx=nil {kind=number:2;new=set:[string:x]}", "tags same=true ctx=nil {kind=number:3;old=set:[string:a]}"]
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b9315139fdf01849e7a96e644fa772ffade430c066026ea26fcf1ea26b577436"
+}

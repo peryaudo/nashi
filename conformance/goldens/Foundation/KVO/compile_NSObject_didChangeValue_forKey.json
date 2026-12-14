@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVO/compile_NSObject_didChangeValue_forKey",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "962d42b65c5d36db8652ce2dfb7c1afc1897870cd38695eebd6a8c49d4e6dcc0"
+}

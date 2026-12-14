@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVO/b4_add_again_after_removal",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["value same=true ctx=a {kind=number:1;new=number:5;old=number:1}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9cc0765aff3df0c27574948506c4409df221972612a3ac2fcc4f41384d2d93d6"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVO/u14_dependent_both_in_pair",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["fullName same=true ctx=nil {kind=number:1;new=string:g l;old=string:f l}", "fullName same=true ctx=nil {kind=number:1;new=string:g m;old=string:g l}", "fullName same=true ctx=nil {kind=number:1;new=string:g m;old=string:f l}", "fullName same=true ctx=nil {kind=number:1;new=string:g m;old=string:f l}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fc961d2602dc88f6df76212080aa7d8dda804ee5326b2b7788440a003ed384a7"
+}

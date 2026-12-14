@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVO/u7_optional_nil",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["label same=true ctx=a {kind=number:1;new=string:a;old=NSNull}", "label same=true ctx=a {kind=number:1;new=NSNull;old=string:a}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "18192199b1cc85fc3b70fa6eb7807f14fc43c32a86e143125d6522882ecb6804"
+}

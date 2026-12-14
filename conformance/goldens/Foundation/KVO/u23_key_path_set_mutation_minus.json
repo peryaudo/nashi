@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVO/u23_key_path_set_mutation_minus",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["tag same=true ctx=nil {kind=number:3;notificationIsPrior=number:1}", "tag same=true ctx=nil {kind=number:3}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e0b9b31e77fe8f37842eae6320d6d058c0d012fc93354af5346963cf5046b0e5"
+}

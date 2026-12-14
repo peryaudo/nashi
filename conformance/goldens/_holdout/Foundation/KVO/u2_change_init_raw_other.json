@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/KVO/u2_change_init_raw_other",
+  "records": [
+    {
+      "key": "raw_7",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "raw_8",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "raw_16",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "raw_255",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "925ddd712c87973908570f8f3986ce6e5ec3eea2dd05e4bfb81c4086a081b970"
+}

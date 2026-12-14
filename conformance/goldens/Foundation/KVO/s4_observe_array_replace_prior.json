@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVO/s4_observe_array_replace_prior",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["kind=4 old=some(array:[string:b]) new=nil indexes=[1] prior=true", "kind=4 old=some(array:[string:b]) new=some(array:[string:r]) indexes=[1] prior=false"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2267538f6413c3d4c63aa8d2edae1d8eafa6861aa88a86f54c7b54f1b0322e6a"
+}

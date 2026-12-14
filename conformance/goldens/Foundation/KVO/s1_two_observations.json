@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/KVO/s1_two_observations",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": ["new 2"]
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": ["new 2", "new 3"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fc480e91785fdf7f3356683bcf8f068b94f270cd568e049fdccbc7baf5268e8f"
+}

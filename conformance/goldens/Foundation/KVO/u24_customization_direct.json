@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/KVO/u24_customization_direct",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "source",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "doubled_paths",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "value_paths",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "903c4ae69a441cebbac9aa6410a09446487074a478fa4928437d3954a920ddd2"
+}

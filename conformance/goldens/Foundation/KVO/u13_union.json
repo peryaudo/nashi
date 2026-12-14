@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVO/u13_union",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["tags same=true ctx=nil {kind=number:2;new=set:[string:x]}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "076e6c29ebd271fed9f5fcddd200d735df72a900336b928cb5dd56217a304819"
+}
