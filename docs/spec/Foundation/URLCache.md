@@ -89,8 +89,9 @@ Left out, with the reason:
   creating a task or calling the methods [Ctask]. On the target, all four fail at the
   `URLSessionDataTask` type reference. The type has no declaration entry in
   `api-docs/Foundation.json`. The type is part of each overload's signature, so
-  substituting `URLRequest` would check a different API. Recheck the four probes
-  on the target after Foundation declares `URLSessionDataTask` and the overloads.
+  substituting `URLRequest` would check a different API. The four signature probes
+  stay unchanged and are absent from `conformance/PASSING.txt`. Recheck them on
+  the target after Foundation declares `URLSessionDataTask` and the overloads.
 - No page documents an argument-less `URLCache()`, `isEqual`/`hash` overrides of either class, or
   the text of `description`; they have no `api-docs` entry (U21, U18, U22).
 
@@ -282,9 +283,15 @@ in this area.
   store, and a hit in a cache reopened after the writer is released. All three use the same
   explicit directory in one process. In `directory_visibility_after_run_loop`, the reader
   retrieves the stored payload after a run-loop turn without a writer lookup. These
-  observations leave immediate visibility unsettled. The oracle quarantine for `directory_visibility_first_lookup` says three runs did
-  not agree. That probe recorded immediate visibility and disk state together, so the
-  disagreement does not identify which observation varied.
+  observations leave immediate visibility unsettled. The oracle reported disagreement across
+  three runs of the discarded `directory_visibility_first_lookup` probe, which recorded
+  immediate lookups and disk state together. The replacement,
+  `directory_visibility_immediate_payload`, checks whether the reader's first lookup
+  returns the exact 800-byte HTTP 200 payload. Both caches use the same fresh explicit
+  directory, 8,192 bytes of memory capacity, and 10 MiB of disk capacity. The lookup
+  runs immediately after the store, before any writer lookup, disk-state sampling, or
+  run-loop turn. Three matching isolated oracle runs are required for an observation.
+  Nashi publishes eligible entries to its in-process directory table as part of the store.
 - O17: The `response_*` constructor goldens preserve response identity and data, distinguish
   nil from empty user info, and preserve the supplied policy and fields.
 - O18: The three `equality_*` goldens record unequal objects and hashes for distinct
@@ -299,10 +306,6 @@ in this area.
 - Compare consecutive inserts whose total size exceeds capacity, replacement with a larger
   response and lookups before subsequent inserts to determine eviction. The implementation
   rejects inserts that exceed the remaining budget.
-- The exact publication point remains unsettled. For an allowed response that fits in memory,
-  a second cache over the same explicit directory could record just the returned payload
-  immediately after the store, before either a writer lookup or a run-loop turn. Nashi
-  publishes eligible entries to its in-process directory table as part of the store.
 - Cross-process persistence remains open. The probe interface executes a recorder callback
   inside the iOS test app. Checking persistence requires the oracle runner to launch a second
   process with access to the first launch's cache directory and carry the result back.
