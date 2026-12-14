@@ -134,27 +134,35 @@ internal struct DurationText {
     }
 
     private func briefText(_ text: String, for amount: DurationAmount) -> String {
+        if let compacts = DurationBriefSpacing.compacts(amount.unit, localeIdentifier: locale.identifier) {
+            return compacts ? removingLabelSpaces(from: text) : text
+        }
         if let narrow = unitText(amount, style: .abbreviated), let digits = number(amount.value) {
             let shortNumber = text.range(of: digits)
             let narrowNumber = narrow.range(of: digits)
-            if let shortNumber, let narrowNumber {
+            if shortNumber != nil, let narrowNumber {
                 let narrowLabel = narrow[..<narrowNumber.lowerBound] + narrow[narrowNumber.upperBound...]
                 if !narrowLabel.contains(where: { $0.isWhitespace }) {
-                    return removingLabelSpaces(from: text, around: shortNumber)
+                    return removingLabelSpaces(from: text)
                 }
             } else if shortNumber == nil, narrowNumber == nil,
                       !narrow.contains(where: { $0.isWhitespace }) {
-                return String(text.filter { $0 != " " })
+                return removingLabelSpaces(from: text)
             }
         }
         return text
     }
 
-    private func removingLabelSpaces(from text: String, around digits: Range<String.Index>?) -> String {
-        guard let digits else { return String(text.filter { $0 != " " }) }
-        let prefix = text[..<digits.lowerBound].filter { $0 != " " }
-        let suffix = text[digits.upperBound...].filter { $0 != " " }
-        return prefix + text[digits] + suffix
+    private func removingLabelSpaces(from text: String) -> String {
+        let isDecimalDigit: (Character) -> Bool = { character in
+            character.unicodeScalars.contains { $0.properties.numericType == .decimal }
+        }
+        guard let first = text.firstIndex(where: isDecimalDigit),
+              let last = text.lastIndex(where: isDecimalDigit)
+        else { return String(text.filter { $0 != " " }) }
+        let prefix = text[..<first].filter { $0 != " " }
+        let suffix = text[text.index(after: last)...].filter { $0 != " " }
+        return prefix + text[first...last] + suffix
     }
 
     private func join(_ parts: [String], style: DateComponentsFormatter.UnitsStyle) -> String? {
@@ -172,7 +180,7 @@ internal struct DurationText {
         let lengths = parts.map { Int32($0.utf16.count) }
         var offset = 0
         let storage = parts.flatMap { $0.utf16 }
-        let joined = storage.withUnsafeBufferPointer { buffer in
+        let joined: String? = storage.withUnsafeBufferPointer { buffer in
             let pointers: [UnsafePointer<UInt16>?] = lengths.map { length in
                 defer { offset += Int(length) }
                 return buffer.baseAddress?.advanced(by: offset)
@@ -180,13 +188,13 @@ internal struct DurationText {
             return read { swift_ulistfmt_format(formatter, pointers, lengths, Int32(parts.count), $0, $1, &$2) }
         }
         // U38 and U40 record the Hebrew duration conjunction by style and list length.
-        guard var joined, let last = parts.last,
+        guard let joined, let last = parts.last,
               locale.language.languageCode?.identifier == "he",
-              parts.count == 2 || style == .abbreviated || style == .short || style == .brief,
-              let ending = joined.range(of: " ו-" + last, options: [.anchored, .backwards])
+              parts.count == 2 || style == .abbreviated || style == .short || style == .brief
         else { return joined }
-        joined.replaceSubrange(ending, with: " ו" + last)
-        return joined
+        let ending = " ו-" + last
+        guard joined.hasSuffix(ending) else { return joined }
+        return joined.dropLast(ending.count) + " ו" + last
     }
 
     private func read(_ fill: (UnsafeMutablePointer<UInt16>?, Int32, inout UErrorCode) -> Int32) -> String? {

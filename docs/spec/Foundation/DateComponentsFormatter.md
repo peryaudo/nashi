@@ -234,12 +234,16 @@ more fields retain ICU's contextual conjunction.
 
 Short uses the short ICU units list, as illustrated by the Spanish and Ukrainian
 three-field lists in `names_brief_languages_2` and `names_brief_languages_5`.
-Brief uses the short ICU unit labels and the narrow units list. For unit spacing
-it uses the pinned narrow pattern as a guide, compacting ASCII spaces when the
-narrow label is compact and both widths agree on whether the number is present.
-The short label's digits and non-ASCII spacing are preserved. This is an
-inference from the oracle comparisons below, with differences where the pinned
-patterns do not account for Apple's brief text.
+Brief uses the short ICU unit labels and the narrow units list. For all 1,040
+identifiers in the paired brief and short inventories, each brief label equals
+its short counterpart or that counterpart with ASCII spaces removed outside
+the printed number. Every observable choice is consistent for a given locale
+and unit across all recorded quantities, including numberless labels. The
+formatter applies this policy by locale and unit, storing an explicit region
+or script entry when it differs from its parent. Where the locale has no
+recorded ancestor, the pinned narrow pattern guides compaction. The number's
+grouping separators and non-ASCII spaces are preserved. Differences in the
+underlying ICU short pattern or list rules still affect the resulting text.
 
 | Item | Recorded behavior | Public probes |
 |---|---|---|
