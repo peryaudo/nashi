@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/evaluate_index_negative",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "a[-1]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "36d97df4b7bc95de0121c57b0f6aacceafedb0204ad19d77ffa83f138510f759"
+}

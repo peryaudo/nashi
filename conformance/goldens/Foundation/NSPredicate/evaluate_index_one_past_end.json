@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/evaluate_index_one_past_end",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "a[1]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "14feea43d851dc47c9db7d7d1051dea8f11aaa2f528efecf2c2e5f5ba3e3e1dc"
+}
