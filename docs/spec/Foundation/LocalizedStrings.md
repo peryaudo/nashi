@@ -315,6 +315,10 @@ by the probe (see "Means of observation"); the oracle's language is English.
 - U-P Values are not formatted by lookup: `"k" = "%@ and %d%%";` is answered unchanged by
   `localizedString` and `NSLocalizedString`; record also `String(localized: "k", bundle: b)`.
 
+- U-G follow-up: Resolve a resource for fr-CA with distinct values in fr-CA, fr and en
+  tables. Record the translation to distinguish exact regional selection from language or
+  development-region fallback.
+
 ## Means of observation
 
 Probes make their bundles below a fresh directory of their own under
@@ -418,7 +422,6 @@ depend on the simulator installation.
 
 - Look up a missing key with a nonempty fallback while NSShowNonLocalizedStrings is true.
 - Put the preferred .strings table in one localization and a conflicting .stringsdict in another.
-- Resolve a resource for fr-CA with distinct values in fr-CA and fr tables.
 - Interpolated arguments remain outside the documented API surface. See docs/known-gaps.md.
 
 ## Implementation status
