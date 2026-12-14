@@ -448,22 +448,30 @@ Probe IDs below are relative to `Foundation/URLCredential`.
   supplied credential, HTTP response and error fields when present, plus the
   protection space, failure count and nil sender.
 
-## Pending oracle observations
-
-- `a_capture_xml_challenge_error_user_info` captures the keyed layout for an
-  error with one string user-info entry. `a_capture_xml_challenge_credential_and_error`
-  captures the field order for a proposed credential and an empty-user-info error
-  in a challenge with no response.
-- `a_capture_xml_persistence_int32_max` and `a_capture_xml_persistence_uint32_max`
-  capture the archive at the signed and unsigned 32-bit raw-value boundaries.
-  The corresponding `a_restore_persistence_*` probes record the decoded raw
-  values as decimal strings.
+- In a challenge holding a proposed credential and error with no response,
+  the error precedes version, space, proposed credential, count and kind.
+  The empty user-info count shares zero with the proposed credential's kind
+  (`a_capture_xml_challenge_credential_and_error`).
+- The error with one string user-info entry encodes the count first in each
+  paired dictionary, followed by slot 0. Both dictionaries share the count
+  object and use the same string tag for the key and value
+  (`a_capture_xml_challenge_error_user_info`).
+- At `UInt(Int32.max)` and `UInt(UInt32.max)`, the stored persistence codes are
+  -2147483648 and 0, respectively
+  (`a_capture_xml_persistence_int32_max`, `a_capture_xml_persistence_uint32_max`).
+  The corresponding restore probes record raw values 18446744071562067967 and
+  18446744073709551615. These observations confirm signed 32-bit storage of
+  the offset code and sign extension before removing the offset.
 
 ## Not probed
 
 - Stable full XML for challenges carrying a response. The response-only and
   all-member XML captures are quarantined after three simulator runs disagreed.
   Nashi uses its earlier keyed representation for a challenge with a response.
+- The version 3 user-info layout for multiple entries and non-string values.
+  Capture full XML and restored user info for two string entries and for a
+  single integer entry. Nashi orders string entries by key and uses its
+  earlier keyed representation for user info containing non-string values.
 - Whether `.permanent` or `.synchronizable` puts the credential in the keychain at creation:
   would need reading the keychain or `URLCredentialStorage`, which this area does not cover;
   settled by a probe of `URLCredentialStorage.shared.credentials(for:)` after making such a

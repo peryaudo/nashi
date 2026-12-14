@@ -446,9 +446,8 @@ can acquire it first. The simulator golden records `returned` followed by
 - 2026-12-14 `Foundation/URLCredential`: `a_capture_xml_challenge_with_fields`,
   `a_resolved_archive_fields`, `a_capture_xml_challenge_all_members`, and
   `a_capture_xml_challenge_response_only` are quarantined after simulator runs
-  disagreed. Challenges with a response or nonempty error user info use Nashi's
-  earlier keyed representation. The stable credential-only and empty-user-info
-  error captures use the version 3 dictionaries.
+  disagreed. Challenges with a response or non-string error user info use Nashi's
+  earlier keyed representation. String user info uses the version 3 paired dictionaries.
 
 
 ## ObjC runtime (`ThirdParty/objc4`, the ELF port)

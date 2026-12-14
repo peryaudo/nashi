@@ -88,7 +88,7 @@ private enum AuthenticationArchive {
             }
         }
 
-        func pairedFields(_ fields: [(String, Any)]) -> NSMutableDictionary {
+        func pairedFields(_ fields: [(String, Any)], countFirst: Bool = false) -> NSMutableDictionary {
             var keys: [(String, Any)] = []
             var values: [(String, Any)] = []
             for (index, field) in fields.enumerated() {
@@ -102,7 +102,8 @@ private enum AuthenticationArchive {
             // The paired dictionaries traverse the same indexed slots.
             let order = [0, 3, 6, -1, 2, 5, 1, 4]
             func ordered(_ entries: [(String, Any)]) -> NSMutableDictionary {
-                dictionary(order.compactMap { index in
+                if countFirst { return dictionary([count] + entries) }
+                return dictionary(order.compactMap { index in
                     if index == -1 { return count }
                     return index < entries.count ? entries[index] : nil
                 })
@@ -557,9 +558,9 @@ open class URLAuthenticationChallenge: NSObject, NSSecureCoding {
                       let domain = fields["domain"] as? String,
                       let code = AuthenticationArchive.integer(fields["code"]),
                       let paired = fields["userinfo"] as? NSDictionary,
-                      let info = AuthenticationArchive.unpairFields(paired), info.count == 0
+                      let info = AuthenticationArchive.unpairFields(paired) as? [String: String]
                 else { return nil }
-                decodedError = NSError(domain: domain, code: code, userInfo: nil)
+                decodedError = NSError(domain: domain, code: code, userInfo: info)
             }
             let expectedCount = 4 + (proposed == nil ? 0 : 1) + (decodedError == nil ? 0 : 1)
             guard archive.count == expectedCount else { return nil }
@@ -588,19 +589,30 @@ open class URLAuthenticationChallenge: NSObject, NSSecureCoding {
     open func encode(with coder: NSCoder) {
         let archive = AuthenticationArchive.Builder()
         let error = failure.map { $0 as NSError }
-        if response == nil, error?.userInfo.isEmpty != false, let fields = space.archiveFields(archive) {
-            var entries: [(String, Any)] = [
-                ("_version", archive.number(3)), ("space", archive.pairedFields(fields)),
-            ]
+        let userInfo = error?.userInfo ?? [:]
+        if response == nil, let strings = userInfo as? [String: String], let fields = space.archiveFields(archive) {
+            var entries: [(String, Any)] = []
+            let archivedError = error.map {
+                archive.dictionary([
+                    ("code", archive.number($0.code)),
+                    ("userinfo", archive.pairedFields(
+                        strings.sorted { $0.key < $1.key }.map { ($0.key, NSString(string: $0.value)) },
+                        countFirst: true
+                    )),
+                    ("domain", NSString(string: $0.domain)),
+                ])
+            }
+            if credential != nil, let archivedError {
+                entries.append(("error", archivedError))
+            }
+            entries.append(("_version", archive.number(3)))
+            entries.append(("space", archive.pairedFields(fields)))
             if let credential {
                 entries.append(("proposed", archive.pairedFields(credential.archiveFields(archive))))
             }
             entries.append(("count", archive.number(failureCount)))
-            if let error {
-                entries.append(("error", archive.dictionary([
-                    ("code", archive.number(error.code)), ("userinfo", archive.pairedFields([])),
-                    ("domain", NSString(string: error.domain)),
-                ])))
+            if credential == nil, let archivedError {
+                entries.append(("error", archivedError))
             }
             entries.append(("_kind", archive.string("auth_challenge")))
             archive.encode(archive.dictionary(entries), forKey: AuthenticationArchive.challengeKey, with: coder)
