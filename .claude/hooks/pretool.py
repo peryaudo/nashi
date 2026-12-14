@@ -41,6 +41,8 @@ SHELL_PATTERN = re.compile(r"[*?\[{]")
 # Options of grep, rg, and ag whose value is a file filter or the pattern, not a place to search.
 FILTER_OPTIONS = {"-g", "--glob", "--iglob", "--include", "--exclude", "--exclude-dir"}
 PATTERN_OPTIONS = {"-e", "--regexp", "-f", "--file"}
+RG_SHORT_SWITCHES = frozenset(".0abcFhHiIlLnoNpqPsSuUvVwxz")
+GREP_SHORT_SWITCHES = frozenset("abchHiIlLnOoqrsRuvVwxzZEFGPyU")
 GOLDEN_PATH = re.compile(r"(^|/)conformance/(goldens/|(?:PASSING|VARYING)\.txt$|STATUS\.json$|quarantine\.txt$)")
 PROBE_PATH = re.compile(r"(^|/)conformance/(probes|holdout|regressions)/")
 # What only the supervisor edits, and what a worker edits only in the worktree of an item whose id
@@ -704,6 +706,45 @@ def searches_current_directory(prog, args):
     return prog in {"ls", "tree", "du"} and all(arg.startswith("-") for arg in args)
 
 
+def search_arguments(prog, args):
+    """Return search options and positional operands, excluding option values."""
+    if prog == "rg":
+        switches = RG_SHORT_SWITCHES
+        short_values = "ABCEefgjMmrTt"
+        long_values = FILTER_OPTIONS | PATTERN_OPTIONS | {"--type", "--type-not", "--type-add", "--type-clear"}
+    elif prog == "ag":
+        switches = ""
+        short_values = "gG"
+        long_values = FILTER_OPTIONS
+    else:
+        switches = GREP_SHORT_SWITCHES
+        short_values = "ABCdDefm"
+        long_values = FILTER_OPTIONS | PATTERN_OPTIONS
+    flags, operands = set(), []
+    words = iter(args)
+    for word in words:
+        if word == "--":
+            operands.extend(words)
+            break
+        if word.startswith("--"):
+            flag, equals, _ = word.partition("=")
+            flags.add(flag)
+            if not equals and flag in long_values:
+                next(words, None)
+        elif word.startswith("-") and word != "-":
+            for i, letter in enumerate(word[1:], start=1):
+                flag = "-" + letter
+                flags.add(flag)
+                if letter in short_values and i == len(word) - 1:
+                    next(words, None)
+                # An option that takes an argument owns the rest of the word.
+                if letter not in switches:
+                    break
+        elif word != "-" or prog != "ag":
+            operands.append(word)
+    return flags, operands
+
+
 INLINE_WRITES = re.compile(r"open\(|write|unlink|remove|rename|truncate|copy|move")
 PATH_READS = {"read_text", "read_bytes", "exists", "stat", "lstat", "is_file", "is_dir",
               "is_symlink", "is_socket", "is_fifo", "is_block_device", "is_char_device", "readlink"}
@@ -1097,19 +1138,12 @@ def check_bash(event, role):
                 if prog in {"rg", "ag", "grep", "egrep", "fgrep"}:
                     # Read again without the values of options: a filter is no place to search, and
                     # a pattern given by an option leaves every positional argument a place.
-                    options = args[:args.index("--")] if "--" in args else args
-                    valued = {i + 1 for i, a in enumerate(options) if a in FILTER_OPTIONS | PATTERN_OPTIONS}
-                    places = [a for i, a in enumerate(options) if i not in valued
-                              and (not a.startswith("-") or (a == "-" and prog != "ag"))]
-                    places += args[len(options) + 1:]
-                    files = prog == "rg" and "--files" in options
-                    pattern_option = any(
-                        a.partition("=")[0] in PATTERN_OPTIONS or re.match(r"^-[^-]*[ef]", a)
-                        for i, a in enumerate(options) if i not in valued and a.startswith("-"))
+                    flags, places = search_arguments(prog, args)
+                    files = prog == "rg" and "--files" in flags
+                    pattern_option = prog != "ag" and bool(flags & PATTERN_OPTIONS)
                     if not files and not pattern_option:
                         places = places[1:]
                     # Keep the working-directory default for ag and GNU recursive grep.
-                    flags = {a.partition("=")[0] for a in options}
                     stdin_search = prog == "rg" and piped and start == 0 and not flags & {
                         "--files", "--type-list", "--generate", "--no-stdin", "--help", "-h", "--version", "-V",
                     }

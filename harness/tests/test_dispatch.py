@@ -7879,6 +7879,8 @@ class CodexHookTest(unittest.TestCase):
         for command in (
             'rg --files tools harness | rg "dispatch|watch"',
             'rg --files tools harness |\n rg "dispatch|watch"',
+            'rg -iedispatch tools',
+            'rg -ie dispatch tools',
             'rg --files tools harness | grep -r "dispatch|watch" -',
         ):
             with self.subTest(command=command):
@@ -7892,8 +7894,13 @@ class CodexHookTest(unittest.TestCase):
             'rg --files tools harness | rg --files conformance',
             'rg --files tools harness | rg dispatch conformance',
             'rg --files tools harness | rg -edispatch conformance',
+            'rg --files tools harness | rg -iedispatch conformance',
+            'rg -tswift dispatch',
+            'rg -t swift dispatch',
+            "rg -g'*.swift' dispatch",
             'rg --files tools harness | ag "dispatch|watch"',
             'ag dispatch',
+            'ag -f dispatch',
             'rg --files tools harness | ag -g dispatch',
             'rg --files tools harness | grep -r dispatch',
             'rg --files tools harness || rg dispatch',
