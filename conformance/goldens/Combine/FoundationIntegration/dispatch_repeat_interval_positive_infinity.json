@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/FoundationIntegration/dispatch_repeat_interval_positive_infinity",
+  "records": [
+    {
+      "key": "deliveries, capped at two",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "01f22a37f7dcf3ac1421d2ad23a7155f74564d7f28caba82bc48e0354efad6af"
+}

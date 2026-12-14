@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/FoundationIntegration/operation_repeat_interval_negative",
+  "records": [
+    {
+      "key": "deliveries, capped at two",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c41017dced07ac24a03c1ee7daf0df4b1e8012524d33739d2ab104bfa244229e"
+}

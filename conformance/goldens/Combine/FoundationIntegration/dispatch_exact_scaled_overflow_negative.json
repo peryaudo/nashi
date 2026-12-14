@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/FoundationIntegration/dispatch_exact_scaled_overflow_negative",
+  "records": [
+    {
+      "key": "magnitude",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fbc1e0da1e8857f7990464ba4690b764650f75669a64d70d0dc935f880b1d7fe"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/FoundationIntegration/operation_repeat_suspended",
+  "records": [
+    {
+      "key": "multiple operations pending while suspended",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0e171d575fede4cda03f3e8b5cfd809ae87ed975045d55cd238b82ea1dc5106c"
+}

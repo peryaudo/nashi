@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/FoundationIntegration/operation_repeat_interval_nan",
+  "records": [
+    {
+      "key": "deliveries, capped at two",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d0ad220b8b6f3250fe3a4ded96fe8bfd93fa080b090a664e84cc2650922eb83c"
+}

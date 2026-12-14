@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/FoundationIntegration/dispatch_stride_positive_infinity",
+  "records": [
+    {
+      "key": "magnitude",
+      "kind": "value",
+      "value": 9223372036854775807
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7c0138520fec9e847a08f680bb29affef9e0e867b0ead0f2cb19f10e26abf4b3"
+}
