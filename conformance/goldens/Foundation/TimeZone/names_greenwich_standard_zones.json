@@ -1,0 +1,233 @@
+{
+  "probe": "Foundation/TimeZone/names_greenwich_standard_zones",
+  "records": [
+    {
+      "key": "Antarctica/Troll.known",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Antarctica/Troll.en_GB",
+      "kind": "value",
+      "value": ["Greenwich Mean Time", "GMT", "GMT+02:00", "GMT+2", "Troll Time", "Troll Time"]
+    },
+    {
+      "key": "Antarctica/Troll.fr_FR",
+      "kind": "value",
+      "value": ["heure moyenne de Greenwich", "UTC", "UTC+02:00", "UTC+2", "heure : Troll", "heure : Troll"]
+    },
+    {
+      "key": "Antarctica/Troll.ja_JP",
+      "kind": "value",
+      "value": ["グリニッジ標準時", "GMT", "GMT+02:00", "GMT+2", "トロル基地時間", "トロル基地時間"]
+    },
+    {
+      "key": "Antarctica/Troll.nil",
+      "kind": "value",
+      "value": ["GMT", "GMT", "GMT+02:00", "GMT+2", "Troll", "Troll"]
+    },
+    {
+      "key": "Europe/Dublin.known",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Europe/Dublin.en_GB",
+      "kind": "value",
+      "value": ["GMT", "GMT", "Irish Standard Time", "GMT+1", "Ireland Time", "Ireland Time"]
+    },
+    {
+      "key": "Europe/Dublin.fr_FR",
+      "kind": "value",
+      "value": ["UTC", "UTC", "heure d’été irlandaise", "UTC+1", "heure : Irlande", "heure : Irlande"]
+    },
+    {
+      "key": "Europe/Dublin.ja_JP",
+      "kind": "value",
+      "value": ["GMT", "GMT", "アイルランド標準時", "GMT+1", "アイルランド時間", "アイルランド時間"]
+    },
+    {
+      "key": "Europe/Dublin.nil",
+      "kind": "value",
+      "value": ["GMT", "GMT", "GMT+01:00", "GMT+1", "IE", "IE"]
+    },
+    {
+      "key": "Europe/Guernsey.known",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Europe/Guernsey.en_GB",
+      "kind": "value",
+      "value": ["GMT", "GMT", "GMT+01:00", "GMT+1", "Guernsey Time", "Guernsey Time"]
+    },
+    {
+      "key": "Europe/Guernsey.fr_FR",
+      "kind": "value",
+      "value": ["UTC", "UTC", "UTC+01:00", "UTC+1", "heure : Guernesey", "heure : Guernesey"]
+    },
+    {
+      "key": "Europe/Guernsey.ja_JP",
+      "kind": "value",
+      "value": ["GMT", "GMT", "GMT+01:00", "GMT+1", "ガーンジー時間", "ガーンジー時間"]
+    },
+    {
+      "key": "Europe/Guernsey.nil",
+      "kind": "value",
+      "value": ["GMT", "GMT", "GMT+01:00", "GMT+1", "GG", "GG"]
+    },
+    {
+      "key": "Europe/Isle_of_Man.known",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Europe/Isle_of_Man.en_GB",
+      "kind": "value",
+      "value": ["GMT", "GMT", "GMT+01:00", "GMT+1", "Isle of Man Time", "Isle of Man Time"]
+    },
+    {
+      "key": "Europe/Isle_of_Man.fr_FR",
+      "kind": "value",
+      "value": ["UTC", "UTC", "UTC+01:00", "UTC+1", "heure : Île de Man", "heure : Île de Man"]
+    },
+    {
+      "key": "Europe/Isle_of_Man.ja_JP",
+      "kind": "value",
+      "value": ["GMT", "GMT", "GMT+01:00", "GMT+1", "マン島時間", "マン島時間"]
+    },
+    {
+      "key": "Europe/Isle_of_Man.nil",
+      "kind": "value",
+      "value": ["GMT", "GMT", "GMT+01:00", "GMT+1", "IM", "IM"]
+    },
+    {
+      "key": "Europe/Jersey.known",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Europe/Jersey.en_GB",
+      "kind": "value",
+      "value": ["GMT", "GMT", "GMT+01:00", "GMT+1", "Jersey Time", "Jersey Time"]
+    },
+    {
+      "key": "Europe/Jersey.fr_FR",
+      "kind": "value",
+      "value": ["UTC", "UTC", "UTC+01:00", "UTC+1", "heure : Jersey", "heure : Jersey"]
+    },
+    {
+      "key": "Europe/Jersey.ja_JP",
+      "kind": "value",
+      "value": ["GMT", "GMT", "GMT+01:00", "GMT+1", "ジャージー時間", "ジャージー時間"]
+    },
+    {
+      "key": "Europe/Jersey.nil",
+      "kind": "value",
+      "value": ["GMT", "GMT", "GMT+01:00", "GMT+1", "JE", "JE"]
+    },
+    {
+      "key": "Europe/London.known",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Europe/London.en_GB",
+      "kind": "value",
+      "value": ["GMT", "GMT", "British Summer Time", "BST", "United Kingdom Time", "United Kingdom Time"]
+    },
+    {
+      "key": "Europe/London.fr_FR",
+      "kind": "value",
+      "value": ["UTC", "UTC", "heure d’été britannique", "UTC+1", "heure : Royaume-Uni", "heure : Royaume-Uni"]
+    },
+    {
+      "key": "Europe/London.ja_JP",
+      "kind": "value",
+      "value": ["GMT", "GMT", "英国夏時間", "GMT+1", "イギリス時間", "イギリス時間"]
+    },
+    {
+      "key": "Europe/London.nil",
+      "kind": "value",
+      "value": ["GMT", "GMT", "GMT+01:00", "GMT+1", "GB", "GB"]
+    },
+    {
+      "key": "Europe/Belfast.known",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Europe/Belfast.en_GB",
+      "kind": "value",
+      "value": ["GMT", "GMT", "British Summer Time", "BST", "United Kingdom Time", "United Kingdom Time"]
+    },
+    {
+      "key": "Europe/Belfast.fr_FR",
+      "kind": "value",
+      "value": ["UTC", "UTC", "heure d’été britannique", "UTC+1", "heure : Royaume-Uni", "heure : Royaume-Uni"]
+    },
+    {
+      "key": "Europe/Belfast.ja_JP",
+      "kind": "value",
+      "value": ["GMT", "GMT", "英国夏時間", "GMT+1", "イギリス時間", "イギリス時間"]
+    },
+    {
+      "key": "Europe/Belfast.nil",
+      "kind": "value",
+      "value": ["GMT", "GMT", "GMT+01:00", "GMT+1", "GB", "GB"]
+    },
+    {
+      "key": "Eire.known",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Eire.en_GB",
+      "kind": "value",
+      "value": ["GMT", "GMT", "Irish Standard Time", "GMT+1", "Ireland Time", "Ireland Time"]
+    },
+    {
+      "key": "Eire.fr_FR",
+      "kind": "value",
+      "value": ["UTC", "UTC", "heure d’été irlandaise", "UTC+1", "heure : Irlande", "heure : Irlande"]
+    },
+    {
+      "key": "Eire.ja_JP",
+      "kind": "value",
+      "value": ["GMT", "GMT", "アイルランド標準時", "GMT+1", "アイルランド時間", "アイルランド時間"]
+    },
+    {
+      "key": "Eire.nil",
+      "kind": "value",
+      "value": ["GMT", "GMT", "GMT+01:00", "GMT+1", "IE", "IE"]
+    },
+    {
+      "key": "GB.known",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "GB.en_GB",
+      "kind": "value",
+      "value": ["GMT", "GMT", "British Summer Time", "BST", "United Kingdom Time", "United Kingdom Time"]
+    },
+    {
+      "key": "GB.fr_FR",
+      "kind": "value",
+      "value": ["UTC", "UTC", "heure d’été britannique", "UTC+1", "heure : Royaume-Uni", "heure : Royaume-Uni"]
+    },
+    {
+      "key": "GB.ja_JP",
+      "kind": "value",
+      "value": ["GMT", "GMT", "英国夏時間", "GMT+1", "イギリス時間", "イギリス時間"]
+    },
+    {
+      "key": "GB.nil",
+      "kind": "value",
+      "value": ["GMT", "GMT", "GMT+01:00", "GMT+1", "GB", "GB"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "13d3b6467078f6d5a7f827a38241fc55e52e6b661f448703a3b6d72f46907090"
+}
