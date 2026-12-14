@@ -665,17 +665,17 @@ Conformances of the class (no member pages under [DF])
   `gregorianStartDate` as `NSDate` references with real `NS.time` values. Each other
   assigned symbol group is an `NSArray` reference stored under its property name. Nashi
   uses these fields and delegates the nested objects to their keyed coders.
-- `coding_round_trip_formatting_context` separately assigns `.unknown`, `.dynamic`,
-  `.listItem`, `.beginningOfSentence`, `.middleOfSentence`, and unnamed raw value 6.
-  It records whether `NS.attributes` contains `formattingContext`, the archived integer
-  when present, and the decoded context's public raw value. The mapping for these
-  inputs awaits the oracle.
 - `coding_round_trip_formatting_context` distinguishes an explicit context assignment from a
   fresh formatter's omitted field in `coding_keyed_archive_layout`. The oracle wrote 256 for
   `.unknown`, -1 for `.dynamic`, 259 for `.listItem`, 258 for `.beginningOfSentence`, and 257
   for `.middleOfSentence`. These assignments decoded to their original public raw values.
-  The unnamed raw value 6 wrote 0 and decoded as `.unknown`. Nashi uses the same fallback for
-  unnamed values and reads unrecognized archive integers as `.unknown`.
+  The unnamed raw value 6 wrote 0 and decoded as `.unknown`.
+- `coding_decode_unrecognized_context` supplies `NS.attributes` directly to
+  `DateFormatter.init(coder:)` with archived integers 265 and `Int.max`. It records
+  initialization success and the decoded public context raw value. The same archive
+  structure with 260, the observed encoding of `.standalone`, serves as a control.
+  Nashi reads unrecognized archive integers as `.unknown`. The oracle result for
+  these inputs is pending.
 - `coding_round_trip_settings` compares a decoded fresh formatter's environment-dependent
   settings to the original. It also records decoded behavior, context, styles, pattern,
   leniency, calendar and week rules, date overrides, relative formatting, calendar-date
