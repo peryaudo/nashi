@@ -777,13 +777,15 @@ written as one depends on A2's history; the W probes therefore build every multi
   distinct, and a nested attributed string decodes when reading with the base class alone
   or with an explicit list. See `w15_shared_references` and `w15_nested_*`.
 
-- W16. Key and value reference order for a single run with three distinct attribute keys and
-  distinct integer values. For each attributed-string class, insert the same pairs in forward
-  and reverse order. The ASCII key, a private-use BMP key, and a supplementary key distinguish
-  UTF-16 code-unit order from Unicode scalar order. The ordered reference arrays and their
-  targets in the object table distinguish lexical or insertion order from other traversal
-  orders and show which value goes with each key. For every `w16_key_order_*` case, three oracle
-  runs did not agree, and the probes were quarantined. These runs establish no stable order.
+- W16. Archive key–value associations for a single run with three distinct attribute keys
+  and integer values. For each attributed-string class, insert the same pairs in forward
+  and reverse order. The original probes recorded the emitted object table and reference
+  arrays. Three oracle runs disagreed for each public case and established no stable order.
+  The replacement probes resolve the root's attribute dictionary and match each key reference
+  with the value reference at the same position, using the dictionary layout observed in W3.
+  They sort the resolved pairs by key for recording. The public and holdout sets cover both
+  classes and both insertion directions with different inputs. Oracle agreement on the
+  replacement observations remains to be verified.
 
 ### W12 secure root class admission
 
