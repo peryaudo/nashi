@@ -1634,6 +1634,15 @@ Each statement below is what the oracle recorded in the public probe named, wher
 a documented statement above (PROMPT.md §3, `nashi-implementer.md` R63). The items that still give
 the documented answer as the expected one (S1, S2, F3, F5, F7, P10, R3, R11) are answered here.
 
+- D30. The secure object convenience methods can admit an immutable Foundation class when
+  the caller names its mutable subclass. This is observed for attributed strings, arrays,
+  dictionaries and sets in Foundation/NSAttributedString W12. The same area shows that
+  admission reaches a nested attributed string, while an app-defined secure superclass
+  read with only its secure subclass named fails with Cocoa error 4864. The target models
+  this as an additional direct-superclass match between Foundation classes during these
+  convenience reads. The archived class still provides the initializer and the generic
+  read casts the decoded object to its result type afterward. Existing property-list leaf
+  behavior is described in S1–S2.
 - Y3, D14 ([CKA]). The page says the archiver's class-name tables win over `classForKeyedArchiver`. The goldens
   of `y3_getter_class_table_wins` and `y3_getter_table_original_only` show the order is the reverse: the getter is
   applied first, then the table is looked up for the class the getter answered. An entry for the original class

@@ -796,26 +796,28 @@ the single-class convenience method returns nil without throwing. See
 `w12_array_base_result`, `w12_array_mutable_only_list`,
 `w12_attributed_mutable_result` and `w12_array_mutable_result`.
 
-The target admits the observed immutable counterparts for these secure root
-convenience reads and keeps the stored class. The generic overload then casts the
-decoded object to its result type. This root admission is broader than the
-named-class check described in [NSC] D30. D8 describes the lower-level decoder.
+The `w12_reverse_admission_dictionary` and `w12_reverse_admission_set` archives
+also return equal immutable roots with their mutable counterparts listed.
+`w12_reverse_admission_string` and `w12_reverse_admission_data` return equal
+string and data leaves, with the data reported as mutable. Leaves have their own
+admission behavior ([NSC], S1–S2). In
+`w12_reverse_admission_nested_attributed_string`, the array's immutable member
+decodes unchanged when the class list names NSArray and NSMutableAttributedString.
+`w12_reverse_admission_custom_superclass` rejects the app-defined superclass
+when only its secure subclass is listed, with Cocoa error 4864.
 
-### W12 class admission pending oracle observation
-
-The `w12_reverse_admission_*` probes read immutable NSDictionary, NSString, NSData,
-and NSSet roots with only their respective mutable counterpart listed. They record
-whether a read returns nil, reports an error, or preserves the root's class and value.
-String and data follow the same public read as the other roots and can expose a
-difference between leaf values and archived objects with class records.
-
-A secure custom superclass instance read with only its secure subclass listed tests
-whether admission extends across an arbitrary superclass relationship. An NSArray
-holding an immutable attributed string, read with NSArray and NSMutableAttributedString
-listed, tests whether admission also applies to a nested member. The probes report the
-decoded class and payload or member value, or the error domain and code.
+The target admits a Foundation class through its direct Foundation subclass in
+the supplied class list during the secure object convenience reads, including
+nested values. It checks secure-coding support on the decoded class, and the
+generic overload casts the decoded object to its result type. See [NSC] D30
+and its oracle notes.
 
 ### Not probed
+
+- Reverse admission through more than one Foundation superclass link, or a
+  Foundation superclass pair that does not represent mutable and immutable
+  variants. An NSSet archive read with only NSCountedSet listed and a
+  corresponding one-link read would distinguish those broader rules.
 - Unkeyed coding: iOS gives no public sequential archiver for a probe to pass, so a call of
   `encode(with:)` on a coder that does not allow keyed coding has no input. [SCF] ends the process
   there; nothing is known of iOS.
@@ -862,8 +864,9 @@ decoded class and payload or member value, or the error domain and code.
 ### Linux results
 
 `make conform FILTER=Foundation/NSAttributedString` reported
-`Foundation/NSAttributedString: public 426/430 PASS (4 QUARANTINED)` on the Nashi target.
-All 78 W1–W15 probes passed, including the five additional W12 class-admission cases. The targeted `AttributedStringTests` also passed, including
+`Foundation/NSAttributedString: public 432/436 PASS (4 QUARANTINED)` on the Nashi target.
+All 84 W1–W15 probes passed, including the additional W12 class-admission cases. The targeted
+`AttributedStringTests` also passed, including
 checks of a split high surrogate before and after a secure binary round trip and of a
 base-typed array class argument carrying the mutable metatype.
 
@@ -915,7 +918,7 @@ item (`u27`) means every probe whose name begins with it.
 What the probe files of the area hold; nothing here is a statement about Apple's behavior.
 
 - Public probes are in `conformance/probes/Foundation/NSAttributedString/`: 77 compile probes,
-  271 earlier behavior probes and 82 archiving probes, four of them quarantined. Behavior probe
+  271 earlier behavior probes and 88 archiving probes, four of them quarantined. Behavior probe
   names begin with the item
   they observe in lower case (`c1_`, `u27_`); the enumeration probes `e3_reverse_*` also
   observe U18 and `e3_default_joins_*` U19. By group: C (16), S (8), A (13), L (10), E (13),

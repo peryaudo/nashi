@@ -21,6 +21,7 @@ open class NSKeyedUnarchiver: NSCoder {
     private var scope: DecodingScope
     private var decoded: [Int: Result<AnyObject, any Error>] = [:]
     private var allowed: [AnyClass]?
+    private var admitsFoundationSuperclasses = false
     // NotificationCenter C1/C3: the initial secure default can be changed before reading.
     // Once explicitly enabled or used, secure coding stays on (NSCoding D28).
     private var securitySetting: Bool?
@@ -203,20 +204,16 @@ open class NSKeyedUnarchiver: NSCoder {
         return decodeObject(forKey: key)
     }
 
-    private func accepts(_ cls: AnyClass, readingSecureRoot: Bool) -> Bool {
+    private func accepts(_ cls: AnyClass) -> Bool {
         guard secure else { return true }
         guard let allowed else { return false }
-        return Self.matchesAllowedClass(cls, allowed: allowed, readingSecureRoot: readingSecureRoot)
+        return matchesAllowedClass(cls, allowed: allowed)
             && (cls as? NSSecureCoding.Type)?.supportsSecureCoding == true
     }
 
-    private static func matchesAllowedClass(_ cls: AnyClass, allowed: [AnyClass], readingSecureRoot: Bool) -> Bool {
+    private func matchesAllowedClass(_ cls: AnyClass, allowed: [AnyClass]) -> Bool {
         // NSOrderedSet.md Y10. The two public ordered-set classes share an allowlist entry.
         if cls == NSOrderedSet.self && allowed.contains(where: { $0 == NSMutableOrderedSet.self }) {
-            return true
-        }
-        if readingSecureRoot, let mutable = Self.mutableRootClass(for: cls),
-           allowed.contains(where: { $0 == mutable }) {
             return true
         }
         var current: AnyClass? = cls
@@ -226,15 +223,16 @@ open class NSKeyedUnarchiver: NSCoder {
             }
             current = class_getSuperclass(type)
         }
-        return false
-    }
-
-    // NSAttributedString.md W12. The named mutable root class also admits
-    // its immutable counterpart. The archived class still supplies the initializer.
-    private static func mutableRootClass(for cls: AnyClass) -> AnyClass? {
-        if cls == NSAttributedString.self { return NSMutableAttributedString.self }
-        if cls == NSArray.self { return NSMutableArray.self }
-        return nil
+        // NSCoding.md D30 and NSAttributedString.md W12. Convenience reads
+        // also admit the direct Foundation superclass of an allowed Foundation class.
+        guard admitsFoundationSuperclasses, let foundation = class_getImageName(NSKeyedUnarchiver.self),
+              let image = class_getImageName(cls), String(cString: image) == String(cString: foundation)
+        else { return false }
+        return allowed.contains { candidate in
+            guard class_getSuperclass(candidate) == cls, let image = class_getImageName(candidate)
+            else { return false }
+            return String(cString: image) == String(cString: foundation)
+        }
     }
 
     private func classForObject(_ fields: NSDictionary) -> AnyClass? {
@@ -269,7 +267,7 @@ open class NSKeyedUnarchiver: NSCoder {
         return members
     }
 
-    private func resolve(_ value: Any, readingSecureRoot: Bool = false) -> Any? {
+    private func resolve(_ value: Any) -> Any? {
         guard let uid = value as? KeyedArchiverUID else { return corrupt(nil) }
         let index = Int(uid.value)
         if index == 0 { return nil }
@@ -282,13 +280,13 @@ open class NSKeyedUnarchiver: NSCoder {
                 return nil
             case .success(let object):
                 // D8, D19. Remapping a name cannot change the class of a cached instance.
-                if entry is NSDictionary && !accepts(type(of: object), readingSecureRoot: readingSecureRoot) { return corrupt(nil) }
+                if entry is NSDictionary && !accepts(type(of: object)) { return corrupt(nil) }
                 return object
             }
         }
         if let fields = entry as? NSDictionary {
             guard let cls: AnyClass = classForObject(fields), cls is NSCoding.Type,
-                  accepts(cls, readingSecureRoot: readingSecureRoot) else { return corrupt(nil) }
+                  accepts(cls) else { return corrupt(nil) }
             return initialize(cls, index: index, fields: fields)
         }
         // S1-S2. Direct property-list leaves are read even on a class mismatch. The
@@ -369,10 +367,8 @@ extension NSKeyedUnarchiver {
 
     @nonobjc public static func unarchivedObject(ofClasses classes: [AnyClass], from data: Data) throws -> Any? {
         try readRoot(data) { reader, key in
-            guard let value = reader.field(key) else { return nil }
-            reader.allowed = classes
-            defer { reader.allowed = nil }
-            return reader.resolve(value, readingSecureRoot: true)
+            reader.admitsFoundationSuperclasses = true
+            return reader.decodeObject(of: classes, forKey: key)
         }
     }
 
