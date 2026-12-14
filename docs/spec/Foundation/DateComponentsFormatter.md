@@ -249,13 +249,54 @@ adjustments where the recorded output differs.
 | U40 | In the sampled Hebrew lists of four to seven units, commas separate earlier labels. The final conjunction is `ו-` in full and spell-out and `ו` in abbreviated, short and brief. Positional output joins the calendar labels as an abbreviated list when followed by a clock, then appends the clock with a space. The sampled positional fallback with a single labeled hour uses the abbreviated list for all fields. | `language_list_he_IL_long_full`, `language_list_he_IL_long_spellOut`, `language_list_he_IL_long_short`, `language_list_he_IL_long_brief`, `language_list_he_IL_long_abbreviated`, `language_list_he_IL_long_positional` |
 | U41 | With the reference date ten days below the upper calendar limit, endpoints at or beyond that limit give `10d`. The farther reference also stops accumulating days and hours once the endpoint reaches the limit. A reference one day below the limit gives `1h` for one hour and `1d` for longer sampled intervals. The sampled references at or beyond the limit give `0h`. | `interval_cutoff_reference_below_limit`, `interval_cutoff_reference_far_below_limit`, `interval_cutoff_reference_at_limit` |
 
+## Probes for review findings
+
+These state what is asked. No answer is recorded in this memo yet: each is the golden of the
+named probe once the oracle has written it, and nothing may be inferred for these domains
+before then.
+
+Collapse over the remainder range (R68). Each probe formats one larger unit plus a remainder
+running to the next whole larger unit, gregorian, `en_US`, GMT, default reference date
+(2001-01-01), abbreviated, interval input. `week_day` runs over two weeks. The month pairs use
+January to March 1 (31 + 28 days) and the year pairs 2001 and 2002. Where the range is too
+large for every smaller unit, `texts` steps coarsely (600 s for week/minute and week/second,
+1 h for month/minute and month/second, 3 h for year/hour, 1 day for year/minute and
+year/second), and `opening` and `closing` record 120 consecutive smaller units at each end
+(seconds or minutes) where the probe has them. Between those points nothing is recorded.
+
+| Unit pair | Public probe |
+|---|---|
+| hour/second | `collapses_range_hour_second` |
+| day/minute, day/second | `collapses_range_day_minute`, `collapses_range_day_second` |
+| week/day, hour, minute, second | `collapses_range_week_day`, `collapses_range_week_hour`, `collapses_range_week_minute`, `collapses_range_week_second` |
+| month/week, hour, minute, second | `collapses_range_month_week`, `collapses_range_month_hour`, `collapses_range_month_minute`, `collapses_range_month_second` |
+| year/week, day, hour, minute, second | `collapses_range_year_week`, `collapses_range_year_day`, `collapses_range_year_hour`, `collapses_range_year_minute`, `collapses_range_year_second` |
+
+The remaining pairs are in the sweeps U24 and U31 cite (minute/second, hour/minute, day/hour,
+month/day, year/month). Month/day and year/day are also asked of the Hebrew calendar
+(`collapses_range_month_day_hebrew`, `collapses_range_year_day_hebrew`) and of
+America/Los_Angeles (`collapses_range_month_day_los_angeles`,
+`collapses_range_year_day_los_angeles`).
+
+Brief spacing by language (R68). `names_brief_languages_1` to `names_brief_languages_6` record,
+for a fixed list of locale identifiers given in their sources, brief and short texts of each of
+the seven units with values 1 and 2 and one hour/minute/second text. Locales outside that list
+are not observed.
+
+Date pair with a gapped positional mask. `fromTo_positional_gap` calls `string(from:to:)` with
+style positional and hour and second allowed, 3725 seconds apart. `fromTo_abbreviated_gap` is
+the same call in the abbreviated style; `fromTo_positional` is an unbroken positional mask.
+
 ## Not probed
 
 - A general collapse rule over calendar, reference date, time zone and unit set. For
   month/day the implementation infers windows of one seventh and one fourteenth of the
   next month. For year/day it infers windows of one tenth of the next year, with the
   opening day count rounded up and the closing limit rounded down and exclusive. U39 covers
-  Gregorian years around a leap day. Other calendars, time zones and unit sets stay open.
+  Gregorian years around a leap day. The probes under "Probes for review findings" ask further
+  unit pairs, the Hebrew calendar and one other time zone; further calendars and time zones,
+  other reference dates for those pairs and sets of three or more units beyond those of U31
+  stay open.
 - Moving archive bytes written on one platform to the other: a probe runs on one side and
   cannot read what the other side produced. U35 instead decodes, on both, an archive written
   by the probe with the keys and value types U30 recorded; its calendar entry is left out.
@@ -294,8 +335,8 @@ Receiver in each case: a new formatter, `calendar` Gregorian, `en_US`, GMT, styl
 repaired in place. The first two now fill the gap; the third keeps the gapped sets and formats
 them in the abbreviated style. `positional_gap_unformatted` stops one step short: the gapped set
 assigned to a positional formatter and read back, with no `string` call. Other styles with gapped
-sets return: `allowedUnits_non_adjacent_abbreviated`. Not observed: whether `string(from:to:)`
-raises under the same precondition.
+sets return: `allowedUnits_non_adjacent_abbreviated`. Whether `string(from:to:)` raises under
+the same precondition is asked by `fromTo_positional_gap`; no answer is recorded here yet.
 
 Oracle job 001797208683530-bc53294d: further calls ended the process. Each receiver is a new
 formatter, `calendar` Gregorian, `en_US`, GMT. These answer U27 and U29 and part of U25. The
