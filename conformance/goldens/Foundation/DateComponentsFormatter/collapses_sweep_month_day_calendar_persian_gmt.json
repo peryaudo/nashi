@@ -1,0 +1,188 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/collapses_sweep_month_day_calendar_persian_gmt",
+  "records": [
+    {
+      "key": "2023_1_31_boundaryDays",
+      "kind": "value",
+      "value": [30, 59, 59]
+    },
+    {
+      "key": "2023_1_31_uncollapsed",
+      "kind": "value",
+      "value": ["1mo", "1mo 1d", "1mo 2d", "1mo 3d", "1mo 4d", "1mo 5d", "1mo 6d", "1mo 7d", "1mo 8d", "1mo 9d", "1mo 10d", "1mo 11d", "1mo 12d", "1mo 13d", "1mo 14d", "1mo 15d", "1mo 16d", "1mo 17d", "1mo 18d", "1mo 19d", "1mo 20d", "1mo 21d", "1mo 22d", "1mo 23d", "1mo 24d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "1mo 29d"]
+    },
+    {
+      "key": "2023_1_31_collapsed",
+      "kind": "value",
+      "value": ["1mo", "31d", "32d", "33d", "1mo 4d", "1mo 5d", "1mo 6d", "1mo 7d", "1mo 8d", "1mo 9d", "1mo 10d", "1mo 11d", "1mo 12d", "1mo 13d", "1mo 14d", "1mo 15d", "1mo 16d", "1mo 17d", "1mo 18d", "1mo 19d", "1mo 20d", "1mo 21d", "1mo 22d", "1mo 23d", "1mo 24d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "59d"]
+    },
+    {
+      "key": "2024_2_29_boundaryDays",
+      "kind": "value",
+      "value": [29, 60, 60]
+    },
+    {
+      "key": "2024_2_29_uncollapsed",
+      "kind": "value",
+      "value": ["29d", "1mo", "1mo 1d", "1mo 2d", "1mo 3d", "1mo 4d", "1mo 5d", "1mo 6d", "1mo 7d", "1mo 8d", "1mo 9d", "1mo 10d", "1mo 11d", "1mo 12d", "1mo 13d", "1mo 14d", "1mo 15d", "1mo 16d", "1mo 17d", "1mo 18d", "1mo 19d", "1mo 20d", "1mo 21d", "1mo 22d", "1mo 23d", "1mo 24d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "1mo 29d", "2mo"]
+    },
+    {
+      "key": "2024_2_29_collapsed",
+      "kind": "value",
+      "value": ["29d", "1mo", "31d", "32d", "33d", "1mo 4d", "1mo 5d", "1mo 6d", "1mo 7d", "1mo 8d", "1mo 9d", "1mo 10d", "1mo 11d", "1mo 12d", "1mo 13d", "1mo 14d", "1mo 15d", "1mo 16d", "1mo 17d", "1mo 18d", "1mo 19d", "1mo 20d", "1mo 21d", "1mo 22d", "1mo 23d", "1mo 24d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "59d", "2mo"]
+    },
+    {
+      "key": "2024_3_15_boundaryDays",
+      "kind": "value",
+      "value": [29, 60, 60]
+    },
+    {
+      "key": "2024_3_15_uncollapsed",
+      "kind": "value",
+      "value": ["29d", "1mo", "1mo 1d", "1mo 2d", "1mo 3d", "1mo 4d", "1mo 5d", "1mo 6d", "1mo 7d", "1mo 8d", "1mo 9d", "1mo 10d", "1mo 11d", "1mo 12d", "1mo 13d", "1mo 14d", "1mo 15d", "1mo 16d", "1mo 17d", "1mo 18d", "1mo 19d", "1mo 20d", "1mo 21d", "1mo 22d", "1mo 23d", "1mo 24d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "1mo 29d", "2mo"]
+    },
+    {
+      "key": "2024_3_15_collapsed",
+      "kind": "value",
+      "value": ["29d", "1mo", "31d", "32d", "33d", "1mo 4d", "1mo 5d", "1mo 6d", "1mo 7d", "1mo 8d", "1mo 9d", "1mo 10d", "1mo 11d", "1mo 12d", "1mo 13d", "1mo 14d", "1mo 15d", "1mo 16d", "1mo 17d", "1mo 18d", "1mo 19d", "1mo 20d", "1mo 21d", "1mo 22d", "1mo 23d", "1mo 24d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "59d", "2mo"]
+    },
+    {
+      "key": "2024_4_1_boundaryDays",
+      "kind": "value",
+      "value": [31, 62, 62]
+    },
+    {
+      "key": "2024_4_1_uncollapsed",
+      "kind": "value",
+      "value": ["1mo 1d", "1mo 2d", "1mo 3d", "1mo 4d", "1mo 5d", "1mo 6d", "1mo 7d", "1mo 8d", "1mo 9d", "1mo 10d", "1mo 11d", "1mo 12d", "1mo 13d", "1mo 14d", "1mo 15d", "1mo 16d", "1mo 17d", "1mo 18d", "1mo 19d", "1mo 20d", "1mo 21d", "1mo 22d", "1mo 23d", "1mo 24d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "1mo 29d", "2mo", "2mo 1d", "2mo 2d"]
+    },
+    {
+      "key": "2024_4_1_collapsed",
+      "kind": "value",
+      "value": ["31d", "32d", "33d", "1mo 4d", "1mo 5d", "1mo 6d", "1mo 7d", "1mo 8d", "1mo 9d", "1mo 10d", "1mo 11d", "1mo 12d", "1mo 13d", "1mo 14d", "1mo 15d", "1mo 16d", "1mo 17d", "1mo 18d", "1mo 19d", "1mo 20d", "1mo 21d", "1mo 22d", "1mo 23d", "1mo 24d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "59d", "2mo", "2mo 1d", "2mo 2d"]
+    },
+    {
+      "key": "2024_5_31_boundaryDays",
+      "kind": "value",
+      "value": [31, 62, 62]
+    },
+    {
+      "key": "2024_5_31_uncollapsed",
+      "kind": "value",
+      "value": ["1mo 1d", "1mo 2d", "1mo 3d", "1mo 4d", "1mo 5d", "1mo 6d", "1mo 7d", "1mo 8d", "1mo 9d", "1mo 10d", "1mo 11d", "1mo 12d", "1mo 13d", "1mo 14d", "1mo 15d", "1mo 16d", "1mo 17d", "1mo 18d", "1mo 19d", "1mo 20d", "1mo 21d", "1mo 22d", "1mo 23d", "1mo 24d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "1mo 29d", "2mo", "2mo 1d", "2mo 2d"]
+    },
+    {
+      "key": "2024_5_31_collapsed",
+      "kind": "value",
+      "value": ["31d", "32d", "33d", "1mo 4d", "1mo 5d", "1mo 6d", "1mo 7d", "1mo 8d", "1mo 9d", "1mo 10d", "1mo 11d", "1mo 12d", "1mo 13d", "1mo 14d", "1mo 15d", "1mo 16d", "1mo 17d", "1mo 18d", "1mo 19d", "1mo 20d", "1mo 21d", "1mo 22d", "1mo 23d", "1mo 24d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "59d", "2mo", "2mo 1d", "2mo 2d"]
+    },
+    {
+      "key": "2024_6_30_boundaryDays",
+      "kind": "value",
+      "value": [31, 62, 62]
+    },
+    {
+      "key": "2024_6_30_uncollapsed",
+      "kind": "value",
+      "value": ["1mo 1d", "1mo 2d", "1mo 3d", "1mo 4d", "1mo 5d", "1mo 6d", "1mo 7d", "1mo 8d", "1mo 9d", "1mo 10d", "1mo 11d", "1mo 12d", "1mo 13d", "1mo 14d", "1mo 15d", "1mo 16d", "1mo 17d", "1mo 18d", "1mo 19d", "1mo 20d", "1mo 21d", "1mo 22d", "1mo 23d", "1mo 24d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "1mo 29d", "2mo", "2mo 1d", "2mo 2d"]
+    },
+    {
+      "key": "2024_6_30_collapsed",
+      "kind": "value",
+      "value": ["31d", "32d", "33d", "1mo 4d", "1mo 5d", "1mo 6d", "1mo 7d", "1mo 8d", "1mo 9d", "1mo 10d", "1mo 11d", "1mo 12d", "1mo 13d", "1mo 14d", "1mo 15d", "1mo 16d", "1mo 17d", "1mo 18d", "1mo 19d", "1mo 20d", "1mo 21d", "1mo 22d", "1mo 23d", "1mo 24d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "59d", "2mo", "2mo 1d", "2mo 2d"]
+    },
+    {
+      "key": "2024_7_31_boundaryDays",
+      "kind": "value",
+      "value": [31, 62, 62]
+    },
+    {
+      "key": "2024_7_31_uncollapsed",
+      "kind": "value",
+      "value": ["1mo 1d", "1mo 2d", "1mo 3d", "1mo 4d", "1mo 5d", "1mo 6d", "1mo 7d", "1mo 8d", "1mo 9d", "1mo 10d", "1mo 11d", "1mo 12d", "1mo 13d", "1mo 14d", "1mo 15d", "1mo 16d", "1mo 17d", "1mo 18d", "1mo 19d", "1mo 20d", "1mo 21d", "1mo 22d", "1mo 23d", "1mo 24d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "1mo 29d", "2mo", "2mo 1d", "2mo 2d"]
+    },
+    {
+      "key": "2024_7_31_collapsed",
+      "kind": "value",
+      "value": ["31d", "32d", "33d", "1mo 4d", "1mo 5d", "1mo 6d", "1mo 7d", "1mo 8d", "1mo 9d", "1mo 10d", "1mo 11d", "1mo 12d", "1mo 13d", "1mo 14d", "1mo 15d", "1mo 16d", "1mo 17d", "1mo 18d", "1mo 19d", "1mo 20d", "1mo 21d", "1mo 22d", "1mo 23d", "1mo 24d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "59d", "2mo", "2mo 1d", "2mo 2d"]
+    },
+    {
+      "key": "2024_8_1_boundaryDays",
+      "kind": "value",
+      "value": [31, 62, 62]
+    },
+    {
+      "key": "2024_8_1_uncollapsed",
+      "kind": "value",
+      "value": ["1mo 1d", "1mo 2d", "1mo 3d", "1mo 4d", "1mo 5d", "1mo 6d", "1mo 7d", "1mo 8d", "1mo 9d", "1mo 10d", "1mo 11d", "1mo 12d", "1mo 13d", "1mo 14d", "1mo 15d", "1mo 16d", "1mo 17d", "1mo 18d", "1mo 19d", "1mo 20d", "1mo 21d", "1mo 22d", "1mo 23d", "1mo 24d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "1mo 29d", "2mo", "2mo 1d", "2mo 2d"]
+    },
+    {
+      "key": "2024_8_1_collapsed",
+      "kind": "value",
+      "value": ["31d", "32d", "33d", "1mo 4d", "1mo 5d", "1mo 6d", "1mo 7d", "1mo 8d", "1mo 9d", "1mo 10d", "1mo 11d", "1mo 12d", "1mo 13d", "1mo 14d", "1mo 15d", "1mo 16d", "1mo 17d", "1mo 18d", "1mo 19d", "1mo 20d", "1mo 21d", "1mo 22d", "1mo 23d", "1mo 24d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "59d", "2mo", "2mo 1d", "2mo 2d"]
+    },
+    {
+      "key": "2024_9_30_boundaryDays",
+      "kind": "value",
+      "value": [30, 60, 60]
+    },
+    {
+      "key": "2024_9_30_uncollapsed",
+      "kind": "value",
+      "value": ["1mo", "1mo 1d", "1mo 2d", "1mo 3d", "1mo 4d", "1mo 5d", "1mo 6d", "1mo 7d", "1mo 8d", "1mo 9d", "1mo 10d", "1mo 11d", "1mo 12d", "1mo 13d", "1mo 14d", "1mo 15d", "1mo 16d", "1mo 17d", "1mo 18d", "1mo 19d", "1mo 20d", "1mo 21d", "1mo 22d", "1mo 23d", "1mo 24d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "1mo 29d", "2mo"]
+    },
+    {
+      "key": "2024_9_30_collapsed",
+      "kind": "value",
+      "value": ["1mo", "31d", "32d", "33d", "1mo 4d", "1mo 5d", "1mo 6d", "1mo 7d", "1mo 8d", "1mo 9d", "1mo 10d", "1mo 11d", "1mo 12d", "1mo 13d", "1mo 14d", "1mo 15d", "1mo 16d", "1mo 17d", "1mo 18d", "1mo 19d", "1mo 20d", "1mo 21d", "1mo 22d", "1mo 23d", "1mo 24d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "59d", "2mo"]
+    },
+    {
+      "key": "2024_10_31_boundaryDays",
+      "kind": "value",
+      "value": [30, 60, 60]
+    },
+    {
+      "key": "2024_10_31_uncollapsed",
+      "kind": "value",
+      "value": ["1mo", "1mo 1d", "1mo 2d", "1mo 3d", "1mo 4d", "1mo 5d", "1mo 6d", "1mo 7d", "1mo 8d", "1mo 9d", "1mo 10d", "1mo 11d", "1mo 12d", "1mo 13d", "1mo 14d", "1mo 15d", "1mo 16d", "1mo 17d", "1mo 18d", "1mo 19d", "1mo 20d", "1mo 21d", "1mo 22d", "1mo 23d", "1mo 24d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "1mo 29d", "2mo"]
+    },
+    {
+      "key": "2024_10_31_collapsed",
+      "kind": "value",
+      "value": ["1mo", "31d", "32d", "33d", "1mo 4d", "1mo 5d", "1mo 6d", "1mo 7d", "1mo 8d", "1mo 9d", "1mo 10d", "1mo 11d", "1mo 12d", "1mo 13d", "1mo 14d", "1mo 15d", "1mo 16d", "1mo 17d", "1mo 18d", "1mo 19d", "1mo 20d", "1mo 21d", "1mo 22d", "1mo 23d", "1mo 24d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "59d", "2mo"]
+    },
+    {
+      "key": "2024_11_1_boundaryDays",
+      "kind": "value",
+      "value": [30, 60, 60]
+    },
+    {
+      "key": "2024_11_1_uncollapsed",
+      "kind": "value",
+      "value": ["1mo", "1mo 1d", "1mo 2d", "1mo 3d", "1mo 4d", "1mo 5d", "1mo 6d", "1mo 7d", "1mo 8d", "1mo 9d", "1mo 10d", "1mo 11d", "1mo 12d", "1mo 13d", "1mo 14d", "1mo 15d", "1mo 16d", "1mo 17d", "1mo 18d", "1mo 19d", "1mo 20d", "1mo 21d", "1mo 22d", "1mo 23d", "1mo 24d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "1mo 29d", "2mo"]
+    },
+    {
+      "key": "2024_11_1_collapsed",
+      "kind": "value",
+      "value": ["1mo", "31d", "32d", "33d", "1mo 4d", "1mo 5d", "1mo 6d", "1mo 7d", "1mo 8d", "1mo 9d", "1mo 10d", "1mo 11d", "1mo 12d", "1mo 13d", "1mo 14d", "1mo 15d", "1mo 16d", "1mo 17d", "1mo 18d", "1mo 19d", "1mo 20d", "1mo 21d", "1mo 22d", "1mo 23d", "1mo 24d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "59d", "2mo"]
+    },
+    {
+      "key": "2024_12_31_boundaryDays",
+      "kind": "value",
+      "value": [30, 60, 60]
+    },
+    {
+      "key": "2024_12_31_uncollapsed",
+      "kind": "value",
+      "value": ["1mo", "1mo 1d", "1mo 2d", "1mo 3d", "1mo 4d", "1mo 5d", "1mo 6d", "1mo 7d", "1mo 8d", "1mo 9d", "1mo 10d", "1mo 11d", "1mo 12d", "1mo 13d", "1mo 14d", "1mo 15d", "1mo 16d", "1mo 17d", "1mo 18d", "1mo 19d", "1mo 20d", "1mo 21d", "1mo 22d", "1mo 23d", "1mo 24d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "1mo 29d", "2mo"]
+    },
+    {
+      "key": "2024_12_31_collapsed",
+      "kind": "value",
+      "value": ["1mo", "31d", "32d", "33d", "1mo 4d", "1mo 5d", "1mo 6d", "1mo 7d", "1mo 8d", "1mo 9d", "1mo 10d", "1mo 11d", "1mo 12d", "1mo 13d", "1mo 14d", "1mo 15d", "1mo 16d", "1mo 17d", "1mo 18d", "1mo 19d", "1mo 20d", "1mo 21d", "1mo 22d", "1mo 23d", "1mo 24d", "1mo 25d", "1mo 26d", "1mo 27d", "1mo 28d", "59d", "2mo"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8feb9f018f2877e88535b54e999920c6cb1b3a3cbae22cac444a14838aeb341b"
+}

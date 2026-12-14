@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/collapses_year_hour_boundary_remainders",
+  "records": [
+    {
+      "key": "hours",
+      "kind": "value",
+      "value": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]
+    },
+    {
+      "key": "opening_uncollapsed",
+      "kind": "value",
+      "value": ["1y", "1y 1h", "1y 2h", "1y 3h", "1y 4h", "1y 5h", "1y 6h", "1y 7h", "1y 8h", "1y 9h", "1y 10h", "1y 11h", "1y 12h", "1y 13h", "1y 14h", "1y 15h", "1y 16h", "1y 17h", "1y 18h", "1y 19h", "1y 20h", "1y 21h", "1y 22h", "1y 23h", "1y 24h"]
+    },
+    {
+      "key": "opening_collapsed",
+      "kind": "value",
+      "value": ["8,760h", "8,761h", "8,762h", "1y 3h", "1y 4h", "1y 5h", "1y 6h", "1y 7h", "1y 8h", "1y 9h", "1y 10h", "1y 11h", "1y 12h", "1y 13h", "1y 14h", "1y 15h", "1y 16h", "1y 17h", "1y 18h", "1y 19h", "1y 20h", "1y 21h", "8,782h", "8,783h", "8,784h"]
+    },
+    {
+      "key": "closing_uncollapsed",
+      "kind": "value",
+      "value": ["2y", "1y 8,759h", "1y 8,758h", "1y 8,757h", "1y 8,756h", "1y 8,755h", "1y 8,754h", "1y 8,753h", "1y 8,752h", "1y 8,751h", "1y 8,750h", "1y 8,749h", "1y 8,748h", "1y 8,747h", "1y 8,746h", "1y 8,745h", "1y 8,744h", "1y 8,743h", "1y 8,742h", "1y 8,741h", "1y 8,740h", "1y 8,739h", "1y 8,738h", "1y 8,737h", "1y 8,736h"]
+    },
+    {
+      "key": "closing_collapsed",
+      "kind": "value",
+      "value": ["2y", "1y 8,759h", "1y 8,758h", "1y 8,757h", "1y 8,756h", "1y 8,755h", "1y 8,754h", "1y 8,753h", "1y 8,752h", "1y 8,751h", "1y 8,750h", "1y 8,749h", "1y 8,748h", "1y 8,747h", "1y 8,746h", "1y 8,745h", "1y 8,744h", "1y 8,743h", "1y 8,742h", "1y 8,741h", "1y 8,740h", "1y 8,739h", "1y 8,738h", "1y 8,737h", "1y 8,736h"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "737559ac923a7bb0c66d202ed078b6449838e597416ae895b8186e82b2f35388"
+}
