@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/KVO/u26_typed_registration_first",
+  "records": [
+    {
+      "key": "string_new_values",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "typed_new_values",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7dbe5e774a66e1a3a97f1801d5de44ff35ad3be57c685a9f120839ebbd91d05e"
+}
