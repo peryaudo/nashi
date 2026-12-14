@@ -91366,7 +91366,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/Foundation/URLRequest/httpBodyStream",
-      "area": "Foundation/URLRequest"
+      "area": "Foundation/URLRequest",
+      "compileProbe": "Foundation/URLRequest/compile_URLRequest_httpBodyStream"
     },
     {
       "name": "URLRequest.httpMethod",
@@ -91824,7 +91825,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/Foundation/NSMutableURLRequest/httpBodyStream",
-      "area": "Foundation/URLRequest"
+      "area": "Foundation/URLRequest",
+      "compileProbe": "Foundation/URLRequest/compile_NSMutableURLRequest_httpBodyStream"
     },
     {
       "name": "NSMutableURLRequest.httpMethod",
@@ -92698,7 +92700,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/Foundation/NSURLRequest/httpBodyStream",
-      "area": "Foundation/URLRequest"
+      "area": "Foundation/URLRequest",
+      "compileProbe": "Foundation/URLRequest/compile_NSURLRequest_httpBodyStream"
     },
     {
       "name": "NSURLRequest.httpMethod",

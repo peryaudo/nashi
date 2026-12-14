@@ -52,8 +52,8 @@ The iOS 26.2 observations below cite public goldens in
   `Foundation/TypeIndex`. ADR-0137 left them unchanged for the rebase, to be moved by an item
   whose base holds them. They are now in this area, with the members transcribed and
   `compile_type_URLRequest`, `compile_type_NSURLRequest` and `compile_type_NSMutableURLRequest`
-  as their compile probes. Every current entry of the area names its compile probe except the
-  three `httpBodyStream` properties, which have no compile probe yet.
+  as their compile probes. The three `httpBodyStream` entries name compile probes for
+  their optional stream type and writable or read-only access.
 - `NSMutableURLRequest.bind(to:)` takes an `NEHotspotHelperCommand`, a NetworkExtension type. It
   is out of this area and is not recorded in `api-docs`.
 - The `init(URL:)` and `init(URL:cachePolicy:timeoutInterval:)` pages under `NSURLRequest` list
