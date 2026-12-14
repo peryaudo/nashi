@@ -480,16 +480,20 @@ Probe IDs below are relative to `Foundation/URLCredential`.
   `{"delay":1.5}` (`a_restore_challenge_error_user_info_boolean`,
   `a_restore_challenge_error_user_info_floating_point`).
 
+## Pending nonfinite user-info observations
+
+The `a_capture_xml_challenge_error_user_info_nan` and
+`a_capture_xml_challenge_error_user_info_positive_infinity` probes capture full
+keyed XML for separate entries containing `Double.nan` and `Double.infinity`.
+The matching restoration probes record whether a number was decoded and whether
+it is NaN or positive infinity, respectively.
+
 ## Not probed
 
 - Stable full XML for multiple error user-info entries and for challenges
   carrying a response. The simulator runs disagreed, and the unstable probes
   were discarded. Nashi orders user-info entries by key and uses its earlier
   keyed representation for a challenge with a response.
-- The version 3 representation for nonfinite user-info numbers. Record full
-  XML and whether the restored value is NaN or has the original infinity sign
-  for separate entries containing `Double.nan` and `Double.infinity`.
-  Nashi keeps these values as plist reals.
 - Whether `.permanent` or `.synchronizable` puts the credential in the keychain at creation:
   would need reading the keychain or `URLCredentialStorage`, which this area does not cover;
   settled by a probe of `URLCredentialStorage.shared.credentials(for:)` after making such a
