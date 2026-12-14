@@ -119,7 +119,7 @@ open class ByteCountFormatter: Formatter {
 
     open class func string(from measurement: Measurement<UnitInformationStorage>, countStyle: CountStyle) -> String {
         let formatter = ByteCountFormatter()
-        formatter.countStyle = countStyle
+        formatter.storedStyle = countStyle
         return formatter.string(from: measurement)
     }
 

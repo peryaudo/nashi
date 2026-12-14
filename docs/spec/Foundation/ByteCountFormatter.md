@@ -211,6 +211,8 @@ English (`environment_language`).
 - U14. `adaptive_*_pad_*` shows adaptive precision of 0 digits for bytes and KB, 1 for MB,
   and 2 from GB upward, with trailing zeros when requested. The nonadaptive results for
   values at or above one use two digits below 10, one below 100, and none from 100 upward.
+  With the word form off and adaptive padding on, `adaptive_zero_numeric_padded`
+  shows “0.0 MB” for zero with only MB allowed.
 - U16–U23. `count_excluded*` shows the unit alone and `unit_excluded*` the number alone,
   including at zero. Contrary to the documented empty result, `parts_both_excluded` and
   `parts_both_excluded_actual_bytes` show full output when both flags are false. The
@@ -293,6 +295,9 @@ English (`environment_language`).
   `Int.max` both read back as -1. In `unknown_style_upper_bits`, assigning either 1 or 2³² + 1
   to the instance property reads back as 1 and uses the binary radix. The class byte-count
   method uses the binary radix for 1 and the decimal radix for 2³² + 1.
+  `measurement_class_method_upper_bits` shows the same distinction for the class
+  measurement method. A 1,000-byte measurement formats as “1,000 bytes” with raw
+  style 1 and “1 KB” with raw style 2³² + 1.
 - U34, unnamed bits and part of `useYBOrHigher`. `mask_unknown_bit*` show that bit 20 alone
   formats the sampled counts as automatic selection does, and that bit 20 with `useMB` formats
   them in MB. `mask_partial_yb_*` show that bit 8 or bit 9 alone gives “0 YB” for the sampled
@@ -324,14 +329,6 @@ English (`environment_language`).
   and `NSUnits` (4). `coder_unkeyed_before_encode` and
   `coder_unkeyed_before_decode` show that creating an unkeyed coder and formatting a
   count make no coder requests. The results are “1.5 MB” and “1.6 MB”, respectively.
-
-## Awaiting the oracle
-
-- U33, the class measurement method with a style whose upper bits are set:
-  `measurement_class_method_upper_bits` compares raw values 1 and 2³² + 1 at byte values where
-  the decimal and binary radices give different text.
-- U14, numeric zero with adaptive precision and padding enabled:
-  `adaptive_zero_numeric_padded` formats zero in MB with the word form off.
 
 ## Ended the process
 
