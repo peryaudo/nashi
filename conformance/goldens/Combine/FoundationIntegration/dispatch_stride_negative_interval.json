@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/FoundationIntegration/dispatch_stride_negative_interval",
+  "records": [
+    {
+      "key": "magnitude",
+      "kind": "value",
+      "value": -1000000000
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ba183ff0624bf76aeb2e09066a1fd7e8e37fd8f8d1f39ff5251ef6b719dc94f5"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/FoundationIntegration/run_loop_dated_common_mode",
+  "records": [
+    {
+      "key": "ran in custom common mode",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "ran by end of default-mode turn",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6aa7a5ad02c245aca1e0c0f472dc369e670cfbae2e67fe265a9ceb1f7d4e75f6"
+}
