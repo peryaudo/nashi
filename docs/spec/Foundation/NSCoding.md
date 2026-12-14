@@ -46,7 +46,9 @@ transitions and setter preconditions in S11 and the WritingOptions raw-value
 probes described under Target dependencies.
 
 The five later secure-coding probes cover shared references and the three
-Y15 subclass round trips. The decimal round trip uses
+Y15 subclass round trips. With all five included,
+`make conform FILTER=Foundation/NSCoding` reported `public 619/619 PASS`
+on the Nashi target. The decimal round trip uses
 [`NSDecimalNumber.init(mantissa:exponent:isNegative:)`](https://developer.apple.com/documentation/foundation/nsdecimalnumber/init(mantissa:exponent:isnegative:)),
 which Nashi implements using the corresponding initializer in Apple's
 swift-foundation Decimal implementation.
