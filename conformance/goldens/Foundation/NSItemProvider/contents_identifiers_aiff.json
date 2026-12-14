@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSItemProvider/contents_identifiers_aiff",
+  "records": [
+    {
+      "key": "identifiers",
+      "kind": "value",
+      "value": ["public.aiff-audio", "public.file-url", "public.url"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e62fa8d95505afa7f7696ed98b229c667ca44e679122441b94b71f2951713510"
+}
