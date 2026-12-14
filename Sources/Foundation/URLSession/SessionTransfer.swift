@@ -89,6 +89,9 @@ internal final class SessionTransfer: @unchecked Sendable {
     }
 
     private func prepare(_ task: URLSessionTask) {
+        guard session.settings.identifier == nil else {
+            nashiUnimplemented("URLSessionTask.resume()")
+        }
         guard var request = task.currentRequest else {
             complete(task, error: urlError(.unsupportedURL, task: task))
             return
@@ -362,7 +365,8 @@ internal final class SessionTransfer: @unchecked Sendable {
     }
 
     private func redirect(_ task: URLSessionTask, to request: URLRequest, response: URLResponse) {
-        guard redirects < 20 else {
+        // URLResponse.md D17 records the documented limit of 16 redirects.
+        guard redirects < 16 else {
             complete(task, error: urlError(.httpTooManyRedirects, task: task))
             return
         }

@@ -412,7 +412,8 @@ Probe names below are under `Foundation/URLSession`.
   the callback, unlike the converted task and the lifetime given in O4. `async_download`
   finds the file after the async call returns.
 - U23. `redirect_follow` records a redirect delegate decision before the destination response.
-  Its original and current request paths differ. `redirect_decline` records the redirect
+  Its original and current request paths differ. The target uses the limit of 16 from
+  [URLResponse D17](URLResponse.md#documented-behavior). `redirect_decline` records the redirect
   decision and the unchanged current path after passing nil.
 - U24. `task_enumeration_created`, `task_enumeration_running` and
   `task_enumeration_completed` report 0, 1, and 0 active tasks respectively. The omitted
@@ -482,7 +483,13 @@ Probe names below are under `Foundation/URLSession`.
 
 Background transfers, connectivity waiting, the scheduling effect of `earliestBeginDate`,
 informational responses and challenges have compile coverage where applicable. The fixture
-suite exercises background configuration without starting a background session. Nonempty
+suite exercises background configuration without starting a background session. Starting
+a background transfer on the target reaches `nashiUnimplemented`.
+
+`configuration_ephemeral` records the presence of a private cache. It does not read
+`memoryCapacity` or `diskCapacity`. The target keeps the cache in memory and leaves its
+initial capacity values unimplemented. To establish them, read both capacities on the
+cache of a fresh ephemeral configuration before mutation. Nonempty
 resume data still has no runtime observation. A localized cancellation description depends
 on process language and the probes record only its key.
 

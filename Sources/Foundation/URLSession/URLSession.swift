@@ -67,7 +67,6 @@ open class URLSession: NSObject, @unchecked Sendable {
     internal func copyForZone(_ zone: NSZone?) -> Any { self }
 
     internal var loadingProtocols: [URLProtocol.Type] {
-        guard settings.identifier == nil else { return [] }
         if isShared { return URLProtocol.registeredClasses }
         return (settings.protocolClasses ?? []).compactMap { $0 as? URLProtocol.Type }
     }

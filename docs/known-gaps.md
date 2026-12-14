@@ -466,8 +466,10 @@ can acquire it first. The simulator golden records `returned` followed by
   declared either. The delegate requirements are declared only in their completion-handler form.
   A conforming type may implement only the `async` form. Whether Nashi then calls it is open.
   Nonempty resume data and authentication challenge delivery have declaration coverage.
-  The offline loader runs custom protocols. Background transfers, resource timeouts,
-  connectivity waiting, and delayed starts have no runtime coverage in this area.
+  The offline loader runs custom protocols. Starting a background transfer reaches
+  `nashiUnimplemented`. The initial memory and disk capacities of the private ephemeral
+  cache await oracle observations. Resource timeouts, connectivity waiting, and delayed
+  starts have no runtime coverage in this area.
   See [the memo](spec/Foundation/URLSession.md#scope).
 
 ## ObjC runtime (`ThirdParty/objc4`, the ELF port)

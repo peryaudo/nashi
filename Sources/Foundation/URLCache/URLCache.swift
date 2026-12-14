@@ -4,6 +4,7 @@
 import ObjectiveC
 import FoundationEssentials
 internal import Synchronization
+internal import NashiRuntime
 
 @objc(NSURLCache)
 open class URLCache: NSObject, @unchecked Sendable {
@@ -23,8 +24,8 @@ open class URLCache: NSObject, @unchecked Sendable {
     }
 
     private struct State {
-        var memoryCapacity: Int
-        var diskCapacity: Int
+        var memoryCapacity: Int?
+        var diskCapacity: Int?
         var directory: URL?
         var memoryUsage = 0
         var entries: [String: Entry] = [:]
@@ -51,6 +52,11 @@ open class URLCache: NSObject, @unchecked Sendable {
             }
             withExtendedLifetime(previous) {}
         }
+    }
+
+    internal init(inMemoryWithUnknownCapacities: Void) {
+        state = Mutex(State(memoryCapacity: nil, diskCapacity: nil))
+        super.init()
     }
 
     @available(iOS, introduced: 2.0, deprecated: 27.3)
@@ -93,7 +99,7 @@ open class URLCache: NSObject, @unchecked Sendable {
                 }
                 return local.response
             }
-            guard let directory = state.directory, state.diskCapacity > 0 else { return nil }
+            guard let directory = state.directory, let diskCapacity = state.diskCapacity, diskCapacity > 0 else { return nil }
             return Self.directoryEntries.withLock {
                 guard let shared = $0[directory]?[key], shared.isVisible else { return nil }
                 return shared.entry.response
@@ -106,13 +112,17 @@ open class URLCache: NSObject, @unchecked Sendable {
         guard let key = Self.key(for: request), policy != .notAllowed else { return }
         let entry = Entry(response: cachedResponse)
         let previous = state.withLock { state -> (Entry?, Entry?) in
-            guard entry.size < state.memoryCapacity else { return (nil, nil) }
+            guard let capacity = state.memoryCapacity else {
+                nashiUnimplemented("URLCache.memoryCapacity")
+            }
+            guard entry.size < capacity else { return (nil, nil) }
             let oldSize = state.entries[key]?.size ?? 0
             let (usage, overflow) = (state.memoryUsage - oldSize).addingReportingOverflow(entry.size)
-            guard !overflow, usage <= state.memoryCapacity else { return (nil, nil) }
+            guard !overflow, usage <= capacity else { return (nil, nil) }
             state.memoryUsage = usage
             let local = state.entries.updateValue(entry, forKey: key)
-            if let directory = state.directory, policy == .allowed, entry.size < state.diskCapacity {
+            if let directory = state.directory, let diskCapacity = state.diskCapacity,
+               policy == .allowed, entry.size < diskCapacity {
                 let shared = Self.directoryEntries.withLock {
                     $0[directory, default: [:]].updateValue(DirectoryEntry(entry: entry), forKey: key)
                 }
@@ -183,7 +193,14 @@ open class URLCache: NSObject, @unchecked Sendable {
     }
 
     open var diskCapacity: Int {
-        get { state.withLock { $0.diskCapacity } }
+        get {
+            state.withLock {
+                guard let capacity = $0.diskCapacity else {
+                    nashiUnimplemented("URLCache.diskCapacity")
+                }
+                return capacity
+            }
+        }
         set {
             guard newValue == 0 || newValue >= Self.minimumAssignedDiskCapacity else { return }
             state.withLock { $0.diskCapacity = newValue }
@@ -193,7 +210,14 @@ open class URLCache: NSObject, @unchecked Sendable {
     open var currentMemoryUsage: Int { state.withLock { $0.memoryUsage } }
 
     open var memoryCapacity: Int {
-        get { state.withLock { $0.memoryCapacity } }
+        get {
+            state.withLock {
+                guard let capacity = $0.memoryCapacity else {
+                    nashiUnimplemented("URLCache.memoryCapacity")
+                }
+                return capacity
+            }
+        }
         set { state.withLock { $0.memoryCapacity = newValue } }
     }
 }

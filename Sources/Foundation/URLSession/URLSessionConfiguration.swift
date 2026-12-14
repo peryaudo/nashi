@@ -17,7 +17,7 @@ open class URLSessionConfiguration: NSObject, NSCopying, @unchecked Sendable {
 
     open class var ephemeral: URLSessionConfiguration {
         let configuration = URLSessionConfiguration(identifier: nil)
-        configuration.urlCache = URLCache(memoryCapacity: 512_000, diskCapacity: 0)
+        configuration.urlCache = URLCache(inMemoryWithUnknownCapacities: ())
         configuration.httpCookieStorage = HTTPCookieStorage()
         return configuration
     }
