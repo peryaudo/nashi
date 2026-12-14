@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/compile_init_forConditional",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e09df7dd47cb2dfda3c6491aacc3b38e4effc00d0ac26d65c86112d8dceece04"
+}

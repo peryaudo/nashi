@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/filter_empty_nsset",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e9af4ab935809c35f42916a75f0541b638f103219221d53fe5892d2f654da5df"
+}

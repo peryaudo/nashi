@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/evaluate_alias_equal",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "a == 1"
+    },
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": [true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ef144e4d55b33c17610418f2333df0359302d33ddcc798357c0d7fe6f723cd15"
+}

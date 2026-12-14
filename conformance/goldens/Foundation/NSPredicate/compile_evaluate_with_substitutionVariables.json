@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/compile_evaluate_with_substitutionVariables",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c77f048664499b7d6f08db6bb5f3a8773ef46436f9ba8f138df1ad2a023f089b"
+}

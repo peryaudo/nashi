@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/compile_conforms_NSCompoundPredicate_NSCopying",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "70bb3315087ec314fb3ca902483f8a1b61bb996ef0c7656b6fc3e1be2271720a"
+}

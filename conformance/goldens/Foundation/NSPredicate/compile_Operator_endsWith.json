@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/compile_Operator_endsWith",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c38198bfef4d77a5bc0fcd7ae76b681784b87a75e10060ecc912b6770549b75a"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/wildcard",
+  "records": [
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": [true, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "42fb2082051d7fcff3b1c88146f0e448061ec74febb5e015346be802840b92ef"
+}

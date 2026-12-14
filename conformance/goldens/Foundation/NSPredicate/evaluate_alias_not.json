@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/evaluate_alias_not",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "NOT a == 1"
+    },
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": [true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bb14ed29620ce3827f6d6a8ef7f0fcac21674b80de2677117a135756310fb813"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/compile_conforms_NSCompoundPredicate_LogicalType_Sendable",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a15befb201d8b5455b5cbc25bd5c47688793f79f293c28ece0550833c2cff2be"
+}

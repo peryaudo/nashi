@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/evaluate_null_inequality",
+  "records": [
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": [false, false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4bcad89791884441ccabeebbea5d3b1877cd64d97821238eae6e5f3956c3331e"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/evaluate_normalized",
+  "records": [
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": [false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ccfcbc995512dc2e6ba4dd1cab77cf4d34808d9150cf4deaa53248b7b4bfbcfc"
+}

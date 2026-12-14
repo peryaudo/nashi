@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/modifier",
+  "records": [
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": [true, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2b61775f9121edf286f0e260c6f1435fcf842ccdaec016e073f982ca68aff896"
+}

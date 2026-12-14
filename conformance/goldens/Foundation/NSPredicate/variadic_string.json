@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/variadic_string",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "SELF == \"tag\""
+    },
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "19e606669a33f9e8469ecfc400b9f3be6e6441750e89e9a4f891f33efa82135c"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/argument_key_path",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "inner.name == \"target\""
+    },
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5c7795aeba5e5453cae809af4a31d412326ca24a25c0327f1a5162901c9f2015"
+}

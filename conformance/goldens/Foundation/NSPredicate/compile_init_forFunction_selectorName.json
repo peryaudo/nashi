@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/compile_init_forFunction_selectorName",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8114d8046f10f565d50ef2e8abd230fa9c4cc0d9ce37fa9ee8d4d78c0d68e122"
+}

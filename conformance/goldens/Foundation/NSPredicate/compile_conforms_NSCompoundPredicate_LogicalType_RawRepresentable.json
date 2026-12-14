@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/compile_conforms_NSCompoundPredicate_LogicalType_RawRepresentable",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "98ad5179c39cd420a862072042f5c34e47d60fad8687ead425bca19c1df934f2"
+}

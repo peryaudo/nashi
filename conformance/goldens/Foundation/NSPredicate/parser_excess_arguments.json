@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/parser_excess_arguments",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "SELF == 3"
+    },
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "65e0e2a7449f3c21d2dceb239101cfd8394dfa305b24182b068f93af34848ea8"
+}

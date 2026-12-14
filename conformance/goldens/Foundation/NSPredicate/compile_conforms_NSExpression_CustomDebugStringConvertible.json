@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/compile_conforms_NSExpression_CustomDebugStringConvertible",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7e19d120179fb32106ca2ac613732eb4e397d92bf223e630b8adf1964700aeb6"
+}

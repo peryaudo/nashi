@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/matches_aliased_equality",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "a == 9"
+    },
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": [false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "70140c62ade1216b5579e618f1bfe7b3bfb8af1c533c26622c20e665e11030e3"
+}

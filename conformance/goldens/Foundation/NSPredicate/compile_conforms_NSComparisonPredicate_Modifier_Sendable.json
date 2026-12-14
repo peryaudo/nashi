@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/compile_conforms_NSComparisonPredicate_Modifier_Sendable",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "32bd68d3bf6a1bbb8790919c80bcbe0073d75b37893bb82160fbca73349445e3"
+}

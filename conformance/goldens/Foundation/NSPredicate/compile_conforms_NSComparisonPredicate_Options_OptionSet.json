@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/compile_conforms_NSComparisonPredicate_Options_OptionSet",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a3c35a82d244a89f3ff8695fe87a85fd0ce3a48ddc843aaa62fa4f094a83362d"
+}

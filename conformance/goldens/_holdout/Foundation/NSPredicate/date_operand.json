@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/date_operand",
+  "records": [
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": [false, false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8ad5d13e309ed91c33496ed79b20944b9424911a41a922a9d70b11567cdcc955"
+}

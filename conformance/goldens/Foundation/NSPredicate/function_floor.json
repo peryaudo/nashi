@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/function_floor",
+  "records": [
+    {
+      "key": "function",
+      "kind": "value",
+      "value": "floor:"
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": -2.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "95849c0793f6b4480456618090538429bd6f1f8528ad91026af26264e7c63dcb"
+}

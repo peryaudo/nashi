@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSPredicate/archive_after_allow",
+  "records": [
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "misses",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "05db390fcb72bec1daaa6f9052d1a1e391ae32ff42013e894346f7711bf9bee0"
+}

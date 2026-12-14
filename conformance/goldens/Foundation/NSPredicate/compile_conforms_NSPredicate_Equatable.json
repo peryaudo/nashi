@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/compile_conforms_NSPredicate_Equatable",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bbe95b3c5be8a90cb971d2a6a8c646ca8366f6742d347d5c107730fd354fdc2e"
+}

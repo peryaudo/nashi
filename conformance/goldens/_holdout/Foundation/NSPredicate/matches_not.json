@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/matches_not",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "NOT a == 4"
+    },
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": [false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d4f808d581c5759159bf70fa71d6ff874566b181398b032fcfb76949abdca4ba"
+}

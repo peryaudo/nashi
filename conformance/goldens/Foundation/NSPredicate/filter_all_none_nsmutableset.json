@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/filter_all_none_nsmutableset",
+  "records": [
+    {
+      "key": "true",
+      "kind": "value",
+      "value": [1, 2, 3]
+    },
+    {
+      "key": "false",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "59535dba291195fd3262a6de2345be86818f011fe07b0a730b5e10b64abc9d9c"
+}

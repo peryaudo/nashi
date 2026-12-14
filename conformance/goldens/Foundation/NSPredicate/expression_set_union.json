@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSPredicate/expression_set_union",
+  "records": [
+    {
+      "key": "result0",
+      "kind": "value",
+      "value": [1, 2, 3]
+    },
+    {
+      "key": "result1",
+      "kind": "value",
+      "value": [1, 2, 3]
+    },
+    {
+      "key": "left",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "right",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6ddd77c927bc5350c29eba3cd4172d09198d114df158cd583b4527e7343dfbaa"
+}

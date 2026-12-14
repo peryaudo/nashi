@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/collection_nsarray",
+  "records": [
+    {
+      "key": "seen",
+      "kind": "value",
+      "value": [8, 3, 6, 1]
+    },
+    {
+      "key": "remaining",
+      "kind": "value",
+      "value": [8, 6]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "486fac2841a92e695e3e9edb7cde63cb238e83540ff558b8337c9968677f71c5"
+}

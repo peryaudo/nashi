@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/function_modulus_by",
+  "records": [
+    {
+      "key": "function",
+      "kind": "value",
+      "value": "modulus:by:"
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 1.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "03cc318fbe84393cc7cc8246674791b29c7a73784d994f6968c1ebff0096fd54"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/format_literal_array",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "a BETWEEN {7, 9}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "89cb934b83b9a77633b71cbb3aa38cc5d25a0c23ce2739c8ed01954169ee1e08"
+}

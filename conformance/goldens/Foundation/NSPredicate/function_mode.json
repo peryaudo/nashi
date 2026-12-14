@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/function_mode",
+  "records": [
+    {
+      "key": "function",
+      "kind": "value",
+      "value": "mode:"
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": [2.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f2156c2bd5d68b092724681379fcff37acbfaaa06e5acf2f676b5f7a27724d2a"
+}

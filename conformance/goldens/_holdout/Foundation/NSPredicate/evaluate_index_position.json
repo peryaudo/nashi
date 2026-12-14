@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/evaluate_index_position",
+  "records": [
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": [true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0bf10852f51bbba32701502fe37c0054d4455583e20957fac856798c2914b37a"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSPredicate/parser_compound_structure",
+  "records": [
+    {
+      "key": "a == 1 AND b == 2 AND c == 3",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "NOT NOT a == 1",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "TRUEPREDICATE",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "37a0d2d11e1c61afa7c11abda07db99cc0c58566b165b5f585345049f3847c5f"
+}

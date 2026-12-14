@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/function_stddev",
+  "records": [
+    {
+      "key": "function",
+      "kind": "value",
+      "value": "stddev:"
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 0.816497
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "158360d19065a6fbf75291f02b6781ead0cedf52e30e7c7ef1cf122b6f8d4700"
+}

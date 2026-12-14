@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/evaluate_boolean_constant",
+  "records": [
+    {
+      "key": "true",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "false",
+      "kind": "value",
+      "value": [false, false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "847f3496101ed1db5f19e9e7744ed04f03100c5682f2e57ab4d9a2dfca2b87a6"
+}

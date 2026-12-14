@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSPredicate/parser_true_structure",
+  "records": [
+    {
+      "key": "baseClass",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sameClassAsValueInitializer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "comparison",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "compound",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b4e5bcda63203e0da63840beb7873861af8660a1075a356c833615b2d2dfc7a2"
+}

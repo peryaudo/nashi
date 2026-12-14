@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSPredicate/format_substitution",
+  "records": [
+    {
+      "key": "single",
+      "kind": "value",
+      "value": "a == \"x\""
+    },
+    {
+      "key": "compound",
+      "kind": "value",
+      "value": "a == 1 AND b == nil"
+    },
+    {
+      "key": "original",
+      "kind": "value",
+      "value": "a == $v AND b == $w"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6a89f9621f05e1231765bcb6944fc88ca0918859214c3ff6650c310c1ffde485"
+}

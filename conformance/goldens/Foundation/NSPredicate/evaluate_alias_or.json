@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/evaluate_alias_or",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "a == 1 OR b == 2"
+    },
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": [true, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7842e631bf203c720f7fec1cbe66ad25ee0ebb08c5338eead7976d7730ab79b1"
+}

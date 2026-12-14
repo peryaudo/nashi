@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/compile_Operator_between",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ffb53dbde1414822d869e159afc4be037b9c893379cb69bf121056dd652be4cf"
+}

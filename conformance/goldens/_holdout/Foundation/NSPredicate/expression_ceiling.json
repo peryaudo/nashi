@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/expression_ceiling",
+  "records": [
+    {
+      "key": "function",
+      "kind": "value",
+      "value": "ceiling:"
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": -2.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2b4938336961ea31ce7641e9644ba8035f2fedae465279fcb5c366e1b8d86408"
+}

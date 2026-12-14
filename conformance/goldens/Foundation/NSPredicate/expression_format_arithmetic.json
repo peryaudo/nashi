@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSPredicate/expression_format_arithmetic",
+  "records": [
+    {
+      "key": "type",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "function",
+      "kind": "value",
+      "value": "add:to:"
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 3.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "36de02c8d824e1c1f5b0c3c221440c1ae8eeb8491d5d040ec76a83e596d03225"
+}

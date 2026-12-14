@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/function_rightshift_by",
+  "records": [
+    {
+      "key": "function",
+      "kind": "value",
+      "value": "rightshift:by:"
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 2.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4b5344e4fc4179cb6eb05b7ade1e19b34e5acb9612347f2289e5d7ea3ecfd2d8"
+}

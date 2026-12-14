@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/compile_leftExpression",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dfb7806f3862948ea3ee3bdd6aa5bd83c6e3a5015edb28c48515990121a814dc"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/between_reversed",
+  "records": [
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": [true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "029fb8fa57b8f04e09db868c465475ebf9af1aec674c6155710cb94d570ea7bf"
+}

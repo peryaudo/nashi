@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/variadic_bool",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "SELF == 1"
+    },
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "81becfd3bbd4e4c70c394b73a804c987e64eb49faca4baccff6c8734eb047c80"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/compile_init_Operator_rawValue",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bf8c1bb89c594b7579c8641c04a0946fb255addcb5ad3ac8752d27bd4238736f"
+}

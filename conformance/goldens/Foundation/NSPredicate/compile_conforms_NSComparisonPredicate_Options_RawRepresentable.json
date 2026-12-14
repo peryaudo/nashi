@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/compile_conforms_NSComparisonPredicate_Options_RawRepresentable",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "10a1bdb001507cbd3e9bf190066a5d82bd70f2f0d58affd43fa1b62ad88d58f2"
+}

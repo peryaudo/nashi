@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/NSPredicate/parser_string_escapes",
+  "records": [
+    {
+      "key": "format0",
+      "kind": "value",
+      "value": "SELF == \"\n\""
+    },
+    {
+      "key": "format1",
+      "kind": "value",
+      "value": "SELF == \"\t\""
+    },
+    {
+      "key": "format2",
+      "kind": "value",
+      "value": "SELF == \"\\\"\""
+    },
+    {
+      "key": "format3",
+      "kind": "value",
+      "value": "SELF == \"'\""
+    },
+    {
+      "key": "format4",
+      "kind": "value",
+      "value": "SELF == \"\\\\\""
+    },
+    {
+      "key": "format5",
+      "kind": "value",
+      "value": "SELF == \"A\""
+    },
+    {
+      "key": "format6",
+      "kind": "value",
+      "value": "SELF == \"A\""
+    },
+    {
+      "key": "format7",
+      "kind": "value",
+      "value": "SELF == \"A\""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f0e2487cf730222a8af00afb864dc7d7cae02f48019d6d5562e9c56fb9df7ac9"
+}

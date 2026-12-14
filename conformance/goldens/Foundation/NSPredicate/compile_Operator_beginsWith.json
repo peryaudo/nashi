@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/compile_Operator_beginsWith",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "77e3b7adfe79eb6d8b3654d4bd4f669f91d71481d1eac975ccf9a0a4e5754069"
+}

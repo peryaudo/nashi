@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSPredicate/parser_corrected",
+  "records": [
+    {
+      "key": "format0",
+      "kind": "value",
+      "value": "a == 1"
+    },
+    {
+      "key": "format1",
+      "kind": "value",
+      "value": "a == 1 AND b == 2"
+    },
+    {
+      "key": "format2",
+      "kind": "value",
+      "value": "a == 1"
+    },
+    {
+      "key": "format3",
+      "kind": "value",
+      "value": "a == \"x\""
+    },
+    {
+      "key": "format4",
+      "kind": "value",
+      "value": "SELF LIKE[c] \"a*\""
+    },
+    {
+      "key": "format5",
+      "kind": "value",
+      "value": "a ==[cd] \"b\""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "666bd414ed628b47b1390a8467921f6cdcc4af7bf06296d6ae40c077cfcbcb96"
+}

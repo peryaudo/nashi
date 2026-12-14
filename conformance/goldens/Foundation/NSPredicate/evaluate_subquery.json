@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/evaluate_subquery",
+  "records": [
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": [true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "19bc26fc7fa2cb9487e910aaaf3cfd04d3b2953b346e81367da9ce00ee66c5e0"
+}

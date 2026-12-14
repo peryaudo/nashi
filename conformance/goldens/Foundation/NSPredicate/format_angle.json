@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSPredicate/format_angle",
+  "records": [
+    {
+      "key": "format0",
+      "kind": "value",
+      "value": "a != 1"
+    },
+    {
+      "key": "format1",
+      "kind": "value",
+      "value": "a !=[c] 1"
+    },
+    {
+      "key": "format2",
+      "kind": "value",
+      "value": "a !=[d] 1"
+    },
+    {
+      "key": "format3",
+      "kind": "value",
+      "value": "a !=[cd] 1"
+    },
+    {
+      "key": "format4",
+      "kind": "value",
+      "value": "a !=[n] 1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "416d9d67678dce40556b11fe4f6eed390d5a2b034935f3ed32bb9aa1dc317a04"
+}

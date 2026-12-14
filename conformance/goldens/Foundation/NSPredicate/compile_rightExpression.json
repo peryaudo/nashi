@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/compile_rightExpression",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "48ecff333d0a182f1f031a9a2a7920c489edefa16d461c83d468f266dd5b6d53"
+}

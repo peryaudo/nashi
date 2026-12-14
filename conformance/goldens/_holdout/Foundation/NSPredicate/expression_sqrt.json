@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/expression_sqrt",
+  "records": [
+    {
+      "key": "function",
+      "kind": "value",
+      "value": "sqrt:"
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 4.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "feaf717ed96fd68c2188e23dfb3658d4f83443b9bfc9894ff804c461fe707def"
+}

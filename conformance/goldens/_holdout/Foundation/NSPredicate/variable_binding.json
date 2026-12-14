@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSPredicate/variable_binding",
+  "records": [
+    {
+      "key": "original",
+      "kind": "value",
+      "value": "a == $v"
+    },
+    {
+      "key": "substituted",
+      "kind": "value",
+      "value": "a == 8"
+    },
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "misses",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bb5e8c460ad167c3bed7929c06a7888c39e9114a551356d0bc16b0765276291a"
+}

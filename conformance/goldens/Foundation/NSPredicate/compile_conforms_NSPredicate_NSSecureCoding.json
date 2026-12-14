@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/compile_conforms_NSPredicate_NSSecureCoding",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0aca28b0dec33427b999a7430f2e7d66479d14b8db9fcb222c60a3c3e9923ad6"
+}

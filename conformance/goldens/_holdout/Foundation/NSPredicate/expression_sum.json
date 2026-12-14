@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/expression_sum",
+  "records": [
+    {
+      "key": "function",
+      "kind": "value",
+      "value": "sum:"
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 24.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ae47f838f58e4ff22c6c9e5aa47c4eab50dc8b620b74223b8da88eef4ed3348e"
+}

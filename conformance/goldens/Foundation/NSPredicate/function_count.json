@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/function_count",
+  "records": [
+    {
+      "key": "function",
+      "kind": "value",
+      "value": "count:"
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 3.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e4e12ae16c8eb90623ad38298445ec94d959b4d353f0ee66f0de4cbbac30b56e"
+}

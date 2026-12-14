@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/compile_conforms_NSComparisonPredicate_Operator_Hashable",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e87abe96ddbe070685594d58d21de8686aa8071103d665ababaacb0ad2ad0d86"
+}

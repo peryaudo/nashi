@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/matches_compound_and",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "a == 4 AND b == 5"
+    },
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": [true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1ddb022ee96af4eb958ce8b5441487bbfb28bc343e72992adecf0e6e10bfd07c"
+}

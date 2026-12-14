@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSPredicate/parser_uti_equals",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "\"public.png\" UTI-EQUALS \"public.png\""
+    },
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c0c85cd54fc1e221e20c2b5bb8e1bec791bd65f9419308820721b730c536c56c"
+}

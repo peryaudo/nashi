@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/variadic_d",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "SELF == -5"
+    },
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f7908e96b4dd4c84616bf0c36252141079a8756ad4ff9048aede09d1abcd8890"
+}

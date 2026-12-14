@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/compile_init_Modifier_rawValue",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "64e8b1a86c01dd119d5360377859a27c67cb2b811fb40a38396881cc0bdf292a"
+}

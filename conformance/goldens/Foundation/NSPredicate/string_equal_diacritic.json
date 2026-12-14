@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/string_equal_diacritic",
+  "records": [
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": [false, false, true, true, false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "896899cc726bcae07dff7b3d8215f90f0adf43730753f2d7931c27e81663d20c"
+}

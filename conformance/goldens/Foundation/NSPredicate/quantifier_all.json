@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/quantifier_all",
+  "records": [
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": [true, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "be3edaf5809d08aec8f84533b9e6bf481cba67076c27a2690080beffe272215c"
+}

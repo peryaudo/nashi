@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/parser_percent_escape",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "SELF == \"%\""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a0fac07855e5a8fe5c44e131ae592e486844e1debf7af2c303168834fe2d55d6"
+}

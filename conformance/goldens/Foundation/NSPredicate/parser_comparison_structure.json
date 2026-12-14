@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/NSPredicate/parser_comparison_structure",
+  "records": [
+    {
+      "key": "comparison",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "leftType",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "keyPath",
+      "kind": "value",
+      "value": "a"
+    },
+    {
+      "key": "rightType",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "constant",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "operator",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "modifier",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "options",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a2e0a6a412430d68a7536cf6205111b2aaf519629a927ca15bda2066ddc58421"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/format_argument_date",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "SELF == CAST(100.000000, \"NSDate\")"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a440864c9b7e81f928578b1681a0a52ee0064ce663926d8944b2ee64d4f90ca5"
+}

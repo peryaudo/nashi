@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSPredicate/expression_format_now",
+  "records": [
+    {
+      "key": "type",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "function",
+      "kind": "value",
+      "value": "now"
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a9d80db9c3f114cefcd72a76ff2d3afb6a549627318318d9ffc6aa632857ce22"
+}

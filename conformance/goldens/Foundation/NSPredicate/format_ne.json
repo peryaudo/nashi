@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSPredicate/format_ne",
+  "records": [
+    {
+      "key": "format0",
+      "kind": "value",
+      "value": "a != 1"
+    },
+    {
+      "key": "format1",
+      "kind": "value",
+      "value": "a !=[c] 1"
+    },
+    {
+      "key": "format2",
+      "kind": "value",
+      "value": "a !=[d] 1"
+    },
+    {
+      "key": "format3",
+      "kind": "value",
+      "value": "a !=[cd] 1"
+    },
+    {
+      "key": "format4",
+      "kind": "value",
+      "value": "a !=[n] 1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b2ef8033f6011caf229d1df8d6432c08269cd99f56be3c941be0e024e5ce94d8"
+}

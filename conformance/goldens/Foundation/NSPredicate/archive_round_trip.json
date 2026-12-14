@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSPredicate/archive_round_trip",
+  "records": [
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "a == 1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5b4043186165f241fc8a2602c708ae3a2428efd72572647f8686a14c32e66eb5"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSPredicate/comparison_custom_selector",
+  "records": [
+    {
+      "key": "operator",
+      "kind": "value",
+      "value": 11
+    },
+    {
+      "key": "selector",
+      "kind": "value",
+      "value": "hasPrefix:"
+    },
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": [true, false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "10a21fa8c9cd83de43776f73594e8a12fb2626789d24ca8335f57d49f0b02b35"
+}

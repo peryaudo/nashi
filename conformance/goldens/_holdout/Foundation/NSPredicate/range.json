@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/range",
+  "records": [
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": [false, true, true, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e8473238cc5d747bf3d56e344d3cbcd9a8b0a7812ffa497529c7c8a436ee703f"
+}

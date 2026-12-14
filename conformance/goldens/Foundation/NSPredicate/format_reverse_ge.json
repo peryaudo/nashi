@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSPredicate/format_reverse_ge",
+  "records": [
+    {
+      "key": "format0",
+      "kind": "value",
+      "value": "a >= 1"
+    },
+    {
+      "key": "format1",
+      "kind": "value",
+      "value": "a >=[c] 1"
+    },
+    {
+      "key": "format2",
+      "kind": "value",
+      "value": "a >=[d] 1"
+    },
+    {
+      "key": "format3",
+      "kind": "value",
+      "value": "a >=[cd] 1"
+    },
+    {
+      "key": "format4",
+      "kind": "value",
+      "value": "a >=[n] 1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3c97d75798438a8fdf7ac1bb1bff8f9a0ab588113117ee8499e3e10c0586551f"
+}

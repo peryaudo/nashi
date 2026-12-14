@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/compile_predicate_init_format_arguments",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9023be8836e0a158f16290b359344051408ad85aa759817fe56d801e047864f8"
+}

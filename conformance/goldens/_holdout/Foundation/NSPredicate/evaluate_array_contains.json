@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/evaluate_array_contains",
+  "records": [
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": [true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7efc8319f50461bb58b09f25162c192a99660a845f587ed20fb79319c003bbf6"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/compile_init_forVariable",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ada45e1b04b0dfff1bb4a7fb15859f6c8544c7a2c9c4c4b6d0dc4efd19a21956"
+}

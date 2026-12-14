@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/compile_NSOrderedSet_filtered",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9f628c878f6503da1f94671967d59264e9f01b159395dd2a13ff4d211e73140d"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/evaluate_block_objects",
+  "records": [
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": [false, false, true, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5e0b481d91dabdd6fcad44db293b233020be21e85063a23ec6a743a4aeb3da81"
+}

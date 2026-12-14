@@ -1,0 +1,118 @@
+{
+  "probe": "Foundation/NSPredicate/format_values",
+  "records": [
+    {
+      "key": "format0",
+      "kind": "value",
+      "value": "SELF == \"a\\\"b\""
+    },
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "SELF == \"a\\\"b\""
+    },
+    {
+      "key": "debugDescription",
+      "kind": "value",
+      "value": "SELF == \"a\\\"b\""
+    },
+    {
+      "key": "format1",
+      "kind": "value",
+      "value": "SELF == \"a'b\""
+    },
+    {
+      "key": "format2",
+      "kind": "value",
+      "value": "SELF == \"a\\\\b\""
+    },
+    {
+      "key": "format3",
+      "kind": "value",
+      "value": "SELF == \"a\nb\""
+    },
+    {
+      "key": "format4",
+      "kind": "value",
+      "value": "SELF == \"été\""
+    },
+    {
+      "key": "format5",
+      "kind": "value",
+      "value": "SELF == 1"
+    },
+    {
+      "key": "format6",
+      "kind": "value",
+      "value": "SELF == -1"
+    },
+    {
+      "key": "format7",
+      "kind": "value",
+      "value": "SELF == 1.5"
+    },
+    {
+      "key": "format8",
+      "kind": "value",
+      "value": "SELF == 9.2e-05"
+    },
+    {
+      "key": "format9",
+      "kind": "value",
+      "value": "SELF == 31"
+    },
+    {
+      "key": "format10",
+      "kind": "value",
+      "value": "SELF == 0"
+    },
+    {
+      "key": "format11",
+      "kind": "value",
+      "value": "SELF == 0"
+    },
+    {
+      "key": "format12",
+      "kind": "value",
+      "value": "SELF == 1"
+    },
+    {
+      "key": "format13",
+      "kind": "value",
+      "value": "SELF == 0"
+    },
+    {
+      "key": "format14",
+      "kind": "value",
+      "value": "SELF == 1"
+    },
+    {
+      "key": "format15",
+      "kind": "value",
+      "value": "SELF == 0"
+    },
+    {
+      "key": "format16",
+      "kind": "value",
+      "value": "SELF == nil"
+    },
+    {
+      "key": "format17",
+      "kind": "value",
+      "value": "SELF == nil"
+    },
+    {
+      "key": "format18",
+      "kind": "value",
+      "value": "SELF == $VAR"
+    },
+    {
+      "key": "format19",
+      "kind": "value",
+      "value": "#and == 1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9688d42ae76abb5df6211748ffaf97ab524b1b874fe5c7ee14e007fb6cb8b788"
+}

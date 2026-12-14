@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/function_ln",
+  "records": [
+    {
+      "key": "function",
+      "kind": "value",
+      "value": "ln:"
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 0.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bdfea6b643d30326543ff190f01e0d4bc5431634f788a17309a8c31f086cc9c6"
+}

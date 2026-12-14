@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/expression_conditional_false",
+  "records": [
+    {
+      "key": "falseBranch",
+      "kind": "value",
+      "value": "small"
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "small"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e443dc1192b6eefb5d923932d2829d01bb2be7b78db95aa9ff0aa0aeae58e8f9"
+}

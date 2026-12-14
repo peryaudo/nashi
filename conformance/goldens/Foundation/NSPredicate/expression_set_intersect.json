@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSPredicate/expression_set_intersect",
+  "records": [
+    {
+      "key": "result0",
+      "kind": "value",
+      "value": [2]
+    },
+    {
+      "key": "result1",
+      "kind": "value",
+      "value": [2]
+    },
+    {
+      "key": "left",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "right",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "38d283e6d1ec5b800a046b44b6719fc75213231a47b5f57231b08986f36c5227"
+}

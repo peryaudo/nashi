@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/evaluate_index_last",
+  "records": [
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": [true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5b197625020e5dafd3bd46e1eea9483657935173627330c5ce648d6c46627ee0"
+}

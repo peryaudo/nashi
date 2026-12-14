@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/string_equal_case",
+  "records": [
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": [false, true, false, false, true, false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d7369a447d39294fa1f758e880860711f7b17c377ec3afa1f1c1d1f365c3444e"
+}

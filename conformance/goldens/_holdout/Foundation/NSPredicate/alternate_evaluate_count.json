@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/alternate_evaluate_count",
+  "records": [
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": [true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8248176a744d69c0b49754e72cdaff94d5dd74b61da2eeb90493d64d91ac1956"
+}

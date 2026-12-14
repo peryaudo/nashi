@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/string_greater_case",
+  "records": [
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": [false, false, true, true, false, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f8a353c290220c94d4511feb8947d2f22c5c07bed6daef78ae692a4173fb9b8a"
+}

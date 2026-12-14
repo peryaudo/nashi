@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/insensitive",
+  "records": [
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": [true, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b6847f6f841809f884536a3b37b6e4ae27f07d7bf27cf58d7ddafc8a73768f4b"
+}

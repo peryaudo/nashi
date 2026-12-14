@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/variables_provided",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c66337ae31a8db669a3d6c4ab66ac1f2c676635ae36ab0ae95e7a2a34b49db1c"
+}

@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSPredicate/format_quantifiers",
+  "records": [
+    {
+      "key": "format0",
+      "kind": "value",
+      "value": "ANY a.b == 1"
+    },
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "ANY a.b == 1"
+    },
+    {
+      "key": "debugDescription",
+      "kind": "value",
+      "value": "ANY a.b == 1"
+    },
+    {
+      "key": "format1",
+      "kind": "value",
+      "value": "ANY a.b == 1"
+    },
+    {
+      "key": "format2",
+      "kind": "value",
+      "value": "ALL a.b == 1"
+    },
+    {
+      "key": "format3",
+      "kind": "value",
+      "value": "NOT ANY a.b == 1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "864acda5670e64af132ddcd287004771090414014bf3c435768c1af7f9c72c0a"
+}

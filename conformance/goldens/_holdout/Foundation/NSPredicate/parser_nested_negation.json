@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/parser_nested_negation",
+  "records": [
+    {
+      "key": "logicalTypes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "comparisonLeaf",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6db3490ed7a74062ad5fdd6152b0dd3dcf33eadc1793a2c3a48b97bb37d681d7"
+}

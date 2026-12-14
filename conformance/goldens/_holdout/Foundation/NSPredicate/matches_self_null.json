@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/matches_self_null",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "SELF == nil"
+    },
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": [true, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9f7d30d19e01c95fd7784f2d91985fe7e7c5c3f6b0678b91f41395b93988b81f"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/compile_function",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0ee77c80319c41e981b015b0b0571d22450e700d62725da31ab9ea3bff71a188"
+}

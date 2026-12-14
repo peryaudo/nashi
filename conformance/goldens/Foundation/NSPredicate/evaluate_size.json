@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/evaluate_size",
+  "records": [
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": [true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6b34c9eac2cabe0ecea9ce4fb53a81254a61104f424315436664738961b76145"
+}

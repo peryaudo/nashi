@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSPredicate/copy_compound",
+  "records": [
+    {
+      "key": "sameObject",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "secureCoding",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "95a8a25bdd12537afa9b278ec93184ed8bbb501b1dc417088756168f096e282d"
+}

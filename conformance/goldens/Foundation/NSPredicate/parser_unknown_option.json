@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/parser_unknown_option",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "a == \"b\""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b66b4547fbc169d3bcb8a516f5e6e4ad30b20c43c389094476cde38791acd72c"
+}

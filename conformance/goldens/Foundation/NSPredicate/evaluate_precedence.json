@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/evaluate_precedence",
+  "records": [
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": [true, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dd238d4210c838517e047b3dc4e5b4c594c6c03e9e4fbad134bbd70d62438f94"
+}

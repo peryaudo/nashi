@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/function_max",
+  "records": [
+    {
+      "key": "function",
+      "kind": "value",
+      "value": "max:"
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 4.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "30598caa60447009901959f75a85a0b46a749e401bc5e171ac74b44458f479fe"
+}

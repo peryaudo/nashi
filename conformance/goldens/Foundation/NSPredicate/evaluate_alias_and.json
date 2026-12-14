@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/evaluate_alias_and",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "a == 1 AND b == 2"
+    },
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": [true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1cdd756bb19743927083e2470f98a34ce81b49ac27254281a0de9881794b9108"
+}

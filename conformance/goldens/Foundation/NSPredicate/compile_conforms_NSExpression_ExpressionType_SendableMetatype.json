@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/compile_conforms_NSExpression_ExpressionType_SendableMetatype",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c26b6501a8e71acbbc1b66cfe515954bb015e1d13063ad38090733e38f2c3a58"
+}

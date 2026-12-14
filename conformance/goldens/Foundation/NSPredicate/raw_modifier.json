@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSPredicate/raw_modifier",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [0, 1, 2]
+    },
+    {
+      "key": "roundTrip",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "pastLargestAccepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "maxAccepted",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ff76e86ce614751d6107422846753034022d7d19637d8517b89b70375132c926"
+}

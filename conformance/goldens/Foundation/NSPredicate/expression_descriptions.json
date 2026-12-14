@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/expression_descriptions",
+  "records": [
+    {
+      "key": "descriptions",
+      "kind": "value",
+      "value": ["\"x\"", "a.b", "$v", "SELF", "sum:({1, 2})"]
+    },
+    {
+      "key": "debugDescriptions",
+      "kind": "value",
+      "value": ["\"x\"", "a.b", "$v", "SELF", "sum:({1, 2})"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "495aac99c54a58092f0a869638c55ac6045408048a27360efee92fc30b9f14bb"
+}

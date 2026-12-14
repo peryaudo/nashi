@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/NSPredicate/format_like",
+  "records": [
+    {
+      "key": "format0",
+      "kind": "value",
+      "value": "a LIKE \"x*\""
+    },
+    {
+      "key": "format1",
+      "kind": "value",
+      "value": "a LIKE[c] \"x*\""
+    },
+    {
+      "key": "format2",
+      "kind": "value",
+      "value": "a LIKE[d] \"x*\""
+    },
+    {
+      "key": "format3",
+      "kind": "value",
+      "value": "a LIKE[cd] \"x*\""
+    },
+    {
+      "key": "format4",
+      "kind": "value",
+      "value": "a LIKE[n] \"x*\""
+    },
+    {
+      "key": "format5",
+      "kind": "value",
+      "value": "a LIKE \"x*\""
+    },
+    {
+      "key": "format6",
+      "kind": "value",
+      "value": "a LIKE \"x*\""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c9569464e898d831f967d83073f4dc75ef0c003ea20978f2a76d195a55160214"
+}

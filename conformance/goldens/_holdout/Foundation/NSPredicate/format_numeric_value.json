@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/format_numeric_value",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "SELF == -2.75"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "09e621752fc396e03aaf7d048b2b4390f29b1f289e5df2f1172c3903772b12a5"
+}

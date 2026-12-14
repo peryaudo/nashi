@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSPredicate/compound_and_3",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "type",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "FALSEPREDICATE AND TRUEPREDICATE AND FALSEPREDICATE"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "436aa25edaee7a279d9389ac741fb221cc5c45283973d0ffc41f7250da63b217"
+}

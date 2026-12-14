@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/function_median",
+  "records": [
+    {
+      "key": "function",
+      "kind": "value",
+      "value": "median:"
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 3.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "87cc22dff6e9b3aeeb2d4716aa9f1f15be8a14ac1b317bc958919a32ba86fe5d"
+}

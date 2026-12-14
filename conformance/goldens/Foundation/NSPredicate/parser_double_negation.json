@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/parser_double_negation",
+  "records": [
+    {
+      "key": "logicalTypes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "comparisonLeaf",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0992d493e010fab44c867b33ed726b2f44afdf67ccea1ace37f79f422c6ce149"
+}

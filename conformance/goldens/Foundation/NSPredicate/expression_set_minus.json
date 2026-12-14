@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSPredicate/expression_set_minus",
+  "records": [
+    {
+      "key": "result0",
+      "kind": "value",
+      "value": [1]
+    },
+    {
+      "key": "result1",
+      "kind": "value",
+      "value": [1]
+    },
+    {
+      "key": "left",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "right",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "756b767786188c2b326313c11bd536a10faf24b161fadd1f2d82ca721770652a"
+}

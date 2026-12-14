@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSPredicate/raw_options",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [1, 2, 4]
+    },
+    {
+      "key": "combined",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "max",
+      "kind": "value",
+      "value": "18446744073709551615"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "300e4dd94f673428ce40dc8421f8a410c738e58dea1535dd86572bffcdc1f031"
+}

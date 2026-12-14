@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/function_uppercase",
+  "records": [
+    {
+      "key": "function",
+      "kind": "value",
+      "value": "uppercase:"
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "EXAMPLE"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e3e970ae899e47e928a69196d15170ddf0fc8bd91a61592f11c3fcc9a4971393"
+}

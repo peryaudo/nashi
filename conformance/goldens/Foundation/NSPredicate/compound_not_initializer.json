@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSPredicate/compound_not_initializer",
+  "records": [
+    {
+      "key": "type",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": [true, false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fdc742a41a43c44671b190c1ce7d579123134a388e94e943017b07615de3f686"
+}

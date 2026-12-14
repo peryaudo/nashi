@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/expression_any_key",
+  "records": [
+    {
+      "key": "type",
+      "kind": "value",
+      "value": 15
+    },
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "ANYKEY"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dd02b3a95a5ab683c9de0dfa47442d4ef604816450ad027f619fdce4e59235c8"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/format_argument_set",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "SELF == {1}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0187eea3a5f7dbcd8561e0b025efd51c40c10c196537be8400ffec6428dabde6"
+}

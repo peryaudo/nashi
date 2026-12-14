@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/string_less_both",
+  "records": [
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": [true, false, false, false, false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "80452f10de51c73d390371e5357ec48fdd2f852638bd4b42cdb65fd04db8deb8"
+}

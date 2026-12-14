@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/function_abs",
+  "records": [
+    {
+      "key": "function",
+      "kind": "value",
+      "value": "abs:"
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 4.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6314ac9c5d33ca9239e6f2a1966dba84579cf1b2952e0a8da8a4fba13fd61bc4"
+}

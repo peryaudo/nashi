@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/evaluate_greater_diacritic",
+  "records": [
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": [false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e5ffe0b775362a281467d085b6812661748c3b77b0858be78aedbd2dccc6c0d1"
+}

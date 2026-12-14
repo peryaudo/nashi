@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSPredicate/variables_block",
+  "records": [
+    {
+      "key": "ordinary",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "substituted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "received",
+      "kind": "value",
+      "value": [-1, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7d24e44d023541342f844c26cfb703c012d28e38badf8cb23c3a6fcc7dd016d0"
+}

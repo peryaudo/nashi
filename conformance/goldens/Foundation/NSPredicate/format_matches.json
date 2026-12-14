@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/NSPredicate/format_matches",
+  "records": [
+    {
+      "key": "format0",
+      "kind": "value",
+      "value": "a MATCHES \"x.*\""
+    },
+    {
+      "key": "format1",
+      "kind": "value",
+      "value": "a MATCHES[c] \"x.*\""
+    },
+    {
+      "key": "format2",
+      "kind": "value",
+      "value": "a MATCHES[d] \"x.*\""
+    },
+    {
+      "key": "format3",
+      "kind": "value",
+      "value": "a MATCHES[cd] \"x.*\""
+    },
+    {
+      "key": "format4",
+      "kind": "value",
+      "value": "a MATCHES[n] \"x.*\""
+    },
+    {
+      "key": "format5",
+      "kind": "value",
+      "value": "a MATCHES \"x.*\""
+    },
+    {
+      "key": "format6",
+      "kind": "value",
+      "value": "a MATCHES \"x.*\""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7f30f35f860edafbcfc45bbd70ada9acf955fc2a8d3d0b2e46c416a1d054a40a"
+}

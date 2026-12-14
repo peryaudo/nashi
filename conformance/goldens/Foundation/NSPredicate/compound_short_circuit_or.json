@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/compound_short_circuit_or",
+  "records": [
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "414a9173acb9452ebcfc2cd2882b2519397dc98b56a357251774468224b67cee"
+}

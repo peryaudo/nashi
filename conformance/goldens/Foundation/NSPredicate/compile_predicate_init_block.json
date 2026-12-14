@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/compile_predicate_init_block",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8a0864bd24b8d97cc88298c0889f097453a424d84304c8e527b9d99cd8ed63f1"
+}

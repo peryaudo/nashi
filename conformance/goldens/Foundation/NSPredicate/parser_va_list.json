@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/parser_va_list",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "a == 7 AND b == \"tag\""
+    },
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8ff9e7622d38c3a749c9ee1a6c2e9abc547660bf3c9c80f876eff8549265eab3"
+}

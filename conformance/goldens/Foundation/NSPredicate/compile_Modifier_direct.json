@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/compile_Modifier_direct",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0f283001bede371efc8b96be8b34996adace5556b0837390d19d873cfdb568e2"
+}

@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/NSPredicate/format_contains",
+  "records": [
+    {
+      "key": "format0",
+      "kind": "value",
+      "value": "a CONTAINS \"x\""
+    },
+    {
+      "key": "format1",
+      "kind": "value",
+      "value": "a CONTAINS[c] \"x\""
+    },
+    {
+      "key": "format2",
+      "kind": "value",
+      "value": "a CONTAINS[d] \"x\""
+    },
+    {
+      "key": "format3",
+      "kind": "value",
+      "value": "a CONTAINS[cd] \"x\""
+    },
+    {
+      "key": "format4",
+      "kind": "value",
+      "value": "a CONTAINS[n] \"x\""
+    },
+    {
+      "key": "format5",
+      "kind": "value",
+      "value": "a CONTAINS \"x\""
+    },
+    {
+      "key": "format6",
+      "kind": "value",
+      "value": "a CONTAINS \"x\""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eda5499b7054f3db0179dfaf95e170d5933790c88186349f0e9520eb3dd2285f"
+}

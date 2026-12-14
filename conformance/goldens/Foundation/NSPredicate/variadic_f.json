@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/variadic_f",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "SELF == 1.25"
+    },
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "56708ef44f61973a77de2a414c5cbcf87b11734939786e38f4500b53ebb44ec7"
+}

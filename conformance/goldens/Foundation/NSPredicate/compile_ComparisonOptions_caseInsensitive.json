@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/compile_ComparisonOptions_caseInsensitive",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5b344130d09d4517e09a99eb57106db73c380cfd89ef192dd5ffccbf8769a075"
+}

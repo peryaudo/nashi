@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/compile_comparison_init_customSelector",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5a16d9d49564cd52fc2cef85f5aaa303490b4dfa35d612903506f161f79c2dc3"
+}

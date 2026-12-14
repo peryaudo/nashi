@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/collection_nsset",
+  "records": [
+    {
+      "key": "seen",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "remaining",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "223d94286251b5209c63f9478d2b14e2291ad89af08e90eaeba527c7ea0fe705"
+}

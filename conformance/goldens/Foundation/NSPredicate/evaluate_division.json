@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/evaluate_division",
+  "records": [
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": [false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b49b8fb6481f735b3093e6ca1ec79c9f9a5bdb6988ca477540b7ec7ad85d2710"
+}

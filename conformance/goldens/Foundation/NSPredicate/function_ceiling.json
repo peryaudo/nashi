@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/function_ceiling",
+  "records": [
+    {
+      "key": "function",
+      "kind": "value",
+      "value": "ceiling:"
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 2.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b042d64ad073a887a095527a2e89412bdff82dd3a94525c2958b39d9696ea18"
+}

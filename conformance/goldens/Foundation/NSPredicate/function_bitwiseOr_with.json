@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/function_bitwiseOr_with",
+  "records": [
+    {
+      "key": "function",
+      "kind": "value",
+      "value": "bitwiseOr:with:"
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 7.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "63b7570bc2e5bd1c933c07ffbc5f7150a40dffd52757939c785ed333abeddf34"
+}

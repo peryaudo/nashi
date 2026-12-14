@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/begins",
+  "records": [
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": [false, false, false, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b80b995a13d6d810601546dbe4996c404eb293e1cf9c947d09d800b010f1372a"
+}

@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSPredicate/format_truth_keywords",
+  "records": [
+    {
+      "key": "format0",
+      "kind": "value",
+      "value": "TRUEPREDICATE"
+    },
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "TRUEPREDICATE"
+    },
+    {
+      "key": "debugDescription",
+      "kind": "value",
+      "value": "TRUEPREDICATE"
+    },
+    {
+      "key": "format1",
+      "kind": "value",
+      "value": "FALSEPREDICATE"
+    },
+    {
+      "key": "format2",
+      "kind": "value",
+      "value": "TRUEPREDICATE"
+    },
+    {
+      "key": "format3",
+      "kind": "value",
+      "value": "FALSEPREDICATE"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "814469a0818fdfe99b37266889f281b706fa3bbd4d5cc9f7c14df881bee26d6b"
+}

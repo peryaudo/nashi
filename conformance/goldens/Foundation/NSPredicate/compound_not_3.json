@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSPredicate/compound_not_3",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "type",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "FALSEPREDICATE NOT TRUEPREDICATE NOT FALSEPREDICATE"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2cfe3a9eedd65b752fb5344935de737d802cf7c51f8df68b42aa5e1c7b7cf53b"
+}

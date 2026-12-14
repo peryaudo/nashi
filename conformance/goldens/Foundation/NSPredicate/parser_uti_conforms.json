@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSPredicate/parser_uti_conforms",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "\"public.png\" UTI-CONFORMS-TO \"public.image\""
+    },
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8c4b398b6bd818abd47dcfba635e5fb19efa3dde0c30ed7c2c737619c7d5ec6e"
+}

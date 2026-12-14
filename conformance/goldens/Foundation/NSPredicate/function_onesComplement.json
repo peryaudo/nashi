@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/function_onesComplement",
+  "records": [
+    {
+      "key": "function",
+      "kind": "value",
+      "value": "onesComplement:"
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": -4.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d69f72d84cc91fb97897b19f8c016d9dd45aec080afa7bc034102cd4e2919f14"
+}

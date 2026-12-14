@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSPredicate/parser_array_optional",
+  "records": [
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": "SELF == 2"
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": "SELF == 2"
+    },
+    {
+      "key": "variadic",
+      "kind": "value",
+      "value": "SELF == 2"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cd461847cc7c7d8f9676facc7330bbd99f249ececda2a495ec89600c8aaa0782"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/format_nested_compound",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "(a == 4 OR b == 5) AND c == 6"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7a402ba9bd58aefd1794cd478d1304087fdbd2a5ee811e04f79e124a3be77146"
+}

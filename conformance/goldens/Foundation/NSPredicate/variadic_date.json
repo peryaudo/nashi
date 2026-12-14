@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/variadic_date",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "SELF == CAST(100.000000, \"NSDate\")"
+    },
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8d30beb49420fac684387eadada19e037481beb029f391f128b48b984bd19314"
+}

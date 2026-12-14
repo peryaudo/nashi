@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/function_from_subtract",
+  "records": [
+    {
+      "key": "function",
+      "kind": "value",
+      "value": "from:subtract:"
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 5.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9f0208a2ee73a810802a1647e732484c51ad0944316658630a94987ee05b8e53"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/matches_keypath_count",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "a.@count == 2"
+    },
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": [true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f58c4c5bfd13071f0df69c9024b95c4bc3f8cd3df3f90d3bf66184e7d8869652"
+}

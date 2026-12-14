@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSPredicate/raw_logical",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [0, 1, 2]
+    },
+    {
+      "key": "roundTrip",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "pastLargestAccepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "maxAccepted",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "136812e974fad15d0c24b9f8b1e0cb1895d41f59741d74cfdfdd6abc113103eb"
+}

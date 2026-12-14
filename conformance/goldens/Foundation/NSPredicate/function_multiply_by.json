@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/function_multiply_by",
+  "records": [
+    {
+      "key": "function",
+      "kind": "value",
+      "value": "multiply:by:"
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 6.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3df4ffea0c7f5717f60d64db38174884f028a4bd60ab01a7d06c2e7701f506f6"
+}

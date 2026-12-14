@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/substring",
+  "records": [
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": [true, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9036ad8616672ce43ca2d804d709fb988d5bb8acea98ffc234f9c1ecc3a5ac07"
+}

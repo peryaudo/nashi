@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/numeric",
+  "records": [
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": [false, false, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2a567c04379e23be7ca2203af944f1b980a12719c6b3a3f685dd8b142d9561ef"
+}

@@ -1,0 +1,63 @@
+{
+  "probe": "Foundation/NSPredicate/format_compounds",
+  "records": [
+    {
+      "key": "format0",
+      "kind": "value",
+      "value": "a == 1 AND b == 2"
+    },
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "a == 1 AND b == 2"
+    },
+    {
+      "key": "debugDescription",
+      "kind": "value",
+      "value": "a == 1 AND b == 2"
+    },
+    {
+      "key": "format1",
+      "kind": "value",
+      "value": "a == 1 AND b == 2"
+    },
+    {
+      "key": "format2",
+      "kind": "value",
+      "value": "a == 1 OR b == 2"
+    },
+    {
+      "key": "format3",
+      "kind": "value",
+      "value": "a == 1 OR b == 2"
+    },
+    {
+      "key": "format4",
+      "kind": "value",
+      "value": "NOT a == 1"
+    },
+    {
+      "key": "format5",
+      "kind": "value",
+      "value": "NOT a == 1"
+    },
+    {
+      "key": "format6",
+      "kind": "value",
+      "value": "(a == 1 OR b == 2) AND c == 3"
+    },
+    {
+      "key": "format7",
+      "kind": "value",
+      "value": "a == 1 OR (b == 2 AND c == 3)"
+    },
+    {
+      "key": "format8",
+      "kind": "value",
+      "value": "a == 1 AND b == 2"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "65d2b0d3f36f5aba19c5f7e456e033976858dbd6c60157f70eedf754f3a0af07"
+}

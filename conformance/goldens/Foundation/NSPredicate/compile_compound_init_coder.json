@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/compile_compound_init_coder",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "38ff32a8db8d85f5f9cc4395079a7d276ff4db8b4b94226c52a21024bc7237d9"
+}

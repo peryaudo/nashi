@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/matches_star_prefix",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "a LIKE b"
+    },
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": [true, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9dd3361566cf61f0f2d777aea49c9703e00179a23d949d30ee9f96da05644aaa"
+}

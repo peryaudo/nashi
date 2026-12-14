@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/NSPredicate/format_in",
+  "records": [
+    {
+      "key": "format0",
+      "kind": "value",
+      "value": "a IN {1, 2}"
+    },
+    {
+      "key": "format1",
+      "kind": "value",
+      "value": "a IN[c] {1, 2}"
+    },
+    {
+      "key": "format2",
+      "kind": "value",
+      "value": "a IN[d] {1, 2}"
+    },
+    {
+      "key": "format3",
+      "kind": "value",
+      "value": "a IN[cd] {1, 2}"
+    },
+    {
+      "key": "format4",
+      "kind": "value",
+      "value": "a IN[n] {1, 2}"
+    },
+    {
+      "key": "format5",
+      "kind": "value",
+      "value": "a IN {1, 2}"
+    },
+    {
+      "key": "format6",
+      "kind": "value",
+      "value": "a IN {1, 2}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "57be7fb5545ba21d0b907aafe7140d65c6c46ec43b04083b13a807f3f78192b1"
+}

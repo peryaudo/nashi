@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/matches_compound_or",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "a == 4 OR b == 5"
+    },
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": [true, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7012dd6ef8650cf52711b95d316b4c796dcaf369e84fbbf6eca756a3f924886d"
+}

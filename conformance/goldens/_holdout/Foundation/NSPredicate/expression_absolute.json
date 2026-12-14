@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/expression_absolute",
+  "records": [
+    {
+      "key": "function",
+      "kind": "value",
+      "value": "abs:"
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 9.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c3246e86c16563cca149a977e55aec2b906d0685898ec3704dd5926fb5204401"
+}

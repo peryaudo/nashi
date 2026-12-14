@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/filter_ordered_result_types",
+  "records": [
+    {
+      "key": "fromImmutable",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fromMutable",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "94d2689185555f521899903f638a2fbbbbb886e13b9320b22b2f7e17990bcf96"
+}

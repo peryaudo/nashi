@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/format_literal_token",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "SELF == \"$item\""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8611395c594ac3f865e96a8c99c0073226e0e85bffd9daf0087dbe2f61d75700"
+}

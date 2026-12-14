@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/comparison_default_options",
+  "records": [
+    {
+      "key": "options",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": [true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6f3414b37228a8d4035cc405197da7bb669ec414d522d5d6e7a3a16a576bca7d"
+}

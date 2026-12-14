@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/function_random",
+  "records": [
+    {
+      "key": "function",
+      "kind": "value",
+      "value": "random"
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dfe2193ce9af86f7c6092c73956ec8339aa226497340a9b3bf0b97bd9217dfee"
+}

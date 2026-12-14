@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/compound_subpredicate_snapshot",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9760e7fb14bf212bb79ad2d016b08ace18bd9170b0a098e031ab3a48b17553cf"
+}

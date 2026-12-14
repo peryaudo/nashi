@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/quantifier_nested",
+  "records": [
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": [true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5b9658df48497bdff15640ddbdc6aa36db01e45c7bacb0b8eae4d89aeac98867"
+}

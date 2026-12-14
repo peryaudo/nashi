@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSPredicate/compound_not_2",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "type",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "FALSEPREDICATE NOT TRUEPREDICATE"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "06a6aad8d3594ede5e12a2d257d39af8eec1631e31d7422b31e10010c62e4523"
+}

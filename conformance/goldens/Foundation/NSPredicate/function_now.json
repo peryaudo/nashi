@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/function_now",
+  "records": [
+    {
+      "key": "function",
+      "kind": "value",
+      "value": "now"
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8cf9623828f4abb7257e16819fa412a8515c5c8b047ef1d62e2874edb52c6c99"
+}

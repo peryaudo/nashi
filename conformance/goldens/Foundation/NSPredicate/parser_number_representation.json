@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSPredicate/parser_number_representation",
+  "records": [
+    {
+      "key": "1",
+      "kind": "value",
+      "value": "i"
+    },
+    {
+      "key": "1.0",
+      "kind": "value",
+      "value": "d"
+    },
+    {
+      "key": "1e3",
+      "kind": "value",
+      "value": "d"
+    },
+    {
+      "key": "0x10",
+      "kind": "value",
+      "value": "i"
+    },
+    {
+      "key": "-1",
+      "kind": "value",
+      "value": "q"
+    },
+    {
+      "key": "9999999999999999999",
+      "kind": "value",
+      "value": "Q"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "41e3d2fff02ccf638caa91bc34a34eea355c3225a70dd07eff30c9b45fa07d33"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/math",
+  "records": [
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": [false, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cd72d71964d0907e5bd38365483bdfabbf1b7a40383f99da92c3b68ad64fd6fa"
+}

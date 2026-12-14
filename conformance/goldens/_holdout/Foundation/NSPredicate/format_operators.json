@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/format_operators",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "label CONTAINS[cd] \"CAFÉ\""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "04130ce9f44829721472c5679c197f6aa749e67fb16dc737fb6f8cbec9f2148a"
+}

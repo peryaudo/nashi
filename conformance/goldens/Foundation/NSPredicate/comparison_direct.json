@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSPredicate/comparison_direct",
+  "records": [
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": [false, true, false]
+    },
+    {
+      "key": "modifier",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "options",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "hasSelector",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3b6f8a5e9c07b3422537ace4a9455e23f5ae40e6d39c8a81fb014863f98b5808"
+}

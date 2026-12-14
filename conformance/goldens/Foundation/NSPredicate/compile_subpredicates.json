@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/compile_subpredicates",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4695d9bd0bb107c2612326227720e79664d2b28069243d4afb27ded5967c38ac"
+}

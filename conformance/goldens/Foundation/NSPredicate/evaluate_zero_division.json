@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/evaluate_zero_division",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": [true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "23cbab8f41824c763dd62c836ea9bb4abc84df0163d5ba9960581629b29f8a71"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/function_bitwiseXor_with",
+  "records": [
+    {
+      "key": "function",
+      "kind": "value",
+      "value": "bitwiseXor:with:"
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 5.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "62007ef608df99aa4aee3b2f249860e02b86e2d0c6a7e7902a3b223e3e1d0849"
+}

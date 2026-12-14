@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/missing",
+  "records": [
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": [true, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d89605661834eac4ea8db8796cb80db21fb6962a7aa2cfac7dc6a0aec5fec46e"
+}

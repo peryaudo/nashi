@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/function_add_to",
+  "records": [
+    {
+      "key": "function",
+      "kind": "value",
+      "value": "add:to:"
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 5.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f8e82f0bd661ce0773b9c82e075c910aef5cb901f084cd66573362a473e14221"
+}

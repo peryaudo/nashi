@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/evaluate_null_order",
+  "records": [
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": [false, false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "36fcbde5f6ae5e289055dff61ac262a3920207ea47a227c50c7dd2bd97a8d00d"
+}

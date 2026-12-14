@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/variadic_null",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "SELF == <null>"
+    },
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3feb7e4a79aa78d9ceeb74ccd7bad68b10f9f3f5f6a71af1bb8cca69e8703880"
+}

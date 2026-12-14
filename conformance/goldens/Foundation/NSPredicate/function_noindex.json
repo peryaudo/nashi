@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/function_noindex",
+  "records": [
+    {
+      "key": "function",
+      "kind": "value",
+      "value": "noindex:"
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 4.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b684e7973c0373be0f3d23c8fbe7afaf6ce4a3ae0e86f6cf485b45bd83793736"
+}

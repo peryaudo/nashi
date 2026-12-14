@@ -1,0 +1,88 @@
+{
+  "probe": "Foundation/NSPredicate/format_expressions",
+  "records": [
+    {
+      "key": "format0",
+      "kind": "value",
+      "value": "a + 1 == 1"
+    },
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "a + 1 == 1"
+    },
+    {
+      "key": "debugDescription",
+      "kind": "value",
+      "value": "a + 1 == 1"
+    },
+    {
+      "key": "format1",
+      "kind": "value",
+      "value": "0 - a == 1"
+    },
+    {
+      "key": "format2",
+      "kind": "value",
+      "value": "a ** 2 == 1"
+    },
+    {
+      "key": "format3",
+      "kind": "value",
+      "value": "a * (b + c) == 1"
+    },
+    {
+      "key": "format4",
+      "kind": "value",
+      "value": "a.@count == 1"
+    },
+    {
+      "key": "format5",
+      "kind": "value",
+      "value": "a.@sum.b == 1"
+    },
+    {
+      "key": "format6",
+      "kind": "value",
+      "value": "a[FIRST] == 1"
+    },
+    {
+      "key": "format7",
+      "kind": "value",
+      "value": "a[LAST] == 1"
+    },
+    {
+      "key": "format8",
+      "kind": "value",
+      "value": "a[SIZE] == 1"
+    },
+    {
+      "key": "format9",
+      "kind": "value",
+      "value": "a[2] == 1"
+    },
+    {
+      "key": "format10",
+      "kind": "value",
+      "value": "sum:({1, 2}) == 1"
+    },
+    {
+      "key": "format11",
+      "kind": "value",
+      "value": "FUNCTION(a, \"uppercaseString\") == 1"
+    },
+    {
+      "key": "format12",
+      "kind": "value",
+      "value": "nil == 1"
+    },
+    {
+      "key": "format13",
+      "kind": "value",
+      "value": "SUBQUERY(a, $x, $x.b == 1).@count == 1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b275c54356d99927fc4c5a309241dfa24d1ce12e7a89ee691eab88353111b846"
+}

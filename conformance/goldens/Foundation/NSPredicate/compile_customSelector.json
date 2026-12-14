@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/compile_customSelector",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8787ee077557056e75b432e52a52cc3c71f464b0720f1f3bb85478550533411a"
+}

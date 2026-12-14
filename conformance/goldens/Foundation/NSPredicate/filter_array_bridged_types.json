@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSPredicate/filter_array_bridged_types",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": [true, false, false]
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": [false, true, true]
+    },
+    {
+      "key": "integer",
+      "kind": "value",
+      "value": [false, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e25f3dd30997ed6c0ca35cb92535b9e2c73990d2cbf58e26339364397de4a348"
+}

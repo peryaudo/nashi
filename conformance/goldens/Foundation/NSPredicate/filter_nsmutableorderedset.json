@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/filter_nsmutableorderedset",
+  "records": [
+    {
+      "key": "seen",
+      "kind": "value",
+      "value": [5, 2, 3, 4, 1]
+    },
+    {
+      "key": "remaining",
+      "kind": "value",
+      "value": [2, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "60beb6d66603bd16de0a17c99872c14ef8c582e26b81e2e47fc9cd1dcf53e95d"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSPredicate/copy_predicate",
+  "records": [
+    {
+      "key": "sameObject",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "secureCoding",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4c1379fbeece570d3420de20d43e9ae79b3016f09075aea2992bc0be402cbc93"
+}

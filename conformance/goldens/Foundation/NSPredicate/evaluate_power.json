@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/evaluate_power",
+  "records": [
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": [true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4c62fb6606a54e5a5a7061b0ae01fc2638903cc0fb5acb1f7acf17646a423390"
+}

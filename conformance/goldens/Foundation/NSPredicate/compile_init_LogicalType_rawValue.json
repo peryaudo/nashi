@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/compile_init_LogicalType_rawValue",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "15a9d63100c25fb45778993fdcfdde1c0a5213581db9e40c9f45bfe56c221922"
+}

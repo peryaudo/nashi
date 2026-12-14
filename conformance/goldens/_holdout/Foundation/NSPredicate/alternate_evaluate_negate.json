@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/alternate_evaluate_negate",
+  "records": [
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": [true, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8625ba20b7a0d4e1cb6d7bc28f38a03f4c7f11215c7c6e99a1682fdc2a9cd4ac"
+}

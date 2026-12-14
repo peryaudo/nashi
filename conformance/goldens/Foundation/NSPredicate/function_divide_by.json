@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/function_divide_by",
+  "records": [
+    {
+      "key": "function",
+      "kind": "value",
+      "value": "divide:by:"
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 3.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1e6ca93916dee322174d4d8db9c89e5e3440937d630ed7cf42fa9675b73e176f"
+}

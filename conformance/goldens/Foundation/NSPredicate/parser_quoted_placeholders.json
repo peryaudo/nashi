@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSPredicate/parser_quoted_placeholders",
+  "records": [
+    {
+      "key": "format0",
+      "kind": "value",
+      "value": "SELF == \"%@\""
+    },
+    {
+      "key": "format1",
+      "kind": "value",
+      "value": "SELF == \"$v\""
+    },
+    {
+      "key": "format2",
+      "kind": "value",
+      "value": "SELF == \"%%\""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f62967a78936504b93c5db43bc38ce459f9b6a4c71317dd22b4a5dfb56f76944"
+}

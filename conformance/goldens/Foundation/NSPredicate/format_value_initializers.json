@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/format_value_initializers",
+  "records": [
+    {
+      "key": "true",
+      "kind": "value",
+      "value": "TRUEPREDICATE"
+    },
+    {
+      "key": "false",
+      "kind": "value",
+      "value": "FALSEPREDICATE"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6d5d192e9c57c778970acb2387d86b1412071e4441897cda2081c7ca68461cd7"
+}

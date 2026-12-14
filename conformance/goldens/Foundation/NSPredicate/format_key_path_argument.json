@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/format_key_path_argument",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "a.b == \"leaf\""
+    },
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "40c366579ea6c42b0d6ca6a74fa05cc7de3b0ae47e38cc6d31a3ed572e628ec3"
+}

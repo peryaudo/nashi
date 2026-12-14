@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/function_trunc",
+  "records": [
+    {
+      "key": "function",
+      "kind": "value",
+      "value": "trunc:"
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": -1.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f9bfa1003cd1610d484fb8cd7a9e8bfc131fa44adad058df81db0413773c2b74"
+}

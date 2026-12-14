@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/evaluate_dictionary_in",
+  "records": [
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": [false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "17d233029ac85bd33c0344c7fe75bf407de1b089611b00daf5fc6d76a0502aa1"
+}

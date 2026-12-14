@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/equality_same",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameHash",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8574956398fd3fe0e7bd25e318e5a030c0750784b2001073987955dd926289c6"
+}

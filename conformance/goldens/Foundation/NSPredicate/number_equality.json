@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/number_equality",
+  "records": [
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": [true, true, true, false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9d3e2a1d1695c45afdb8e3dac6c26a183c928b7342ce6ee19dbe95273f136285"
+}

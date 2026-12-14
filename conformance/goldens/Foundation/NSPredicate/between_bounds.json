@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/between_bounds",
+  "records": [
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": [false, true, true, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ef7f716cfde0fcac235f6c18367c25dff4b46cb2c507ca29afdf52a869df99d9"
+}

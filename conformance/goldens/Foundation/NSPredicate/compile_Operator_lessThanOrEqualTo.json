@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/compile_Operator_lessThanOrEqualTo",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "83a1c7f1b6335922d40610ce9d71a80ea879abe1da2bcd9de9ce857ddee04cad"
+}

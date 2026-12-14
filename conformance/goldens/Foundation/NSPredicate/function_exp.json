@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/function_exp",
+  "records": [
+    {
+      "key": "function",
+      "kind": "value",
+      "value": "exp:"
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 1.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "58b64d75b0dd8a827fcfc8d738c11c95b960d6a7e45e2da1d7ad479697ff95a3"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/evaluate_less_case",
+  "records": [
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": [true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8ee742b8d21e1140b2017af17a6ed9c3e7c6a835e51391a40ba1e16e3f46c6bb"
+}

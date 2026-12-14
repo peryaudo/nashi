@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/NSPredicate/format_endswith",
+  "records": [
+    {
+      "key": "format0",
+      "kind": "value",
+      "value": "a ENDSWITH \"x\""
+    },
+    {
+      "key": "format1",
+      "kind": "value",
+      "value": "a ENDSWITH[c] \"x\""
+    },
+    {
+      "key": "format2",
+      "kind": "value",
+      "value": "a ENDSWITH[d] \"x\""
+    },
+    {
+      "key": "format3",
+      "kind": "value",
+      "value": "a ENDSWITH[cd] \"x\""
+    },
+    {
+      "key": "format4",
+      "kind": "value",
+      "value": "a ENDSWITH[n] \"x\""
+    },
+    {
+      "key": "format5",
+      "kind": "value",
+      "value": "a ENDSWITH \"x\""
+    },
+    {
+      "key": "format6",
+      "kind": "value",
+      "value": "a ENDSWITH \"x\""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "073bdbc4a303204aafb6ce9778331af761d04f2a07ff7de0ca80897dc158c7a0"
+}

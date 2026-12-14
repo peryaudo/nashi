@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/NSPredicate/format_beginswith",
+  "records": [
+    {
+      "key": "format0",
+      "kind": "value",
+      "value": "a BEGINSWITH \"x\""
+    },
+    {
+      "key": "format1",
+      "kind": "value",
+      "value": "a BEGINSWITH[c] \"x\""
+    },
+    {
+      "key": "format2",
+      "kind": "value",
+      "value": "a BEGINSWITH[d] \"x\""
+    },
+    {
+      "key": "format3",
+      "kind": "value",
+      "value": "a BEGINSWITH[cd] \"x\""
+    },
+    {
+      "key": "format4",
+      "kind": "value",
+      "value": "a BEGINSWITH[n] \"x\""
+    },
+    {
+      "key": "format5",
+      "kind": "value",
+      "value": "a BEGINSWITH \"x\""
+    },
+    {
+      "key": "format6",
+      "kind": "value",
+      "value": "a BEGINSWITH \"x\""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6a5208d352db3ba7e649ae77d47b6d3c5db6f43a4c5f3912f79e263372ba42f1"
+}

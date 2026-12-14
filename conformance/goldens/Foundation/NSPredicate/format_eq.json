@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/NSPredicate/format_eq",
+  "records": [
+    {
+      "key": "format0",
+      "kind": "value",
+      "value": "a == 1"
+    },
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "a == 1"
+    },
+    {
+      "key": "debugDescription",
+      "kind": "value",
+      "value": "a == 1"
+    },
+    {
+      "key": "format1",
+      "kind": "value",
+      "value": "a ==[c] 1"
+    },
+    {
+      "key": "format2",
+      "kind": "value",
+      "value": "a ==[d] 1"
+    },
+    {
+      "key": "format3",
+      "kind": "value",
+      "value": "a ==[cd] 1"
+    },
+    {
+      "key": "format4",
+      "kind": "value",
+      "value": "a ==[n] 1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9542c7cf46d4c628f59d6b1eecc223e1ffae716985e05f866207c96b4f3d0c6b"
+}
