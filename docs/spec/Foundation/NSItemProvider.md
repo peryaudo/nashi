@@ -508,3 +508,24 @@ and rejected applying optional chaining directly to their returned enum.
 The repaired probes first bind the result of the optional call to an
 optional enum, then read its raw value. The error-domain compile probe
 now checks the documented `String` property as a value.
+
+## Follow-up observations to establish
+
+- For [InitURL], compare extensionless files, mixed-case known and unknown extensions,
+  a lowercase control for the unknown extension, and an accented extension. Record
+  the complete identifier lists so that case folding and dynamic identifiers can
+  be distinguished from the generic data fallback.
+- For [RFile] and [LPlace], compare an open-in-place registration that requests
+  coordination with the existing registration that does not. Observe URL equality,
+  the in-place flag and the error without accessing the returned file. For [LData],
+  load the first registered identifier of a directory-backed provider containing
+  two small files. Record ZIP entry names and uncompressed contents in sorted
+  name order. Archive timestamps and compression choices are excluded.
+- For [W] and [R], exercise every identifier advertised by an activity with a title
+  and ordinary user info and attributed text carrying a custom string attribute.
+  Record the advertised lists, recognized payload signatures, the writer and reader
+  errors, and the decoded properties or attributes. This tests preservation of a
+  custom attribute separately from preservation of the text.
+- For [EI] and [EICoder], isolate ordinary user info from an attributed title in
+  separate secure archive round trips. Record archive and unarchive outcomes
+  separately and observe the dynamic class of the keyed title entry before archiving.
