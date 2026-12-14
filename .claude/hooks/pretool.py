@@ -34,7 +34,7 @@ SHELL_PATTERN = re.compile(r"[*?\[{]")
 # Options of grep, rg, and ag whose value is a file filter or the pattern, not a place to search.
 FILTER_OPTIONS = {"-g", "--glob", "--iglob", "--include", "--exclude", "--exclude-dir"}
 PATTERN_OPTIONS = {"-e", "--regexp", "-f", "--file"}
-GOLDEN_PATH = re.compile(r"(^|/)conformance/(goldens/|PASSING\.txt$|STATUS\.json$|quarantine\.txt$)")
+GOLDEN_PATH = re.compile(r"(^|/)conformance/(goldens/|(?:PASSING|VARYING)\.txt$|STATUS\.json$|quarantine\.txt$)")
 PROBE_PATH = re.compile(r"(^|/)conformance/(probes|holdout|regressions)/")
 # What only the supervisor edits, and what a worker edits only in the worktree of an item whose id
 # is under harness/ (slug harness_*), the items harness/land lets change a judge.

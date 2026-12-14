@@ -49,6 +49,7 @@ judged on the build for the Nashi target, so no file had to be written again.
 | Linux result | `<results>/<id>.json`, holdout `<results>/_holdout/<id>.json`; `<results>` is `.build/conform/results` or `--results` |
 | Quarantine | `conformance/quarantine.txt`, holdout `conformance/goldens/_holdout/quarantine.txt`: one probe id as the first word of a line, anything after it is a note; `#` starts a comment |
 | Passing probes | `conformance/PASSING.txt`, holdout `conformance/goldens/_holdout/PASSING.txt`: sorted ids, same format |
+| Varying probes | `conformance/VARYING.txt`, holdout `conformance/goldens/_holdout/VARYING.txt`: one line per probe, sorted by id. Four fields separated by one space: probe id, UTC date (YYYY-MM-DD), number of passes and number of failures in the latest mixed observation. Both counts are positive and their sum is at most five. The lists are absent until first recorded. |
 | Counts | `conformance/STATUS.json` |
 
 An id has exactly three components of letters, digits, and `_` (ASCII only; a module and an area
@@ -87,12 +88,14 @@ Nothing is judged, nothing is written, and the exit code is 2 when:
 - `conformance`, `conformance/goldens`, or `conformance/goldens/_holdout` is a symbolic link or,
   being there, not a directory; or one of them holds an entry that differs only in letter case
   from a name the comparator reads there (`probes`, `holdout`, `goldens`, `quarantine.txt`,
-  `PASSING.txt`, `STATUS.json`; `_holdout`; the holdout's `PASSING.txt` and `quarantine.txt`);
+  `PASSING.txt`, `STATUS.json`, `VARYING.txt`; `_holdout`; the holdout's `PASSING.txt`, `quarantine.txt` and `VARYING.txt`);
 - `quarantine.txt`, a list of passing probes, or `STATUS.json` is there and is not a regular file
   (next section);
 - `quarantine.txt` or a list of passing probes cannot be read, has a first word that is not a probe
   id, or lists an id twice; or the two quarantine lists list an id alike (the diagnostic gives
   how many, no id). A missing `quarantine.txt` excuses no probe;
+- a varying list is unreadable, malformed, duplicated, or stored in a non-regular file, when
+  an ordinary run or the nightly reads it;
 - `STATUS.json` is not exactly what the comparator writes, or it exists and a list of passing probes
   that the run it records wrote is gone. With neither file, no run has been recorded and nothing is
   listed;
@@ -245,11 +248,10 @@ even then); `FAIL` (the run did not finish, or there is a difference); `PASS`.
   it judged in full also gets or loses its mark of the build ("STATUS.json"). `--no-write` suppresses
   all of it, and so does `--results`: results from another directory are not a record of this tree.
 
-  Where the record is written. The record of a tree is three files: `conformance/STATUS.json`,
-  `conformance/PASSING.txt`, and the list of passing holdout probes, `PASSING.txt` under the
-  directory of the holdout goldens. Where git tracks at least one of them they are the record of
-  main, which `tools/nightly` commits (PROMPT.md §4.2), and a plain run writes none of the
-  three. It judges and exits as otherwise, and says on
+  Where the record is written. It consists of `conformance/STATUS.json`, both passing lists
+  and both varying lists. Where git tracks at least one of them they are the record of main,
+  which `tools/nightly` commits (PROMPT.md §4.2), and an ordinary plain run writes none.
+  It judges and exits as otherwise, and says on
   standard error that the record was left as it is. A tree in which git tracks none of them (a
   record that only lies there untracked, a tree outside every git work tree, a machine without
   git) is written as described above. When git cannot say what is tracked the run fails with
@@ -356,16 +358,27 @@ and area names are.
 
 ## Nightly record
 
-`tools/nightly` runs `tools/conform --holdout --record --rebaseline --json` once in its
-worktree (ADR-0104). The ordinary report, exit code and `STATUS.json` describe the full run.
-Before writing either list, the comparator runs the areas outside `TARGET_AREAS.txt` twice
-more on the same tree. All three runs pin the hash seed and reuse no runner session.
-Only three passes put or keep a probe on either list. A previously listed probe that
-passes in some runs and fails in others varies. One that never passes regresses.
-In a target area a single pass suffices, and a listed failure gets one retry of its area
-before it counts as a regression. Quarantined probes leave the lists without a regression.
-A missing or stale golden counts as `NO_GOLDEN` and earns no pass. A runner failure
-or unusable input to a required comparison stops the record before any list is changed.
+`tools/nightly` runs `tools/conform --holdout --record --rebaseline --json` in a fresh
+worktree at main's tip. With `--confirm <Module>/<Area>[,...]` it forwards the same option
+to the comparator. The runner builds the named areas' public and holdout probes and launches
+them five times from the same compiled hosts. A scoped confirmation preserves the recorded
+counts and passing lines of other areas and leaves the full nightly's schedule and tag alone.
+
+The full nightly runs the areas outside `TARGET_AREAS.txt` twice more (ADR-0104). It reruns
+target areas with a listed failure or a varying probe once. All observations pin the hash seed
+and reuse no result session. The first observation supplies the ordinary report, exit code and
+`STATUS.json`, including the counts of varying probes.
+
+In either mode, a listed probe with both a pass and a failure (FAIL or TRAP) leaves the
+passing list and receives an entry in the corresponding varying list (ADR-0164). A listed
+probe with no pass in any observation stays listed and is reported as regressed. A varying
+probe returns to the passing list only after passing every observation in a later confirmation
+or full nightly of its area. An ordinary run still judges it and cannot restore its passing
+line. A new probe must pass every observation to earn a passing line. Quarantined probes
+leave the passing lists without a regression. A missing or stale golden counts as
+`NO_GOLDEN` and earns no pass. A runner failure or unusable input to a required comparison
+stops the record before any list is changed. The holdout's varying entries are sealed and
+public diagnostics identify holdout variation by area only.
 
 Version 1 of the `nightly` object in the comparator's JSON report has integer `version`
 equal to 1 and two sorted arrays of distinct area names, `regressed` and `varying`.

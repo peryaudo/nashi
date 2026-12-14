@@ -104,6 +104,8 @@ class WhereThingsAre(Contract):
                                                          "`.build/conform/results` or `--results`"))
         self.assertTrue(table["Quarantine"].startswith("`conformance/quarantine.txt`, holdout `conformance/goldens/_holdout/quarantine.txt`:"))
         self.assertTrue(table["Passing probes"].startswith("`conformance/PASSING.txt`, holdout `conformance/goldens/_holdout/PASSING.txt`:"))
+        self.assertTrue(table["Varying probes"].startswith(
+            "`conformance/VARYING.txt`, holdout `conformance/goldens/_holdout/VARYING.txt`:"))
         self.assertEqual(table["Counts"], "`conformance/STATUS.json`")
         # A tree laid out by those paths, written here letter by letter, and judged.
         root = self.tree.root
@@ -196,11 +198,11 @@ class WhereThingsAre(Contract):
         self.assertEqual(self.tree.conform("--no-write")[0], 2)  # NUL bytes are not an id; the size itself is read
 
     def test_the_fixed_names_are_those_the_document_lists(self):
-        self.stated("from a name the comparator reads there (`probes`, `holdout`, `goldens`, `quarantine.txt`, `PASSING.txt`, `STATUS.json`; "
-                    "`_holdout`; the holdout's `PASSING.txt` and `quarantine.txt`)")
-        self.assertEqual(judge.FIXED_NAMES, {("conformance",): ("probes", "holdout", "goldens", "quarantine.txt", "PASSING.txt", "STATUS.json"),
+        self.stated("from a name the comparator reads there (`probes`, `holdout`, `goldens`, `quarantine.txt`, `PASSING.txt`, `STATUS.json`, `VARYING.txt`; "
+                    "`_holdout`; the holdout's `PASSING.txt`, `quarantine.txt` and `VARYING.txt`)")
+        self.assertEqual(judge.FIXED_NAMES, {("conformance",): ("probes", "holdout", "goldens", "quarantine.txt", "PASSING.txt", "STATUS.json", "VARYING.txt"),
                                              ("conformance", "goldens"): ("_holdout",),
-                                             ("conformance", "goldens", "_holdout"): ("PASSING.txt", "quarantine.txt")})
+                                             ("conformance", "goldens", "_holdout"): ("PASSING.txt", "quarantine.txt", "VARYING.txt")})
 
     def test_the_outcomes_of_entries_that_are_not_regular_files_are_the_table(self):
         """The table itself; test_entries.py drives each row."""

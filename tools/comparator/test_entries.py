@@ -596,6 +596,33 @@ class ListsAndStatus(Entries):
                     remove(path)
         self.usable()
 
+    def test_a_varying_list_must_be_a_regular_file_with_its_exact_name(self):
+        modes = (("--holdout",),)
+        for parts in judge.VARYING_FILES.values():
+            path = self.tree.path(*parts)
+            for entry, make in self.makers(valid=self.tree.path(*judge.PASSING_FILES[PUBLIC])):
+                with self.subTest(path=parts, entry=entry):
+                    make(path)
+                    self.unusable("/".join(parts) + " cannot be read", *modes)
+                    remove(path)
+            variant = self.tree.path(*parts[:-1], "varying.txt")
+            fifo(variant)
+            self.unusable("differs only in case from VARYING.txt", *modes)
+            remove(variant)
+            fifo(self.tree.path(*parts[:-1], ".VARYING.txt.swp"))
+        self.usable(*modes)
+
+    def test_varying_list_rejects_malformed_or_duplicate_evidence_without_disclosing_ids(self):
+        for kind, parts in judge.VARYING_FILES.items():
+            name = "M/A/" + (SECRET if kind == HOLDOUT else "p")
+            good = name + " 2026-12-13 3 2\n"
+            for content in (good + good, good.rstrip(), name + " 2026-02-30 3 2\n",
+                            name + " 2026-12-13 0 2\n", name + " 2026-12-13 4 2\n", name + " 2026-12-13 NaN 2\n"):
+                self.tree.write(self.tree.path(*parts), content)
+                self.unusable("/".join(parts) + ":", ("--holdout",))
+            self.tree.write(self.tree.path(*parts), good)
+        self.usable(("--holdout",))
+
     def test_a_misspelled_list_does_not_stand_in_for_the_real_one(self):
         """Alone, without its twin: the list is then missing, which a recorded run does not allow."""
         for kind in (PUBLIC, HOLDOUT):

@@ -8,10 +8,10 @@ Usage:
       Judge the probes, print every public probe that does not pass with its differences, and
       update conformance/STATUS.json and the lists of passing probes. With --no-write, or with
       --results (results from somewhere else are not a record of this tree), nothing is written.
-      Where git tracks one of those three files they are the record of main. A run there
+      Where git tracks any record file, including a varying list, the record is main's. A run there
       leaves them as they are and says so, unless it is given --record.
-  tools/conform --record --rebaseline --holdout [--json]
-      The nightly's full run and confirmations (ADR-0104). The JSON report includes the
+  tools/conform --record --rebaseline --holdout [--confirm <Module>/<Area>[,...]] [--json]
+      The nightly's full run (ADR-0104) or five observations of the named areas (ADR-0164). The JSON report includes the
       nightly decision by area (tools/comparator/README.md, "Nightly record").
   tools/conform --ratchet
       The check of `make check` (§2.3.4): the comparator's own tests, which build and run no
@@ -443,7 +443,7 @@ def print_report(report, mode, verbose):
         print("conform: %s%s" % (summary(total), "" if report.ok() else "; not everything passes"))
 
 
-RECORD_FILES = ["/".join(judge.STATUS_FILE)] + ["/".join(judge.PASSING_FILES[kind]) for kind in (judge.PUBLIC, judge.HOLDOUT)]
+RECORD_FILES = ["/".join(judge.STATUS_FILE)] + ["/".join(parts) for lists in (judge.PASSING_FILES, judge.VARYING_FILES) for parts in lists.values()]
 
 
 def record_is_tracked(root):
@@ -866,7 +866,7 @@ class AreaRunner(runner.Runner):
         settled = super().settle(prefix, kinds, timeout, modules)
         # As the runner selects what it runs: every probe of its build under the filter, of the sets and the modules asked for.
         self.wrote = frozenset(judge.area_of(probe.id) for probe in self.found
-                               if runner.matches(probe.id, prefix) and (runner.HOLDOUT if probe.holdout else runner.PUBLIC) in kinds
+                               if self.requested(probe) and runner.matches(probe.id, prefix) and (runner.HOLDOUT if probe.holdout else runner.PUBLIC) in kinds
                                and (modules is None or runner.module_of(probe.id) in modules))
         return settled
 
@@ -878,6 +878,7 @@ class Sessions:
 
     def __init__(self, sessions, lock=None, target_areas=frozenset()):
         self.results = sessions[0].results
+        self.repetitions = getattr(sessions[0], "repetitions", ())
         self.target_areas = frozenset(target_areas)
         self.left_out = frozenset().union(*(session.left_out for session in sessions))
         self._sessions = sessions
@@ -909,6 +910,8 @@ def run_areas(runners, listed, prefix, options, *, toolchain_only=False):
     toolchain.other, on_target.other = on_target, toolchain
     toolchain.other_empties = on_target.other_empties = False
     wanted = (True, False) if toolchain_only else builds_under(listed, prefix)
+    if toolchain.requested_areas:
+        wanted = (bool(toolchain.requested_areas - listed), bool(on_target.requested_areas & listed))
     if wanted[0] and wanted[1] and getattr(toolchain, "at_once", False) and getattr(on_target, "at_once", False):
         return run_areas_at_once(toolchain, on_target, prefix, options)
     sessions, lock = [], None
@@ -985,7 +988,7 @@ def run_areas_at_once(toolchain, on_target, prefix, options):
     return Sessions([outcome["toolchain"], outcome["target"]], None, on_target.wrote)
 
 
-def run_probes(root, args, mode, modules=None, listed=frozenset(), *, toolchain_only=False):
+def run_probes(root, args, mode, modules=None, listed=frozenset(), *, toolchain_only=False, areas=(), repetitions=1):
     """Has the Linux probe runner write fresh results for what is about to be judged. Returns
     (the session whose results to judge, None), or (None, the refusal) when tools/gen-registry
     takes no table from the tree; the judge is then asked only to say what is wrong with the
@@ -1001,10 +1004,15 @@ def run_probes(root, args, mode, modules=None, listed=frozenset(), *, toolchain_
     try:
         # The ratchet runs every probe whatever modules are named: a probe may import any module.
         scoped = {} if modules is None or mode == "ratchet" else {"modules": modules}
+        hosts = (AreaRunner(root, listed, False), AreaRunner(root, listed, True)) if listed else (runner.Runner(root),)
+        for host in hosts:
+            host.requested_areas = frozenset(areas)
+            host.repetitions = repetitions
+        options = dict(kinds=kinds, timeout=args.timeout, **scoped)
+        prefix = None if everything else prefix
         if listed:
-            return run_areas((AreaRunner(root, listed, False), AreaRunner(root, listed, True)), listed, None if everything else prefix,
-                             dict(kinds=kinds, timeout=args.timeout, **scoped), toolchain_only=toolchain_only), None
-        return runner.Runner(root).run(prefix=None if everything else prefix, kinds=kinds, timeout=args.timeout, **scoped), None
+            return run_areas(hosts, listed, prefix, options, toolchain_only=toolchain_only), None
+        return hosts[0].run(prefix=prefix, **options), None
     except runner.TreeRefused as refusal:
         return None, refusal
     except OSError as error:
@@ -1013,16 +1021,29 @@ def run_probes(root, args, mode, modules=None, listed=frozenset(), *, toolchain_
 
 def nightly_record(root, args, listed):
     """Every observation must be fresh, even if the caller supplied a runner session."""
+    if os.path.lexists(os.path.join(root, ".git")):
+        def git(*arguments):
+            done = subprocess.run(["git", "-C", root, *arguments], capture_output=True, text=True)
+            if done.returncode:
+                raise judge.ConformError("git %s failed checking the nightly worktree (status %d)"
+                                         % (arguments[0], done.returncode))
+            return done.stdout.strip()
+
+        branch = git("symbolic-ref", "--short", "HEAD")
+        if (not branch.startswith("item/nightly-") or git("rev-parse", "HEAD") != git("rev-parse", "refs/heads/main")
+                or git("status", "--porcelain")):
+            raise judge.ConformError("the repeated record requires a clean nightly worktree at main's tip")
     os.environ.pop(runner.SESSION, None)
 
-    def launch(prefix=None, toolchain_only=False):
+    def launch(prefix=None, toolchain_only=False, areas=(), repetitions=1):
         request = argparse.Namespace(filter=prefix, holdout=True, timeout=args.timeout)
-        session, refusal = run_probes(root, request, "plain", listed=listed, toolchain_only=toolchain_only)
+        session, refusal = run_probes(root, request, "plain", listed=listed, toolchain_only=toolchain_only,
+                                      areas=areas, repetitions=repetitions)
         if refusal is not None:
             raise refusal
         return session
 
-    report, regressed, varying = judge.rebaseline(root, listed, launch)
+    report, regressed, varying = judge.rebaseline(root, listed, launch, args.confirm or ())
     if args.json:
         document = as_json(report, "plain")
         document["nightly"] = {"version": 1, "regressed": regressed, "varying": varying}
@@ -1461,6 +1482,7 @@ def main(argv=None):
     parser.add_argument("--root", help="judge another tree; the comparator's own tests use this")
     parser.add_argument("--no-write", action="store_true")
     parser.add_argument("--record", action="store_true", help="write STATUS.json and the lists of passing probes even where git tracks them")
+    parser.add_argument("--confirm", type=judge.confirm_areas, metavar="AREAS", help="with --rebaseline: confirm comma-separated areas with five runs")
     parser.add_argument("--rebaseline", action="store_true", help="with --record --holdout: the nightly's full run and confirmations")
     parser.add_argument("--verbose", action="store_true")
     parser.add_argument("--json", action="store_true")
@@ -1489,6 +1511,11 @@ def main(argv=None):
         if others:
             parser.error("--goldens checks the goldens of the tree and nothing else; it takes --root, not --%s" % others[0].replace("_", "-"))
         return goldens_check(args)
+    if args.confirm is not None:
+        allowed = {"confirm", "rebaseline", "record", "holdout", "json", "verbose", "timeout"}
+        if not (args.rebaseline and args.record and args.holdout) or any(
+                name not in allowed and value != parser.get_default(name) for name, value in vars(args).items()):
+            parser.error("--confirm requires --rebaseline --record --holdout and takes only --json, --verbose, or --timeout")
     if args.move_quarantine:
         others = [name for name in ("fuzz", "filter", "results", "discard", "oracle_daemon", "timeout", "seeds", "input", "output", "modules", "adr",
                                     "changed", "smoke", "area") if getattr(args, name) is not None]

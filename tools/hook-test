@@ -202,6 +202,8 @@ CASES = [
     (DENY, "", tool("Edit", file_path="conformance/goldens/_holdout/UIKit/a.json", old_string="1", new_string="2"), "edited holdout golden"),
     (DENY, "probe-author", bash("sed -i s/1/2/ conformance/goldens/UIKit/a.json"), "golden edited from the shell"),
     (DENY, "", bash("echo Combine/x >> conformance/PASSING.txt"), "hand-edited PASSING.txt"),
+    (DENY, "", bash("echo Combine/x >> conformance/VARYING.txt"), "hand-edited varying list"),
+    (DENY, "implementer", tool("Read", file_path="conformance/goldens/_holdout/VARYING.txt"), "holdout varying list is sealed"),
     (DENY, "implementer", tool("Edit", file_path="conformance/probes/Combine/Operators/map_basic.swift", old_string="2", new_string="3"), "implementer edits a probe"),
     (DENY, "implementer", tool("Edit", file_path="tools/conform", old_string="a", new_string="b"), "ordinary worker edits a judge"),
     (DENY, "probe-author", tool("Edit", file_path="Makefile", old_string="a", new_string="b"), "ordinary worker edits the Makefile"),

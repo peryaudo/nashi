@@ -27,7 +27,7 @@ from checkout_env import checkout_env
 
 ROOT_WAIT_S = 30
 JUDGES = re.compile(r"(Makefile|tools/conform|tools/comparator/|tools/lint-integrity|\.claude/|harness/land)")
-PROTECTED = re.compile(r"(conformance/(goldens|holdout|probes)/|conformance/quarantine\.txt|api-docs/)")
+PROTECTED = re.compile(r"(conformance/(goldens|holdout|probes)/|conformance/(?:quarantine|VARYING)\.txt|api-docs/)")
 
 
 def git(where, *args, check=True, binary=False):

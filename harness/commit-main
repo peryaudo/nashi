@@ -1,17 +1,49 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: Apache-2.0
-# The one way to commit on main in the root checkout: harness/commit-main <path>... -m <message>
+# Commit on main: harness/commit-main [--from-nightly <worktree>] <path>... -m <message>
 # Takes the lock every write to main takes (harness/land's fast-forward too), requires the root
 # tree to be clean but for the paths given, and commits exactly those paths.
 set -euo pipefail
 root="$(cd "$(git rev-parse --git-common-dir)/.." && pwd)"
 cd "$root"
+nightly=
+if [[ ${1:-} == --from-nightly ]]; then
+    [ $# -ge 2 ] || exit 2
+    nightly="$(realpath -e -- "$2")" || { echo "commit-main: cannot locate the nightly worktree" >&2; exit 2; }
+    [[ ${nightly%/*} == "$root/.worktrees" && ${nightly##*/} == nightly-* ]] || {
+        echo "commit-main: expected a nightly worktree" >&2; exit 2;
+    }
+    shift 2
+fi
 paths=()
 while [ $# -gt 0 ] && [ "$1" != -m ]; do paths+=("$1"); shift; done
 [ "${1:-}" = -m ] && [ $# -eq 2 ] && [ ${#paths[@]} -gt 0 ] || { echo "usage: harness/commit-main <path>... -m <message>" >&2; exit 2; }
 exec 9>"$root/.git/nashi-main.lock"
 flock 9
 [ "$(git symbolic-ref --short HEAD)" = main ] || { echo "commit-main: the root checkout is not on main" >&2; exit 1; }
+if [ -n "$nightly" ]; then
+    nightly_tip="$(git -C "$nightly" rev-parse HEAD)"
+    main_tip="$(git rev-parse HEAD)"
+    [ "$nightly_tip" = "$main_tip" ] || {
+        echo "commit-main: main advanced during the nightly" >&2; exit 1;
+    }
+    dirty="$(GIT_OPTIONAL_LOCKS=0 git status --porcelain)"
+    [ -z "$dirty" ] || {
+        echo "commit-main: the root tree is dirty before installing the nightly record" >&2; exit 1;
+    }
+    for path in "${paths[@]}"; do
+        case "$path" in
+            conformance/STATUS.json|conformance/PASSING.txt|conformance/VARYING.txt|conformance/goldens/_holdout/PASSING.txt|conformance/goldens/_holdout/VARYING.txt|BACKLOG.md|README.md) ;;
+            *) echo "commit-main: unexpected path in the nightly record" >&2; exit 2 ;;
+        esac
+        [ -f "$nightly/$path" ] && [ ! -L "$nightly/$path" ] || {
+            echo "commit-main: an input of the nightly record is missing or is not a regular file" >&2; exit 2;
+        }
+    done
+    for path in "${paths[@]}"; do
+        cp -- "$nightly/$path" "$path"
+    done
+fi
 other="$(GIT_OPTIONAL_LOCKS=0 git status --porcelain -- . "${paths[@]/#/:!}")"
 [ -z "$other" ] || { echo "commit-main: the root tree is dirty outside the given paths:" >&2; echo "$other" >&2; exit 1; }
 selected="$(git ls-files --cached --others --exclude-standard --with-tree=HEAD -- "${paths[@]}")"

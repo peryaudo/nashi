@@ -3,24 +3,33 @@
 """The nightly: the full run of every probe on main (PROMPT.md §4.2).
 
   tools/nightly <date>   run it (from the root checkout, by the flow harness/flows/nightly.py)
+  tools/nightly --confirm <Module>/<Area>[,...]   confirm selected areas on main
   tools/nightly --due    print "due" immediately when the nightly changes or has never run,
                          otherwise after a day if the tree under test changed
 
-In a fresh worktree nightly-<date> at main, tools/conform --record --rebaseline runs every
-probe and the confirmations of ADR-0104 before writing the record (tools/comparator/README.md,
-"Nightly record"). Those files are committed through harness/commit-main. For
-regressions one fix item is put at the top of BACKLOG.md, naming the areas and the commits since
-the tag nightly-good; a clean run moves that tag. Prints one JSON line.
+In a fresh worktree at main's tip, tools/conform --record --rebaseline runs the full
+nightly or observes selected areas five times (tools/comparator/README.md, "Nightly record").
+harness/commit-main installs and commits the record. Regressions add a fix item at the top of
+BACKLOG.md naming only areas and the commits since nightly-good. A clean full run moves
+nightly-good. Prints one JSON line.
 """
+from datetime import date, datetime, timezone
+import hashlib
 import json
 import os
 import re
 import subprocess
 import sys
 import time
+import uuid
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-RECORD = ["conformance/PASSING.txt", "conformance/STATUS.json", "conformance/goldens/_holdout/PASSING.txt"]
+RECORD = ["conformance/STATUS.json"] + [
+    os.path.join(directory, filename)
+    for directory in ("conformance", "conformance/goldens/_holdout")
+    for filename in ("PASSING.txt", "VARYING.txt")
+]
+AREA = re.compile(r"[A-Za-z][A-Za-z0-9_]*/[A-Za-z][A-Za-z0-9_]*")
 DAY = 24 * 3600
 
 
@@ -55,8 +64,11 @@ def unique(pairs):
     return result
 
 
-def conform(wt):
-    done = subprocess.run(["tools/conform", "--holdout", "--record", "--rebaseline", "--json"], cwd=wt, capture_output=True, text=True)
+def conform(wt, selected=None):
+    command = ["tools/conform", "--holdout", "--record", "--rebaseline", "--json"]
+    if selected is not None:
+        command.extend(["--confirm", selected])
+    done = subprocess.run(command, cwd=wt, capture_output=True, text=True)
     if done.returncode not in (0, 1):
         sys.exit("nightly: tools/conform ended with status %d: %s" % (done.returncode, done.stderr[-2000:]))
     try:
@@ -66,7 +78,9 @@ def conform(wt):
             raise ValueError
         for areas in (decision["regressed"], decision["varying"]):
             if not isinstance(areas, list) or areas != sorted(set(areas)) or not all(
-                    re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*/[A-Za-z][A-Za-z0-9_]*", area) for area in areas):
+                    AREA.fullmatch(area) for area in areas):
+                raise ValueError
+            if selected is not None and set(areas) - set(selected.split(",")):
                 raise ValueError
     except (ValueError, TypeError, KeyError):
         sys.exit("nightly: invalid tools/conform nightly report (status %d): %s" % (done.returncode, done.stderr[-2000:]))
@@ -77,42 +91,67 @@ def main():
     if sys.argv[1:] == ["--due"]:
         print("due" if due() else "not due")
         return 0
-    if len(sys.argv) != 2 or not re.match(r"\d{4}-\d{2}-\d{2}\Z", sys.argv[1]):
-        sys.exit("usage: tools/nightly <YYYY-MM-DD> | --due")
-    item = "nightly-" + sys.argv[1]
+    selected = None
+    usage = "usage: tools/nightly <YYYY-MM-DD> | --confirm <Module>/<Area>[,...] | --due"
+    if len(sys.argv) == 3 and sys.argv[1] == "--confirm":
+        areas = sys.argv[2].split(",")
+        if not all(AREA.fullmatch(area) for area in areas) or len({area.casefold() for area in areas}) != len(areas):
+            sys.exit(usage)
+        selected = ",".join(sorted(areas))
+        stamp = datetime.now(timezone.utc).date().isoformat()
+    elif len(sys.argv) == 2:
+        stamp = sys.argv[1]
+        try:
+            if date.fromisoformat(stamp).isoformat() != stamp:
+                raise ValueError
+        except ValueError:
+            sys.exit(usage)
+    else:
+        sys.exit(usage)
+    suffix = stamp
+    if selected is not None:
+        suffix += "-confirm-" + hashlib.sha256(selected.encode()).hexdigest()[:12]
+    item = "nightly-" + suffix
+    if selected is not None:
+        item += "-" + uuid.uuid4().hex[:12]
     wt = subprocess.check_output([os.path.join(ROOT, "harness", "item"), "start", item], text=True).strip()
     try:
         commit = git("rev-parse", "HEAD", where=wt)
-        regressed, varying = conform(wt)
-        for path in RECORD:
-            with open(os.path.join(wt, path), "rb") as source, open(os.path.join(ROOT, path), "wb") as target:
-                target.write(source.read())
+        if commit != git("rev-parse", "refs/heads/main") or git("status", "--porcelain", where=wt):
+            sys.exit("nightly: the worktree must be clean and at main's tip")
+        regressed, varying = conform(wt, selected)
         paths = list(RECORD)
         good = git("rev-parse", "--short", "-q", "--verify", "nightly-good^{commit}", ok=(0, 1))
         if regressed:
-            line = "- [ ] fix nightly/regression-%s -- probes that passed at `%s` fail at `%s` in %s (holdout failures are counted by area): find the cause among the commits `%s..%s` and fix it" % (
-                sys.argv[1], good or "the last nightly", commit[:8], ", ".join("`%s`" % area for area in regressed), good or "", commit[:8])
-            with open(os.path.join(ROOT, "BACKLOG.md")) as f:
+            repair = "- [ ] fix nightly/regression-%s -- " % suffix
+            line = repair + "probes that passed at `%s` fail at `%s` in %s (holdout failures are counted by area): find the cause among the commits `%s..%s` and fix it" % (
+                good or "the last nightly", commit[:8], ", ".join("`%s`" % area for area in regressed), good or "", commit[:8])
+            with open(os.path.join(wt, "BACKLOG.md")) as f:
                 lines = f.read().split("\n")
+            lines = [text for text in lines if not text.startswith(repair)]
             first = next((index for index, text in enumerate(lines) if text.startswith("- [")), len(lines))
-            with open(os.path.join(ROOT, "BACKLOG.md"), "w") as f:
+            with open(os.path.join(wt, "BACKLOG.md"), "w") as f:
                 f.write("\n".join(lines[:first] + [line] + lines[first:]))
             paths.append("BACKLOG.md")
-        subprocess.run([os.path.join(ROOT, "tools", "readme-status")], cwd=ROOT, check=True)  # README's block follows STATUS.json
+        subprocess.run([os.path.join(wt, "tools", "readme-status")], cwd=wt, check=True)  # README's block follows STATUS.json
         paths.append("README.md")
-        with open(os.path.join(ROOT, "BACKLOG.md")) as f:
+        with open(os.path.join(wt, "BACKLOG.md")) as f:
             done = re.findall(r"M(\d+)", next((line for line in f if line.startswith("## Completed milestones:")), ""))
         number = max(map(int, done), default=-1) + 1
-        subject = f"[M{number}][nightly] Record the full run of {sys.argv[1]}"
+        action = "Record the full run" if selected is None else "Record probe confirmation"
+        module = "nightly" if selected is None else "nightly-confirm"
+        subject = f"[M{number}][{module}] {action} of {stamp}"
         if len(subject) > 72:
-            subject = f"[M0][nightly] Record the full run of {sys.argv[1]}"
-        message = "%s\n\nNightly date: %s\nMilestone: M%d\nEvery public and holdout probe ran on %s. %s" % (
-            subject, sys.argv[1], number, commit[:8],
-            "Listed probes regressed in %s; their lines are removed and a fix item heads the backlog." % ", ".join(regressed) if regressed else "No listed probe regressed.")
-        if subprocess.run([os.path.join(ROOT, "harness", "commit-main")] + paths + ["-m", message], cwd=ROOT).returncode != 0:
+            subject = f"[M0][{module}] {action} of {stamp}"
+        coverage = "Every public and holdout probe" if selected is None else "Public and holdout probes of " + selected
+        message = "%s\n\nNightly date: %s\nMilestone: M%d\n%s ran on %s. %s" % (
+            subject, stamp, number, coverage, commit[:8],
+            "Listed probes regressed in %s and a fix item heads the backlog." % ", ".join(regressed) if regressed else "No listed probe regressed.")
+        if subprocess.run([os.path.join(ROOT, "harness", "commit-main"), "--from-nightly", wt] + paths + ["-m", message],
+                          cwd=ROOT, stdout=subprocess.PIPE).returncode != 0:
             sys.exit("nightly: harness/commit-main failed")
-        if not regressed:
-            subprocess.run(["git", "-C", ROOT, "tag", "-f", "-a", "-m", "nightly " + sys.argv[1], "nightly-good", commit], check=True, capture_output=True)
+        if not regressed and selected is None:
+            subprocess.run(["git", "-C", ROOT, "tag", "-f", "-a", "-m", "nightly " + stamp, "nightly-good", commit], check=True, capture_output=True)
         subprocess.run([os.path.join(ROOT, "harness", "push-main")], cwd=ROOT, capture_output=True, check=True)
     finally:
         subprocess.run([os.path.join(ROOT, "harness", "item"), "abandon", item], cwd=ROOT, check=True)

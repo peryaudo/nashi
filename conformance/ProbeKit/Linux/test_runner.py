@@ -1536,6 +1536,26 @@ class Scope(RunnerCase):
         with open(marked) as f:
             self.assertEqual(f.read(), "earlier")
 
+    def test_confirmation_runs_only_selected_areas_five_times_from_one_build(self):
+        public = "Mod/Area/fine"
+        held = "Else/Area/held"
+        for identifier, secret in ((public, False), (held, True), ("Mod/Other/outside", False)):
+            self.tree.probe(identifier, held=secret)
+        host = self.tree.new_runner()
+        host.requested_areas = {"Mod/Area", "Else/Area"}
+        host.repetitions = 5
+        session = host.run(kinds=(runner.PUBLIC, runner.HOLDOUT))
+        self.addCleanup(session.close)
+        self.assertEqual(len(self.tree.gateway_calls()), 1)
+        launched = [line.split(" ")[1] for launch in self.tree.launches() for line in launch["plan"]
+                    if line.startswith("probe ") and "SelfTest" not in line]
+        self.assertEqual(launched, sorted([public, held]) * 5)
+        self.assertEqual(len(session.repetitions), 4)
+        for directory in (session.results,) + session.repetitions:
+            for result in (public, "_holdout/" + held):
+                with open(os.path.join(directory, result + ".json")) as f:
+                    self.assertEqual(json.load(f)["probe"], result.removeprefix("_holdout/"))
+
     def test_a_run_twice_gives_the_same_results(self):
         self.tree.probe("Mod/Area/fine")
         self.tree.probe("Mod/Area/traps", "trap")

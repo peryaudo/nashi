@@ -56,32 +56,37 @@ class Record(Case):
         self.assertEqual(kinds, (PUBLIC, HOLDOUT))
         self.calls.append((host.kind, prefix))
         areas = set()
-        for (kind, name), outcomes in self.script.items():
-            area = name.rsplit("/", 1)[0]
-            if (host.kind == "target") != (area in getattr(host, "listed", ())) or prefix not in (None, area):
-                continue
-            areas.add(area)
-            value = next(outcomes)
-            path = self.tree.result_path(name, kind)
-            if value == "-":
-                os.unlink(path)
-            else:
-                self.tree.document(path, name, kind, status="ok", records=records(1 if value == "P" else 2))
+        result_dirs = [self.tree.results] + [self.tree.path("observations", str(i)) for i in range(1, host.repetitions)]
+        for results in result_dirs:
+            for (kind, name), outcomes in self.script.items():
+                area = name.rsplit("/", 1)[0]
+                if ((host.kind == "target") != (area in getattr(host, "listed", ()))
+                        or prefix not in (None, area) or (host.requested_areas and area not in host.requested_areas)):
+                    continue
+                areas.add(area)
+                value = next(outcomes)
+                path = os.path.join(results, os.path.relpath(self.tree.result_path(name, kind), self.tree.results))
+                if value == "-":
+                    if os.path.exists(path):
+                        os.unlink(path)
+                else:
+                    self.tree.document(path, name, kind, status="ok", records=records(1 if value == "P" else 2))
         host.wrote = frozenset(areas)
-        return self.runner.Session(self.tree.results, None)
+        return self.runner.Session(self.tree.results, None, repetitions=tuple(result_dirs[1:]))
 
-    def conform(self):
+    def conform(self, *extra):
+        args = ARGS + list(extra)
         out, err = io.StringIO(), io.StringIO()
         with mock.patch.object(self.command, "HERE", self.tree.path("tools")), \
                 mock.patch.dict(os.environ, {self.runner.SESSION: "1" * 32, self.runner.SERIAL: "1"}), \
                 mock.patch.object(self.runner.Runner, "run", autospec=True, side_effect=self.launch), \
                 contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
-            status = self.command.main(ARGS)
+            status = self.command.main(args)
         self.assertNotIn(SECRET, out.getvalue() + err.getvalue())
-        return subprocess.CompletedProcess(["tools/conform", *ARGS], status, out.getvalue(), err.getvalue())
+        return subprocess.CompletedProcess(["tools/conform", *args], status, out.getvalue(), err.getvalue())
 
-    def decision(self, status=1):
-        done = self.conform()
+    def decision(self, status=1, *extra):
+        done = self.conform(*extra)
         self.assertEqual(done.returncode, status, done.stderr)
         report = json.loads(done.stdout)
         self.assertEqual(report["nightly"]["version"], 1)
@@ -106,7 +111,7 @@ class Record(Case):
         self.probe("M/C/" + SECRET, "PFP", True, HOLDOUT)
         self.probe("M/D/recovered", "FPP", True)
         self.assertEqual(self.decision(), {"version": 1, "regressed": ["M/A"], "varying": ["M/A", "M/C", "M/D"]})
-        self.assertEqual(self.tree.listed(), ["M/A/steady", "T/B/fine"])
+        self.assertEqual(self.tree.listed(), ["M/A/broken", "M/A/steady", "T/B/fine"])
         self.assertEqual(self.tree.listed(HOLDOUT), [])
         self.assertEqual(self.tree.status()["modules"]["M"]["areas"]["D"]["public"]["fail"], 1)
 
@@ -120,20 +125,71 @@ class Record(Case):
         counts = self.tree.status()["modules"]["M"]["areas"]["C"]["public"]
         self.assertEqual((counts["total"], counts["no_golden"]), (2, 2))
 
-    def test_target_failures_get_one_retry_and_only_a_confirmed_loss_regresses(self):
+    def test_target_retry_moves_mixed_probe_and_keeps_the_confirmed_regression(self):
         self.probe("T/B/fine", "PP")
         self.probe("T/B/recovers", "FP", True)
         self.probe("T/B/" + SECRET, "FF", True, HOLDOUT)
-        self.assertEqual(self.decision(), {"version": 1, "regressed": ["T/B"], "varying": []})
-        self.assertEqual(self.calls, [("toolchain", None), ("target", None), ("target", "T/B")])
-        self.assertEqual(self.tree.listed(), ["T/B/fine", "T/B/recovers"])
-        self.assertEqual(self.tree.listed(HOLDOUT), [])
-
-    def test_a_target_failure_that_recovers_stays_listed_without_a_regression(self):
-        self.probe("T/B/fine", "FP", True)
-        self.assertEqual(self.decision(), {"version": 1, "regressed": [], "varying": []})
+        self.assertEqual(self.decision(), {"version": 1, "regressed": ["T/B"], "varying": ["T/B"]})
         self.assertEqual(self.calls, [("toolchain", None), ("target", None), ("target", "T/B")])
         self.assertEqual(self.tree.listed(), ["T/B/fine"])
+        self.assertEqual(self.tree.listed(HOLDOUT), ["T/B/" + SECRET])
+        self.assertEqual(self.varying(PUBLIC), {"T/B/recovers": (1, 1)})
+
+    def test_a_target_failure_that_recovers_varies_without_a_regression(self):
+        self.probe("T/B/fine", "FP", True)
+        self.assertEqual(self.decision(), {"version": 1, "regressed": [], "varying": ["T/B"]})
+        self.assertEqual(self.calls, [("toolchain", None), ("target", None), ("target", "T/B")])
+        self.assertEqual(self.tree.listed(), [])
+        self.assertEqual(self.varying(PUBLIC), {"T/B/fine": (1, 1)})
+
+    def varying(self, kind):
+        lines = self.command.judge.varying_lists(self.tree.root)[kind]
+        return {name: tuple(map(int, line.split()[2:])) for name, line in lines.items()}
+
+    def test_confirm_moves_mixed_probes_and_keeps_a_steady_regression(self):
+        self.probe("T/B/fine", "PPPPP")
+        self.probe("T/B/mixed", "FPPFP", True)
+        self.probe("T/B/broken", "FFFFF", True)
+        self.probe("M/A/visible", "PPPFF", True)
+        self.probe("M/A/" + SECRET, "PPFFP", True, HOLDOUT)
+        self.probe("N/C/untouched", "", True)
+        decision = self.decision(1, "--confirm", "M/A,T/B")
+        self.assertEqual(decision, {"version": 1, "regressed": ["T/B"], "varying": ["M/A", "T/B"]})
+        self.assertEqual(self.calls, [("toolchain", None), ("target", None)])
+        self.assertEqual(self.tree.listed(), ["N/C/untouched", "T/B/broken", "T/B/fine"])
+        self.assertEqual(self.tree.listed(HOLDOUT), [])
+        self.assertEqual(self.varying(PUBLIC), {"M/A/visible": (3, 2), "T/B/mixed": (3, 2)})
+        self.assertEqual(self.varying(HOLDOUT), {"M/A/" + SECRET: (3, 2)})
+        self.assertEqual(self.tree.status()["modules"]["T"]["areas"]["B"]["public"]["total"], 3)
+        self.tree.document(self.tree.result_path("N/C/untouched", PUBLIC), "N/C/untouched", PUBLIC, status="ok", records=records(1))
+        ratchet = self.command.judge.run(self.tree.root, mode="ratchet", results_dir=self.tree.results)
+        self.assertEqual([entry["id"] for entry in ratchet.ratchet], ["T/B/broken"])
+
+    def test_only_an_entire_later_confirmation_restores_the_line(self):
+        self.probe("T/B/fine", "PPFPPPPPPPPPPPFPPPPP", True)
+        self.decision(0, "--confirm", "T/B")
+        self.assertEqual(self.tree.listed(), [])
+        self.command.judge.run(self.tree.root, prefix="T/B", results_dir=self.tree.results)
+        self.assertEqual(self.tree.listed(), [])
+        self.decision(0, "--confirm", "T/B")
+        self.assertEqual(self.tree.listed(), ["T/B/fine"])
+        self.assertEqual(self.varying(PUBLIC), {})
+        self.decision(0, "--confirm", "T/B")
+        self.assertEqual(self.tree.listed(), [])
+        self.assertEqual(self.varying(PUBLIC), {"T/B/fine": (4, 1)})
+        self.script[PUBLIC, "T/B/fine"] = iter("PPFPP")
+        self.decision(0, "--confirm", "T/B")
+        self.assertEqual(self.tree.listed(), [])
+        self.assertEqual(self.varying(PUBLIC), {"T/B/fine": (4, 1)})
+
+    def test_full_nightly_rechecks_a_varying_target_probe_even_if_it_passed_at_first(self):
+        self.probe("T/B/fine", "FPPP", True)
+        self.decision()
+        self.assertEqual(self.tree.listed(), [])
+        self.decision(0)
+        self.assertEqual(self.tree.listed(), ["T/B/fine"])
+        self.assertEqual(self.varying(PUBLIC), {})
+        self.assertEqual(self.calls.count(("target", "T/B")), 2)
 
     def test_empty_target_list_and_a_second_nightly_use_three_fresh_runs_each_time(self):
         self.tree.write(self.tree.path("conformance", "TARGET_AREAS.txt"), "# no areas\n")
@@ -178,19 +234,20 @@ class Record(Case):
         self.assertEqual(self.tree.listed(), [])
         self.assertEqual(self.tree.listed(HOLDOUT), ["M/A/" + SECRET])
 
-    def run_nightly(self, completed=None):
-        done = self.conform()
+    def run_nightly(self, completed=None, selected=None):
+        done = self.conform(*(["--confirm", selected] if selected else []))
+        argv = ["nightly", "--confirm", selected] if selected else ["nightly", "2026-12-12"]
         command = nightly()
         out = io.StringIO()
         run = subprocess.run
         with tempfile.TemporaryDirectory() as root, mock.patch.object(command, "ROOT", root), \
-                mock.patch.object(command, "subprocess") as process, mock.patch.object(command, "git", return_value="123456789"), \
-                mock.patch.object(sys, "argv", ["nightly", "2026-12-12"]), contextlib.redirect_stdout(out):
+                mock.patch.object(command, "subprocess") as process, mock.patch.object(command, "git", side_effect=lambda action, *a, **kw: "" if action == "status" else "123456789"), \
+                mock.patch.object(sys, "argv", argv), contextlib.redirect_stdout(out):
             for path in command.RECORD:
                 os.makedirs(os.path.dirname(os.path.join(root, path)), exist_ok=True)
             backlog = os.path.join(root, "BACKLOG.md")
             header = "" if completed is None else f"## Completed milestones: M{completed}\n"
-            self.tree.write(backlog, header + "- [ ] existing\n")
+            self.tree.write(self.tree.path("BACKLOG.md"), header + "- [ ] existing\n")
 
             def git(*args):
                 return run(["git", *args], cwd=root, env=git_env(root), check=True,
@@ -205,15 +262,25 @@ class Record(Case):
             def run_step(args, **kwargs):
                 if args == done.args:
                     return done
-                if completed is not None and args[0] == os.path.join(root, "harness", "commit-main"):
-                    git("add", "--", "BACKLOG.md")
-                    git("commit", "-qm", args[-1], "--", "BACKLOG.md")
+                if args[0] == os.path.join(root, "harness", "commit-main"):
+                    self.assertEqual(args[1:3], ["--from-nightly", self.tree.root])
+                    for path in command.RECORD:
+                        shutil.copyfile(self.tree.path(path), os.path.join(root, path))
+                    shutil.copyfile(self.tree.path("BACKLOG.md"), backlog)
+                    if completed is not None:
+                        git("add", "--", "BACKLOG.md")
+                        git("commit", "-qm", args[-1], "--", "BACKLOG.md")
                 return subprocess.CompletedProcess(args, 0)
 
             process.check_output.return_value = self.tree.root
             process.run.side_effect = run_step
             self.assertEqual(command.main(), 0)
             process.run.assert_any_call(done.args, cwd=self.tree.root, capture_output=True, text=True)
+            commits = [call.args[0] for call in process.run.call_args_list if call.args[0][0] == os.path.join(root, "harness", "commit-main")]
+            self.assertEqual(len(commits), 1)
+            self.assertEqual(commits[0][3:3 + len(command.RECORD)], command.RECORD)
+            if selected:
+                self.assertFalse(any("tag" in call.args[0] for call in process.run.call_args_list))
             if completed is not None:
                 subject = git("log", "-1", "--format=%s").rstrip("\n")
                 self.assertEqual(subject, "[M0][nightly] Record the full run of 2026-12-12")
@@ -235,6 +302,16 @@ class Record(Case):
         self.assertEqual(result, {"status": "clean", "item": "nightly-2026-12-12", "commit": "12345678", "areas": [], "varying": ["M/A"]})
         self.assertEqual(lines, ["- [ ] existing"])
         self.assertEqual(self.tree.listed(HOLDOUT), [])
+
+    def test_nightly_confirm_commits_a_holdout_variation_without_naming_it(self):
+        self.probe("M/A/" + SECRET, "PPPFF", True, HOLDOUT)
+        result, lines = self.run_nightly(selected="M/A")
+        self.assertEqual((result["status"], result["areas"], result["varying"]), ("clean", [], ["M/A"]))
+        self.assertEqual(lines, ["- [ ] existing"])
+        self.assertEqual(self.tree.listed(), [])
+        self.assertEqual(self.varying(PUBLIC), {})
+        self.assertEqual(self.tree.listed(HOLDOUT), [])
+        self.assertEqual(self.varying(HOLDOUT), {"M/A/" + SECRET: (3, 2)})
 
     def test_nightly_queues_only_the_regression(self):
         self.probe("M/A/mixed", "FPF", True)

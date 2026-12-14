@@ -678,8 +678,9 @@ class Session:
     """A finished run. The lock is held until `close`, so that the results are judged as this
     run left them."""
 
-    def __init__(self, results, lock, left_out=frozenset()):
+    def __init__(self, results, lock, left_out=frozenset(), repetitions=()):
         self.results = results
+        self.repetitions = repetitions
         # The ids of the probes of the build that do not compile, of both sets when both were
         # built. They may name holdout probes: nothing prints them.
         self.left_out = frozenset(left_out)
@@ -692,6 +693,8 @@ class Session:
 
 
 class Runner:
+    repetitions = 1
+    requested_areas = frozenset()
     launch_allowance = 30.0
     self_timeout = 0.3
     # The time each of the other probes of the self-check may run, whatever --timeout says.
@@ -1791,7 +1794,9 @@ class Runner:
             build), beside what other builds found of it that still holds for them."""
             alone, whole = keys(probe)
             earlier = (kept.get(probe.id) or carried.get(probe.id) or (None, None))[1]
-            return found_also(earlier, found_under(alone, scope) if placed else whole, alone, whole, scope)
+            # A confirmation can stage a union of areas that no single filter describes.
+            finding = found_under(alone, scope) if placed and not self.requested_areas else whole
+            return found_also(earlier, finding, alone, whole, scope)
 
         def keep(left):
             # The entries still to be staged once stay in the list, marked: the signatures
@@ -1827,7 +1832,7 @@ class Runner:
         excluded = {identifier: entry for identifier, entry in kept.items() if identifier not in trusted}
         # What a run of this or another worktree found not to compile with the source each
         # probe has now is tried as `pending` is, and the list of this worktree keeps none of it.
-        shared = self.shared_record()
+        shared = None if self.requested_areas else self.shared_record()
         known = shared.known() if shared is not None else {}
         hinted = {probe.id for probe in probes if probe.digest in known.get(probe.id, ()) and probe.id not in kept and probe.id not in pending}
         if hinted:
@@ -2109,7 +2114,7 @@ class Runner:
             try:
                 self.forget_cpus()
                 results, left_out = self.settle(prefix, kinds, timeout, modules)
-                return Session(results, lock, left_out)
+                return Session(results, lock, left_out, self.repeated_results())
             finally:
                 self.unstage()
                 if self.cpus is not None:
@@ -2353,6 +2358,12 @@ class Runner:
         finally:
             pool.leave()
 
+    def repeated_results(self):
+        return tuple(os.path.join(self.results, "run-%d" % number) for number in range(2, self.repetitions + 1))
+
+    def requested(self, probe):
+        return not self.requested_areas or "/".join(probe.id.split("/")[:2]) in self.requested_areas
+
     def settle(self, prefix, kinds, timeout, modules=None):
         """The run itself, under the lock. Returns the directory of the results to judge and
         the ids of the probes the build left out."""
@@ -2366,11 +2377,16 @@ class Runner:
             self.forget_session()
             self.empty(self.sealed_parts + ("launch",))
             self.empty(self.work_parts + ("self-check",))
+        repetitions = self.repeated_results()
+        if repetitions and session is not None:
+            raise Stop(UNUSABLE, "repeated observations require a fresh runner session")
+        for base in repetitions:
+            self.own(tuple(os.path.relpath(base, self.root).split(os.sep)))
         timezone = self.pin()
         classes = self.public_classes()
         probes = self.discover()
         own = self.own_probes()
-        selected = [probe for probe in probes if matches(probe.id, prefix) and (HOLDOUT if probe.holdout else PUBLIC) in kinds
+        selected = [probe for probe in probes if self.requested(probe) and matches(probe.id, prefix) and (HOLDOUT if probe.holdout else PUBLIC) in kinds
                     and (modules is None or module_of(probe.id) in modules)]
         if session is not None:
             key = self.session_key(probes, own, kinds, timeout, timezone, classes)
@@ -2385,7 +2401,7 @@ class Runner:
             self.empty(self.work_parts + ("self-check",))
         # A result of an earlier run never outlives the run that was to replace it.
         for probe in selected:
-            for base in self.bases(probe):
+            for base in self.bases(probe) + repetitions:
                 path = self.result_path(base, probe, create=False)
                 if path is not None:
                     os.unlink(path)
@@ -2393,7 +2409,7 @@ class Runner:
         # hands it the probes under the filter: a probe is one file that needs no other probe.
         # With modules the build is of every probe (README.md, "Modules").
         scope = prefix if modules is None else None
-        built = [probe for probe in probes if (not probe.holdout or HOLDOUT in kinds) and matches(probe.id, scope)]
+        built = [probe for probe in probes if self.requested(probe) and (not probe.holdout or HOLDOUT in kinds) and matches(probe.id, scope)]
         chosen = {probe.id for probe in selected}
         parts = self.parts(built, scope)
         self.parts_probes, self.parts_left_out = len(built), 0
@@ -2417,13 +2433,19 @@ class Runner:
                 # place of whatever an earlier run left for them.
                 more = [probe for probe in part if probe.id in left and probe.id not in chosen and matches(probe.id, prefix)]
                 mine += more
-            for probe in mine:
-                if probe.id in left:
-                    probe.settle("build_error", left[probe.id])
-            runner.launch([probe for probe in mine if probe.status is None], token, timeout, timezone, classes)
+            repeated = []
+            for base in (None,) + repetitions:
+                attempt = mine if base is None else [copy.copy(probe) for probe in mine]
+                for probe in attempt:
+                    probe.settle(None)
+                    if probe.id in left:
+                        probe.settle("build_error", left[probe.id])
+                runner.launch([probe for probe in attempt if probe.status is None], token, timeout, timezone, classes)
+                if base is not None:
+                    repeated.append((base, attempt))
             with self.budget.lock:
                 self.timing["runs"] += time.monotonic() - ran
-            return left, more
+            return left, more, repeated
 
         # A run of one part has nothing to run beside it, unless it shares a pool with the run of
         # the other build (tools/conform), whose builds must not meet the worktree's stages.
@@ -2432,7 +2454,7 @@ class Runner:
             done = self.at_once_parts(parts, own, probes, part_of)
         else:
             done = [part_of(self, area, part, own) for area, part in parts]
-        for left, more in done:
+        for left, more, _ in done:
             excluded.update(left)
             selected += more
         # Counts and seconds only: a line of standard error names no probe (R56).
@@ -2447,6 +2469,10 @@ class Runner:
         for probe in selected:
             for base in self.bases(probe):
                 self.replace(self.result_path(base, probe, create=True), probe.result_document())
+        for _, _, repeated in done:
+            for base, attempt in repeated:
+                for probe in attempt:
+                    self.replace(self.result_path(base, probe, create=True), probe.result_document())
         if session is not None:
             kept = {"format": SESSION_FORMAT, "session": session, "key": key, "prefix": prefix, "modules": None if modules is None else sorted(modules),
                     "left_out": sorted(excluded)}

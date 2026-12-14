@@ -5,6 +5,7 @@ Finds the probes, classifies each as PASS / FAIL / NO_GOLDEN / QUARANTINED / TRA
 conformance/STATUS.json and the lists of passing probes, and evaluates the ratchet and the
 merge gate. The layout and the document formats are described in tools/comparator/README.md.
 """
+from datetime import date, datetime, timezone
 import errno
 import fcntl
 import hashlib
@@ -25,6 +26,7 @@ PUBLIC, HOLDOUT = "public", "holdout"
 PROBE_DIRS = {PUBLIC: ("conformance", "probes"), HOLDOUT: ("conformance", "holdout")}
 GOLDEN_DIRS = {PUBLIC: ("conformance", "goldens"), HOLDOUT: ("conformance", "goldens", "_holdout")}
 PASSING_FILES = {PUBLIC: ("conformance", "PASSING.txt"), HOLDOUT: ("conformance", "goldens", "_holdout", "PASSING.txt")}
+VARYING_FILES = {kind: parts[:-1] + ("VARYING.txt",) for kind, parts in PASSING_FILES.items()}
 RESULT_DIRS = {PUBLIC: (), HOLDOUT: ("_holdout",)}
 QUARANTINE_FILE = ("conformance", "quarantine.txt")
 # The quarantine lines of holdout probes, which the oracle writes there and never into
@@ -49,9 +51,9 @@ AREA = re.compile(r"%s/%s\Z" % (LEADING, LEADING))
 SHA256 = re.compile(r"[0-9a-f]{64}")
 # The names the comparator reads in each directory; another spelling of one is an error.
 FIXED_NAMES = {
-    ("conformance",): ("probes", "holdout", "goldens", "quarantine.txt", "PASSING.txt", "STATUS.json"),
+    ("conformance",): ("probes", "holdout", "goldens", "quarantine.txt", "PASSING.txt", "STATUS.json", "VARYING.txt"),
     ("conformance", "goldens"): ("_holdout",),
-    ("conformance", "goldens", "_holdout"): ("PASSING.txt", "quarantine.txt"),
+    ("conformance", "goldens", "_holdout"): ("PASSING.txt", "quarantine.txt", "VARYING.txt"),
 }
 OVERFIT_POINTS = 10
 # No document or list the comparator reads comes near this size; a larger file is not read.
@@ -64,6 +66,13 @@ class ConformError(Exception):
 
 class DiscardFailed(Exception):
     """A discard that was not refused could not be carried through; running it again continues."""
+
+
+def confirm_areas(text):
+    areas = text.split(",")
+    if not all(AREA.fullmatch(area) for area in areas) or len({area.casefold() for area in areas}) != len(areas):
+        raise ValueError("expected distinct Module/Area names separated by commas")
+    return tuple(areas)
 
 
 def area_of(probe_id):
@@ -255,6 +264,36 @@ def parse_id_list(text, label, secret):
             raise ConformError("%s:%d:%s is listed twice" % (label, number, shown))
         ids.add(words[0])
     return ids
+
+
+def varying_lists(root):
+    """Read the nightly's evidence of mixed outcomes, with no holdout IDs in diagnostics."""
+    lists = {}
+    for kind, parts in VARYING_FILES.items():
+        label = "/".join(parts)
+        try:
+            content = read_text(root, parts)
+        except (OSError, ValueError) as error:
+            raise ConformError("%s cannot be read: %s" % (label, getattr(error, "strerror", None) or error))
+        lines = {}
+        if content:
+            if not content.endswith("\n"):
+                raise ConformError("%s: missing final newline" % label)
+            for number, line in enumerate(content[:-1].split("\n"), 1):
+                words = line.split(" ")
+                try:
+                    if (len(words) != 4 or not PROBE_ID.fullmatch(words[0]) or words[0] in lines
+                            or date.fromisoformat(words[1]).isoformat() != words[1]
+                            or not all(re.fullmatch(r"[1-4]", count) for count in words[2:])
+                            or sum(map(int, words[2:])) > 5):
+                        raise ValueError
+                except ValueError:
+                    raise ConformError("%s:%d: invalid or duplicate varying probe entry" % (label, number))
+                lines[words[0]] = line
+        lists[kind] = lines
+    if lists[PUBLIC].keys() & lists[HOLDOUT].keys():
+        raise ConformError("the varying lists contain the same probe in both sets")
+    return lists
 
 
 def quarantine_lists(root, secret=False):
@@ -708,6 +747,8 @@ def run(root, prefix=None, holdout=False, results_dir=None, mode="plain", write=
     # The ratchet needs no probe tree: a listed probe that cannot be found violates it.
     probes = probe_sets(root, required=mode != "ratchet")
     listed = passing_lists(root, status)
+    if mode != "ratchet":
+        varying_lists(root)
     sets = [PUBLIC, HOLDOUT] if holdout or mode == "ratchet" else [PUBLIC]
     report = Report()
     report.baseline = baseline
@@ -828,82 +869,132 @@ def observed_probe(root, kind, probe_id, quarantine, results_dir):
     return result, details
 
 
-def rebaseline(root, listed, launch):
-    """ADR-0104. Keep the full run for STATUS.json. Decide both lists against the
-    original record, after every confirmation has run in the same worktree."""
+def rebaseline(root, listed, launch, requested=()):
+    """Record the first observation in STATUS.json and use all observations for list decisions."""
     sets = (PUBLIC, HOLDOUT)
-    session = launch()
-    try:
-        report = run(root, holdout=True, results_dir=session.results, write=False, require_observed=True)
-        report.target_areas = getattr(session, "target_areas", frozenset())
-    finally:
-        session.close()
-
+    check_layout(root)
     probes = probe_sets(root)
     quarantine = read_quarantine(root)
     before = passing_lists(root, read_status(root))
-    ever = {(e["set"], e["id"]) for e in report.entries if e["result"] == PASS}
-    always = ever.copy()
+    previous = varying_lists(root)
+    known_areas = {area_of(i) for ids in probes.values() for i in ids}
+    if set(requested) - known_areas:
+        raise ConformError("no probes in: " + ", ".join(sorted(set(requested) - known_areas)))
+    outcomes = {}
+    report = Report()
+    target = set()
 
-    def confirm(areas, **options):
-        session = launch(**options)
+    def observe(kind, probe_id, result):
+        outcomes.setdefault((kind, probe_id), []).append(result)
+
+    def first(results, prefix, target_areas):
+        judged = run(root, prefix=prefix, holdout=True, results_dir=results, write=False, require_observed=True)
+        report.entries.extend(judged.entries)
+        report.areas.update(judged.areas)
+        report.ratchet.extend(judged.ratchet)
+        report.overfit.extend(judged.overfit)
+        report.problems.extend(judged.problems)
+        report.listed = judged.listed
+        target.update(target_areas)
+        for entry in judged.entries:
+            observe(entry["set"], entry["id"], entry["result"])
+
+    def more(results, areas):
+        for kind in sets:
+            for probe_id in probes[kind]:
+                if area_of(probe_id) in areas:
+                    result, _ = observed_probe(root, kind, probe_id, quarantine, results)
+                    observe(kind, probe_id, result)
+
+    if requested:
+        session = launch(areas=requested, repetitions=5)
         try:
-            for kind in sets:
-                for probe_id in probes[kind]:
-                    if area_of(probe_id) not in areas:
-                        continue
-                    result, _ = observed_probe(root, kind, probe_id, quarantine, session.results)
-                    if result == PASS:
-                        ever.add((kind, probe_id))
-                    else:
-                        always.discard((kind, probe_id))
+            if len(session.repetitions) != 4:
+                raise ConformError("confirmation did not produce five observations")
+            for area in requested:
+                first(session.results, area, getattr(session, "target_areas", ()))
+            for results in session.repetitions:
+                more(results, requested)
         finally:
             session.close()
+    else:
+        session = launch()
+        try:
+            first(session.results, None, getattr(session, "target_areas", ()))
+        finally:
+            session.close()
+        unlisted = set(report.areas) - listed
+        if unlisted:
+            for _ in range(2):
+                session = launch(toolchain_only=True)
+                try:
+                    more(session.results, unlisted)
+                finally:
+                    session.close()
+        retry = {area_of(v["id"]) for v in report.ratchet}
+        retry.update(area_of(i) for ids in previous.values() for i in ids)
+        for area in sorted(retry & listed & known_areas):
+            session = launch(prefix=area)
+            try:
+                more(session.results, {area})
+            finally:
+                session.close()
 
-    unlisted = set(report.areas) - listed
-    if unlisted:
-        for _ in range(2):
-            confirm(unlisted, toolchain_only=True)
-    for area in sorted({area_of(v["id"]) for v in report.ratchet} & listed):
-        confirm({area}, prefix=area)
+    excused = {i for i in quarantine if not requested or area_of(i) in requested}
+    passing = {kind: before[kind] - excused for kind in sets}
+    varying = {kind: previous[kind].copy() for kind in sets}
+    varied = set()
+    stamp = datetime.now(timezone.utc).date().isoformat()
+    for (kind, probe_id), results in outcomes.items():
+        passes = results.count(PASS)
+        fails = results.count(FAIL) + results.count(TRAP)
+        if passes and fails and (probe_id in before[kind] or probe_id in previous[kind]):
+            passing[kind].discard(probe_id)
+            varying[kind][probe_id] = f"{probe_id} {stamp} {passes} {fails}"
+            varied.add(area_of(probe_id))
+        elif passes == len(results) and (probe_id not in previous[kind] or passes > 1):
+            passing[kind].add(probe_id)
+            varying[kind].pop(probe_id, None)
+    regressed = {area_of(v["id"]) for v in report.ratchet
+                 if PASS not in outcomes.get((v["set"], v["id"]), ())}
+    report.target_areas = target
+    record(root, report, None, sets, quarantine, probes, target,
+           rebaseline=(before, previous, passing, varying), scope=requested)
+    return report, sorted(regressed), sorted(varied)
 
-    # A target probe that recovers on retry keeps its line. Off target only
-    # three passes earn or keep a line, even when the first run passed.
-    passing = always | {key for key in ever if area_of(key[1]) in listed}
-    varying = {area_of(i) for kind, i in ever - passing if i in before[kind]}
-    regressed = {area_of(v["id"]) for v in report.ratchet if (v["set"], v["id"]) not in ever}
-    record(root, report, None, sets, quarantine, probes, report.target_areas, rebaseline=(before, passing))
-    return report, sorted(regressed), sorted(varying)
 
-
-def record(root, report, prefix, sets, quarantine, probes, target_areas=frozenset(), *, rebaseline=None):
+def record(root, report, prefix, sets, quarantine, probes, target_areas=frozenset(), *, rebaseline=None, scope=()):
     """Bring the lists of passing probes and STATUS.json up to date with a plain run, whose
     results of the areas `target_areas` were written by the build for the Nashi target.
 
-    A list only grows by probes that pass; a listed probe that fails stays listed (that is the
-    ratchet), and only a quarantined probe leaves it, except when the nightly supplies
-    the original lists and confirmed passes of both sets. Every run writes the list of each set it
-    judged and then STATUS.json, so a STATUS.json without its lists means a list was removed.
-    Both are read again under the lock, so runs that overlap in one tree keep each other's work."""
+    The nightly supplies both sets' original lists and the decisions based on repeated
+    observations. Ordinary records add passing probes except those on the varying list.
+    Quarantined probes lose their passing lines. STATUS.json is written after the lists.
+    The lists are read again under the lock to detect intervening changes."""
     conformance = os.path.join(root, "conformance")
     lock = os.open(conformance, os.O_RDONLY)
     try:
         fcntl.flock(lock, fcntl.LOCK_EX)
         areas = read_status(root)
+        current_varying = varying_lists(root)
         if rebaseline is not None:
-            original, passing = rebaseline
+            original, previous, passing, varying = rebaseline
             if passing_lists(root, areas) != original:
                 raise ConformError("the lists of passing probes changed during the nightly run")
+            if current_varying != previous:
+                raise ConformError("the lists of varying probes changed during the nightly run")
         for kind in sets:
             if rebaseline is None:
                 before = read_id_list(root, PASSING_FILES[kind], secret=kind == HOLDOUT) or set()
-                after = (before | {e["id"] for e in report.entries if e["set"] == kind and e["result"] == PASS}) - quarantine
+                after = (before | {e["id"] for e in report.entries if e["set"] == kind and e["result"] == PASS}) - quarantine - current_varying[kind].keys()
             else:
-                after = {i for k, i in passing if k == kind} - quarantine
+                after = passing[kind]
+                write_atomically(os.path.join(root, *VARYING_FILES[kind]), "".join(varying[kind][i] + "\n" for i in sorted(varying[kind])))
             write_atomically(os.path.join(root, *PASSING_FILES[kind]), "".join(i + "\n" for i in sorted(after)))
         areas = areas or {}
         if prefix is None or len(prefix.split("/")) <= 2:
-            update_status(areas, report, prefix, sets, probes, target_areas)
+            for selected in scope or (prefix,):
+                update_status(areas, report, selected, sets, probes, target_areas)
         write_atomically(os.path.join(root, *STATUS_FILE), json.dumps(render_status(areas), indent=1, sort_keys=True) + "\n")
     finally:
         os.close(lock)

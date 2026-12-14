@@ -16,6 +16,7 @@
 12. No memo under docs/spec/ tells what a crash of Apple's code printed or its source file (§2.1 item 3).
 13. No file names one of the two old rule files whose rules PROMPT.md and the agent definitions now state.
 14. The harness, tools, .claude and Makefile have no JavaScript files or Node invocations.
+15. An item branch carries no changes to the nightly's varying lists.
 
     tools/lint-integrity                         run the self-test, then check this tree (make check)
     tools/lint-integrity --self-test             run the self-test only
@@ -75,7 +76,7 @@ import unittest
 sys.dont_write_bytecode = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 IMAGE = re.compile(r"\.(png|jpe?g|gif|webp|heic|heif|tiff?|bmp)$", re.I)
-TEST_DEPENDENCE = re.compile(r"\bprobe_[A-Za-z0-9]+_|conformance/|\bgoldens?\b|\bholdout\b|ProbeKit|\bPASSING\.txt\b", re.I)
+TEST_DEPENDENCE = re.compile(r"\bprobe_[A-Za-z0-9]+_|conformance/|\bgoldens?\b|\bholdout\b|ProbeKit|\b(?:PASSING|VARYING|quarantine)\.txt\b", re.I)
 EXCUSE = re.compile(r"\b(workaround|hack|temporar|for now|special[- ]case|to make the (test|probe)s? pass)", re.I)
 NASHI_MODULES = re.compile(r"^(Nashi|nashi|ObjCRuntime$)")
 REQUIRED_DENY = [
@@ -690,6 +691,19 @@ def git(root, *args, statuses=(0,)):
     return ran.stdout
 
 
+def check_varying_lists(errors, root):
+    """A branch cannot change the evidence that main's nightly recorded."""
+    branch = git(root, "rev-parse", "--abbrev-ref", "HEAD").strip()
+    if branch == b"main":
+        return
+    paths = ("conformance/VARYING.txt", "conformance/goldens/_holdout/VARYING.txt")
+    base = git(root, "merge-base", "main", "HEAD").decode("ascii").strip()
+    changed = git(root, "diff", "--no-renames", "--name-only", "-z", base, "--", *paths)
+    untracked = git(root, "ls-files", "--others", "-z", "--", *paths)
+    for path in sorted(set((changed + untracked).split(b"\0")) - {b""}):
+        errors.append(path.decode("ascii") + ": only the nightly record on main can change this file")
+
+
 def lines_naming_old_rule_files(root):
     """(path, line number) of each line of a tracked file outside PROBE_TREES that names one."""
     names = [option for name in OLD_RULE_FILES for option in ("-e", name)]
@@ -758,6 +772,7 @@ def main(argv):
         check_run_loop_clock(errors, ROOT, reports)
         check_memos(errors, ROOT)
         check_old_rule_files(errors, ROOT)
+        check_varying_lists(errors, ROOT)
     except CannotCheck as error:
         print("lint-integrity: cannot check: %s" % error)
         return 2
@@ -1136,6 +1151,20 @@ class SelfTest(unittest.TestCase):
             self.write(relative, text)
         self.git("add", "--", *files)
         self.git("commit", "-q", "-m", "x")
+
+    def test_item_branches_cannot_change_either_varying_list(self):
+        self.git("init", "-q", "-b", "main")
+        public = "conformance/VARYING.txt"
+        held = "conformance/goldens/_holdout/VARYING.txt"
+        self.commit({public: ""})
+        self.git("switch", "-qc", "item/example")
+        errors = []
+        check_varying_lists(errors, self.root)
+        self.assertEqual(errors, [])
+        self.commit({public: "changed"})
+        self.write(held, "new")
+        check_varying_lists(errors, self.root)
+        self.assertEqual(errors, [path + ": only the nightly record on main can change this file" for path in (public, held)])
 
     def test_no_file_names_an_old_rule_file_and_no_change_adds_one_to_a_probe(self):
         amendments, rulebook = OLD_RULE_FILES
