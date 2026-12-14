@@ -237,115 +237,111 @@ Left open under PROMPT.md §4.4 (a process item is queued only when a judge is w
 - 2026-12-12 `Foundation/NSSet` (judged against the toolchain's Foundation; found while landing `Foundation/PropertyListSources`, which does not touch it): five public probes with `NSNull` members change between PASS and FAIL from run to run of one tree under the pinned hash seed. Of six runs of `make conform FILTER=Foundation/NSSet` (230 to 234 FAIL), `c4_two_null` and `r6_set_with_null` failed in three, `l3_null_null`, `m1_add_null` and `w1_adding_null` in four. `c4_two_null`, `l3_null_null` and `m1_add_null` are listed in `conformance/PASSING.txt` since the nightly record of f0d4fc6a0, a pass by chance, so any landing that runs the area can fail on them (`RATCHET Foundation/NSSet/c4_two_null`, 2026-12-12) until the lines leave the list by a nightly record or by `tools/conform --retract-chance-passes` in an item that changes nothing under `Sources/` (ADR-0056 (b)). The goldens stand; no probe is to be changed for this.
 - 2026-12-13 `Foundation/UUID` (spec): `UUID.random(using:)` (iOS 26.4) is not declared by the SDK of the iOS 26.2 oracle, so neither its signature nor its behavior is observed; its compile probe `compile_random_using_guarded` names it on Darwin only when built by Swift 6.3 or later (Xcode 26.4), so the golden of Xcode 26.3 attests nothing about the signature; only an oracle pinned to the iOS 26.4 SDK or later can (`docs/spec/Foundation/UUID.md`, "Not probed").
 - 2026-12-13 `Foundation/KVO` (spec): the observer overrides of the collections (`NSArray.addObserver(_:toObjectsAt:forKeyPath:options:context:)` and its removal and plain-observer members, and the corresponding members of `NSOrderedSet` and `NSSet`) are not in `api-docs` or declared; they belong to the collection areas. The methods `willChange(_:valuesAt:forKey:)`/`didChange(_:valuesAt:forKey:)` cannot be overridden while `IndexSet` has no Objective-C bridge.
-- 2026-12-14 `Foundation/DateComponentsFormatter`: The simulator uses lunar day
-  names for some spell-out counts in Bengali, Kannada, Malayalam, Odia,
-  Telugu, Punjabi (Gurmukhi), and Urdu (`ur` and `ur_Aran` variants), and
-  different number words in Marathi. Nashi uses the pinned ICU spell-out
-  rules (the Text row of `PROMPT.md` §3 and ADR-0155).
-  The target run of `make conform FILTER=Foundation/DateComponentsFormatter`
-  reported 758 of 858 public probes passing. It reported number-word
-  differences in these 15 probes under `Foundation/DateComponentsFormatter`:
-  - `lists_locale_inventory_spellOut_00`
-  - `lists_locale_inventory_spellOut_01`
-  - `lists_locale_inventory_spellOut_02`
-  - `lists_locale_inventory_spellOut_04`
-  - `lists_locale_inventory_spellOut_05`
-  - `lists_locale_inventory_spellOut_10`
-  - `lists_locale_inventory_spellOut_11`
-  - `lists_locale_inventory_spellOut_16`
-  - `lists_locale_inventory_spellOut_17`
-  - `lists_locale_inventory_spellOut_18`
-  - `lists_locale_inventory_spellOut_21`
-  - `lists_locale_inventory_spellOut_22`
-  - `lists_locale_inventory_spellOut_23`
-  - `lists_locale_inventory_spellOut_24`
-  - `lists_locale_inventory_spellOut_25`
+- 2026-12-14 `Foundation/DateComponentsFormatter`: The target run of
+  `make conform FILTER=Foundation/DateComponentsFormatter` reported 760/858 public
+  probes passing and 98 failing with the vendored Apple ICU locale data.
+  Brief labels can differ in spacing when Apple's narrow pattern guides compaction
+  of the short label. Spell-out can inherit words in a different script from
+  Apple's rule bundle where the simulator uses digits or English words.
+  The following probes still differ in the listed styles and locales.
 
-  After removing the oracle-derived brief spacing table, the formatter uses
-  the pinned ICU narrow patterns to guide compaction of short unit labels.
-  The simulator differs on brief spacing in these 85 public probes:
-  - `lists_locale_inventory_00`
-  - `lists_locale_inventory_01`
-  - `lists_locale_inventory_02`
-  - `lists_locale_inventory_03`
-  - `lists_locale_inventory_04`
-  - `lists_locale_inventory_05`
-  - `lists_locale_inventory_06`
-  - `lists_locale_inventory_07`
-  - `lists_locale_inventory_08`
-  - `lists_locale_inventory_10`
-  - `lists_locale_inventory_11`
-  - `lists_locale_inventory_12`
-  - `lists_locale_inventory_14`
-  - `lists_locale_inventory_15`
-  - `lists_locale_inventory_21`
-  - `lists_locale_inventory_22`
-  - `lists_locale_inventory_27`
-  - `lists_locale_inventory_28`
-  - `lists_locale_inventory_29`
-  - `lists_locale_inventory_30`
-  - `lists_locale_inventory_31`
-  - `lists_locale_inventory_brief_01`
-  - `lists_locale_inventory_brief_02`
-  - `lists_locale_inventory_brief_03`
-  - `lists_locale_inventory_brief_04`
-  - `lists_locale_inventory_brief_05`
-  - `lists_locale_inventory_brief_06`
-  - `lists_locale_inventory_brief_07`
-  - `lists_locale_inventory_brief_08`
-  - `lists_locale_inventory_brief_11`
-  - `lists_locale_inventory_brief_12`
-  - `lists_locale_inventory_brief_21`
-  - `lists_locale_inventory_brief_22`
-  - `lists_locale_inventory_brief_27`
-  - `lists_locale_inventory_brief_28`
-  - `lists_locale_inventory_brief_29`
-  - `lists_locale_inventory_brief_30`
-  - `names_brief_languages_1`
-  - `names_brief_languages_2`
-  - `names_brief_languages_3`
-  - `names_brief_languages_4`
-  - `names_brief_languages_5`
-  - `names_brief_languages_6`
-  - `names_brief_locale_inventory_00`
-  - `names_brief_locale_inventory_01`
-  - `names_brief_locale_inventory_02`
-  - `names_brief_locale_inventory_03`
-  - `names_brief_locale_inventory_04`
-  - `names_brief_locale_inventory_05`
-  - `names_brief_locale_inventory_06`
-  - `names_brief_locale_inventory_07`
-  - `names_brief_locale_inventory_08`
-  - `names_brief_locale_inventory_09`
-  - `names_brief_locale_inventory_10`
-  - `names_brief_locale_inventory_11`
-  - `names_brief_locale_inventory_12`
-  - `names_brief_locale_inventory_13`
-  - `names_brief_locale_inventory_14`
-  - `names_brief_locale_inventory_15`
-  - `names_brief_locale_inventory_16`
-  - `names_brief_locale_inventory_17`
-  - `names_brief_locale_inventory_18`
-  - `names_brief_locale_inventory_19`
-  - `names_brief_locale_inventory_20`
-  - `names_brief_locale_inventory_21`
-  - `names_brief_locale_inventory_22`
-  - `names_brief_locale_inventory_23`
-  - `names_brief_locale_inventory_24`
-  - `names_brief_locale_inventory_25`
-  - `names_brief_locale_inventory_26`
-  - `names_brief_locale_inventory_27`
-  - `names_brief_locale_inventory_28`
-  - `names_brief_locale_inventory_29`
-  - `names_brief_locale_inventory_30`
-  - `names_brief_locale_inventory_31`
-  - `names_brief_spacing_arabic`
-  - `names_brief_spacing_filipino`
-  - `names_brief_spacing_hausa`
-  - `names_brief_spacing_irish`
-  - `names_brief_spacing_italian`
-  - `names_brief_spacing_kannada`
-  - `names_brief_spacing_locale_variants`
-  - `names_brief_spacing_tigrinya`
-  - `names_brief_spacing_welsh`
-  - `names_brief_spacing_zulu`
+  | Public probe | Style | Locale identifiers with differences |
+  | --- | --- | --- |
+  | `lists_locale_inventory_00` | `brief` | `ps_AF` |
+  | `lists_locale_inventory_01` | `brief` | `cy`, `ps_PK` |
+  | `lists_locale_inventory_02` | `brief` | `ar_SA`, `cy_GB` |
+  | `lists_locale_inventory_03` | `brief` | `ga` |
+  | `lists_locale_inventory_04` | `brief` | `ga_GB` |
+  | `lists_locale_inventory_05` | `brief` | `ga_IE` |
+  | `lists_locale_inventory_10` | `brief` | `or` |
+  | `lists_locale_inventory_11` | `brief` | `ceb`, `fil`, `or_IN` |
+  | `lists_locale_inventory_12` | `brief` | `ceb_PH`, `fil_PH` |
+  | `lists_locale_inventory_14` | `brief` | `zu` |
+  | `lists_locale_inventory_15` | `brief` | `zu_ZA` |
+  | `lists_locale_inventory_21` | `brief` | `kn` |
+  | `lists_locale_inventory_22` | `brief` | `kn_IN` |
+  | `lists_locale_inventory_27` | `brief` | `ha` |
+  | `lists_locale_inventory_28` | `brief` | `ha_GH` |
+  | `lists_locale_inventory_29` | `brief` | `ha_NE` |
+  | `lists_locale_inventory_30` | `brief` | `ha_NG` |
+  | `lists_locale_inventory_31` | `brief` | `ps` |
+  | `lists_locale_inventory_brief_01` | `brief` | `cy` |
+  | `lists_locale_inventory_brief_02` | `brief` | `ar_SA`, `cy_GB` |
+  | `lists_locale_inventory_brief_03` | `brief` | `ga` |
+  | `lists_locale_inventory_brief_04` | `brief` | `ga_GB` |
+  | `lists_locale_inventory_brief_05` | `brief` | `ga_IE` |
+  | `lists_locale_inventory_brief_11` | `brief` | `ceb`, `fil` |
+  | `lists_locale_inventory_brief_12` | `brief` | `ceb_PH`, `fil_PH` |
+  | `lists_locale_inventory_brief_21` | `brief` | `kn` |
+  | `lists_locale_inventory_brief_22` | `brief` | `kn_IN` |
+  | `lists_locale_inventory_brief_27` | `brief` | `ha` |
+  | `lists_locale_inventory_brief_28` | `brief` | `ha_GH` |
+  | `lists_locale_inventory_brief_29` | `brief` | `ha_NE` |
+  | `lists_locale_inventory_brief_30` | `brief` | `ha_NG` |
+  | `names_brief_languages_1` | `brief` | `ar`, `cy` |
+  | `names_brief_languages_2` | `brief` | `fil`, `ga`, `ha` |
+  | `names_brief_languages_3` | `brief` | `kn` |
+  | `names_brief_languages_4` | `brief` | `or`, `ps` |
+  | `names_brief_languages_5` | `brief` | `ti` |
+  | `names_brief_languages_6` | `brief` | `zu` |
+  | `names_brief_locale_inventory_00` | `brief` | `ar_PS`, `ps_AF` |
+  | `names_brief_locale_inventory_01` | `brief` | `ar_QA`, `cy`, `ps_PK`, `ti` |
+  | `names_brief_locale_inventory_02` | `brief` | `ar_SA`, `cy_GB`, `ti_ER` |
+  | `names_brief_locale_inventory_03` | `brief` | `ar_SD`, `ga`, `ti_ET` |
+  | `names_brief_locale_inventory_04` | `brief` | `ar_SO`, `ga_GB` |
+  | `names_brief_locale_inventory_05` | `brief` | `ar_SS`, `ga_IE` |
+  | `names_brief_locale_inventory_06` | `brief` | `ar_SY` |
+  | `names_brief_locale_inventory_07` | `brief` | `ar_TD` |
+  | `names_brief_locale_inventory_08` | `brief` | `ar_TN` |
+  | `names_brief_locale_inventory_09` | `brief` | `ar_YE` |
+  | `names_brief_locale_inventory_10` | `brief` | `or` |
+  | `names_brief_locale_inventory_11` | `brief` | `ceb`, `fil`, `or_IN` |
+  | `names_brief_locale_inventory_12` | `brief` | `ceb_PH`, `fil_PH` |
+  | `names_brief_locale_inventory_13` | `brief` | `ar` |
+  | `names_brief_locale_inventory_14` | `brief` | `ar_001`, `zu` |
+  | `names_brief_locale_inventory_15` | `brief` | `ar_AE`, `ff_Adlm`, `zu_ZA` |
+  | `names_brief_locale_inventory_16` | `brief` | `ar_BH`, `ff_Adlm_BF` |
+  | `names_brief_locale_inventory_17` | `brief` | `ar_DJ`, `ff_Adlm_CM` |
+  | `names_brief_locale_inventory_18` | `brief` | `ar_DZ`, `ff_Adlm_GH` |
+  | `names_brief_locale_inventory_19` | `brief` | `ar_EG`, `ff_Adlm_GM` |
+  | `names_brief_locale_inventory_20` | `brief` | `ar_EH`, `ff_Adlm_GN` |
+  | `names_brief_locale_inventory_21` | `brief` | `ar_ER`, `ff_Adlm_GW`, `kn` |
+  | `names_brief_locale_inventory_22` | `brief` | `ar_IL`, `ff_Adlm_LR`, `kn_IN` |
+  | `names_brief_locale_inventory_23` | `brief` | `ar_IQ`, `ff_Adlm_MR` |
+  | `names_brief_locale_inventory_24` | `brief` | `ar_JO`, `ff_Adlm_NE` |
+  | `names_brief_locale_inventory_25` | `brief` | `ar_KM`, `ff_Adlm_NG` |
+  | `names_brief_locale_inventory_26` | `brief` | `ar_KW`, `ff_Adlm_SL` |
+  | `names_brief_locale_inventory_27` | `brief` | `ar_LB`, `ff_Adlm_SN`, `ha` |
+  | `names_brief_locale_inventory_28` | `brief` | `ar_LY`, `ha_GH` |
+  | `names_brief_locale_inventory_29` | `brief` | `ar_MA`, `ha_NE` |
+  | `names_brief_locale_inventory_30` | `brief` | `ar_MR`, `ha_NG` |
+  | `names_brief_locale_inventory_31` | `brief` | `ar_OM`, `ps` |
+  | `names_brief_spacing_arabic` | `brief` | `ar` |
+  | `names_brief_spacing_filipino` | `brief` | `fil` |
+  | `names_brief_spacing_hausa` | `brief` | `ha` |
+  | `names_brief_spacing_irish` | `brief` | `ga` |
+  | `names_brief_spacing_kannada` | `brief` | `kn` |
+  | `names_brief_spacing_tigrinya` | `brief` | `ti` |
+  | `names_brief_spacing_welsh` | `brief` | `cy` |
+  | `names_brief_spacing_zulu` | `brief` | `zu` |
+  | `lists_locale_inventory_spellOut_01` | `spellOut` | `ur_Arab` |
+  | `lists_locale_inventory_spellOut_02` | `spellOut` | `ur_Arab_IN` |
+  | `lists_locale_inventory_spellOut_03` | `spellOut` | `ur_Arab_PK` |
+  | `lists_locale_inventory_spellOut_04` | `spellOut` | `ms_Arab` |
+  | `lists_locale_inventory_spellOut_05` | `spellOut` | `ms_Arab_BN` |
+  | `lists_locale_inventory_spellOut_06` | `spellOut` | `hi_Latn`, `ms_Arab_MY` |
+  | `lists_locale_inventory_spellOut_07` | `spellOut` | `hi_Latn_IN` |
+  | `lists_locale_inventory_spellOut_15` | `spellOut` | `ff_Adlm` |
+  | `lists_locale_inventory_spellOut_16` | `spellOut` | `ff_Adlm_BF` |
+  | `lists_locale_inventory_spellOut_17` | `spellOut` | `ff_Adlm_CM` |
+  | `lists_locale_inventory_spellOut_18` | `spellOut` | `ff_Adlm_GH`, `pa_Arab` |
+  | `lists_locale_inventory_spellOut_19` | `spellOut` | `az_Cyrl`, `ff_Adlm_GM`, `pa_Arab_PK` |
+  | `lists_locale_inventory_spellOut_20` | `spellOut` | `az_Cyrl_AZ`, `ff_Adlm_GN`, `pa_Aran_PK` |
+  | `lists_locale_inventory_spellOut_21` | `spellOut` | `ff_Adlm_GW` |
+  | `lists_locale_inventory_spellOut_22` | `spellOut` | `ff_Adlm_LR` |
+  | `lists_locale_inventory_spellOut_23` | `spellOut` | `ff_Adlm_MR` |
+  | `lists_locale_inventory_spellOut_24` | `spellOut` | `ff_Adlm_NE` |
+  | `lists_locale_inventory_spellOut_25` | `spellOut` | `ff_Adlm_NG` |
+  | `lists_locale_inventory_spellOut_26` | `spellOut` | `ff_Adlm_SL` |
+  | `lists_locale_inventory_spellOut_27` | `spellOut` | `bs_Cyrl`, `ff_Adlm_SN` |
+  | `lists_locale_inventory_spellOut_28` | `spellOut` | `bs_Cyrl_BA` |

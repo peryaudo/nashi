@@ -18,6 +18,14 @@ package enum AppleICULocaleData {
         locale: String, width: Width, category: String, unit: String, plural: String
     ) -> String? {
         let path = [width.rawValue, category, unit, plural].joined(separator: "/")
+        return unitString(locale: locale, path: path)
+    }
+
+    static func durationClockPattern(locale: String, key: String) -> String? {
+        unitString(locale: locale, path: "durationUnits/\(key)")
+    }
+
+    private static func unitString(locale: String, path: String) -> String? {
         guard let resource = appleICUResource(locale, path, 0) else { return nil }
         defer { swift_ures_close(resource) }
         var status = U_ZERO_ERROR
@@ -29,6 +37,12 @@ package enum AppleICULocaleData {
     package static func spelloutRules(locale: String) -> String? {
         guard let resource = appleICUResource(locale, "RBNFRules/SpelloutRules", 1) else { return nil }
         defer { swift_ures_close(resource) }
+        var localeStatus = U_ZERO_ERROR
+        if let resolved = swift_ures_getLocaleByType(resource, ULOC_ACTUAL_LOCALE, &localeStatus),
+           localeStatus.rawValue <= 0, String(cString: resolved) == "root" {
+            // The root rules format digits and supply no locale's number words.
+            return nil
+        }
         var rules = ""
         for index in 0..<swift_ures_getSize(resource) {
             var status = U_ZERO_ERROR

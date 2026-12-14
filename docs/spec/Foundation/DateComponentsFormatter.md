@@ -227,46 +227,38 @@ Source of the localized data (ADR-0197, ADR-0199). Two data sets are in play:
 - Apple's ICU, apple-oss-distributions/ICU at tag ICU-76142.2
   (https://github.com/apple-oss-distributions/ICU/tree/ICU-76142.2/icu/icu4c/source/data),
   official OSS under the Unicode license. Its `unit/` directory (unit patterns per width and
-  plural category, and the units list patterns) and its `rbnf/` directory (spell-out rules)
+  plural category, plus positional clock patterns) and its `rbnf/` directory (spell-out rules)
   are vendored unmodified as `ThirdParty/icu/LocaleData/unit/` and
   `ThirdParty/icu/LocaleData/rbnf/` and embedded in `libFoundation.so` as ICU resource
   bundles (`ThirdParty/icu/README.md`).
 - The toolchain's ICU (ADR-0041), for everything those two directories do not hold: number
-  symbols and grouping, plural rules, the clock patterns of the positional style, and the
-  general list patterns.
+  symbols and grouping, plural rules, and list patterns, including units lists.
 
 Rule for the implementation: the unit pattern of each units style and the words of a
 spelled-out number come from the vendored Apple data wherever it has an entry for the locale
 (after ICU's own alias and parent fallback inside that data); where it holds nothing
 different, the toolchain's ICU answers. Style to width as the goldens show it: `full` and
-`spellOut` use the long unit patterns, `short` and `abbreviated` the short ones, and `brief`
-the short label compacted as described below with the narrow units list; `spellOut` writes
-the number with the locale's spell-out rules. No table recorded from the oracle goes under
-`Sources/`, and no probe is added to widen a locale's coverage; a public probe that still
-differs after this stays unchanged and failing and is named in `docs/known-gaps.md` with its
-locale and style.
+`spellOut` use the long unit patterns. The `short` style uses short unit patterns.
+Abbreviated and labeled positional fields use narrow patterns, with short Italian labels
+except for days. Brief compacts the short label as described below and uses the narrow units
+list. Spell-out writes the number with the locale's spell-out rules. The remaining public
+differences are listed with probe, locale, and style in `docs/known-gaps.md`.
 
-Unspecified: confirm with a probe (no new probe; the existing goldens settle it): whether
-`spellOut` for the Indic and Urdu locales below uses the `%spellout-numbering` or the
-`%spellout-cardinal` rule set of Apple's `rbnf/` files where the two give different words for
-counts one to three (`lists_locale_inventory_spellOut_*` tell them apart); and whether the
-brief label follows Apple's narrow unit pattern directly or the short one compacted, which the
-paired `names_brief_languages_*` and short inventories decide per locale against the vendored
-files.
-
-The `lists_locale_inventory_spellOut_*` goldens record lunar day names at
-counts one through three in Bengali, Kannada, Malayalam, Odia, Telugu,
-Punjabi (Gurmukhi), and Urdu (`ur` and `ur_Aran` variants), and different
-number words in Marathi. The toolchain's ICU spell-out formatter resolves these
-language locales to English rule data. Apple's `rbnf/` directory has a rule file for each of
-`bn`, `kn`, `ml`, `or`, `te`, `pa`, `ur` and `mr`, so the words come from those files
-(ADR-0197 replaces ADR-0181 (4)). `docs/known-gaps.md` names any public shard that still
-differs.
+The `lists_locale_inventory_spellOut_*` goldens show that counts one through three
+use Apple's `%spellout-tithi-amanta` rule set in Bengali, Kannada, Malayalam, Odia,
+Telugu, Punjabi (Gurmukhi), and the base Urdu locale and its `ur_Aran` variants.
+For example, shards 16, 21, 22, 10, 24, 17, and 00 respectively distinguish those
+words from the corresponding `%spellout-tithi` variants. Those Apple bundles
+contain neither `%spellout-numbering` nor `%spellout-cardinal`. The Marathi words
+in shards 01 and 02 match `%spellout-cardinal`; Apple's `%spellout-numbering` in
+that bundle delegates to that same rule set at these counts. The formatter uses
+ICU's default rule-set selection on the loaded Apple rule text and uses the
+toolchain's spell-out formatter when Apple has no locale-specific words.
 
 Positional formatting uses the narrow ICU units list for calendar labels and
-appends any clock with a space. Clock fields use the pinned ICU duration
-patterns. The `lists_locale_inventory_positional_*` goldens record a period
-separator in Danish and Finnish and a two-digit leading field in Afrikaans.
+appends any clock with a space. Clock fields use Apple's ICU duration patterns,
+with the toolchain's ICU as fallback. The `lists_locale_inventory_positional_*` goldens
+record a period separator in Danish and Finnish and a two-digit leading field in Afrikaans.
 For two calendar labels followed by a clock, the formatter uses the final
 separator from the multi-item list. The Bulgarian goldens record a comma
 between weeks and days before the clock, while the same two units without the
@@ -275,8 +267,8 @@ same distinction for months and days after a zero week is removed. The
 calendar labels are `1 мес., 2 д` before `3:04` and `1 мес. и 2 д` when
 only the calendar labels remain.
 
-Pinned ICU emits ` ו-` before a numeric final
-label in Hebrew, including in the narrow units list. The oracle omits the
+The toolchain's ICU emits ` ו-` before a numeric final label in Hebrew, including
+in the narrow units list. The oracle omits the
 hyphen in the styles and list lengths recorded by U38 and U40.
 `phrases_flags_he_IL` also records the unhyphenated pair inside a phrase.
 The formatter removes the final conjunction hyphen from Hebrew pairs and from
@@ -285,18 +277,18 @@ more fields retain ICU's contextual conjunction.
 
 Short uses the short ICU units list, as illustrated by the Spanish and Ukrainian
 three-field lists in `names_brief_languages_2` and `names_brief_languages_5`.
-Brief uses the short ICU unit labels and the narrow units list. For all 1,040
+Brief uses the short ICU unit labels and the narrow units list. For example,
+`names_brief_languages_1` records Catalan `1setm.` in brief and `1 setm.`
+in short, while Apple's narrow week pattern yields `1setm`. For all 1,040
 identifiers in the paired brief and short inventories, each brief label equals
 its short counterpart or that counterpart with ASCII spaces removed outside
 the printed number. Every observable choice is consistent for a given locale
 and unit across all recorded quantities, including numberless labels. The
 formatter uses the short pattern for the label and the narrow pattern
-to guide ASCII space compaction, both from Apple's `unit/` data where it has them. It compacts the short label when the narrow
-pattern has no whitespace outside its number and both patterns agree on
-whether they print a number. It preserves the number's grouping separators and
-non-ASCII spaces. The toolchain's patterns yield different spacing from the
-simulator for some locale and unit combinations; with Apple's `unit/` data in their place,
-the public probes that still differ are listed in `docs/known-gaps.md`.
+to guide ASCII space compaction, both from Apple's `unit/` data where it has
+them. It compacts the short label when the narrow pattern has no whitespace
+outside its number and both patterns agree on whether they print a number.
+It preserves the number's grouping separators and non-ASCII spaces.
 
 In the short and brief inventories, `cst`, `hch`, `ht`, `isc`, `nez` and `shp`
 match pinned ICU's root unit labels, number grouping and list patterns. The
@@ -379,12 +371,12 @@ one unit and remove it for another in the same locale. For example,
 while the hour is `1 j` in both. The sweeps also show that the brief list can
 differ independently of its unit labels. The brief case page describes it as
 shorter than short, but the sampled Azerbaijani outputs are identical in both
-styles (`names_brief_languages_1`). The pinned narrow pattern does not explain
+styles (`names_brief_languages_1`). The toolchain's narrow pattern does not explain
 every difference. The Welsh two-week brief label is `2ws` even though pinned
 narrow has a space, and the Filipino one-month brief label is `1 buwan` even
 though pinned narrow has no space (`names_brief_languages_1` and
 `names_brief_languages_2`). The Marathi short and brief second labels end in
-a period, which is absent from the pinned ICU short unit pattern
+a period, which is absent from the toolchain's ICU short unit pattern
 (`names_brief_languages_4`).
 
 The follow-up probes `names_brief_spacing_arabic`, `names_brief_spacing_welsh`,
@@ -399,8 +391,8 @@ Kannada seconds, and Zulu days. Hausa years and Tigrinya years remove the ordina
 Welsh weeks also remove it, and the Arabic singular year joins the two words.
 The Marathi probe `names_short_second_marathi` records the period in the short
 and brief second labels for all sampled quantities and list lengths. The single-unit
-inventory records it for `mr` and `mr_IN` in both widths. The formatter adds
-the period to the pinned ICU label.
+inventory records it for `mr` and `mr_IN` in both widths. Apple's short and
+narrow unit patterns for Marathi seconds include the period.
 
 `names_brief_spacing_locale_variants` records brief and short strings for
 identical single-unit inputs and an hour/minute/second list across selected
@@ -632,9 +624,9 @@ for NaN and negative infinity and `-1d` for positive infinity
   produces it. Numbering-system overrides would
   distinguish number symbols from unit-label fallback, including the grouping
   separator for `fr_CH` and the Fulah regions.
-- Spell-out counts outside the inventory for the locales listed in
-  `docs/known-gaps.md`, including zero, the rest of the lunar month,
-  compound counts, and negative durations.
+- Spell-out counts outside the inventories for the locales with lunar day rules.
+  A Bengali formatter spelling zero, 16, 31 and 100 would distinguish ICU's
+  behavior outside the recorded counts, including beyond the lunar month.
 - Moving archive bytes written on one platform to the other: a probe runs on one side and
   cannot read what the other side produced. U35 instead decodes, on both, an archive written
   by the probe with the keys and value types U30 recorded; its calendar entry is left out.
