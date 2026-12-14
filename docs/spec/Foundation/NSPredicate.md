@@ -491,6 +491,15 @@ from the crashing run. Recorder conversion errors are probe errors.
   - `parser_unquoted_star` used `let predicate = NSPredicate(format: "SELF like[c] %@*", argumentArray: ["a"])`.
   - `parser_whole_placeholder` used `let predicate = NSPredicate(format: "%@", argumentArray: [NSPredicate(value: true)])`.
 
+## Additional probe coverage awaiting the oracle
+
+Public probes compare two independently substituted copies with direct evaluation of the
+original template, and compare explicit substitution with direct evaluation using an
+\`NSNull\` binding. They also exercise ordered array filtering and in-place set filtering with
+substituted predicates, a compound built from comparison expressions, and a subquery count
+at and around its equality boundary. The protected set also covers independent bindings and
+array filtering with a bound predicate. See \`conformance/holdout/\`.
+
 ## Not probed
 
 The repaired inputs still need oracle values. The original process-ending inputs are recorded above.
