@@ -665,6 +665,11 @@ Conformances of the class (no member pages under [DF])
   `gregorianStartDate` as `NSDate` references with real `NS.time` values. Each other
   assigned symbol group is an `NSArray` reference stored under its property name. Nashi
   uses these fields and delegates the nested objects to their keyed coders.
+- `coding_round_trip_formatting_context` separately assigns `.unknown`, `.dynamic`,
+  `.listItem`, `.beginningOfSentence`, `.middleOfSentence`, and unnamed raw value 6.
+  It records whether `NS.attributes` contains `formattingContext`, the archived integer
+  when present, and the decoded context's public raw value. The mapping for these
+  inputs awaits the oracle.
 - `coding_round_trip_settings` compares a decoded fresh formatter's environment-dependent
   settings to the original. It also records decoded behavior, context, styles, pattern,
   leniency, calendar and week rules, date overrides, relative formatting, calendar-date
