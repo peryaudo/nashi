@@ -1,0 +1,128 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+
+import argparse
+import json
+import os
+from pathlib import Path
+import re
+import stat
+import subprocess
+import sys
+import uuid
+
+
+def app_id(value):
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,127}", value):
+        raise argparse.ArgumentTypeError("expected an app ID of up to 128 letters, digits, dots, underscores or hyphens")
+    return value
+
+
+def session_id(value):
+    if not re.fullmatch(r"[0-9a-f]{32}", value):
+        raise argparse.ArgumentTypeError("expected a session ID")
+    return value
+
+
+def private_directory(path, *, create=False):
+    if create:
+        path.mkdir(mode=0o700, exist_ok=True)
+    info = path.lstat()
+    if not stat.S_ISDIR(info.st_mode) or info.st_uid != os.getuid() or info.st_mode & 0o077:
+        raise ValueError(f"{path} must be a private directory owned by the current user")
+    return path
+
+
+def installed_app(root, name, *, installing=None):
+    app = private_directory(private_directory(root / "apps", create=installing is not None) / name,
+                            create=installing is not None)
+    executable = app / "executable"
+    container = private_directory(app / "data", create=installing is not None)
+    if installing is not None:
+        try:
+            executable.symlink_to(installing)
+        except FileExistsError:
+            if executable.readlink() != installing:
+                raise ValueError(f"app {name} is already installed with a different executable")
+    target = executable.readlink()
+    if not target.is_absolute():
+        raise ValueError(f"{executable} must identify an absolute executable path")
+    return target, container
+
+
+def output(args, key, value):
+    print(json.dumps({key: str(value)}) if args.json or os.environ.get("NASHI_OUTPUT") == "json" else value)
+
+
+def app_for_session(root, session):
+    sessions = private_directory(root / "sessions")
+    session = session or session_id(str((sessions / "latest").readlink()))
+    return app_id(str((private_directory(sessions / session) / "app").readlink()))
+
+
+def launch(root, args):
+    executable, container = installed_app(root, args.app)
+    sessions = private_directory(root / "sessions", create=True)
+    session = uuid.uuid4().hex
+    directory = sessions / session
+    directory.mkdir(mode=0o700)
+    (directory / "app").symlink_to(args.app)
+    env = dict(os.environ, NASHI_DATA_CONTAINER=str(container))
+    with (directory / "output.log").open("xb") as log:
+        child = subprocess.Popen([executable, *args.arg], env=env, stdin=subprocess.DEVNULL,
+                                 stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
+    latest = sessions / (session + ".latest")
+    latest.symlink_to(session)
+    latest.replace(sessions / "latest")
+    output(args, "session", session)
+    if args.wait and child.wait() != 0:
+        print(f"nashi: app exited with status {child.returncode}. See {directory / 'output.log'}.", file=sys.stderr)
+        return 4
+    return 0
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Install and launch prebuilt Nashi apps.")
+    commands = parser.add_subparsers(dest="command", required=True)
+    install = commands.add_parser("install", help="register a prebuilt executable under an app ID")
+    install.add_argument("app", type=app_id)
+    install.add_argument("executable", type=Path)
+    run = commands.add_parser("run", help="launch an installed app")
+    run.add_argument("app", type=app_id)
+    run.add_argument("--arg", action="append", default=[])
+    run.add_argument("--wait", action="store_true", help="wait for the app to exit")
+    fs = commands.add_parser("fs")
+    paths = fs.add_subparsers(dest="operation", required=True)
+    path = paths.add_parser("path", help="print an installed app's data directory")
+    selection = path.add_mutually_exclusive_group()
+    selection.add_argument("--session", type=session_id)
+    selection.add_argument("--app", type=app_id)
+    for command in (install, run, path):
+        command.add_argument("--json", action="store_true")
+    args = parser.parse_args()
+
+    try:
+        root = private_directory(Path.cwd() / ".nashi", create=args.command == "install")
+        if args.command == "install":
+            executable = args.executable.resolve(strict=True)
+            if not executable.is_file() or not os.access(executable, os.X_OK):
+                raise ValueError(f"{executable} must be an executable file")
+            _, container = installed_app(root, args.app, installing=executable)
+            output(args, "path", container)
+        elif args.command == "run":
+            return launch(root, args)
+        else:
+            name = args.app or app_for_session(root, args.session)
+            _, container = installed_app(root, name)
+            output(args, "path", container)
+    except (OSError, ValueError, argparse.ArgumentTypeError) as error:
+        if args.json or os.environ.get("NASHI_OUTPUT") == "json":
+            print(json.dumps({"error": {"code": 1, "message": str(error)}}), file=sys.stderr)
+        else:
+            print(f"nashi: {error}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

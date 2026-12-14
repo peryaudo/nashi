@@ -430,8 +430,17 @@ leading tilde for U8 and replaces username components outside the home.
 - The Foundation lookup APIs share the data container identified by the absolute
   `NASHI_DATA_CONTAINER` path when supplied. Foundation leaves this directory on
   disk after exit. Standalone processes without this setting use a disposable
-  container below the platform temporary root. Launcher allocation and reuse
-  through `nashi fs path` (PROMPT.md §8.1) are queued as `Foundation/PersistentSandbox`.
+  container below the platform temporary root.
+- For a prebuilt Nashi executable, run `nashi install <app-id> <executable>`
+  from its workspace. Installation creates a private data directory under the
+  workspace's `.nashi/apps/` using the case-sensitive app ID. A repeat install
+  of the same executable under that ID keeps the directory.
+- `nashi run <app-id>` starts a new session and supplies the installed app's
+  absolute data path as `NASHI_DATA_CONTAINER`. Repeat the command to start a
+  fresh process with the same data. Use `--wait` to wait for process exit.
+  `nashi fs path` reports the latest session's container. Use
+  `nashi fs path --session <id>` for a particular session or
+  `nashi fs path --app <app-id>` to inspect an installation before launch.
 - The system and network path table uses the components and ordering in the
   refreshed `search_*`, `urls_*` and `lookup_*` goldens.
 - Nashi has no application-group entitlements. All app-group lookup requests

@@ -53,7 +53,7 @@ final class FrameworkBuild: @unchecked Sendable {
         self.flags = flags
     }
 
-    private func fresh(_ name: String) throws -> URL {
+    func fresh(_ name: String) throws -> URL {
         lock.lock()
         places += 1
         let number = places
