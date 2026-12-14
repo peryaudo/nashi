@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSAttributedString/w16_key_associations_mutable_reverse_other",
+  "records": [
+    {
+      "key": "archive",
+      "kind": "value",
+      "value": {
+        "associations": [
+          {
+            "key": "w.y",
+            "value": 44
+          },
+          {
+            "key": "w.",
+            "value": 55
+          },
+          {
+            "key": "w.𐐀",
+            "value": 66
+          }
+        ]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "efbbc4ea3a452e45ebff58c59d0308cf777ea4f9d182c798aba064de9b4b2a07"
+}

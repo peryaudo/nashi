@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSAttributedString/w16_key_associations_mutable_forward",
+  "records": [
+    {
+      "key": "archive",
+      "kind": "value",
+      "value": {
+        "associations": [
+          {
+            "key": "w.z",
+            "value": 11
+          },
+          {
+            "key": "w.",
+            "value": 22
+          },
+          {
+            "key": "w.𐀀",
+            "value": 33
+          }
+        ]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6eb76f76f042613bb5127372de194640936ca9d8b48fa900f5018432663996cb"
+}

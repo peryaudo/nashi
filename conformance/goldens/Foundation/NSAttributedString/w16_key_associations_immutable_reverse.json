@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSAttributedString/w16_key_associations_immutable_reverse",
+  "records": [
+    {
+      "key": "archive",
+      "kind": "value",
+      "value": {
+        "associations": [
+          {
+            "key": "w.z",
+            "value": 11
+          },
+          {
+            "key": "w.",
+            "value": 22
+          },
+          {
+            "key": "w.𐀀",
+            "value": 33
+          }
+        ]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c6182d72ceff9248f4b827552f336c0f965334a9dbeb0cb4df764464f1d41e41"
+}
