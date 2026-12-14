@@ -228,7 +228,9 @@ appends any clock with a space. Pinned ICU emits ` ו-` before a numeric final
 label in Hebrew, including in the narrow units list. The oracle omits the
 hyphen in the styles and list lengths recorded by U38 and U40.
 `phrases_flags_he_IL` also records the unhyphenated pair inside a phrase.
-Pinned ICU joining leaves these observed differences unresolved.
+The formatter removes the final conjunction hyphen from Hebrew pairs and from
+Hebrew abbreviated, short and brief lists. Full and spell-out lists of three or
+more fields retain ICU's contextual conjunction.
 
 Short uses the short ICU units list, as illustrated by the Spanish and Ukrainian
 three-field lists in `names_brief_languages_2` and `names_brief_languages_5`.
@@ -329,7 +331,9 @@ months and minutes, Hausa minutes and seconds, Italian years and weeks,
 Kannada seconds, and Zulu days. Hausa years and Tigrinya years remove the ordinary space.
 Welsh weeks also remove it, and the Arabic singular year joins the two words.
 The Marathi probe `names_short_second_marathi` records the period in the short
-and brief second labels for all sampled quantities and list lengths.
+and brief second labels for all sampled quantities and list lengths. The single-unit
+inventory records it for `mr` and `mr_IN` in both widths. The formatter adds
+the period to the pinned ICU label.
 
 `names_brief_spacing_locale_variants` records brief and short strings for
 identical single-unit inputs and an hour/minute/second list across selected
@@ -381,17 +385,24 @@ Date pair at the positional mask boundary. After the crash recorded below,
   the seven units. The final component is 1, 2, or 3, with earlier components
   fixed at 3. The 1 and 2 inputs exercise locales that can omit the number,
   while 3 provides a numeric comparison. The masks include mixed date and
-  clock units and both clock and date endings. The strings preserve the exact
-  separator and directional control characters. The area also has holdout
-  coverage for brief and short list joining under `conformance/holdout/`.
+  clock units and both clock and date endings. In these goldens every list
+  contains the corresponding inventory labels in order, with one separator
+  sequence per locale, style and tested list length. Neither these lists nor
+  the single-unit inventory wraps fallback labels in U+2068 and U+2069. The
+  formatter omits those ICU isolates in both styles. Compare the fallback
+  month and week labels for `ps_AF` in `lists_locale_inventory_00`.
 - `collapses_hebrew_month_day_*` covers every reference day of each month in
   Hebrew years 5782–5784. At each reference it records the elapsed day offsets
   from the reference to the first month boundary, the second boundary reached
   by adding another month, and the second boundary reached by adding two months
   directly, in that order. Starting at the first boundary, it records the end
   date's month length and both formatter settings at every calendar day through
-  the later second boundary. These observations distinguish a closing window
-  based on the end month's length from one based only on either boundary.
+  the later second boundary. In every recorded case with a leading month,
+  the formatter retains an exact month and collapses at remainders 1–3.
+  The closing window starts at remainder 28 when the end month has 29 days
+  and at 29 when it has 30 days. The implementation uses the end month's
+  length, which accounts for the cases where both calculated boundaries agree
+  and the collapse differs.
 - `collapses_year_hour_boundary_remainders` records collapse at offsets 0–2
   and 22–24 hours after the first Gregorian year boundary. Offsets 3–21
   retain the leading year. The collapsed and uncollapsed strings agree at
@@ -400,9 +411,14 @@ Date pair at the positional mask boundary. After the crash recorded below,
   record both formatter settings at daily intervals from the first boundary
   to the later of the two ways of calculating the second boundary. They cover
   Islamic civil, Persian, Chinese and Gregorian calendars, with a further
-  Hebrew year/day sweep. They use fixed Gregorian reference dates at local noon.
-  The Gregorian sweeps use GMT, Los Angeles and Lord Howe so the window rules
-  can be compared across month and year lengths and across clock changes.
+  Hebrew year/day sweep. They construct intervals between dates at local noon
+  and format the elapsed seconds with `referenceDate` unset. With GMT, the
+  Chinese, Islamic civil and Persian month/day sweeps collapse remainders 1–3,
+  retain the month at 4, and start collapsing again at 29, 28 and 29 days,
+  respectively. The Chinese, Hebrew and Islamic civil year/day sweeps retain
+  the year at remainder 37 and start their closing collapse at 320, 348 and
+  321 days, respectively. The Gregorian sweeps use GMT, Los Angeles and Lord
+  Howe and therefore also compare elapsed intervals across clock changes.
 
 ## Integer plural coverage for brief and short
 
@@ -428,7 +444,11 @@ The table groups all 1,040 inputs by their reachable category sets, ordered
 within each cell alphabetically. The second scope applies separately to each
 of the six units. Both styles have at least one existing oracle witness for
 each locale, unit, and reachable category in the table, so this audit found
-no missing category witnesses.
+no missing category witnesses. After replacing the printed number and its
+grouping separators with a placeholder, all witnesses for a given locale,
+style, unit and pinned ICU category agreed on the remaining label pattern.
+Numberless forms were compared as written. This checks the observed label
+patterns independently of the number symbols and list separators.
 
 | Categories | Year locale count | Each other unit locale count |
 | --- | ---: | ---: |
@@ -453,18 +473,23 @@ have `one` and `other` in year, and gain `many` in the other units.
 - Locale-inventory lists in the remaining text styles and arbitrary locale
   keywords. The list inputs exercise script fallback where the formatter
   produces it. The inventory does not establish which labels fall back in
-  every unit combination.
+  every unit combination. For brief and short, lengths five through seven
+  across the same locales would distinguish repeated middle separators from
+  patterns that depend on list length. Numbering-system overrides would
+  distinguish number symbols from unit-label fallback, including the grouping
+  separator for `fr_CH` and the Fulah regions.
 - A general collapse rule over calendar, reference date, time zone and unit set. For
   month/day the implementation infers windows of one seventh and one fourteenth of the
   next month outside the Hebrew calendar. For Hebrew it uses the opening three
-  remainder days and infers a closing window of one day, extended when the
-  end date's calendar month is shorter than the interval between the two
-  month boundaries. For year/day it infers windows of one tenth of the next
+  remainder days and closes at the end month's length minus one. For year/day
+  it infers windows of one tenth of the next
   year, with the opening day count rounded up and the closing limit rounded
   down and exclusive. U39 covers Gregorian years around a leap day. The added
-  sweeps above ask about these inferences over additional reference dates,
-  calendars and time zones. A rule across all reference dates, calendars,
-  time zones and larger unit sets remains open.
+  sweeps above expose cases where these inferences disagree with the oracle.
+  Repeat the calendar sweeps with each measurement start set as the formatter's
+  `referenceDate`, and compare against `string(from:to:)` with the same dates.
+  This would distinguish the formatter's default reference from the calendar
+  boundaries used to construct each interval.
 - Moving archive bytes written on one platform to the other: a probe runs on one side and
   cannot read what the other side produced. U35 instead decodes, on both, an archive written
   by the probe with the keys and value types U30 recorded; its calendar entry is left out.

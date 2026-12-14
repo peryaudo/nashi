@@ -81,6 +81,10 @@ internal struct DurationText {
             guard parts.count == amounts.count, let joined = join(parts, style: width) else { return nil }
             text = joined
         }
+        if style == .brief || style == .short {
+            // The locale inventory records these styles without ICU's fallback-label isolates.
+            text.removeAll { $0 == "\u{2068}" || $0 == "\u{2069}" }
+        }
         return negative && amounts.contains(where: { $0.value != 0 }) ? "-" + text : text
     }
 
@@ -117,6 +121,10 @@ internal struct DurationText {
         else { return nil }
         if style == .brief {
             text = briefText(text, for: amount)
+        }
+        if (style == .brief || style == .short), unit == .second,
+           locale.language.languageCode?.identifier == "mr" {
+            text.append(".")
         }
         if style == .spellOut, let digits = number(value), let words = number(value, spellOut: true),
            let range = text.range(of: digits) {
@@ -164,13 +172,21 @@ internal struct DurationText {
         let lengths = parts.map { Int32($0.utf16.count) }
         var offset = 0
         let storage = parts.flatMap { $0.utf16 }
-        return storage.withUnsafeBufferPointer { buffer in
+        let joined = storage.withUnsafeBufferPointer { buffer in
             let pointers: [UnsafePointer<UInt16>?] = lengths.map { length in
                 defer { offset += Int(length) }
                 return buffer.baseAddress?.advanced(by: offset)
             }
             return read { swift_ulistfmt_format(formatter, pointers, lengths, Int32(parts.count), $0, $1, &$2) }
         }
+        // U38 and U40 record the Hebrew duration conjunction by style and list length.
+        guard var joined, let last = parts.last,
+              locale.language.languageCode?.identifier == "he",
+              parts.count == 2 || style == .abbreviated || style == .short || style == .brief,
+              let ending = joined.range(of: " ו-" + last, options: [.anchored, .backwards])
+        else { return joined }
+        joined.replaceSubrange(ending, with: " ו" + last)
+        return joined
     }
 
     private func read(_ fill: (UnsafeMutablePointer<UInt16>?, Int32, inout UErrorCode) -> Int32) -> String? {

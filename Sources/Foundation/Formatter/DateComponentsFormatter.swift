@@ -218,8 +218,7 @@ open class DateComponentsFormatter: Formatter, @unchecked Sendable {
             }
             if calendar.identifier == .hebrew {
                 let endMonthDays = calendar.range(of: .day, in: .month, for: end)?.count ?? days
-                let closingDays = 1 + max(0, days - endMonthDays)
-                return remainder <= 3 || days - remainder <= closingDays
+                return remainder <= 3 || remainder >= endMonthDays - 1
             }
             return remainder * 7 < days || (days - remainder) * 14 < days
         case (_, .hour): return remainder < 3 || (22...24).contains(remainder)
