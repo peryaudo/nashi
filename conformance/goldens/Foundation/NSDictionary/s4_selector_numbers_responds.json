@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/s4_selector_numbers_responds",
+  "records": [
+    {
+      "key": "responds",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b300dba036b60694e791bc6cc8d35ef96af39fc27f04787cb8e91987fe2912b1"
+}
