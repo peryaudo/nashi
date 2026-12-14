@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSPredicate/expression_object_selector_four_arguments",
+  "records": [
+    {
+      "key": "beforeConstruction",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "beforeEvaluation",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": "returned"
+    },
+    {
+      "key": "received",
+      "kind": "value",
+      "value": ["red", "green", "blue", "amber"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ce38b95146bb0bc2c3cdc1d8491bfcc061278fc71f37fb5b98177eff4ecf16f8"
+}

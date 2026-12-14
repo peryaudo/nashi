@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSPredicate/variables_substituted_block_keys",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "bindingsWereNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "receivedKeys",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3ca222996333d6325c986104bba3826c15797836cc3726ceca63d5976bf84ae5"
+}
