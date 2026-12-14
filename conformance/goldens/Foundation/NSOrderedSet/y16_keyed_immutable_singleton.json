@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/y16_keyed_immutable_singleton",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": ["encode(_:forKey:) NS.object.0 NSString"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "429272f077a06017237c4ac34ac57fe72ccf5fc6c9913c36de731df5836d332f"
+}

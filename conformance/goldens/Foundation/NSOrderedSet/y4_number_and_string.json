@@ -1,0 +1,85 @@
+{
+  "probe": "Foundation/NSOrderedSet/y4_number_and_string",
+  "records": [
+    {
+      "key": "read",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "binary"
+    },
+    {
+      "key": "plist_keys",
+      "kind": "value",
+      "value": ["$archiver", "$objects", "$top", "$version"]
+    },
+    {
+      "key": "archiver",
+      "kind": "value",
+      "value": "NSKeyedArchiver"
+    },
+    {
+      "key": "version",
+      "kind": "value",
+      "value": 100000
+    },
+    {
+      "key": "top_keys",
+      "kind": "value",
+      "value": ["root"]
+    },
+    {
+      "key": "objects_count",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "table_leaves",
+      "kind": "value",
+      "value": [
+        "$null",
+        "<non-leaf>",
+        {
+          "integer": 1
+        },
+        "1",
+        "<non-leaf>"
+      ]
+    },
+    {
+      "key": "root_keys",
+      "kind": "value",
+      "value": ["$class", "NS.object.0", "NS.object.1"]
+    },
+    {
+      "key": "fields",
+      "kind": "value",
+      "value": {
+        "NS.object.0": {
+          "reference": {
+            "integer": 1
+          }
+        },
+        "NS.object.1": {
+          "reference": "1"
+        }
+      }
+    },
+    {
+      "key": "classname",
+      "kind": "value",
+      "value": "NSOrderedSet"
+    },
+    {
+      "key": "classes",
+      "kind": "value",
+      "value": ["NSOrderedSet", "NSObject"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2d2b0c93aa92df40b03434e92b403f6d6fff6c1bdfc48e8cf77098f902504861"
+}

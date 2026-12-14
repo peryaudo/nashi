@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/NSOrderedSet/y3_mutable_empty",
+  "records": [
+    {
+      "key": "read",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "binary"
+    },
+    {
+      "key": "plist_keys",
+      "kind": "value",
+      "value": ["$archiver", "$objects", "$top", "$version"]
+    },
+    {
+      "key": "archiver",
+      "kind": "value",
+      "value": "NSKeyedArchiver"
+    },
+    {
+      "key": "version",
+      "kind": "value",
+      "value": 100000
+    },
+    {
+      "key": "top_keys",
+      "kind": "value",
+      "value": ["root"]
+    },
+    {
+      "key": "objects_count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "table_leaves",
+      "kind": "value",
+      "value": ["$null", "<non-leaf>", "<non-leaf>"]
+    },
+    {
+      "key": "root_keys",
+      "kind": "value",
+      "value": ["$class"]
+    },
+    {
+      "key": "fields",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "classname",
+      "kind": "value",
+      "value": "NSMutableOrderedSet"
+    },
+    {
+      "key": "classes",
+      "kind": "value",
+      "value": ["NSMutableOrderedSet", "NSOrderedSet", "NSObject"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "058d4a26c5b5cb9190f28a6488f7c9af3fbd469363721f3fb91e8ff74b96c9d0"
+}

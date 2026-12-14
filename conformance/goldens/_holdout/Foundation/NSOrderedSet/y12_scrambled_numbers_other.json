@@ -1,0 +1,299 @@
+{
+  "probe": "Foundation/NSOrderedSet/y12_scrambled_numbers_other",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "binary"
+    },
+    {
+      "key": "plist_keys",
+      "kind": "value",
+      "value": ["$archiver", "$objects", "$top", "$version"]
+    },
+    {
+      "key": "archiver",
+      "kind": "value",
+      "value": "NSKeyedArchiver"
+    },
+    {
+      "key": "version",
+      "kind": "value",
+      "value": 100000
+    },
+    {
+      "key": "top_keys",
+      "kind": "value",
+      "value": ["root"]
+    },
+    {
+      "key": "objects_count",
+      "kind": "value",
+      "value": 23
+    },
+    {
+      "key": "table_leaves",
+      "kind": "value",
+      "value": [
+        "$null",
+        "<non-leaf>",
+        {
+          "integer": 14
+        },
+        {
+          "integer": 9
+        },
+        {
+          "integer": 6
+        },
+        {
+          "integer": 18
+        },
+        {
+          "integer": 1
+        },
+        {
+          "integer": 12
+        },
+        {
+          "integer": 4
+        },
+        {
+          "integer": 10
+        },
+        {
+          "integer": 19
+        },
+        {
+          "integer": 5
+        },
+        {
+          "integer": 15
+        },
+        {
+          "integer": 8
+        },
+        {
+          "integer": 13
+        },
+        {
+          "integer": 7
+        },
+        {
+          "integer": 0
+        },
+        {
+          "integer": 16
+        },
+        {
+          "integer": 3
+        },
+        {
+          "integer": 17
+        },
+        {
+          "integer": 11
+        },
+        {
+          "integer": 2
+        },
+        "<non-leaf>"
+      ]
+    },
+    {
+      "key": "root_keys",
+      "kind": "value",
+      "value": ["$class", "NS.object.0", "NS.object.1", "NS.object.10", "NS.object.11", "NS.object.12", "NS.object.13", "NS.object.14", "NS.object.15", "NS.object.16", "NS.object.17", "NS.object.18", "NS.object.19", "NS.object.2", "NS.object.3", "NS.object.4", "NS.object.5", "NS.object.6", "NS.object.7", "NS.object.8", "NS.object.9"]
+    },
+    {
+      "key": "fields",
+      "kind": "value",
+      "value": {
+        "NS.object.0": {
+          "reference": {
+            "integer": 14
+          }
+        },
+        "NS.object.1": {
+          "reference": {
+            "integer": 9
+          }
+        },
+        "NS.object.10": {
+          "reference": {
+            "integer": 15
+          }
+        },
+        "NS.object.11": {
+          "reference": {
+            "integer": 8
+          }
+        },
+        "NS.object.12": {
+          "reference": {
+            "integer": 13
+          }
+        },
+        "NS.object.13": {
+          "reference": {
+            "integer": 7
+          }
+        },
+        "NS.object.14": {
+          "reference": {
+            "integer": 0
+          }
+        },
+        "NS.object.15": {
+          "reference": {
+            "integer": 16
+          }
+        },
+        "NS.object.16": {
+          "reference": {
+            "integer": 3
+          }
+        },
+        "NS.object.17": {
+          "reference": {
+            "integer": 17
+          }
+        },
+        "NS.object.18": {
+          "reference": {
+            "integer": 11
+          }
+        },
+        "NS.object.19": {
+          "reference": {
+            "integer": 2
+          }
+        },
+        "NS.object.2": {
+          "reference": {
+            "integer": 6
+          }
+        },
+        "NS.object.3": {
+          "reference": {
+            "integer": 18
+          }
+        },
+        "NS.object.4": {
+          "reference": {
+            "integer": 1
+          }
+        },
+        "NS.object.5": {
+          "reference": {
+            "integer": 12
+          }
+        },
+        "NS.object.6": {
+          "reference": {
+            "integer": 4
+          }
+        },
+        "NS.object.7": {
+          "reference": {
+            "integer": 10
+          }
+        },
+        "NS.object.8": {
+          "reference": {
+            "integer": 19
+          }
+        },
+        "NS.object.9": {
+          "reference": {
+            "integer": 5
+          }
+        }
+      }
+    },
+    {
+      "key": "classname",
+      "kind": "value",
+      "value": "NSMutableOrderedSet"
+    },
+    {
+      "key": "classes",
+      "kind": "value",
+      "value": ["NSMutableOrderedSet", "NSOrderedSet", "NSObject"]
+    },
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": [
+        {
+          "integer": 14
+        },
+        {
+          "integer": 9
+        },
+        {
+          "integer": 6
+        },
+        {
+          "integer": 18
+        },
+        {
+          "integer": 1
+        },
+        {
+          "integer": 12
+        },
+        {
+          "integer": 4
+        },
+        {
+          "integer": 10
+        },
+        {
+          "integer": 19
+        },
+        {
+          "integer": 5
+        },
+        {
+          "integer": 15
+        },
+        {
+          "integer": 8
+        },
+        {
+          "integer": 13
+        },
+        {
+          "integer": 7
+        },
+        {
+          "integer": 0
+        },
+        {
+          "integer": 16
+        },
+        {
+          "integer": 3
+        },
+        {
+          "integer": 17
+        },
+        {
+          "integer": 11
+        },
+        {
+          "integer": 2
+        }
+      ]
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "755992121eb95a58ee11a5b0b6110c3016f449aad0c19d330212ce14ab1df835"
+}
