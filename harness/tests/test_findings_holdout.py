@@ -408,6 +408,31 @@ class WorkflowsKeepHoldoutNamesFromTheImplementerTest(Scratch):
                         self.assert_no_leak(out)
                         self.assertIn("Verify Foundation/NSSet.", prompts(out, "nashi-reviewer")[0])
 
+    def test_ordinary_failure_leaves_a_retry_for_a_holdout_refusal(self):
+        class MixedFailureSteps(ReviewSteps):
+            def __init__(self, path, scenario, worker, stops):
+                super().__init__(path, scenario)
+                self.worker = worker
+                point = FINDINGS[0]["problem"]
+                self.answers = iter([{}, dict(summary="Committed", open=[point]),
+                                     dict(summary="Committed", open=[point if stops else "Verify Foundation/NSSet."])])
+
+            def answer(self, role, prompt):
+                if role == self.worker:
+                    return next(self.answers)
+                return super().answer(role, prompt)
+
+        for path, args in self.cases():
+            for stops in (False, True):
+                with self.subTest(flow=args["kind"], stops=stops):
+                    worker = "nashi-probe-author" if args["kind"] == "area" else "nashi-implementer"
+                    steps = MixedFailureSteps(path, dict(root=self.root, findings=[], unwritten=False), worker, stops)
+                    out = self.run_with_holdout_check(steps, args)
+                    self.assert_holdout_retry(out, worker, stops, "an open goal point names a holdout probe")
+                    turns = [event for event in out["events"] if event["type"] == worker]
+                    self.assertEqual([turn["mode"] for turn in turns], ["fresh", "fresh", "continued"])
+                    self.assertIn("missing or invalid summary", turns[1]["prompt"])
+
     def test_reviewer_defers_implementer_open_point_to_landing_judges(self):
         point = "The landing judges must verify the affected modules."
         test = self

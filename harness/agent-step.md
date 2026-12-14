@@ -43,10 +43,10 @@ the formatted answer with the same holdout-name matcher used for review
 findings. The driver also checks open points and explanations of rebase
 stops during validation. A match refuses the answer and asks the worker
 once more in its session to describe the probe by area only (ADR-0193).
-The refusal omits the answer and the probe name. A second match ends the
-item stuck. The runner captures raw harness output and the Codex final
-answer in memory. The harnesses manage their own session transcripts
-(ADR-0195).
+The refusal omits the answer and the probe name. This correction is
+available after a retry for another failure. A second match ends the item
+stuck. The runner captures raw harness output and the Codex final answer
+in memory. The harnesses manage their own session transcripts (ADR-0195).
 
 Exit 0 supplies an answer. Exit 1 reports no answer and exit 2 reports
 bad arguments. Exit 143 reports a stopped session. Exit 75 means every session in the configured batch hit

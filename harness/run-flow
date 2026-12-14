@@ -323,7 +323,8 @@ class Driver:
                 raise Stuck(f"no worker session for {role}")
             argv.extend(["--session-file", f"{role}.session", "--task-pair"])
 
-        first = None
+        first_failure = None
+        holdout_refused = False
         while True:
             guarded = role == "implementer" and self.name != "nightly" and owned is None
             before = self.protected_state() if guarded else None
@@ -361,15 +362,16 @@ class Driver:
                 if guarded and phase == "Work" and not answer.get("unmet"):
                     self.update_metadata(lambda meta: meta.update(workFinished=True))
                 return answer
-            if first is not None:
-                if isinstance(first, self.common.HoldoutAnswer) and refusal is not None:
+            if refusal is not None:
+                if holdout_refused:
                     raise Stuck(refusal.stop_reason)
-                if isinstance(first, self.common.HoldoutAnswer):
-                    first = first.instruction
-                raise HarnessDefect(f"the {role} gave no answer twice (first: {first}, second: {reason})")
-            first = refusal or reason
-            if fresh_task is not None and refusal is None:
-                (self.run_dir / f"{role}.session").unlink(missing_ok=True)
+                holdout_refused = True
+            else:
+                if first_failure is not None:
+                    raise HarnessDefect(f"the {role} gave no answer twice (first: {first_failure}, second: {reason})")
+                first_failure = reason
+                if fresh_task is not None:
+                    (self.run_dir / f"{role}.session").unlink(missing_ok=True)
 
             def retry(prompt):
                 body, newline, item_line = prompt.rpartition("\n")
