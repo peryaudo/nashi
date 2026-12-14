@@ -975,5 +975,7 @@ Files changed: `Sources/FoundationEssentials/URL/URLEncoder.swift`,
 `Sources/FoundationEssentials/URL/URLParser.swift`,
 `Sources/FoundationEssentials/String/StringProtocol+Essentials.swift`.
 
-Files added: `Sources/Foundation/StringPercentEncoding.swift` contains the
-Nashi CharacterSet and StringProtocol adapters.
+The Nashi CharacterSet and StringProtocol adapters live in
+`Sources/Foundation/StringPercentEncoding.swift`.
+
+Files added: `Sources/Foundation/StringPercentEncoding.swift`.
