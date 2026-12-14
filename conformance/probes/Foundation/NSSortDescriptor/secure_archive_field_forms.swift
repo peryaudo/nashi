@@ -1,5 +1,4 @@
 // SPDX-License-Identifier: Apache-2.0
-import CoreFoundation
 import Foundation
 import ProbeKit
 
@@ -20,7 +19,10 @@ func probe_Foundation_NSSortDescriptor_secure_archive_field_forms(_ r: Recorder)
         for (key, value) in fields where key != "$class" {
             switch value {
             case let number as NSNumber:
-                forms[key] = CFGetTypeID(number) == CFBooleanGetTypeID()
+                // XML property lists distinguish booleans from numeric zero and one.
+                let xml = try PropertyListSerialization.data(fromPropertyList: [number], format: .xml, options: 0)
+                let serialized = String(decoding: xml, as: UTF8.self)
+                forms[key] = serialized.contains("<true/>") || serialized.contains("<false/>")
                     ? "boolean:" + String(number.boolValue)
                     : "number:" + number.stringValue
             case let string as String:
