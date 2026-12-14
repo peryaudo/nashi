@@ -405,6 +405,13 @@ Date pair at the positional mask boundary. After the crash recorded below,
   the single-unit inventory wraps fallback labels in U+2068 and U+2069. The
   formatter omits those ICU isolates in both styles. Compare the fallback
   month and week labels for `ps_AF` in `lists_locale_inventory_00`.
+- Pending oracle results, the style-specific `lists_locale_inventory_*`
+  shards use the same identifiers and final counts. Full, spell-out,
+  abbreviated, and positional cover lengths two through seven. The new
+  brief and short shards cover lengths five through seven. Each length
+  uses every consecutive mask of that size and records the complete text.
+  Contiguous masks keep the positional calls within the bounds described
+  under “Ended the process.”
 - `collapses_hebrew_month_day_*` covers every reference day of each month in
   Hebrew years 5782–5784. At each reference it records the elapsed day offsets
   from the reference to the first month boundary, the second boundary reached
@@ -522,17 +529,19 @@ value. A positive result gives the upper limit for the end-month length
 minus the remainder.
 This accounts for the sampled Coptic and longer months.
 
+The pending `collapses_sweep_month_day_gregorian_cutover_*` probes start
+September 1, 1582, and format each elapsed-day offset from October 1
+through November 1 with collapse off and on. They use the explicit
+reference and date-pair entry points and record both the calendar's
+reported October day-range count and the elapsed day count, along with
+the endpoint day labels. Those values show whether the calendar exposes
+a shortened month and whether its reported range reflects the cutover.
+
 ## Not probed
 
-- Month/day collapse when the end month has a length between the sampled
-  short and ordinary months. A sweep of each positive remainder in such a
-  month would test the inferred windows between those lengths.
-- Locale-inventory lists in the remaining text styles and arbitrary locale
-  keywords. The list inputs exercise script fallback where the formatter
-  produces it. The inventory does not establish which labels fall back in
-  every unit combination. For brief and short, lengths five through seven
-  across the same locales would distinguish repeated middle separators from
-  patterns that depend on list length. Numbering-system overrides would
+- Arbitrary locale keywords and unit combinations outside the inventory
+  masks. The list inputs exercise script fallback where the formatter
+  produces it. Numbering-system overrides would
   distinguish number symbols from unit-label fallback, including the grouping
   separator for `fr_CH` and the Fulah regions.
 - Moving archive bytes written on one platform to the other: a probe runs on one side and

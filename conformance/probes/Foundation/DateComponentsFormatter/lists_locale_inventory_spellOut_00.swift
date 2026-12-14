@@ -1,0 +1,51 @@
+// SPDX-License-Identifier: Apache-2.0
+import Foundation
+import ProbeKit
+
+func probe_Foundation_DateComponentsFormatter_lists_locale_inventory_spellOut_00(_ r: Recorder) {
+    let ids = [
+        "af", "ar_PS", "ber_Latn", "byn_ER", "cv_RU", "ee",
+        "en_CL", "en_IL", "en_NL", "en_TR", "es_CA", "es_UY",
+        "ff_Latn_GM", "fr_GA", "fur_IT", "haw_US", "io_001", "kde_TZ",
+        "kpe", "lb", "mai_IN", "moh_CA", "nds_NL", "ny",
+        "ps_AF", "rn", "sc_IT", "sl_SI", "st_LS", "th_TH",
+        "ur", "wal", "zh_Hans",
+    ]
+    let units: [(String, NSCalendar.Unit, WritableKeyPath<DateComponents, Int?>)] = [
+        ("year", .year, \DateComponents.year),
+        ("month", .month, \DateComponents.month),
+        ("weekOfMonth", .weekOfMonth, \DateComponents.weekOfMonth),
+        ("day", .day, \DateComponents.day),
+        ("hour", .hour, \DateComponents.hour),
+        ("minute", .minute, \DateComponents.minute),
+        ("second", .second, \DateComponents.second),
+    ]
+    let style = DateComponentsFormatter.UnitsStyle.spellOut
+    let finalCounts = [1, 2, 3]
+    r.record("localeIdentifiers", ids)
+    r.record("finalCounts", finalCounts)
+    var calendar = Calendar(identifier: .gregorian)
+    calendar.timeZone = TimeZone(identifier: "GMT")!
+    let formatter = DateComponentsFormatter()
+    formatter.referenceDate = Date(timeIntervalSinceReferenceDate: 0)
+    formatter.unitsStyle = style
+    for id in ids {
+        calendar.locale = Locale(identifier: id)
+        formatter.calendar = calendar
+        for length in 2...7 {
+            for start in 0...(units.count - length) {
+                let fields = units[start..<(start + length)]
+                formatter.allowedUnits = fields.reduce([]) { $0.union($1.1) }
+                let texts = finalCounts.map { count in
+                    var components = DateComponents()
+                    for (index, field) in fields.enumerated() {
+                        components[keyPath: field.2] = index == length - 1 ? count : 3
+                    }
+                    return formatter.string(from: components)
+                }
+                let key = id + "/" + fields.map { $0.0 }.joined(separator: "-")
+                r.record(key, texts)
+            }
+        }
+    }
+}
