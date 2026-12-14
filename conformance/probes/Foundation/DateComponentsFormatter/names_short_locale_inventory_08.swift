@@ -14,7 +14,7 @@ func probe_Foundation_DateComponentsFormatter_names_short_locale_inventory_08(_ 
         ("second", .second, \DateComponents.second),
     ]
     // Sort before partitioning so the inventory's enumeration order has no effect.
-    let ids = Set(Locale.availableLocaleIdentifiers).sorted().enumerated().compactMap { index, id in
+    let ids = Set(NSLocale.availableLocaleIdentifiers).sorted().enumerated().compactMap { index, id in
         index % 32 == 8 ? id : nil
     }
     r.record("counts", counts)

@@ -372,7 +372,7 @@ Date pair at the positional mask boundary. After the crash recorded below,
 ## Additional public probes awaiting oracle answers
 
 - `names_brief_locale_inventory_*` and `names_short_locale_inventory_*` partition
-  `Locale.availableLocaleIdentifiers` into 32 shards per style. Each records its
+  `NSLocale.availableLocaleIdentifiers` into 32 shards per style. Each records its
   identifier list, count list, and complete single-unit strings for all seven units.
   Counts include zero, every integer from 1 to 25, samples around 100 and 111,
   and one and two million. This covers low-count and modulo-based integer plural
