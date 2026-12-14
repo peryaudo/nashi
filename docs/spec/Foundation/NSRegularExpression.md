@@ -240,6 +240,12 @@ process ended. Patterns that may backtrack heavily run on bounded input under
 - K4. Whether a subclass of `NSRegularExpression` can override `enumerateMatches` and whether
   `matches(in:)` of that subclass calls the override (the page calls it the method to override):
   the probe prints whether the override ran and how many matches `matches` answered.
+- K5. Whether `stringByReplacingMatches` and `replaceMatches` call a subclass's override of
+  `replacementString(for:in:offset:template:)`, and if so how often, in what order, and with
+  which match range, `offset`, template and `string`. Forward calls with an accumulating
+  offset and the text as edited so far, and calls with offset 0 and the original string (in
+  either order), record different logs for two matches of lengths other than the
+  replacements' (`k4_override_replacement_string`).
 
 ### E: the error of a malformed pattern
 
@@ -310,7 +316,11 @@ process ended. Patterns that may backtrack heavily run on bounded input under
   How the localized text rounds a `Double` next to a whole number, each native and boxed under
   code 2048: the neighbors of 2 and 10 and their negatives (`e6_value_double_whole_neighbors`),
   neighbors of `1e6`, `1e15` and `1e16` (`e6_value_double_whole_neighbors_large`) and Doubles
-  2 to 64 units in the last place above 3 (`e6_value_double_whole_distance`). The whole number
+  2 to 64 units in the last place above 3 (`e6_value_double_whole_distance`). Near large whole
+  numbers, Doubles 2, 4 and 8 units on either side of `1e15`
+  (`e6_value_double_whole_distance_1e15`) and 1, 2, 4 and 8 units on either side of `5e15`,
+  where one unit is 1 (`e6_value_double_whole_distance_5e15`), tell a rule about immediate
+  neighbors from a precision rule. The whole number
   alone, 16 significant digits or an exponent tell rounding to 15 or 16 significant digits
   from a rule of another kind.
 - E7. Whether the user-info spellings of E6 apply across keys, codes and domains.
