@@ -67,7 +67,7 @@ open class URLProtocol: NSObject {
     open class func canonicalRequest(for request: URLRequest) -> URLRequest {
         precondition(self == URLProtocol.self, "Subclass must override canonicalRequest(for:)")
         var canonical = request
-        canonical.httpShouldUsePipelining = false
+        canonical.disableHTTPPipelining()
         if let scheme = request.url?.scheme?.lowercased(), scheme == "http" || scheme == "https" {
             for (field, value) in [
                 ("Accept", "*/*"), ("Accept-Encoding", "gzip, deflate, br"), ("Accept-Language", "en-US,en;q=0.9"),

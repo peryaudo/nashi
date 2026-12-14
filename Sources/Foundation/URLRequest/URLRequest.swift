@@ -19,6 +19,12 @@ public struct URLRequest: ReferenceConvertible, Hashable, Sendable {
         state.protocolProperties[key]
     }
 
+    internal mutating func disableHTTPPipelining() {
+        if state.httpShouldUsePipelining {
+            state.httpShouldUsePipelining = false
+        }
+    }
+
     public init(url: URL, cachePolicy: CachePolicy = .useProtocolCachePolicy, timeoutInterval: TimeInterval = 60) {
         state = RequestState(url: url, cachePolicy: cachePolicy, timeoutInterval: timeoutInterval)
     }
