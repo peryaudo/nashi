@@ -116145,23 +116145,6 @@
       "area": "Foundation/CombineIntegration"
     },
     {
-      "name": "DispatchQueue.SchedulerTimeType.Stride:Sendable",
-      "kind": "conformance",
-      "declaration": "extension DispatchQueue.SchedulerTimeType.Stride : Sendable",
-      "availability": {
-        "iOS": "13.0",
-        "iPadOS": "13.0",
-        "macCatalyst": "13.0",
-        "macOS": "10.15",
-        "tvOS": "13.0",
-        "visionOS": null,
-        "watchOS": "6.0"
-      },
-      "deprecated": false,
-      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Dispatch/Schedulers+DispatchQueue.swift",
-      "area": "Foundation/CombineIntegration"
-    },
-    {
       "name": "DispatchQueue.SchedulerTimeType.Stride:SendableMetatype",
       "kind": "conformance",
       "declaration": "extension DispatchQueue.SchedulerTimeType.Stride : SendableMetatype",

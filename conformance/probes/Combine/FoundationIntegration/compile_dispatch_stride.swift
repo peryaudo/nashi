@@ -7,7 +7,7 @@ import ProbeKit
 
 func probe_Combine_FoundationIntegration_compile_dispatch_stride(_ r: Recorder) {
     func check(_ interval: DispatchTimeInterval) {
-        func conforms<T: SignedNumeric & Comparable & Codable & Sendable & SchedulerTimeIntervalConvertible>(_ stride: T) {}
+        func conforms<T: SignedNumeric & Comparable & Codable & SchedulerTimeIntervalConvertible>(_ stride: T) {}
         typealias Stride = DispatchQueue.SchedulerTimeType.Stride
         let a = Stride(interval)
         let exact = Stride(exactly: UInt16(1))

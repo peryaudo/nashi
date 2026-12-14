@@ -288,8 +288,7 @@ main run loop for a bounded time and allow a range, since firing is timed.
 - T1 `Timer.publish(every: 0.5, tolerance: 0.25, on: .main, in: .common).tolerance`: `0.25` or
   `nil` (OSS drops the argument). With no tolerance: `nil`.
 - T2 Properties: `interval`, `runLoop === RunLoop.main`, `mode == .common`, `options == nil`
-  (and non-nil when `RunLoop.SchedulerOptions()` is passed); the same through the initializer,
-  where `tolerance` is kept or not.
+  and the same through the initializer with nil options, where `tolerance` is kept or not.
 - T3 Connect needed: with interval 0.05, subscribe with unlimited demand, run the main run loop
   0.3 s: 0 values (documented); then `connect()`, run 0.3 s: between 3 and 7 values.
 - T4 `autoconnect()`: values arrive without `connect()`, count in the same window.
@@ -475,7 +474,18 @@ The observed class is an `NSObject` subclass with `@objc dynamic var value: Int`
 
 ## Oracle results
 
-None. The oracle has not run for this area.
+The pinned simulator compiler resolved the Foundation integration members on imported
+Foundation types with Foundation alone in the notification, timer, and run loop probes.
+With Combine alone, the compiler could not resolve those Foundation type names, JSONEncoder,
+or DispatchQueue. Foundation alone resolved DispatchQueue and its minimum tolerance, but
+did not put the TopLevelEncoder protocol name in scope. With Combine and Dispatch imported,
+the DispatchQueue scheduler probe compiled. The repaired compile probes use the imports
+needed for their positive checks. These results come from the FoundationIntegration oracle
+compile probes.
+
+The same compiler rejected a Sendable requirement on DispatchQueue scheduler stride and
+rejected constructing timer options with an empty initializer. The direct timer initializer
+probe now supplies nil for options and still checks the explicit tolerance.
 
 ## Not probed
 
