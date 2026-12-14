@@ -438,10 +438,28 @@ Probe names below are under `Foundation/URLSession`.
   existing shared-session probe creates and runs a task after calling the same invalidation method
   on `URLSession.shared`.
 
+## Follow-up observations awaiting the oracle
+
+- The task-based cache probes cross the request schemes (HTTP and a custom scheme) with
+  never-resumed and completed tasks. HTTP responses come from the fixture protocol. For each
+  store and remove, the probes compare the request lookup and both task lookup forms.
+- Priority probes start at 0.75 and individually assign NaN, positive infinity, and negative
+  infinity. The records classify non-finite values so the probe can write JSON.
+- A chunked fixture withholds its second chunk across suspension and resumption. The probe
+  records the task and byte-count snapshots and logs protocol lifecycle and delegate calls.
+- Async data, upload, and download probes record each delegate's own callbacks relative to
+  the observed async return.
+- Failure and cancellation probes inspect the values of the two task-related diagnostic
+  keys observed in the first oracle run. They record types and identity comparisons without
+  storing object descriptions or addresses.
+- Resume-data probes try empty input separately for upload and download, and cancel a stalled
+  fixture task with the corresponding resume-data callback. They try a returned token only
+  when one exists. They never record token bytes or use external URLs.
+
 ## Not probed
 
 Background transfers, connectivity waiting, the scheduling effect of `earliestBeginDate`,
-informational responses, challenges and resume data have compile coverage where applicable.
+informational responses and challenges have compile coverage where applicable.
 The resume-data factories and challenge dispatch remain unimplemented. For each resume
 factory, pass empty data and a resume token produced by a canceled custom-protocol task.
 Record whether the factory returns a task, its initial state and request, and any error at
@@ -463,3 +481,16 @@ overlapping and disjoint task methods. Record which callbacks run and their orde
 to the async return. The failure goldens record the two session-task error key names without
 recording their value types. To settle their representation, record the types and their
 relationship to the failing task.
+
+### Authentication challenge fixture
+
+The challenge notification and delegate callback have signature probes. A runtime fixture needs
+a constructible `URLAuthenticationChallenge`, a `URLProtectionSpace` initializer, and a
+conformer to `URLAuthenticationChallengeSender`. The current scope declares only the challenge
+type for use in signatures. The TypeIndex lists the supporting types without the member
+signatures. A runtime probe for sending and cancelling a challenge requires spec and declaration
+coverage for those public members so that the same fixture can build on both targets.
+
+- https://developer.apple.com/documentation/foundation/urlauthenticationchallenge
+- https://developer.apple.com/documentation/foundation/urlprotectionspace
+- https://developer.apple.com/documentation/foundation/urlauthenticationchallengesender
