@@ -321,9 +321,10 @@ though pinned narrow has no space (`names_brief_languages_1` and
 a period, which is absent from the pinned ICU short unit pattern
 (`names_brief_languages_4`).
 
-Pending oracle results, the Welsh, Filipino and Indonesian follow-up probes
-compare brief and short output for single units at varied counts, including
-zero and a grouped value, and contiguous lists of two through seven units.
+Pending oracle results, the follow-up probes compare brief and short output
+for Arabic, Welsh, Filipino, Irish, Hausa, Indonesian, Italian, Kannada,
+Tigrinya and Zulu. They sample single units at varied counts, including zero
+and a grouped value, and contiguous lists of two through seven units.
 The Marathi follow-up varies the second count with zero through six preceding
 units to test whether the final period depends on quantity or list length.
 
