@@ -363,8 +363,12 @@ The oracle run `001797240568458-5450bbab` observed two process exits:
 - Calling `compare(_:_:)` with `NSString` values “alpha” and “beta” on a forward
   `SortDescriptor<NSString>` decoded with `compare:` and no key ended in a fatal
   error during descriptor conversion. No general precondition can be given
-  from the single keyless comparison. The new probes stop at decoding the
-  same payload and compare the same strings with the decoded KVC key `length`.
+  from the single keyless comparison. Public controls record successful decoding
+  of the same payload and compare the same strings with the decoded KVC key
+  `length`. Two further public comparisons vary one factor each. One keeps
+  `compare:` and uses boxed integers 1 and 2 of type `NSNumber`. The other
+  keeps the `NSString` inputs and uses `localizedStandardCompare:`. Each
+  has a separate decode-only control. These four probes await oracle results.
 - Calling `compare(_:_:)` on a forward `SortDescriptor<Row>` decoded with
   `compare:` and key `key`, with struct inputs `Row(key: 1)` and `Row(key: 2)`,
   raised an undefined-key exception. A keyed selector comparison requires
@@ -377,10 +381,6 @@ O6 also describes an initializer precondition for the `NSObject` forms.
 Their key path must supply a KVC key string.
 
 ## Not probed
-
-- The scope of the keyless comparison exit above needs separate comparisons
-  using decoded keyless descriptors, including another NSObject subclass with
-  `compare:` and NSString inputs with `localizedStandardCompare:`.
 
 - The direct `NSObject` optional primitive key-path initializers have compile coverage.
   A runtime fixture needs a Swift optional primitive key path with a KVC key string
