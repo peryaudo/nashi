@@ -1548,10 +1548,13 @@ and in Y18 also `init(coder:)` ([Cg]).
   inherits it from an application class that adopts `NSSecureCoding`.
   Both archives record the expected subclass, superclass and `NSObject`.
   Both secure reads return nil with error 4864. Together with the renamed
-  class cases above, these observations support checking that the class
+  class cases above, these observations support checking that the application class
   declares secure coding itself, regardless of the archive's class-name
   mapping or superclass list. Nashi checks the declaration on the resolved
-  archive class before allocation. A later reference checks the cached
+  application class before allocation. Foundation classes can inherit secure
+  support. The secure reads in [Locale](Locale.md) U26, [URLRequest](URLRequest.md)
+  U28–U30, and [URLResponse](URLResponse.md) O6 cover an autoupdating locale,
+  mutable requests, and HTTP responses. A later reference checks the cached
   instance against the current allowed classes and its secure-coding flag
   (D8, D19). Private storage classes returned by a class cluster can inherit
   that flag. In `o1_secure_shared_array` and `o1_secure_shared_uuid`, both

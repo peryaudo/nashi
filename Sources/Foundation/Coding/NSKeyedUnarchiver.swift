@@ -259,8 +259,14 @@ open class NSKeyedUnarchiver: NSCoder {
         }
     }
 
-    // Y15. Check the class resolved from the archive, including through name mapping.
+    // NSCoding.md Y15 checks application classes. Foundation classes can inherit
+    // secure support (Locale.md U26, URLRequest.md U28–U30, URLResponse.md O6).
     private func declaresSecureCoding(_ cls: AnyClass) -> Bool {
+        if let image = class_getImageName(cls),
+           let foundation = class_getImageName(NSKeyedUnarchiver.self),
+           strcmp(image, foundation) == 0 {
+            return true
+        }
         guard let superclass = class_getSuperclass(cls) else { return true }
         let support = sel_registerName("supportsSecureCoding")
         guard let method = class_getClassMethod(cls, support) else { return true }
