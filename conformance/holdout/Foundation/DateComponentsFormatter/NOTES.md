@@ -46,14 +46,15 @@ second. Both probes are discarded.
 - U34: `phrases_flags_ur_PK` (wrapping only; no holdout for the components' calendar).
 - U35: `decoding_written_keys_other` (decoding only; no holdout for the key sets).
 
-## Holdout build failure seen while compiling these probes
+## Holdout run of the current build
 
-The holdout run of this worktree's build printed holdout 96/108 PASS (5 FAIL, 7 NO_GOLDEN); the 7
-are the probes listed above. The 5 failures are build failures: the Nashi Swift frontend aborts in
-`TypeConverter::verifyTrivialLowering` on the `BitwiseCopyable` conformance of
-`DateComponentsFormatter.ZeroFormattingBehavior` (assertion in `TypeLowering.cpp`), during SILGen of
-`zeroBehavior_init_rawValue_other`. The results with status for these probes are
-`coding_round_trip_other_settings`, `copy_keeps_other_properties`, `zeroBehavior_getter_other`,
-`zeroBehavior_init_rawValue_other` and one more of the same run; all sources predate this round.
-The public probes all compile. No probe source was changed for it: the calls are public API the
-oracle accepted, so the cause is in the declaration or the toolchain.
+With this round's probes set aside, the run printed public 360/360 PASS; holdout 96/101 PASS
+(5 FAIL), so the five failures predate this round.
+
+- Four are build failures: `coding_round_trip_other_settings`, `copy_keeps_other_properties`,
+  `zeroBehavior_getter_other`, `zeroBehavior_init_rawValue_other`. The Nashi Swift frontend aborts
+  in `TypeConverter::verifyTrivialLowering` on the `BitwiseCopyable` conformance of
+  `DateComponentsFormatter.ZeroFormattingBehavior` (assertion in `TypeLowering.cpp`), in SILGen of
+  the last of these. The cause is in the declaration or the toolchain, not in the probe sources.
+- The fifth compiled and is not one of those four; `phrases_overloads_de_DE` is the holdout result
+  whose records differ from its golden.
