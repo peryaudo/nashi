@@ -2414,11 +2414,15 @@ class PhaseResumeTest(Scratch):
 
     def assert_restart_clears_record(self, reason):
         self.item("park")
-        self.scenario({"implementer": {"output": json.dumps(dict(summary="s", unmet="stop before Work ends"))}})
+        self.scenario({"implementer": {"unmet": "stop before Work ends"}})
+        start = len(self.calls())
         status, roles, _, meta = self.run_item("fix")
         self.assertEqual((status, roles, meta["start_phase"], meta["start_reason"]),
-                         ("stuck", ["implementer"], "Work", reason))
+                         ("stuck", ["implementer", "implementer"], "Work", reason))
+        first, retry = self.calls()[start:]
+        self.assertEqual(retry["mode"], "continued")
         self.assertIsNone(self.read_record()["completed"])
+        return first
 
     def test_missing_record_clears_checkpoint(self):
         self.prior_review("fix")
@@ -2451,8 +2455,8 @@ class PhaseResumeTest(Scratch):
                 state = self.read_record()
                 state["end"] = dict(kind="item", failure=failure)
                 self.record.write_text(json.dumps(state))
-                self.assert_restart_clears_record("the previous run ended as item")
-                self.assertTrue(self.calls()[-1]["task"].endswith(
+                first = self.assert_restart_clears_record("the previous run ended as item")
+                self.assertTrue(first["task"].endswith(
                     f"\nPrevious run's failure:\n{failure}\nITEM: {ITEM}"))
                 self.item("start")
                 self.scenario({})
