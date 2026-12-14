@@ -325,6 +325,15 @@ The Q19 visibility probe compiled and recorded `NSOpenStepUnicodeReservedBase` a
 
 ## Ended the process
 
+- Bridge identity. The simulator ended when `addCharacters(in: "!")` was called on
+  the first `NSCharacterSet` reference bridged from
+  `CharacterSet(charactersIn: "a")` after a successful cast to
+  `NSMutableCharacterSet`. The simulator diagnostic identified the receiver as
+  immutable. Mutation requires mutable backing storage, and a successful cast
+  alone did not establish that precondition. The repaired probe records the cast
+  result and reference identity before mutating an explicit `mutableCopy()`.
+  The mutable-source bridge probe separately records the result of mutating a
+  reference obtained from a value initialized through a mutable source.
 - Q5. The simulator ended while calling `NSCharacterSet(range:)` before the
   initializer returned an instance. The inputs were location `NSNotFound` with
   length 1, and U+10FFFF with length 2. A nonempty range must lie entirely within
