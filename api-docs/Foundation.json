@@ -109827,7 +109827,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsdecimalnumber/init(mantissa:exponent:isnegative:)",
-      "area": "Foundation/NumberFormatter"
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_NSDecimalNumber_init_mantissa"
     }
   ]
 }
