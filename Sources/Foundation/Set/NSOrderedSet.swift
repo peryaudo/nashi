@@ -144,6 +144,7 @@ open class NSOrderedSet: NSObject, NSCopying, NSMutableCopying, NSSecureCoding, 
         self.init(array: elements)
     }
 
+    // docs/spec/Foundation/NSOrderedSet.md Y13: both ordered-set classes support secure coding.
     open class var supportsSecureCoding: Bool { true }
 
     public required init?(coder: NSCoder) {
