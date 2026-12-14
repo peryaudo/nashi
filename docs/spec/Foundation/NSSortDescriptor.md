@@ -182,7 +182,11 @@ These observations come from the public goldens for this area.
   `sort_missing_descending`, `sort_optional_ascending`, `sort_optional_descending`,
   `sort_null_ascending`, `sort_null_descending`). Dotted paths reach nested object and
   dictionary values (`sort_nested_object`, `sort_nested_dictionary`).
-- U9. A comparator can order mixed values (`sort_mixed_classes_comparator`). See “Ended
+- U9. Missing optional properties and explicit nulls also use missing-first ascending and
+  missing-last descending order with a comparator descriptor. The comparator block is bypassed
+  in those comparisons (`compare_comparator_nil_ascending`, `compare_comparator_nil_descending`,
+  `compare_comparator_null_ascending`, `compare_comparator_null_descending`).
+  A comparator can order mixed values (`sort_mixed_classes_comparator`). See “Ended
   the process” for default selector comparison.
 - U10. Reversal creates a new descriptor and preserves the key and comparison mechanism.
   It drops the attached Swift key path, unlike the key-path preservation described in [CL].
@@ -214,11 +218,20 @@ These observations come from the public goldens for this area.
   (`supports_secure_coding`, `secure_archive_string`, `secure_archive_selector`,
   `secure_archive_nil_key`, `secure_archive_key_path`, `secure_archive_comparator`,
   `explicit_coding_absent`).
+  In the tested descending `"name"` archive, `NSAscending` and `NSReverseNullOrder`
+  are false booleans, and `NSKey` and `NSSelector` are object references. The object table
+  contains the strings `$null`, `name` and `caseInsensitiveCompare:` (`secure_archive_field_forms`).
 - U17. Insecurely decoded and freshly made descriptors can evaluate immediately.
   Securely decoded descriptors can compare and sort after `allowEvaluation()`, and
   repeating that call on a fresh descriptor leaves comparison unchanged
   (`evaluation_insecure_without_allow`, `evaluation_secure_compare_after_allow`,
   `evaluation_secure_after_allow`, `evaluation_fresh_double_allow`).
+  Reversing the securely decoded ascending `"self"` descriptor produces a descending
+  descriptor with the same key and selector. Its comparison returns `.orderedDescending`
+  for 1 against 2 both before and after enabling evaluation on the reverse
+  (`evaluation_secure_reversed_properties`, `evaluation_secure_reversed_before_allow`,
+  `evaluation_secure_reversed_after_allow`). D10's evaluation restriction applies to the
+  decoded receiver. The simulator does not carry it over to the new descriptor.
 - U18. Immutable array sorting leaves the receiver unchanged. Sorting a mutable ordered set
   preserves membership (`sort_array_preserves_receiver`, `sort_mutable_ordered_set_membership`).
 - U19. The paired `strings_<selector>_ascending` and `strings_<selector>_descending` goldens
@@ -270,30 +283,15 @@ ended, the precondition it shows, and the probes that bound it are recorded.
   Bounding probes: the decoded properties read before evaluation; comparison and sorting after
   `allowEvaluation()`, each in its own probe.
 
-## Probes awaiting oracle observation
-
-- `secure_archive_field_forms` inspects a secure archive of a descending `"name"`
-  descriptor with `caseInsensitiveCompare:`. It records the descriptor's field names,
-  their property-list forms, and the strings in the object table.
-- `evaluation_secure_reversed_before_allow` compares two numbers after reversing a
-  securely decoded descriptor, before enabling evaluation. Its outcome distinguishes
-  a preserved evaluation restriction from an immediately usable reverse.
-  `evaluation_secure_reversed_after_allow` enables evaluation on the reversed
-  descriptor and records the comparison result. `evaluation_secure_reversed_properties`
-  reads the reversed descriptor's key, direction and selector before evaluation.
-- The `compare_comparator_nil_ascending`, `compare_comparator_nil_descending`,
-  `compare_comparator_null_ascending` and `compare_comparator_null_descending` probes
-  compare an absent optional property or an explicit `NSNull` with a string. Each
-  records the comparison result and the kinds of arguments received by the block.
-  The block puts the string first, so the comparison distinguishes its order from
-  a missing-first comparison that bypasses it.
-
 ## Not probed
 
 The deprecated `init(_:)` without the `NSObject` constraint has compile-only coverage.
 
 Additional observations would settle the following cases.
 
+- The effect of decoding `NSReverseNullOrder` set to true. Decode otherwise identical
+  descriptors with both boolean values and compare a missing value with a present value
+  in both directions. Also inspect archives of reversed descriptors for that field.
 - The description marker on the reversed descriptor before and after enabling evaluation.
 - Localized string collation in a nondefault locale and with width variants, canonically
   equivalent strings, punctuation, and equal numeric runs of different lengths.

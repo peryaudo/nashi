@@ -119,14 +119,10 @@ open class NSSortDescriptor: NSObject, NSCopying, NSSecureCoding {
     }
 
     open var reversedSortDescriptor: Any {
-        let reversed: NSSortDescriptor
         if let comparisonBlock {
-            reversed = NSSortDescriptor(key: sortKey, ascending: !forward, block: comparisonBlock)
-        } else {
-            reversed = NSSortDescriptor(key: sortKey, ascending: !forward, selector: comparisonSelector)
+            return NSSortDescriptor(key: sortKey, ascending: !forward, block: comparisonBlock)
         }
-        reversed.evaluationAllowed = evaluationAllowed
-        return reversed
+        return NSSortDescriptor(key: sortKey, ascending: !forward, selector: comparisonSelector)
     }
 
     open func allowEvaluation() {
@@ -146,6 +142,7 @@ open class NSSortDescriptor: NSObject, NSCopying, NSSecureCoding {
         }
         if let sortKey { coder.encode(sortKey, forKey: "NSKey") }
         coder.encode(forward, forKey: "NSAscending")
+        coder.encode(false, forKey: "NSReverseNullOrder")
         if let comparisonSelector {
             coder.encode(NSStringFromSelector(comparisonSelector), forKey: "NSSelector")
         }
