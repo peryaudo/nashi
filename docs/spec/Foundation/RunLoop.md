@@ -960,6 +960,16 @@ The items:
   something that changes: Nashi prints the reading of the clock in it, as [CFsrc] does for a
   loop (X6).
 
+The public X17 goldens recorded on 2026-12-14 show that every callback ran on the main thread
+in the default mode runs exercised by both entry points:
+
+- Three immediate submissions ran in submission order, `[1, 2, 3]`
+  (`x17_main_queue_async_mode_before`, `x17_main_queue_async_until`).
+- The immediate callback ran before the delayed callback, `[1, 2]`
+  (`x17_main_queue_async_after_mode_before`, `x17_main_queue_async_after_until`).
+- The callback submitted from within callback 1 ran after the already queued callback 2,
+  `[1, 2, 3]` (`x17_main_queue_nested_async_mode_before`, `x17_main_queue_nested_async_until`).
+
 ## Reported by the oracle before
 
 This unit ran once before and was reverted with its probes and goldens (the commits of
@@ -1104,14 +1114,10 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
   outside a Dispatch main-queue callout, following the main-queue source in [CFsrc]. Servicing
   that source ends the pass as in D9. The Linux implementation uses the queue notification
   and drain callback in the pinned [DispatchSrc].
-  Public probes record ordered callback labels and the main-thread check for each callback,
-  driving the default mode with `run(mode:before:)` and `run(until:)`. Each entry point has a
-  probe for immediate submissions, an immediate submission followed by a delayed one, and a
-  submission from inside a callback with another callback already queued. The holdout covers
-  the same cases with other inputs. Oracle observations for these additions are pending.
-  Interactions with an already-due timer, a custom mode, and a nested run from a main-queue
-  block can be observed by recording the order of labeled callbacks. Main-actor jobs need their own observation with a queued main-actor
-  task while the main loop runs.
+  The public oracle results above cover the default mode. To check behavior with an already-due
+  timer, a custom mode, or a nested run from a main-queue callback, record the order of labeled
+  callbacks in each case. To observe main-actor jobs, queue a main-actor task and record whether
+  it executes while the main loop runs.
 - X18. `%p` of `String(format:)` for a null pointer, a member of `Foundation/String`: no probe
   of either area uses `%p`. Nashi prints `0x0`, and the width, the flags and the precision
   apply as to any other address ([Libc]). Settled by `String(format: "%p|%6p|%.3p", 0, 0, 0)`
@@ -1156,6 +1162,8 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
 
 Not a statement about Apple's behavior.
 
+- **State on 2026-12-14.** With the X17 goldens, target conformance printed
+  `public 229/235 PASS (6 QUARANTINED)`.
 - **State on 2026-12-02.** With the area listed in `conformance/TARGET_AREAS.txt` and ProbeKit's
   run-loop set built for the target, `make conform FILTER=Foundation/RunLoop` printed
   `public 223/229 PASS (6 QUARANTINED)`. The unit commits that wiring: the area is listed, and
