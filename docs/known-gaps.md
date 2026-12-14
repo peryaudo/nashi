@@ -431,11 +431,10 @@ can acquire it first. The simulator golden records `returned` followed by
   `compile_URLCredential_identity`, `compile_URLProtectionSpace_serverTrust`, and
   `c_identity_password` fail to compile on the target until a `Security` module supplies
   `SecTrust` and `SecIdentity`. The probe with the historical `forTrust` spelling in its
-  ID checks the current `init(trust:)` call. The identity- and trust-backed
-  initializers and getters are conditional on importing Security. This blocks
-  the area's target-pass goal. The conditional declarations trap for the
-  trust and identity initializers and for `serverTrust`. The password
-  credential's `identity` getter returns nil as recorded by `c_identity_password`.
+  ID checks the current `init(trust:)` call. The members that name the missing `Security`
+  module's types stay undeclared on the target (ADR-0196). The probes stay unskipped and
+  unedited, and are the stated exception to the area's target-pass goal. Once Security exists,
+  the password credential's `identity` getter answers nil, as recorded by `c_identity_password`.
   `URLCredential.certificates`
   and `URLProtectionSpace.distinguishedNames` return the observed empty results
   for the supported password credentials and manually initialized spaces.

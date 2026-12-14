@@ -77,18 +77,23 @@ ADR-0142, ADR-0186), and 105 entries for their members:
 ### What Nashi declares
 
 The three classes and the sender protocol are implemented in
-`Sources/Foundation/URLCredential/URLCredential.swift`. The Security-typed initializers and
-properties are conditional on importing Security. The initializers requiring
-trust or identity and the server-trust getter trap when declared. The target
-does not supply `SecTrust` or `SecIdentity` yet. See `docs/known-gaps.md` for
-the affected public probes. For locally constructed password credentials
-and protection spaces, `certificates` is empty and `distinguishedNames` is nil (U-C3, U-S6).
+`Sources/Foundation/URLCredential/URLCredential.swift`. The members whose signatures name
+`SecTrust`, `SecIdentity` or `SecCertificate` are types of the `Security` module, which the target
+lacks and M4 does not bring (ADR-0196). Those members are `init(trust:)`,
+`init(identity:certificates:persistence:)`, `URLCredential.identity` and
+`URLProtectionSpace.serverTrust`. They keep their `api-docs` entries, because each is documented,
+but they stay undeclared on the target. A block guarded by `canImport(Security)` is not compiled
+there and does not count as a declaration. The probes that name these members fail to compile on
+the target. They stay unskipped and unedited, are named in `docs/known-gaps.md` with the `Security`
+module, and are the stated exception to this area's target-pass goal. `certificates` (`[Any]`) and
+`distinguishedNames` (`[Data]?`) name no Security type and are declared. For locally constructed
+password credentials and protection spaces, `certificates` is empty and `distinguishedNames` is
+nil (U-C3, U-S6).
 
-When Security is available, `URLCredential.identity` returns nil for a
-password credential. The oracle records `identityIsNil: true` in
-`c_identity_password`, consistent with [CId]. Scope the unimplemented trap to
-operations that require an actual client identity, such as constructing an
-identity-backed credential while that support is missing.
+For the day the target has `Security`: the oracle records `identityIsNil: true` for a password
+credential in `c_identity_password`, consistent with [CId]. The `identity` getter then answers nil
+for such a credential. Only operations that need a real client identity, such as building an
+identity-backed credential, are left unimplemented.
 
 ### Not in this area
 
