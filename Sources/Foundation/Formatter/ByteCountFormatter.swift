@@ -55,19 +55,6 @@ open class ByteCountFormatter: Formatter {
     public required init?(coder: NSCoder) {
         precondition(coder.allowsKeyedCoding, "ByteCountFormatter requires a keyed coder")
         super.init()
-        if let archive = coder as? NSKeyedUnarchiver, archive.containsValue(forKey: "formattingContext") {
-            // The earlier Nashi encoder always wrote all nine settings.
-            formattingContext = Formatter.Context(rawValue: archive.decodeInteger(forKey: "formattingContext")) ?? .unknown
-            countStyle = CountStyle(rawValue: archive.decodeInteger(forKey: "countStyle"))!
-            allowedUnits = Units(rawValue: UInt(truncatingIfNeeded: archive.decodeInt64(forKey: "allowedUnits")))
-            allowsNonnumericFormatting = !archive.decodeBool(forKey: "numericOnly")
-            includesActualByteCount = archive.decodeBool(forKey: "includesActualByteCount")
-            isAdaptive = !archive.decodeBool(forKey: "nonadaptive")
-            includesCount = !archive.decodeBool(forKey: "excludesCount")
-            includesUnit = !archive.decodeBool(forKey: "excludesUnit")
-            zeroPadsFractionDigits = archive.decodeBool(forKey: "zeroPadsFractionDigits")
-            return
-        }
         includesActualByteCount = coder.decodeBool(forKey: "NSActual")
         isAdaptive = !coder.decodeBool(forKey: "NSNoAdaptive")
         includesCount = !coder.decodeBool(forKey: "NSNoCount")

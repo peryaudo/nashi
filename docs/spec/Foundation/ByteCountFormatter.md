@@ -315,8 +315,7 @@ English (`environment_language`).
   shows that a coder holding none of them is asked for all nine and yields a formatter with
   the default settings. `archive_keys` shows the class name `NSByteCountFormatter` and only
   the changed settings' keys. These are the facts Apple-archive interoperability rests on.
-  Nashi also accepts the earlier Nashi key layout when reading a keyed archive. An unkeyed
-  coder ends the process ("Ended the process").
+  An unkeyed coder ends the process ("Ended the process").
 - Decoding an archive in Apple Foundation's layout. `archive_apple_layout_decodes` reads an
   XML keyed archive written out by hand with the class names, keys and values of that layout
   (not bytes captured from Apple Foundation) and records the settings and output.
