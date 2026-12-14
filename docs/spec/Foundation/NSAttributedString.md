@@ -785,17 +785,21 @@ written as one depends on A2's history; the W probes therefore build every multi
   orders and show which value goes with each key. For every `w16_key_order_*` case, three oracle
   runs did not agree, and the probes were quarantined. These runs establish no stable order.
 
+### W12 class admission pending oracle observation
+
+The original W12 read of an immutable root passes the mutable metatype through a
+base-typed argument. The target uses the static generic result type for class admission
+in that convenience method and the explicit list in the class-list method ([NSC], D8).
+The new probes read an immutable attributed string into a statically mutable result
+and with an explicit mutable-only class list. They also read an immutable array through
+all three forms. Decoded class, equality, and error domain and code distinguish whether
+the results follow a general difference between the two APIs or depend on the archived class.
+
 ### Not probed
 
 - Unkeyed coding: iOS gives no public sequential archiver for a probe to pass, so a call of
   `encode(with:)` on a coder that does not allow keyed coding has no input. [SCF] ends the process
   there; nothing is known of iOS.
-- The mutable class argument in W12 has static type `NSAttributedString.Type`. The target
-  uses the static generic result type for class admission in the single-class convenience
-  method, while the class-list method still uses its explicit list (NSCoding.md D8).
-  To distinguish this interpretation from a class-family rule on iOS, read the same immutable
-  archive using an explicit mutable-only list and a statically mutable result type. Also read
-  an immutable array through an `NSArray.Type` argument carrying `NSMutableArray.self`.
 - Archived unpaired surrogates. N1 observes the Swift string view of a split surrogate, and
   NSCoding.md R1 observes that keyed coding preserves the raw units of an NSString. The target
   supplies those raw units for attributed text as well. An archive of the N1 substring, inspected
