@@ -971,6 +971,27 @@ class SelfTest(unittest.TestCase):
             base + "WrongReceiver.swift:3: " + message,
         ])
 
+    def test_public_probe_tracks_the_local_argument_domain_and_language_dictionary(self):
+        base = "conformance/probes/Foundation/Defaults/"
+        setup = """func test() {
+    let defaults = UserDefaults.standard
+    let domain = UserDefaults.argumentDomain
+    var arguments = defaults.volatileDomain(forName: domain)
+    arguments["AppleLanguages"] = ["fr"]
+"""
+        override = "    defaults.setVolatileDomain(arguments, forName: domain)\n"
+        remove = "    defaults.removeVolatileDomain(forName: domain)\n"
+        self.swift(base + "Leaking.swift", setup + override + "}\n")
+        self.swift(base + "Clean.swift", setup + override + remove + "}\n")
+        self.swift(base + "Deferred.swift", setup + "    defer { " + remove.strip() + " }\n" + override + "}\n")
+        self.swift(base + "OtherDomain.swift", setup.replace("UserDefaults.argumentDomain", "UserDefaults.registrationDomain") + override + "}\n")
+        self.swift(base + "OtherKey.swift", setup.replace("AppleLanguages", "OtherKey") + override + "}\n")
+        errors = []
+        check_probe_process_state(errors, self.root)
+        self.assertEqual(errors, [
+            base + "Leaking.swift:7: remove the AppleLanguages override from the UserDefaults argument domain before returning (ADR-0227)",
+        ])
+
     def test_public_probe_process_state_requires_regular_swift_files(self):
         base = "conformance/probes"
         probe = os.path.join(self.root, base, ".Probe.swift")

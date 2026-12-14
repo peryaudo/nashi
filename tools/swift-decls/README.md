@@ -57,10 +57,11 @@ Version 3 adds `unremovedAppleLanguages` for check 16 of `tools/lint-integrity`.
   (`///`) or `docBlock` (`/** */`); `endLine` is the line of its last character; `text` is the
   comment as written. Comments inside string literals are not comments.
 - `unremovedAppleLanguages` lists the lines of direct `setVolatileDomain` statements that pass
-  a dictionary literal with the key `"AppleLanguages"` and name `UserDefaults.argumentDomain`
-  (also Foundation-qualified) or `"NSArgumentDomain"`. A direct removal on the same receiver
-  later in the same block or in a direct `defer` in that block counts as cleanup. The check
-  recognizes these source forms. Review covers aliases, helpers, and control flow.
+  a dictionary literal with the key `"AppleLanguages"` or a local dictionary assigned that key
+  in the same block. The domain can be `UserDefaults.argumentDomain` (also Foundation-qualified),
+  `"NSArgumentDomain"`, or a local constant bound to the domain. A direct removal on the same
+  receiver later in the block or in a direct `defer` in that block counts as cleanup. Review
+  covers state passed through helpers and cleanup that depends on control flow.
 
 The tests are `tools/swift-decls/Tests` (the suite `SwiftDeclsTests`, which `make check` requires)
 and the self-test of `tools/lint-integrity`, which reads this format.
