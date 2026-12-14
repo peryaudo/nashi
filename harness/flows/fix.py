@@ -1,7 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 """Implement, review, repair and land one item (harness/item-result.md, version 1)."""
 import re
-from pathlib import PurePosixPath
 
 from flow_common import (ALREADY_ANSWERED, AREA, AUTHOR_GOAL, HANDOFF_WORK,
                          QUARANTINED, REPEAT, WORK, Finished, ItemStart, area_error,
@@ -49,8 +48,7 @@ def fuzz_report(ran):
 def diff_path(path):
     if not isinstance(path, str) or not path.endswith(".json") or not path.isprintable():
         return False
-    relative = PurePosixPath(path)
-    return not relative.is_absolute() and ".." not in relative.parts and path == str(relative)
+    return all(part not in ("", ".", "..") for part in path.split("/"))
 
 
 PROBE_REPEAT = ("The previous repair changed nothing of this failure. Each named probe must be changed, "
