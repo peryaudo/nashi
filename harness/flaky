@@ -13,7 +13,7 @@ import tempfile
 import time
 
 sys.dont_write_bytecode = True
-from flaky_observations import eligible, ledger, observations
+from flaky_observations import eligible, history
 from flaky_tests import LIST, parse
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -91,10 +91,8 @@ def line_for(repair, tests, evidence):
 
 
 def sync(tip, raw_list, entries, commands):
-    with ledger(ROOT) as stream:
-        history = [row for _, row in observations(stream)]
     evidence = defaultdict(list)
-    for row in history:
+    for row in history(ROOT):
         evidence[row["command"], row["case"]].append(row)
     repairs = defaultdict(set)
     for command, case, repair in entries:

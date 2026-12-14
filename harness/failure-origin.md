@@ -58,6 +58,14 @@ command eligible for [unit-test quarantine](check-signature.md) to
 main commit), `command` and `case` (the test ID without sub-test
 parameters). The sibling `observations.lock` serializes writers and
 readers. Re-reading a landing report leaves its existing records intact.
+If a regular ledger contains invalid lines, the first access replaces it
+under the same lock, preserving valid records and the first valid record
+for each landing and test. A writer includes the current landing's new
+records in the replacement. The tool reports the corruption on stderr.
+Failure classification still returns its result even when the ledger
+cannot be read or written. When sync repairs a ledger, it exits with an
+error before updating the quarantine list or queue. The next tick reads
+the repaired ledger.
 
 In the root checkout, `harness/flaky sync` uses observations from
 the last seven days. Two distinct items confirm a case. Two landings

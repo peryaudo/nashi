@@ -119,6 +119,27 @@ class FlakySyncTest(dispatch_tests.Scratch):
                 else:
                     self.observation.unlink()
 
+    def test_sync_repairs_malformed_ledger_and_next_run_lists(self):
+        self.observe()
+        first = self.observation.read_bytes()
+        with self.observation.open("ab") as stream:
+            stream.write(first + b"{}\n")
+        self.observe("Foundation/Other")
+        with self.observation.open("ab") as stream:
+            stream.write(b'{"time_ns":')
+
+        done = self.run_sync()
+        self.assertNotEqual(done.returncode, 0)
+        self.assertIn("observations.jsonl:2: duplicate landing and test", done.stderr)
+        self.assertIn("repaired ledger", done.stderr)
+        self.assertEqual(self.git("rev-parse", "HEAD").strip(), self.tip)
+        rows = [json.loads(line) for line in self.observation.read_bytes().splitlines()]
+        self.assertEqual([row["item"] for row in rows], [dispatch_tests.ITEM, "Foundation/Other"])
+
+        group, = self.sync()
+        self.assertEqual(group, dict(repair=REPAIR, tests=[dict(command=COMMAND, case=CASE)]))
+        self.assertEqual(self.git("rev-list", "--count", f"{self.tip}..HEAD").strip(), "1")
+
     def test_two_cases_in_one_file_share_the_repair(self):
         self.two_items()
         self.two_items(OTHER)

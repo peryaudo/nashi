@@ -2220,6 +2220,42 @@ sys.exit(1)
                                        branch=git(self.wt, "rev-parse", "HEAD").strip(),
                                        main=git(self.root, "rev-parse", "main").strip()))
 
+    def test_ledger_failures_do_not_change_landing_classification(self):
+        command = "python3 harness/tests/test_long_run.py"
+        case = "test_example (__main__.Runner)"
+        script = "harness/tests/test_long_run.py"
+        write(self.path / script, "pass\n")
+        git(self.root, "add", "--", script)
+        git(self.root, "commit", "-qm", "add passing test replay")
+        subprocess.run(["harness/item", "start", ITEM], cwd=self.root, check=True, capture_output=True)
+
+        report = self.wt / ".build/check.out"
+        write(report, CheckSignatureTest.check([(command, f"FAIL: {case} (size=1)")]))
+        ledger = self.path / "harness/state/flaky/observations.jsonl"
+        ledger.parent.mkdir(parents=True)
+        ledger.mkdir()
+        env = dict(scratch_env(), REPLAYS=str(self.log), BUILD_STATUS="0", ITEM_FAILURES="", MAIN_FAILURES="")
+
+        def origin(diagnostic):
+            ran = subprocess.run(["harness/failure-origin", ITEM], cwd=self.root, capture_output=True,
+                                 text=True, env=env, timeout=10)
+            self.assertEqual(ran.returncode, 0, ran.stderr)
+            self.assertRegex(ran.stderr, diagnostic)
+            self.assertEqual(json.loads(ran.stdout), {"item": [], "main": [], "varying": [[command, case]]})
+
+        origin(r"^failure-origin: flaky observations: .*observations\.jsonl[':]")
+        self.assertTrue(ledger.is_dir())
+        ledger.rmdir()
+        ledger.write_bytes(b"{}\n")
+        origin(r"^failure-origin: flaky observations: harness/state/flaky/observations\.jsonl:1: "
+               r"invalid fields; repaired ledger by removing invalid records\n$")
+        row, = map(json.loads, ledger.read_bytes().splitlines())
+        self.assertEqual(row, dict(time_ns=report.stat().st_mtime_ns, item=ITEM, case=case, command=command,
+                                   branch=git(self.wt, "rev-parse", "HEAD").strip(),
+                                   main=git(self.root, "rev-parse", "main").strip()))
+        origin(r"\A\Z")
+        self.assertEqual(len(ledger.read_bytes().splitlines()), 1)
+
     def test_missing_checkout_falls_back_and_next_invocation_reads_the_new_report(self):
         subprocess.run(["harness/item", "start", ITEM], cwd=self.root, check=True, capture_output=True)
         report = self.wt / ".build/check.out"

@@ -8,6 +8,7 @@ from pathlib import Path
 import re
 import runpy
 import stat
+import tempfile
 
 from check_worker import unique_fields
 from flaky_tests import CASE_ID, ITEM_ID
@@ -44,7 +45,7 @@ def ledger(root, writing=False):
         yield None
         return
     with regular(path.with_suffix(".lock"), os.O_CREAT | os.O_RDWR, "rb") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX if writing else fcntl.LOCK_SH)
+        fcntl.flock(lock, fcntl.LOCK_EX)
         if writing:
             with regular(path, os.O_CREAT | os.O_RDWR | os.O_APPEND, "a+b") as stream:
                 stream.seek(0)
@@ -55,26 +56,56 @@ def ledger(root, writing=False):
 
 
 def observations(stream):
-    seen = set()
+    rows = {}
+    problem = None
     if stream is None:
-        return
+        return rows, problem
     for number, line in enumerate(stream, 1):
         try:
             row = json.loads(line, object_pairs_hook=unique_fields)
-            if (set(row) != {"time_ns", "item", "branch", "main", "command", "case"}
+            if (not isinstance(row, dict)
+                    or set(row) != {"time_ns", "item", "branch", "main", "command", "case"}
                     or type(row["time_ns"]) is not int or not 0 < row["time_ns"] < 2**63
                     or not ITEM_ID.fullmatch(row["item"])
                     or not all(TIP.fullmatch(row[key]) for key in ("branch", "main"))
-                    or not row["command"] or any(c in row["command"] for c in "\r\n\t\0")
+                    or not isinstance(row["command"], str) or not row["command"]
+                    or any(c in row["command"] for c in "\r\n\t\0")
                     or not CASE_ID.fullmatch(row["case"]) or not line.endswith(b"\n")):
                 raise ValueError("invalid fields")
             identity = tuple(row[key] for key in ("time_ns", "item", "command", "case"))
-            if identity in seen:
+            if identity in rows:
                 raise ValueError("duplicate landing and test")
-            seen.add(identity)
-        except (KeyError, TypeError, ValueError) as error:
-            raise ValueError(f"{LEDGER}:{number}: {error}") from error
-        yield identity, row
+            rows[identity] = row
+        except (TypeError, ValueError, RecursionError) as error:
+            if problem is None:
+                problem = f"{LEDGER}:{number}: {error}"
+    return rows, problem
+
+
+def write_rows(stream, rows):
+    for row in rows:
+        stream.write((json.dumps(row) + "\n").encode())
+
+
+def repair(root, rows, problem):
+    # The caller holds the sibling lock across replacement.
+    path = root / LEDGER
+    with tempfile.TemporaryDirectory(dir=path.parent, prefix=".repair-") as directory:
+        clean = Path(directory) / path.name
+        with clean.open("wb") as stream:
+            write_rows(stream, rows)
+            stream.flush()
+            os.fsync(stream.fileno())
+        clean.replace(path)
+    raise ValueError(f"{problem}; repaired ledger by removing invalid records")
+
+
+def history(root):
+    with ledger(root) as stream:
+        rows, problem = observations(stream)
+        if problem is not None:
+            repair(root, rows.values(), problem)
+    return rows.values()
 
 
 def record(root, item, branch, main, time_ns, varying):
@@ -86,9 +117,11 @@ def record(root, item, branch, main, time_ns, varying):
     if not units:
         return
     with ledger(root, writing=True) as stream:
-        previous = {identity for identity, _ in observations(stream)}
-        for command, case in sorted(units):
-            if (time_ns, item, command, case) not in previous:
-                row = dict(time_ns=time_ns, item=item, branch=branch, main=main,
-                           command=command, case=case)
-                stream.write((json.dumps(row) + "\n").encode())
+        previous, problem = observations(stream)
+        pending = [dict(time_ns=time_ns, item=item, branch=branch, main=main,
+                        command=command, case=case)
+                   for command, case in sorted(units)
+                   if (time_ns, item, command, case) not in previous]
+        if problem is not None:
+            repair(root, [*previous.values(), *pending], problem)
+        write_rows(stream, pending)
