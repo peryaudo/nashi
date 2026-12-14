@@ -241,21 +241,22 @@ adjustments where the recorded output differs.
 | U33 | Sampled year and month offsets at and beyond either Int32 limit give `504,712y 1mo` in the positive direction and `-6,712y 11mo` in the negative direction. Moderate opposing offsets give four `1mo` results and one `0mo`. Large opposing fields can be constructed and read back. | `components_year_int32_boundary`, `components_month_int32_boundary`, `components_beyond_int32_zero_other`, `components_opposing_moderate`, `components_opposing_unformatted` |
 | U34 | With either phrase flag, Hebrew and Persian unit text is isolated by U+2068 and U+2069 inside the English wrappers. The Hebrew full-style list joins hours and numeric minutes with `ו` immediately before the number. A one-month component with its own Hebrew calendar gives 29 days, and one with its own Persian calendar gives 30 days, with each calendar supplying the locale. | `phrases_flags_he_IL`, `phrases_flags_fa_IR`, `components_calendar_hebrew_month`, `components_calendar_persian_month` |
 | U35 | Encoding writes a reference at the calendar key even when the calendar is nil, writes a zero integer for an explicitly empty zero behavior, preserves a negative count and writes each enabled flag under its own key. Decoding the scalar keys restores their values. An empty keyed archive decodes to style and bit masks with raw value zero, count zero, false flags and a nil calendar. | `archive_keys_nil_calendar`, `archive_keys_empty_behavior`, `archive_keys_negative_count`, `archive_keys_single_flags`, `decoding_written_keys`, `decoding_no_keys` |
-
-## Asked of the oracle, no answer yet
-
-| Item | Question | Public probes |
-|---|---|---|
-| U36 | Whether the inferred collapse windows hold from a 30-day month and from January 31, across the day of 25 hours, and at both ends of the second year of a year/day amount. | `collapses_sweep_month_day_june`, `collapses_sweep_month_day_january_end`, `collapses_sweep_day_hour_fall_back`, `collapses_sweep_year_day_start_window`, `collapses_sweep_year_day_end_window` |
-| U37 | Where between 10¹⁸ seconds and 2⁶³ seconds and beyond a positive interval turns into a zero duration, whether the negative side changes there, and whether the limit applies to the interval or to the reference date plus the interval. The implementation uses the upper bound of signed whole seconds, which is an inference. | `interval_cutoff_below_two63`, `interval_cutoff_from_two63`, `interval_cutoff_negative`, `interval_cutoff_reference_shift` |
-| U38 | How Hebrew joins other unit pairs and three units, in each labeled style, with numeric and with word-form quantities. | `language_list_he_IL_full_pairs`, `language_list_he_IL_short_pairs`, `language_list_he_IL_brief_pairs`, `language_list_he_IL_abbreviated_pairs`, `language_list_he_IL_spellOut_pairs`, `language_list_he_IL_full_word_forms`, `language_list_he_IL_abbreviated_word_forms` |
+| U36 | From June 1 and January 31, month/day retains exact months and uses days alone for the four days after one month and the two days before two months. Across fall-back, 25–27 and 47–48 elapsed hours use hours alone. From the reference epoch, 402 and 695 days use days alone, while 403 and 694 days retain years and days. | `collapses_sweep_month_day_june`, `collapses_sweep_month_day_january_end`, `collapses_sweep_day_hour_fall_back`, `collapses_sweep_year_day_start_window`, `collapses_sweep_year_day_end_window` |
+| U37 | Sampled positive intervals immediately below 2⁶³ seconds reach the calendar limit. At and above 2⁶³ they give zero. The negative samples around −2⁶³ reach the negative calendar limit. A reference date of 2⁶² seconds with positive intervals near 2⁶² gives zero on both sides of an endpoint of 2⁶³ seconds. | `interval_cutoff_below_two63`, `interval_cutoff_from_two63`, `interval_cutoff_negative`, `interval_cutoff_reference_shift` |
+| U38 | The sampled Hebrew pairs join the final unit with ו directly before its text in all tested styles. In the sampled three-unit lists, full and spell-out join with ו- while abbreviated, short and brief join with ו directly. | `language_list_he_IL_full_pairs`, `language_list_he_IL_short_pairs`, `language_list_he_IL_brief_pairs`, `language_list_he_IL_abbreviated_pairs`, `language_list_he_IL_spellOut_pairs`, `language_list_he_IL_full_word_forms`, `language_list_he_IL_abbreviated_word_forms` |
 
 ## Not probed
 
-- A general collapse rule over calendar, reference date, time zone and unit set. For day
-  remainders after a year or month, the implementation uses the length of the next year or month
-  in the formatting calendar, with windows of one seventh at the start and one fourteenth at the
-  end. Those fractions are an inference from the sweeps of U31; the probes of U36 test them.
+- A general collapse rule over calendar, reference date, time zone and unit set. For
+  month/day the implementation infers windows of one seventh and one fourteenth of the
+  next month. For year/day it infers windows of one tenth of the next year, with the
+  opening day count rounded up and the closing limit rounded down and exclusive. A
+  Gregorian reference date of January 1, 2019 with day intervals around both ends of
+  its second year would test the inference across leap years.
+- Hebrew lists of four or more units, such as 1 day, 2 hours, 3 minutes and 4 seconds in
+  each style, would test whether the three-unit conjunction rule extends to longer lists.
+- The positive interval cutoff with a reference date close to the upper calendar limit.
+  Sweep positive intervals with one endpoint below and the other above that limit.
 - Moving archive bytes written on one platform to the other: a probe runs on one side and
   cannot read what the other side produced. U35 instead decodes, on both, an archive written
   by the probe with the keys and value types U30 recorded; its calendar entry is left out.

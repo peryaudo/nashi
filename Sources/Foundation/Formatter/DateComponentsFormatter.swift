@@ -210,6 +210,10 @@ open class DateComponentsFormatter: Formatter, @unchecked Sendable {
                   let secondBoundary = calendar.date(byAdding: leading.component, value: 2, to: start),
                   let days = calendar.dateComponents([.day], from: firstBoundary, to: secondBoundary).day
             else { return false }
+            if leading == .year {
+                let tenth = days / 10
+                return remainder <= (days + 9) / 10 || days - remainder < tenth
+            }
             return remainder * 7 < days || (days - remainder) * 14 < days
         case (.month, .hour): return remainder < 3
         case (.day, .hour): return remainder < 3 || remainder >= 22
