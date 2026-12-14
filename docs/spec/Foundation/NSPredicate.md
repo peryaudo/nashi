@@ -564,6 +564,14 @@ record the `NSExpression.init(block:arguments:)` initializer
 
 ## Ended the process
 
+- Evaluate a numeric array index only when it is in the array's bounds.
+  The iOS oracle process ended with an array-index-out-of-range diagnostic when
+  `NSExpression.expressionValue(with:context:)` evaluated `a[%@]` with a boxed
+  `-1`, or `a[1]`, against a dictionary whose `a` was the singleton array
+  `[7]`. The repaired probes stop after constructing the expressions. The
+  adjacent valid inputs are covered by singleton index zero and index one in
+  a two-element array.
+
 The first iOS oracle run ended the process for the public calls below. Each name identifies the
 probe that now stops before the failing call or uses a nearby input. The inputs listed here are
 from the crashing run. Recorder conversion errors are probe errors.
@@ -634,10 +642,9 @@ from the crashing run. Recorder conversion errors are probe errors.
 
 ## Pending boundary observations
 
-- For S8, the new public probes compare a singleton's index zero with evaluation
-  at one past the end and at a boxed negative index. The out-of-range probes
-  record whether evaluation returns and distinguish nil, NSNull, and a number.
-  The holdout also checks index zero with a different singleton.
+- For S8, the repaired public probes record the expressions for the boxed
+  negative index and the index one past the end before evaluation. The public
+  and holdout sets both check index zero with different singleton inputs.
 - The public addition probe at `Int64.max + 1` records whether evaluation returns
   and, if it does, the boxed value and numeric encoding. These records can
   distinguish signed wraparound, saturation, and a wider representation.
