@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/HTTPCookie/s_main_document_exception",
+  "records": [
+    {
+      "key": "same_site_always",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "same_site_main_document",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "other_site_always",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "other_site_main_document",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "06614c26fe40a987be9708243e159e2e24ff1070047c66f83ec1cf394bb9dbd4"
+}

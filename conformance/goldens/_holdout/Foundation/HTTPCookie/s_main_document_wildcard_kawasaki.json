@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/HTTPCookie/s_main_document_wildcard_kawasaki",
+  "records": [
+    {
+      "key": "same_site_always",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "same_site_main_document",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "other_site_always",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "other_site_main_document",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "12dc70ae2cb8c2de268b56bf098cd0cc14832c80552e576e55fb681702dd4324"
+}

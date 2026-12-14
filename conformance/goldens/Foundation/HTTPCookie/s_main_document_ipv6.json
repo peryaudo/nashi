@@ -1,0 +1,383 @@
+{
+  "probe": "Foundation/HTTPCookie/s_main_document_ipv6",
+  "records": [
+    {
+      "key": "documentation_bare_domain_domain",
+      "kind": "value",
+      "value": "2001:db8::1"
+    },
+    {
+      "key": "documentation_bare_domain_same_host_always",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "documentation_bare_domain_same_host_main_document",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "documentation_bare_domain_alternate_spelling_always",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "documentation_bare_domain_alternate_spelling_main_document",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "documentation_bare_domain_other_host_always",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "documentation_bare_domain_other_host_main_document",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "documentation_bracketed_domain_domain",
+      "kind": "value",
+      "value": "[2001:db8::1]"
+    },
+    {
+      "key": "documentation_bracketed_domain_same_host_always",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "documentation_bracketed_domain_alternate_spelling_always",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "documentation_bracketed_domain_other_host_always",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "documentation_origin_domain",
+      "kind": "value",
+      "value": "2001:db8::1"
+    },
+    {
+      "key": "documentation_origin_same_host_always",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "documentation_origin_same_host_main_document",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "documentation_origin_alternate_spelling_always",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "documentation_origin_alternate_spelling_main_document",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "documentation_origin_other_host_always",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "documentation_origin_other_host_main_document",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "documentation_response_domain",
+      "kind": "value",
+      "value": "2001:db8::1"
+    },
+    {
+      "key": "documentation_response_same_host_always",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "documentation_response_same_host_main_document",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "documentation_response_alternate_spelling_always",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "documentation_response_alternate_spelling_main_document",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "documentation_response_other_host_always",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "documentation_response_other_host_main_document",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "loopback_bare_domain_domain",
+      "kind": "value",
+      "value": "::1"
+    },
+    {
+      "key": "loopback_bare_domain_same_host_always",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "loopback_bare_domain_same_host_main_document",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "loopback_bare_domain_alternate_spelling_always",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "loopback_bare_domain_alternate_spelling_main_document",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "loopback_bare_domain_other_host_always",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "loopback_bare_domain_other_host_main_document",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "loopback_bracketed_domain_domain",
+      "kind": "value",
+      "value": "[::1]"
+    },
+    {
+      "key": "loopback_bracketed_domain_same_host_always",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "loopback_bracketed_domain_alternate_spelling_always",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "loopback_bracketed_domain_other_host_always",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "loopback_origin_domain",
+      "kind": "value",
+      "value": "::1"
+    },
+    {
+      "key": "loopback_origin_same_host_always",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "loopback_origin_same_host_main_document",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "loopback_origin_alternate_spelling_always",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "loopback_origin_alternate_spelling_main_document",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "loopback_origin_other_host_always",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "loopback_origin_other_host_main_document",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "loopback_response_domain",
+      "kind": "value",
+      "value": "::1"
+    },
+    {
+      "key": "loopback_response_same_host_always",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "loopback_response_same_host_main_document",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "loopback_response_alternate_spelling_always",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "loopback_response_alternate_spelling_main_document",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "loopback_response_other_host_always",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "loopback_response_other_host_main_document",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "mapped_bare_domain_domain",
+      "kind": "value",
+      "value": "::ffff:192.0.2.1"
+    },
+    {
+      "key": "mapped_bare_domain_same_host_always",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "mapped_bare_domain_same_host_main_document",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "mapped_bare_domain_alternate_spelling_always",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "mapped_bare_domain_alternate_spelling_main_document",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "mapped_bare_domain_other_host_always",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "mapped_bare_domain_other_host_main_document",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "mapped_bracketed_domain_domain",
+      "kind": "value",
+      "value": "[::ffff:192.0.2.1]"
+    },
+    {
+      "key": "mapped_bracketed_domain_same_host_always",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "mapped_bracketed_domain_alternate_spelling_always",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "mapped_bracketed_domain_other_host_always",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "mapped_origin_domain",
+      "kind": "value",
+      "value": "::ffff:192.0.2.1"
+    },
+    {
+      "key": "mapped_origin_same_host_always",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "mapped_origin_same_host_main_document",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "mapped_origin_alternate_spelling_always",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "mapped_origin_alternate_spelling_main_document",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "mapped_origin_other_host_always",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "mapped_origin_other_host_main_document",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "mapped_response_domain",
+      "kind": "value",
+      "value": "::ffff:192.0.2.1"
+    },
+    {
+      "key": "mapped_response_same_host_always",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "mapped_response_same_host_main_document",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "mapped_response_alternate_spelling_always",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "mapped_response_alternate_spelling_main_document",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "mapped_response_other_host_always",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "mapped_response_other_host_main_document",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1f05e6e72ef70fbe562c358b4143e3bb39fa5ab2a67a6d950b701b4b9eac2ded"
+}

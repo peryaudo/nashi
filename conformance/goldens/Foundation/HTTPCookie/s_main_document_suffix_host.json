@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/HTTPCookie/s_main_document_suffix_host",
+  "records": [
+    {
+      "key": "same_host_always",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "same_host_main_document",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "child_host_always",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "child_host_main_document",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "other_host_always",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "other_host_main_document",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3f2016d46c6c7a7879ba77f45def0845a1afbe0b0f79297e61971ab5a3673fdc"
+}

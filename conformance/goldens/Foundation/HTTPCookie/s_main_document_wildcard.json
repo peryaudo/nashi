@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/HTTPCookie/s_main_document_wildcard",
+  "records": [
+    {
+      "key": "same_site_always",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "same_site_main_document",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "other_site_always",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "other_site_main_document",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d9138c6492e8be892017c5c1aadbe81586330537203efcf166ccf69f72aad6d3"
+}
