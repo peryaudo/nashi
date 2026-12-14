@@ -1,12 +1,9 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # Foundation/DateComponentsFormatter
 
-Spec memo for the class `DateComponentsFormatter` and its nested types `UnitsStyle` and
-`ZeroFormattingBehavior` (PROMPT.md §7.6 step 2, ADR-0142). Every statement is an own-words
-summary of the cited page; nothing is quoted. Text the pages give as an example output is named
-as the page's example, not as an oracle answer: no golden of this area exists yet, so every
-behavior below is open until a golden records it (R70). "Unspecified" items say what the pages
-leave open and which inputs tell the answers apart.
+Spec memo for the class and its nested types (PROMPT.md §7.6 step 2, ADR-0142). The
+documentation summaries below are separate from the simulator observations. Probe names in
+the observations refer to public goldens in `conformance/goldens/Foundation/DateComponentsFormatter/`.
 
 ## Sources
 
@@ -191,146 +188,68 @@ Class [C]
 `getObjectValue(_:for:errorDescription:)` [gov]
 - Parsing is not implemented; the method always answers false.
 
-## Unspecified: confirm with a probe
+## Oracle answers
 
-Each item gives the inputs and the answers a recorded value tells apart. Unless an item says
-otherwise, a probe sets `calendar` to a Gregorian calendar with time zone GMT and locale
-`en_US` (so the clock and the machine's locale do not enter), and records the returned optional
-text as is (`nil` distinct from the empty text).
+| Item | Recorded behavior | Public probes |
+|---|---|---|
+| U1 | The six styles in declaration order have raw values 0 through 5 and round-trip. The sampled unknown raw values -1, 6 and 100 all produce a value. | `unitsStyle_raw_values`, `unitsStyle_init_rawValue_range`, `unitsStyle_init_rawValue_round_trip` |
+| U2 | Default is 1; leading, middle and trailing are 2, 4 and 8; drop-all is their union (14); pad is 65536. The empty set is 0; unnamed bits and assigned combinations are preserved. | `zeroBehavior_raw_values`, `zeroBehavior_init_rawValue_unnamed_bit`, `zeroBehavior_getter_keeps_assigned` |
+| U3 | Allowed mask is empty, style positional, zero behavior default, count 0, context raw value 0, flags false, reference date nil. The calendar is autoupdating current. Explicit nil reads back as nil. | `defaults_properties`, `defaults_calendar`, `calendar_set_nil_read_back` |
+| U4 | For intervals, the empty and default masks both format using all seven duration units. | `allowedUnits_default_abbreviated`, `allowedUnits_empty_abbreviated`, `allowedUnits_empty_positional` |
+| U5 | The documented table's positional example has the minutes wrong: 9 h 41 min 30 s is `9:41:30`. A single remaining clock unit is numeric without a suffix. Larger fields can precede the clock with unit names; values in the first clock field can group. | `positional_hms_table_time`, `positional_hms_five`, `positional_ms_over_hour`, `positional_dhms_one_day`, `positional_year_fallback`, `positional_hms_two_digit_hours` |
+| U6 | Interval fractions are truncated in the recorded cases. The count limit rounds omitted smaller fields at a half-unit, with carry; units outside the allowed mask do not round the smallest allowed unit. | `rounding_seconds_halves`, `rounding_hm_truncation`, `maximumUnitCount_one_boundary`, `maximumUnitCount_two_of_three`, `maximumUnitCount_full_components` |
+| U7 | Negative amounts have a leading minus sign, contrary to [sti]. Components combine before determining the sign. | `negative_interval_abbreviated`, `negative_interval_positional`, `negative_from_to`, `negative_components` |
+| U8 | Dropping zeros leaves one smallest unit for an all-zero amount. Empty behavior keeps every zero; padding also makes positional numbers two digits. Drop-middle removes zeros before the last field, including leading zeros, contrary to [Z]. Gaps in the filtered output use labeled clock fields. | `zero_amount_default`, `zero_amount_empty_behavior`, `zero_amount_pad`, `zeroPattern_dropMiddle_abbreviated`, `zeroPattern_dropMiddle_positional` |
+| U9 | The fractional flag round-trips. The recorded outputs remain integral even with the flag set, contrary to the example in [afu]. | `fractional_hour_on`, `fractional_smallest_of_two`, `fractional_positional`, `fractional_spellOut` |
+| U10 | With minutes and seconds, 63 and 119 seconds collapse while 90, 99, 100, 120 and 125 do not. With hours and minutes, 60 and 61 minutes collapse, 90 does not, 119 does, and 120 does not. Whole weeks with days do not collapse in the tested cases. | `collapses_minutes_threshold`, `collapses_hours_threshold`, `collapses_days_threshold`, `collapses_weeks_days`, `collapses_maximumUnitCount_one` |
+| U11 | The recorded wrappers are `About …` and `… remaining` even with non-English calendar locales. Positional uses unit labels when phrases are requested. The unit text follows the calendar locale where the recorded examples distinguish it, such as Japanese full style. | `phrases_300s_full_fr_FR`, `phrases_300s_full_ja_JP`, `phrases_300s_positional`, `phraseNames_fr_FR_full` |
+| U12 | January 31 to March 1 gives one month and one day in either direction, with the sign reversed for the backward direction. A DST spring-forward day gives 23 hours or one day according to the selected units. | `fromTo_month_end`, `fromTo_month_end_backward`, `fromTo_dst_spring_days`, `fromTo_dst_spring_hours`, `fromTo_equal` |
+| U13 | Components are converted to the allowed units, contrary to [sc]. 90 minutes becomes 1 h 30 min when both fields are allowed; 1 h 30 min becomes 90 min when only minutes are allowed. The nanosecond field in the recorded case does not contribute; weekday and week-of-year can contribute. | `components_overflow_kept`, `components_converted_up`, `components_extra_fields`, `components_weekOfYear_ignored` |
+| U14 | 31 days from January gives one month; from February it gives one month and three days. Components also use the reference date. The date-pair overload uses the dates supplied. | `referenceDate_january`, `referenceDate_february`, `referenceDate_components`, `referenceDate_from_to`, `referenceDate_set_get` |
+| U15 | Unit names and digits follow the calendar locale in the recorded plain strings. Nil calendar formats the recorded full-style text in English and Arabic-Egypt uses Arabic-Indic digits. | `calendar_nil_full_text`, `language_one_hour_fr_FR`, `language_one_hour_ja_JP`, `language_one_hour_de_DE`, `language_arabic_positional` |
+| U16 | The week slot counts whole seven-day weeks in the recorded cases after larger units. | `week_eight_days_abbreviated`, `week_eight_days_full`, `week_month_thirtyfive_days`, `week_only` |
+| U17 | Spell-out uses words for integral amounts, including compound numbers and zero values retained by pad. | `spellOut_large_hours`, `spellOut_compound_numbers`, `spellOut_pad` |
+| U18 | Negative count values are stored and impose no limit. A count larger than the available fields does not change output. | `maximumUnitCount_edges` |
+| U19 | Both Swift and Objective-C components format through `string(for:)`. Nil returns nil, contrary to [sfor]. | `stringFor_swift_components`, `stringFor_nsdatecomponents`, `stringFor_nil` |
+| U20 | The class method agrees with a default instance set to the given style in the recorded comparisons, including nil for empty components. Its positional results differ from an explicit all-units mask. | `localizedString_hour_ten`, `localizedString_day_hour`, `localizedString_year_month`, `localizedString_empty_components` |
+| U21 | Parsing returns false and leaves output pointers unchanged. | `getObjectValue_empty`, `getObjectValue_formatted_text`, `getObjectValue_nil_pointers`, `getObjectValue_untouched_object` |
+| U22 | All context cases round-trip. The recorded approximation and spell-out text is unchanged by the context. | `formattingContext_set_get`, `formattingContext_approximation_text`, `formattingContext_spellOut_text` |
+| U23 | Copy and keyed round trip retain the mask, style, zero flags, count, calendar locale and other flags. Reference date and context reset, and the default zero behavior decodes as raw 0. Copy is independent; separate instances compare unequal. | `copy_keeps_properties`, `copy_change_is_independent`, `coding_round_trip_settings`, `coding_round_trip_defaults`, `equality_two_new` |
 
-U1. `UnitsStyle` raw values. Record `rawValue` of each of the six cases (six integers, which the
-  pages do not give), and `UnitsStyle(rawValue:)` for -1, 0 to 6 and 100: a case or nil each.
+## Localized data
 
-U2. `ZeroFormattingBehavior` raw values. Record `rawValue` of the six constants and of `[]`.
-  Open: whether `default` is 0 or a bit of its own; whether `dropAll` equals
-  `[.dropLeading, .dropMiddle, .dropTrailing]`; whether `pad` is a bit of its own; whether
-  `init(rawValue:)` keeps an unnamed bit (rawValue of `init(rawValue: 1 << 20)`). Also the
-  formatter's getter after assigning `[]` and after assigning `[.dropLeading, .dropTrailing]`
-  (kept as given, or normalized).
-
-U3. Defaults of a new formatter. Record each property: `allowedUnits.rawValue` (no page gives
-  it), `unitsStyle` (documented positional), `zeroFormattingBehavior` (documented default),
-  `maximumUnitCount` (0), the three flags (false), `formattingContext` (a raw value),
-  `referenceDate` (nil or the reference date), and of `calendar` whether it is nil, its
-  identifier and whether its locale is the current one. Also `calendar` read back after
-  assigning `nil`: nil, or a Gregorian calendar whose locale identifier is `en_US_POSIX`.
-
-U4. Which units are used when `allowedUnits` is its default or empty. Format 3725 s, 90061 s and
-  40000000 s in the positional and the abbreviated style with `allowedUnits` left at the default
-  and set to `[]`: the texts show which units are chosen (for example "1:02:05" versus
-  "1h 2m 5s" versus a text with days).
-
-U5. Positional details. With `[.hour, .minute, .second]`: 34890 s (the table's 9:41:30: "9:41:30"
-  or something else), 70 s ("1:10" or "0:01:10"), 5 s ("0:05", "5" or "0:00:05"), 0 s. With
-  `[.minute, .second]`: 3725 s ("62:05" or "1:02:05"). With `[.hour, .minute]`: 3725 s
-  ("1:02" or "1:03"). Whether the leading unit is padded to two digits. With `[.day, .hour,
-  .minute, .second]` and 90061 s: how days join the clock part ("1d 1:01:01" or another form).
-  With `.year`, `.month` or `.weekOfMonth` allowed: whether the text falls back to the
-  abbreviated form, and from what amount (the note on [U]); inputs 31 days, 400 days, 10^9 s.
-
-U6. Rounding of the smallest written unit. `[.minute, .second]`, abbreviated: 70.4 s, 70.5 s,
-  70.6 s, 59.5 s ("1m 10s" or "1m 11s"; "59s" or "1m"). `maximumUnitCount` 1 with `[.hour,
-  .minute]`: 3599 s and 5399 s ("1h" or "59m"; "1h" or "2h"); 2 with `[.hour, .minute,
-  .second]`: 3690 s ("1h 1m" or "1h 2m"). The page of [muc] suggests rounding up; whether that
-  means the ceiling or the nearest value is what these tell apart.
-
-U7. Negative and signed values. `string(from: -70)` with `[.minute, .second]` abbreviated and
-  positional: "1m 10s" / "1:10" as [sti] says, or with a minus sign. `string(from:to:)` with
-  the end one hour before the start: the same text as the forward order, a signed text, or nil.
-  `string(from: DateComponents(minute: -5))` and `DateComponents(hour: 1, minute: -30)`.
-
-U8. Zero. 0 s and `DateComponents(second: 0)`, `DateComponents()` under each style and each of
-  the six zero behaviors with `[.hour, .minute, .second]`: "0s", "0:00", "0:00:00", the empty
-  text or nil.
-
-U9. Fractional units [afu]. `[.hour]`, abbreviated, flag true: 5400 s ("1.5h", "1h" or "2h"),
-  4800 s (how many fraction digits: "1.33h", "1.3h", "1.333h"), 3600 s ("1h" or "1.0h"); with
-  `[.hour, .minute]` and 5430 s whether only the smallest unit gets a fraction ("1h 30.5m").
-  Same inputs with the flag false. Whether positional and spellOut write fractions.
-
-U10. `collapsesLargestUnit` [clu]. `[.minute, .second]`, abbreviated, flag true: 63 s (the page's
-  "63s"), 119 s, 120 s, 125 s, 3600 s: the threshold past which the largest unit is no longer
-  folded. `[.hour, .minute]` with 5400 s ("90m" or "1h 30m"). Flag true with
-  `maximumUnitCount` 1.
-
-U11. Phrases [iap], [itr]. 300 s, `[.minute]`, for each of the six styles: approximation only,
-  remaining only, both (the page's "About 5 minutes remaining" for full). Capitalization and
-  word order are what these record. Also both flags in `fr_FR` and `ja_JP` (see U15 and the
-  domain section).
-
-U12. `string(from:to:)` [sft] and the calendar. Start 2001-01-31 00:00 GMT, end 2001-03-01
-  00:00 GMT, `[.month, .day]`: "1mo 1d", "29d" or another split. Across a daylight-saving
-  change with calendar time zone `America/Los_Angeles` and `[.hour]`: 2001-04-01 00:00 to
-  2001-04-02 00:00 local ("23h" or "24h"). Equal dates (U8's zero).
-
-U13. Components outside `allowedUnits` [sc]. `DateComponents(hour: 1, minute: 30)` with
-  `allowedUnits` `[.minute]`: "30m" (ignored, as [sc] reads) or "90m" (converted).
-  `DateComponents(minute: 90)` with `[.hour, .minute]`: "90m" or "1h 30m". Components with
-  `nanosecond`, `weekday`, `era` or `calendar` set alongside allowed ones.
-
-U14. `referenceDate` [rd]. 2678400 s (31 days), `[.month, .day]`, abbreviated, reference date
-  2001-02-01 GMT versus 2001-01-01 GMT versus nil ("1mo 3d", "1mo" or "31d"). The getter after
-  assigning a date and after assigning nil. Whether `string(from:to:)` ignores it.
-
-U15. Language. Does the text follow `calendar.locale`, the current locale, or neither? 3600 s,
-  full style, `calendar` with locale `fr_FR`, `de_DE`, `ja_JP`: "1 heure" / "1 Stunde" /
-  "1時間" or "1 hour". `calendar = nil` (documented as `en_US_POSIX`) with the full style.
-  Number shaping: `ar_EG` with 3725 s, positional and abbreviated (Arabic-Indic digits or not).
-
-U16. `weekOfMonth` [au]. 8 days (691200 s) with `[.weekOfMonth, .day]`, abbreviated and full:
-  "1w 1d" and its full form; 35 days with `[.month, .weekOfMonth, .day]`.
-
-U17. spellOut and large numbers. 1234567 s with `[.hour, .minute, .second]` spellOut; 3725 s
-  spellOut with `zeroFormattingBehavior` `pad`.
-
-U18. `maximumUnitCount` edge values: -1 and 100 with 3725 s, `[.hour, .minute, .second]`; the
-  getter after assigning -1.
-
-U19. `string(for:)` [sfor] with inputs that do not end the process: `DateComponents(minute: 5)`
-  as `Any` (text or nil), an `NSDateComponents` with minute 5, and `nil` (nil or an exception,
-  see "Not probed").
-
-U20. `localizedString(from:unitsStyle:)` [loc]. `DateComponents(hour: 1, minute: 10)` for each
-  style; `DateComponents(day: 2, hour: 3)`; `DateComponents(year: 1, month: 2)`;
-  `DateComponents()`: the texts show which `allowedUnits` the class method uses. Run with the
-  process locale left as is in the simulator (the probe records the current locale identifier
-  beside the text).
-
-U21. `getObjectValue(_:for:errorDescription:)` [gov]. Input "1h 10m" and "": the result (false
-  as documented), the object (nil or untouched), the error description (nil or a text; if a
-  text, its value).
-
-U22. `formattingContext` [fc]. The getter after assigning each of the six `Formatter.Context`
-  cases, and whether `beginningOfSentence` or `standalone` changes the text of 300 s with
-  `includesApproximationPhrase` true in the full style (for example "about 5 minutes" versus
-  "About 5 minutes").
-
-U23. Copying, coding, equality. `copy()` keeps every property (read each back) and is a distinct
-  object; two new formatters are `isEqual` or not; a keyed-archive round trip keeps
-  `unitsStyle`, `allowedUnits`, `zeroFormattingBehavior`, `maximumUnitCount` and the flags.
-
-## Domains to record whole
-
-The unit names, their plural forms, the list separators and the approximation and remaining
-phrases are one datum per (locale, style, unit, plural category) and per (locale, style, phrase);
-no documented rule generates them (R68). For each locale a probe uses (at least `en_US`,
-`en_US_POSIX`, `fr_FR`, `de_DE`, `ja_JP`), the probes record the whole table: each of the six
-styles times each of the seven allowed units, with the values 1, 2 and 5 (and 21 where a
-locale's plural rules differ there), one unit allowed at a time, and the two phrases alone and
-together for the value 5 of each unit. The target's text tables come from those goldens checked
-against the pinned ICU data, never from a list written by hand.
+The `names_*` and `phraseNames_*` goldens cover all seven units and six styles for
+`en_US`, `en_US_POSIX`, `fr_FR`, `de_DE`, and `ja_JP`. The language list probes record
+the four-unit lists in French, German and Japanese. The implementation uses the pinned ICU
+data (ADR-0041) for numbers, spell-out, unit patterns and list joining, with duration-specific
+adjustments where the recorded output differs.
 
 ## Not probed
 
 - Non-finite intervals ([sti] requires a finite value): `string(from: .nan)`, `.infinity`,
-  `-.infinity`. A probe of them may end the process and so get no golden; nil versus ending the
-  process is what they would settle.
+  `-.infinity`. The target returns nil. A probe distinguishes nil from ending the process.
 - Documented exceptions: `string(for:)` with an object that is not `NSDateComponents` (for
   example `NSNumber(value: 5)`), and `allowedUnits` assigned a unit outside the seven (for
   example `.era`, `.weekOfYear`, `.nanosecond`). The pages say these raise an exception; a probe
   that ends the process gets no golden. Bounding probes: the same calls with an
   `NSDateComponents` and with each of the seven allowed units alone succeed (U19, U3).
-- `string(for: nil)`: the page forbids nil; included in U19 only if it returns.
+- Collapse boundaries and non-adjacent units: sweep minutes and seconds through one minute
+  and through two minutes with collapse on, then compare hours and seconds with minutes absent.
+  The target uses the first and last tenth of the smaller unit’s range for a leading value of
+  one, and currently limits this to days and clock units.
+- A calendar locale that differs from the process locale with phrase flags on: compare the
+  same values through all three overloads and vary both locales independently.
+- Positional components with an implicit mask: record direct strings for hour and minute
+  with seconds missing versus explicitly zero. The target ends the implicit unit range at the
+  smallest provided field.
+- Text formatting with an unknown units style: set raw values -1 and 6 and format 3725 seconds.
+  The target uses narrow unit names for these styles.
+- Key names and the representation of Apple archives: decode an archive from a configured
+  simulator instance and record the keys and value types through a public NSCoder subclass.
+- Finite inputs outside the calendar's representation: exercise large positive and negative
+  intervals and calendar offsets through each overload. The target returns nil for dates
+  outside swift-foundation's calendar range and component offsets that ICU cannot accept
+  without truncation (swift-foundation `Date.swift` and `Calendar_ICU.swift`, ADR-0041).
 - Thread safety ([C]): not a value.
 - The behavior of `calendar`'s autoupdating default when the user changes locale: not
   reachable in a probe.
@@ -360,21 +279,9 @@ assigned to a positional formatter and read back, with no `string` call. Other s
 sets return: `allowedUnits_non_adjacent_abbreviated`. Not observed: whether `string(from:to:)`
 raises under the same precondition.
 
-## Declarations
+## Implementation
 
-`Sources/Foundation/Formatter/DateComponentsFormatter.swift` declares the class as
-`@objc(NSDateComponentsFormatter) open class DateComponentsFormatter: Formatter,
-@unchecked Sendable` (the Objective-C name from the TypeIndex golden above; `Sendable` from
-[C]'s conformance list), every member of the Scope with a body of `nashiUnimplemented`, and
-the two nested types. Because U1 and U2 are open, `UnitsStyle` is declared without a raw type
-and with `init?(rawValue:)` and `rawValue` unimplemented, and `ZeroFormattingBehavior` with
-`init(rawValue:)`, `init()` and `rawValue` unimplemented; the implementer gives them the raw
-values the goldens record. `string(for:)` overrides `Formatter.string(for:)`.
-`formattingContext` and `getObjectValue(_:for:errorDescription:)` are declared on this class
-because the target's `Formatter` does not declare them. The inherited `init()`,
-`init?(coder:)`, `encode(with:)` and `copy(with:)` are `Formatter`'s.
-
-For the implementation: the pinned ICU data (the toolchain's ICU, ADR-0041) carries CLDR's
-duration unit names in long, short and narrow widths, list patterns, plural rules and the
-spell-out rules of its rule-based number format. Which of these each style matches is for the goldens to show; the
-memo claims no mapping.
+`Sources/Foundation/Formatter/DateComponentsFormatter.swift` applies settings and calendar
+arithmetic. `DateComponentsFormatterText.swift` renders the resulting fields using the pinned
+ICU data and the duration formats described above. The class has Objective-C name
+`NSDateComponentsFormatter` as recorded by the TypeIndex probe.

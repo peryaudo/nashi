@@ -46,6 +46,7 @@ Foundation/PropertyListEncoder
 Foundation/UUID
 Foundation/BlockClasses
 Foundation/DateComponents
+Foundation/DateComponentsFormatter
 Foundation/ProcessInfo
 Foundation/CombineAliases
 Foundation/CombineMemberLookup
