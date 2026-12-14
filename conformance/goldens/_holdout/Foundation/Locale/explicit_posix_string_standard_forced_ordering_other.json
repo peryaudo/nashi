@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Locale/explicit_posix_string_standard_forced_ordering_other",
+  "records": [
+    {
+      "key": "case",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "leading_zero",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d011848e76f0af17565ddb4d9ef966a818dbeef6c9e39059236e30fe86cec8b1"
+}

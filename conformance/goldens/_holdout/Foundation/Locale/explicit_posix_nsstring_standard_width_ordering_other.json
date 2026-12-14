@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Locale/explicit_posix_nsstring_standard_width_ordering_other",
+  "records": [
+    {
+      "key": "fullwidth_vs_ascii",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7f46da806cfd30559e0944b408d2a107611512303d5122128a7dcada2f578808"
+}

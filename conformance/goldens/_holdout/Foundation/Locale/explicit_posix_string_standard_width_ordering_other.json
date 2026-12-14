@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Locale/explicit_posix_string_standard_width_ordering_other",
+  "records": [
+    {
+      "key": "fullwidth_vs_ascii",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "71fbddc0156bc73343b9f0208882d94cffa4643e0883056d5ea8f089e792cb1a"
+}
