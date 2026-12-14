@@ -469,10 +469,6 @@ implementation may do whatever the documentation permits (PROMPT.md §3):
 - `<` for a pair that "cannot be compared" [<], such as two different plain units or two
   dimensions.
 - Encoding a measurement whose unit has a converter that is not linear.
-- For each of the eight classes added for NSCoding, compare two reads of the
-  property above and a call to `baseUnit()` by identity and symbol. Each Y10
-  converter has coefficient 1 and constant 0. Nashi uses the corresponding
-  unit as the base and shares it as for the four original classes.
 
 Equality of plain units across classes, copy identity and `baseUnit()` of the other unit
 subclasses return a value and are recorded: `equal_plain_unit_class`,
@@ -486,8 +482,12 @@ Each catalog entry names a compile probe (PROMPT.md §7.5 item 2). The behavior
 probes below and in "Members of the unit classes" exercise the types through their public
 members and operators. The `Measurement` conformance to `ReferenceConvertible` is checked
 at compile time as described in "Scope".
-The additional dimensions listed above have 16 compile probes for their classes and
-predefined properties. Their archive behavior is covered in [NSCoding Y10](NSCoding.md).
+The eight additional dimensions have 16 class and property compile probes and 24
+behavior probes. For each dimension, `unit_<dimension>_property_identity` compares
+two property reads by identity, `unit_<dimension>_base_symbol` records the symbol
+of `baseUnit()`, and `unit_<dimension>_base_identity` compares that base unit with
+the predefined property by identity. [NSCoding Y10](NSCoding.md) records the
+archived unit and its converter for all eight properties.
 
 The `Measurement` conformance to `Sendable` listed by [M] also has behavior probes.
 They capture a measurement in a closure typed `@Sendable` and run it synchronously on a

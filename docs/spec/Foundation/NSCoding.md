@@ -1526,6 +1526,19 @@ and in Y18 also `init(coder:)` ([Cg]).
   - `y15_i_override_insecure_reader` and `y15_i_plain_insecure_reader`
     both return the subclass with code 9 and no reader error.
 
+  `y15_inherited_secure_error_hierarchy` and
+  `y15_inherited_secure_object_hierarchy` write the subclass under its original
+  name and record the archived class list. The secure reads allow both the
+  subclass and its base and record the returned type, payload and error.
+  The first subclass inherits secure coding from `NSError`. The second
+  inherits it from an application class that adopts `NSSecureCoding`.
+
+  `y15_string_inherited_character_plain` and
+  `y15_string_inherited_character_mapped` archive a leaf string subclass
+  that inherits `character(at:)` from an application superclass with its
+  own UTF-16 storage. They record the class names written, whether the string
+  appears as a property-list leaf and whether the write failed.
+
   A separate probe, `y15_error_empty_user_info`, securely round-trips
   `NSError` itself. With nil, empty and one-entry user info, the decoded
   dictionaries have counts 0, 0 and 1 respectively. All three results retain
@@ -2120,10 +2133,7 @@ These cases lack direct observations. The inputs that would settle them are name
   error and then tries to read another field. Nashi remembers the failure
   if the error blocked a field read, and shares the returned object if
   initialization finished without a blocked read.
-- Y15. Try string subclasses that inherit `character(at:)` unchanged and
-  archive them both with and without a name mapping. Nashi keeps the
-  subclass when its inherited storage can be initialized directly.
-  For a renamed `NSError` subclass with an explicit override returning true,
+- Y15. For a renamed `NSError` subclass with an explicit override returning true,
   try a substitution with a recorded superclass list.
   Inspect the `NSUserInfo` references for nil and empty
   dictionaries in the archives from `y15_error_empty_user_info`. Nashi
