@@ -655,6 +655,11 @@ Conformances of the class (no member pages under [DF])
   zone, calendar, leniency and symbols. It records the root fields and follows references
   to their entries, including the root class descriptor. Both oracle archives have
   `NSDateFormatter` as the root class and store settings through `NS.attributes`.
+  The probe pairs each dictionary's `NS.keys` and `NS.objects` at their original
+  indices, then sorts the pairs by key. It preserves scalar kinds, object references
+  and the order of symbol arrays. An extended configuration now asks the oracle for
+  the archive fields and value kinds for formatting context, relative formatting,
+  calendar-date generation, the three date overrides, and the remaining symbol groups.
   The attributes are a mutable dictionary. The fresh archive's only attribute is
   `formatterBehavior` (integer 1040). The configured archive also stores `dateStyle`,
   `timeStyle`, `dateFormat`, `locale`, `calendar`, `timeZone`, `lenient`,

@@ -43,6 +43,17 @@ private func recordArchive(_ formatter: DateFormatter, label: String, into r: Re
             return ["reference": describe(objects[reference], visited: visited.union([reference]))]
         }
         if let fields = value as? [String: Any] {
+            var fields = fields
+            if let entries = pairedEntries(fields) {
+                fields.removeValue(forKey: "NS.keys")
+                fields.removeValue(forKey: "NS.objects")
+                var dictionary = fields.mapValues { describe($0, visited: visited) }
+                dictionary["entries"] = entries.map {
+                    ["key": describe($0.key, visited: visited),
+                     "value": describe($0.value, visited: visited)]
+                }
+                return ["dictionary": dictionary]
+            }
             return ["dictionary": fields.mapValues { describe($0, visited: visited) }]
         }
         if let elements = value as? [Any] {
@@ -62,6 +73,25 @@ private func recordArchive(_ formatter: DateFormatter, label: String, into r: Re
         if scalar == "boolean:true" { return ["boolean": true] }
         if scalar == "boolean:false" { return ["boolean": false] }
         return ["string": scalar]
+    }
+
+    func pairedEntries(_ fields: [String: Any]) -> [(name: String, key: Any, value: Any)]? {
+        guard let keys = fields["NS.keys"] as? [Any],
+              let values = fields["NS.objects"] as? [Any],
+              keys.count == values.count else { return nil }
+        var entries: [(name: String, key: Any, value: Any)] = []
+        var names: Set<String> = []
+        for (key, value) in zip(keys, values) {
+            let resolved: Any
+            if let reference = index(key), objects.indices.contains(reference) {
+                resolved = objects[reference]
+            } else {
+                resolved = key
+            }
+            guard let name = resolved as? String, names.insert(name).inserted else { return nil }
+            entries.append((name, key, value))
+        }
+        return entries.sorted { $0.name < $1.name }
     }
 
     r.record(label + ".read", true)
@@ -89,4 +119,33 @@ func probe_Foundation_DateFormatter_coding_keyed_archive_layout(_ r: Recorder) {
     formatter.amSymbol = "before noon"
     formatter.pmSymbol = "after noon"
     recordArchive(formatter, label: "explicit", into: r)
+
+    func symbols(_ group: String, count: Int) -> [String] {
+        (1...count).map { group + " " + String($0) }
+    }
+
+    formatter.formattingContext = .standalone
+    formatter.doesRelativeDateFormatting = true
+    formatter.generatesCalendarDates = true
+    formatter.defaultDate = Date(timeIntervalSinceReferenceDate: 12_345)
+    formatter.twoDigitStartDate = Date(timeIntervalSinceReferenceDate: -630_720_000)
+    formatter.gregorianStartDate = Date(timeIntervalSinceReferenceDate: -12_000_000_000)
+    formatter.eraSymbols = symbols("era", count: 2)
+    formatter.longEraSymbols = symbols("long era", count: 2)
+    formatter.shortMonthSymbols = symbols("short month", count: 12)
+    formatter.veryShortMonthSymbols = symbols("very short month", count: 12)
+    formatter.standaloneMonthSymbols = symbols("standalone month", count: 12)
+    formatter.shortStandaloneMonthSymbols = symbols("short standalone month", count: 12)
+    formatter.veryShortStandaloneMonthSymbols = symbols("very short standalone month", count: 12)
+    formatter.weekdaySymbols = symbols("weekday", count: 7)
+    formatter.shortWeekdaySymbols = symbols("short weekday", count: 7)
+    formatter.veryShortWeekdaySymbols = symbols("very short weekday", count: 7)
+    formatter.standaloneWeekdaySymbols = symbols("standalone weekday", count: 7)
+    formatter.shortStandaloneWeekdaySymbols = symbols("short standalone weekday", count: 7)
+    formatter.veryShortStandaloneWeekdaySymbols = symbols("very short standalone weekday", count: 7)
+    formatter.quarterSymbols = symbols("quarter", count: 4)
+    formatter.shortQuarterSymbols = symbols("short quarter", count: 4)
+    formatter.standaloneQuarterSymbols = symbols("standalone quarter", count: 4)
+    formatter.shortStandaloneQuarterSymbols = symbols("short standalone quarter", count: 4)
+    recordArchive(formatter, label: "extended", into: r)
 }
