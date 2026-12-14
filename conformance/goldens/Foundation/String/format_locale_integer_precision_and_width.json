@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/String/format_locale_integer_precision_and_width",
+  "records": [
+    {
+      "key": "precision",
+      "kind": "value",
+      "value": "[00.042]"
+    },
+    {
+      "key": "precisionWidth",
+      "kind": "value",
+      "value": "[  00.042]"
+    },
+    {
+      "key": "precisionNegative",
+      "kind": "value",
+      "value": "[-0.007]"
+    },
+    {
+      "key": "precisionGrouped",
+      "kind": "value",
+      "value": "[001.234]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dc1361a026c4ec445e84261a3bca39b78f4b7578daac46f4985b8ba49a3bda87"
+}
