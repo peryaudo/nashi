@@ -462,6 +462,15 @@ Probe names below refer to the public goldens for this area.
   Both IPv6 pairs fail the `.always` control, so these cases do not establish
   the main-document policy for IPv6.
   Nashi's two-label suffix comparison still accepts both tested cross-site pairs.
+- Apple's pages for [AP] and [SetN] say only that the main document's domain decides
+  acceptance; they do not define "domain". The recorded answers of
+  `s_main_document_site_boundaries` and `s_main_document_host_relationship` agree
+  with comparing the registrable domain (the public suffix plus one label, by the
+  Public Suffix List at https://publicsuffix.org/list/, private section included) of
+  the request host and of the main document host. They do not agree with comparing the
+  last two labels. This is an inference from those goldens, not a documented rule. IP
+  addresses and single-label hosts, which have no registrable domain, behave as the
+  goldens record above. Wildcard and exception rules stay under "Not probed".
 
 ## Not probed
 
