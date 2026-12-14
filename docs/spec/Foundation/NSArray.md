@@ -1511,9 +1511,9 @@ the array class does not throw in `r4_unarchive_only_nsarray`. See
   the probe records: whether the formatted text equals `description`, and the formatted text
   itself. The oracle records equality with `description` in `x9_format_strings`,
   `x9_format_empty`, `x9_format_mutable_one` and `x9_format_arguments`. Each golden also
-  records the formatted text and its UTF-16 code units. The empty array formats as `"(\n)"`
-  in `x9_format_empty`. Each case has a
-  holdout twin of other elements.
+  records the formatted text and its UTF-16 code units. The text is `"(\n)"` in
+  `x9_format_empty`, `"(\n    a,\n    b\n)"` in `x9_format_strings`, and `"(\n    a\n)"`
+  in both `x9_format_mutable_one` and `x9_format_arguments`. Each case has a holdout twin.
 - X10. `NSObjectProtocol` used on purpose through a value of that type,
   `let o: NSObjectProtocol = a` on the strings `a`, `b`: `o.isEqual(NSArray(array: ["a", "b"]))`,
   `o.hash == a.hash`, `o.isKind(of: NSArray.self)`, `o.responds(to: #selector(NSArray.object(at:)))`
