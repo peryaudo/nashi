@@ -775,12 +775,8 @@ cannot do without those members; a probe keeps every port it made referenced unt
 
 ## Answered by the oracle run
 
-The goldens of 2026-12-02. Each line gives the item, what the simulator answered, and the public
-probe whose golden shows it. The implementation uses every answer here. Six probes were
-quarantined by the oracle because three runs did not agree (`c7_mode_during_limitDate`,
-`t1_limitDate_fires_due`, `t2_limitDate_due_nonrepeating`, `t2_limitDate_repeating_past`,
-`f9_repeating_schedule_kept`, `f10_set_fire_date_restart_schedule`): C7, T1, F9, and the cases
-of T2 and F10 they held still await stable observations from the replacement probes (X13).
+These answers come from the goldens of 2026-12-02 and the refreshed public goldens
+in dde190dc8. The probe cited with each answer records the simulator observation.
 
 Statements of "Documented behavior" that the simulator contradicts or narrows:
 
@@ -803,14 +799,14 @@ Statements of "Documented behavior" that the simulator contradicts or narrows:
 - D23 calls a scheduled message a timer. It does not behave as one: it is sent before the
   blocks and the timers that are ready with it (`s5_mixed_order`), it does not make a mode
   runnable (`s4_message_alone_runnable`), and sending it ends no run (`s4_message_ends_run`).
-- D33 has no golden: the oracle's three runs of `f9_repeating_schedule_kept` and of
-  `f10_set_fire_date_restart_schedule` did not agree, and a schedule counted from the date
-  given (zero seconds, interval 1000) would have recorded the same in every run. The implementation does not take D33's
-  reading for a date that has passed. It takes that of [CFsrc]: the schedule is counted in
-  steps of the interval from the time the timer is due at, and a date that has passed, given
-  when the timer is made or set later, is due at the moment it is given (T7 shows that for the
-  order of firing). A date still ahead is the start of the schedule as D33 says. X13 names
-  what is open.
+- D33 describes a schedule anchored to the given fire date. For the tested past dates,
+  the simulator's next date falls off the given date's interval grid. After the first
+  firing it falls within the creation window shifted by one interval
+  (`f9_repeating_schedule_origin`). After assigning a different past date and firing
+  again, it falls within the assignment window shifted by one interval
+  (`f10_repeating_schedule_after_assignment`). This agrees with the implementation's
+  [CFsrc] rule that a fire date already past is due when given.
+
 
 The items:
 
@@ -834,6 +830,8 @@ The items:
   own again afterwards (`c5_nested_modes`, `c5_nested_same_mode`).
 - C4, C6. A run leaves `currentMode` as it found it, and `fire()` outside a run does not change
   it (`c4_mode_around_run`, `c6_mode_during_fire`).
+- C7. A timer that became overdue before `limitDate(forMode:)` fires once in the pass.
+  The callback sees the requested mode (`c7_mode_during_overdue_limit_pass`).
 - E1, E2. An empty mode: `false` for either limit, at once, each time (`e1_empty_mode_results`,
   `e1_empty_accept_input`, `e2_empty_mode_again`).
 - E3, E4. A mode with a timer that is not due: `true` for a limit that has passed
@@ -852,6 +850,12 @@ The items:
   limit that has passed it returns and has run a queued block (`e11_run_until_past_limit`).
 - E13. A run inside a callout of a run of the same mode returns `true`, and the outer run goes
   on (`e13_nested_same_mode_run`).
+- T1. The first limit pass fires the overdue one-shot timer once, and the second pass
+  leaves that count at one (`t1_overdue_timer_limit_pass`).
+- T2. With only an overdue one-shot timer, both calls return `nil`
+  (`t2_overdue_one_shot_limit_result`). With only an overdue repeating timer, the
+  pass fires it once and returns its updated fire date, which is later than the
+  start of the pass (`t2_overdue_repeating_limit_result`).
 - T2. `nil` for a mode that holds nothing, a queued block or an invalidated timer included; the
   block has run (`t2_limitDate_empty`, `t2_limitDate_queued_block`,
   `t2_limitDate_invalidated_timer`). The date of a timer that is never due, exactly
@@ -888,6 +892,13 @@ The items:
   (`f5_nonpositive_interval_fires`).
 - F6 to F8. D32 and D37 above; inside the block the fire date of a nonrepeating timer is still
   the one it was made with (`f7_fire_date_after_fired`).
+- F9. The timer fires once and its next date lies in the future within one interval.
+  That date lies within the creation window shifted by one interval and off the
+  original date's interval grid (`f9_repeating_schedule_origin`).
+- F10. After assigning a past date, the timer has fired twice in total. Its next date
+  lies within the assignment window shifted by one interval, outside the corresponding
+  creation window, and off both the original and assigned date grids
+  (`f10_repeating_schedule_after_assignment`).
 - F10. A fire date set on a timer in no loop reads back (`f10_set_fire_date_unscheduled`);
   postponing keeps a due timer from firing (`f10_set_fire_date_postpone`); a past date makes a
   timer due (`f10_set_fire_date_advance`); a date set from inside a repeating timer's own block
@@ -1084,12 +1095,6 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
 - X12. `RunLoop.Mode.common` given to a method that runs the loop (D6 forbids it for Core
   Foundation's function).
 
-- X13. The original probes for C7, T1, the two overdue cases of T2, F9, and the
-  overdue assignment case of F10 disagreed across three simulator runs. Their replacements
-  await oracle confirmation. The limit passes process a mode containing only the timer
-  under test after a short run in a separate mode. The schedule probes compare dates to the
-  candidate interval grids and to windows around creation and assignment. The official
-  Core Foundation source basis for the current implementation is recorded under D33.
 - X14. The fire date an invalid timer reads. The goldens say only what it is not (D37 under
   "Answered by the oracle run"). Nashi reads the reference date, as [CFsrc] answers 0 for a
   timer that is not valid. Settled by recording `fireDate.timeIntervalSinceReferenceDate` of a
@@ -1170,4 +1175,4 @@ Not a statement about Apple's behavior.
   limit the loop waits for are on one scale; the virtual clock of `nashi-implementer.md` R17
   replaces that one source when the target has one.
 - An item whose answer three runs of the oracle do not agree on is quarantined by the oracle
-  (PROMPT.md §7.2); X13 lists the six.
+  (PROMPT.md §7.2).
