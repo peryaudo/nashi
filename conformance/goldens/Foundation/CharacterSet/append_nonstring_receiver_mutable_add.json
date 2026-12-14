@@ -1,0 +1,528 @@
+{
+  "probe": "Foundation/CharacterSet/append_nonstring_receiver_mutable_add",
+  "records": [
+    {
+      "key": "predefined.mixed.before",
+      "kind": "value",
+      "value": [false, true, false, true, false]
+    },
+    {
+      "key": "predefined.mixed.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Bitmap>"
+    },
+    {
+      "key": "predefined.mixed.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "predefined.mixed.membership",
+      "kind": "value",
+      "value": [true, true, false, true, true]
+    },
+    {
+      "key": "predefined.mixed.referenceMembership",
+      "kind": "value",
+      "value": [true, true, false, true, true]
+    },
+    {
+      "key": "predefined.mixed.bitmapSize",
+      "kind": "value",
+      "value": 40964
+    },
+    {
+      "key": "predefined.mixed.valueBitmapMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "predefined.mixed.blockPlanes",
+      "kind": "value",
+      "value": [1, 2, 3, 14]
+    },
+    {
+      "key": "predefined.mixed.blockSetBits",
+      "kind": "value",
+      "value": [50313, 16155, 61495, 9131, 240]
+    },
+    {
+      "key": "predefined.mixed.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSBitmap"]
+      ]
+    },
+    {
+      "key": "bitmap.mixed.before",
+      "kind": "value",
+      "value": [false, false, false, false, false]
+    },
+    {
+      "key": "bitmap.mixed.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Bitmap>"
+    },
+    {
+      "key": "bitmap.mixed.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bitmap.mixed.membership",
+      "kind": "value",
+      "value": [true, false, false, true, true]
+    },
+    {
+      "key": "bitmap.mixed.referenceMembership",
+      "kind": "value",
+      "value": [true, false, false, true, true]
+    },
+    {
+      "key": "bitmap.mixed.bitmapSize",
+      "kind": "value",
+      "value": 16385
+    },
+    {
+      "key": "bitmap.mixed.valueBitmapMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bitmap.mixed.blockPlanes",
+      "kind": "value",
+      "value": [1]
+    },
+    {
+      "key": "bitmap.mixed.blockSetBits",
+      "kind": "value",
+      "value": [2, 2]
+    },
+    {
+      "key": "bitmap.mixed.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSBitmap"]
+      ]
+    },
+    {
+      "key": "range.mixed.before",
+      "kind": "value",
+      "value": [false, false, false, false, false]
+    },
+    {
+      "key": "range.mixed.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Bitmap>"
+    },
+    {
+      "key": "range.mixed.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "range.mixed.membership",
+      "kind": "value",
+      "value": [true, false, false, true, true]
+    },
+    {
+      "key": "range.mixed.referenceMembership",
+      "kind": "value",
+      "value": [true, false, false, true, true]
+    },
+    {
+      "key": "range.mixed.bitmapSize",
+      "kind": "value",
+      "value": 16385
+    },
+    {
+      "key": "range.mixed.valueBitmapMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "range.mixed.blockPlanes",
+      "kind": "value",
+      "value": [1]
+    },
+    {
+      "key": "range.mixed.blockSetBits",
+      "kind": "value",
+      "value": [27, 2]
+    },
+    {
+      "key": "range.mixed.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSBitmap"]
+      ]
+    },
+    {
+      "key": "inverted.mixed.before",
+      "kind": "value",
+      "value": [true, false, true, false, true]
+    },
+    {
+      "key": "inverted.mixed.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Bitmap>"
+    },
+    {
+      "key": "inverted.mixed.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "inverted.mixed.membership",
+      "kind": "value",
+      "value": [true, false, true, true, true]
+    },
+    {
+      "key": "inverted.mixed.referenceMembership",
+      "kind": "value",
+      "value": [true, false, true, true, true]
+    },
+    {
+      "key": "inverted.mixed.bitmapSize",
+      "kind": "value",
+      "value": 139280
+    },
+    {
+      "key": "inverted.mixed.valueBitmapMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "inverted.mixed.blockPlanes",
+      "kind": "value",
+      "value": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+    },
+    {
+      "key": "inverted.mixed.blockSetBits",
+      "kind": "value",
+      "value": [15224, 49383, 4041, 56405, 65536, 65536, 65536, 65536, 65536, 65536, 65536, 65536, 65536, 65536, 65296, 65536, 65536]
+    },
+    {
+      "key": "inverted.mixed.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSBitmap"]
+      ]
+    },
+    {
+      "key": "afterRangeRemoval.mixed.before",
+      "kind": "value",
+      "value": [false, false, false, false, false]
+    },
+    {
+      "key": "afterRangeRemoval.mixed.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Bitmap>"
+    },
+    {
+      "key": "afterRangeRemoval.mixed.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterRangeRemoval.mixed.membership",
+      "kind": "value",
+      "value": [true, false, false, true, true]
+    },
+    {
+      "key": "afterRangeRemoval.mixed.referenceMembership",
+      "kind": "value",
+      "value": [true, false, false, true, true]
+    },
+    {
+      "key": "afterRangeRemoval.mixed.bitmapSize",
+      "kind": "value",
+      "value": 24578
+    },
+    {
+      "key": "afterRangeRemoval.mixed.valueBitmapMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterRangeRemoval.mixed.blockPlanes",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "afterRangeRemoval.mixed.blockSetBits",
+      "kind": "value",
+      "value": [1, 3, 0]
+    },
+    {
+      "key": "afterRangeRemoval.mixed.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSBitmap"]
+      ]
+    },
+    {
+      "key": "predefined.supplementary.before",
+      "kind": "value",
+      "value": [false, true, false, true, false]
+    },
+    {
+      "key": "predefined.supplementary.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Bitmap>"
+    },
+    {
+      "key": "predefined.supplementary.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "predefined.supplementary.membership",
+      "kind": "value",
+      "value": [false, true, false, true, true]
+    },
+    {
+      "key": "predefined.supplementary.referenceMembership",
+      "kind": "value",
+      "value": [false, true, false, true, true]
+    },
+    {
+      "key": "predefined.supplementary.bitmapSize",
+      "kind": "value",
+      "value": 40964
+    },
+    {
+      "key": "predefined.supplementary.valueBitmapMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "predefined.supplementary.blockPlanes",
+      "kind": "value",
+      "value": [1, 2, 3, 14]
+    },
+    {
+      "key": "predefined.supplementary.blockSetBits",
+      "kind": "value",
+      "value": [50312, 16155, 61495, 9131, 240]
+    },
+    {
+      "key": "predefined.supplementary.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSBitmap"]
+      ]
+    },
+    {
+      "key": "bitmap.supplementary.before",
+      "kind": "value",
+      "value": [false, false, false, false, false]
+    },
+    {
+      "key": "bitmap.supplementary.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Bitmap>"
+    },
+    {
+      "key": "bitmap.supplementary.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bitmap.supplementary.membership",
+      "kind": "value",
+      "value": [false, false, false, true, true]
+    },
+    {
+      "key": "bitmap.supplementary.referenceMembership",
+      "kind": "value",
+      "value": [false, false, false, true, true]
+    },
+    {
+      "key": "bitmap.supplementary.bitmapSize",
+      "kind": "value",
+      "value": 16385
+    },
+    {
+      "key": "bitmap.supplementary.valueBitmapMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bitmap.supplementary.blockPlanes",
+      "kind": "value",
+      "value": [1]
+    },
+    {
+      "key": "bitmap.supplementary.blockSetBits",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "bitmap.supplementary.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSBitmap"]
+      ]
+    },
+    {
+      "key": "range.supplementary.before",
+      "kind": "value",
+      "value": [false, false, false, false, false]
+    },
+    {
+      "key": "range.supplementary.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Bitmap>"
+    },
+    {
+      "key": "range.supplementary.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "range.supplementary.membership",
+      "kind": "value",
+      "value": [false, false, false, true, true]
+    },
+    {
+      "key": "range.supplementary.referenceMembership",
+      "kind": "value",
+      "value": [false, false, false, true, true]
+    },
+    {
+      "key": "range.supplementary.bitmapSize",
+      "kind": "value",
+      "value": 16385
+    },
+    {
+      "key": "range.supplementary.valueBitmapMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "range.supplementary.blockPlanes",
+      "kind": "value",
+      "value": [1]
+    },
+    {
+      "key": "range.supplementary.blockSetBits",
+      "kind": "value",
+      "value": [26, 2]
+    },
+    {
+      "key": "range.supplementary.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSBitmap"]
+      ]
+    },
+    {
+      "key": "inverted.supplementary.before",
+      "kind": "value",
+      "value": [true, false, true, false, true]
+    },
+    {
+      "key": "inverted.supplementary.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Bitmap>"
+    },
+    {
+      "key": "inverted.supplementary.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "inverted.supplementary.membership",
+      "kind": "value",
+      "value": [true, false, true, true, true]
+    },
+    {
+      "key": "inverted.supplementary.referenceMembership",
+      "kind": "value",
+      "value": [true, false, true, true, true]
+    },
+    {
+      "key": "inverted.supplementary.bitmapSize",
+      "kind": "value",
+      "value": 139280
+    },
+    {
+      "key": "inverted.supplementary.valueBitmapMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "inverted.supplementary.blockPlanes",
+      "kind": "value",
+      "value": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+    },
+    {
+      "key": "inverted.supplementary.blockSetBits",
+      "kind": "value",
+      "value": [15224, 49383, 4041, 56405, 65536, 65536, 65536, 65536, 65536, 65536, 65536, 65536, 65536, 65536, 65296, 65536, 65536]
+    },
+    {
+      "key": "inverted.supplementary.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSBitmap"]
+      ]
+    },
+    {
+      "key": "afterRangeRemoval.supplementary.before",
+      "kind": "value",
+      "value": [false, false, false, false, false]
+    },
+    {
+      "key": "afterRangeRemoval.supplementary.description",
+      "kind": "value",
+      "value": "<CFCharacterSet Bitmap>"
+    },
+    {
+      "key": "afterRangeRemoval.supplementary.referenceIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterRangeRemoval.supplementary.membership",
+      "kind": "value",
+      "value": [false, false, false, true, true]
+    },
+    {
+      "key": "afterRangeRemoval.supplementary.referenceMembership",
+      "kind": "value",
+      "value": [false, false, false, true, true]
+    },
+    {
+      "key": "afterRangeRemoval.supplementary.bitmapSize",
+      "kind": "value",
+      "value": 24578
+    },
+    {
+      "key": "afterRangeRemoval.supplementary.valueBitmapMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterRangeRemoval.supplementary.blockPlanes",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "afterRangeRemoval.supplementary.blockSetBits",
+      "kind": "value",
+      "value": [0, 3, 0]
+    },
+    {
+      "key": "afterRangeRemoval.supplementary.archiveKeys",
+      "kind": "value",
+      "value": [
+        ["$class", "NSBitmap"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b93bf85bf6a9d283473256d93906b3405184d0fe1daa18a5549e209a5d21e52d"
+}
