@@ -47,8 +47,21 @@ not claim to match Darwin, so this memo takes nothing from it.
 
 ### Oracle coverage
 
-None yet. The area has no goldens, so no statement below is an oracle answer. Each open point
-under [Unspecified](#unspecified-confirm-with-a-probe) names the inputs a probe needs to settle it.
+The area has probes awaiting their first oracle run. The documented behavior and the
+questions below carry no oracle results.
+
+Public probes exercise raw enum domains, configuration defaults and copies, task creation,
+enumeration and lifecycle, completion handlers, async transfers, delegate delivery, invalidation,
+response dispositions, redirects, request and response metadata, and task-based cache lookups.
+Each load uses a fixture URL with a private scheme. The shared-session loading probe registers
+its fixture class for the duration of the probe. The public delegate probes record callback
+order within each delegate and use bounded waits. The compile probes cover the memo's
+api-docs entries.
+
+The holdout set samples configuration identity and copying, task defaults and priority,
+enumeration and cancellation, delegated response delivery and queue use, completion and async
+transfers, invalidation, redirect handling, and protocol-side upload inspection. See
+`conformance/holdout/`.
 
 ## Scope
 
@@ -331,6 +344,8 @@ recorded yet.
 
 ## Not probed
 
-All of U1 to U27 (no golden exists yet). Background sessions, `waitsForConnectivity`,
-`earliestBeginDate`, informational responses, challenges and resume data cannot be driven
-without a real network or a background daemon. Their delegate methods get compile probes only.
+Background transfers, connectivity waiting, the scheduling effect of `earliestBeginDate`,
+informational responses, challenges and resume data have compile coverage where applicable.
+The fixture suite exercises background configuration without starting a background session.
+The cancellation probes record error type, domain, code and keys. A localized description
+would depend on process language, so the probes do not record it.
