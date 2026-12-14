@@ -24,7 +24,8 @@ class BuildToolsSilentTests(unittest.TestCase):
             shutil.copyfile(ROOT / name, destination)
         (self.tree / "ThirdParty").mkdir()
         (self.tree / "Sources/Combine").mkdir(parents=True)
-        self.script("harness/limited", 'if [ "$1" = swift ]; then exit 0; fi\nexec "$@"\n')
+        self.script("harness/limited", 'printf "limiter notice\\n" >&2\n'
+                    'if [ "$1" = swift ]; then exit 0; fi\nexec "$@"\n')
         self.script(FRAMEWORKS, "exit 0\n")
         flags = dict(version=1, triple="stand-in", swiftc="/bin/true", clang="/bin/true",
                      swiftc_flags=[], clang_flags=[], link_flags=[])
@@ -53,6 +54,7 @@ class BuildToolsSilentTests(unittest.TestCase):
         _, log = self.build(0)
         self.assertIn(f"$ {self.tree / FRAMEWORKS} --out ".encode(), log)
         self.assertIn(f"$ {self.tree / UIKIT} --frameworks ".encode(), log)
+        self.assertIn(b"\nlimiter notice\n", log)
         _, log = self.build(0)
         self.assertNotIn(FRAMEWORKS.encode(), log)
         self.assertNotIn(UIKIT.encode(), log)

@@ -40,6 +40,7 @@ import shutil
 import stat
 import subprocess
 import sys
+import tempfile
 import time
 
 WT = subprocess.check_output(["git", "rev-parse", "--show-toplevel"], text=True).strip()
@@ -197,18 +198,22 @@ def target_modules(log_path, threads):
     for command in ([os.path.join(sources, "ObjCRuntime", "build-frameworks"), "--out", frameworks],
                     [os.path.join(sources, "UIKit", "build-module"), "--frameworks", frameworks, "--out", uikit]):
         tool = os.path.relpath(command[0], WT)
-        with open(log_path, "ab") as log:
+        with open(log_path, "ab") as log, tempfile.NamedTemporaryFile() as output:
             log.write(("$ " + " ".join(command) + "\n").encode())
             log.flush()
-            done = subprocess.run([LIMITED] + command, cwd=WT, stdin=subprocess.DEVNULL,
-                                  stdout=subprocess.PIPE, stderr=subprocess.STDOUT, env=ENV)
-            log.write(done.stdout)
-            if done.stdout and not done.stdout.endswith(b"\n"):
+            # Redirect inside the limiter so its own diagnostics go straight to the log.
+            redirect = ["sh", "-c", 'output=$1; shift; exec "$@" > "$output" 2>&1',
+                        "tools/build", output.name]
+            done = subprocess.run([LIMITED] + redirect + command, cwd=WT, stdin=subprocess.DEVNULL,
+                                  stdout=log, stderr=subprocess.STDOUT, env=ENV)
+            said = output.read()
+            log.write(said)
+            if said and not said.endswith(b"\n"):
                 log.write(b"\n")
         if done.returncode != 0:
             raise Failed("%s ended with status %d" % (tool, done.returncode))
-        if done.stdout:
-            lines = done.stdout.decode(errors="replace").splitlines()
+        if said:
+            lines = said.decode(errors="replace").splitlines()
             raise Failed("%s ended with status 0 but wrote output:\n%s" % (tool, "\n".join(lines[-10:])))
     flags = read_flags(os.path.join(uikit, "flags.json"))
     for module in TARGET_SWIFT_MODULES:
