@@ -45,7 +45,8 @@ extension String {
 
     static func filled(_ format: String, from arguments: [any CVarArg], locale: Locale? = nil) -> String {
         filled(format, wordAt: { position, _ in arguments[position]._cVarArgEncoding[0] },
-               describeObject: { description(ofObjectAt: $0, locale: locale) }, locale: locale)
+               describeObject: { description(ofObjectAt: $0, locale: locale) }, locale: locale,
+               plural: { LocalizedPluralFormat.lookup(format) })
     }
 
     internal enum FormatArgument {
@@ -57,7 +58,9 @@ extension String {
         _ format: String,
         wordAt: (Int, FormatArgument) -> Int?,
         describeObject: (Int) -> String,
-        locale: Locale? = nil
+        locale: Locale? = nil,
+        plural: () -> LocalizedPluralFormat? = { nil },
+        startingAt firstArgument: Int = 0
     ) -> String {
         let bytes = Array(format.utf8)
         var result: [UInt8] = []
@@ -69,7 +72,7 @@ extension String {
             result.removeAll(keepingCapacity: true)
         }
         var index = 0
-        var taken = 0
+        var taken = firstArgument
 
         func isDigit(_ at: Int) -> Bool {
             at < bytes.count && bytes[at] >= UInt8(ascii: "0") && bytes[at] <= UInt8(ascii: "9")
@@ -101,6 +104,25 @@ extension String {
             }
             var cursor = index + 1
             let valuePosition = position(&cursor)
+            if bytes[cursor...].starts(with: "#@".utf8),
+               let end = bytes[(cursor + 2)...].firstIndex(of: UInt8(ascii: "@")) {
+                let name = String(decoding: bytes[(cursor + 2)..<end], as: UTF8.self)
+                if let rule = plural()?.rules[name] {
+                    let argument = valuePosition ?? nextPosition()
+                    if let word = wordAt(argument, rule.argumentKind) {
+                        let pattern = rule.pattern(for: word, locale: locale ?? .current)
+                        let replacement = pattern.map {
+                            filled($0, wordAt: wordAt, describeObject: describeObject,
+                                   locale: locale, startingAt: argument)
+                        } ?? "(null)"
+                        result.append(contentsOf: replacement.utf8)
+                    }
+                } else {
+                    result.append(contentsOf: bytes[index...end])
+                }
+                index = end + 1
+                continue
+            }
             // Flags, width and precision, as text; `*` takes each from the arguments.
             var layout: [UInt8] = []
             var negativeDynamicWidth = false
@@ -218,7 +240,7 @@ extension String {
 
     /// The integer a variable argument list holds in `word`, narrowed to the size the length
     /// modifier names and extended by its sign when `signed`.
-    private static func integer(signed: Bool, modifier: [UInt8], word: Int) -> Int64 {
+    static func integer(signed: Bool, modifier: [UInt8], word: Int) -> Int64 {
         if modifier == Array("hh".utf8) {
             return signed ? Int64(Int8(truncatingIfNeeded: word)) : Int64(UInt8(truncatingIfNeeded: word))
         } else if modifier == Array("h".utf8) {

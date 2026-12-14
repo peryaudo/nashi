@@ -112,7 +112,8 @@ in `api-docs/Foundation.json` because the module that declares them is Foundatio
   (https://developer.apple.com/documentation/swift/string/localizedstringwithformat(_:_:)), a type
   method of `String` in Foundation, so its entry carries this area. It is specified and probed
   in `docs/spec/Foundation/LocalizedStrings.md`, where it formats the plural texts of
-  `.stringsdict` tables; it has no compile probe here. The area has 95 entries.
+  `.stringsdict` tables. [G:compile_localizedStringWithFormat] checks the signature.
+  The area has 95 entries.
 
 Not in this area, and absent from `api-docs` until their own areas add them:
 

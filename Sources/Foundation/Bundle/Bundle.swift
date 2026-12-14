@@ -491,8 +491,9 @@ open class Bundle: NSObject {
 
         var strings = read(".strings").compactMapValues { $0 as? String }
         for (key, entry) in read(".stringsdict") {
-            if let format = (entry as? [String: Any])?["NSStringLocalizedFormatKey"] as? String {
-                strings[key] = format
+            if let dictionary = entry as? [String: Any],
+               let format = dictionary["NSStringLocalizedFormatKey"] as? String {
+                strings[key] = LocalizedPluralFormat.register(format, dictionary: dictionary)
             }
         }
         return strings

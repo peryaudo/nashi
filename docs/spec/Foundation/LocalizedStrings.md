@@ -184,9 +184,9 @@ Entries of `api-docs/Foundation.json` with `"area": "Foundation/LocalizedStrings
   corresponding argument selects under the plural rules of the language [PL]. The pages do not say
   which locale's rules apply (the format's localization or the locale used for formatting), nor
   what a format string not read from a `.stringsdict` table gives for `%#@name@`.
-- On the target the plural categories come from the toolchain's ICU plural rules (a rule table
-  per language, not a value recorded per number); the oracle answers below fix the English
-  categories `one`, `other` and the explicit `zero` entry.
+- On the target the plural categories come from the toolchain's ICU plural rules.
+  U-S and U-X record English and Russian category selection and the explicit English
+  `zero` entry.
 
 ## Unspecified: confirm with a probe
 
@@ -286,6 +286,10 @@ directory's name. Lookups in `Bundle.main` only use keys no table of the probe a
   yields `(null)` for the tested missing plural. Invalid plist data misses.
   [G:stringsdict_plural] [G:stringsdict_collision] [G:stringsdict_zero_category]
   [G:stringsdict_missing_other] [G:stringsdict_invalid_plist]
+- U-X: Explicit English selects other, one, other for 0, 1, 2 in the tested table.
+  Explicit Russian selects one, few, many, one for 1, 2, 5, 21 using the same
+  English localization. A literal `%#@v@` is returned unchanged.
+  [G:stringsdict_format_english] [G:stringsdict_format_russian] [G:format_literal_plural_marker]
 - U-G: The direct forms still read English when passed French. Resource resolution
   reads French for fr and fr-CA, and English for en and de.
   [G:string_lookup_locale] [G:resource_lookup_locale]
@@ -330,18 +334,20 @@ and a missing directory.
 - Look up a missing key with a nonempty fallback while NSShowNonLocalizedStrings is true.
 - Put the preferred .strings table in one localization and a conflicting .stringsdict in another.
 - Resolve a resource for fr-CA with distinct values in fr-CA and fr tables.
+- Format two lookups whose raw text is the same but whose plural variants differ,
+  then format an independently constructed string with the same text.
+- Format a plural marker with a positional index and ordinary substitutions on both
+  sides. Record which arguments the marker, selected variant and following fields use.
+- Format a floating-point plural entry with fractional, negative, NaN and infinite arguments.
+- Format an entry with both `zero` and `many` in Russian at 0 and 5.
+- Compare a plural lookup formatted with `String(format:)` and with
+  `String(format:locale:)` given a nil locale.
 - Interpolated arguments remain outside the documented API surface. See docs/known-gaps.md.
-
-## New probes awaiting oracle answers
-
-- U-X: Public probes format an English table's plural entry with explicit English and
-  Russian locales, using counts that distinguish the two languages' plural categories.
-  A separate public probe formats a literal plural marker without table metadata.
-  The holdout also exercises explicit Russian locale formatting with different counts.
 
 ## Implementation status
 
-The target reads the format text from a strings dictionary. Plural formatting still
-requires the Swift formatter and a way to carry the dictionary entry with that text.
-Resource coding records the actual bundle URL on the target, which has no iOS sandbox
-extension token.
+The target interns each distinct plural format and its rules with its own UTF-8
+storage for the process lifetime. This preserves the lookup text and lets the formatter
+distinguish a lookup result from an equal literal. ICU selects the category using
+the formatting locale. Resource coding records the actual bundle URL on the target,
+which has no iOS sandbox extension token.
