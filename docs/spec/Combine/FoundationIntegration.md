@@ -8,8 +8,9 @@ property-list coders to `TopLevelEncoder` and `TopLevelDecoder` (PROMPT.md §7.6
 line `Combine/FoundationIntegration`). Every statement is an own-words summary of a cited page or
 file; nothing is quoted. "Unspecified: confirm with a probe" items are numbered by part (N, T, R,
 Q, D, K, C, M) and each names the inputs and the answers a probe must tell apart. The oracle has
-not run for this area: no golden exists, so "Oracle results" is empty and every behavior below is
-either documented, read from Apple's OSS, or open.
+answered the area's probes: "Oracle results" and "Ended the process" state only what the goldens
+under `conformance/goldens/Combine/FoundationIntegration/` record, and "Not probed" lists what no
+golden settles yet.
 
 ## Sources
 
@@ -352,16 +353,19 @@ main run loop for a bounded time and allow a range, since firing is timed.
 - R24 `SchedulerTimeType` `<` uses dates: 1000 vs 1000 false both ways; `==` true.
 - R25 Immediate, dated, and repeating schedules each run first in a custom mode registered
   with `CFRunLoopAddCommonMode`, then in default mode. Does the action run in the custom
-  mode, or only by the default-mode turn? `run_loop_immediate_common_mode`,
-  `run_loop_dated_common_mode`, and `run_loop_repeating_common_mode` record no delivery
-  in the custom common mode and delivery by the end of the default-mode turn.
+  mode, or only by the default-mode turn? The goldens of `run_loop_immediate_common_mode`,
+  `run_loop_dated_common_mode`, and `run_loop_repeating_common_mode` each record `false`
+  for a run in the custom common mode and `true` for a run by the end of the default-mode
+  turn.
   https://developer.apple.com/documentation/corefoundation/cfrunloopaddcommonmode(_:_:)
   The target build reports `no such module 'CoreFoundation'` for these probes.
   Foundation can attach a timer to the common set, but it has no public API to add
   a custom mode to that set. The probes need CoreFoundation support on the target
   to exercise the same common-mode setup as the oracle. Running an ordinary
   private mode tests delivery outside default mode without testing membership in
-  the common set. R14 and R17 already cover that case.
+  the common set. R14 and R17 already cover that case. The three probes stay as they are,
+  unskipped and failing to compile on the target; `docs/known-gaps.md` names them with the
+  missing `CoreFoundation` module.
 
 ### OperationQueue scheduler (Q)
 
