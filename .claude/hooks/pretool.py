@@ -473,7 +473,7 @@ PATH_WRITES = {"touch", "mkdir", "rmdir", "replace", "symlink_to", "hardlink_to"
 OS_READS = {"access", "stat", "lstat", "readlink", "listdir", "scandir"}
 OS_PATH_READS = {"exists", "lexists", "isfile", "isdir", "islink", "ismount",
                  "getsize", "getatime", "getmtime", "getctime"}
-PYTHON_FILE_CALLS = re.compile(r"\bopen\s*\(|\bshutil\s*\.\s*(?:chown|unpack_archive|make_archive)\s*\(|\.(?:"
+PYTHON_FILE_CALLS = re.compile(r"\bopen\s*\(|\bshutil\s*\.\s*(?:rmtree|chown|unpack_archive|make_archive)\s*\(|\.(?:"
                                + "|".join(sorted(PATH_WRITES)) + r")\s*\(")
 HARNESS_DIRECTORY = re.compile(r"(?:[\w./-]*/)?(?:\.claude|harness|tools)/?")
 PATH_MUTATORS = PATH_WRITES | {"write_text", "write_bytes", "unlink", "rename"}
