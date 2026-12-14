@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Bundle/url_file_directory",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fc586b392ca571bc0ffa1b8c3ac9ede303421ba08786324ef6eff3d4b61a30e9"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Bundle/url_non_file",
+  "records": [
+    {
+      "key": "inputIsFile",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8ba9150c530ea0d0b9f766032579ca8eaaeb31ecdfac44db16d03dcb28a12759"
+}

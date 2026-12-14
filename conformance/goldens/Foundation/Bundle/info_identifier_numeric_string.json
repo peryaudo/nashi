@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Bundle/info_identifier_numeric_string",
+  "records": [
+    {
+      "key": "identifier",
+      "kind": "value",
+      "value": "42"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e9df24c426404fcb3a55ad813038d95a07c521073f3471e41a0417e51357a0ba"
+}
