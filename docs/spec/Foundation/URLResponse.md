@@ -785,8 +785,10 @@ Nothing recorded yet.
   snapshot. Unobserved unregistered types leave the name unchanged.
 - N10 O6 records archive key sets and property round trips.
   `plain_secure_coding_fixture_capture` stays quarantined because three runs disagreed on the
-  serialized bytes. A normalized observation cannot supply the original archive as fixed decode
-  input, and local round trips cannot establish interchange.
+  serialized bytes. Clearing quarantine under §7.2 requires three matching oracle runs.
+  For this fixture, the recorded value is the original archive used as fixed decode input.
+  Normalizing the capture changes that input, and local round trips cannot establish interchange.
+  See `docs/known-gaps.md` for the quarantine disposition.
   `response_secure_coding_slot_values` was discarded after the same three-run failure.
   Its replacement records class names and key sets without slot order or UIDs (O35).
   O36 establishes when protocol keys 5 and 6 and a mutable string occur in
