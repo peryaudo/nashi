@@ -484,8 +484,9 @@ header spelling and lookup, content length, content type and encoding, dispositi
 and URL error equality, failure URLs and reason accessors. Sampled casing comparisons cover
 header spelling with opposite-case lookup and the MIME-derived extension. The registry
 holdout samples both domains using different response URLs, and uses a different header value
-for the field-name sweep. The public set covers each of these behaviors. The protected coverage
-is under `conformance/holdout/`.
+for the field-name sweep. HTTP archive shape coverage varies the MIME type, charset, length,
+and HTTP version with alternate input values. The public set covers each of these behaviors.
+The protected coverage is under `conformance/holdout/`.
 
 The public `http_iana_field_names_*` probes cover all 260 field names in U30 and test both
 cases in separate responses. The public `plain_iana_media_types_*` probes cover all 2395
@@ -771,9 +772,11 @@ Nothing recorded yet.
   Its replacement records class names and key sets without slot order or UIDs (O35).
   Nashi ties HTTP protocol keys 5 and 6 to the presence of the parsed MIME type and
   text encoding respectively, and uses a mutable string for the parsed MIME type.
-  O6 and O35 do not isolate those choices. Probe MIME type without charset and with
-  charset, each with and without Content-Length and each with nil and non-nil HTTP
-  version, to isolate the keys and mutable string. Per-slot values and archive
+  O6 and O35 do not isolate those choices. The public probe
+  `http_secure_coding_metadata_shapes` records sorted archive key sets and class names
+  for four Content-Type inputs (absent, MIME type alone, charset alone, and both).
+  Each input is combined with absent or present Content-Length and nil or non-nil
+  HTTP version. The oracle results are pending. Per-slot values and archive
   interchange remain unverified.
 - N11 O14 records decimal strings. Probe Content-Length with a nonfinite spelling, a
   fraction, and a nonnumeric prefix to distinguish prefix parsing from strict validation.
