@@ -12,6 +12,7 @@ open class URLProtocol: NSObject {
     private let storedRequest: URLRequest
     private let storedCachedResponse: CachedURLResponse?
     private let storedClient: (any URLProtocolClient)?
+    private let storedTask: URLSessionTask?
 
     internal static var registeredClasses: [URLProtocol.Type] {
         registry.withLock { Array($0.reversed()) }
@@ -22,6 +23,7 @@ open class URLProtocol: NSObject {
         storedRequest = request
         storedCachedResponse = cachedResponse
         storedClient = client
+        storedTask = nil
         super.init()
     }
 
@@ -130,7 +132,7 @@ open class URLProtocol: NSObject {
     }
 
     open var task: URLSessionTask? {
-        nil
+        storedTask
     }
 }
 

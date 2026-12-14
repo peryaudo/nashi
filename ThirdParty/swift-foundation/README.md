@@ -897,7 +897,7 @@ Allow Foundation to publish the standard UserDefaults argument-domain language
 override to Locale. User-wide and default preferences retain their existing source.
 See `docs/spec/Foundation/URLProtocol.md`, U3.
 
-Files changed: `Sources/FoundationEssentials/Locale/Locale.swift` and
+Files changed: `Sources/FoundationEssentials/Locale/Locale.swift`,
 `Sources/FoundationEssentials/Locale/Locale_Cache.swift`.
 
 ### `file-manager-creation-date-permissions`
