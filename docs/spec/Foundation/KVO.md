@@ -329,25 +329,37 @@ say `null` for visionOS.
 
 ## Ended the process
 
-None observed yet: the oracle has not run. The documentation gives these preconditions; each
-has its own public probe (`e1_remove_unregistered`, `e1_remove_unregistered_context`,
-`e2_observer_without_override`, `e3_did_without_will`) so the oracle records whether the
-process ends. Only that the process ended, the precondition and the bounding probes are to be
-written here once a golden says so (R66):
+Public oracle observations from run `001797222915500-39bf4a78`:
 
-- E1. `removeObserver(_:forKeyPath:)` and `removeObserver(_:forKeyPath:context:)` for a
-  registration that does not exist (B5).
-- E2. A notification reaching `NSObject`'s `observeValue` because the observer does not override
-  it (N5).
-- E3. `didChangeValue(forKey:)` with no matching `willChangeValue(forKey:)` while an observer is
-  registered.
+- E1. A fresh `Model: NSObject` raised `NSRangeException` on
+  `removeObserver(_:forKeyPath:)` for an unregistered observer and key `value`. A `Model`
+  with one registration for `value` at context A also raised it on
+  `removeObserver(_:forKeyPath:context:)` when passed context B. Removal requires a matching
+  observer and key, and the context overload also requires a matching context (B5).
+  The updated E1 probes remove existing registrations, and `b4_remove_with_context`
+  removes one of two registrations with distinct contexts.
+- E2. A plain `NSObject` registered for `Model.value` with empty options and nil context
+  raised `NSInternalInconsistencyException` in its inherited
+  `observeValue(forKeyPath:of:change:context:)` when the model changed from 1 to 2.
+  The observer must handle the delivered notification (N5). The updated E2 probe stops
+  at registration before any delivery. `u3_setting_none` changes the property with an
+  observer that handles the callback.
+- U23. On a `Tagged: NSObject` with an observer requesting old and new values for the
+  scalar string property `tag` (value `"t"`),
+  `willChangeValue(for:withSetMutation:using:)` with that key path, `.union`, and
+  `["x"]` raised `NSInvalidArgumentException`. For this old-value set-mutation path
+  the observed property must supply a set. The updated union probe uses an `NSSet`
+  property and the same options and inserted element. `u23_key_path_set_mutation_minus`
+  covers a nearby scalar input with a different operation and options.
+
+The same oracle run produced a golden for `e3_did_without_will`, which calls
+`didChangeValue(forKey:)` without a matching `willChangeValue(forKey:)` while an observer
+is registered.
 
 ## Not probed
 
-Public probes now exist for every U, E and documented item above; their file names under
+Public probes cover the U, E and documented items above; their file names under
 `conformance/probes/Foundation/KVO/` start with the item's tag (`u12_…`, `d1_…`, `s4_…`), and
-`compile_…` probes cover each `api-docs` entry. No golden exists yet (`conformance/goldens/
-Foundation/KVO/` is absent), so every U and E item stays open, with the inputs that settle it
-written at the item, until the oracle has run those probes. When the goldens arrive, each
-settled item moves to a section "Oracle answers" citing its golden, and the placeholder raw
-values of `NSKeyValueObserving.h` (U1) are replaced by the recorded ones.
+`compile_…` probes cover each `api-docs` entry. The successful public observations are
+under `conformance/goldens/Foundation/KVO/`. The updated E1, E2, and U23 probes await
+an oracle run.

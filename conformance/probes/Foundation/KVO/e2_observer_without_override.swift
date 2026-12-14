@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// E2/N5: a notification reaches NSObject's own observeValue.
+// E2/N5: registration of a plain NSObject succeeds before any notification.
 import Foundation
 import ProbeKit
 
@@ -14,7 +14,6 @@ func probe_Foundation_KVO_e2_observer_without_override(_ r: Recorder) {
     let m = Model()
     let o = NSObject()
     m.addObserver(o, forKeyPath: "value", options: [], context: nil)
-    m.value = 2
-    r.record("survived", true)
+    r.record("hasObservationInfo", m.observationInfo != nil)
     m.removeObserver(o, forKeyPath: "value")
 }

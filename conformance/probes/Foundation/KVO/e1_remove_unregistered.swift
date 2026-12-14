@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// E1/B5: removeObserver(_:forKeyPath:) without a registration.
+// E1/B5: removing a registered key leaves the other key registered.
 import Foundation
 import ProbeKit
 
@@ -62,6 +62,12 @@ private final class Model: NSObject {
 func probe_Foundation_KVO_e1_remove_unregistered(_ r: Recorder) {
     let m = Model()
     let o = Obs()
+    o.expected = m
+    m.addObserver(o, forKeyPath: "value", options: [], context: nil)
+    m.addObserver(o, forKeyPath: "other", options: [], context: nil)
     m.removeObserver(o, forKeyPath: "value")
-    r.record("survived", true)
+    m.value = 2
+    m.other = 101
+    m.removeObserver(o, forKeyPath: "other")
+    r.record("log", o.log)
 }

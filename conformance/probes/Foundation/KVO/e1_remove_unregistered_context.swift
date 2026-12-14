@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// E1/B5: removeObserver(_:forKeyPath:context:) with a context never registered.
+// E1/B5: removal with the sole registration's matching context stops delivery.
 import Foundation
 import ProbeKit
 
@@ -63,10 +63,9 @@ func probe_Foundation_KVO_e1_remove_unregistered_context(_ r: Recorder) {
     let m = Model()
     let o = Obs()
     let a = o.makeContext("a")
-    let b = o.makeContext("b")
+    defer { a.deallocate() }
     m.addObserver(o, forKeyPath: "value", options: [], context: a)
-    m.removeObserver(o, forKeyPath: "value", context: b)
-    r.record("survived", true)
+    m.removeObserver(o, forKeyPath: "value", context: a)
     m.value = 2
     r.record("log", o.log)
 }
