@@ -342,16 +342,12 @@ The follow-up public goldens record these results:
 - `decode_selector_object` and `decode_selector_struct` accept the recorded
   `compare:` payload with or without a key. Their goldens record decoding alone.
 
-Public comparisons awaiting oracle observation:
-
-- The decoded `compare:` descriptor probes call `compare(_:_:)` on two strings
-  with an omitted key and on two struct values with a supplied key. A keyed
-  `NSObject` descriptor provides the comparison control. The decode-only probes
-  record whether decoding succeeds before any comparison call.
-- The localized-standard width probes compare “Ａ2” with “A2” through
+- The keyed `NSObject` descriptor in `compare_decoded_selector_object` returns
+  ascending after decoding a `compare:` payload with the KVC key `key`.
+- The localized-standard width probes record “Ａ2” after “A2” through
   `String.StandardComparator.localizedStandard` and through a Swift
   `SortDescriptor` converted from an `NSSortDescriptor` using
-  `localizedStandardCompare:`. Each records the signed comparison result.
+  `localizedStandardCompare:`.
 
 Holdout coverage includes stability, order mutation, nil placement, numeric string ordering,
 coding, selector conversion, comparator chains, explicit-locale string comparison, and
@@ -360,10 +356,23 @@ have a public probe.
 
 ## Ended the process
 
-None observed. O6 names one precondition that ends the process (an `NSObject` form given a key
-path with no key-value-coding string, such as one through a non-`@objc` property); a bounding
-probe pair would make the descriptor from an `@objc` property (completes) and from a plain Swift
-stored property of the same class (expected to end).
+The oracle run `001797240568458-5450bbab` observed two process exits:
+
+- Calling `compare(_:_:)` with `NSString` values “alpha” and “beta” on a forward
+  `SortDescriptor<NSString>` decoded with `compare:` and no key ended in a fatal
+  error during descriptor conversion. No general precondition can be given
+  from the single keyless comparison. The new probes stop at decoding the
+  same payload and compare the same strings with the decoded KVC key `length`.
+- Calling `compare(_:_:)` on a forward `SortDescriptor<Row>` decoded with
+  `compare:` and key `key`, with struct inputs `Row(key: 1)` and `Row(key: 2)`,
+  raised an undefined-key exception. A keyed selector comparison requires
+  its inputs to be KVC-compliant for the descriptor's key. The existing struct
+  decode probe stops after decoding the same keyed payload. The keyed object
+  control completes and the new Swift key-path probe compares the same struct
+  inputs through their native key path.
+
+O6 also describes an initializer precondition for the `NSObject` forms.
+Their key path must supply a KVC key string.
 
 ## Not probed
 
