@@ -2,6 +2,7 @@
 """Shared flow decisions and helpers for the review findings check."""
 import json
 import re
+from dataclasses import dataclass
 
 # Git markers shared by the agent-step.md runner and driver.
 RESUMABLE_GIT_OPERATIONS = {
@@ -190,11 +191,15 @@ def digest(text):
 
 RAISED_AGAIN = "raisedAgain"
 ALREADY_ANSWERED = "alreadyAnswered"
+RAISED_AGAIN_REASONS = "raisedAgainReasons"
+ALREADY_ANSWERED_CURRENT = "alreadyAnsweredCurrent"
 HANDOFF_WORK = {
     **WORK,
     'properties': {
         **WORK['properties'],
         RAISED_AGAIN: { 'type': 'array', 'items': { 'type': 'integer' }, 'description': 'implementer only: numbers of answered probe findings you still raise, empty when none' },
+        RAISED_AGAIN_REASONS: { 'type': 'array', 'items': { 'type': 'string' }, 'description': 'implementer only: one sentence per raisedAgain number, in order, on what the earlier answer and subsequent goldens leave unsettled' },
+        ALREADY_ANSWERED_CURRENT: { 'type': 'array', 'items': { 'type': 'integer' }, 'description': 'probe author only: the current finding number for each alreadyAnswered number, in order' },
         ALREADY_ANSWERED: { 'type': 'array', 'items': { 'type': 'integer' }, 'description': 'probe author only: prior finding numbers that the present findings raise again' },
     },
 }
@@ -233,7 +238,10 @@ def finding_number_task(key, available):
     if not available:
         return f"Available finding numbers for {key}: []. Return [] in {key}."
     return (f"Available finding numbers for {key}: {compact(sorted(available))}. "
-            f"Use {key} for repeats of these earlier answered findings. Return [] if none repeat.")
+            f"Use {key} for repeats of these earlier answered findings. Return [] if none repeat. "
+            + ("Give one sentence in raisedAgainReasons per number, in order, on what the earlier "
+               "answer and subsequent goldens leave unsettled." if key == RAISED_AGAIN else
+               "Give the corresponding current finding number in alreadyAnsweredCurrent for each number, in order."))
 
 
 def finding_number_error(answer, key, available):
@@ -253,6 +261,30 @@ def finding_number_error(answer, key, available):
 
     given = "[" + ", ".join(map(describe, numbers)) + "]" if isinstance(numbers, list) else describe(numbers)
     return f"{reason}. Refused {key}: {given}. {finding_number_task(key, available)}"
+
+
+def repeat_error(answer, key, available, current=()):
+    if error := finding_number_error(answer, key, available):
+        return error
+    numbers = answer.get(key, [])
+    if key == ALREADY_ANSWERED:
+        return (finding_number_error(answer, ALREADY_ANSWERED_CURRENT, current)
+                or ("expected one alreadyAnsweredCurrent number per alreadyAnswered number"
+                    if len(answer.get(ALREADY_ANSWERED_CURRENT, [])) != len(numbers) else None))
+    reasons = answer.get(RAISED_AGAIN_REASONS, [])
+    if (not isinstance(reasons, list) or len(reasons) != len(numbers)
+            or any(not text(reason) or len(reason.splitlines()) != 1 for reason in reasons)):
+        return "expected one nonblank sentence in raisedAgainReasons per raisedAgain number"
+
+
+@dataclass
+class ProbeExchange:
+    finding: str
+    answer: str
+    summary: str
+
+    def __str__(self):
+        return f"{self.finding}\nProbe author's answer:\n{self.answer}"
 
 
 def work_answer_text(answer):
@@ -367,18 +399,33 @@ class ItemStart:
     def with_open_points(self, task):
         return with_history(task, "Open goal points reported by workers:", self.open_points)
 
-    def stop_on_answered(self, numbers, given):
-        for number in numbers:
-            if number in given:
-                self.stuck("answered probe finding raised again: " + self.probe_answers[number])
+    def stop_on_answered(self, number, finding, explanation=None):
+        parts = [f"answered probe finding raised again: {finding}"]
+        if explanation:
+            parts.append(explanation.strip())
+        parts.append(f"Probe author's answer:\n{self.probe_answers[number].summary}")
+        reason = "\n".join(parts)
+        if self.steps.names_holdout(self.wt, reason):
+            self.stuck("a repeated probe finding names a holdout probe")
+        self.stuck(reason.encode("utf-8", "backslashreplace").decode("utf-8"))
+
+    def stop_on_implementer_repeat(self, answer):
+        for number, explanation in zip(answer.get(RAISED_AGAIN, []),
+                                       answer.get(RAISED_AGAIN_REASONS, [])):
+            self.stop_on_answered(number, self.probe_answers[number].finding, explanation)
 
     def implement(self, task, phase="Work"):
         self.enter(phase)
         given = frozenset(self.work_probe_numbers)
 
         def validate(answer):
-            return (work_error(answer) or open_point_error(self.steps, self.wt, answer)
-                    or finding_number_error(answer, RAISED_AGAIN, given))
+            error = (work_error(answer) or open_point_error(self.steps, self.wt, answer)
+                     or repeat_error(answer, RAISED_AGAIN, given))
+            if error:
+                return error
+            findings = answer.get("probeFindings", []) + answer.get(RAISED_AGAIN_REASONS, [])
+            if findings and self.steps.names_holdout(self.wt, "\n".join(findings)):
+                return HoldoutAnswer("the implementer's probe finding names a holdout probe")
 
         exchanges = [f"Probe finding {number}:\n{self.probe_answers[number]}"
                      for number in self.probe_answers if number in given]
@@ -397,7 +444,7 @@ class ItemStart:
                                 HANDOFF_WORK, validate=validate,
                                 fresh_task=self.worker_handoff(task, exchanges, IMPLEMENTER_GOAL))
         self.sent_exchanges = len(exchanges)
-        self.stop_on_answered(done.get(RAISED_AGAIN, []), given)
+        self.stop_on_implementer_repeat(done)
         if done.get("unmet") and not done.get("probeFindings"):
             self.open_points.extend(open_points("implementer", done))
             question = ("Could a probe settle what you reported in unmet? "
@@ -407,7 +454,7 @@ class ItemStart:
             done = self.steps.agent("nashi-implementer", retry, self.phase, label,
                                     HANDOFF_WORK, validate=validate,
                                     fresh_task=self.worker_handoff(retry_task, exchanges, IMPLEMENTER_GOAL))
-            self.stop_on_answered(done.get(RAISED_AGAIN, []), given)
+            self.stop_on_implementer_repeat(done)
         if done.get("unmet") and not done.get("probeFindings"):
             self.stuck(done["unmet"])
         self.open_points.extend(open_points("implementer", done))

@@ -801,7 +801,8 @@ class RunFlowTest(Scratch):
         argv = self.calls()[0]["argv"]
         self.assertEqual(argv[:2], ["implementer", "--schema"])
         self.assertEqual(set(json.loads(argv[2])["properties"]),
-                         {"unmet", "open", "summary", "probeFindings", "areas", "raisedAgain", "alreadyAnswered"})
+                         {"unmet", "open", "summary", "probeFindings", "areas", "raisedAgain", "alreadyAnswered",
+                          "raisedAgainReasons", "alreadyAnsweredCurrent"})
 
     def test_an_implementer_that_commits_a_probe_ends_the_run_stuck(self):
         for how in ({"write": "conformance/probes/Foundation/Demo/p.swift"},
@@ -936,7 +937,7 @@ class RunFlowTest(Scratch):
         log = Path(self.root, "harness/state/runs/Foundation_Demo/log").read_text()
         self.assertLess(log.index(" agent reviewer end "), log.index(f" shell start [.] harness/land {ITEM}\n"))
 
-    def assert_number_retry(self, first, retry, key):
+    def assert_number_retry(self, first, retry, key, later=()):
         available = f"Available finding numbers for {key}: []. Return [] in {key}."
         self.assertIn(available, first["task"].splitlines())
         reason = (f"expected an array of available finding numbers in {key}. "
@@ -946,25 +947,31 @@ class RunFlowTest(Scratch):
         log = Path(self.root, "harness/state/runs/Foundation_Demo/log").read_text()
         outcomes = [line.split(" no answer: ", 1)[1] for line in log.splitlines()
                     if f" agent {first['role']} end " in line and " no answer: " in line]
-        self.assertEqual(outcomes, [reason])
+        self.assertEqual(outcomes, [reason, *later])
 
     def test_fix_retries_invalid_implementer_number_and_stops_on_valid_repeat(self):
         self.scenario({
             "implementer": {"turns": [
                 {"output": '{"summary":"First attempt","raisedAgain":[1]}'},
                 {"probeFindings": ["Missing coverage"]},
-                {"output": '{"summary":"Still missing","raisedAgain":[1]}'},
+                {"output": '{"summary":"Missing explanation","raisedAgain":[1]}'},
+                {"output": '{"summary":"Still missing","raisedAgain":[1],'
+                           '"raisedAgainReasons":["The new golden omits the result."]}'},
             ]},
             "probe-author": {"summary": "Oracle cannot measure it"},
         })
         result = self.flow("fix", ARGS)
         self.assertEqual((result["status"], result["reason"]),
                          ("stuck", "answered probe finding raised again: Missing coverage\n"
-                          "Probe author's answer:\nsummary:\nOracle cannot measure it\nareas:\n[]"))
-        first, retry, author, repeat = self.calls()
-        self.assertEqual([c["role"] for c in (first, retry, author, repeat)],
-                         ["implementer", "implementer", "probe-author", "implementer"])
-        self.assert_number_retry(first, retry, "raisedAgain")
+                          "The new golden omits the result.\n"
+                          "Probe author's answer:\nOracle cannot measure it"))
+        first, retry, author, repeat, corrected = self.calls()
+        self.assertEqual([c["role"] for c in self.calls()],
+                         ["implementer", "implementer", "probe-author", "implementer", "implementer"])
+        self.assert_retry(repeat, corrected,
+                          "expected one nonblank sentence in raisedAgainReasons per raisedAgain number")
+        self.assert_number_retry(first, retry, "raisedAgain",
+                                 ["expected one nonblank sentence in raisedAgainReasons per raisedAgain number"])
         self.assertEqual(repeat["mode"], "continued")
         self.assertIn("Available finding numbers for raisedAgain: [1].", repeat["task"])
         self.assertIn("Probe finding 1:\nMissing coverage", repeat["task"])
@@ -983,13 +990,13 @@ echo '{"id":"job"}'
                 {},
                 {"output": '{"summary":"Current number","alreadyAnswered":[1]}'},
                 {"summary": "Coverage unavailable", "alreadyAnswered": []},
-                {"output": '{"summary":"Same finding","alreadyAnswered":[1]}'},
+                {"output": '{"summary":"Same finding","alreadyAnswered":[1],"alreadyAnsweredCurrent":[2]}'},
             ]},
         })
         result = self.flow("area", dict(ARGS, kind="area"))
         self.assertEqual((result["status"], result["reason"]),
-                         ("stuck", "answered probe finding raised again: Missing coverage\n"
-                          "Probe author's answer:\nsummary:\nCoverage unavailable\nareas:\n[]\nalreadyAnswered:\n[]"))
+                         ("stuck", "answered probe finding raised again: Needs coverage\n"
+                          "Probe author's answer:\nCoverage unavailable"))
         self.assertEqual([c["role"] for c in self.calls()],
                          ["spec-author", "probe-author", "implementer", "probe-author",
                           "probe-author", "implementer", "probe-author"])

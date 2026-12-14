@@ -22,19 +22,21 @@ See [item flow result](item-result.md).
 The area flow also accepts the spec author's legacy nonblank string
 answer, which carries neither field.
 
-The optional
-`raisedAgain` (implementer) and `alreadyAnswered` (probe author) fields
-are arrays of distinct finding numbers from earlier exchanges in the
-session or its hand-off. An absent field and an empty array both report no repeats.
-Codex's strict schema requires all fields, so give an empty array for
-each unused field.
+The optional `raisedAgain` (implementer) and `alreadyAnswered` (probe
+author) fields are arrays of distinct earlier finding numbers. For
+each `raisedAgain` number, give one sentence in `raisedAgainReasons`,
+in the same order, explaining what the earlier answer and subsequent
+goldens leave unsettled. Leave those findings out of `probeFindings`.
+For each `alreadyAnswered` number, give the corresponding current
+finding number in `alreadyAnsweredCurrent`, in the same order. This
+also applies when the current finding was reworded. The driver refuses
+a missing, blank, or multiline explanation and an absent or invalid
+current finding match. Use empty arrays for unused fields in Codex's
+strict schema. An absent field otherwise means an empty array.
 
-The implementer uses `raisedAgain` once for each answered finding it
-still raises and leaves that finding out of `probeFindings`. The probe
-author uses `alreadyAnswered` to identify the earlier finding number
-for any current finding it has already answered, including reworded
-findings. The [item result](item-result.md) defines when this stops the
-flow. The continuation includes newly available exchanges. A fresh task includes
+Keep holdout names out of all four fields and the findings and answers
+they refer to. The [item result](item-result.md) defines the stop reason.
+The continuation includes newly available exchanges. A fresh task includes
 the exchanges available to the role from the run's record.
 Each reviewer starts fresh and receives its previous findings and the
 implementer's following summary and probe findings, when available.

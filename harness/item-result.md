@@ -240,14 +240,21 @@ its earlier findings and the following implementer step's `summary` and
 with the roles allowed to see them.
 
 An implementer that still disagrees with a probe answer raises it once
-by number in `raisedAgain`, without rewording it in `probeFindings`.
-The probe author can also identify an earlier finding by number in
-`alreadyAnswered` when the current findings raise it again. If either
-role identifies a repeat and the implementer received the earlier answer
-before raising it, the run ends `stuck` with a reason starting
-`answered probe finding raised again:` and containing the original
-finding and whole answer for the planner. The flow uses the roles'
-numbers for this decision. The separate three-in-a-row rule still applies.
+by number in `raisedAgain` and gives one sentence per number, in order,
+in `raisedAgainReasons` explaining what the probe author's answer and
+subsequent goldens leave unsettled. It leaves that finding out of
+`probeFindings`. The probe author identifies a repeat by pairing each
+earlier number in `alreadyAnswered` with its current finding number in
+`alreadyAnsweredCurrent`, in the same order. The driver refuses answers
+without the required explanation or match.
+
+If either role identifies a repeat and the implementer received the
+earlier answer before raising it, the run ends `stuck` with a reason
+starting `answered probe finding raised again:`. The reason gives the
+finding as raised this time, the implementer's sentence if supplied, and
+the earlier probe author's summary, in that order. The flow checks that
+these contain no holdout names. The separate three-in-a-row rule still
+applies.
 
 Each task that accepts a repeat field lists the earlier numbers available
 to that role, including on continuation, and asks for an empty array if

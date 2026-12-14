@@ -2,9 +2,9 @@
 """Implement, review, repair and land one item (harness/item-result.md, version 1)."""
 import re
 
-from flow_common import (ALREADY_ANSWERED, AREA, AUTHOR_GOAL, HANDOFF_WORK, HoldoutAnswer,
-                         QUARANTINED, REPEAT, WORK, Finished, ItemStart, area_error,
-                         author_error, canonical, check_owner, compact, digest, finding_number_error, finding_number_task,
+from flow_common import (ALREADY_ANSWERED, ALREADY_ANSWERED_CURRENT, AREA, AUTHOR_GOAL, HANDOFF_WORK, HoldoutAnswer,
+                         QUARANTINED, REPEAT, WORK, Finished, ItemStart, ProbeExchange, area_error,
+                         author_error, canonical, check_owner, compact, digest, finding_number_task, repeat_error,
                          open_point_error, open_points, oracle_path, oracle_record_args, parse_json, parsed, quote, text, utf16_tail, valid_paths,
                          with_history, work_answer_text, work_error)
 
@@ -103,13 +103,14 @@ class History:
 
 
 class Item(ItemStart):
-    def author(self, task, *, oracle_repair=False, shared_answer=False, sealed=False, coverage_error=None):
+    def author(self, task, *, oracle_repair=False, shared_answer=False, sealed=False, coverage_error=None,
+               current=None, given=()):
         if self.phase != "Spec and probes":
             self.enter("Spec and probes")
         if oracle_repair:
             task += "\n" + QUARANTINED
 
-        available = frozenset(self.probe_answers)
+        available = frozenset(self.probe_answers) if current else frozenset()
         task += "\n" + finding_number_task(ALREADY_ANSWERED, available)
 
         def validate(answer):
@@ -119,7 +120,7 @@ class Item(ItemStart):
             finding_answer = {key: value for key, value in answer.items() if key != "open"}
             if shared_answer and self.steps.names_holdout(self.wt, work_answer_text(finding_answer)):
                 return HoldoutAnswer("the probe author's answer names a holdout probe")
-            return (finding_number_error(answer, ALREADY_ANSWERED, available)
+            return (repeat_error(answer, ALREADY_ANSWERED, available, current or ())
                     or open_point_error(self.steps, self.wt, answer)
                     or (coverage_error(answer) if coverage_error and not answer.get("unmet") else None))
 
@@ -129,6 +130,10 @@ class Item(ItemStart):
                                   HOLDOUT_AUTHOR_WORK if sealed else HANDOFF_WORK, validate=validate,
                                   fresh_task=self.worker_handoff(handoff_task, exchanges, AUTHOR_GOAL),
                                   sealed=sealed)
+        for number, match in zip(answer.get(ALREADY_ANSWERED, []),
+                                 answer.get(ALREADY_ANSWERED_CURRENT, [])):
+            if number in given:
+                self.stop_on_answered(number, current[match])
         if unmet := answer.get("unmet"):
             self.stuck(unmet)
         self.open_points.extend(open_points("probe-author", answer))
@@ -356,10 +361,11 @@ class Item(ItemStart):
                earlier=(), refresh=(), holdouts=None):
         warning = "\n" + REPEAT if warn else ""
         first = len(self.probe_answers) + 1
-        current = compact(list(range(first, first + len(findings))))
+        current = {number: finding if isinstance(finding, str) else compact(finding)
+                   for number, finding in enumerate(findings, first)}
         prompt = ("Answer these findings in the probes or the spec memo of the item (repair, add, or say why not), and commit. "
                                "Return every Module/Area needing an oracle request in areas.\n"
-                               + compact(findings) + f"\nCurrent finding numbers in order: {current}." + warning)
+                               + compact(findings) + f"\nCurrent finding numbers in order: {compact(list(current))}." + warning)
         coverage_error = None
         if holdouts:
             before = self.steps.branch_tip(self.wt)
@@ -377,19 +383,14 @@ class Item(ItemStart):
 
         authored = self.author(with_history(prompt, "Earlier landing repairs:", earlier),
                                shared_answer=given is not None, sealed=bool(holdouts),
-                               coverage_error=coverage_error)
-        if given is not None:
-            self.stop_on_answered(authored.get(ALREADY_ANSWERED, []), given)
+                               coverage_error=coverage_error, current=current, given=given or ())
         areas = list(authored.get("areas", []))
         summary = authored["summary"]
         if holdouts:
             task, summary = self.repair_holdout_coverage(holdouts, before, authored, areas, task)
         answer = work_answer_text(authored)
-        for finding in findings:
-            number = len(self.probe_answers) + 1
-            original = finding if isinstance(finding, str) else compact(finding)
-            exchange = f"{original}\nProbe author's answer:\n{answer}"
-            self.probe_answers[number] = exchange
+        for number, finding in current.items():
+            self.probe_answers[number] = ProbeExchange(finding, answer, authored["summary"])
             # Findings routed directly to the author can include protected review text.
             if given is not None:
                 self.work_probe_numbers.add(number)

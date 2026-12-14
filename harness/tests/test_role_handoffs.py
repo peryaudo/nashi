@@ -8,6 +8,7 @@ from flow_common import canonical, compact, digest
 
 FINDING = "Missing case: naïve input\nOnly the oracle can settle it."
 REFUSAL = "The pinned oracle cannot run this API.\nThe memo already records the gap."
+DISPUTE = "The new goldens still omit the callback result."
 NEXT = "A new finding about memo coverage."
 SECOND = "Added the missing coverage note."
 REVIEW = dict(file="Sources/Demo.swift", line=12, problem="Wrong state after callback",
@@ -109,20 +110,21 @@ class RoleHandoffs(unittest.TestCase):
         self.assertEqual([(event["mode"], event["handoff"]) for event in reviewers],
                          [("fresh", None), ("fresh", None)])
 
-    def assert_answered_stop(self):
+    def assert_answered_stop(self, finding, explanation=""):
         self.assertEqual(self.result["status"], "stuck")
-        self.assertEqual(self.result["reason"], f"answered probe finding raised again: {FINDING}\n"
-                                                f"Probe author's answer:\nsummary:\n{REFUSAL}")
+        self.assertEqual(self.result["reason"], f"answered probe finding raised again: {finding}\n"
+                                                f"{explanation}Probe author's answer:\n{REFUSAL}")
 
     def test_implementer_raises_answered_finding_by_number(self):
-        self.run_flow([work(probeFindings=[FINDING]), work(raisedAgain=[1])], [work(REFUSAL)])
-        self.assert_answered_stop()
+        self.run_flow([work(probeFindings=[FINDING]), work(raisedAgain=[1], raisedAgainReasons=[DISPUTE])],
+                      [work(REFUSAL, probeFindings=[NEXT], areas=[])])
+        self.assert_answered_stop(FINDING, DISPUTE + "\n")
         self.assertEqual(len(self.tasks("probe-author")), 1)
 
     def test_answered_finding_stops_even_with_unmet(self):
-        self.run_flow([work(probeFindings=[FINDING]), work(raisedAgain=[1], unmet="Still blocked.")],
+        self.run_flow([work(probeFindings=[FINDING]), work(raisedAgain=[1], raisedAgainReasons=[DISPUTE], unmet="Still blocked.")],
                       [work(REFUSAL)])
-        self.assert_answered_stop()
+        self.assert_answered_stop(FINDING, DISPUTE + "\n")
         self.assertEqual(len(self.tasks("implementer")), 2)
         self.assertEqual(len(self.tasks("probe-author")), 1)
 
@@ -134,16 +136,16 @@ class RoleHandoffs(unittest.TestCase):
         self.assert_exchange(followup, 1, FINDING, SECOND)
 
     def test_author_identifies_reworded_finding(self):
-        self.run_flow([work(probeFindings=[FINDING]), work(probeFindings=["Could this API be probed?"])],
-                      [work(REFUSAL), work("Same question", alreadyAnswered=[1])])
-        self.assert_answered_stop()
+        self.run_flow([work(probeFindings=[FINDING]), work(probeFindings=[NEXT, "Could this API be probed?"])],
+                      [work(REFUSAL), work("Same question", alreadyAnswered=[1], alreadyAnsweredCurrent=[3])])
+        self.assert_answered_stop("Could this API be probed?")
         self.assertEqual(len(self.tasks("probe-author")), 2)
 
     def test_review_routed_exchange_stays_with_probe_author(self):
         review_finding = dict(PROBE_REVIEW, problem="Review-only observation")
         advisory = dict(REVIEW, mustFix=False, problem="Advisory observation")
         steps = HandoffSteps([work(), work(probeFindings=[FINDING]), work()],
-                             [work(REFUSAL), work("Same question", alreadyAnswered=[1])],
+                             [work(REFUSAL), work("Same question", alreadyAnswered=[1], alreadyAnsweredCurrent=[2])],
                              [{"findings": [review_finding, REVIEW, advisory]}], [])
         run = steps.run(dict(id="Foundation/Demo", kind="fix", milestone=4, goal="Demo"))
         self.result, self.events = run["result"], run["events"]
@@ -181,6 +183,24 @@ class RoleHandoffs(unittest.TestCase):
         self.assertIn(diagnostic, [event for event in self.events
                                    if event["type"] == "nashi-implementer"][-1]["handoff"])
         self.assert_exchange(probe_repair, 1, FINDING, REFUSAL)
+
+    def test_repeated_finding_requires_one_nonblank_explanation(self):
+        for reasons in ([], [42], [" "], ["First line.\nSecond line."], [DISPUTE, NEXT], DISPUTE):
+            with self.subTest(reasons=reasons):
+                with self.assertRaisesRegex(AssertionError, "expected one nonblank sentence"):
+                    self.run_flow([work(probeFindings=[FINDING]),
+                                   work(raisedAgain=[1], raisedAgainReasons=reasons)], [work(REFUSAL)])
+
+    def test_author_repeat_requires_a_current_finding_number(self):
+        for matches, diagnostic in (
+            ([], "expected one alreadyAnsweredCurrent number per alreadyAnswered number"),
+            ([1], "expected an array of available finding numbers in alreadyAnsweredCurrent"),
+        ):
+            with self.subTest(matches=matches):
+                with self.assertRaisesRegex(AssertionError, diagnostic):
+                    self.run_flow([work(probeFindings=[FINDING]), work(probeFindings=[NEXT])],
+                                  [work(REFUSAL), work(SECOND, alreadyAnswered=[1],
+                                                       alreadyAnsweredCurrent=matches)])
 
     def test_finding_numbers_must_be_distinct_integers_from_the_task(self):
         for numbers in ([True], [1.0], [float("nan")], [float("inf")], [0], [2], [1, 1], "1"):
