@@ -57624,44 +57624,6 @@
       "membersTranscribed": false
     },
     {
-      "name": "AttributedString",
-      "kind": "struct",
-      "declaration": "@dynamicMemberLookup struct AttributedString",
-      "availability": {
-        "iOS": "15.0",
-        "iPadOS": "15.0",
-        "macCatalyst": "15.0",
-        "macOS": "12.0",
-        "tvOS": "15.0",
-        "visionOS": "1.0",
-        "watchOS": "8.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/foundation/attributedstring",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_AttributedString",
-      "membersTranscribed": false
-    },
-    {
-      "name": "AttributedSubstring",
-      "kind": "struct",
-      "declaration": "@dynamicMemberLookup struct AttributedSubstring",
-      "availability": {
-        "iOS": "15.0",
-        "iPadOS": "15.0",
-        "macCatalyst": "15.0",
-        "macOS": "12.0",
-        "tvOS": "15.0",
-        "visionOS": "1.0",
-        "watchOS": "8.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/foundation/attributedsubstring",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_AttributedSubstring",
-      "membersTranscribed": false
-    },
-    {
       "name": "Scanner",
       "kind": "class",
       "declaration": "class Scanner",
@@ -62266,44 +62228,6 @@
       "url": "https://developer.apple.com/documentation/foundation/uuid_t",
       "area": "Foundation/TypeIndex",
       "compileProbe": "Foundation/TypeIndex/compile_uuid_t"
-    },
-    {
-      "name": "AttributedStringProtocol",
-      "kind": "protocol",
-      "declaration": "@dynamicMemberLookup protocol AttributedStringProtocol : AttributedStringAttributeMutation, CustomStringConvertible, Hashable, Sendable",
-      "availability": {
-        "iOS": "15.0",
-        "iPadOS": "15.0",
-        "macCatalyst": "15.0",
-        "macOS": "12.0",
-        "tvOS": "15.0",
-        "visionOS": "1.0",
-        "watchOS": "8.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/foundation/attributedstringprotocol",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_AttributedStringProtocol",
-      "membersTranscribed": false
-    },
-    {
-      "name": "AttributeScope",
-      "kind": "protocol",
-      "declaration": "protocol AttributeScope : DecodingConfigurationProviding, EncodingConfigurationProviding, SendableMetatype",
-      "availability": {
-        "iOS": "15.0",
-        "iPadOS": "15.0",
-        "macCatalyst": "15.0",
-        "macOS": "12.0",
-        "tvOS": "15.0",
-        "visionOS": "1.0",
-        "watchOS": "8.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/foundation/attributescope",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_AttributeScope",
-      "membersTranscribed": false
     },
     {
       "name": "NumberFormatStyleConfiguration",
@@ -110938,6 +110862,3942 @@
       "url": "https://developer.apple.com/documentation/foundation/nsstring/enumerationoptions/bydeletionclusters",
       "area": "Foundation/String",
       "compileProbe": "Foundation/String/compile_NSString_EnumerationOptions_byDeletionClusters"
+    },
+    {
+      "name": "AttributedString",
+      "kind": "struct",
+      "declaration": "@dynamicMemberLookup struct AttributedString",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring",
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/TypeIndex/compile_AttributedString"
+    },
+    {
+      "name": "AttributedString.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/init()",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.init(_:)",
+      "kind": "init",
+      "declaration": "init(_ substring: AttributedSubstring)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/init(_:)-8tnoq",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.init(_:attributes:)",
+      "kind": "init",
+      "declaration": "init(_ string: String, attributes: AttributeContainer = .init())",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/init(_:attributes:)-2a45h",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.init(_:attributes:)",
+      "kind": "init",
+      "declaration": "init(_ substring: Substring, attributes: AttributeContainer = .init())",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/init(_:attributes:)-8jqhp",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.init(_:attributes:)",
+      "kind": "init",
+      "declaration": "init<S>(_ elements: S, attributes: AttributeContainer = .init()) where S : Sequence, S.Element == Character",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/init(_:attributes:)-8l0iq",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.init(stringLiteral:)",
+      "kind": "init",
+      "declaration": "init(stringLiteral value: String)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/init(stringliteral:)",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.init(_:including:)",
+      "kind": "init",
+      "declaration": "init<S>(_ nsStr: NSAttributedString, including scope: S.Type) throws where S : AttributeScope",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/init(_:including:)-9no47",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.init(_:including:)",
+      "kind": "init",
+      "declaration": "init<S>(_ nsStr: NSAttributedString, including scope: KeyPath<AttributeScopes, S.Type>) throws where S : AttributeScope",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/init(_:including:)-puv0",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.init(_:)",
+      "kind": "init",
+      "declaration": "init(_ nsStr: NSAttributedString)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/init(_:)-1fru0",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.init(_:including:)",
+      "kind": "init",
+      "declaration": "init<S, T>(_ other: T, including scope: S.Type) where S : AttributeScope, T : AttributedStringProtocol",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/init(_:including:)-6u3ho",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.init(_:including:)",
+      "kind": "init",
+      "declaration": "init<S, T>(_ other: T, including scope: KeyPath<AttributeScopes, S.Type>) where S : AttributeScope, T : AttributedStringProtocol",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/init(_:including:)-9ejyj",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.setAttributes(_:)",
+      "kind": "method",
+      "declaration": "mutating func setAttributes(_ attributes: AttributeContainer)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/setattributes(_:)",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.mergeAttributes(_:mergePolicy:)",
+      "kind": "method",
+      "declaration": "mutating func mergeAttributes(_ attributes: AttributeContainer, mergePolicy: AttributedString.AttributeMergePolicy = .keepNew)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/mergeattributes(_:mergepolicy:)",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.AttributeMergePolicy",
+      "kind": "enum",
+      "declaration": "enum AttributeMergePolicy",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/attributemergepolicy",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.AttributeMergePolicy.keepCurrent",
+      "kind": "case",
+      "declaration": "case keepCurrent",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/attributemergepolicy/keepcurrent",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.AttributeMergePolicy.keepNew",
+      "kind": "case",
+      "declaration": "case keepNew",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/attributemergepolicy/keepnew",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.replaceAttributes(_:with:)",
+      "kind": "method",
+      "declaration": "mutating func replaceAttributes(_ attributes: AttributeContainer, with others: AttributeContainer)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/replaceattributes(_:with:)",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.subscript(_:)",
+      "kind": "subscript",
+      "declaration": "subscript(bounds: some RangeExpression<AttributedString.Index>) -> AttributedSubstring { get set }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/subscript(_:)-2vqsz",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.characters",
+      "kind": "property",
+      "declaration": "var characters: AttributedString.CharacterView { get set }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/characters",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.CharacterView",
+      "kind": "struct",
+      "declaration": "struct CharacterView",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/characterview",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.unicodeScalars",
+      "kind": "property",
+      "declaration": "var unicodeScalars: AttributedString.UnicodeScalarView { get set }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/unicodescalars",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.UnicodeScalarView",
+      "kind": "struct",
+      "declaration": "struct UnicodeScalarView",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/unicodescalarview",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.runs",
+      "kind": "property",
+      "declaration": "var runs: AttributedString.Runs { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/runs-swift.property",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.Runs",
+      "kind": "struct",
+      "declaration": "struct Runs",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/runs-swift.struct",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.insert(_:at:)",
+      "kind": "method",
+      "declaration": "mutating func insert(_ s: some AttributedStringProtocol, at index: AttributedString.Index)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/insert(_:at:)",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.Index",
+      "kind": "struct",
+      "declaration": "struct Index",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/index",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.removeSubrange(_:)",
+      "kind": "method",
+      "declaration": "mutating func removeSubrange(_ range: some RangeExpression<AttributedString.Index>)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/removesubrange(_:)",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.replaceSubrange(_:with:)",
+      "kind": "method",
+      "declaration": "mutating func replaceSubrange(_ range: some RangeExpression<AttributedString.Index>, with s: some AttributedStringProtocol)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/replacesubrange(_:with:)",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.subscript(dynamicMember:)",
+      "kind": "subscript",
+      "declaration": "@preconcurrency subscript<K>(dynamicMember keyPath: KeyPath<AttributeDynamicLookup, K>) -> K.Value? where K : AttributedStringKey, K.Value : Sendable { get set }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/subscript(dynamicmember:)-34zdf",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.subscript(dynamicMember:)",
+      "kind": "subscript",
+      "declaration": "subscript<S>(dynamicMember keyPath: KeyPath<AttributeScopes, S.Type>) -> ScopedAttributeContainer<S> where S : AttributeScope { get set }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/subscript(dynamicmember:)-9modq",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.append(_:)",
+      "kind": "method",
+      "declaration": "mutating func append(_ s: some AttributedStringProtocol)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/append(_:)",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.+(_:_:)",
+      "kind": "operator",
+      "declaration": "static func + (lhs: AttributedString, rhs: AttributedString) -> AttributedString",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/+(_:_:)-8sbsq",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.+(_:_:)",
+      "kind": "operator",
+      "declaration": "static func + (lhs: AttributedString, rhs: some AttributedStringProtocol) -> AttributedString",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/+(_:_:)-drfc",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.+=(_:_:)",
+      "kind": "operator",
+      "declaration": "static func += (lhs: inout AttributedString, rhs: AttributedString)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/+=(_:_:)-4dk88",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.+=(_:_:)",
+      "kind": "operator",
+      "declaration": "static func += (lhs: inout AttributedString, rhs: some AttributedStringProtocol)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/+=(_:_:)-6yimu",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.startIndex",
+      "kind": "property",
+      "declaration": "var startIndex: AttributedString.Index { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/startindex",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.endIndex",
+      "kind": "property",
+      "declaration": "var endIndex: AttributedString.Index { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/endindex",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.init(markdown:options:baseURL:)",
+      "kind": "init",
+      "declaration": "init(markdown: String, options: AttributedString.MarkdownParsingOptions = .init(), baseURL: URL? = nil) throws",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/init(markdown:options:baseurl:)-52n3u",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.init(markdown:options:baseURL:)",
+      "kind": "init",
+      "declaration": "init(markdown: Data, options: AttributedString.MarkdownParsingOptions = .init(), baseURL: URL? = nil) throws",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/init(markdown:options:baseurl:)-2sg1o",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.init(markdown:including:options:baseURL:)",
+      "kind": "init",
+      "declaration": "init<S>(markdown: Data, including scope: S.Type, options: AttributedString.MarkdownParsingOptions = .init(), baseURL: URL? = nil) throws where S : AttributeScope",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/init(markdown:including:options:baseurl:)-4co46",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.init(markdown:including:options:baseURL:)",
+      "kind": "init",
+      "declaration": "init<S>(markdown: String, including scope: S.Type, options: AttributedString.MarkdownParsingOptions = .init(), baseURL: URL? = nil) throws where S : AttributeScope",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/init(markdown:including:options:baseurl:)-4m51b",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.init(markdown:including:options:baseURL:)",
+      "kind": "init",
+      "declaration": "init<S>(markdown: Data, including scope: KeyPath<AttributeScopes, S.Type>, options: AttributedString.MarkdownParsingOptions = .init(), baseURL: URL? = nil) throws where S : AttributeScope",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/init(markdown:including:options:baseurl:)-5nap7",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.init(markdown:including:options:baseURL:)",
+      "kind": "init",
+      "declaration": "init<S>(markdown: String, including scope: KeyPath<AttributeScopes, S.Type>, options: AttributedString.MarkdownParsingOptions = .init(), baseURL: URL? = nil) throws where S : AttributeScope",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/init(markdown:including:options:baseurl:)-89e48",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.init(contentsOf:options:baseURL:)",
+      "kind": "init",
+      "declaration": "init(contentsOf url: URL, options: AttributedString.MarkdownParsingOptions = .init(), baseURL: URL? = nil) throws",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/init(contentsof:options:baseurl:)",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.init(contentsOf:including:options:baseURL:)",
+      "kind": "init",
+      "declaration": "init<S>(contentsOf url: URL, including scope: S.Type, options: AttributedString.MarkdownParsingOptions = .init(), baseURL: URL? = nil) throws where S : AttributeScope",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/init(contentsof:including:options:baseurl:)-1x6fz",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.init(contentsOf:including:options:baseURL:)",
+      "kind": "init",
+      "declaration": "init<S>(contentsOf url: URL, including scope: KeyPath<AttributeScopes, S.Type>, options: AttributedString.MarkdownParsingOptions = .init(), baseURL: URL? = nil) throws where S : AttributeScope",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/init(contentsof:including:options:baseurl:)-1fcpy",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.MarkdownParsingOptions",
+      "kind": "struct",
+      "declaration": "struct MarkdownParsingOptions",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/markdownparsingoptions",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.MarkdownParsingOptions.init(allowsExtendedAttributes:interpretedSyntax:failurePolicy:languageCode:)",
+      "kind": "init",
+      "declaration": "init(allowsExtendedAttributes: Bool = false, interpretedSyntax: AttributedString.MarkdownParsingOptions.InterpretedSyntax = .full, failurePolicy: AttributedString.MarkdownParsingOptions.FailurePolicy = .throwError, languageCode: String? = nil)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/markdownparsingoptions/init(allowsextendedattributes:interpretedsyntax:failurepolicy:languagecode:)",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.MarkdownParsingOptions.init(allowsExtendedAttributes:interpretedSyntax:failurePolicy:languageCode:appliesSourcePositionAttributes:)",
+      "kind": "init",
+      "declaration": "init(allowsExtendedAttributes: Bool = false, interpretedSyntax: AttributedString.MarkdownParsingOptions.InterpretedSyntax = .full, failurePolicy: AttributedString.MarkdownParsingOptions.FailurePolicy = .throwError, languageCode: String? = nil, appliesSourcePositionAttributes: Bool = false)",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/markdownparsingoptions/init(allowsextendedattributes:interpretedsyntax:failurepolicy:languagecode:appliessourcepositionattributes:)",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.MarkdownParsingOptions.allowsExtendedAttributes",
+      "kind": "property",
+      "declaration": "var allowsExtendedAttributes: Bool",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/markdownparsingoptions/allowsextendedattributes",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.MarkdownParsingOptions.appliesSourcePositionAttributes",
+      "kind": "property",
+      "declaration": "var appliesSourcePositionAttributes: Bool",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/markdownparsingoptions/appliessourcepositionattributes",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.MarkdownParsingOptions.failurePolicy",
+      "kind": "property",
+      "declaration": "var failurePolicy: AttributedString.MarkdownParsingOptions.FailurePolicy",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/markdownparsingoptions/failurepolicy-swift.property",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.MarkdownParsingOptions.FailurePolicy",
+      "kind": "enum",
+      "declaration": "enum FailurePolicy",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/markdownparsingoptions/failurepolicy-swift.enum",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.MarkdownParsingOptions.interpretedSyntax",
+      "kind": "property",
+      "declaration": "var interpretedSyntax: AttributedString.MarkdownParsingOptions.InterpretedSyntax",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/markdownparsingoptions/interpretedsyntax-swift.property",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.MarkdownParsingOptions.InterpretedSyntax",
+      "kind": "enum",
+      "declaration": "enum InterpretedSyntax",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/markdownparsingoptions/interpretedsyntax-swift.enum",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.MarkdownParsingOptions.languageCode",
+      "kind": "property",
+      "declaration": "var languageCode: String?",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/markdownparsingoptions/languagecode",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributeScopeCodableConfiguration",
+      "kind": "struct",
+      "declaration": "struct AttributeScopeCodableConfiguration",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributescopecodableconfiguration",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedSubstring",
+      "kind": "struct",
+      "declaration": "@dynamicMemberLookup struct AttributedSubstring",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedsubstring",
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/TypeIndex/compile_AttributedSubstring"
+    },
+    {
+      "name": "AttributedSubstring.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedsubstring/init()",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedSubstring.setAttributes(_:)",
+      "kind": "method",
+      "declaration": "mutating func setAttributes(_ attributes: AttributeContainer)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedsubstring/setattributes(_:)",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedSubstring.mergeAttributes(_:mergePolicy:)",
+      "kind": "method",
+      "declaration": "mutating func mergeAttributes(_ attributes: AttributeContainer, mergePolicy: AttributedString.AttributeMergePolicy = .keepNew)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedsubstring/mergeattributes(_:mergepolicy:)",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedSubstring.replaceAttributes(_:with:)",
+      "kind": "method",
+      "declaration": "mutating func replaceAttributes(_ attributes: AttributeContainer, with others: AttributeContainer)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedsubstring/replaceattributes(_:with:)",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedSubstring.subscript(_:)",
+      "kind": "subscript",
+      "declaration": "subscript(bounds: some RangeExpression<AttributedString.Index>) -> AttributedSubstring { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedsubstring/subscript(_:)-96fey",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedSubstring.characters",
+      "kind": "property",
+      "declaration": "var characters: AttributedString.CharacterView { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedsubstring/characters",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedSubstring.unicodeScalars",
+      "kind": "property",
+      "declaration": "var unicodeScalars: AttributedString.UnicodeScalarView { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedsubstring/unicodescalars",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedSubstring.runs",
+      "kind": "property",
+      "declaration": "var runs: AttributedString.Runs { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedsubstring/runs",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedSubstring.base",
+      "kind": "property",
+      "declaration": "var base: AttributedString { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedsubstring/base",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedSubstring.subscript(_:)",
+      "kind": "subscript",
+      "declaration": "@preconcurrency subscript<K>(_: K.Type) -> K.Value? where K : AttributedStringKey, K.Value : Sendable { get set }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedsubstring/subscript(_:)-2hp64",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedSubstring.subscript(dynamicMember:)",
+      "kind": "subscript",
+      "declaration": "@preconcurrency subscript<K>(dynamicMember keyPath: KeyPath<AttributeDynamicLookup, K>) -> K.Value? where K : AttributedStringKey, K.Value : Sendable { get set }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedsubstring/subscript(dynamicmember:)-3o8o1",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedSubstring.subscript(dynamicMember:)",
+      "kind": "subscript",
+      "declaration": "subscript<S>(dynamicMember keyPath: KeyPath<AttributeScopes, S.Type>) -> ScopedAttributeContainer<S> where S : AttributeScope { get set }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedsubstring/subscript(dynamicmember:)-548k0",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedStringProtocol",
+      "kind": "protocol",
+      "declaration": "@dynamicMemberLookup protocol AttributedStringProtocol : AttributedStringAttributeMutation, CustomStringConvertible, Hashable, Sendable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstringprotocol",
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/TypeIndex/compile_AttributedStringProtocol"
+    },
+    {
+      "name": "AttributedStringProtocol.settingAttributes(_:)",
+      "kind": "method",
+      "declaration": "func settingAttributes(_ attributes: AttributeContainer) -> AttributedString",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstringprotocol/settingattributes(_:)",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedStringProtocol.mergingAttributes(_:mergePolicy:)",
+      "kind": "method",
+      "declaration": "func mergingAttributes(_ attributes: AttributeContainer, mergePolicy: AttributedString.AttributeMergePolicy = .keepNew) -> AttributedString",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstringprotocol/mergingattributes(_:mergepolicy:)",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedStringProtocol.replacingAttributes(_:with:)",
+      "kind": "method",
+      "declaration": "func replacingAttributes(_ attributes: AttributeContainer, with others: AttributeContainer) -> AttributedString",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstringprotocol/replacingattributes(_:with:)",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedStringProtocol.range(of:options:locale:)",
+      "kind": "method",
+      "declaration": "func range<T>(of stringToFind: T, options: String.CompareOptions = [], locale: Locale? = nil) -> Range<AttributedString.Index>? where T : StringProtocol",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstringprotocol/range(of:options:locale:)",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedStringProtocol.subscript(_:)",
+      "kind": "subscript",
+      "declaration": "subscript<R>(bounds: R) -> AttributedSubstring where R : RangeExpression, R.Bound == AttributedString.Index { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstringprotocol/subscript(_:)-109me",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedStringProtocol.startIndex",
+      "kind": "property",
+      "declaration": "var startIndex: AttributedString.Index { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstringprotocol/startindex",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedStringProtocol.endIndex",
+      "kind": "property",
+      "declaration": "var endIndex: AttributedString.Index { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstringprotocol/endindex",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedStringProtocol.index(_:offsetByCharacters:)",
+      "kind": "method",
+      "declaration": "func index(_ i: AttributedString.Index, offsetByCharacters distance: Int) -> AttributedString.Index",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstringprotocol/index(_:offsetbycharacters:)",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedStringProtocol.index(_:offsetByRuns:)",
+      "kind": "method",
+      "declaration": "func index(_ i: AttributedString.Index, offsetByRuns distance: Int) -> AttributedString.Index",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstringprotocol/index(_:offsetbyruns:)",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedStringProtocol.index(_:offsetByUnicodeScalars:)",
+      "kind": "method",
+      "declaration": "func index(_ i: AttributedString.Index, offsetByUnicodeScalars distance: Int) -> AttributedString.Index",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstringprotocol/index(_:offsetbyunicodescalars:)",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedStringProtocol.index(afterCharacter:)",
+      "kind": "method",
+      "declaration": "func index(afterCharacter i: AttributedString.Index) -> AttributedString.Index",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstringprotocol/index(aftercharacter:)",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedStringProtocol.index(afterRun:)",
+      "kind": "method",
+      "declaration": "func index(afterRun i: AttributedString.Index) -> AttributedString.Index",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstringprotocol/index(afterrun:)",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedStringProtocol.index(afterUnicodeScalar:)",
+      "kind": "method",
+      "declaration": "func index(afterUnicodeScalar i: AttributedString.Index) -> AttributedString.Index",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstringprotocol/index(afterunicodescalar:)",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedStringProtocol.index(beforeCharacter:)",
+      "kind": "method",
+      "declaration": "func index(beforeCharacter i: AttributedString.Index) -> AttributedString.Index",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstringprotocol/index(beforecharacter:)",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedStringProtocol.index(beforeRun:)",
+      "kind": "method",
+      "declaration": "func index(beforeRun i: AttributedString.Index) -> AttributedString.Index",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstringprotocol/index(beforerun:)",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedStringProtocol.index(beforeUnicodeScalar:)",
+      "kind": "method",
+      "declaration": "func index(beforeUnicodeScalar i: AttributedString.Index) -> AttributedString.Index",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstringprotocol/index(beforeunicodescalar:)",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedStringProtocol.characters",
+      "kind": "property",
+      "declaration": "var characters: AttributedString.CharacterView { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstringprotocol/characters",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedStringProtocol.unicodeScalars",
+      "kind": "property",
+      "declaration": "var unicodeScalars: AttributedString.UnicodeScalarView { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstringprotocol/unicodescalars",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedStringProtocol.runs",
+      "kind": "property",
+      "declaration": "var runs: AttributedString.Runs { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstringprotocol/runs",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedStringProtocol.subscript(_:)",
+      "kind": "subscript",
+      "declaration": "@preconcurrency subscript<K>(_: K.Type) -> K.Value? where K : AttributedStringKey, K.Value : Sendable { get set }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstringprotocol/subscript(_:)-4thnp",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedStringProtocol.subscript(dynamicMember:)",
+      "kind": "subscript",
+      "declaration": "@preconcurrency subscript<K>(dynamicMember keyPath: KeyPath<AttributeDynamicLookup, K>) -> K.Value? where K : AttributedStringKey, K.Value : Sendable { get set }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstringprotocol/subscript(dynamicmember:)-2wake",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedStringProtocol.subscript(dynamicMember:)",
+      "kind": "subscript",
+      "declaration": "subscript<S>(dynamicMember keyPath: KeyPath<AttributeScopes, S.Type>) -> ScopedAttributeContainer<S> where S : AttributeScope { get set }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstringprotocol/subscript(dynamicmember:)-55pcu",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedStringProtocol.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == <RHS>(lhs: Self, rhs: RHS) -> Bool where RHS : AttributedStringProtocol",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstringprotocol/==(_:_:)",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedStringAttributeMutation",
+      "kind": "protocol",
+      "declaration": "protocol AttributedStringAttributeMutation",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstringattributemutation",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedStringAttributeMutation.setAttributes(_:)",
+      "kind": "method",
+      "declaration": "mutating func setAttributes(_ attributes: AttributeContainer)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstringattributemutation/setattributes(_:)",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedStringAttributeMutation.mergeAttributes(_:mergePolicy:)",
+      "kind": "method",
+      "declaration": "mutating func mergeAttributes(_ attributes: AttributeContainer, mergePolicy: AttributedString.AttributeMergePolicy)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstringattributemutation/mergeattributes(_:mergepolicy:)",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedStringAttributeMutation.replaceAttributes(_:with:)",
+      "kind": "method",
+      "declaration": "mutating func replaceAttributes(_ attributes: AttributeContainer, with others: AttributeContainer)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstringattributemutation/replaceattributes(_:with:)",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributeContainer",
+      "kind": "struct",
+      "declaration": "@dynamicMemberLookup struct AttributeContainer",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributecontainer",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributeContainer.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributecontainer/init()",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributeContainer.init(_:including:)",
+      "kind": "init",
+      "declaration": "init<S>(_ dictionary: [NSAttributedString.Key : Any], including scope: S.Type) throws where S : AttributeScope",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributecontainer/init(_:including:)-2mw0o",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributeContainer.init(_:including:)",
+      "kind": "init",
+      "declaration": "init<S>(_ dictionary: [NSAttributedString.Key : Any], including scope: KeyPath<AttributeScopes, S.Type>) throws where S : AttributeScope",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributecontainer/init(_:including:)-28n0g",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributeContainer.init(_:)",
+      "kind": "init",
+      "declaration": "init(_ dictionary: [NSAttributedString.Key : Any])",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributecontainer/init(_:)",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributeContainer.subscript(_:)",
+      "kind": "subscript",
+      "declaration": "@preconcurrency subscript<T>(_: T.Type) -> T.Value? where T : AttributedStringKey, T.Value : Sendable { get set }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributecontainer/subscript(_:)",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributeContainer.subscript(dynamicMember:)",
+      "kind": "subscript",
+      "declaration": "@preconcurrency subscript<K>(dynamicMember keyPath: KeyPath<AttributeDynamicLookup, K>) -> K.Value? where K : AttributedStringKey, K.Value : Sendable { get set }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributecontainer/subscript(dynamicmember:)-657oj",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributeContainer.subscript(dynamicMember:)",
+      "kind": "subscript",
+      "declaration": "subscript<S>(dynamicMember keyPath: KeyPath<AttributeScopes, S.Type>) -> ScopedAttributeContainer<S> where S : AttributeScope { get set }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributecontainer/subscript(dynamicmember:)-3jcvx",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributeContainer.subscript(dynamicMember:)",
+      "kind": "subscript",
+      "declaration": "subscript<K>(dynamicMember keyPath: KeyPath<AttributeDynamicLookup, K>) -> AttributeContainer.Builder<K> where K : AttributedStringKey { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributecontainer/subscript(dynamicmember:)-60ps5",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributeContainer.subscript(dynamicMember:)",
+      "kind": "subscript",
+      "declaration": "static subscript<K>(dynamicMember keyPath: KeyPath<AttributeDynamicLookup, K>) -> AttributeContainer.Builder<K> where K : AttributedStringKey { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributecontainer/subscript(dynamicmember:)-swift.type.subscript",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributeContainer.Builder",
+      "kind": "struct",
+      "declaration": "struct Builder<T> where T : AttributedStringKey",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributecontainer/builder",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributeContainer.Builder.callAsFunction(_:)",
+      "kind": "method",
+      "declaration": "@preconcurrency func callAsFunction(_ value: T.Value) -> AttributeContainer where T.Value : Sendable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributecontainer/builder/callasfunction(_:)",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributeContainer.merge(_:mergePolicy:)",
+      "kind": "method",
+      "declaration": "mutating func merge(_ other: AttributeContainer, mergePolicy: AttributedString.AttributeMergePolicy = .keepNew)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributecontainer/merge(_:mergepolicy:)",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributeContainer.merging(_:mergePolicy:)",
+      "kind": "method",
+      "declaration": "func merging(_ other: AttributeContainer, mergePolicy: AttributedString.AttributeMergePolicy = .keepNew) -> AttributeContainer",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributecontainer/merging(_:mergepolicy:)",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.Runs.Run",
+      "kind": "struct",
+      "declaration": "@dynamicMemberLookup struct Run",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/runs-swift.struct/run",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.Runs.Run.attributes",
+      "kind": "property",
+      "declaration": "var attributes: AttributeContainer { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/runs-swift.struct/run/attributes",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.Runs.Run.range",
+      "kind": "property",
+      "declaration": "var range: Range<AttributedString.Index> { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/runs-swift.struct/run/range",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.Runs.Run.subscript(_:)",
+      "kind": "subscript",
+      "declaration": "@preconcurrency subscript<K>(_: K.Type) -> K.Value? where K : AttributedStringKey, K.Value : Sendable { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/runs-swift.struct/run/subscript(_:)",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.Runs.Run.subscript(dynamicMember:)",
+      "kind": "subscript",
+      "declaration": "subscript<S>(dynamicMember keyPath: KeyPath<AttributeScopes, S.Type>) -> ScopedAttributeContainer<S> where S : AttributeScope { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/runs-swift.struct/run/subscript(dynamicmember:)-66vfm",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.Runs.Run.subscript(dynamicMember:)",
+      "kind": "subscript",
+      "declaration": "@preconcurrency subscript<K>(dynamicMember keyPath: KeyPath<AttributeDynamicLookup, K>) -> K.Value? where K : AttributedStringKey, K.Value : Sendable { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/runs-swift.struct/run/subscript(dynamicmember:)-6royv",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.Runs.subscript(_:)",
+      "kind": "subscript",
+      "declaration": "@preconcurrency subscript<T>(t: T.Type) -> AttributedString.Runs.AttributesSlice1<T> where T : AttributedStringKey, T.Value : Sendable { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/runs-swift.struct/subscript(_:)-5vfpg",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.Runs.subscript(_:)",
+      "kind": "subscript",
+      "declaration": "@preconcurrency subscript<T>(keyPath: KeyPath<AttributeDynamicLookup, T>) -> AttributedString.Runs.AttributesSlice1<T> where T : AttributedStringKey, T.Value : Sendable { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/runs-swift.struct/subscript(_:)-6aptr",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.Runs.subscript(_:)",
+      "kind": "subscript",
+      "declaration": "subscript(position: AttributedString.Index) -> AttributedString.Runs.Run { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/runs-swift.struct/subscript(_:)-8hdu9",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.Runs.AttributesSlice1",
+      "kind": "struct",
+      "declaration": "@preconcurrency struct AttributesSlice1<T> where T : AttributedStringKey, T.Value : Sendable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/runs-swift.struct/attributesslice1",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.Index.init(_:within:)",
+      "kind": "init",
+      "declaration": "init?<S>(_ sourcePosition: String.Index, within target: S) where S : AttributedStringProtocol",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/index/init(_:within:)",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedStringKey",
+      "kind": "protocol",
+      "declaration": "protocol AttributedStringKey : SendableMetatype",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstringkey",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedStringKey.name",
+      "kind": "property",
+      "declaration": "static var name: String { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstringkey/name",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedStringKey.Value",
+      "kind": "associatedtype",
+      "declaration": "associatedtype Value : Hashable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstringkey/value",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedStringKey.description",
+      "kind": "property",
+      "declaration": "var description: String { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstringkey/description",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributeScope",
+      "kind": "protocol",
+      "declaration": "protocol AttributeScope : DecodingConfigurationProviding, EncodingConfigurationProviding, SendableMetatype",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributescope",
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/TypeIndex/compile_AttributeScope"
+    },
+    {
+      "name": "AttributeScopes",
+      "kind": "enum",
+      "declaration": "@frozen enum AttributeScopes",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributescopes",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributeScopes.foundation",
+      "kind": "property",
+      "declaration": "var foundation: AttributeScopes.FoundationAttributes.Type { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributescopes/foundation",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributeScopes.FoundationAttributes",
+      "kind": "struct",
+      "declaration": "struct FoundationAttributes",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributescopes/foundationattributes",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributeScopes.FoundationAttributes.link",
+      "kind": "property",
+      "declaration": "let link: AttributeScopes.FoundationAttributes.LinkAttribute",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributescopes/foundationattributes/link",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributeScopes.FoundationAttributes.LinkAttribute",
+      "kind": "enum",
+      "declaration": "@frozen enum LinkAttribute",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributescopes/foundationattributes/linkattribute",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributeScopes.FoundationAttributes.languageIdentifier",
+      "kind": "property",
+      "declaration": "let languageIdentifier: AttributeScopes.FoundationAttributes.LanguageIdentifierAttribute",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributescopes/foundationattributes/languageidentifier",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributeScopes.FoundationAttributes.LanguageIdentifierAttribute",
+      "kind": "enum",
+      "declaration": "@frozen enum LanguageIdentifierAttribute",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributescopes/foundationattributes/languageidentifierattribute",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributeScopes.FoundationAttributes.imageURL",
+      "kind": "property",
+      "declaration": "let imageURL: AttributeScopes.FoundationAttributes.ImageURLAttribute",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributescopes/foundationattributes/imageurl",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributeScopes.FoundationAttributes.ImageURLAttribute",
+      "kind": "enum",
+      "declaration": "@frozen enum ImageURLAttribute",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributescopes/foundationattributes/imageurlattribute",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributeScopes.FoundationAttributes.alternateDescription",
+      "kind": "property",
+      "declaration": "let alternateDescription: AttributeScopes.FoundationAttributes.AlternateDescriptionAttribute",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributescopes/foundationattributes/alternatedescription",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributeScopes.FoundationAttributes.AlternateDescriptionAttribute",
+      "kind": "enum",
+      "declaration": "@frozen enum AlternateDescriptionAttribute",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributescopes/foundationattributes/alternatedescriptionattribute",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributeScopes.FoundationAttributes.replacementIndex",
+      "kind": "property",
+      "declaration": "let replacementIndex: AttributeScopes.FoundationAttributes.ReplacementIndexAttribute",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributescopes/foundationattributes/replacementindex",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributeScopes.FoundationAttributes.ReplacementIndexAttribute",
+      "kind": "enum",
+      "declaration": "@frozen enum ReplacementIndexAttribute",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributescopes/foundationattributes/replacementindexattribute",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributeDynamicLookup",
+      "kind": "enum",
+      "declaration": "@dynamicMemberLookup @frozen enum AttributeDynamicLookup",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedynamiclookup",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributeDynamicLookup.subscript(_:)",
+      "kind": "subscript",
+      "declaration": "subscript<T>(_: T.Type) -> T where T : AttributedStringKey { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedynamiclookup/subscript(_:)",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributeDynamicLookup.subscript(dynamicMember:)",
+      "kind": "subscript",
+      "declaration": "subscript<T>(dynamicMember keyPath: KeyPath<AttributeScopes.FoundationAttributes, T>) -> T where T : AttributedStringKey { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedynamiclookup/subscript(dynamicmember:)-3nor6",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "ScopedAttributeContainer",
+      "kind": "struct",
+      "declaration": "@dynamicMemberLookup struct ScopedAttributeContainer<S> where S : AttributeScope",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/scopedattributecontainer",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "ScopedAttributeContainer.subscript(dynamicMember:)",
+      "kind": "subscript",
+      "declaration": "@preconcurrency subscript<T>(dynamicMember keyPath: KeyPath<S, T>) -> T.Value? where T : AttributedStringKey, T.Value : Sendable { get set }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/scopedattributecontainer/subscript(dynamicmember:)",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "ObjectiveCConvertibleAttributedStringKey",
+      "kind": "protocol",
+      "declaration": "protocol ObjectiveCConvertibleAttributedStringKey : AttributedStringKey",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/objectivecconvertibleattributedstringkey",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "ObjectiveCConvertibleAttributedStringKey.ObjectiveCValue",
+      "kind": "associatedtype",
+      "declaration": "associatedtype ObjectiveCValue : NSObject",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/objectivecconvertibleattributedstringkey/objectivecvalue",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "ObjectiveCConvertibleAttributedStringKey.objectiveCValue(for:)",
+      "kind": "method",
+      "declaration": "static func objectiveCValue(for value: Self.Value) throws -> Self.ObjectiveCValue",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/objectivecconvertibleattributedstringkey/objectivecvalue(for:)",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "ObjectiveCConvertibleAttributedStringKey.value(for:)",
+      "kind": "method",
+      "declaration": "static func value(for object: Self.ObjectiveCValue) throws -> Self.Value",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/objectivecconvertibleattributedstringkey/value(for:)",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "NSAttributedString.init(_:)",
+      "kind": "init",
+      "declaration": "convenience init(_ attrStr: AttributedString)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/init(_:)",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "NSAttributedString.init(_:including:)",
+      "kind": "init",
+      "declaration": "convenience init<S>(_ attrStr: AttributedString, including scope: S.Type) throws where S : AttributeScope",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/init(_:including:)-9gogq",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "NSAttributedString.init(_:including:)",
+      "kind": "init",
+      "declaration": "convenience init<S>(_ attrStr: AttributedString, including scope: KeyPath<AttributeScopes, S.Type>) throws where S : AttributeScope",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/init(_:including:)-8iy4i",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "Dictionary.init(_:)",
+      "kind": "init",
+      "declaration": "init(_ container: AttributeContainer)",
+      "where": "Key == NSAttributedString.Key, Value == Any",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/dictionary/init(_:)-6rac8",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "Dictionary.init(_:including:)",
+      "kind": "init",
+      "declaration": "init<S>(_ container: AttributeContainer, including scope: S.Type) throws where S : AttributeScope",
+      "where": "Key == NSAttributedString.Key, Value == Any",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/dictionary/init(_:including:)-7afz2",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "Dictionary.init(_:including:)",
+      "kind": "init",
+      "declaration": "init<S>(_ container: AttributeContainer, including scope: KeyPath<AttributeScopes, S.Type>) throws where S : AttributeScope",
+      "where": "Key == NSAttributedString.Key, Value == Any",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/dictionary/init(_:including:)-8ls7v",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "Range.init(_:in:)",
+      "kind": "init",
+      "declaration": "init?<S>(_ range: NSRange, in string: S) where S : AttributedStringProtocol",
+      "where": "Bound == AttributedString.Index",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/range/init(_:in:)-24465",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "Range.init(_:in:)",
+      "kind": "init",
+      "declaration": "init?<R, S>(_ region: R, in attributedString: S) where R : RangeExpression, S : AttributedStringProtocol, R.Bound == String.Index",
+      "where": "Bound == AttributedString.Index",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/range/init(_:in:)-612lr",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "Range.init(_:in:)",
+      "kind": "init",
+      "declaration": "init?<R, S>(_ region: R, in string: S) where R : RangeExpression, S : StringProtocol, R.Bound == AttributedString.Index",
+      "where": "Bound == String.Index",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/range/init(_:in:)-75xo3",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "String.Index.init(_:within:)",
+      "kind": "init",
+      "declaration": "init?<S>(_ sourcePosition: AttributedString.Index, within target: S) where S : StringProtocol",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/string/index/init(_:within:)-379kg",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString:AttributedStringProtocol",
+      "kind": "conformance",
+      "declaration": "extension AttributedString : AttributedStringProtocol",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString:AttributedStringAttributeMutation",
+      "kind": "conformance",
+      "declaration": "extension AttributedString : AttributedStringAttributeMutation",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension AttributedString : CustomStringConvertible",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString:Equatable",
+      "kind": "conformance",
+      "declaration": "extension AttributedString : Equatable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString:Hashable",
+      "kind": "conformance",
+      "declaration": "extension AttributedString : Hashable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString:ExpressibleByStringLiteral",
+      "kind": "conformance",
+      "declaration": "extension AttributedString : ExpressibleByStringLiteral",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString:Sendable",
+      "kind": "conformance",
+      "declaration": "extension AttributedString : Sendable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString:Encodable",
+      "kind": "conformance",
+      "declaration": "extension AttributedString : Encodable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString:Decodable",
+      "kind": "conformance",
+      "declaration": "extension AttributedString : Decodable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString:EncodableWithConfiguration",
+      "kind": "conformance",
+      "declaration": "extension AttributedString : EncodableWithConfiguration",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString:DecodableWithConfiguration",
+      "kind": "conformance",
+      "declaration": "extension AttributedString : DecodableWithConfiguration",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedSubstring:AttributedStringProtocol",
+      "kind": "conformance",
+      "declaration": "extension AttributedSubstring : AttributedStringProtocol",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedsubstring",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedSubstring:AttributedStringAttributeMutation",
+      "kind": "conformance",
+      "declaration": "extension AttributedSubstring : AttributedStringAttributeMutation",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedsubstring",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedSubstring:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension AttributedSubstring : CustomStringConvertible",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedsubstring",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedSubstring:Equatable",
+      "kind": "conformance",
+      "declaration": "extension AttributedSubstring : Equatable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedsubstring",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedSubstring:Hashable",
+      "kind": "conformance",
+      "declaration": "extension AttributedSubstring : Hashable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedsubstring",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedSubstring:Sendable",
+      "kind": "conformance",
+      "declaration": "extension AttributedSubstring : Sendable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedsubstring",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributeContainer:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension AttributeContainer : CustomStringConvertible",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributecontainer",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributeContainer:Equatable",
+      "kind": "conformance",
+      "declaration": "extension AttributeContainer : Equatable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributecontainer",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributeContainer:Hashable",
+      "kind": "conformance",
+      "declaration": "extension AttributeContainer : Hashable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributecontainer",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributeContainer:Sendable",
+      "kind": "conformance",
+      "declaration": "extension AttributeContainer : Sendable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributecontainer",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributeContainer:EncodableWithConfiguration",
+      "kind": "conformance",
+      "declaration": "extension AttributeContainer : EncodableWithConfiguration",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributecontainer",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributeContainer:DecodableWithConfiguration",
+      "kind": "conformance",
+      "declaration": "extension AttributeContainer : DecodableWithConfiguration",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributecontainer",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.CharacterView:BidirectionalCollection",
+      "kind": "conformance",
+      "declaration": "extension AttributedString.CharacterView : BidirectionalCollection",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/characterview",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.CharacterView:RangeReplaceableCollection",
+      "kind": "conformance",
+      "declaration": "extension AttributedString.CharacterView : RangeReplaceableCollection",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/characterview",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.CharacterView:Sendable",
+      "kind": "conformance",
+      "declaration": "extension AttributedString.CharacterView : Sendable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/characterview",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.UnicodeScalarView:BidirectionalCollection",
+      "kind": "conformance",
+      "declaration": "extension AttributedString.UnicodeScalarView : BidirectionalCollection",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/unicodescalarview",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.UnicodeScalarView:RangeReplaceableCollection",
+      "kind": "conformance",
+      "declaration": "extension AttributedString.UnicodeScalarView : RangeReplaceableCollection",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/unicodescalarview",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.UnicodeScalarView:Sendable",
+      "kind": "conformance",
+      "declaration": "extension AttributedString.UnicodeScalarView : Sendable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/unicodescalarview",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.Runs:BidirectionalCollection",
+      "kind": "conformance",
+      "declaration": "extension AttributedString.Runs : BidirectionalCollection",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/runs-swift.struct",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.Runs:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension AttributedString.Runs : CustomStringConvertible",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/runs-swift.struct",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.Runs:Equatable",
+      "kind": "conformance",
+      "declaration": "extension AttributedString.Runs : Equatable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/runs-swift.struct",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.Runs:Sendable",
+      "kind": "conformance",
+      "declaration": "extension AttributedString.Runs : Sendable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/runs-swift.struct",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.Runs.Run:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension AttributedString.Runs.Run : CustomStringConvertible",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/runs-swift.struct/run",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.Runs.Run:Equatable",
+      "kind": "conformance",
+      "declaration": "extension AttributedString.Runs.Run : Equatable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/runs-swift.struct/run",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.Runs.Run:Sendable",
+      "kind": "conformance",
+      "declaration": "extension AttributedString.Runs.Run : Sendable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/runs-swift.struct/run",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.Index:Comparable",
+      "kind": "conformance",
+      "declaration": "extension AttributedString.Index : Comparable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/index",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.Index:Sendable",
+      "kind": "conformance",
+      "declaration": "extension AttributedString.Index : Sendable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/index",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.AttributeMergePolicy:Hashable",
+      "kind": "conformance",
+      "declaration": "extension AttributedString.AttributeMergePolicy : Hashable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/attributemergepolicy",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.AttributeMergePolicy:Sendable",
+      "kind": "conformance",
+      "declaration": "extension AttributedString.AttributeMergePolicy : Sendable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/attributemergepolicy",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributeScopeCodableConfiguration:Sendable",
+      "kind": "conformance",
+      "declaration": "extension AttributeScopeCodableConfiguration : Sendable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributescopecodableconfiguration",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.MarkdownParsingOptions:Sendable",
+      "kind": "conformance",
+      "declaration": "extension AttributedString.MarkdownParsingOptions : Sendable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/markdownparsingoptions",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.description",
+      "kind": "property",
+      "declaration": "var description: String { get }",
+      "requirementOf": "CustomStringConvertible",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/customstringconvertible/description",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: AttributedString, rhs: AttributedString) -> Bool",
+      "requirementOf": "Equatable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributeContainer.description",
+      "kind": "property",
+      "declaration": "var description: String { get }",
+      "requirementOf": "CustomStringConvertible",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/customstringconvertible/description",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributeContainer.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: AttributeContainer, rhs: AttributeContainer) -> Bool",
+      "requirementOf": "Equatable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.Runs.description",
+      "kind": "property",
+      "declaration": "var description: String { get }",
+      "requirementOf": "CustomStringConvertible",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/customstringconvertible/description",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.Runs.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: AttributedString.Runs, rhs: AttributedString.Runs) -> Bool",
+      "requirementOf": "Equatable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.Runs.Run.description",
+      "kind": "property",
+      "declaration": "var description: String { get }",
+      "requirementOf": "CustomStringConvertible",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/customstringconvertible/description",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.Runs.Run.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: AttributedString.Runs.Run, rhs: AttributedString.Runs.Run) -> Bool",
+      "requirementOf": "Equatable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.hash(into:)",
+      "kind": "method",
+      "declaration": "func hash(into hasher: inout Hasher)",
+      "requirementOf": "Hashable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable/hash(into:)",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.encode(to:configuration:)",
+      "kind": "method",
+      "declaration": "func encode(to encoder: any Encoder, configuration: AttributeScopeCodableConfiguration) throws",
+      "requirementOf": "EncodableWithConfiguration",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/encodablewithconfiguration/encode(to:configuration:)",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.init(from:configuration:)",
+      "kind": "init",
+      "declaration": "init(from decoder: any Decoder, configuration: AttributeScopeCodableConfiguration) throws",
+      "requirementOf": "DecodableWithConfiguration",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/decodablewithconfiguration/init(from:configuration:)",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributeContainer.hash(into:)",
+      "kind": "method",
+      "declaration": "func hash(into hasher: inout Hasher)",
+      "requirementOf": "Hashable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable/hash(into:)",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributeContainer.encode(to:configuration:)",
+      "kind": "method",
+      "declaration": "func encode(to encoder: any Encoder, configuration: AttributeScopeCodableConfiguration) throws",
+      "requirementOf": "EncodableWithConfiguration",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/encodablewithconfiguration/encode(to:configuration:)",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributeContainer.init(from:configuration:)",
+      "kind": "init",
+      "declaration": "init(from decoder: any Decoder, configuration: AttributeScopeCodableConfiguration) throws",
+      "requirementOf": "DecodableWithConfiguration",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/decodablewithconfiguration/init(from:configuration:)",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.encode(to:)",
+      "kind": "method",
+      "declaration": "func encode(to encoder: any Encoder) throws",
+      "requirementOf": "Encodable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/encodable/encode(to:)",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.init(from:)",
+      "kind": "init",
+      "declaration": "init(from decoder: any Decoder) throws",
+      "requirementOf": "Decodable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/decodable/init(from:)",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.MarkdownParsingOptions.FailurePolicy.returnPartiallyParsedIfPossible",
+      "kind": "case",
+      "declaration": "case returnPartiallyParsedIfPossible",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/markdownparsingoptions/failurepolicy-swift.enum/returnpartiallyparsedifpossible",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.MarkdownParsingOptions.FailurePolicy.throwError",
+      "kind": "case",
+      "declaration": "case throwError",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/markdownparsingoptions/failurepolicy-swift.enum/throwerror",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.MarkdownParsingOptions.FailurePolicy:Equatable",
+      "kind": "conformance",
+      "declaration": "extension AttributedString.MarkdownParsingOptions.FailurePolicy : Equatable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/markdownparsingoptions/failurepolicy-swift.enum",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.MarkdownParsingOptions.FailurePolicy:Hashable",
+      "kind": "conformance",
+      "declaration": "extension AttributedString.MarkdownParsingOptions.FailurePolicy : Hashable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/markdownparsingoptions/failurepolicy-swift.enum",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.MarkdownParsingOptions.FailurePolicy:Sendable",
+      "kind": "conformance",
+      "declaration": "extension AttributedString.MarkdownParsingOptions.FailurePolicy : Sendable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/markdownparsingoptions/failurepolicy-swift.enum",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.MarkdownParsingOptions.InterpretedSyntax.full",
+      "kind": "case",
+      "declaration": "case full",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/markdownparsingoptions/interpretedsyntax-swift.enum/full",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.MarkdownParsingOptions.InterpretedSyntax.inlineOnly",
+      "kind": "case",
+      "declaration": "case inlineOnly",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/markdownparsingoptions/interpretedsyntax-swift.enum/inlineonly",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.MarkdownParsingOptions.InterpretedSyntax.inlineOnlyPreservingWhitespace",
+      "kind": "case",
+      "declaration": "case inlineOnlyPreservingWhitespace",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/markdownparsingoptions/interpretedsyntax-swift.enum/inlineonlypreservingwhitespace",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.MarkdownParsingOptions.InterpretedSyntax:Equatable",
+      "kind": "conformance",
+      "declaration": "extension AttributedString.MarkdownParsingOptions.InterpretedSyntax : Equatable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/markdownparsingoptions/interpretedsyntax-swift.enum",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.MarkdownParsingOptions.InterpretedSyntax:Hashable",
+      "kind": "conformance",
+      "declaration": "extension AttributedString.MarkdownParsingOptions.InterpretedSyntax : Hashable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/markdownparsingoptions/interpretedsyntax-swift.enum",
+      "area": "Foundation/AttributedString"
+    },
+    {
+      "name": "AttributedString.MarkdownParsingOptions.InterpretedSyntax:Sendable",
+      "kind": "conformance",
+      "declaration": "extension AttributedString.MarkdownParsingOptions.InterpretedSyntax : Sendable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/markdownparsingoptions/interpretedsyntax-swift.enum",
+      "area": "Foundation/AttributedString"
     },
     {
       "name": "UserDefaults:CVarArg",
