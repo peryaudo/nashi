@@ -648,26 +648,44 @@ Conformances of the class (no member pages under [DF])
   `debugDescription_matches_description`, `debugDescription_matches_string_reflecting`,
   `debugDescription_shape`.
 
-## Coding observations pending oracle results
+## Coding observations
 
 - `coding_keyed_archive_layout` reads the XML property list written by `NSKeyedArchiver`
   for a fresh formatter and for a formatter with explicit styles, pattern, locale, time
   zone, calendar, leniency and symbols. It records the root fields and follows references
-  to their entries, including the root class descriptor.
+  to their entries, including the root class descriptor. Both oracle archives have
+  `NSDateFormatter` as the root class and store settings through `NS.attributes`.
 - `coding_round_trip_settings` compares a decoded fresh formatter's environment-dependent
   settings to the original. It also records decoded behavior, context, styles, pattern,
   leniency, calendar and week rules, date overrides, relative formatting, calendar-date
   generation, all month entries, and AM and PM for a configured formatter. It then formats
-  a fixed instant after changing locale, with relative formatting disabled.
+  a fixed instant after changing locale, with relative formatting disabled. The oracle
+  retained the assigned settings, including both week rules and all date overrides,
+  and used the custom January and PM symbols after the locale change.
 - `coding_round_trip_nonfinite_overrides` assigns NaN and both infinities to each of
   `defaultDate`, `twoDigitStartDate`, and `gregorianStartDate` separately. It records
-  the encoding or decoding outcome and any interval read back.
+  the encoding or decoding outcome and any interval read back. The oracle decoded
+  all nine archives and preserved the NaN or the sign of infinity in each case.
 - `coding_secure_keyed_encode` attempts to write a secure archive.
   `coding_secure_keyed_decode` enables secure decoding on an ordinary keyed archive so
-  it can attempt the read independently of secure encoding. `coding_unkeyed_encode` and
-  `coding_unkeyed_decode` exercise the two coding members with non-keyed `NSCoder`
-  subclasses. The separate probes let the oracle identify which call ended the process
-  if a call exits instead of returning.
+  it can attempt the read independently of secure encoding. Both probes caught Swift
+  errors on the oracle.
+
+### Ended the process
+
+- `DateFormatter.encode(with:)` on a fresh formatter with an `NSCoder` subclass whose
+  `allowsKeyedCoding` was false ended the oracle process with an uncaught
+  `NSInvalidArgumentException` (`coding_unkeyed_encode`, discarded).
+  `coding_before_unkeyed_encode` makes the formatter and coder before the call.
+- `DateFormatter.init(coder:)` with an empty `NSCoder` subclass whose
+  `allowsKeyedCoding` was false ended the oracle process with an uncaught
+  `NSInvalidArgumentException` (`coding_unkeyed_decode`, discarded).
+  `coding_before_unkeyed_decode` makes the empty coder before the call.
+
+The exception reasons identify the coder precondition for both members.
+Use a coder whose `allowsKeyedCoding` is true. The nearest input is an ordinary keyed
+coder, exercised with direct calls in `coding_direct_keyed_round_trip` and through
+a fresh formatter's object archive in `coding_round_trip_settings`.
 
 ## Not probed
 

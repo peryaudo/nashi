@@ -11,9 +11,11 @@ private final class UnkeyedEncoder: NSCoder {
     }
 }
 
-func probe_Foundation_DateFormatter_coding_unkeyed_encode(_ r: Recorder) {
+func probe_Foundation_DateFormatter_coding_before_unkeyed_encode(_ r: Recorder) {
+    let formatter = DateFormatter()
     let coder = UnkeyedEncoder()
-    DateFormatter().encode(with: coder)
-    r.record("outcome", "returned")
+    r.record("keyed", coder.allowsKeyedCoding)
+    r.record("dateStyle", Int(formatter.dateStyle.rawValue))
+    r.record("timeStyle", Int(formatter.timeStyle.rawValue))
     r.record("encodedTypes", coder.types)
 }
