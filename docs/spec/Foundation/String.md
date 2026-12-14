@@ -194,8 +194,7 @@ library or ICU, at their Unicode version.
   (https://developer.apple.com/documentation/foundation/characterset/letters).
 - `alphanumerics`: L*, M* and N*
   (https://developer.apple.com/documentation/foundation/characterset/alphanumerics).
-- `decimalDigits`: use the Swift standard library's `.decimalNumber` category (Nd) for the
-  documented decimal numbers
+- `decimalDigits`: Nd, the standard library's `.decimalNumber` category
   (https://developer.apple.com/documentation/foundation/characterset/decimaldigits).
   The public NSString probes `a19_decimalDigits_arabic_indic_5`,
   `a19_decimalDigits_roman_numeral_1` and `a19_decimalDigits_superscript_2` record
