@@ -231,6 +231,9 @@ The names below refer to public goldens in this area.
 
 ## Not probed
 
+- An open input stream that delivers a complete JSON value and then fails
+  with a stream error would establish whether that failure takes precedence
+  over the buffered value. The implementation reports the read failure.
 - A custom output stream returning zero twice before accepting bytes would
   establish whether the writer retries past the first zero-byte retry.
   The implementation allows one retry per offset.
@@ -267,7 +270,9 @@ All these calls used empty options.
   used empty options and an open custom `InputStream` whose first read
   returned −1 and whose `streamError` was nil. A stream supplied to this
   parser must provide a non-nil `streamError` when a read fails. The
-  repaired public probe records the stream's status and failure directly.
+  `read_stream_negative_without_error` golden records an open stream with
+  bytes available, a read result of −1, and no stream error. This control
+  reads the stream directly.
   The adjacent public probe passes the same read result with a non-nil
   stream error to the parser.
 - `writeJSONObject(_:to:options:error:)` received `[1]` and an unopened memory

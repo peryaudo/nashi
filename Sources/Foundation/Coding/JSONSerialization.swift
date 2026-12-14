@@ -85,7 +85,15 @@ open class JSONSerialization: NSObject {
         var buffer = [UInt8](repeating: 0, count: 8192)
         while true {
             let count = stream.read(&buffer, maxLength: buffer.count)
-            guard (0...buffer.count).contains(count) else {
+            if count < 0 {
+                guard let cause = stream.streamError else {
+                    preconditionFailure("A failed JSON input stream read must provide a stream error")
+                }
+                throw NSError(domain: NSCocoaErrorDomain, code: 3840, userInfo: [
+                    NSUnderlyingErrorKey: cause as NSError
+                ])
+            }
+            guard count <= buffer.count else {
                 nashiUnimplemented("JSONSerialization.jsonObject(with:options:)")
             }
             if count == 0 { return try jsonObject(with: data, options: opt) }
