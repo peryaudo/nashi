@@ -632,6 +632,16 @@ from the crashing run. Recorder conversion errors are probe errors.
   - `parser_unquoted_star` used `let predicate = NSPredicate(format: "SELF like[c] %@*", argumentArray: ["a"])`.
   - `parser_whole_placeholder` used `let predicate = NSPredicate(format: "%@", argumentArray: [NSPredicate(value: true)])`.
 
+## Pending boundary observations
+
+- For S8, the new public probes compare a singleton's index zero with evaluation
+  at one past the end and at a boxed negative index. The out-of-range probes
+  record whether evaluation returns and distinguish nil, NSNull, and a number.
+  The holdout also checks index zero with a different singleton.
+- The public addition probe at `Int64.max + 1` records whether evaluation returns
+  and, if it does, the boxed value and numeric encoding. These records can
+  distinguish signed wraparound, saturation, and a wider representation.
+
 ## Not probed
 
 - The block format probe was discarded after three disagreeing oracle runs.
@@ -639,7 +649,7 @@ from the crashing run. Recorder conversion errors are probe errors.
 - The repaired inputs record valid calls, while the original process-ending inputs remain
   documented above. The negative compile results for plain `Sendable` on the two predicate
   subclasses and for the `forBlock:` spelling still need compile-failure measurements.
-- Other numeric overflow and indexing bounds remain open.
+- Other numeric overflow and indexing bounds, including FIRST and LAST on empty arrays, remain open.
 - `NSCoding` records establish round-trip behavior and the evaluation gate. Interoperability
   would require recording the archive keys and allowed classes for each expression kind and
   predicate class, including nested classes and absent bindings.
