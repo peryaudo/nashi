@@ -70,12 +70,22 @@ open class URLProtocol: NSObject {
         canonical.disableHTTPPipelining()
         if let scheme = request.url?.scheme?.lowercased(), scheme == "http" || scheme == "https" {
             for (field, value) in [
-                ("Accept", "*/*"), ("Accept-Encoding", "gzip, deflate, br"), ("Accept-Language", "en-US,en;q=0.9"),
+                ("Accept", "*/*"), ("Accept-Encoding", "gzip, deflate, br"),
             ] where canonical.value(forHTTPHeaderField: field) == nil {
                 canonical.setValue(value, forHTTPHeaderField: field)
             }
+            if canonical.value(forHTTPHeaderField: "Accept-Language") == nil {
+                canonical.setValue(preferredLanguageHeader, forHTTPHeaderField: "Accept-Language")
+            }
         }
         return canonical
+    }
+
+    private static var preferredLanguageHeader: String? {
+        guard let preferred = Locale.preferredLanguages.first,
+              let primary = preferred.split(separator: "-").first else { return nil }
+        // URLProtocol.md U3 and Not probed record the observed fallback and the open cases.
+        return primary == preferred[...] ? preferred : "\(preferred),\(primary);q=0.9"
     }
 
     open class func requestIsCacheEquivalent(_ a: URLRequest, to b: URLRequest) -> Bool {

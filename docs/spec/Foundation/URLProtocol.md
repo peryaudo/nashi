@@ -190,14 +190,11 @@ Storage policy (D-policy and its case pages)
   Accept-Encoding and Accept-Language defaults added alongside the existing header. It disables
   HTTP pipelining and preserves the remaining recorded fields. The inherited subclass call ends the process. `canonical_override`
   records an idempotent concrete override.
-  The `canonical_accept_language_short` and `canonical_accept_language_long` probes replace
-  the volatile argument domain's AppleLanguages value for one call and restore the domain
-  afterward. They record the requested list, the list reported by
-  [Locale.preferredLanguages](https://developer.apple.com/documentation/foundation/locale/preferredlanguages),
-  and the canonical Accept-Language header. The short list tests ordering and weighting, and
-  the longer list can reveal truncation or a lower weight limit. Oracle results are pending.
-  If the effective languages stay fixed under the override, these calls cannot establish how
-  the header varies across effective lists.
+  The oracle recorded that an override of the volatile argument domain's AppleLanguages value
+  became the effective [Locale.preferredLanguages](https://developer.apple.com/documentation/foundation/locale/preferredlanguages)
+  list in both probes. `canonical_accept_language_short` records `fr-CA,fr;q=0.9` for
+  `[fr-CA, en-GB]`. `canonical_accept_language_long` records only `ja` for the eleven-entry
+  list beginning with `ja-JP`. Neither header includes the second preference.
 - U4. `equivalence_identical`, `equivalence_method`, `equivalence_header`, `equivalence_body` and
   `equivalence_policy` return true. `equivalence_host_case`, `equivalence_scheme_case`,
   `equivalence_root_slash` and `equivalence_relative` also return true. `equivalence_path` and
@@ -287,6 +284,13 @@ them, each by a session whose configuration's `protocolClasses` holds a probe su
 
 Additional direct-call cases remain unprobed.
 
+- The general Accept-Language transformation is unsettled. Nashi uses the first effective
+  preferred language and adds its primary subtag at weight 0.9 for a compound tag. This follows
+  the form observed for `canonical_accept_language_short`. When the preferred list is empty,
+  canonicalization leaves the header absent. The long-list oracle answer does not distinguish
+  reduction of the Japanese tag from an effect of the list's length or contents. Probe a
+  single-entry `[ja-JP]` list, swap the primary entries of the existing short and long lists,
+  and sample script tags and additional regional tags to determine when the exact tag is kept.
 - Base canonicalization of an HTTP request with caller-specified Accept headers or a request
   with a custom scheme. The implementation
   preserves explicit headers and applies the observed defaults only to HTTP and HTTPS.
