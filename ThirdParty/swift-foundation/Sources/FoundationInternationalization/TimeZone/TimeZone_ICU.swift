@@ -189,12 +189,11 @@ final class _TimeZoneICU: _TimeZoneProtocol, Sendable {
     }
 
     func abbreviation(for date: Date) -> String? {
-        let dst = isDaylightSavingTime(for: date)
+        let style: TimeZone.NameStyle = isDaylightSavingTime(for: date) ? .shortDaylightSaving : .shortStandard
         let locale = Locale.current
-        return lock.withLock {
-            guard let c = $0.calendar(identifier) else { return nil }
-            return Self.timeZoneDisplayName(for: c, timeZoneName: identifier, localeName: locale.identifier, isShort: true, isGeneric: false, isDaylight: dst)
-        }
+        // Use the pinned host's regional abbreviations for the unlocalized default.
+        let namesLocale = locale.identifier == Locale.unlocalized.identifier ? Locale(identifier: "en_US_POSIX") : locale
+        return localizedName(for: style, locale: namesLocale)
     }
 
     func isDaylightSavingTime(for date: Date) -> Bool {
@@ -301,6 +300,9 @@ final class _TimeZoneICU: _TimeZoneProtocol, Sendable {
 
     func localizedName(for style: TimeZone.NameStyle, locale: Locale?) -> String? {
         let locID = locale?.identifier ?? ""
+        if let name = NashiTimeZoneNames.name(for: identifier, style: style, locale: locID) {
+            return name
+        }
         return lock.withLock {
             guard let c = $0.calendar(identifier) else { return nil }
             switch style {

@@ -388,6 +388,11 @@ explicitly; no probe depends on the default locale (PROMPT.md §7.1). The oracle
   outside the pinned-default setup: assign the GMT identifier to a calendar
   already set to the UTC identifier and repeat in the opposite direction, then
   read `calendar.timeZone.description` after each assignment.
+- C6. Display names outside the complete known-identifier sets for US English,
+  US English (POSIX), and Canadian English use ICU where no other observation
+  distinguishes the behavior. A full six-style sweep in `en_AU` would test that
+  fallback, including `Pacific/Honolulu` and `Africa/Casablanca`, for which US
+  English differs from the target's ICU data.
 
 ## Ended the process
 
@@ -559,11 +564,22 @@ Only what the cited goldens record (R70); everything else is open above.
   Arabic and `GMT` in the other three locales. Troll uses the full localized
   Greenwich Mean Time name in the standard style and the same short name as
   the other zones in the short standard style (`names_greenwich_zones_more_locales`).
+- U48. `GB-Eire` is accepted and gives the same six names as `Europe/London`
+  in all seven explicit locales and with nil locale (`names_greenwich_alias_gb_eire`).
+- U49. All six style names for each of the 443 known identifiers agree between
+  `en_US` and `en_US_POSIX`. Canadian English differs, for example using
+  `Pacific Time (United States)` and `PT (United States)` for Los Angeles where
+  both US locales use `Pacific Time` and `PT`. Addis Ababa uses `Ethiopia Time`
+  for the short generic style in all three locales (`names_en_ca_america_first`,
+  `names_en_us_america_first`, `names_en_us_posix_america_first`, and the
+  corresponding `africa`, `america_second`, `antarctica_arctic_atlantic`, `asia`,
+  `australia_europe`, and `remaining` partitions).
 
 ## On the target
 
-- The vendored `TimeZone` uses the oracle's whole ordered identifier list. ICU
-  supplies named-zone display names, offsets and the reported data version.
+- The vendored `TimeZone` uses the oracle's whole ordered identifier list and
+  all six recorded names per identifier for the three locales in U49. ICU
+  supplies offsets, the data version, and names outside those tables.
 - `NSTimeZone` delegates date-based queries to its Swift value. Its opaque data comes
   from the target zoneinfo files, and its secure coding preserves the local-zone
   archive representation. Fixed-offset reference objects archive under the public
@@ -576,9 +592,14 @@ Only what the cited goldens record (R70); everything else is open above.
 - On the Nashi target, both `NameStyle` spellings refer to the same imported open
   enumeration. This preserves unrecognized integer values (U27) and allows a switch
   to handle future cases with an unknown catch-all (U46).
-- Named-zone abbreviations use the current locale (O10). For the standard style,
-  the implementation uses the short ICU form when the canonical zone's latest
-  CLDR metazone is GMT and its ICU daylight saving adjustment is one hour.
+- Named-zone abbreviations select the short standard or daylight name from
+  the date's daylight-saving state (O10). For the target's unlocalized current
+  locale, they use the pinned oracle's US English (POSIX) names. The January and
+  June abbreviations across the identifier list (U13) and the transition edges
+  in `transition_edge_spring` and `transition_edge_autumn` agree with that choice.
+  For standard display names supplied by ICU, the implementation uses the short
+  form when the canonical zone's latest CLDR metazone is GMT and its ICU
+  daylight saving adjustment is one hour.
   U45 and U47 record the distinction between the UK and Irish zones and Troll.
 - Calendar descriptions use the stored time zone's description, including in
   DateComponents (U42, U44). On the target, assigning an equal zone to a Calendar

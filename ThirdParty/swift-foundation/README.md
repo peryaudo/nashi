@@ -701,3 +701,15 @@ File changed: `Sources/FoundationInternationalization/TimeZone/TimeZone_ICU.swif
 File removed: `Sources/FoundationInternationalization/TimeZone/NashiTimeZoneNames.swift`.
 
 File added: `Sources/FoundationInternationalization/TimeZone/NashiTimeZoneIdentifiers.swift`.
+
+### `regional-time-zone-display-names`
+
+Use the complete observed six-style names for the known zones in US English,
+US English (POSIX), and Canadian English, with ICU supplying names outside
+that data. For dated abbreviations, use the pinned host's US English (POSIX)
+short names when the current locale is unlocalized.
+See `docs/spec/Foundation/TimeZone.md` (U10, U13, and U49).
+
+File changed: `Sources/FoundationInternationalization/TimeZone/TimeZone_ICU.swift`.
+
+File added: `Sources/FoundationInternationalization/TimeZone/NashiTimeZoneNames.swift`.
