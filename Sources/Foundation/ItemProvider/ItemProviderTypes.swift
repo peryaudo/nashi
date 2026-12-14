@@ -35,9 +35,8 @@ internal enum ItemProviderTypes {
     ]
 
     static func identifier(for filenameExtension: String) -> String {
-        let tag = filenameExtension.lowercased()
+        let tag = filenameExtension.lowercased().decomposedStringWithCanonicalMapping
         if let identifier = filenameTypes[tag] { return identifier }
-        guard !tag.isEmpty else { return "public.data" }
         return dynamicFilenameIdentifier(tag)
     }
 

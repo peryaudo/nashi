@@ -296,17 +296,17 @@ open class NSItemProvider: NSObject, NSCopying {
 
     @objc(loadFileRepresentationForTypeIdentifier:completionHandler:)
     open func loadFileRepresentation(forTypeIdentifier typeIdentifier: String, completionHandler: @escaping @Sendable (URL?, (any Error)?) -> Void) -> Progress {
-        loadFile(for: typeIdentifier, inPlace: false) { url, _, error in
+        loadFile(for: typeIdentifier) { url, _, error in
             completionHandler(url, error)
         }
     }
 
     @objc(loadInPlaceFileRepresentationForTypeIdentifier:completionHandler:)
     open func loadInPlaceFileRepresentation(forTypeIdentifier typeIdentifier: String, completionHandler: @escaping @Sendable (URL?, Bool, (any Error)?) -> Void) -> Progress {
-        loadFile(for: typeIdentifier, inPlace: true, completionHandler)
+        loadFile(for: typeIdentifier, completionHandler)
     }
 
-    private func loadFile(for identifier: String, inPlace: Bool, _ completion: @escaping FileCompletion) -> Progress {
+    private func loadFile(for identifier: String, _ completion: @escaping FileCompletion) -> Progress {
         let progress = Progress()
         let name = suggestedName
         let complete: @Sendable (URL?, Data?, (any Error)?) -> Void = { source, data, error in
@@ -335,13 +335,7 @@ open class NSItemProvider: NSObject, NSCopying {
         }
         if let representation = representation(for: identifier) {
             if case .file(let handler) = representation.payload {
-                _ = handler { url, coordinated, error in
-                    if inPlace, representation.options.contains(.openInPlace), coordinated, let url, error == nil {
-                        DispatchQueue.global().async { completion(url, true, nil) }
-                    } else {
-                        complete(url, nil, error)
-                    }
-                }
+                _ = handler { url, _, error in complete(url, nil, error) }
             } else {
                 representation.loadData { complete(nil, $0, $1) }
             }
@@ -444,6 +438,10 @@ open class NSExtensionItem: NSObject, NSCopying, NSSecureCoding {
 
     public required init?(coder: NSCoder) {
         super.init()
+        if coder.requiresSecureCoding && coder.containsValue(forKey: "userInfo") {
+            coder.failWithError(codingError())
+            return nil
+        }
         userInfo = coder.decodeObject(of: [NSDictionary.self, NSString.self, NSNumber.self,
                                           NSData.self, NSArray.self, NSSet.self, NSDate.self,
                                           NSURL.self, NSNull.self], forKey: "userInfo") as? [AnyHashable: Any]
@@ -467,11 +465,18 @@ open class NSExtensionItem: NSObject, NSCopying, NSSecureCoding {
     private func attributedValue(for key: String) -> NSAttributedString? {
         guard let value = userInfo?[key] else { return nil }
         precondition(!(value is NSAttributedString), "Use the attributed property to store an attributed string")
-        return (value as? ExtensionAttributedValue)?.value
+        guard let data = value as? Data else { return nil }
+        return try? NSKeyedUnarchiver.unarchivedObject(ofClass: NSAttributedString.self, from: data)
     }
 
     private func setAttributedValue(_ value: NSAttributedString?, for key: String) {
-        setValue(value.map(ExtensionAttributedValue.init), for: key)
+        guard let value else { setValue(nil, for: key); return }
+        do {
+            let bytes = try NSKeyedArchiver.archivedData(withRootObject: value.copy(), requiringSecureCoding: true)
+            setValue(NSConcreteMutableData(data: bytes), for: key)
+        } catch {
+            preconditionFailure("Cannot encode the attributed value: \(error)")
+        }
     }
 
     open var attributedTitle: NSAttributedString? {
@@ -503,28 +508,9 @@ open class NSExtensionItem: NSObject, NSCopying, NSSecureCoding {
     open var userInfo: [AnyHashable: Any]? = [:]
 }
 
-// Keep the attributed properties as copied values in an opaque userInfo entry.
-@objc(NashiExtensionAttributedValue)
-private final class ExtensionAttributedValue: NSObject, NSSecureCoding {
-    let value: NSAttributedString
-
-    init(_ value: NSAttributedString) {
-        self.value = NSAttributedString(attributedString: value)
-        super.init()
-    }
-
-    static var supportsSecureCoding: Bool { true }
-
-    required init?(coder: NSCoder) {
-        guard let value = coder.decodeObject(of: NSAttributedString.self, forKey: "value") else { return nil }
-        self.value = value
-        super.init()
-    }
-
-    func encode(with coder: NSCoder) {
-        coder.encode(value, forKey: "value")
-    }
-}
+// NSExtensionItem exposes the mutable data backing through userInfo (U-X7).
+@objc(NSConcreteMutableData)
+private final class NSConcreteMutableData: NSMutableData {}
 
 // MARK: - The conformances the protocol pages list
 
@@ -601,10 +587,21 @@ extension NSAttributedString: NSItemProviderWriting, NSItemProviderReading {
 
     @objc(loadDataWithTypeIdentifier:forItemProviderCompletionHandler:)
     public func loadData(withTypeIdentifier typeIdentifier: String, forItemProviderCompletionHandler completionHandler: @escaping @Sendable (Data?, (any Error)?) -> Void) -> Progress? {
-        guard typeIdentifier.lowercased() == "public.utf8-plain-text" else {
+        switch typeIdentifier.lowercased() {
+        case "com.apple.uikit.attributedstring":
+            do {
+                completionHandler(try NSKeyedArchiver.archivedData(withRootObject: self, requiringSecureCoding: true), nil)
+            } catch {
+                completionHandler(nil, error)
+            }
+        case "com.apple.rtfd":
+            // The directory form has no single data payload (memo, U-P).
+            completionHandler(nil, nil)
+        case "public.utf8-plain-text":
+            completionHandler(Data(string.utf8), nil)
+        default:
             nashiUnimplemented("NSAttributedString.loadData(withTypeIdentifier:forItemProviderCompletionHandler:)")
         }
-        completionHandler(Data(string.utf8), nil)
         return nil
     }
 
@@ -613,6 +610,12 @@ extension NSAttributedString: NSItemProviderWriting, NSItemProviderReading {
     }
 
     public class func object(withItemProviderData data: Data, typeIdentifier: String) throws -> Self {
+        if typeIdentifier.lowercased() == "com.apple.uikit.attributedstring" {
+            guard let value = try NSKeyedUnarchiver.unarchivedObject(ofClass: NSAttributedString.self, from: data) as? Self else {
+                throw codingError()
+            }
+            return value
+        }
         guard ItemProviderTypes.conforms(typeIdentifier, to: "public.plain-text") else {
             nashiUnimplemented("NSAttributedString.object(withItemProviderData:typeIdentifier:)")
         }
@@ -629,7 +632,20 @@ extension NSUserActivity: NSItemProviderWriting, NSItemProviderReading {
 
     @objc(loadDataWithTypeIdentifier:forItemProviderCompletionHandler:)
     public func loadData(withTypeIdentifier typeIdentifier: String, forItemProviderCompletionHandler completionHandler: @escaping @Sendable (Data?, (any Error)?) -> Void) -> Progress? {
-        nashiUnimplemented("NSUserActivity.loadData(withTypeIdentifier:forItemProviderCompletionHandler:)")
+        guard typeIdentifier.lowercased() == "com.apple.uikit.useractivity" else {
+            completionHandler(nil, codingError())
+            return nil
+        }
+        var fields: [String: Any] = ["activityType": activityType]
+        fields["title"] = title
+        fields["userInfo"] = userInfo
+        do {
+            let data = try PropertyListSerialization.data(fromPropertyList: fields, format: .binary, options: 0)
+            completionHandler(data, nil)
+        } catch {
+            completionHandler(nil, error)
+        }
+        return nil
     }
 
     public class var readableTypeIdentifiersForItemProvider: [String] {
@@ -637,6 +653,14 @@ extension NSUserActivity: NSItemProviderWriting, NSItemProviderReading {
     }
 
     public class func object(withItemProviderData data: Data, typeIdentifier: String) throws -> Self {
-        nashiUnimplemented("NSUserActivity.object(withItemProviderData:typeIdentifier:)")
+        guard typeIdentifier.lowercased() == "com.apple.uikit.useractivity",
+              let fields = try PropertyListSerialization.propertyList(from: data, format: nil) as? [String: Any],
+              let activityType = fields["activityType"] as? String, !activityType.isEmpty,
+              let activity = NSUserActivity(activityType: activityType) as? Self else {
+            throw codingError()
+        }
+        activity.title = fields["title"] as? String
+        activity.userInfo = fields["userInfo"] as? [AnyHashable: Any]
+        return activity
     }
 }

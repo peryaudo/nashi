@@ -112,9 +112,9 @@ Notes on the shapes:
   class-based methods that take it currently have Swift entry points.
 - `errorDomain` is a page `class let`; Swift classes cannot hold class stored constants, so it is a
   read-only static computed property.
-- `attributedTitle` and `attributedContentText` store copied values in opaque entries in the
-  userInfo dictionary (U-X3–X5). Secure decoding applies the userInfo class allowlist to
-  dictionary values, including entries written by either attributed property.
+- `attributedTitle` and `attributedContentText` store copied values as archived attributed strings
+  in mutable data entries in userInfo. The secure-decoding path reports a corrupt archive
+  when a userInfo field is present, as observed for the metadata inputs below.
 - `NSExtensionItem` restates `init()` (the inherited initializer of `NSObject`, no page of its own)
   because declaring `init(coder:)` would otherwise hide it. `NSItemProvider` and `NSExtensionItem`
   declare `copy(with:)` and `NSExtensionItem` the `NSSecureCoding` members for the conformances.
@@ -447,6 +447,30 @@ The probe names below are relative to Foundation/NSItemProvider.
   Cocoa errors 4864 and 4866, respectively. `extension_copy` records distinct extension
   item and attachment provider instances.
 
+### Follow-up oracle answers
+
+- For U-T5, `contents_identifiers_mixed_case_known` matches the lowercase known mapping.
+  `contents_identifiers_mixed_case_unknown` and `contents_identifiers_lowercase_unknown` give
+  the same dynamic identifier. The tag bytes for `contents_identifiers_non_ascii` correspond
+  to the lowercase, canonically decomposed extension. `contents_identifiers_extensionless`
+  records the dynamic identifier for an empty tag, followed by both URL identifiers.
+- For U-L7, `file_load_in_place_coordinated` records a different URL, false in-place status,
+  and no error with both open-in-place registration and a true completion flag.
+  `directory_load_archive` observes error -1000 naming the empty-tag dynamic identifier from
+  the first registered representation of an extensionless directory containing two files.
+  The documented directory-to-ZIP behavior does not occur for this request.
+- For U-P, `activity_protocol_round_trip` records a binary plist signature and preservation
+  of the activity type, title, and userInfo string. `attributed_protocol_round_trip` records
+  a binary plist signature and preserves the custom string attribute for the UIKit attributed
+  string identifier. The RTFD directory identifier completes without bytes or error. The
+  flat RTFD payload matches none of the three tested signatures and is read back with NSFont
+  and NSParagraphStyle keys. The UTF-8 bytes are read back with an NSFont key. The latter
+  two representations preserve the text and lose the custom attribute.
+- For U-X7, `extension_secure_archive_ordinary_info` and
+  `extension_secure_archive_title_only` both archive successfully and fail secure decoding
+  with Cocoa error 4864. The title entry has the dynamic class NSConcreteMutableData and
+  bridges to Data.
+
 ## Not probed
 
 The compile probes exercise the declarations available on iOS. The macOS-only `.group` case
@@ -461,21 +485,16 @@ Temporary-file probes record the extension, the match with the supplied name, th
 and removal. They do not compare a generated filename literally. Error descriptions are
 recorded for the oracle's configured locale.
 
-- `init(contentsOf:)` with a mixed-case, non-ASCII or extensionless name needs recordings of
-  the identifier list to settle tag normalization and the empty-tag case. The known mappings
-  cover the demonstrated filename types. The identifier conformance probes do not establish
-  a registry for types outside the recorded inheritance relationships.
-- `loadInPlaceFileRepresentation` after an open-in-place file registration whose callback's
-  coordination flag is true needs the URL identity and the result flag. A contents-of provider
-  for a directory needs an archive recording (entry names and bytes) from
-  `loadDataRepresentation` to establish directory encoding.
-- An extension item archive with just `userInfo = ["k": "v"]`, and one with just an attributed
-  string property, need separate archive and unarchive outcomes. For the attributed input,
-  read the dynamic class of the entry the setter puts in userInfo before archiving.
-- The NSUserActivity writer and factory need records of emitted bytes and decoded public
-  properties for an activity with a title and userInfo. The NSAttributedString writer and
-  factory need rich-text samples with an attribute and records of the format, result and error
-  for each advertised rich-text identifier.
+The known filename mappings cover the demonstrated types. The conformance probes do
+not establish a registry for types outside the recorded inheritance relationships. The
+activity probe establishes the binary plist signature and public round trip. It does not
+establish the plist schema or cross-platform interchange, so the implementation uses a
+binary plist of the supported public fields. The attributed-string payload signature alone
+does not establish its archive schema.
+
+The attributed-string comparison reports attribute names. The default font and paragraph
+style classes and values, the flat RTFD payload structure, and reader behavior for
+independently supplied RTF, HTML, and web archives remain open.
 
 ## Ended the process
 
@@ -508,24 +527,3 @@ and rejected applying optional chaining directly to their returned enum.
 The repaired probes first bind the result of the optional call to an
 optional enum, then read its raw value. The error-domain compile probe
 now checks the documented `String` property as a value.
-
-## Follow-up observations to establish
-
-- For [InitURL], compare extensionless files, mixed-case known and unknown extensions,
-  a lowercase control for the unknown extension, and an accented extension. Record
-  the complete identifier lists so that case folding and dynamic identifiers can
-  be distinguished from the generic data fallback.
-- For [RFile] and [LPlace], compare an open-in-place registration that requests
-  coordination with the existing registration that does not. Observe URL equality,
-  the in-place flag and the error without accessing the returned file. For [LData],
-  load the first registered identifier of a directory-backed provider containing
-  two small files. Record ZIP entry names and uncompressed contents in sorted
-  name order. Archive timestamps and compression choices are excluded.
-- For [W] and [R], exercise every identifier advertised by an activity with a title
-  and ordinary user info and attributed text carrying a custom string attribute.
-  Record the advertised lists, recognized payload signatures, the writer and reader
-  errors, and the decoded properties or attributes. This tests preservation of a
-  custom attribute separately from preservation of the text.
-- For [EI] and [EICoder], isolate ordinary user info from an attributed title in
-  separate secure archive round trips. Record archive and unarchive outcomes
-  separately and observe the dynamic class of the keyed title entry before archiving.
