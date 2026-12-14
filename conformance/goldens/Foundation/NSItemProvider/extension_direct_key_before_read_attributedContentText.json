@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSItemProvider/extension_direct_key_before_read_attributedContentText",
+  "records": [
+    {
+      "key": "key_stores_attributed_string",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "72baa7dd38267b435b84e1596141abe57a2ecbeb3984a0f5372ea52c23701135"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSItemProvider/load_item_nil_completion",
+  "records": [
+    {
+      "key": "registered_before_load",
+      "kind": "value",
+      "value": ["public.plain-text"]
+    },
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "440c376a2bd4d95f5af22b43c13641b75f15adde8b1ee2d5dc0ed32d80f386e2"
+}

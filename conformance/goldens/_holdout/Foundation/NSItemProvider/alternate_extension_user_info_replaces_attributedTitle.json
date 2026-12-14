@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSItemProvider/alternate_extension_user_info_replaces_attributedTitle",
+  "records": [
+    {
+      "key": "after_unrelated_info",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "donor_has_key",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after_keyed_info",
+      "kind": "value",
+      "value": "heading replacement"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4c1df27cc0e37e12d8d202eae6462aa97554298dde736eb9178098b6b0f85474"
+}

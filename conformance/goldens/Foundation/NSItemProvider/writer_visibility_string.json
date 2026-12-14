@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSItemProvider/writer_visibility_string",
+  "records": [
+    {
+      "key": "class",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "instance",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e8d63d40c5b98cbf3456e1dabdeab8d3f9a4624a469205d480bfab608a776f78"
+}

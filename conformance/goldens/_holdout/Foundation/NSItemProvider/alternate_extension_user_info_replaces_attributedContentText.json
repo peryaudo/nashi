@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSItemProvider/alternate_extension_user_info_replaces_attributedContentText",
+  "records": [
+    {
+      "key": "after_unrelated_info",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "donor_has_key",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after_keyed_info",
+      "kind": "value",
+      "value": "body replacement"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "602a4cd491832b42f7a93c395fe6dce26596adba2d0dc36df50369fc16a765d5"
+}
