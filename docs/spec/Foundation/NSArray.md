@@ -559,9 +559,9 @@ The five entries of `Array` with the bridge methods (`Array._ObjectiveCType` and
   is cast to the other with `as` [WFT]. An `Array` bridges to `NSArray` when its element type is
   a class, an `@objc` protocol, or a type that bridges to a Foundation type; the page's example
   says the compiler refuses the cast of an array of optional strings, whose element type does
-  not bridge [SwA]. The oracle's compiler has not been asked (item B12); B8 shows optionals
-  reaching an `NSArray` as `NSNull` through `[Any]`, so a direct cast may build with the
-  current compiler.
+  not bridge [SwA]. Answer of the oracle (item B12), which decides over the page: the cast of a
+  `[String?]` builds; the `NSArray` has the two elements and the second is `NSNull`, as B8 shows
+  for optionals reaching an `NSArray` through `[Any]`.
 - D69. Bridging an `Array` to `NSArray` takes constant time when the elements are already
   instances of a class or an `@objc` protocol, and time and space proportional to the count
   otherwise [SwA].
@@ -570,8 +570,9 @@ The five entries of `Array` with the bridge methods (`Array._ObjectiveCType` and
   immutable the copy is usually the same object, and then the `Array` and the `NSArray` share
   storage [SwA]. When the element type is not a class but bridges to a Foundation type (`Int`,
   for one), the elements are copied into contiguous storage, each bridged once [SwA].
-- D71. `ContiguousArray` and `ArraySlice` do not bridge [SwA]. Not yet put to the oracle's
-  compiler (item B12).
+- D71. `ContiguousArray` and `ArraySlice` do not bridge [SwA]. The oracle's compiler refuses
+  `as NSArray` on both (item B12; "What the oracle's build refused"). What a cast at run time
+  answers is left to B12.
 
 ## Means of observation
 
@@ -694,6 +695,10 @@ fact of the compiler, not of the pages, and the compiler decides what source can
 - `removeObjects(fromIndices:numIndices:)` of `NSMutableArray`: refused as unavailable in iOS.
   The entry carries `null` availability for every platform, `"deprecated": false`, and no
   compile probe, as the entries above; no probe calls it, so M13 and M14 have none.
+- `s as NSArray` where `s` is a `ContiguousArray<String>` or an `ArraySlice<String>` (a later
+  build than the first, item B12): each is refused, the value being unable to convert to
+  `NSArray` in a coercion. No `api-docs` entry holds either spelling. The `b12_contiguous` and
+  `b12_slice` probes keep their names and observe casts made at run time.
 
 ## Unspecified: confirm with a probe
 
@@ -1319,18 +1324,17 @@ fact of the compiler, not of the pages, and the compiler decides what source can
   parameter of type `[Any]` (`x.isEqual(to: y as! [Any])`, a `Bool`).
 - B10. `Array(slice) as NSArray` and `Array(contiguous) as NSArray` (the counts and
   elements): the spellings that build whatever B12 answers.
-- B12. D68 and D71 are statements about the compiler taken from a documentation example and
-  not observed. Each spelling alone in a compile probe of its own, as for K1, K2, K6 and K7, so
-  that the oracle's build answers it and "What the oracle's build refused" records a refusal:
-  `let s: [String?] = ["a", nil]; let a = s as NSArray`; a `ContiguousArray` of two strings
-  `as NSArray`; an `ArraySlice` of two strings `as NSArray`. For each that builds, a run probe:
-  the count and, for `[String?]`, whether the second element `is NSNull` (D2: `nil` is not an
-  element). For `ContiguousArray` and `ArraySlice`, the run probe also records the two elements'
-  texts. The three spellings separate the answers that D68 and D71 leave open: the build is
-  refused (as the pages say); the build succeeds and each element `is NSString`; or the build
-  succeeds and an element is not an `NSString` (the probe records `is NSString` of each element
-  as a `Bool` before it reads the text). Each probe
-  has a holdout twin of other strings.
+- B12. What D68 and D71 say of the three types. The compiler's part: `let s: [String?] =
+  ["a", nil]; let a = s as NSArray` builds, and its run probe records the count, whether the
+  second element `is NSNull` (D2: `nil` is not an element), `is NSString` of each element and the
+  texts. The same coercion of a `ContiguousArray` or an `ArraySlice` of two strings is refused
+  ("What the oracle's build refused"), so for those two the run probes ask at run time. The
+  `b12_contiguous` and `b12_slice` probes hold the value as `Any` and cast it with
+  `as? NSArray`: whether the result is `nil` and, if not, its count, `is NSString` of each
+  element and the texts. The `_builds` probes of the two record whether `s as AnyObject`
+  `is NSArray`. The answers that stay open are told apart by these values: the cast fails (the
+  types do not bridge, D71) or it gives an array of the elements. Each probe has a holdout twin
+  of other strings.
 - B11. A large bridged array: 1000 `Int`s cast to `NSArray`: `count`, `object(at: 999)`,
   `index(of: 500)`, and back with `as! [Int]` (the sum).
 
@@ -1702,8 +1706,9 @@ What the probe files of the area hold; nothing here is a statement about Apple's
   K6 and K7 that did not build ("What the oracle's build refused"), with them M13 and M14, which
   call a member that does not build, and the calls of C11, I11, M5, M11, M19, M24, T12 and V2 that
   ended the process ("Ended the process"), whose probes were removed and which the probes named
-  there bound. The probes of B12, X9 and X10 have no goldens yet, and until they do D68, D71 and
-  the `CVarArg` and `NSObjectProtocol` rows of the table rest on the pages alone. The spellings of
+  there bound. The `b12_contiguous` and `b12_slice` probes ask at run time since the build
+  refused their first spelling, and have no goldens until the oracle runs them; until then what a
+  run-time cast of those two types answers is not known. The spellings of
   K1, K2, K6 and K7 that build are each in a probe that holds nothing else, and the other calls
   marked "May end the process" are each alone in a public probe.
 - The holdout, in `conformance/holdout/Foundation/NSArray/`, holds 199 probes (20.7% of 963):
@@ -1724,13 +1729,12 @@ Not a statement about Apple's behavior.
 - `NSArray` and `NSMutableArray` reach the target through `M4/target-carries-nsarray-sources`
   and the listing item `Foundation/NSArray` (ADR-0055, ADR-0142). The listing item puts the area
   in `conformance/TARGET_AREAS.txt`; from then on the goldens of these probes judge Nashi's
-  classes. The probes of B12 are compile probes, and `[String?]`, `ContiguousArray` and
-  `ArraySlice` `as NSArray` need only build on the target if the oracle's build accepts them. A
-  spelling the oracle refuses is recorded under "What the oracle's build refused", and the
-  target is not asked to accept it.
+  classes. `[String?] as NSArray` has to build on the target, as the oracle's build
+  accepts it. `ContiguousArray` and `ArraySlice` `as NSArray`, which the oracle's build refuses
+  ("What the oracle's build refused"), are not asked of the target.
 - The documented exceptions of N1 are preconditions the pages state; an implementation traps on
   them as the pages word them (an index not below the count, a range whose end exceeds the
   count), never on the inputs of a probe (`nashi-implementer.md` R10, R64).
 - Where a source and a golden disagree (D13 with F8; D21 with G7; D27 with I7; D29 with I13;
-  D50 with T6 and T8) the golden decides, and each of those statements is marked with the
+  D50 with T6 and T8; D68 with B12) the golden decides, and each of those statements is marked with the
   golden's answer (PROMPT.md §3, `nashi-implementer.md` R63).
