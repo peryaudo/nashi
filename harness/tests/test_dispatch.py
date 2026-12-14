@@ -194,7 +194,10 @@ elif role == "reviewer":
 elif role == "spec-author" and "--schema" in sys.argv:
     emit({"summary": "s"})
 elif role == "probe-author" and "--schema" in sys.argv:
-    emit({"summary": how.get("summary", "s"), "areas": how.get("areas", [])})
+    answer = {"summary": how.get("summary", "s"), "areas": how.get("areas", [])}
+    if "alreadyAnswered" in how:
+        answer["alreadyAnswered"] = how["alreadyAnswered"]
+    emit(answer)
 elif role == "planner":
     if how.get("add"):
         with open(os.path.join(root, "BACKLOG.md"), "a") as f:
@@ -777,6 +780,71 @@ class RunFlowTest(Scratch):
         self.assertEqual(json.loads(calls[1]["task"].splitlines()[1]), ["repair needed"])
         log = Path(self.root, "harness/state/runs/Foundation_Demo/log").read_text()
         self.assertLess(log.index(" agent reviewer end "), log.index(f" shell start [.] harness/land {ITEM}\n"))
+
+    def assert_number_retry(self, first, retry, key):
+        available = f"Available finding numbers for {key}: []. Return [] in {key}."
+        self.assertIn(available, first["task"].splitlines())
+        reason = (f"expected an array of available finding numbers in {key}. "
+                  f"Refused {key}: [1]. {available}")
+        self.assertEqual(retry["mode"], "fresh")
+        self.assert_retry(first, retry, reason)
+        log = Path(self.root, "harness/state/runs/Foundation_Demo/log").read_text()
+        outcomes = [line.split(" no answer: ", 1)[1] for line in log.splitlines()
+                    if f" agent {first['role']} end " in line and " no answer: " in line]
+        self.assertEqual(outcomes, [reason])
+
+    def test_fix_retries_invalid_implementer_number_and_stops_on_valid_repeat(self):
+        self.scenario({
+            "implementer": {"turns": [
+                {"output": '{"summary":"First attempt","raisedAgain":[1]}'},
+                {"probeFindings": ["Missing coverage"]},
+                {"output": '{"summary":"Still missing","raisedAgain":[1]}'},
+            ]},
+            "probe-author": {"summary": "Oracle cannot measure it"},
+        })
+        result = self.flow("fix", ARGS)
+        self.assertEqual((result["status"], result["reason"]),
+                         ("stuck", "answered probe finding raised again: Missing coverage\n"
+                          "Probe author's answer:\nsummary:\nOracle cannot measure it\nareas:\n[]"))
+        first, retry, author, repeat = self.calls()
+        self.assertEqual([c["role"] for c in (first, retry, author, repeat)],
+                         ["implementer", "implementer", "probe-author", "implementer"])
+        self.assert_number_retry(first, retry, "raisedAgain")
+        self.assertEqual(repeat["mode"], "continued")
+        self.assertIn("Available finding numbers for raisedAgain: [1].", repeat["task"])
+        self.assertIn("Probe finding 1:\nMissing coverage", repeat["task"])
+
+    def test_area_retries_present_author_number_and_stops_on_valid_earlier_number(self):
+        write(Path(self.root, "harness/oracle-request"), """#!/bin/sh
+echo '{"id":"job"}'
+""", 0o755)
+        write(Path(self.root, "harness/commit-goldens"), "#!/bin/sh\nexit 0\n", 0o755)
+        git(self.root, "add", "--", "harness/oracle-request", "harness/commit-goldens")
+        git(self.root, "commit", "-qm", "set up successful oracle fixture")
+        self.scenario({
+            "implementer": {"turns": [{"probeFindings": ["Missing coverage"]},
+                                      {"probeFindings": ["Needs coverage"]}]},
+            "probe-author": {"turns": [
+                {},
+                {"output": '{"summary":"Current number","alreadyAnswered":[1]}'},
+                {"summary": "Coverage unavailable", "alreadyAnswered": []},
+                {"output": '{"summary":"Same finding","alreadyAnswered":[1]}'},
+            ]},
+        })
+        result = self.flow("area", dict(ARGS, kind="area"))
+        self.assertEqual((result["status"], result["reason"]),
+                         ("stuck", "answered probe finding raised again: Missing coverage\n"
+                          "Probe author's answer:\nsummary:\nCoverage unavailable\nareas:\n[]\nalreadyAnswered:\n[]"))
+        self.assertEqual([c["role"] for c in self.calls()],
+                         ["spec-author", "probe-author", "implementer", "probe-author",
+                          "probe-author", "implementer", "probe-author"])
+        first, retry, repeat = [c for c in self.calls() if "Answer these findings" in c["task"]]
+        self.assertIn("Current finding numbers in order: [1].", first["task"].splitlines())
+        self.assert_number_retry(first, retry, "alreadyAnswered")
+        self.assertEqual(repeat["mode"], "continued")
+        self.assertIn("Current finding numbers in order: [2].", repeat["task"].splitlines())
+        self.assertIn("Available finding numbers for alreadyAnswered: [1].", repeat["task"])
+        self.assertIn("Probe finding 1:\nMissing coverage", repeat["handoff"])
 
     def test_worker_sessions_are_scoped_to_a_run_and_recover_with_the_handoff(self):
         shutil.copy2(Path(HARNESS, "findings-holdout"), Path(self.root, "harness"))

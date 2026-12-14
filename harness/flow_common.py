@@ -192,12 +192,28 @@ def parsed(ran):
         return None
 
 
+def finding_number_task(key, available):
+    if not available:
+        return f"Available finding numbers for {key}: []. Return [] in {key}."
+    return (f"Available finding numbers for {key}: {compact(sorted(available))}. "
+            f"Use {key} for repeats of these earlier answered findings. Return [] if none repeat.")
+
+
 def finding_number_error(answer, key, available):
     numbers = answer.get(key, [])
     if not isinstance(numbers, list) or any(type(n) is not int or n not in available for n in numbers):
-        return f"expected an array of available finding numbers in {key}"
-    if len(set(numbers)) != len(numbers):
-        return f"duplicate finding number in {key}"
+        reason = f"expected an array of available finding numbers in {key}"
+    elif len(set(numbers)) != len(numbers):
+        reason = f"duplicate finding number in {key}"
+    else:
+        return None
+
+    def describe(value):
+        # Malformed fields can contain arbitrary text, including protected probe details.
+        return repr(value) if type(value) in (int, float, bool, type(None)) else f"<{type(value).__name__}>"
+
+    given = "[" + ", ".join(map(describe, numbers)) + "]" if isinstance(numbers, list) else describe(numbers)
+    return f"{reason}. Refused {key}: {given}. {finding_number_task(key, available)}"
 
 
 def work_answer_text(answer):
@@ -330,6 +346,7 @@ class ItemStart:
             self.stuck("an open goal point names a holdout probe")
         if self.args.get("baseline"):
             task += "\nThis is a baseline repair. Write nothing under Sources/."
+        task += "\n" + finding_number_task(RAISED_AGAIN, given)
         delta = with_history(task, "New probe findings and answers:", exchanges[self.sent_exchanges:])
         done = self.steps.agent("nashi-implementer", delta, self.phase, f"implementer: {self.item}",
                                 HANDOFF_WORK, validate=validate,

@@ -4,7 +4,7 @@ import re
 
 from flow_common import (ALREADY_ANSWERED, AREA, AUTHOR_GOAL, HANDOFF_WORK,
                          QUARANTINED, REPEAT, Finished, ItemStart, area_error,
-                         author_error, canonical, compact, digest, finding_number_error,
+                         author_error, canonical, compact, digest, finding_number_error, finding_number_task,
                          open_points, oracle_path, oracle_record_args, parse_json, parsed, quote, text, utf16_tail, valid_paths,
                          with_history, work_answer_text)
 
@@ -86,8 +86,11 @@ class Item(ItemStart):
         if oracle_repair:
             task += "\n" + QUARANTINED
 
+        available = frozenset(self.probe_answers)
+        task += "\n" + finding_number_task(ALREADY_ANSWERED, available)
+
         def validate(answer):
-            return author_error(answer) or finding_number_error(answer, ALREADY_ANSWERED, self.probe_answers)
+            return author_error(answer) or finding_number_error(answer, ALREADY_ANSWERED, available)
 
         exchanges = (f"Probe finding {number}:\n{exchange}" for number, exchange in self.probe_answers.items())
         handoff_task = task if oracle_repair else f"{task}\n{QUARANTINED}"
@@ -215,10 +218,11 @@ class Item(ItemStart):
 
     def probes(self, findings, task=None, *, warn=False, given=None):
         warning = "\n" + REPEAT if warn else ""
+        first = len(self.probe_answers) + 1
+        current = compact(list(range(first, first + len(findings))))
         authored = self.author("Answer these findings in the probes or the spec memo of the item (repair, add, or say why not), and commit. "
-                               "Return every Module/Area needing an oracle request in areas. "
-                               "In alreadyAnswered, give the earlier numbers of any findings here that you have already answered.\n"
-                               + compact(findings) + f"\nNumber these findings starting at {len(self.probe_answers) + 1}." + warning)
+                               "Return every Module/Area needing an oracle request in areas.\n"
+                               + compact(findings) + f"\nCurrent finding numbers in order: {current}." + warning)
         answer = work_answer_text(authored)
         if given is not None:
             if self.steps.names_holdout(self.wt, answer):

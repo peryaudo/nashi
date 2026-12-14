@@ -221,6 +221,14 @@ before raising it, the run ends `stuck` with a reason starting
 finding and whole answer for the planner. The flow uses the roles'
 numbers for this decision. The separate three-in-a-row rule still applies.
 
+Each task that accepts a repeat field lists the earlier numbers available
+to that role, including on continuation, and asks for an empty array if
+there are none. The probe author's task lists the assigned numbers of
+the current findings separately. When the driver refuses finding numbers,
+its run log and retry notice include the field, the submitted numbers
+and the available numbers. Malformed text and containers in a number
+field are reported by type to keep arbitrary worker text out of the log.
+
 ## Codex session checks (ADR-0151 and ADR-0154)
 
 After every implementer step, the fix flow checks the committed branch diff
