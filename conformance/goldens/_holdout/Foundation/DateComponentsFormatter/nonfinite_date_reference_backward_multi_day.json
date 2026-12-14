@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/nonfinite_date_reference_backward_multi_day",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "-2d"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "abdca6c4a2569ad357a783d17580fb6493a0f465ea27d9568ed09b1060d8d6b0"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/nonfinite_date_reference_backward_components_nan",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "0d"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6680cc88f4f9e72495aa006489b7111be3dfb9ee0e0e3c45bf0a9cb671934585"
+}

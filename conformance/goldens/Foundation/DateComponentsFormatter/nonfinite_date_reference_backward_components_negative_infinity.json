@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/nonfinite_date_reference_backward_components_negative_infinity",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "0d"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7b1c3eca8df81ffcd24e947cacd7f19558fa1799268a759abfc0a8278e6af74c"
+}

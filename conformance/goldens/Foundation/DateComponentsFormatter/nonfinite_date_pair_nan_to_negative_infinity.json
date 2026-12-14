@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/nonfinite_date_pair_nan_to_negative_infinity",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "0d"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1ca1d76af35ce2265c5b7a320162efad77aca4c5109a2b100dc35d689b180bff"
+}

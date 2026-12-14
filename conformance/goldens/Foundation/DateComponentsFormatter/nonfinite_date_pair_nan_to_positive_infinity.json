@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/nonfinite_date_pair_nan_to_positive_infinity",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "6,137,101mo 5d"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "231b8de2b9c6d2a3bef1c5e6b373017291ea909064f91dc15601a55a2a1796a6"
+}
