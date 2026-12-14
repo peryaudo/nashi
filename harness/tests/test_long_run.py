@@ -58,6 +58,7 @@ import json
 import os
 from pathlib import Path
 import select
+import shlex
 import signal
 import subprocess
 import sys
@@ -139,14 +140,14 @@ elif "resume" in args:
     answer = status()
 else:
     release = Path(repo, "release")
-    command = 'IFS= read -r release < "$1" && echo finished; exit 7'
+    command = f"IFS= read -r release < {shlex.quote(str(release))} && echo finished; exit 7"
     if case == "subdirectory":
         command = "test -f local-input && touch ../build-output || exit 9; " + command
     elif case == "wait":
         assert f"`{script} start <name>" in prompt, prompt
         assert f"`{script} wait <name>" in prompt, prompt
 
-    assert run("start", "worker", "bash", "-c", command, "gated", str(release)) == "start=ok\\n"
+    assert run("start", "worker", command) == "start=ok\\n"
     sandbox_worker = Path(repo, "sandbox-started-worker")
     assert sandbox_worker.exists() == (mode == "on")
     observed = status()
