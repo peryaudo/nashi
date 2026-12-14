@@ -499,6 +499,14 @@ Probe IDs below refer to the public goldens in
   record the UAX #29 boundary differences, including no internal boundaries in
   “can't” and “3.14”. The `o7_` goldens record that inline flags affect matching
   with their scope and leave the initializer options intact.
+- O8. With `ignoreMetacharacters` and `allowCommentsAndWhitespace`, the
+  simulator ignores the space in `a b` and treats the hash in `a#b` as a
+  comment opener (`o8_literal_comments_space`, `o8_literal_comments_hash`).
+  This differs from the documented description of the whole pattern as a
+  literal string and agrees with [CL]'s use of pattern escaping followed by
+  normal compilation with the other options. With `caseInsensitive`, the
+  simulator folds case and matches the dot literally
+  (`o8_literal_case_insensitive`).
 - M1–M9. Empty matches advance to the next position (`m1_zero_length_star`,
   `m1_zero_length_word_boundary`, `m1_zero_length_lookahead`). Dot does not split
   surrogate pairs, and all indices and lengths use UTF-16 (`m2_dot_utf16`,
@@ -663,6 +671,11 @@ probe has no golden and was discarded (R64). Nashi must end the process there to
   (`m4_anchored_lines_range_start`). On `"a\na"`, `^a` matches only the first
   `a`. On `"a\na\n"`, `^a\n` matches both lines because the second match
   starts where the first ends (`m4_anchored_lines_later_line`).
+  The tested patterns starting with a character class or literal also reject
+  matches at later offsets (`m4_anchored_lines_class`,
+  `m4_anchored_lines_literal`). The tested assertions reject later offsets as
+  well. A multiline dollar assertion still matches at offset zero on a string
+  beginning with LF (`m4_anchored_lines_assertion`).
 - R10. On the result `NSTextCheckingResult()` makes, `range(withName: "group")` returns
   `{NSNotFound, 0}` (`r10_bare_result_range_withName`). Its `encode(with:)` raises; see
   "Ended the process". The direct keyed encode of a matched result writes

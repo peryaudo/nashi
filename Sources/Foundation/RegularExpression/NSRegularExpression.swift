@@ -29,7 +29,6 @@ open class NSRegularExpression: NSObject, NSCopying, NSSecureCoding, @unchecked 
         for (option, flag) in [
             (Options.caseInsensitive, UREGEX_CASE_INSENSITIVE),
             (.allowCommentsAndWhitespace, UREGEX_COMMENTS),
-            (.ignoreMetacharacters, UREGEX_LITERAL),
             (.dotMatchesLineSeparators, UREGEX_DOTALL),
             (.anchorsMatchLines, UREGEX_MULTILINE),
             (.useUnixLineSeparators, UREGEX_UNIX_LINES),
@@ -37,12 +36,12 @@ open class NSRegularExpression: NSObject, NSCopying, NSSecureCoding, @unchecked 
         ] where options.contains(option) {
             flags |= UInt32(flag.rawValue)
         }
-        // ICU limits the flag combinations it accepts with UREGEX_LITERAL.
-        if options.contains(.ignoreMetacharacters) {
-            flags &= UInt32(UREGEX_LITERAL.rawValue | UREGEX_CASE_INSENSITIVE.rawValue)
-        }
+        // The escaped pattern still uses the other compilation options (memo O8).
+        let compiledPattern = options.contains(.ignoreMetacharacters)
+            ? Self.escapePattern(pattern)
+            : pattern
         var status = U_ZERO_ERROR
-        let units = Array(pattern.utf16)
+        let units = Array(compiledPattern.utf16)
         let regex: OpaquePointer? = Int32(exactly: units.count).flatMap { length in
             guard length > 0 else { return nil }
             return units.withUnsafeBufferPointer { buffer in
@@ -263,6 +262,10 @@ open class NSRegularExpression: NSObject, NSCopying, NSSecureCoding, @unchecked 
     }
 
     open class func escapedPattern(for string: String) -> String {
+        escapePattern(string)
+    }
+
+    private static func escapePattern(_ string: String) -> String {
         escape(string, metacharacters: "*?+[(){}^$|\\./")
     }
 
