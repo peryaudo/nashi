@@ -5,7 +5,7 @@ Things Nashi does not do, with the reason. Entries are added by the decision rul
 | Gap | Reason | Since |
 |---|---|---|
 | HEIC / HEVC image decoding | Patent-royalty codec; never bundled. Available only as an optional external library when one is installed (PROMPT.md §2.3a, ADR-0012); absent otherwise. Not yet implemented. | 2026-11-23 |
-| `String.LocalizationValue.StringInterpolation` interpolation members (`appendInterpolation` overloads) | developer.apple.com has no page for the type or its members (the type is only named in the declaration of `LocalizedStringResource.init(stringInterpolation:)`), and swift-foundation does not declare it; Nashi declares only the `StringInterpolationProtocol` requirements, so `String(localized: "…\(x)…")` does not compile until an oracle-backed source specifies the overloads and the keys they make (docs/spec/Foundation/LocalizedStrings.md). | 2026-12-14 |
+| `String.LocalizationValue.StringInterpolation` interpolation members (`appendInterpolation` overloads) | No documentation page gives a declaration. Checked 2026-12-14: the type page and both member pages that Apple's old numeric URLs redirect to (`appendInterpolation(_:options:)`, `appendInterpolation(_:format:)`) answer HTTP 404, and swift-foundation does not declare the type. The Swift compiler requires at least one public, non-static `appendInterpolation` for the documented `StringInterpolationProtocol` conformance. ADR-0225 rejects an undocumented placeholder witness. So `String(localized: "…\(x)…")` and interpolated `LocalizedStringResource` literals are unsupported until a documented declaration is available (docs/spec/Foundation/LocalizedStrings.md, "The interpolation type"). | 2026-12-14 |
 
 ## Foundation (baseline areas, before M4)
 

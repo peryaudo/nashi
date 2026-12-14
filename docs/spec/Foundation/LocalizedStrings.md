@@ -42,6 +42,7 @@ page is in `api-docs/Foundation.json` under `url`.
 | [PL] | "Localizing strings that contain plurals": https://developer.apple.com/documentation/xcode/localizing-strings-that-contain-plurals |
 | [LSF] | https://developer.apple.com/documentation/swift/string/localizedstringwithformat(_:_:) |
 | [SFL] | https://developer.apple.com/documentation/swift/string/init(format:locale:_:) |
+| [SWC] | Apple's official OSS `swiftlang/swift`: `include/swift/AST/DiagnosticsSema.def` and `lib/Sema/TypeCheckProtocol.cpp` (main, read 2026-12-14), the compiler's check for `appendInterpolation` |
 | [BM] | This repository's memo `docs/spec/Foundation/Bundle.md` (how a bundle picks its localization; its oracle answers A-N1 to A-N4 hold for the same bundles) |
 
 (`...` stands for `https://developer.apple.com/documentation/foundation`.)
@@ -76,7 +77,8 @@ Entries of `api-docs/Foundation.json` with `"area": "Foundation/LocalizedStrings
   `LocalizedStringResource.init(stringInterpolation:)` [LSRl]; it has no page of its own, so its
   entry points at the associated-type requirement of `ExpressibleByStringInterpolation` and lists
   only the `StringInterpolationProtocol` requirements [SIP] (`init(literalCapacity:interpolationCount:)`,
-  `appendLiteral(_:)`). Its `appendInterpolation` overloads are undocumented: `docs/known-gaps.md`.
+  `appendLiteral(_:)`). None of its `appendInterpolation` overloads has a documented declaration
+  (see "The interpolation type and its `appendInterpolation` overloads" and `docs/known-gaps.md`).
 - `LocalizedStringResource` [LSR]: the four initializers [LSRi], `init(stringLiteral:)`,
   `init(stringInterpolation:)` [LSRl], `key`, `defaultValue`, `table`, `bundle`, `locale`,
   `localizedStringResource` [LSRp], the witnesses `init(from:)`, `encode(to:)`, `==`, and the ten
@@ -153,6 +155,45 @@ Entries of `api-docs/Foundation.json` with `"area": "Foundation/LocalizedStrings
   `forClass(AnyClass)` (the bundle of a class).
 - `localizedStringResource` answers a resource describing the instance [CLSR]; for a
   `LocalizedStringResource` itself, Unspecified (U-R).
+
+### The interpolation type and its `appendInterpolation` overloads [SIP] [LV] [LSRl]
+
+Searched again on 2026-12-14 for ADR-0225, which assumed that a documentation page lists
+the overloads. That assumption was not checked when the ADR was written:
+
+- No page documents `String.LocalizationValue.StringInterpolation`. The page data and the
+  `.md` form both answer HTTP 404 at
+  `https://developer.apple.com/documentation/swift/string/localizationvalue/stringinterpolation`,
+  as does the same path under `foundation/string/...`. Neither the [LV] page nor the [LSR] page
+  links to the type or to any of its members. `LocalizedStringResource` has no
+  `StringInterpolation` page of its own (`.../localizedstringresource/stringinterpolation` is a 404).
+  Its `init(stringInterpolation:)` [LSRl] takes the `String.LocalizationValue` type, so both
+  conformances share one interpolation type.
+- developer.apple.com still redirects two old numeric member URLs of the type,
+  `.../swift/string/localizationvalue/stringinterpolation/3867976-appendinterpolation` and
+  `.../3867975-appendinterpolation`. They go to
+  `.../stringinterpolation/appendinterpolation(_:options:)` and
+  `.../stringinterpolation/appendinterpolation(_:format:)-5arer`. Both targets are 404s.
+  So Apple once documented at least an `(_:options:)` overload and more than one `(_:format:)`
+  overload (the `-5arer` suffix tells same-named overloads apart). No current source gives
+  their parameter types, generic constraints or availability.
+- The vendored swift-foundation and its upstream `main` branch (tree read 2026-12-14) declare
+  no `String.LocalizationValue`. The upstream string-formatting code only names an internal
+  `String.LocalizationValue.FormatArgument`.
+- [SIP] says a conforming type supplies `appendInterpolation` methods, which must be mutating
+  instance methods that return nothing or have a discardable result. The Swift compiler (Apple's
+  official OSS: `swiftlang/swift`, `include/swift/AST/DiagnosticsSema.def`
+  `missing_append_interpolation`, and `lib/Sema/TypeCheckProtocol.cpp`) rejects the conformance
+  with an error unless the type has at least one such method that is not static and is at least
+  as accessible as the type. A public `StringInterpolation` therefore needs at least one public
+  `appendInterpolation`. The compiler does not accept an internal or fileprivate witness; it
+  rejects that too.
+
+As a result, no source this memo may use gives the declaration of any overload. Under R13,
+nothing public can be declared without inventing a signature. ADR-0225 rejects a public
+placeholder witness. Until a documented declaration is available, the documented
+`ExpressibleByStringInterpolation` conformances of `String.LocalizationValue` and
+`LocalizedStringResource` cannot compile without such a witness (`docs/known-gaps.md`).
 
 ### The table files [RG] [PL]
 
