@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/LocalizedStrings/resource_base_plural_collision",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": "regional %d"
+    },
+    {
+      "key": "formatted",
+      "kind": "value",
+      "value": "regional 2"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9a2efe264320cd26534f50e615ef673241af451b86766fd452af309472d491c1"
+}

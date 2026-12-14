@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/LocalizedStrings/bundle_missing_diagnostic",
+  "records": [
+    {
+      "key": "answer",
+      "kind": "value",
+      "value": "DEFAULT"
+    },
+    {
+      "key": "diagnostic_on_stderr",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a71fa680e0596e420463c56b6816e75f52c9d8ad55c8298025b143b865218d8c"
+}
