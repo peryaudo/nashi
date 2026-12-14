@@ -9344,7 +9344,7 @@
       "url": "https://developer.apple.com/documentation/foundation/nsstring/enumerationoptions",
       "area": "Foundation/String",
       "compileProbe": "Foundation/String/compile_type_NSString_EnumerationOptions",
-      "membersTranscribed": false
+      "membersTranscribed": true
     },
     {
       "name": "StringTransform",
@@ -9363,7 +9363,7 @@
       "url": "https://developer.apple.com/documentation/foundation/stringtransform",
       "area": "Foundation/String",
       "compileProbe": "Foundation/String/compile_type_StringTransform",
-      "membersTranscribed": false
+      "membersTranscribed": true
     },
     {
       "name": "StringProtocol.capitalized",
@@ -110435,7 +110435,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/characterset/urlqueryallowed",
-      "area": "Foundation/String"
+      "area": "Foundation/CharacterSet"
     },
     {
       "name": "CharacterSet.urlPathAllowed",
@@ -110452,7 +110452,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/characterset/urlpathallowed",
-      "area": "Foundation/String"
+      "area": "Foundation/CharacterSet"
     },
     {
       "name": "CharacterSet.urlUserAllowed",
@@ -110469,7 +110469,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/characterset/urluserallowed",
-      "area": "Foundation/String"
+      "area": "Foundation/CharacterSet"
     },
     {
       "name": "CharacterSet.urlPasswordAllowed",
@@ -110486,7 +110486,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/characterset/urlpasswordallowed",
-      "area": "Foundation/String"
+      "area": "Foundation/CharacterSet"
     },
     {
       "name": "CharacterSet.urlHostAllowed",
@@ -110503,7 +110503,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/characterset/urlhostallowed",
-      "area": "Foundation/String"
+      "area": "Foundation/CharacterSet"
     },
     {
       "name": "CharacterSet.urlFragmentAllowed",
@@ -110520,7 +110520,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/characterset/urlfragmentallowed",
-      "area": "Foundation/String"
+      "area": "Foundation/CharacterSet"
     },
     {
       "name": "CharacterSet.alphanumerics",
@@ -110537,7 +110537,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/characterset/alphanumerics",
-      "area": "Foundation/String"
+      "area": "Foundation/CharacterSet"
     },
     {
       "name": "CharacterSet.newlines",
@@ -110554,7 +110554,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/characterset/newlines",
-      "area": "Foundation/String"
+      "area": "Foundation/CharacterSet"
     },
     {
       "name": "CharacterSet.inverted",
@@ -110571,7 +110571,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/characterset/inverted",
-      "area": "Foundation/String"
+      "area": "Foundation/CharacterSet"
     },
     {
       "name": "StringTransform.latinToArabic",
@@ -110724,6 +110724,176 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/characterset/punctuationcharacters",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "NSString.EnumerationOptions.init(_:)",
+      "kind": "init",
+      "declaration": "init(_ sequence: some Sequence<NSString.EnumerationOptions>)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsstring/enumerationoptions/init(_:)",
+      "area": "Foundation/String"
+    },
+    {
+      "name": "NSString.EnumerationOptions.contains(_:)",
+      "kind": "method",
+      "declaration": "func contains(_ member: String.EnumerationOptions) -> Bool",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsstring/enumerationoptions/contains(_:)",
+      "area": "Foundation/String"
+    },
+    {
+      "name": "NSString.EnumerationOptions.formIntersection(_:)",
+      "kind": "method",
+      "declaration": "mutating func formIntersection(_ other: String.EnumerationOptions)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsstring/enumerationoptions/formintersection(_:)",
+      "area": "Foundation/String"
+    },
+    {
+      "name": "NSString.EnumerationOptions.formSymmetricDifference(_:)",
+      "kind": "method",
+      "declaration": "mutating func formSymmetricDifference(_ other: String.EnumerationOptions)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsstring/enumerationoptions/formsymmetricdifference(_:)",
+      "area": "Foundation/String"
+    },
+    {
+      "name": "NSString.EnumerationOptions.formUnion(_:)",
+      "kind": "method",
+      "declaration": "mutating func formUnion(_ other: String.EnumerationOptions)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsstring/enumerationoptions/formunion(_:)",
+      "area": "Foundation/String"
+    },
+    {
+      "name": "NSString.EnumerationOptions.insert(_:)",
+      "kind": "method",
+      "declaration": "@discardableResult mutating func insert(_ newMember: String.EnumerationOptions) -> (inserted: Bool, memberAfterInsert: String.EnumerationOptions)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsstring/enumerationoptions/insert(_:)",
+      "area": "Foundation/String"
+    },
+    {
+      "name": "NSString.EnumerationOptions.isSubset(of:)",
+      "kind": "method",
+      "declaration": "func isSubset(of other: String.EnumerationOptions) -> Bool",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsstring/enumerationoptions/issubset(of:)",
+      "area": "Foundation/String"
+    },
+    {
+      "name": "NSString.EnumerationOptions.remove(_:)",
+      "kind": "method",
+      "declaration": "@discardableResult mutating func remove(_ member: String.EnumerationOptions) -> String.EnumerationOptions?",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsstring/enumerationoptions/remove(_:)",
+      "area": "Foundation/String"
+    },
+    {
+      "name": "NSString.EnumerationOptions.byCaretPositions",
+      "kind": "property",
+      "declaration": "static var byCaretPositions: NSString.EnumerationOptions { get }",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsstring/enumerationoptions/bycaretpositions",
+      "area": "Foundation/String"
+    },
+    {
+      "name": "NSString.EnumerationOptions.byDeletionClusters",
+      "kind": "property",
+      "declaration": "static var byDeletionClusters: NSString.EnumerationOptions { get }",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsstring/enumerationoptions/bydeletionclusters",
       "area": "Foundation/String"
     }
   ]

@@ -102,6 +102,12 @@ in `api-docs/Foundation.json` because the module that declares them is Foundatio
 - Added 2026-12-13: `CharacterSet.punctuationCharacters` ("Declarations", and its page under
   "Classification under ADR-0155"), which the probes of Y6 pass. With it the area has 95
   entries.
+- Changed 2026-12-14: the eleven `CharacterSet` entries this area added (the ten members of
+  "Declarations" and `punctuationCharacters`) now carry the area `Foundation/CharacterSet`,
+  which owns that type. This memo still describes how the string members use them. The ten
+  remaining members of `NSString.EnumerationOptions` ("Declarations") were added, and
+  `StringTransform` and `NSString.EnumerationOptions` are marked `membersTranscribed: true`.
+  The area has 94 entries.
 
 Not in this area, and absent from `api-docs` until their own areas add them:
 
@@ -1490,6 +1496,10 @@ documentation permits (PROMPT.md §3):
   known to cause it.
 - `enumerateSubstrings` with `localized`, and mutation of the string during enumeration.
 - `compare` and `range(of:)` with `Locale.current`.
+- `NSString.EnumerationOptions.byCaretPositions` and `byDeletionClusters`: their raw values,
+  and the substrings `enumerateSubstrings` gives with each for `"e\u{301}"`,
+  `"\u{1F468}\u{200D}\u{1F469}"` and `"a\r\nb"`. Nashi does not implement them
+  (`nashiUnimplemented`).
 
 ## Probes
 
@@ -1692,6 +1702,23 @@ resolves to there:
     compiler of a client fail), with a stored `rawValue: UInt`, `init(rawValue:)` and the eight
     constants of [EnumOpt]; and the alias `String.EnumerationOptions` of it. The page of each
     constant gives iOS 2.0 and no value (E1 below).
+    Completed 2026-12-14 from [EnumOpt] (its JSON form, then each member's page at
+    `https://developer.apple.com/documentation/foundation/nsstring/enumerationoptions/<name in lowercase>`,
+    one request a second): the page lists ten more members. Seven are the generic option-set
+    operations of the standard library, listed with this type as their receiver:
+    `init(_:)` from a sequence of options, `contains(_:)`, `formIntersection(_:)`,
+    `formSymmetricDifference(_:)`, `formUnion(_:)`, `insert(_:)`, `isSubset(of:)` and
+    `remove(_:)` (iOS 2.0). `OptionSet` and `SetAlgebra` already give them, so Nashi declares
+    none of them again. The other two are constants of iOS 14.0 (macOS 11.0, watchOS 7.0):
+    `byCaretPositions` and `byDeletionClusters`. The page of each names the unit it enumerates
+    (positions a caret can take, and clusters one delete removes) but gives no raw value.
+    They are declared in `StringProtocolMembers.swift` with `nashiUnimplemented` bodies.
+    Unspecified: confirm with a probe: the raw value of each of the two constants, and which
+    substrings `enumerateSubstrings` passes with each. A probe of the raw values tells them
+    apart from the eight [EnumOpt] constants and from each other. A probe of the substrings of
+    a text with a combining mark, an emoji ZWJ sequence and CR LF tells caret units apart from
+    deletion units and from composed character sequences. No probe exists, and this item adds
+    none (see "Not probed").
   - on `StringProtocol` also `range(of:options:range:locale:)` and
     `replacingOccurrences(of:with:options:range:)`, which `Bridge/StringMembers.swift` held
     without options before.

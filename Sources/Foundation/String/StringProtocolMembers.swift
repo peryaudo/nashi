@@ -30,6 +30,18 @@ extension NSString {
     }
 }
 
+extension NSString.EnumerationOptions {
+    @available(iOS 14.0, macOS 11.0, tvOS 14.0, watchOS 7.0, *)
+    public static var byCaretPositions: NSString.EnumerationOptions {
+        nashiUnimplemented("NSString.EnumerationOptions.byCaretPositions")
+    }
+
+    @available(iOS 14.0, macOS 11.0, tvOS 14.0, watchOS 7.0, *)
+    public static var byDeletionClusters: NSString.EnumerationOptions {
+        nashiUnimplemented("NSString.EnumerationOptions.byDeletionClusters")
+    }
+}
+
 extension String {
     public typealias EnumerationOptions = NSString.EnumerationOptions
 }
