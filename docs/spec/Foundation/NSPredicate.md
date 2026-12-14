@@ -422,7 +422,9 @@ No rule generates the rendering; each construct below is its own datum, recorded
 The first iOS oracle compiler rejected Sendable constraints on NSComparisonPredicate and
 NSCompoundPredicate because NSPredicate's conformance is unavailable. It also reported that
 Swift uses `NSExpression.init(block:arguments:)` for the block initializer. The similarly named
-`forBlock:` spelling was obsoleted in Swift 3.
+`forBlock:` spelling was obsoleted in Swift 3. Nashi therefore declares neither `Sendable`
+conformance on the two subclasses nor `NSExpression.init(forBlock:arguments:)`, and api-docs
+lists none of them.
 
 Successful public observations are recorded in `conformance/goldens/Foundation/NSPredicate/`.
 For example, `between_bounds.json` records the two endpoints, and `archive_after_allow.json`
@@ -492,3 +494,6 @@ from the crashing run. Recorder conversion errors are probe errors.
 ## Not probed
 
 The repaired inputs still need oracle values. The original process-ending inputs are recorded above.
+An item under "Unspecified" whose probe has no golden in
+`conformance/goldens/Foundation/NSPredicate/` stays open; the inputs that settle it are those
+listed with the item.

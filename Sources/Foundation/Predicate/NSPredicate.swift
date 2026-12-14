@@ -76,7 +76,7 @@ extension NSPredicate {
 // MARK: - NSComparisonPredicate
 
 @objc(NSComparisonPredicate)
-open class NSComparisonPredicate: NSPredicate, @unchecked Sendable {
+open class NSComparisonPredicate: NSPredicate {
     public init(leftExpression lhs: NSExpression, rightExpression rhs: NSExpression, modifier: NSComparisonPredicate.Modifier, type: NSComparisonPredicate.Operator, options: NSComparisonPredicate.Options = []) {
         nashiUnimplemented("NSComparisonPredicate.init(leftExpression:rightExpression:modifier:type:options:)")
     }
@@ -181,7 +181,7 @@ extension NSComparisonPredicate {
 // MARK: - NSCompoundPredicate
 
 @objc(NSCompoundPredicate)
-open class NSCompoundPredicate: NSPredicate, @unchecked Sendable {
+open class NSCompoundPredicate: NSPredicate {
     public init(type: NSCompoundPredicate.LogicalType, subpredicates: [NSPredicate]) {
         nashiUnimplemented("NSCompoundPredicate.init(type:subpredicates:)")
     }
@@ -295,10 +295,6 @@ open class NSExpression: NSObject, NSCopying, NSSecureCoding {
 
     public init(block: @escaping (Any?, [NSExpression], NSMutableDictionary?) -> Any, arguments: [NSExpression]?) {
         nashiUnimplemented("NSExpression.init(block:arguments:)")
-    }
-
-    public init(forBlock block: @escaping (Any?, [NSExpression], NSMutableDictionary?) -> Any, arguments: [NSExpression]?) {
-        nashiUnimplemented("NSExpression.init(forBlock:arguments:)")
     }
 
     public init(forFunction name: String, arguments parameters: [Any]) {
