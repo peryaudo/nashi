@@ -148,10 +148,15 @@ final class AppDictionary: NSDictionary {
 
 check(try roundTrip(AppError(domain: "app", code: 41)).code == 41)
 
-func inheritedClusterRoundTrip<T: NSObject & NSCoding>(_ object: T, as base: T.Type) throws -> T {
+func inheritedClusterRoundTrip<T: NSObject & NSCoding>(_ object: NSObject, as base: T.Type) throws -> T {
     check(object.classForCoder == base)
     check(object.classForKeyedArchiver == base)
-    return try roundTrip(object)
+    let data = try archive(object)
+    guard let decoded = try NSKeyedUnarchiver.unarchivedObject(ofClass: base, from: data) else {
+        fatalError("missing \(base)")
+    }
+    check(decoded.isKind(of: base) && !decoded.isKind(of: type(of: object)))
+    return decoded
 }
 
 check(try inheritedClusterRoundTrip(AppNumber(value: UInt64.max), as: NSNumber.self).uint64Value == UInt64.max)
