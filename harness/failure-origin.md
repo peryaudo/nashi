@@ -137,16 +137,18 @@ lands, the dispatcher schedules a confirmation. `harness/flaky probe-status`
 returns all currently listed areas, kinds, repair IDs, and committed repair
 lines (null if absent).
 
-### Probe repair records (version 1, ADR-0183)
+### Probe repair records (version 2, ADR-0183 and ADR-0188)
 
 Main's first-parent history carries one `Probe-Repair-Record` Git trailer per
 record commit. Its value is a JSON object in one of these forms.
 
-- `{"landed":"<repair id>","commit":"<full commit id>","scope":"<full commit id>"}` is written by
+- `{"landed":"<repair id>","commit":"<full commit id>","scope":"<full commit id>","base":"<full commit id>"}` is written by
   `harness/land` in an empty commit whose parent is the repaired tree. Main
   fast-forwards through both commits together. The scope is the revision
   that last changed the repair's backlog line, or the repaired tree for a
-  landing without a backlog entry.
+  landing without a backlog entry. The base is main immediately before
+  the fast-forward. Version 1 landing records without a base still gate
+  fresh judgments and carry no evidence of which paths the repair changed.
 - `{"nightly":null,"measured":"<full commit id>"}` records a full nightly.
   For a confirmation, `nightly` is the comma-separated area selection. The
   measured commit is the nightly worktree's original HEAD, and the record
@@ -159,9 +161,20 @@ record commit. Its value is a JSON object in one of these forms.
   holdout identifiers out of the commit message.
 
 Judgment commits can be empty because the same outcome can leave the
-record files unchanged. For a repair that has landed, sync requires a
-current probe absent from the repair's scope or the landing's list, or a subsequent applicable
-record of a run whose measured tree includes the landing. Nightly evidence
+record files unchanged. For a probe without an applicable explanation,
+sync queues it after a repair lands if the probe was absent from either
+the repair's scope or the landing's list, or if a later applicable result
+measured a tree that includes the landing. Nightly evidence
 applies to varying probes and fresh oracle evidence applies to quarantined
-probes. Both must identify a probe still listed. A known gap with no fresh
-judgment stays listed without queuing another repair.
+probes. Both must identify a probe still listed.
+
+A covered public probe stays out of the repair queue across later judgments
+if the repair leaves its source and all of `Sources/` unchanged and the
+repaired tree names it in `docs/known-gaps.md`. A gap entry is a top-level
+list item, table row, or paragraph that names the full probe ID or pairs
+the short name with the area or repair ID in the same entry. Sync compares
+the matching entries and the probe's source and golden with the repaired
+tree. Changing any of them makes the probe eligible again. An unchanged
+explanation also survives a later repair for another probe in the area.
+Holdout identifiers stay out of known gaps and retain the judgment rule
+above.

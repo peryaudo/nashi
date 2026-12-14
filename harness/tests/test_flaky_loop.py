@@ -478,24 +478,29 @@ class ProbeLoopTest(dispatch_tests.Scratch):
     def sync_probes(self):
         self.assertEqual(json.loads(self.run_scratch("harness/flaky", "sync")), [])
 
-    def land_repair(self, suffix, after_queue=None):
+    def land_repair(self, suffix, after_queue=None, *, explanation=None, repair_change=None):
         self.sync_probes()
         line, = self.repair_lines(suffix)
         scope = self.git("rev-parse", "HEAD")
         if after_queue is not None:
             after_queue()
+        base = self.git("rev-parse", "HEAD")
         item = AREA + suffix
         worktree = self.run_scratch("harness/item", "start", item).strip()
         notes = "docs/known-gaps.md"
-        dispatch_tests.write(Path(worktree, notes), "Repeated observations still disagree.\n")
-        dispatch_tests.git(worktree, "add", "--", notes)
-        dispatch_tests.git(worktree, "commit", "-qm", "Document the remaining gap", "--", notes)
+        dispatch_tests.write(Path(worktree, notes), explanation or "Repeated observations still disagree.\n")
+        paths = [notes]
+        if repair_change:
+            dispatch_tests.write(Path(worktree, repair_change), "// repair fixture\n")
+            paths.append(repair_change)
+        dispatch_tests.git(worktree, "add", "--", *paths)
+        dispatch_tests.git(worktree, "commit", "-qm", "Document the remaining gap", "--", *paths)
         repaired = dispatch_tests.git(worktree, "rev-parse", "HEAD").strip()
         result = json.loads(self.run_scratch("harness/land", item))
         self.assertEqual(result["status"], "merged")
         landed = self.git("rev-parse", "HEAD")
         self.assertEqual(self.git("rev-parse", "HEAD^"), repaired)
-        self.assertIn(f'Probe-Repair-Record: {json.dumps(dict(landed=item, commit=repaired, scope=scope))}',
+        self.assertIn(f'Probe-Repair-Record: {json.dumps(dict(landed=item, commit=repaired, scope=scope, base=base))}',
                       self.git("log", "-1", "--format=%B").splitlines())
         self.run_scratch("tools/next-work", "--done", item)
         return landed, line
@@ -642,6 +647,87 @@ class ProbeLoopTest(dispatch_tests.Scratch):
                 self.assert_no_requeue("Varying")
         self.sync_probes()
         self.assertEqual(self.repair_lines("Varying"), [line])
+
+    def record_nightly(self):
+        measured = self.git("rev-parse", "HEAD")
+        worktree = self.path / ".worktrees/nightly-fixture"
+        self.git("worktree", "add", "--detach", str(worktree), measured)
+        message = "[M4][nightly] Record fixture result\n\nProbe-Repair-Record: "
+        message += json.dumps(dict(nightly=None, measured=measured))
+        self.run_scratch("harness/commit-main", "--from-nightly", str(worktree), VARYING, "-m", message)
+        self.assertEqual(self.git("rev-parse", "HEAD^"), measured)
+        self.git("worktree", "remove", str(worktree))
+
+    def test_explained_varying_probe_stays_out_after_two_nightlies_and_requeues_on_source_change(self):
+        source = f"conformance/probes/{PROBE}.swift"
+        self.commit(source, "// original fixture\n")
+        self.commit(VARYING, f"{PROBE} 2026-12-14 2 3\n")
+        self.land_repair("Varying", explanation=f"- `{PROBE}`: Observations disagree.\n")
+        for _ in range(2):
+            self.record_nightly()
+            self.assert_no_requeue("Varying")
+        self.commit(source, "// changed fixture\n")
+        head = self.git("rev-parse", "HEAD")
+        for _ in range(2):
+            self.sync_probes()
+            line, = self.repair_lines("Varying")
+            self.assertIn(f"`{PROBE}`", line)
+            self.assertEqual(self.git("rev-list", "--count", f"{head}..HEAD"), "1")
+
+    def test_explained_probe_does_not_hide_a_new_probe_in_the_same_area(self):
+        first = f"{PROBE} 2026-12-14 2 3\n"
+        self.commit(VARYING, first)
+        name = PROBE.rsplit("/", 1)[1]
+        self.land_repair("Varying", explanation=f"- `{AREA}Varying`: `{name}` still varies.\n")
+        self.record_nightly()
+        self.assert_no_requeue("Varying")
+        other = AREA + "/new_varying"
+        self.commit(VARYING, first + f"{other} 2026-12-14 2 3\n")
+        self.sync_probes()
+        line, = self.repair_lines("Varying")
+        self.assertIn(f"`{other}`", line)
+        self.assertNotIn(f"`{PROBE}`", line)
+
+    def test_explained_quarantine_ignores_fresh_oracle_result_until_golden_changes(self):
+        self.commit(QUARANTINE, f"{PROBE} oracle: 3 runs did not agree\n")
+        landed, line = self.land_repair("Quarantined", explanation=f"- `{PROBE}`: Runs disagree.\n")
+        self.record_oracle(PROBE, landed)
+        self.assert_no_requeue("Quarantined")
+        self.commit(f"conformance/goldens/{PROBE}.json", "{}\n")
+        self.sync_probes()
+        self.assertEqual(self.repair_lines("Quarantined"), [line])
+
+    def test_editing_only_the_matching_gap_entry_requeues_the_probe(self):
+        notes = "docs/known-gaps.md"
+        explanation = f"- `{PROBE}`: Observations disagree.\n"
+        self.commit(VARYING, f"{PROBE} 2026-12-14 2 3\n")
+        _, line = self.land_repair("Varying", explanation=explanation)
+        self.commit(notes, explanation + "- Unrelated gap.\n")
+        self.record_nightly()
+        self.assert_no_requeue("Varying")
+        self.commit(notes, explanation.replace("disagree", "vary") + "- Unrelated gap.\n")
+        self.sync_probes()
+        self.assertEqual(self.repair_lines("Varying"), [line])
+
+    def test_repair_that_changes_sources_still_requeues_after_a_nightly(self):
+        self.commit(VARYING, f"{PROBE} 2026-12-14 2 3\n")
+        _, line = self.land_repair("Varying", explanation=f"- `{PROBE}`: Observations disagree.\n",
+                                   repair_change="Sources/Foundation/Repair.swift")
+        self.assert_no_requeue("Varying")
+        self.record_nightly()
+        self.sync_probes()
+        self.assertEqual(self.repair_lines("Varying"), [line])
+
+    def test_repair_that_changes_probe_still_requeues_after_an_oracle_result(self):
+        source = f"conformance/probes/{PROBE}.swift"
+        self.commit(source, "// original fixture\n")
+        self.commit(QUARANTINE, f"{PROBE} oracle: 3 runs did not agree\n")
+        landed, line = self.land_repair("Quarantined", explanation=f"- `{PROBE}`: Runs disagree.\n",
+                                        repair_change=source)
+        self.assert_no_requeue("Quarantined")
+        self.record_oracle(PROBE, landed)
+        self.sync_probes()
+        self.assertEqual(self.repair_lines("Quarantined"), [line])
 
     def test_failed_confirm_keeps_tick_running_and_retries_after_the_interval(self):
         self.observe("conform")

@@ -16,6 +16,7 @@ import judge
 COMMIT = re.compile(r"[0-9a-f]{40}|[0-9a-f]{64}")
 AREA = re.compile(r"[A-Za-z][A-Za-z0-9_]*/[A-Za-z][A-Za-z0-9_]*")
 TRAILER = "Probe-Repair-Record"
+KNOWN_GAPS = ("docs", "known-gaps.md")
 
 
 def git(*args):
@@ -137,10 +138,12 @@ def records(tip):
             row = json.loads(value, object_pairs_hook=unique_fields)
             if not isinstance(row, dict):
                 raise ValueError
-            if row.keys() == {"landed", "commit", "scope"}:
+            if row.keys() in ({"landed", "commit", "scope"}, {"landed", "commit", "scope", "base"}):
                 if (not AREA.fullmatch(row["landed"]) or not COMMIT.fullmatch(row["commit"])
                         or not COMMIT.fullmatch(row["scope"])
-                        or git("rev-parse", revision + "^").decode().strip() != row["commit"]):
+                        or git("rev-parse", revision + "^").decode().strip() != row["commit"]
+                        or "base" in row and (not COMMIT.fullmatch(row["base"])
+                                              or not ancestor(row["base"], row["commit"]))):
                     raise ValueError
             elif row.keys() == {"nightly", "measured"}:
                 scope = row["nightly"]
@@ -174,6 +177,65 @@ def probes_at(tip, key):
     return set(public.get(key, ())) | set(holdout.get(key, ()))
 
 
+@lru_cache(maxsize=None)
+def paths_changed(before, after, *paths):
+    result = subprocess.run(["git", "--literal-pathspecs", "diff", "--quiet", "--no-ext-diff",
+                             before, after, "--", *paths])
+    if result.returncode not in (0, 1):
+        result.check_returncode()
+    return result.returncode == 1
+
+
+@lru_cache(maxsize=None)
+def gap_blocks(revision):
+    text = optional_list(revision, KNOWN_GAPS)
+    # Top-level bullets, table rows and paragraphs can each carry a reason.
+    return re.split(r"\n(?=[-+*] |\d+[.)] |[|#])|\n[ \t]*\n", text)
+
+
+def gap_entries(revision, probe):
+    area, name = probe.rsplit("/", 1)
+    full_id = rf"(?<![\w/]){re.escape(probe)}(?![\w/])"
+    short_id = rf"(?<![\w/]){re.escape(name)}(?![\w/])"
+    area_id = rf"(?<![\w/]){re.escape(area)}(?:Varying|Quarantined)?(?![\w/])"
+    return [entry.strip() for entry in gap_blocks(revision)
+            if re.search(full_id, entry) or re.search(area_id, entry) and re.search(short_id, entry)]
+
+
+def explained_probes(tip, key, current, landings):
+    explained, changed = set(), set()
+    undecided = set(current)
+    if not landings:
+        return explained, changed
+    latest_commit = landings[0]["commit"]
+    for record in landings:
+        if not undecided:
+            break
+        base, commit = record.get("base"), record["commit"]
+        if base is None or paths_changed(base, commit, "Sources/"):
+            continue
+        at_scope = probe_lists(record["scope"])[0]
+        at_landing = probe_lists(commit)[0]
+        covered = undecided.intersection(at_scope.get(key, ()), at_landing.get(key, ()))
+        for probe in covered:
+            entries = gap_entries(commit, probe)
+            if not entries:
+                continue
+            source = "/".join(judge.PROBE_DIRS[judge.PUBLIC] + judge.document_of(probe, judge.SUFFIX))
+            if paths_changed(base, commit, source):
+                continue
+            golden = "/".join(judge.GOLDEN_DIRS[judge.PUBLIC] + judge.document_of(probe))
+            undecided.remove(probe)
+            current_entries = gap_entries(tip, probe)
+            if entries == current_entries and not paths_changed(commit, tip, source, golden):
+                explained.add(probe)
+            # An edit already present at the latest repair follows that repair's judgment rule.
+            elif (gap_entries(latest_commit, probe) != current_entries
+                  or paths_changed(latest_commit, tip, source, golden)):
+                changed.add(probe)
+    return explained, changed
+
+
 def actionable_probes(landing, repair_scope, judgments, key, current):
     if landing is None:
         return current
@@ -200,12 +262,13 @@ def actionable_probes(landing, repair_scope, judgments, key, current):
 def probe_goals(tip, status=False):
     listed = set(judge.parse_target_areas(optional_list(tip, judge.TARGET_AREAS_FILE) or "\n"))
     public, holdout = probe_lists(tip)
-    landings, judgments = {}, []
+    landings, explanations, judgments = {}, defaultdict(list), []
     keys = public.keys() | holdout.keys()
     if keys and not status:
         for revision, record in records(tip):
             if "landed" in record:
                 landings.setdefault(record["landed"], (revision, record["scope"], len(judgments)))
+                explanations[record["landed"]].append(record)
             else:
                 judgments.append((revision, record))
     goals = []
@@ -214,7 +277,11 @@ def probe_goals(tip, status=False):
         key = area, suffix
         landing, repair_scope, count = landings.get(repair, (None, None, 0))
         current = probes_at(tip, key)
-        actionable = current if status else actionable_probes(landing, repair_scope, judgments[:count], key, current)
+        actionable = current
+        if not status:
+            explained, changed = explained_probes(tip, key, public.get(key, ()), explanations[repair])
+            actionable = changed | actionable_probes(landing, repair_scope, judgments[:count], key,
+                                                    current - explained - changed)
         if not actionable:
             continue
         scope = ", ".join(f"`{probe}`" for probe in public.get(key, ()) if probe in actionable)
