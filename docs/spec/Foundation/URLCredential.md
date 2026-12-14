@@ -577,9 +577,6 @@ no further probe or finding asks for them.
 
 ## Not probed
 
-- For a challenge whose underlying error has one string user-info entry,
-  record the archive XML if stable and the restored nested error's domain,
-  code and user info.
 - Whether `.permanent` or `.synchronizable` puts the credential in the keychain at creation:
   would need reading the keychain or `URLCredentialStorage`, which this area does not cover;
   settled by a probe of `URLCredentialStorage.shared.credentials(for:)` after making such a
@@ -616,6 +613,11 @@ The `a_decode_fixture_challenge_error_single_url` and
 simulator's XML captures directly. They record whether each user-info entry
 restores as the expected type, the URL's absolute string, and the nested
 error's domain, code and user info.
+With a one-string user info dictionary on the underlying error,
+`a_capture_xml_challenge_error_underlying_error_with_string` captures the secure
+archive as XML. `a_restore_challenge_error_underlying_error_with_string`
+records whether secure archiving and decoding complete, and the restored
+underlying error's domain, code and user info.
 
 The target area judge reported 282 of 290 public probes passing. The six
 Security-dependent probes failed to compile, and the two Swift reflected-name
