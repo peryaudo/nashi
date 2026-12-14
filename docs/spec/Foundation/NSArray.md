@@ -1444,11 +1444,11 @@ fact of the compiler, not of the pages, and the compiler decides what source can
   When the subclass overrides `classForCoder` to return its own class,
   `f10_keyed_class_array_subclass_self` records that class for `classForKeyedArchiver`.
   The last case has a holdout twin.
-  The same three checks are asked of an application `NSMutableArray` subclass that implements
-  the primitive methods and holds two strings, to learn whether the inherited coding classes are
-  `NSMutableArray` and whether an override answering the subclass itself is followed:
-  `f10_class_for_coder_mutable_array_subclass`, `f10_keyed_class_mutable_array_subclass` and
-  `f10_keyed_class_mutable_array_subclass_self`, the last with a holdout twin.
+  For an application `NSMutableArray` subclass that implements the primitive methods and
+  holds two strings, `f10_class_for_coder_mutable_array_subclass` and
+  `f10_keyed_class_mutable_array_subclass` each record `NSMutableArray` for the inherited
+  getter. `f10_keyed_class_mutable_array_subclass_self` records the subclass when its
+  `classForCoder` override returns its own class. The last case has a holdout twin.
 
 ### R: archiving
 
