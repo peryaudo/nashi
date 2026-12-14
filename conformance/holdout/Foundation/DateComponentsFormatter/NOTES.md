@@ -46,6 +46,16 @@ second. Both probes are discarded.
 - U34: `phrases_flags_ur_PK` (wrapping only; no holdout for the components' calendar).
 - U35: `decoding_written_keys_other` (decoding only; no holdout for the key sets).
 
+## Ended the process: opposing oversized components
+
+Oracle job 001797210952504-8166ea59, no exception message. `components_oversized_opposing_other`
+called `string(from: DateComponents)` on a new formatter (`calendar` Gregorian, `en_US`, GMT, style
+abbreviated, allowed units year, month) with (year, month) of (4000000000, -48000000005) and
+(-5000000000, 59999999990); which one ended the process is not known. No precondition can be
+given; both pairs have opposite signs and both fields outside the Int32 range. The probe was
+repaired in place with both fields inside the range. The nearest public inputs are those of the
+memo's entry for the same job. The U33 line above names the repaired probe.
+
 ## Holdout run of the current build
 
 With this round's probes set aside, the run printed public 360/360 PASS; holdout 96/101 PASS

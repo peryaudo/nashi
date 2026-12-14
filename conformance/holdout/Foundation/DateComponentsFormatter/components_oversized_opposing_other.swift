@@ -11,8 +11,8 @@ func probe_Foundation_DateComponentsFormatter_components_oversized_opposing_othe
     f.unitsStyle = .abbreviated
     f.allowedUnits = [.year, .month]
     let parts = [
-        DateComponents(year: 4_000_000_000, month: -48_000_000_005),
-        DateComponents(year: -5_000_000_000, month: 59_999_999_990),
+        DateComponents(year: 2_000_000_000, month: -2_100_000_000),
+        DateComponents(year: -1_500_000_000, month: 1_900_000_005),
     ]
     r.record("texts", parts.map { f.string(from: $0) })
 }

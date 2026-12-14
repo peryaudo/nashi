@@ -3,7 +3,7 @@ import Foundation
 import ProbeKit
 
 // Writes the keys a formatter archive holds; archived under the formatter's class name.
-private final class StandIn_decoding_written_keys_other: NSObject, NSCoding {
+final class StandIn_decoding_written_keys_other: NSObject, NSCoding {
     override init() { super.init() }
     init?(coder: NSCoder) { return nil }
     func encode(with coder: NSCoder) {
