@@ -17,6 +17,17 @@ META = {
     'phases': [{ 'title': 'Start' }, { 'title': 'Spec and probes' }, { 'title': 'Oracle' }, { 'title': 'Work' }, { 'title': 'Review' }, { 'title': 'Land' }],
 }
 
+HOLDOUT_AUTHOR_WORK = {
+    **HANDOFF_WORK,
+    "properties": {
+        **HANDOFF_WORK["properties"],
+        "coveringProbes": {
+            "type": "array", "items": {"type": "string"},
+            "description": "Existing public probe IDs covering omitted landing repair areas",
+        },
+    },
+}
+
 FINDING_LOCATIONS = ['code', 'probe', 'other']
 REVIEW = {
     'type': 'object',
@@ -92,7 +103,7 @@ class History:
 
 
 class Item(ItemStart):
-    def author(self, task, *, oracle_repair=False, shared_answer=False, sealed=False):
+    def author(self, task, *, oracle_repair=False, shared_answer=False, sealed=False, coverage_error=None):
         if self.phase != "Spec and probes":
             self.enter("Spec and probes")
         if oracle_repair:
@@ -109,12 +120,13 @@ class Item(ItemStart):
             if shared_answer and self.steps.names_holdout(self.wt, work_answer_text(finding_answer)):
                 return HoldoutAnswer("the probe author's answer names a holdout probe")
             return (finding_number_error(answer, ALREADY_ANSWERED, available)
-                    or open_point_error(self.steps, self.wt, answer))
+                    or open_point_error(self.steps, self.wt, answer)
+                    or (coverage_error(answer) if coverage_error and not answer.get("unmet") else None))
 
         exchanges = (f"Probe finding {number}:\n{exchange}" for number, exchange in self.probe_answers.items())
         handoff_task = task if oracle_repair else f"{task}\n{QUARANTINED}"
         answer = self.steps.agent("nashi-probe-author", task, self.phase, f"probe-author: {self.item}",
-                                  HANDOFF_WORK, validate=validate,
+                                  HOLDOUT_AUTHOR_WORK if sealed else HANDOFF_WORK, validate=validate,
                                   fresh_task=self.worker_handoff(handoff_task, exchanges, AUTHOR_GOAL),
                                   sealed=sealed)
         if unmet := answer.get("unmet"):
@@ -237,6 +249,76 @@ class Item(ItemStart):
         if paths:
             self.oracle_paths = paths
 
+    def covering_probe_error(self, answer, holdouts, before):
+        omitted = holdouts.keys() - set(answer.get("areas", []))
+        ids = answer.get("coveringProbes", [])
+        if not isinstance(ids, list) or any(
+                not isinstance(probe, str) or not re.fullmatch(rf"{AREA}/[A-Za-z0-9_]+", probe)
+                for probe in ids):
+            return "coveringProbes must list full public probe IDs"
+        if len(set(ids)) != len(ids) or {probe.rsplit("/", 1)[0] for probe in ids} != omitted:
+            return "coveringProbes must list distinct public probe IDs for exactly the omitted landing areas"
+        if any(not self.steps.existing_public_probe(self.wt, before, probe) for probe in ids):
+            return "coveringProbes must name existing public probes"
+
+    def covering_probe_result(self, probe):
+        # Plain JSON report: tools/comparator/README.md, version 1.
+        ran = self.run(self.wt, f"tools/conform --no-write --json --filter {probe}", True)
+        output = (ran or {}).get("output") or ""
+        try:
+            report = parse_json(output[output.rfind("\n{") + 1:])
+            entry, = report["probes"]
+            result = entry["result"]
+            if (report["mode"] == "plain" and entry["id"] == probe
+                    and result in ("PASS", "FAIL", "TRAP")
+                    and report["ok"] is (result == "PASS")
+                    and ran["exit"] == (0 if result == "PASS" else 1)):
+                return result
+        except (AttributeError, KeyError, TypeError, ValueError, RecursionError):
+            pass
+        self.defect(f"tools/conform gave no valid covering-probe verdict for {probe} (exit {(ran or {}).get('exit')})")
+
+    def repair_holdout_coverage(self, holdouts, before, authored, areas, task):
+        summary = authored["summary"]
+        failed = {}
+        for probe in authored.get("coveringProbes", []):
+            result = self.covering_probe_result(probe)
+            if result != "PASS":
+                failed[probe] = result
+        retry = holdouts.keys() - set(areas) - {probe.rsplit("/", 1)[0] for probe in failed}
+        for area in sorted(holdouts.keys() & set(areas)):
+            if not self.steps.public_probe_additions(self.wt, before, area):
+                self.stuck(f"holdout landing repair: no new public probe was committed for {area}")
+        if retry:
+            retry_before = self.steps.branch_tip(self.wt)
+            repaired = self.author(
+                "The judge passed every covering public probe you named for the areas below. "
+                "The landing judge shows the behavior is still uncovered. Commit a new public probe "
+                "for each listed area, include the areas in your answer, and return an empty coveringProbes array. "
+                "Keep sealed probe "
+                "identifiers, paths, source, and values out of the answer and public files.\n"
+                + compact({area: holdouts[area][0] for area in sorted(retry)}),
+                sealed=True)
+            for area in sorted(retry):
+                if not self.steps.public_probe_additions(self.wt, retry_before, area):
+                    self.stuck(f"holdout landing repair: no new public probe was committed for {area}")
+                if area not in areas:
+                    areas.append(area)
+            areas.extend(area for area in repaired.get("areas", []) if area not in areas)
+            summary += " " + repaired["summary"]
+
+        for probe, result in failed.items():
+            task = (task + "\n" if task else "") + (
+                f"Required landing repair: public probe {probe} returned {result} on the item branch. "
+                "Repair the behavior it demonstrates. This behavior previously passed and is protected "
+                "by the passing-probe ratchet (§2.3.4), including when the item goal allows other "
+                "public probes to remain failing.")
+        new_areas = sorted(holdouts.keys() & set(areas))
+        if new_areas:
+            task = (task + "\n" if task else "") + (
+                f"Repair the behavior demonstrated by the new public probes in {', '.join(new_areas)}.")
+        return task, summary
+
     def probes(self, findings, task=None, *, warn=False, given=None, landing=False,
                earlier=(), refresh=(), holdouts=None):
         warning = "\n" + REPEAT if warn else ""
@@ -245,25 +327,31 @@ class Item(ItemStart):
         prompt = ("Answer these findings in the probes or the spec memo of the item (repair, add, or say why not), and commit. "
                                "Return every Module/Area needing an oracle request in areas.\n"
                                + compact(findings) + f"\nCurrent finding numbers in order: {current}." + warning)
+        coverage_error = None
         if holdouts:
             before = self.steps.branch_tip(self.wt)
             prompt += ("\nFor each area below, read its sealed landing report in the item worktree. "
-                       "For every failed holdout ID in that area's report, write a new public probe "
-                       "observing the same member with the same kind of input. Do not copy the holdout "
-                       "source or name any holdout probe in the answer or public files. Commit the new "
-                       "public probes and return their areas. If the public probes already cover the "
-                       "behavior in an area, leave that area out of areas and explain without naming "
-                       "the holdout.\n" + compact({area: path for area, (path, _) in holdouts.items()}))
+                       "Write new public probes observing the same member with the same kind of input. "
+                       "Keep sealed probe identifiers, paths, source, and values out of the answer "
+                       "and public files. Commit the new public probes and return their areas. If "
+                       "existing public probes already cover the behavior in an area, omit that area "
+                       "from areas and list the full Module/Area/name IDs of its covering public "
+                       "probes in coveringProbes. Use an empty coveringProbes array if no area is omitted.\n"
+                       + compact({area: path for area, (path, _) in holdouts.items()}))
+
+            def coverage_error(answer):
+                return self.covering_probe_error(answer, holdouts, before)
+
         authored = self.author(with_history(prompt, "Earlier landing repairs:", earlier),
-                               shared_answer=given is not None, sealed=bool(holdouts))
-        for area in holdouts or {}:
-            if area not in authored["areas"]:
-                self.stuck(f"holdout landing repair: the probe author supplied no new public coverage for {area}")
-            if not self.steps.public_probe_additions(self.wt, before, area):
-                self.stuck(f"holdout landing repair: no new public probe was committed for {area}")
-        answer = work_answer_text(authored)
+                               shared_answer=given is not None, sealed=bool(holdouts),
+                               coverage_error=coverage_error)
         if given is not None:
             self.stop_on_answered(authored.get(ALREADY_ANSWERED, []), given)
+        areas = list(authored.get("areas", []))
+        summary = authored["summary"]
+        if holdouts:
+            task, summary = self.repair_holdout_coverage(holdouts, before, authored, areas, task)
+        answer = work_answer_text(authored)
         for finding in findings:
             number = len(self.probe_answers) + 1
             original = finding if isinstance(finding, str) else compact(finding)
@@ -274,11 +362,11 @@ class Item(ItemStart):
                 self.work_probe_numbers.add(number)
         if landing:
             self.completed("Spec and probes")
-        self.request_goldens(authored.get("areas", []), refresh=refresh)
+        self.request_goldens(areas, refresh=refresh)
         self.require_goldens(self.check_goldens())
         if landing:
             self.completed("Oracle")
-            summary = self.repair_summary("Probe author's repair", authored["summary"])
+            summary = self.repair_summary("Probe author's repair", summary)
             self.landing_summaries = [*earlier, summary]
         if self.args.get("baseline"):
             return task
@@ -609,10 +697,6 @@ class Item(ItemStart):
                     "Report failures caused by a probe or golden under probeFindings.")
             self.last_judge = task
 
-        if holdouts:
-            areas = ", ".join(sorted(holdouts))
-            instruction = f"Repair the behavior demonstrated by the new public probes in {areas}."
-            task = f"{task}\n{instruction}" if task else instruction
         if probes or spec or holdouts:
             probe_tasks = [prompt(probes)] if probes else []
             if spec and not probes:

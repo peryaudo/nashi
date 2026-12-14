@@ -236,6 +236,16 @@ unreadable, malformed, or of another version of the source);
 `TRAP` (the result says so; a malformed golden, or a result that is malformed as a trap, is `FAIL`
 even then); `FAIL` (the run did not finish, or there is a difference); `PASS`.
 
+### Filtered public JSON verdict, version 1
+
+The landing repair in `harness/flows/fix.py` uses
+`tools/conform --no-write --json --filter <Module>/<Area>/<name>`.
+The command may print progress before the final JSON object. For one existing public probe,
+the object has `mode: "plain"` and one entry in `probes` with the selected `id` and its
+`result` from the list above. The top-level `ok` reports the command's judgment. A coverage
+check accepts `PASS` with `ok: true` and exit 0, or `FAIL` or `TRAP` with `ok: false` and
+exit 1. Any other outcome leaves the claimed coverage unverified.
+
 ## Modes
 
 - **Plain** (`make conform`): exits 0 only if every probe judged is `PASS` or `QUARANTINED`, no listed

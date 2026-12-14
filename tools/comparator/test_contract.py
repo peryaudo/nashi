@@ -520,6 +520,25 @@ class Modes(Contract):
         self.tree.write(self.tree.path("conformance", "quarantine.txt"), "nonsense\n")
         self.assertEqual(self.tree.conform("--no-write")[0], 2)
 
+    def test_filtered_public_json_verdict(self):
+        heading = "### Filtered public JSON verdict, version 1"
+        self.stated("`tools/conform --no-write --json --filter <Module>/<Area>/<name>`",
+                    section(self.readme, heading))
+        self.tree.probe("M/A/other", actual=2)
+        self.tree.probe("M/A/private", HOLDOUT, actual=2)
+        for result, actual, status, code in (("PASS", 1, "ok", 0), ("FAIL", 2, "ok", 1),
+                                             ("TRAP", 1, "trap", 1)):
+            with self.subTest(result=result):
+                self.tree.probe("M/A/p", actual=actual, status=status)
+                before = self.tree.files()
+                exit_code, report = self.tree.json("--no-write", "--filter", "M/A/p")
+                self.assertEqual(exit_code, code)
+                self.assertEqual(report["mode"], "plain")
+                self.assertIs(report["ok"], code == 0)
+                self.assertEqual([(entry["id"], entry["result"]) for entry in report["probes"]],
+                                 [("M/A/p", result)])
+                self.assertEqual(self.tree.files(), before)
+
     def test_the_gate_is_that_of_prompt_4_2_and_7_4(self):
         self.stated("**`--gate --holdout --filter <Module>/<Area>`** (PROMPT.md §4.2, §7.4)")
         self.assertEqual(judge.OVERFIT_POINTS, 10)

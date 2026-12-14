@@ -204,6 +204,8 @@ elif role == "probe-author" and "--schema" in sys.argv:
     answer = {"summary": how.get("summary", "s"), "areas": how.get("areas", [])}
     if "alreadyAnswered" in how:
         answer["alreadyAnswered"] = how["alreadyAnswered"]
+    if "coveringProbes" in how:
+        answer["coveringProbes"] = how["coveringProbes"]
     emit(answer)
 elif role == "planner":
     addition = how.get("addForRequest") if "The human asks:" in task.splitlines() else None
@@ -3646,13 +3648,76 @@ fi
         self.assert_route(self.clean + (self.repair + self.clean) * 2)
         self.assert_holdout_privacy(name, result)
 
-    def test_holdout_author_reports_existing_coverage_and_flow_stops_before_oracle(self):
+    def covering_probe(self, result):
+        # Filtered public JSON verdict, version 1 (tools/comparator/README.md).
+        probe = f"{ITEM}/p"
+        write(Path(self.root, "tools/conform"), f"""#!/bin/sh
+if [ "$*" = "--goldens" ]; then exit 0; fi
+[ "$*" = "--no-write --json --filter {probe}" ] || exit 2
+branch=$(git branch --show-current) || exit 2
+[ "$branch" = "item/{ITEM.replace('/', '_')}" ] || exit 2
+printf '%s\\n' 'comparator progress' '{json.dumps(dict(mode="plain", ok=result == "PASS", probes=[
+    dict(id=probe, result=result, details=[])
+]), indent=1)}'
+exit {0 if result == "PASS" else 1}
+""", 0o755)
+        git(self.root, "commit", "-qm", "script covering probe verdict", "--", "tools/conform")
+        return dict(areas=[], coveringProbes=[probe], summary="The behavior already has public coverage.")
+
+    def test_holdout_repair_routes_a_failing_covering_probe_to_the_implementer(self):
         name = Path(HELD).stem
-        self.arrange_holdout_author(dict(areas=[], summary="The behavior already has public coverage."))
+        self.arrange_holdout_author(self.covering_probe("FAIL"))
+        result = self.run_item([self.holdout_failure(name)])
+        self.assertEqual(result["status"], "landed", result)
+        self.assert_route(self.clean + ["Spec and probes", "probe-author", "Oracle"] + self.clean)
+        author, worker = self.calls()[-3:-1]
+        self.assertIn("in coveringProbes", author["task"])
+        self.assertIn(f"Required landing repair: public probe {ITEM}/p returned FAIL", worker["task"])
+        self.assertIn("passing-probe ratchet", worker["task"])
+        self.assertNotIn(".holdout-names-landing-", worker["task"])
+        self.assert_holdout_privacy(name, result)
+
+    def test_holdout_repair_requests_goldens_after_passing_coverage_and_a_new_probe(self):
+        name = Path(HELD).stem
+        self.arrange_holdout_author(self.covering_probe("PASS"),
+                                    dict(areas=[ITEM], addPublic="public_observation",
+                                         summary="Added public_observation."))
+        result = self.run_item([self.holdout_failure(name)])
+        self.assertEqual(result["status"], "landed", result)
+        self.assert_route(self.clean + ["Spec and probes", "probe-author", "probe-author"] + self.oracle + self.clean)
+        retry, worker = self.calls()[-3:-1]
+        self.assertIn("still uncovered", retry["task"])
+        self.assertIn("Added public_observation.", worker["task"])
+        self.assert_holdout_privacy(name, result)
+
+    def test_holdout_repair_stops_after_passing_coverage_twice(self):
+        name = Path(HELD).stem
+        covered = self.covering_probe("PASS")
+        self.arrange_holdout_author(covered, covered)
         result = self.run_item([self.holdout_failure(name)])
         self.assertEqual((result["status"], result["reason"]),
-                         ("stuck", f"holdout landing repair: the probe author supplied no new public coverage for {ITEM}"))
+                         ("stuck", f"holdout landing repair: no new public probe was committed for {ITEM}"))
+        self.assert_route(self.clean + ["Spec and probes", "probe-author", "probe-author"])
+        self.assertIn("still uncovered", self.calls()[-1]["task"])
+        self.assert_holdout_privacy(name, result)
+
+    def test_holdout_repair_refuses_an_unjudged_covering_probe(self):
+        name = Path(HELD).stem
+        self.arrange_holdout_author(self.covering_probe("NO_GOLDEN"))
+        result = self.run_item([self.holdout_failure(name)])
+        self.assertEqual((result["status"], result["reason"]),
+                         ("stuck", f"tools/conform gave no valid covering-probe verdict for {ITEM}/p (exit 1)"))
         self.assert_route(self.clean + ["Spec and probes", "probe-author"])
+        self.assert_holdout_privacy(name, result)
+
+    def test_holdout_repair_requires_public_ids_for_omitted_areas(self):
+        name = Path(HELD).stem
+        self.arrange_holdout_author(dict(areas=[], coveringProbes=[f"{ITEM}/missing"]), dict(areas=[]))
+        result = self.run_item([self.holdout_failure(name)])
+        self.assertEqual(result["status"], "stuck", result)
+        self.assertIn("coveringProbes must list distinct public probe IDs", result["reason"])
+        self.assert_route(self.clean + ["Spec and probes", "probe-author", "probe-author"])
+        self.assertIn("coveringProbes must name existing public probes", self.calls()[-1]["task"])
         self.assert_holdout_privacy(name, result)
 
     def test_holdout_name_in_unmet_answer_is_rejected_before_recording_it(self):

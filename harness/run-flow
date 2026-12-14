@@ -553,6 +553,14 @@ class Driver:
             raise HarnessDefect("missing or invalid sealed holdout landing report") from None
         return {(commands[area], area): (path, evidence[area]) for area, path in reports.items()}
 
+    def existing_public_probe(self, directory, before, probe):
+        relative = f"conformance/probes/{probe}.swift"
+        path = ROOT / directory / relative
+        if not regular(path) or any(parent.is_symlink() for parent in path.parents):
+            return False
+        entry = self.start_git(directory, "ls-tree", before, "--", relative).stdout
+        return bool(re.fullmatch(rf"100(?:644|755) blob [0-9a-f]+\t{re.escape(relative)}\n", entry))
+
     def public_probe_additions(self, directory, before, area):
         pathspec = f":(glob)conformance/probes/{area}/*.swift"
         return bool(self.start_git(directory, "diff", "--name-only", "-z", "--no-renames",
