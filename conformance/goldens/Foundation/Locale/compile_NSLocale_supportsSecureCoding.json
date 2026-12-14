@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Locale/compile_NSLocale_supportsSecureCoding",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cb1ae1c7bc6d241bc84fb43bf61d9156bd11a46712c5f7bc9f0e88eb6feb1037"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Locale/nslocale_key_custom_raw_value",
+  "records": [
+    {
+      "key": "rawValues",
+      "kind": "value",
+      "value": ["", "Example.LocaleKey"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "989bb6f2db0f0b8a9cde3c348ed34a5127f769a45623ed6b545b0d1ecc8a231a"
+}

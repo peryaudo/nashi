@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Locale/nslocale_key_custom_raw_value_holdout",
+  "records": [
+    {
+      "key": "rawValues",
+      "kind": "value",
+      "value": [" ", "Example.LocaleKey.é"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b2122c179c72a8613972dccc52c5f35b203ef4a91e86c954fedfa00b540f5ffa"
+}
