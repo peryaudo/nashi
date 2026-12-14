@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/coding_keyed_options_replace_with_named_bit",
+  "records": [
+    {
+      "key": "foundOptionsField",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "originalDecoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "originalZone",
+      "kind": "value",
+      "value": "Europe/Paris"
+    },
+    {
+      "key": "originalOptions",
+      "kind": "value",
+      "value": 275
+    },
+    {
+      "key": "alternateDecoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "alternateZone",
+      "kind": "value",
+      "value": "Europe/Paris"
+    },
+    {
+      "key": "alternateOptions",
+      "kind": "value",
+      "value": 307
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dcd4f1e3e20dfc003b3a69022f0064266164adb52ccca86c92b713627f262b31"
+}

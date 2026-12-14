@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/coding_keyed_options_bit_three",
+  "records": [
+    {
+      "key": "foundOptionsField",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "options",
+      "kind": "value",
+      "value": 283
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d0ad8f60b7082a65e8e54d19f52b1ca0251a636d87c4af32696438167c933a8e"
+}
