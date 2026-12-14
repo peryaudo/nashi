@@ -117210,6 +117210,7 @@
       "kind": "case",
       "declaration": "case group",
       "availability": {
+        "iOS": null,
         "macOS": "10.13"
       },
       "deprecated": false,
@@ -118024,7 +118025,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/rawrepresentable/init(rawvalue:)",
-      "area": "Foundation/NSItemProvider"
+      "area": "Foundation/NSItemProvider",
+      "compileProbe": "Foundation/NSItemProvider/compile_NSItemProvider_ErrorCode_init_rawValue"
     },
     {
       "name": "NSItemProvider.ErrorCode.rawValue",
@@ -118042,7 +118044,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
-      "area": "Foundation/NSItemProvider"
+      "area": "Foundation/NSItemProvider",
+      "compileProbe": "Foundation/NSItemProvider/compile_NSItemProvider_ErrorCode_rawValue"
     }
   ]
 }
