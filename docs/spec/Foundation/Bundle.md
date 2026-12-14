@@ -488,6 +488,28 @@ Class forms (`in:` / `inDirectory:`):
   `ja`, the result is `fr` [G:preferred_second_language] [G:preferred_script_region]
   [G:preferred_no_match_without_english].
 
+- A-L6 An empty `Contents` directory beside the root `Info.plist` selects the Contents
+  layout. The root plist key is absent and the resource path is `Contents/Resources`
+  [G:layout_empty_contents].
+- A-I6 Rewriting `Info.plist` after construction and before the first dictionary read
+  makes that read return the new value [G:info_first_read_after_rewrite]. A-I3 records
+  that subsequent reads keep the cached contents.
+- A-R16 Named and plural lookup return a symbolic link entry whose target was removed
+  [G:resource_dangling_link].
+- A-R17 Implicit plural lookup returns the global, English and Base copies of the same name
+  in that order. Explicit French lookup returns the global and French copies
+  [G:resources_duplicate_localized_names]. Implicit lookup finds a file present only in
+  the selected localization, while explicit nil localization returns an empty array
+  [G:resources_nil_localization_without_global].
+- A-R18 The collision fixture returns `itemd4fzb11e61.txt`, `sentinel.txt`,
+  `item44cz127690.txt` [G:resources_colliding_names]. These names have distinct keys
+  under Nashi's ordering. The accent fixture returns eagle, Éclair, étage and Étoile
+  in that order, with combining accents in the returned URL path components
+  [G:resources_accent_normalization]. Nashi uses the on-disk spelling for the returned
+  Linux paths so that those paths can be used to open the enumerated entries.
+- A-N6 With available English variants `en-GB` and `en-NZ`, preference `en-AU` yields
+  `en-GB` even when the available array is reversed [G:preferred_region_tie].
+
 Nashi uses a filename order based on the low 22 bits of CRC-32C over the lowercased,
 canonically decomposed Unicode scalars. This rule reproduces the orders recorded in A-R2,
 A-R8, A-R9, A-N1 and A-R15. Those goldens establish the observed orders for their names.
@@ -499,23 +521,12 @@ Every item is "Unspecified: confirm with a probe".
 - UIKit class bundle reuse. Compare the objects returned by two calls to
   `Bundle(for: UIView.self)` using identity.
 
-- Filename hash collisions and Unicode case folding in enumeration. Use two distinct names
-  with a colliding directory key, and filenames with composed and decomposed accents, to
-  determine their relative order.
+- Tie-breaking for distinct filenames with the same 22-bit directory key. Create both
+  names in opposite orders and compare the resulting enumeration.
 - Localized information and implicit resource and localization matching with French as the
   first user preference. The oracle configuration pins English.
-- Duplicate filenames across global, Base, development and selected language directories in a
-  plural lookup. Use the same name in each directory and record whether it appears more than once.
-- Localization matching with several related regions that share a language parent, where two
-  regional variants have equal precedence. Try reversing the available variants to identify
-  whether their order breaks the tie.
-- Whether an existing `Contents` directory alone determines layout. Try a flat bundle with
-  `Info.plist` at the root and an otherwise empty `Contents` directory.
-- A dangling symbolic link with the requested filename. Test both the single lookup and the
-  plural lookup after removing the link target.
-- The first read of an information dictionary after rewriting the plist. The cache observation
-  in A-I3 reads the identifier before rewriting the file.
-- Explicit nil localization in a plural lookup when a preferred language has a matching entry
-  and there is no global entry.
+- Regional tie-breaking beyond the English pair in A-N6. Compare other sets of sibling
+  locales with reversed available arrays.
+
 - Construction through a Bundle subclass. Call an inherited initializer twice for the same
   directory and check identity and the dynamic class.

@@ -25,19 +25,39 @@ open class Bundle: NSObject {
         var executables: String { contents.map { $0 + "/MacOS" } ?? root }
     }
 
+    private final class Metadata: @unchecked Sendable {
+        private let path: String
+        private let identifier: String?
+        private let cached = Mutex<[String: Any]?>(nil)
+
+        init(path: String, identifier: String?) {
+            self.path = path
+            self.identifier = identifier
+        }
+
+        var dictionary: [String: Any] {
+            cached.withLock { cached in
+                if let cached { return cached }
+                var info = Bundle.readDictionary(path) ?? [:]
+                if let identifier, info["CFBundleIdentifier"] == nil {
+                    info["CFBundleIdentifier"] = identifier
+                }
+                precondition(info["CFBundleIdentifier"] == nil || info["CFBundleIdentifier"] is String,
+                             "CFBundleIdentifier must be a string")
+                cached = info
+                return info
+            }
+        }
+    }
+
     private let location: Location
-    private let metadata: [String: Any]
+    private let information: Metadata
+    private var metadata: [String: Any] { information.dictionary }
     private static let bundles = Mutex<[String: Bundle]>([:])
 
     private init(location: Location, identifier: String? = nil) {
         self.location = location
-        var info = Self.readDictionary(Self.child("Info.plist", of: location.metadata)) ?? [:]
-        if let identifier, info["CFBundleIdentifier"] == nil {
-            info["CFBundleIdentifier"] = identifier
-        }
-        precondition(info["CFBundleIdentifier"] == nil || info["CFBundleIdentifier"] is String,
-                     "CFBundleIdentifier must be a string")
-        self.metadata = info
+        information = Metadata(path: Self.child("Info.plist", of: location.metadata), identifier: identifier)
         super.init()
     }
 
@@ -71,7 +91,7 @@ open class Bundle: NSObject {
         let main = Self.processBundle
         let bundle = root == main.location.root ? main : Self.existingBundle(at: Location(root: root))
         location = bundle.location
-        metadata = bundle.metadata
+        information = bundle.information
         super.init(__nashiReplacement: bundle)
     }
 
@@ -83,7 +103,7 @@ open class Bundle: NSObject {
     public init(for aClass: AnyClass) {
         let bundle = Self.bundle(containing: aClass)
         location = bundle.location
-        metadata = bundle.metadata
+        information = bundle.information
         super.init(__nashiReplacement: bundle)
     }
 
@@ -261,7 +281,8 @@ open class Bundle: NSObject {
         let relative = ext.isEmpty ? name : name + "." + ext
         for directory in directories {
             let candidate = Self.child(relative, of: directory)
-            if FileManager.default.fileExists(atPath: candidate) { return candidate }
+            var status = stat()
+            if lstat(candidate, &status) == 0 { return candidate }
         }
         return nil
     }
@@ -278,10 +299,9 @@ open class Bundle: NSObject {
     private func findResources(_ ext: String?, subpath: String?, language: SearchLanguage) -> [String] {
         let ext = Self.resourceExtension(ext)
         guard !ext.contains("/"), !ext.utf8.contains(0) else { return [] }
-        var seen: Set<String> = []
         return searchDirectories(subpath, language: language).flatMap { directory in
             Self.directoryEntries(directory).compactMap { name in
-                guard ext.isEmpty || name.hasSuffix("." + ext), seen.insert(name).inserted else { return nil }
+                guard ext.isEmpty || name.hasSuffix("." + ext) else { return nil }
                 return Self.child(name, of: directory)
             }
         }
@@ -431,11 +451,11 @@ open class Bundle: NSObject {
             let preferredLanguage = Locale.Language(identifier: preference.original)
             if preference.region != nil, let parent = preferredLanguage.parent,
                parent != Locale.Language(identifier: preference.language),
-               let regional = candidates.first(where: {
+               let regional = candidates.filter({
                    guard $0.region != nil else { return false }
                    let candidate = Locale.Language(identifier: $0.original)
                    return candidate == parent || candidate.parent == parent
-               }) {
+               }).min(by: { $0.parts.lexicographicallyPrecedes($1.parts) }) {
                 return [regional.original] + [base].compactMap { $0 }
             }
             if let scriptMatch = candidates.first(where: {
