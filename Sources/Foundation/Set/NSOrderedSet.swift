@@ -149,20 +149,17 @@ open class NSOrderedSet: NSObject, NSCopying, NSMutableCopying, NSSecureCoding, 
     public required init?(coder: NSCoder) {
         super.init()
         var decoded = OrderedMembers()
-        // Y8. Read in numerical order up to the first absent key.
+        // Y8, Y15. Numbered fields are scanned independently of member uniqueness.
+        var index = 0
         while true {
-            let key = "NS.object.\(decoded.order.count)"
+            let key = "NS.object.\(index)"
             guard coder.containsValue(forKey: key) else { break }
-            guard let object = decodeMember(coder, forKey: key), coder.error == nil else {
-                if coder.error == nil { coder.failWithError(codingError()) }
-                return nil
-            }
+            guard let object = decodeMember(coder, forKey: key), coder.error == nil else { return nil }
             let member = Member(object)
-            guard decoded.index(of: member) == nil else {
-                coder.failWithError(codingError())
-                return nil
+            if decoded.index(of: member) == nil {
+                decoded.insertUnique(member, at: decoded.order.count)
             }
-            decoded.insertUnique(member, at: decoded.order.count)
+            index += 1
         }
         guard coder.error == nil else { return nil }
         members = decoded

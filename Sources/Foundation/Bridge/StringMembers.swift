@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// Three members of the string types that the probes of other areas are written with, ahead of
+// Members of the string types that the probes of other areas are written with, ahead of
 // the areas Foundation/NSString and Foundation/String, which own them:
 // https://developer.apple.com/documentation/foundation/nsstring/init(stringliteral:),
 // https://developer.apple.com/documentation/swift/stringprotocol/replacingoccurrences(of:with:options:range:), and
@@ -16,6 +16,11 @@ extension NSString: ExpressibleByStringLiteral {
 }
 
 extension StringProtocol {
+    // https://developer.apple.com/documentation/swift/stringprotocol/trimmingcharacters(in:)
+    public func trimmingCharacters(in set: CharacterSet) -> String {
+        (String(self) as NSString).trimmingCharacters(in: set)
+    }
+
     /// NSString's nonliteral search can match a part of a Swift Character, including
     /// either half of CRLF (ValueClasses.md E2). Regular expressions use Swift Regex
     /// with scalar matching and Foundation replacement templates (String.md).

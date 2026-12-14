@@ -493,16 +493,11 @@ for the public observations and “Not probed” for the remaining questions.
   its text for each (`true`, `false`, `integer` 1, `integer` 1 or `true` for the `Int8`, `real`
   2.5, `string` a); and the `$top` `root` value of the archive of Y1 written back the same way:
   whether the write succeeds, and if so the key (`CF$UID` or another) and the number, or the
-  thrown domain and code (a refusal would leave the description form of [CFP] as the only
-  Foundation-alone means: Unspecified: confirm with a probe).
+  thrown domain and code.
 
 ### Oracle answers of archiving
 
-The answers below are those of the earlier probes, some of which imported `CoreFoundation` to
-read a Boolean. The probes rewritten under "Foundation alone" ask the same questions and need
-goldens of their own; until the oracle answers them, a fact below that only such a probe
-recorded (the Boolean leaf of Y4 above all) stands as the earlier observation, not as the answer
-of the rewritten probe. The Y17 scalar and UID write-back controls also await oracle answers.
+The oracle answered the Foundation-only archive probes and the Y17 write-back controls.
 
 - Y1–Y2 (`y1_immutable_binary`, `y2_mutable_binary`). The binary envelope names
   `NSKeyedArchiver`, has version 100000 and has one top-level key, `root`. The six object-table
@@ -535,19 +530,24 @@ of the rewritten probe. The Y17 scalar and UID write-back controls also await or
 - Y13 (`y13_secure_support`). Both classes report secure coding support.
 - Y14 (`y14_insecure_nested`). The insecure read preserves the inner array, inner ordered set
   and string in index order.
-- Y15 (`y15_{duplicate,empty,missing,null}`). Each edited XML archive throws Cocoa error 4864.
-  The record contains no diagnostic locating the failure within archive parsing or set decoding.
+- Y15 (`y15_{duplicate,empty,missing,null}`). Replacing the second reference with the first
+  produces an immutable ordered set with members `c, b`. Removing the indexed member keys
+  produces an empty immutable ordered set in both edits. An indexed member reference to UID 0
+  yields nil and throws `NSCocoaErrorDomain` code 4865 (`NSCoderValueNotFoundError`).
 - Y16 (`y16_keyed_immutable_singleton`, `y16_keyed_mutable_singleton`). Each keyed singleton
   writes one object under `NS.object.0`. See “Ended the process” for the unkeyed encoding case.
+- Y17 (`y17_xml_scalar_types`, `y17_xml_uid`). XML write-back writes the Boolean values as
+  `true` and `false`, both integer inputs as `integer` with text `1`, the real as `real`
+  with text `2.5`, and the string as `string` with text `a`. The root UID writes successfully
+  as a dictionary with key `CF$UID` and integer value 1.
 
 ### Not probed
 
-- Read a valid binary archive with a gap followed by another indexed field, or with all indexed
-  fields removed and the original table left intact. The edited XML results do not establish
-  how numbered keys are scanned in these cases.
-- Replay duplicate members or a present key returning nil directly through a recording coder,
-  and decode a valid binary archive with a repeated or null member reference. The edited XML
-  records give no stage for the errors.
+- Read a valid binary archive with a gap followed by another indexed field. The implementation
+  stops at the first absent key, as in the recording-coder sequence and [CL].
+- Replay duplicate members or a present key returning nil directly through a recording coder.
+  The initializer keeps the first equivalent member and returns nil for a present key with
+  no decoded object, as in the corresponding Y15 archive edits.
 - Decode with a recording coder whose `allowsKeyedCoding` is false. Y16 exercises encoding.
 - Securely decode custom member and ordered-set subclasses with different allowlists. The
   recorded class equivalence covers the two public ordered-set classes.
