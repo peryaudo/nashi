@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/LocalizedStrings/localization_root_collision",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "root"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b238dd82a73d960ec8f04bd538b6530f1ad76127cc848b63e39cdee06c1fc845"
+}

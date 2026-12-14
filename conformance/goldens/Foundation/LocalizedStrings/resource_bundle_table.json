@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/LocalizedStrings/resource_bundle_table",
+  "records": [
+    {
+      "key": "key",
+      "kind": "value",
+      "value": "named"
+    },
+    {
+      "key": "withDefault",
+      "kind": "value",
+      "value": "named"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "870b2a8f4915fd5970f67065bdd0f048a99ff01afcc31db5491554b52910b0ed"
+}

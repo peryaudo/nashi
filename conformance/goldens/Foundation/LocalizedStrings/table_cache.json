@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/LocalizedStrings/table_cache",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": "first"
+    },
+    {
+      "key": "sameBundle",
+      "kind": "value",
+      "value": "first"
+    },
+    {
+      "key": "reopenedBundle",
+      "kind": "value",
+      "value": "first"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c6df82e8ff1088f9930e2edb7c9abcd60a3269ab9613148b9f3efa731eee995d"
+}

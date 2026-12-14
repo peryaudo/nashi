@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/LocalizedStrings/uncached_table_rewrite",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": "original"
+    },
+    {
+      "key": "sameBundle",
+      "kind": "value",
+      "value": "replacement"
+    },
+    {
+      "key": "reopenedBundle",
+      "kind": "value",
+      "value": "replacement"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "44fe9fbcaa84afd0e8955105e719e3e9e3daa9462a5c7286fd8a4cfaa2b335fb"
+}

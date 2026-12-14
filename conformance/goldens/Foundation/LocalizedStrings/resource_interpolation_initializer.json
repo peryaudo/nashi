@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/LocalizedStrings/resource_interpolation_initializer",
+  "records": [
+    {
+      "key": "key",
+      "kind": "value",
+      "value": "nashi.fixture.resource"
+    },
+    {
+      "key": "resolved",
+      "kind": "value",
+      "value": "nashi.fixture.resource"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "091031c66d8544cfad7d2cc182d48bfc3e42782046bd8837ca4136b1dfbdde72"
+}

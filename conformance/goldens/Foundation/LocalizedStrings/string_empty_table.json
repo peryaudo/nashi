@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/LocalizedStrings/string_empty_table",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "v"
+    },
+    {
+      "key": "withDefault",
+      "kind": "value",
+      "value": "v"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "279cef3d4d4f0ded75a01e2e89f28f6063d712c5d47c1ae531a35531a2106d92"
+}

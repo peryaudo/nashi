@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/LocalizedStrings/compile_string_initializers",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "562afdc5ea4f18b90f3637bdde1d8f224028dafba2e6be34e7726d1b53529806"
+}

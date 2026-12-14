@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/LocalizedStrings/format_placeholders_lookup",
+  "records": [
+    {
+      "key": "bundle",
+      "kind": "value",
+      "value": "%2$d / %1$@"
+    },
+    {
+      "key": "function",
+      "kind": "value",
+      "value": "%2$d / %1$@"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "%2$d / %1$@"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e35833d6adec3e9a63976256f345a7293a8c4f1edd9e58594f775d1356ec1b18"
+}

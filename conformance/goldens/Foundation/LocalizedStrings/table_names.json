@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/LocalizedStrings/table_names",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": ["default", "default", "default", "D", "D", "D", "nested"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ef733a3549f85ffe18fbc3f0b4648c449d3eb73f4fd7669ae23c082d4cb53580"
+}

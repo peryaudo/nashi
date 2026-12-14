@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/LocalizedStrings/localization_value_equality",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "different",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7e2b4dbc5a8ffaf825f1887ab08cdf75132f1c40679dbf375c8d5581fa80d3fa"
+}

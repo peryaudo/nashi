@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/LocalizedStrings/strings_no_semicolon",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "D"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b292631cd77c45a065fc0cd09fcf3af7c98183761c9dc90b3f88737fc6ba87af"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/LocalizedStrings/resource_missing_url",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "D"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aec618d8cfba95be743cf9a1137adcc384b3ecf18700d7efd23bd9038a90ade6"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/LocalizedStrings/string_named_table_value",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "custom"
+    },
+    {
+      "key": "withDefault",
+      "kind": "value",
+      "value": "custom"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d9fe9afc02adfbedb4011b0b3740cc420dba2f3e64407408a934f166480d3df4"
+}

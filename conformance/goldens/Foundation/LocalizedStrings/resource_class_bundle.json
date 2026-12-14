@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/LocalizedStrings/resource_class_bundle",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "D"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a8b072d8b65af61115d020fb44dd0cb9cde1dec3af3c13df4383ce5284e46473"
+}

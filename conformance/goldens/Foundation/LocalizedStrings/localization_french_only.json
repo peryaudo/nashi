@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/LocalizedStrings/localization_french_only",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "D"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "03d2bad1a6b223a04dd4d4850dcdc6306f30351b35bc1b4d9f9a07e84608c417"
+}

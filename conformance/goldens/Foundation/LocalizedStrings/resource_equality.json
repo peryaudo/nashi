@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/LocalizedStrings/resource_equality",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "differentLocale",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "converted",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "969f19240fe55058ed711e908965df8dc608e7f4155d8d4dfb628c00af9d4d02"
+}

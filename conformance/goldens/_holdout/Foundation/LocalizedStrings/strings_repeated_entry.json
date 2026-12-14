@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/LocalizedStrings/strings_repeated_entry",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "later"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b8f76aae41c024e8804cfdf118c8bac4cc9978fc3cc8d292dcbc8b042b2cb86e"
+}

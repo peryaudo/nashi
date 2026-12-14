@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/LocalizedStrings/strings_unknown_escape",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "beforeqafter"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5128cc812182bd1ef48b03ae214bf6a002ac5f2d7d2c299c760c119105ac8541"
+}

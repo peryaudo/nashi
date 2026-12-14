@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/LocalizedStrings/bundle_fallback",
+  "records": [
+    {
+      "key": "present",
+      "kind": "value",
+      "value": ["v", "v", "v"]
+    },
+    {
+      "key": "missing",
+      "kind": "value",
+      "value": ["missing", "missing", "d"]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": ["", "", "d"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "554070a27f8ae485183bb056a304d284cec0bdc251e3df466b659562a3f0d452"
+}

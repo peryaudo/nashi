@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/LocalizedStrings/localization_value_coding",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"arguments\":[],\"key\":\"a\"}"
+    },
+    {
+      "key": "equalAfterDecoding",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c06fae29dd3998de84dec7778ffcaf9873a19992228f9fb0388d0e76517c32ac"
+}

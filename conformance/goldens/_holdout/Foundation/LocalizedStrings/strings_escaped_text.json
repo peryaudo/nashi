@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/LocalizedStrings/strings_escaped_text",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "A\t\"\\q\n"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6f79d5d22de144fa2db3b29552c74bbd335105153dd2b5e628667070c68ac79c"
+}

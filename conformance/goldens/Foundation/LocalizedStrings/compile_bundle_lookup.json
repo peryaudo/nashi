@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/LocalizedStrings/compile_bundle_lookup",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "326179ed37f6aea2ed9d8a48ca3471528865ee2bfeb1138db72ae9519f22d047"
+}

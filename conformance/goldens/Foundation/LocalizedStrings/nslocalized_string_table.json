@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/LocalizedStrings/nslocalized_string_table",
+  "records": [
+    {
+      "key": "present",
+      "kind": "value",
+      "value": "named"
+    },
+    {
+      "key": "alternateComment",
+      "kind": "value",
+      "value": "named"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9bda09f9bb79676d07e308113a13fad4e577889c243a4baec792c5c96ceab750"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/LocalizedStrings/stringsdict_plural",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": "%#@count@"
+    },
+    {
+      "key": "formatted",
+      "kind": "value",
+      "value": ["0 apples", "1 apple", "2 apples", "5 apples"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "64c71e711ffa8db8329f485f1eabb9112aab077bb45173ed05aacd521a13e401"
+}

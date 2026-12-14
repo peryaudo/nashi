@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/LocalizedStrings/nslocalized_string_fallback",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "alternate"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "02823c563603d87e451bd4b1a3483201cb8416328090c3d15517824ddfe92e16"
+}

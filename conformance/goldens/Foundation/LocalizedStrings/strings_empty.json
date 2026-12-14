@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/LocalizedStrings/strings_empty",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "D"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e715fa186a18a46bc0ba4b1b1ce837f2afcb5dcee62dcc5b370db5fa377c7659"
+}

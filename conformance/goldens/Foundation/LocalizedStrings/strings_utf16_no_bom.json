@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/LocalizedStrings/strings_utf16_no_bom",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "D"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "77bf069758b3d3aadbb779fa0367709f91f928cd4213c5d8eba1a7f7d68c66ad"
+}

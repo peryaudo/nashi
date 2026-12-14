@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/LocalizedStrings/strings_line_comment",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "v"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "01903c86576b81015124cd7d0d76f261e0a17403f7f5b8671a53e97f3a039d05"
+}

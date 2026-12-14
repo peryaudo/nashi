@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/LocalizedStrings/stringsdict_invalid_plist",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "D"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "512d7d3ff02b929b6078190be2e259d362f9a8daece3679bc6188382a451b4d2"
+}

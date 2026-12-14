@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/LocalizedStrings/unformatted_lookup",
+  "records": [
+    {
+      "key": "bundle",
+      "kind": "value",
+      "value": "%@ and %d%%"
+    },
+    {
+      "key": "function",
+      "kind": "value",
+      "value": "%@ and %d%%"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "%@ and %d%%"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b72ab3fba533d746ac89adf1ab75bc80559bbb7f7daacb2c18db5a700861de3c"
+}

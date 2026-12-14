@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/LocalizedStrings/string_lookup_locale",
+  "records": [
+    {
+      "key": "key",
+      "kind": "value",
+      "value": "en"
+    },
+    {
+      "key": "explicitDefault",
+      "kind": "value",
+      "value": "en"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3bb25ce5e3cfd2f9e73ce9c61b2776e28296d3827cccd722275776badd08bca6"
+}

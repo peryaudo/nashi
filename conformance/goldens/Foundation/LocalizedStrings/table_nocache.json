@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/LocalizedStrings/table_nocache",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": "first"
+    },
+    {
+      "key": "sameBundle",
+      "kind": "value",
+      "value": "second"
+    },
+    {
+      "key": "reopenedBundle",
+      "kind": "value",
+      "value": "second"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2bffd4ec42a731585f9ec3312d0373093f7649368590d3c34a1f1feb09b180bd"
+}

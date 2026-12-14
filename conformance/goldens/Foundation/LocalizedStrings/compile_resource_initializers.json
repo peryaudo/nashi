@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/LocalizedStrings/compile_resource_initializers",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2a8f544fba3500c3f1f7f08f31e9d8e36fd3404aade74409ac7e3ae468a0f9c3"
+}

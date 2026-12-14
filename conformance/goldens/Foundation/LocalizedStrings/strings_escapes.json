@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/LocalizedStrings/strings_escapes",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "a\nb\tc\"d\\eé"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "62ef33bbb6e463ff67aafeb8e1d7a64b067289083477eed9aa23bcbe7482f6ee"
+}

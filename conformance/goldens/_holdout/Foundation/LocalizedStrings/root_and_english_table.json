@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/LocalizedStrings/root_and_english_table",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "global"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3f52dcab25a2ffc65497858da06b6128c7d2ad771ea583c6a554017a416a168c"
+}

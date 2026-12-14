@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/LocalizedStrings/nslocalized_string_missing_table",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "D"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "55f7cada670ab6be58cc437dba4a1ff862564bcdfe3ce40c6fcdac21c6ab2c13"
+}

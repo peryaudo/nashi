@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/LocalizedStrings/strings_xml",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "xml"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5475d1a4c7a7022bb55da63817e84694288851cbc0d47570f7fd1f82ae18e05a"
+}

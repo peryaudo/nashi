@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/LocalizedStrings/strings_unquoted",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "value"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4a7c831933c8197859cfdccfd581573e222e92b60b8970ad62dc91cf351876b3"
+}

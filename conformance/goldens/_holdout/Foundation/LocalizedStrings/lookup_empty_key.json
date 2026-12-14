@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/LocalizedStrings/lookup_empty_key",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": ["", "", "fallback"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fdca0ff797543cd0097af372549c6a9ba14c6f3f6bd6ff508e92424797ab25cc"
+}

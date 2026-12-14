@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/LocalizedStrings/string_lookup_foreign_locale",
+  "records": [
+    {
+      "key": "key",
+      "kind": "value",
+      "value": "en"
+    },
+    {
+      "key": "withDefault",
+      "kind": "value",
+      "value": "en"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "61dbeb319b5d447b7f330f156de06b5f6d0bef4e93a92b9f3088903d0ec12ce2"
+}

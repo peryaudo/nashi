@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/LocalizedStrings/strings_duplicate",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "second"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e14b4c8494ef64901d94b861445ac38b820d9c35ee384ac9e4616c31534b9a53"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/LocalizedStrings/resource_bundle_missing_table",
+  "records": [
+    {
+      "key": "key",
+      "kind": "value",
+      "value": "k"
+    },
+    {
+      "key": "fallback",
+      "kind": "value",
+      "value": "D"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aba4d8d1b11205cd391c7d9cc9b00c032e4b7f5603f09d632fbe7b70b21d20e2"
+}

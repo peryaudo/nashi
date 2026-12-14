@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/LocalizedStrings/strings_syntax_error",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "valid"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e6ca494d5aba8ec2cdc376a81c8a4b5949966054664c0e812d19c7c5cfe5a162"
+}

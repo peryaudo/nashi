@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/LocalizedStrings/stringsdict_missing_other",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": "%#@count@"
+    },
+    {
+      "key": "formatted",
+      "kind": "value",
+      "value": ["1 apple", "(null)"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3dced45b20cc3633e66b320677d52b4ee81f9baf5eecf67278c444a4dad94ae5"
+}

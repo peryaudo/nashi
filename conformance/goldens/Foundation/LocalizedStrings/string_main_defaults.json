@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/LocalizedStrings/string_main_defaults",
+  "records": [
+    {
+      "key": "implicitBundle",
+      "kind": "value",
+      "value": "nashi.fixture.absent"
+    },
+    {
+      "key": "nilBundle",
+      "kind": "value",
+      "value": "D"
+    },
+    {
+      "key": "emptyDefault",
+      "kind": "value",
+      "value": "nashi.fixture.absent"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e3ace6ce70bae08d43142123627cd057d032e353d2725d4c1e3006998593dc0a"
+}

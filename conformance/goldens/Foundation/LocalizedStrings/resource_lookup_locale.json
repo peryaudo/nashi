@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/LocalizedStrings/resource_lookup_locale",
+  "records": [
+    {
+      "key": "fr",
+      "kind": "value",
+      "value": "fr"
+    },
+    {
+      "key": "en",
+      "kind": "value",
+      "value": "en"
+    },
+    {
+      "key": "de",
+      "kind": "value",
+      "value": "en"
+    },
+    {
+      "key": "fr-CA",
+      "kind": "value",
+      "value": "fr"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d8f574fa23ce90b4390a58f363da73f45ad2e17cb8fd54ec25d46ae8c0e9cbe6"
+}

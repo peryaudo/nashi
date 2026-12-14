@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/LocalizedStrings/stringsdict_collision",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": "%#@count@"
+    },
+    {
+      "key": "formatted",
+      "kind": "value",
+      "value": ["1 apple", "2 apples"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "78483b4a7264595346a2196cb52b2fac522f1c7164d19f60bf2329050822c005"
+}

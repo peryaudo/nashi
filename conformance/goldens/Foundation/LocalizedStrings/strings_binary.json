@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/LocalizedStrings/strings_binary",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "binary"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "58b63aa2c3ee488c5b9478ae75c195a7a7fc4960a7dcb4892ac13da859dcd607"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/LocalizedStrings/compile_resource_properties",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1e48cbf26c95226e69832248471b785854341db4f3a6590d87f0cb73dc257826"
+}

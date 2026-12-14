@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/LocalizedStrings/compile_localization_value",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cde4c02a6ecb9b40cb997660a02be7ba893281f221caf9b90a1def7be6ee0758"
+}

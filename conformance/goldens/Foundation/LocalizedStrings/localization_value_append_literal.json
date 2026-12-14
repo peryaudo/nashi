@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/LocalizedStrings/localization_value_append_literal",
+  "records": [
+    {
+      "key": "resolved",
+      "kind": "value",
+      "value": "nashi.fixture.value"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7488101f918ffa7fde9fbb179c411e2631c81ee7ff41090e9272539602390808"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/LocalizedStrings/localization_region_collision",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "en"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4ff4d95985795c9cb363ee3250319111e64b4fcfe0514ee654123b7635e7960f"
+}

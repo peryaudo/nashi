@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/LocalizedStrings/lookup_table_spellings",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": ["translation", "label", "label", "translation"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "386e664878b2afdc7c9366bc2ef92360ce30835a01f9f48ae51b3850ca6f6bc1"
+}

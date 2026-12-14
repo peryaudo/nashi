@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/LocalizedStrings/strings_utf16_bom",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "café"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7059f0f30d34e8663d9d1dca626843efa3b1a2328c3fd7e254294221e16927d9"
+}

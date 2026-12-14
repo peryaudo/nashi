@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/LocalizedStrings/localization_empty_value_coding",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"arguments\":[],\"key\":\"\"}"
+    },
+    {
+      "key": "equalAfterDecoding",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5ce2935ea7959f18afc912b279be0d668d0427c2d775482d37aee9c1839ead21"
+}

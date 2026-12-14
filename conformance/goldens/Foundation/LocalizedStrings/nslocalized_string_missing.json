@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/LocalizedStrings/nslocalized_string_missing",
+  "records": [
+    {
+      "key": "key",
+      "kind": "value",
+      "value": "missing"
+    },
+    {
+      "key": "fallback",
+      "kind": "value",
+      "value": "D"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "98b1a3ed0d6a9aa3f96796a4142ec528e721f27583ceba7d1bc155ec133e51cb"
+}

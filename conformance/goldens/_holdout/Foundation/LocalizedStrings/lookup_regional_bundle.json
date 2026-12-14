@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/LocalizedStrings/lookup_regional_bundle",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "D"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "847b570b3d01c995cea9da52e43f7f8f791a938d4386f6c7112105c4a7882550"
+}

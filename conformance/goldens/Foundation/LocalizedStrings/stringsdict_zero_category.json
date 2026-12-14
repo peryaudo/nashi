@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/LocalizedStrings/stringsdict_zero_category",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": "%#@count@"
+    },
+    {
+      "key": "formatted",
+      "kind": "value",
+      "value": ["zero apples", "1 apple", "2 apples"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b3d6f0a44ee15d78d5cfdb5b25797983d79361bc9860b5934340e55f917b801d"
+}
