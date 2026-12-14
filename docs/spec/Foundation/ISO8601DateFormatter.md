@@ -522,11 +522,12 @@ U22. Agreement with the neighbours that claim the same format.
   probe `formatOptions_unlisted_bit_on_formatter` (the default options with bit 20 added)
   ended the process in the simulator in oracle job `001795585648118-0ef9715b`, in the
   setter, so it got no golden and was discarded (PROMPT.md §7.2 item 5). The option set itself keeps such a bit: `Options_init_rawValue_unlisted_bit`.
-- The keyed field names and value types, missing fields, and errors when decoding invalid
-  option bits. To settle these, record the fields and their types in a keyed archive of a
-  formatter configured with Europe/Paris and `[.withFullDate]`, then decode copies with each
-  field removed and with the raw option mask replaced by one containing bit 3. Record the
-  resulting settings or the error domain and code.
+- The keyed archive fields and their stored value types are observed by `coding_keyed_field_types`,
+  using `encode(with:)` on a formatter configured with Europe/Paris and `[.withFullDate]`.
+  `coding_missing_keyed_field` removes each field individually from that archive.
+  `coding_keyed_options_bit_three` replaces the options mask with the original mask plus bit 3.
+  Both decode through `init(coder:)` and record the restored zone and raw options or the decoder's
+  error domain and code. Oracle results for the new cases are pending.
 - Thread safety, of which the pages say nothing.
 - The text of `description` beyond the yes/no facts named under U21.
 - `CVarArg`, `NSObjectProtocol`, and for `Options` `BitwiseCopyable` and `Sendable`, have a
