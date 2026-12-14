@@ -161,13 +161,17 @@ extension OperationQueue: Scheduler {
     public func schedule(after date: OperationQueue.SchedulerTimeType, interval: OperationQueue.SchedulerTimeType.Stride, tolerance: OperationQueue.SchedulerTimeType.Stride, options: OperationQueue.SchedulerOptions?, _ action: @escaping () -> Void) -> any Cancellable {
         let repeating = RepeatingQueueAction(action)
         let operation = ScheduledQueueOperation(IntegrationAction(repeating.run))
+        operation.completionBlock = { repeating.deliveryCompleted() }
         addOperation(operation)
         let source = DispatchSource.makeTimerSource()
         source.schedule(deadline: integrationDeadline(for: date.date), repeating: queueRepeatInterval(interval.timeInterval),
                         leeway: .nanoseconds(max(0, DispatchQueue.SchedulerTimeType.Stride.seconds(tolerance.timeInterval).magnitude)))
         source.setEventHandler { [weak self] in
             if operation.makeReady() { return }
-            self?.addOperation(BlockOperation { repeating.run() })
+            guard let self, repeating.reserveDelivery() else { return }
+            let next = BlockOperation { repeating.run() }
+            next.completionBlock = { repeating.deliveryCompleted() }
+            self.addOperation(next)
         }
         source.resume()
         return AnyCancellable {
@@ -184,7 +188,8 @@ private func integrationDeadline(for date: Date) -> DispatchTime {
 }
 
 private func queueRepeatInterval(_ seconds: TimeInterval) -> DispatchTimeInterval {
-    .nanoseconds(max(1, DispatchQueue.SchedulerTimeType.Stride.seconds(seconds).magnitude))
+    if seconds.isNaN { return .never }
+    return .nanoseconds(max(1, DispatchQueue.SchedulerTimeType.Stride.seconds(seconds).magnitude))
 }
 
 private final class ScheduledQueueOperation: Operation, @unchecked Sendable {
@@ -219,9 +224,22 @@ private final class ScheduledQueueOperation: Operation, @unchecked Sendable {
 private final class RepeatingQueueAction: @unchecked Sendable {
     private let lock = NSLock()
     private var action: (() -> Void)?
+    private var deliveryPending = true
 
     init(_ action: @escaping () -> Void) {
         self.action = action
+    }
+
+    func reserveDelivery() -> Bool {
+        lock.withLock {
+            guard action != nil, !deliveryPending else { return false }
+            deliveryPending = true
+            return true
+        }
+    }
+
+    func deliveryCompleted() {
+        lock.withLock { deliveryPending = false }
     }
 
     func run() {

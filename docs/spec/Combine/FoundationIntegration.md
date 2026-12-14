@@ -352,8 +352,9 @@ main run loop for a bounded time and allow a range, since firing is timed.
 - R24 `SchedulerTimeType` `<` uses dates: 1000 vs 1000 false both ways; `==` true.
 - R25 Immediate, dated, and repeating schedules each run first in a custom mode registered
   with `CFRunLoopAddCommonMode`, then in default mode. Does the action run in the custom
-  mode, or only by the default-mode turn? The custom mode avoids relying on the
-  simulator's initial common-mode membership.
+  mode, or only by the default-mode turn? `run_loop_immediate_common_mode`,
+  `run_loop_dated_common_mode`, and `run_loop_repeating_common_mode` record no delivery
+  in the custom common mode and delivery by the end of the default-mode turn.
   https://developer.apple.com/documentation/corefoundation/cfrunloopaddcommonmode(_:_:)
   The target build reports `no such module 'CoreFoundation'` for these probes.
   Foundation can attach a timer to the common set, but it has no public API to add
@@ -385,9 +386,12 @@ main run loop for a bounded time and allow a range, since firing is timed.
 - Q12 A past date (`now - 1`): the action runs promptly (within 0.2 s).
 - Q13 Repeating intervals of zero, minus one second, NaN, and both infinities: record
   whether zero, one, or at least two actions arrive within 0.2 s, or the call ends the
-  process. Each interval has its own probe.
+  process. The five `operation_repeat_interval_*` goldens record two deliveries (the
+  observation cap) for zero, a negative interval, and negative infinity, and one
+  delivery for NaN and positive infinity.
 - Q14 Repeating with a 40 ms interval on a suspended queue: after several deadlines,
-  do multiple operations accumulate before the queue resumes?
+  `operation_repeat_suspended` records that multiple operations do not accumulate
+  before the queue resumes.
 
 ### DispatchQueue scheduler (D)
 
@@ -428,12 +432,17 @@ to the host's tick unit and back is exact on every simulator host.
   deliver synchronously on the main thread and delivers after a run-loop turn.
 - D20 `DispatchQueue.SchedulerTimeType` `<` and `==` follow the raw time order (1e9 < 2e9 true).
 - D21 `Stride.seconds(Double)` with each infinity: record the integer magnitude if
-  conversion returns, to distinguish saturation from other results.
+  conversion returns. `dispatch_stride_positive_infinity` records Int.max and
+  `dispatch_stride_negative_infinity` records Int.min.
 - D22 `Stride(exactly:)` with signed integers of ±10 billion, which fit in Int but
-  overflow if converted to nanoseconds: record the optional magnitude.
+  overflow if converted to nanoseconds: `dispatch_exact_scaled_overflow_positive`
+  and `dispatch_exact_scaled_overflow_negative` both record nil.
 - D23 Repeating intervals constructed from zero, minus one second, NaN, and both
   infinities: use Q13's delivery observation. D21 separately observes the stride
   conversion for each infinity, and D8 observes conversion of NaN.
+  `dispatch_repeat_interval_zero` and `dispatch_repeat_interval_one_nanosecond`
+  reach the cap of two deliveries, and `dispatch_repeat_interval_positive_infinity`
+  records one delivery. The other inputs ended the process as described below.
 
 ### Key-value observing publisher (K)
 
@@ -605,12 +614,21 @@ Probe names below are relative to `Combine/FoundationIntegration`.
 - Subscription mirror children, observable via `Mirror(reflecting: subscription)`.
 - RunLoop repeating delivery after missing several due dates. Block the run-loop thread for
   more than two intervals, then count deliveries before the next interval.
+- DispatchQueue repeating scheduling with an interval of exactly minus one nanosecond.
+  With the same deadline and tolerance as D23, record whether the call returns,
+  whether any action runs within the bounded observation window, or whether the
+  process ends. The implementation currently clamps intervals below one nanosecond.
+- Whether a repeating OperationQueue action can overlap itself on a concurrent queue.
+  Block the first action across several deadlines and record whether a second action
+  starts before the first returns. The implementation allows one outstanding
+  operation per repeating schedule.
 - URLSession.dataTaskPublisher is covered by the separate backlog item.
 
 ## Target results
 
-`make conform FILTER=Combine/FoundationIntegration` reported 160 of 160 public probes
-passing on the Nashi target, with 9 of 9 regression cases passing.
+`make conform FILTER=Combine/FoundationIntegration` reported 174 of 177 public probes
+passing on the Nashi target, with 9 of 9 regression cases passing. The three R25
+probes could not compile because their setup imports CoreFoundation.
 
 - `dispatch_receive_on` passes with the main run loop servicing the Dispatch main queue
   as described by X17 in `docs/spec/Foundation/RunLoop.md`.

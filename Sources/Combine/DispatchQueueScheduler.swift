@@ -86,7 +86,9 @@ extension DispatchQueue: Scheduler {
 
             public init?<T>(exactly source: T) where T: BinaryInteger {
                 guard let seconds = Int(exactly: source) else { return nil }
-                self = .seconds(seconds)
+                let (nanoseconds, overflow) = seconds.multipliedReportingOverflow(by: 1_000_000_000)
+                guard !overflow else { return nil }
+                self = .nanoseconds(nanoseconds)
             }
 
             public init(floatLiteral value: Double) {
