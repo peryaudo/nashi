@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/compile_compound_supportsSecureCoding",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "28f2041169b20457aee00784405aae6fdf0b63d6bb610d51b91e032d0fa1e355"
+}

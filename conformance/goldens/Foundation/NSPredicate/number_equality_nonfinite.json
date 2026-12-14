@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/number_equality_nonfinite",
+  "records": [
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": [false, false, false, false, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5b1bf5197e637e20f70f213536b6e2aff2dbb9b9ec8434a6d48806a2294bfb06"
+}

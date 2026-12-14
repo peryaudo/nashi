@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/number_order_nonfinite",
+  "records": [
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": [true, false, true, true, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6cc33e7eeef46cb764fa8398b2f84a1f9bd83626aa99656e723296068fb7e7f4"
+}
