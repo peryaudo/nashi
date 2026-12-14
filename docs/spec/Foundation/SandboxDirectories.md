@@ -183,6 +183,10 @@ Let `H` be `NSHomeDirectory()` as the probe sees it. A path `p` is recorded as
 
 A URL is recorded as `isFileURL`, `hasDirectoryPath`, its `path` by the rule above, and whether
 `absoluteString` equals `"file://"` + the percent-encoded `path` + (`"/"` when `hasDirectoryPath`).
+The spelling check encodes the absolute path's UTF-8 bytes with uppercase percent escapes except
+for the ASCII path characters. It escapes semicolon as documented in [OSS]
+`Sources/FoundationEssentials/URL/URLComponents.swift`; the path grammar is in
+`Sources/FoundationEssentials/URL/URLParser.swift`.
 The shape of `H` itself is recorded as its last four components with UUIDs replaced, and the count
 of components replaced; the probe also records whether `H` starts with `/` and ends with `/`.
 The comparison on the target is therefore of the container's shape, not of its location.

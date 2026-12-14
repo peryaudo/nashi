@@ -28,15 +28,32 @@ private func replacementShape(_ path: String) -> String {
     }.joined(separator: "/")
 }
 
+private func percentEncodedPath(_ path: String) -> String {
+    // URL path characters, excluding semicolon per Foundation's path character set.
+    let allowed = Set("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~!$&'()*+,=:@/".utf8)
+    let hex = Array("0123456789ABCDEF".utf8)
+    var encoded: [UInt8] = []
+    for byte in path.utf8 {
+        if allowed.contains(byte) {
+            encoded.append(byte)
+        } else {
+            encoded.append(0x25)
+            encoded.append(hex[Int(byte >> 4)])
+            encoded.append(hex[Int(byte & 0x0F)])
+        }
+    }
+    return String(decoding: encoded, as: UTF8.self)
+}
+
 private func urlRecord(_ url: URL) -> [String: Any] {
     let path = url.path
-    let encoded = path.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed)
+    let encoded = percentEncodedPath(path)
     let trailingSlash = url.hasDirectoryPath && !path.hasSuffix("/") ? "/" : ""
     return [
         "isFileURL": url.isFileURL,
         "hasDirectoryPath": url.hasDirectoryPath,
         "path": replacementShape(path),
-        "matchesFileURLSpelling": encoded.map { url.absoluteString == "file://" + $0 + trailingSlash } ?? false,
+        "matchesFileURLSpelling": url.absoluteString == "file://" + encoded + trailingSlash,
     ]
 }
 
