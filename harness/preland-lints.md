@@ -3,8 +3,9 @@
 
 Before each landing, `harness/flows/fix.py` runs `harness/preland-lints <id>`
 from the root checkout. The command requires a clean worktree before it
-rebases the item branch onto main. It then uses the rebased worktree's
-`tools/check` command list and lint runner.
+rebases the item branch onto main. The rebased worktree runs its own
+`tools/check` command list and lint runner in a separate Python process.
+
 Start uses `harness/preland-lints --rebase-only <id>` from the root checkout for
 kept branches that lack main's tip, and for retries after repair. This mode
 uses the same worktree and rebase checks and returns before linting. See the
@@ -17,7 +18,7 @@ Both modes print one JSON object on one line. The exit code and `status` must ag
 | --- | --- | --- |
 | 0 | `clean` | Rebase-only mode completed. The flow can proceed. |
 | 0 | `passed` | `output` identifies the successful run. Proceed to `harness/land`. |
-| 1 | `failed` | At least one lint exited 1 and the rest exited 0 or 1. Apply the repeat rule below before sending `output` to a fresh implementer and reviewing the repair. |
+| 1 | `failed` | At least one lint exited 1 and the rest exited 0 or 1, or the item’s `tools/check` failed to load. Apply the repeat rule below before sending `output` to a fresh implementer and reviewing the repair. |
 | 1 | `conflict` | After aborting the rebase, report `item`, `paths` and `protected`. Count editable conflicts across Start and landing (ADR-0105 and ADR-0175). |
 | 1 | `dirty` | Tracked changes or untracked files stopped the command before rebase and linting. Handle `item`, `paths` and `protected` as in [landing result version 1](land-result.md). |
 | 2 | `error` | Report `reason` and, when available, `output`. A lint exit outside 0 and 1 takes precedence over any lint findings. |
@@ -30,6 +31,9 @@ reason and, when available, the output path.
 
 `output` is the absolute path of a fresh file under the item's `.build/`.
 It records each command, exit status and combined standard output and error.
+If loading the item’s `tools/check` raises an exception or calls `sys.exit`,
+the report instead contains one `$ tools/check (exit 1)` block with the
+load diagnostic. The root judge redacts holdout names in both kinds of report.
 The runner keeps a copy with the step. An absent or invalid result stops the
 item as stuck. The two item flows exercise this contract in
 `harness/tests/test_dispatch.py`.
@@ -42,3 +46,50 @@ the preceding repair changed nothing of this failure. Two consecutive
 repeats end the run stuck. A new failure starts a new streak. Lint
 failures never consume the eight failed landings allowed in a run.
 An invalid signature stops the run immediately.
+
+## Checkout worker protocol, version 1
+
+Both `harness/preland-lints` and `harness/failure-origin` use the client in
+`harness/check_worker.py` to start the target checkout’s copy of that file.
+The worker starts in that checkout with isolated Python, without site
+initialization or bytecode writes. Its checkout search path contains only its
+own `harness/` and `tools/`, in that order, plus Python’s standard library.
+The worker and its subprocesses do not inherit `PYTHONPATH` or `PYTHONHOME`.
+
+The worker takes one mode argument. For `preland` it reads JSON `null`
+on stdin. For `item` and `main` replay it reads a JSON object mapping each
+command in report order to its diagnostic lines. The worker validates replay
+commands before executing any of them. It writes one UTF-8 JSON object on
+one stdout line and exits 0 with empty stderr for each defined answer.
+
+| `status` | Fields besides integer `version: 1` and `status` |
+| --- | --- |
+| `results` | `results` is an array of `[command, exit status, combined output]` rows. Pre-landing returns exactly the three distinct commands in `PRELAND_LINTS`, in order. Replay returns exactly the requested commands in order. |
+| `load-error` | `reason` is the diagnostic from loading `tools/check`. No lint or replay command was run. |
+| `error` | `reason` describes a configuration or execution error in the worker. |
+| `unknown-command` | Replay only. `reason` identifies a rejected command report. |
+
+A command is a nonempty single-line string without leading or trailing
+whitespace. An exit status is a JSON integer in −255 through 255.
+Output and reasons are strings with no NUL, and reasons must contain
+non-whitespace text. A duplicate field or command, missing or extra data,
+wrong version, malformed answer, extra stdout, stderr, or nonzero worker
+exit fails the judge. The worker has no result file to reuse. Its answer
+stays in memory until the root judge writes its report.
+
+## Checkout audit
+
+- `preland-lints` loads its own checkout’s `land` for rebase and dirty-worktree
+  policy. `land` loads the root hook’s policy and runs the item’s `make check`
+  as a subprocess in the item checkout.
+- `failure-origin` loads its own `check-signature` to read report data and
+  redact names. It runs both the item and the detached main replay in their
+  respective checkouts. The format readers in `check-signature` are root code.
+- `run-flow` loads only the flows beside itself. The flows describe shell
+  steps that start subprocesses in the checkout the step names.
+- `carrier-areas` and `repair-sources` load parser code beside their own scripts.
+  Their item worktree inputs are lists and Git data. The oracle daemon likewise
+  loads its own oracle and comparator modules when it reads checkout data.
+- `tools/lint-integrity` checks Python under `harness/` for new in-process
+  load sites and module-path changes. Its own backlog check loads the
+  `next-work` script beside it.

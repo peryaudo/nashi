@@ -6,27 +6,19 @@ import os
 from pathlib import Path
 import re
 import runpy
-import shlex
 import subprocess
 import sys
 import tempfile
 
 sys.dont_write_bytecode = True
 from check_details import public_output
-from checkout_env import checkout_env
+from check_worker import Unavailable, regular, worker
 from holdout_names import HoldoutNames
 
 
 def report(code, status, **fields):
     print(json.dumps(dict(status=status, **fields)))
     return code
-
-
-def regular(name):
-    path = Path(name)
-    if path.parent.is_symlink() or path.is_symlink() or not path.is_file():
-        raise ValueError(f"{name} is missing or not a regular file")
-    return str(path)
 
 
 def main(item, rebase_only):
@@ -41,7 +33,6 @@ def main(item, rebase_only):
     if land["rebase_in_progress"](wt):
         status, fields = land["existing_rebase"]()
         return report(2, status, **fields)
-    os.environ.update(checkout_env(wt))
     branch = subprocess.check_output(["git", "symbolic-ref", "--short", "HEAD"], text=True, stderr=subprocess.PIPE)
     if branch.strip() != "item/" + slug:
         raise ValueError(f"wrong branch in {wt}")
@@ -61,22 +52,19 @@ def main(item, rebase_only):
     build.mkdir(exist_ok=True)
     if build.is_symlink() or not build.is_dir():
         raise ValueError(f"invalid build directory: {build}")
-    check = runpy.run_path(regular("tools/check"))
-    commands = check.get("PRELAND_LINTS", ())
-    if len(commands) != 3 or any(check.get("LINT", ()).count(c) != 1 for c in commands):
-        raise ValueError("missing or duplicate pre-landing lint in tools/check")
-    programs = [shlex.split(command) for command in commands]
-    if any(not args for args in programs) or len({regular(args[0]) for args in programs}) != 3:
-        raise ValueError("invalid or duplicate lint program in tools/check")
-    regular("harness/limited")
-    results = check["phase"]("lint", commands, {})
-    if [command for command, _, _ in results] != list(commands):
-        raise ValueError("lint results do not match the requested commands")
-    held = HoldoutNames(wt) if any(code for _, code, _ in results) else None
-    with tempfile.NamedTemporaryFile(mode="w", dir=build, prefix="preland-", suffix=".out", delete=False) as out:
+    regular("tools/check")
+    status, results = worker(wt, "preland")
+    held = HoldoutNames(wt)
+    if status == "error":
+        return report(2, "error", reason=public_output("tools/check", results, held, preland=True).strip()
+                      or "invalid pre-landing lint configuration")
+    if status == "load-error":
+        results = [("tools/check", 1, results)]
+    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=build, prefix="preland-",
+                                     suffix=".out", delete=False) as out:
         for command, code, text in results:
-            print(f"$ {command} (exit {code})\n{public_output(command, text, held, preland=True)}", file=out)
-    errors = [f"{command} (exit {code})" for command, code, _ in results if code not in (0, 1)]
+            print(f"$ {held.safe(command)} (exit {code})\n{public_output(command, text, held, preland=True)}", file=out)
+    errors = [f"{held.safe(command)} (exit {code})" for command, code, _ in results if code not in (0, 1)]
     if errors:
         return report(2, "error", output=out.name, reason="could not run " + ", ".join(errors))
     if any(code for _, code, _ in results):
@@ -93,5 +81,5 @@ if __name__ == "__main__":
         sys.exit("usage: harness/preland-lints [--rebase-only] <id>")
     try:
         sys.exit(main(args[0], rebase_only))
-    except (OSError, ValueError, KeyError, TypeError, SyntaxError, subprocess.CalledProcessError) as error:
+    except (Unavailable, OSError, ValueError, KeyError, TypeError, SyntaxError, subprocess.CalledProcessError) as error:
         sys.exit(report(2, "error", reason=str(error)))

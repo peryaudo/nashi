@@ -17,7 +17,10 @@ of sensitive fields. Each array is sorted and may be empty.
 The command checks the item branch and recognizes the commands of
 `tools/check` before running them. Each failed command runs once in the
 item worktree without a rebase or repair, and once in a new detached
-worktree of `refs/heads/main`. The command builds main first with
+worktree of `refs/heads/main`. Each replay loads and runs that checkout’s
+`tools/check` in a separate process using the
+[checkout worker protocol, version 1](preland-lints.md#checkout-worker-protocol-version-1).
+The command builds main first with
 `tools/build --build-tests`, counting that as the replay if the build
 itself failed. It repeats a script mode check by inspecting the file.
 It removes the temporary worktree even after a failed build. Replay

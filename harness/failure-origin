@@ -11,18 +11,10 @@ import sys
 import tempfile
 
 sys.dont_write_bytecode = True
-from checkout_env import checkout_env
+from check_worker import Unavailable, worker
 from holdout_names import HoldoutNames, fail
 
 ROOT = Path(__file__).resolve().parent.parent
-SCRIPT = r"(?:tools|harness|\.claude/hooks|harness/git-hooks)/[\w.+-]+"
-MODULE = r"[A-Za-z][A-Za-z0-9_]*"
-SMOKE = r" --smoke conformance/SMOKE\.txt"
-PROBES = rf"tools/conform(?:{SMOKE}| --changed {MODULE}(?:,{MODULE})*(?:{SMOKE})?(?: --area {MODULE}/{MODULE})?)"
-
-
-class Unavailable(Exception):
-    pass
 
 
 def git(*args):
@@ -35,63 +27,11 @@ def regular(path):
     return str(path)
 
 
-def script_lint(command, lines):
-    # tools/check reports a mode check under the script's name. Never execute that script.
-    return (re.fullmatch(SCRIPT, command) and
-            lines == [f"lint: {command} has a shebang but is not executable"])
-
-
-def validate(commands, check):
-    # A diagnostic in a report must never become an arbitrary shell command.
-    fixed = {check["BUILD"], check["SUITES"], check["API_USAGE"],
-             *check["LINT"], *check["TOOL_TESTS"], *check["TOOLCHAIN_TESTS"]}
-    for command, lines in commands.items():
-        if command in fixed or re.fullmatch(PROBES, command) or script_lint(command, lines):
-            continue
-        if not any(command.startswith(prefix) and re.fullmatch(SCRIPT, command[len(prefix):])
-                   for prefix in (check["PYTHON_CHECK"], check["BASH_CHECK"])):
-            fail("unknown check command")
-
-
-def replay(tree, commands, check, main=False):
-    # Match the toolchain and module cache of the check in each checkout.
-    path = subprocess.check_output(["bash", "-c", '. harness/env.sh && printf %s "$PATH"'],
-                                   cwd=tree, stderr=subprocess.PIPE, text=True)
-    if not path or "\n" in path:
-        raise Unavailable("could not set the check environment")
-    env = checkout_env(tree, dict(os.environ, PATH=path))
-    results = []
-    build = check["BUILD"]
-    if main:
-        # This is also the replay when the build itself failed at landing.
-        if check["step"](build, tree, env)[1]:
-            raise Unavailable("main build failed")
-    for command, lines in commands.items():
-        if main and command == build:
-            continue
-        if script_lint(command, lines):
-            path = tree / command
-            if path.is_file() and not os.access(path, os.X_OK):
-                with path.open("rb") as stream:
-                    if stream.read(2) == b"#!":
-                        results.append((command, 1, lines[0]))
-            continue
-        results.append(check["step"](command, tree, env))
-    return results
-
-
-def failures(results, check):
-    failed = {}
-    for command, code, text in results:
-        # tools/build reports a build failure with 3, bash a syntax error with 2.
-        if code not in (0, 1) and not (command == check["BUILD"] and code == 3 or
-                                       command.startswith(check["BASH_CHECK"]) and code == 2):
-            raise Unavailable(f"command replay exited {code}")
-        if "\0" in text:
-            raise Unavailable("invalid command output")
-        if code:
-            failed[command] = text.split("\n")
-    return failed
+def replay_reason(status, reason, label):
+    if status == "error" and (reason in ("main build failed", "could not set the check environment")
+                              or re.fullmatch(r"command replay exited -?[0-9]+", reason)):
+        return reason
+    return f"{label} check replay failed"
 
 
 def classify(item):
@@ -113,23 +53,27 @@ def classify(item):
 
     original = signature["failure_units"](commands, False, held)
 
-    check = runpy.run_path(regular(Path("tools/check")))
-    validate(commands, check)
-
     def units(results):
-        observed = signature["failure_units"](failures(results, check), False, held)
+        failed = {command: text.split("\n") for command, code, text in results if code}
+        observed = signature["failure_units"](failed, False, held)
         if any(len(unit) == 1 and unit not in original for unit in observed):
             raise Unavailable("replay did not identify the failing units")
         # A command that originally counted alone still failed if it now has details.
         return observed | {unit[:1] for unit in observed}
 
     try:
-        item_results = replay(wt, commands, check)
+        status, item_results = worker(wt, "item", commands)
+        if status == "unknown-command":
+            fail("unknown check command")
+        if status != "results":
+            raise Unavailable(replay_reason(status, item_results, "item"))
         with tempfile.TemporaryDirectory(dir=wt.parent, prefix=".origin-") as parent:
             main = Path(parent) / "main"
             git("worktree", "add", "--quiet", "--detach", main, "refs/heads/main")
             try:
-                main_results = replay(main, commands, check, main=True)
+                status, main_results = worker(main, "main", commands)
+                if status != "results":
+                    raise Unavailable(replay_reason(status, main_results, "main"))
             finally:
                 git("worktree", "remove", "--force", main)
         branch, baseline = units(item_results), units(main_results)

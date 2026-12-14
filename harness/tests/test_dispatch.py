@@ -34,7 +34,7 @@ from unittest.mock import Mock, call, patch
 HARNESS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(HARNESS)
 COPIED = ["tools/dispatch", "tools/next-work", "tools/check", "harness/run-flow", "harness/flow_common.py",
-          "harness/checkout_env.py",
+          "harness/checkout_env.py", "harness/check_worker.py",
           "harness/item", "harness/land", "harness/commit-main", "harness/check-signature", "harness/check_details.py",
           "harness/failure-origin", "harness/holdout_names.py", "harness/long_run_client.py",
           "harness/preland-lints", "harness/flows/area.py", "harness/flows/fix.py", "harness/flows/nightly.py", ".claude/hooks/pretool.py"]
@@ -157,7 +157,7 @@ def write(path, text, mode=None):
 def scratch_env():
     """Keep the enclosing flow's output and executable overrides out of the scratch repository."""
     env = os.environ.copy()
-    for key in ("NASHI_RUN_DIR", "NASHI_STATE_DIR", "NASHI_FLOWS_DIR", "NASHI_AGENT_RUN", "NASHI_ITEM"):
+    for key in ("NASHI_RUN_DIR", "NASHI_STATE_DIR", "NASHI_AGENT_RUN", "NASHI_ITEM"):
         env.pop(key, None)
     return env
 
@@ -312,7 +312,8 @@ class Scratch(ScratchDirectory):
     def load_script(self, script):
         loader = SourceFileLoader("scratch", os.path.join(self.root, script))
         module = importlib.util.module_from_spec(importlib.util.spec_from_loader(loader.name, loader))
-        with patch.object(sys, "dont_write_bytecode", True), patch.dict(os.environ, scratch_env(), clear=True):
+        with patch.object(sys, "dont_write_bytecode", True), patch.dict(os.environ, scratch_env(), clear=True), \
+                patch.object(sys, "path", [str(Path(self.root, "harness")), *sys.path]):
             loader.exec_module(module)
         return module
 
@@ -1792,6 +1793,31 @@ sys.exit(1)
         self.assertEqual(result["status"], "landed", result)
         self.assertEqual([c["role"] for c in self.calls()], ["implementer", "reviewer"] * 8)
 
+    def test_replay_uses_each_checkouts_modules(self):
+        module = "harness/replay_identity.py"
+        check = "tools/check"
+        write(self.path / module, "IDENTITY = 'main'\n")
+        script = self.path / check
+        original = script.read_text()
+        statement = "from replay_identity import IDENTITY\nassert IDENTITY == {!r}\nimport concurrent.futures"
+        script.write_text(original.replace("import concurrent.futures", statement.format("main"), 1))
+        git(self.root, "add", "--", module, check)
+        git(self.root, "commit", "-qm", "give main a checkout identity")
+        subprocess.run(["harness/item", "start", ITEM], cwd=self.root, check=True, capture_output=True)
+        write(self.wt / module, "IDENTITY = 'item'\n")
+        write(self.wt / check, original.replace("import concurrent.futures", statement.format("item"), 1))
+        git(self.wt, "commit", "-qm", "give item a different checkout identity", "--", module, check)
+        write(self.wt / ".build/check.out", self.report(["shared"]))
+        env = dict(scratch_env(), REPLAYS=str(self.log), BUILD_STATUS="0", ITEM_FAILURES="shared",
+                   MAIN_FAILURES="shared", PYTHONPATH=str(self.path / "harness"))
+        ran = subprocess.run(["harness/failure-origin", ITEM], cwd=self.root, capture_output=True,
+                             text=True, env=env, timeout=10)
+        self.assertEqual((ran.returncode, ran.stderr), (0, ""))
+        self.assertEqual(json.loads(ran.stdout),
+                         {"item": [], "main": [[self.command, ITEM + "/shared"]], "varying": []})
+        self.assertEqual([line.split("|")[-1] for line in self.log.read_text().splitlines()],
+                         [self.command, self.build, self.command])
+
     def test_missing_checkout_falls_back_and_next_invocation_reads_the_new_report(self):
         subprocess.run(["harness/item", "start", ITEM], cwd=self.root, check=True, capture_output=True)
         report = self.wt / ".build/check.out"
@@ -2806,6 +2832,71 @@ exit 129
         wt = Path(self.root, ".worktrees/Foundation_Demo")
         self.assertEqual(git(wt, "rev-parse", "HEAD^"), git(self.root, "rev-parse", "main"))
         self.assertEqual(lines.count(git(wt, "rev-parse", "HEAD").strip()), len(LINTS))
+
+    def change_check(self, before_imports, extra_files=()):
+        wt = Path(self.root, ".worktrees", ITEM.replace("/", "_"))
+        path = wt / "tools/check"
+        path.write_text(path.read_text().replace("import concurrent.futures",
+                                                 before_imports + "\nimport concurrent.futures", 1))
+        names = ["tools/check"]
+        for name, content in extra_files:
+            write(wt / name, content)
+            names.append(name)
+        git(wt, "add", "--", *names)
+        git(wt, "commit", "-qm", "change item check", "--", *names)
+        return wt
+
+    def test_preland_imports_new_modules_from_the_item(self):
+        self.change_check("from preland_item_module import EXPECTED\nassert EXPECTED == 42",
+                          [("harness/preland_item_module.py", "EXPECTED = 42\n")])
+        answer = self.preland(0)
+        self.assertEqual(answer["status"], "passed")
+        self.assertEqual([line for line in Path(answer["output"]).read_text().splitlines()
+                          if line.startswith("$ ")], [f"$ {command} (exit 0)" for command in LINTS])
+
+    def test_preland_imports_new_names_from_existing_item_modules(self):
+        wt = Path(self.root, ".worktrees", ITEM.replace("/", "_"))
+        changed = (wt / "harness/check_details.py").read_text() + "\nITEM_CHECK_NAME = 'item'\n"
+        self.change_check("from check_details import ITEM_CHECK_NAME\nassert ITEM_CHECK_NAME == 'item'",
+                          [("harness/check_details.py", changed)])
+        with patch.dict(os.environ, {"PYTHONPATH": str(Path(self.root, "harness"))}):
+            answer = self.preland(0)
+        self.assertEqual(answer["status"], "passed")
+        self.assertNotIn("ITEM_CHECK_NAME", Path(self.root, "harness/check_details.py").read_text())
+
+    def test_preland_reports_a_check_import_error_as_an_item_failure(self):
+        self.change_check("from check_details import UNDEFINED_CHECK_NAME")
+        answer = self.preland(1)
+        self.assertEqual(set(answer), {"status", "output"})
+        self.assertEqual(answer["status"], "failed")
+        lines = Path(answer["output"]).read_text().splitlines()
+        self.assertEqual([line for line in lines if line.startswith("$ ")], ["$ tools/check (exit 1)"])
+        error = next(line for line in lines if line.startswith("ImportError:"))
+        self.assertIn("cannot import name 'UNDEFINED_CHECK_NAME' from 'check_details'", error)
+        self.assertNotIn("could not run", "\n".join(lines))
+        ran = subprocess.run([str(Path(self.root, "harness/check-signature")), answer["output"]],
+                             cwd=Path(answer["output"]).parent.parent, capture_output=True, text=True, timeout=5)
+        self.assertEqual((ran.returncode, ran.stderr), (0, ""))
+        self.assertIn(["tools/check", error], json.loads(ran.stdout)["units"])
+
+    def test_preland_rejects_bad_worker_results(self):
+        wt = Path(self.root, ".worktrees", ITEM.replace("/", "_"))
+        script = wt / "harness/check_worker.py"
+        results = [[command, 0, ""] for command in LINTS]
+        answers = [
+            {"version": True, "status": "results", "results": results},
+            {"version": 1, "status": "results", "results": results[:2]},
+            {"version": 1, "status": "results", "results": [results[0]] * 3},
+        ]
+        for code in (True, 0.0, float("nan"), float("inf"), float("-inf"), -256, 256):
+            answers.append({"version": 1, "status": "results",
+                            "results": [[LINTS[0], code, ""], *results[1:]]})
+        invalid = ["", "{", '{"version": 1, "version": 1}'] + [json.dumps(answer) for answer in answers]
+        for payload in invalid:
+            with self.subTest(payload=payload):
+                script.write_text(f"print({payload!r})\n")
+                git(wt, "commit", "-qm", "replace worker answer", "--", "harness/check_worker.py")
+                self.assertEqual(self.preland(2), {"status": "error", "reason": "invalid check worker answer"})
 
     def test_preland_requires_the_regular_worktree_check_script(self):
         wt = Path(self.root, ".worktrees/Foundation_Demo")

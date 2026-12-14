@@ -25,7 +25,7 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 
 ROOT = Path(__file__).resolve().parents[1]
-FLOWS = Path(os.environ.get("NASHI_FLOWS_DIR") or ROOT / "harness/flows")
+FLOWS = ROOT / "harness/flows"
 AGENT_RUN = os.environ.get("NASHI_AGENT_RUN") or ROOT / "harness/agent-run"
 NAMES = ("area", "fix", "nightly")
 COMMAND_CAP = 8 * 3600
@@ -352,7 +352,7 @@ class Driver:
             self.flows = {}
             for name in NAMES:
                 path = FLOWS / (name + ".py")
-                if not regular(path):
+                if FLOWS.is_symlink() or not regular(path):
                     raise Stuck(f"missing or non-regular flow module: {path}")
                 try:
                     flow = runpy.run_path(str(path)).get("flow")

@@ -28,7 +28,9 @@ before naming units in a repair prompt or planner result.
   contributes no units.
 - `harness/preland-lints` prints three `$ <command> (exit <code>)`
   headers, each followed by that command's output. Only exit 1
-  contributes units. All other commands must have exited 0.
+  contributes units. All other commands must have exited 0. When loading
+  the item’s check fails, the report has a single `$ tools/check (exit 1)`
+  header followed by the load diagnostic instead.
 
 ## Failure lines
 

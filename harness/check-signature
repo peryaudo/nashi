@@ -74,7 +74,8 @@ def failures(lines):
         elif command:
             body.append(line)
     else:
-        if not lint or len(seen) != 3:
+        load_error = seen == {"tools/check"} and "tools/check" in failed
+        if not lint or (len(seen) != 3 and not load_error):
             fail("incomplete judge report")
     if not failed:
         fail("no failed commands")

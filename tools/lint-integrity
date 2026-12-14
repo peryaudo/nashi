@@ -434,6 +434,93 @@ def check_flow_source(errors, path, source, tree):
                     errors.append("%s: agent type %s is not one of the roles" % (where, ast.unparse(expr)[:90]))
 
 
+
+# See the checkout audit in harness/preland-lints.md. Each permitted load has a
+# fixed owner. A new dynamic load needs review even when it happens to be local.
+LOCAL_LOADS = {
+    "harness/carrier-areas": (
+        "importlib.machinery.SourceFileLoader('conform_for_carrier_areas', CONFORM)",
+        "importlib.util.spec_from_loader(loader.name, loader)",
+        "importlib.util.module_from_spec(spec)",
+        "loader.exec_module(module)",
+    ),
+    "harness/check_worker.py": (
+        "sys.path[:0] = [str(tree / name) for name in ('harness', 'tools')]",
+        "runpy.run_path(path)",
+    ),
+    "harness/failure-origin": ("runpy.run_path(regular(ROOT / 'harness/check-signature'))",),
+    "harness/land": ("runpy.run_path(hook)",),
+    "harness/oracle-daemon": (
+        "importlib.util.spec_from_file_location('nashi_oracle_run', os.path.join(ROOT, 'oracle', 'OracleHost', 'run.py'))",
+        "importlib.util.module_from_spec(spec)",
+        "spec.loader.exec_module(module)",
+        "sys.path.insert(0, directory)",
+    ),
+    "harness/preland-lints": ("runpy.run_path(regular(root / 'harness/land'))",),
+    "harness/repair-sources": (
+        "sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'tools', 'comparator'))",
+    ),
+    "harness/run-flow": (
+        "from importlib import import_module",
+        "runpy.run_path(str(path))",
+        "import_module(name)",
+    ),
+}
+DYNAMIC_LOADS = {"exec", "eval", "__import__", "run_path", "run_module", "import_module", "exec_module",
+                 "load_module", "SourceFileLoader", "SourcelessFileLoader", "spec_from_file_location",
+                 "spec_from_loader", "module_from_spec"}
+
+
+def check_checkout_source(errors, path, source):
+    try:
+        tree = ast.parse(source, path)
+    except SyntaxError as error:
+        raise CannotCheck(f"{path}: invalid Python: {error}") from error
+    allowed = list(LOCAL_LOADS.get(path, ()))
+    sys_names = {"sys"} | {alias.asname for node in ast.walk(tree) if isinstance(node, ast.Import)
+                           for alias in node.names if alias.name == "sys" and alias.asname}
+
+    def sys_path(node):
+        return any(isinstance(part, ast.Attribute) and part.attr == "path"
+                   and isinstance(part.value, ast.Name) and part.value.id in sys_names
+                   for part in ast.walk(node))
+
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Call):
+            name = getattr(node.func, "attr", getattr(node.func, "id", None))
+            load = name in DYNAMIC_LOADS and not (name == "run_module" and isinstance(node.func, ast.Name))
+            load = load or sys_path(node.func) or any(sys_path(arg) for arg in node.args)
+        elif isinstance(node, (ast.Assign, ast.AnnAssign, ast.AugAssign)):
+            targets = node.targets if isinstance(node, ast.Assign) else [node.target]
+            load = any(sys_path(target) for target in targets)
+            load = load or isinstance(node.value, (ast.Attribute, ast.Subscript)) and sys_path(node.value)
+        elif isinstance(node, ast.ImportFrom):
+            load = (node.module in ("runpy", "importlib", "importlib.util", "importlib.machinery")
+                    or node.module == "sys" and any(alias.name == "path" for alias in node.names))
+        else:
+            continue
+        if load:
+            expression = ast.unparse(node)
+            if expression in allowed:
+                allowed.remove(expression)
+            else:
+                errors.append(f"{path}:{node.lineno}: unreviewed in-process load or module path (ADR-0178)")
+
+
+def check_checkout_loads(errors, root):
+    command = ["git", "-C", root, "ls-files", "-z", "--", "harness"]
+    try:
+        listed = subprocess.check_output(command)
+    except (OSError, subprocess.CalledProcessError) as error:
+        raise CannotCheck("cannot list harness sources") from error
+    for path in sorted(set(os.fsdecode(listed).split("\0")) - {""}):
+        if path.startswith("harness/tests/") or os.path.splitext(path)[1] not in ("", ".py"):
+            continue
+        source = regular_text(root, path)
+        first = source.split("\n", 1)[0]
+        if path.endswith(".py") or first.startswith("#!") and "python" in first:
+            check_checkout_source(errors, path, source)
+
 # Direct commands, shebangs, shell strings and the executable in an argument list.
 NODE_CALL = re.compile(
     r"""(?:^[ \t]*[@+\-]*[ \t]*|\#![^\n]*?[/\s]|(?:[;|]|&&|\$\()\s*|=[ \t]*|"""
@@ -773,6 +860,7 @@ def main(argv):
         check_memos(errors, ROOT)
         check_old_rule_files(errors, ROOT)
         check_varying_lists(errors, ROOT)
+        check_checkout_loads(errors, ROOT)
     except CannotCheck as error:
         print("lint-integrity: cannot check: %s" % error)
         return 2
@@ -793,6 +881,26 @@ class SelfTest(unittest.TestCase):
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, "w") as f:
             f.write(text)
+
+    def test_checkout_loads_reject_new_in_process_loads(self):
+        for source in ("runpy.run_path(worktree / 'tools/check')",
+                       "importlib.util.spec_from_file_location('judge', worktree / 'judge.py')",
+                       "exec(worktree_script)", "sys.path.insert(0, str(worktree / 'harness'))",
+                       "import sys as system\nsystem.path += [other_checkout]",
+                       "search = sys.path\nsearch.insert(0, other_checkout)",
+                       "from runpy import run_path as load"):
+            with self.subTest(source=source):
+                errors = []
+                check_checkout_source(errors, "harness/new-judge", source)
+                self.assertEqual(len(errors), 1)
+                self.assertTrue(errors[0].endswith("unreviewed in-process load or module path (ADR-0178)"))
+
+    def test_checkout_loads_do_not_allow_an_extra_copy_of_an_audited_call(self):
+        errors = []
+        path = "harness/preland-lints"
+        source = "runpy.run_path(regular(root / 'harness/land'))"
+        check_checkout_source(errors, path, source + "\n" + source)
+        self.assertEqual(errors, [f"{path}:2: unreviewed in-process load or module path (ADR-0178)"])
 
     def docs(self, module, *names, conformances=()):
         symbols = [{"name": n, "kind": "method"} for n in names] + [{"name": c, "kind": "conformance"} for c in conformances]

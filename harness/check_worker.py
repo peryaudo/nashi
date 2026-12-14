@@ -1,0 +1,198 @@
+# SPDX-License-Identifier: Apache-2.0
+"""Checkout-local check worker and client. See preland-lints.md, worker protocol version 1."""
+from contextlib import redirect_stderr, redirect_stdout
+import io
+import json
+import os
+from pathlib import Path
+import re
+import runpy
+import shlex
+import subprocess
+import sys
+import traceback
+
+VERSION = 1
+SCRIPT = r"(?:tools|harness|\.claude/hooks|harness/git-hooks)/[\w.+-]+"
+MODULE = r"[A-Za-z][A-Za-z0-9_]*"
+SMOKE = r" --smoke conformance/SMOKE\.txt"
+PROBES = rf"tools/conform(?:{SMOKE}| --changed {MODULE}(?:,{MODULE})*(?:{SMOKE})?(?: --area {MODULE}/{MODULE})?)"
+
+
+class Unavailable(Exception):
+    pass
+
+
+class UnknownCommand(ValueError):
+    pass
+
+
+def regular(name):
+    path = Path(name)
+    if path.parent.is_symlink() or path.is_symlink() or not path.is_file():
+        raise ValueError(f"{name} is missing or not a regular file")
+    return str(path)
+
+
+def preland(check):
+    commands = check.get("PRELAND_LINTS", ())
+    if len(commands) != 3 or any(check.get("LINT", ()).count(c) != 1 for c in commands):
+        raise ValueError("missing or duplicate pre-landing lint in tools/check")
+    programs = [shlex.split(command) for command in commands]
+    if any(not args or not re.fullmatch(r"(?:tools|harness)/[\w.+-]+", args[0]) for args in programs):
+        raise ValueError("invalid lint program in tools/check")
+    if len({regular(args[0]) for args in programs}) != 3:
+        raise ValueError("invalid or duplicate lint program in tools/check")
+    regular("harness/limited")
+    results = check["phase"]("lint", commands, {})
+    if [command for command, _, _ in results] != list(commands):
+        raise ValueError("lint results do not match the requested commands")
+    return results
+
+
+def script_lint(command, lines):
+    # tools/check reports a mode check under the script's name. Never execute that script.
+    return (re.fullmatch(SCRIPT, command) and
+            lines == [f"lint: {command} has a shebang but is not executable"])
+
+
+def validate(commands, check):
+    # A diagnostic in a report must never become an arbitrary shell command.
+    fixed = {check["BUILD"], check["SUITES"], check["API_USAGE"],
+             *check["LINT"], *check["TOOL_TESTS"], *check["TOOLCHAIN_TESTS"]}
+    for command, lines in commands.items():
+        if command in fixed or re.fullmatch(PROBES, command) or script_lint(command, lines):
+            continue
+        if not any(command.startswith(prefix) and re.fullmatch(SCRIPT, command[len(prefix):])
+                   for prefix in (check["PYTHON_CHECK"], check["BASH_CHECK"])):
+            raise UnknownCommand("unknown check command")
+
+
+def replay(commands, check, main=False):
+    from checkout_env import checkout_env
+
+    tree = Path.cwd()
+    # Match the toolchain and module cache of the check in each checkout.
+    path = subprocess.check_output(["bash", "-c", '. harness/env.sh && printf %s "$PATH"'],
+                                   cwd=tree, stderr=subprocess.PIPE, text=True)
+    if not path or "\n" in path:
+        raise Unavailable("could not set the check environment")
+    env = checkout_env(tree, dict(os.environ, PATH=path))
+    results = []
+    build = check["BUILD"]
+    if main:
+        built = check["step"](build, tree, env)
+        if built[1]:
+            raise Unavailable("main build failed")
+    for command, lines in commands.items():
+        if main and command == build:
+            results.append(built)
+            continue
+        if script_lint(command, lines):
+            path = tree / command
+            if path.is_file() and not os.access(path, os.X_OK):
+                with path.open("rb") as stream:
+                    if stream.read(2) == b"#!":
+                        results.append((command, 1, lines[0]))
+                        continue
+            results.append((command, 0, ""))
+            continue
+        result = check["step"](command, tree, env)
+        code = result[1]
+        # Build and shell syntax failures have their own exit statuses.
+        if code not in (0, 1) and not (command == build and code == 3 or
+                                       command.startswith(check["BASH_CHECK"]) and code == 2):
+            raise Unavailable(f"command replay exited {code}")
+        results.append(result)
+    return results
+
+
+def unique_fields(pairs):
+    fields = dict(pairs)
+    if len(fields) != len(pairs):
+        raise ValueError("duplicate answer field")
+    return fields
+
+
+def read_answer(answer, mode, commands):
+    if (not isinstance(answer, dict) or type(answer.get("version")) is not int
+            or answer["version"] != VERSION):
+        raise ValueError("invalid answer version")
+    if set(answer) == {"version", "status", "reason"}:
+        status, reason = answer["status"], answer["reason"]
+        valid = ("error", "load-error") if mode == "preland" else ("error", "load-error", "unknown-command")
+        if status in valid and isinstance(reason, str) and reason.strip() and "\0" not in reason:
+            return status, reason
+    elif set(answer) == {"version", "status", "results"} and answer["status"] == "results":
+        results = answer["results"]
+        if isinstance(results, list) and all(
+                isinstance(row, list) and len(row) == 3
+                and isinstance(row[0], str) and row[0].strip() and len(row[0].splitlines()) == 1
+                and row[0] == row[0].strip() and "\0" not in row[0]
+                and type(row[1]) is int and -255 <= row[1] <= 255
+                and isinstance(row[2], str) and "\0" not in row[2] for row in results):
+            names = [row[0] for row in results]
+            if len(names) == len(set(names)) and (
+                    len(names) == 3 if mode == "preland" else names == list(commands)):
+                return "results", results
+    raise ValueError("invalid answer fields")
+
+
+def worker(tree, mode, commands=None):
+    from checkout_env import checkout_env
+
+    script = regular(tree / "harness/check_worker.py")
+    env = checkout_env(tree)
+    env.pop("PYTHONPATH", None)
+    env.pop("PYTHONHOME", None)
+    try:
+        done = subprocess.run([sys.executable, "-I", "-S", "-B", script, mode], cwd=tree, env=env,
+                              input=json.dumps(commands), capture_output=True, text=True, encoding="utf-8")
+    except UnicodeError as error:
+        raise Unavailable("non-UTF-8 check worker output") from error
+    if done.returncode or done.stderr:
+        raise Unavailable(f"check worker process failed (exit {done.returncode})")
+    try:
+        line, = done.stdout.splitlines()
+        answer = json.loads(line, object_pairs_hook=unique_fields)
+        return read_answer(answer, mode, commands)
+    except (ValueError, TypeError) as error:
+        raise Unavailable("invalid check worker answer") from error
+
+
+def run(mode, commands):
+    tree = Path(__file__).resolve().parent.parent
+    if tree != Path.cwd() or any((tree / name).is_symlink() or not (tree / name).is_dir()
+                                for name in ("harness", "tools")):
+        raise ValueError("invalid check worker checkout")
+    sys.path[:0] = [str(tree / name) for name in ("harness", "tools")]
+    path = regular("tools/check")
+    load_output = io.StringIO()
+    with redirect_stdout(load_output), redirect_stderr(load_output):
+        try:
+            check = runpy.run_path(path)
+        except (Exception, SystemExit):
+            return {"status": "load-error", "reason": load_output.getvalue() + traceback.format_exc()}
+    if mode == "preland":
+        if commands is not None:
+            raise ValueError("invalid pre-landing lint request")
+        return {"status": "results", "results": preland(check)}
+    if (not isinstance(commands, dict) or not commands
+            or any(not name or not isinstance(lines, list) or any(not isinstance(line, str) for line in lines)
+                   for name, lines in commands.items())):
+        raise ValueError("invalid replay request")
+    validate(commands, check)
+    return {"status": "results", "results": replay(commands, check, main=mode == "main")}
+
+
+if __name__ == "__main__":
+    try:
+        mode, = sys.argv[1:]
+        if mode not in ("preland", "item", "main"):
+            raise ValueError("invalid check worker mode")
+        answer = run(mode, json.load(sys.stdin, object_pairs_hook=unique_fields))
+    except UnknownCommand as error:
+        answer = {"status": "unknown-command", "reason": str(error)}
+    except (Unavailable, OSError, ValueError, TypeError, KeyError, subprocess.CalledProcessError) as error:
+        answer = {"status": "error", "reason": str(error)}
+    print(json.dumps(dict(version=VERSION, **answer)))

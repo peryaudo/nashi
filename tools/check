@@ -19,7 +19,7 @@ import subprocess
 import sys
 import time
 
-WT = subprocess.check_output(["git", "rev-parse", "--show-toplevel"], text=True).strip()
+WT = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.join(WT, "harness"))
 from check_details import CUT, details, public_output
@@ -33,7 +33,7 @@ SUITES = "conformance/ProbeKit/check-suites " + " ".join(TEST_SUITES)
 API_USAGE = "tools/api-usage/run --check docs/api-usage.md"
 PYTHON_CHECK = """python3 -B -c 'import sys; compile(open(sys.argv[1]).read(), sys.argv[1], "exec")' """
 BASH_CHECK = "bash -n "
-# harness/preland-lints uses these commands and phase() from the rebased worktree.
+# The checkout-local worker uses these commands and phase() for harness/preland-lints.
 INTEGRITY, LICENSE, SIMILARITY = PRELAND_LINTS = ("tools/lint-integrity", "tools/license-check", "tools/thirdparty-similarity")
 LINT = ["harness/adr-purpose", "tools/claudemd-check", INTEGRITY, LICENSE, "tools/hook-test", "tools/gen-registry --check",
         "tools/conform --target-areas", "tools/conform --goldens", "tools/clone-apps --check", "tools/readme-check",
