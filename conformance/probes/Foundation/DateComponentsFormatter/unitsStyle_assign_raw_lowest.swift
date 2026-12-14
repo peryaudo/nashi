@@ -2,13 +2,14 @@
 import Foundation
 import ProbeKit
 
-func probe_Foundation_DateComponentsFormatter_interval_infinity(_ r: Recorder) {
+func probe_Foundation_DateComponentsFormatter_unitsStyle_assign_raw_lowest(_ r: Recorder) {
     var calendar = Calendar(identifier: .gregorian)
     calendar.locale = Locale(identifier: "en_US")
     calendar.timeZone = TimeZone(identifier: "GMT")!
     let f = DateComponentsFormatter()
     f.calendar = calendar
-    f.unitsStyle = .abbreviated
     f.allowedUnits = [.hour, .minute, .second]
-    r.record("text", f.string(from: TimeInterval.infinity))
+    f.unitsStyle = DateComponentsFormatter.UnitsStyle(rawValue: 0)!
+    r.record("raw", f.unitsStyle.rawValue)
+    r.record("text", f.string(from: TimeInterval(3725)))
 }

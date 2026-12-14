@@ -224,19 +224,18 @@ the four-unit lists in French, German and Japanese. The implementation uses the 
 data (ADR-0041) for numbers, spell-out, unit patterns and list joining, with duration-specific
 adjustments where the recorded output differs.
 
-## Open items with probes awaiting the oracle
+## Open items not yet written up
 
-No golden exists yet for the probes of this table; nothing in it is an observed answer. The
-middle column says what in the recorded values tells the open answers apart.
+The answers of this table are not in the table above yet; their public goldens
+are the record. The middle column says what in the recorded values
+tells the open answers apart.
 
 | Item | What tells the answers apart | Public probes |
 |---|---|---|
 | U24, collapse thresholds | Every text over a whole range, one second or one unit apart: the inputs where the text changes from the two-unit form to the single-unit form and back are the thresholds, for leading values of one, two and ten. `hour_second` leaves minutes out; `components` uses the `DateComponents` overload. | `collapses_sweep_minute_second`, `collapses_sweep_minute_second_ten`, `collapses_sweep_hour_minute`, `collapses_sweep_day_hour`, `collapses_sweep_month_day`, `collapses_sweep_hour_second`, `collapses_sweep_year_month`, `collapses_sweep_components_minute_second` |
-| U25, omitted against zero components | The same amount with the trailing, leading or all smaller fields omitted and set to 0: equal texts mean omission is zero, different ones that the implicit mask follows the fields given. The gap case omits the minute between hour and second. | `positional_implicit_omitted_second`, `positional_implicit_omitted_minute`, `positional_implicit_omitted_leading`, `positional_implicit_gap_components`, `positional_explicit_omitted_second`, `abbreviated_implicit_omitted_zero`, `pad_implicit_omitted_zero`, `pad_positional_omitted_zero` |
+| U25, omitted against zero components | The same amount with the trailing, leading or all smaller fields omitted and set to 0: equal texts mean omission is zero, different ones that the implicit mask follows the fields given. The gap cases set hour and second and either set the minute to 0 or use another style; the positional form without the minute ends the process (below). | `positional_implicit_omitted_second`, `positional_implicit_omitted_minute`, `positional_implicit_omitted_leading`, `positional_implicit_gap_minute_zero`, `abbreviated_implicit_gap_components`, `positional_explicit_omitted_second`, `abbreviated_implicit_omitted_zero`, `pad_implicit_omitted_zero`, `pad_positional_omitted_zero` |
 | U26, phrase wording and calendar locale | Calendar locales whose language is not the host process's: an English wrapper follows the process, a translated one the calendar. The three overloads, an unset calendar locale, and a components calendar with a third locale are separate. | `phrases_overloads_fr_FR`, `phrases_overloads_ar_SA`, `phrases_overloads_zh_Hans_CN`, `phrases_calendar_locale_unset`, `phrases_components_calendar_locale` |
-| U27, non-finite intervals | [sti] requires a finite value. Nil, a text, or the end of the process, one call per probe. | `interval_nan`, `interval_infinity`, `interval_negative_infinity` |
 | U28, far out-of-range input | Nil, a text (exact, clamped or wrapped digits), or the end of the process. | `interval_large_1e12`, `interval_large_negative_1e12`, `interval_large_1e18`, `interval_greatest_finite`, `fromTo_distant_past_future`, `components_large_seconds`, `components_large_years` |
-| U29, unnamed units styles | U1 gives a value for raw -1, 6 and 100. The text for 3725 seconds names which named style, if any, each behaves as. | `unitsStyle_unnamed_minus_one`, `unitsStyle_unnamed_six`, `unitsStyle_unnamed_hundred` |
 | U30, keyed archive contents | The key names of the formatter's own archived object and the property list element of each value (an object value is only named a reference), for default and configured instances. They decide whether an archive of one platform can be read on the other. | `archive_keys_defaults`, `archive_keys_configured` |
 
 ## Not probed
@@ -278,6 +277,26 @@ them in the abbreviated style. `positional_gap_unformatted` stops one step short
 assigned to a positional formatter and read back, with no `string` call. Other styles with gapped
 sets return: `allowedUnits_non_adjacent_abbreviated`. Not observed: whether `string(from:to:)`
 raises under the same precondition.
+
+Oracle job 001797208683530-bc53294d: further calls ended the process. Each receiver is a new
+formatter, `calendar` Gregorian, `en_US`, GMT. These answer U27 and U29 and part of U25. The
+probes that made the calls are discarded.
+
+- `string(from: TimeInterval)` with `TimeInterval.nan`, `.infinity` or `-.infinity`, style
+  abbreviated, allowed units hour, minute, second: `NSInternalInconsistencyException`
+  ("isfinite(timeInterval) && !isnan(timeInterval)"). Precondition: the interval is not finite,
+  as [sti] requires. One step short, at the nearest inputs: `interval_greatest_finite` and
+  `interval_negative_greatest_finite`.
+- The `unitsStyle` setter with `UnitsStyle(rawValue:)` of -1, 6 or 100, allowed units hour,
+  minute, second: `NSInternalInconsistencyException` naming the six styles as the valid values.
+  Precondition: the value is none of the six named styles. Making the value without assigning it
+  returns (`unitsStyle_init_rawValue_range`); the nearest named raw values assign and format
+  (`unitsStyle_assign_raw_lowest`, `unitsStyle_assign_raw_highest`).
+- `string(from: DateComponents(hour: 1, second: 5))`, style positional, `allowedUnits` never
+  assigned (empty): the "positional units with gaps" `NSInvalidArgumentException` above.
+  Precondition: that of the gapped mask above, extended to an empty mask whose units in effect
+  skip one; that the fields set in the components are those units is inferred from this call.
+  Nearest inputs: `positional_implicit_gap_minute_zero`, `abbreviated_implicit_gap_components`.
 
 ## Implementation
 

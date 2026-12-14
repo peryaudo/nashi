@@ -2,13 +2,13 @@
 import Foundation
 import ProbeKit
 
-func probe_Foundation_DateComponentsFormatter_interval_nan_positional(_ r: Recorder) {
+func probe_Foundation_DateComponentsFormatter_interval_negative_huge_minute_second(_ r: Recorder) {
     var calendar = Calendar(identifier: .gregorian)
     calendar.locale = Locale(identifier: "en_US")
     calendar.timeZone = TimeZone(identifier: "GMT")!
     let f = DateComponentsFormatter()
     f.calendar = calendar
-    f.unitsStyle = .positional
-    f.allowedUnits = [.hour, .minute, .second]
-    r.record("text", f.string(from: TimeInterval.nan))
+    f.unitsStyle = .abbreviated
+    f.allowedUnits = [.minute, .second]
+    r.record("text", f.string(from: TimeInterval(-1.0e300)))
 }
