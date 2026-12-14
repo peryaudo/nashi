@@ -459,15 +459,29 @@ Probe names below refer to the public goldens for this area.
   cross-site pairs under the tested public and private suffixes. The tested
   distinct IPv4 addresses sharing their last two components and the tested
   single-label request host with a document host ending in that label are accepted.
-  Both IPv6 pairs fail the `.always` control, so these cases do not establish
-  the main-document policy for IPv6.
+  Both bracketed IPv6 cookie domains fail the `.always` control.
+- `s_main_document_wildcard` and `s_main_document_exception` accept the tested
+  same-site document and refuse the other-site document. All four `.always`
+  controls accept. `s_main_document_suffix_host` accepts only the exact document
+  host when the request host is `k12.ca.us`. Both the child host and the other
+  host are refused under the restricted policy, and all three `.always` controls
+  accept.
+- In `s_main_document_ipv6`, explicit bare domains, origin-derived domains and
+  cookies parsed without a Domain attribute all give bare IPv6 cookie domains
+  and pass the `.always` controls. Explicit bracketed domains retain the brackets
+  and fail every `.always` control. The restricted policy accepts the same literal
+  and refuses the different literal for all three addresses tested. It refuses
+  alternate spellings of the documentation and loopback addresses and accepts
+  the alternate hexadecimal spelling of the IPv4-mapped address.
 - Apple's pages for [AP] and [SetN] say only that the main document's domain decides
-  acceptance and leave "domain" undefined. Nashi uses the request host's registrable
-  domain from libpsl (ADR-0180), including private suffixes, and falls back to the
-  request host when libpsl returns none. It tests whether the document host ends in
+  acceptance and leave "domain" undefined. Nashi first checks for an exact host
+  match. For IPv6 it also compares the embedded IPv4 addresses of mapped literals.
+  For DNS hosts it uses libpsl (ADR-0180) to find the request host's registrable
+  domain, including private suffixes. It tests whether the document host ends in
   that string, allowing a match within a label as observed by
-  `s_main_document_host_relationship`. Libpsl's implicit wildcard provides a
-  two-component suffix for the tested IPv4 addresses.
+  `s_main_document_host_relationship`. Without a registrable domain, Nashi uses
+  suffix matching only for single-label request hosts. Libpsl's implicit wildcard
+  provides a two-component suffix for the tested IPv4 addresses.
 
 ## Not probed
 
@@ -481,20 +495,10 @@ Probe names below refer to the public goldens for this area.
   The settled counts for these inputs are recorded in `n_batch_settled`.
 - Accept-policy notifications originating in another process [NPol].
 
-## Pending oracle observations
-
-- `s_main_document_wildcard` compares documents under the same and different
-  registrable domains beneath one wildcard suffix. `s_main_document_exception`
-  compares siblings below the exception with a document outside it.
-  `s_main_document_suffix_host` uses a multi-label suffix as the request host
-  and compares the exact host, a child host, and a different host sharing its
-  last two labels. Each comparison records the `.always` control.
-- `s_main_document_ipv6` tries bare and bracketed cookie domains, origin-derived
-  domains, and cookies parsed from responses without a Domain attribute. It uses
-  documentation, loopback, and IPv4-mapped IPv6 addresses. For each candidate it
-  compares the same literal, an alternate spelling of the same address, and a
-  different address, recording the restricted policy only if the corresponding
-  `.always` control stores the cookie.
+- With `.always` acceptance as a control, compare a mapped IPv6 request to a
+  document with the corresponding bare IPv4 address, and compare scoped IPv6
+  literals whose zone identifiers differ. The implementation compares address
+  bytes only when both hosts parse as IPv4-mapped IPv6 literals.
 
 ## Probes
 

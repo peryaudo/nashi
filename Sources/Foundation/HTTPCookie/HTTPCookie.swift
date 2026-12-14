@@ -3,6 +3,7 @@
 import CNashiPSL
 import ObjectiveC
 import FoundationEssentials
+import Glibc
 
 public struct HTTPCookiePropertyKey: RawRepresentable, Hashable, Sendable {
     public init(_ rawValue: String) { self.init(rawValue: rawValue) }
@@ -379,13 +380,29 @@ open class HTTPCookieStorage: NSObject {
         }
     }
 
+    private static func mappedIPv4Address(_ host: String) -> UInt32? {
+        var address = in6_addr()
+        guard inet_pton(AF_INET6, host, &address) == 1 else { return nil }
+        return withUnsafeBytes(of: address) { bytes in
+            guard bytes.prefix(10).allSatisfy({ $0 == 0 }), bytes[10] == 0xff, bytes[11] == 0xff else {
+                return nil
+            }
+            return bytes.loadUnaligned(fromByteOffset: 12, as: UInt32.self)
+        }
+    }
+
     private static func matchesMainDocument(host documentHost: String, requestHost: String) -> Bool {
         if documentHost == requestHost { return true }
         guard !requestHost.isEmpty else { return false }
-        let site = requestHost.withCString { host in
-            psl_registrable_domain(psl_builtin(), host).map { String(cString: $0) } ?? requestHost
+        if requestHost.contains(":") {
+            guard let requestAddress = mappedIPv4Address(requestHost) else { return false }
+            return mappedIPv4Address(documentHost) == requestAddress
         }
-        return documentHost.hasSuffix(site)
+        let site = requestHost.withCString { host in
+            psl_registrable_domain(psl_builtin(), host).map { String(cString: $0) }
+        }
+        if let site { return documentHost.hasSuffix(site) }
+        return !requestHost.contains(".") && documentHost.hasSuffix(requestHost)
     }
 
     @objc(setCookies:forURL:mainDocumentURL:)
