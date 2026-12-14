@@ -688,19 +688,20 @@ check(Array("\u{9C7}\u{9BE}".precomposedStringWithCanonicalMapping.utf16) == [0x
 check("\u{308}n\u{303}\u{323}\u{1F600}".data(using: .ascii, allowLossyConversion: true) == Data([0xFF, 0x6E, 0xFF, 0xFF, 0xFF]),
       "lossy ASCII keeps the base and replaces each mark and supplementary scalar once")
 
-// swift-foundation rejects scalars outside ISO Latin 1 even in lossy mode.
+// The vendored ISO Latin 1 and Mac Roman encoders reject unrepresentable
+// scalars in both modes. ICU Windows-1252 uses its substitution byte in lossy mode.
 for text in ["Xq\u{301}Z", "q\u{323}", "e\u{301}"] {
-    check(text.data(using: .isoLatin1, allowLossyConversion: true) == nil, "ISO Latin 1 rejects \(text)")
+    for encoding: String.Encoding in [.isoLatin1, .macOSRoman] {
+        check(text.data(using: encoding, allowLossyConversion: true) == nil,
+              "lossy conversion rejects \(text) in \(encoding)")
+    }
 }
-// ICU substitutes a byte for each unmappable mark and preserves the base.
-for (encoding, substitution) in [(String.Encoding.windowsCP1252, UInt8(0x1A)), (.macOSRoman, 0x3F)] {
-    check("Xq\u{301}Z".data(using: encoding, allowLossyConversion: true) == Data([0x58, 0x71, substitution, 0x5A]),
-          "lossy conversion of a base and Latin mark in \(encoding)")
-    check("q\u{323}".data(using: encoding, allowLossyConversion: true) == Data([0x71, substitution]),
-          "lossy conversion of an unrelated mark in \(encoding)")
-    check("e\u{301}".data(using: encoding, allowLossyConversion: true) == Data([0x65, substitution]),
-          "lossy conversion of decomposed text in \(encoding)")
-}
+check("Xq\u{301}Z".data(using: .windowsCP1252, allowLossyConversion: true) == Data([0x58, 0x71, 0x1A, 0x5A]),
+      "lossy Windows-1252 conversion preserves a base and substitutes a Latin mark")
+check("q\u{323}".data(using: .windowsCP1252, allowLossyConversion: true) == Data([0x71, 0x1A]),
+      "lossy Windows-1252 conversion substitutes an unrelated mark")
+check("e\u{301}".data(using: .windowsCP1252, allowLossyConversion: true) == Data([0x65, 0x1A]),
+      "lossy Windows-1252 conversion substitutes a decomposed mark")
 for encoding: String.Encoding in [.isoLatin1, .windowsCP1252, .macOSRoman] {
     check("Xq\u{301}Z".data(using: encoding) == nil, "strict conversion of unencodable text in \(encoding)")
 }
