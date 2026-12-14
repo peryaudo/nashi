@@ -6,6 +6,7 @@ Things Nashi does not do, with the reason. Entries are added by the decision rul
 |---|---|---|
 | HEIC / HEVC image decoding | Patent-royalty codec; never bundled. Available only as an optional external library when one is installed (PROMPT.md §2.3a, ADR-0012); absent otherwise. Not yet implemented. | 2026-11-23 |
 | `String.LocalizationValue.StringInterpolation` interpolation members (`appendInterpolation` overloads) | developer.apple.com has no page for the type or its members (the type is only named in the declaration of `LocalizedStringResource.init(stringInterpolation:)`), and swift-foundation does not declare it; Nashi declares only the `StringInterpolationProtocol` requirements, so `String(localized: "…\(x)…")` does not compile until an oracle-backed source specifies the overloads and the keys they make (docs/spec/Foundation/LocalizedStrings.md). | 2026-12-14 |
+| `Foundation/LocalizedStrings/resource_properties` and `resource_coding` | The goldens compare an absolute simulator installation URL, and the coding golden includes an iOS sandbox extension token. Nashi returns the running process's bundle URL. These comparisons need portable oracle observations. | 2026-12-14 |
 
 ## Foundation (baseline areas, before M4)
 
