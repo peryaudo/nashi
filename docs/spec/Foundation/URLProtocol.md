@@ -211,6 +211,22 @@ Storage policy (D-policy and its case pages)
   effective preferences are `[ja-JP, en-GB]`. List length alone cannot explain these answers.
   The probes do not distinguish state retained across requests from another source of the
   French header.
+  Three follow-up probes record the effective preferences immediately before canonicalization
+  and the raw Accept-Language header afterward. Request each public probe ID in its own
+  oracle job before any area-wide request. The area-wide job batches uncached probes into
+  one process and can cache results from a process with earlier canonicalizations.
+
+  - `Foundation/URLProtocol/canonical_accept_language_fresh_ja_pair` sets `[ja-JP, en-GB]`.
+  - `Foundation/URLProtocol/canonical_accept_language_fresh_ja_single` sets `[ja-JP]`.
+  - `Foundation/URLProtocol/canonical_accept_language_switch_fr_to_ja` makes two calls in
+    one process, first with `[fr-CA, en-GB]` and then with `[ja-JP, en-GB]`. Both calls
+    canonicalize newly constructed requests for the same URL.
+
+  Compare the two fresh-process headers to test the effect of the second preference.
+  Compare the Japanese pair's fresh-process header with the second header from the switch
+  probe to test whether prior French canonicalization affects the result. These results
+  are pending.
+
   The target uses the standard `UserDefaults` volatile argument domain's `AppleLanguages`
   override for `Locale.preferredLanguages`. This lets the explicit-list probes use the
   same preference fixture as the simulator.
@@ -312,10 +328,9 @@ Additional direct-call cases remain unprobed.
   preferred language and adds its primary subtag at weight 0.9 for a compound tag. This follows
   the form observed for `canonical_accept_language_short`. When the preferred list is empty,
   canonicalization leaves the header absent. The oracle sometimes reduces `ja-JP` to `ja`, and
-  the short Japanese-first probe records a French header. A fresh-process call for each
-  preference list and a sequence that changes preferences between two calls in the same
-  process would test whether the process's earlier requests affect the header. Script tags and
-  additional regional tags are needed to determine when the exact tag is kept.
+  the short Japanese-first probe records a French header. The follow-up probes in U3 test
+  the effect of an earlier canonicalization. Script tags and additional regional tags are
+  needed to determine when the exact tag is kept.
 - Base canonicalization of a request with a custom scheme. The implementation applies the
   observed defaults only to HTTP and HTTPS.
 - Base cache equivalence for nil URLs and escapes in paths, queries or hosts. Normalization is
