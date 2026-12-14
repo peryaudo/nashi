@@ -301,14 +301,15 @@ answer that file, the URL is a file URL whose `path` equals the path form and st
   is distinct from both the main bundle and the Foundation bundle [G:class_bundle_anycancellable].
   The paths of the `NSObject` and `NSString` bundles are distinct and neither encloses the other
   [G:class_bundle_nsobject_path].
-- A-C9 The class bundle for `UIView.self` has identifier `com.apple.UIKitCore`
-  [G:class_bundle_uikit_identifier].
-
   On the Nashi target, a flat Swift framework library exports
   `_NashiBundleMetadata_<library>`, where `<library>` is the name between `lib` and `.so`.
   The function returns a static, NUL-terminated UTF-8 framework name with an optional
   identifier on the next line. A native library can instead install a framework directory
   adjacent to its image under the image file name plus `.framework`, including as a symlink.
+- A-C9 The class bundle for `UIView.self` has identifier `com.apple.UIKitCore`
+  [G:class_bundle_uikit_identifier]. Its probe imports UIKit and names `UIView`, which Nashi's
+  UIKit declares only in M5; until then the probe does not compile on the target (see
+  `docs/known-gaps.md`).
 
 ### Paths
 
