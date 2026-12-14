@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSItemProvider/contents_identifiers_source_files",
+  "records": [
+    {
+      "key": "sample.c",
+      "kind": "value",
+      "value": ["public.c-source", "public.file-url", "public.url"]
+    },
+    {
+      "key": "sample.CPP",
+      "kind": "value",
+      "value": ["public.c-plus-plus-source", "public.file-url", "public.url"]
+    },
+    {
+      "key": "sample.mm",
+      "kind": "value",
+      "value": ["public.objective-c-plus-plus-source", "public.file-url", "public.url"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d036553e768542eee6bda3b266a951743fcf47e3bec72b8b63695b2fedc5f14d"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSItemProvider/alternate_source_code_conformance",
+  "records": [
+    {
+      "key": "public.source-code",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "public.plain-text",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "public.text",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "public.audio",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2edb000de8435341e0ade9e8890810423f5ee5ebf3bbbb11f277f992664dcc52"
+}
