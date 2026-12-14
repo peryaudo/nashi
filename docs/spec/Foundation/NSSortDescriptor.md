@@ -220,7 +220,9 @@ These observations come from the public goldens for this area.
   `explicit_coding_absent`).
   In the tested descending `"name"` archive, `NSAscending` and `NSReverseNullOrder`
   are false booleans, and `NSKey` and `NSSelector` are object references. The object table
-  contains the strings `$null`, `name` and `caseInsensitiveCompare:` (`secure_archive_field_forms`).
+  contains the strings `$null`, `name` and `caseInsensitiveCompare:` (`secure_archive_field_forms`,
+  oracle golden refreshed in `04313e847`). The probe uses XML property-list serialization of
+  each numeric field to distinguish a boolean from a numeric zero or one.
 - U17. Insecurely decoded and freshly made descriptors can evaluate immediately.
   Securely decoded descriptors can compare and sort after `allowEvaluation()`, and
   repeating that call on a fresh descriptor leaves comparison unchanged
