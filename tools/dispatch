@@ -45,7 +45,8 @@ A tick (every NASHI_DISPATCH_TICK_S seconds, default 20):
     with all waiting results and stuck lines. The interval runs from the last review start,
     or the first planning tick. A failed review is due again when the planner hold ends.
     When starved (no runnable items outside permanent holds), give it all waiting results and
-    stuck lines if results are waiting or BACKLOG.md changed since its last backlog pass.
+    stuck lines if results or new stuck lines are waiting. A change to BACKLOG.md since
+    its last backlog pass also starts it when no run is alive.
     Otherwise batch results with the stuck lines when the oldest result has waited three
     hours (NASHI_DISPATCH_PLANNER_BATCH_S). A runnable item waiting
     to retry still counts as work, a cancelled item does not. The failed planner hold still applies.
@@ -521,7 +522,7 @@ class Loop:
         starved = work_starved(work, holds)
         requests = [line for line in inbox if "request" in line]
         results = [line for line in inbox if "forPlanner" in line]
-        cause = planner_decision(self.memory, work, starved, bool(requests), results, now)
+        cause = planner_decision(self.memory, work, starved, bool(live), bool(requests), results, now)
         if cause in ("waiting-for-batch", "nothing-new"):
             return
         if cause == "request":
@@ -556,9 +557,11 @@ class Loop:
         if cause == "review":
             meta.update(review_started=now, review_since=since)
         pid = start(PLANNER, meta, ["bash", "-c", command], stdin=task)
-        if cause == "review":
-            review["started"] = now
-            review.pop("retry_since", None)
+        if cause != "request":
+            self.memory["planned_stuck"] = work["stuck"]
+            if cause == "review":
+                review["started"] = now
+                review.pop("retry_since", None)
             self.save()
         event("planner-started", pid=pid, cause=cause, requests=len(requests), results=len(results), starved=starved)
 
@@ -730,14 +733,17 @@ def work_starved(work, holds):
     return all(holds.get(item["id"], 0) >= FOREVER for item in work["runnable"])
 
 
-def planner_decision(memory, work, starved, requested, results, now):
+def planner_decision(memory, work, starved, runs_alive, requested, results, now):
     if requested:
         return "request"
     review_due = planner_review_due(memory)
     if review_due is not None and now >= review_due:
         return "review"
-    if starved and (results or memory.get("planned_at") != work["backlog_hash"]):
-        return "starved"
+    if starved:
+        new_stuck = set(work["stuck"]).difference(memory.get("planned_stuck", []))
+        idle_backlog_changed = not runs_alive and memory.get("planned_at") != work["backlog_hash"]
+        if results or new_stuck or idle_backlog_changed:
+            return "starved"
     due = planner_batch_due(results)
     if due is not None:
         return "batch" if now >= due else "waiting-for-batch"
@@ -1079,7 +1085,8 @@ def status(as_json):
     elif holds.get(PLANNER, 0) > now:
         decision = "held"
     else:
-        decision = planner_decision(memory, work, starved, any("request" in line for line in inbox), results, now)
+        decision = planner_decision(memory, work, starved, any(run["alive"] for run in running),
+                                    any("request" in line for line in inbox), results, now)
     answer = {
         "dispatcher": d,
         "load": read_json_text(tool("tools/load").stdout),

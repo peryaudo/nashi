@@ -4907,6 +4907,7 @@ class PlannerBatchTest(Scratch):
         self.commit_backlog()
         self.work = self.dispatcher.next_work()
         self.loop.memory["planned_at"] = self.work["backlog_hash"]
+        self.loop.memory["planned_stuck"] = list(self.work["stuck"])
         self.batch_age = self.dispatcher.PLANNER_BATCH_S
         self.now = 20000
 
@@ -5078,12 +5079,31 @@ class PlannerBatchTest(Scratch):
         self.loop = self.dispatcher.Loop()
         self.plan(idle=True).assert_not_called()
 
-    def test_starved_with_a_live_worker_starts_for_a_changed_backlog_without_results(self):
+    def test_starved_with_a_live_worker_ignores_a_landed_line_without_waiting_results(self):
         self.plan(idle=True).assert_not_called()
         Path(self.root, "BACKLOG.md").write_text(self.stuck + "\n")
         self.commit_backlog()
         self.work = self.dispatcher.next_work()
-        self.assert_plan(self.plan(idle=True), "starved")
+        self.assertEqual(self.work["runnable"], [])
+        self.assertEqual(self.loop.inbox(), [])
+        self.plan().assert_not_called()
+        self.assert_plan(self.plan(worker_running=False), "starved")
+
+    def test_starved_with_a_live_worker_starts_once_for_a_new_stuck_line(self):
+        self.plan(idle=True).assert_not_called()
+        self.stuck = LINE.replace("- [ ]", "- [!]").rstrip() + " -- stuck: blocked"
+        Path(self.root, "BACKLOG.md").write_text(self.stuck + "\n")
+        self.commit_backlog()
+        self.work = self.dispatcher.next_work()
+        self.assertEqual(self.work["runnable"], [])
+        self.assertEqual(self.loop.inbox(), [])
+        meta = self.assert_plan(self.plan(), "starved")
+        self.finish(meta, 0)
+        self.loop = self.dispatcher.Loop()
+        Path(self.root, "BACKLOG.md").write_text("# Backlog\n\n" + self.stuck + "\n")
+        self.commit_backlog()
+        self.work = self.dispatcher.next_work()
+        self.plan().assert_not_called()
 
     def test_status_shows_starvation_and_planner_decisions_with_a_live_worker(self):
         run = Path(self.dispatcher.RUNS, "worker")
