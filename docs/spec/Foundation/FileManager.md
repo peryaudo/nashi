@@ -307,41 +307,50 @@ add declarations through its `Info.plist` in either form of B24.
 `enumerator_url_package_metadata` records that adding `Contents/Info.plist`
 does not make a directory with an unknown extension a package.
 
-Both target entry points share the classification for the documented types, their five
-candidate extensions, and the plain-text control. The classifier uses the last extension,
-ignores case, and applies only to directories. Other nonempty extensions remain
-unimplemented pending a source for the system declarations. The target has no app bundle
-metadata.
+The rule for every directory, decided by the item `Foundation/FileManager` (its goal names it)
+and shared by `URLResourceValues.isPackage` and `.skipsPackageDescendants`:
 
-The package goldens settle only the extensions and items they name. They are
-not a registry: a list of extensions taken from them would be sized to probe
-inputs (R10) and would say nothing of an extension no probe asked. No added
-probe closes this, because extensions are not a bounded domain (R68); see
-"Not probed". A classification needs a source of type declarations that
-answers for any extension.
+1. Only a directory can be a package; a regular file, a link and a missing item are answered as
+   the U27 and U28 goldens record (never a package). A link is judged as the goldens of
+   `resource_values_symlink` show, not by its target.
+2. The last path extension of the directory, compared without regard to case, is looked up in
+   the set of extensions that a golden of this area records. Where a golden records it, the
+   answer is that golden's answer, for the entry point the golden observes. This holds also
+   where it contradicts "Documented package types" (the enumerator visits the children of a `framework`
+   directory and skips those of a `bundle` directory, see that section).
+3. An extension that is documented in the table above but has no golden would take the
+   documented answer; at present every documented extension has a golden, so this case is
+   empty.
+4. Any other extension, and no extension at all, is answered as the goldens answer for
+   extensions that are none (`txt` and the `.zzqpkg` controls of `enumerator_url_package_metadata`
+   and `resource_values_is_package_key`): not a package, children visited. This answer is
+   returned, never an unimplemented-operation trap.
 
-The two kinds of declaration differ in what is known of them. An app's own
-declarations have a documented source, the `Info.plist` entries of B24, so an
-implementation can read them once the target has the running app's bundle
-metadata; no probe of this area can check that reading on the oracle. For the
-system's declarations this memo knows of no list in the §2.1.4 sources that is
-complete beyond "Documented package types" above. Neither URL resource values nor
-package-skipping enumeration can therefore be completed for every directory from probes: where no sourced
-declaration decides an extension, the answer stays an unimplemented operation.
+The set in rule 2 is therefore exactly the extensions the goldens record as packages, and it
+grows only when an oracle run records another one. Rule 4 is a decision, not an observation: the
+simulator may declare package types for extensions that neither the documentation nor a golden
+names, and for such an extension Nashi answers differently from the simulator. That gap is
+recorded in `docs/known-gaps.md`. The target has no app bundle metadata, so an app's own
+declarations (B24) are not read; that is the second open input below.
+
+The package goldens settle only the extensions and items they name; extensions form no bounded
+domain (R68), so no added probe makes the set whole. The two kinds of declaration differ in what
+is known of them. An app's own declarations have a documented source, the `Info.plist` entries of
+B24, so an implementation can read them once the target has the running app's bundle metadata; no
+probe of this area can check that reading on the oracle. For the system's declarations this memo
+knows of no list in the §2.1.4 sources that is complete beyond "Documented package types" above.
 
 Three review findings on this area stay open, since no probe or golden of this area supplies
 what each asks for:
 
 | Finding | What it waits on |
 | --- | --- |
-| A classification that covers extensions beyond the sampled goldens | A §2.1.4 source of the system's type declarations that answers for any extension; none is known. A further suffix probe answers only for the extensions it names. |
+| Extensions beyond the documented list and the goldens | Rule 4 answers them; a §2.1.4 source of the system's type declarations that answers for any extension would replace it; none is known. A further suffix probe adds only the extensions it names to rule 2. |
 | Paired app builds with and without the `Info.plist` declaration | A `harness/` item that gives one oracle build the declaration (B24); this area can then add a public and a holdout probe comparing a declared with an undeclared extension. |
 | A relaunch between writing and reading a creation date | A `harness/` item that relaunches the oracle host between the two (see "Not probed"). |
 
 At `main` `f92c5468a` (checked 2026-12-13), `oracle/`, `harness/`, `tools/` and
 `BACKLOG.md` name neither a package type declaration key nor such a relaunch.
-The broad suffix probes still require a system source. Their goldens stand as oracle
-observations.
 
 `resource_values_is_package_no_extension_or_directory` records `false` for each
 extensionless directory, including the one with `Contents/Info.plist`, and for each
@@ -903,7 +912,8 @@ Links as the root of an enumerator
   that could be recorded whole (R68), so the full registry stays unverified whatever they
   record. An observation of a further extension settles that extension only. Settled by: a
   §2.1.4 source of type declarations that answers for any extension (see "Package
-  classification"); no added probe or golden of this area supplies one.
+  classification"); no added probe or golden of this area supplies one. Until then rule 4 of
+  "Package classification" answers such an extension as not a package.
   A further look on 2026-12-13 found no such source either. The Apple OSS vendored under
   `ThirdParty/swift-foundation` and `ThirdParty/swift-corelibs-foundation` holds no list of
   package types, and web searches for an Apple OSS set of system declarations and for a
