@@ -1,0 +1,1173 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/names_brief_locale_inventory_00",
+  "records": [
+    {
+      "key": "counts",
+      "kind": "value",
+      "value": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 99, 100, 101, 102, 103, 111, 1000000, 2000000]
+    },
+    {
+      "key": "localeIdentifiers",
+      "kind": "value",
+      "value": ["af", "ar_PS", "ber_Latn", "byn_ER", "cv_RU", "ee", "en_CL", "en_IL", "en_NL", "en_TR", "es_CA", "es_UY", "ff_Latn_GM", "fr_GA", "fur_IT", "haw_US", "io_001", "kde_TZ", "kpe", "lb", "mai_IN", "moh_CA", "nds_NL", "ny", "ps_AF", "rn", "sc_IT", "sl_SI", "st_LS", "th_TH", "ur", "wal", "zh_Hans"]
+    },
+    {
+      "key": "af/year",
+      "kind": "value",
+      "value": ["0 j.", "1 j.", "2 j.", "3 j.", "4 j.", "5 j.", "6 j.", "7 j.", "8 j.", "9 j.", "10 j.", "11 j.", "12 j.", "13 j.", "14 j.", "15 j.", "16 j.", "17 j.", "18 j.", "19 j.", "20 j.", "21 j.", "22 j.", "23 j.", "24 j.", "25 j.", "99 j.", "100 j.", "101 j.", "102 j.", "103 j.", "111 j.", "504 712 j.", "504 712 j."]
+    },
+    {
+      "key": "af/month",
+      "kind": "value",
+      "value": ["0 md.", "1 md.", "2 md.", "3 md.", "4 md.", "5 md.", "6 md.", "7 md.", "8 md.", "9 md.", "10 md.", "11 md.", "12 md.", "13 md.", "14 md.", "15 md.", "16 md.", "17 md.", "18 md.", "19 md.", "20 md.", "21 md.", "22 md.", "23 md.", "24 md.", "25 md.", "99 md.", "100 md.", "101 md.", "102 md.", "103 md.", "111 md.", "1 000 000 md.", "2 000 000 md."]
+    },
+    {
+      "key": "af/weekOfMonth",
+      "kind": "value",
+      "value": ["0 w.", "1 w.", "2 w.", "3 w.", "4 w.", "5 w.", "6 w.", "7 w.", "8 w.", "9 w.", "10 w.", "11 w.", "12 w.", "13 w.", "14 w.", "15 w.", "16 w.", "17 w.", "18 w.", "19 w.", "20 w.", "21 w.", "22 w.", "23 w.", "24 w.", "25 w.", "99 w.", "100 w.", "101 w.", "102 w.", "103 w.", "111 w.", "1 000 000 w.", "2 000 000 w."]
+    },
+    {
+      "key": "af/day",
+      "kind": "value",
+      "value": ["0 dae", "1 dag", "2 dae", "3 dae", "4 dae", "5 dae", "6 dae", "7 dae", "8 dae", "9 dae", "10 dae", "11 dae", "12 dae", "13 dae", "14 dae", "15 dae", "16 dae", "17 dae", "18 dae", "19 dae", "20 dae", "21 dae", "22 dae", "23 dae", "24 dae", "25 dae", "99 dae", "100 dae", "101 dae", "102 dae", "103 dae", "111 dae", "1 000 000 dae", "2 000 000 dae"]
+    },
+    {
+      "key": "af/hour",
+      "kind": "value",
+      "value": ["0 u.", "1 u.", "2 u.", "3 u.", "4 u.", "5 u.", "6 u.", "7 u.", "8 u.", "9 u.", "10 u.", "11 u.", "12 u.", "13 u.", "14 u.", "15 u.", "16 u.", "17 u.", "18 u.", "19 u.", "20 u.", "21 u.", "22 u.", "23 u.", "24 u.", "25 u.", "99 u.", "100 u.", "101 u.", "102 u.", "103 u.", "111 u.", "1 000 000 u.", "2 000 000 u."]
+    },
+    {
+      "key": "af/minute",
+      "kind": "value",
+      "value": ["0 min.", "1 min.", "2 min.", "3 min.", "4 min.", "5 min.", "6 min.", "7 min.", "8 min.", "9 min.", "10 min.", "11 min.", "12 min.", "13 min.", "14 min.", "15 min.", "16 min.", "17 min.", "18 min.", "19 min.", "20 min.", "21 min.", "22 min.", "23 min.", "24 min.", "25 min.", "99 min.", "100 min.", "101 min.", "102 min.", "103 min.", "111 min.", "1 000 000 min.", "2 000 000 min."]
+    },
+    {
+      "key": "af/second",
+      "kind": "value",
+      "value": ["0 s.", "1 s.", "2 s.", "3 s.", "4 s.", "5 s.", "6 s.", "7 s.", "8 s.", "9 s.", "10 s.", "11 s.", "12 s.", "13 s.", "14 s.", "15 s.", "16 s.", "17 s.", "18 s.", "19 s.", "20 s.", "21 s.", "22 s.", "23 s.", "24 s.", "25 s.", "99 s.", "100 s.", "101 s.", "102 s.", "103 s.", "111 s.", "1 000 000 s.", "2 000 000 s."]
+    },
+    {
+      "key": "ar_PS/year",
+      "kind": "value",
+      "value": ["٠سنة", "سنةواحدة", "سنتان", "٣سنوات", "٤سنوات", "٥سنوات", "٦سنوات", "٧سنوات", "٨سنوات", "٩سنوات", "١٠سنوات", "١١سنة", "١٢سنة", "١٣سنة", "١٤سنة", "١٥سنة", "١٦سنة", "١٧سنة", "١٨سنة", "١٩سنة", "٢٠سنة", "٢١سنة", "٢٢سنة", "٢٣سنة", "٢٤سنة", "٢٥سنة", "٩٩سنة", "١٠٠سنة", "١٠١سنة", "١٠٢سنة", "١٠٣سنوات", "١١١سنة", "٥٠٤٬٧١٢سنة", "٥٠٤٬٧١٢سنة"]
+    },
+    {
+      "key": "ar_PS/month",
+      "kind": "value",
+      "value": ["٠شهر", "شهر", "شهران", "٣أشهر", "٤أشهر", "٥أشهر", "٦أشهر", "٧أشهر", "٨أشهر", "٩أشهر", "١٠أشهر", "١١شهرًا", "١٢شهرًا", "١٣شهرًا", "١٤شهرًا", "١٥شهرًا", "١٦شهرًا", "١٧شهرًا", "١٨شهرًا", "١٩شهرًا", "٢٠شهرًا", "٢١شهرًا", "٢٢شهرًا", "٢٣شهرًا", "٢٤شهرًا", "٢٥شهرًا", "٩٩شهرًا", "١٠٠شهر", "١٠١شهر", "١٠٢شهر", "١٠٣أشهر", "١١١شهرًا", "١٬٠٠٠٬٠٠٠شهر", "٢٬٠٠٠٬٠٠٠شهر"]
+    },
+    {
+      "key": "ar_PS/weekOfMonth",
+      "kind": "value",
+      "value": ["٠أسبوع", "أسبوع", "أسبوعان", "٣أسابيع", "٤أسابيع", "٥أسابيع", "٦أسابيع", "٧أسابيع", "٨أسابيع", "٩أسابيع", "١٠أسابيع", "١١أسبوعًا", "١٢أسبوعًا", "١٣أسبوعًا", "١٤أسبوعًا", "١٥أسبوعًا", "١٦أسبوعًا", "١٧أسبوعًا", "١٨أسبوعًا", "١٩أسبوعًا", "٢٠أسبوعًا", "٢١أسبوعًا", "٢٢أسبوعًا", "٢٣أسبوعًا", "٢٤أسبوعًا", "٢٥أسبوعًا", "٩٩أسبوعًا", "١٠٠أسبوع", "١٠١أسبوع", "١٠٢أسبوع", "١٠٣أسابيع", "١١١أسبوعًا", "١٬٠٠٠٬٠٠٠أسبوع", "٢٬٠٠٠٬٠٠٠أسبوع"]
+    },
+    {
+      "key": "ar_PS/day",
+      "kind": "value",
+      "value": ["٠يوم", "يوم", "يومان", "٣أيام", "٤أيام", "٥أيام", "٦أيام", "٧أيام", "٨أيام", "٩أيام", "١٠أيام", "١١يومًا", "١٢يومًا", "١٣يومًا", "١٤يومًا", "١٥يومًا", "١٦يومًا", "١٧يومًا", "١٨يومًا", "١٩يومًا", "٢٠يومًا", "٢١يومًا", "٢٢يومًا", "٢٣يومًا", "٢٤يومًا", "٢٥يومًا", "٩٩يومًا", "١٠٠يوم", "١٠١يوم", "١٠٢يوم", "١٠٣أيام", "١١١يومًا", "١٬٠٠٠٬٠٠٠يوم", "٢٬٠٠٠٬٠٠٠يوم"]
+    },
+    {
+      "key": "ar_PS/hour",
+      "kind": "value",
+      "value": ["٠س", "١س", "٢س", "٣س", "٤س", "٥س", "٦س", "٧س", "٨س", "٩س", "١٠س", "١١س", "١٢س", "١٣س", "١٤س", "١٥س", "١٦س", "١٧س", "١٨س", "١٩س", "٢٠س", "٢١س", "٢٢س", "٢٣س", "٢٤س", "٢٥س", "٩٩س", "١٠٠س", "١٠١س", "١٠٢س", "١٠٣س", "١١١س", "١٬٠٠٠٬٠٠٠س", "٢٬٠٠٠٬٠٠٠س"]
+    },
+    {
+      "key": "ar_PS/minute",
+      "kind": "value",
+      "value": ["٠د", "١د", "٢د", "٣د", "٤د", "٥د", "٦د", "٧د", "٨د", "٩د", "١٠د", "١١د", "١٢د", "١٣د", "١٤د", "١٥د", "١٦د", "١٧د", "١٨د", "١٩د", "٢٠د", "٢١د", "٢٢د", "٢٣د", "٢٤د", "٢٥د", "٩٩د", "١٠٠د", "١٠١د", "١٠٢د", "١٠٣د", "١١١د", "١٬٠٠٠٬٠٠٠د", "٢٬٠٠٠٬٠٠٠د"]
+    },
+    {
+      "key": "ar_PS/second",
+      "kind": "value",
+      "value": ["٠ث", "١ث", "٢ث", "٣ث", "٤ث", "٥ث", "٦ث", "٧ث", "٨ث", "٩ث", "١٠ث", "١١ث", "١٢ث", "١٣ث", "١٤ث", "١٥ث", "١٦ث", "١٧ث", "١٨ث", "١٩ث", "٢٠ث", "٢١ث", "٢٢ث", "٢٣ث", "٢٤ث", "٢٥ث", "٩٩ث", "١٠٠ث", "١٠١ث", "١٠٢ث", "١٠٣ث", "١١١ث", "١٬٠٠٠٬٠٠٠ث", "٢٬٠٠٠٬٠٠٠ث"]
+    },
+    {
+      "key": "ber_Latn/year",
+      "kind": "value",
+      "value": ["0 y", "1 y", "2 y", "3 y", "4 y", "5 y", "6 y", "7 y", "8 y", "9 y", "10 y", "11 y", "12 y", "13 y", "14 y", "15 y", "16 y", "17 y", "18 y", "19 y", "20 y", "21 y", "22 y", "23 y", "24 y", "25 y", "99 y", "100 y", "101 y", "102 y", "103 y", "111 y", "504,712 y", "504,712 y"]
+    },
+    {
+      "key": "ber_Latn/month",
+      "kind": "value",
+      "value": ["0 m", "1 m", "2 m", "3 m", "4 m", "5 m", "6 m", "7 m", "8 m", "9 m", "10 m", "11 m", "12 m", "13 m", "14 m", "15 m", "16 m", "17 m", "18 m", "19 m", "20 m", "21 m", "22 m", "23 m", "24 m", "25 m", "99 m", "100 m", "101 m", "102 m", "103 m", "111 m", "1,000,000 m", "2,000,000 m"]
+    },
+    {
+      "key": "ber_Latn/weekOfMonth",
+      "kind": "value",
+      "value": ["0 w", "1 w", "2 w", "3 w", "4 w", "5 w", "6 w", "7 w", "8 w", "9 w", "10 w", "11 w", "12 w", "13 w", "14 w", "15 w", "16 w", "17 w", "18 w", "19 w", "20 w", "21 w", "22 w", "23 w", "24 w", "25 w", "99 w", "100 w", "101 w", "102 w", "103 w", "111 w", "1,000,000 w", "2,000,000 w"]
+    },
+    {
+      "key": "ber_Latn/day",
+      "kind": "value",
+      "value": ["0 d", "1 d", "2 d", "3 d", "4 d", "5 d", "6 d", "7 d", "8 d", "9 d", "10 d", "11 d", "12 d", "13 d", "14 d", "15 d", "16 d", "17 d", "18 d", "19 d", "20 d", "21 d", "22 d", "23 d", "24 d", "25 d", "99 d", "100 d", "101 d", "102 d", "103 d", "111 d", "1,000,000 d", "2,000,000 d"]
+    },
+    {
+      "key": "ber_Latn/hour",
+      "kind": "value",
+      "value": ["0 h", "1 h", "2 h", "3 h", "4 h", "5 h", "6 h", "7 h", "8 h", "9 h", "10 h", "11 h", "12 h", "13 h", "14 h", "15 h", "16 h", "17 h", "18 h", "19 h", "20 h", "21 h", "22 h", "23 h", "24 h", "25 h", "99 h", "100 h", "101 h", "102 h", "103 h", "111 h", "1,000,000 h", "2,000,000 h"]
+    },
+    {
+      "key": "ber_Latn/minute",
+      "kind": "value",
+      "value": ["0 min", "1 min", "2 min", "3 min", "4 min", "5 min", "6 min", "7 min", "8 min", "9 min", "10 min", "11 min", "12 min", "13 min", "14 min", "15 min", "16 min", "17 min", "18 min", "19 min", "20 min", "21 min", "22 min", "23 min", "24 min", "25 min", "99 min", "100 min", "101 min", "102 min", "103 min", "111 min", "1,000,000 min", "2,000,000 min"]
+    },
+    {
+      "key": "ber_Latn/second",
+      "kind": "value",
+      "value": ["0 s", "1 s", "2 s", "3 s", "4 s", "5 s", "6 s", "7 s", "8 s", "9 s", "10 s", "11 s", "12 s", "13 s", "14 s", "15 s", "16 s", "17 s", "18 s", "19 s", "20 s", "21 s", "22 s", "23 s", "24 s", "25 s", "99 s", "100 s", "101 s", "102 s", "103 s", "111 s", "1,000,000 s", "2,000,000 s"]
+    },
+    {
+      "key": "byn_ER/year",
+      "kind": "value",
+      "value": ["0 y", "1 y", "2 y", "3 y", "4 y", "5 y", "6 y", "7 y", "8 y", "9 y", "10 y", "11 y", "12 y", "13 y", "14 y", "15 y", "16 y", "17 y", "18 y", "19 y", "20 y", "21 y", "22 y", "23 y", "24 y", "25 y", "99 y", "100 y", "101 y", "102 y", "103 y", "111 y", "504,712 y", "504,712 y"]
+    },
+    {
+      "key": "byn_ER/month",
+      "kind": "value",
+      "value": ["0 m", "1 m", "2 m", "3 m", "4 m", "5 m", "6 m", "7 m", "8 m", "9 m", "10 m", "11 m", "12 m", "13 m", "14 m", "15 m", "16 m", "17 m", "18 m", "19 m", "20 m", "21 m", "22 m", "23 m", "24 m", "25 m", "99 m", "100 m", "101 m", "102 m", "103 m", "111 m", "1,000,000 m", "2,000,000 m"]
+    },
+    {
+      "key": "byn_ER/weekOfMonth",
+      "kind": "value",
+      "value": ["0 w", "1 w", "2 w", "3 w", "4 w", "5 w", "6 w", "7 w", "8 w", "9 w", "10 w", "11 w", "12 w", "13 w", "14 w", "15 w", "16 w", "17 w", "18 w", "19 w", "20 w", "21 w", "22 w", "23 w", "24 w", "25 w", "99 w", "100 w", "101 w", "102 w", "103 w", "111 w", "1,000,000 w", "2,000,000 w"]
+    },
+    {
+      "key": "byn_ER/day",
+      "kind": "value",
+      "value": ["0 d", "1 d", "2 d", "3 d", "4 d", "5 d", "6 d", "7 d", "8 d", "9 d", "10 d", "11 d", "12 d", "13 d", "14 d", "15 d", "16 d", "17 d", "18 d", "19 d", "20 d", "21 d", "22 d", "23 d", "24 d", "25 d", "99 d", "100 d", "101 d", "102 d", "103 d", "111 d", "1,000,000 d", "2,000,000 d"]
+    },
+    {
+      "key": "byn_ER/hour",
+      "kind": "value",
+      "value": ["0 h", "1 h", "2 h", "3 h", "4 h", "5 h", "6 h", "7 h", "8 h", "9 h", "10 h", "11 h", "12 h", "13 h", "14 h", "15 h", "16 h", "17 h", "18 h", "19 h", "20 h", "21 h", "22 h", "23 h", "24 h", "25 h", "99 h", "100 h", "101 h", "102 h", "103 h", "111 h", "1,000,000 h", "2,000,000 h"]
+    },
+    {
+      "key": "byn_ER/minute",
+      "kind": "value",
+      "value": ["0 min", "1 min", "2 min", "3 min", "4 min", "5 min", "6 min", "7 min", "8 min", "9 min", "10 min", "11 min", "12 min", "13 min", "14 min", "15 min", "16 min", "17 min", "18 min", "19 min", "20 min", "21 min", "22 min", "23 min", "24 min", "25 min", "99 min", "100 min", "101 min", "102 min", "103 min", "111 min", "1,000,000 min", "2,000,000 min"]
+    },
+    {
+      "key": "byn_ER/second",
+      "kind": "value",
+      "value": ["0 s", "1 s", "2 s", "3 s", "4 s", "5 s", "6 s", "7 s", "8 s", "9 s", "10 s", "11 s", "12 s", "13 s", "14 s", "15 s", "16 s", "17 s", "18 s", "19 s", "20 s", "21 s", "22 s", "23 s", "24 s", "25 s", "99 s", "100 s", "101 s", "102 s", "103 s", "111 s", "1,000,000 s", "2,000,000 s"]
+    },
+    {
+      "key": "cv_RU/year",
+      "kind": "value",
+      "value": ["0 y", "1 y", "2 y", "3 y", "4 y", "5 y", "6 y", "7 y", "8 y", "9 y", "10 y", "11 y", "12 y", "13 y", "14 y", "15 y", "16 y", "17 y", "18 y", "19 y", "20 y", "21 y", "22 y", "23 y", "24 y", "25 y", "99 y", "100 y", "101 y", "102 y", "103 y", "111 y", "504 712 y", "504 712 y"]
+    },
+    {
+      "key": "cv_RU/month",
+      "kind": "value",
+      "value": ["0 m", "1 m", "2 m", "3 m", "4 m", "5 m", "6 m", "7 m", "8 m", "9 m", "10 m", "11 m", "12 m", "13 m", "14 m", "15 m", "16 m", "17 m", "18 m", "19 m", "20 m", "21 m", "22 m", "23 m", "24 m", "25 m", "99 m", "100 m", "101 m", "102 m", "103 m", "111 m", "1 000 000 m", "2 000 000 m"]
+    },
+    {
+      "key": "cv_RU/weekOfMonth",
+      "kind": "value",
+      "value": ["0 w", "1 w", "2 w", "3 w", "4 w", "5 w", "6 w", "7 w", "8 w", "9 w", "10 w", "11 w", "12 w", "13 w", "14 w", "15 w", "16 w", "17 w", "18 w", "19 w", "20 w", "21 w", "22 w", "23 w", "24 w", "25 w", "99 w", "100 w", "101 w", "102 w", "103 w", "111 w", "1 000 000 w", "2 000 000 w"]
+    },
+    {
+      "key": "cv_RU/day",
+      "kind": "value",
+      "value": ["0 d", "1 d", "2 d", "3 d", "4 d", "5 d", "6 d", "7 d", "8 d", "9 d", "10 d", "11 d", "12 d", "13 d", "14 d", "15 d", "16 d", "17 d", "18 d", "19 d", "20 d", "21 d", "22 d", "23 d", "24 d", "25 d", "99 d", "100 d", "101 d", "102 d", "103 d", "111 d", "1 000 000 d", "2 000 000 d"]
+    },
+    {
+      "key": "cv_RU/hour",
+      "kind": "value",
+      "value": ["0 h", "1 h", "2 h", "3 h", "4 h", "5 h", "6 h", "7 h", "8 h", "9 h", "10 h", "11 h", "12 h", "13 h", "14 h", "15 h", "16 h", "17 h", "18 h", "19 h", "20 h", "21 h", "22 h", "23 h", "24 h", "25 h", "99 h", "100 h", "101 h", "102 h", "103 h", "111 h", "1 000 000 h", "2 000 000 h"]
+    },
+    {
+      "key": "cv_RU/minute",
+      "kind": "value",
+      "value": ["0 min", "1 min", "2 min", "3 min", "4 min", "5 min", "6 min", "7 min", "8 min", "9 min", "10 min", "11 min", "12 min", "13 min", "14 min", "15 min", "16 min", "17 min", "18 min", "19 min", "20 min", "21 min", "22 min", "23 min", "24 min", "25 min", "99 min", "100 min", "101 min", "102 min", "103 min", "111 min", "1 000 000 min", "2 000 000 min"]
+    },
+    {
+      "key": "cv_RU/second",
+      "kind": "value",
+      "value": ["0 s", "1 s", "2 s", "3 s", "4 s", "5 s", "6 s", "7 s", "8 s", "9 s", "10 s", "11 s", "12 s", "13 s", "14 s", "15 s", "16 s", "17 s", "18 s", "19 s", "20 s", "21 s", "22 s", "23 s", "24 s", "25 s", "99 s", "100 s", "101 s", "102 s", "103 s", "111 s", "1 000 000 s", "2 000 000 s"]
+    },
+    {
+      "key": "ee/year",
+      "kind": "value",
+      "value": ["ƒe 0", "ƒe 1", "ƒe 2", "ƒe 3", "ƒe 4", "ƒe 5", "ƒe 6", "ƒe 7", "ƒe 8", "ƒe 9", "ƒe 10", "ƒe 11", "ƒe 12", "ƒe 13", "ƒe 14", "ƒe 15", "ƒe 16", "ƒe 17", "ƒe 18", "ƒe 19", "ƒe 20", "ƒe 21", "ƒe 22", "ƒe 23", "ƒe 24", "ƒe 25", "ƒe 99", "ƒe 100", "ƒe 101", "ƒe 102", "ƒe 103", "ƒe 111", "ƒe 504,712", "ƒe 504,712"]
+    },
+    {
+      "key": "ee/month",
+      "kind": "value",
+      "value": ["ɣleti 0", "ɣleti 1", "ɣleti 2", "ɣleti 3", "ɣleti 4", "ɣleti 5", "ɣleti 6", "ɣleti 7", "ɣleti 8", "ɣleti 9", "ɣleti 10", "ɣleti 11", "ɣleti 12", "ɣleti 13", "ɣleti 14", "ɣleti 15", "ɣleti 16", "ɣleti 17", "ɣleti 18", "ɣleti 19", "ɣleti 20", "ɣleti 21", "ɣleti 22", "ɣleti 23", "ɣleti 24", "ɣleti 25", "ɣleti 99", "ɣleti 100", "ɣleti 101", "ɣleti 102", "ɣleti 103", "ɣleti 111", "ɣleti 1,000,000", "ɣleti 2,000,000"]
+    },
+    {
+      "key": "ee/weekOfMonth",
+      "kind": "value",
+      "value": ["kɔsiɖa 0", "kɔsiɖa 1", "kɔsiɖa 2", "kɔsiɖa 3", "kɔsiɖa 4", "kɔsiɖa 5", "kɔsiɖa 6", "kɔsiɖa 7", "kɔsiɖa 8", "kɔsiɖa 9", "kɔsiɖa 10", "kɔsiɖa 11", "kɔsiɖa 12", "kɔsiɖa 13", "kɔsiɖa 14", "kɔsiɖa 15", "kɔsiɖa 16", "kɔsiɖa 17", "kɔsiɖa 18", "kɔsiɖa 19", "kɔsiɖa 20", "kɔsiɖa 21", "kɔsiɖa 22", "kɔsiɖa 23", "kɔsiɖa 24", "kɔsiɖa 25", "kɔsiɖa 99", "kɔsiɖa 100", "kɔsiɖa 101", "kɔsiɖa 102", "kɔsiɖa 103", "kɔsiɖa 111", "kɔsiɖa 1,000,000", "kɔsiɖa 2,000,000"]
+    },
+    {
+      "key": "ee/day",
+      "kind": "value",
+      "value": ["ŋkeke 0", "ŋkeke 1", "ŋkeke 2", "ŋkeke 3", "ŋkeke 4", "ŋkeke 5", "ŋkeke 6", "ŋkeke 7", "ŋkeke 8", "ŋkeke 9", "ŋkeke 10", "ŋkeke 11", "ŋkeke 12", "ŋkeke 13", "ŋkeke 14", "ŋkeke 15", "ŋkeke 16", "ŋkeke 17", "ŋkeke 18", "ŋkeke 19", "ŋkeke 20", "ŋkeke 21", "ŋkeke 22", "ŋkeke 23", "ŋkeke 24", "ŋkeke 25", "ŋkeke 99", "ŋkeke 100", "ŋkeke 101", "ŋkeke 102", "ŋkeke 103", "ŋkeke 111", "ŋkeke 1,000,000", "ŋkeke 2,000,000"]
+    },
+    {
+      "key": "ee/hour",
+      "kind": "value",
+      "value": ["gaƒoƒo 0", "gaƒoƒo 1", "gaƒoƒo 2", "gaƒoƒo 3", "gaƒoƒo 4", "gaƒoƒo 5", "gaƒoƒo 6", "gaƒoƒo 7", "gaƒoƒo 8", "gaƒoƒo 9", "gaƒoƒo 10", "gaƒoƒo 11", "gaƒoƒo 12", "gaƒoƒo 13", "gaƒoƒo 14", "gaƒoƒo 15", "gaƒoƒo 16", "gaƒoƒo 17", "gaƒoƒo 18", "gaƒoƒo 19", "gaƒoƒo 20", "gaƒoƒo 21", "gaƒoƒo 22", "gaƒoƒo 23", "gaƒoƒo 24", "gaƒoƒo 25", "gaƒoƒo 99", "gaƒoƒo 100", "gaƒoƒo 101", "gaƒoƒo 102", "gaƒoƒo 103", "gaƒoƒo 111", "gaƒoƒo 1,000,000", "gaƒoƒo 2,000,000"]
+    },
+    {
+      "key": "ee/minute",
+      "kind": "value",
+      "value": ["a 0", "a 1", "a 2", "a 3", "a 4", "a 5", "a 6", "a 7", "a 8", "a 9", "a 10", "a 11", "a 12", "a 13", "a 14", "a 15", "a 16", "a 17", "a 18", "a 19", "a 20", "a 21", "a 22", "a 23", "a 24", "a 25", "a 99", "a 100", "a 101", "a 102", "a 103", "a 111", "a 1,000,000", "a 2,000,000"]
+    },
+    {
+      "key": "ee/second",
+      "kind": "value",
+      "value": ["sekend 0", "sekend 1", "sekend 2", "sekend 3", "sekend 4", "sekend 5", "sekend 6", "sekend 7", "sekend 8", "sekend 9", "sekend 10", "sekend 11", "sekend 12", "sekend 13", "sekend 14", "sekend 15", "sekend 16", "sekend 17", "sekend 18", "sekend 19", "sekend 20", "sekend 21", "sekend 22", "sekend 23", "sekend 24", "sekend 25", "sekend 99", "sekend 100", "sekend 101", "sekend 102", "sekend 103", "sekend 111", "sekend 1,000,000", "sekend 2,000,000"]
+    },
+    {
+      "key": "en_CL/year",
+      "kind": "value",
+      "value": ["0yrs", "1yr", "2yrs", "3yrs", "4yrs", "5yrs", "6yrs", "7yrs", "8yrs", "9yrs", "10yrs", "11yrs", "12yrs", "13yrs", "14yrs", "15yrs", "16yrs", "17yrs", "18yrs", "19yrs", "20yrs", "21yrs", "22yrs", "23yrs", "24yrs", "25yrs", "99yrs", "100yrs", "101yrs", "102yrs", "103yrs", "111yrs", "504.712yrs", "504.712yrs"]
+    },
+    {
+      "key": "en_CL/month",
+      "kind": "value",
+      "value": ["0mths", "1mth", "2mths", "3mths", "4mths", "5mths", "6mths", "7mths", "8mths", "9mths", "10mths", "11mths", "12mths", "13mths", "14mths", "15mths", "16mths", "17mths", "18mths", "19mths", "20mths", "21mths", "22mths", "23mths", "24mths", "25mths", "99mths", "100mths", "101mths", "102mths", "103mths", "111mths", "1.000.000mths", "2.000.000mths"]
+    },
+    {
+      "key": "en_CL/weekOfMonth",
+      "kind": "value",
+      "value": ["0wks", "1wk", "2wks", "3wks", "4wks", "5wks", "6wks", "7wks", "8wks", "9wks", "10wks", "11wks", "12wks", "13wks", "14wks", "15wks", "16wks", "17wks", "18wks", "19wks", "20wks", "21wks", "22wks", "23wks", "24wks", "25wks", "99wks", "100wks", "101wks", "102wks", "103wks", "111wks", "1.000.000wks", "2.000.000wks"]
+    },
+    {
+      "key": "en_CL/day",
+      "kind": "value",
+      "value": ["0days", "1day", "2days", "3days", "4days", "5days", "6days", "7days", "8days", "9days", "10days", "11days", "12days", "13days", "14days", "15days", "16days", "17days", "18days", "19days", "20days", "21days", "22days", "23days", "24days", "25days", "99days", "100days", "101days", "102days", "103days", "111days", "1.000.000days", "2.000.000days"]
+    },
+    {
+      "key": "en_CL/hour",
+      "kind": "value",
+      "value": ["0hr", "1hr", "2hr", "3hr", "4hr", "5hr", "6hr", "7hr", "8hr", "9hr", "10hr", "11hr", "12hr", "13hr", "14hr", "15hr", "16hr", "17hr", "18hr", "19hr", "20hr", "21hr", "22hr", "23hr", "24hr", "25hr", "99hr", "100hr", "101hr", "102hr", "103hr", "111hr", "1.000.000hr", "2.000.000hr"]
+    },
+    {
+      "key": "en_CL/minute",
+      "kind": "value",
+      "value": ["0min", "1min", "2min", "3min", "4min", "5min", "6min", "7min", "8min", "9min", "10min", "11min", "12min", "13min", "14min", "15min", "16min", "17min", "18min", "19min", "20min", "21min", "22min", "23min", "24min", "25min", "99min", "100min", "101min", "102min", "103min", "111min", "1.000.000min", "2.000.000min"]
+    },
+    {
+      "key": "en_CL/second",
+      "kind": "value",
+      "value": ["0sec", "1sec", "2sec", "3sec", "4sec", "5sec", "6sec", "7sec", "8sec", "9sec", "10sec", "11sec", "12sec", "13sec", "14sec", "15sec", "16sec", "17sec", "18sec", "19sec", "20sec", "21sec", "22sec", "23sec", "24sec", "25sec", "99sec", "100sec", "101sec", "102sec", "103sec", "111sec", "1.000.000sec", "2.000.000sec"]
+    },
+    {
+      "key": "en_IL/year",
+      "kind": "value",
+      "value": ["0yrs", "1yr", "2yrs", "3yrs", "4yrs", "5yrs", "6yrs", "7yrs", "8yrs", "9yrs", "10yrs", "11yrs", "12yrs", "13yrs", "14yrs", "15yrs", "16yrs", "17yrs", "18yrs", "19yrs", "20yrs", "21yrs", "22yrs", "23yrs", "24yrs", "25yrs", "99yrs", "100yrs", "101yrs", "102yrs", "103yrs", "111yrs", "504,712yrs", "504,712yrs"]
+    },
+    {
+      "key": "en_IL/month",
+      "kind": "value",
+      "value": ["0mths", "1mth", "2mths", "3mths", "4mths", "5mths", "6mths", "7mths", "8mths", "9mths", "10mths", "11mths", "12mths", "13mths", "14mths", "15mths", "16mths", "17mths", "18mths", "19mths", "20mths", "21mths", "22mths", "23mths", "24mths", "25mths", "99mths", "100mths", "101mths", "102mths", "103mths", "111mths", "1,000,000mths", "2,000,000mths"]
+    },
+    {
+      "key": "en_IL/weekOfMonth",
+      "kind": "value",
+      "value": ["0wks", "1wk", "2wks", "3wks", "4wks", "5wks", "6wks", "7wks", "8wks", "9wks", "10wks", "11wks", "12wks", "13wks", "14wks", "15wks", "16wks", "17wks", "18wks", "19wks", "20wks", "21wks", "22wks", "23wks", "24wks", "25wks", "99wks", "100wks", "101wks", "102wks", "103wks", "111wks", "1,000,000wks", "2,000,000wks"]
+    },
+    {
+      "key": "en_IL/day",
+      "kind": "value",
+      "value": ["0days", "1day", "2days", "3days", "4days", "5days", "6days", "7days", "8days", "9days", "10days", "11days", "12days", "13days", "14days", "15days", "16days", "17days", "18days", "19days", "20days", "21days", "22days", "23days", "24days", "25days", "99days", "100days", "101days", "102days", "103days", "111days", "1,000,000days", "2,000,000days"]
+    },
+    {
+      "key": "en_IL/hour",
+      "kind": "value",
+      "value": ["0hrs", "1hr", "2hrs", "3hrs", "4hrs", "5hrs", "6hrs", "7hrs", "8hrs", "9hrs", "10hrs", "11hrs", "12hrs", "13hrs", "14hrs", "15hrs", "16hrs", "17hrs", "18hrs", "19hrs", "20hrs", "21hrs", "22hrs", "23hrs", "24hrs", "25hrs", "99hrs", "100hrs", "101hrs", "102hrs", "103hrs", "111hrs", "1,000,000hrs", "2,000,000hrs"]
+    },
+    {
+      "key": "en_IL/minute",
+      "kind": "value",
+      "value": ["0min", "1min", "2min", "3min", "4min", "5min", "6min", "7min", "8min", "9min", "10min", "11min", "12min", "13min", "14min", "15min", "16min", "17min", "18min", "19min", "20min", "21min", "22min", "23min", "24min", "25min", "99min", "100min", "101min", "102min", "103min", "111min", "1,000,000min", "2,000,000min"]
+    },
+    {
+      "key": "en_IL/second",
+      "kind": "value",
+      "value": ["0secs", "1sec", "2secs", "3secs", "4secs", "5secs", "6secs", "7secs", "8secs", "9secs", "10secs", "11secs", "12secs", "13secs", "14secs", "15secs", "16secs", "17secs", "18secs", "19secs", "20secs", "21secs", "22secs", "23secs", "24secs", "25secs", "99secs", "100secs", "101secs", "102secs", "103secs", "111secs", "1,000,000secs", "2,000,000secs"]
+    },
+    {
+      "key": "en_NL/year",
+      "kind": "value",
+      "value": ["0yrs", "1yr", "2yrs", "3yrs", "4yrs", "5yrs", "6yrs", "7yrs", "8yrs", "9yrs", "10yrs", "11yrs", "12yrs", "13yrs", "14yrs", "15yrs", "16yrs", "17yrs", "18yrs", "19yrs", "20yrs", "21yrs", "22yrs", "23yrs", "24yrs", "25yrs", "99yrs", "100yrs", "101yrs", "102yrs", "103yrs", "111yrs", "504.712yrs", "504.712yrs"]
+    },
+    {
+      "key": "en_NL/month",
+      "kind": "value",
+      "value": ["0mths", "1mth", "2mths", "3mths", "4mths", "5mths", "6mths", "7mths", "8mths", "9mths", "10mths", "11mths", "12mths", "13mths", "14mths", "15mths", "16mths", "17mths", "18mths", "19mths", "20mths", "21mths", "22mths", "23mths", "24mths", "25mths", "99mths", "100mths", "101mths", "102mths", "103mths", "111mths", "1.000.000mths", "2.000.000mths"]
+    },
+    {
+      "key": "en_NL/weekOfMonth",
+      "kind": "value",
+      "value": ["0wks", "1wk", "2wks", "3wks", "4wks", "5wks", "6wks", "7wks", "8wks", "9wks", "10wks", "11wks", "12wks", "13wks", "14wks", "15wks", "16wks", "17wks", "18wks", "19wks", "20wks", "21wks", "22wks", "23wks", "24wks", "25wks", "99wks", "100wks", "101wks", "102wks", "103wks", "111wks", "1.000.000wks", "2.000.000wks"]
+    },
+    {
+      "key": "en_NL/day",
+      "kind": "value",
+      "value": ["0days", "1day", "2days", "3days", "4days", "5days", "6days", "7days", "8days", "9days", "10days", "11days", "12days", "13days", "14days", "15days", "16days", "17days", "18days", "19days", "20days", "21days", "22days", "23days", "24days", "25days", "99days", "100days", "101days", "102days", "103days", "111days", "1.000.000days", "2.000.000days"]
+    },
+    {
+      "key": "en_NL/hour",
+      "kind": "value",
+      "value": ["0hrs", "1hr", "2hrs", "3hrs", "4hrs", "5hrs", "6hrs", "7hrs", "8hrs", "9hrs", "10hrs", "11hrs", "12hrs", "13hrs", "14hrs", "15hrs", "16hrs", "17hrs", "18hrs", "19hrs", "20hrs", "21hrs", "22hrs", "23hrs", "24hrs", "25hrs", "99hrs", "100hrs", "101hrs", "102hrs", "103hrs", "111hrs", "1.000.000hrs", "2.000.000hrs"]
+    },
+    {
+      "key": "en_NL/minute",
+      "kind": "value",
+      "value": ["0min", "1min", "2min", "3min", "4min", "5min", "6min", "7min", "8min", "9min", "10min", "11min", "12min", "13min", "14min", "15min", "16min", "17min", "18min", "19min", "20min", "21min", "22min", "23min", "24min", "25min", "99min", "100min", "101min", "102min", "103min", "111min", "1.000.000min", "2.000.000min"]
+    },
+    {
+      "key": "en_NL/second",
+      "kind": "value",
+      "value": ["0secs", "1sec", "2secs", "3secs", "4secs", "5secs", "6secs", "7secs", "8secs", "9secs", "10secs", "11secs", "12secs", "13secs", "14secs", "15secs", "16secs", "17secs", "18secs", "19secs", "20secs", "21secs", "22secs", "23secs", "24secs", "25secs", "99secs", "100secs", "101secs", "102secs", "103secs", "111secs", "1.000.000secs", "2.000.000secs"]
+    },
+    {
+      "key": "en_TR/year",
+      "kind": "value",
+      "value": ["0yrs", "1yr", "2yrs", "3yrs", "4yrs", "5yrs", "6yrs", "7yrs", "8yrs", "9yrs", "10yrs", "11yrs", "12yrs", "13yrs", "14yrs", "15yrs", "16yrs", "17yrs", "18yrs", "19yrs", "20yrs", "21yrs", "22yrs", "23yrs", "24yrs", "25yrs", "99yrs", "100yrs", "101yrs", "102yrs", "103yrs", "111yrs", "504.712yrs", "504.712yrs"]
+    },
+    {
+      "key": "en_TR/month",
+      "kind": "value",
+      "value": ["0mths", "1mth", "2mths", "3mths", "4mths", "5mths", "6mths", "7mths", "8mths", "9mths", "10mths", "11mths", "12mths", "13mths", "14mths", "15mths", "16mths", "17mths", "18mths", "19mths", "20mths", "21mths", "22mths", "23mths", "24mths", "25mths", "99mths", "100mths", "101mths", "102mths", "103mths", "111mths", "1.000.000mths", "2.000.000mths"]
+    },
+    {
+      "key": "en_TR/weekOfMonth",
+      "kind": "value",
+      "value": ["0wks", "1wk", "2wks", "3wks", "4wks", "5wks", "6wks", "7wks", "8wks", "9wks", "10wks", "11wks", "12wks", "13wks", "14wks", "15wks", "16wks", "17wks", "18wks", "19wks", "20wks", "21wks", "22wks", "23wks", "24wks", "25wks", "99wks", "100wks", "101wks", "102wks", "103wks", "111wks", "1.000.000wks", "2.000.000wks"]
+    },
+    {
+      "key": "en_TR/day",
+      "kind": "value",
+      "value": ["0days", "1day", "2days", "3days", "4days", "5days", "6days", "7days", "8days", "9days", "10days", "11days", "12days", "13days", "14days", "15days", "16days", "17days", "18days", "19days", "20days", "21days", "22days", "23days", "24days", "25days", "99days", "100days", "101days", "102days", "103days", "111days", "1.000.000days", "2.000.000days"]
+    },
+    {
+      "key": "en_TR/hour",
+      "kind": "value",
+      "value": ["0hr", "1hr", "2hr", "3hr", "4hr", "5hr", "6hr", "7hr", "8hr", "9hr", "10hr", "11hr", "12hr", "13hr", "14hr", "15hr", "16hr", "17hr", "18hr", "19hr", "20hr", "21hr", "22hr", "23hr", "24hr", "25hr", "99hr", "100hr", "101hr", "102hr", "103hr", "111hr", "1.000.000hr", "2.000.000hr"]
+    },
+    {
+      "key": "en_TR/minute",
+      "kind": "value",
+      "value": ["0min", "1min", "2min", "3min", "4min", "5min", "6min", "7min", "8min", "9min", "10min", "11min", "12min", "13min", "14min", "15min", "16min", "17min", "18min", "19min", "20min", "21min", "22min", "23min", "24min", "25min", "99min", "100min", "101min", "102min", "103min", "111min", "1.000.000min", "2.000.000min"]
+    },
+    {
+      "key": "en_TR/second",
+      "kind": "value",
+      "value": ["0sec", "1sec", "2sec", "3sec", "4sec", "5sec", "6sec", "7sec", "8sec", "9sec", "10sec", "11sec", "12sec", "13sec", "14sec", "15sec", "16sec", "17sec", "18sec", "19sec", "20sec", "21sec", "22sec", "23sec", "24sec", "25sec", "99sec", "100sec", "101sec", "102sec", "103sec", "111sec", "1.000.000sec", "2.000.000sec"]
+    },
+    {
+      "key": "es_CA/year",
+      "kind": "value",
+      "value": ["0aa.", "1a.", "2aa.", "3aa.", "4aa.", "5aa.", "6aa.", "7aa.", "8aa.", "9aa.", "10aa.", "11aa.", "12aa.", "13aa.", "14aa.", "15aa.", "16aa.", "17aa.", "18aa.", "19aa.", "20aa.", "21aa.", "22aa.", "23aa.", "24aa.", "25aa.", "99aa.", "100aa.", "101aa.", "102aa.", "103aa.", "111aa.", "504,712aa.", "504,712aa."]
+    },
+    {
+      "key": "es_CA/month",
+      "kind": "value",
+      "value": ["0mm.", "1m.", "2mm.", "3mm.", "4mm.", "5mm.", "6mm.", "7mm.", "8mm.", "9mm.", "10mm.", "11mm.", "12mm.", "13mm.", "14mm.", "15mm.", "16mm.", "17mm.", "18mm.", "19mm.", "20mm.", "21mm.", "22mm.", "23mm.", "24mm.", "25mm.", "99mm.", "100mm.", "101mm.", "102mm.", "103mm.", "111mm.", "1,000,000mm.", "2,000,000mm."]
+    },
+    {
+      "key": "es_CA/weekOfMonth",
+      "kind": "value",
+      "value": ["0sems.", "1sem.", "2sems.", "3sems.", "4sems.", "5sems.", "6sems.", "7sems.", "8sems.", "9sems.", "10sems.", "11sems.", "12sems.", "13sems.", "14sems.", "15sems.", "16sems.", "17sems.", "18sems.", "19sems.", "20sems.", "21sems.", "22sems.", "23sems.", "24sems.", "25sems.", "99sems.", "100sems.", "101sems.", "102sems.", "103sems.", "111sems.", "1,000,000sems.", "2,000,000sems."]
+    },
+    {
+      "key": "es_CA/day",
+      "kind": "value",
+      "value": ["0dd.", "1d.", "2dd.", "3dd.", "4dd.", "5dd.", "6dd.", "7dd.", "8dd.", "9dd.", "10dd.", "11dd.", "12dd.", "13dd.", "14dd.", "15dd.", "16dd.", "17dd.", "18dd.", "19dd.", "20dd.", "21dd.", "22dd.", "23dd.", "24dd.", "25dd.", "99dd.", "100dd.", "101dd.", "102dd.", "103dd.", "111dd.", "1,000,000dd.", "2,000,000dd."]
+    },
+    {
+      "key": "es_CA/hour",
+      "kind": "value",
+      "value": ["0 h", "1 h", "2 h", "3 h", "4 h", "5 h", "6 h", "7 h", "8 h", "9 h", "10 h", "11 h", "12 h", "13 h", "14 h", "15 h", "16 h", "17 h", "18 h", "19 h", "20 h", "21 h", "22 h", "23 h", "24 h", "25 h", "99 h", "100 h", "101 h", "102 h", "103 h", "111 h", "1,000,000 h", "2,000,000 h"]
+    },
+    {
+      "key": "es_CA/minute",
+      "kind": "value",
+      "value": ["0 min", "1 min", "2 min", "3 min", "4 min", "5 min", "6 min", "7 min", "8 min", "9 min", "10 min", "11 min", "12 min", "13 min", "14 min", "15 min", "16 min", "17 min", "18 min", "19 min", "20 min", "21 min", "22 min", "23 min", "24 min", "25 min", "99 min", "100 min", "101 min", "102 min", "103 min", "111 min", "1,000,000 min", "2,000,000 min"]
+    },
+    {
+      "key": "es_CA/second",
+      "kind": "value",
+      "value": ["0 s", "1 s", "2 s", "3 s", "4 s", "5 s", "6 s", "7 s", "8 s", "9 s", "10 s", "11 s", "12 s", "13 s", "14 s", "15 s", "16 s", "17 s", "18 s", "19 s", "20 s", "21 s", "22 s", "23 s", "24 s", "25 s", "99 s", "100 s", "101 s", "102 s", "103 s", "111 s", "1,000,000 s", "2,000,000 s"]
+    },
+    {
+      "key": "es_UY/year",
+      "kind": "value",
+      "value": ["0aa.", "1a.", "2aa.", "3aa.", "4aa.", "5aa.", "6aa.", "7aa.", "8aa.", "9aa.", "10aa.", "11aa.", "12aa.", "13aa.", "14aa.", "15aa.", "16aa.", "17aa.", "18aa.", "19aa.", "20aa.", "21aa.", "22aa.", "23aa.", "24aa.", "25aa.", "99aa.", "100aa.", "101aa.", "102aa.", "103aa.", "111aa.", "504.712aa.", "504.712aa."]
+    },
+    {
+      "key": "es_UY/month",
+      "kind": "value",
+      "value": ["0mm.", "1m.", "2mm.", "3mm.", "4mm.", "5mm.", "6mm.", "7mm.", "8mm.", "9mm.", "10mm.", "11mm.", "12mm.", "13mm.", "14mm.", "15mm.", "16mm.", "17mm.", "18mm.", "19mm.", "20mm.", "21mm.", "22mm.", "23mm.", "24mm.", "25mm.", "99mm.", "100mm.", "101mm.", "102mm.", "103mm.", "111mm.", "1.000.000mm.", "2.000.000mm."]
+    },
+    {
+      "key": "es_UY/weekOfMonth",
+      "kind": "value",
+      "value": ["0sems.", "1sem.", "2sems.", "3sems.", "4sems.", "5sems.", "6sems.", "7sems.", "8sems.", "9sems.", "10sems.", "11sems.", "12sems.", "13sems.", "14sems.", "15sems.", "16sems.", "17sems.", "18sems.", "19sems.", "20sems.", "21sems.", "22sems.", "23sems.", "24sems.", "25sems.", "99sems.", "100sems.", "101sems.", "102sems.", "103sems.", "111sems.", "1.000.000sems.", "2.000.000sems."]
+    },
+    {
+      "key": "es_UY/day",
+      "kind": "value",
+      "value": ["0dd.", "1d.", "2dd.", "3dd.", "4dd.", "5dd.", "6dd.", "7dd.", "8dd.", "9dd.", "10dd.", "11dd.", "12dd.", "13dd.", "14dd.", "15dd.", "16dd.", "17dd.", "18dd.", "19dd.", "20dd.", "21dd.", "22dd.", "23dd.", "24dd.", "25dd.", "99dd.", "100dd.", "101dd.", "102dd.", "103dd.", "111dd.", "1.000.000dd.", "2.000.000dd."]
+    },
+    {
+      "key": "es_UY/hour",
+      "kind": "value",
+      "value": ["0 h", "1 h", "2 h", "3 h", "4 h", "5 h", "6 h", "7 h", "8 h", "9 h", "10 h", "11 h", "12 h", "13 h", "14 h", "15 h", "16 h", "17 h", "18 h", "19 h", "20 h", "21 h", "22 h", "23 h", "24 h", "25 h", "99 h", "100 h", "101 h", "102 h", "103 h", "111 h", "1.000.000 h", "2.000.000 h"]
+    },
+    {
+      "key": "es_UY/minute",
+      "kind": "value",
+      "value": ["0 min", "1 min", "2 min", "3 min", "4 min", "5 min", "6 min", "7 min", "8 min", "9 min", "10 min", "11 min", "12 min", "13 min", "14 min", "15 min", "16 min", "17 min", "18 min", "19 min", "20 min", "21 min", "22 min", "23 min", "24 min", "25 min", "99 min", "100 min", "101 min", "102 min", "103 min", "111 min", "1.000.000 min", "2.000.000 min"]
+    },
+    {
+      "key": "es_UY/second",
+      "kind": "value",
+      "value": ["0 s", "1 s", "2 s", "3 s", "4 s", "5 s", "6 s", "7 s", "8 s", "9 s", "10 s", "11 s", "12 s", "13 s", "14 s", "15 s", "16 s", "17 s", "18 s", "19 s", "20 s", "21 s", "22 s", "23 s", "24 s", "25 s", "99 s", "100 s", "101 s", "102 s", "103 s", "111 s", "1.000.000 s", "2.000.000 s"]
+    },
+    {
+      "key": "ff_Latn_GM/year",
+      "kind": "value",
+      "value": ["0 y", "1 y", "2 y", "3 y", "4 y", "5 y", "6 y", "7 y", "8 y", "9 y", "10 y", "11 y", "12 y", "13 y", "14 y", "15 y", "16 y", "17 y", "18 y", "19 y", "20 y", "21 y", "22 y", "23 y", "24 y", "25 y", "99 y", "100 y", "101 y", "102 y", "103 y", "111 y", "504,712 y", "504,712 y"]
+    },
+    {
+      "key": "ff_Latn_GM/month",
+      "kind": "value",
+      "value": ["0 m", "1 m", "2 m", "3 m", "4 m", "5 m", "6 m", "7 m", "8 m", "9 m", "10 m", "11 m", "12 m", "13 m", "14 m", "15 m", "16 m", "17 m", "18 m", "19 m", "20 m", "21 m", "22 m", "23 m", "24 m", "25 m", "99 m", "100 m", "101 m", "102 m", "103 m", "111 m", "1,000,000 m", "2,000,000 m"]
+    },
+    {
+      "key": "ff_Latn_GM/weekOfMonth",
+      "kind": "value",
+      "value": ["0 w", "1 w", "2 w", "3 w", "4 w", "5 w", "6 w", "7 w", "8 w", "9 w", "10 w", "11 w", "12 w", "13 w", "14 w", "15 w", "16 w", "17 w", "18 w", "19 w", "20 w", "21 w", "22 w", "23 w", "24 w", "25 w", "99 w", "100 w", "101 w", "102 w", "103 w", "111 w", "1,000,000 w", "2,000,000 w"]
+    },
+    {
+      "key": "ff_Latn_GM/day",
+      "kind": "value",
+      "value": ["0 d", "1 d", "2 d", "3 d", "4 d", "5 d", "6 d", "7 d", "8 d", "9 d", "10 d", "11 d", "12 d", "13 d", "14 d", "15 d", "16 d", "17 d", "18 d", "19 d", "20 d", "21 d", "22 d", "23 d", "24 d", "25 d", "99 d", "100 d", "101 d", "102 d", "103 d", "111 d", "1,000,000 d", "2,000,000 d"]
+    },
+    {
+      "key": "ff_Latn_GM/hour",
+      "kind": "value",
+      "value": ["0 h", "1 h", "2 h", "3 h", "4 h", "5 h", "6 h", "7 h", "8 h", "9 h", "10 h", "11 h", "12 h", "13 h", "14 h", "15 h", "16 h", "17 h", "18 h", "19 h", "20 h", "21 h", "22 h", "23 h", "24 h", "25 h", "99 h", "100 h", "101 h", "102 h", "103 h", "111 h", "1,000,000 h", "2,000,000 h"]
+    },
+    {
+      "key": "ff_Latn_GM/minute",
+      "kind": "value",
+      "value": ["0 min", "1 min", "2 min", "3 min", "4 min", "5 min", "6 min", "7 min", "8 min", "9 min", "10 min", "11 min", "12 min", "13 min", "14 min", "15 min", "16 min", "17 min", "18 min", "19 min", "20 min", "21 min", "22 min", "23 min", "24 min", "25 min", "99 min", "100 min", "101 min", "102 min", "103 min", "111 min", "1,000,000 min", "2,000,000 min"]
+    },
+    {
+      "key": "ff_Latn_GM/second",
+      "kind": "value",
+      "value": ["0 s", "1 s", "2 s", "3 s", "4 s", "5 s", "6 s", "7 s", "8 s", "9 s", "10 s", "11 s", "12 s", "13 s", "14 s", "15 s", "16 s", "17 s", "18 s", "19 s", "20 s", "21 s", "22 s", "23 s", "24 s", "25 s", "99 s", "100 s", "101 s", "102 s", "103 s", "111 s", "1,000,000 s", "2,000,000 s"]
+    },
+    {
+      "key": "fr_GA/year",
+      "kind": "value",
+      "value": ["0 an", "1 an", "2 ans", "3 ans", "4 ans", "5 ans", "6 ans", "7 ans", "8 ans", "9 ans", "10 ans", "11 ans", "12 ans", "13 ans", "14 ans", "15 ans", "16 ans", "17 ans", "18 ans", "19 ans", "20 ans", "21 ans", "22 ans", "23 ans", "24 ans", "25 ans", "99 ans", "100 ans", "101 ans", "102 ans", "103 ans", "111 ans", "504 712 ans", "504 712 ans"]
+    },
+    {
+      "key": "fr_GA/month",
+      "kind": "value",
+      "value": ["0 m", "1 m", "2 m", "3 m", "4 m", "5 m", "6 m", "7 m", "8 m", "9 m", "10 m", "11 m", "12 m", "13 m", "14 m", "15 m", "16 m", "17 m", "18 m", "19 m", "20 m", "21 m", "22 m", "23 m", "24 m", "25 m", "99 m", "100 m", "101 m", "102 m", "103 m", "111 m", "1 000 000 m", "2 000 000 m"]
+    },
+    {
+      "key": "fr_GA/weekOfMonth",
+      "kind": "value",
+      "value": ["0 sem.", "1 sem.", "2 sem.", "3 sem.", "4 sem.", "5 sem.", "6 sem.", "7 sem.", "8 sem.", "9 sem.", "10 sem.", "11 sem.", "12 sem.", "13 sem.", "14 sem.", "15 sem.", "16 sem.", "17 sem.", "18 sem.", "19 sem.", "20 sem.", "21 sem.", "22 sem.", "23 sem.", "24 sem.", "25 sem.", "99 sem.", "100 sem.", "101 sem.", "102 sem.", "103 sem.", "111 sem.", "1 000 000 sem.", "2 000 000 sem."]
+    },
+    {
+      "key": "fr_GA/day",
+      "kind": "value",
+      "value": ["0 j", "1 j", "2 j", "3 j", "4 j", "5 j", "6 j", "7 j", "8 j", "9 j", "10 j", "11 j", "12 j", "13 j", "14 j", "15 j", "16 j", "17 j", "18 j", "19 j", "20 j", "21 j", "22 j", "23 j", "24 j", "25 j", "99 j", "100 j", "101 j", "102 j", "103 j", "111 j", "1 000 000 j", "2 000 000 j"]
+    },
+    {
+      "key": "fr_GA/hour",
+      "kind": "value",
+      "value": ["0 h", "1 h", "2 h", "3 h", "4 h", "5 h", "6 h", "7 h", "8 h", "9 h", "10 h", "11 h", "12 h", "13 h", "14 h", "15 h", "16 h", "17 h", "18 h", "19 h", "20 h", "21 h", "22 h", "23 h", "24 h", "25 h", "99 h", "100 h", "101 h", "102 h", "103 h", "111 h", "1 000 000 h", "2 000 000 h"]
+    },
+    {
+      "key": "fr_GA/minute",
+      "kind": "value",
+      "value": ["0 min", "1 min", "2 min", "3 min", "4 min", "5 min", "6 min", "7 min", "8 min", "9 min", "10 min", "11 min", "12 min", "13 min", "14 min", "15 min", "16 min", "17 min", "18 min", "19 min", "20 min", "21 min", "22 min", "23 min", "24 min", "25 min", "99 min", "100 min", "101 min", "102 min", "103 min", "111 min", "1 000 000 min", "2 000 000 min"]
+    },
+    {
+      "key": "fr_GA/second",
+      "kind": "value",
+      "value": ["0 s", "1 s", "2 s", "3 s", "4 s", "5 s", "6 s", "7 s", "8 s", "9 s", "10 s", "11 s", "12 s", "13 s", "14 s", "15 s", "16 s", "17 s", "18 s", "19 s", "20 s", "21 s", "22 s", "23 s", "24 s", "25 s", "99 s", "100 s", "101 s", "102 s", "103 s", "111 s", "1 000 000 s", "2 000 000 s"]
+    },
+    {
+      "key": "fur_IT/year",
+      "kind": "value",
+      "value": ["0 y", "1 y", "2 y", "3 y", "4 y", "5 y", "6 y", "7 y", "8 y", "9 y", "10 y", "11 y", "12 y", "13 y", "14 y", "15 y", "16 y", "17 y", "18 y", "19 y", "20 y", "21 y", "22 y", "23 y", "24 y", "25 y", "99 y", "100 y", "101 y", "102 y", "103 y", "111 y", "504.712 y", "504.712 y"]
+    },
+    {
+      "key": "fur_IT/month",
+      "kind": "value",
+      "value": ["0 m", "1 m", "2 m", "3 m", "4 m", "5 m", "6 m", "7 m", "8 m", "9 m", "10 m", "11 m", "12 m", "13 m", "14 m", "15 m", "16 m", "17 m", "18 m", "19 m", "20 m", "21 m", "22 m", "23 m", "24 m", "25 m", "99 m", "100 m", "101 m", "102 m", "103 m", "111 m", "1.000.000 m", "2.000.000 m"]
+    },
+    {
+      "key": "fur_IT/weekOfMonth",
+      "kind": "value",
+      "value": ["0 w", "1 w", "2 w", "3 w", "4 w", "5 w", "6 w", "7 w", "8 w", "9 w", "10 w", "11 w", "12 w", "13 w", "14 w", "15 w", "16 w", "17 w", "18 w", "19 w", "20 w", "21 w", "22 w", "23 w", "24 w", "25 w", "99 w", "100 w", "101 w", "102 w", "103 w", "111 w", "1.000.000 w", "2.000.000 w"]
+    },
+    {
+      "key": "fur_IT/day",
+      "kind": "value",
+      "value": ["0 d", "1 d", "2 d", "3 d", "4 d", "5 d", "6 d", "7 d", "8 d", "9 d", "10 d", "11 d", "12 d", "13 d", "14 d", "15 d", "16 d", "17 d", "18 d", "19 d", "20 d", "21 d", "22 d", "23 d", "24 d", "25 d", "99 d", "100 d", "101 d", "102 d", "103 d", "111 d", "1.000.000 d", "2.000.000 d"]
+    },
+    {
+      "key": "fur_IT/hour",
+      "kind": "value",
+      "value": ["0 h", "1 h", "2 h", "3 h", "4 h", "5 h", "6 h", "7 h", "8 h", "9 h", "10 h", "11 h", "12 h", "13 h", "14 h", "15 h", "16 h", "17 h", "18 h", "19 h", "20 h", "21 h", "22 h", "23 h", "24 h", "25 h", "99 h", "100 h", "101 h", "102 h", "103 h", "111 h", "1.000.000 h", "2.000.000 h"]
+    },
+    {
+      "key": "fur_IT/minute",
+      "kind": "value",
+      "value": ["0 min", "1 min", "2 min", "3 min", "4 min", "5 min", "6 min", "7 min", "8 min", "9 min", "10 min", "11 min", "12 min", "13 min", "14 min", "15 min", "16 min", "17 min", "18 min", "19 min", "20 min", "21 min", "22 min", "23 min", "24 min", "25 min", "99 min", "100 min", "101 min", "102 min", "103 min", "111 min", "1.000.000 min", "2.000.000 min"]
+    },
+    {
+      "key": "fur_IT/second",
+      "kind": "value",
+      "value": ["0 s", "1 s", "2 s", "3 s", "4 s", "5 s", "6 s", "7 s", "8 s", "9 s", "10 s", "11 s", "12 s", "13 s", "14 s", "15 s", "16 s", "17 s", "18 s", "19 s", "20 s", "21 s", "22 s", "23 s", "24 s", "25 s", "99 s", "100 s", "101 s", "102 s", "103 s", "111 s", "1.000.000 s", "2.000.000 s"]
+    },
+    {
+      "key": "haw_US/year",
+      "kind": "value",
+      "value": ["0 y", "1 y", "2 y", "3 y", "4 y", "5 y", "6 y", "7 y", "8 y", "9 y", "10 y", "11 y", "12 y", "13 y", "14 y", "15 y", "16 y", "17 y", "18 y", "19 y", "20 y", "21 y", "22 y", "23 y", "24 y", "25 y", "99 y", "100 y", "101 y", "102 y", "103 y", "111 y", "504,712 y", "504,712 y"]
+    },
+    {
+      "key": "haw_US/month",
+      "kind": "value",
+      "value": ["0 m", "1 m", "2 m", "3 m", "4 m", "5 m", "6 m", "7 m", "8 m", "9 m", "10 m", "11 m", "12 m", "13 m", "14 m", "15 m", "16 m", "17 m", "18 m", "19 m", "20 m", "21 m", "22 m", "23 m", "24 m", "25 m", "99 m", "100 m", "101 m", "102 m", "103 m", "111 m", "1,000,000 m", "2,000,000 m"]
+    },
+    {
+      "key": "haw_US/weekOfMonth",
+      "kind": "value",
+      "value": ["0 w", "1 w", "2 w", "3 w", "4 w", "5 w", "6 w", "7 w", "8 w", "9 w", "10 w", "11 w", "12 w", "13 w", "14 w", "15 w", "16 w", "17 w", "18 w", "19 w", "20 w", "21 w", "22 w", "23 w", "24 w", "25 w", "99 w", "100 w", "101 w", "102 w", "103 w", "111 w", "1,000,000 w", "2,000,000 w"]
+    },
+    {
+      "key": "haw_US/day",
+      "kind": "value",
+      "value": ["0 d", "1 d", "2 d", "3 d", "4 d", "5 d", "6 d", "7 d", "8 d", "9 d", "10 d", "11 d", "12 d", "13 d", "14 d", "15 d", "16 d", "17 d", "18 d", "19 d", "20 d", "21 d", "22 d", "23 d", "24 d", "25 d", "99 d", "100 d", "101 d", "102 d", "103 d", "111 d", "1,000,000 d", "2,000,000 d"]
+    },
+    {
+      "key": "haw_US/hour",
+      "kind": "value",
+      "value": ["0 h", "1 h", "2 h", "3 h", "4 h", "5 h", "6 h", "7 h", "8 h", "9 h", "10 h", "11 h", "12 h", "13 h", "14 h", "15 h", "16 h", "17 h", "18 h", "19 h", "20 h", "21 h", "22 h", "23 h", "24 h", "25 h", "99 h", "100 h", "101 h", "102 h", "103 h", "111 h", "1,000,000 h", "2,000,000 h"]
+    },
+    {
+      "key": "haw_US/minute",
+      "kind": "value",
+      "value": ["0 min", "1 min", "2 min", "3 min", "4 min", "5 min", "6 min", "7 min", "8 min", "9 min", "10 min", "11 min", "12 min", "13 min", "14 min", "15 min", "16 min", "17 min", "18 min", "19 min", "20 min", "21 min", "22 min", "23 min", "24 min", "25 min", "99 min", "100 min", "101 min", "102 min", "103 min", "111 min", "1,000,000 min", "2,000,000 min"]
+    },
+    {
+      "key": "haw_US/second",
+      "kind": "value",
+      "value": ["0 s", "1 s", "2 s", "3 s", "4 s", "5 s", "6 s", "7 s", "8 s", "9 s", "10 s", "11 s", "12 s", "13 s", "14 s", "15 s", "16 s", "17 s", "18 s", "19 s", "20 s", "21 s", "22 s", "23 s", "24 s", "25 s", "99 s", "100 s", "101 s", "102 s", "103 s", "111 s", "1,000,000 s", "2,000,000 s"]
+    },
+    {
+      "key": "io_001/year",
+      "kind": "value",
+      "value": ["0 y", "1 y", "2 y", "3 y", "4 y", "5 y", "6 y", "7 y", "8 y", "9 y", "10 y", "11 y", "12 y", "13 y", "14 y", "15 y", "16 y", "17 y", "18 y", "19 y", "20 y", "21 y", "22 y", "23 y", "24 y", "25 y", "99 y", "100 y", "101 y", "102 y", "103 y", "111 y", "504,712 y", "504,712 y"]
+    },
+    {
+      "key": "io_001/month",
+      "kind": "value",
+      "value": ["0 m", "1 m", "2 m", "3 m", "4 m", "5 m", "6 m", "7 m", "8 m", "9 m", "10 m", "11 m", "12 m", "13 m", "14 m", "15 m", "16 m", "17 m", "18 m", "19 m", "20 m", "21 m", "22 m", "23 m", "24 m", "25 m", "99 m", "100 m", "101 m", "102 m", "103 m", "111 m", "1,000,000 m", "2,000,000 m"]
+    },
+    {
+      "key": "io_001/weekOfMonth",
+      "kind": "value",
+      "value": ["0 w", "1 w", "2 w", "3 w", "4 w", "5 w", "6 w", "7 w", "8 w", "9 w", "10 w", "11 w", "12 w", "13 w", "14 w", "15 w", "16 w", "17 w", "18 w", "19 w", "20 w", "21 w", "22 w", "23 w", "24 w", "25 w", "99 w", "100 w", "101 w", "102 w", "103 w", "111 w", "1,000,000 w", "2,000,000 w"]
+    },
+    {
+      "key": "io_001/day",
+      "kind": "value",
+      "value": ["0 d", "1 d", "2 d", "3 d", "4 d", "5 d", "6 d", "7 d", "8 d", "9 d", "10 d", "11 d", "12 d", "13 d", "14 d", "15 d", "16 d", "17 d", "18 d", "19 d", "20 d", "21 d", "22 d", "23 d", "24 d", "25 d", "99 d", "100 d", "101 d", "102 d", "103 d", "111 d", "1,000,000 d", "2,000,000 d"]
+    },
+    {
+      "key": "io_001/hour",
+      "kind": "value",
+      "value": ["0 h", "1 h", "2 h", "3 h", "4 h", "5 h", "6 h", "7 h", "8 h", "9 h", "10 h", "11 h", "12 h", "13 h", "14 h", "15 h", "16 h", "17 h", "18 h", "19 h", "20 h", "21 h", "22 h", "23 h", "24 h", "25 h", "99 h", "100 h", "101 h", "102 h", "103 h", "111 h", "1,000,000 h", "2,000,000 h"]
+    },
+    {
+      "key": "io_001/minute",
+      "kind": "value",
+      "value": ["0 min", "1 min", "2 min", "3 min", "4 min", "5 min", "6 min", "7 min", "8 min", "9 min", "10 min", "11 min", "12 min", "13 min", "14 min", "15 min", "16 min", "17 min", "18 min", "19 min", "20 min", "21 min", "22 min", "23 min", "24 min", "25 min", "99 min", "100 min", "101 min", "102 min", "103 min", "111 min", "1,000,000 min", "2,000,000 min"]
+    },
+    {
+      "key": "io_001/second",
+      "kind": "value",
+      "value": ["0 s", "1 s", "2 s", "3 s", "4 s", "5 s", "6 s", "7 s", "8 s", "9 s", "10 s", "11 s", "12 s", "13 s", "14 s", "15 s", "16 s", "17 s", "18 s", "19 s", "20 s", "21 s", "22 s", "23 s", "24 s", "25 s", "99 s", "100 s", "101 s", "102 s", "103 s", "111 s", "1,000,000 s", "2,000,000 s"]
+    },
+    {
+      "key": "kde_TZ/year",
+      "kind": "value",
+      "value": ["0 y", "1 y", "2 y", "3 y", "4 y", "5 y", "6 y", "7 y", "8 y", "9 y", "10 y", "11 y", "12 y", "13 y", "14 y", "15 y", "16 y", "17 y", "18 y", "19 y", "20 y", "21 y", "22 y", "23 y", "24 y", "25 y", "99 y", "100 y", "101 y", "102 y", "103 y", "111 y", "504,712 y", "504,712 y"]
+    },
+    {
+      "key": "kde_TZ/month",
+      "kind": "value",
+      "value": ["0 m", "1 m", "2 m", "3 m", "4 m", "5 m", "6 m", "7 m", "8 m", "9 m", "10 m", "11 m", "12 m", "13 m", "14 m", "15 m", "16 m", "17 m", "18 m", "19 m", "20 m", "21 m", "22 m", "23 m", "24 m", "25 m", "99 m", "100 m", "101 m", "102 m", "103 m", "111 m", "1,000,000 m", "2,000,000 m"]
+    },
+    {
+      "key": "kde_TZ/weekOfMonth",
+      "kind": "value",
+      "value": ["0 w", "1 w", "2 w", "3 w", "4 w", "5 w", "6 w", "7 w", "8 w", "9 w", "10 w", "11 w", "12 w", "13 w", "14 w", "15 w", "16 w", "17 w", "18 w", "19 w", "20 w", "21 w", "22 w", "23 w", "24 w", "25 w", "99 w", "100 w", "101 w", "102 w", "103 w", "111 w", "1,000,000 w", "2,000,000 w"]
+    },
+    {
+      "key": "kde_TZ/day",
+      "kind": "value",
+      "value": ["0 d", "1 d", "2 d", "3 d", "4 d", "5 d", "6 d", "7 d", "8 d", "9 d", "10 d", "11 d", "12 d", "13 d", "14 d", "15 d", "16 d", "17 d", "18 d", "19 d", "20 d", "21 d", "22 d", "23 d", "24 d", "25 d", "99 d", "100 d", "101 d", "102 d", "103 d", "111 d", "1,000,000 d", "2,000,000 d"]
+    },
+    {
+      "key": "kde_TZ/hour",
+      "kind": "value",
+      "value": ["0 h", "1 h", "2 h", "3 h", "4 h", "5 h", "6 h", "7 h", "8 h", "9 h", "10 h", "11 h", "12 h", "13 h", "14 h", "15 h", "16 h", "17 h", "18 h", "19 h", "20 h", "21 h", "22 h", "23 h", "24 h", "25 h", "99 h", "100 h", "101 h", "102 h", "103 h", "111 h", "1,000,000 h", "2,000,000 h"]
+    },
+    {
+      "key": "kde_TZ/minute",
+      "kind": "value",
+      "value": ["0 min", "1 min", "2 min", "3 min", "4 min", "5 min", "6 min", "7 min", "8 min", "9 min", "10 min", "11 min", "12 min", "13 min", "14 min", "15 min", "16 min", "17 min", "18 min", "19 min", "20 min", "21 min", "22 min", "23 min", "24 min", "25 min", "99 min", "100 min", "101 min", "102 min", "103 min", "111 min", "1,000,000 min", "2,000,000 min"]
+    },
+    {
+      "key": "kde_TZ/second",
+      "kind": "value",
+      "value": ["0 s", "1 s", "2 s", "3 s", "4 s", "5 s", "6 s", "7 s", "8 s", "9 s", "10 s", "11 s", "12 s", "13 s", "14 s", "15 s", "16 s", "17 s", "18 s", "19 s", "20 s", "21 s", "22 s", "23 s", "24 s", "25 s", "99 s", "100 s", "101 s", "102 s", "103 s", "111 s", "1,000,000 s", "2,000,000 s"]
+    },
+    {
+      "key": "kpe/year",
+      "kind": "value",
+      "value": ["0 y", "1 y", "2 y", "3 y", "4 y", "5 y", "6 y", "7 y", "8 y", "9 y", "10 y", "11 y", "12 y", "13 y", "14 y", "15 y", "16 y", "17 y", "18 y", "19 y", "20 y", "21 y", "22 y", "23 y", "24 y", "25 y", "99 y", "100 y", "101 y", "102 y", "103 y", "111 y", "504,712 y", "504,712 y"]
+    },
+    {
+      "key": "kpe/month",
+      "kind": "value",
+      "value": ["0 m", "1 m", "2 m", "3 m", "4 m", "5 m", "6 m", "7 m", "8 m", "9 m", "10 m", "11 m", "12 m", "13 m", "14 m", "15 m", "16 m", "17 m", "18 m", "19 m", "20 m", "21 m", "22 m", "23 m", "24 m", "25 m", "99 m", "100 m", "101 m", "102 m", "103 m", "111 m", "1,000,000 m", "2,000,000 m"]
+    },
+    {
+      "key": "kpe/weekOfMonth",
+      "kind": "value",
+      "value": ["0 w", "1 w", "2 w", "3 w", "4 w", "5 w", "6 w", "7 w", "8 w", "9 w", "10 w", "11 w", "12 w", "13 w", "14 w", "15 w", "16 w", "17 w", "18 w", "19 w", "20 w", "21 w", "22 w", "23 w", "24 w", "25 w", "99 w", "100 w", "101 w", "102 w", "103 w", "111 w", "1,000,000 w", "2,000,000 w"]
+    },
+    {
+      "key": "kpe/day",
+      "kind": "value",
+      "value": ["0 d", "1 d", "2 d", "3 d", "4 d", "5 d", "6 d", "7 d", "8 d", "9 d", "10 d", "11 d", "12 d", "13 d", "14 d", "15 d", "16 d", "17 d", "18 d", "19 d", "20 d", "21 d", "22 d", "23 d", "24 d", "25 d", "99 d", "100 d", "101 d", "102 d", "103 d", "111 d", "1,000,000 d", "2,000,000 d"]
+    },
+    {
+      "key": "kpe/hour",
+      "kind": "value",
+      "value": ["0 h", "1 h", "2 h", "3 h", "4 h", "5 h", "6 h", "7 h", "8 h", "9 h", "10 h", "11 h", "12 h", "13 h", "14 h", "15 h", "16 h", "17 h", "18 h", "19 h", "20 h", "21 h", "22 h", "23 h", "24 h", "25 h", "99 h", "100 h", "101 h", "102 h", "103 h", "111 h", "1,000,000 h", "2,000,000 h"]
+    },
+    {
+      "key": "kpe/minute",
+      "kind": "value",
+      "value": ["0 min", "1 min", "2 min", "3 min", "4 min", "5 min", "6 min", "7 min", "8 min", "9 min", "10 min", "11 min", "12 min", "13 min", "14 min", "15 min", "16 min", "17 min", "18 min", "19 min", "20 min", "21 min", "22 min", "23 min", "24 min", "25 min", "99 min", "100 min", "101 min", "102 min", "103 min", "111 min", "1,000,000 min", "2,000,000 min"]
+    },
+    {
+      "key": "kpe/second",
+      "kind": "value",
+      "value": ["0 s", "1 s", "2 s", "3 s", "4 s", "5 s", "6 s", "7 s", "8 s", "9 s", "10 s", "11 s", "12 s", "13 s", "14 s", "15 s", "16 s", "17 s", "18 s", "19 s", "20 s", "21 s", "22 s", "23 s", "24 s", "25 s", "99 s", "100 s", "101 s", "102 s", "103 s", "111 s", "1,000,000 s", "2,000,000 s"]
+    },
+    {
+      "key": "lb/year",
+      "kind": "value",
+      "value": ["0 J", "1 J", "2 J", "3 J", "4 J", "5 J", "6 J", "7 J", "8 J", "9 J", "10 J", "11 J", "12 J", "13 J", "14 J", "15 J", "16 J", "17 J", "18 J", "19 J", "20 J", "21 J", "22 J", "23 J", "24 J", "25 J", "99 J", "100 J", "101 J", "102 J", "103 J", "111 J", "504.712 J", "504.712 J"]
+    },
+    {
+      "key": "lb/month",
+      "kind": "value",
+      "value": ["0 Mnt", "1 Mnt", "2 Mnt", "3 Mnt", "4 Mnt", "5 Mnt", "6 Mnt", "7 Mnt", "8 Mnt", "9 Mnt", "10 Mnt", "11 Mnt", "12 Mnt", "13 Mnt", "14 Mnt", "15 Mnt", "16 Mnt", "17 Mnt", "18 Mnt", "19 Mnt", "20 Mnt", "21 Mnt", "22 Mnt", "23 Mnt", "24 Mnt", "25 Mnt", "99 Mnt", "100 Mnt", "101 Mnt", "102 Mnt", "103 Mnt", "111 Mnt", "1.000.000 Mnt", "2.000.000 Mnt"]
+    },
+    {
+      "key": "lb/weekOfMonth",
+      "kind": "value",
+      "value": ["0 W", "1 W", "2 W", "3 W", "4 W", "5 W", "6 W", "7 W", "8 W", "9 W", "10 W", "11 W", "12 W", "13 W", "14 W", "15 W", "16 W", "17 W", "18 W", "19 W", "20 W", "21 W", "22 W", "23 W", "24 W", "25 W", "99 W", "100 W", "101 W", "102 W", "103 W", "111 W", "1.000.000 W", "2.000.000 W"]
+    },
+    {
+      "key": "lb/day",
+      "kind": "value",
+      "value": ["0 D", "1 D", "2 D", "3 D", "4 D", "5 D", "6 D", "7 D", "8 D", "9 D", "10 D", "11 D", "12 D", "13 D", "14 D", "15 D", "16 D", "17 D", "18 D", "19 D", "20 D", "21 D", "22 D", "23 D", "24 D", "25 D", "99 D", "100 D", "101 D", "102 D", "103 D", "111 D", "1.000.000 D", "2.000.000 D"]
+    },
+    {
+      "key": "lb/hour",
+      "kind": "value",
+      "value": ["0 St.", "1 St.", "2 St.", "3 St.", "4 St.", "5 St.", "6 St.", "7 St.", "8 St.", "9 St.", "10 St.", "11 St.", "12 St.", "13 St.", "14 St.", "15 St.", "16 St.", "17 St.", "18 St.", "19 St.", "20 St.", "21 St.", "22 St.", "23 St.", "24 St.", "25 St.", "99 St.", "100 St.", "101 St.", "102 St.", "103 St.", "111 St.", "1.000.000 St.", "2.000.000 St."]
+    },
+    {
+      "key": "lb/minute",
+      "kind": "value",
+      "value": ["0 Min.", "1 Min.", "2 Min.", "3 Min.", "4 Min.", "5 Min.", "6 Min.", "7 Min.", "8 Min.", "9 Min.", "10 Min.", "11 Min.", "12 Min.", "13 Min.", "14 Min.", "15 Min.", "16 Min.", "17 Min.", "18 Min.", "19 Min.", "20 Min.", "21 Min.", "22 Min.", "23 Min.", "24 Min.", "25 Min.", "99 Min.", "100 Min.", "101 Min.", "102 Min.", "103 Min.", "111 Min.", "1.000.000 Min.", "2.000.000 Min."]
+    },
+    {
+      "key": "lb/second",
+      "kind": "value",
+      "value": ["0 Sek.", "1 Sek.", "2 Sek.", "3 Sek.", "4 Sek.", "5 Sek.", "6 Sek.", "7 Sek.", "8 Sek.", "9 Sek.", "10 Sek.", "11 Sek.", "12 Sek.", "13 Sek.", "14 Sek.", "15 Sek.", "16 Sek.", "17 Sek.", "18 Sek.", "19 Sek.", "20 Sek.", "21 Sek.", "22 Sek.", "23 Sek.", "24 Sek.", "25 Sek.", "99 Sek.", "100 Sek.", "101 Sek.", "102 Sek.", "103 Sek.", "111 Sek.", "1.000.000 Sek.", "2.000.000 Sek."]
+    },
+    {
+      "key": "mai_IN/year",
+      "kind": "value",
+      "value": ["0 y", "1 y", "2 y", "3 y", "4 y", "5 y", "6 y", "7 y", "8 y", "9 y", "10 y", "11 y", "12 y", "13 y", "14 y", "15 y", "16 y", "17 y", "18 y", "19 y", "20 y", "21 y", "22 y", "23 y", "24 y", "25 y", "99 y", "100 y", "101 y", "102 y", "103 y", "111 y", "504,712 y", "504,712 y"]
+    },
+    {
+      "key": "mai_IN/month",
+      "kind": "value",
+      "value": ["0 m", "1 m", "2 m", "3 m", "4 m", "5 m", "6 m", "7 m", "8 m", "9 m", "10 m", "11 m", "12 m", "13 m", "14 m", "15 m", "16 m", "17 m", "18 m", "19 m", "20 m", "21 m", "22 m", "23 m", "24 m", "25 m", "99 m", "100 m", "101 m", "102 m", "103 m", "111 m", "1,000,000 m", "2,000,000 m"]
+    },
+    {
+      "key": "mai_IN/weekOfMonth",
+      "kind": "value",
+      "value": ["0 w", "1 w", "2 w", "3 w", "4 w", "5 w", "6 w", "7 w", "8 w", "9 w", "10 w", "11 w", "12 w", "13 w", "14 w", "15 w", "16 w", "17 w", "18 w", "19 w", "20 w", "21 w", "22 w", "23 w", "24 w", "25 w", "99 w", "100 w", "101 w", "102 w", "103 w", "111 w", "1,000,000 w", "2,000,000 w"]
+    },
+    {
+      "key": "mai_IN/day",
+      "kind": "value",
+      "value": ["0 d", "1 d", "2 d", "3 d", "4 d", "5 d", "6 d", "7 d", "8 d", "9 d", "10 d", "11 d", "12 d", "13 d", "14 d", "15 d", "16 d", "17 d", "18 d", "19 d", "20 d", "21 d", "22 d", "23 d", "24 d", "25 d", "99 d", "100 d", "101 d", "102 d", "103 d", "111 d", "1,000,000 d", "2,000,000 d"]
+    },
+    {
+      "key": "mai_IN/hour",
+      "kind": "value",
+      "value": ["0 h", "1 h", "2 h", "3 h", "4 h", "5 h", "6 h", "7 h", "8 h", "9 h", "10 h", "11 h", "12 h", "13 h", "14 h", "15 h", "16 h", "17 h", "18 h", "19 h", "20 h", "21 h", "22 h", "23 h", "24 h", "25 h", "99 h", "100 h", "101 h", "102 h", "103 h", "111 h", "1,000,000 h", "2,000,000 h"]
+    },
+    {
+      "key": "mai_IN/minute",
+      "kind": "value",
+      "value": ["0 min", "1 min", "2 min", "3 min", "4 min", "5 min", "6 min", "7 min", "8 min", "9 min", "10 min", "11 min", "12 min", "13 min", "14 min", "15 min", "16 min", "17 min", "18 min", "19 min", "20 min", "21 min", "22 min", "23 min", "24 min", "25 min", "99 min", "100 min", "101 min", "102 min", "103 min", "111 min", "1,000,000 min", "2,000,000 min"]
+    },
+    {
+      "key": "mai_IN/second",
+      "kind": "value",
+      "value": ["0 s", "1 s", "2 s", "3 s", "4 s", "5 s", "6 s", "7 s", "8 s", "9 s", "10 s", "11 s", "12 s", "13 s", "14 s", "15 s", "16 s", "17 s", "18 s", "19 s", "20 s", "21 s", "22 s", "23 s", "24 s", "25 s", "99 s", "100 s", "101 s", "102 s", "103 s", "111 s", "1,000,000 s", "2,000,000 s"]
+    },
+    {
+      "key": "moh_CA/year",
+      "kind": "value",
+      "value": ["0 y", "1 y", "2 y", "3 y", "4 y", "5 y", "6 y", "7 y", "8 y", "9 y", "10 y", "11 y", "12 y", "13 y", "14 y", "15 y", "16 y", "17 y", "18 y", "19 y", "20 y", "21 y", "22 y", "23 y", "24 y", "25 y", "99 y", "100 y", "101 y", "102 y", "103 y", "111 y", "504,712 y", "504,712 y"]
+    },
+    {
+      "key": "moh_CA/month",
+      "kind": "value",
+      "value": ["0 m", "1 m", "2 m", "3 m", "4 m", "5 m", "6 m", "7 m", "8 m", "9 m", "10 m", "11 m", "12 m", "13 m", "14 m", "15 m", "16 m", "17 m", "18 m", "19 m", "20 m", "21 m", "22 m", "23 m", "24 m", "25 m", "99 m", "100 m", "101 m", "102 m", "103 m", "111 m", "1,000,000 m", "2,000,000 m"]
+    },
+    {
+      "key": "moh_CA/weekOfMonth",
+      "kind": "value",
+      "value": ["0 w", "1 w", "2 w", "3 w", "4 w", "5 w", "6 w", "7 w", "8 w", "9 w", "10 w", "11 w", "12 w", "13 w", "14 w", "15 w", "16 w", "17 w", "18 w", "19 w", "20 w", "21 w", "22 w", "23 w", "24 w", "25 w", "99 w", "100 w", "101 w", "102 w", "103 w", "111 w", "1,000,000 w", "2,000,000 w"]
+    },
+    {
+      "key": "moh_CA/day",
+      "kind": "value",
+      "value": ["0 d", "1 d", "2 d", "3 d", "4 d", "5 d", "6 d", "7 d", "8 d", "9 d", "10 d", "11 d", "12 d", "13 d", "14 d", "15 d", "16 d", "17 d", "18 d", "19 d", "20 d", "21 d", "22 d", "23 d", "24 d", "25 d", "99 d", "100 d", "101 d", "102 d", "103 d", "111 d", "1,000,000 d", "2,000,000 d"]
+    },
+    {
+      "key": "moh_CA/hour",
+      "kind": "value",
+      "value": ["0 h", "1 h", "2 h", "3 h", "4 h", "5 h", "6 h", "7 h", "8 h", "9 h", "10 h", "11 h", "12 h", "13 h", "14 h", "15 h", "16 h", "17 h", "18 h", "19 h", "20 h", "21 h", "22 h", "23 h", "24 h", "25 h", "99 h", "100 h", "101 h", "102 h", "103 h", "111 h", "1,000,000 h", "2,000,000 h"]
+    },
+    {
+      "key": "moh_CA/minute",
+      "kind": "value",
+      "value": ["0 min", "1 min", "2 min", "3 min", "4 min", "5 min", "6 min", "7 min", "8 min", "9 min", "10 min", "11 min", "12 min", "13 min", "14 min", "15 min", "16 min", "17 min", "18 min", "19 min", "20 min", "21 min", "22 min", "23 min", "24 min", "25 min", "99 min", "100 min", "101 min", "102 min", "103 min", "111 min", "1,000,000 min", "2,000,000 min"]
+    },
+    {
+      "key": "moh_CA/second",
+      "kind": "value",
+      "value": ["0 s", "1 s", "2 s", "3 s", "4 s", "5 s", "6 s", "7 s", "8 s", "9 s", "10 s", "11 s", "12 s", "13 s", "14 s", "15 s", "16 s", "17 s", "18 s", "19 s", "20 s", "21 s", "22 s", "23 s", "24 s", "25 s", "99 s", "100 s", "101 s", "102 s", "103 s", "111 s", "1,000,000 s", "2,000,000 s"]
+    },
+    {
+      "key": "nds_NL/year",
+      "kind": "value",
+      "value": ["0 y", "1 y", "2 y", "3 y", "4 y", "5 y", "6 y", "7 y", "8 y", "9 y", "10 y", "11 y", "12 y", "13 y", "14 y", "15 y", "16 y", "17 y", "18 y", "19 y", "20 y", "21 y", "22 y", "23 y", "24 y", "25 y", "99 y", "100 y", "101 y", "102 y", "103 y", "111 y", "504.712 y", "504.712 y"]
+    },
+    {
+      "key": "nds_NL/month",
+      "kind": "value",
+      "value": ["0 m", "1 m", "2 m", "3 m", "4 m", "5 m", "6 m", "7 m", "8 m", "9 m", "10 m", "11 m", "12 m", "13 m", "14 m", "15 m", "16 m", "17 m", "18 m", "19 m", "20 m", "21 m", "22 m", "23 m", "24 m", "25 m", "99 m", "100 m", "101 m", "102 m", "103 m", "111 m", "1.000.000 m", "2.000.000 m"]
+    },
+    {
+      "key": "nds_NL/weekOfMonth",
+      "kind": "value",
+      "value": ["0 w", "1 w", "2 w", "3 w", "4 w", "5 w", "6 w", "7 w", "8 w", "9 w", "10 w", "11 w", "12 w", "13 w", "14 w", "15 w", "16 w", "17 w", "18 w", "19 w", "20 w", "21 w", "22 w", "23 w", "24 w", "25 w", "99 w", "100 w", "101 w", "102 w", "103 w", "111 w", "1.000.000 w", "2.000.000 w"]
+    },
+    {
+      "key": "nds_NL/day",
+      "kind": "value",
+      "value": ["0 d", "1 d", "2 d", "3 d", "4 d", "5 d", "6 d", "7 d", "8 d", "9 d", "10 d", "11 d", "12 d", "13 d", "14 d", "15 d", "16 d", "17 d", "18 d", "19 d", "20 d", "21 d", "22 d", "23 d", "24 d", "25 d", "99 d", "100 d", "101 d", "102 d", "103 d", "111 d", "1.000.000 d", "2.000.000 d"]
+    },
+    {
+      "key": "nds_NL/hour",
+      "kind": "value",
+      "value": ["0 h", "1 h", "2 h", "3 h", "4 h", "5 h", "6 h", "7 h", "8 h", "9 h", "10 h", "11 h", "12 h", "13 h", "14 h", "15 h", "16 h", "17 h", "18 h", "19 h", "20 h", "21 h", "22 h", "23 h", "24 h", "25 h", "99 h", "100 h", "101 h", "102 h", "103 h", "111 h", "1.000.000 h", "2.000.000 h"]
+    },
+    {
+      "key": "nds_NL/minute",
+      "kind": "value",
+      "value": ["0 min", "1 min", "2 min", "3 min", "4 min", "5 min", "6 min", "7 min", "8 min", "9 min", "10 min", "11 min", "12 min", "13 min", "14 min", "15 min", "16 min", "17 min", "18 min", "19 min", "20 min", "21 min", "22 min", "23 min", "24 min", "25 min", "99 min", "100 min", "101 min", "102 min", "103 min", "111 min", "1.000.000 min", "2.000.000 min"]
+    },
+    {
+      "key": "nds_NL/second",
+      "kind": "value",
+      "value": ["0 s", "1 s", "2 s", "3 s", "4 s", "5 s", "6 s", "7 s", "8 s", "9 s", "10 s", "11 s", "12 s", "13 s", "14 s", "15 s", "16 s", "17 s", "18 s", "19 s", "20 s", "21 s", "22 s", "23 s", "24 s", "25 s", "99 s", "100 s", "101 s", "102 s", "103 s", "111 s", "1.000.000 s", "2.000.000 s"]
+    },
+    {
+      "key": "ny/year",
+      "kind": "value",
+      "value": ["0 y", "1 y", "2 y", "3 y", "4 y", "5 y", "6 y", "7 y", "8 y", "9 y", "10 y", "11 y", "12 y", "13 y", "14 y", "15 y", "16 y", "17 y", "18 y", "19 y", "20 y", "21 y", "22 y", "23 y", "24 y", "25 y", "99 y", "100 y", "101 y", "102 y", "103 y", "111 y", "504,712 y", "504,712 y"]
+    },
+    {
+      "key": "ny/month",
+      "kind": "value",
+      "value": ["0 m", "1 m", "2 m", "3 m", "4 m", "5 m", "6 m", "7 m", "8 m", "9 m", "10 m", "11 m", "12 m", "13 m", "14 m", "15 m", "16 m", "17 m", "18 m", "19 m", "20 m", "21 m", "22 m", "23 m", "24 m", "25 m", "99 m", "100 m", "101 m", "102 m", "103 m", "111 m", "1,000,000 m", "2,000,000 m"]
+    },
+    {
+      "key": "ny/weekOfMonth",
+      "kind": "value",
+      "value": ["0 w", "1 w", "2 w", "3 w", "4 w", "5 w", "6 w", "7 w", "8 w", "9 w", "10 w", "11 w", "12 w", "13 w", "14 w", "15 w", "16 w", "17 w", "18 w", "19 w", "20 w", "21 w", "22 w", "23 w", "24 w", "25 w", "99 w", "100 w", "101 w", "102 w", "103 w", "111 w", "1,000,000 w", "2,000,000 w"]
+    },
+    {
+      "key": "ny/day",
+      "kind": "value",
+      "value": ["0 d", "1 d", "2 d", "3 d", "4 d", "5 d", "6 d", "7 d", "8 d", "9 d", "10 d", "11 d", "12 d", "13 d", "14 d", "15 d", "16 d", "17 d", "18 d", "19 d", "20 d", "21 d", "22 d", "23 d", "24 d", "25 d", "99 d", "100 d", "101 d", "102 d", "103 d", "111 d", "1,000,000 d", "2,000,000 d"]
+    },
+    {
+      "key": "ny/hour",
+      "kind": "value",
+      "value": ["0 h", "1 h", "2 h", "3 h", "4 h", "5 h", "6 h", "7 h", "8 h", "9 h", "10 h", "11 h", "12 h", "13 h", "14 h", "15 h", "16 h", "17 h", "18 h", "19 h", "20 h", "21 h", "22 h", "23 h", "24 h", "25 h", "99 h", "100 h", "101 h", "102 h", "103 h", "111 h", "1,000,000 h", "2,000,000 h"]
+    },
+    {
+      "key": "ny/minute",
+      "kind": "value",
+      "value": ["0 min", "1 min", "2 min", "3 min", "4 min", "5 min", "6 min", "7 min", "8 min", "9 min", "10 min", "11 min", "12 min", "13 min", "14 min", "15 min", "16 min", "17 min", "18 min", "19 min", "20 min", "21 min", "22 min", "23 min", "24 min", "25 min", "99 min", "100 min", "101 min", "102 min", "103 min", "111 min", "1,000,000 min", "2,000,000 min"]
+    },
+    {
+      "key": "ny/second",
+      "kind": "value",
+      "value": ["0 s", "1 s", "2 s", "3 s", "4 s", "5 s", "6 s", "7 s", "8 s", "9 s", "10 s", "11 s", "12 s", "13 s", "14 s", "15 s", "16 s", "17 s", "18 s", "19 s", "20 s", "21 s", "22 s", "23 s", "24 s", "25 s", "99 s", "100 s", "101 s", "102 s", "103 s", "111 s", "1,000,000 s", "2,000,000 s"]
+    },
+    {
+      "key": "ps_AF/year",
+      "kind": "value",
+      "value": ["۰ کالونه", "۱/کال", "۲ کالونه", "۳ کالونه", "۴ کالونه", "۵ کالونه", "۶ کالونه", "۷ کالونه", "۸ کالونه", "۹ کالونه", "۱۰ کالونه", "۱۱ کالونه", "۱۲ کالونه", "۱۳ کالونه", "۱۴ کالونه", "۱۵ کالونه", "۱۶ کالونه", "۱۷ کالونه", "۱۸ کالونه", "۱۹ کالونه", "۲۰ کالونه", "۲۱ کالونه", "۲۲ کالونه", "۲۳ کالونه", "۲۴ کالونه", "۲۵ کالونه", "۹۹ کالونه", "۱۰۰ کالونه", "۱۰۱ کالونه", "۱۰۲ کالونه", "۱۰۳ کالونه", "۱۱۱ کالونه", "۵۰۴٬۷۱۲ کالونه", "۵۰۴٬۷۱۲ کالونه"]
+    },
+    {
+      "key": "ps_AF/month",
+      "kind": "value",
+      "value": ["۰ mths", "۱ m", "۲ mths", "۳ mths", "۴ mths", "۵ mths", "۶ mths", "۷ mths", "۸ mths", "۹ mths", "۱۰ mths", "۱۱ mths", "۱۲ mths", "۱۳ mths", "۱۴ mths", "۱۵ mths", "۱۶ mths", "۱۷ mths", "۱۸ mths", "۱۹ mths", "۲۰ mths", "۲۱ mths", "۲۲ mths", "۲۳ mths", "۲۴ mths", "۲۵ mths", "۹۹ mths", "۱۰۰ mths", "۱۰۱ mths", "۱۰۲ mths", "۱۰۳ mths", "۱۱۱ mths", "۱٬۰۰۰٬۰۰۰ mths", "۲٬۰۰۰٬۰۰۰ mths"]
+    },
+    {
+      "key": "ps_AF/weekOfMonth",
+      "kind": "value",
+      "value": ["۰ wks", "۱ w", "۲ wks", "۳ wks", "۴ wks", "۵ wks", "۶ wks", "۷ wks", "۸ wks", "۹ wks", "۱۰ wks", "۱۱ wks", "۱۲ wks", "۱۳ wks", "۱۴ wks", "۱۵ wks", "۱۶ wks", "۱۷ wks", "۱۸ wks", "۱۹ wks", "۲۰ wks", "۲۱ wks", "۲۲ wks", "۲۳ wks", "۲۴ wks", "۲۵ wks", "۹۹ wks", "۱۰۰ wks", "۱۰۱ wks", "۱۰۲ wks", "۱۰۳ wks", "۱۱۱ wks", "۱٬۰۰۰٬۰۰۰ wks", "۲٬۰۰۰٬۰۰۰ wks"]
+    },
+    {
+      "key": "ps_AF/day",
+      "kind": "value",
+      "value": ["۰ورځې", "۱ورځ", "۲ورځې", "۳ورځې", "۴ورځې", "۵ورځې", "۶ورځې", "۷ورځې", "۸ورځې", "۹ورځې", "۱۰ورځې", "۱۱ورځې", "۱۲ورځې", "۱۳ورځې", "۱۴ورځې", "۱۵ورځې", "۱۶ورځې", "۱۷ورځې", "۱۸ورځې", "۱۹ورځې", "۲۰ورځې", "۲۱ورځې", "۲۲ورځې", "۲۳ورځې", "۲۴ورځې", "۲۵ورځې", "۹۹ورځې", "۱۰۰ورځې", "۱۰۱ورځې", "۱۰۲ورځې", "۱۰۳ورځې", "۱۱۱ورځې", "۱٬۰۰۰٬۰۰۰ورځې", "۲٬۰۰۰٬۰۰۰ورځې"]
+    },
+    {
+      "key": "ps_AF/hour",
+      "kind": "value",
+      "value": ["۰ h", "۱ h", "۲ h", "۳ h", "۴ h", "۵ h", "۶ h", "۷ h", "۸ h", "۹ h", "۱۰ h", "۱۱ h", "۱۲ h", "۱۳ h", "۱۴ h", "۱۵ h", "۱۶ h", "۱۷ h", "۱۸ h", "۱۹ h", "۲۰ h", "۲۱ h", "۲۲ h", "۲۳ h", "۲۴ h", "۲۵ h", "۹۹ h", "۱۰۰ h", "۱۰۱ h", "۱۰۲ h", "۱۰۳ h", "۱۱۱ h", "۱٬۰۰۰٬۰۰۰ h", "۲٬۰۰۰٬۰۰۰ h"]
+    },
+    {
+      "key": "ps_AF/minute",
+      "kind": "value",
+      "value": ["۰دقیقه", "۱دقیقه", "۲دقیقه", "۳دقیقه", "۴دقیقه", "۵دقیقه", "۶دقیقه", "۷دقیقه", "۸دقیقه", "۹دقیقه", "۱۰دقیقه", "۱۱دقیقه", "۱۲دقیقه", "۱۳دقیقه", "۱۴دقیقه", "۱۵دقیقه", "۱۶دقیقه", "۱۷دقیقه", "۱۸دقیقه", "۱۹دقیقه", "۲۰دقیقه", "۲۱دقیقه", "۲۲دقیقه", "۲۳دقیقه", "۲۴دقیقه", "۲۵دقیقه", "۹۹دقیقه", "۱۰۰دقیقه", "۱۰۱دقیقه", "۱۰۲دقیقه", "۱۰۳دقیقه", "۱۱۱دقیقه", "۱٬۰۰۰٬۰۰۰دقیقه", "۲٬۰۰۰٬۰۰۰دقیقه"]
+    },
+    {
+      "key": "ps_AF/second",
+      "kind": "value",
+      "value": ["۰ sec", "۱ sec", "۲ sec", "۳ sec", "۴ sec", "۵ sec", "۶ sec", "۷ sec", "۸ sec", "۹ sec", "۱۰ sec", "۱۱ sec", "۱۲ sec", "۱۳ sec", "۱۴ sec", "۱۵ sec", "۱۶ sec", "۱۷ sec", "۱۸ sec", "۱۹ sec", "۲۰ sec", "۲۱ sec", "۲۲ sec", "۲۳ sec", "۲۴ sec", "۲۵ sec", "۹۹ sec", "۱۰۰ sec", "۱۰۱ sec", "۱۰۲ sec", "۱۰۳ sec", "۱۱۱ sec", "۱٬۰۰۰٬۰۰۰ sec", "۲٬۰۰۰٬۰۰۰ sec"]
+    },
+    {
+      "key": "rn/year",
+      "kind": "value",
+      "value": ["0 y", "1 y", "2 y", "3 y", "4 y", "5 y", "6 y", "7 y", "8 y", "9 y", "10 y", "11 y", "12 y", "13 y", "14 y", "15 y", "16 y", "17 y", "18 y", "19 y", "20 y", "21 y", "22 y", "23 y", "24 y", "25 y", "99 y", "100 y", "101 y", "102 y", "103 y", "111 y", "504.712 y", "504.712 y"]
+    },
+    {
+      "key": "rn/month",
+      "kind": "value",
+      "value": ["0 m", "1 m", "2 m", "3 m", "4 m", "5 m", "6 m", "7 m", "8 m", "9 m", "10 m", "11 m", "12 m", "13 m", "14 m", "15 m", "16 m", "17 m", "18 m", "19 m", "20 m", "21 m", "22 m", "23 m", "24 m", "25 m", "99 m", "100 m", "101 m", "102 m", "103 m", "111 m", "1.000.000 m", "2.000.000 m"]
+    },
+    {
+      "key": "rn/weekOfMonth",
+      "kind": "value",
+      "value": ["0 w", "1 w", "2 w", "3 w", "4 w", "5 w", "6 w", "7 w", "8 w", "9 w", "10 w", "11 w", "12 w", "13 w", "14 w", "15 w", "16 w", "17 w", "18 w", "19 w", "20 w", "21 w", "22 w", "23 w", "24 w", "25 w", "99 w", "100 w", "101 w", "102 w", "103 w", "111 w", "1.000.000 w", "2.000.000 w"]
+    },
+    {
+      "key": "rn/day",
+      "kind": "value",
+      "value": ["0 d", "1 d", "2 d", "3 d", "4 d", "5 d", "6 d", "7 d", "8 d", "9 d", "10 d", "11 d", "12 d", "13 d", "14 d", "15 d", "16 d", "17 d", "18 d", "19 d", "20 d", "21 d", "22 d", "23 d", "24 d", "25 d", "99 d", "100 d", "101 d", "102 d", "103 d", "111 d", "1.000.000 d", "2.000.000 d"]
+    },
+    {
+      "key": "rn/hour",
+      "kind": "value",
+      "value": ["0 h", "1 h", "2 h", "3 h", "4 h", "5 h", "6 h", "7 h", "8 h", "9 h", "10 h", "11 h", "12 h", "13 h", "14 h", "15 h", "16 h", "17 h", "18 h", "19 h", "20 h", "21 h", "22 h", "23 h", "24 h", "25 h", "99 h", "100 h", "101 h", "102 h", "103 h", "111 h", "1.000.000 h", "2.000.000 h"]
+    },
+    {
+      "key": "rn/minute",
+      "kind": "value",
+      "value": ["0 min", "1 min", "2 min", "3 min", "4 min", "5 min", "6 min", "7 min", "8 min", "9 min", "10 min", "11 min", "12 min", "13 min", "14 min", "15 min", "16 min", "17 min", "18 min", "19 min", "20 min", "21 min", "22 min", "23 min", "24 min", "25 min", "99 min", "100 min", "101 min", "102 min", "103 min", "111 min", "1.000.000 min", "2.000.000 min"]
+    },
+    {
+      "key": "rn/second",
+      "kind": "value",
+      "value": ["0 s", "1 s", "2 s", "3 s", "4 s", "5 s", "6 s", "7 s", "8 s", "9 s", "10 s", "11 s", "12 s", "13 s", "14 s", "15 s", "16 s", "17 s", "18 s", "19 s", "20 s", "21 s", "22 s", "23 s", "24 s", "25 s", "99 s", "100 s", "101 s", "102 s", "103 s", "111 s", "1.000.000 s", "2.000.000 s"]
+    },
+    {
+      "key": "sc_IT/year",
+      "kind": "value",
+      "value": ["0annos", "1annu", "2annos", "3annos", "4annos", "5annos", "6annos", "7annos", "8annos", "9annos", "10annos", "11annos", "12annos", "13annos", "14annos", "15annos", "16annos", "17annos", "18annos", "19annos", "20annos", "21annos", "22annos", "23annos", "24annos", "25annos", "99annos", "100annos", "101annos", "102annos", "103annos", "111annos", "504.712annos", "504.712annos"]
+    },
+    {
+      "key": "sc_IT/month",
+      "kind": "value",
+      "value": ["0meses", "1mese", "2meses", "3meses", "4meses", "5meses", "6meses", "7meses", "8meses", "9meses", "10meses", "11meses", "12meses", "13meses", "14meses", "15meses", "16meses", "17meses", "18meses", "19meses", "20meses", "21meses", "22meses", "23meses", "24meses", "25meses", "99meses", "100meses", "101meses", "102meses", "103meses", "111meses", "1.000.000meses", "2.000.000meses"]
+    },
+    {
+      "key": "sc_IT/weekOfMonth",
+      "kind": "value",
+      "value": ["0chida", "1chida", "2chida", "3chida", "4chida", "5chida", "6chida", "7chida", "8chida", "9chida", "10chida", "11chida", "12chida", "13chida", "14chida", "15chida", "16chida", "17chida", "18chida", "19chida", "20chida", "21chida", "22chida", "23chida", "24chida", "25chida", "99chida", "100chida", "101chida", "102chida", "103chida", "111chida", "1.000.000chida", "2.000.000chida"]
+    },
+    {
+      "key": "sc_IT/day",
+      "kind": "value",
+      "value": ["0dies", "1die", "2dies", "3dies", "4dies", "5dies", "6dies", "7dies", "8dies", "9dies", "10dies", "11dies", "12dies", "13dies", "14dies", "15dies", "16dies", "17dies", "18dies", "19dies", "20dies", "21dies", "22dies", "23dies", "24dies", "25dies", "99dies", "100dies", "101dies", "102dies", "103dies", "111dies", "1.000.000dies", "2.000.000dies"]
+    },
+    {
+      "key": "sc_IT/hour",
+      "kind": "value",
+      "value": ["0oras", "1ora", "2oras", "3oras", "4oras", "5oras", "6oras", "7oras", "8oras", "9oras", "10oras", "11oras", "12oras", "13oras", "14oras", "15oras", "16oras", "17oras", "18oras", "19oras", "20oras", "21oras", "22oras", "23oras", "24oras", "25oras", "99oras", "100oras", "101oras", "102oras", "103oras", "111oras", "1.000.000oras", "2.000.000oras"]
+    },
+    {
+      "key": "sc_IT/minute",
+      "kind": "value",
+      "value": ["0min", "1min", "2min", "3min", "4min", "5min", "6min", "7min", "8min", "9min", "10min", "11min", "12min", "13min", "14min", "15min", "16min", "17min", "18min", "19min", "20min", "21min", "22min", "23min", "24min", "25min", "99min", "100min", "101min", "102min", "103min", "111min", "1.000.000min", "2.000.000min"]
+    },
+    {
+      "key": "sc_IT/second",
+      "kind": "value",
+      "value": ["0seg", "1seg", "2seg", "3seg", "4seg", "5seg", "6seg", "7seg", "8seg", "9seg", "10seg", "11seg", "12seg", "13seg", "14seg", "15seg", "16seg", "17seg", "18seg", "19seg", "20seg", "21seg", "22seg", "23seg", "24seg", "25seg", "99seg", "100seg", "101seg", "102seg", "103seg", "111seg", "1.000.000seg", "2.000.000seg"]
+    },
+    {
+      "key": "sl_SI/year",
+      "kind": "value",
+      "value": ["0 l", "1 l", "2 l", "3 l", "4 l", "5 l", "6 l", "7 l", "8 l", "9 l", "10 l", "11 l", "12 l", "13 l", "14 l", "15 l", "16 l", "17 l", "18 l", "19 l", "20 l", "21 l", "22 l", "23 l", "24 l", "25 l", "99 l", "100 l", "101 l", "102 l", "103 l", "111 l", "504.712 l", "504.712 l"]
+    },
+    {
+      "key": "sl_SI/month",
+      "kind": "value",
+      "value": ["0 m", "1 m", "2 m", "3 m", "4 m", "5 m", "6 m", "7 m", "8 m", "9 m", "10 m", "11 m", "12 m", "13 m", "14 m", "15 m", "16 m", "17 m", "18 m", "19 m", "20 m", "21 m", "22 m", "23 m", "24 m", "25 m", "99 m", "100 m", "101 m", "102 m", "103 m", "111 m", "1.000.000 m", "2.000.000 m"]
+    },
+    {
+      "key": "sl_SI/weekOfMonth",
+      "kind": "value",
+      "value": ["0 t", "1 t", "2 t", "3 t", "4 t", "5 t", "6 t", "7 t", "8 t", "9 t", "10 t", "11 t", "12 t", "13 t", "14 t", "15 t", "16 t", "17 t", "18 t", "19 t", "20 t", "21 t", "22 t", "23 t", "24 t", "25 t", "99 t", "100 t", "101 t", "102 t", "103 t", "111 t", "1.000.000 t", "2.000.000 t"]
+    },
+    {
+      "key": "sl_SI/day",
+      "kind": "value",
+      "value": ["0 d", "1 d", "2 d", "3 d", "4 d", "5 d", "6 d", "7 d", "8 d", "9 d", "10 d", "11 d", "12 d", "13 d", "14 d", "15 d", "16 d", "17 d", "18 d", "19 d", "20 d", "21 d", "22 d", "23 d", "24 d", "25 d", "99 d", "100 d", "101 d", "102 d", "103 d", "111 d", "1.000.000 d", "2.000.000 d"]
+    },
+    {
+      "key": "sl_SI/hour",
+      "kind": "value",
+      "value": ["0 h", "1 h", "2 h", "3 h", "4 h", "5 h", "6 h", "7 h", "8 h", "9 h", "10 h", "11 h", "12 h", "13 h", "14 h", "15 h", "16 h", "17 h", "18 h", "19 h", "20 h", "21 h", "22 h", "23 h", "24 h", "25 h", "99 h", "100 h", "101 h", "102 h", "103 h", "111 h", "1.000.000 h", "2.000.000 h"]
+    },
+    {
+      "key": "sl_SI/minute",
+      "kind": "value",
+      "value": ["0 min", "1 min", "2 min", "3 min", "4 min", "5 min", "6 min", "7 min", "8 min", "9 min", "10 min", "11 min", "12 min", "13 min", "14 min", "15 min", "16 min", "17 min", "18 min", "19 min", "20 min", "21 min", "22 min", "23 min", "24 min", "25 min", "99 min", "100 min", "101 min", "102 min", "103 min", "111 min", "1.000.000 min", "2.000.000 min"]
+    },
+    {
+      "key": "sl_SI/second",
+      "kind": "value",
+      "value": ["0 sek.", "1 sek.", "2 sek.", "3 sek.", "4 sek.", "5 sek.", "6 sek.", "7 sek.", "8 sek.", "9 sek.", "10 sek.", "11 sek.", "12 sek.", "13 sek.", "14 sek.", "15 sek.", "16 sek.", "17 sek.", "18 sek.", "19 sek.", "20 sek.", "21 sek.", "22 sek.", "23 sek.", "24 sek.", "25 sek.", "99 sek.", "100 sek.", "101 sek.", "102 sek.", "103 sek.", "111 sek.", "1.000.000 sek.", "2.000.000 sek."]
+    },
+    {
+      "key": "st_LS/year",
+      "kind": "value",
+      "value": ["0 y", "1 y", "2 y", "3 y", "4 y", "5 y", "6 y", "7 y", "8 y", "9 y", "10 y", "11 y", "12 y", "13 y", "14 y", "15 y", "16 y", "17 y", "18 y", "19 y", "20 y", "21 y", "22 y", "23 y", "24 y", "25 y", "99 y", "100 y", "101 y", "102 y", "103 y", "111 y", "504,712 y", "504,712 y"]
+    },
+    {
+      "key": "st_LS/month",
+      "kind": "value",
+      "value": ["0 m", "1 m", "2 m", "3 m", "4 m", "5 m", "6 m", "7 m", "8 m", "9 m", "10 m", "11 m", "12 m", "13 m", "14 m", "15 m", "16 m", "17 m", "18 m", "19 m", "20 m", "21 m", "22 m", "23 m", "24 m", "25 m", "99 m", "100 m", "101 m", "102 m", "103 m", "111 m", "1,000,000 m", "2,000,000 m"]
+    },
+    {
+      "key": "st_LS/weekOfMonth",
+      "kind": "value",
+      "value": ["0 w", "1 w", "2 w", "3 w", "4 w", "5 w", "6 w", "7 w", "8 w", "9 w", "10 w", "11 w", "12 w", "13 w", "14 w", "15 w", "16 w", "17 w", "18 w", "19 w", "20 w", "21 w", "22 w", "23 w", "24 w", "25 w", "99 w", "100 w", "101 w", "102 w", "103 w", "111 w", "1,000,000 w", "2,000,000 w"]
+    },
+    {
+      "key": "st_LS/day",
+      "kind": "value",
+      "value": ["0 d", "1 d", "2 d", "3 d", "4 d", "5 d", "6 d", "7 d", "8 d", "9 d", "10 d", "11 d", "12 d", "13 d", "14 d", "15 d", "16 d", "17 d", "18 d", "19 d", "20 d", "21 d", "22 d", "23 d", "24 d", "25 d", "99 d", "100 d", "101 d", "102 d", "103 d", "111 d", "1,000,000 d", "2,000,000 d"]
+    },
+    {
+      "key": "st_LS/hour",
+      "kind": "value",
+      "value": ["0 h", "1 h", "2 h", "3 h", "4 h", "5 h", "6 h", "7 h", "8 h", "9 h", "10 h", "11 h", "12 h", "13 h", "14 h", "15 h", "16 h", "17 h", "18 h", "19 h", "20 h", "21 h", "22 h", "23 h", "24 h", "25 h", "99 h", "100 h", "101 h", "102 h", "103 h", "111 h", "1,000,000 h", "2,000,000 h"]
+    },
+    {
+      "key": "st_LS/minute",
+      "kind": "value",
+      "value": ["0 min", "1 min", "2 min", "3 min", "4 min", "5 min", "6 min", "7 min", "8 min", "9 min", "10 min", "11 min", "12 min", "13 min", "14 min", "15 min", "16 min", "17 min", "18 min", "19 min", "20 min", "21 min", "22 min", "23 min", "24 min", "25 min", "99 min", "100 min", "101 min", "102 min", "103 min", "111 min", "1,000,000 min", "2,000,000 min"]
+    },
+    {
+      "key": "st_LS/second",
+      "kind": "value",
+      "value": ["0 s", "1 s", "2 s", "3 s", "4 s", "5 s", "6 s", "7 s", "8 s", "9 s", "10 s", "11 s", "12 s", "13 s", "14 s", "15 s", "16 s", "17 s", "18 s", "19 s", "20 s", "21 s", "22 s", "23 s", "24 s", "25 s", "99 s", "100 s", "101 s", "102 s", "103 s", "111 s", "1,000,000 s", "2,000,000 s"]
+    },
+    {
+      "key": "th_TH/year",
+      "kind": "value",
+      "value": ["0ปี", "1ปี", "2ปี", "3ปี", "4ปี", "5ปี", "6ปี", "7ปี", "8ปี", "9ปี", "10ปี", "11ปี", "12ปี", "13ปี", "14ปี", "15ปี", "16ปี", "17ปี", "18ปี", "19ปี", "20ปี", "21ปี", "22ปี", "23ปี", "24ปี", "25ปี", "99ปี", "100ปี", "101ปี", "102ปี", "103ปี", "111ปี", "504,712ปี", "504,712ปี"]
+    },
+    {
+      "key": "th_TH/month",
+      "kind": "value",
+      "value": ["0เดือน", "1เดือน", "2เดือน", "3เดือน", "4เดือน", "5เดือน", "6เดือน", "7เดือน", "8เดือน", "9เดือน", "10เดือน", "11เดือน", "12เดือน", "13เดือน", "14เดือน", "15เดือน", "16เดือน", "17เดือน", "18เดือน", "19เดือน", "20เดือน", "21เดือน", "22เดือน", "23เดือน", "24เดือน", "25เดือน", "99เดือน", "100เดือน", "101เดือน", "102เดือน", "103เดือน", "111เดือน", "1,000,000เดือน", "2,000,000เดือน"]
+    },
+    {
+      "key": "th_TH/weekOfMonth",
+      "kind": "value",
+      "value": ["0สัปดาห์", "1สัปดาห์", "2สัปดาห์", "3สัปดาห์", "4สัปดาห์", "5สัปดาห์", "6สัปดาห์", "7สัปดาห์", "8สัปดาห์", "9สัปดาห์", "10สัปดาห์", "11สัปดาห์", "12สัปดาห์", "13สัปดาห์", "14สัปดาห์", "15สัปดาห์", "16สัปดาห์", "17สัปดาห์", "18สัปดาห์", "19สัปดาห์", "20สัปดาห์", "21สัปดาห์", "22สัปดาห์", "23สัปดาห์", "24สัปดาห์", "25สัปดาห์", "99สัปดาห์", "100สัปดาห์", "101สัปดาห์", "102สัปดาห์", "103สัปดาห์", "111สัปดาห์", "1,000,000สัปดาห์", "2,000,000สัปดาห์"]
+    },
+    {
+      "key": "th_TH/day",
+      "kind": "value",
+      "value": ["0วัน", "1วัน", "2วัน", "3วัน", "4วัน", "5วัน", "6วัน", "7วัน", "8วัน", "9วัน", "10วัน", "11วัน", "12วัน", "13วัน", "14วัน", "15วัน", "16วัน", "17วัน", "18วัน", "19วัน", "20วัน", "21วัน", "22วัน", "23วัน", "24วัน", "25วัน", "99วัน", "100วัน", "101วัน", "102วัน", "103วัน", "111วัน", "1,000,000วัน", "2,000,000วัน"]
+    },
+    {
+      "key": "th_TH/hour",
+      "kind": "value",
+      "value": ["0ชม.", "1ชม.", "2ชม.", "3ชม.", "4ชม.", "5ชม.", "6ชม.", "7ชม.", "8ชม.", "9ชม.", "10ชม.", "11ชม.", "12ชม.", "13ชม.", "14ชม.", "15ชม.", "16ชม.", "17ชม.", "18ชม.", "19ชม.", "20ชม.", "21ชม.", "22ชม.", "23ชม.", "24ชม.", "25ชม.", "99ชม.", "100ชม.", "101ชม.", "102ชม.", "103ชม.", "111ชม.", "1,000,000ชม.", "2,000,000ชม."]
+    },
+    {
+      "key": "th_TH/minute",
+      "kind": "value",
+      "value": ["0นาที", "1นาที", "2นาที", "3นาที", "4นาที", "5นาที", "6นาที", "7นาที", "8นาที", "9นาที", "10นาที", "11นาที", "12นาที", "13นาที", "14นาที", "15นาที", "16นาที", "17นาที", "18นาที", "19นาที", "20นาที", "21นาที", "22นาที", "23นาที", "24นาที", "25นาที", "99นาที", "100นาที", "101นาที", "102นาที", "103นาที", "111นาที", "1,000,000นาที", "2,000,000นาที"]
+    },
+    {
+      "key": "th_TH/second",
+      "kind": "value",
+      "value": ["0วิ", "1วิ", "2วิ", "3วิ", "4วิ", "5วิ", "6วิ", "7วิ", "8วิ", "9วิ", "10วิ", "11วิ", "12วิ", "13วิ", "14วิ", "15วิ", "16วิ", "17วิ", "18วิ", "19วิ", "20วิ", "21วิ", "22วิ", "23วิ", "24วิ", "25วิ", "99วิ", "100วิ", "101วิ", "102วิ", "103วิ", "111วิ", "1,000,000วิ", "2,000,000วิ"]
+    },
+    {
+      "key": "ur/year",
+      "kind": "value",
+      "value": ["0 سال", "1 سال", "2 سال", "3 سال", "4 سال", "5 سال", "6 سال", "7 سال", "8 سال", "9 سال", "10 سال", "11 سال", "12 سال", "13 سال", "14 سال", "15 سال", "16 سال", "17 سال", "18 سال", "19 سال", "20 سال", "21 سال", "22 سال", "23 سال", "24 سال", "25 سال", "99 سال", "100 سال", "101 سال", "102 سال", "103 سال", "111 سال", "5,04,712 سال", "5,04,712 سال"]
+    },
+    {
+      "key": "ur/month",
+      "kind": "value",
+      "value": ["0 مہینے", "1 مہینہ", "2 مہینے", "3 مہینے", "4 مہینے", "5 مہینے", "6 مہینے", "7 مہینے", "8 مہینے", "9 مہینے", "10 مہینے", "11 مہینے", "12 مہینے", "13 مہینے", "14 مہینے", "15 مہینے", "16 مہینے", "17 مہینے", "18 مہینے", "19 مہینے", "20 مہینے", "21 مہینے", "22 مہینے", "23 مہینے", "24 مہینے", "25 مہینے", "99 مہینے", "100 مہینے", "101 مہینے", "102 مہینے", "103 مہینے", "111 مہینے", "10,00,000 مہینے", "20,00,000 مہینے"]
+    },
+    {
+      "key": "ur/weekOfMonth",
+      "kind": "value",
+      "value": ["0 ہفتے", "1 ہفتہ", "2 ہفتے", "3 ہفتے", "4 ہفتے", "5 ہفتے", "6 ہفتے", "7 ہفتے", "8 ہفتے", "9 ہفتے", "10 ہفتے", "11 ہفتے", "12 ہفتے", "13 ہفتے", "14 ہفتے", "15 ہفتے", "16 ہفتے", "17 ہفتے", "18 ہفتے", "19 ہفتے", "20 ہفتے", "21 ہفتے", "22 ہفتے", "23 ہفتے", "24 ہفتے", "25 ہفتے", "99 ہفتے", "100 ہفتے", "101 ہفتے", "102 ہفتے", "103 ہفتے", "111 ہفتے", "10,00,000 ہفتے", "20,00,000 ہفتے"]
+    },
+    {
+      "key": "ur/day",
+      "kind": "value",
+      "value": ["0 دن", "1 دن", "2 دن", "3 دن", "4 دن", "5 دن", "6 دن", "7 دن", "8 دن", "9 دن", "10 دن", "11 دن", "12 دن", "13 دن", "14 دن", "15 دن", "16 دن", "17 دن", "18 دن", "19 دن", "20 دن", "21 دن", "22 دن", "23 دن", "24 دن", "25 دن", "99 دن", "100 دن", "101 دن", "102 دن", "103 دن", "111 دن", "10,00,000 دن", "20,00,000 دن"]
+    },
+    {
+      "key": "ur/hour",
+      "kind": "value",
+      "value": ["0 گھنٹے", "1 گھنٹہ", "2 گھنٹے", "3 گھنٹے", "4 گھنٹے", "5 گھنٹے", "6 گھنٹے", "7 گھنٹے", "8 گھنٹے", "9 گھنٹے", "10 گھنٹے", "11 گھنٹے", "12 گھنٹے", "13 گھنٹے", "14 گھنٹے", "15 گھنٹے", "16 گھنٹے", "17 گھنٹے", "18 گھنٹے", "19 گھنٹے", "20 گھنٹے", "21 گھنٹے", "22 گھنٹے", "23 گھنٹے", "24 گھنٹے", "25 گھنٹے", "99 گھنٹے", "100 گھنٹے", "101 گھنٹے", "102 گھنٹے", "103 گھنٹے", "111 گھنٹے", "10,00,000 گھنٹے", "20,00,000 گھنٹے"]
+    },
+    {
+      "key": "ur/minute",
+      "kind": "value",
+      "value": ["0 منٹ", "1 منٹ", "2 منٹ", "3 منٹ", "4 منٹ", "5 منٹ", "6 منٹ", "7 منٹ", "8 منٹ", "9 منٹ", "10 منٹ", "11 منٹ", "12 منٹ", "13 منٹ", "14 منٹ", "15 منٹ", "16 منٹ", "17 منٹ", "18 منٹ", "19 منٹ", "20 منٹ", "21 منٹ", "22 منٹ", "23 منٹ", "24 منٹ", "25 منٹ", "99 منٹ", "100 منٹ", "101 منٹ", "102 منٹ", "103 منٹ", "111 منٹ", "10,00,000 منٹ", "20,00,000 منٹ"]
+    },
+    {
+      "key": "ur/second",
+      "kind": "value",
+      "value": ["0 سیکنڈ", "1 سیکنڈ", "2 سیکنڈ", "3 سیکنڈ", "4 سیکنڈ", "5 سیکنڈ", "6 سیکنڈ", "7 سیکنڈ", "8 سیکنڈ", "9 سیکنڈ", "10 سیکنڈ", "11 سیکنڈ", "12 سیکنڈ", "13 سیکنڈ", "14 سیکنڈ", "15 سیکنڈ", "16 سیکنڈ", "17 سیکنڈ", "18 سیکنڈ", "19 سیکنڈ", "20 سیکنڈ", "21 سیکنڈ", "22 سیکنڈ", "23 سیکنڈ", "24 سیکنڈ", "25 سیکنڈ", "99 سیکنڈ", "100 سیکنڈ", "101 سیکنڈ", "102 سیکنڈ", "103 سیکنڈ", "111 سیکنڈ", "10,00,000 سیکنڈ", "20,00,000 سیکنڈ"]
+    },
+    {
+      "key": "wal/year",
+      "kind": "value",
+      "value": ["0 y", "1 y", "2 y", "3 y", "4 y", "5 y", "6 y", "7 y", "8 y", "9 y", "10 y", "11 y", "12 y", "13 y", "14 y", "15 y", "16 y", "17 y", "18 y", "19 y", "20 y", "21 y", "22 y", "23 y", "24 y", "25 y", "99 y", "100 y", "101 y", "102 y", "103 y", "111 y", "504’712 y", "504’712 y"]
+    },
+    {
+      "key": "wal/month",
+      "kind": "value",
+      "value": ["0 m", "1 m", "2 m", "3 m", "4 m", "5 m", "6 m", "7 m", "8 m", "9 m", "10 m", "11 m", "12 m", "13 m", "14 m", "15 m", "16 m", "17 m", "18 m", "19 m", "20 m", "21 m", "22 m", "23 m", "24 m", "25 m", "99 m", "100 m", "101 m", "102 m", "103 m", "111 m", "1’000’000 m", "2’000’000 m"]
+    },
+    {
+      "key": "wal/weekOfMonth",
+      "kind": "value",
+      "value": ["0 w", "1 w", "2 w", "3 w", "4 w", "5 w", "6 w", "7 w", "8 w", "9 w", "10 w", "11 w", "12 w", "13 w", "14 w", "15 w", "16 w", "17 w", "18 w", "19 w", "20 w", "21 w", "22 w", "23 w", "24 w", "25 w", "99 w", "100 w", "101 w", "102 w", "103 w", "111 w", "1’000’000 w", "2’000’000 w"]
+    },
+    {
+      "key": "wal/day",
+      "kind": "value",
+      "value": ["0 d", "1 d", "2 d", "3 d", "4 d", "5 d", "6 d", "7 d", "8 d", "9 d", "10 d", "11 d", "12 d", "13 d", "14 d", "15 d", "16 d", "17 d", "18 d", "19 d", "20 d", "21 d", "22 d", "23 d", "24 d", "25 d", "99 d", "100 d", "101 d", "102 d", "103 d", "111 d", "1’000’000 d", "2’000’000 d"]
+    },
+    {
+      "key": "wal/hour",
+      "kind": "value",
+      "value": ["0 h", "1 h", "2 h", "3 h", "4 h", "5 h", "6 h", "7 h", "8 h", "9 h", "10 h", "11 h", "12 h", "13 h", "14 h", "15 h", "16 h", "17 h", "18 h", "19 h", "20 h", "21 h", "22 h", "23 h", "24 h", "25 h", "99 h", "100 h", "101 h", "102 h", "103 h", "111 h", "1’000’000 h", "2’000’000 h"]
+    },
+    {
+      "key": "wal/minute",
+      "kind": "value",
+      "value": ["0 min", "1 min", "2 min", "3 min", "4 min", "5 min", "6 min", "7 min", "8 min", "9 min", "10 min", "11 min", "12 min", "13 min", "14 min", "15 min", "16 min", "17 min", "18 min", "19 min", "20 min", "21 min", "22 min", "23 min", "24 min", "25 min", "99 min", "100 min", "101 min", "102 min", "103 min", "111 min", "1’000’000 min", "2’000’000 min"]
+    },
+    {
+      "key": "wal/second",
+      "kind": "value",
+      "value": ["0 s", "1 s", "2 s", "3 s", "4 s", "5 s", "6 s", "7 s", "8 s", "9 s", "10 s", "11 s", "12 s", "13 s", "14 s", "15 s", "16 s", "17 s", "18 s", "19 s", "20 s", "21 s", "22 s", "23 s", "24 s", "25 s", "99 s", "100 s", "101 s", "102 s", "103 s", "111 s", "1’000’000 s", "2’000’000 s"]
+    },
+    {
+      "key": "zh_Hans/year",
+      "kind": "value",
+      "value": ["0年", "1年", "2年", "3年", "4年", "5年", "6年", "7年", "8年", "9年", "10年", "11年", "12年", "13年", "14年", "15年", "16年", "17年", "18年", "19年", "20年", "21年", "22年", "23年", "24年", "25年", "99年", "100年", "101年", "102年", "103年", "111年", "504,712年", "504,712年"]
+    },
+    {
+      "key": "zh_Hans/month",
+      "kind": "value",
+      "value": ["0个月", "1个月", "2个月", "3个月", "4个月", "5个月", "6个月", "7个月", "8个月", "9个月", "10个月", "11个月", "12个月", "13个月", "14个月", "15个月", "16个月", "17个月", "18个月", "19个月", "20个月", "21个月", "22个月", "23个月", "24个月", "25个月", "99个月", "100个月", "101个月", "102个月", "103个月", "111个月", "1,000,000个月", "2,000,000个月"]
+    },
+    {
+      "key": "zh_Hans/weekOfMonth",
+      "kind": "value",
+      "value": ["0周", "1周", "2周", "3周", "4周", "5周", "6周", "7周", "8周", "9周", "10周", "11周", "12周", "13周", "14周", "15周", "16周", "17周", "18周", "19周", "20周", "21周", "22周", "23周", "24周", "25周", "99周", "100周", "101周", "102周", "103周", "111周", "1,000,000周", "2,000,000周"]
+    },
+    {
+      "key": "zh_Hans/day",
+      "kind": "value",
+      "value": ["0天", "1天", "2天", "3天", "4天", "5天", "6天", "7天", "8天", "9天", "10天", "11天", "12天", "13天", "14天", "15天", "16天", "17天", "18天", "19天", "20天", "21天", "22天", "23天", "24天", "25天", "99天", "100天", "101天", "102天", "103天", "111天", "1,000,000天", "2,000,000天"]
+    },
+    {
+      "key": "zh_Hans/hour",
+      "kind": "value",
+      "value": ["0小时", "1小时", "2小时", "3小时", "4小时", "5小时", "6小时", "7小时", "8小时", "9小时", "10小时", "11小时", "12小时", "13小时", "14小时", "15小时", "16小时", "17小时", "18小时", "19小时", "20小时", "21小时", "22小时", "23小时", "24小时", "25小时", "99小时", "100小时", "101小时", "102小时", "103小时", "111小时", "1,000,000小时", "2,000,000小时"]
+    },
+    {
+      "key": "zh_Hans/minute",
+      "kind": "value",
+      "value": ["0分钟", "1分钟", "2分钟", "3分钟", "4分钟", "5分钟", "6分钟", "7分钟", "8分钟", "9分钟", "10分钟", "11分钟", "12分钟", "13分钟", "14分钟", "15分钟", "16分钟", "17分钟", "18分钟", "19分钟", "20分钟", "21分钟", "22分钟", "23分钟", "24分钟", "25分钟", "99分钟", "100分钟", "101分钟", "102分钟", "103分钟", "111分钟", "1,000,000分钟", "2,000,000分钟"]
+    },
+    {
+      "key": "zh_Hans/second",
+      "kind": "value",
+      "value": ["0秒", "1秒", "2秒", "3秒", "4秒", "5秒", "6秒", "7秒", "8秒", "9秒", "10秒", "11秒", "12秒", "13秒", "14秒", "15秒", "16秒", "17秒", "18秒", "19秒", "20秒", "21秒", "22秒", "23秒", "24秒", "25秒", "99秒", "100秒", "101秒", "102秒", "103秒", "111秒", "1,000,000秒", "2,000,000秒"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6448f4da03df968e42a1e2c4620f9492063e553a9d2fb5368403bfce14b9d6ca"
+}
