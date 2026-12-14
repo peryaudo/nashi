@@ -195,9 +195,10 @@ the probe's own names (every probe uses names with a probe-specific prefix and t
 seconds and read back as seconds since 1970.
 
 Notifications are observed with `NotificationCenter.default.addObserver(forName:object:queue:using:)`
-with a `nil` queue, recording the name, whether `object` is `HTTPCookieStorage.shared` by identity,
-whether `userInfo` is `nil`, and `Thread.isMainThread`, first immediately after the call and then
-after a bounded main-run-loop spin of 0.5 s.
+with a `nil` queue and a single observer per probe. The records give one entry per delivery
+immediately after the call and after a bounded run-loop spin of 0.5 s. Each entry reports storage
+identity and whether `userInfo` is `nil`. The raw notification names are recorded separately.
+The probes do not record the thread on which the runner executes them (R67).
 
 Cleanup: before returning, each storage probe calls `deleteCookie(_:)` for every cookie in
 `cookies` whose name has its prefix and sets `cookieAcceptPolicy` back to the value it read at its
@@ -337,7 +338,7 @@ Each item cleans up as "Means of observation" states.
 
 - U-N1. `NSHTTPCookieManagerCookiesChanged` after `setCookie(_:)` of a new cookie: count of
   deliveries before the spin and after it (0 then 1, 1 then 1, ...), `object` identical to
-  `shared`, `userInfo` `nil`, delivered on the main thread or not.
+  `shared` and `userInfo` `nil`.
 - U-N2. The same count for: setting an identical cookie again, replacing the value, `setCookies`
   of three cookies at once (one notification or three), `deleteCookie(_:)` of a stored and of an
   absent cookie, `removeCookies(since:)` removing two and removing none, and a set refused by
@@ -367,5 +368,14 @@ records it.
 
 ## Probes
 
-None yet. Probe names will use the prefixes `c_`, `p_`, `k_`, `e_`, `r_`, `q_`, `s_` and `n_`
-after the groups above; every storage probe cleans up as "Means of observation" states.
+The public compile probes correspond to the declarations in api-docs. The public runtime probes
+use prefixes `c_`, `p_`, `k_`, `e_`, `r_`, `q_`, `s_` and `n_` for the groups above.
+The alternate inputs in the protected set cover initializer validation and normalization,
+property dictionaries and key initializers, response parsing, request formatting, storage
+replacement, deletion, URL matching and a future removal cutoff, and change notifications.
+
+Past and between-insertions removal probes check that the store has no unrelated cookies before
+calling the store-wide removal API. The between-insertions cutoff is captured immediately after
+the first insert so the probe fits the one-second bound. Whether this separates the two inserts
+depends on the oracle's timestamp resolution. Expiry probes use fixed dates for absolute expiry
+and record predicates on elapsed time for relative expiry.
