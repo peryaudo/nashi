@@ -118007,6 +118007,42 @@
       "url": "https://developer.apple.com/documentation/foundation/nsuseractivity",
       "area": "Foundation/NSItemProvider",
       "compileProbe": "Foundation/NSItemProvider/compile_NSUserActivity_NSItemProviderReading"
+    },
+    {
+      "name": "NSItemProvider.ErrorCode.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "requirementOf": "RawRepresentable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/init(rawvalue:)",
+      "area": "Foundation/NSItemProvider"
+    },
+    {
+      "name": "NSItemProvider.ErrorCode.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "Foundation/NSItemProvider"
     }
   ]
 }

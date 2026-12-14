@@ -56,6 +56,7 @@ open class NSItemProvider: NSObject, NSCopying {
         public static let unavailableCoercionError = Self(rawValue: -1200)!
     }
 
+    // docs/spec/Foundation/NSItemProvider.md records the error_domain result.
     public static var errorDomain: String { "NSItemProviderErrorDomain" }
 
     private typealias DataCompletion = @Sendable (Data?, (any Error)?) -> Void
@@ -473,6 +474,7 @@ open class NSExtensionItem: NSObject, NSCopying, NSSecureCoding {
         coder.encode(userInfo, forKey: "userInfo")
     }
 
+    // docs/spec/Foundation/NSItemProvider.md records the extension_secure_coding result.
     open class var supportsSecureCoding: Bool { true }
 
     open func copy(with zone: NSZone? = nil) -> Any {
