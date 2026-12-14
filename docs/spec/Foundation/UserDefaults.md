@@ -381,8 +381,10 @@ Probe names below are relative to the public Foundation/UserDefaults area.
   The suite plist contained the written value. Before and after synchronization,
   `storage_application` finds the new string via `persistentDomain(forName:)` and successfully
   decodes the bundle-identifier plist as a dictionary with no entry for the new key. This differs
-  from the location described in D28 for the tested write. The new
-  `storage_application_location` probe awaits an oracle result. Nashi currently writes the key
+  from the location described in D28 for the tested write. After successful synchronization,
+  `storage_application_location` reads its marker from the persistent domain and completes a
+  bounded scan of `Library/Preferences` with no matching property-list dictionaries. The scan
+  does not establish which storage, if any, a fresh launch reads. Nashi currently writes the key
   to the bundle-identifier plist (D28).
 - U23. `object_copy` records an immutable copy of the array and shared identity across reads.
 - D22 (replacement). `persistent_replacement_synchronized` records that, after synchronizing,
