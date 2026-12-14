@@ -1361,9 +1361,15 @@ are those of the language the oracle's process ran in (N4).
   The order of the entries: the whole text of (e) is on record again (cycle 54,
   `q5_description_several_entries`, the probe of cycle 52 and the golden its runs agreed
   on): it ends with `UserInfo={a=1, b=two words}`, `a=1` before `b=two words`. The record
-  of the whole texts of (a) to (d) is quarantined because three runs of the oracle did not
+  of the whole texts of (a) to (d) was quarantined because three runs of the oracle did not
   agree on it; the runs' values are not on record, so which of its texts differed is not
   known, and this memo concludes nothing from it about the order (N18).
+  The quarantined probe was discarded. Its replacement for (b),
+  `q5_description_two_entry_format`, records whether the entire description matches the
+  observed format with either entry order. It checks the quoted debug value, both rendered
+  key-value pairs, and their punctuation together. The one-entry probe continues to record
+  the complete texts of (a), (c), and (d). The replacement awaits three matching oracle runs
+  under §7.2.
 - Q3 (D21). `copy()` of a plain error is another object, an `NSError`, equal to the receiver,
   with the same domain, code, and keys.
 - Q4. Equal errors are one element of a `Set` and equal as `AnyHashable`; errors that differ in
@@ -1858,7 +1864,7 @@ were removed (see "Ended the process"). Each item has public probes with the inp
   A description read records the text, whether it equals the default of the same domain and
   code, and whether it contains `5`.
 - P17: `p17_nsdescription_key_text` (the three texts) and `p17_nsdescription_key_facts`.
-- Q5: `q5_description_text` ((a) to (d)), `q5_description_facts` ((a) to (d): equality with
+- Q5 (historical): `q5_description_text` ((a) to (d), since discarded), `q5_description_facts` ((a) to (d): equality with
   `debugDescription`, which of the values the text contains, whether it has a quoted part, and
   which value the first quoted part equals, `null` standing for `(null)`), and
   `q5_description_several_entries` ((e): the whole text and four facts; rewritten in cycle 53
@@ -1905,7 +1911,7 @@ public probes with the inputs it names (R59):
 - Q5 (b): `q5_description_debug_and_desc_facts`, which values the text contains, whether it has
   a quoted part and which value the first one equals, equality with `debugDescription`, and the
   count of characters. `q5_description_text`, which records the whole text of (b) among others,
-  is left as it was and stays quarantined.
+  stayed quarantined in that revision.
 
 The holdout repeats, with other inputs, the facts of P11 for POSIX numbers above the range of
 (c) and below it, the texts of P11 for Mach numbers that (d) does not name, and the one-entry
@@ -1975,8 +1981,8 @@ is added: the revision adds no declaration.
   `ends_with_brace`, `contains_a_1`, `contains_b_two_words`, `contains_separator`,
   `character_count`, `equals_either_ordering`, and `equals_debugDescription`; its domain is
   made from its own name, so its count of characters is not that of the first probe.
-- Q5 (b): unchanged. Its whole text is in `q5_description_text`, its facts and its count of
-  characters in `q5_description_debug_and_desc_facts`.
+- Q5 (b) remained unchanged in that revision. Its whole text was in `q5_description_text`,
+  and its facts and character count remain in `q5_description_debug_and_desc_facts`.
 - P11 (h): every list has public probes that read every code it names (R59), each list in a
   `_facts` and a `_text` probe of the same inputs, so that each code is in one record of the
   facts and one of the texts. All of them compute the terms of P11 in the probe: `P` and `S`
