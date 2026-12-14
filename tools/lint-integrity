@@ -366,14 +366,14 @@ def check_settings(errors):
         errors.append(".claude/agents: the agents must be exactly %s" % sorted(REQUIRED_MODELS))
     for name in found:
         with open(os.path.join(agents, name)) as f:
-            model = re.search(r"^model:\s*(\S+)", f.read(), re.M)
-        required = REQUIRED_MODELS.get(name[:-len(".md")])
-        if required and (not model or model.group(1) != required):
-            errors.append(".claude/agents/%s: model must be %s (§4)" % (name, required))
-        with open(os.path.join(agents, name)) as f:
-            harness = re.search(r"^harness:\s*(\S+)", f.read().split("\n---\n")[0], re.M)
-        if (harness.group(1) if harness else None) != REQUIRED_HARNESS.get(name[:-len(".md")]):
-            errors.append(".claude/agents/%s: harness must be %s (§4)" % (name, REQUIRED_HARNESS.get(name[:-len(".md")]) or "left out (claude)"))
+            front = f.read().split("\n---\n", 1)[0]
+        role = name[:-len(".md")]
+        model = REQUIRED_MODELS.get(role)
+        if model and re.findall(r"^model:[ \t]*(.*)$", front, re.M) != [model]:
+            errors.append(".claude/agents/%s: model must be %s (§4)" % (name, model))
+        harness = REQUIRED_HARNESS.get(role)
+        if re.findall(r"^harness:[ \t]*(.*)$", front, re.M) != ([harness] if harness else []):
+            errors.append(".claude/agents/%s: harness must be %s (§4)" % (name, harness or "left out (claude)"))
     if not os.access(os.path.join(ROOT, ".claude", "hooks", "codex.py"), os.R_OK):
         errors.append(".claude/hooks/codex.py is missing: a Codex session would run without the rules of the hook")
     if os.path.exists(os.path.join(ROOT, ".claude", "workflows")):
