@@ -51,7 +51,6 @@ public struct CharacterSet: Sendable {
     var isInverted = false
     var bridgesAsMutable = false
     private var storedPlanes: UInt32 = 0
-    private var retainedStringPlanes: UInt32 = 0
 
     final class BridgeCache: Sendable {
         fileprivate let reference = Mutex<NSCharacterSet?>(nil)
@@ -218,7 +217,7 @@ public struct CharacterSet: Sendable {
     }
 
     public var isEmpty: Bool {
-        guard retainedStringPlanes == 0 else { return false }
+        guard storedPlanes == 0 else { return false }
         switch membership {
         case .points(let points): return points.isEmpty
         case .bitmap(let words): return words.allSatisfy { $0 == 0 }
@@ -227,6 +226,12 @@ public struct CharacterSet: Sendable {
 
     public func hasMember(inPlane plane: UInt8) -> Bool {
         guard plane <= 16 else { return false }
+        if plane == 0, storedPlanes != 0 { return true }
+        if storedPlanes & (UInt32(1) << plane) != 0 { return true }
+        return hasSetBits(inPlane: plane)
+    }
+
+    private func hasSetBits(inPlane plane: UInt8) -> Bool {
         switch membership {
         case .points(let points): return points.contains { $0 >> 16 == UInt32(plane) }
         case .bitmap(let words):
@@ -286,7 +291,7 @@ public struct CharacterSet: Sendable {
             emitsAllPlanes = false
         }
         for plane in UInt8(0)...16 where plane == 0 || emitsAllPlanes ||
-            (storedPlanes | retainedStringPlanes) & (UInt32(1) << plane) != 0 || hasMember(inPlane: plane) {
+            hasMember(inPlane: plane) {
             if plane != 0 { data.append(plane) }
             let start = Int(plane) * Self.planeBytes / 8
             for word in words[start..<(start + Self.planeBytes / 8)] {
@@ -314,7 +319,7 @@ public struct CharacterSet: Sendable {
            case .range(let range) = other.representation, range.upperBound > 0x10000 {
             // Supplementary range mutation promotes string storage and retains its blocks.
             for plane in UInt8(1)...16 where hasMember(inPlane: plane) {
-                retainedStringPlanes |= UInt32(1) << plane
+                storedPlanes |= UInt32(1) << plane
             }
             representation = .bitmap
             bridgeCache = BridgeCache()
@@ -365,6 +370,7 @@ public struct CharacterSet: Sendable {
     }
 
     public static func == (lhs: CharacterSet, rhs: CharacterSet) -> Bool {
+        guard lhs.isEmpty == rhs.isEmpty else { return false }
         if case .points(let left) = lhs.membership, case .points(let right) = rhs.membership {
             return left == right
         }

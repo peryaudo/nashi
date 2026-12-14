@@ -241,7 +241,12 @@ entries, not as members.
   `bitmap_init_CharacterSet_valid_plane` records an exact round trip.
   `bitmap_blocks_duplicate` uses the last complete block for a repeated plane.
   `bitmap_blocks_duplicate_zero` and `bitmap_blocks_zero` serialize the supplied
-  plane even when its block has no set bits.
+  plane even when its block has no set bits. With a zero BMP block and a single
+  zero plane-one block, `bitmap_only_zero_supplementary_plane` reports nonempty,
+  unequal to the empty set, and true for planes 0 and 1 but false for plane 2.
+  `supplementary_removed_range_bitmap` likewise reports plane-one membership
+  and inequality with the empty set after removal, even though the serialized
+  plane-one block is zero and the sampled BMP points are absent.
 - Q8. The `file_*` probes report nil for missing paths and successful reads for both
   extensions and empty files. The simulator does not require the `.bitmap` suffix in D16.
 - Q9. All three `insert_scalar_*` calls report true, including insertion of an existing
@@ -284,31 +289,35 @@ entries, not as members.
   In the `archive_secondary_builtin_*` probes, a secondary builtin supersedes the
   bitmap membership at the sampled points. An absent or false `NSIsInverted2`
   selects letters. A true field selects their complement.
+  `archive_secondary_builtin_only` decodes a secondary decimal-digit builtin
+  without a bitmap. `archive_secondary_builtin_conflicting` decodes the primary
+  letter builtin when both IDs are present and there is no bitmap. Both decodes
+  succeed without an error.
 - Q18. `trim_inverted_0` yields `abc`, `search_non_bmp_2` finds a two-unit range,
   and `percent_encode_empty_3` encodes both ASCII and non-ASCII bytes.
 - Q19. `compile_openstep_unicode_reserved_base` records 62464 after conversion.
   `openstep_unicode_reserved_base_type` records the inferred type as Swift.Int.
 
-## Probes awaiting oracle observations
+- Q20. For both String and NSString, `trim_all_members` returns an empty string
+  and `trim_preserves_interior` retains the interior separator. The split probes
+  record empty components around adjacent and terminal separators and the original
+  string as the sole component when no separator matches. The bounded backwards
+  search probes find the match at offset 3 and report no match when the bounds
+  exclude it. The percent-encoding probes preserve an allowed plus, encode space
+  and the UTF-8 bytes of é, and encode the percent in an existing escape whose
+  percent is excluded. `compile_substring_members` records successful compilation
+  of the same API families on Substring.
 
-- A probe removes U+1F600 through U+1F602 from a string-created set containing
-  the endpoints. It records low-16-bit BMP membership, plane-one membership,
-  equality with the empty set, and serialized bitmap blocks.
-- A bitmap probe loads a zeroed BMP block followed by a zeroed plane-one block
-  and records emptiness, plane membership, and equality with the empty set.
-- Two archive probes omit the bitmap and supply a secondary decimal-digit
-  builtin alone or alongside a conflicting primary letter builtin. They record
-  decode success, error domain and code, and samples that distinguish the sets.
+## Not probed
 
-- Paired String and NSString probes exercise trimming when all characters are
-  members and when a matching character is interior, splitting with adjacent
-  separators and with no match, bounded backwards search with and without a
-  match, and percent encoding with a selective set and with an existing escape.
-  A compile probe checks the same API families on Substring.
+- Equality and hashing between two bitmaps with identical nonzero membership but
+  different explicit zero supplementary blocks. Compare a bitmap containing
+  U+0061 alone with the same BMP block followed by a zero plane-one block, and
+  record equality and whether the hashes match.
 
 ## Probe coverage
 
-`make conform FILTER=Foundation/CharacterSet` reported 490/490 public probes
+`make conform FILTER=Foundation/CharacterSet` reported 503/503 public probes
 passing on the Nashi target. The related runs reported 2071/2071 for
 Foundation/NSString, 464/464 for Foundation/Locale, and 1010/1132 for Foundation/String.
 None of the String failures appear in the recorded passing list.
