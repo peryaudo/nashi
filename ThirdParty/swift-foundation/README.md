@@ -659,6 +659,8 @@ description. The `Foundation/TimeZone/calendar_description_zero_offset_zones`
 golden records the distinctions between zero-offset zone representations after
 the calendar changes zones.
 
+Files changed: none.
+
 ### `DateComponents zero-offset zone descriptions`
 
 Use the stored calendar's description and preserve the explicit zero-offset
@@ -668,7 +670,7 @@ zone's own description. See
 nonzero fixed offsets retain their numeric GMT description, as recorded by
 `Foundation/DateComponents/description_fixed_offset_and_named_zone`.
 
-File changed: `Sources/FoundationEssentials/Calendar/DateComponents.swift`.
+Files changed: `Sources/FoundationEssentials/Calendar/DateComponents.swift`.
 
 ### `greenwich-standard-zone-names`
 
@@ -676,7 +678,7 @@ Use the short standard name for the UK and Irish identifiers and aliases
 recorded in `Foundation/TimeZone/names_greenwich_standard_zones`. Keep ICU's
 long standard name for other zones outside the US English name table.
 
-File changed: `Sources/FoundationInternationalization/TimeZone/TimeZone_ICU.swift`.
+Files changed: `Sources/FoundationInternationalization/TimeZone/TimeZone_ICU.swift`.
 
 ### `time-zone-name-style-open-enum`
 
@@ -687,7 +689,7 @@ spellings support unknown raw values and unknown switch cases. See
 Files changed: `Sources/FoundationEssentials/TimeZone/TimeZone.swift`,
 `Sources/_FoundationCShims/include/module.modulemap`.
 
-File added: `Sources/_FoundationCShims/include/NashiTimeZoneNameStyle.h`.
+Files added: `Sources/_FoundationCShims/include/NashiTimeZoneNameStyle.h`.
 
 ### `icu-named-time-zone-display-names`
 
@@ -696,11 +698,11 @@ abbreviations. Remove the US English name table. Select the short standard form
 using the canonical zone's CLDR metazone and ICU daylight saving adjustment.
 See `docs/spec/Foundation/TimeZone.md` (U45 and U47).
 
-File changed: `Sources/FoundationInternationalization/TimeZone/TimeZone_ICU.swift`.
+Files changed: `Sources/FoundationInternationalization/TimeZone/TimeZone_ICU.swift`.
 
 File removed: `Sources/FoundationInternationalization/TimeZone/NashiTimeZoneNames.swift`.
 
-File added: `Sources/FoundationInternationalization/TimeZone/NashiTimeZoneIdentifiers.swift`.
+Files added: `Sources/FoundationInternationalization/TimeZone/NashiTimeZoneIdentifiers.swift`.
 
 ### `regional-time-zone-display-names`
 
@@ -710,6 +712,15 @@ that data. For dated abbreviations, use the pinned host's US English (POSIX)
 short names when the current locale is unlocalized.
 See `docs/spec/Foundation/TimeZone.md` (U10, U13, and U49).
 
-File changed: `Sources/FoundationInternationalization/TimeZone/TimeZone_ICU.swift`.
+Files changed: `Sources/FoundationInternationalization/TimeZone/TimeZone_ICU.swift`.
 
-File added: `Sources/FoundationInternationalization/TimeZone/NashiTimeZoneNames.swift`.
+Files added: `Sources/FoundationInternationalization/TimeZone/NashiTimeZoneNames.swift`.
+
+### `time-zone-bridging`
+
+Build the TimeZone and NSTimeZone bridging conformances with Foundation, where
+NSTimeZone is defined. The conformances adapt Apple's swift-foundation bridge to
+Nashi's NSTimeZone storage and archive classes. See
+`docs/spec/Foundation/TimeZone.md` for declarations and observations.
+
+Files added: `Sources/Foundation/TimeZoneBridging.swift`.
