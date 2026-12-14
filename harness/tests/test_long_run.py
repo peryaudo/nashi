@@ -569,7 +569,8 @@ class AgentLongRunTest(unittest.TestCase):
                     script = stale / name
                     script.write_text("#!/bin/sh\nexit 99\n")
                     script.chmod(0o755)
-            os.mkfifo(repo / "release")
+            release = repo / "release"
+            os.mkfifo(release)
             env = dict(os.environ, PATH=str(root) + os.pathsep + os.environ["PATH"],
                        NASHI_CODEX_SANDBOX=sandbox, TEST_CASE=case, TEST_LONG_RUN=LONG_RUN,
                        TEST_REPO=str(repo), NASHI_RUN_DIR=str(root), NASHI_LONG_RUN_LIMIT_S="3600",
@@ -585,9 +586,16 @@ class AgentLongRunTest(unittest.TestCase):
             if case == "command-shapes":
                 (repo / "command-shapes.json").write_text(json.dumps(command_shapes(repo)))
                 env.update(TEST_LONG_RUN_CLIENT=CLIENT, TEST_REQUEST_LIMIT=str(REQUEST_LIMIT))
-            done = subprocess.run([os.path.join(HARNESS, "agent-run"), "implementer"],
-                                  input="test a long command", capture_output=True,
-                                  env=env, text=True, timeout=210)
+            # Keep the FIFO open so release can be queued before the worker opens
+            # it and a failed worker cannot strand a writer. The deadline case
+            # never writes to it, so only agent-run's deadline can end that run.
+            gate = os.open(release, os.O_RDWR)
+            try:
+                done = subprocess.run([os.path.join(HARNESS, "agent-run"), "implementer"],
+                                      input="test a long command", capture_output=True,
+                                      env=env, text=True, timeout=210)
+            finally:
+                os.close(gate)
             record = json.loads((root / "steps.jsonl").read_text())
             if case == "command-shapes":
                 self.assertEqual(done.returncode, 0, done.stderr)
