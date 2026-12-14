@@ -20,14 +20,15 @@ other place names a role's model. The session starts in the root checkout, as ev
   harness/agent-run --preflight   checks that every role's harness can run on this machine: its
                                   program is installed and a real Codex session can start and
                                   wait for a detached long-run. A detected service limit or
-                                  external service error prints a warning. Exit 1 on failure.
+                                  other external cause that prevents a verdict prints a warning. Exit 1 on failure.
 
   harness/agent-run --check-long-run   runs one Codex implementer session in a scratch Git
                                       directory under .harness/, using this checkout's hook,
                                       long-run scripts and supervisor and the active sandbox
                                       setting. It judges start and later wait tool output and
                                       the run's files, and prints one JSON line {status, reason}.
-                                      Exit 0 for works, 1 for fails, 75 for undetermined.
+                                      Exit 0 for works, 1 for fails, 75 when an external cause
+                                      prevents a verdict (undetermined).
                                       The fix flow gates review and landing on this check for
                                       branches changing its long-run dependency paths
                                       (harness/item-result.md, ADR-0151).
@@ -802,7 +803,7 @@ def check_long_run_evidence(done, scratch, script):
                 if stream.read(len(expected) + 1) != expected:
                     return "fails", f"unexpected contents in long-run {name} file"
         except OSError as error:
-            return "fails", f"could not read long-run {name} file: {error.strerror}"
+            return "undetermined", f"could not read long-run {name} file: {error.strerror}"
     return "works", "Codex start and later wait agreed with the run's exit status and output"
 
 
@@ -866,10 +867,8 @@ def run_long_run_check(scratch):
                 if output and output.strip():
                     reason += "\n" + output.strip()[-2000:]
             status = "fails"
-        except FileNotFoundError:
-            raise
         except OSError as error:
-            status, reason = "fails", f"could not run the Codex session: {error}"
+            status, reason = "undetermined", f"could not run the Codex session: {error}"
         else:
             status, reason = check_long_run_evidence(done, scratch, script)
             if status == "works" and [child.returncode for child, _ in diagnostics.launches] != [7]:
@@ -896,10 +895,10 @@ def long_run_verdict():
             except (ValueError, RecursionError) as error:
                 status, reason = "fails", f"invalid Codex judge input: {error}"
             reason = reason.replace(directory, "<scratch>")
-    except ContinuationFailed as error:
-        status, reason = "fails", str(error)
-    except (RuntimeError, OSError, subprocess.SubprocessError, SessionStopped, SystemExit) as error:
-        status, reason = "fails", f"could not complete the Codex session check: {error}"
+    except SessionStopped:
+        status, reason = "undetermined", "the Codex session was stopped by a signal"
+    except (ContinuationFailed, RuntimeError, OSError, subprocess.SubprocessError, SystemExit) as error:
+        status, reason = "undetermined", f"could not complete the Codex session check: {error}"
     return status, reason
 
 

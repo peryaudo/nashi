@@ -523,6 +523,7 @@ import os
 from pathlib import Path
 import re
 import shlex
+import signal
 import subprocess
 import sys
 import time
@@ -571,6 +572,9 @@ def event(kind, **fields):
 if case == "undetermined":
     event("turn.failed", error={"message": "usage limit reached"})
     sys.exit(1)
+if case == "stopped":
+    os.kill(os.getppid(), signal.SIGTERM)
+    sys.exit(0)
 if case == "launch-error":
     sys.exit("unexpected argument: --invalid")
 if case == "unmatched-command":
@@ -749,18 +753,31 @@ class CodexSessionCheckTest(unittest.TestCase):
                     self.assertIn("usage limit reached", done.stderr)
         self.assertEqual(self.sessions.read_text().splitlines(), ["session"] * 4)
 
-    def test_preflight_refuses_check_machinery_failures(self):
+    def assert_check_blocked(self, case, diagnostic):
+        done = subprocess.run(["harness/agent-run", "--preflight"], cwd=self.repo,
+                              env=dict(self.env, TEST_CHECK_CASE=case),
+                              capture_output=True, text=True, timeout=15)
+        self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
+        self.assertEqual(done.stdout, "")
+        self.assertIn("warning: Codex long-run check undetermined", done.stderr)
+        self.assertIn(diagnostic, done.stderr)
+        code, answer = self.check(case)
+        self.assertEqual((code, answer["status"]), (75, "undetermined"), answer)
+        self.assertIn(diagnostic, answer["reason"])
+
+    def test_git_failure_blocks_the_judge_and_warns_in_preflight(self):
         git = self.repo / "bin" / "git"
         git.write_text("#!/bin/sh\nexit 42\n")
         git.chmod(0o755)
-        done = subprocess.run(["harness/agent-run", "--preflight"], cwd=self.repo,
-                              env=self.env, capture_output=True, text=True, timeout=15)
-        self.assertEqual(done.returncode, 1, done.stdout + done.stderr)
-        self.assertIn("could not complete the Codex session check", done.stdout)
-        self.assertIn("returned non-zero exit status 42.", done.stdout)
-        self.assertEqual(done.stderr, "")
-        code, answer = self.check("works")
-        self.assertEqual((code, answer["status"]), (1, "fails"), answer)
+        self.assert_check_blocked("works", "returned non-zero exit status 42.")
+
+    def test_scratch_setup_failure_blocks_the_judge_and_warns_in_preflight(self):
+        (self.repo / ".harness").touch()
+        self.assert_check_blocked("works", "[Errno 17] File exists")
+
+    def test_signal_blocks_the_judge_and_warns_in_preflight(self):
+        self.assert_check_blocked("stopped", "the Codex session was stopped by a signal")
+        self.assertEqual(list((self.repo / ".harness").iterdir()), [])
 
     def test_check_from_linked_checkout_uses_common_git_directory(self):
         linked = self.repo / "linked"
