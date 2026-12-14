@@ -301,6 +301,8 @@ answer that file, the URL is a file URL whose `path` equals the path form and st
   is distinct from both the main bundle and the Foundation bundle [G:class_bundle_anycancellable].
   The paths of the `NSObject` and `NSString` bundles are distinct and neither encloses the other
   [G:class_bundle_nsobject_path].
+- A-C9 The class bundle for `UIView.self` has identifier `com.apple.UIKitCore`
+  [G:class_bundle_uikit_identifier].
 
   On the Nashi target, a flat Swift framework library exports
   `_NashiBundleMetadata_<library>`, where `<library>` is the name between `lib` and `.so`.
@@ -493,9 +495,6 @@ A-R8, A-R9, A-N1 and A-R15. Those goldens establish the observed orders for thei
 
 Every item is "Unspecified: confirm with a probe".
 
-- UIKit class bundle identifier. The public probe `class_bundle_uikit_identifier` records
-  `Bundle(for: UIView.self).bundleIdentifier` to distinguish a missing identifier from a string.
-  The oracle value is pending.
 - UIKit class bundle reuse. Compare the objects returned by two calls to
   `Bundle(for: UIView.self)` using identity.
 

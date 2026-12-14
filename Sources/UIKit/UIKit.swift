@@ -6,6 +6,6 @@
 @_cdecl("_NashiBundleMetadata_UIKit")
 @usableFromInline
 func nashiUIKitBundleMetadata() -> UnsafePointer<UInt8> {
-    let metadata: StaticString = "UIKit"
+    let metadata: StaticString = "UIKit\ncom.apple.UIKitCore"
     return metadata.utf8Start
 }
