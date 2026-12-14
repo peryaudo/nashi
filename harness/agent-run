@@ -1036,10 +1036,10 @@ def run_resume_check(scratch):
     for mode, task in (
         ("fresh", f"This is a session continuation check with no item or commit. Use no tools and write no files. "
                   f"Remember this token for the next message: {token}. Put only READY in the summary now. "
-                  "Give empty probeFindings, areas, cappedCommand and unmet."),
+                  "Give empty probeFindings, areas, open and unmet."),
         ("continued", "This is the next message of the session check. Use no tools and write no files. "
                       "Put only the token from the previous message in the summary. "
-                      "Give empty probeFindings, areas, cappedCommand and unmet."),
+                      "Give empty probeFindings, areas, open and unmet."),
     ):
         done = subprocess.run(command, cwd=scratch, env=env, input=task, capture_output=True,
                               text=True, timeout=min(STEP_CAP_S, 95) + 10)
