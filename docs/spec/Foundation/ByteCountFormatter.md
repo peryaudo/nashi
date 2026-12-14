@@ -272,13 +272,13 @@ English (`environment_language`).
   endpoints retain their signs and match rounding the scaled double to the
   nearest whole MB with ties away from zero. See `binary_limit_mb_quarter_*`
   and `binary_limit_mb_nonadaptive_*`.
+- Where binary KB changes to the integer quotient is sampled by
+  `binary_limit_kb_transition_positive` and `binary_limit_kb_transition_negative`:
+  counts one byte and more below, at, and above ±2^60 and ±2^61 bytes. One byte
+  below 2^61, rounding a double and truncating the integer give different KB
+  values.
 
 ## Not probed
-
-- The exact transition to the integer quotient for binary KB. Try the counts
-  one byte below, at, and one byte above ±2^61 bytes with KB as the only allowed
-  unit. The implementation uses the point where double spacing reaches half
-  the unit as the transition.
 
 - Coding with an unkeyed coder or interoperability with keyed archives written by Apple
   Foundation. Try a round trip through an unkeyed coder and decoding a keyed archive
