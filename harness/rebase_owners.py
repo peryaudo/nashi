@@ -28,10 +28,18 @@ def owner(path, item, commit_role, worked):
 
 
 def display(paths):
-    return compact(sorted({
-        "/".join(path.split("/")[:4]) if path.lower().startswith("conformance/holdout/") else path
-        for path in paths
-    }))
+    shown = set()
+    for path in paths:
+        segments = path.split("/")
+        lower = path.lower()
+        if lower.startswith("conformance/holdout/"):
+            segments = segments[:4]
+        elif lower.startswith("conformance/goldens/_holdout/"):
+            segments = segments[:5]
+        elif lower.startswith("oracle/queue/"):
+            segments = segments[:2]
+        shown.add("/".join(segments))
+    return compact(sorted(shown))
 
 
 def completed_work(driver, root, error):

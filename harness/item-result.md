@@ -40,8 +40,8 @@ reason once selected. The dispatcher tracks only entries
 with a registered item ID.
 
 The flow functions and their embedded schemas, prompts and lists stay in
-memory for the run. The driver also loads `checkout_env.py` and
-`holdout_names.py` at startup. Step output, run state and inputs from the
+memory for the run. The driver also loads `checkout_env.py`,
+`holdout_names.py` and `rebase_owners.py` at startup. Step output, run state and inputs from the
 item worktree are read as needed.
 
 The driver still executes commands such as `harness/land`,
@@ -72,8 +72,8 @@ Git's index and asks their owners in this order, skipping empty groups.
    notices. In a `harness/` item the implementer also owns `harness/`,
    `tools/`, `.claude/` and `Makefile`.
 
-The commit hook writes `Nashi-Role` from the agent session's role. The flow
-uses Git's trailer parser on the replayed commit. For a legacy commit,
+The commit hook reserves `Nashi-Role` and writes it from the agent session's
+role. The flow uses Git's trailer parser on the replayed commit. For a legacy commit,
 `Sources/` goes to the implementer if the item's current or archived run
 records show finished Work, and to the spec author otherwise. A successful
 implementer answer in ordinary Work sets `workFinished: true` in run
