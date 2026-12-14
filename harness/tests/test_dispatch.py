@@ -5301,7 +5301,7 @@ class NightlyHoldTest(Scratch):
         self.assertIn(json.dumps(entry), start.call_args.kwargs["stdin"].splitlines())
         self.dispatcher.Loop().write_inbox([])
         self.tick(["_planner"], 3599)
-        self.tick(["nightly", "_planner"], 1)
+        self.tick(["nightly"], 1)
 
     def test_missing_result_also_holds_and_reports_a_reason(self):
         self.ended(None)
