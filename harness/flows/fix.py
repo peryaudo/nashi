@@ -504,7 +504,7 @@ class Item:
             task = self.rebase_repair(land)
             findings, _ = self.implement(task)
             self.start_findings.extend(findings)
-            while repair := self.check_long_run(after_implementer=True):
+            while repair := self.check_codex_sessions(after_implementer=True):
                 findings, _ = self.implement(f"{task}\n{repair}")
                 self.start_findings.extend(findings)
             self.work_history.append(task)
