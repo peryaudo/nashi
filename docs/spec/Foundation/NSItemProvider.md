@@ -503,9 +503,8 @@ recorded for the oracle's configured locale.
 The known filename mappings cover the demonstrated types. The conformance probes do
 not establish a registry for types outside the recorded inheritance relationships. The
 activity probe establishes the binary plist signature and public round trip. It does not
-establish the plist schema or cross-platform interchange, so the implementation uses a
-binary plist of the supported public fields. The attributed-string payload signature alone
-does not establish its archive schema.
+establish the plist schema or cross-platform interchange. The attributed-string payload
+signature alone does not establish its archive schema.
 
 The attributed-string comparison reports attribute names. The default font and paragraph
 style classes and values, the flat RTFD payload structure, and reader behavior for

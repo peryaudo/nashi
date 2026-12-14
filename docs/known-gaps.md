@@ -315,11 +315,9 @@ Public probes whose golden the toolchain's Foundation does not match on Linux (F
   The controlled domain union remains covered by `dictionary_union`. Any revised observation
   must match exactly across three simulator runs before it can supply a golden (§7.2).
 
-- 2026-12-14 `Foundation/NSItemProvider`. The focused target judge reported 216 of 217
-  public probes passing. `attributed_protocol_round_trip` traps in the flat RTFD
-  writer. The oracle recorded a nonempty flat RTFD payload and the keys of its decoded
-  attributes, leaving the payload format and the default font and paragraph-style values
-  open. See the follow-up oracle answers in `docs/spec/Foundation/NSItemProvider.md`.
+- 2026-12-14 `Foundation/NSItemProvider` (on the target). The focused judge reported
+  215 of 217 public probes passing, with the two payload traps below. See the oracle
+  observations in `docs/spec/Foundation/NSItemProvider.md`.
   Scope (item goal): the payloads that `NSAttributedString` and `NSUserActivity` write and
   read as item-provider objects (rich text, RTFD, HTML, web archive and UIKit archive data of an
   attributed string; the archive of an activity) are document formats of those types and not

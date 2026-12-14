@@ -69,6 +69,10 @@ open class NSItemProvider: NSObject, NSCopying {
         case legacy(LoadHandler)
     }
 
+    private static func requiresPayloadConversion(_ object: Any) -> Bool {
+        object is NSAttributedString || object is NSUserActivity
+    }
+
     private struct Representation: @unchecked Sendable {
         let identifier: String
         let options: NSItemProviderFileOptions
@@ -262,7 +266,7 @@ open class NSItemProvider: NSObject, NSCopying {
             switch representation.payload {
             case .legacy(let handler):
                 handler(complete, nil, arguments.value)
-            case .item(let item):
+            case .item(let item) where !Self.requiresPayloadConversion(item):
                 // This API delivers a value across the provider boundary.
                 let value = (item as? NSString).map { NSString(string: $0 as String) }
                 complete(value ?? item, nil)
@@ -369,12 +373,13 @@ open class NSItemProvider: NSObject, NSCopying {
                 complete(object)
             }
             switch representation.payload {
-            case .item(let item as any NSItemProviderReading) where Swift.type(of: item) == aClass:
+            case .item(let item as any NSItemProviderReading) where Swift.type(of: item) == aClass && !Self.requiresPayloadConversion(item):
                 complete(item)
             case .object(let handler):
                 _ = handler { writer, error in
                     guard let writer, error == nil else { complete(nil); return }
-                    if let object = writer as? any NSItemProviderReading, object.isKind(of: reader.value) {
+                    if let object = writer as? any NSItemProviderReading,
+                       object.isKind(of: reader.value), !Self.requiresPayloadConversion(object) {
                         complete(object)
                     } else {
                         _ = writer.loadData(withTypeIdentifier: identifier, forItemProviderCompletionHandler: decode)
@@ -587,22 +592,7 @@ extension NSAttributedString: NSItemProviderWriting, NSItemProviderReading {
 
     @objc(loadDataWithTypeIdentifier:forItemProviderCompletionHandler:)
     public func loadData(withTypeIdentifier typeIdentifier: String, forItemProviderCompletionHandler completionHandler: @escaping @Sendable (Data?, (any Error)?) -> Void) -> Progress? {
-        switch typeIdentifier.lowercased() {
-        case "com.apple.uikit.attributedstring":
-            do {
-                completionHandler(try NSKeyedArchiver.archivedData(withRootObject: self, requiringSecureCoding: true), nil)
-            } catch {
-                completionHandler(nil, error)
-            }
-        case "com.apple.rtfd":
-            // The directory form has no single data payload (memo, U-P).
-            completionHandler(nil, nil)
-        case "public.utf8-plain-text":
-            completionHandler(Data(string.utf8), nil)
-        default:
-            nashiUnimplemented("NSAttributedString.loadData(withTypeIdentifier:forItemProviderCompletionHandler:)")
-        }
-        return nil
+        nashiUnimplemented("NSAttributedString.loadData(withTypeIdentifier:forItemProviderCompletionHandler:)")
     }
 
     public class var readableTypeIdentifiersForItemProvider: [String] {
@@ -610,18 +600,7 @@ extension NSAttributedString: NSItemProviderWriting, NSItemProviderReading {
     }
 
     public class func object(withItemProviderData data: Data, typeIdentifier: String) throws -> Self {
-        if typeIdentifier.lowercased() == "com.apple.uikit.attributedstring" {
-            guard let value = try NSKeyedUnarchiver.unarchivedObject(ofClass: NSAttributedString.self, from: data) as? Self else {
-                throw codingError()
-            }
-            return value
-        }
-        guard ItemProviderTypes.conforms(typeIdentifier, to: "public.plain-text") else {
-            nashiUnimplemented("NSAttributedString.object(withItemProviderData:typeIdentifier:)")
-        }
-        let text = try NSString.object(withItemProviderData: data, typeIdentifier: typeIdentifier)
-        guard let result = NSAttributedString(string: text as String) as? Self else { throw codingError() }
-        return result
+        nashiUnimplemented("NSAttributedString.object(withItemProviderData:typeIdentifier:)")
     }
 }
 
@@ -632,20 +611,7 @@ extension NSUserActivity: NSItemProviderWriting, NSItemProviderReading {
 
     @objc(loadDataWithTypeIdentifier:forItemProviderCompletionHandler:)
     public func loadData(withTypeIdentifier typeIdentifier: String, forItemProviderCompletionHandler completionHandler: @escaping @Sendable (Data?, (any Error)?) -> Void) -> Progress? {
-        guard typeIdentifier.lowercased() == "com.apple.uikit.useractivity" else {
-            completionHandler(nil, codingError())
-            return nil
-        }
-        var fields: [String: Any] = ["activityType": activityType]
-        fields["title"] = title
-        fields["userInfo"] = userInfo
-        do {
-            let data = try PropertyListSerialization.data(fromPropertyList: fields, format: .binary, options: 0)
-            completionHandler(data, nil)
-        } catch {
-            completionHandler(nil, error)
-        }
-        return nil
+        nashiUnimplemented("NSUserActivity.loadData(withTypeIdentifier:forItemProviderCompletionHandler:)")
     }
 
     public class var readableTypeIdentifiersForItemProvider: [String] {
@@ -653,14 +619,6 @@ extension NSUserActivity: NSItemProviderWriting, NSItemProviderReading {
     }
 
     public class func object(withItemProviderData data: Data, typeIdentifier: String) throws -> Self {
-        guard typeIdentifier.lowercased() == "com.apple.uikit.useractivity",
-              let fields = try PropertyListSerialization.propertyList(from: data, format: nil) as? [String: Any],
-              let activityType = fields["activityType"] as? String, !activityType.isEmpty,
-              let activity = NSUserActivity(activityType: activityType) as? Self else {
-            throw codingError()
-        }
-        activity.title = fields["title"] as? String
-        activity.userInfo = fields["userInfo"] as? [AnyHashable: Any]
-        return activity
+        nashiUnimplemented("NSUserActivity.object(withItemProviderData:typeIdentifier:)")
     }
 }
