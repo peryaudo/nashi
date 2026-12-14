@@ -480,13 +480,13 @@ Probe IDs below are relative to `Foundation/URLCredential`.
   `{"delay":1.5}` (`a_restore_challenge_error_user_info_boolean`,
   `a_restore_challenge_error_user_info_floating_point`).
 
-## Pending nonfinite user-info observations
-
-The `a_capture_xml_challenge_error_user_info_nan` and
-`a_capture_xml_challenge_error_user_info_positive_infinity` probes capture full
-keyed XML for separate entries containing `Double.nan` and `Double.infinity`.
-The matching restoration probes record whether a number was decoded and whether
-it is NaN or positive infinity, respectively.
+- NaN and positive infinity use the numeric tag 1966083 and the plist real
+  spellings `nan` and `+infinity`
+  (`a_capture_xml_challenge_error_user_info_nan`,
+  `a_capture_xml_challenge_error_user_info_positive_infinity`).
+  Both restore as numbers and retain their respective NaN and positive-infinity
+  predicates (`a_restore_challenge_error_user_info_nan`,
+  `a_restore_challenge_error_user_info_positive_infinity`).
 
 ## Not probed
 
