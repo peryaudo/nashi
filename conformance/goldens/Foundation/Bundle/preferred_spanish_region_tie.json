@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Bundle/preferred_spanish_region_tie",
+  "records": [
+    {
+      "key": "forward",
+      "kind": "value",
+      "value": ["es-PE"]
+    },
+    {
+      "key": "reversed",
+      "kind": "value",
+      "value": ["es-CO"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b81600d92e2ecfc122cebdb7b008b27bb07b258242c6c3b8897ba50307ce872f"
+}

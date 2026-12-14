@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Bundle/resources_development_fallback",
+  "records": [
+    {
+      "key": "preferred",
+      "kind": "value",
+      "value": ["en"]
+    },
+    {
+      "key": "single",
+      "kind": "value",
+      "value": "fr.lproj/development.txt"
+    },
+    {
+      "key": "plural",
+      "kind": "value",
+      "value": ["fr.lproj/development.txt"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "35386b7ee29122818c52e47f8bdf4e413e5a0daa7be8adaa1b06dff90ad24fed"
+}
