@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSortDescriptor/compare_key_precondition",
+  "records": [
+    {
+      "key": "responds_to_getter",
+      "kind": "value",
+      "value": [true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dc8eaa8bfcd94b9e33c791385a30cb43a3d305f6628239689b5039c14a6720f8"
+}

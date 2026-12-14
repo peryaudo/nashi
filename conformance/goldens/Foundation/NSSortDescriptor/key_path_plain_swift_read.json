@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSortDescriptor/key_path_plain_swift_read",
+  "records": [
+    {
+      "key": "score",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "11b8b4ab832fc9f99eb84eb75f97f4791dbeb3b111a701bc3d4d5dcc3592d7f2"
+}

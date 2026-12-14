@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSortDescriptor/evaluation_secure_before_evaluation",
+  "records": [
+    {
+      "key": "key",
+      "kind": "value",
+      "value": "self"
+    },
+    {
+      "key": "ascending",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9bd46af0e6be5495ec3c05fc488d22dc9c05e42175f441b019913353c22e4a66"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSortDescriptor/evaluation_secure_compare_after_allow",
+  "records": [
+    {
+      "key": "comparison",
+      "kind": "value",
+      "value": -1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ad7bf1217ddf862b9d9ba7e80ffba6eff26bfb02404bb201ebbeb527f6a1f6a4"
+}

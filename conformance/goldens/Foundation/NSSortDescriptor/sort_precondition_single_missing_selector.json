@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSortDescriptor/sort_precondition_single_missing_selector",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": ["b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6a8f8fd8b590aeed81d7a127811ee1e6aab084174fc26a303c42bf65850c5559"
+}

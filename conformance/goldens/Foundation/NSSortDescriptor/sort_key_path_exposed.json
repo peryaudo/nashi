@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSortDescriptor/sort_key_path_exposed",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": [1, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "67f85cb8dc094d4d37bab5050da7d66f2cc50c1133a6d110c66e29cd202699a1"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSortDescriptor/sort_mixed_classes_comparator",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": ["1", "2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b31cd632841e2272c8ac630ddaf894a717070bd2e038064db5f77844e1c3bf23"
+}
