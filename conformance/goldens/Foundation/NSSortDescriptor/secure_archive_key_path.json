@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSSortDescriptor/secure_archive_key_path",
+  "records": [
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "key",
+      "kind": "value",
+      "value": "age"
+    },
+    {
+      "key": "ascending",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "selector",
+      "kind": "value",
+      "value": "compare:"
+    },
+    {
+      "key": "has_key_path",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "193cb6f9ccc3efd0ed316b5994a15b48f0797b249850b63619e423eba8fc64b8"
+}

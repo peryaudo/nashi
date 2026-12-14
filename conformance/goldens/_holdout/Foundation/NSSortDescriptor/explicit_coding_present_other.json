@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSSortDescriptor/explicit_coding_present_other",
+  "records": [
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "key",
+      "kind": "value",
+      "value": "age"
+    },
+    {
+      "key": "ascending",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6f337419e4f2fcf8d70ffd499b4c8c41aa177c1e544ad5e9c837c291f1fa15fd"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSortDescriptor/sort_null_descending",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": ["has", "null"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9f830cd9c0c0537378097ab69dd3007c57cf6c99e8298e2124e5417b59739ddb"
+}

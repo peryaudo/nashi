@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSortDescriptor/supports_secure_coding_instance",
+  "records": [
+    {
+      "key": "supported",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "78606b45ad530d32c962f71dab48498e8b370756cdbdd784a9e07edb78330677"
+}

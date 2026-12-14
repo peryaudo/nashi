@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSortDescriptor/compile_NSSortDescriptor_init_sortDescriptor_unconstrained",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a0855db9e95de9249e929e22b70708d8272e2094539d10a67ca73d997835469c"
+}

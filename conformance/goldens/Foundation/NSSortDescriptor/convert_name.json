@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSSortDescriptor/convert_name",
+  "records": [
+    {
+      "key": "key",
+      "kind": "value",
+      "value": "name"
+    },
+    {
+      "key": "ascending",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "selector",
+      "kind": "value",
+      "value": "localizedStandardCompare:"
+    },
+    {
+      "key": "matches_swift_order",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "05e8ea55ce6f6d41725e5445e77c1a86b3082702b44004e036d67b3caf0e800d"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSortDescriptor/strings_compare_ascending",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": ["A", "B", "a", "b", "e", "é", "file10", "file2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "50d222a56148555dea2c44ea367b21c69ffe7e0bc93238198d65ebec5de88de2"
+}

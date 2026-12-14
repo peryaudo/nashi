@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSortDescriptor/compile_NSSortDescriptor",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8152fe4b006f3eee50daf82b56a68fc27670a8c98b8832a514a4118619de7ece"
+}

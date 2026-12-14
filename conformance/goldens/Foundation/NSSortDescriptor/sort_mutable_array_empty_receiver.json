@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSortDescriptor/sort_mutable_array_empty_receiver",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "269e20e05865cd77b7fd0200fdeca5481584061cde881db6d48bd0e8f3054f37"
+}

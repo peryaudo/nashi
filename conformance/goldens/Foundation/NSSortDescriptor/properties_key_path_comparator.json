@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSSortDescriptor/properties_key_path_comparator",
+  "records": [
+    {
+      "key": "key",
+      "kind": "value",
+      "value": "age"
+    },
+    {
+      "key": "ascending",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "selector",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "key_path_matches",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6e5bd0a2fdc2f61067d53aa4a8517c602e6ee08aed6b21e6a49fc1e55e7321d3"
+}

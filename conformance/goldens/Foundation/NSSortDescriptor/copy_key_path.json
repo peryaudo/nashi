@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSSortDescriptor/copy_key_path",
+  "records": [
+    {
+      "key": "is_descriptor",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "key_path_matches",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cdf9b01141195df2b1fa9d5858cefe5f51fc7ffc392b2190fb2c11ff21b6fae6"
+}

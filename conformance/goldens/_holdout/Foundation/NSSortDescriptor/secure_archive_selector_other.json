@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSSortDescriptor/secure_archive_selector_other",
+  "records": [
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "key",
+      "kind": "value",
+      "value": "title"
+    },
+    {
+      "key": "ascending",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "selector",
+      "kind": "value",
+      "value": "compare:"
+    },
+    {
+      "key": "has_key_path",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "91592f20214d005c8f039b7bc399791f173bec446409c4f93ac2460e0bc3535b"
+}

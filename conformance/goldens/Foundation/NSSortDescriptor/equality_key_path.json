@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSortDescriptor/equality_key_path",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal_hashes_when_equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "233b37639b0b1ecf1047d012e0d92467fc5ed2b2c925476767c6e3c4fe9b2a6f"
+}

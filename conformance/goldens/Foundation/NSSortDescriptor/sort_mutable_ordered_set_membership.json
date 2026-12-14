@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSortDescriptor/sort_mutable_ordered_set_membership",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "retained",
+      "kind": "value",
+      "value": [true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e40fd54c9d26572db671fe411e0bf118d77a2548c47053e2abc21cd58dccf52d"
+}

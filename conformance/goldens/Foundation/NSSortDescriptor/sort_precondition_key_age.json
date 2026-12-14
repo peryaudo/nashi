@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSortDescriptor/sort_precondition_key_age",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": ["b", "a"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "25045752ffaa465f8da2817428739b370ea4670b5bf5dbfcb337c6b18ec67651"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSSortDescriptor/explicit_coding_present",
+  "records": [
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "key",
+      "kind": "value",
+      "value": "self"
+    },
+    {
+      "key": "ascending",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "364f28ad7baeadd5d15bac67133c733d3d424371040ee9060240552074f664e7"
+}

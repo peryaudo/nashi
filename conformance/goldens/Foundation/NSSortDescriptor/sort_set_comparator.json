@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSortDescriptor/sort_set_comparator",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": [4, 3, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b3ffdd1888c65fed3da711544fb73803ba5e434b5acb7868cbb851b5e7fd0c0a"
+}

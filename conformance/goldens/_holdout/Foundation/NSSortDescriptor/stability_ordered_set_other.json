@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSortDescriptor/stability_ordered_set_other",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": ["middle", "last", "first"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8ce5c6b8acd4be81fc1a33876b45a6af9f6de0fa682303554d5b4c522019e01d"
+}

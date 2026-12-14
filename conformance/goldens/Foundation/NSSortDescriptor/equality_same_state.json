@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSortDescriptor/equality_same_state",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal_hashes_when_equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "75d4bfaa701f1fefffb202a0fec5fa52bd549d071897de6183038f07803143b6"
+}

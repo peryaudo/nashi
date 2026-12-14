@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSortDescriptor/sort_nested_dictionary",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": ["second", "first"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fb6d3888b390af9ebe537ab14442bc8588ea84deb149195cf1b68d08a331b828"
+}

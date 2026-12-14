@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSSortDescriptor/properties_nil_selector",
+  "records": [
+    {
+      "key": "key",
+      "kind": "value",
+      "value": "age"
+    },
+    {
+      "key": "ascending",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "selector",
+      "kind": "value",
+      "value": "compare:"
+    },
+    {
+      "key": "has_key_path",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dd61a87a2c90462b02fe62d93f7c1fea55890dc8ddc81031679abd5c7fca1f38"
+}

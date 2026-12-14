@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSortDescriptor/evaluation_secure_after_allow_other",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": [2, 4, 7, 8]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0a622da4aa69eaaf74d4708504c1ead7e334b2061866bc94997dbacf7ffae0f9"
+}

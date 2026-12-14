@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSortDescriptor/evaluation_fresh_double_allow",
+  "records": [
+    {
+      "key": "comparison_unchanged",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5674ebe32dfcbdfb5f34d1ad94b194b8a59c1fa353bc1bc275ada592e5f333ea"
+}

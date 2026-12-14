@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSortDescriptor/equality_different_comparator",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equal_hashes_when_equal",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "82c65c660d7a9cab65d014e1d26cbf3b2f7f2f2acccf0bb3c38b9d860573f4a8"
+}

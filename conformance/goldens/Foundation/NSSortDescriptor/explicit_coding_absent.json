@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSSortDescriptor/explicit_coding_absent",
+  "records": [
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "key",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ascending",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f29b013a0c60ea2ee5f8c0b55102ee60018a423f70f7831fbb2dda09ed05f855"
+}

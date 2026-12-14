@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSortDescriptor/sort_set_numbers_other",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": [4, 6, 8, 9]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f20b4f71da1a0b3bfe10c1f896e7d5f47464f80a28ad6efbb8884a52af7d05f0"
+}

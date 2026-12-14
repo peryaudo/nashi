@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSortDescriptor/compare_descending_selector",
+  "records": [
+    {
+      "key": "comparison",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "85399e098f1f969a6138685cf59a7fabd757fbf9dc5e47ac3527aa8d4b62d720"
+}

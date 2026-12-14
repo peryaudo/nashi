@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/NSSortDescriptor/reverse_default",
+  "records": [
+    {
+      "key": "is_descriptor",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_new",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "key_matches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "ascending",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "selector_matches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "key_path_matches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "comparison",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "twice_equals_original",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "18a9de5c19aa1360b66eaf68986b2baf9395c1d9ba7910233dcec3628653e4ac"
+}

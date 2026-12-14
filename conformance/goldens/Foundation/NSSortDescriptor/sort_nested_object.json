@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSortDescriptor/sort_nested_object",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": ["b", "a"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "74bc9d7a3a4a61bfa9861acffc6dfd4a3b8b406acf1ac13f3702cfbb6d0a7ef1"
+}

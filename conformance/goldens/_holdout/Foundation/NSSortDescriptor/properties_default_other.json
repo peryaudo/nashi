@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSSortDescriptor/properties_default_other",
+  "records": [
+    {
+      "key": "key",
+      "kind": "value",
+      "value": "rank"
+    },
+    {
+      "key": "ascending",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "selector",
+      "kind": "value",
+      "value": "compare:"
+    },
+    {
+      "key": "has_key_path",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6c2e9a4dfc02758f951519a15b8405a9ee3045c37207b6a5d5285b62455af5c1"
+}

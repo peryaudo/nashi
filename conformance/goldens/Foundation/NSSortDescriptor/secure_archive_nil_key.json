@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSSortDescriptor/secure_archive_nil_key",
+  "records": [
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "key",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ascending",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "selector",
+      "kind": "value",
+      "value": "compare:"
+    },
+    {
+      "key": "has_key_path",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7a16fa973a0a256271615f021ec54440b2247cd71500dfece7cae50803dbe9a0"
+}

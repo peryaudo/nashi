@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSortDescriptor/secure_archive_comparator",
+  "records": [
+    {
+      "key": "error_domain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "error_code",
+      "kind": "value",
+      "value": 4866
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0c6d0c31094017d7572b73ff875253395189b5d8599b1fa05b15df6746067e32"
+}

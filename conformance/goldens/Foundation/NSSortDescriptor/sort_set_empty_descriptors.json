@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSortDescriptor/sort_set_empty_descriptors",
+  "records": [
+    {
+      "key": "matches_all_objects",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e155ecc79f4168058c62fe0fbc2ae217961c498c99009f2b2e20ec4c358ee73a"
+}

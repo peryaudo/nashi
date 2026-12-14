@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSSortDescriptor/properties_selector",
+  "records": [
+    {
+      "key": "key",
+      "kind": "value",
+      "value": "name"
+    },
+    {
+      "key": "ascending",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "selector",
+      "kind": "value",
+      "value": "caseInsensitiveCompare:"
+    },
+    {
+      "key": "has_key_path",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5c959a63a504cff840fa61a5d6d25024e7b45a08b8c912ea92df593f5b0e57da"
+}

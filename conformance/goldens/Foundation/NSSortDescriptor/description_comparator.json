@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSSortDescriptor/description_comparator",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "(age, ascending, NO, BLOCK(<address>))"
+    },
+    {
+      "key": "debug_description",
+      "kind": "value",
+      "value": "(age, ascending, NO, BLOCK(<address>))"
+    },
+    {
+      "key": "string_describing",
+      "kind": "value",
+      "value": "(age, ascending, NO, BLOCK(<address>))"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "04d361fa8a8141241156ee1bf2840a3b3d395278cc1b398dd5486f3b77f2b907"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSSortDescriptor/description_selector",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "(name, ascending, NO, localizedStandardCompare:)"
+    },
+    {
+      "key": "debug_description",
+      "kind": "value",
+      "value": "(name, ascending, NO, localizedStandardCompare:)"
+    },
+    {
+      "key": "string_describing",
+      "kind": "value",
+      "value": "(name, ascending, NO, localizedStandardCompare:)"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f1c3caccf22e37f34fafac94315ecfc28e286f374c25b37c6cf02374da23e066"
+}

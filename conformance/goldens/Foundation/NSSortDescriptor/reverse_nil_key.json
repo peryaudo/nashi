@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/NSSortDescriptor/reverse_nil_key",
+  "records": [
+    {
+      "key": "is_descriptor",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_new",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "key_matches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "ascending",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "selector_matches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "key_path_matches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "twice_equals_original",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a5c34bfaf42438856f389cb0a4d1dfd20459c0a4860d490e86c909a2ed1d8e6f"
+}

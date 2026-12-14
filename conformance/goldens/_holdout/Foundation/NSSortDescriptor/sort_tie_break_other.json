@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSortDescriptor/sort_tie_break_other",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": ["d", "b", "a", "e"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a441e2b7b0eed31ba0d53605b0087f9de0e63e479a3d88368615d7ae3a3da9fa"
+}

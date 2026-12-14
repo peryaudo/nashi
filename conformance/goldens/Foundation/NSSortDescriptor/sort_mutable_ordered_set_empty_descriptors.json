@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSortDescriptor/sort_mutable_ordered_set_empty_descriptors",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": [3, 1, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "35e7a8e0babee25d8a1fdeda14ba799cbc00199fe8dcb48d24461d8c3d0e061a"
+}

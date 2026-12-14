@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSSortDescriptor/description_nil_key",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "(, ascending, NO, compare:)"
+    },
+    {
+      "key": "debug_description",
+      "kind": "value",
+      "value": "(, ascending, NO, compare:)"
+    },
+    {
+      "key": "string_describing",
+      "kind": "value",
+      "value": "(, ascending, NO, compare:)"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "27e6fdb6058d499e2713f67a702281f897f1ea4dc05b523c3cb4b24d2e526bc3"
+}

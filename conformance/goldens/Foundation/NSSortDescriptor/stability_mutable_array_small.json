@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSortDescriptor/stability_mutable_array_small",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": ["c", "b", "a"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f135cdd359efb767ec1ce7e55d776ca91d623282c7afeae6c2000d750eca563e"
+}

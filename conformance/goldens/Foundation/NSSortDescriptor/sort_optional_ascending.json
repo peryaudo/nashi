@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSortDescriptor/sort_optional_ascending",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": ["nil", "other", "has"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "16839237a6855c2411d94ddae1e00ab5971d8eee906e7ff2b8bd11ae80714883"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSortDescriptor/sort_missing_ascending",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": ["missing", "has"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a4c9fa1d2d2f204d6128506e5c3c29cf5b43cd7e7b14201927dc98c669c84ebb"
+}

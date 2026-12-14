@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSortDescriptor/compile_NSMutableOrderedSet_sort_using_descriptors",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7706365d0cf093a46e54cfc698388f5d75c0224c5a16e0d58362d4057987ae1b"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSortDescriptor/compare_equal_values_other",
+  "records": [
+    {
+      "key": "comparison",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8d2db4bb1e03404d08915b8926b81ab4307ea761974acfc4a7bb9801f7439eeb"
+}

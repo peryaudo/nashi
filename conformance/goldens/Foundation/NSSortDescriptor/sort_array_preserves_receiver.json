@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSortDescriptor/sort_array_preserves_receiver",
+  "records": [
+    {
+      "key": "receiver",
+      "kind": "value",
+      "value": [3, 1, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ded9b7307636bda614bab6a26996951d5207b1a91f789c6d7427749a39bc7f36"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSSortDescriptor/description_key_path",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "(age, ascending, NO, compare:)"
+    },
+    {
+      "key": "debug_description",
+      "kind": "value",
+      "value": "(age, ascending, NO, compare:)"
+    },
+    {
+      "key": "string_describing",
+      "kind": "value",
+      "value": "(age, ascending, NO, compare:)"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "59dc4464071778166c3d618f7c60cb466a521b642098bdf6d7ff331c210e7c8d"
+}

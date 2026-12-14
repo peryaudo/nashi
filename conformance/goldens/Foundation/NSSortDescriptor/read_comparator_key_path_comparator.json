@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSortDescriptor/read_comparator_key_path_comparator",
+  "records": [
+    {
+      "key": "comparison",
+      "kind": "value",
+      "value": -1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6df342f40a2d445c6a5bfd20e15305b36c04e9326c39730a8b6583b10d9413a2"
+}

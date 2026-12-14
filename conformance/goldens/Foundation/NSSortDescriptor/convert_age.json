@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSSortDescriptor/convert_age",
+  "records": [
+    {
+      "key": "key",
+      "kind": "value",
+      "value": "age"
+    },
+    {
+      "key": "ascending",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "selector",
+      "kind": "value",
+      "value": "compare:"
+    },
+    {
+      "key": "matches_swift_order",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0b1d1a6d14e2e45088ae1d9a1b49127f35a6d2e26c597946895e2e3cd6c4898f"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSortDescriptor/sort_precondition_selector_compare",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": ["a", "b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f5ba7f985315f7da68a928033a17d0eb09b9bf0fc499019d7e0a171b813a5094"
+}

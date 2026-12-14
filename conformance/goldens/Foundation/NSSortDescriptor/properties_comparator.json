@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSSortDescriptor/properties_comparator",
+  "records": [
+    {
+      "key": "key",
+      "kind": "value",
+      "value": "self"
+    },
+    {
+      "key": "ascending",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "selector",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "has_key_path",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7f1246b03b63a3b46ec820a13bee62309667d9a1119d182315d9e6452ddb47ae"
+}
