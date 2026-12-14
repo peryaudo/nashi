@@ -2,6 +2,12 @@
 // Reentrant reads, reverse enumeration and stored attribute identity (E4, M9, Q1, P1).
 import Foundation
 
+if CommandLine.arguments.dropFirst().first == "range-overflow" {
+    _ = Range(NSRange(location: 2, length: Int.max), in: AttributedString("a😀b"))
+    print("range conversion returned")
+    exit(0)
+}
+
 nonisolated(unsafe) var checks = 0
 
 func check(_ holds: Bool, line: Int = #line) {
@@ -119,9 +125,6 @@ let swiftText = AttributedString("a😀b")
 check(Range(NSRange(location: -1, length: 1), in: swiftText) == nil)
 check(Range(NSRange(location: 0, length: -1), in: swiftText) == nil)
 check(Range(NSRange(location: 1, length: Int.max - 1), in: swiftText) == nil)
-check(rangeConversionTraps {
-    _ = Range(NSRange(location: 2, length: Int.max), in: AttributedString("a😀b"))
-})
 
 struct NumberAttribute: ObjectiveCConvertibleAttributedStringKey {
     typealias Value = Int
