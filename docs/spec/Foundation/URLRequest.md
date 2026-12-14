@@ -598,6 +598,11 @@ The overlay's storage and forwarding details are historical implementation detai
   case: kept exactly as given / one spelling for both input cases (record it) /
   a rewritten spelling for one input case only / a spelling that differs between
   the structure and the class or between set and add.
+- The public `header_iana_field_names_*` probes cover the registry in batches
+  of 65 names. Each batch records the registry date and the stored keys and
+  opposite-case lookup result for each first-write operation. The holdout
+  covers the same operations and registry range with a different URL and
+  header value.
 - The spelling of later writes (U39 to U45, U55, U56) is a separate question that
   those probes already settle for their sampled names; whether a rewritten name
   keeps its rewritten spelling after a differently cased append is recorded in the
