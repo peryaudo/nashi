@@ -611,7 +611,7 @@ class AgentLongRunTest(unittest.TestCase):
                 self.assertEqual(continuations[0]["session"], "test-session")
                 self.assertEqual(continuations[0]["reason"], "running command")
                 self.assertTrue((repo / "reaper-saw-live-worker").is_file())
-                self.assertGreaterEqual(continuations[0]["seconds_waited"], 0)
+                self.assertGreater(continuations[0]["seconds_waited"], 0)
             else:
                 self.assertEqual(continuations, [])
 
