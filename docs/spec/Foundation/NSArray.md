@@ -1196,8 +1196,11 @@ fact of the compiler, not of the pages, and the compiler decides what source can
   `debugDescription` differ. Construction: arrays of one element, literals, arrays made empty by
   `array:` or `capacity:`, `copy()` of a mutable array, `mutableCopy()`, the Swift results of
   `subarray(with:)`, `adding(_:)` and `addingObjects(from:)` converted to `NSArray`, bridged Swift
-  arrays, and application subclasses of `NSArray` and `NSMutableArray`. What labels and element
-  texts these show is what their goldens record; nothing above extends to them before that.
+  arrays, and application subclasses of `NSArray` and `NSMutableArray`.
+  `t9_text_adding` and `t9_text_subarray` record `__NSArrayI_Transfer` for the nonempty
+  derived results and `t9_text_subarray` records `__NSArray0` for the empty result.
+  `t9_text_custom_element` records the element's `debugDescription` when it differs from
+  its `description`.
 - T10. `customMirror` of an empty array, of the strings `a`, `b`, `c` and of an `NSMutableArray`
   of two: the number of children, the `displayStyle` as a string made by the probe from the
   enum's case (or `"nil"`), the labels of the children (each a string or `"nil"`), whether the
@@ -1705,10 +1708,9 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
   (runs), and `.firstEqual` or `.lastEqual` together with `.insertionIndex` on the sweeps' inputs,
   are not probed by a sweep; the sweeps at those lengths and option sets would settle them.
 
-- N15. Debug descriptions beyond T9. The labels of a bridged `[String] as NSArray` and of an
-  application subclass, and the text of an element whose `description` and `debugDescription`
-  return distinct strings. The target uses the runtime name for application subclasses and the
-  element's ordinary description for non-array elements.
+- N15. Debug descriptions beyond T9. The storage label of a derived array that holds only
+  numbers has no recorded answer. A probe comparing the debug text of numeric arrays from
+  `adding(_:)` and `subarray(with:)` to direct construction would settle it.
 
 ## Ended the process
 

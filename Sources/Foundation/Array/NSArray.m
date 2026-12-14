@@ -176,6 +176,20 @@ static NSInteger compareBySelector(id one, id other, void *context) {
 
 @end
 
+// Derived arrays take ownership of their retained element buffer (T9).
+@interface _NashiTransferredArray : _NashiObjectArray
+- (instancetype)initTakingObjects:(id *)objects count:(NSUInteger)count;
+@end
+
+@implementation _NashiTransferredArray
+- (instancetype)initTakingObjects:(id *)objects count:(NSUInteger)count {
+    self = [super init];
+    _objects = objects;
+    _count = count;
+    return self;
+}
+@end
+
 @interface _NashiMutableObjectArray : NSMutableArray {
   @package
     NSUInteger _count;
@@ -327,6 +341,14 @@ static NSInteger compareBySelector(id one, id other, void *context) {
 // An immutable array of the objects, autoreleased.
 static NSArray *newArrayOf(id *objects, NSUInteger count) {
     return [[[_NashiObjectArray alloc] initWithObjects:objects count:count] autorelease];
+}
+
+static NSArray *arrayTakingObjects(id *objects, NSUInteger count) {
+    if (count == 0) {
+        free(objects);
+        return newArrayOf(NULL, 0);
+    }
+    return [[[_NashiTransferredArray alloc] initTakingObjects:objects count:count] autorelease];
 }
 
 #pragma mark - NSArray
@@ -545,15 +567,16 @@ static NSArray *newArrayOf(id *objects, NSUInteger count) {
 
 - (NSArray *)arrayByAddingObject:(id)anObject {
     NSUInteger count = [self count];
+    if (count >= SIZE_MAX / sizeof(id)) {
+        abort();
+    }
     id *objects = objectsIn(self, (NSRange){0, count});
     objects = realloc(objects, (count + 1) * sizeof(id));
     if (objects == NULL) {
         abort();
     }
     objects[count] = [anObject retain];
-    NSArray *array = newArrayOf(objects, count + 1);
-    releaseObjects(objects, count + 1);
-    return array;
+    return arrayTakingObjects(objects, count + 1);
 }
 
 - (NSArray *)arrayByAddingObjectsFromArray:(NSArray *)otherArray {
@@ -568,9 +591,7 @@ static NSArray *newArrayOf(id *objects, NSUInteger count) {
     for (NSUInteger index = 0; index < otherCount; index++) {
         objects[count + index] = [[otherArray objectAtIndex:index] retain];
     }
-    NSArray *array = newArrayOf(objects, count + otherCount);
-    releaseObjects(objects, count + otherCount);
-    return array;
+    return arrayTakingObjects(objects, count + otherCount);
 }
 
 - (NSArray *)subarrayWithRange:(NSRange)range {
@@ -578,9 +599,7 @@ static NSArray *newArrayOf(id *objects, NSUInteger count) {
         NASHI_UNIMPLEMENTED("NSArray.subarray(with:)");
     }
     id *objects = objectsIn(self, range);
-    NSArray *array = newArrayOf(objects, range.length);
-    releaseObjects(objects, range.length);
-    return array;
+    return arrayTakingObjects(objects, range.length);
 }
 
 #pragma mark Sorting
@@ -620,6 +639,8 @@ extern NSString *_NashiArrayDebugDescription(NSArray *array, const char *name);
     if (cls == [_NashiObjectArray class]) {
         NSUInteger count = [self count];
         name = count == 0 ? "__NSArray0" : count == 1 ? "__NSSingleObjectArrayI" : "__NSArrayI";
+    } else if (cls == [_NashiTransferredArray class]) {
+        name = "__NSArrayI_Transfer";
     } else if (cls == [_NashiMutableObjectArray class]) {
         name = "__NSArrayM";
     }

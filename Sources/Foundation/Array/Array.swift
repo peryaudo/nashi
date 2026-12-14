@@ -287,10 +287,10 @@ extension NSMutableArray {
 internal func arrayDebugDescription(_ array: NSArray, _ name: UnsafePointer<CChar>) -> NSString {
     let address = String(UInt(bitPattern: Unmanaged.passUnretained(array).toOpaque()), radix: 16)
     let lines = array.elements.map { element in
-        if let nested = element as? NSArray {
-            return nested.debugDescription
+        if let object = element as? NSObject {
+            return object.debugDescription
         }
-        return String(describing: element as AnyObject)
+        return String(reflecting: element as AnyObject)
     }
     return "<\(String(cString: name)) 0x\(address)>(\n\(lines.joined(separator: ",\n"))\n)\n" as NSString
 }
