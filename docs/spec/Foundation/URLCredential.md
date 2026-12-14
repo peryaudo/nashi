@@ -448,18 +448,22 @@ Probe IDs below are relative to `Foundation/URLCredential`.
   supplied credential, HTTP response and error fields when present, plus the
   protection space, failure count and nil sender.
 
+## Pending oracle observations
+
+- `a_capture_xml_challenge_error_user_info` captures the keyed layout for an
+  error with one string user-info entry. `a_capture_xml_challenge_credential_and_error`
+  captures the field order for a proposed credential and an empty-user-info error
+  in a challenge with no response.
+- `a_capture_xml_persistence_int32_max` and `a_capture_xml_persistence_uint32_max`
+  capture the archive at the signed and unsigned 32-bit raw-value boundaries.
+  The corresponding `a_restore_persistence_*` probes record the decoded raw
+  values as decimal strings.
+
 ## Not probed
 
 - Stable full XML for challenges carrying a response. The response-only and
   all-member XML captures are quarantined after three simulator runs disagreed.
   Nashi uses its earlier keyed representation for a challenge with a response.
-- The full layout of a challenge error with nonempty user info, and the ordering
-  of the proposed credential and error when both are present without a response.
-  Record full XML for a string user-info entry and for a challenge combining a
-  credential with an empty-user-info error. Nashi uses its earlier representation
-  for nonempty user info and composes the two observed field layouts otherwise.
-- The persistence encoding width. Record full XML and the decoded raw values for
-  `UInt(Int32.max)` and `UInt(UInt32.max)` to check the assumed 32-bit boundary.
 - Whether `.permanent` or `.synchronizable` puts the credential in the keychain at creation:
   would need reading the keychain or `URLCredentialStorage`, which this area does not cover;
   settled by a probe of `URLCredentialStorage.shared.credentials(for:)` after making such a
