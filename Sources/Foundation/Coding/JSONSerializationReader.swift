@@ -157,17 +157,19 @@ struct JSONSerializationReader {
     private mutating func array(depth: Int) throws -> NSArray {
         guard depth <= 512 else { throw error("Too many nested arrays or dictionaries") }
         var values: [AnyObject] = []
-        try whitespace()
-        while !take(93) {
-            guard current != nil else { throw error("Unexpected end of file during JSON parse.", at: index - 1) }
+        while true {
+            let beforeWhitespace = index
+            try whitespace()
+            if take(93) { break }
+            if current == nil {
+                if index != beforeWhitespace { throw error("Unexpected end of file") }
+                throw error("Unexpected end of file during JSON parse.", at: index - 1)
+            }
             values.append(try value(depth: depth + 1))
             try whitespace()
             if take(93) { break }
             guard current != nil else { throw error("Unexpected end of file") }
             guard take(44) else { throw error("Badly formed array") }
-            let afterComma = index
-            try whitespace()
-            if current == nil, index != afterComma { throw error("Unexpected end of file") }
         }
         return mutable ? NSMutableArray(array: values) : NSArray(array: values)
     }
@@ -377,6 +379,7 @@ struct JSONSerializationReader {
         }
         if take(101) || take(69) {
             integral = false
+            if current == nil { throw error("Number with exponent followed by EoF", at: index - 1) }
             let signed = take(43) || take(45)
             guard isDigit(current) else {
                 throw error(signed ? "Number with '+' or '-' but no additional digits" : "Number with exponent but no digits")

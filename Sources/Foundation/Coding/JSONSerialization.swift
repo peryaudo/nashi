@@ -116,7 +116,7 @@ open class JSONSerialization: NSObject {
                 let bytes = Array(chunk.utf8)
                 let writeError: CocoaError.Code? = bytes.withUnsafeBufferPointer { buffer in
                     var offset = 0
-                    var consecutiveEmptyWrites = 0
+                    var emptyWrites = 0
                     while offset < buffer.count {
                         let remaining = buffer.count - offset
                         let capacity = stream.remainingBufferCapacity ?? remaining
@@ -124,12 +124,11 @@ open class JSONSerialization: NSObject {
                         let length = min(remaining, max(1, capacity))
                         let count = stream.write(buffer.baseAddress! + offset, maxLength: length)
                         if count == 0 {
-                            consecutiveEmptyWrites += 1
-                            if consecutiveEmptyWrites > 10 { return .fileWriteOutOfSpace }
+                            emptyWrites += 1
+                            if emptyWrites > 10 { return .fileWriteOutOfSpace }
                             continue
                         }
                         guard (1...length).contains(count) else { return .fileWriteUnknown }
-                        consecutiveEmptyWrites = 0
                         offset += count
                     }
                     return nil

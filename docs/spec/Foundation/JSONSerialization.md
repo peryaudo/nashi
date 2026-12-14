@@ -260,20 +260,17 @@ The names below refer to public goldens in this area.
   JSON number. The writer still throws error 3852 for such a key, as
   recorded in `write_key_with_unpaired_utf16`.
 
-## Pending oracle observations
-
-- `write_stream_zero_after_partial_write` returns zero ten times on the
-  number chunk of `[123]`, accepts its first byte, then returns zero twice
-  before accepting the remainder. This distinguishes a consecutive retry
-  limit from one accumulated within a chunk.
-- `write_stream_zero_across_chunks` returns zero ten times before each of
-  the first two full writes of `[123]`. This distinguishes a limit
-  accumulated per chunk from one accumulated across the call.
-- `diagnostic_eof_after_open_bracket_space` records the error domain, code,
-  debug description, and index for `[ ` at EOF, alongside the existing
-  `diagnostic_eof_after_comma_space` comparison case.
-- `diagnostic_eof_after_exponent_marker` records the same fields for
-  `1e` at EOF with fragments allowed.
+- `write_stream_zero_after_partial_write` records Cocoa error 640 and a
+  return of −1 on the eleventh zero-byte write in a single chunk, even
+  when the stream accepts one byte between the tenth and eleventh zeros.
+  `write_stream_zero_across_chunks` records a successful five-byte write
+  with ten zero-byte writes before each of two complete chunks. The
+  retry count starts over for each chunk.
+- `diagnostic_eof_after_open_bracket_space` records Cocoa error 3840 and
+  “Unexpected end of file” at line 1, column 2, byte index 2 for `[ `.
+  `diagnostic_eof_after_exponent_marker` records Cocoa error 3840 and
+  “Number with exponent followed by EoF” at line 1, column 1, byte
+  index 1 for `1e` with fragments allowed.
 
 ## Not probed
 
