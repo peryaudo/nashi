@@ -807,8 +807,9 @@ probe has no golden and was discarded (R64). Nashi must end the process there to
 ## Not probed
 
 - The localized precision for other large fractional values under Cocoa code
-  2048. Nashi uses the decimal digit budget of the nearest whole number to
-  determine when fractions round to whole numbers, with ties going to even.
+  2048. Nashi rounds to the nearest whole number, with ties going to even,
+  when the difference fits within half a unit at the whole number's decimal
+  precision (seven significant digits for Float and sixteen for Double).
   Samples around `999999999999999.25`, `1000000000000001.5` and
   `1000000.25 as Float` would distinguish the precision and tie rules.
 

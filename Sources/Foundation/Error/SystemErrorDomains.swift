@@ -11,6 +11,12 @@
 // as a system, a subsystem, and a number (apple-oss-distributions/xnu, osfmk/mach/error.h).
 // Which of them have a text is the oracle's record alone (MachErrorTexts.swift).
 
+#if canImport(Glibc)
+import Glibc
+#else
+import Darwin
+#endif
+
 internal enum SystemErrorDomains {
     /// The name the default description writes for a domain: a short one for the four of the
     /// system, the domain itself for any other.
@@ -219,11 +225,14 @@ internal enum SystemErrorDomains {
             if let integer = Int64(exactly: number) {
                 return String(integer)
             }
-            if significantDigits != nil {
-                let whole = value.rounded(.toNearestOrEven)
-                let integerDigitLimit = fixedIntegerLimit / 10
-                if whole.magnitude >= integerDigitLimit {
-                    return String(Int64(whole))
+            if let significantDigits {
+                let whole = Int64(value.rounded(.toNearestOrEven))
+                if whole != 0 {
+                    let digits = String(whole.magnitude).count
+                    let decimalUnit = pow(10.0, Double(digits - Int(significantDigits)))
+                    if abs(value - Double(whole)) <= decimalUnit / 2 {
+                        return String(whole)
+                    }
                 }
             }
         }
