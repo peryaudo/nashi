@@ -1571,6 +1571,11 @@ With the mixed character-set and regex replacement bounds changes,
 `make conform FILTER=Foundation/String` exited 0 and reported
 **1058/1058 PASS** on the Nashi target.
 
+Under ADR-0155 and ADR-0156, `make conform FILTER=Foundation/String` reported
+**928/1061 PASS (133 FAIL)** on the Nashi target. All 477 probes in the public
+passing list for this area passed. The remaining public probes are enabled and
+listed by member and difference in [Known gaps](../../known-gaps.md#foundationstring).
+
 Every one of the 41 entries has one compile
 probe (`compile_*`, PROMPT.md §7.5 item 2; `api-docs` names it under `compileProbe`). A member
 of `StringProtocol` is bound to a function type or key path on `String` and on `Substring`,

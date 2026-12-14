@@ -117,6 +117,185 @@ Public probes whose golden the toolchain's Foundation does not match on Linux (F
 - 2026-11-25 `Combine/Protocols` (cycle 19, open): no probe observes `Subscribers.Demand` below zero and Nashi traps there, against the pages that say `max(0)`; queued (R64).
 
 
+## Foundation/String
+
+`make conform FILTER=Foundation/String` reported **928/1061 PASS (133 FAIL)** on the Nashi target. All 477 probes listed for the area in `conformance/PASSING.txt` passed. The following public probes remain enabled under ADR-0155 and ADR-0156.
+
+- `canBeConverted(to:)`. Legacy encoding repertoire and decomposed inputs.
+
+  - `canBeConverted_boundaries_variant`
+  - `canBeConverted_euc_jp_kana`
+  - `canBeConverted_japanese_euc_symbols`
+  - `canBeConverted_japanese_euc_values`
+
+- `CharacterSet.alphanumerics`. Unicode general-category membership.
+
+  - `characterSet_alphanumerics_astral_sample`
+  - `characterSet_alphanumerics_plane1`
+  - `characterSet_alphanumerics_plane2`
+  - `characterSet_alphanumerics_plane3`
+  - `characterSet_alphanumerics_whole_bmp`
+
+- `CharacterSet.letters`. Unicode general-category membership.
+
+  - `characterSet_letters_plane1`
+
+- `CharacterSet.punctuationCharacters`. Unicode general-category membership.
+
+  - `characterSet_punctuation_plane1`
+
+- `data(using:allowLossyConversion:)`. Single-byte encoding repertoire, composition, substitutions, or ASCII escape widths.
+
+  - `data_ascii_lossy_receivers`
+  - `data_ascii_lossy_receivers_combining`
+  - `data_isoLatin1_lossy_cyrillic_ligature`
+  - `data_iso_latin1_lossy`
+  - `data_iso_latin1_lossy_receivers`
+  - `data_latin1_lossy_other`
+  - `data_lossy_composed_outside_latin_isoLatin1`
+  - `data_lossy_composed_outside_latin_windows1252`
+  - `data_lossy_composed_then_musical_mark_isoLatin1`
+  - `data_lossy_composed_then_musical_mark_windows1252`
+  - `data_lossy_composed_then_overline_isoLatin1`
+  - `data_lossy_composed_then_overline_windows1252`
+  - `data_lossy_composed_then_sheva_isoLatin1`
+  - `data_lossy_composed_then_sheva_windows1252`
+  - `data_lossy_latin1_ascii_variant`
+  - `data_lossy_stacked_acute_windows1252`
+  - `data_lossy_stacked_diaeresis_acute_windows1252`
+  - `data_lossy_windows_1252`
+  - `data_non_lossy_ascii_receivers`
+  - `data_non_lossy_ascii_receivers_ascii`
+  - `data_non_lossy_ascii_receivers_controls_marks`
+  - `data_non_lossy_ascii_receivers_latin1_marks`
+  - `windows_1252_encode_scalars_0000_02ff`
+  - `windows_1252_encode_scalars_0300_ffff`
+
+- `String.init(data:encoding:)` and `String.init(bytes:encoding:)`. ICU EUC-JP byte mappings and code sets.
+
+  - `data_euc_mixed_sequence`
+  - `euc_jp_decode_code_set_3_lead_a1_cf`
+  - `euc_jp_decode_code_set_3_lead_d0_fe`
+  - `euc_jp_decode_pairs_full_00_1f`
+  - `euc_jp_decode_pairs_full_20_3f`
+  - `euc_jp_decode_pairs_full_40_5f`
+  - `euc_jp_decode_pairs_full_60_7f`
+  - `euc_jp_decode_pairs_full_80_9f`
+  - `euc_jp_decode_pairs_full_a0_bf`
+  - `euc_jp_decode_pairs_full_c0_df`
+  - `euc_jp_decode_pairs_full_e0_ff`
+  - `euc_jp_decode_pairs_lead_8e`
+  - `euc_jp_decode_pairs_lead_a1_cf`
+  - `euc_jp_decode_pairs_lead_d0_fe`
+  - `euc_jp_decode_single_bytes`
+  - `euc_jp_decode_slices_alternate_trails`
+  - `init_data_euc_jp_code_set_3`
+
+- `data(using:allowLossyConversion:)`. ICU Japanese encoding mappings, mark handling, and lossy substitutions.
+
+  - `data_japanese_euc_spacing_voicing_slices`
+  - `data_japanese_hiragana_voicing_runs`
+  - `data_japanese_lossy_long_leading_mark_runs`
+  - `data_japanese_lossy_mark_boundaries`
+  - `data_japanese_lossy_starter_mark_collapse`
+  - `data_lossy_euc_jp`
+  - `data_lossy_shift_jis`
+  - `data_shift_jis_lossy_halfwidth_mark_receivers`
+  - `data_shift_jis_lossy_repeated_halfwidth_mark_receivers`
+  - `data_shift_jis_lossy_standalone_fullwidth_mark_receivers`
+  - `data_shift_jis_lossy_unvoiceable_halfwidth_mark_receivers`
+  - `data_slice_japanese_encodings`
+  - `euc_jp_encode_scalars_0000_00ff`
+  - `euc_jp_encode_scalars_0100_2fff`
+  - `euc_jp_encode_scalars_3000_30ff`
+  - `euc_jp_encode_scalars_3100_9fff`
+  - `euc_jp_encode_scalars_a000_ffff`
+  - `shift_jis_encode_scalars_0000_00ff`
+  - `shift_jis_encode_scalars_0100_2fff`
+  - `shift_jis_encode_scalars_3000_30ff`
+  - `shift_jis_encode_scalars_3100_9fff`
+  - `shift_jis_encode_scalars_a000_ffff`
+
+- `String.init(format:locale:...)` and `Locale` separator properties. ICU number symbols, grouping widths, and numbering overrides.
+
+  - `format_locale_default_non_latin_override`
+  - `format_locale_explicit_latin_hex_float`
+  - `format_locale_explicit_latin_narrow`
+  - `format_locale_explicit_latin_padding`
+  - `format_locale_grouping_run_lengths`
+  - `format_locale_grouping_swiss_general`
+  - `format_locale_grouping_swiss_latin_numbering`
+  - `format_locale_grouping_swiss_region_override`
+  - `format_locale_grouping_swiss_scientific`
+  - `format_locale_grouping_swiss_unsigned`
+  - `format_locale_grouping_swiss_zero_fixed`
+  - `format_locale_integer_grouping_swiss`
+  - `format_locale_swiss_separators_french`
+  - `format_locale_symbols_domain_3`
+  - `format_locale_symbols_domain_4`
+  - `format_locale_symbols_explicit_latin`
+  - `format_locale_symbols_numbering_systems`
+
+- `String.init(data:encoding:)` and `String.init(bytes:encoding:)`. ICU Shift JIS byte mappings and extension repertoire.
+
+  - `init_data_shift_jis_extensions`
+  - `shift_jis_decode_pairs_full_00_1f`
+  - `shift_jis_decode_pairs_full_20_3f`
+  - `shift_jis_decode_pairs_full_40_5f`
+  - `shift_jis_decode_pairs_full_60_7f`
+  - `shift_jis_decode_pairs_full_80_9f`
+  - `shift_jis_decode_pairs_full_a0_bf`
+  - `shift_jis_decode_pairs_full_c0_df`
+  - `shift_jis_decode_pairs_full_e0_ff`
+  - `shift_jis_decode_pairs_lead_81_9f`
+  - `shift_jis_decode_pairs_lead_e0_fc`
+  - `shift_jis_decode_single_bytes`
+
+- `lengthOfBytes(using:)` and `data(using:allowLossyConversion:)`. Non-lossy ASCII escape output across receiver types.
+
+  - `lengthOfBytes_non_lossy_ascii_receivers`
+
+- `precomposedStringWithCanonicalMapping`. ICU canonical composition of Hangul.
+
+  - `precomposedCanonical_hangul_lv_trailing`
+
+- `rangeOfCharacter(from:options:range:)`. Swift scalar search when UTF-16 bounds split a scalar or grapheme.
+
+  - `rangeOfCharacter_surrogate_receiver_in_pair_unanchored`
+  - `rangeOfCharacter_surrogate_start_base_end`
+  - `rangeOfCharacter_surrogate_start_extended_grapheme_end`
+  - `rangeOfCharacter_surrogate_start_ideograph_variation_backwards`
+  - `rangeOfCharacter_surrogate_start_noncomposing_end`
+  - `rangeOfCharacter_surrogate_start_plane_mixed_sets_grapheme_end`
+  - `rangeOfCharacter_surrogate_start_supplementary_grapheme_mixed_sets`
+
+- `range(of:options:range:locale:)`. ICU regex matching, grapheme boundaries, canonical equivalence, or split search ranges.
+
+  - `range_regex_anchored_diacritic_substring`
+  - `range_regex_anchored_split_grapheme_backwards`
+  - `range_regex_composed_literal_vs_decomposed`
+  - `range_regex_equivalent_class_case_setting_inside_grapheme`
+  - `range_regex_equivalent_class_icu_only_subject`
+  - `range_regex_equivalent_class_range_inside_grapheme`
+  - `range_regex_equivalent_mark_order_inside_grapheme`
+  - `range_regex_explicit_locale_grapheme_end`
+  - `range_regex_explicit_locale_inside_grapheme_word_boundary`
+  - `range_regex_folding_slice_unanchored`
+  - `range_regex_icu_only_backwards_split_surrogate`
+  - `range_regex_locale_turkish_i_subrange`
+  - `range_regex_option_literal_numeric_forced`
+  - `range_regex_set_intersection_slice`
+  - `range_regex_set_intersection_split_lookahead_english`
+  - `range_regex_set_intersection_split_lookahead_turkish`
+  - `range_regex_substring_dot_grapheme`
+  - `range_regex_substring_precomposed_pattern`
+  - `range_regex_word_boundary_apostrophe_slice`
+
+- `range(of:options:range:locale:)` and `replacingOccurrences(of:with:options:range:)`. ICU regex word boundaries in combining text and split ranges.
+
+  - `range_regex_replacing_word_boundary_combining_adjacent`
+  - `range_regex_replacing_word_boundary_split_supplementary_mark`
+
 ## Foundation on the target (for `M4/probe-stage-on-target`)
 
 - 2026-12-14 `Foundation/Bundle` (listed in `conformance/TARGET_AREAS.txt`): the public probe `class_bundle_uikit_identifier` names `UIView`, which Nashi's UIKit declares in M5; it stays unchanged and fails to compile on the target until then, and every other public probe of the area is expected to pass there. Its golden records the identifier `com.apple.UIKitCore` (memo A-C9).
