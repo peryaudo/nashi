@@ -475,7 +475,11 @@ OS_PATH_READS = {"exists", "lexists", "isfile", "isdir", "islink", "ismount",
                  "getsize", "getatime", "getmtime", "getctime"}
 PYTHON_FILE_CALLS = re.compile(r"\bopen\s*\(|\bshutil\s*\.|\.(?:"
                                + "|".join(sorted(PATH_WRITES)) + r")\s*\(")
-HARNESS_DIRECTORY_LITERAL = re.compile(r"""(['"])((?:[\w./-]*/)?(?:\.claude|harness|tools))/?\1""")
+HARNESS_DIRECTORY = re.compile(r"(?:[\w./-]*/)?(?:\.claude|harness|tools)/?")
+PATH_MUTATORS = PATH_WRITES | {"write_text", "write_bytes", "unlink", "rename"}
+OS_MUTATORS = {"open", "remove", "unlink", "truncate", "mkdir", "makedirs", "rmdir", "removedirs", "chmod", "lchmod"}
+TWO_PATH_OS_MUTATORS = {"rename", "renames", "replace"}
+SHUTIL_TRANSFERS = {"copy", "copy2", "copyfile", "copytree", "copymode", "copystat"}
 
 
 def read_mode(call, position):
@@ -514,15 +518,59 @@ def literal_read_path(call):
     return None
 
 
+def directory_base(path):
+    """Return a protected directory used as the base of a path expression."""
+    while True:
+        match path:
+            case ast.Constant(value=str() as value) if HARNESS_DIRECTORY.fullmatch(value):
+                return value.rstrip("/") + "/"
+            case ast.BinOp(left=base, op=ast.Add() | ast.Div()):
+                path = base
+            case ast.Call(args=[base, *_], func=(
+                ast.Name(id="Path")
+                | ast.Attribute(value=ast.Name(id="pathlib"), attr="Path")
+                | ast.Attribute(value=ast.Attribute(value=ast.Name(id="os"), attr="path"), attr="join")
+            )):
+                path = base
+            case _:
+                return None
+
+
+def write_operands(call):
+    func = call.func
+    if isinstance(func, ast.Name) and func.id == "open":
+        return call.args[:1] or [kw.value for kw in call.keywords if kw.arg == "file"]
+    if not isinstance(func, ast.Attribute):
+        return []
+    receiver = func.value
+    if isinstance(receiver, ast.Name):
+        if receiver.id == "shutil" and func.attr in SHUTIL_TRANSFERS:
+            return call.args[1:2] + [kw.value for kw in call.keywords if kw.arg == "dst"]
+        if receiver.id == "os" and func.attr in {"symlink", "link"}:
+            return call.args[1:2] + [kw.value for kw in call.keywords if kw.arg == "dst"]
+        if (receiver.id == "shutil" and func.attr in {"move", "rmtree"}
+                or receiver.id == "os" and func.attr in OS_MUTATORS | TWO_PATH_OS_MUTATORS):
+            count = 2 if func.attr in TWO_PATH_OS_MUTATORS | {"move"} else 1
+            return call.args[:count] + [kw.value for kw in call.keywords if kw.arg in {"src", "dst", "path"}]
+    if func.attr == "replace" and isinstance(receiver, ast.Constant):
+        return []
+    if func.attr in {"rename", "replace"}:
+        return [receiver, *call.args[:1]]
+    if func.attr in PATH_MUTATORS | {"open"}:
+        return [receiver]
+    return []
+
+
 def mask_python_reads(source, legacy_write):
     """Blank only proven read operands, leaving other occurrences of the path visible."""
     try:
         tree = ast.parse(source)
     except (SyntaxError, ValueError, RecursionError):
-        return source
+        return source, []
     data = bytearray(source, "utf-8")
     offsets = [0, *(m.end() for m in re.finditer(rb"\r\n?|\n", data))]
     file_call = False
+    directories = []
     for call in ast.walk(tree):
         if not isinstance(call, ast.Call):
             continue
@@ -540,7 +588,12 @@ def mask_python_reads(source, legacy_write):
             start = offsets[path.lineno - 1] + path.col_offset
             end = offsets[path.end_lineno - 1] + path.end_col_offset
             data[start:end] = b" " * (end - start)
-    return data.decode("utf-8") if legacy_write or file_call else ""
+        else:
+            for operand in write_operands(call):
+                directory = directory_base(operand)
+                if directory:
+                    directories.append(directory)
+    return (data.decode("utf-8"), directories) if legacy_write or file_call else ("", [])
 
 
 def inline_writes(prog, args, harness_rule):
@@ -562,9 +615,8 @@ def inline_writes(prog, args, harness_rule):
         legacy_write = bool(INLINE_WRITES.search(source))
         if legacy_write or (python and PYTHON_FILE_CALLS.search(source)):
             if python:
-                source = mask_python_reads(source, legacy_write)
-                # A protected directory literal may be the base of a path assembled at runtime.
-                paths.extend(match[2] + "/" for match in HARNESS_DIRECTORY_LITERAL.finditer(source))
+                source, directories = mask_python_reads(source, legacy_write)
+                paths.extend(directories)
             paths.extend(re.findall(r"[\w./-]+", source))
     return paths
 

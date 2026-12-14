@@ -505,6 +505,10 @@ def python_read_cases():
         ('open("tools/check" + suffix)', harness_reason),
         ('open("tools/" + name)', harness_reason),
         ('from pathlib import Path; name = "check"; (Path("tools") / name).read_text()', ""),
+        ('open("tools" + suffix, "w")', harness_reason),
+        ('import os; open(os.path.join("tools", name), mode)', harness_reason),
+        ('from pathlib import Path; (Path("tools") / name).write_text("x")', harness_reason),
+        ('import shutil; from pathlib import Path; shutil.rmtree(Path("tools") / name)', harness_reason),
         ('open("tools/check", opener=custom_opener)', harness_reason),
         ('from pathlib import Path; Path("tools/check").write_text("x")', harness_reason),
         ('from pathlib import Path; Path("tools/check").write_bytes(b"x")', harness_reason),
@@ -539,6 +543,8 @@ def python_read_cases():
         commands.extend(substitution_cases)
         commands.extend((shlex.join(["python3", "-c", snippet]), "") for snippet in (
             'from pathlib import Path; p = Path("tools/check"); print(p.read_text())',
+            'import json; d = json.load(open("conformance/x.json")); print(d["tools"])',
+            'import sys; from pathlib import Path; [sys.stdout.write(p.name) for p in Path("tools").iterdir()]',
             'import os; p = "tools/check"; print(os.path.exists(p))',
             'import os; print(os.path.exists(os.path.join("tools", "check")))',
             'from pathlib import Path; name = "check"; (Path("tools") / name).read_text()',
