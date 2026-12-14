@@ -282,8 +282,9 @@ The oracle process ended while evaluating `Range(invalidRange, in: value)` for t
 The location and length must have a sum representable as an `Int`. The bounding probes
 keep the sum representable by decreasing either length or location by one, or end the
 range exactly at the end of the text with the original location
-(`u23_nsrange_maximum_length`, `u23_nsrange_maximum_end`, `u23_nsrange_exact_end`; their goldens
-are not yet recorded). Nashi must end the process for the same input rather than return nil.
+(`u23_nsrange_maximum_length`, `u23_nsrange_maximum_end`, `u23_nsrange_exact_end`). The
+oracle returned nil for both maximal representable ends and matched `bc` for the exact text
+end. The crashing probe was discarded after recording the process exit here.
 
 Other candidate ends of the process, not yet observed: an index past `endIndex` given to the range
 subscript, `insert(_:at:)` or `index(_:offsetBy…:)`; a range of one string used on another,
@@ -357,9 +358,6 @@ coding uses the vendored run encoder and decoder with the Foundation scope (OSS,
 
 ### Not probed
 
-- The oracle disagreed across runs for `u1_string_description_all_types` and
-  `u1_string_description_multiple_keys`. The quarantined records can be replaced
-  by measuring individual description lines independently of their order.
 - Exercise d28 with a scoped custom key whose converters change the value's type
   and can throw. Record both directions and the scoped error.
 - Exercise `Range.init(_:in:)` with a negative location and with a negative
@@ -381,10 +379,9 @@ Each behavior also has a public probe.
 
 ## Follow-up oracle questions
 
-- U1: The oracle quarantined two public probes when the order of attributes in a run's
-  description varied across runs. The replacements record the opening and closing lines and a
-  sorted array of the verbatim attribute lines. Sorting preserves each line's spacing, key,
-  and value while ignoring the order.
+- U1: Attribute order in a run's description varied across oracle runs. The order-sensitive
+  probes were discarded. The surviving replacements record the opening and closing lines and
+  sort the verbatim attribute lines, preserving each line's spacing, key, and value.
 - D-objc and U22: Use a scoped custom key whose Swift value is an `Int` and whose Objective-C
   value is an `NSString` with a prefix. Probe the two conversion directions independently,
   including a converter throwing in each direction.
