@@ -421,8 +421,8 @@ Date pair at the positional mask boundary. After the crash recorded below,
   and 22–24 hours after the first Gregorian year boundary. Offsets 3–21
   retain the leading year. The collapsed and uncollapsed strings agree at
   every sampled offset 0–24 hours before the second year boundary.
-- `collapses_sweep_month_day_calendar_*` and `collapses_sweep_year_day_calendar_*`
-  record both formatter settings at daily intervals from the first boundary
+- The original `collapses_sweep_month_day_calendar_*` and
+  `collapses_sweep_year_day_calendar_*` probes record both formatter settings at daily intervals from the first boundary
   to the later of the two ways of calculating the second boundary. They cover
   Islamic civil, Persian, Chinese and Gregorian calendars, with a further
   Hebrew year/day sweep. They construct intervals between dates at local noon
@@ -491,6 +491,22 @@ For example, Arabic has all six categories, with witnesses at 0, 1, 2, 3,
 Catalan and the other locales with the plain million-multiple `many` rule
 have `one` and `other` in year, and gain `many` in the other units.
 
+## Collapse sweeps awaiting oracle observations
+
+The public `_explicit_reference` and `_date_pair` calendar sweeps repeat the
+original month/day and year/day inputs. The first sets `referenceDate` to each
+start before formatting the elapsed interval. The second supplies the same
+start and end directly. Both record strings with collapse enabled and disabled
+to show where each overload changes units.
+
+The public Coptic month/day sweeps start on day one of month twelve in two
+years. They record the length of month thirteen and visit every day in it,
+from one day before its start through one day after the next month begins.
+The two variants use elapsed intervals with an explicit reference and date
+pairs. The paired collapse
+settings show whether each positive remainder in month thirteen drops the
+month label and what happens at the adjacent boundaries.
+
 ## Not probed
 
 - Locale-inventory lists in the remaining text styles and arbitrary locale
@@ -501,12 +517,6 @@ have `one` and `other` in year, and gain `many` in the other units.
   patterns that depend on list length. Numbering-system overrides would
   distinguish number symbols from unit-label fallback, including the grouping
   separator for `fr_CH` and the Fulah regions.
-- Collapse windows in calendars with months substantially shorter than the
-  sampled 28–31 days, for example the final month of a Coptic year. Repeat the
-  calendar sweeps with each measurement start set as the formatter's
-  `referenceDate`, and compare against `string(from:to:)` with the same dates.
-  This would extend the evidence for the window rules to explicit references
-  and date pairs.
 - Moving archive bytes written on one platform to the other: a probe runs on one side and
   cannot read what the other side produced. U35 instead decodes, on both, an archive written
   by the probe with the keys and value types U30 recorded; its calendar entry is left out.
