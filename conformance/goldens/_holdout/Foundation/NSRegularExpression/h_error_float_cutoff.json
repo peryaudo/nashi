@@ -1,0 +1,88 @@
+{
+  "probe": "Foundation/NSRegularExpression/h_error_float_cutoff",
+  "records": [
+    {
+      "key": "native_below_localized",
+      "kind": "value",
+      "value": "The value 9999998 is invalid."
+    },
+    {
+      "key": "native_below_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 9999998 is invalid.\" UserInfo={NSInvalidValue=9999998}"
+    },
+    {
+      "key": "boxed_below_localized",
+      "kind": "value",
+      "value": "The value 9999998 is invalid."
+    },
+    {
+      "key": "boxed_below_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 9999998 is invalid.\" UserInfo={NSInvalidValue=9999998}"
+    },
+    {
+      "key": "native_above_localized",
+      "kind": "value",
+      "value": "The value 1E+07 is invalid."
+    },
+    {
+      "key": "native_above_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 1E+07 is invalid.\" UserInfo={NSInvalidValue=10000003}"
+    },
+    {
+      "key": "boxed_above_localized",
+      "kind": "value",
+      "value": "The value 1E+07 is invalid."
+    },
+    {
+      "key": "boxed_above_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 1E+07 is invalid.\" UserInfo={NSInvalidValue=10000003}"
+    },
+    {
+      "key": "native_negative_above_localized",
+      "kind": "value",
+      "value": "The value -1.000003E+07 is invalid."
+    },
+    {
+      "key": "native_negative_above_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value -1.000003E+07 is invalid.\" UserInfo={NSInvalidValue=-10000030}"
+    },
+    {
+      "key": "boxed_negative_above_localized",
+      "kind": "value",
+      "value": "The value -1.000003E+07 is invalid."
+    },
+    {
+      "key": "boxed_negative_above_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value -1.000003E+07 is invalid.\" UserInfo={NSInvalidValue=-10000030}"
+    },
+    {
+      "key": "native_far_localized",
+      "kind": "value",
+      "value": "The value 1.4E+07 is invalid."
+    },
+    {
+      "key": "native_far_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 1.4E+07 is invalid.\" UserInfo={NSInvalidValue=14000000}"
+    },
+    {
+      "key": "boxed_far_localized",
+      "kind": "value",
+      "value": "The value 1.4E+07 is invalid."
+    },
+    {
+      "key": "boxed_far_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 1.4E+07 is invalid.\" UserInfo={NSInvalidValue=14000000}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ec46fa58d9747439ade4ce87c3e450e52fdfb0d19082112cc36e7f6d43833856"
+}

@@ -1,0 +1,108 @@
+{
+  "probe": "Foundation/NSRegularExpression/e6_value_double_whole_distance",
+  "records": [
+    {
+      "key": "native_2_ulps_localized",
+      "kind": "value",
+      "value": "The value 3.000000000000001 is invalid."
+    },
+    {
+      "key": "native_2_ulps_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 3.000000000000001 is invalid.\" UserInfo={NSInvalidValue=3.0000000000000009}"
+    },
+    {
+      "key": "boxed_2_ulps_localized",
+      "kind": "value",
+      "value": "The value 3.000000000000001 is invalid."
+    },
+    {
+      "key": "boxed_2_ulps_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 3.000000000000001 is invalid.\" UserInfo={NSInvalidValue=3.0000000000000009}"
+    },
+    {
+      "key": "native_4_ulps_localized",
+      "kind": "value",
+      "value": "The value 3.000000000000002 is invalid."
+    },
+    {
+      "key": "native_4_ulps_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 3.000000000000002 is invalid.\" UserInfo={NSInvalidValue=3.0000000000000018}"
+    },
+    {
+      "key": "boxed_4_ulps_localized",
+      "kind": "value",
+      "value": "The value 3.000000000000002 is invalid."
+    },
+    {
+      "key": "boxed_4_ulps_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 3.000000000000002 is invalid.\" UserInfo={NSInvalidValue=3.0000000000000018}"
+    },
+    {
+      "key": "native_8_ulps_localized",
+      "kind": "value",
+      "value": "The value 3.000000000000004 is invalid."
+    },
+    {
+      "key": "native_8_ulps_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 3.000000000000004 is invalid.\" UserInfo={NSInvalidValue=3.0000000000000036}"
+    },
+    {
+      "key": "boxed_8_ulps_localized",
+      "kind": "value",
+      "value": "The value 3.000000000000004 is invalid."
+    },
+    {
+      "key": "boxed_8_ulps_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 3.000000000000004 is invalid.\" UserInfo={NSInvalidValue=3.0000000000000036}"
+    },
+    {
+      "key": "native_16_ulps_localized",
+      "kind": "value",
+      "value": "The value 3.000000000000007 is invalid."
+    },
+    {
+      "key": "native_16_ulps_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 3.000000000000007 is invalid.\" UserInfo={NSInvalidValue=3.0000000000000071}"
+    },
+    {
+      "key": "boxed_16_ulps_localized",
+      "kind": "value",
+      "value": "The value 3.000000000000007 is invalid."
+    },
+    {
+      "key": "boxed_16_ulps_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 3.000000000000007 is invalid.\" UserInfo={NSInvalidValue=3.0000000000000071}"
+    },
+    {
+      "key": "native_64_ulps_localized",
+      "kind": "value",
+      "value": "The value 3.000000000000028 is invalid."
+    },
+    {
+      "key": "native_64_ulps_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 3.000000000000028 is invalid.\" UserInfo={NSInvalidValue=3.0000000000000284}"
+    },
+    {
+      "key": "boxed_64_ulps_localized",
+      "kind": "value",
+      "value": "The value 3.000000000000028 is invalid."
+    },
+    {
+      "key": "boxed_64_ulps_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 3.000000000000028 is invalid.\" UserInfo={NSInvalidValue=3.0000000000000284}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e33b8cb57528831c240eeace99dfaf0630648d53a06ba13ba98a473bc844180e"
+}
