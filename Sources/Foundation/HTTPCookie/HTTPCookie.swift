@@ -262,7 +262,8 @@ open class HTTPCookie: NSObject {
 extension HTTPCookie: @unchecked Sendable {}
 
 extension HTTPCookie {
-    public enum AcceptPolicy: UInt, Sendable {
+    @frozen
+    public enum AcceptPolicy: UInt, Sendable, BitwiseCopyable {
         case always = 0
         case never = 1
         case onlyFromMainDocumentDomain = 2

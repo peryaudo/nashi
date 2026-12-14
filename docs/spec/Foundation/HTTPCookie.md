@@ -393,6 +393,7 @@ Probe names below refer to the public goldens for this area.
   equivalent initializers and custom and empty strings. `p_unknown_key` sees the key dropped.
 - U-K1–K3. `k_string_policy` preserves custom values and records lax and strict.
   `k_accept_policy` maps the cases to 0, 1 and 2, rejecting 3 and UInt.max.
+  `compile_conforms_AcceptPolicy_BitwiseCopyable` confirms the conformance.
 - U-E1–E2. `e_equality` distinguishes different values, name case and expiry. The expiry-only
   difference has the same hash. Domain case has no effect. `e_description` finds name and value.
 - U-R1–R3. `r_defaults` gives a version-zero session cookie for the request host and directory
