@@ -483,8 +483,15 @@ unless an item says otherwise.
 Alternate inputs cover response construction and filename fallback, HTTP status acceptance,
 header spelling and lookup, content length, content type and encoding, disposition filenames,
 and URL error equality, failure URLs and reason accessors. Sampled casing comparisons cover
-header spelling with opposite-case lookup and the MIME-derived extension. The public set
-covers each of these behaviors. The protected coverage is under `conformance/holdout/`.
+header spelling with opposite-case lookup and the MIME-derived extension. The registry
+holdout samples both domains using different response URLs, and uses a different header value
+for the field-name sweep. The public set covers each of these behaviors. The protected coverage
+is under `conformance/holdout/`.
+
+The public `http_iana_field_names_*` probes cover all 260 field names in U30 and test both
+cases in separate responses. The public `plain_iana_media_types_*` probes cover all 2395
+template values in U31 in the registry's original spelling. Both sweeps record the registry
+revision date with the observed values. Oracle answers are pending.
 
 ## Oracle answers
 
