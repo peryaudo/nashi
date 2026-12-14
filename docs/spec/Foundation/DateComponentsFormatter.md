@@ -245,23 +245,17 @@ adjustments where the recorded output differs.
 | U37 | Sampled positive intervals immediately below 2⁶³ seconds reach the calendar limit. At and above 2⁶³ they give zero. The negative samples around −2⁶³ reach the negative calendar limit. A reference date of 2⁶² seconds with positive intervals near 2⁶² gives zero on both sides of an endpoint of 2⁶³ seconds. | `interval_cutoff_below_two63`, `interval_cutoff_from_two63`, `interval_cutoff_negative`, `interval_cutoff_reference_shift` |
 | U38 | The sampled Hebrew pairs join the final unit with ו directly before its text in all tested styles. In the sampled three-unit lists, full and spell-out join with ו- while abbreviated, short and brief join with ו directly. | `language_list_he_IL_full_pairs`, `language_list_he_IL_short_pairs`, `language_list_he_IL_brief_pairs`, `language_list_he_IL_abbreviated_pairs`, `language_list_he_IL_spellOut_pairs`, `language_list_he_IL_full_word_forms`, `language_list_he_IL_abbreviated_word_forms` |
 
-## Asked in probes, not yet recorded
-
-No goldens exist for these probes yet.
-
-| Item | Question | Public probes |
-|---|---|---|
-| U39 | Do the year/day collapse windows follow the length of the next year counted from the reference date? From January 1, 2019 the second year has 366 days; from January 1, 2020 the first has 366 and the second 365. | `collapses_sweep_year_day_before_leap_start`, `collapses_sweep_year_day_before_leap_end`, `collapses_sweep_year_day_after_leap_start`, `collapses_sweep_year_day_after_leap_end` |
-| U40 | How are Hebrew lists of four to seven units joined in each style, with the last unit written as a number or as words? | `language_list_he_IL_long_full`, `language_list_he_IL_long_spellOut`, `language_list_he_IL_long_short`, `language_list_he_IL_long_brief`, `language_list_he_IL_long_abbreviated`, `language_list_he_IL_long_positional` |
-| U41 | What do positive intervals give when the reference date is close to the upper calendar limit (taken as 184,342,309 days after the reference date, U28 and U32), with the end below or above it, and when the reference date is at or past it? | `interval_cutoff_reference_below_limit`, `interval_cutoff_reference_far_below_limit`, `interval_cutoff_reference_at_limit` |
+| U39 | From January 1, 2019 or 2020, exact year boundaries retain the year label. After the first boundary, remainders of 1–37 days collapse to days and 38 days retains the year. Before the second boundary, the last 35 days collapse and the 36th day before it retains the year. | `collapses_sweep_year_day_before_leap_start`, `collapses_sweep_year_day_before_leap_end`, `collapses_sweep_year_day_after_leap_start`, `collapses_sweep_year_day_after_leap_end` |
+| U40 | In the sampled Hebrew lists of four to seven units, commas separate earlier labels. The final conjunction is `ו-` in full and spell-out and `ו` in abbreviated, short and brief. Positional output joins the calendar labels as an abbreviated list when followed by a clock, then appends the clock with a space. The sampled positional fallback with a single labeled hour uses the abbreviated list for all fields. | `language_list_he_IL_long_full`, `language_list_he_IL_long_spellOut`, `language_list_he_IL_long_short`, `language_list_he_IL_long_brief`, `language_list_he_IL_long_abbreviated`, `language_list_he_IL_long_positional` |
+| U41 | With the reference date ten days below the upper calendar limit, endpoints at or beyond that limit give `10d`. The farther reference also stops accumulating days and hours once the endpoint reaches the limit. A reference one day below the limit gives `1h` for one hour and `1d` for longer sampled intervals. The sampled references at or beyond the limit give `0h`. | `interval_cutoff_reference_below_limit`, `interval_cutoff_reference_far_below_limit`, `interval_cutoff_reference_at_limit` |
 
 ## Not probed
 
 - A general collapse rule over calendar, reference date, time zone and unit set. For
   month/day the implementation infers windows of one seventh and one fourteenth of the
   next month. For year/day it infers windows of one tenth of the next year, with the
-  opening day count rounded up and the closing limit rounded down and exclusive. U39 asks
-  about leap years; other calendars, time zones and unit sets stay open.
+  opening day count rounded up and the closing limit rounded down and exclusive. U39 covers
+  Gregorian years around a leap day. Other calendars, time zones and unit sets stay open.
 - Moving archive bytes written on one platform to the other: a probe runs on one side and
   cannot read what the other side produced. U35 instead decodes, on both, an archive written
   by the probe with the keys and value types U30 recorded; its calendar entry is left out.

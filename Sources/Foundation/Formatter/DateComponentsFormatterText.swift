@@ -71,15 +71,17 @@ internal struct DurationText {
             }
             var parts = calendar.compactMap { unitText($0, style: .abbreviated) }
             guard parts.count == calendar.count else { return nil }
+            if language == "he" && parts.count > 1 {
+                guard let labels = join(parts, style: .abbreviated) else { return nil }
+                parts = [labels]
+            }
             parts.append(fields.joined(separator: ":"))
             text = parts.joined(separator: " ")
         } else {
             let width = style == .positional ? .abbreviated : style
             let parts = amounts.compactMap { unitText($0, style: width) }
             guard parts.count == amounts.count, let joined = join(parts, style: width) else { return nil }
-            let keepsConjunctionHyphen = parts.count > 2 && (width == .full || width == .spellOut)
-            text = language == "he" && !keepsConjunctionHyphen
-                ? joined.replacingOccurrences(of: " ו-", with: " ו") : joined
+            text = joined
         }
         return negative && amounts.contains(where: { $0.value != 0 }) ? "-" + text : text
     }
@@ -135,13 +137,16 @@ internal struct DurationText {
         let lengths = parts.map { Int32($0.utf16.count) }
         var offset = 0
         let storage = parts.flatMap { $0.utf16 }
-        return storage.withUnsafeBufferPointer { buffer in
+        let joined = storage.withUnsafeBufferPointer { buffer in
             let pointers: [UnsafePointer<UInt16>?] = lengths.map { length in
                 defer { offset += Int(length) }
                 return buffer.baseAddress?.advanced(by: offset)
             }
             return read { swift_ulistfmt_format(formatter, pointers, lengths, Int32(parts.count), $0, $1, &$2) }
         }
+        let keepsConjunctionHyphen = parts.count > 2 && (style == .full || style == .spellOut)
+        return language == "he" && !keepsConjunctionHyphen
+            ? joined?.replacingOccurrences(of: " ו-", with: " ו") : joined
     }
 
     private func read(_ fill: (UnsafeMutablePointer<UInt16>?, Int32, inout UErrorCode) -> Int32) -> String? {
