@@ -465,17 +465,18 @@ Probe IDs below are relative to `Foundation/URLCredential`.
 
 ## Pending user-info observations
 
-The `a_capture_xml_challenge_error_user_info_two_strings` and
-`a_capture_xml_challenge_error_user_info_integer` probes capture the full archive
-for two string entries and one integer entry, respectively. The corresponding
+The oracle produced full XML for the single integer entry
+(`a_capture_xml_challenge_error_user_info_integer`). The two
 `a_restore_challenge_error_user_info_*` probes record restored user info as JSON
-with sorted keys. The XML captures retain the encoded entry order.
+with sorted keys. They need new oracle results after a compiler error in the
+first run.
 
 ## Not probed
 
-- Stable full XML for challenges carrying a response. The response-only and
-  all-member XML captures are quarantined after three simulator runs disagreed.
-  Nashi uses its earlier keyed representation for a challenge with a response.
+- Stable full XML for multiple error user-info entries and for challenges
+  carrying a response. The simulator runs disagreed, and the quarantined
+  probes were discarded. Nashi uses its earlier keyed representation for a
+  challenge with a response.
 - Whether `.permanent` or `.synchronizable` puts the credential in the keychain at creation:
   would need reading the keychain or `URLCredentialStorage`, which this area does not cover;
   settled by a probe of `URLCredentialStorage.shared.credentials(for:)` after making such a

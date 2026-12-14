@@ -22,9 +22,9 @@ func probe_Foundation_URLCredential_a_restore_challenge_error_user_info_two_stri
     let decoded = try? NSKeyedUnarchiver.unarchivedObject(ofClass: URLAuthenticationChallenge.self, from: archive)
     r.record("decoded", decoded != nil)
     guard let decoded else { return }
-    let error = decoded.error as NSError?
-    r.record("hasError", error != nil)
-    guard let error else { return }
-    let encoded = try? JSONSerialization.data(withJSONObject: error.userInfo, options: [.sortedKeys])
+    let restoredError = decoded.error as NSError?
+    r.record("hasError", restoredError != nil)
+    guard let restoredError else { return }
+    let encoded = try? JSONSerialization.data(withJSONObject: restoredError.userInfo, options: [.sortedKeys])
     r.record("userInfoJSON", encoded.flatMap { String(data: $0, encoding: .utf8) })
 }
