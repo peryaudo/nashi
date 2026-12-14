@@ -398,6 +398,8 @@ Probe IDs below refer to public goldens under `conformance/goldens/Foundation/KV
 | U24 | Swift observation consults key-path customization for the automatic switch and dependencies. String registration does not consult the Swift automatic customization. | `u24_customization_direct`, `u24_customization_observe`, `u24_customization_affecting`, `u24_customization_string` |
 | U25 | Removing the original registration and adding its replacement during the prior callback gives neither observer the final notification for that assignment. The next assignment gives the replacement both phases. | `u25_replace_registration_during_prior` |
 | U26 | With the string registration first, both observers receive the automatic setting even though the typed customization returns false. With the typed registration first, neither observer receives the automatic setting. | `u26_mixed_automatic_customization`, `u26_typed_registration_first` |
+| U26 | Removing the first registration preserves its automatic setting for the surviving observer in both tested orders. When the string registration is removed, the typed observer records the new value `2`. When the typed registration is invalidated, the string observer records no delivery. | `u26_remove_string_first`, `u26_remove_typed_first` |
+| U26 | Registering a two-component string path first enables automatic delivery for the intermediate property in the tested case. Replacing the intermediate object delivers the new leaf number `2` to both observers even though the typed customization for the intermediate property returns false. | `u26_path_registration_first` |
 | U27 | A dynamic setter calls each override of the string notification pair once, and the observer receives the assigned value when the overrides call super. | `a7_automatic_setter_overrides` |
 | B2 | With one registration left in place, both the observer and the observed object were deallocated once the scope that held them ended. | `b2_observer_not_retained` |
 | B3 | Each registration's own context pointer came back with its notification (two keys, two contexts). A nil context came back as nil, and the context overload of removal accepted nil for that registration. | `b3_context_returned`, `b3_nil_context` |
@@ -411,9 +413,11 @@ Probe IDs below refer to public goldens under `conformance/goldens/Foundation/KV
 
 ## Not probed
 
-- Automatic notification when the first registration involving a key comes from a
-  dependency of another observed key, followed by a typed registration whose customization
-  returns false.
+- Automatic notification when a dependency introduces the first registration for a key.
+  Observe a computed property that declares a dynamic property as a dependency, then add
+  a typed observer of the dynamic property whose automatic customization returns false.
+  Assign to the dynamic property and record each observer's new values separately. The
+  implementation applies the same automatic setting to both links.
 
 - Relative order across different observers. R65 requires separate observer logs, so the
   public probes leave relative order unspecified.
