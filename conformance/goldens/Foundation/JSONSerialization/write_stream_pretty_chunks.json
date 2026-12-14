@@ -1,0 +1,39 @@
+{
+  "probe": "Foundation/JSONSerialization/write_stream_pretty_chunks",
+  "records": [
+    {
+      "key": "chunks",
+      "kind": "value",
+      "value": [
+        [91],
+        [10],
+        [32, 32],
+        [49, 50, 51],
+        [44],
+        [10],
+        [32, 32],
+        [34, 97, 98, 99, 34],
+        [10],
+        [93]
+      ]
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 18
+    },
+    {
+      "key": "errorDomain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "errorCode",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e8e0db804d02cfec75a9a0faab8ed1a1a32191349c86c0ceb5ae3f8cbf2942e0"
+}
