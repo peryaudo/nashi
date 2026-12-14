@@ -99,11 +99,8 @@ struct Problem: CustomNSError {
 }
 
 // D1, D14, Y15 and Measurement.md U13–U14.
-// Cluster subclasses select their own class explicitly for these round trips.
 final class AppError: NSError, @unchecked Sendable {}
-final class AppNumber: NSNumber, @unchecked Sendable {
-    override var classForKeyedArchiver: AnyClass? { AppNumber.self }
-    override class var supportsSecureCoding: Bool { true }
+class AppNumber: NSNumber, @unchecked Sendable {
     required init?(coder: NSCoder) {
         guard let value = NSNumber(coder: coder) else { return nil }
         super.init(value: value.uint64Value)
@@ -113,12 +110,19 @@ final class AppNumber: NSNumber, @unchecked Sendable {
     required init(booleanLiteral value: Bool) { super.init(value: Int8(value ? 1 : 0)) }
     override init(value: UInt64) { super.init(value: value) }
 }
-final class AppMutableString: NSMutableString {
-    override var classForKeyedArchiver: AnyClass? { AppMutableString.self }
-}
-final class EmptyString: NSString {
-    override var classForKeyedArchiver: AnyClass? { EmptyString.self }
+class AppMutableString: NSMutableString {}
+class EmptyString: NSString {
     override var length: Int { 0 }
+}
+final class SelfArchivingNumber: AppNumber, @unchecked Sendable {
+    override var classForKeyedArchiver: AnyClass? { SelfArchivingNumber.self }
+    override class var supportsSecureCoding: Bool { true }
+}
+final class SelfArchivingMutableString: AppMutableString {
+    override var classForKeyedArchiver: AnyClass? { SelfArchivingMutableString.self }
+}
+final class SelfArchivingEmptyString: EmptyString {
+    override var classForKeyedArchiver: AnyClass? { SelfArchivingEmptyString.self }
 }
 final class AppArray: NSArray {
     let items: NSArray
@@ -143,9 +147,20 @@ final class AppDictionary: NSDictionary {
 }
 
 check(try roundTrip(AppError(domain: "app", code: 41)).code == 41)
-check(try roundTrip(AppNumber(value: UInt64.max)).uint64Value == UInt64.max)
-check(try roundTrip(AppMutableString(string: "text")) as String == "text")
-check(try roundTrip(EmptyString()).length == 0)
+
+func inheritedClusterRoundTrip<T: NSObject & NSCoding>(_ object: T, as base: T.Type) throws -> T {
+    check(object.classForCoder == base)
+    check(object.classForKeyedArchiver == base)
+    return try roundTrip(object)
+}
+
+check(try inheritedClusterRoundTrip(AppNumber(value: UInt64.max), as: NSNumber.self).uint64Value == UInt64.max)
+check(try inheritedClusterRoundTrip(AppMutableString(string: "text"), as: NSMutableString.self) as String == "text")
+check(try inheritedClusterRoundTrip(EmptyString(), as: NSString.self).length == 0)
+
+check(try roundTrip(SelfArchivingNumber(value: UInt64.max)).uint64Value == UInt64.max)
+check(try roundTrip(SelfArchivingMutableString(string: "text")) as String == "text")
+check(try roundTrip(SelfArchivingEmptyString()).length == 0)
 
 // A class substitution must preserve the object's fields, including reentrant writes.
 class ArchiveSubstitutionBase: NSObject, NSSecureCoding {
