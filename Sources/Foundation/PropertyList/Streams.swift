@@ -138,6 +138,8 @@ open class OutputStream: Stream {
         super.init()
     }
 
+    var remainingBufferCapacity: Int? { buffer?.count }
+
     open var hasSpaceAvailable: Bool {
         state == .open && buffer?.isEmpty != true
     }

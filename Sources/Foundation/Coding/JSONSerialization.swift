@@ -102,14 +102,18 @@ open class JSONSerialization: NSObject {
         precondition(stream.streamStatus != .notOpen, "JSON output stream must be open")
         do {
             let data = try data(withJSONObject: obj, options: opt)
-            return try data.withUnsafeBytes { raw in
+            return data.withUnsafeBytes { raw in
                 let buffer = raw.bindMemory(to: UInt8.self)
                 var offset = 0
                 while offset < buffer.count {
                     let remaining = buffer.count - offset
-                    let count = stream.write(buffer.baseAddress! + offset, maxLength: remaining)
-                    guard (1...remaining).contains(count) else {
-                        throw CocoaError(.propertyListWriteInvalid)
+                    let capacity = stream.remainingBufferCapacity ?? remaining
+                    // A nonempty write to an exhausted buffer records ENOMEM.
+                    let length = min(remaining, max(1, capacity))
+                    let count = stream.write(buffer.baseAddress! + offset, maxLength: length)
+                    guard (1...length).contains(count) else {
+                        error?.pointee = NSError(domain: NSCocoaErrorDomain, code: 512)
+                        return -1
                     }
                     offset += count
                 }
@@ -145,15 +149,16 @@ private enum JSONSerializationValue {
     }
 
     init?(_ object: AnyObject, depth: Int) {
+        guard depth < 512 else { return nil }
         switch object {
-        case let array as NSArray where depth < 512:
+        case let array as NSArray:
             var values: [Self] = []
             for index in 0..<array.count {
                 guard let value = Self(array.object(at: index) as AnyObject, depth: depth + 1) else { return nil }
                 values.append(value)
             }
             self = .array(values)
-        case let dictionary as NSDictionary where depth < 512:
+        case let dictionary as NSDictionary:
             var members: [(String, Self)] = []
             for key in dictionary.allKeys {
                 guard let string = key as? String,

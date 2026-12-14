@@ -151,7 +151,8 @@ The names below refer to public goldens in this area.
   The `json5_*_enabled` goldens record single-quoted strings, unquoted keys,
   hex, decimal variants, signed numbers, nonfinite numbers, comments,
   and escaped line continuation. The latter retains the newline. The
-  corresponding `json5_*_strict` goldens report errors. The `assumed_*`
+  `json5_trailing_point_enabled` records an integer value for a whole number
+  followed by a decimal point. The corresponding `json5_*_strict` goldens report errors. The `assumed_*`
   goldens record matching braces or no braces, an empty object from empty
   input, errors for unmatched braces or an array, and unquoted names only
   when JSON5 is enabled.
@@ -186,23 +187,25 @@ The names below refer to public goldens in this area.
   (`write_stream_open`, `write_stream_pretty`, `write_stream_fragment`).
   See the process exits below for unopened streams and invalid objects.
 
-## Awaiting oracle observations
+## Additional oracle observations
 
-- `diagnostic_after_crlf` and `diagnostic_after_multibyte` record the
-  diagnostic and index after a line break and after a multibyte character.
-  `diagnostic_eof_after_comma_space` and `diagnostic_eof_after_value` use
-  different array endings to distinguish the last consumed byte from the
-  position after it. The other new `diagnostic_*` cases record an incomplete
-  exponent, a standalone low surrogate, and a high surrogate followed by
-  an escape for a non-low-surrogate code unit.
-- `write_stream_short_buffer` uses an open fixed-size buffer that cannot
-  hold the complete JSON. It records the byte count, the bytes in the
-  buffer, and the domain and code from both error channels.
-- `writer_depth_boundary` checks validity at depths 512 and 513. It
-  attempts the data write at each depth that passes validity, since D5
-  advises preflight before writing.
-- `write_repaired_utf16` records the output bytes for a string with an
-  explicit replacement character produced by the Swift UTF-16 decoder.
+- `diagnostic_after_crlf` reports line 2, column 1, byte index 6.
+  `diagnostic_after_multibyte` reports line 1, column 6, byte index 6.
+- `diagnostic_eof_after_comma_space` and `diagnostic_eof_after_value` report
+  unexpected EOF at the position after the input, at byte indices 4 and 2.
+  R3 records a different message and the comma's index when the input ends
+  immediately after a comma.
+- `diagnostic_incomplete_exponent` reports a sign without additional digits.
+  `diagnostic_low_surrogate` reports a hex escape with no high character.
+  `diagnostic_high_surrogate_non_low_escape` reports an invalid surrogate pair.
+  The goldens give the exact descriptions and positions.
+- `write_stream_short_buffer` preserves the JSON prefix that fits. It returns
+  −1 with Cocoa error 512, and the stream reports POSIX error 12. This
+  contradicts D6 for buffer exhaustion.
+- `writer_depth_boundary` records false for validity at both 512 and 513
+  nested arrays around a number. The probe therefore attempts neither write.
+- `write_repaired_utf16` records the replacement character as its three
+  UTF-8 bytes in the JSON string.
 
 ## Not probed
 
@@ -210,6 +213,13 @@ The names below refer to public goldens in this area.
   a follow-up. Oracle result `001797237557518-f200aba7` reported
   disagreement across three runs. The repaired UTF-16 control above
   covers the writer once the input is valid Unicode.
+- The writer's exact validity boundary needs calls with 511 arrays around a
+  number and with 512 arrays ending in an empty array. The implementation
+  counts each visited value, including a scalar leaf, against its depth limit.
+- Stream write failures beyond fixed-buffer exhaustion need a custom open
+  output stream returning zero or −1, with and without a stream error.
+- Array EOF following an opening bracket and whitespace, and an exponent
+  ending immediately after its marker, need diagnostics recorded separately.
 - D2 thread safety has no probe because a single deterministic record
   cannot decide a race.
 

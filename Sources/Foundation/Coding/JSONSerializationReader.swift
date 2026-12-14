@@ -159,19 +159,17 @@ struct JSONSerializationReader {
         var values: [AnyObject] = []
         try whitespace()
         while !take(93) {
-            guard current != nil else { throw arrayEndOfFile() }
+            guard current != nil else { throw error("Unexpected end of file during JSON parse.", at: index - 1) }
             values.append(try value(depth: depth + 1))
             try whitespace()
             if take(93) { break }
-            guard current != nil else { throw arrayEndOfFile() }
+            guard current != nil else { throw error("Unexpected end of file") }
             guard take(44) else { throw error("Badly formed array") }
+            let afterComma = index
             try whitespace()
+            if current == nil, index != afterComma { throw error("Unexpected end of file") }
         }
         return mutable ? NSMutableArray(array: values) : NSArray(array: values)
-    }
-
-    private func arrayEndOfFile() -> NSError {
-        error("Unexpected end of file during JSON parse.", at: index - 1)
     }
 
     private mutating func object(depth: Int, braced: Bool) throws -> NSDictionary {
@@ -304,10 +302,12 @@ struct JSONSerializationReader {
                 throw error("Unexpected end of file during string parse (expected low-surrogate code point but did not find one).", at: start)
             }
             let low = try hex(4)
-            guard isLowSurrogate(low) else { throw error("Invalid low-surrogate code point", at: start) }
+            guard isLowSurrogate(low) else { throw error("Invalid surrogate pair in unicode escape sequence", at: start) }
             code = scalarOfPair(code, low)
         }
-        guard let scalar = Unicode.Scalar(code) else { throw error("Invalid unicode scalar value", at: start) }
+        guard let scalar = Unicode.Scalar(code) else {
+            throw error("Unable to convert hex escape sequence (no high character) to UTF8-encoded character.", at: start)
+        }
         return scalar
     }
 
@@ -358,6 +358,7 @@ struct JSONSerializationReader {
                 return try hexadecimalNumber(negative: negative)
             }
         }
+        let mantissaStart = index
         if take(48) {
             if isDigit(current) { throw error("Number with leading zero") }
         } else if isDigit(current) {
@@ -366,18 +367,24 @@ struct JSONSerializationReader {
             throw error(negative ? "Number with minus sign but no digits" : "Invalid value")
         }
         var integral = true
+        var trailingPoint = false
         if take(46) {
-            integral = false
-            if !isDigit(current) && !json5 { throw error("Number with decimal point but no additional digits") }
+            let hasFraction = isDigit(current)
+            if !hasFraction && !json5 { throw error("Number with decimal point but no additional digits") }
+            trailingPoint = !hasFraction && index > mantissaStart + 1
+            integral = trailingPoint
             digits()
         }
         if take(101) || take(69) {
             integral = false
-            if !take(43) { take(45) }
-            guard isDigit(current) else { throw error("Number with exponent but no digits") }
+            let signed = take(43) || take(45)
+            guard isDigit(current) else {
+                throw error(signed ? "Number with '+' or '-' but no additional digits" : "Number with exponent but no digits")
+            }
             digits()
         }
-        let token = String(decoding: bytes[start..<index], as: UTF8.self)
+        let end = integral && trailingPoint ? index - 1 : index
+        let token = String(decoding: bytes[start..<end], as: UTF8.self)
         if integral {
             if let signed = Int64(token) { return NSNumber(value: signed) }
             if let unsigned = UInt64(token) { return NSNumber(value: unsigned) }
