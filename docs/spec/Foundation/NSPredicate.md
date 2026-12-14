@@ -510,11 +510,9 @@ Records named below are public goldens under `conformance/goldens/Foundation/NSP
   `function_*` records give one result per predefined function, including the
   `randomn:` name in `function_random_bound` and the return classes for time and randomness.
   `expression_object_selector_arguments` records object arguments in source order at
-  arities zero through three. Pending oracle measurement:
-  `expression_string_selector_availability` uses the public
-  [`responds(to:)`](https://developer.apple.com/documentation/objectivec/nsobjectprotocol/responds(to:))
-  API to check whether an NSString receiver exposes its prefix, suffix, uppercase, and
-  lowercase selectors independently of predicate evaluation.
+  arities zero through three. `expression_string_selector_availability` records that
+  an NSString receiver reports support for `hasPrefix:`, `hasSuffix:`,
+  `uppercaseString`, and `lowercaseString` through `responds(to:)`.
   `expression_object_selector_nil` records nil for the empty
   argument and a nonnil result from the same selector for the nonempty argument.
   `expression_object_selector_four_arguments` records successful evaluation, the

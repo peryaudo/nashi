@@ -112,13 +112,6 @@ private func predicateBoolMethod(_ left: Any, _ right: Any?, _ selector: Selecto
         let call = unsafeBitCast(method_getImplementation(method), to: Call.self)
         return call(object, selector, right.map { $0 as AnyObject }).boolValue
     }
-    if let string = left as? NSString, let argument = right as? String {
-        switch NSStringFromSelector(selector) {
-        case "hasPrefix:": return string.hasPrefix(argument)
-        case "hasSuffix:": return string.hasSuffix(argument)
-        default: break
-        }
-    }
     preconditionFailure("Invalid predicate comparison selector")
 }
 
@@ -233,11 +226,6 @@ internal func predicateInvoke(_ value: Any?, _ name: String, _ args: [Any?]) -> 
     guard let object = value as? NSObject else { return nil }
     let selector = Selector(name)
     guard let method = predicateMethod(object, selector, arity: args.count, returning: "@") else {
-        // NSString's casing properties are accessible through Swift on Nashi.
-        if let string = object as? NSString, args.isEmpty {
-            if name == "uppercaseString" { return string.uppercased }
-            if name == "lowercaseString" { return string.lowercased }
-        }
         preconditionFailure("Invalid expression selector")
     }
     switch args.count {

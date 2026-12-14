@@ -134,12 +134,14 @@ extension NSString {
         compare(string, options: .caseInsensitive, range: NSRange(location: 0, length: length))
     }
 
+    @objc(hasPrefix:)
     @discardableResult
     public func hasPrefix(_ str: String) -> Bool {
         let units = units, wanted = unitsOf(str)
         return !wanted.isEmpty && wanted.count <= units.count && units[..<wanted.count].elementsEqual(wanted)
     }
 
+    @objc(hasSuffix:)
     @discardableResult
     public func hasSuffix(_ str: String) -> Bool {
         let units = units, wanted = unitsOf(str)
@@ -156,8 +158,10 @@ extension NSString {
         string(of: units + unitsOf(aString))
     }
 
+    @objc(lowercaseString)
     public var lowercased: String { string(of: lowercasedUnits(units)) }
 
+    @objc(uppercaseString)
     public var uppercased: String { string(of: uppercasedUnits(units)) }
 
     public var capitalized: String { string(of: capitalizedUnits(units)) }
