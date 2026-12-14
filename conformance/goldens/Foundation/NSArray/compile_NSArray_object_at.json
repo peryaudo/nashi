@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/compile_NSArray_object_at",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4cc9d38511768e74ae4de184eab58b022932ee4c960e9f22b591f2f7faf77ae0"
+}

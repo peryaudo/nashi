@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/compile_NSMutableArray_removeLastObject",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "828954ec52465f9a0336e37b786bb9fb59e98dbdf3acad1a7991b6a348cc5a27"
+}

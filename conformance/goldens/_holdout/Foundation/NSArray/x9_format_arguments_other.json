@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSArray/x9_format_arguments_other",
+  "records": [
+    {
+      "key": "equals_description",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "(\n    \"v w\"\n)"
+    },
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [40, 10, 32, 32, 32, 32, 34, 118, 32, 119, 34, 10, 41]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "76695d66889ba4d07935c4286e82b4f7d238fd0260ec3545d79f66d7ac00186d"
+}

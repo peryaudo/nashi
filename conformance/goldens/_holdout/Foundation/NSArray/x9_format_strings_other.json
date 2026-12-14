@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSArray/x9_format_strings_other",
+  "records": [
+    {
+      "key": "equals_description",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "(\n    \"p q\",\n    \"\",\n    r\n)"
+    },
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [40, 10, 32, 32, 32, 32, 34, 112, 32, 113, 34, 44, 10, 32, 32, 32, 32, 34, 34, 44, 10, 32, 32, 32, 32, 114, 10, 41]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7d638771649856290de45cf14efd4e195752fed5116473d0052e0b1507518dd1"
+}

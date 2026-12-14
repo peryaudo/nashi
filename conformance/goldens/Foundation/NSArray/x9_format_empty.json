@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSArray/x9_format_empty",
+  "records": [
+    {
+      "key": "equals_description",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "(\n)"
+    },
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [40, 10, 41]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d97cfaf7562520f915eba9d32ae7e943d24e7f06f12dab1884d2e09f6361c531"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSArray/x9_format_mutable_one_other",
+  "records": [
+    {
+      "key": "equals_description",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "(\n    \"m n\"\n)"
+    },
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [40, 10, 32, 32, 32, 32, 34, 109, 32, 110, 34, 10, 41]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "671f5793f52ac374e2180816967b882e6f13e6ea8fef73dbbb2637d57ecc42d1"
+}

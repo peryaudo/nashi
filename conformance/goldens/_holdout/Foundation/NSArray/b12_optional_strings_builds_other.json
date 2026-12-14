@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/b12_optional_strings_builds_other",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2c8bb74f414501ea38519dc3ef2cccae7e7ef2aa90d9b98a47ad38979882bc7e"
+}

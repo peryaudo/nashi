@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSArray/b12_optional_strings",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "second_is_null",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_string",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "texts",
+      "kind": "value",
+      "value": ["a", null]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2ad2b0bf79d18e3c20e7aaec1013559e14de503bc47525fe0ce86144cdb2c2df"
+}

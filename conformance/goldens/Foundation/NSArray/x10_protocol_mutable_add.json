@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSArray/x10_protocol_mutable_add",
+  "records": [
+    {
+      "key": "hash_agrees",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_equal_new",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_equal_old",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "848fc6accc80720455e0ee92ba135cf3b89c3b69d4d7c390ca49b5ae5aab7b7c"
+}

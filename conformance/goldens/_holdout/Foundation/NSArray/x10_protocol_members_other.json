@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSArray/x10_protocol_members_other",
+  "records": [
+    {
+      "key": "is_equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hash_agrees",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_kind",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "responds",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_proxy",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f2abe158a54870c60e3d61265f78187dc8035e2d52c7e59ee492aea5e4934d15"
+}
