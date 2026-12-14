@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/URLCredential/h_sender_lifetime",
+  "records": [
+    {
+      "key": "initialSenderMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "senderStillAlive",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "senderStillAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "senderMatchesObserver",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7e2a4f553fbe8b03f97bbc9eef828bb3e48c4678c77fed2c1603b2b1b5f583e0"
+}

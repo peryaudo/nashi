@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/URLCredential/s_proxy_realm_comparison",
+  "records": [
+    {
+      "key": "nilRealm",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "emptyRealm",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "namedRealm",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil_empty_equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nil_empty_sameHashWhenEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nil_named_equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nil_named_sameHashWhenEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "empty_named_equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "empty_named_sameHashWhenEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1dbaefb572bd4fdea01ab1b48f88d32dff85590470d515b266f500c8923b0724"
+}

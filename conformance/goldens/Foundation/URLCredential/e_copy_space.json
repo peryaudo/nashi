@@ -15,9 +15,14 @@
       "key": "class",
       "kind": "value",
       "value": "NSURLProtectionSpace"
+    },
+    {
+      "key": "objectiveCClass",
+      "kind": "value",
+      "value": "NSURLProtectionSpace"
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "d4ba314ef3b45baf4c220c225ed65b4bdbdac40fedf40b0f54099e202b6a8f5c"
+  "source_sha256": "bb7f09772b16b3e8b8c37532bf2c55a541a1c5494f6eae2bdd350017d201223f"
 }

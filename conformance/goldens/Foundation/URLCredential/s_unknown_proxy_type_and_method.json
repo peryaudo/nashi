@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/URLCredential/s_unknown_proxy_type_and_method",
+  "records": [
+    {
+      "key": "unknownType_proxyType",
+      "kind": "value",
+      "value": "http"
+    },
+    {
+      "key": "unknownType_authenticationMethod",
+      "kind": "value",
+      "value": "NSURLAuthenticationMethodHTTPBasic"
+    },
+    {
+      "key": "unknownType_receivesCredentialSecurely",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "unknownMethod_proxyType",
+      "kind": "value",
+      "value": "http"
+    },
+    {
+      "key": "unknownMethod_authenticationMethod",
+      "kind": "value",
+      "value": "NSURLAuthenticationMethodDefault"
+    },
+    {
+      "key": "unknownMethod_receivesCredentialSecurely",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "bothUnknown_proxyType",
+      "kind": "value",
+      "value": "http"
+    },
+    {
+      "key": "bothUnknown_authenticationMethod",
+      "kind": "value",
+      "value": "NSURLAuthenticationMethodDefault"
+    },
+    {
+      "key": "bothUnknown_receivesCredentialSecurely",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b37ba2038f817db63189a685851f7c6fb777f1c33699a857d34cea63c7971ae8"
+}

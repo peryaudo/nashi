@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/URLCredential/s_host_scheme_comparison",
+  "records": [
+    {
+      "key": "httpProtocol",
+      "kind": "value",
+      "value": "http"
+    },
+    {
+      "key": "nilProtocol",
+      "kind": "value",
+      "value": "http"
+    },
+    {
+      "key": "uppercaseProtocol",
+      "kind": "value",
+      "value": "http"
+    },
+    {
+      "key": "unknownProtocol",
+      "kind": "value",
+      "value": "http"
+    },
+    {
+      "key": "http_nil_equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "http_uppercase_equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "http_unknown_equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nil_uppercase_equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nil_unknown_equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "uppercase_unknown_equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2f5b4108d946073c09b24669497f79517adb5da2b2f0d982bbec557aae19aa1c"
+}

@@ -1,0 +1,118 @@
+{
+  "probe": "Foundation/URLCredential/h_subclass_copy_callbacks",
+  "records": [
+    {
+      "key": "primary_spaceCalls",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "primary_credentialCalls",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "primary_responseCalls",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "primary_originalSpace",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "primary_originalCredential",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "primary_originalResponse",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "primary_returnedSpace",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "primary_returnedCredential",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "primary_returnedResponse",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "replacementInputsAreSubclasses",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "replacement_spaceCalls",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "replacement_credentialCalls",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "replacement_responseCalls",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "replacement_originalSpace",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "replacement_originalCredential",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "replacement_originalResponse",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "replacement_returnedSpace",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "replacement_returnedCredential",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "replacement_returnedResponse",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "replacementSharesSpace",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "replacementSharesCredential",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "replacementSharesResponse",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7d623e9fae7441c683bd43453ee5c1e5d97787de14ce970155154b62bda03430"
+}
