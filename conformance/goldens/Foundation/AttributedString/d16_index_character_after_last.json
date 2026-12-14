@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/d16_index_character_after_last",
+  "records": [
+    {
+      "key": "reachesEnd",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5dc955a1df3b684e7eae196b1e95e749a9a6e8ab086263f9d7d9a3ac51d452c2"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/AttributedString/d16_index_character_offset_to_end",
+  "records": [
+    {
+      "key": "reachesEnd",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c41f458011b27d683974c3a2f20da4c935f75d844045c1e968fdb44973a7a4be"
+}

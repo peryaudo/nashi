@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/AttributedString/d11_slice_at_end",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "startsAtEnd",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "endsAtEnd",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cf5883d1f8e1df6895d68892da6e3cfe22654e6339239c9704df28df878d679f"
+}
