@@ -1,0 +1,25 @@
+{
+  "probe": "Foundation/KVO/u13_set_overlap",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": [
+        {
+          "kind": 4,
+          "new": ["c"],
+          "old": ["a"],
+          "prior": true
+        },
+        {
+          "kind": 4,
+          "new": ["c"],
+          "old": ["a"]
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "127bfff0701db4fb23413272d3d52075b35ae9977de3f46ef6cd431f6ade50e4"
+}
