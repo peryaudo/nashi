@@ -82,6 +82,10 @@ name `NSUserDefaults`. The two members unavailable on iOS retain unimplemented b
 
 Probes that locate the app's files read `Bundle.main.bundleIdentifier` and `NSHomeDirectory()`;
 on the target they depend on the Foundation/Bundle and Foundation/SandboxDirectories areas.
+The target probe host needs main-bundle metadata with a bundle identifier. The host builder in
+`conformance/ProbeKit/Linux/target.py` emits `bin/ProbeHost` without an Info.plist. Supplying
+that metadata belongs in the host setup. It lets the probes obtain the actual application
+domain through `Bundle.main.bundleIdentifier` and use the same calls and record fields as on iOS.
 
 ### Not in this area
 
@@ -307,7 +311,9 @@ launches of the probe app.
   (`bplist00` or XML), and whether decoding it with `PropertyListSerialization` gives a dictionary
   containing the key; whether it exists before `synchronize()`; for `UserDefaults(suiteName: S)`
   whether `Library/Preferences/S.plist` exists afterwards; after `removeObject` of every key,
-  whether the file remains. Whether `Library/Preferences` exists at launch.
+  whether the file remains. Whether `Library/Preferences` exists at launch. The application probe
+  records direct persistent-domain lookup for a fresh key, file read and decode success, whether
+  the root is a dictionary, and the decoded key's value and type before and after synchronization.
 - U23. Copy on store and on read: store an `NSMutableArray`, mutate it, read back (old or new
   content); read an array, check `is NSMutableArray`; two reads of the same key `===` or not.
 - U24. The empty key `""` and a key containing `.` or `/`: stored and read back normally or not.
@@ -367,7 +373,10 @@ Probe names below are relative to the public Foundation/UserDefaults area.
   It recommends `init()` for the former. The API entries record the compiler-reported availability.
 - U22. The two storage probes record an existing preferences directory at entry, a binary plist
   at the expected path before and after synchronize, and its continued existence after removal.
-  The suite plist contained the written value. The application plist read did not find it.
+  The suite plist contained the written value. The earlier application probe read a binary plist
+  header and recorded nil for the string lookup after synchronization. That record leaves decode
+  failure, a missing key, and an unexpected value type indistinguishable. The expanded
+  `storage_application` probe awaits a fresh oracle result.
 - U23. `object_copy` records an immutable copy of the array and shared identity across reads.
 - D22 (replacement). `persistent_replacement_synchronized` records that, after synchronizing,
   the named suite initially has no persistent domain, the first write exposes both keys, and a
@@ -418,7 +427,3 @@ notification sender filtering, and suite preference files.
   already open reader notices a later write. Nashi uses the main bundle identifier for the
   application domain, falling back to the executable name for unbundled programs. It writes
   files atomically during mutation and retries failed writes on synchronize.
-- The application plist read in U22 does not establish whether the key was absent from the
-  file or the read or decode did not yield the expected dictionary. For a fresh app key written
-  via `UserDefaults.standard`, record the direct persistent-domain value, read and decode
-  outcomes, and the decoded key's value and type before and after synchronization.
