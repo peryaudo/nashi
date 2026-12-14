@@ -591,8 +591,7 @@ retain both units, and the exact month boundaries retain `1mo` and
 
 ## Ended the process
 
-Oracle job 001797206429448-ae9990c8: an `NSInvalidArgumentException` ("Specifying positional
-units with gaps is ambiguous, and therefore unsupported") ended the process.
+Oracle job 001797206429448-ae9990c8: an exception ended the process.
 
 Precondition: `unitsStyle` is `positional` and the non-empty `allowedUnits` is not an unbroken run
 of the sequence year, month, weekOfMonth, day, hour, minute, second. Such a set is assigned
@@ -612,7 +611,7 @@ them in the abbreviated style. `positional_gap_unformatted` stops one step short
 assigned to a positional formatter and read back, with no `string` call. Other styles with gapped
 sets return: `allowedUnits_non_adjacent_abbreviated`.
 
-Oracle job 001797215140736-78626cd1 observed the same exception from `string(from:to:)`
+Oracle job 001797215140736-78626cd1 observed the process end the same way in `string(from:to:)`
 on a new positional formatter with the Gregorian calendar, `en_US`, GMT and
 `allowedUnits = [.hour, .second]`. The inputs were dates at 0 and 3725 seconds
 since the reference date. The positional gap precondition above applies to this call
@@ -625,23 +624,21 @@ formatter, `calendar` Gregorian, `en_US`, GMT. These answer U27 and U29 and part
 probes that made the calls are discarded.
 
 - `string(from: TimeInterval)` with `TimeInterval.nan`, `.infinity` or `-.infinity`, style
-  abbreviated, allowed units hour, minute, second: `NSInternalInconsistencyException`
-  ("isfinite(timeInterval) && !isnan(timeInterval)"). Precondition: the interval is not finite,
+  abbreviated, allowed units hour, minute, second: an exception ended the process. Precondition: the interval is not finite,
   as [sti] requires. One step short, at the nearest inputs: `interval_greatest_finite` and
   `interval_negative_greatest_finite`.
 - The `unitsStyle` setter with `UnitsStyle(rawValue:)` of -1, 6 or 100, allowed units hour,
-  minute, second: `NSInternalInconsistencyException` naming the six styles as the valid values.
+  minute, second: an exception ended the process.
   Precondition: the value is none of the six named styles. Making the value without assigning it
   returns (`unitsStyle_init_rawValue_range`); the nearest named raw values assign and format
   (`unitsStyle_assign_raw_lowest`, `unitsStyle_assign_raw_highest`).
 - `string(from: DateComponents(hour: 1, second: 5))`, style positional, `allowedUnits` never
-  assigned (empty): the "positional units with gaps" `NSInvalidArgumentException` above.
+  assigned (empty): the process ended as with the gapped mask above.
   Precondition: that of the gapped mask above, extended to an empty mask whose units in effect
   skip one; that the fields set in the components are those units is inferred from this call.
   Nearest inputs: `positional_implicit_gap_minute_zero`, `abbreviated_implicit_gap_components`.
 
-Oracle job 001797210952504-8166ea59: `string(from: DateComponents)` ended the process, with no
-exception message in the result. The receiver was a new formatter, `calendar` Gregorian,
+Oracle job 001797210952504-8166ea59: `string(from: DateComponents)` ended the process. The receiver was a new formatter, `calendar` Gregorian,
 `en_US`, GMT, style abbreviated, allowed units year and month. The probe
 `components_oversized_opposing` passed these (year, month) pairs in turn, and which one ended the
 process is not known: (3000000000, -36000000000), (3000000000, -35999999999),
@@ -649,7 +646,7 @@ process is not known: (3000000000, -36000000000), (3000000000, -35999999999),
 precondition can be given.
 
 Oracle job 001797211136122-88f47561: the same call on the same receiver state ended the process
-again, with no exception message, in two probes. `components_oversized_opposing`, repaired to
+again, in two probes. `components_oversized_opposing`, repaired to
 keep both fields inside the Int32 range, passed (2147483647, -2147483648),
 (-2147483648, 2147483647), (2147483647, -2147483647). `components_opposing_beyond_int32` passed
 (2147483648, -1), (1, -2147483649), (-2147483649, 1), (-1, 2147483648). Which pair ended either
