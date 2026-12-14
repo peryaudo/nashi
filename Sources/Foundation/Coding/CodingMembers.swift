@@ -124,6 +124,15 @@ extension NSDictionary {
     public class var supportsSecureCoding: Bool { true }
 
     public func encode(with coder: NSCoder) {
+        if let archive = coder as? NSKeyedArchiver, let keys = archive.orderedKeys(for: self) {
+            let values = keys.map { key in
+                guard let value = object(forKey: key) else { fatalError("Missing dictionary entry") }
+                return value
+            }
+            archive.encodeReferences(keys, forKey: "NS.keys")
+            archive.encodeReferences(values, forKey: "NS.objects")
+            return
+        }
         // Y15, Y17. Keep a subclass's enumerator alive while taking the snapshot.
         let iterator = keyEnumerator()
         var entries: [(key: Any, value: Any)] = []

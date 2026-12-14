@@ -406,29 +406,41 @@ Probe IDs below are relative to `Foundation/URLCredential`.
   and integer tags are 2031619 and 1966083
   (`a_capture_xml_challenge_nil_fields`, `a_decode_fixture_challenge_nil_fields`).
 
-- Password credentials constructed with unknown persistence raw values 4 and
-  `UInt.max` encode and decode successfully and return their original raw values
-  (`a_unknown_persistence_4`, `a_unknown_persistence_max`). These probes record
-  the round trip. Nashi uses its earlier keyed representation for unknown values.
-
-The public probes `a_capture_xml_unknown_persistence_4` and
-`a_capture_xml_unknown_persistence_max` capture the full keyed XML separately from
-the round trips. Oracle results are pending for the keyed representation of these
-two raw values.
+- Password credentials constructed with raw persistence values 4 and `UInt.max`
+  round-trip with their original values (`a_unknown_persistence_4`,
+  `a_unknown_persistence_max`). Their version 3 archive persistence codes are
+  5 and 0 respectively (`a_capture_xml_unknown_persistence_4`,
+  `a_capture_xml_unknown_persistence_max`). Nashi adds and removes the offset
+  with unsigned wrapping arithmetic.
+- The credential dictionary traverses persistence, username, version, password,
+  credential kind and kind in that order. The proxy dictionary traverses port,
+  version, host, type, scheme and kind. The host dictionary with a realm
+  traverses port, scheme, version, kind, host, realm and type
+  (`a_capture_xml_password`, `a_capture_xml_proxy`, `a_capture_xml_host`).
+  The proxy's scheme code shares the version's integer object when both are 3.
+  The maximum-persistence capture shares the integer zero with credential kind.
+- The challenge capture traverses version, space, count and kind. Its space uses
+  the host field order above to assign slots. Both halves traverse slots
+  0, 3, 6, count, 2, 5, 1 and 4. Member nodes traverse kind and value.
+  Repeated structural strings and repeated integer objects share references,
+  including the nested space's type code and the challenge's count
+  (`a_capture_xml_challenge_nil_fields`).
 
 ## Not probed
 
 - The version 3 challenge layout with a proposed credential, failure response, or
   error present. The simulator's three runs of `a_resolved_archive_fields` disagreed,
-  so the probe is quarantined. It grouped the resolved archive records with the
-  restored public fields for challenges carrying each optional member alone and
-  all three together. Stable observations of each member's keyed fields and nested
-  types, alongside independent round trips, would establish the format. Nashi uses
-  its earlier keyed representation for populated challenges.
-- A stable oracle comparison of the resolved keyed fields of the password credential,
-  HTTPS proxy space, and challenge with all optional fields absent. These cases were
-  also grouped in the quarantined `a_resolved_archive_fields`. The raw XML captures
-  remain fixed-input fixture sources.
+  so the probe is quarantined. Stable full XML captures for each optional member
+  alone and for all three together, with independent probes for restored fields,
+  would establish the format. Nashi uses its earlier keyed representation for
+  populated challenges.
+- XML order and sharing for alternate nested shapes and scalar values. Capture
+  challenges with a realm-less host and a proxy space, and credentials whose
+  user and password contain the same string. Nashi uses the observed traversal
+  for the corresponding available fields and shares structural strings.
+- The numeric representation of persistence codes around the signed integer
+  boundary. Record full XML and the decoded raw value for
+  `UInt(Int.max) - 1` and `UInt(Int.max)`. Nashi retains unsigned codes.
 - Whether `.permanent` or `.synchronizable` puts the credential in the keychain at creation:
   would need reading the keychain or `URLCredentialStorage`, which this area does not cover;
   settled by a probe of `URLCredentialStorage.shared.credentials(for:)` after making such a

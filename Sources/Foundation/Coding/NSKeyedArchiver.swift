@@ -104,6 +104,7 @@ open class NSKeyedArchiver: NSCoder {
     private var conditionalSlots: [ObjectIdentifier: Int] = [:]
     private var pending: [ObjectIdentifier: [(EncodingScope, NSString, KeyedArchiverUID)]] = [:]
     private var classReferences: [ObjectIdentifier: KeyedArchiverUID] = [:]
+    private var dictionaryOrder: [ObjectIdentifier: [NSString]] = [:]
     private var sharedStrings: [Data: KeyedArchiverUID]?
     private var destination: NSMutableData?
     private var finished: Data?
@@ -282,6 +283,18 @@ open class NSKeyedArchiver: NSCoder {
         if encodingFailure == nil {
             encodingFailure = codingError(NSCoderInvalidValueError)
         }
+    }
+
+    // URLCredential.md records the traversal of authentication property lists.
+    internal func withDictionaryOrder(_ order: [ObjectIdentifier: [NSString]], _ encode: () -> Void) {
+        let previous = dictionaryOrder
+        dictionaryOrder = order
+        defer { dictionaryOrder = previous }
+        encode()
+    }
+
+    internal func orderedKeys(for dictionary: NSDictionary) -> [NSString]? {
+        dictionaryOrder[ObjectIdentifier(dictionary)]
     }
 
     // URLRequest.md U38. Share immutable strings throughout a request's object graph.

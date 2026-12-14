@@ -431,8 +431,11 @@ can acquire it first. The simulator golden records `returned` followed by
   `compile_URLCredential_identity`, `compile_URLProtectionSpace_serverTrust`, and
   `c_identity_password` fail to compile on the target until a `Security` module supplies
   `SecTrust` and `SecIdentity`. The probe with the historical `forTrust` spelling in its
-  ID checks the current `init(trust:)` call. Certificate-backed credentials and issuer
-  lists from real TLS challenges are also unavailable. See `docs/spec/Foundation/URLCredential.md`.
+  ID checks the current `init(trust:)` call. The identity- and trust-backed
+  initializers and getters need those Security types. `URLCredential.certificates`
+  and `URLProtectionSpace.distinguishedNames` return the observed empty results
+  for the supported password credentials and manually initialized spaces.
+  Certificate chains and issuer lists from real TLS challenges remain unavailable. See `docs/spec/Foundation/URLCredential.md`.
 - 2026-12-14 `Foundation/URLCredential`: `e_copy_credential` and `e_copy_space` stay
   failing on the target, unskipped and unedited (ADR-0142). Their `class` record is Swift's
   reflected name (`String(describing: type(of:))`), which the simulator answers with the
@@ -440,13 +443,11 @@ can acquire it first. The simulator golden records `returned` followed by
   runtime with the Swift names `URLCredential` and `URLProtectionSpace`. Their identity,
   equality and `NSStringFromClass` records match. The area judge passes
   `e_copy_credential_class` and `e_copy_space_class`, which record those three values.
-- 2026-12-14 `Foundation/URLCredential`: `a_capture_xml_password`, `a_capture_xml_proxy`,
-  and `a_capture_xml_challenge_nil_fields` fail full XML string comparison. Their keyed
-  fields match after resolving object references and pairing the challenge's nested fields
-  by member name. The four simulator captures pass fixed-input decoding probes. `a_capture_xml_challenge_with_fields` is
-  quarantined, as is `a_resolved_archive_fields` after three simulator runs disagreed.
+- 2026-12-14 `Foundation/URLCredential`: `a_capture_xml_challenge_with_fields` and
+  `a_resolved_archive_fields` are quarantined after the simulator runs disagreed.
   Challenges with a credential, response, or error use Nashi's earlier keyed
-  representation pending observations of the corresponding simulator fields.
+  representation pending stable simulator XML captures.
+
 
 ## ObjC runtime (`ThirdParty/objc4`, the ELF port)
 
