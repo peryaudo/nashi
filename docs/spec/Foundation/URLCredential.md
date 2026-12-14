@@ -56,12 +56,12 @@ of these classes; they are not the iOS implementation, and nothing in this memo 
 
 ### The declarations
 
-`api-docs/Foundation.json` holds 110 entries with `"area": "Foundation/URLCredential"`: the four type
+`api-docs/Foundation.json` holds 109 entries with `"area": "Foundation/URLCredential"`: the four type
 entries `URLCredential`, `URLProtectionSpace`, `URLAuthenticationChallenge` and
 `URLAuthenticationChallengeSender`, which move here from `Foundation/TypeIndex` (ADR-0131 Decision 1,
-ADR-0142, ADR-0186), and 106 entries for their members:
+ADR-0142, ADR-0186), and 105 entries for their members:
 
-- `URLCredential`: four initializers besides `init(coder:)`, six properties, the three coding and
+- `URLCredential`: three initializers besides `init(coder:)`, six properties, the three coding and
   copying requirements (`copy(with:)`, `encode(with:)`, `supportsSecureCoding`) and 11 conformances
   [Cred]; `URLCredential.Persistence` with four cases, `init(rawValue:)`, `rawValue` and six
   conformances [Pers].
@@ -77,8 +77,8 @@ ADR-0142, ADR-0186), and 106 entries for their members:
 ### What Nashi declares
 
 `Sources/Foundation/URLCredential/URLCredential.swift` declares every entry with a
-`nashiUnimplemented` body except five whose signatures name a Security type, which Nashi lacks
-(`docs/known-gaps.md`): `URLCredential.init(trust:)`, `init(forTrust:)`,
+`nashiUnimplemented` body except four whose signatures name a Security type, which Nashi lacks
+(`docs/known-gaps.md`): `URLCredential.init(trust:)`,
 `init(identity:certificates:persistence:)`, `identity` (`SecIdentity`, `SecTrust`) and
 `URLProtectionSpace.serverTrust` (`SecTrust`). Their compile probes fail on the target until a
 `Security` module exists; this is the same situation as `URLError.failureURLPeerTrust`
@@ -124,8 +124,9 @@ since their values are not documented (U-K2).
   is a non-optional array [CCert] (U-C3).
 - `identity` is `nil` for a credential that is not a client certificate credential [CId].
 - `init(identity:certificates:persistence:)` ignores its persistence argument; `forSession` is the
-  value that matches what happens [CIdInit]. `init(trust:)` and `init(forTrust:)` wrap a server
-  trust the caller has evaluated [CTrust].
+  value that matches what happens [CIdInit]. `init(trust:)` wraps a server trust the caller has evaluated [CTrust]. The iOS oracle
+  compiler reported that Swift 3 renamed `init(forTrust:)` to `init(trust:)`. The compile probe
+  with the historical spelling in its ID now checks the current call syntax.
 
 ### URLCredential.Persistence
 

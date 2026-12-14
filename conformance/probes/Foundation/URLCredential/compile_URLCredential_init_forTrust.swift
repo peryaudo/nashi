@@ -4,8 +4,8 @@ import Security
 import ProbeKit
 
 func probe_Foundation_URLCredential_compile_URLCredential_init_forTrust(_ r: Recorder) {
-    func checkDeclaration() {
-        let _: (SecTrust) -> URLCredential = URLCredential.init(forTrust:)
+    func checkDeclaration(_ trust: SecTrust) {
+        let _: URLCredential = URLCredential(trust: trust)
     }
     _ = checkDeclaration
     r.record("compiled", true)
