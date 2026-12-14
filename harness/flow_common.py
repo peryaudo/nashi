@@ -2,7 +2,6 @@
 """Shared flow decisions and helpers for the review findings check."""
 import json
 import re
-from dataclasses import dataclass
 
 # Git markers shared by the agent-step.md runner and driver.
 RESUMABLE_GIT_OPERATIONS = {
@@ -277,11 +276,11 @@ def repeat_error(answer, key, available, current=()):
         return "expected one nonblank sentence in raisedAgainReasons per raisedAgain number"
 
 
-@dataclass
 class ProbeExchange:
-    finding: str
-    answer: str
-    summary: str
+    def __init__(self, finding, answer, summary):
+        self.finding = finding
+        self.answer = answer
+        self.summary = summary
 
     def __str__(self):
         return f"{self.finding}\nProbe author's answer:\n{self.answer}"
