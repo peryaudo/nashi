@@ -17,10 +17,14 @@ func probe_Combine_FoundationIntegration_run_loop_repeating_common_mode(_ r: Rec
     let loop = RunLoop.main
     let modeName = "nashi-combine-repeating-common"
     let mode = RunLoop.Mode(modeName)
-    let cfMode = modeName.withCString {
+    let cfModeName = modeName.withCString {
         CFStringCreateWithCString(nil, $0, CFStringBuiltInEncodings.UTF8.rawValue)!
     }
-    CFRunLoopAddCommonMode(CFRunLoopGetCurrent(), cfMode)
+    #if canImport(Darwin)
+    CFRunLoopAddCommonMode(CFRunLoopGetCurrent(), CFRunLoopMode(rawValue: cfModeName))
+    #else
+    CFRunLoopAddCommonMode(CFRunLoopGetCurrent(), cfModeName)
+    #endif
 
     let keepAlive = Timer(fire: .distantFuture, interval: 0, repeats: false) { _ in }
     loop.add(keepAlive, forMode: mode)
@@ -30,7 +34,7 @@ func probe_Combine_FoundationIntegration_run_loop_repeating_common_mode(_ r: Rec
     let link = loop.schedule(after: loop.now.advanced(by: .milliseconds(20)),
                              interval: .milliseconds(40), tolerance: .zero, options: nil) { marks.set() }
     defer { link.cancel() }
-    CFRunLoopRunInMode(cfMode, 0.15, false)
+    _ = loop.run(mode: mode, before: Date(timeIntervalSinceNow: 0.15))
     r.record("ran in custom common mode", marks.didFire)
     r.record("ran by end of default-mode turn",
              ProbeRunLoop.run(until: { marks.didFire }, timeout: 0.15))

@@ -5,7 +5,7 @@ import Dispatch
 import Combine
 import ProbeKit
 
-func probe_Combine_FoundationIntegration_dispatch_repeat_interval_negative_infinity(_ r: Recorder) {
+func probe_Combine_FoundationIntegration_dispatch_repeat_interval_one_nanosecond(_ r: Recorder) {
     final class Deliveries: @unchecked Sendable {
         private let lock = NSLock()
         private var count = 0
@@ -16,7 +16,7 @@ func probe_Combine_FoundationIntegration_dispatch_repeat_interval_negative_infin
     let queue = DispatchQueue(label: "repeat-interval")
     let deliveries = Deliveries()
     let link = queue.schedule(after: queue.now.advanced(by: .milliseconds(20)),
-                              interval: .seconds(-Double.infinity), tolerance: .zero, options: nil) {
+                              interval: .nanoseconds(1), tolerance: .zero, options: nil) {
         deliveries.receive()
     }
     _ = ProbeRunLoop.run(until: { deliveries.total == 2 }, timeout: 0.2)

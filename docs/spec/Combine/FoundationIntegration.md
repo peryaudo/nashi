@@ -585,6 +585,19 @@ Probe names below are relative to `Combine/FoundationIntegration`.
   including their failure paths (`json_encoder_*`, `json_decoder_*`, `plist_encoder_*`,
   `plist_decoder_*`).
 
+## Ended the process
+
+- D23. The simulator process ended during the repeating
+  `schedule(after:interval:tolerance:options:_:)` probe on a fresh serial
+  `DispatchQueue`, with a deadline 20 ms ahead, zero tolerance and nil options.
+  The three inputs were strides built with `.seconds(-1)`, `.seconds(Double.nan)`,
+  and `.seconds(-Double.infinity)`. The last two conversions return `Int.min`
+  in `dispatch_nan` and `dispatch_stride_negative_infinity`. The new
+  `dispatch_stride_negative_interval` stops at construction of the finite negative
+  stride. A zero interval delivered twice in `dispatch_repeat_interval_zero`.
+  The adjacent positive input is tested by `dispatch_repeat_interval_one_nanosecond`.
+  These observations do not establish a general precondition for repeating intervals.
+
 ## Not probed
 
 - Whether concurrent subscriptions serialize into the same order on multiple posting threads.
