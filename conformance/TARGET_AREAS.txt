@@ -59,3 +59,4 @@ Foundation/NSRegularExpression
 Foundation/NSSet
 Foundation/NSArray
 Foundation/NSSortDescriptor
+Foundation/HTTPCookie

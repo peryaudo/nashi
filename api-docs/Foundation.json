@@ -61276,7 +61276,8 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/httpcookie",
       "area": "Foundation/HTTPCookie",
-      "compileProbe": "Foundation/HTTPCookie/compile_HTTPCookie"
+      "compileProbe": "Foundation/HTTPCookie/compile_HTTPCookie",
+      "membersTranscribed": true
     },
     {
       "name": "HTTPCookieStorage",
@@ -61294,7 +61295,8 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/httpcookiestorage",
       "area": "Foundation/HTTPCookie",
-      "compileProbe": "Foundation/HTTPCookie/compile_HTTPCookieStorage"
+      "compileProbe": "Foundation/HTTPCookie/compile_HTTPCookieStorage",
+      "membersTranscribed": true
     },
     {
       "name": "URLError",

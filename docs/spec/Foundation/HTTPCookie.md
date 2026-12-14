@@ -80,13 +80,10 @@ with its two initializers, `rawValue`, 15 constants and five conformances [Keys]
 
 ### What Nashi declares
 
-`Sources/Foundation/HTTPCookie/HTTPCookie.swift` declares every entry with a
-`nashiUnimplemented` body, except `HTTPCookieStorage.sortedCookies(using:)`: its parameter is an
-array of `NSSortDescriptor`, which Nashi does not declare yet (the queued area
-`Foundation/NSSortDescriptor`). The entry stays in api-docs; the declaration is added when that type
-exists, by this area's implementer or by the NSSortDescriptor item, whichever lands later. The raw
-values of `HTTPCookie.AcceptPolicy` are not documented, so the enum is declared with a written
-`RawRepresentable` conformance whose members trap, rather than with invented integers.
+The Swift initializer accepts typed property keys. The Objective-C selector uses a
+string-keyed dictionary and converts the keys before calling the Swift initializer.
+`sortedCookies(using:)` uses the key-and-direction descriptor form exercised by `s_sorted`.
+The other descriptor forms belong to Foundation/NSSortDescriptor.
 
 ### Not in this area
 
@@ -369,16 +366,79 @@ The iOS simulator oracle request `001797232512176-4795a5e2` observed these proce
 
 ## Oracle answers
 
-The oracle produced goldens for this area. The process exits above are observations from
-the same request. The repaired probes still need an oracle run.
+Probe names below refer to the public goldens for this area.
+
+- U-C1–C3. `c_required` requires name, value, path and either domain or origin URL.
+  An explicit domain wins. `c_origin_types` accepts either origin URL representation.
+  `c_empty` rejects an empty name, accepts empty values and domains, and changes an empty path
+  to `/`. The two `c_characters` probes reject a newline and preserve their other inputs.
+  `c_name_int`, `c_name_number` and `c_domain_url` reject their wrong-type inputs.
+  `c_version` and `c_version_int` show integer conversion, including 0 for invalid text.
+- U-C4–C5. `c_expiry_readback` preserves the past date, returns a different date for the future
+  input, and gives no expiry for either string. [Keys] also lists a string expiry.
+  `c_maximum_age` observes expiry for all supplied ages, and the one-hour ages land within
+  the expected interval in both versions. `c_discard` reports session-only for every explicit
+  discard input even with an age, and persistent only for the age with discard absent.
+- U-C6–C10. The flags in `c_secure`, `c_secure_bool` and `c_http_only` track key presence
+  for their inputs. `c_ports_v0` and `c_ports_v1` see one integer, including 0 for empty
+  and invalid text. `c_comment_v0` and `c_comment_v1` accept the string forms. These results
+  differ from the version restrictions in [Keys]. `c_same_site` recognizes lax and strict
+  case-insensitively and yields nil for its other inputs. `c_domain` shows lowercase conversion,
+  removal of a trailing dot and preservation of a leading dot.
+- U-P1–P3. `p_properties_minimal` returns Name, Value, Domain, Path and Discard strings with
+  a Created NSNumber. `p_properties_full` additionally returns Comment, CommentURL, SameSite,
+  Secure, SetInJavaScript and Version strings and a mutable Port array. It omits OriginURL,
+  Expires and Max-Age for its input. Both record their listed round-trip predicates.
+  `p_key_constants` records all fifteen raw key values. The key initializer probes verify
+  equivalent initializers and custom and empty strings. `p_unknown_key` sees the key dropped.
+- U-K1–K3. `k_string_policy` preserves custom values and records lax and strict.
+  `k_accept_policy` maps the cases to 0, 1 and 2, rejecting 3 and UInt.max.
+- U-E1–E2. `e_equality` distinguishes different values, name case and expiry. The expiry-only
+  difference has the same hash. Domain case has no effect. `e_description` finds name and value.
+- U-R1–R3. `r_defaults` gives a version-zero session cookie for the request host and directory
+  path, differing from the path default in [Parse]. `r_header_case` rejects the tested case
+  variants. `r_combined` reads both cookies with and without an Expires comma.
+- U-R4–R6. The attribute probes recognize lowercase attribute names. An explicit domain gets
+  a leading dot even when unrelated. Secure and HttpOnly set their flags. Positive Max-Age
+  yields a future expiry and zero does not. SameSite None and unknown fields are ignored,
+  and quoted ports read as 0. `r_malformed` accepts an empty value and trims surrounding
+  spaces. `r_other_fields` ignores unrelated headers and records `/` for a URL without a path
+  and the domain `.^filecookies^` and directory path for a file URL.
+- U-Q1–Q2. The request probes observe an empty dictionary for no cookies and an unescaped
+  Cookie value with pairs joined by semicolon and space in input order.
+- U-S1–S7. `s_shared` observes one instance and policy 2, differing from the default in [Pol].
+  The insertion and deletion probes show replacement and removal by normalized domain, name
+  and path, keeping the leading domain dot significant. `s_expired` rejects the expired
+  cookie. `s_matching` records path boundaries, subdomain matching, secure and port restrictions
+  and an empty non-nil result. `s_order` and `s_sorted` record insertion order without
+  descriptors and ascending and descending ordering by name and value.
+- U-S8–S11. `s_never` accepts single insertion and refuses batch insertion, contrary to [Set1]
+  for the single insertion. `s_main_document` accepts the same or subdomain main document,
+  nil, and single insertion. It refuses the unrelated main document. `s_batch_url` only accepts
+  the tested matching request host. The removal probes show both cookies retained for the
+  immediate and future cutoffs and both removed for the past cutoff. `s_session` finds a
+  session cookie in the store.
+- U-N1–N4. The single-insert, deletion and removal probes observe one deferred delivery,
+  including the identical insert, the absent delete and the empty removal. `n_refused`
+  likewise observes one deferred notification from a single insertion under never.
+  `n_batch` sees two deliveries by the first snapshot and three after the spin. Neither
+  policy assignment probe sees a delivery, including the changed assignment documented
+  in [NPol]. `n_names` records the two notification names.
 
 ## Not probed
 
-- Persistence across launches of the app and sharing with app extensions or web views [Store]:
-  needs two launches or another process, which the probe runner does not give.
-- `onlyFromMainDocumentDomain` for third-party domains under the public suffix list: would need a
-  table of suffixes (`co.uk`, `github.io`) as inputs; left until a probe app needs it.
-- `NSHTTPCookieManagerAcceptPolicyChanged` from another process [NPol]: not reachable.
+- The exact far-future expiry readback. Record the current time and the returned timestamp for
+  absolute Date inputs around the expiry discrepancy in `c_expiry_readback`.
+- Relative URL matching order with path length, domain dot, explicit ports and insertion order
+  independently varied. The implementation prioritizes longer paths, dot domains, and explicit
+  ports, keeping insertion order for ties.
+- Delivery timing with other batch sizes, rejected batches and different caller threads. The
+  implementation queues delivery on the caller's run loop.
+- Removal time basis. Construct cookies separately across a cutoff and insert both after it.
+- Persistence across launches and sharing with app extensions or web views [Store]. The
+  implementation currently keeps the shared store in process.
+- Site matching for third-party domains such as co.uk and github.io.
+- Accept-policy notifications originating in another process [NPol].
 
 ## Probes
 
