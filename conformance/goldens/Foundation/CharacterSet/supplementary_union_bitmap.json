@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/CharacterSet/supplementary_union_bitmap",
+  "records": [
+    {
+      "key": "remainingAfterRangeRemoval",
+      "kind": "value",
+      "value": [97, 62976]
+    },
+    {
+      "key": "unionMembers",
+      "kind": "value",
+      "value": [97, 62976, 128513]
+    },
+    {
+      "key": "planeOne",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bitmapLength",
+      "kind": "value",
+      "value": 16385
+    },
+    {
+      "key": "nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [12, 2],
+        [7872, 1],
+        [8192, 1],
+        [16065, 2]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6950cab131b3c7df0ab8eb4defccc6caad95933f23abbe6cc45dcd302122326f"
+}

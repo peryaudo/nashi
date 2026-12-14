@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/CharacterSet/archive_payload_builtin",
+  "records": [
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["$class", "NSBuiltinID"]
+    },
+    {
+      "key": "NSBuiltinID",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "NSRange",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "NSBuiltinID2",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "NSIsInverted",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "NSIsInverted2",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "members",
+      "kind": "value",
+      "value": [97, 98]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d74b0843edf0bf5d25ee4f0d321d34764c1f7b914b162e5fb876f25ebf563f5a"
+}

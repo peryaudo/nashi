@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CharacterSet/supplementary_range_removal",
+  "records": [
+    {
+      "key": "remaining",
+      "kind": "value",
+      "value": [62976, 62977, 132096]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6af5710f18b72ab7aa7026e2d7add30767219673d8ca9fa2341d2851a11e0506"
+}

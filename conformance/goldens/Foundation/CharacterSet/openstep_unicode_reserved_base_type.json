@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/openstep_unicode_reserved_base_type",
+  "records": [
+    {
+      "key": "swiftType",
+      "kind": "value",
+      "value": "Swift.Int"
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 62464
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "de41de93db2af8785a2b2154adccd76296c1f5b1569dec899e7d09b55825244e"
+}

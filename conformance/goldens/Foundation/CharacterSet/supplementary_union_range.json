@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/CharacterSet/supplementary_union_range",
+  "records": [
+    {
+      "key": "remainingAfterRangeRemoval",
+      "kind": "value",
+      "value": [97, 62976]
+    },
+    {
+      "key": "unionMembers",
+      "kind": "value",
+      "value": [97, 62976, 128513, 128514]
+    },
+    {
+      "key": "planeOne",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bitmapLength",
+      "kind": "value",
+      "value": 16385
+    },
+    {
+      "key": "nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [12, 2],
+        [7872, 1],
+        [8192, 1],
+        [16065, 6]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e6b4fcc3a07ce50efcbb13b0748e3d68e0fb0401bd28abc23616a3ec6b4d03b7"
+}

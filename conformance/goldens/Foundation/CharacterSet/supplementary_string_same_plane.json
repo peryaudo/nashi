@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/CharacterSet/supplementary_string_same_plane",
+  "records": [
+    {
+      "key": "initialized",
+      "kind": "value",
+      "value": [128512, 128513]
+    },
+    {
+      "key": "inserted",
+      "kind": "value",
+      "value": [128512, 128513]
+    },
+    {
+      "key": "remainingAfterStringRemoval",
+      "kind": "value",
+      "value": [97, 62976, 62977, 1024, 66560, 132096]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "00268bba15b332541e1cc21d73037eb88080d9a0164e17e93d85da2e806add2e"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/CharacterSet/description_construction_supplementary",
+  "records": [
+    {
+      "key": "original",
+      "kind": "value",
+      "value": ["<CFCharacterSet Range(128512, 1)>", "<CFCharacterSet Range(128512, 1)>", "<CFCharacterSet Range(128512, 1)>", "<CFCharacterSet Range(128512, 1)>"]
+    },
+    {
+      "key": "originalAddressMarker",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "inverse",
+      "kind": "value",
+      "value": ["<CFCharacterSet Range(128512, 1)>", "<CFCharacterSet Range(128512, 1)>", "<CFCharacterSet Range(128512, 1)>", "<CFCharacterSet Range(128512, 1)>"]
+    },
+    {
+      "key": "inverseAddressMarker",
+      "kind": "value",
+      "value": [false, false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8a334f093780be94ff3651a92cd112a5d8a7f5d7e4a684d5baa51353b950bd49"
+}

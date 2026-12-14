@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/CharacterSet/supplementary_string_single",
+  "records": [
+    {
+      "key": "initialized",
+      "kind": "value",
+      "value": [128512]
+    },
+    {
+      "key": "inserted",
+      "kind": "value",
+      "value": [128512]
+    },
+    {
+      "key": "remainingAfterStringRemoval",
+      "kind": "value",
+      "value": [97, 62976, 62977, 1024, 128513, 66560, 132096]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "80e7fb13692c8a260d771a6d98def65c7110cd56669c65cb603526e69238bec0"
+}

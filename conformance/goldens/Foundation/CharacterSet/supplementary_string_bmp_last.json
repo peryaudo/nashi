@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/CharacterSet/supplementary_string_bmp_last",
+  "records": [
+    {
+      "key": "initialized",
+      "kind": "value",
+      "value": [97, 62976]
+    },
+    {
+      "key": "inserted",
+      "kind": "value",
+      "value": [97, 62976]
+    },
+    {
+      "key": "remainingAfterStringRemoval",
+      "kind": "value",
+      "value": [62976, 62977, 1024, 128513, 66560, 132096]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "93903dd8dbf83161fd4e0b942ba206cd671f3f1ce09e3d2f22d2b9a1432340cd"
+}

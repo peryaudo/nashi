@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/CharacterSet/bridge_identity_mutable_source",
+  "records": [
+    {
+      "key": "sameFirstAndSecond",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "returnedMutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameFirstAndThird",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "membershipAfterMutation",
+      "kind": "value",
+      "value": [false, true, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e8adbdee4db8afa9bafab66da508dcd1c80874c29fb562c21ee16464118e9222"
+}

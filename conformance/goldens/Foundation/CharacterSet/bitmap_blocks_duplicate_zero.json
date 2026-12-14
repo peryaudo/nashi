@@ -1,0 +1,32 @@
+{
+  "probe": "Foundation/CharacterSet/bitmap_blocks_duplicate_zero",
+  "records": [
+    {
+      "key": "members",
+      "kind": "value",
+      "value": [131074]
+    },
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 24578
+    },
+    {
+      "key": "planes",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "nonzeroBytes",
+      "kind": "value",
+      "value": [
+        [8192, 1],
+        [16385, 2],
+        [16386, 4]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d995ef440f06cefa534b9257a9dbcbfa0264baf47794b1c888b285071f4bf6c6"
+}

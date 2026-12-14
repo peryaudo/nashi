@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/CharacterSet/description_construction_mutated_predefined",
+  "records": [
+    {
+      "key": "original",
+      "kind": "value",
+      "value": ["<CFCharacterSet Bitmap>", "<CFCharacterSet Bitmap>", "<CFCharacterSet Bitmap>", "<CFCharacterSet Bitmap>"]
+    },
+    {
+      "key": "originalAddressMarker",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "inverse",
+      "kind": "value",
+      "value": ["<CFCharacterSet Bitmap>", "<CFCharacterSet Bitmap>", "<CFCharacterSet Bitmap>", "<CFCharacterSet Bitmap>"]
+    },
+    {
+      "key": "inverseAddressMarker",
+      "kind": "value",
+      "value": [false, false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f41265a69bbd04c0673ff6fe4dddda94ab305ab54587a505cdf0fc2310320bcd"
+}

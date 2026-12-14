@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/CharacterSet/archive_payload_range",
+  "records": [
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["$class", "NSRange"]
+    },
+    {
+      "key": "NSBuiltinID",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "NSRange",
+      "kind": "value",
+      "value": 416611827715
+    },
+    {
+      "key": "NSBuiltinID2",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "NSIsInverted",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "NSIsInverted2",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "members",
+      "kind": "value",
+      "value": [97, 98]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d495b7ea2705382d88e7329ef31e2abb212ce89630b73ccbb6f61feb2eac62a0"
+}

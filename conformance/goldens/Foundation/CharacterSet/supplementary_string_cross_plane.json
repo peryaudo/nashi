@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/CharacterSet/supplementary_string_cross_plane",
+  "records": [
+    {
+      "key": "initialized",
+      "kind": "value",
+      "value": [128512, 132096]
+    },
+    {
+      "key": "inserted",
+      "kind": "value",
+      "value": [128512, 132096]
+    },
+    {
+      "key": "remainingAfterStringRemoval",
+      "kind": "value",
+      "value": [97, 62976, 62977, 1024, 128513, 66560]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "40f69736010c38e8a796c4c0f6a2e910b8e55c5a94c9b76cb1bf4a92f4ccf7f7"
+}

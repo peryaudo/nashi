@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CharacterSet/archive_secondary_builtin_false",
+  "records": [
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "members",
+      "kind": "value",
+      "value": [97, 98]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a15a07408756950943b89e21304f19de960ffe1a6f06df5792fa66aac274aa5b"
+}

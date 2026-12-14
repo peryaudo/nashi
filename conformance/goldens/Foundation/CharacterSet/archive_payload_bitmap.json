@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/CharacterSet/archive_payload_bitmap",
+  "records": [
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["$class", "NSBitmap"]
+    },
+    {
+      "key": "NSBuiltinID",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "NSRange",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "NSBuiltinID2",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "NSIsInverted",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "NSIsInverted2",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "members",
+      "kind": "value",
+      "value": [97, 128512]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "76b97f09d9d74042a292f80a5f53aabd28291f1a358206c909475d21960e3190"
+}
