@@ -387,7 +387,7 @@ Probe names below refer to the public goldens for this area.
   removal of a trailing dot and preservation of a leading dot.
 - U-P1–P3. `p_properties_minimal` returns Name, Value, Domain, Path and Discard strings with
   a Created NSNumber. `p_properties_full` additionally returns Comment, CommentURL, SameSite,
-  Secure, SetInJavaScript and Version strings and a mutable Port array. It omits OriginURL,
+  Secure, SetInJavaScript and Version strings and a Port array. The revised probe records the public array type and integer elements. It omits OriginURL,
   Expires and Max-Age for its input. Both record their listed round-trip predicates.
   `p_key_constants` records all fifteen raw key values. The key initializer probes verify
   equivalent initializers and custom and empty strings. `p_unknown_key` sees the key dropped.
@@ -422,18 +422,23 @@ Probe names below refer to the public goldens for this area.
 - U-N1–N4. The single-insert, deletion and removal probes observe one deferred delivery,
   including the identical insert, the absent delete and the empty removal. `n_refused`
   likewise observes one deferred notification from a single insertion under never.
-  `n_batch` sees two deliveries by the first snapshot and three after the spin. Neither
+  The committed `n_batch` golden records two deliveries at both snapshots. The review
+  reported two immediately and three after the spin. The revised probe records separate
+  snapshots for a call on the probe entry thread and a call on a detached thread. Repeat the
+  oracle observation to determine which counts are stable. Neither
   policy assignment probe sees a delivery, including the changed assignment documented
   in [NPol]. `n_names` records the two notification names.
 
 ## Not probed
 
-- The exact far-future expiry readback. Record the current time and the returned timestamp for
-  absolute Date inputs around the expiry discrepancy in `c_expiry_readback`.
+- The exact far-future expiry adjustment remains open. The revised `c_expiry_readback` tests
+  several fixed Date inputs for preservation, shortening, proximity to 400 days after
+  creation, and a shared ceiling. The clock is used only as the baseline for the relative
+  comparison because raw current timestamps would vary between oracle and target runs.
 - Relative URL matching order with path length, domain dot, explicit ports and insertion order
   independently varied. The implementation prioritizes longer paths, dot domains, and explicit
   ports, keeping insertion order for ties.
-- Delivery timing with other batch sizes, rejected batches and different caller threads. The
+- Delivery timing with other batch sizes and rejected batches. The
   implementation queues delivery on the caller's run loop.
 - Removal time basis. Construct cookies separately across a cutoff and insert both after it.
 - Persistence across launches and sharing with app extensions or web views [Store]. The

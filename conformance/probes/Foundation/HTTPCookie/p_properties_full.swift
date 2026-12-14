@@ -24,10 +24,12 @@ func probe_Foundation_HTTPCookie_p_properties_full(_ r: Recorder) {
             if value is String { return "String" }
             if value is Date { return "Date" }
             if value is URL { return "URL" }
+            if value is [NSNumber] { return "[NSNumber]" }
             if value is NSNumber { return "NSNumber" }
             return String(describing: type(of: value))
         }
         r.record(label, Dictionary(uniqueKeysWithValues: properties.map { ($0.key.rawValue, kind($0.value)) }))
+        r.record("port_elements", (properties[.port] as? [NSNumber])?.map { $0.intValue })
         let canReplay = properties[.commentURL].map { $0 is String } ?? true
         r.record("can_replay_comment_url", canReplay)
         guard canReplay else { return }
