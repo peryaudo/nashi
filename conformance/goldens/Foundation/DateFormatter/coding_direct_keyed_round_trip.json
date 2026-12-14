@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateFormatter/coding_direct_keyed_round_trip",
+  "records": [
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dateStyle",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "timeStyle",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e9e575db59571c86a35cb3c0ad4fc0071cb75f4442c4b664eee9d9fb02870767"
+}

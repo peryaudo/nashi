@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/DateFormatter/coding_before_unkeyed_encode",
+  "records": [
+    {
+      "key": "keyed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "dateStyle",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "timeStyle",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "encodedTypes",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d4f2af6941b233e9a2884c1f5518b0211da4e4bd4291f9d33473bb8f58f93678"
+}

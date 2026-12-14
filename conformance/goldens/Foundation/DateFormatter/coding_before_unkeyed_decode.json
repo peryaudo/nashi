@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/coding_before_unkeyed_decode",
+  "records": [
+    {
+      "key": "keyed",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6dca07a89c5478d2535d2031630be9bfbc04bf2e170a6bef614f9f3799148e57"
+}
