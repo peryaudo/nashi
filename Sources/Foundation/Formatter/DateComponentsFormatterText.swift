@@ -54,8 +54,6 @@ internal struct DurationText {
     let locale: Locale
     let style: DateComponentsFormatter.UnitsStyle
 
-    private var language: String { locale.language.languageCode?.identifier ?? "" }
-
     func render(_ amounts: [DurationAmount], pad: Bool, negative: Bool) -> String? {
         let clock = amounts.filter { $0.unit >= .hour }
         let calendar = amounts.filter { $0.unit < .hour }
@@ -82,10 +80,6 @@ internal struct DurationText {
             let parts = amounts.compactMap { unitText($0, style: width) }
             guard parts.count == amounts.count, let joined = join(parts, style: width) else { return nil }
             text = joined
-        }
-        if language == "ps", style == .brief || style == .short {
-            text = text.replacingOccurrences(of: "\u{2068}", with: "")
-                .replacingOccurrences(of: "\u{2069}", with: "")
         }
         return negative && amounts.contains(where: { $0.value != 0 }) ? "-" + text : text
     }
@@ -124,9 +118,6 @@ internal struct DurationText {
         if style == .brief {
             text = briefText(text, for: amount)
         }
-        if language == "mr", unit == .second, style == .short || style == .brief {
-            text += "."
-        }
         if style == .spellOut, let digits = number(value), let words = number(value, spellOut: true),
            let range = text.range(of: digits) {
             text.replaceSubrange(range, with: words)
@@ -135,15 +126,6 @@ internal struct DurationText {
     }
 
     private func briefText(_ text: String, for amount: DurationAmount) -> String {
-        switch (language, amount.unit) {
-        case ("fil", .month), ("ga", .month), ("ga", .minute), ("ha", .minute), ("ha", .second),
-             ("it", .year), ("it", .week), ("kn", .second), ("or", .week), ("zu", .day):
-            return text
-        case ("ar", .year), ("cy", .week), ("ha", .year), ("ps", .day), ("ps", .minute), ("ti", .year):
-            return removingLabelSpaces(from: text, around: number(amount.value).flatMap { text.range(of: $0) })
-        default:
-            break
-        }
         if let narrow = unitText(amount, style: .abbreviated), let digits = number(amount.value) {
             let shortNumber = text.range(of: digits)
             let narrowNumber = narrow.range(of: digits)
@@ -182,16 +164,13 @@ internal struct DurationText {
         let lengths = parts.map { Int32($0.utf16.count) }
         var offset = 0
         let storage = parts.flatMap { $0.utf16 }
-        let joined = storage.withUnsafeBufferPointer { buffer in
+        return storage.withUnsafeBufferPointer { buffer in
             let pointers: [UnsafePointer<UInt16>?] = lengths.map { length in
                 defer { offset += Int(length) }
                 return buffer.baseAddress?.advanced(by: offset)
             }
             return read { swift_ulistfmt_format(formatter, pointers, lengths, Int32(parts.count), $0, $1, &$2) }
         }
-        let keepsConjunctionHyphen = parts.count > 2 && (style == .full || style == .spellOut)
-        return language == "he" && !keepsConjunctionHyphen
-            ? joined?.replacingOccurrences(of: " ו-", with: " ו") : joined
     }
 
     private func read(_ fill: (UnsafeMutablePointer<UInt16>?, Int32, inout UErrorCode) -> Int32) -> String? {

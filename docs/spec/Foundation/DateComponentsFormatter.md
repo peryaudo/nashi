@@ -221,15 +221,14 @@ Class [C]
 The `names_*` and `phraseNames_*` goldens cover all seven units and six styles for
 `en_US`, `en_US_POSIX`, `fr_FR`, `de_DE`, and `ja_JP`. The language list probes record
 the four-unit lists in French, German and Japanese. The implementation uses the pinned ICU
-data (ADR-0041) for numbers, spell-out, unit patterns and list joining, with duration-specific
-adjustments where the recorded output differs.
+data (ADR-0041) for numbers, spell-out, unit patterns and list joining.
 
 Positional formatting uses the narrow ICU units list for the calendar labels and
 appends any clock with a space. Pinned ICU emits ` ו-` before a numeric final
-label in Hebrew, including in the narrow units list. The formatter removes the
-hyphen except in full and spell-out lists of three or more labels, as recorded
-by U38 and U40. `phrases_flags_he_IL` also records the unhyphenated pair inside a
-phrase.
+label in Hebrew, including in the narrow units list. The oracle omits the
+hyphen in the styles and list lengths recorded by U38 and U40.
+`phrases_flags_he_IL` also records the unhyphenated pair inside a phrase.
+Pinned ICU joining leaves these observed differences unresolved.
 
 Short uses the short ICU units list, as illustrated by the Spanish and Ukrainian
 three-field lists in `names_brief_languages_2` and `names_brief_languages_5`.
@@ -369,17 +368,22 @@ Date pair at the positional mask boundary. After the crash recorded below,
 `fromTo_positional_gap` keeps the same dates and fills the gap with minute.
 `fromTo_abbreviated_gap` keeps the original gapped mask in the abbreviated style.
 
-## Additional public probes awaiting oracle answers
+## Additional oracle sweeps
 
 - `names_brief_locale_inventory_*` and `names_short_locale_inventory_*` partition
   `NSLocale.availableLocaleIdentifiers` into 32 shards per style. Each records its
   identifier list, count list, and complete single-unit strings for all seven units.
   Counts include zero, every integer from 1 to 25, samples around 100 and 111,
-  and one and two million. This covers low-count and modulo-based integer plural
-  distinctions such as 2, 5, 11, 21 and 22, as well as million forms. The oracle
-  inventory defines the observed locale domain. A different runtime can advertise
-  a different inventory. The sweep does not enumerate arbitrary locale keywords,
-  and it does not assign plural category names to individual outputs.
+  and one and two million. The two inventories each record 1,040 identifiers,
+  including all 1,034 identifiers returned by the pinned ICU's
+  `uloc_getAvailable`. For example, the brief and short shard 00 goldens both
+  put a space in Afrikaans `1 j.` for one year. The outputs do not identify
+  plural categories or establish that each reachable category survives the
+  formatter's component bounds. Brief compaction still uses the ICU narrow
+  pattern rule described above. Short uses the pinned ICU short patterns.
+  Running the inventory on the target currently requires a shared input list
+  in the probes, because `NSLocale.availableLocaleIdentifiers` is absent from
+  the target API catalog.
 - `collapses_hebrew_month_day_*` covers every reference day of each month in
   Hebrew years 5782–5784. At each reference it records the elapsed day offsets
   from the reference to the first month boundary, the second boundary reached
@@ -388,9 +392,10 @@ Date pair at the positional mask boundary. After the crash recorded below,
   date's month length and both formatter settings at every calendar day through
   the later second boundary. These observations distinguish a closing window
   based on the end month's length from one based only on either boundary.
-- `collapses_year_hour_boundary_remainders` records both settings for 0–24 hours
-  after the first Gregorian year boundary and 0–24 hours before the second,
-  including the four remainders omitted by the three-hour sweep.
+- `collapses_year_hour_boundary_remainders` records collapse at offsets 0–2
+  and 22–24 hours after the first Gregorian year boundary. Offsets 3–21
+  retain the leading year. The collapsed and uncollapsed strings agree at
+  every sampled offset 0–24 hours before the second year boundary.
 - `collapses_sweep_month_day_calendar_*` and `collapses_sweep_year_day_calendar_*`
   record both formatter settings at daily intervals from the first boundary
   to the later of the two ways of calculating the second boundary. They cover
@@ -401,8 +406,13 @@ Date pair at the positional mask boundary. After the crash recorded below,
 
 ## Not probed
 
-- Brief and short multi-unit labels across the full locale inventory, arbitrary
-  locale keywords, and counts outside the sampled quantities.
+- Brief and short list separators and isolation across the pinned locale
+  inventory. Use pairs and lists of three or more labels, with final numeric
+  and numberless forms and input units whose labels fall back to another
+  script. Include the other text styles for the list comparison. For single
+  labels, identify the reachable integer plural categories for each locale
+  and unit after component bounds, and record witnesses for any categories
+  missing from the current sweeps. Arbitrary locale keywords remain open.
 - A general collapse rule over calendar, reference date, time zone and unit set. For
   month/day the implementation infers windows of one seventh and one fourteenth of the
   next month outside the Hebrew calendar. For Hebrew it uses the opening three
