@@ -1,0 +1,168 @@
+{
+  "probe": "Foundation/NSRegularExpression/e6_value_double_whole_distance_5e15",
+  "records": [
+    {
+      "key": "native_1_ulps_down_localized",
+      "kind": "value",
+      "value": "The value 4999999999999999 is invalid."
+    },
+    {
+      "key": "native_1_ulps_down_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 4999999999999999 is invalid.\" UserInfo={NSInvalidValue=4999999999999999}"
+    },
+    {
+      "key": "boxed_1_ulps_down_localized",
+      "kind": "value",
+      "value": "The value 4999999999999999 is invalid."
+    },
+    {
+      "key": "boxed_1_ulps_down_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 4999999999999999 is invalid.\" UserInfo={NSInvalidValue=4999999999999999}"
+    },
+    {
+      "key": "native_1_ulps_up_localized",
+      "kind": "value",
+      "value": "The value 5000000000000001 is invalid."
+    },
+    {
+      "key": "native_1_ulps_up_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 5000000000000001 is invalid.\" UserInfo={NSInvalidValue=5000000000000001}"
+    },
+    {
+      "key": "boxed_1_ulps_up_localized",
+      "kind": "value",
+      "value": "The value 5000000000000001 is invalid."
+    },
+    {
+      "key": "boxed_1_ulps_up_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 5000000000000001 is invalid.\" UserInfo={NSInvalidValue=5000000000000001}"
+    },
+    {
+      "key": "native_2_ulps_down_localized",
+      "kind": "value",
+      "value": "The value 4999999999999998 is invalid."
+    },
+    {
+      "key": "native_2_ulps_down_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 4999999999999998 is invalid.\" UserInfo={NSInvalidValue=4999999999999998}"
+    },
+    {
+      "key": "boxed_2_ulps_down_localized",
+      "kind": "value",
+      "value": "The value 4999999999999998 is invalid."
+    },
+    {
+      "key": "boxed_2_ulps_down_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 4999999999999998 is invalid.\" UserInfo={NSInvalidValue=4999999999999998}"
+    },
+    {
+      "key": "native_2_ulps_up_localized",
+      "kind": "value",
+      "value": "The value 5000000000000002 is invalid."
+    },
+    {
+      "key": "native_2_ulps_up_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 5000000000000002 is invalid.\" UserInfo={NSInvalidValue=5000000000000002}"
+    },
+    {
+      "key": "boxed_2_ulps_up_localized",
+      "kind": "value",
+      "value": "The value 5000000000000002 is invalid."
+    },
+    {
+      "key": "boxed_2_ulps_up_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 5000000000000002 is invalid.\" UserInfo={NSInvalidValue=5000000000000002}"
+    },
+    {
+      "key": "native_4_ulps_down_localized",
+      "kind": "value",
+      "value": "The value 4999999999999996 is invalid."
+    },
+    {
+      "key": "native_4_ulps_down_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 4999999999999996 is invalid.\" UserInfo={NSInvalidValue=4999999999999996}"
+    },
+    {
+      "key": "boxed_4_ulps_down_localized",
+      "kind": "value",
+      "value": "The value 4999999999999996 is invalid."
+    },
+    {
+      "key": "boxed_4_ulps_down_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 4999999999999996 is invalid.\" UserInfo={NSInvalidValue=4999999999999996}"
+    },
+    {
+      "key": "native_4_ulps_up_localized",
+      "kind": "value",
+      "value": "The value 5000000000000004 is invalid."
+    },
+    {
+      "key": "native_4_ulps_up_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 5000000000000004 is invalid.\" UserInfo={NSInvalidValue=5000000000000004}"
+    },
+    {
+      "key": "boxed_4_ulps_up_localized",
+      "kind": "value",
+      "value": "The value 5000000000000004 is invalid."
+    },
+    {
+      "key": "boxed_4_ulps_up_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 5000000000000004 is invalid.\" UserInfo={NSInvalidValue=5000000000000004}"
+    },
+    {
+      "key": "native_8_ulps_down_localized",
+      "kind": "value",
+      "value": "The value 4999999999999992 is invalid."
+    },
+    {
+      "key": "native_8_ulps_down_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 4999999999999992 is invalid.\" UserInfo={NSInvalidValue=4999999999999992}"
+    },
+    {
+      "key": "boxed_8_ulps_down_localized",
+      "kind": "value",
+      "value": "The value 4999999999999992 is invalid."
+    },
+    {
+      "key": "boxed_8_ulps_down_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 4999999999999992 is invalid.\" UserInfo={NSInvalidValue=4999999999999992}"
+    },
+    {
+      "key": "native_8_ulps_up_localized",
+      "kind": "value",
+      "value": "The value 5000000000000008 is invalid."
+    },
+    {
+      "key": "native_8_ulps_up_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 5000000000000008 is invalid.\" UserInfo={NSInvalidValue=5000000000000008}"
+    },
+    {
+      "key": "boxed_8_ulps_up_localized",
+      "kind": "value",
+      "value": "The value 5000000000000008 is invalid."
+    },
+    {
+      "key": "boxed_8_ulps_up_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 5000000000000008 is invalid.\" UserInfo={NSInvalidValue=5000000000000008}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3a5b946370e051700a77ac4155db39cebc2e0131458a67e2e0b0a67a1bfa4952"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSRegularExpression/h_override_replacement_string",
+  "records": [
+    {
+      "key": "replacing_result",
+      "kind": "value",
+      "value": "<call 1> and <call 2>, then <call 3>"
+    },
+    {
+      "key": "replacing_calls",
+      "kind": "value",
+      "value": ["location=0 length=5 offset=0 template=[$0] string=12345 and 6, then 78", "location=10 length=1 offset=0 template=[$0] string=12345 and 6, then 78", "location=18 length=2 offset=0 template=[$0] string=12345 and 6, then 78"]
+    },
+    {
+      "key": "in_place_count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "in_place_result",
+      "kind": "value",
+      "value": "<call 1> and <call 2>, then <call 3>"
+    },
+    {
+      "key": "in_place_calls",
+      "kind": "value",
+      "value": ["location=0 length=5 offset=0 template=[$0] string=12345 and 6, then 78", "location=10 length=1 offset=3 template=[$0] string=<call 1> and 6, then 78", "location=18 length=2 offset=10 template=[$0] string=<call 1> and <call 2>, then 78"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f0220f176a867f37541a182e605cead11637417ab720651011c58844897bc5f5"
+}

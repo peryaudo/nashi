@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSRegularExpression/k4_override_replacement_string",
+  "records": [
+    {
+      "key": "replacing_result",
+      "kind": "value",
+      "value": "x<1>y<2>z"
+    },
+    {
+      "key": "replacing_calls",
+      "kind": "value",
+      "value": ["location=1 length=2 offset=0 template=[$0] string=xaayaaaaz", "location=4 length=4 offset=0 template=[$0] string=xaayaaaaz"]
+    },
+    {
+      "key": "in_place_count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "in_place_result",
+      "kind": "value",
+      "value": "x<1>y<2>z"
+    },
+    {
+      "key": "in_place_calls",
+      "kind": "value",
+      "value": ["location=1 length=2 offset=0 template=[$0] string=xaayaaaaz", "location=4 length=4 offset=1 template=[$0] string=x<1>yaaaaz"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9bf97157c012fda2e93f0a9ea555e73dda1d335c8644f19512bd2a4a1788e07a"
+}
