@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/SortDescriptor/equality_key_path",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "order",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "algorithm",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "77086b41dd1ad505077d902c833ed65f5e4f0e60de1616979e5476e0d1f3dbb9"
+}

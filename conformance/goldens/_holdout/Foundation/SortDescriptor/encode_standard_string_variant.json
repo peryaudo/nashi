@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SortDescriptor/encode_standard_string_variant",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": ["{\"isLocalized\":false,\"options\":0,\"order\":true}", "{\"isLocalized\":true,\"options\":0,\"order\":true}", "{\"isLocalized\":true,\"options\":833,\"order\":true}", "{\"isLocalized\":false,\"options\":0,\"order\":false}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2eb33f9b14b8821224b5fea4279a36c8c7b02e4896f039d7385ef0a4cde706e2"
+}

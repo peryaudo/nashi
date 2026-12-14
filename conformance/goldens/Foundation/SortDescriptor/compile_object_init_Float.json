@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SortDescriptor/compile_object_init_Float",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ee725486f52dc0696f92d0091065bf336fe84319e80788a7a9eb32d06eb81fbb"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SortDescriptor/equality_key_path_default",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2dc050d1f49826cdfdbb92b5732de0ef5b0b2dce0f799bf6c66ccf96689abcc7"
+}

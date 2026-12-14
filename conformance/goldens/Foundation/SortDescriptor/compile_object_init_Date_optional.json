@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SortDescriptor/compile_object_init_Date_optional",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dc9da5b5af67f1ad05cc452c4c754b03d6d77237bb5852d75a70a27720e3d0ff"
+}

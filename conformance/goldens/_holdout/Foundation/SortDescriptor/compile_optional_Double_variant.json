@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SortDescriptor/compile_optional_Double_variant",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "96a57bace2c6e7fd3da3bf3810ec485e2931a5fc4db39ca09edb9de93090cabc"
+}

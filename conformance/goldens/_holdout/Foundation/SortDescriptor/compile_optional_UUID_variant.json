@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SortDescriptor/compile_optional_UUID_variant",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cfaec079b23030f064f924c8e20262fb234bab0f32a5a8f90acb87518967fddd"
+}

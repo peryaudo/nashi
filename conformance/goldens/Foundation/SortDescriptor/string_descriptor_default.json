@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SortDescriptor/string_descriptor_default",
+  "records": [
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["a1", "a2", "a10"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fc6547966bce0b6e18e7b001ec3ea3eba3e6f8ac0fbb2fce9e47c1cbbdc2e9fa"
+}

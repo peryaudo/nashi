@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SortDescriptor/sort_multiple",
+  "records": [
+    {
+      "key": "tags",
+      "kind": "value",
+      "value": [3, 4, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8c7f7a5197c1bb3e085411e1d2db82ba3fc456e05255252aae4644dbb24fa464"
+}

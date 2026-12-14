@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SortDescriptor/encode_object_string",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": ["{\"comparison\":{\"rawValue\":1,\"stringComparator\":{\"isLocalized\":true,\"options\":0,\"order\":true}},\"keyString\":\"text\",\"order\":true}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "92c156249748296bd74999d1a18532e0d183bd15e67aa7594a06e2706039bfbc"
+}

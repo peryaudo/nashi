@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SortDescriptor/encode_custom_string",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": ["{\"locale\":null,\"options\":1,\"order\":true}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "28135a58c3a82482cc0d006dbdee35550fdddd3dc36cb0575738cee562799842"
+}

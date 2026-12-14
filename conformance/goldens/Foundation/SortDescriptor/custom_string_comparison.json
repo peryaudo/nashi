@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SortDescriptor/custom_string_comparison",
+  "records": [
+    {
+      "key": "results",
+      "kind": "value",
+      "value": [-1, 1, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b5549a04b8fd44457ba0229ea26ea9a98b8100ed1abedd7241f4dd790a47a630"
+}

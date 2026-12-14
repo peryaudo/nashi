@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SortDescriptor/bridge_block_variant",
+  "records": [
+    {
+      "key": "accepted",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f6194b96f57322aecf267a89aefc734b0ecdb4866bdfe90d574c8905668fb2db"
+}

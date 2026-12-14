@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SortDescriptor/compile_optional_UInt_variant",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d3a3af375bc544f61425de915b18583aa4551b9e96e1d1a182af72df18f25b92"
+}

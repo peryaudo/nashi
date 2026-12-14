@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SortDescriptor/custom_key_path_order",
+  "records": [
+    {
+      "key": "results",
+      "kind": "value",
+      "value": [1, -1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0e4cacf44c8869add6291edf3c8f71d07d02ebab6a49abeed69a5d51118e7f93"
+}

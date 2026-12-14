@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SortDescriptor/encode_generic_variant",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": ["invalidValue"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c6284a55a38b9cbebf0c4ec6a5563958825b8e136292927f899282a30d1f00a1"
+}

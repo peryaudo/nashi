@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/SortDescriptor/descriptor_reverse_order_string",
+  "records": [
+    {
+      "key": "reverse",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "result",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a51dd7cd9d43abdda3d0c3392ca8b01e37a3589dbfe7201bbc786ae352313599"
+}

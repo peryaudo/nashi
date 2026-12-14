@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SortDescriptor/tie_compare_variant",
+  "records": [
+    {
+      "key": "results",
+      "kind": "value",
+      "value": [-1, 0, -1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fa5edcd6b7af9f2ce5c39ab40da78d4ecba7e412655ab5799b2afbc295d458d1"
+}

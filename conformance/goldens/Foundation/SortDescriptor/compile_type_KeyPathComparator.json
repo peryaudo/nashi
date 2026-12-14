@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SortDescriptor/compile_type_KeyPathComparator",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "219e9c72e342356750db42a090f215ca0c69598d05ba4acf2374c578ac620b21"
+}

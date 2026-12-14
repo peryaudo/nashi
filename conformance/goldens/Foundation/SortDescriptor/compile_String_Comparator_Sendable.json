@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SortDescriptor/compile_String_Comparator_Sendable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5a7f0916fa53c9062b3af2b7db23511d0757e79396bdd021eb390e3ff41c05a7"
+}

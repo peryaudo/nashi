@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SortDescriptor/compile_orderedDescending",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "990bd0c2e3ddf7d5d259065a3db82226d731a57db9d79710fffb95fcfad98d17"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SortDescriptor/compile_descriptor_NSObject_optional_string_order",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cbf3841b514421942d0e7d798fd06422c8763fe01e57510e758dbf1e98e7161b"
+}

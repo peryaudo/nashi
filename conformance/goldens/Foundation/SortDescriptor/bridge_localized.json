@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/SortDescriptor/bridge_localized",
+  "records": [
+    {
+      "key": "accepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "forward",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "directions",
+      "kind": "value",
+      "value": [1, -1]
+    },
+    {
+      "key": "sorted",
+      "kind": "value",
+      "value": ["a10", "a2"]
+    },
+    {
+      "key": "has_key_path",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "has_string_comparator",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "78ad1cc4be70c087e6d0fc75294459ae12dfc7379d8a569548794d1bdec00133"
+}

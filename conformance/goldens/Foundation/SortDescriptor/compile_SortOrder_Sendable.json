@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SortDescriptor/compile_SortOrder_Sendable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "27b4af81d012a7fb26650e316a19ef028630f17b7072cc589664360fda420b64"
+}

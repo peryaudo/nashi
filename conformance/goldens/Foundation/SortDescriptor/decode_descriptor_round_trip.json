@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/SortDescriptor/decode_descriptor_round_trip",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "result",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2250ed16af60d05e7b53ebbcdc60acf16ab4d7b7f1dcde9e72f5dcc4a6263e58"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SortDescriptor/bridge_nil_key_variant",
+  "records": [
+    {
+      "key": "accepted",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e6ae571a58aacda6876dbab3f015a274d3c3d5f457a359531f83ef62fc06ea8f"
+}

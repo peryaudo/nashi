@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SortDescriptor/compile_orderedSame",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "08ffed376d931246fa841fb4bfdc88701d60a2eedf1dcd46275b04c75ebe6f63"
+}

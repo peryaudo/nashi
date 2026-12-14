@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SortDescriptor/decode_reject_order",
+  "records": [
+    {
+      "key": "decode",
+      "kind": "value",
+      "value": "typeMismatch"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e5d160d4f0865b6b2915466273d288e5cd30e54d5f1afce2d1df28fc6f32fa95"
+}

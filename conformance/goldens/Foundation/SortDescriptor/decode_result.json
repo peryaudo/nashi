@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SortDescriptor/decode_result",
+  "records": [
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": [-1, 0, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dac950576209820e28a54d16e8257c644e54cd57882ea56bb66ee33139243127"
+}

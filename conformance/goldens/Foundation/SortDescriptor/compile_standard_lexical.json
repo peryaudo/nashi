@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SortDescriptor/compile_standard_lexical",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e7aa8e647d25e1f6967c6ab55e7eeb889d82a89eb0260bc92ab5779cd95d6e7b"
+}

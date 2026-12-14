@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SortDescriptor/compile_string_options",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "97a0b3c27879afebbbc3cd6254bbf230961d13fb55b6594270b8d39fd6622f4a"
+}

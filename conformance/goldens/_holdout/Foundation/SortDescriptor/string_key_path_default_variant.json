@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SortDescriptor/string_key_path_default_variant",
+  "records": [
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["p3", "p11", "p21"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0e157a935165adced538a45c7e2ca867cbe684b747cfb92f1f419c84199a4566"
+}

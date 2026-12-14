@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SortDescriptor/sort_single",
+  "records": [
+    {
+      "key": "tags",
+      "kind": "value",
+      "value": [3, 2, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ed117f9a9aec09206b2f368681ef9ba3ac92c06a38496825ae8c12a0ef42e6a2"
+}

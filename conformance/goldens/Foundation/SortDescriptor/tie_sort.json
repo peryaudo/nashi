@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SortDescriptor/tie_sort",
+  "records": [
+    {
+      "key": "tags",
+      "kind": "value",
+      "value": [3, 2, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "51af7bdc1ac34287ebc4e2d0a24970036c699fe369010930d7b5c32c1e114cfa"
+}

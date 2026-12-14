@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SortDescriptor/compile_standard_localized",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d9151b0e903d90f486f51b75cbb4557e232e01390d5d767799ed488dea7fc231"
+}

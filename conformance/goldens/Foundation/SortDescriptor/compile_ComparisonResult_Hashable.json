@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SortDescriptor/compile_ComparisonResult_Hashable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "31cbb9cf4112ff31e9e5a73a74042474f2b2a6afbd16077dd004fcd2239c1054"
+}

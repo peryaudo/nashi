@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SortDescriptor/compile_reverse",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3909c5b37fe05af766c50a23f2f33932bc411d2388d19494044229d0b67c77f0"
+}

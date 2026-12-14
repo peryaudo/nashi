@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SortDescriptor/decode_order",
+  "records": [
+    {
+      "key": "forward",
+      "kind": "value",
+      "value": [true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "221c39da9bf309f33178d780b2aa54ceecb97a620462cf93f5d31b17e2846001"
+}

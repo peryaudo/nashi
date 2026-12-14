@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SortDescriptor/optional_descriptor_string_values",
+  "records": [
+    {
+      "key": "results",
+      "kind": "value",
+      "value": [1, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f526554b40b7086490464252513b14d2a2b27621fc4e1b22c539ece5439f1bec"
+}

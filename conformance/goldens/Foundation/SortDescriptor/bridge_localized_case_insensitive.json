@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SortDescriptor/bridge_localized_case_insensitive",
+  "records": [
+    {
+      "key": "accepted",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7f9609168084a5b4ced8ae228a5082cf755bdf77edeb8a61ce5afeacad9b6d2c"
+}

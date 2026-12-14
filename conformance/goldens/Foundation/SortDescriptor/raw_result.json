@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SortDescriptor/raw_result",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": [-1, 0, 1, 2, -9223372036854775808, 9223372036854775807]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "783d5fe0d8fe0116f22bf746546fd1673f13ad4cc984f60f2b41d1c3bace805e"
+}

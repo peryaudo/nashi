@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/SortDescriptor/nil_descriptor_optional",
+  "records": [
+    {
+      "key": "forward",
+      "kind": "value",
+      "value": [-1, 1, 0]
+    },
+    {
+      "key": "reverse",
+      "kind": "value",
+      "value": [1, -1, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9e73d63fda7de09b32648dfaa8f99609738e296050e8ea045cea323d7035902c"
+}

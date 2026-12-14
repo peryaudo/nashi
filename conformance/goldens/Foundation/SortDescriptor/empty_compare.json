@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SortDescriptor/empty_compare",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cc75da501fa598159934f4bb2a7f032491106096705f42291669cc3c4b005368"
+}

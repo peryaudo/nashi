@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SortDescriptor/string_localized_standard",
+  "records": [
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["a1", "a2", "a10"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "da7e11ddb215d86d1664bab1bc4d7adb6c275230f6048f4ecf8f2ffd1381ee4a"
+}

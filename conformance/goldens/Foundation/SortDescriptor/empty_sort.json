@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SortDescriptor/empty_sort",
+  "records": [
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": [3, 1, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c335211f689cb0f42103ffef260dc7cf7cb567e725d4176ae14bc3d453d076fd"
+}

@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/SortDescriptor/bridge_compare_variant",
+  "records": [
+    {
+      "key": "accepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "forward",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "directions",
+      "kind": "value",
+      "value": [1, -1]
+    },
+    {
+      "key": "sorted",
+      "kind": "value",
+      "value": ["p2", "p11"]
+    },
+    {
+      "key": "has_key_path",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "has_string_comparator",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f81099ab56a7494431744bcbea2a7c4007d45c4400a9990d285306a9ed32e303"
+}

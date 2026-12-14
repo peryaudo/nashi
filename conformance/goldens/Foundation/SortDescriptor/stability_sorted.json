@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SortDescriptor/stability_sorted",
+  "records": [
+    {
+      "key": "tags",
+      "kind": "value",
+      "value": [0, 3, 6, 9, 12, 15, 18, 21, 24, 27, 30, 33, 36, 39, 42, 1, 4, 7, 10, 13, 16, 19, 22, 25, 28, 31, 34, 37, 40, 2, 5, 8, 11, 14, 17, 20, 23, 26, 29, 32, 35, 38, 41]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6b018ff2d101410c97f491df382e63c9959acb200cd3bcbb1c29f7c6b7f60f3c"
+}

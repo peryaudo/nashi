@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/SortDescriptor/mutate_descriptor_value",
+  "records": [
+    {
+      "key": "results",
+      "kind": "value",
+      "value": [-1, -1]
+    },
+    {
+      "key": "reverse",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2f72480771f8d5f698c0d6dfaf512703026d187b774b2398c5211938aa034eca"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SortDescriptor/string_lexical",
+  "records": [
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["a1", "a10", "a2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "41a16c202ec1a9c92d26104f03dea1bcf6988c6d876267499bfb3c26788b0eec"
+}

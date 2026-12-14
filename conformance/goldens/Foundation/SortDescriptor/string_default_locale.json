@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/SortDescriptor/string_default_locale",
+  "records": [
+    {
+      "key": "lexical_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "localized_matches_current",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "options_matches_current",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "standard_options",
+      "kind": "value",
+      "value": 833
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6029183a3474175682dbc0546e28072ff75d0ca2581189ef54e235ffcd0ebe24"
+}

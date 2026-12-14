@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SortDescriptor/comparable_nan",
+  "records": [
+    {
+      "key": "results",
+      "kind": "value",
+      "value": [0, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b8694dfef008023d8d138f839de30a67755af24d668c567cce95070db6dda82d"
+}

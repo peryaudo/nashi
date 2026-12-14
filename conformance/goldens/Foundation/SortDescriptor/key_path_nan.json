@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SortDescriptor/key_path_nan",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": ["3.0", "nan", "1.0", "2.0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5c92f460d1c931c3e53724f47e14f36e7567f1fc00250f8914622cc8735f6020"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SortDescriptor/encode_result",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": ["-1", "0", "1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "27129bf44ff1f168a21dbbc025257536d72276d594abe5bf7c224ebc53a11562"
+}

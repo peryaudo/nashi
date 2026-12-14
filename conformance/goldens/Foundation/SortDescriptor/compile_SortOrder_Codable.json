@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SortDescriptor/compile_SortOrder_Codable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ec450a1e3540cd77d76fe7b3298071ce18f464130ed9ff2dd44aeb109c80dc38"
+}

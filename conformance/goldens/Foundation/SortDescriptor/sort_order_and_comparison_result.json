@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/SortDescriptor/sort_order_and_comparison_result",
+  "records": [
+    {
+      "key": "forward",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "reverse",
+      "kind": "value",
+      "value": [true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "791ae521be330fa4a96d0e6a893aef83f7e3ddecfa0f792f3e24e0fe5f4515d2"
+}

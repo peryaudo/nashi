@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/SortDescriptor/properties_string",
+  "records": [
+    {
+      "key": "key_path_absent",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "key_path_matches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "string_comparator_absent",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "localized_forward",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bbeb27776616b9f6fd49b60c981c193f5a38faa940829c557c33dcc7391cefd0"
+}

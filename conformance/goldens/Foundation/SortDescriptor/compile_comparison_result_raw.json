@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SortDescriptor/compile_comparison_result_raw",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "75202d3257573dd5a047a7074718e15d51a39401826fe48aaa31b88ac8e06eb4"
+}

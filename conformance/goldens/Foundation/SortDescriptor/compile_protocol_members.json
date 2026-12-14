@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SortDescriptor/compile_protocol_members",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fdafd16a9dcd1cd276995107fb293a4f87d0c59620f4ef2417f9a0e5aa12b472"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SortDescriptor/compile_forward",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "069e20823938eb721eb5e6966456d4a123c3dedd805313d4eeb2722e32b77f82"
+}

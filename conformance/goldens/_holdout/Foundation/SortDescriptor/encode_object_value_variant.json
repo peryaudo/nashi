@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SortDescriptor/encode_object_value_variant",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": ["{\"comparison\":{\"rawValue\":0},\"keyString\":\"key\",\"order\":false}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3b3e7229edf84562d712ee320617b8a6d567b0e000c7111ad8be13bfb98a2823"
+}

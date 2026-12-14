@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SortDescriptor/compile_standard_init_order",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c66e6159ebb3ba0783e1bd3ca31e6da5a3137607291dc8b2c2145c3b82842efd"
+}

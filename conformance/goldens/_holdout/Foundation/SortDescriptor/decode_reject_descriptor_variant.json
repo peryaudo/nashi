@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SortDescriptor/decode_reject_descriptor_variant",
+  "records": [
+    {
+      "key": "decode",
+      "kind": "value",
+      "value": "dataCorrupted"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "237ab95e0ec2294b5e28e8eb0a5ea31202659cadb923c71dd861fccd53bcd45b"
+}
