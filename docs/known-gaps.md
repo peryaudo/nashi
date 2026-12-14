@@ -446,15 +446,18 @@ can acquire it first. The simulator golden records `returned` followed by
   runtime with the Swift names `URLCredential` and `URLProtectionSpace`. Their identity,
   equality and `NSStringFromClass` records match. The area judge passes
   `e_copy_credential_class` and `e_copy_space_class`, which record those three values.
-- 2026-12-14 `Foundation/URLCredential`: Simulator runs disagreed on captures
-  of challenges with a response or multiple error user-info entries. Those
-  unstable probes were discarded. Encoding a challenge with a response, more
-  than one error user-info entry, or an unsupported user-info value traps.
-  Single entries support strings, numeric scalars, URLs and an underlying
-  error with empty user info. `a_challenge_with_response_error`,
-  `a_restore_challenge_all_members`, `a_restore_challenge_response_only` and
-  `a_restore_challenge_error_user_info_two_strings` require stable oracle
-  observations of those layouts.
+- 2026-12-14 `Foundation/URLCredential`: Simulator runs disagreed on the keyed
+  XML captures of a challenge with a failure response (alone, and with a
+  proposed credential and an error) and of an error whose `userInfo` has two
+  entries; those captures are quarantined with no golden. Their layout is
+  taken from probes that record, through a probe-defined coder, the keys,
+  value kinds and order of the calls `encode(with:)` makes
+  (`docs/spec/Foundation/URLCredential.md`, U-R1). Until those probes have
+  goldens, the implementation may trap when encoding these cases; no such
+  trap is allowed once the area lands. If the simulator refuses a coder that
+  is not a keyed archiver (U-R2), the archive layout of these cases is not
+  observable and Nashi's layout is its own, required only to restore what it
+  archived.
 
 
 ## ObjC runtime (`ThirdParty/objc4`, the ELF port)

@@ -312,6 +312,41 @@ Unspecified: confirm with a probe. Each item names the inputs and the answers a 
   challenge whose sender is the probe's object (not `NSCoding`): archive made or error thrown
   (record the `NSError` domain and code only).
 
+### R: what `encode(with:)` asks of a coder
+
+Where the oracle's runs of a keyed-archive capture disagree (three runs of the quarantined
+captures did not agree: a challenge with a failure response alone, one with a response, a proposed
+credential and an error, and an error whose `userInfo` has two entries), the capture has no golden
+and gives no layout. In its place a probe defines its own `NSCoder` subclass that answers `true`
+to `allowsKeyedCoding` and `requiresSecureCoding` as stated per probe, overrides every keyed
+encoding method (`encode(_:forKey:)` for objects, `Bool`, `Int`, `Int32`, `Int64`, `Float`,
+`Double`, `encodeConditionalObject(_:forKey:)`, `encodeBytes(_:length:forKey:)`) and the
+sequential `encode(_:)`/`encodeValue(ofObjCType:at:)`, and appends one line per call: the method,
+the key, and the kind of value (the dynamic class name for an object through
+`NSStringFromClass`, never Swift's reflected name, or the scalar written out). The probe calls
+`encode(with:)` of the challenge directly with that coder and records the lines in call order.
+When an object passed to the coder is itself `NSCoding`, the probe's coder calls its
+`encode(with:)` with a nested instance of the same recorder and records those lines indented
+under the key, so the error, its `userInfo` and the response are traversed too. A subclass that
+supports keys must override `allowsKeyedCoding` and the keyed methods (`docs/spec/Foundation/NSCoding.md`
+D4, D5, from https://developer.apple.com/documentation/foundation/nscoder and
+https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/Archiving/Articles/subclassing.html).
+
+- U-R1. For each of the three unstable cases, and for the stable challenge captures as a check
+  that the recorder agrees with the keyed XML goldens: the ordered list of (method, key, value
+  kind) lines `encode(with:)` produces. Two answers are told apart per case: the same list on
+  every run (a golden), or runs that differ (the order of a dictionary's entries is not fixed).
+  For the two-entry `userInfo`, record the entries' keys sorted alongside the raw order, so the
+  sorted record is stable even if the raw order is not.
+- U-R2. Whether the simulator accepts the probe's coder at all: `encode(with:)` returns and the
+  lines are recorded; or the process ends (a precondition that the coder is an `NSKeyedArchiver`);
+  or a method the probe did not override is called (recorded by a line from the base
+  implementation hook, the probe's `encodeValue(ofObjCType:at:)` override). If the process ends,
+  that probe is the bounding probe, and the layout of these cases on Nashi is its own (below).
+- U-R3. Restore: a challenge of each unstable case archived with `NSKeyedArchiver` and restored
+  with `NSKeyedUnarchiver` in one run (no bytes recorded): each property of the result as in U-A3,
+  the `userInfo` entries sorted by key, the response's status and URL.
+
 ## Ended the process
 
 No process termination was observed in the public goldens. Archiving a challenge with a
@@ -512,14 +547,19 @@ Probe IDs below are relative to `Foundation/URLCredential`.
 ## Not probed
 
 - Stable full XML for multiple error user-info entries and for challenges
-  carrying a response remains unavailable. The area judge reported
+  carrying a response remains unavailable: three oracle runs of
   `a_capture_xml_challenge_error_two_short_strings`,
-  `a_capture_xml_challenge_http_401_only`, and
-  `a_capture_xml_challenge_http_401_with_credential_and_error` quarantined.
-  Capture the keyed XML for a
-  minimal HTTP 401 alone and with a proposed credential and error, and for
-  two distinct error user-info keys with equal string values. Record the
-  traversal order and shared objects. Nashi traps when encoding these cases.
+  `a_capture_xml_challenge_http_401_only` and
+  `a_capture_xml_challenge_http_401_with_credential_and_error` did not agree,
+  and they are quarantined with no golden. Those captures stay as they are;
+  the recorded coder calls of U-R1 stand in for them. Until a golden of U-R1
+  exists, which keys these cases encode, in which order, and which values are
+  one shared object is not known from the oracle. Whatever the answer, encoding
+  these cases must not end the process on Nashi, and an archive Nashi makes of
+  them must restore what was archived (U-R3). If U-R2 shows that the simulator
+  refuses a coder that is not a keyed archiver, the keyed layout of these cases
+  is not observable and Nashi's layout is its own, named as such in
+  `docs/known-gaps.md`.
 - Decoding a challenge with a URL or underlying error in user info. Restore
   the two captured archives and record the value type and absolute URL or
   nested error domain, code and user info. A nested error with nonempty user
