@@ -200,7 +200,7 @@ English (`environment_language`).
   the next unit before the exact radix boundary. `rounding_half_mega`, `rounding_half_giga`
   and `rounding_half_nonadaptive` show ties away from zero. `negative_counts_*`, `int64_min`,
   `int64_min_plus_one` and `class_method_int64_extremes` show signed magnitude formatting
-  through the signed 64-bit endpoints. In `allowed_useKB`, binary formatting of
+  through the signed 64-bit endpoints with automatic unit selection. In `allowed_useKB`, binary formatting of
   `Int64.max` gives 9,007,199,254,740,991 KB.
 - U9–U13. `allowed_use*` and `allowed_combo_*` show the largest eligible unit or the
   smallest allowed unit below its threshold. `allowed_small_below_unit` shows signed rounded
@@ -210,7 +210,7 @@ English (`environment_language`).
   unit, including bytes for defaults. The word form can name a unit outside the mask.
 - U14. `adaptive_*_pad_*` shows adaptive precision of 0 digits for bytes and KB, 1 for MB,
   and 2 from GB upward, with trailing zeros when requested. The nonadaptive results for
-  values at or above one use two digits below 10, one below 100, and none above that.
+  values at or above one use two digits below 10, one below 100, and none from 100 upward.
 - U16–U23. `count_excluded*` shows the unit alone and `unit_excluded*` the number alone,
   including at zero. Contrary to the documented empty result, `parts_both_excluded` and
   `parts_both_excluded_actual_bytes` show full output when both flags are false. The
@@ -256,24 +256,29 @@ English (`environment_language`).
   `binary_limit_larger_units`, the sampled positive MB and GB results round to one
   and two fractional digits respectively, including carries to the next whole value.
 
-## Open at the signed limits
+## Binary rounding at large counts
 
-The goldens above do not locate where binary KB output stops matching the results for ordinary
-counts, or why the sampled negative counts near `Int64.min` print as positive. These public
-probes ask; they have no golden yet, so the memo states no answer for them.
-
-- `binary_limit_kb_halves_positive` and `binary_limit_kb_halves_negative`: counts one byte
-  below, at and above a half-KB step, and just short of a whole KB, above an even and an odd KB
-  count at magnitudes from `2^30` KB to `2^51` KB.
-- `binary_limit_kb_quarter_positive` and `binary_limit_kb_quarter_negative`: whole and half KB
-  steps around a magnitude of `2^52` KB.
-- `binary_limit_kb_far_positive` and `binary_limit_kb_far_negative`: offsets from several KB
-  up to `2^61` bytes inward from each signed endpoint.
-- `binary_limit_mb_nonadaptive_positive`, `binary_limit_mb_nonadaptive_negative`,
-  `binary_limit_mb_quarter_positive` and `binary_limit_mb_quarter_negative`: the same regions
-  in nonadaptive MB, to tell a limit on whole-unit rounding from behavior of KB alone.
+- `binary_limit_kb_halves_positive` and `binary_limit_kb_halves_negative` show
+  rounding away from zero at the sampled half steps from 2^30 through 2^49 KB.
+  One byte below the half step also rounds away from zero in the samples from
+  2^43 through 2^49 KB, where conversion to a double can erase that difference.
+- From the samples at 2^51 KB through the signed endpoints, positive results
+  match the exact integer quotient. Negative results match dividing the unsigned
+  bit pattern by 1024 and then converting that quotient to a double. This also
+  accounts for the repeated positive output in `binary_limit_kb_negative`.
+  See `binary_limit_kb_halves_*`, `binary_limit_kb_quarter_*`,
+  `binary_limit_kb_far_*`, and `binary_limit_kb_positive`.
+- The sampled nonadaptive MB results around 2^62 bytes and near the signed
+  endpoints retain their signs and match rounding the scaled double to the
+  nearest whole MB with ties away from zero. See `binary_limit_mb_quarter_*`
+  and `binary_limit_mb_nonadaptive_*`.
 
 ## Not probed
+
+- The exact transition to the integer quotient for binary KB. Try the counts
+  one byte below, at, and one byte above ±2^61 bytes with KB as the only allowed
+  unit. The implementation uses the point where double spacing reaches half
+  the unit as the transition.
 
 - Coding with an unkeyed coder or interoperability with keyed archives written by Apple
   Foundation. Try a round trip through an unkeyed coder and decoding a keyed archive

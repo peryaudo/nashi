@@ -214,13 +214,14 @@ open class ByteCountFormatter: Formatter {
             number = count
         } else if useBinary, digits == 0, case .integer(let bytes) = count.contents,
                   let step = UInt64(exactly: divisor) {
-            // Round in the signed byte domain before dividing by the binary unit.
-            // Keeping this integral also preserves the low bits near Int64.max.
-            let limit = bytes < 0 ? Int64.min.magnitude : Int64.max.magnitude
-            let rounded = min(bytes.magnitude + step / 2, limit) / step
-            number = rounded == 0 && bytes < 0
-                ? NSNumber(value: -0.0)
-                : NSNumber(value: bytes < 0 ? -Int64(rounded) : Int64(rounded))
+            // Once binary floating-point spacing reaches half a unit, the
+            // whole-unit path uses the integer quotient before formatting.
+            if value.ulp >= divisor / 2 {
+                let quotient = UInt64(bitPattern: bytes) / step
+                number = bytes < 0 ? NSNumber(value: Double(quotient)) : NSNumber(value: quotient)
+            } else {
+                number = NSNumber(value: scaled.rounded(.toNearestOrAwayFromZero))
+            }
         } else {
             number = NSNumber(value: scaled)
         }
