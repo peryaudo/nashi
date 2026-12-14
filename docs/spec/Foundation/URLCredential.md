@@ -471,17 +471,20 @@ Probe IDs below are relative to `Foundation/URLCredential`.
   (`a_restore_challenge_error_user_info_integer`,
   `a_restore_challenge_error_user_info_two_strings`).
 
+## Pending boolean and floating-point user-info observations
+
+The `a_capture_xml_challenge_error_user_info_boolean` and
+`a_capture_xml_challenge_error_user_info_floating_point` probes record full keyed
+XML for single entries with `true` and `1.5`, respectively. The corresponding
+`a_restore_challenge_error_user_info_*` probes record restored user info as JSON
+to distinguish a boolean, a number, a string, or an absent entry.
+
 ## Not probed
 
 - Stable full XML for multiple error user-info entries and for challenges
   carrying a response. The simulator runs disagreed, and the unstable probes
   were discarded. Nashi orders user-info entries by key and uses its earlier
   keyed representation for a challenge with a response.
-- The version 3 representation for boolean and floating-point user-info
-  values. Record full XML and restored user info for one entry with `true`
-  and one with `1.5` in separate challenges. Nashi uses its earlier keyed
-  representation for values other than strings and integers representable as
-  `Int`.
 - Whether `.permanent` or `.synchronizable` puts the credential in the keychain at creation:
   would need reading the keychain or `URLCredentialStorage`, which this area does not cover;
   settled by a probe of `URLCredentialStorage.shared.credentials(for:)` after making such a
