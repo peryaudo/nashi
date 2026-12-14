@@ -785,18 +785,28 @@ written as one depends on A2's history; the W probes therefore build every multi
   orders and show which value goes with each key. For every `w16_key_order_*` case, three oracle
   runs did not agree, and the probes were quarantined. These runs establish no stable order.
 
-### W12 class admission pending oracle observation
+### W12 secure root class admission
 
-The original W12 read of an immutable root passes the mutable metatype through a
-base-typed argument. The target uses the static generic result type for class admission
-in that convenience method and the explicit list in the class-list method ([NSC], D8).
-The new probes read an immutable attributed string into a statically mutable result
-and with an explicit mutable-only class list. They also read an immutable array through
-all three forms. Decoded class, equality, and error domain and code distinguish whether
-the results follow a general difference between the two APIs or depend on the archived class.
+Both immutable roots, NSAttributedString and NSArray, decode unchanged when the
+class-list convenience method lists only their mutable counterpart. A single-class
+read with a base-typed argument carrying the mutable metatype likewise returns the
+original immutable class. When the requested result type is statically mutable,
+the single-class convenience method returns nil without throwing. See
+`w12_immutable_as_mutable`, `w12_attributed_mutable_only_list`,
+`w12_array_base_result`, `w12_array_mutable_only_list`,
+`w12_attributed_mutable_result` and `w12_array_mutable_result`.
+
+The target admits the observed immutable counterparts for these secure root
+convenience reads and keeps the stored class. The generic overload then casts the
+decoded object to its result type. This root admission is broader than the
+named-class check described in [NSC] D30. D8 describes the lower-level decoder.
 
 ### Not probed
 
+- Reverse admission for other mutable and immutable class pairs or for nested
+  values. Repeat the W12 class-list read with an immutable dictionary and
+  NSMutableDictionary, and read a container holding an immutable attributed string
+  with only its mutable counterpart named for members.
 - Unkeyed coding: iOS gives no public sequential archiver for a probe to pass, so a call of
   `encode(with:)` on a coder that does not allow keyed coding has no input. [SCF] ends the process
   there; nothing is known of iOS.
@@ -843,8 +853,8 @@ the results follow a general difference between the two APIs or depend on the ar
 ### Linux results
 
 `make conform FILTER=Foundation/NSAttributedString` reported
-`Foundation/NSAttributedString: public 421/425 PASS (4 QUARANTINED)` on the Nashi target.
-All 73 W1–W15 probes passed. The targeted `AttributedStringTests` also passed, including
+`Foundation/NSAttributedString: public 426/430 PASS (4 QUARANTINED)` on the Nashi target.
+All 78 W1–W15 probes passed, including the five additional W12 class-admission cases. The targeted `AttributedStringTests` also passed, including
 checks of a split high surrogate before and after a secure binary round trip and of a
 base-typed array class argument carrying the mutable metatype.
 
@@ -896,7 +906,7 @@ item (`u27`) means every probe whose name begins with it.
 What the probe files of the area hold; nothing here is a statement about Apple's behavior.
 
 - Public probes are in `conformance/probes/Foundation/NSAttributedString/`: 77 compile probes,
-  271 earlier behavior probes and 77 archiving probes, four of them quarantined. Behavior probe
+  271 earlier behavior probes and 82 archiving probes, four of them quarantined. Behavior probe
   names begin with the item
   they observe in lower case (`c1_`, `u27_`); the enumeration probes `e3_reverse_*` also
   observe U18 and `e3_default_joins_*` U19. By group: C (16), S (8), A (13), L (10), E (13),
