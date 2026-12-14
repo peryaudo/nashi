@@ -267,14 +267,21 @@ open class Bundle: NSObject {
     private static func directoryEntries(_ path: String) -> [String] {
         let names = (try? FileManager.default.contentsOfDirectory(atPath: path)) ?? []
         // Apple File System Reference: j_drec_hashed_key_t.
-        return names.map { (name: $0, hash: directoryHash($0)) }.sorted {
-            $0.hash == $1.hash ? $0.name.utf8.lexicographicallyPrecedes($1.name.utf8) : $0.hash < $1.hash
+        return names.map { name in
+            let decomposed = name.decomposedStringWithCanonicalMapping
+            return (name: name, decomposed: decomposed, hash: directoryHash(decomposed))
+        }.sorted {
+            if $0.hash != $1.hash { return $0.hash < $1.hash }
+            if !$0.decomposed.utf8.elementsEqual($1.decomposed.utf8) {
+                return $0.decomposed.utf8.lexicographicallyPrecedes($1.decomposed.utf8)
+            }
+            return $0.name.utf8.lexicographicallyPrecedes($1.name.utf8)
         }.map(\.name)
     }
 
     private static func directoryHash(_ name: String) -> UInt32 {
         var folded = String.UnicodeScalarView()
-        for scalar in name.decomposedStringWithCanonicalMapping.unicodeScalars {
+        for scalar in name.unicodeScalars {
             if let mapping = caseFolding(scalar.value) {
                 for value in mapping {
                     folded.append(Unicode.Scalar(value)!)
@@ -331,12 +338,20 @@ open class Bundle: NSObject {
     private func findResources(_ ext: String?, subpath: String?, language: SearchLanguage) -> [String] {
         let ext = Self.resourceExtension(ext)
         guard !ext.contains("/"), !ext.utf8.contains(0) else { return [] }
-        return searchDirectories(subpath, language: language, includeDevelopmentFallback: false).flatMap { directory in
-            Self.directoryEntries(directory).compactMap { name in
-                guard ext.isEmpty || name.hasSuffix("." + ext) else { return nil }
-                return Self.child(name, of: directory)
+        func matches(in directories: [String]) -> [String] {
+            directories.flatMap { directory in
+                Self.directoryEntries(directory).compactMap { name in
+                    guard ext.isEmpty || name.hasSuffix("." + ext) else { return nil }
+                    return Self.child(name, of: directory)
+                }
             }
         }
+
+        let directories = searchDirectories(subpath, language: language, includeDevelopmentFallback: false)
+        let resources = matches(in: directories)
+        guard resources.isEmpty, case .preferred = language else { return resources }
+        let fallback = searchDirectories(subpath, language: language, includeDevelopmentFallback: true)
+        return matches(in: Array(fallback.dropFirst(directories.count)))
     }
 
     private static func resourceURL(at path: String) -> URL {
@@ -482,13 +497,11 @@ open class Bundle: NSObject {
             }
             let preferredLanguage = Locale.Language(identifier: preference.original)
             if preference.region != nil, let parent = preferredLanguage.parent,
-               parent != Locale.Language(identifier: preference.language),
-               let regional = candidates.filter({
-                   guard $0.region != nil else { return false }
-                   let candidate = Locale.Language(identifier: $0.original)
-                   return candidate == parent || candidate.parent == parent
-               }).min(by: { $0.parts.lexicographicallyPrecedes($1.parts) }) {
-                return [regional.original] + [base].compactMap { $0 }
+               parent != Locale.Language(identifier: preference.language) {
+                let regional = candidates.filter { $0.region != nil }
+                let match = regional.first { Locale.Language(identifier: $0.original) == parent }
+                    ?? regional.first { Locale.Language(identifier: $0.original).parent == parent }
+                if let match { return [match.original] + [base].compactMap { $0 } }
             }
             if let scriptMatch = candidates.first(where: {
                 !$0.isGeneric && $0.region == nil && $0.script == preference.script

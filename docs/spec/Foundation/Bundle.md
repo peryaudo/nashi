@@ -520,14 +520,27 @@ Class forms (`in:` / `inDirectory:`):
   the uppercase `Z` name comes before the lowercase `a` name in both creation orders
   [G:resources_equal_key_case_order]. Raw UTF-8 order gives that result for this
   pair. Case-folded order would put the `a` name first.
+- A-R21 The equal-key pair beginning with composed `é` and `fö` is returned in that order
+  for both creation orders. Both returned names use decomposed UTF-8 bytes
+  [G:resources_equal_key_unicode_order]. This pair distinguishes decomposed ordering
+  from ordering by the original composed spellings.
+- A-R22 With English preferred, an English directory containing a `.dat` file and a French
+  development directory containing the only `.txt` file, preferred localizations remain
+  English. Both single and plural `.txt` lookups find the French file
+  [G:resources_development_fallback]. A-R17 records a plural lookup where earlier
+  search locations supply matches and the development copy is omitted.
 - A-N6 With available English variants `en-GB` and `en-NZ`, preference `en-AU` yields
   `en-GB` even when the available array is reversed [G:preferred_region_tie].
+- A-N7 With available `es-PE` and `es-CO`, preference `es-EC` yields the first of
+  those two variants in each offered order [G:preferred_spanish_region_tie].
 
 Nashi models hashed directory entry ordering using the filename hash in [APFS].
 It canonically decomposes and case-folds filenames before taking the low 22 bits of
 CRC-32C over their little-endian UTF-32 representation. For equal hashes it compares
-the stored names by UTF-8 bytes. A-R19 and A-R20 record orders consistent with that
-tie-break for their ASCII filename pairs.
+canonical decompositions by case-preserving UTF-8 bytes. A-R19 through A-R21
+record orders consistent with that tie-break for their filename pairs. Nashi uses
+the original bytes to break any remaining ties between canonically equivalent
+Linux directory entries.
 
 ## Not probed
 
@@ -536,17 +549,7 @@ Every item is "Unspecified: confirm with a probe".
 - UIKit class bundle reuse. Compare the objects returned by two calls to
   `Bundle(for: UIView.self)` using identity.
 
-- Equal-key ordering for non-ASCII names. Compare two colliding filenames whose raw
-  UTF-8 order differs from their canonical decomposition order, in both creation orders.
-  `resources_equal_key_unicode_order` uses a composed `é` name and a composed `fö`
-  name with the same key (`0x156332`). Raw UTF-8 puts the `fö` name first and
-  canonical decomposition puts the `é` name first. It records the returned UTF-8 bytes.
 - Localized information and implicit resource and localization matching with French as the
   first user preference. The oracle configuration pins English.
-- Implicit plural lookup with a selected localization directory and a matching resource
-  only in the development localization. `resources_development_fallback` uses the
-  oracle's English preference and a French development region. It records the preferred
-  localizations and compares single and plural lookup for a French-only resource.
-- Regional tie-breaking beyond the English pair in A-N6. Compare other sets of sibling
-  locales with reversed available arrays. `preferred_spanish_region_tie` compares
-  `es-PE` and `es-CO` in both orders for the explicit preference `es-EC`.
+- Regional ordering beyond A-N6 and A-N7. Compare two sibling variants with their
+  parent also available and reverse the order of the offered variants.
