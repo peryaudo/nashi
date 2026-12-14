@@ -223,8 +223,16 @@ The `names_*` and `phraseNames_*` goldens cover all seven units and six styles f
 the four-unit lists in French, German and Japanese. The implementation uses the pinned ICU
 data (ADR-0041) for numbers, spell-out, unit patterns and list joining.
 
-Positional formatting uses the narrow ICU units list for the calendar labels and
-appends any clock with a space. Pinned ICU emits ` ו-` before a numeric final
+Positional formatting uses the narrow ICU units list for calendar labels and
+appends any clock with a space. Clock fields use the pinned ICU duration
+patterns. The `lists_locale_inventory_positional_*` goldens record a period
+separator in Danish and Finnish and a two-digit leading field in Afrikaans.
+For two calendar labels followed by a clock, the formatter uses the final
+separator from the multi-item list. The Bulgarian goldens record a comma
+between weeks and days before the clock, while the same two units without the
+clock use a conjunction.
+
+Pinned ICU emits ` ו-` before a numeric final
 label in Hebrew, including in the narrow units list. The oracle omits the
 hyphen in the styles and list lengths recorded by U38 and U40.
 `phrases_flags_he_IL` also records the unhyphenated pair inside a phrase.
@@ -410,6 +418,12 @@ Date pair at the positional mask boundary. After the crash recorded below,
   abbreviated, and positional cover lengths two through seven. The new
   brief and short shards cover lengths five through seven. Each length
   uses every consecutive mask of that size and records the complete text.
+  The abbreviated and full goldens record unisolated fallback labels in
+  Central Kurdish (`ckb`). The six style inventories record root-style labels
+  for Central Pomo (`cst`). The abbreviated and positional lists record a
+  space after the number in Italian year and week labels, and the abbreviated
+  lists record a period in the Marathi second label. The spell-out inventories
+  record English number words for both scripts of Shilha (`shi`).
   Contiguous masks keep the positional calls within the bounds described
   under “Ended the process.”
 - `collapses_hebrew_month_day_*` covers every reference day of each month in
@@ -546,6 +560,18 @@ retain both units, and the exact month boundaries retain `1mo` and
   produces it. Numbering-system overrides would
   distinguish number symbols from unit-label fallback, including the grouping
   separator for `fr_CH` and the Fulah regions.
+- The mixed positional list separators when dropping zeros leaves a gap
+  among the displayed calendar units. For example, use a Bulgarian calendar
+  with month through minute allowed, drop the middle zero, and compare a
+  nonzero month and day followed by a clock with the same two labels alone.
+- Spell-out across the count domain for locales whose observed words differ
+  from pinned ICU. The spell-out inventories record lunar day names at counts
+  one through three in Bengali, Kannada, Malayalam, Odia, Telugu, Punjabi
+  (Gurmukhi), and Urdu (`ur` and the `ur_Aran` variants). Include zero,
+  both halves of the lunar month, and counts beyond that month to establish
+  the applicable range. The Marathi inventory uses Marathi number words at
+  the same three counts. Include compound counts, magnitudes and negative
+  durations to establish how those words compose.
 - Moving archive bytes written on one platform to the other: a probe runs on one side and
   cannot read what the other side produced. U35 instead decodes, on both, an archive written
   by the probe with the keys and value types U30 recorded; its calendar entry is left out.
