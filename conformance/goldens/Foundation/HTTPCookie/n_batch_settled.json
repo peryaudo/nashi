@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/HTTPCookie/n_batch_settled",
+  "records": [
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "one",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "two",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "partial",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "partial_two",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "refused",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "afa1566df3ee194ee377d0a74103ebb80a120a99e9350b46b2a3249b20bfb691"
+}

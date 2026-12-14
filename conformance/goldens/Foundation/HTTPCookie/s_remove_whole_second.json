@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/HTTPCookie/s_remove_whole_second",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": ["delayed", "early", "late"]
+    },
+    {
+      "key": "above_boundary",
+      "kind": "value",
+      "value": ["delayed", "early", "late"]
+    },
+    {
+      "key": "at_boundary",
+      "kind": "value",
+      "value": ["delayed", "early"]
+    },
+    {
+      "key": "below_boundary",
+      "kind": "value",
+      "value": ["delayed", "early"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d23a24072b470cba2b154bb3e7e6404930c96fb7705415afc217a45ad25f1028"
+}
