@@ -1537,10 +1537,10 @@ the array class does not throw in `r4_unarchive_only_nsarray`. See
   (Q-items), so the probe records only the `Bool`. The oracle records true for equality,
   hash agreement, the class check and the selector check, and false for `isProxy()`, in
   `x10_protocol_members` and `x10_protocol_members_empty`. After the append,
-  `x10_protocol_mutable_add` records hash agreement and equality only with the updated
-  contents. Each case has a
-  holdout twin of other strings. Q2 and Q4 already reach `isEqual(_:)` and
-  `hash` through the class's own type.
+  `x10_protocol_mutable_add` records `hash_agrees: true`, `is_equal_new: true` and
+  `is_equal_old: false`. Hash agreement compares the protocol and class readings after
+  mutation. Each case has a holdout twin of other strings. Q2 and Q4 already reach
+  `isEqual(_:)` and `hash` through the class's own type.
 
 ## Boundaries and interactions of each symbol
 
