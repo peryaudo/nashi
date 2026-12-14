@@ -48,8 +48,8 @@ not claim to match Darwin, so this memo takes nothing from it.
 ### Oracle coverage
 
 The first simulator run recorded goldens for this area. The process-ending observation below
-comes from oracle request `001797287429849-cdb2d320`. The redirect-decline and task-cache
-repairs await a fresh run.
+comes from oracle request `001797287429849-cdb2d320`. The current goldens record the
+repaired redirect-decline and task-cache fixtures and the pre-invalidation boundary fixture.
 
 Public probes exercise raw enum domains, configuration defaults and copies, task creation,
 enumeration and lifecycle, completion handlers, async transfers, delegate delivery, invalidation,
@@ -103,13 +103,12 @@ area `Foundation/URLSession`. The type entries of `URLSession` and `URLSessionTa
   `cachedResponse(for:)` and `removeCachedResponse(for:)` that take a `URLSessionDataTask`
   (area `Foundation/URLCache`; their compile probes are already in that area).
 
-### Declaration choices the implementer must keep or settle
+### Declaration choices
 
 - Each delegate requirement that has an `async` alternative on its page is declared once, in the
   completion-handler form. On the simulator a conforming type may implement either form. Whether
   Nashi accepts and calls an `async` implementation is a known gap (`docs/known-gaps.md`).
-- Every enumeration lists its cases in the order of its documentation page. The pages give no raw
-  values, so the order in the source is no claim (U1).
+- The open enumerations preserve the case values and unnamed integers recorded in U1.
 
 ### Not in this area (recorded in `docs/known-gaps.md`)
 
@@ -234,9 +233,9 @@ S = session, T = task, C = configuration. Each item cites its page.
   `urlSession(_:didReceive:completionHandler:)` when the delegate implements it, and to the task
   method otherwise. Every other challenge goes only to the task method. [D-sdel, D-tdel]
 
-## Unspecified: confirm with a probe
+## Oracle answers
 
-Every item names the inputs that would settle it. Unless an item says otherwise, the inputs are a
+Every item describes its fixture and cites the public observations below. Unless an item says otherwise, the inputs are a
 `URLProtocol` subclass in `protocolClasses` of an ephemeral configuration. It answers a fixed
 custom-scheme URL with a fixed `HTTPURLResponse` and body, delivered through
 `URLProtocolClient` from `startLoading()`. A probe waits for callbacks with a bounded semaphore
@@ -340,6 +339,95 @@ or run-loop wait and prints what it observed in the order observed.
 - U27 `description` of a session, a configuration and a task. The format is not documented. The
   probe records only whether it begins with `<` and contains the class name.
 
+### Recorded observations
+
+Probe names below are under `Foundation/URLSession`.
+
+- U1. `responsedisposition_raw_values` records cancel, allow, becomeDownload and becomeStream
+  at 0 through 3. `authchallengedisposition_raw_values` records useCredential,
+  performDefaultHandling, cancelAuthenticationChallenge and rejectProtectionSpace at 0 through 3.
+  `delayedrequestdisposition_raw_values` records continueLoading, useNewRequest and cancel at 0
+  through 2. `state_raw_values` records running, suspended, canceling and completed at 0 through 3.
+  For each type its `_negative` and `_past_last` probes preserve the supplied raw value.
+- U2. `priority_constants` records 0.25, 0.5, 0.75 and a transfer size sentinel of -1.
+  `priority_above` and `priority_below` leave the initial priority unchanged on the out-of-range
+  assignments. `priority_zero` and `priority_one` accept the endpoints.
+- U3–U4. `configuration_default`, `configuration_ephemeral` and `configuration_background`
+  record expensive and constrained access enabled, ultra-constrained access disabled, classic
+  loading enabled, early data and DNSSEC disabled, and no connectivity wait or container identifier.
+  Launch events are true only for background configurations, narrowing C2's documented default.
+  Additional headers are nil and the default protocol list has five entries, contrary to the
+  empty defaults described in C2. These probes record the names `_NSURLHTTPProtocol`,
+  `_NSURLDataProtocol`, `_NSURLFTPProtocol`, `_NSURLFileProtocol` and `NSAboutURLProtocol`.
+  The target carries their class identities in configuration while loading through custom protocols.
+- U5. `configuration_default_identity`, `configuration_ephemeral_identity`,
+  `configuration_copy`, `configuration_mutable_copy`, `session_configuration_copy` and
+  `copy_identity` record independent configuration objects and identity copies of session and
+  task. The mutable-copy probe records the properties it explicitly changes.
+- U6–U7. `shared_identity` records a singleton with no delegate and a private serial queue.
+  `configuration_shared` records the same configuration values as `configuration_default`.
+  `delegate_one_chunk` and `delegate_supplied_queue` record synchronous creation on the
+  calling main thread. Transfer callbacks run off-main, and the supplied queue is visible through
+  `OperationQueue.current`. The default queue does not match `OperationQueue.current` in
+  the delegate, handler, enumeration, flush or reset probes. This differs from S3 as observed
+  through `OperationQueue.current`.
+- U8–U10. `cancel_before_resume`, `cancel_running`, `running_task_suspend` and
+  `suspend_before_resume` record completion in state 3 after cancellation, with a `URLError`
+  on the task in the two cancellation probes. `running_task_suspend` records 0 before
+  suspension, 1 immediately after suspension and resume, and 3 after cancellation. The
+  cancellation error has a URL, its string, and a localized-description key. Callback errors
+  additionally contain the failing and related
+  session-task keys. `task_identifiers` and `shared_identifier_scope` record independent
+  counters, beginning at 1 for configured sessions and advancing by 1 for shared tasks.
+- U11–U12. `delegate_one_chunk` and `delegate_three_chunks` each record create, response,
+  one combined data callback and completion. The states are suspended, suspended, running and
+  completed. `delegate_cache_allowed` inserts a cache decision before completion.
+  `delegate_cache_allowed_without_cache` and `delegate_cache_disallowed` omit it.
+  `handler_data`, `handler_upload` and `handler_download` record create and the handler,
+  followed by the session invalidation callback when the session is invalidated.
+- U13. `task_delegate_precedence` records completion only on the task delegate and the
+  remaining callbacks on the session delegate.
+- U14–U15. `invalidate_finish` and `invalidate_cancel` record invalidation after task
+  completion with nil invalidation error. The canceled task reports -999.
+  `task_before_invalidation` records the cancellation of an existing suspended task.
+  `shared_after_invalidation` records a successful transfer after shared-session invalidation.
+- U16. `data_disposition_cancel` records a response and cancellation, with final state 3.
+  `data_disposition_download` records the replacement's matching identifier, then write,
+  download and completion callbacks, with final state 3 on the original.
+- U17–U18. `handler_protocol_error`, `delegate_protocol_error` and `async_failure`
+  preserve the protocol's error domain, code and fixture key and add the two session-task
+  keys. The handler receives no response. `async_data`, `async_data_from_url`,
+  `async_upload` and `async_download` return the fixture bytes and an HTTP 201 response.
+  `async_cancel` throws a URL cancellation error, with the callback keys recorded in U10.
+- U19. `handler_response_identity` records a different object from the supplied response,
+  both in the handler and on the task. `handler_data` and `handler_no_length` record actual
+  received byte counts and expected counts of 3 and -1 respectively.
+- U20–U21. `request_headers` and `upload_protocol_request` record configuration headers on
+  the current and protocol requests, with original request headers winning clashes. The task
+  admission overload runs once and the protocol sees the same task. The upload places the data
+  in a stream, records zero sent and expected to send, and delivers no body progress callback.
+  `delegate_streamed_upload` records a body-stream request before the response.
+- U22. `delegate_download`, `handler_download`, and `data_disposition_download` record
+  a `.tmp` file containing the received body. `delegate_download` still sees the file after
+  the callback, unlike the converted task and the lifetime given in O4. `async_download`
+  finds the file after the async call returns.
+- U23. `redirect_follow` records a redirect delegate decision before the destination response.
+  Its original and current request paths differ. `redirect_decline` records the redirect
+  decision and the unchanged current path after passing nil.
+- U24. `task_enumeration_created`, `task_enumeration_running` and
+  `task_enumeration_completed` report 0, 1, and 0 active tasks respectively. The omitted
+  never-started task narrows S7.
+- U25. The `initial_data`, `initial_upload`, `initial_upload_stream`, `initial_download`
+  probes and their completion-handler variants record nil description, delegate, date, response
+  and error, priority 0.5, and client byte expectations of -1. Incremental delivery starts true
+  for non-download tasks without a handler and false otherwise.
+- U26–U27. `background_empty_identifier` returns an empty identifier.
+  `description_session` and `description_configuration` see an angle bracket prefix and the
+  class name, while `description_task` sees neither.
+- `task_cache_overloads` records cache misses through both task lookups and through the
+  request lookup after a store using a never-resumed custom-scheme task. It also records a miss
+  after removal.
+
 ### Ended the process
 
 - U14. On the pinned simulator, calling `dataTask(with:completionHandler:)` on a configured
@@ -354,6 +442,24 @@ or run-loop wait and prints what it observed in the order observed.
 
 Background transfers, connectivity waiting, the scheduling effect of `earliestBeginDate`,
 informational responses, challenges and resume data have compile coverage where applicable.
+The resume-data factories and challenge dispatch remain unimplemented. For each resume
+factory, pass empty data and a resume token produced by a canceled custom-protocol task.
+Record whether the factory returns a task, its initial state and request, and any error at
+completion. Record the delegate selected and the resulting task behavior for a protocol
+that sends and then cancels a public authentication challenge.
 The fixture suite exercises background configuration without starting a background session.
 The cancellation probes record error type, domain, code and keys. A localized description
 would depend on process language, so the probes do not record it.
+
+For the task-based cache overloads, the fixture combines a never-resumed task with a
+custom scheme. Separately try suspended and completed HTTP tasks served by a custom
+protocol and compare task and request lookups before and after a task-based store and remove.
+Test priority assignments of NaN and either infinity after setting a valid non-default value.
+Test delivery with protocol data chunks emitted from separate turns before sending a finish
+event, including a transfer paused and resumed between chunks. Record the task state before a
+new chunk arrives and inside its delegate callback, and record any protocol start and stop
+calls. For the async transfers accepting `delegate:`, give the task and session delegates
+overlapping and disjoint task methods. Record which callbacks run and their order relative
+to the async return. The failure goldens record the two session-task error key names without
+recording their value types. To settle their representation, record the types and their
+relationship to the failing task.

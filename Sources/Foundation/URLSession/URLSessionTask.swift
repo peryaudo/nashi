@@ -1,156 +1,168 @@
 // SPDX-License-Identifier: Apache-2.0
 // The declarations of the task classes for the area Foundation/URLSession
 // (docs/spec/Foundation/URLSession.md), from https://developer.apple.com/documentation/foundation/urlsessiontask,
-// its subclasses' pages and the pages of their members. URLSessionTask.State lists its cases in the
-// order of its documentation page; the raw values are not documented (memo, U-RAW).
+// its subclasses' pages and the pages of their members.
 
 import ObjectiveC
 import FoundationEssentials
-internal import NashiRuntime
+internal import Synchronization
 
-public var NSURLSessionTransferSizeUnknown: Int64 {
-    nashiUnimplemented("NSURLSessionTransferSizeUnknown")
-}
+public var NSURLSessionTransferSizeUnknown: Int64 { -1 }
 
 @objc(NSURLSessionTask)
 open class URLSessionTask: NSObject, NSCopying, @unchecked Sendable {
-    @objc(NSURLSessionTaskState)
-    public enum State: Int, Sendable, BitwiseCopyable {
-        case running
-        case suspended
-        case canceling
-        case completed
+    public typealias State = __NSURLSessionTaskState
+
+    public static var defaultPriority: Float { 0.5 }
+    public static var lowPriority: Float { 0.25 }
+    public static var highPriority: Float { 0.75 }
+
+    internal struct Status {
+        var currentRequest: URLRequest?
+        var response: URLResponse?
+        var delegate: (any URLSessionTaskDelegate)?
+        var received: Int64 = 0
+        var expectedToSend: Int64 = 0
+        var state: State = .suspended
+        var error: (any Error)?
+        var suspensionCount = 1
+        var started = false
+        var awaitingResponseDisposition = false
+        var clientExpectsToSend: Int64 = -1
+        var clientExpectsToReceive: Int64 = -1
+        var earliestBeginDate: Date?
+        var taskDescription: String?
+        var priority: Float = URLSessionTask.defaultPriority
+        var incremental = true
     }
 
-    public static var defaultPriority: Float {
-        nashiUnimplemented("URLSessionTask.defaultPriority")
-    }
+    internal let status = Mutex(Status())
+    internal var owner: URLSession?
+    internal var transfer: SessionTransfer?
 
-    public static var lowPriority: Float {
-        nashiUnimplemented("URLSessionTask.lowPriority")
-    }
+    open internal(set) var taskIdentifier = 0
+    open internal(set) var originalRequest: URLRequest?
+    open var currentRequest: URLRequest? { status.withLock { $0.currentRequest } }
+    open var response: URLResponse? { status.withLock { $0.response } }
+    open var countOfBytesReceived: Int64 { status.withLock { $0.received } }
+    open var countOfBytesSent: Int64 { 0 }
+    open var countOfBytesExpectedToSend: Int64 { status.withLock { $0.expectedToSend } }
+    open var countOfBytesExpectedToReceive: Int64 { response?.expectedContentLength ?? 0 }
+    open var state: State { status.withLock { $0.state } }
+    open var error: (any Error)? { status.withLock { $0.error } }
 
-    public static var highPriority: Float {
-        nashiUnimplemented("URLSessionTask.highPriority")
-    }
-
-    open var taskIdentifier: Int {
-        nashiUnimplemented("URLSessionTask.taskIdentifier")
-    }
-
-    open var originalRequest: URLRequest? {
-        nashiUnimplemented("URLSessionTask.originalRequest")
-    }
-
-    open var currentRequest: URLRequest? {
-        nashiUnimplemented("URLSessionTask.currentRequest")
-    }
-
-    open var response: URLResponse? {
-        nashiUnimplemented("URLSessionTask.response")
+    open var priority: Float {
+        get { status.withLock { $0.priority } }
+        set {
+            guard (0...1).contains(newValue) else { return }
+            status.withLock { $0.priority = newValue }
+        }
     }
 
     open var delegate: (any URLSessionTaskDelegate)? {
-        get { nashiUnimplemented("URLSessionTask.delegate") }
-        set { nashiUnimplemented("URLSessionTask.delegate") }
-    }
-
-    open var countOfBytesReceived: Int64 {
-        nashiUnimplemented("URLSessionTask.countOfBytesReceived")
-    }
-
-    open var countOfBytesSent: Int64 {
-        nashiUnimplemented("URLSessionTask.countOfBytesSent")
-    }
-
-    open var countOfBytesExpectedToSend: Int64 {
-        nashiUnimplemented("URLSessionTask.countOfBytesExpectedToSend")
-    }
-
-    open var countOfBytesExpectedToReceive: Int64 {
-        nashiUnimplemented("URLSessionTask.countOfBytesExpectedToReceive")
+        get { status.withLock { $0.delegate } }
+        set { status.withLock { $0.delegate = newValue } }
     }
 
     open var countOfBytesClientExpectsToSend: Int64 {
-        get { nashiUnimplemented("URLSessionTask.countOfBytesClientExpectsToSend") }
-        set { nashiUnimplemented("URLSessionTask.countOfBytesClientExpectsToSend") }
+        get { status.withLock { $0.clientExpectsToSend } }
+        set { status.withLock { $0.clientExpectsToSend = newValue } }
     }
 
     open var countOfBytesClientExpectsToReceive: Int64 {
-        get { nashiUnimplemented("URLSessionTask.countOfBytesClientExpectsToReceive") }
-        set { nashiUnimplemented("URLSessionTask.countOfBytesClientExpectsToReceive") }
+        get { status.withLock { $0.clientExpectsToReceive } }
+        set { status.withLock { $0.clientExpectsToReceive = newValue } }
     }
 
     open var earliestBeginDate: Date? {
-        get { nashiUnimplemented("URLSessionTask.earliestBeginDate") }
-        set { nashiUnimplemented("URLSessionTask.earliestBeginDate") }
+        get { status.withLock { $0.earliestBeginDate } }
+        set { status.withLock { $0.earliestBeginDate = newValue } }
     }
 
     open var taskDescription: String? {
-        get { nashiUnimplemented("URLSessionTask.taskDescription") }
-        set { nashiUnimplemented("URLSessionTask.taskDescription") }
-    }
-
-    open var state: URLSessionTask.State {
-        nashiUnimplemented("URLSessionTask.state")
-    }
-
-    open var error: (any Error)? {
-        nashiUnimplemented("URLSessionTask.error")
-    }
-
-    open var priority: Float {
-        get { nashiUnimplemented("URLSessionTask.priority") }
-        set { nashiUnimplemented("URLSessionTask.priority") }
+        get { status.withLock { $0.taskDescription } }
+        set { status.withLock { $0.taskDescription = newValue } }
     }
 
     open var prefersIncrementalDelivery: Bool {
-        get { nashiUnimplemented("URLSessionTask.prefersIncrementalDelivery") }
-        set { nashiUnimplemented("URLSessionTask.prefersIncrementalDelivery") }
+        get { status.withLock { $0.incremental } }
+        set { status.withLock { $0.incremental = newValue } }
     }
 
-    open func cancel() {
-        nashiUnimplemented("URLSessionTask.cancel()")
+    deinit {
+        if let owner { owner.work.async { owner.checkInvalidation() } }
     }
 
     open func resume() {
-        nashiUnimplemented("URLSessionTask.resume()")
+        guard let owner, let transfer else { return }
+        let shouldResume = status.withLock { value in
+            guard value.state == .suspended, value.suspensionCount > 0 else { return false }
+            value.suspensionCount -= 1
+            guard value.suspensionCount == 0 else { return false }
+            if !value.started && !value.awaitingResponseDisposition { value.state = .running }
+            return true
+        }
+        if shouldResume {
+            owner.work.async { transfer.resume(self) }
+        }
     }
 
     open func suspend() {
-        nashiUnimplemented("URLSessionTask.suspend()")
+        status.withLock {
+            guard $0.state == .running || $0.state == .suspended else { return }
+            $0.suspensionCount += 1
+            $0.state = .suspended
+        }
     }
 
-    open func copy(with zone: NSZone? = nil) -> Any {
-        nashiUnimplemented("URLSessionTask.copy(with:)")
+    open func cancel() {
+        guard let owner, let transfer else { return }
+        let shouldCancel = status.withLock {
+            guard $0.state != .completed && $0.state != .canceling else { return false }
+            $0.state = .canceling
+            return true
+        }
+        if shouldCancel { owner.work.async { transfer.cancel(self) } }
+    }
+
+    open func copy(with zone: NSZone? = nil) -> Any { self }
+
+    open override var description: String {
+        "Task <\(taskIdentifier)>"
     }
 }
 
 @objc(NSURLSessionDataTask)
-open class URLSessionDataTask: URLSessionTask {}
+open class URLSessionDataTask: URLSessionTask, @unchecked Sendable {}
 
 @objc(NSURLSessionUploadTask)
-open class URLSessionUploadTask: URLSessionDataTask {
+open class URLSessionUploadTask: URLSessionDataTask, @unchecked Sendable {
     open func cancel(byProducingResumeData completionHandler: @escaping @Sendable (Data?) -> Void) {
-        nashiUnimplemented("URLSessionUploadTask.cancel(byProducingResumeData:)")
+        cancel()
+        owner?.callback { completionHandler(nil) }
     }
 }
 
 extension URLSessionUploadTask {
     public func cancelByProducingResumeData() async -> Data? {
-        nashiUnimplemented("URLSessionUploadTask.cancelByProducingResumeData()")
+        await withCheckedContinuation { continuation in
+            cancel { continuation.resume(returning: $0) }
+        }
     }
 }
 
 @objc(NSURLSessionDownloadTask)
-open class URLSessionDownloadTask: URLSessionTask {
+open class URLSessionDownloadTask: URLSessionTask, @unchecked Sendable {
     open func cancel(byProducingResumeData completionHandler: @escaping @Sendable (Data?) -> Void) {
-        nashiUnimplemented("URLSessionDownloadTask.cancel(byProducingResumeData:)")
+        cancel()
+        owner?.callback { completionHandler(nil) }
     }
 }
 
 extension URLSessionDownloadTask {
     public func cancelByProducingResumeData() async -> Data? {
-        nashiUnimplemented("URLSessionDownloadTask.cancelByProducingResumeData()")
+        await withCheckedContinuation { continuation in
+            cancel { continuation.resume(returning: $0) }
+        }
     }
 }

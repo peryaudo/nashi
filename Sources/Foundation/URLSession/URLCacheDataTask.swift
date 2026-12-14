@@ -4,23 +4,30 @@
 
 import ObjectiveC
 import FoundationEssentials
-internal import NashiRuntime
+import Dispatch
 
 extension URLCache {
+    private func cacheRequest(for task: URLSessionDataTask) -> URLRequest? {
+        task.status.withLock { $0.started ? $0.currentRequest : nil }
+    }
+
     @objc open func storeCachedResponse(_ cachedResponse: CachedURLResponse, for dataTask: URLSessionDataTask) {
-        nashiUnimplemented("URLCache.storeCachedResponse(_:for:)")
+        if let request = cacheRequest(for: dataTask) { storeCachedResponse(cachedResponse, for: request) }
     }
 
     @objc open func getCachedResponse(for dataTask: URLSessionDataTask,
                                       completionHandler: @escaping @Sendable (CachedURLResponse?) -> Void) {
-        nashiUnimplemented("URLCache.getCachedResponse(for:completionHandler:)")
+        let request = cacheRequest(for: dataTask)
+        DispatchQueue.global().async { completionHandler(request.flatMap { self.cachedResponse(for: $0) }) }
     }
 
     public func cachedResponse(for dataTask: URLSessionDataTask) async -> CachedURLResponse? {
-        nashiUnimplemented("URLCache.cachedResponse(for:)")
+        await withCheckedContinuation { continuation in
+            getCachedResponse(for: dataTask) { continuation.resume(returning: $0) }
+        }
     }
 
     @objc open func removeCachedResponse(for dataTask: URLSessionDataTask) {
-        nashiUnimplemented("URLCache.removeCachedResponse(for:)")
+        if let request = cacheRequest(for: dataTask) { removeCachedResponse(for: request) }
     }
 }

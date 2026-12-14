@@ -81,3 +81,4 @@ Foundation/LocalizedStrings
 Combine/FoundationIntegration
 Foundation/URLProtocol
 Foundation/AttributedString
+Foundation/URLSession

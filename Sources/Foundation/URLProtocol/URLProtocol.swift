@@ -12,12 +12,13 @@ open class URLProtocol: NSObject {
     private let storedRequest: URLRequest
     private let storedCachedResponse: CachedURLResponse?
     private let storedClient: (any URLProtocolClient)?
-    private let storedTask: URLSessionTask?
+    private weak var storedTask: URLSessionTask?
 
     internal static var registeredClasses: [URLProtocol.Type] {
         registry.withLock { Array($0.reversed()) }
     }
 
+    @objc(initWithRequest:cachedResponse:client:)
     public init(request: URLRequest, cachedResponse: CachedURLResponse?,
                 client: (any URLProtocolClient)?) {
         storedRequest = request
@@ -29,7 +30,29 @@ open class URLProtocol: NSObject {
 
     public convenience init(task: URLSessionTask, cachedResponse: CachedURLResponse?,
                             client: (any URLProtocolClient)?) {
-        nashiUnimplemented("URLProtocol.init(task:cachedResponse:client:)")
+        guard let request = task.currentRequest else {
+            preconditionFailure("URLProtocol requires a task with a request")
+        }
+        self.init(request: request, cachedResponse: cachedResponse, client: client)
+        storedTask = task
+    }
+
+    internal static func instantiate(for task: URLSessionTask, request: URLRequest,
+                                     client: any URLProtocolClient,
+                                     cachedResponse: CachedURLResponse?) -> URLProtocol? {
+        let selector = #selector(URLProtocol.init(request:cachedResponse:client:))
+        let alloc = sel_registerName("alloc")
+        guard let allocator = class_getMethodImplementation(object_getClass(self), alloc),
+              let initializer = class_getMethodImplementation(self, selector) else { return nil }
+        typealias Allocate = @convention(c) (AnyClass, Selector) -> UnsafeMutableRawPointer
+        typealias Initialize = @convention(c) (UnsafeMutableRawPointer, Selector, NSURLRequest,
+                                               CachedURLResponse?, AnyObject) -> UnsafeMutableRawPointer?
+        let allocated = unsafeBitCast(allocator, to: Allocate.self)(self, alloc)
+        guard let initialized = unsafeBitCast(initializer, to: Initialize.self)(
+            allocated, selector, request._bridgeToObjectiveC(), cachedResponse, client) else { return nil }
+        let instance = Unmanaged<URLProtocol>.fromOpaque(initialized).takeRetainedValue()
+        instance.storedTask = task
+        return instance
     }
 
     open class func registerClass(_ protocolClass: AnyClass) -> Bool {
@@ -51,7 +74,8 @@ open class URLProtocol: NSObject {
     }
 
     open class func canInit(with task: URLSessionTask) -> Bool {
-        nashiUnimplemented("URLProtocol.canInit(with:)")
+        guard let request = task.currentRequest else { return false }
+        return canInit(with: request)
     }
 
     open class func property(forKey key: String, in request: URLRequest) -> Any? {

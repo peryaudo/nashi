@@ -73,6 +73,14 @@ open class URLResponse: NSObject, NSSecureCoding, NSCopying, @unchecked Sendable
 
     open func copy(with zone: NSZone? = nil) -> Any { self }
 
+    internal func sessionCopy() -> URLResponse {
+        guard let url else { return self }
+        if let http = self as? HTTPURLResponse {
+            return http.sessionHTTPCopy(url: url)
+        }
+        return URLResponse(url: url, type: mimeType, length: expectedContentLength, encoding: textEncodingName)
+    }
+
     open var suggestedFilename: String? {
         let pathComponent = url?.lastPathComponent ?? ""
         let component = pathComponent == "/" ? "" : Self.cleanFilename(pathComponent)
@@ -239,6 +247,10 @@ open class HTTPURLResponse: URLResponse, @unchecked Sendable {
         let encoding = Self.parameter("charset", in: parts.dropFirst())?.lowercased()
         let length = Self.field("Content-Length", in: fields).map(Self.parseLength) ?? -1
         super.init(url: url, type: type, length: length, encoding: encoding)
+    }
+
+    fileprivate func sessionHTTPCopy(url: URL) -> HTTPURLResponse {
+        HTTPURLResponse(url: url, statusCode: statusCode, httpVersion: version, headerFields: fields)!
     }
 
     public required init?(coder: NSCoder) {

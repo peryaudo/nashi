@@ -81,20 +81,10 @@ did for that version.
 
 Left out, with the reason:
 
-- The data-task members (`storeCachedResponse(_:for:)` and `removeCachedResponse(for:)` taking a
-  `URLSessionDataTask`, `getCachedResponse(for:completionHandler:)`, and the `async`
-  `cachedResponse(for:)`) are in `api-docs` but not declared: the target has no
-  `URLSessionDataTask`, and the item excludes the network (`docs/known-gaps.md`).
-  The four compile goldens record successful signature checks on the simulator without
-  creating a task or calling the methods [Ctask]. On the target, all four fail at the
-  `URLSessionDataTask` type reference. The type has no declaration entry in
-  `api-docs/Foundation.json`. The type is part of each overload's signature, so
-  substituting `URLRequest` would check a different API. The four signature probes
-  stay unchanged and are absent from `conformance/PASSING.txt`. Recheck them on
-  the target after Foundation declares `URLSessionDataTask` and the overloads.
-  The `Foundation/URLSession` item now declares `URLSessionDataTask` and the four overloads
-  (`Sources/Foundation/URLSession/URLCacheDataTask.swift`). The URLSession memo gives
-  their task semantics.
+- The four data-task overloads are declared with `Foundation/URLSession`. The
+  compile goldens check their signatures without creating a task or calling the methods [Ctask].
+  The [URLSession memo](URLSession.md#recorded-observations) records the runtime observation
+  and the remaining task-cache coverage.
 - No page documents an argument-less `URLCache()`, `isEqual`/`hash` overrides of either class, or
   the text of `description`; they have no `api-docs` entry (U21, U18, U22).
 

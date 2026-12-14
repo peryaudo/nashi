@@ -394,7 +394,10 @@ Public probes whose golden the toolchain's Foundation does not match on Linux (F
   masks outside the recorded table trap as unimplemented. The memo lists the
   coverage and the observations needed to extend the table.
 
-- 2026-12-14 `Foundation/URLProtocol` (spec): `URLSessionTask` and `URLAuthenticationChallenge` are declared as empty `NSObject` subclasses so that the signatures of `URLProtocol` and `URLProtocolClient` compile; their type entries stay in `Foundation/TypeIndex` with members not transcribed, for `Foundation/URLSession` and later items. `URLCache`, `CachedURLResponse` and `URLCache.StoragePolicy` are declared and listed by the `Foundation/URLCache` area. The recorded raw-value behavior is in U12 of [the memo](spec/Foundation/URLProtocol.md). The task-based URLProtocol initializer and admission method, and the session-side delivery of URLProtocolClient callbacks, depend on the URLSession loading system. (`Foundation/URLSession` has since declared `URLSessionTask` with its members.)
+- 2026-12-14 `Foundation/URLProtocol`: `URLAuthenticationChallenge` is an empty
+  `NSObject` subclass in `Foundation/TypeIndex`. The URLSession loader supports task-based
+  admission and initialization for custom protocols. Authentication challenge callbacks
+  still require challenge handling. See [the URLProtocol memo](spec/Foundation/URLProtocol.md).
 
 ## Foundation/ProcessInfo
 
@@ -419,12 +422,7 @@ can acquire it first. The simulator golden records `returned` followed by
   simulator runs. The refreshed golden confirms that the immediate reader lookup
   returned no response. Immediate disk state remains unresolved. See O16 in the
   [URLCache memo](spec/Foundation/URLCache.md#oracle-answers).
-- 2026-12-14 `Foundation/URLCache`: `compile_URLCache_cachedResponse_for_dataTask`,
-  `compile_URLCache_getCachedResponse_for_completionHandler`,
-  `compile_URLCache_removeCachedResponse_for_dataTask`, and
-  `compile_URLCache_storeCachedResponse_for_dataTask` fail to compile on the target until
-  Foundation provides `URLSessionDataTask` and the four documented overloads. The direct
-  request cache does not require a session. An argument-less `URLCache()` remains unprobed.
+- 2026-12-14 `Foundation/URLCache`: An argument-less `URLCache()` remains unprobed.
   See `docs/spec/Foundation/URLCache.md`.
 - 2026-12-14 `Foundation/URLCredential`: `compile_URLCredential_init_trust`,
   `compile_URLCredential_init_forTrust`, `compile_URLCredential_init_identity_certificates_persistence`,
@@ -467,6 +465,9 @@ can acquire it first. The simulator golden records `returned` followed by
   and the deprecated members. `URLCredential` is an empty class, so its members are not
   declared either. The delegate requirements are declared only in their completion-handler form.
   A conforming type may implement only the `async` form. Whether Nashi then calls it is open.
+  Resume-data factories and authentication challenge delivery have declaration coverage.
+  The offline loader runs custom protocols. Background transfers, resource timeouts,
+  connectivity waiting, and delayed starts have no runtime coverage in this area.
   See [the memo](spec/Foundation/URLSession.md#scope).
 
 ## ObjC runtime (`ThirdParty/objc4`, the ELF port)

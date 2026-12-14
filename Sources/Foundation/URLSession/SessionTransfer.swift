@@ -1,0 +1,484 @@
+// SPDX-License-Identifier: Apache-2.0
+
+import ObjectiveC
+import FoundationEssentials
+import Dispatch
+internal import NashiRuntime
+
+/// The session worker owns protocol instances, queued events, and delegate decisions.
+internal final class SessionTransfer: @unchecked Sendable {
+    enum Body {
+        case request
+        case data(Data?)
+        case file(URL)
+        case streamed
+    }
+
+    enum Handler {
+        case data(@Sendable (Data?, URLResponse?, (any Error)?) -> Void)
+        case download(@Sendable (URL?, URLResponse?, (any Error)?) -> Void, keepFile: Bool = false)
+    }
+
+    enum Event: Sendable {
+        case response(URLResponse, URLCache.StoragePolicy)
+        case data(Data)
+        case finish
+        case failure(any Error)
+        case redirect(URLRequest, URLResponse)
+        case cached(CachedURLResponse)
+    }
+
+    private let session: URLSession
+    private let bodySource: Body
+    private var handler: Handler?
+    private weak var task: URLSessionTask?
+    private weak var originalTask: URLSessionTask?
+    private var convertedToDownload = false
+    private var loader: URLProtocol?
+    private var client: SessionProtocolClient?
+    private var pending: ArraySlice<Event> = []
+    private var deliveryScheduled = false
+    private var bytes = Data()
+    private var undelivered = Data()
+    private var awaitingDecision = false
+    private var policy: URLCache.StoragePolicy = .notAllowed
+    private var downloadFile: URL?
+    private var redirects = 0
+
+    init(session: URLSession, body: Body, handler: Handler?) {
+        self.session = session
+        bodySource = body
+        self.handler = handler
+    }
+
+    deinit {
+        if let downloadFile { try? FileManager.default.removeItem(at: downloadFile) }
+    }
+
+    func resume(_ task: URLSessionTask) {
+        let start: Bool = task.status.withLock {
+            guard $0.suspensionCount == 0, $0.state != .completed, $0.state != .canceling else { return false }
+            let start = !$0.started
+            $0.started = true
+            if start { $0.state = .running }
+            return start
+        }
+        if start {
+            self.task = task
+            session.activate(task)
+            prepare(task)
+        } else {
+            drain()
+            if !undelivered.isEmpty { scheduleDataDelivery() }
+        }
+    }
+
+    func cancel(_ task: URLSessionTask) {
+        if let active = self.task, active !== task {
+            active.cancel()
+            return
+        }
+        let activeLoader = loader
+        loader = nil
+        client = nil
+        pending.removeAll()
+        activeLoader?.stopLoading()
+        complete(task, error: urlError(.cancelled, task: task))
+    }
+
+    private func prepare(_ task: URLSessionTask) {
+        guard var request = task.currentRequest else {
+            complete(task, error: urlError(.badURL, task: task))
+            return
+        }
+        switch bodySource {
+        case .request:
+            break
+        case .data(let data):
+            if let data { request.httpBodyStream = InputStream(data: data) }
+        case .file(let url):
+            guard url.isFileURL, let data = try? Data(contentsOf: url) else {
+                complete(task, error: urlError(.fileDoesNotExist, task: task))
+                return
+            }
+            request.httpBodyStream = InputStream(data: data)
+        case .streamed:
+            let getStream = task.delegate?.urlSession(_:task:needNewBodyStream:)
+                ?? (session.delegate as? any URLSessionTaskDelegate)?.urlSession(_:task:needNewBodyStream:)
+            if let getStream {
+                let original = request
+                session.deliver {
+                    getStream(self.session, task) { stream in
+                        self.session.work.async {
+                            var request = original
+                            request.httpBodyStream = stream
+                            self.startLoader(task, request: request)
+                        }
+                    }
+                }
+                return
+            }
+        }
+        startLoader(task, request: request)
+    }
+
+    private func startLoader(_ task: URLSessionTask, request original: URLRequest) {
+        guard task.state != .canceling && task.state != .completed else { return }
+        var request = original
+        for (key, value) in session.settings.httpAdditionalHeaders ?? [:] {
+            guard let key = key as? String, request.value(forHTTPHeaderField: key) == nil else { continue }
+            request.setValue(value as? String, forHTTPHeaderField: key)
+        }
+        task.status.withLock { $0.currentRequest = request }
+
+        guard let type = session.loadingProtocols.first(where: { $0.canInit(with: task) }) else {
+            complete(task, error: urlError(.unsupportedURL, task: task))
+            return
+        }
+        let canonical = type.canonicalRequest(for: request)
+        let client = SessionProtocolClient(self)
+        let cached = session.settings.urlCache?.cachedResponse(for: canonical)
+        guard let loader = type.instantiate(for: task, request: canonical, client: client,
+                                            cachedResponse: cached) else {
+            complete(task, error: urlError(.unsupportedURL, task: task))
+            return
+        }
+        task.status.withLock { $0.expectedToSend = 0 }
+        self.client = client
+        self.loader = loader
+        loader.startLoading()
+    }
+
+    fileprivate func submit(_ event: Event, from client: SessionProtocolClient) {
+        session.work.async {
+            guard self.client === client else { return }
+            self.pending.append(event)
+            self.drain()
+        }
+    }
+
+    private func drain() {
+        guard let task, !awaitingDecision, !pending.isEmpty || !undelivered.isEmpty else { return }
+        // After a suspended load resumes, it becomes running when it has work to service.
+        let running = task.status.withLock {
+            guard $0.suspensionCount == 0 else { return false }
+            if $0.state == .suspended { $0.state = .running }
+            return $0.state == .running
+        }
+        guard running else { return }
+        while !pending.isEmpty, !awaitingDecision, self.task?.state == .running {
+            guard let task = self.task else { return }
+            switch pending.removeFirst() {
+            case .response(let response, let policy):
+                received(response, policy: policy, task: task)
+            case .data(let data):
+                bytes.append(data)
+                undelivered.append(data)
+                task.status.withLock { $0.received += Int64(data.count) }
+                scheduleDataDelivery()
+            case .finish:
+                finish(task)
+            case .failure(let error):
+                deliverData(task)
+                complete(task, error: error)
+            case .redirect(let request, let response):
+                redirect(task, to: request, response: response)
+            case .cached(let cached):
+                received(cached.response, policy: .notAllowed, task: task)
+                pending.insert(contentsOf: [.data(cached.data), .finish], at: pending.startIndex)
+            }
+        }
+        if pending.isEmpty { pending = [] }
+    }
+
+    private func scheduleDataDelivery() {
+        guard handler == nil, !deliveryScheduled,
+              task is URLSessionDownloadTask || task?.prefersIncrementalDelivery == true else { return }
+        deliveryScheduled = true
+        session.work.async {
+            self.deliveryScheduled = false
+            if let task = self.task, task.state == .running && !self.awaitingDecision {
+                self.deliverData(task)
+            }
+        }
+    }
+
+    private func received(_ incoming: URLResponse, policy: URLCache.StoragePolicy, task: URLSessionTask) {
+        let response = incoming.sessionCopy()
+        task.status.withLock { $0.response = response }
+        self.policy = policy
+        guard handler == nil, let dataTask = task as? URLSessionDataTask,
+              let receive = (task.delegate as? any URLSessionDataDelegate)?
+                .urlSession(_:dataTask:didReceive:completionHandler:)
+                ?? (session.delegate as? any URLSessionDataDelegate)?
+                .urlSession(_:dataTask:didReceive:completionHandler:) else { return }
+        awaitingDecision = true
+        task.status.withLock {
+            $0.awaitingResponseDisposition = true
+            $0.state = .suspended
+        }
+        session.deliver {
+            receive(self.session, dataTask, response) { disposition in
+                self.session.work.async { self.allow(disposition, task: dataTask) }
+            }
+        }
+    }
+
+    private func allow(_ disposition: URLSession.ResponseDisposition, task: URLSessionDataTask) {
+        guard awaitingDecision, self.task === task, task.state == .suspended else { return }
+        if disposition == .cancel {
+            task.cancel()
+            return
+        }
+        var next: URLSessionTask = task
+        if disposition == .becomeDownload {
+            let download = URLSessionDownloadTask()
+            download.owner = session
+            download.transfer = self
+            download.taskIdentifier = task.taskIdentifier
+            download.originalRequest = task.originalRequest
+            let status = task.status.withLock { $0 }
+            download.status.withLock {
+                $0 = status
+                $0.incremental = false
+            }
+            originalTask = task
+            convertedToDownload = true
+            self.task = download
+            session.activate(download)
+            next = download
+            let becameDownload = (task.delegate as? any URLSessionDataDelegate)?
+                .urlSession(_:dataTask:didBecome:)
+                ?? (session.delegate as? any URLSessionDataDelegate)?
+                .urlSession(_:dataTask:didBecome:)
+            if let becameDownload {
+                session.deliver { becameDownload(self.session, task, download) }
+            }
+        } else if disposition != .allow {
+            nashiUnimplemented("URLSession.ResponseDisposition")
+        }
+        next.status.withLock {
+            $0.awaitingResponseDisposition = false
+            if $0.state == .suspended && $0.suspensionCount == 0 { $0.state = .running }
+        }
+        awaitingDecision = false
+        drain()
+        if !undelivered.isEmpty { scheduleDataDelivery() }
+    }
+
+    private func deliverData(_ task: URLSessionTask) {
+        guard !undelivered.isEmpty, handler == nil else { return }
+        let data = undelivered
+        undelivered = Data()
+        if let download = task as? URLSessionDownloadTask {
+            let write = (task.delegate as? any URLSessionDownloadDelegate)?
+                .urlSession(_:downloadTask:didWriteData:totalBytesWritten:totalBytesExpectedToWrite:)
+                ?? (session.delegate as? any URLSessionDownloadDelegate)?
+                .urlSession(_:downloadTask:didWriteData:totalBytesWritten:totalBytesExpectedToWrite:)
+            if let write {
+                session.deliver {
+                    write(self.session, download, Int64(data.count), download.countOfBytesReceived,
+                          download.countOfBytesExpectedToReceive)
+                }
+            }
+        } else if let dataTask = task as? URLSessionDataTask {
+            let receive = (task.delegate as? any URLSessionDataDelegate)?.urlSession(_:dataTask:didReceive:)
+                ?? (session.delegate as? any URLSessionDataDelegate)?.urlSession(_:dataTask:didReceive:)
+            if let receive { session.deliver { receive(self.session, dataTask, data) } }
+        }
+    }
+
+    private func finish(_ task: URLSessionTask) {
+        deliverData(task)
+        guard task.state != .canceling else { return }
+        if let download = task as? URLSessionDownloadTask {
+            finishDownload(download)
+            return
+        }
+        if policy != .notAllowed, let cache = session.settings.urlCache,
+           let response = task.response, let request = task.currentRequest {
+            let proposed = CachedURLResponse(response: response, data: bytes, storagePolicy: policy)
+            let decide = (task.delegate as? any URLSessionDataDelegate)?
+                .urlSession(_:dataTask:willCacheResponse:completionHandler:)
+                ?? (session.delegate as? any URLSessionDataDelegate)?
+                .urlSession(_:dataTask:willCacheResponse:completionHandler:)
+            if handler == nil, let decide, let dataTask = task as? URLSessionDataTask {
+                awaitingDecision = true
+                session.deliver {
+                    decide(self.session, dataTask, proposed) { result in
+                        self.session.work.async {
+                            guard self.awaitingDecision, task.state != .completed && task.state != .canceling else { return }
+                            self.awaitingDecision = false
+                            if let result { cache.storeCachedResponse(result, for: dataTask) }
+                            self.complete(task)
+                        }
+                    }
+                }
+                return
+            }
+            if let dataTask = task as? URLSessionDataTask {
+                cache.storeCachedResponse(proposed, for: dataTask)
+            } else {
+                cache.storeCachedResponse(proposed, for: request)
+            }
+        }
+        complete(task)
+    }
+
+    private func finishDownload(_ task: URLSessionDownloadTask) {
+        let file = FileManager.default.temporaryDirectory
+            .appendingPathComponent(UUID().uuidString).appendingPathExtension("tmp")
+        do {
+            try bytes.write(to: file, options: .withoutOverwriting)
+        } catch {
+            complete(task, error: error)
+            return
+        }
+        if handler == nil {
+            downloadFile = file
+            let target = (task.delegate as? any URLSessionDownloadDelegate)
+                ?? (session.delegate as? any URLSessionDownloadDelegate)
+            if let target {
+                session.deliver { target.urlSession(self.session, downloadTask: task, didFinishDownloadingTo: file) }
+            }
+            if convertedToDownload {
+                try? FileManager.default.removeItem(at: file)
+                downloadFile = nil
+            }
+        }
+        complete(task, file: file)
+    }
+
+    private func redirect(_ task: URLSessionTask, to request: URLRequest, response: URLResponse) {
+        guard redirects < 20 else {
+            complete(task, error: urlError(.httpTooManyRedirects, task: task))
+            return
+        }
+        redirects += 1
+        guard let response = response as? HTTPURLResponse else {
+            complete(task, error: urlError(.badServerResponse, task: task))
+            return
+        }
+        let decide = task.delegate?.urlSession(_:task:willPerformHTTPRedirection:newRequest:completionHandler:)
+            ?? (session.delegate as? any URLSessionTaskDelegate)?
+            .urlSession(_:task:willPerformHTTPRedirection:newRequest:completionHandler:)
+        awaitingDecision = true
+        if let decide {
+            session.deliver {
+                decide(self.session, task, response, request) { request in
+                    self.session.work.async { self.continueRedirect(task, request: request) }
+                }
+            }
+        } else {
+            continueRedirect(task, request: request)
+        }
+    }
+
+    private func continueRedirect(_ task: URLSessionTask, request: URLRequest?) {
+        guard awaitingDecision, task.state != .canceling, task.state != .completed else { return }
+        awaitingDecision = false
+        if let request {
+            let previous = loader
+            loader = nil
+            client = nil
+            pending.removeAll()
+            previous?.stopLoading()
+            startLoader(task, request: request)
+        } else {
+            drain()
+        }
+    }
+
+    private func complete(_ task: URLSessionTask, error: (any Error)? = nil, file: URL? = nil) {
+        let completed = task.status.withLock {
+            guard $0.state != .completed else { return false }
+            if $0.state == .canceling && (error as? URLError)?.code != .cancelled { return false }
+            $0.error = error
+            $0.state = .completed
+            return true
+        }
+        guard completed else { return }
+        originalTask?.status.withLock { $0.state = .completed; $0.error = error }
+        loader = nil
+        client = nil
+        pending.removeAll()
+        let reported = error.map { reportedError($0, task: task) }
+        let response = task.response
+        let callback = handler
+        handler = nil
+        defer { bytes = Data(); undelivered = Data() }
+        switch callback {
+        case .data(let completion):
+            let result = error == nil ? bytes : nil
+            session.deliver { completion(result, response, reported) }
+        case .download(let completion, let keepFile):
+            session.deliver { completion(file, response, reported) }
+            if let file, !keepFile { try? FileManager.default.removeItem(at: file) }
+        case nil:
+            let finish = task.delegate?.urlSession(_:task:didCompleteWithError:)
+                ?? (session.delegate as? any URLSessionTaskDelegate)?.urlSession(_:task:didCompleteWithError:)
+            if let finish { session.deliver { finish(self.session, task, reported) } }
+        }
+        session.retire(task)
+    }
+
+    private func urlError(_ code: URLError.Code, task: URLSessionTask) -> URLError {
+        var info: [String: Any] = [:]
+        if let url = task.currentRequest?.url {
+            info[NSURLErrorFailingURLErrorKey] = url
+            info[NSURLErrorFailingURLStringErrorKey] = url.absoluteString
+        }
+        if code == .cancelled { info[NSLocalizedDescriptionKey] = "cancelled" }
+        return URLError(code, userInfo: info)
+    }
+
+    private func reportedError(_ error: any Error, task: URLSessionTask) -> NSError {
+        let error = error as NSError
+        var info = error.userInfo
+        info["_NSURLErrorFailingURLSessionTaskErrorKey"] = task.description
+        info["_NSURLErrorRelatedURLSessionTaskErrorKey"] = [task.description]
+        return NSError(domain: error.domain, code: error.code, userInfo: info)
+    }
+}
+
+private final class SessionProtocolClient: NSObject, URLProtocolClient, @unchecked Sendable {
+    private weak var transfer: SessionTransfer?
+
+    init(_ transfer: SessionTransfer) {
+        self.transfer = transfer
+        super.init()
+    }
+
+    func urlProtocol(_ loader: URLProtocol, didReceive response: URLResponse,
+                     cacheStoragePolicy policy: URLCache.StoragePolicy) {
+        transfer?.submit(.response(response, policy), from: self)
+    }
+
+    func urlProtocol(_ loader: URLProtocol, didLoad data: Data) {
+        transfer?.submit(.data(data), from: self)
+    }
+
+    func urlProtocolDidFinishLoading(_ loader: URLProtocol) {
+        transfer?.submit(.finish, from: self)
+    }
+
+    func urlProtocol(_ loader: URLProtocol, didFailWithError error: any Error) {
+        transfer?.submit(.failure(error), from: self)
+    }
+
+    func urlProtocol(_ loader: URLProtocol, wasRedirectedTo request: URLRequest, redirectResponse: URLResponse) {
+        transfer?.submit(.redirect(request, redirectResponse), from: self)
+    }
+
+    func urlProtocol(_ loader: URLProtocol, cachedResponseIsValid cachedResponse: CachedURLResponse) {
+        transfer?.submit(.cached(cachedResponse), from: self)
+    }
+
+    func urlProtocol(_ loader: URLProtocol, didReceive challenge: URLAuthenticationChallenge) {
+        nashiUnimplemented("URLProtocolClient.urlProtocol(_:didReceive:)")
+    }
+
+    func urlProtocol(_ loader: URLProtocol, didCancel challenge: URLAuthenticationChallenge) {
+        nashiUnimplemented("URLProtocolClient.urlProtocol(_:didCancel:)")
+    }
+}
