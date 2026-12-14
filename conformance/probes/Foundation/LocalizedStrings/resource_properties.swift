@@ -14,6 +14,19 @@ func probe_Foundation_LocalizedStrings_resource_properties(_ r: Recorder) {
         r.record(label + ".table", resource.table)
         r.record(label + ".resolved", String(localized: resource))
         r.record(label + ".default", String(describing: resource.defaultValue))
-        r.record(label + ".bundle", String(describing: resource.bundle))
+        switch resource.bundle {
+        case .main:
+            r.record(label + ".bundleCase", "main")
+            r.record(label + ".bundleURLMatchesMain", nil as Bool?)
+        case .atURL(let url):
+            r.record(label + ".bundleCase", "atURL")
+            r.record(label + ".bundleURLMatchesMain", url == Bundle.main.bundleURL)
+        case .forClass:
+            r.record(label + ".bundleCase", "forClass")
+            r.record(label + ".bundleURLMatchesMain", nil as Bool?)
+        @unknown default:
+            r.record(label + ".bundleCase", "unknown")
+            r.record(label + ".bundleURLMatchesMain", nil as Bool?)
+        }
     }
 }

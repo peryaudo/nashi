@@ -233,10 +233,12 @@ by the probe (see "Means of observation"); the oracle's language is English.
   defaultValue: "D", table: "T")` and the string-literal form record `key`, `table`,
   `String(localized: LocalizedStringResource(...))` with the key missing, `==` between two
   resources made alike and between ones that differ only in `locale`, `String(describing:)` of
-  `defaultValue` and of `bundle`, and whether `localizedStringResource` of a resource equals it.
+  `defaultValue`, the bundle description case, whether its associated URL equals the main
+  bundle URL when present, and whether `localizedStringResource` of a resource equals it.
 - U-V `String.LocalizationValue`: `==` of `LocalizationValue("a")` and the literal `"a"`; JSON of
-  `JSONEncoder` with sorted keys for a value and a resource (keys and shape), and whether
-  decoding that JSON gives an equal value.
+  `JSONEncoder` with sorted keys for a value, plus the encoded resource key, default value
+  key, table, locale identifier and whether its encoded bundle URL equals the main bundle URL.
+  Record whether decoding gives an equal value.
 - U-C Caching: look a key up, rewrite the table file with another value, look up again on the
   same bundle object and on a new `Bundle(path:)` of the same directory (which Bundle answers the
   same object, [BM]); repeat with a table named `T.nocache`.
@@ -246,6 +248,13 @@ by the probe (see "Means of observation"); the oracle's language is English.
   holds `one`, `few`, `many`, `other` texts (Russian categories applied, or English ones from the
   `en.lproj` table's language); and a literal `"%#@v@"` format not read from a table (left as is,
   `(null)`, or empty).
+- U-X follow-ups: For both plural formatting APIs, record results at 1 and 2 for two
+  lookups with identical raw text and distinct variants, and for independently constructed
+  text equal to those lookups. Record how sequential and positional formats select arguments
+  for ordinary fields on either side of a plural marker. Record English floating-point
+  variants for 0, 1.5, -1, NaN and both infinities, and explicit Russian variants at 0 and
+  5 with both `zero` and `many` present. Compare `String(format:)` and
+  `String(format:locale:)` with a nil locale at 1 and 2.
 - U-P Values are not formatted by lookup: `"k" = "%@ and %d%%";` is answered unchanged by
   `localizedString` and `NSLocalizedString`; record also `String(localized: "k", bundle: b)`.
 
@@ -304,8 +313,8 @@ directory's name. Lookups in `Bundle.main` only use keys no table of the probe a
   locale change compares unequal. [G:resource_properties] [G:resource_equality]
 - U-V: A literal and equivalent constructed value compare equal. When encoded, a
   noninterpolated value has an empty arguments array and a key. Resource JSON holds
-  the bundle URL, default value, key, locale, table, and a sandbox extension token.
-  Both round trips compare equal. [G:localization_value_coding] [G:localization_value_equality]
+  the bundle URL, default value, key, locale and table. Both round trips compare equal.
+  [G:localization_value_coding] [G:localization_value_equality]
   [G:resource_coding]
 - U-C: A normal table preserves its initial values across rewrites and reopening.
   A `.nocache` table reloads. [G:table_cache] [G:table_nocache]
@@ -329,19 +338,18 @@ URL. A nearby probe constructs a resource with a file URL and reads back its bun
 description. The existing file-URL probes resolve resources using a fixture bundle
 and a missing directory.
 
+## iOS-specific coding observation
+
+The original resource coding golden in commit `ee91dd8681` included a
+`sandboxExtensionToken` string. The portable coding probe records the resource
+fields and URL equality. The token is specific to iOS sandboxing and its contents
+depend on the simulator installation.
+
 ## Not probed
 
 - Look up a missing key with a nonempty fallback while NSShowNonLocalizedStrings is true.
 - Put the preferred .strings table in one localization and a conflicting .stringsdict in another.
 - Resolve a resource for fr-CA with distinct values in fr-CA and fr tables.
-- Format two lookups whose raw text is the same but whose plural variants differ,
-  then format an independently constructed string with the same text.
-- Format a plural marker with a positional index and ordinary substitutions on both
-  sides. Record which arguments the marker, selected variant and following fields use.
-- Format a floating-point plural entry with fractional, negative, NaN and infinite arguments.
-- Format an entry with both `zero` and `many` in Russian at 0 and 5.
-- Compare a plural lookup formatted with `String(format:)` and with
-  `String(format:locale:)` given a nil locale.
 - Interpolated arguments remain outside the documented API surface. See docs/known-gaps.md.
 
 ## Implementation status
