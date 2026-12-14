@@ -486,6 +486,10 @@ record only that the four names compile.
   `download`, MIME types `image/gif`, `image/webp`, `audio/mpeg`, `video/mp4`, and
   `application/xml` append `.gif`, `.webp`, `.mp3`, `.mp4`, and `.xml` respectively.
   The two synthetic types in the golden leave `download` unchanged.
+- O3c (`plain_mime_filename_extension_registered`, extends O3b) records additional
+  preferred extensions, including `.svg` for `image/svg+xml` and `.js` for
+  `text/javascript`. The sample includes `application/wasm`, `application/rtf`,
+  `font/woff2`, and `text/markdown`, each leaving `download` unchanged.
 - O4 (`plain_equality`, `http_equality`, settles U5) for every recorded pair, including a pair
   built from identical inputs, `==` and `isEqual(_:)` were `false` and the two `hash` values
   differed: equality of both classes is object identity on the simulator, against S1's
@@ -514,8 +518,8 @@ record only that the four names compile.
   keys, all `String` keys with `String` values, each with its input value. Names in a fixed set
   are rewritten to a canonical spelling: `content-type` → `Content-Type`, `CONTENT-LENGTH` →
   `Content-Length`, `etag` → `Etag`, `www-authenticate` → `Www-Authenticate`, `set-cookie` →
-  `Set-Cookie`, `last-modified` → `Last-Modified`, `cache-control` → `Cache-Control`. All other
-  names are kept exactly as given: `x-custom-thing`, `X-UPPER`, `content-md5`, `te`, `dnt`,
+  `Set-Cookie`, `last-modified` → `Last-Modified`, `cache-control` → `Cache-Control`. The other names in this sample
+  are kept exactly as given: `x-custom-thing`, `X-UPPER`, `content-md5`, `te`, `dnt`,
   `my_header`, `a-b-c`, `x`, the empty name, and `Has Space`. So S2's capitalization of every
   word does not hold, and the set of canonical names is a table: which other names it holds is
   Unspecified (see "Not probed").
@@ -524,6 +528,12 @@ record only that the four names compile.
   `Host`, `Location`, `Server`, `User-Agent`, `Vary`, `Connection`, `Transfer-Encoding`,
   `Content-Language`, `Pragma`, and `Age` in one-field responses. `allow` and `ALLOW`
   retain their input spelling.
+- O9b (`http_header_spelling_standard`, extends O9a) lower- and upper-case inputs
+  produce the same canonical key for recorded names such as `Accept-Encoding`,
+  `If-None-Match`, `Sec-WebSocket-Accept`, and `Strict-Transport-Security`. The recorded
+  `if-match`, `content-range`, and `retry-after` inputs keep their original case in both
+  forms. The mixed-case input `eTaG` produces `Etag`. The golden records each sampled input
+  and output spelling.
 - O10 (`http_header_collisions`, settles U10) for both pairs (`X-foo`/`X-Foo` and
   `content-type`/`Content-Type`), `allHeaderFields` keeps one key and one of the two input
   values, and every lookup returns that retained input value.
@@ -672,27 +682,20 @@ Nothing recorded yet.
   the supported spellings.
 - N6 (settled by O21a.)
 - N7 (settled by O7 and `http_status_reduction`.)
-- N8 O9 and O9a record selected canonical spellings. The public
-  `http_header_spelling_standard` probe expands the sample with one-field responses for
-  conditional and range requests, authentication, caching, CORS, transport, and security
-  headers. It checks lower- and upper-case input plus a mixed-case ETag. Apple's
+- N8 O9 through O9b record selected canonical spellings. Apple's
   [allHeaderFields documentation](https://developer.apple.com/documentation/foundation/httpurlresponse/allheaderfields)
-  does not enumerate the simulator's canonicalization table, so there is no documented
-  finite range to use for an exhaustive sweep.
-- N9 O3 through O3b record selected preferred extensions. The public
-  `plain_mime_filename_extension_registered` probe adds document, text, archive, font,
-  image, audio, video, and model types. Apple's
+  does not enumerate the simulator's canonicalization table. One-field probes with lower-
+  and upper-case `Accept-Datetime` and `Content-Transfer-Encoding` would extend the sample.
+- N9 O3 through O3c record selected preferred extensions. Apple's
   [suggestedFilename documentation](https://developer.apple.com/documentation/foundation/urlresponse/suggestedfilename)
-  does not enumerate a supported MIME set or the preferred-extension mapping.
-  Observations are scoped to the selected inputs on the oracle runtime.
+  does not enumerate a supported MIME set or the preferred-extension mapping. Extensionless
+  paths with `text/rtf`, `application/x-bzip2`, and `image/jxl` would extend the sample.
 - N10 O6 records archive key sets and property round trips.
-  `response_secure_coding_slot_values` follows archive references without recording
-  their indices. It records plist scalar types and values by slot and dictionary entries
-  by their string keys, using empty and single-field HTTP header dictionaries.
-  `plain_secure_coding_fixture_capture` records an XML archive for fixed plain-response
-  inputs. Once the oracle records stable bytes, a decode probe can use those bytes as
-  fixed input on both hosts and compare the decoded properties. Local round trips
-  cannot establish that interchange behavior.
+  `response_secure_coding_slot_values` and `plain_secure_coding_fixture_capture` are
+  quarantined because three oracle runs did not agree. No stable golden establishes the
+  slot values and types or supplies a fixture. A stable capture could be used as fixed input
+  to a public decode probe comparing properties on both hosts. Local round trips cannot
+  establish interchange.
 - N11 O14 records decimal strings. Probe Content-Length with a nonfinite spelling, a
   fraction, and a nonnumeric prefix to distinguish prefix parsing from strict validation.
   For reason accessors, probe boxed NaN, infinity, fractions, and integers outside Int.
