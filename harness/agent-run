@@ -767,6 +767,7 @@ def check_long_run_evidence(done, scratch, script):
     started = waited = False
     seen = set()
     outputs, errors, invalid, other_tools = [], [], [], []
+    activity = []
     for line in done.stdout.splitlines():
         try:
             event = parse_json(line)
@@ -815,7 +816,8 @@ def check_long_run_evidence(done, scratch, script):
     if not waited and (LIMIT.search(service) or CHECK_EXTERNAL.search(service)):
         return "undetermined", service[-1000:]
     detail = "\n".join(filter(None, ("\n".join(outputs)[-2000:],
-                                     "\n".join(other_tools)[-2000:], service[-1000:])))
+                                     "\n".join(other_tools)[-2000:], service[-1000:],
+                                     ", ".join(activity))))
     if done.returncode:
         detail = detail or done.stdout.strip()[-2000:]
         return "fails", f"Codex exited {done.returncode}" + (f"\n{detail}" if detail else "")
