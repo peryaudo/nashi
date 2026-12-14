@@ -148,6 +148,7 @@ open class NSSortDescriptor: NSObject, NSCopying, NSSecureCoding {
         }
     }
 
+    /// Secure archive round trips confirm this capability (docs/spec/Foundation/NSSortDescriptor.md, U16).
     open class var supportsSecureCoding: Bool { true }
 
     open override func isEqual(_ object: Any?) -> Bool {
