@@ -53,16 +53,18 @@ class APIDocsCheckTests(unittest.TestCase):
     def write_symbols(self, *entries):
         self.docs.write_text(json.dumps({"module": "Example", "symbols": entries}), encoding="utf-8")
 
-    def judge(self, status, *diagnostics):
-        result = subprocess.run([CHECK, "--check"], cwd=self.root, capture_output=True,
+    def judge(self, status, *diagnostics, inherited=(), mode="--check"):
+        result = subprocess.run([CHECK, mode], cwd=self.root, capture_output=True,
                                 text=True, timeout=10)
         self.assertEqual(result.returncode, status, result.stderr)
         self.assertEqual(result.stderr.splitlines(), list(diagnostics))
-        self.assertEqual(result.stdout, "")
+        self.assertEqual(result.stdout.splitlines(),
+                         [f"api-docs-check: main: {line}" for line in inherited])
 
-    def already_listed(self):
+    def already_listed(self, *entries):
         self.git("switch", "-q", "main")
         self.targets(AREA)
+        self.write_symbols(self.owner, self.member, *entries)
         self.commit("existing listing")
         self.git("switch", "-q", "-C", "item/fixture")
 
@@ -85,10 +87,57 @@ class APIDocsCheckTests(unittest.TestCase):
         self.git("switch", "-q", "main")
         self.judge(0)
 
-    def test_changed_entry_checks_unchanged_members_of_listed_area(self):
+    def test_moving_entry_reports_incomplete_older_type_as_mains(self):
+        moved = symbol("Other", "struct", AREA)
+        self.already_listed(moved)
+        self.write_symbols(self.owner, self.member, dict(moved, area="Example/Destination"))
+        self.judge(0, inherited=[f"{AREA}: Widget type entry is still in {INDEX}"])
+
+    def test_missing_compile_probe_fails_beside_inherited_type_finding(self):
         self.already_listed()
-        self.write_symbols(self.owner, self.member, symbol("Other", "struct", AREA))
-        self.judge(1, f"api-docs-check: {AREA}: Widget type entry is still in {INDEX}")
+        self.write_symbols(self.owner, self.member, symbol("Other", "function", AREA, compileProbe=None))
+        self.judge(1, f"api-docs-check: {AREA}: Other has no compile probe",
+                   inherited=[f"{AREA}: Widget type entry is still in {INDEX}"])
+
+    def test_changed_type_in_listed_area_owns_its_existing_findings(self):
+        self.owner = dict(self.owner, area=AREA, membersTranscribed=False)
+        conformance = symbol("Widget:Equatable", "conformance", AREA, compileProbe=None)
+        self.already_listed(conformance)
+        self.write_symbols(dict(self.owner, compileProbe=f"{AREA}/compile_new"), self.member, conformance)
+        self.judge(1, f"api-docs-check: {AREA}: Widget type entry has membersTranscribed false",
+                   f"api-docs-check: {AREA}: Widget:Equatable has no compile probe")
+
+    def test_changed_entry_can_leave_type_newly_incomplete(self):
+        self.owner = dict(self.owner, area="Example/Unlisted", membersTranscribed=True)
+        self.already_listed()
+        self.write_symbols(dict(self.owner, membersTranscribed=False),
+                           dict(self.member, compileProbe=f"{AREA}/compile_new"))
+        self.judge(1, f"api-docs-check: {AREA}: Widget type entry has membersTranscribed false")
+
+    def test_inheritance_uses_merge_base_after_main_advances(self):
+        self.already_listed()
+        self.git("switch", "-q", "main")
+        self.write_symbols(dict(self.owner, area=AREA, membersTranscribed=True), self.member)
+        self.commit("complete Widget on main")
+        self.git("switch", "-q", "item/fixture")
+        self.write_symbols(self.owner, dict(self.member, compileProbe=f"{AREA}/compile_new"))
+        self.judge(0, inherited=[f"{AREA}: Widget type entry is still in {INDEX}"])
+
+    def test_new_overload_does_not_inherit_missing_probe_from_another_entry(self):
+        original = symbol("measure(_:)", "function", AREA, declaration="func measure(_: Int)", compileProbe=None)
+        self.already_listed(original)
+        overload = dict(original, declaration="func measure(_: Double)")
+        self.write_symbols(self.owner, self.member, original, overload)
+        self.judge(1, f"api-docs-check: {AREA}: measure(_:) [function] `func measure(_: Double)` has no compile probe",
+                   inherited=[f"{AREA}: Widget type entry is still in {INDEX}",
+                              f"{AREA}: measure(_:) [function] `func measure(_: Int)` has no compile probe"])
+
+    def test_all_fails_on_findings_in_unchanged_listed_areas(self):
+        self.already_listed(symbol("Other", "function", AREA, compileProbe=None),
+                            symbol("Unlisted", "function", INDEX, compileProbe=None))
+        self.judge(0)
+        self.judge(1, f"api-docs-check: {AREA}: Other has no compile probe",
+                   f"api-docs-check: {AREA}: Widget type entry is still in {INDEX}", mode="--all")
 
     def test_false_transcription_and_missing_compile_probe(self):
         self.targets(AREA)

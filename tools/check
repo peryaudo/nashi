@@ -233,7 +233,9 @@ def main():
             body = failed_output(command, said, held)
             print("$ %s\n%s\nmake check: FAILED (status %d): %s" % (command, body, status, command), flush=True)
     for command, status, said in results:
-        if status == 0 and command.startswith(("tools/conform --changed", "tools/conform --smoke")):
+        if status == 0 and command == "tools/api-docs-check --check" and said:
+            print(said.rstrip("\n"))
+        elif status == 0 and command.startswith(("tools/conform --changed", "tools/conform --smoke")):
             print(said.rstrip("\n")[-3000:])
     os.makedirs(os.path.join(WT, ".build"), exist_ok=True)
     with open(os.path.join(WT, ".build", "check-phases.json"), "w") as f:

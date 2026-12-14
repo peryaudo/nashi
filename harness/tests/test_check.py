@@ -21,6 +21,13 @@ FOUNDATION = "tools/conform --fuzz Foundation --check"
 
 
 class CheckOwners(unittest.TestCase):
+    def test_api_docs_check_attributes_only_item_findings_to_a_failure(self):
+        from check_details import details
+
+        inherited = "api-docs-check: main: Foundation/Demo: Widget type entry has membersTranscribed false"
+        failure = "api-docs-check: Foundation/Demo: Demo.init() has no compile probe"
+        self.assertEqual(details("tools/api-docs-check --check", [inherited, failure], False), {failure})
+
     def test_every_command_run_by_full_check_has_an_owner(self):
         main = CHECK["main"]
 

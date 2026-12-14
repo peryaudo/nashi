@@ -34,6 +34,11 @@ before naming units in a repair prompt or planner result.
 
 ## Failure lines
 
+For `tools/api-docs-check --check`, lines starting with
+`api-docs-check: main: ` report merge-base findings outside the item's
+ownership and contribute no failure units. The checker and
+`harness/check_details.py` share this prefix.
+
 `conformance/ProbeKit/check-suites` reads the full build log even when
 the tests exit unsuccessfully. It reports each distinct failed XCTest
 case once, using both case results and assertion diagnostics. A suite
