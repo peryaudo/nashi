@@ -60551,9 +60551,9 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/filemanager",
-      "area": "Foundation/TypeIndex",
+      "area": "Foundation/FileManager",
       "compileProbe": "Foundation/TypeIndex/compile_FileManager",
-      "membersTranscribed": false
+      "membersTranscribed": true
     },
     {
       "name": "FileManagerDelegate",
@@ -60570,9 +60570,9 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/filemanagerdelegate",
-      "area": "Foundation/TypeIndex",
+      "area": "Foundation/FileManager",
       "compileProbe": "Foundation/TypeIndex/compile_FileManagerDelegate",
-      "membersTranscribed": false
+      "membersTranscribed": true
     },
     {
       "name": "NSFilePresenter",
@@ -104710,7 +104710,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlresourcekey",
-      "area": "Foundation/FileManager",
+      "area": "Foundation/URLResourceValues",
       "compileProbe": "Foundation/FileManager/compile_type_URLResourceKey",
       "membersTranscribed": false
     },
@@ -104729,7 +104729,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlresourcekey/ispackagekey",
-      "area": "Foundation/FileManager",
+      "area": "Foundation/URLResourceValues",
       "compileProbe": "Foundation/FileManager/compile_URLResourceKey_isPackageKey"
     },
     {
@@ -104747,7 +104747,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlresourcevalues",
-      "area": "Foundation/FileManager",
+      "area": "Foundation/URLResourceValues",
       "compileProbe": "Foundation/FileManager/compile_type_URLResourceValues",
       "membersTranscribed": false
     },
@@ -104766,7 +104766,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlresourcevalues/ispackage",
-      "area": "Foundation/FileManager",
+      "area": "Foundation/URLResourceValues",
       "compileProbe": "Foundation/FileManager/compile_URLResourceValues_isPackage"
     },
     {
@@ -104784,7 +104784,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlresourcekey",
-      "area": "Foundation/FileManager",
+      "area": "Foundation/URLResourceValues",
       "compileProbe": "Foundation/FileManager/compile_conformances_URLResourceKey"
     },
     {
@@ -104802,7 +104802,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlresourcekey",
-      "area": "Foundation/FileManager",
+      "area": "Foundation/URLResourceValues",
       "compileProbe": "Foundation/FileManager/compile_conformances_URLResourceKey"
     },
     {
@@ -104820,7 +104820,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlresourcekey",
-      "area": "Foundation/FileManager",
+      "area": "Foundation/URLResourceValues",
       "compileProbe": "Foundation/FileManager/compile_conformances_URLResourceKey"
     },
     {
@@ -104838,7 +104838,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlresourcekey",
-      "area": "Foundation/FileManager",
+      "area": "Foundation/URLResourceValues",
       "compileProbe": "Foundation/FileManager/compile_conformances_URLResourceKey"
     },
     {
@@ -104856,7 +104856,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlresourcekey",
-      "area": "Foundation/FileManager",
+      "area": "Foundation/URLResourceValues",
       "compileProbe": "Foundation/FileManager/compile_conformances_URLResourceKey"
     },
     {
@@ -104866,8 +104866,830 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlresourcekey",
-      "area": "Foundation/FileManager",
+      "area": "Foundation/URLResourceValues",
       "compileProbe": "Foundation/FileManager/compile_URLResourceKey_bridge"
+    },
+    {
+      "name": "FileManager.attributesOfFileSystem(forPath:)",
+      "kind": "method",
+      "declaration": "func attributesOfFileSystem(forPath path: String) throws -> [FileAttributeKey : Any]",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/attributesoffilesystem(forpath:)",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_attributesOfFileSystem_forPath"
+    },
+    {
+      "name": "FileManager.changeFileAttributes(_:atPath:)",
+      "kind": "method",
+      "declaration": "func changeFileAttributes(_ attributes: [AnyHashable : Any] = [:], atPath path: String) -> Bool",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "2.0",
+        "macOS": null,
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/changefileattributes(_:atpath:)",
+      "area": "Foundation/FileManager"
+    },
+    {
+      "name": "FileManager.componentsToDisplay(forPath:)",
+      "kind": "method",
+      "declaration": "func componentsToDisplay(forPath path: String) -> [String]?",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/componentstodisplay(forpath:)",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_componentsToDisplay_forPath"
+    },
+    {
+      "name": "FileManager.containerURL(forSecurityApplicationGroupIdentifier:)",
+      "kind": "method",
+      "declaration": "func containerURL(forSecurityApplicationGroupIdentifier groupIdentifier: String) -> URL?",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/containerurl(forsecurityapplicationgroupidentifier:)",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_containerURL_forSecurityApplicationGroupIdentifier"
+    },
+    {
+      "name": "FileManager.createDirectory(atPath:attributes:)",
+      "kind": "method",
+      "declaration": "func createDirectory(atPath path: String, attributes: [AnyHashable : Any] = [:]) -> Bool",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "2.0",
+        "macOS": null,
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/createdirectory(atpath:attributes:)",
+      "area": "Foundation/FileManager"
+    },
+    {
+      "name": "FileManager.createSymbolicLink(atPath:pathContent:)",
+      "kind": "method",
+      "declaration": "func createSymbolicLink(atPath path: String, pathContent otherpath: String) -> Bool",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "2.0",
+        "macOS": null,
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/createsymboliclink(atpath:pathcontent:)",
+      "area": "Foundation/FileManager"
+    },
+    {
+      "name": "FileManager.directoryContents(atPath:)",
+      "kind": "method",
+      "declaration": "func directoryContents(atPath path: String) -> [Any]?",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "2.0",
+        "macOS": null,
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/directorycontents(atpath:)",
+      "area": "Foundation/FileManager"
+    },
+    {
+      "name": "FileManager.displayName(atPath:)",
+      "kind": "method",
+      "declaration": "func displayName(atPath path: String) -> String",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/displayname(atpath:)",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_displayName_atPath"
+    },
+    {
+      "name": "FileManager.evictUbiquitousItem(at:)",
+      "kind": "method",
+      "declaration": "func evictUbiquitousItem(at url: URL) throws",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/evictubiquitousitem(at:)",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_evictUbiquitousItem_at"
+    },
+    {
+      "name": "FileManager.fetchLatestRemoteVersionOfItem(at:completionHandler:)",
+      "kind": "method",
+      "declaration": "func fetchLatestRemoteVersionOfItem(at url: URL, completionHandler: @escaping @Sendable (NSFileVersion?, (any Error)?) -> Void)",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": null,
+        "visionOS": "26.0",
+        "watchOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/fetchlatestremoteversionofitem(at:completionhandler:)",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_fetchLatestRemoteVersionOfItem_at_completionHandler"
+    },
+    {
+      "name": "FileManager.fileAttributes(atPath:traverseLink:)",
+      "kind": "method",
+      "declaration": "func fileAttributes(atPath path: String, traverseLink yorn: Bool) -> [AnyHashable : Any]?",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "2.0",
+        "macOS": null,
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/fileattributes(atpath:traverselink:)",
+      "area": "Foundation/FileManager"
+    },
+    {
+      "name": "FileManager.fileSystemAttributes(atPath:)",
+      "kind": "method",
+      "declaration": "func fileSystemAttributes(atPath path: String) -> [AnyHashable : Any]?",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "2.0",
+        "macOS": null,
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/filesystemattributes(atpath:)",
+      "area": "Foundation/FileManager"
+    },
+    {
+      "name": "FileManager.fileSystemRepresentation(withPath:)",
+      "kind": "method",
+      "declaration": "func fileSystemRepresentation(withPath path: String) -> UnsafePointer<CChar>",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/filesystemrepresentation(withpath:)",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_fileSystemRepresentation_withPath"
+    },
+    {
+      "name": "FileManager.getFileProviderServicesForItem(at:completionHandler:)",
+      "kind": "method",
+      "declaration": "func getFileProviderServicesForItem(at url: URL, completionHandler: @escaping @Sendable ([NSFileProviderServiceName : NSFileProviderService]?, (any Error)?) -> Void)",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": null,
+        "visionOS": "1.0",
+        "watchOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/getfileproviderservicesforitem(at:completionhandler:)",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_getFileProviderServicesForItem_at_completionHandler"
+    },
+    {
+      "name": "FileManager.getRelationship(_:of:in:toItemAt:)",
+      "kind": "method",
+      "declaration": "func getRelationship(_ outRelationship: UnsafeMutablePointer<FileManager.URLRelationship>, of directory: FileManager.SearchPathDirectory, in domainMask: FileManager.SearchPathDomainMask, toItemAt url: URL) throws",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/getrelationship(_:of:in:toitemat:)",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_getRelationship_of_in_toItemAt"
+    },
+    {
+      "name": "FileManager.getRelationship(_:ofDirectoryAt:toItemAt:)",
+      "kind": "method",
+      "declaration": "func getRelationship(_ outRelationship: UnsafeMutablePointer<FileManager.URLRelationship>, ofDirectoryAt directoryURL: URL, toItemAt otherURL: URL) throws",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/getrelationship(_:ofdirectoryat:toitemat:)",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_getRelationship_ofDirectoryAt_toItemAt"
+    },
+    {
+      "name": "FileManager.homeDirectory(forUser:)",
+      "kind": "method",
+      "declaration": "func homeDirectory(forUser userName: String) -> URL?",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
+        "macOS": "10.12",
+        "tvOS": null,
+        "visionOS": null,
+        "watchOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/homedirectory(foruser:)",
+      "area": "Foundation/FileManager"
+    },
+    {
+      "name": "FileManager.homeDirectoryForCurrentUser",
+      "kind": "property",
+      "declaration": "var homeDirectoryForCurrentUser: URL { get }",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
+        "macOS": "10.12",
+        "tvOS": null,
+        "visionOS": null,
+        "watchOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/homedirectoryforcurrentuser",
+      "area": "Foundation/FileManager"
+    },
+    {
+      "name": "FileManager.init(authorization:)",
+      "kind": "init",
+      "declaration": "convenience init(authorization: NSWorkspace.Authorization)",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
+        "macOS": "10.14",
+        "tvOS": null,
+        "visionOS": null,
+        "watchOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/init(authorization:)",
+      "area": "Foundation/FileManager"
+    },
+    {
+      "name": "FileManager.isUbiquitousItem(at:)",
+      "kind": "method",
+      "declaration": "func isUbiquitousItem(at url: URL) -> Bool",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/isubiquitousitem(at:)",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_isUbiquitousItem_at"
+    },
+    {
+      "name": "FileManager.ItemReplacementOptions",
+      "kind": "struct",
+      "declaration": "struct ItemReplacementOptions",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/itemreplacementoptions",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_type_ItemReplacementOptions",
+      "membersTranscribed": false
+    },
+    {
+      "name": "FileManager.mountedVolumeURLs(includingResourceValuesForKeys:options:)",
+      "kind": "method",
+      "declaration": "func mountedVolumeURLs(includingResourceValuesForKeys propertyKeys: [URLResourceKey]?, options: FileManager.VolumeEnumerationOptions = []) -> [URL]?",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/mountedvolumeurls(includingresourcevaluesforkeys:options:)",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_mountedVolumeURLs_includingResourceValuesForKeys_options"
+    },
+    {
+      "name": "FileManager.pathContentOfSymbolicLink(atPath:)",
+      "kind": "method",
+      "declaration": "func pathContentOfSymbolicLink(atPath path: String) -> String?",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "2.0",
+        "macOS": null,
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/pathcontentofsymboliclink(atpath:)",
+      "area": "Foundation/FileManager"
+    },
+    {
+      "name": "FileManager.pauseSyncForUbiquitousItem(at:completionHandler:)",
+      "kind": "method",
+      "declaration": "func pauseSyncForUbiquitousItem(at url: URL, completionHandler: @escaping @Sendable ((any Error)?) -> Void)",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": null,
+        "visionOS": "26.0",
+        "watchOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/pausesyncforubiquitousitem(at:completionhandler:)",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_pauseSyncForUbiquitousItem_at_completionHandler"
+    },
+    {
+      "name": "FileManager.replaceItem(at:withItemAt:backupItemName:options:resultingItemURL:)",
+      "kind": "method",
+      "declaration": "func replaceItem(at originalItemURL: URL, withItemAt newItemURL: URL, backupItemName: String?, options: FileManager.ItemReplacementOptions = [], resultingItemURL resultingURL: AutoreleasingUnsafeMutablePointer<NSURL?>?) throws",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/replaceitem(at:withitemat:backupitemname:options:resultingitemurl:)",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_replaceItem_at_withItemAt_backupItemName_options_resultingItemURL"
+    },
+    {
+      "name": "FileManager.replaceItemAt(_:withItemAt:backupItemName:options:)",
+      "kind": "method",
+      "declaration": "func replaceItemAt(_ originalItemURL: URL, withItemAt newItemURL: URL, backupItemName: String? = nil, options: FileManager.ItemReplacementOptions = []) throws -> URL?",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/replaceitemat(_:withitemat:backupitemname:options:)",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_replaceItemAt_withItemAt_backupItemName_options"
+    },
+    {
+      "name": "FileManager.replaceItemAtURL(originalItemURL:withItemAtURL:backupItemName:options:)",
+      "kind": "method",
+      "declaration": "func replaceItemAtURL(originalItemURL: NSURL, withItemAtURL newItemURL: NSURL, backupItemName: String? = nil, options: FileManager.ItemReplacementOptions = []) throws -> NSURL?",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/replaceitematurl(originalitemurl:withitematurl:backupitemname:options:)",
+      "area": "Foundation/FileManager"
+    },
+    {
+      "name": "FileManager.resumeSyncForUbiquitousItem(at:with:completionHandler:)",
+      "kind": "method",
+      "declaration": "func resumeSyncForUbiquitousItem(at url: URL, with behavior: NSFileManagerResumeSyncBehavior, completionHandler: @escaping @Sendable ((any Error)?) -> Void)",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": null,
+        "visionOS": "26.0",
+        "watchOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/resumesyncforubiquitousitem(at:with:completionhandler:)",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_resumeSyncForUbiquitousItem_at_with_completionHandler"
+    },
+    {
+      "name": "FileManager.SearchPathDirectory",
+      "kind": "enum",
+      "declaration": "enum SearchPathDirectory",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/searchpathdirectory",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_type_SearchPathDirectory",
+      "membersTranscribed": false
+    },
+    {
+      "name": "FileManager.SearchPathDomainMask",
+      "kind": "struct",
+      "declaration": "struct SearchPathDomainMask",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/searchpathdomainmask",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_type_SearchPathDomainMask",
+      "membersTranscribed": false
+    },
+    {
+      "name": "FileManager.setUbiquitous(_:itemAt:destinationURL:)",
+      "kind": "method",
+      "declaration": "func setUbiquitous(_ flag: Bool, itemAt url: URL, destinationURL: URL) throws",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/setubiquitous(_:itemat:destinationurl:)",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_setUbiquitous_itemAt_destinationURL"
+    },
+    {
+      "name": "FileManager.startDownloadingUbiquitousItem(at:)",
+      "kind": "method",
+      "declaration": "func startDownloadingUbiquitousItem(at url: URL) throws",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/startdownloadingubiquitousitem(at:)",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_startDownloadingUbiquitousItem_at"
+    },
+    {
+      "name": "FileManager.string(withFileSystemRepresentation:length:)",
+      "kind": "method",
+      "declaration": "func string(withFileSystemRepresentation str: UnsafePointer<CChar>, length len: Int) -> String",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/string(withfilesystemrepresentation:length:)",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_string_withFileSystemRepresentation_length"
+    },
+    {
+      "name": "FileManager.temporaryDirectory",
+      "kind": "property",
+      "declaration": "var temporaryDirectory: URL { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/temporarydirectory",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_temporaryDirectory"
+    },
+    {
+      "name": "FileManager.trashItem(at:resultingItemURL:)",
+      "kind": "method",
+      "declaration": "func trashItem(at url: URL, resultingItemURL outResultingURL: AutoreleasingUnsafeMutablePointer<NSURL?>?) throws",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.8",
+        "tvOS": null,
+        "visionOS": "1.0",
+        "watchOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/trashitem(at:resultingitemurl:)",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_trashItem_at_resultingItemURL"
+    },
+    {
+      "name": "FileManager.UbiquityIdentityDidChangeMessage",
+      "kind": "struct",
+      "declaration": "struct UbiquityIdentityDidChangeMessage",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/ubiquityidentitydidchangemessage",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_type_UbiquityIdentityDidChangeMessage",
+      "membersTranscribed": false
+    },
+    {
+      "name": "FileManager.ubiquityIdentityToken",
+      "kind": "property",
+      "declaration": "@NSCopying var ubiquityIdentityToken: (any NSCoding & NSCopying & NSObjectProtocol)? { get }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/ubiquityidentitytoken",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_ubiquityIdentityToken"
+    },
+    {
+      "name": "FileManager.UnmountOptions",
+      "kind": "struct",
+      "declaration": "struct UnmountOptions",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
+        "macOS": "10.11",
+        "tvOS": null,
+        "visionOS": null,
+        "watchOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/unmountoptions",
+      "area": "Foundation/FileManager",
+      "membersTranscribed": false
+    },
+    {
+      "name": "FileManager.unmountVolume(at:options:completionHandler:)",
+      "kind": "method",
+      "declaration": "func unmountVolume(at url: URL, options mask: FileManager.UnmountOptions = [], completionHandler: @escaping @Sendable ((any Error)?) -> Void)",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
+        "macOS": "10.11",
+        "tvOS": null,
+        "visionOS": null,
+        "watchOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/unmountvolume(at:options:completionhandler:)",
+      "area": "Foundation/FileManager"
+    },
+    {
+      "name": "FileManager.uploadLocalVersionOfUbiquitousItem(at:withConflictResolutionPolicy:completionHandler:)",
+      "kind": "method",
+      "declaration": "func uploadLocalVersionOfUbiquitousItem(at url: URL, withConflictResolutionPolicy conflictResolutionPolicy: NSFileManagerUploadLocalVersionConflictPolicy, completionHandler: @escaping @Sendable (NSFileVersion?, (any Error)?) -> Void)",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": null,
+        "visionOS": "26.0",
+        "watchOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/uploadlocalversionofubiquitousitem(at:withconflictresolutionpolicy:completionhandler:)",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_uploadLocalVersionOfUbiquitousItem_at_withConflictResolutionPolicy_completionHandler"
+    },
+    {
+      "name": "FileManager.url(for:in:appropriateFor:create:)",
+      "kind": "method",
+      "declaration": "func url(for directory: FileManager.SearchPathDirectory, in domain: FileManager.SearchPathDomainMask, appropriateFor url: URL?, create shouldCreate: Bool) throws -> URL",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/url(for:in:appropriatefor:create:)",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_url_for_in_appropriateFor_create"
+    },
+    {
+      "name": "FileManager.url(forPublishingUbiquitousItemAt:expiration:)",
+      "kind": "method",
+      "declaration": "func url(forPublishingUbiquitousItemAt url: URL, expiration outDate: AutoreleasingUnsafeMutablePointer<NSDate?>?) throws -> URL",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/url(forpublishingubiquitousitemat:expiration:)",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_url_forPublishingUbiquitousItemAt_expiration"
+    },
+    {
+      "name": "FileManager.url(forUbiquityContainerIdentifier:)",
+      "kind": "method",
+      "declaration": "func url(forUbiquityContainerIdentifier containerIdentifier: String?) -> URL?",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/url(forubiquitycontaineridentifier:)",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_url_forUbiquityContainerIdentifier"
+    },
+    {
+      "name": "FileManager.URLRelationship",
+      "kind": "enum",
+      "declaration": "enum URLRelationship",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/urlrelationship",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_type_URLRelationship",
+      "membersTranscribed": false
+    },
+    {
+      "name": "FileManager.urls(for:in:)",
+      "kind": "method",
+      "declaration": "func urls(for directory: FileManager.SearchPathDirectory, in domainMask: FileManager.SearchPathDomainMask) -> [URL]",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/urls(for:in:)",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_urls_for_in"
+    },
+    {
+      "name": "FileManager.VolumeEnumerationOptions",
+      "kind": "struct",
+      "declaration": "struct VolumeEnumerationOptions",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/volumeenumerationoptions",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_type_VolumeEnumerationOptions",
+      "membersTranscribed": false
     }
   ]
 }

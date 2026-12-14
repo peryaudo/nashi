@@ -37,18 +37,23 @@ their 62 member pages). [SF] was read only for its public declarations, for "Wha
 
 ## Scope
 
-- In (146 `api-docs` entries with area `Foundation/FileManager`, plus the two type entries below):
-  - for the package question only: `URL.resourceValues(forKeys:)`, `URLResourceKey` with
-    `isPackageKey`, and `URLResourceValues` with `isPackage`; the two types' other members are not
-    transcribed. `URLResourceKey` also has the conformances its page lists (`Equatable`,
-    `Hashable`, `RawRepresentable`, `Sendable`, `SendableMetatype`) and the string bridge
-    (`_ObjectiveCBridgeable`, U39), which the unset-keys entry of U37 needs;
-  - the entries of the types `FileManager` and `FileManagerDelegate` themselves are the ones main
-    holds, with area `Foundation/TypeIndex` and the compile probes
-    `Foundation/TypeIndex/compile_FileManager` and `Foundation/TypeIndex/compile_FileManagerDelegate`
-    (ADR-0137 (3)); they are kept byte-for-byte as on main so that the landing merges
-    `api-docs/Foundation.json` without a conflict. This area still owns the behavior of both types,
-    and its probes `compile_type_FileManager` and `compile_type_FileManagerDelegate` stay;
+- Entries (184 `api-docs` entries with area `Foundation/FileManager`). By ADR-0186 (2) this area
+  owns the types `FileManager` and `FileManagerDelegate` whole: both type entries carry this area
+  and `membersTranscribed` true, and every member that D-type and D-del list has an entry here.
+  The members whose behavior the area does not take up (see "Out") have entries for their
+  declarations only. Their pages were fetched on 2026-12-14 in JSON form, one per 1.1 s (46 pages).
+  The type entries keep the compile probes `Foundation/TypeIndex/compile_FileManager` and
+  `Foundation/TypeIndex/compile_FileManagerDelegate`, and this area's
+  `compile_type_FileManager` and `compile_type_FileManagerDelegate` stay.
+- Not owned here: `URL.resourceValues(forKeys:)`, `URLResourceKey` with `isPackageKey` and its
+  conformances (including the string bridge `_ObjectiveCBridgeable`, U39), and `URLResourceValues`
+  with `isPackage`. They carry the area `Foundation/URLResourceValues` (both type entries, the two
+  members and the conformances; `URL.resourceValues(forKeys:)` stays with this area because its type
+  is `URL`). That area is not listed in `conformance/TARGET_AREAS.txt`, and no backlog line names it
+  yet. Its item transcribes both types whole (`membersTranscribed` is false on both now). This area
+  still probes the package question through these members, and its probes keep the compile probes
+  named by those entries.
+- Behavior in scope:
   - `FileManager` with the conformances D-type lists (`CVarArg`, `CustomDebugStringConvertible`,
     `CustomStringConvertible`, `Equatable`, `Hashable`, `NSObjectProtocol`);
   - `default`, `delegate`, `currentDirectoryPath`, `changeCurrentDirectoryPath(_:)`;
@@ -78,12 +83,13 @@ their 62 member pages). [SF] was read only for its public declarations, for "Wha
 - The conformance groups have one compile probe per type (`compile_conformances_<Type>`); every
   other entry has its own (`compile_<member>`, `compile_type_<Type>`), as the `compileProbe`
   fields name.
-- Out, with no entry here:
+- Out of the behavior scope (each has an entry here for its declaration; no behavior probe):
   - the sandbox layout: `urls(for:in:)`, `url(for:in:appropriateFor:create:)`,
     `temporaryDirectory`, `homeDirectoryForCurrentUser`, `homeDirectory(forUser:)`,
     `containerURL(forSecurityApplicationGroupIdentifier:)`, `NSHomeDirectory()`,
     `NSTemporaryDirectory()`, `NSSearchPathForDirectoriesInDomains`, `SearchPathDirectory`,
-    `SearchPathDomainMask`: the area `Foundation/SandboxDirectories`. Probes of this area still
+    `SearchPathDomainMask`: their behavior is the area `Foundation/SandboxDirectories` (the global
+    functions' entries are not this area's). Probes of this area still
     call `temporaryDirectory` (or `NSTemporaryDirectory()`) to find a place to work, and never
     record its value;
   - iCloud, file provider, volumes and unmounting, HFS type codes, trashing and replacing items
@@ -133,6 +139,38 @@ outside the condition that names Apple's framework build (which the target does 
    callbacks. The target keeps weak delegate storage. The public `fileExists` overload takes
    the documented `ObjCBool` pointer. FoundationEssentials uses an internal `inout Bool` overload. `FileAttributeKey` and `FileAttributeType`
    are Swift structures with raw values confirmed by U22.
+
+4. Declared in the vendored class outside the framework build, with no change here:
+   `temporaryDirectory`, `urls(for:in:)`, `url(for:in:appropriateFor:create:)`,
+   `attributesOfFileSystem(forPath:)`, `string(withFileSystemRepresentation:length:)`,
+   `homeDirectoryForCurrentUser`, `homeDirectory(forUser:)` and the nested types
+   `SearchPathDirectory`, `SearchPathDomainMask`, `URLRelationship`, `ItemReplacementOptions` and
+   `UnmountOptions` [SF-F].
+5. Declared by Nashi in `Sources/Foundation/FileManager/FileManagerUndeclared.swift`, each body
+   `nashiUnimplemented`: `componentsToDisplay(forPath:)`,
+   `containerURL(forSecurityApplicationGroupIdentifier:)`, `displayName(atPath:)`,
+   `evictUbiquitousItem(at:)`, `fileSystemRepresentation(withPath:)`, both `getRelationship`
+   forms, `isUbiquitousItem(at:)`, `replaceItemAt(_:withItemAt:backupItemName:options:)`,
+   `setUbiquitous(_:itemAt:destinationURL:)`, `startDownloadingUbiquitousItem(at:)` and
+   `url(forUbiquityContainerIdentifier:)`.
+6. Not yet declared on the target, although each has a current entry with a compile probe named.
+   Their signatures need types that this memo does not find on the target: `NSFileVersion`,
+   `NSFileProviderService`, `NSFileProviderServiceName`, `NSFileManagerResumeSyncBehavior`,
+   `NSFileManagerUploadLocalVersionConflictPolicy`, `AutoreleasingUnsafeMutablePointer`,
+   `FileManager.VolumeEnumerationOptions`, the message protocols of the notification center, and
+   `NSCopying` as a Swift protocol. The members are `ubiquityIdentityToken`,
+   `trashItem(at:resultingItemURL:)`,
+   `replaceItem(at:withItemAt:backupItemName:options:resultingItemURL:)`,
+   `url(forPublishingUbiquitousItemAt:expiration:)`,
+   `mountedVolumeURLs(includingResourceValuesForKeys:options:)`,
+   `getFileProviderServicesForItem(at:completionHandler:)`, the four sync members of iOS 26, and
+   the types `VolumeEnumerationOptions` and `UbiquityIdentityDidChangeMessage`. The implementer
+   declares them with `nashiUnimplemented` bodies together with the types they need.
+   `init(authorization:)`, `homeDirectoryForCurrentUser`, `homeDirectory(forUser:)`,
+   `unmountVolume(at:options:completionHandler:)` and `UnmountOptions` are unavailable on iOS
+   (no iOS version on their pages), and the eight members of "Deprecated Methods" on D-type
+   are deprecated. Entries of either group are not current, so they name no compile probe and
+   need no declaration. The vendored class still declares three of the first group (item 4).
 
 ## Availability and deprecation
 
