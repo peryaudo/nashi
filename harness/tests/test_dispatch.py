@@ -238,6 +238,7 @@ class Scratch(ScratchDirectory):
         write(os.path.join(self.root, "tools/conform"), '#!/bin/sh\n[ "$*" = "--goldens" ]\n', 0o755)
         write(os.path.join(self.root, "Makefile"), "build:\n\ttrue\ncheck:\n\ttrue\n")
         write(os.path.join(self.root, "conformance/probes/Foundation/Demo/p.swift"), "// probe\n")
+        write(Path(self.root, "conformance/holdout/.keep"), "")
         write(os.path.join(self.root, "BACKLOG.md"), "# Backlog\n\n%s\n" % LINE)
         write(os.path.join(self.root, ".gitignore"), ".build/\nharness/state/\n.worktrees/\nscenario.json\n")
         git(self.root, "add", "-A")
@@ -1572,7 +1573,6 @@ class FixConflictTest(Scratch):
         self.line = LINE.replace(" fix ", f" {self.kind} ")
         (root / "BACKLOG.md").write_text("# Backlog\n\n" + self.line + "\n")
         write(root / ".git/info/exclude", "/failed-check.out\n")
-        write(root / "conformance/holdout/.keep", "")
         shutil.copy2(Path(HARNESS, "findings-holdout"), root / "harness")
         write(root / "harness/carrier-areas", f"""#!/bin/sh
 echo '{{"sources":true,"listed":["{ITEM}"]}}'
