@@ -241,18 +241,21 @@ The names below refer to public goldens in this area.
 - `validity_with_unpaired_utf16` records false for an array containing an
   NSString that retains those same code units.
 
-## Not probed
+## Probes awaiting oracle observations
 
-- The write call lengths and payloads for compact `[123,"abc"]` and the
-  same array with `prettyPrinted` would establish output chunk boundaries.
-  The writer currently sends punctuation, formatting, and values as they are
-  encoded. A stream returning zero while reporting no space available,
-  then accepting the next write, would establish whether to retry in that
-  state. The writer currently retries zero while the stream reports space.
-- A dictionary with an unpaired surrogate in its stored key has a write
-  observation above. Calling `isValidJSONObject` on the same dictionary
-  would directly test validity for that key. Validity currently requires
-  well-formed UTF-16 in both keys and values.
+- `write_stream_compact_chunks` and `write_stream_pretty_chunks` record
+  the bytes for each write call when serializing `[123, "abc"]` in compact
+  and pretty-printed form. The individual payloads give the boundaries and
+  lengths of the write calls.
+- `write_stream_zero_without_space` starts with space available. Its first
+  write returns zero and makes the stream report no space. Any subsequent
+  write accepts bytes. The probe records the call count, accepted bytes,
+  return value, and error to distinguish a retry from an early stop.
+- `validity_key_with_unpaired_utf16` records the stored dictionary key's
+  code units and calls `isValidJSONObject` when they retain the unpaired
+  surrogate. The dictionary's value is a valid JSON number.
+
+## Not probed
 
 - Array EOF following an opening bracket and whitespace, and an exponent
   ending immediately after its marker, need diagnostics recorded separately.
