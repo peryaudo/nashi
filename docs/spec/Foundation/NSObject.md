@@ -102,7 +102,11 @@ listed above from `Foundation/Root` to this area. These stay in `Foundation/Root
 methods, `forwardingTarget(for:)`, `forwardInvocation:`, `doesNotRecognizeSelector(_:)`,
 `resolveClassMethod(_:)`, `resolveInstanceMethod(_:)`, and the manual-reference-counting
 requirements of the protocol (`retain`, `release`, `autorelease`, `retainCount`, `zone`,
-`class`). They belong to the runtime, not to this area's behavior.
+`class`). They belong to the runtime, not to this area's behavior. `Root.md` gives every entry of this
+area, of `Foundation/Root` and of `Foundation/KVC` its `compileProbe`, names compile probes of
+this area for the eight `Foundation/Root` members that have a Swift declaration, and records
+the Objective-C-only entries of `Foundation/Root` and `Foundation/Memory` with `null`
+availability (D1–D3).
 
 ### What Nashi declares
 
