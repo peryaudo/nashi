@@ -212,14 +212,14 @@ def run_module():
 
 
 def judge_module():
-    """tools/comparator/judge.py of the daemon's own tree, the reader of the lists of passing probes."""
+    """Load the daemon checkout's comparator for passing lists and discard checks."""
     directory = os.path.join(ROOT, "tools", "comparator")
     if directory not in sys.path:
         sys.path.insert(0, directory)
     try:
         import judge
     except ImportError as error:
-        raise ValueError("tools/comparator/judge.py, which reads the lists of passing probes, cannot be loaded (%s)" % error)
+        raise ValueError("tools/comparator/judge.py cannot be loaded (%s)" % error)
     return judge
 
 
@@ -1025,8 +1025,7 @@ def idle_seconds():
 
 
 def supervised_forget(worktree, identifier):
-    sys.path.insert(0, os.path.join(ROOT, "tools", "comparator"))
-    import judge
+    judge = judge_module()
 
     def forget_checked(probe_id, digest):
         try:
