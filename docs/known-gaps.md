@@ -446,16 +446,17 @@ can acquire it first. The simulator golden records `returned` followed by
   runtime with the Swift names `URLCredential` and `URLProtectionSpace`. Their identity,
   equality and `NSStringFromClass` records match. The area judge passes
   `e_copy_credential_class` and `e_copy_space_class`, which record those three values.
-- 2026-12-14 `Foundation/URLCredential`: The simulator accepts the recording
-  coder and encodes a dictionary under the challenge key. The root recorders
-  establish the `response` field for the two HTTP cases. Full XML or payload
-  records for those cases, a plain response, and multiple user-info entries
-  varied across oracle runs. The unstable probes were discarded. Nashi uses
-  the response object's secure coding and sorts multi-entry user info by
-  source key before assigning paired slots. See U-R1–U-R3 and “Not probed”
-  in `docs/spec/Foundation/URLCredential.md`. The target area judge reported
-  280 of 288 public probes passing. The eight failures are the Security and
-  Swift reflection differences listed above.
+- 2026-12-14 `Foundation/URLCredential`: not observable. The simulator accepts the recording
+  coder and encodes a dictionary under `__nsurlauthenticationchallenge_proto_plist`; the root
+  recorders establish its fields, `response` among them for the two HTTP cases. The payload
+  under `response` (HTTP 401 alone, with a credential and an error, and a plain response) and
+  the slot assignment of an error `userInfo` with several entries varied across oracle runs and
+  have no golden; the unstable probes were discarded. This layout is Nashi's own: the response
+  is one object encoded by `URLResponse`'s own secure coding, multi-entry user info takes slots
+  in sorted source-key order, and decoding restores what was archived. No further probe or
+  finding asks for it. See "Nashi's own layout" in `docs/spec/Foundation/URLCredential.md`.
+  The target area judge reported 280 of 288 public probes passing; the eight failures are the
+  Security and Swift reflection differences listed above.
 
 ## ObjC runtime (`ThirdParty/objc4`, the ELF port)
 

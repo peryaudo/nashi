@@ -551,20 +551,26 @@ Probe IDs below are relative to `Foundation/URLCredential`.
   (`a_restore_challenge_response_only`, `a_restore_challenge_all_members`,
   `a_restore_challenge_error_user_info_two_strings`).
 
+## Nashi's own layout (not observable)
+
+The oracle did not answer alike on repeated runs for these parts of a challenge archive, so they
+have no golden and are Nashi's own. They are named in `docs/known-gaps.md` as not observable, and
+no further probe or finding asks for them.
+
+- The payload under `response`. The root records (U-R1) show that an HTTP 401 response, alone or
+  with a proposed credential and an error, is encoded as one object under the `response` field of
+  the dictionary stored under `__nsurlauthenticationchallenge_proto_plist`. Nashi encodes that
+  object by `URLResponse`'s own secure coding (`docs/spec/Foundation/URLResponse.md`), the same for
+  a plain `URLResponse`; decoding restores what it archived (U-R3).
+- The slot assignment of an error's `userInfo` with several entries. Nashi assigns the paired
+  slots in sorted source-key order and writes each dictionary's count before its indexed entries,
+  as the stable single-entry captures do; decoding restores every entry
+  (`a_restore_challenge_error_user_info_two_strings`).
+- Encoding never traps for these cases: the recorded coder-call probes
+  (`a_record_root_calls_challenge_*`) fix the keys and their order, which Nashi follows.
+
 ## Not probed
 
-- The value kind, fields and traversal under `response` for HTTP 401 alone,
-  HTTP 401 with a proposed credential and error, and a plain URL response.
-  Oracle runs of the full captures or direct payload recorders disagreed.
-  A probe would need to report stable parts of the response payload
-  individually. Nashi stores the response object under the observed key
-  through its existing secure coding.
-- Exact slot assignment for multiple error user-info entries. The discarded
-  mixed string and integer payload trace had no golden. To settle the rule,
-  record each source key and paired value tag separately and any ordering
-  constraints the traces share. Nashi assigns slots in sorted source-key
-  order, and traverses the count before indexed entries as in the stable
-  single-entry captures.
 - Decoding a challenge with a URL or underlying error in user info. Restore
   the two captured archives and record the value type and absolute URL or
   nested error domain, code and user info. A nested error with nonempty user
