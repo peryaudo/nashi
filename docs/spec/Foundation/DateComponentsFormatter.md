@@ -555,6 +555,12 @@ retain both units, and the exact month boundaries retain `1mo` and
 
 ## Not probed
 
+- Non-finite dates passed to the date-pair overload, or assigned as a
+  reference date before formatting components or an interval. The formatter
+  returns nil for a non-finite endpoint or reference date. Isolated calls with
+  NaN and both infinities in each endpoint, then in `referenceDate`, would
+  establish the behavior for each entry point. The interval argument's
+  non-finite precondition is recorded below.
 - Arbitrary locale keywords and unit combinations outside the inventory
   masks. The list inputs exercise script fallback where the formatter
   produces it. Numbering-system overrides would

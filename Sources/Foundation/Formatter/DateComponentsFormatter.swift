@@ -97,8 +97,9 @@ open class DateComponentsFormatter: Formatter, @unchecked Sendable {
     }
 
     open func string(from components: DateComponents) -> String? {
-        let calendar = components.calendar ?? durationCalendar
         let start = referenceDate ?? Self.epoch
+        guard start.timeIntervalSinceReferenceDate.isFinite else { return nil }
+        let calendar = components.calendar ?? durationCalendar
         var components = components
         // Calendar arithmetic treats these as offsets. Subsecond components do
         // not participate in duration formatting.
