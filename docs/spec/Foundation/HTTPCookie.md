@@ -427,24 +427,23 @@ Probe names below refer to the public goldens for this area.
   run-loop spin on both caller threads. Neither policy assignment probe sees a delivery,
   including the changed assignment documented in [NPol]. `n_names` records the two notification names.
 
-## Additional public cases awaiting oracle results
+## Additional oracle answers
 
-- `n_batch_acceptance` records the immediate and settled delivery counts alongside the
-  entries actually stored for empty, one-cookie, two-cookie, partially accepted and refused
-  batches. Repeat the three-cookie observation to check stability across runs.
-- `s_main_document_host_relationship` compares an exact subdomain match, a parent
-  document, sibling subdomains and suffix matches without a label boundary in either direction.
-  The cookie domain always matches the request host.
-- `s_remove_time_basis` distinguishes the time basis in [Since] from construction time.
-  One cookie is constructed and stored before the cutoff, one is constructed before and
-  stored after it, and one is constructed and stored after it.
-- `c_expiry_ceiling` compares dates two seconds below, at and two seconds above the nominal
-  400-day boundary and tests a backdated Created entry obtained through the public properties
-  dictionary. It checks the returned expiry against both the requested date and the
-  construction-relative ceiling. `c_max_age_ceiling` compares Max-Age values of 399, 400
-  and 401 days. `r_expires_readback` compares valid past and future header dates and an
-  invalid value, recording exact header-date matches and proximity to the construction-relative
-  ceiling so any clock-relative clamping can be compared across runs.
+- `c_expiry_ceiling` preserves the requested dates below and at the 400-day boundary
+  within the probe's tolerance and caps the date above it. The cap tracks construction
+  time when a backdated Created value is supplied. `c_max_age_ceiling` preserves the
+  expiry implied by Max-Age at 399 and 400 days and caps the 401-day expiry.
+  `r_expires_readback` preserves the valid past header date, caps the valid far-future
+  header date, and leaves expiry unset for invalid text.
+- `s_main_document_host_relationship` accepts an exact match, a parent document,
+  and sibling subdomains. For the suffix pairs without a label boundary it accepts
+  `notexample.com` as the document for `example.com` and rejects the reverse.
+- `s_remove_time_basis` retains all three cookies across its subsecond cutoff,
+  including the cookie constructed and inserted after that cutoff. The result leaves
+  the time basis and resolution of [Since] open.
+- `n_batch_acceptance` is quarantined after three oracle runs disagreed. Accepted
+  counts and delivery timing for empty, short, partially accepted and refused batches
+  still need a repeatable observation.
 
 ## Not probed
 
@@ -453,7 +452,15 @@ Probe names below refer to the public goldens for this area.
   ports, keeping insertion order for ties.
 - Persistence across launches and sharing with app extensions or web views [Store]. The
   implementation currently keeps the shared store in process.
-- Site matching for third-party domains such as co.uk and github.io.
+- Site matching across multi-label public suffixes, private suffixes, IP literals,
+  and single-label hosts. The implementation uses the rightmost two request labels
+  for the document suffix comparison when the hosts are different.
+- Removal across whole-second boundaries. The implementation compares the cookie's
+  creation timestamp at whole-second precision with the cutoff. To distinguish
+  construction from insertion, create one cookie before the cutoff and insert it
+  after, with construction and insertion on different whole seconds. Include a
+  cookie created and inserted after the cutoff and cutoffs on either side of the
+  timestamps to distinguish the comparison precision.
 - Accept-policy notifications originating in another process [NPol].
 
 ## Probes

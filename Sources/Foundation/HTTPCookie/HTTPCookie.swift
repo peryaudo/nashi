@@ -42,6 +42,8 @@ public struct HTTPCookieStringPolicy: RawRepresentable, Hashable, Sendable {
 
 @objc(NSHTTPCookie)
 open class HTTPCookie: NSObject {
+    private static let maximumLifetime: TimeInterval = 400 * 24 * 60 * 60
+
     private let attributes: [HTTPCookiePropertyKey: Any]
     private let expiration: Date?
     private let ports: [NSNumber]?
@@ -94,12 +96,12 @@ open class HTTPCookie: NSObject {
             ports = (properties[.port] as? String).map { [NSNumber(value: Self.integer($0))] }
         }
 
+        let ceiling = Date(timeIntervalSinceReferenceDate: now + Self.maximumLifetime)
         let expiry: Date?
         if let age = properties[.maximumAge] {
             expiry = properties[.discard] == nil
-                ? Date(timeIntervalSinceReferenceDate: creationTime + Double(Self.integer(age))) : nil
+                ? min(Date(timeIntervalSinceReferenceDate: creationTime + Double(Self.integer(age))), ceiling) : nil
         } else if let date = properties[.expires] as? Date, date.timeIntervalSinceReferenceDate.isFinite {
-            let ceiling = Date(timeIntervalSinceReferenceDate: now + 400 * 24 * 60 * 60)
             expiry = min(date, ceiling)
         } else {
             expiry = nil
@@ -345,7 +347,7 @@ open class HTTPCookieStorage: NSObject {
     @objc(removeCookiesSinceDate:)
     open func removeCookies(since date: Date) {
         let cutoff = date.timeIntervalSinceReferenceDate
-        lock.withLock { stored.removeAll { $0.creationTime > cutoff } }
+        lock.withLock { stored.removeAll { $0.creationTime.rounded(.down) > cutoff } }
         notifyMutation()
     }
 
@@ -376,6 +378,12 @@ open class HTTPCookieStorage: NSObject {
         }
     }
 
+    private static func matchesMainDocument(host documentHost: String, requestHost: String) -> Bool {
+        if documentHost == requestHost { return true }
+        let site = requestHost.split(separator: ".").suffix(2).joined(separator: ".")
+        return !site.isEmpty && documentHost.hasSuffix(site)
+    }
+
     @objc(setCookies:forURL:mainDocumentURL:)
     open func setCookies(_ cookies: [HTTPCookie], for URL: URL?, mainDocumentURL: URL?) {
         guard !cookies.isEmpty else { return }
@@ -388,7 +396,7 @@ open class HTTPCookieStorage: NSObject {
             precondition(acceptPolicy != .always || URL != nil, "HTTPCookieStorage requires a request URL")
             guard let host else { return [Entry]() }
             if acceptPolicy == .onlyFromMainDocumentDomain, let documentHost,
-               documentHost != host, !documentHost.hasSuffix("." + host), !host.hasSuffix("." + documentHost) { return [Entry]() }
+               !Self.matchesMainDocument(host: documentHost, requestHost: host) { return [Entry]() }
             let accepted = entries.filter { Self.matches(host: host, domain: $0.identity.domain) }
             store(accepted, now: now)
             return accepted
