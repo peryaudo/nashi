@@ -128,12 +128,10 @@ Left out, with the reason:
 
 `Sources/Foundation/URLResponse/URLResponse.swift` (the two classes, Objective-C names
 `NSURLResponse` and `NSHTTPURLResponse`) and `Sources/Foundation/URLResponse/URLError.swift`
-(the structure, its nested types, the two static lists of codes, the 58 globals). Every body is
-`nashiUnimplemented("<Type.member>")`. The string constants are declared as read-only computed
-`var`s so that their bodies can be `nashiUnimplemented`; client code cannot tell that from a `let`
-except in a key path or an `inout` use, which no probe needs. `URLError.Code` stores its
-`rawValue`; the reason enumerations are `Int` enumerations with the cases in the order of [Ovl],
-`ultraConstrained` last (U20).
+(the structure, its nested types, the two static lists of codes, and the 58 globals).
+The classes store immutable response metadata and use object identity (O4).
+The error wraps an NSError, including its user info. The code structure accepts any Int
+raw value, while the two reason enumerations accept only their recorded cases.
 
 ## Documented behavior
 
@@ -480,6 +478,10 @@ record only that the four names compile.
   - `:` is replaced by `_` (`a:b` gives `a_b` plus the extension);
   - a leading dot is removed and the rest counts as having no extension (`.hidden` gives
     `hidden.html`, …, `hidden`).
+- O3a (`plain_mime_filename_extension`, extends O3) for a path ending in `b` with
+  MIME types `text/css`, `image/jpeg`, `application/pdf`, `application/zip`, and
+  `text/csv`, the extensions are `.css`, `.jpeg`, `.pdf`, `.zip`, and `.csv`.
+  An input of `x/y` gives `b` unchanged.
 - O4 (`plain_equality`, `http_equality`, settles U5) for every recorded pair, including a pair
   built from identical inputs, `==` and `isEqual(_:)` were `false` and the two `hash` values
   differed: equality of both classes is object identity on the simulator, against S1's
@@ -498,8 +500,10 @@ record only that the four names compile.
 - O7 (`http_status`, part of U8) with HTTP version `HTTP/1.1` and no header fields, no status
   code gave `nil`. The stored `statusCode`: `-1` → `1023`, `0` → `0`, `99` → `99`, `100`,
   `200`, `599`, `600`, `999`, `1000` unchanged, `Int.max` → `1023`, `Int.min` → `0`. Every
-  answer fits the low ten bits of the input (a reduction modulo 1024), but no input from 1024
-  through `Int.max - 1` was recorded; see "Not probed".
+  answer fits the low ten bits of the input. `http_status_reduction` adds `1023`, `1024`,
+  `1025`, `2047`, `2048`, `-2`, `-1024`, `-1025`, giving `1023`, `0`, `1`,
+  `1023`, `0`, `1022`, `0`, `1023` respectively. The implementation uses
+  reduction modulo 1024 for the entire Int domain.
 - O8 (`http_version`, rest of U8) the HTTP versions `nil`, `""`, `HTTP/1.1`, `HTTP/2`, `garbage`,
   each with header fields `nil` and `[:]`, all gave a response with status `200`.
 - O9 (`http_header_spelling`, `http_header_types`, settles U9 and U17) `allHeaderFields` has 17
@@ -656,16 +660,29 @@ Nothing recorded yet.
   unavailable `NSErrorFailingURLStringKey` (see Scope). A compile-failure probe for each name
   would record them, if the probe format admits expected diagnostics.
 - N6 (settled by O21a.)
-- N7 the status code reduction of O7: whether `statusCode` is the input modulo 1024 or another
-  map that agrees on the recorded inputs. Inputs that tell them apart: `1023`, `1024`, `1025`,
-  `2047`, `2048`, `-2`, `-1024`, `-1025`; record `statusCode` (modulo 1024 gives `1023`, `0`,
-  `1`, `1023`, `0`, `1022`, `0`, `1023`) and whether any of them gives `nil`.
+- N7 (settled by O7 and `http_status_reduction`.)
 - N8 the canonical header names of O9 beyond the 17 recorded: whether other well-known names
   (`accept`, `content-encoding`, `content-disposition`, `date`, `expires`, `host`, `location`,
   `server`, `user-agent`, `vary`, `connection`, `transfer-encoding`, `content-language`,
   `pragma`, `age`, `allow`) are rewritten, and to what spelling. Record the sorted keys for
-  these names given in lower case and in upper case. The set is a table (R68) and must be
-  recorded whole for the names a probe can list.
-- N9 which MIME types give which extension in O3 and O15 beyond the six recorded types (for
-  example `text/css`, `image/jpeg`, `application/pdf`, `application/zip`, `text/csv`, an unknown
-  `x/y`): record `suggestedFilename` of `https://example.com/a/b` for each.
+  these names given in lower case and in upper case. The existing grouped probe
+  `http_standard_header_spelling` was quarantined after its oracle runs disagreed.
+  The set is a table (R68) and must be recorded whole for the names a probe can list.
+- N9 O3 and O3a record preferred extensions for the tested MIME types. The remaining
+  mappings are unspecified. Probe additional registered types such as `image/gif`,
+  `image/webp`, `audio/mpeg`, `video/mp4`, `application/xml`, and additional
+  unrecognized types with the same URL path lacking an extension.
+- N10 O6 records archive keys and property round trips. The archive slot values and types
+  need oracle coverage before interchange with simulator archives can be verified. Record
+  each slot for distinct nonempty MIME and encoding strings, a negative and a large length,
+  and HTTP responses with different versions and with empty and nonempty headers.
+- N11 O14 records decimal strings. Probe Content-Length with a nonfinite spelling, a
+  fraction, and a nonnumeric prefix to distinguish prefix parsing from strict validation.
+  For reason accessors, probe boxed NaN, infinity, fractions, and integers outside Int.
+- N12 O16 records the pinned English locale. To establish behavior in another locale, record
+  at least a specific status, a generic status, and the empty result for status 600.
+- N13 O12 and O15 leave parameter precedence and quoting edges open. Probe duplicate
+  `charset` attributes, `filename` and `filename*` together, quoted leading and trailing
+  spaces, and an extended filename in a charset other than UTF-8.
+- N14 O3 always finds a URL path component or a host. Probe an empty relative URL and a
+  hostless URL with an empty path to check the documented `unknown` fallback.

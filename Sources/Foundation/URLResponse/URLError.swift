@@ -7,14 +7,13 @@
 // failureURLPeerTrust is not declared: Nashi has no SecTrust (docs/known-gaps.md).
 
 import FoundationEssentials
-internal import NashiRuntime
 
 public struct URLError: CustomNSError, Hashable, Sendable {
     public struct Code: RawRepresentable, Hashable, Sendable {
         public let rawValue: Int
 
         public init(rawValue: Int) {
-            nashiUnimplemented("URLError.Code.init(rawValue:)")
+            self.rawValue = rawValue
         }
     }
 
@@ -31,679 +30,703 @@ public struct URLError: CustomNSError, Hashable, Sendable {
         case ultraConstrained
     }
 
+    private let _nsError: NSError
+
     public init(_ code: URLError.Code, userInfo: [String: Any] = [:]) {
-        nashiUnimplemented("URLError.init(_:userInfo:)")
+        _nsError = NSError(domain: NSURLErrorDomain, code: code.rawValue, userInfo: userInfo)
     }
 
     public static var errorDomain: String {
-        nashiUnimplemented("URLError.errorDomain")
+        NSURLErrorDomain
     }
 
     public var code: URLError.Code {
-        nashiUnimplemented("URLError.code")
+        Code(rawValue: _nsError.code)
     }
 
     public var errorCode: Int {
-        nashiUnimplemented("URLError.errorCode")
+        _nsError.code
     }
 
     public var userInfo: [String: Any] {
-        nashiUnimplemented("URLError.userInfo")
+        _nsError.userInfo
     }
 
     public var errorUserInfo: [String: Any] {
-        nashiUnimplemented("URLError.errorUserInfo")
+        userInfo
     }
 
     public var failingURL: URL? {
-        nashiUnimplemented("URLError.failingURL")
+        userInfo[NSURLErrorFailingURLErrorKey] as? URL
     }
 
     public var failureURLString: String? {
-        nashiUnimplemented("URLError.failureURLString")
+        userInfo[NSURLErrorFailingURLStringErrorKey] as? String
     }
 
     public var downloadTaskResumeData: Data? {
-        nashiUnimplemented("URLError.downloadTaskResumeData")
+        userInfo["NSURLSessionDownloadTaskResumeData"] as? Data
     }
 
     public var uploadTaskResumeData: Data? {
-        nashiUnimplemented("URLError.uploadTaskResumeData")
+        userInfo["NSURLSessionUploadTaskResumeData"] as? Data
     }
 
     public var backgroundTaskCancelledReason: URLError.BackgroundTaskCancelledReason? {
-        nashiUnimplemented("URLError.backgroundTaskCancelledReason")
+        (userInfo[NSURLErrorBackgroundTaskCancelledReasonKey] as? Int)
+            .flatMap(BackgroundTaskCancelledReason.init(rawValue:))
     }
 
     public var networkUnavailableReason: URLError.NetworkUnavailableReason? {
-        nashiUnimplemented("URLError.networkUnavailableReason")
+        (userInfo[NSURLErrorNetworkUnavailableReasonKey] as? Int)
+            .flatMap(NetworkUnavailableReason.init(rawValue:))
     }
 
     public static func == (lhs: URLError, rhs: URLError) -> Bool {
-        nashiUnimplemented("URLError.==(_:_:)")
+        lhs.errorCode == rhs.errorCode && ErrorValues.equal(lhs.userInfo, rhs.userInfo)
     }
 
     public func hash(into hasher: inout Hasher) {
-        nashiUnimplemented("URLError.hash(into:)")
+        hasher.combine(errorCode)
     }
 }
 
 extension URLError.Code {
     public static var appTransportSecurityRequiresSecureConnection: URLError.Code {
-        nashiUnimplemented("URLError.Code.appTransportSecurityRequiresSecureConnection")
+        .init(rawValue: -1022)
     }
 
     public static var backgroundSessionInUseByAnotherProcess: URLError.Code {
-        nashiUnimplemented("URLError.Code.backgroundSessionInUseByAnotherProcess")
+        .init(rawValue: -996)
     }
 
     public static var backgroundSessionRequiresSharedContainer: URLError.Code {
-        nashiUnimplemented("URLError.Code.backgroundSessionRequiresSharedContainer")
+        .init(rawValue: -995)
     }
 
     public static var backgroundSessionWasDisconnected: URLError.Code {
-        nashiUnimplemented("URLError.Code.backgroundSessionWasDisconnected")
+        .init(rawValue: -997)
     }
 
     public static var badServerResponse: URLError.Code {
-        nashiUnimplemented("URLError.Code.badServerResponse")
+        .init(rawValue: -1011)
     }
 
     public static var badURL: URLError.Code {
-        nashiUnimplemented("URLError.Code.badURL")
+        .init(rawValue: -1000)
     }
 
     public static var callIsActive: URLError.Code {
-        nashiUnimplemented("URLError.Code.callIsActive")
+        .init(rawValue: -1019)
     }
 
     public static var cancelled: URLError.Code {
-        nashiUnimplemented("URLError.Code.cancelled")
+        .init(rawValue: -999)
     }
 
     public static var cannotCloseFile: URLError.Code {
-        nashiUnimplemented("URLError.Code.cannotCloseFile")
+        .init(rawValue: -3002)
     }
 
     public static var cannotConnectToHost: URLError.Code {
-        nashiUnimplemented("URLError.Code.cannotConnectToHost")
+        .init(rawValue: -1004)
     }
 
     public static var cannotCreateFile: URLError.Code {
-        nashiUnimplemented("URLError.Code.cannotCreateFile")
+        .init(rawValue: -3000)
     }
 
     public static var cannotDecodeContentData: URLError.Code {
-        nashiUnimplemented("URLError.Code.cannotDecodeContentData")
+        .init(rawValue: -1016)
     }
 
     public static var cannotDecodeRawData: URLError.Code {
-        nashiUnimplemented("URLError.Code.cannotDecodeRawData")
+        .init(rawValue: -1015)
     }
 
     public static var cannotFindHost: URLError.Code {
-        nashiUnimplemented("URLError.Code.cannotFindHost")
+        .init(rawValue: -1003)
     }
 
     public static var cannotLoadFromNetwork: URLError.Code {
-        nashiUnimplemented("URLError.Code.cannotLoadFromNetwork")
+        .init(rawValue: -2000)
     }
 
     public static var cannotMoveFile: URLError.Code {
-        nashiUnimplemented("URLError.Code.cannotMoveFile")
+        .init(rawValue: -3005)
     }
 
     public static var cannotOpenFile: URLError.Code {
-        nashiUnimplemented("URLError.Code.cannotOpenFile")
+        .init(rawValue: -3001)
     }
 
     public static var cannotParseResponse: URLError.Code {
-        nashiUnimplemented("URLError.Code.cannotParseResponse")
+        .init(rawValue: -1017)
     }
 
     public static var cannotRemoveFile: URLError.Code {
-        nashiUnimplemented("URLError.Code.cannotRemoveFile")
+        .init(rawValue: -3004)
     }
 
     public static var cannotWriteToFile: URLError.Code {
-        nashiUnimplemented("URLError.Code.cannotWriteToFile")
+        .init(rawValue: -3003)
     }
 
     public static var clientCertificateRejected: URLError.Code {
-        nashiUnimplemented("URLError.Code.clientCertificateRejected")
+        .init(rawValue: -1205)
     }
 
     public static var clientCertificateRequired: URLError.Code {
-        nashiUnimplemented("URLError.Code.clientCertificateRequired")
+        .init(rawValue: -1206)
     }
 
     public static var dataLengthExceedsMaximum: URLError.Code {
-        nashiUnimplemented("URLError.Code.dataLengthExceedsMaximum")
+        .init(rawValue: -1103)
     }
 
     public static var dataNotAllowed: URLError.Code {
-        nashiUnimplemented("URLError.Code.dataNotAllowed")
+        .init(rawValue: -1020)
     }
 
     public static var dnsLookupFailed: URLError.Code {
-        nashiUnimplemented("URLError.Code.dnsLookupFailed")
+        .init(rawValue: -1006)
     }
 
     public static var downloadDecodingFailedMidStream: URLError.Code {
-        nashiUnimplemented("URLError.Code.downloadDecodingFailedMidStream")
+        .init(rawValue: -3006)
     }
 
     public static var downloadDecodingFailedToComplete: URLError.Code {
-        nashiUnimplemented("URLError.Code.downloadDecodingFailedToComplete")
+        .init(rawValue: -3007)
     }
 
     public static var fileDoesNotExist: URLError.Code {
-        nashiUnimplemented("URLError.Code.fileDoesNotExist")
+        .init(rawValue: -1100)
     }
 
     public static var fileIsDirectory: URLError.Code {
-        nashiUnimplemented("URLError.Code.fileIsDirectory")
+        .init(rawValue: -1101)
     }
 
     public static var httpTooManyRedirects: URLError.Code {
-        nashiUnimplemented("URLError.Code.httpTooManyRedirects")
+        .init(rawValue: -1007)
     }
 
     public static var internationalRoamingOff: URLError.Code {
-        nashiUnimplemented("URLError.Code.internationalRoamingOff")
+        .init(rawValue: -1018)
     }
 
     public static var networkConnectionLost: URLError.Code {
-        nashiUnimplemented("URLError.Code.networkConnectionLost")
+        .init(rawValue: -1005)
     }
 
     public static var noPermissionsToReadFile: URLError.Code {
-        nashiUnimplemented("URLError.Code.noPermissionsToReadFile")
+        .init(rawValue: -1102)
     }
 
     public static var notConnectedToInternet: URLError.Code {
-        nashiUnimplemented("URLError.Code.notConnectedToInternet")
+        .init(rawValue: -1009)
     }
 
     public static var redirectToNonExistentLocation: URLError.Code {
-        nashiUnimplemented("URLError.Code.redirectToNonExistentLocation")
+        .init(rawValue: -1010)
     }
 
     public static var requestBodyStreamExhausted: URLError.Code {
-        nashiUnimplemented("URLError.Code.requestBodyStreamExhausted")
+        .init(rawValue: -1021)
     }
 
     public static var resourceUnavailable: URLError.Code {
-        nashiUnimplemented("URLError.Code.resourceUnavailable")
+        .init(rawValue: -1008)
     }
 
     public static var secureConnectionFailed: URLError.Code {
-        nashiUnimplemented("URLError.Code.secureConnectionFailed")
+        .init(rawValue: -1200)
     }
 
     public static var serverCertificateHasBadDate: URLError.Code {
-        nashiUnimplemented("URLError.Code.serverCertificateHasBadDate")
+        .init(rawValue: -1201)
     }
 
     public static var serverCertificateHasUnknownRoot: URLError.Code {
-        nashiUnimplemented("URLError.Code.serverCertificateHasUnknownRoot")
+        .init(rawValue: -1203)
     }
 
     public static var serverCertificateNotYetValid: URLError.Code {
-        nashiUnimplemented("URLError.Code.serverCertificateNotYetValid")
+        .init(rawValue: -1204)
     }
 
     public static var serverCertificateUntrusted: URLError.Code {
-        nashiUnimplemented("URLError.Code.serverCertificateUntrusted")
+        .init(rawValue: -1202)
     }
 
     public static var timedOut: URLError.Code {
-        nashiUnimplemented("URLError.Code.timedOut")
+        .init(rawValue: -1001)
     }
 
     public static var unknown: URLError.Code {
-        nashiUnimplemented("URLError.Code.unknown")
+        .init(rawValue: -1)
     }
 
     public static var unsupportedURL: URLError.Code {
-        nashiUnimplemented("URLError.Code.unsupportedURL")
+        .init(rawValue: -1002)
     }
 
     public static var userAuthenticationRequired: URLError.Code {
-        nashiUnimplemented("URLError.Code.userAuthenticationRequired")
+        .init(rawValue: -1013)
     }
 
     public static var userCancelledAuthentication: URLError.Code {
-        nashiUnimplemented("URLError.Code.userCancelledAuthentication")
+        .init(rawValue: -1012)
     }
 
     public static var zeroByteResource: URLError.Code {
-        nashiUnimplemented("URLError.Code.zeroByteResource")
+        .init(rawValue: -1014)
     }
 }
 
 extension URLError {
     public static var appTransportSecurityRequiresSecureConnection: URLError.Code {
-        nashiUnimplemented("URLError.appTransportSecurityRequiresSecureConnection")
+        .appTransportSecurityRequiresSecureConnection
     }
 
     public static var backgroundSessionInUseByAnotherProcess: URLError.Code {
-        nashiUnimplemented("URLError.backgroundSessionInUseByAnotherProcess")
+        .backgroundSessionInUseByAnotherProcess
     }
 
     public static var backgroundSessionRequiresSharedContainer: URLError.Code {
-        nashiUnimplemented("URLError.backgroundSessionRequiresSharedContainer")
+        .backgroundSessionRequiresSharedContainer
     }
 
     public static var backgroundSessionWasDisconnected: URLError.Code {
-        nashiUnimplemented("URLError.backgroundSessionWasDisconnected")
+        .backgroundSessionWasDisconnected
     }
 
     public static var badServerResponse: URLError.Code {
-        nashiUnimplemented("URLError.badServerResponse")
+        .badServerResponse
     }
 
     public static var badURL: URLError.Code {
-        nashiUnimplemented("URLError.badURL")
+        .badURL
     }
 
     public static var callIsActive: URLError.Code {
-        nashiUnimplemented("URLError.callIsActive")
+        .callIsActive
     }
 
     public static var cancelled: URLError.Code {
-        nashiUnimplemented("URLError.cancelled")
+        .cancelled
     }
 
     public static var cannotCloseFile: URLError.Code {
-        nashiUnimplemented("URLError.cannotCloseFile")
+        .cannotCloseFile
     }
 
     public static var cannotConnectToHost: URLError.Code {
-        nashiUnimplemented("URLError.cannotConnectToHost")
+        .cannotConnectToHost
     }
 
     public static var cannotCreateFile: URLError.Code {
-        nashiUnimplemented("URLError.cannotCreateFile")
+        .cannotCreateFile
     }
 
     public static var cannotDecodeContentData: URLError.Code {
-        nashiUnimplemented("URLError.cannotDecodeContentData")
+        .cannotDecodeContentData
     }
 
     public static var cannotDecodeRawData: URLError.Code {
-        nashiUnimplemented("URLError.cannotDecodeRawData")
+        .cannotDecodeRawData
     }
 
     public static var cannotFindHost: URLError.Code {
-        nashiUnimplemented("URLError.cannotFindHost")
+        .cannotFindHost
     }
 
     public static var cannotLoadFromNetwork: URLError.Code {
-        nashiUnimplemented("URLError.cannotLoadFromNetwork")
+        .cannotLoadFromNetwork
     }
 
     public static var cannotMoveFile: URLError.Code {
-        nashiUnimplemented("URLError.cannotMoveFile")
+        .cannotMoveFile
     }
 
     public static var cannotOpenFile: URLError.Code {
-        nashiUnimplemented("URLError.cannotOpenFile")
+        .cannotOpenFile
     }
 
     public static var cannotParseResponse: URLError.Code {
-        nashiUnimplemented("URLError.cannotParseResponse")
+        .cannotParseResponse
     }
 
     public static var cannotRemoveFile: URLError.Code {
-        nashiUnimplemented("URLError.cannotRemoveFile")
+        .cannotRemoveFile
     }
 
     public static var cannotWriteToFile: URLError.Code {
-        nashiUnimplemented("URLError.cannotWriteToFile")
+        .cannotWriteToFile
     }
 
     public static var clientCertificateRejected: URLError.Code {
-        nashiUnimplemented("URLError.clientCertificateRejected")
+        .clientCertificateRejected
     }
 
     public static var clientCertificateRequired: URLError.Code {
-        nashiUnimplemented("URLError.clientCertificateRequired")
+        .clientCertificateRequired
     }
 
     public static var dataLengthExceedsMaximum: URLError.Code {
-        nashiUnimplemented("URLError.dataLengthExceedsMaximum")
+        .dataLengthExceedsMaximum
     }
 
     public static var dataNotAllowed: URLError.Code {
-        nashiUnimplemented("URLError.dataNotAllowed")
+        .dataNotAllowed
     }
 
     public static var dnsLookupFailed: URLError.Code {
-        nashiUnimplemented("URLError.dnsLookupFailed")
+        .dnsLookupFailed
     }
 
     public static var downloadDecodingFailedMidStream: URLError.Code {
-        nashiUnimplemented("URLError.downloadDecodingFailedMidStream")
+        .downloadDecodingFailedMidStream
     }
 
     public static var downloadDecodingFailedToComplete: URLError.Code {
-        nashiUnimplemented("URLError.downloadDecodingFailedToComplete")
+        .downloadDecodingFailedToComplete
     }
 
     public static var fileDoesNotExist: URLError.Code {
-        nashiUnimplemented("URLError.fileDoesNotExist")
+        .fileDoesNotExist
     }
 
     public static var fileIsDirectory: URLError.Code {
-        nashiUnimplemented("URLError.fileIsDirectory")
+        .fileIsDirectory
     }
 
     public static var httpTooManyRedirects: URLError.Code {
-        nashiUnimplemented("URLError.httpTooManyRedirects")
+        .httpTooManyRedirects
     }
 
     public static var internationalRoamingOff: URLError.Code {
-        nashiUnimplemented("URLError.internationalRoamingOff")
+        .internationalRoamingOff
     }
 
     public static var networkConnectionLost: URLError.Code {
-        nashiUnimplemented("URLError.networkConnectionLost")
+        .networkConnectionLost
     }
 
     public static var noPermissionsToReadFile: URLError.Code {
-        nashiUnimplemented("URLError.noPermissionsToReadFile")
+        .noPermissionsToReadFile
     }
 
     public static var notConnectedToInternet: URLError.Code {
-        nashiUnimplemented("URLError.notConnectedToInternet")
+        .notConnectedToInternet
     }
 
     public static var redirectToNonExistentLocation: URLError.Code {
-        nashiUnimplemented("URLError.redirectToNonExistentLocation")
+        .redirectToNonExistentLocation
     }
 
     public static var requestBodyStreamExhausted: URLError.Code {
-        nashiUnimplemented("URLError.requestBodyStreamExhausted")
+        .requestBodyStreamExhausted
     }
 
     public static var resourceUnavailable: URLError.Code {
-        nashiUnimplemented("URLError.resourceUnavailable")
+        .resourceUnavailable
     }
 
     public static var secureConnectionFailed: URLError.Code {
-        nashiUnimplemented("URLError.secureConnectionFailed")
+        .secureConnectionFailed
     }
 
     public static var serverCertificateHasBadDate: URLError.Code {
-        nashiUnimplemented("URLError.serverCertificateHasBadDate")
+        .serverCertificateHasBadDate
     }
 
     public static var serverCertificateHasUnknownRoot: URLError.Code {
-        nashiUnimplemented("URLError.serverCertificateHasUnknownRoot")
+        .serverCertificateHasUnknownRoot
     }
 
     public static var serverCertificateNotYetValid: URLError.Code {
-        nashiUnimplemented("URLError.serverCertificateNotYetValid")
+        .serverCertificateNotYetValid
     }
 
     public static var serverCertificateUntrusted: URLError.Code {
-        nashiUnimplemented("URLError.serverCertificateUntrusted")
+        .serverCertificateUntrusted
     }
 
     public static var timedOut: URLError.Code {
-        nashiUnimplemented("URLError.timedOut")
+        .timedOut
     }
 
     public static var unknown: URLError.Code {
-        nashiUnimplemented("URLError.unknown")
+        .unknown
     }
 
     public static var unsupportedURL: URLError.Code {
-        nashiUnimplemented("URLError.unsupportedURL")
+        .unsupportedURL
     }
 
     public static var userAuthenticationRequired: URLError.Code {
-        nashiUnimplemented("URLError.userAuthenticationRequired")
+        .userAuthenticationRequired
     }
 
     public static var userCancelledAuthentication: URLError.Code {
-        nashiUnimplemented("URLError.userCancelledAuthentication")
+        .userCancelledAuthentication
     }
 
     public static var zeroByteResource: URLError.Code {
-        nashiUnimplemented("URLError.zeroByteResource")
+        .zeroByteResource
     }
 }
 
-public var NSURLErrorDomain: String {
-    nashiUnimplemented("NSURLErrorDomain")
-}
+public let NSURLErrorDomain = "NSURLErrorDomain"
 
-public var NSURLErrorFailingURLErrorKey: String {
-    nashiUnimplemented("NSURLErrorFailingURLErrorKey")
-}
+public let NSURLErrorFailingURLErrorKey = "NSErrorFailingURLKey"
 
-public var NSURLErrorFailingURLStringErrorKey: String {
-    nashiUnimplemented("NSURLErrorFailingURLStringErrorKey")
-}
+public let NSURLErrorFailingURLStringErrorKey = "NSErrorFailingURLStringKey"
 
-public var NSURLErrorFailingURLPeerTrustErrorKey: String {
-    nashiUnimplemented("NSURLErrorFailingURLPeerTrustErrorKey")
-}
+public let NSURLErrorFailingURLPeerTrustErrorKey = "NSURLErrorFailingURLPeerTrustErrorKey"
 
-public var NSURLErrorBackgroundTaskCancelledReasonKey: String {
-    nashiUnimplemented("NSURLErrorBackgroundTaskCancelledReasonKey")
-}
+public let NSURLErrorBackgroundTaskCancelledReasonKey = "NSURLErrorBackgroundTaskCancelledReasonKey"
 
-public var NSURLErrorNetworkUnavailableReasonKey: String {
-    nashiUnimplemented("NSURLErrorNetworkUnavailableReasonKey")
-}
+public let NSURLErrorNetworkUnavailableReasonKey = "NSURLErrorNetworkUnavailableReasonKey"
 
 public var NSURLErrorCancelledReasonUserForceQuitApplication: Int {
-    nashiUnimplemented("NSURLErrorCancelledReasonUserForceQuitApplication")
+    0
 }
 
 public var NSURLErrorCancelledReasonBackgroundUpdatesDisabled: Int {
-    nashiUnimplemented("NSURLErrorCancelledReasonBackgroundUpdatesDisabled")
+    1
 }
 
 public var NSURLErrorCancelledReasonInsufficientSystemResources: Int {
-    nashiUnimplemented("NSURLErrorCancelledReasonInsufficientSystemResources")
+    2
 }
 
 public var NSURLErrorAppTransportSecurityRequiresSecureConnection: Int {
-    nashiUnimplemented("NSURLErrorAppTransportSecurityRequiresSecureConnection")
+    URLError.Code.appTransportSecurityRequiresSecureConnection.rawValue
 }
 
 public var NSURLErrorBackgroundSessionInUseByAnotherProcess: Int {
-    nashiUnimplemented("NSURLErrorBackgroundSessionInUseByAnotherProcess")
+    URLError.Code.backgroundSessionInUseByAnotherProcess.rawValue
 }
 
 public var NSURLErrorBackgroundSessionRequiresSharedContainer: Int {
-    nashiUnimplemented("NSURLErrorBackgroundSessionRequiresSharedContainer")
+    URLError.Code.backgroundSessionRequiresSharedContainer.rawValue
 }
 
 public var NSURLErrorBackgroundSessionWasDisconnected: Int {
-    nashiUnimplemented("NSURLErrorBackgroundSessionWasDisconnected")
+    URLError.Code.backgroundSessionWasDisconnected.rawValue
 }
 
 public var NSURLErrorBadServerResponse: Int {
-    nashiUnimplemented("NSURLErrorBadServerResponse")
+    URLError.Code.badServerResponse.rawValue
 }
 
 public var NSURLErrorBadURL: Int {
-    nashiUnimplemented("NSURLErrorBadURL")
+    URLError.Code.badURL.rawValue
 }
 
 public var NSURLErrorCallIsActive: Int {
-    nashiUnimplemented("NSURLErrorCallIsActive")
+    URLError.Code.callIsActive.rawValue
 }
 
 public var NSURLErrorCancelled: Int {
-    nashiUnimplemented("NSURLErrorCancelled")
+    URLError.Code.cancelled.rawValue
 }
 
 public var NSURLErrorCannotCloseFile: Int {
-    nashiUnimplemented("NSURLErrorCannotCloseFile")
+    URLError.Code.cannotCloseFile.rawValue
 }
 
 public var NSURLErrorCannotConnectToHost: Int {
-    nashiUnimplemented("NSURLErrorCannotConnectToHost")
+    URLError.Code.cannotConnectToHost.rawValue
 }
 
 public var NSURLErrorCannotCreateFile: Int {
-    nashiUnimplemented("NSURLErrorCannotCreateFile")
+    URLError.Code.cannotCreateFile.rawValue
 }
 
 public var NSURLErrorCannotDecodeContentData: Int {
-    nashiUnimplemented("NSURLErrorCannotDecodeContentData")
+    URLError.Code.cannotDecodeContentData.rawValue
 }
 
 public var NSURLErrorCannotDecodeRawData: Int {
-    nashiUnimplemented("NSURLErrorCannotDecodeRawData")
+    URLError.Code.cannotDecodeRawData.rawValue
 }
 
 public var NSURLErrorCannotFindHost: Int {
-    nashiUnimplemented("NSURLErrorCannotFindHost")
+    URLError.Code.cannotFindHost.rawValue
 }
 
 public var NSURLErrorCannotLoadFromNetwork: Int {
-    nashiUnimplemented("NSURLErrorCannotLoadFromNetwork")
+    URLError.Code.cannotLoadFromNetwork.rawValue
 }
 
 public var NSURLErrorCannotMoveFile: Int {
-    nashiUnimplemented("NSURLErrorCannotMoveFile")
+    URLError.Code.cannotMoveFile.rawValue
 }
 
 public var NSURLErrorCannotOpenFile: Int {
-    nashiUnimplemented("NSURLErrorCannotOpenFile")
+    URLError.Code.cannotOpenFile.rawValue
 }
 
 public var NSURLErrorCannotParseResponse: Int {
-    nashiUnimplemented("NSURLErrorCannotParseResponse")
+    URLError.Code.cannotParseResponse.rawValue
 }
 
 public var NSURLErrorCannotRemoveFile: Int {
-    nashiUnimplemented("NSURLErrorCannotRemoveFile")
+    URLError.Code.cannotRemoveFile.rawValue
 }
 
 public var NSURLErrorCannotWriteToFile: Int {
-    nashiUnimplemented("NSURLErrorCannotWriteToFile")
+    URLError.Code.cannotWriteToFile.rawValue
 }
 
 public var NSURLErrorClientCertificateRejected: Int {
-    nashiUnimplemented("NSURLErrorClientCertificateRejected")
+    URLError.Code.clientCertificateRejected.rawValue
 }
 
 public var NSURLErrorClientCertificateRequired: Int {
-    nashiUnimplemented("NSURLErrorClientCertificateRequired")
+    URLError.Code.clientCertificateRequired.rawValue
 }
 
 public var NSURLErrorDataLengthExceedsMaximum: Int {
-    nashiUnimplemented("NSURLErrorDataLengthExceedsMaximum")
+    URLError.Code.dataLengthExceedsMaximum.rawValue
 }
 
 public var NSURLErrorDataNotAllowed: Int {
-    nashiUnimplemented("NSURLErrorDataNotAllowed")
+    URLError.Code.dataNotAllowed.rawValue
 }
 
 public var NSURLErrorDNSLookupFailed: Int {
-    nashiUnimplemented("NSURLErrorDNSLookupFailed")
+    URLError.Code.dnsLookupFailed.rawValue
 }
 
 public var NSURLErrorDownloadDecodingFailedMidStream: Int {
-    nashiUnimplemented("NSURLErrorDownloadDecodingFailedMidStream")
+    URLError.Code.downloadDecodingFailedMidStream.rawValue
 }
 
 public var NSURLErrorDownloadDecodingFailedToComplete: Int {
-    nashiUnimplemented("NSURLErrorDownloadDecodingFailedToComplete")
+    URLError.Code.downloadDecodingFailedToComplete.rawValue
 }
 
 public var NSURLErrorFileDoesNotExist: Int {
-    nashiUnimplemented("NSURLErrorFileDoesNotExist")
+    URLError.Code.fileDoesNotExist.rawValue
 }
 
 public var NSURLErrorFileIsDirectory: Int {
-    nashiUnimplemented("NSURLErrorFileIsDirectory")
+    URLError.Code.fileIsDirectory.rawValue
 }
 
 public var NSURLErrorFileOutsideSafeArea: Int {
-    nashiUnimplemented("NSURLErrorFileOutsideSafeArea")
+    -1104
 }
 
 public var NSURLErrorHTTPTooManyRedirects: Int {
-    nashiUnimplemented("NSURLErrorHTTPTooManyRedirects")
+    URLError.Code.httpTooManyRedirects.rawValue
 }
 
 public var NSURLErrorInternationalRoamingOff: Int {
-    nashiUnimplemented("NSURLErrorInternationalRoamingOff")
+    URLError.Code.internationalRoamingOff.rawValue
 }
 
 public var NSURLErrorNetworkConnectionLost: Int {
-    nashiUnimplemented("NSURLErrorNetworkConnectionLost")
+    URLError.Code.networkConnectionLost.rawValue
 }
 
 public var NSURLErrorNoPermissionsToReadFile: Int {
-    nashiUnimplemented("NSURLErrorNoPermissionsToReadFile")
+    URLError.Code.noPermissionsToReadFile.rawValue
 }
 
 public var NSURLErrorNotConnectedToInternet: Int {
-    nashiUnimplemented("NSURLErrorNotConnectedToInternet")
+    URLError.Code.notConnectedToInternet.rawValue
 }
 
 public var NSURLErrorRedirectToNonExistentLocation: Int {
-    nashiUnimplemented("NSURLErrorRedirectToNonExistentLocation")
+    URLError.Code.redirectToNonExistentLocation.rawValue
 }
 
 public var NSURLErrorRequestBodyStreamExhausted: Int {
-    nashiUnimplemented("NSURLErrorRequestBodyStreamExhausted")
+    URLError.Code.requestBodyStreamExhausted.rawValue
 }
 
 public var NSURLErrorResourceUnavailable: Int {
-    nashiUnimplemented("NSURLErrorResourceUnavailable")
+    URLError.Code.resourceUnavailable.rawValue
 }
 
 public var NSURLErrorSecureConnectionFailed: Int {
-    nashiUnimplemented("NSURLErrorSecureConnectionFailed")
+    URLError.Code.secureConnectionFailed.rawValue
 }
 
 public var NSURLErrorServerCertificateHasBadDate: Int {
-    nashiUnimplemented("NSURLErrorServerCertificateHasBadDate")
+    URLError.Code.serverCertificateHasBadDate.rawValue
 }
 
 public var NSURLErrorServerCertificateHasUnknownRoot: Int {
-    nashiUnimplemented("NSURLErrorServerCertificateHasUnknownRoot")
+    URLError.Code.serverCertificateHasUnknownRoot.rawValue
 }
 
 public var NSURLErrorServerCertificateNotYetValid: Int {
-    nashiUnimplemented("NSURLErrorServerCertificateNotYetValid")
+    URLError.Code.serverCertificateNotYetValid.rawValue
 }
 
 public var NSURLErrorServerCertificateUntrusted: Int {
-    nashiUnimplemented("NSURLErrorServerCertificateUntrusted")
+    URLError.Code.serverCertificateUntrusted.rawValue
 }
 
 public var NSURLErrorTimedOut: Int {
-    nashiUnimplemented("NSURLErrorTimedOut")
+    URLError.Code.timedOut.rawValue
 }
 
 public var NSURLErrorUnknown: Int {
-    nashiUnimplemented("NSURLErrorUnknown")
+    URLError.Code.unknown.rawValue
 }
 
 public var NSURLErrorUnsupportedURL: Int {
-    nashiUnimplemented("NSURLErrorUnsupportedURL")
+    URLError.Code.unsupportedURL.rawValue
 }
 
 public var NSURLErrorUserAuthenticationRequired: Int {
-    nashiUnimplemented("NSURLErrorUserAuthenticationRequired")
+    URLError.Code.userAuthenticationRequired.rawValue
 }
 
 public var NSURLErrorUserCancelledAuthentication: Int {
-    nashiUnimplemented("NSURLErrorUserCancelledAuthentication")
+    URLError.Code.userCancelledAuthentication.rawValue
 }
 
 public var NSURLErrorZeroByteResource: Int {
-    nashiUnimplemented("NSURLErrorZeroByteResource")
+    URLError.Code.zeroByteResource.rawValue
+}
+
+// Swift's cast uses the Objective-C bridge. Only errors in the URL loading domain
+// can produce a URLError (memo O25).
+@_spi(Nashi) extension URLError: _ObjectiveCBridgeable {
+    public func _bridgeToObjectiveC() -> NSError { _nsError }
+
+    public static func _conditionallyBridgeFromObjectiveC(_ source: NSError, result: inout URLError?) -> Bool {
+        guard source.domain == NSURLErrorDomain else {
+            result = nil
+            return false
+        }
+        result = URLError(source)
+        return true
+    }
+
+    public static func _forceBridgeFromObjectiveC(_ source: NSError, result: inout URLError?) {
+        guard _conditionallyBridgeFromObjectiveC(source, result: &result) else {
+            preconditionFailure("URLError requires NSURLErrorDomain")
+        }
+    }
+
+    public static func _unconditionallyBridgeFromObjectiveC(_ source: NSError?) -> URLError {
+        guard let source else { preconditionFailure("URLError requires an NSError") }
+        var result: URLError?
+        _forceBridgeFromObjectiveC(source, result: &result)
+        return result!
+    }
+
+    private init(_ source: NSError) {
+        _nsError = source
+    }
 }
