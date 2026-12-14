@@ -765,8 +765,10 @@ All probe names in this section are under `Foundation/Locale`.
   digits, space, `+`, `-`, `/`, and `_`. All other printable characters retain the
   U.S. regional result. `nslocale_measurement_system_measure_case` records that all
   256 capitalizations of each of `ussystem` and `uksystem` select their respective
-  measurement systems. Oracle results for the control and non-ASCII inputs and
-  the full `imperial` capitalization sweep are pending.
+  measurement systems. `nslocale_measurement_system_measure_nonprintable` records the
+  U.S. regional result for every tested control and non-ASCII scalar.
+  `nslocale_measurement_system_measure_imperial_case` records `U.K.` for lowercase
+  `imperial` and `Metric` for all 255 other capitalizations.
 - U53. `nslocale_measurement_system_long_language_codes` records `U.S.` for the
   four-letter language-only examples, `Metric` for `abcde` and `abcdefgh`, and different
   results for `english` (`Metric`) and `English` (`U.S.`). It also records `Metric`
@@ -802,7 +804,9 @@ All probe names in this section are under `Foundation/Locale`.
 - The text of the deprecation warnings of the members deprecated in iOS 16 and of
   `NSLocale.countryCode`: compiler diagnostics, which an oracle compile probe would record; until
   then the declarations carry the deprecation version without a message.
-- Legacy `measure` with non-ASCII scalars beyond the three examples in U52.
+- Legacy `measure` with an embedded NUL or non-ASCII scalars beyond the three
+  examples in U52. Inserting them between letters on `en_US` would distinguish
+  an override from the regional fallback.
 - Behavior of `NSLocale` subclasses.
 - Whether any member ends the process: no page names a precondition. If a probe ends the process
   on the oracle, only that fact, its input and the bounding inputs are recorded (R66).
