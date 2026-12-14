@@ -260,15 +260,23 @@ The names below refer to public goldens in this area.
   JSON number. The writer still throws error 3852 for such a key, as
   recorded in `write_key_with_unpaired_utf16`.
 
+## Pending oracle observations
+
+- `write_stream_zero_after_partial_write` returns zero ten times on the
+  number chunk of `[123]`, accepts its first byte, then returns zero twice
+  before accepting the remainder. This distinguishes a consecutive retry
+  limit from one accumulated within a chunk.
+- `write_stream_zero_across_chunks` returns zero ten times before each of
+  the first two full writes of `[123]`. This distinguishes a limit
+  accumulated per chunk from one accumulated across the call.
+- `diagnostic_eof_after_open_bracket_space` records the error domain, code,
+  debug description, and index for `[ ` at EOF, alongside the existing
+  `diagnostic_eof_after_comma_space` comparison case.
+- `diagnostic_eof_after_exponent_marker` records the same fields for
+  `1e` at EOF with fragments allowed.
+
 ## Not probed
 
-- Whether successful writes reset the zero-write count is unobserved. A
-  stream that returns zero ten times, accepts one byte, then returns zero
-  again before accepting the remaining bytes would distinguish a
-  consecutive limit from a cumulative limit. The implementation resets
-  the count after progress.
-- Array EOF following an opening bracket and whitespace, and an exponent
-  ending immediately after its marker, need diagnostics recorded separately.
 - D2 thread safety has no probe because a single deterministic record
   cannot decide a race.
 
