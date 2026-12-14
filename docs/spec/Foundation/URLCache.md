@@ -242,3 +242,20 @@ session and the cache policies of requests, purging by the system, and the concu
 names. A probe of this area must make its own cache over a directory below a temporary directory
 it creates, and remove it at the end, so that `shared` and earlier runs do not leak into its
 answers; probes that read `shared` record only identity and the values read at start.
+
+## Probe coverage before the oracle run
+
+The public suite links compile probes for the documented request-based API, cached-response
+members, storage policy and conformances. The two type entries retain their TypeIndex compile
+probes. The data-task overloads remain outside this area's direct-cache tests.
+
+The behavioral probes cover U1–U20 and U22. They record capacities and usage, separate the request
+key differences, and exercise policy filtering, removal, capacity reductions, and reopening the
+same cache directory. Cached-response probes inspect constructor defaults, equality, copying, and
+secure coding. The holdout samples the same public behaviors with other inputs in
+`conformance/holdout/`.
+
+For U21, no official page documents a zero-argument initializer for this class. The probes use
+the documented capacity initializers, including the directory initializer with its default
+argument. For U23, the disk-path signature has a compile probe. A compile golden records build
+success and cannot settle whether the compiler issued a warning.
