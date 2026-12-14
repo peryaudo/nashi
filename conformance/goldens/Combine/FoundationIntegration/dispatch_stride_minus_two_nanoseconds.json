@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/FoundationIntegration/dispatch_stride_minus_two_nanoseconds",
+  "records": [
+    {
+      "key": "magnitude",
+      "kind": "value",
+      "value": -2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8812d15377458a9432773a3856534d6d2708262a55f094a9904ce48172591902"
+}
