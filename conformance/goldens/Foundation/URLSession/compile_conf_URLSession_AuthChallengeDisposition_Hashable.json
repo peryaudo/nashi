@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLSession/compile_conf_URLSession_AuthChallengeDisposition_Hashable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d3006fbc725898659eab0819032439b25476d00b76eba969e28df43033c5ce88"
+}

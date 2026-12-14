@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLSession/compile_conf_URLSessionTask_NSObjectProtocol",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3f9399397650f0e89d60d9c9751c397d978288c11a39086eb7dd3c9c6f63e832"
+}

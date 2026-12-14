@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/URLSession/initial_data",
+  "records": [
+    {
+      "key": "state",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "description",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "priority",
+      "kind": "value",
+      "value": 0.5
+    },
+    {
+      "key": "earliestBeginDate",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "expectsToSend",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "expectsToReceive",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "incremental",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "delegate",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "response",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4d9aeb9745a4ed7f4094117b1c507c6bb8c6927c99d72a112dfd534f3cffec4e"
+}

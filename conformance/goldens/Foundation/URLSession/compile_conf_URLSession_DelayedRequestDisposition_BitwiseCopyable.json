@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLSession/compile_conf_URLSession_DelayedRequestDisposition_BitwiseCopyable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2e391749df46109ef7feb9bd905dde48e81503d23f31f214055fccaf5cfcb56d"
+}

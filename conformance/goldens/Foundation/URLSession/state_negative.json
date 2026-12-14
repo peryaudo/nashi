@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLSession/state_negative",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": -1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fe145b5bc0cb0055d1a8f64d5f133abb2856721e7cc190c26969da44643adc77"
+}

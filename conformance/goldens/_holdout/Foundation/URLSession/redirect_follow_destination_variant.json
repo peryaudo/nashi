@@ -1,0 +1,83 @@
+{
+  "probe": "Foundation/URLSession/redirect_follow_destination_variant",
+  "records": [
+    {
+      "key": "responseStatus",
+      "kind": "value",
+      "value": 201
+    },
+    {
+      "key": "completionIdentifier",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "errorDomain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "errorCode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "errorKeys",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "status",
+      "kind": "value",
+      "value": 201
+    },
+    {
+      "key": "currentPath",
+      "kind": "value",
+      "value": "/final"
+    },
+    {
+      "key": "originalPath",
+      "kind": "value",
+      "value": "/redirect"
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["create", "redirect", "response", "data:final", "complete"]
+    },
+    {
+      "key": "callbackStates",
+      "kind": "value",
+      "value": [1, 0, 1, 0, 3]
+    },
+    {
+      "key": "delegateQueueMatches",
+      "kind": "value",
+      "value": [false, false, false, false, false]
+    },
+    {
+      "key": "callbackOnMainThread",
+      "kind": "value",
+      "value": [true, false, false, false, false]
+    },
+    {
+      "key": "invalidationDomain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "invalidationCode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "invalidationKeys",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e2add460a439ad7804f907da32740b5bebc2fa2e50ffed4a6d8b224b2ded288d"
+}

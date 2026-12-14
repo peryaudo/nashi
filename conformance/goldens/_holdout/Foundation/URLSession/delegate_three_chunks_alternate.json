@@ -1,0 +1,83 @@
+{
+  "probe": "Foundation/URLSession/delegate_three_chunks_alternate",
+  "records": [
+    {
+      "key": "queueWidth",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "initialState",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "responseStatus",
+      "kind": "value",
+      "value": 201
+    },
+    {
+      "key": "completionIdentifier",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "errorDomain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "errorCode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "errorKeys",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "finalState",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["create", "response", "data:xyz", "complete"]
+    },
+    {
+      "key": "callbackStates",
+      "kind": "value",
+      "value": [1, 1, 0, 3]
+    },
+    {
+      "key": "delegateQueueMatches",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "callbackOnMainThread",
+      "kind": "value",
+      "value": [true, false, false, false]
+    },
+    {
+      "key": "invalidationDomain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "invalidationCode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "invalidationKeys",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ac172d9d473d54a6b35172703f34f7303d815f30889c9ca7380b6a21f4795957"
+}

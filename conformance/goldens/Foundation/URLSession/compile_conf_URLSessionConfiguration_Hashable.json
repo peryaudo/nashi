@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLSession/compile_conf_URLSessionConfiguration_Hashable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a54eb0f3a85824841b0c998325257930fbff73d5879a5e0546a579316ac27477"
+}

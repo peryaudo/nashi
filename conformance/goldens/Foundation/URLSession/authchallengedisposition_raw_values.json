@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/URLSession/authchallengedisposition_raw_values",
+  "records": [
+    {
+      "key": "cancelAuthenticationChallenge",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "performDefaultHandling",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "rejectProtectionSpace",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "useCredential",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0c049e81b0cec459553f40a68eb69c59d7bda286c9093bee3d0a31ec0e69872e"
+}

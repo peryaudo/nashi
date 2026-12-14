@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLSession/compile_URLSessionConfiguration_enablesEarlyData",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b496f1110fc9a9b1747fbbd9afc53cf09b9c68b92a44095c85ff49114f34ff69"
+}

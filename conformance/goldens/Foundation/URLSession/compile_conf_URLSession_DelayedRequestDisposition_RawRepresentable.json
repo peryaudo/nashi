@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLSession/compile_conf_URLSession_DelayedRequestDisposition_RawRepresentable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2a22a133585e509f2a8b0675b2f2ee5c1ab3053b08e6f75f041bc8bb8f2ec4cc"
+}

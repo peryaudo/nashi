@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLSession/compile_conf_URLSessionUploadTask_CustomStringConvertible",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1aa0ffa3143b8c9b8032fbb2e3de61b3486b09f93ec5fcf400ec877f84eb3407"
+}

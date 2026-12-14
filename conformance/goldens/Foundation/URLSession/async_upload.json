@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLSession/async_upload",
+  "records": [
+    {
+      "key": "body",
+      "kind": "value",
+      "value": "upload"
+    },
+    {
+      "key": "status",
+      "kind": "value",
+      "value": 201
+    },
+    {
+      "key": "httpResponse",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0eabab973d09c68dd50b76213b00cde0411faad72b65ecf215ad508aaf9a0e5c"
+}

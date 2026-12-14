@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLSession/compile_conf_URLSession_DelayedRequestDisposition_Sendable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "33aa094504a79ae06680b5dff88ddbf7b0d785f6ce5cc7082c62bc86ecb84bee"
+}

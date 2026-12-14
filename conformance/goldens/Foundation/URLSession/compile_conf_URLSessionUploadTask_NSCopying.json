@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLSession/compile_conf_URLSessionUploadTask_NSCopying",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b352078f4623893eb956cb9eca811fa09d3c27dbe9e85fc4e8050ffa78f5ceba"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLSession/compile_URLSessionConfiguration_httpCookieStorage",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fdc87da2fc6d814048669422a29c0e9b605f603bedc6c11bec311d037bc29b76"
+}

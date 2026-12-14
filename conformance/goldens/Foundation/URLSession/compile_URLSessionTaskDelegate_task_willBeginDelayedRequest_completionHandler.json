@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLSession/compile_URLSessionTaskDelegate_task_willBeginDelayedRequest_completionHandler",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8cb8bf00d2569f7dc0c0e6a6e7852db375db4c8ce6959ea20bd03f326c3fc5fd"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLSession/delayedrequestdisposition_raw_values",
+  "records": [
+    {
+      "key": "cancel",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "continueLoading",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "useNewRequest",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a62febdbf1b113301ea8258ec6d15a41bdcb5367630b119c4b133b75bb774062"
+}

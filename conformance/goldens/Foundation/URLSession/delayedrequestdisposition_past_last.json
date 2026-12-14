@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLSession/delayedrequestdisposition_past_last",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d08ff3116da92a7df55d5b5e5eae2332906a36b342cb82b999c467ac1f545aae"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLSession/delayedrequestdisposition_negative",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": -1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "93b7d253a2e8964400544dd9f8a5abc7e63307a420185a53fbcb2bbce9b24da4"
+}

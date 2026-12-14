@@ -1,0 +1,63 @@
+{
+  "probe": "Foundation/URLSession/running_task_suspend",
+  "records": [
+    {
+      "key": "beforeSuspend",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "afterSuspend",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "afterResume",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "completionIdentifier",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "errorDomain",
+      "kind": "value",
+      "value": "NSURLErrorDomain"
+    },
+    {
+      "key": "errorCode",
+      "kind": "value",
+      "value": -999
+    },
+    {
+      "key": "errorKeys",
+      "kind": "value",
+      "value": ["NSErrorFailingURLKey", "NSErrorFailingURLStringKey", "NSLocalizedDescription", "_NSURLErrorFailingURLSessionTaskErrorKey", "_NSURLErrorRelatedURLSessionTaskErrorKey"]
+    },
+    {
+      "key": "afterCompletion",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "invalidationDomain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "invalidationCode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "invalidationKeys",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1e4e4cb18c1eed57d2517be4f0d5573a5e0f150c71ebfdf1f27e256c71327911"
+}

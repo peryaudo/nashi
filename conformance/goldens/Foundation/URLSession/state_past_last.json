@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLSession/state_past_last",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b74aeb5fccbffe89168c2b2cf7b6d25ebfcf42814faad24a6380b0eabfdd4831"
+}

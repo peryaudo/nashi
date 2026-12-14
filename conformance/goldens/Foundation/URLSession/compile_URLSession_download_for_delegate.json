@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLSession/compile_URLSession_download_for_delegate",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "22eb8db39edd69ff422e9b4ea52aba9caf0288e189283d3689c9ab42d8856e31"
+}

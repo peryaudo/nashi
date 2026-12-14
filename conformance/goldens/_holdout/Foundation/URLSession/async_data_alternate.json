@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLSession/async_data_alternate",
+  "records": [
+    {
+      "key": "body",
+      "kind": "value",
+      "value": "longer"
+    },
+    {
+      "key": "status",
+      "kind": "value",
+      "value": 201
+    },
+    {
+      "key": "httpResponse",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c4e06994150de80b3c91166a983c5bd2525886b688291d92aa909ee5751d3503"
+}

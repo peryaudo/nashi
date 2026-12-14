@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLSession/session_reset_callback",
+  "records": [
+    {
+      "key": "onDelegateQueue",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d1f54afc6099f20b42734c7f97ce621a3c91d9a08118e80c9c2892531c062cf8"
+}

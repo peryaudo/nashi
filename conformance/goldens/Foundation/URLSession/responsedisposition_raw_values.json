@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/URLSession/responsedisposition_raw_values",
+  "records": [
+    {
+      "key": "allow",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "becomeDownload",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "becomeStream",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "cancel",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "489b2ecb847059b6f89f764388a90d27fd63afdf1bc5e48f2a360ad113946d99"
+}

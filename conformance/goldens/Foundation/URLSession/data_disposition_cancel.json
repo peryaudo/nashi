@@ -1,0 +1,73 @@
+{
+  "probe": "Foundation/URLSession/data_disposition_cancel",
+  "records": [
+    {
+      "key": "responseStatus",
+      "kind": "value",
+      "value": 201
+    },
+    {
+      "key": "completionIdentifier",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "errorDomain",
+      "kind": "value",
+      "value": "NSURLErrorDomain"
+    },
+    {
+      "key": "errorCode",
+      "kind": "value",
+      "value": -999
+    },
+    {
+      "key": "errorKeys",
+      "kind": "value",
+      "value": ["NSErrorFailingURLKey", "NSErrorFailingURLStringKey", "NSLocalizedDescription", "_NSURLErrorFailingURLSessionTaskErrorKey", "_NSURLErrorRelatedURLSessionTaskErrorKey"]
+    },
+    {
+      "key": "originalFinalState",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["create", "response", "complete"]
+    },
+    {
+      "key": "callbackStates",
+      "kind": "value",
+      "value": [1, 1, 3]
+    },
+    {
+      "key": "delegateQueueMatches",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "callbackOnMainThread",
+      "kind": "value",
+      "value": [true, false, false]
+    },
+    {
+      "key": "invalidationDomain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "invalidationCode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "invalidationKeys",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "718e17bb65f42546f777a7d8f60aa85fe009684d4c1dba5b97e65ce9af243c51"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLSession/background_empty_identifier",
+  "records": [
+    {
+      "key": "beforeCall",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "identifier",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d8e9b49741f0ef6dfce0964496ab176104093c07ee268c3e28f3679670a720df"
+}

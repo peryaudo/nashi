@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLSession/compile_URLSessionConfiguration_allowsCellularAccess",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1c38c6e35cecf71439a3e225c67e8c182e891e666b97bc24290a8d10b77eb71b"
+}

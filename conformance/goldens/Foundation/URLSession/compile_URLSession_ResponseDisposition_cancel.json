@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLSession/compile_URLSession_ResponseDisposition_cancel",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d65a0a873314baaf7c77f072c70700f32d2c1aa26cde8287285c851b0fa51bad"
+}

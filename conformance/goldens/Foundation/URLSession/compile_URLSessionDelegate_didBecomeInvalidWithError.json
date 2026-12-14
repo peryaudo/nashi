@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLSession/compile_URLSessionDelegate_didBecomeInvalidWithError",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1138ffd9cbed2f004710d0e920050d52f5d6e78af78e38fb425cd5907997d5c1"
+}

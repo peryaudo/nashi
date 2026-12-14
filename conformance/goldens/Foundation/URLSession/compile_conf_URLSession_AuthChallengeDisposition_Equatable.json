@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLSession/compile_conf_URLSession_AuthChallengeDisposition_Equatable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a31957bba6a626376bf8ed2e8c0a4f5457ec4a63ed197699567b1bfbaec4a35b"
+}

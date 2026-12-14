@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLSession/description_task",
+  "records": [
+    {
+      "key": "wrapped",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "className",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d8f445dde8fbe64b7c5a916fe73f74d055bbbf571bb6c352ad6d9bc4ab0eb177"
+}

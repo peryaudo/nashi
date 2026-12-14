@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLSession/responsedisposition_negative",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": -1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "80bc9495c3460df04654fcfa8234f2aaa40547bc9e24100ef97ca066a5398677"
+}

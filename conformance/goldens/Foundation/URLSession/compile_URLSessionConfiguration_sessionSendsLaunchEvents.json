@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLSession/compile_URLSessionConfiguration_sessionSendsLaunchEvents",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6e08ba8cb8ee6b259572240bda31da4e8230a378699c86f69bc27cf2c74c27cc"
+}

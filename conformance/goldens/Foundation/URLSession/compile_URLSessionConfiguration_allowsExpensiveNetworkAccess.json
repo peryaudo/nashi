@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLSession/compile_URLSessionConfiguration_allowsExpensiveNetworkAccess",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a01751fb8ee3ba6f5da8f981a9571246d725f43011e34a96f6d8789597b2ebe6"
+}

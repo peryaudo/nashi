@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLSession/compile_URLSessionUploadTask_cancel_byProducingResumeData",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7edaf643cbb6aa613b06cd3820b3f26a3c958a60945262b00b8cb5bf279dd2b4"
+}

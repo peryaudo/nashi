@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLSession/compile_URLSession_AuthChallengeDisposition_cancelAuthenticationChallenge",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2197a5a62f1dcf41cb83b956f17bb1a183a66d9023b1dd81f53479467502d6ee"
+}

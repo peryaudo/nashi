@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/URLSession/priority_constants",
+  "records": [
+    {
+      "key": "low",
+      "kind": "value",
+      "value": 0.25
+    },
+    {
+      "key": "default",
+      "kind": "value",
+      "value": 0.5
+    },
+    {
+      "key": "high",
+      "kind": "value",
+      "value": 0.75
+    },
+    {
+      "key": "unknownTransferSize",
+      "kind": "value",
+      "value": -1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fd657911aea8957a5ba1d2aa567629631d9a82ce15c437cb2082b24324e030a5"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLSession/compile_URLSession_ResponseDisposition_allow",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fb507a47cc9ccee82a295eaa8b5f674b5229265de5bcc977f20489fe5ae3d392"
+}

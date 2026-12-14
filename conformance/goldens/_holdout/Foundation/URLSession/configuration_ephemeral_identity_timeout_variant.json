@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLSession/configuration_ephemeral_identity_timeout_variant",
+  "records": [
+    {
+      "key": "sameObject",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "secondTimeout",
+      "kind": "value",
+      "value": 60.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4610555a268ea4e5d296f3f62f926ece5c1fc1c749df6b4a78d5647b6e43ab1e"
+}

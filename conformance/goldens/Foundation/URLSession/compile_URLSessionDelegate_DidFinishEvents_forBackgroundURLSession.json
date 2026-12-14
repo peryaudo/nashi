@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLSession/compile_URLSessionDelegate_DidFinishEvents_forBackgroundURLSession",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9fe10fd850e7ded0ddb86579bf1e80f233f5eaaa5a16e72f8ea06a31c1870e88"
+}

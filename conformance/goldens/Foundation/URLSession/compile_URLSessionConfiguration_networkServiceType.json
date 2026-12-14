@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLSession/compile_URLSessionConfiguration_networkServiceType",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fcb39dd6221cfbf5ccc0bb3b637e4d35e86698ed5dcb5e191e91cba14ef2e4f2"
+}

@@ -1,0 +1,93 @@
+{
+  "probe": "Foundation/URLSession/handler_data",
+  "records": [
+    {
+      "key": "body",
+      "kind": "value",
+      "value": "abc"
+    },
+    {
+      "key": "status",
+      "kind": "value",
+      "value": 201
+    },
+    {
+      "key": "onDelegateQueue",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "handlerErrorDomain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "handlerErrorCode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "handlerErrorKeys",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "received",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "expected",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "sent",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "expectedToSend",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "invalidationDomain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "invalidationCode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "invalidationKeys",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["create", "handler", "invalidate"]
+    },
+    {
+      "key": "callbackStates",
+      "kind": "value",
+      "value": [1, -1, -1]
+    },
+    {
+      "key": "delegateQueueMatches",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "callbackOnMainThread",
+      "kind": "value",
+      "value": [true, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cce65ee62538ae540e9628e70f68b999ab76a8da40dcce6f774514fde2ade9d6"
+}

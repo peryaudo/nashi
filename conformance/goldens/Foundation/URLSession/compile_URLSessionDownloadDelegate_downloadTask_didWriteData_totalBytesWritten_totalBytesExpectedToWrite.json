@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLSession/compile_URLSessionDownloadDelegate_downloadTask_didWriteData_totalBytesWritten_totalBytesExpectedToWrite",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cc9a7eae47fd6997186927a0176958143446de80390a23ed3403718b9a35c74c"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLSession/copy_identity",
+  "records": [
+    {
+      "key": "session",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "task",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "101919f7342a5763700b8d4a8c16362fd6e34f9b057984d352ca8779f39264d7"
+}

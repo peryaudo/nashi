@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/URLSession/async_download",
+  "records": [
+    {
+      "key": "fileExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "body",
+      "kind": "value",
+      "value": "abc"
+    },
+    {
+      "key": "status",
+      "kind": "value",
+      "value": 201
+    },
+    {
+      "key": "httpResponse",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4fece475715a4ad45f235f0823675045bcf11946924dc7d18db548c5fff7dc7c"
+}

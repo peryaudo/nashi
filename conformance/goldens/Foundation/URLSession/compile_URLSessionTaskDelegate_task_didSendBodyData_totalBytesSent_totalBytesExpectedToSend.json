@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLSession/compile_URLSessionTaskDelegate_task_didSendBodyData_totalBytesSent_totalBytesExpectedToSend",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f4784e04953ed79efd681843f9b6de174c206cf21b7d39ddd15f058561f04652"
+}

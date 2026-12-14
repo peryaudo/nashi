@@ -1,0 +1,78 @@
+{
+  "probe": "Foundation/URLSession/delegate_protocol_error",
+  "records": [
+    {
+      "key": "queueWidth",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "initialState",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "completionIdentifier",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "errorDomain",
+      "kind": "value",
+      "value": "NashiSessionProbeError"
+    },
+    {
+      "key": "errorCode",
+      "kind": "value",
+      "value": 71
+    },
+    {
+      "key": "errorKeys",
+      "kind": "value",
+      "value": ["_NSURLErrorFailingURLSessionTaskErrorKey", "_NSURLErrorRelatedURLSessionTaskErrorKey", "fixture"]
+    },
+    {
+      "key": "finalState",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["create", "complete"]
+    },
+    {
+      "key": "callbackStates",
+      "kind": "value",
+      "value": [1, 3]
+    },
+    {
+      "key": "delegateQueueMatches",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "callbackOnMainThread",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "invalidationDomain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "invalidationCode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "invalidationKeys",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6667f60187bf11f1a0c687624e2d2e4806be37f4bc01d665d1af9326d9cc51f9"
+}

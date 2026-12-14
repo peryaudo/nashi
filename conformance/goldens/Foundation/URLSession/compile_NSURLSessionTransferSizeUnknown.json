@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLSession/compile_NSURLSessionTransferSizeUnknown",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a847dc9836f06697a020aac551e01866a87530fb65a66cc1f810c291c8c871ec"
+}

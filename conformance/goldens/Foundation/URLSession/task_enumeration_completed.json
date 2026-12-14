@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/URLSession/task_enumeration_completed",
+  "records": [
+    {
+      "key": "responseStatus",
+      "kind": "value",
+      "value": 201
+    },
+    {
+      "key": "completionIdentifier",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "errorDomain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "errorCode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "errorKeys",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "typedCounts",
+      "kind": "value",
+      "value": [0, 0, 0]
+    },
+    {
+      "key": "typedOnQueue",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "allCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "allOnQueue",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "invalidationDomain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "invalidationCode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "invalidationKeys",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e0906d28d10bc5b747c345d4bdc29fa7d99c6c391f33836306cad3e19eb6833a"
+}

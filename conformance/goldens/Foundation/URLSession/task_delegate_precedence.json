@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/URLSession/task_delegate_precedence",
+  "records": [
+    {
+      "key": "responseStatus",
+      "kind": "value",
+      "value": 201
+    },
+    {
+      "key": "taskDelegateErrorDomain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "taskDelegateErrorCode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "taskDelegateErrorKeys",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "invalidationDomain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "invalidationCode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "invalidationKeys",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["create", "response", "data:abc", "invalidate"]
+    },
+    {
+      "key": "callbackStates",
+      "kind": "value",
+      "value": [1, 1, 0, -1]
+    },
+    {
+      "key": "delegateQueueMatches",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "callbackOnMainThread",
+      "kind": "value",
+      "value": [true, false, false, false]
+    },
+    {
+      "key": "taskCallbacks",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "50a1ea739e90432e238fd20ad9f97e7e217d7fbf6d11081199abdae73d1cd87f"
+}

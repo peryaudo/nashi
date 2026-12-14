@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/URLSession/shared_after_invalidation",
+  "records": [
+    {
+      "key": "body",
+      "kind": "value",
+      "value": "shared"
+    },
+    {
+      "key": "status",
+      "kind": "value",
+      "value": 201
+    },
+    {
+      "key": "onDelegateQueue",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "handlerErrorDomain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "handlerErrorCode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "handlerErrorKeys",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "received",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "expected",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "sent",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "expectedToSend",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f2356fcc15f2f2ed2174ddd81b50b7092899162ecf3b157f158aa0612431b754"
+}

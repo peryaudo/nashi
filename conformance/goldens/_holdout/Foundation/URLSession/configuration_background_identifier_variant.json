@@ -1,0 +1,138 @@
+{
+  "probe": "Foundation/URLSession/configuration_background_identifier_variant",
+  "records": [
+    {
+      "key": "identifier",
+      "kind": "value",
+      "value": "other-probe-session"
+    },
+    {
+      "key": "cellular",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "expensive",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "constrained",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "ultraConstrained",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "waits",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "networkServiceType",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "containerIdentifier",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "classicLoading",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "earlyData",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "dnssec",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "shouldSetCookies",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cookieAcceptPolicy",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "maximumConnections",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "requestTimeout",
+      "kind": "value",
+      "value": 60.0
+    },
+    {
+      "key": "resourceTimeout",
+      "kind": "value",
+      "value": 604800.0
+    },
+    {
+      "key": "cachePolicy",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "discretionary",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "launchEvents",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "proxyCount",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "cachePresent",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sharedCache",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "cookieStoragePresent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sharedCookieStorage",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "additionalHeaderCount",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "protocolClasses",
+      "kind": "value",
+      "value": ["_NSURLHTTPProtocol", "_NSURLDataProtocol", "_NSURLFTPProtocol", "_NSURLFileProtocol", "NSAboutURLProtocol"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "81a56c31cd7c4ba89bde5a4c2d2a4ef22fedf404ea09719f3f9bfafa33b5e779"
+}

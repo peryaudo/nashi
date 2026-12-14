@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLSession/compile_URLSessionDataDelegate_dataTask_didBecome_downloadTask",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "47ca3c28ab7c5e9c3e600885f498735f13882c725bc5482317d91d3a9bb263dd"
+}

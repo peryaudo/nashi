@@ -1,0 +1,93 @@
+{
+  "probe": "Foundation/URLSession/cancel_before_resume_alternate",
+  "records": [
+    {
+      "key": "initialState",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "completionIdentifier",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "errorDomain",
+      "kind": "value",
+      "value": "NSURLErrorDomain"
+    },
+    {
+      "key": "errorCode",
+      "kind": "value",
+      "value": -999
+    },
+    {
+      "key": "errorKeys",
+      "kind": "value",
+      "value": ["NSErrorFailingURLKey", "NSErrorFailingURLStringKey", "NSLocalizedDescription", "_NSURLErrorFailingURLSessionTaskErrorKey", "_NSURLErrorRelatedURLSessionTaskErrorKey"]
+    },
+    {
+      "key": "finalState",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "taskErrorDomain",
+      "kind": "value",
+      "value": "NSURLErrorDomain"
+    },
+    {
+      "key": "taskErrorCode",
+      "kind": "value",
+      "value": -999
+    },
+    {
+      "key": "taskErrorKeys",
+      "kind": "value",
+      "value": ["NSErrorFailingURLKey", "NSErrorFailingURLStringKey", "NSLocalizedDescription"]
+    },
+    {
+      "key": "taskErrorIsURLError",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["create", "complete"]
+    },
+    {
+      "key": "callbackStates",
+      "kind": "value",
+      "value": [1, 3]
+    },
+    {
+      "key": "delegateQueueMatches",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "callbackOnMainThread",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "invalidationDomain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "invalidationCode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "invalidationKeys",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "35a17b780ca9c3456e3b12bfdf1563ead79f27c19a558d587302c98237b9ac9b"
+}

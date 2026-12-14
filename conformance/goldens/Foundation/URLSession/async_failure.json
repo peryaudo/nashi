@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/URLSession/async_failure",
+  "records": [
+    {
+      "key": "errorDomain",
+      "kind": "value",
+      "value": "NashiSessionProbeError"
+    },
+    {
+      "key": "errorCode",
+      "kind": "value",
+      "value": 71
+    },
+    {
+      "key": "errorKeys",
+      "kind": "value",
+      "value": ["_NSURLErrorFailingURLSessionTaskErrorKey", "_NSURLErrorRelatedURLSessionTaskErrorKey", "fixture"]
+    },
+    {
+      "key": "swiftCancellationError",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d3fb0fb92554117ce7e8689937ae63e1a8cd8381c0397446eaabda0e3eec3004"
+}

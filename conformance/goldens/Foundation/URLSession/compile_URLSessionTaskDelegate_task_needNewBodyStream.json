@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLSession/compile_URLSessionTaskDelegate_task_needNewBodyStream",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eeaab5aabb8c730b62363bab636fd74d4f373d456f838eb07fc60cd74ccc5a2e"
+}

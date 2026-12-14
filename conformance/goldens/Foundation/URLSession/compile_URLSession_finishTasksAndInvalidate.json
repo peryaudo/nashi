@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLSession/compile_URLSession_finishTasksAndInvalidate",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fa7c22f5aa9b7f57f4aca0f885c46acc3e6f40c74a262e1603a66308e35679ce"
+}

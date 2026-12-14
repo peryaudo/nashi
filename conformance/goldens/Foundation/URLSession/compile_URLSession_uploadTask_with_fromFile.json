@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLSession/compile_URLSession_uploadTask_with_fromFile",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c016e0a00f6d6a7cd149d64f541c5f28d90d890c1bf0fc04790d0a66b573c17e"
+}

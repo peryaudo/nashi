@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/URLSession/initial_download_handler",
+  "records": [
+    {
+      "key": "state",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "description",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "priority",
+      "kind": "value",
+      "value": 0.5
+    },
+    {
+      "key": "earliestBeginDate",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "expectsToSend",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "expectsToReceive",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "incremental",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "delegate",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "response",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0dbc6dc8e16bb1d5d9ab9e739b480f3ac438846b05eb3a391b02eaa4dd71bd53"
+}

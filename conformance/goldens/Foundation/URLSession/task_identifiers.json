@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLSession/task_identifiers",
+  "records": [
+    {
+      "key": "identifiers",
+      "kind": "value",
+      "value": [1, 2, 3, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "53bb8dd4ab5da15d07b1c27d8a52917722d7cba4ec509b1561b81e95e91bdbb5"
+}

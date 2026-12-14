@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLSession/compile_URLSession_ResponseDisposition_becomeDownload",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e56ec679541c793836330989a89d08ed9bdc96b072ff7c165df68c10034c8f6d"
+}

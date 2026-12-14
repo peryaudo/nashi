@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLSession/authchallengedisposition_negative",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": -1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "75ebc54ae544249545b926fc1b8e212df12c25a0818d43bfa80550f5887c80ed"
+}

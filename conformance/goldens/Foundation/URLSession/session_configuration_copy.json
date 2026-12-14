@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/URLSession/session_configuration_copy",
+  "records": [
+    {
+      "key": "sameAsOriginal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sameOnSecondRead",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sessionTimeout",
+      "kind": "value",
+      "value": 31.0
+    },
+    {
+      "key": "originalTimeout",
+      "kind": "value",
+      "value": 11.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ad880109104c28a4c3be835c0b057f68404078b8550037562e8082c2f605b3b2"
+}

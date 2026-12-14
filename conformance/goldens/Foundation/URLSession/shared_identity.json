@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/URLSession/shared_identity",
+  "records": [
+    {
+      "key": "sameSession",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "delegate",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sameQueue",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "onMainQueue",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "queueWidth",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b140787d4e72029c9627e44255101b8ef7e4e25b21c7d0a66146a0a6aa82778a"
+}

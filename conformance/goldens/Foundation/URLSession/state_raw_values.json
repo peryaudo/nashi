@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/URLSession/state_raw_values",
+  "records": [
+    {
+      "key": "canceling",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "completed",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "running",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "suspended",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f29527dfcfd268c1c65c924d67ed6e4c8431e9bd4a19ea1556a161f497e2643d"
+}

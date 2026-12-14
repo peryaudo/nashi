@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLSession/compile_URLSession_init_configuration_delegate_delegateQueue",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2c8a30e079c934a551ff9e29797906afb67a48f5b30386ba4c42ad07a7c076d8"
+}

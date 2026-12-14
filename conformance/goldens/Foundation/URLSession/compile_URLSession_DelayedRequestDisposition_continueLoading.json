@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLSession/compile_URLSession_DelayedRequestDisposition_continueLoading",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5268b85a85419c0f983220d46d7014565aa1ba44ebed744e0e8dcf79c4fce2fb"
+}

@@ -1,0 +1,103 @@
+{
+  "probe": "Foundation/URLSession/configuration_mutable_copy",
+  "records": [
+    {
+      "key": "cellular",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "constrained",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "expensive",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "waits",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cookies",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "connections",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "requestTimeout",
+      "kind": "value",
+      "value": 11.0
+    },
+    {
+      "key": "resourceTimeout",
+      "kind": "value",
+      "value": 23.0
+    },
+    {
+      "key": "requestCachePolicy",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "networkServiceType",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "cookiePolicy",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "discretionary",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "launchEvents",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "proxy",
+      "kind": "value",
+      "value": "value"
+    },
+    {
+      "key": "header",
+      "kind": "value",
+      "value": "value"
+    },
+    {
+      "key": "hasCache",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hasCookieStorage",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "container",
+      "kind": "value",
+      "value": "group.invalid.nashi"
+    },
+    {
+      "key": "protocolCount",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f970732a8d3ac07ed98f494d9d916e3f1f6db5cef905b6297ed024ed5af6b5e9"
+}

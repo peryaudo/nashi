@@ -1,0 +1,63 @@
+{
+  "probe": "Foundation/URLSession/task_enumeration_created",
+  "records": [
+    {
+      "key": "typedCounts",
+      "kind": "value",
+      "value": [0, 0, 0]
+    },
+    {
+      "key": "typedOnQueue",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "allCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "allOnQueue",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "completionIdentifier",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "errorDomain",
+      "kind": "value",
+      "value": "NSURLErrorDomain"
+    },
+    {
+      "key": "errorCode",
+      "kind": "value",
+      "value": -999
+    },
+    {
+      "key": "errorKeys",
+      "kind": "value",
+      "value": ["NSErrorFailingURLKey", "NSErrorFailingURLStringKey", "NSLocalizedDescription", "_NSURLErrorFailingURLSessionTaskErrorKey", "_NSURLErrorRelatedURLSessionTaskErrorKey"]
+    },
+    {
+      "key": "invalidationDomain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "invalidationCode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "invalidationKeys",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "203bf0bb27e8e2166e4c493a015ca36818fc5290c30b4de303f7253ac6bccdcd"
+}

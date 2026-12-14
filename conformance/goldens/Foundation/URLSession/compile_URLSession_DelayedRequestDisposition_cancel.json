@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLSession/compile_URLSession_DelayedRequestDisposition_cancel",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "67800c275a88ec6357b714dca2d50d628fd2ed739fdaf1aa6714be0f1c442937"
+}

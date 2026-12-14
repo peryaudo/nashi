@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLSession/compile_URLSessionTask_countOfBytesClientExpectsToSend",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3b1b69f6bb4dd9584a7a7049f50b36173e9ae5c79bf21efbb65252e63af44941"
+}

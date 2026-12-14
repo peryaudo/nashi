@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLSession/compile_URLSessionTaskDelegate_task_willPerformHTTPRedirection_newRequest_completionHandler",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e1a8933b60f1cb68d3f631f6b59c37e673b14d6256a3a8066d074dcf6ace1d55"
+}

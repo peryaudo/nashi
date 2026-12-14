@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLSession/compile_URLSessionTask_countOfBytesReceived",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "71091ae17678be9e48fbdbe67a11ad596bb5c06e1a00caa71d75d4b8bf594dbf"
+}

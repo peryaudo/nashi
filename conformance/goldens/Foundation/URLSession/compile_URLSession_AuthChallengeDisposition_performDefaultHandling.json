@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLSession/compile_URLSession_AuthChallengeDisposition_performDefaultHandling",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "29f1b36b2b0e65f7c174f5a3c4ff01f997ac00e80a02d0268f3f2770dc46ac51"
+}

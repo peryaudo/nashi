@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/URLSession/handler_response_identity",
+  "records": [
+    {
+      "key": "sameResponse",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "errorDomain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "errorCode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "errorKeys",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "sameTaskResponse",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "874b38752e749a700fe46a54ee3e633119270dc73c37260fde0bf2bc3125489b"
+}

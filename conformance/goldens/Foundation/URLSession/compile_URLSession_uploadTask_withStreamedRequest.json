@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLSession/compile_URLSession_uploadTask_withStreamedRequest",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1a29ab0dfbf6809af5aa7de6ae880e61bfa4fd4e65e155d0aabb580a442498bc"
+}

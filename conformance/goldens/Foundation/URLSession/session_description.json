@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLSession/session_description",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "assigned",
+      "kind": "value",
+      "value": "offline fixture"
+    },
+    {
+      "key": "cleared",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2b9b4bed482a0c7281988c22745ad702768e7a70f65798202b71ab8d44ca86bb"
+}

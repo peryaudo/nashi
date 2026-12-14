@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLSession/priority_zero_valid_variant",
+  "records": [
+    {
+      "key": "beforeCall",
+      "kind": "value",
+      "value": 0.5
+    },
+    {
+      "key": "assigned",
+      "kind": "value",
+      "value": 0.25
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "347ebc277c83f6fa51601378bca6dda3209b02de1d685af3c4ecb60eba6ae144"
+}

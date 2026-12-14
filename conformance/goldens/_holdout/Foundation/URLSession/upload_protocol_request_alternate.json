@@ -1,0 +1,98 @@
+{
+  "probe": "Foundation/URLSession/upload_protocol_request_alternate",
+  "records": [
+    {
+      "key": "responseStatus",
+      "kind": "value",
+      "value": 202
+    },
+    {
+      "key": "completionIdentifier",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "errorDomain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "errorCode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "errorKeys",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "admissionCounts",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "originalConfigHeader",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "currentConfigHeader",
+      "kind": "value",
+      "value": "configuration"
+    },
+    {
+      "key": "sameResponse",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sent",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "expectedToSend",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["create", "response", "data:config=configuration;clash=request;body=<missing>;stream=true;sameTask=true", "complete"]
+    },
+    {
+      "key": "callbackStates",
+      "kind": "value",
+      "value": [1, 1, 0, 3]
+    },
+    {
+      "key": "delegateQueueMatches",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "callbackOnMainThread",
+      "kind": "value",
+      "value": [true, false, false, false]
+    },
+    {
+      "key": "invalidationDomain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "invalidationCode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "invalidationKeys",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4985620fc6ffaf4ee45bab952b4f637d20b5bed920aae88676c83306c3b3587e"
+}

@@ -1,0 +1,108 @@
+{
+  "probe": "Foundation/URLSession/data_disposition_download",
+  "records": [
+    {
+      "key": "responseStatus",
+      "kind": "value",
+      "value": 201
+    },
+    {
+      "key": "convertedIsDownload",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "convertedIdentifier",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "originalIdentifier",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "fileExistsDuring",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fileExtension",
+      "kind": "value",
+      "value": "tmp"
+    },
+    {
+      "key": "fileBody",
+      "kind": "value",
+      "value": "abc"
+    },
+    {
+      "key": "completionIdentifier",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "errorDomain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "errorCode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "errorKeys",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "fileExistsAfterDownloadCallback",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "originalFinalState",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["create", "response", "becomeDownload", "write:3/3/3", "download", "complete"]
+    },
+    {
+      "key": "callbackStates",
+      "kind": "value",
+      "value": [1, 1, 1, 0, 0, 3]
+    },
+    {
+      "key": "delegateQueueMatches",
+      "kind": "value",
+      "value": [false, false, false, false, false, false]
+    },
+    {
+      "key": "callbackOnMainThread",
+      "kind": "value",
+      "value": [true, false, false, false, false, false]
+    },
+    {
+      "key": "invalidationDomain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "invalidationCode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "invalidationKeys",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c5097ab4c5d89e664e1165744828e7a03f6aed2f9aaa19d31cb658590cdc7696"
+}

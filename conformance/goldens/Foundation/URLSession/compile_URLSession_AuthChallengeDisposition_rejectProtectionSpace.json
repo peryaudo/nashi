@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLSession/compile_URLSession_AuthChallengeDisposition_rejectProtectionSpace",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "354b1d26d3129f5160b4a61a94b88a347e11756f9a324a92d4b88b3e3a72903d"
+}

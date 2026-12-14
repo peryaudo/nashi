@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/URLSession/configuration_copy_alternate",
+  "records": [
+    {
+      "key": "sameObject",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "timeout",
+      "kind": "value",
+      "value": 41.0
+    },
+    {
+      "key": "header",
+      "kind": "value",
+      "value": "original"
+    },
+    {
+      "key": "originalTimeout",
+      "kind": "value",
+      "value": 41.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a3c30901db11c531a721bf49186f98d8bfe8e6c7118218037d7599e1c02ecb98"
+}

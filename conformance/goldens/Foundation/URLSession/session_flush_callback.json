@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLSession/session_flush_callback",
+  "records": [
+    {
+      "key": "onDelegateQueue",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5830032a4b1d5bed8e4b9daab796abba5b0aad3fb941f3b9f528ccd0a1e98275"
+}

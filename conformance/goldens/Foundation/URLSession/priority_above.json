@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLSession/priority_above",
+  "records": [
+    {
+      "key": "beforeCall",
+      "kind": "value",
+      "value": 0.5
+    },
+    {
+      "key": "assigned",
+      "kind": "value",
+      "value": 0.5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "08ec7f840a886e9baa9cda58d849301b72fc1c1f156fd20efacfc05b58160684"
+}

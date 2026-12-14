@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLSession/authchallengedisposition_past_last",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "404894e882b5f233f2ebea0004ae3e6bef356df3a43f1979f788db8304171fdd"
+}

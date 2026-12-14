@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLSession/configuration_ephemeral_identity",
+  "records": [
+    {
+      "key": "sameObject",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "secondTimeout",
+      "kind": "value",
+      "value": 60.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b18d73164d6ccc75a015198706db9466a0391dcbfd214097d826c0c41321768c"
+}
