@@ -11,10 +11,18 @@ private func maskedPath(_ path: String) -> String {
     let home = NSHomeDirectory()
     if path == home { return "~H" }
     if path.hasPrefix(home + "/") { return "~H" + path.dropFirst(home.count) }
-    if path == "/" { return "OUT:/" }
     if path == "~" || path.hasPrefix("~/") { return path }
-    let components = path.split(separator: "/").suffix(2)
-    return "OUT:" + components.map { maskedComponent(String($0)) }.joined(separator: "/")
+    let components = path.split(separator: "/").map(String.init)
+    let anchor = ["Contents", "Resources", "RuntimeRoot"]
+    if let runtime = components.indices.dropLast(3).first(where: { index in
+        components[index].hasSuffix(".simruntime") &&
+            Array(components[(index + 1)...(index + 3)]) == anchor
+    }) {
+        let relative = components.dropFirst(runtime + 4).map { maskedComponent($0) }
+        return "OUT:<RUNTIME>/" + relative.joined(separator: "/")
+    }
+    let prefix = path.hasPrefix("/") ? "/" : ""
+    return "OUT:" + prefix + components.map { maskedComponent($0) }.joined(separator: "/")
 }
 
 func probe_Foundation_SandboxDirectories_url_parent_pictures(_ r: Recorder) {

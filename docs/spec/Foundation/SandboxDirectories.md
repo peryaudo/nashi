@@ -177,9 +177,13 @@ Let `H` be `NSHomeDirectory()` as the probe sees it. A path `p` is recorded as
 
 - `"~H"` when `p == H`, `"~H/<rest>"` when `p` starts with `H + "/"` (the rest as is, with a
   trailing slash kept if `p` has one);
-- otherwise as `"OUT:<shape>"`, where `<shape>` is the path's last two components with each
-  component that is a UUID (8-4-4-4-12 hexadecimal digits, either case) replaced by `<UUID>`;
-  `"OUT:/"` for `/`.
+- preserve `~` and `~/...` for unexpanded search paths;
+- use `OUT:<RUNTIME>/...` for paths rooted at
+  `*.simruntime/Contents/Resources/RuntimeRoot`, keeping every component relative to that
+  anchor and masking the host-specific runtime installation prefix;
+- use `OUT:/...` for other absolute paths outside the home, retaining every component;
+  `OUT:/` represents the root itself. Outside the home, UUID components are replaced by
+  `<UUID>` and components matching the current user's name by `<USER>`.
 
 A URL is recorded as `isFileURL`, `hasDirectoryPath`, its `path` by the rule above, and whether
 `absoluteString` equals `"file://"` + the percent-encoded `path` + (`"/"` when `hasDirectoryPath`). The
@@ -258,10 +262,13 @@ The search paths
   preserves any pre-existing directory and its contents, and removes a directory it created. With
   `create: true` for `documentDirectory` and `cachesDirectory`: the same record as with `false`?
 - U12. `itemReplacementDirectory` in `userDomainMask` with `appropriateFor` a file URL below
-  `~H/tmp/` and below `~H/Documents/`, `create` false: the recorded path (its components after
-  `~H`, with UUIDs replaced and digits of any component replaced by `#`), whether the directory
-  exists (D8 says it is always created), and whether a second call answers the same path. The
-  probe removes each directory it got. With `appropriateFor` nil: URL record or error record.
+  `~H/tmp/` and below `~H/Documents/`, `create` false: the parent of each result, relative to
+  the home or another anchor from the recording rule, with UUIDs masked and digits replaced
+  by `#`. The generated leaf is omitted. Each call records directory existence and whether
+  the filesystem number agrees with that of the reference's parent, or null when either
+  number is unavailable. Only equality is recorded. Both directories remain alive until
+  the probe compares their paths for distinctness, then it removes them. With
+  `appropriateFor` nil: URL record or error record.
 - U13. `url(for:in:appropriateFor:create:)` with `allDomainsMask`, with `[]`, and with
   `desktopDirectory` in `networkDomainMask`: an answer, a thrown error, or the end of the process
   (D7, D9). One probe per input (see "Crashes").
@@ -295,7 +302,8 @@ Crashes
 - U6. `user_name` and `full_user_name` record empty strings. `openstep_root`
   records `/`.
 - U7 and U8. The paired `urls_*` and `search_*` goldens give the full ordered table
-  for the public directories. User-domain results use a literal tilde when expansion is
+  for the public directories. Those goldens predate full outside-path recording and need
+  a rerun for the anchored components. User-domain results use a literal tilde when expansion is
   disabled. With expansion enabled the URL paths agree with the search strings.
   `search_allApplications`, `search_allLibraries` and `search_developer` show that
   the all-domains mask can select and order system results differently from the standalone
@@ -313,7 +321,7 @@ Crashes
   `create_caches` record mode 0755 for the pre-existing directories and the same URLs
   as the non-creating lookups.
 - U12. `lookup_itemReplacement` records code 256 when the reference is nil.
-  A non-nil reference needs a stable oracle record.
+  The new parent and same-volume records for a non-nil reference await the oracle.
 - U13. `lookup_document_allDomainsMask` returns the user document directory despite
   D7. `lookup_document_empty` and `lookup_desktop_networkDomainMask` throw code 256,
   with the latter contradicting the documented exception in D9.
@@ -337,7 +345,7 @@ same domain. The public `url_property_caches` probe records the corresponding ge
 
 The public tables cover U7–U10. The holdout exercises the same search-path behavior with
 combinations of domain masks, initializer parity with a non-nil reference for ordinary lookups,
-and unentitled app-group
+replacement-directory creation with a different reference parent, and unentitled app-group
 lookup with different identifiers. Oracle feedback for this area is under
 `conformance/goldens/_holdout/`.
 
@@ -347,13 +355,7 @@ leading tilde for U8 and replaces username components outside the home.
 
 ## Not probed
 
-- U12 with a non-nil reference has no stable record from this oracle run. The public
-  replacement-directory probes were quarantined after their three runs disagreed.
-  U10 still records the lookup with a nil reference. D8 is the basis for creating a
-  unique directory under the sandbox temporary directory when a non-nil reference
-  is on that volume, even with `create: false`. A stable probe should record the
-  relative parent, existence, volume identity and whether two calls return distinct
-  directories. A second mounted volume would settle cross-volume behavior.
+- Cross-volume replacement-directory behavior (U12) needs another mounted volume.
 
 - What `Documents/Inbox` holds and the rule that the app may not create files there (D3): it needs
   another app to hand over a file. Settled by: a document handed in by `open-url` or a share, which
@@ -381,13 +383,14 @@ leading tilde for U8 and replaces username components outside the home.
   temporary root and removes it on normal exit. The on-disk layout is shared by
   the Foundation lookup APIs. A launcher-managed persistent sandbox as described
   by `nashi fs path` (PROMPT.md §8.1) remains future integration.
-- The logical system and network paths expose the recorded suffixes and ordering.
-  Intermediate components obscured by the public path mask are representative.
+- The logical system and network paths must match the anchored component records and ordering.
+  The anchored records need fresh simulator goldens before target paths can be verified.
 - Nashi has no application-group entitlements. All app-group lookup requests
   follow the unentitled behavior recorded in U14.
 
 ## Target conformance
 
-After the simulator refreshed the goldens for the portable recorder,
+Before the outside-path and replacement-directory probe updates, after the simulator
+refreshed the goldens for the portable recorder,
 `make conform FILTER=Foundation/SandboxDirectories` reported 177/177 public
 probes passing on the Nashi target and 10/10 regression cases passing.
