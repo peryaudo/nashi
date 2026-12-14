@@ -1162,7 +1162,9 @@ fact of the compiler, not of the pages, and the compiler decides what source can
 - T9. What Swift's protocols show: `String(describing: a)` and `"\(a)"` against `a.description`
   (two `Bool`s); `a.debugDescription` against `a.description` (a `Bool`);
   `String(reflecting: a)` against `a.description` (a `Bool`). The oracle records inequality
-  in `t9_debug_description` and `t9_reflecting`. See "Not probed" for the text itself.
+  in `t9_debug_description` and `t9_reflecting`. The text of `a.debugDescription` and of
+  `String(reflecting: a)` themselves, with the digits of every `0x` address replaced by a fixed
+  word, for an empty, a flat and a nested array, immutable and mutable (probes `t9_text_*`).
 - T10. `customMirror` of an empty array, of the strings `a`, `b`, `c` and of an `NSMutableArray`
   of two: the number of children, the `displayStyle` as a string made by the probe from the
   enum's case (or `"nil"`), the labels of the children (each a string or `"nil"`), whether the
@@ -1395,6 +1397,13 @@ fact of the compiler, not of the pages, and the compiler decides what source can
   `f8_string_class_nsarray`, `f8_string_class_mutable_contentsOf` and
   `f8_string_class_mutable_contentsOfFile`. Strict unarchiving succeeds in all five probes.
 - F9. An empty array written and read back by each pair of members (count 0, and not `nil`).
+- F10. `classForCoder`, which the string-level reading of F8 calls
+  (https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforcoder), on
+  other receivers: for an `NSArray` of two strings, an empty one and an `NSMutableArray`, whether
+  it is `NSArray`, `NSMutableArray` or the receiver's dynamic class (three `Bool`s); for an
+  `NSObject` subclass that overrides nothing, whether it is that subclass; and for a subclass
+  that overrides only `classForCoder` to answer `NSString`, whether `classForKeyedArchiver` is
+  `nil`, is `NSString` or is the subclass itself.
 
 ### R: archiving
 
@@ -1573,10 +1582,6 @@ is not a symbol of this area's entries and is listed so that its cases are not l
 
 ## Not probed
 
-- The text returned by `debugDescription` and `String(reflecting:)` for empty, flat and
-  nested immutable and mutable arrays. Record both strings for each receiver and normalize
-  any instance addresses. T9 only compares each result to `description`.
-
 Each case is left unobserved on purpose; the inputs that would settle it are named
 (`nashi-implementer.md` R62).
 
@@ -1707,11 +1712,11 @@ M25 at the count) did not end it and have goldens; M14 has no probe (K6).
 What the probe files of the area hold; nothing here is a statement about Apple's behavior.
 
 - Public probes are in `conformance/probes/Foundation/NSArray/`: the 134 compile probes the
-  `api-docs` entries name, and 630 probes of the items above. Each probe's name begins with the
+  `api-docs` entries name, and 641 probes of the items above. Each probe's name begins with the
   item it observes in lower case (`c1_`, `i13_`), and each case of an item that a section above
   lists has its own probe; every item of "Unspecified" has at least one public probe whose inputs
   make the answers it leaves open differ (`nashi-probe-author.md` R59): K (45), C (35), G (36), I
-  (95), E (42), Q (30), W (18), S (43), T (64), V (8), M (88), B (48), F (50), R (7), O (4) and X
+  (95), E (42), Q (30), W (18), S (43), T (70), V (8), M (88), B (48), F (55), R (7), O (4) and X
   (17), except the cases the oracle's first run answered without a golden: the spellings of K1, K2,
   K6 and K7 that did not build ("What the oracle's build refused"), with them M13 and M14, which
   call a member that does not build, and the calls of C11, I11, M5, M11, M19, M24, T12 and V2 that
@@ -1720,7 +1725,7 @@ What the probe files of the area hold; nothing here is a statement about Apple's
   refused their first spelling. The spellings of
   K1, K2, K6 and K7 that build are each in a probe that holds nothing else, and the other calls
   marked "May end the process" are each alone in a public probe.
-- The holdout, in `conformance/holdout/Foundation/NSArray/`, holds 199 probes (20.7% of 963):
+- The holdout, in `conformance/holdout/Foundation/NSArray/`, holds 199 probes (20.4% of 974):
   34 compile probes that reach a declaration in another form than its public compile probe, and
   165 probes of the groups K (8), C (7), G (8), I (18), E (11), Q (9), W (5), S (12), T (15),
   V (3), M (22), B (19), F (13), R (2), O (1) and X (12). Each holdout probe has a public probe
@@ -1741,11 +1746,14 @@ Not a statement about Apple's behavior.
   classes. `[String?] as NSArray` has to build on the target, as the oracle's build
   accepts it. `ContiguousArray` and `ArraySlice` `as NSArray`, which the oracle's build refuses
   ("What the oracle's build refused"), are not asked of the target.
-- The F8 string-class probes call `NSObject.classForCoder`, which has no entry in
-  `api-docs/Foundation.json`. Its declaration and behavior belong to the coding substitution
-  APIs listed under "Not in this area" in the NSCoding memo.
-- The NSNumber unit test asserts that instances do not respond to `compare:`. The K10, S11
-  and S14 number selector probes require the comparison to be exposed to Objective-C.
+- The F8 string-class probes and the F10 probes call `NSObject.classForCoder`
+  (https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforcoder),
+  which has no entry in `api-docs/Foundation.json` yet: the entry needs the page's declaration
+  and availability, which have not been read. F10 observes its substitution behavior.
+- The K10, S11 and S14 number selector probes call `compare:` on numbers on the simulator, and
+  their goldens sort the numbers: `NSNumber` responds to `compare:`. The golden decides
+  (PROMPT.md §3) over the "Carried: no" row of the NSNumber memo and over the NSNumber unit
+  test that expects no such selector; both are to be changed to expect it, not these probes.
 - The documented exceptions of N1 are preconditions the pages state; an implementation traps on
   them as the pages word them (an index not below the count, a range whose end exceeds the
   count), never on the inputs of a probe (`nashi-implementer.md` R10, R64).
