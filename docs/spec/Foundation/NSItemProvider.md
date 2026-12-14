@@ -137,19 +137,22 @@ Left out, each with its reason; none has an entry here:
   by other applications, are outside this area's implementation scope. The string-based APIs
   have the following limits until a registry is available:
   - `init(contentsOf:)` resolves the documented and observed mappings described in
-    “Type declarations and registry coverage.” It uses the recorded dynamic-identifier rule
-    when the local registry has no entry, including for the empty tag. The local registry
-    cannot establish whether an unmatched extension is declared on iOS.
+    “Type declarations and registry coverage.” The dynamic-identifier rule applies to the empty
+    tag and tags recorded as dynamic in U-T5, including their normalized equivalents.
+    Lookup of any other extension outside the recorded mappings is `nashiUnimplemented`.
+    Absence from the local table cannot establish that an extension is unregistered on iOS.
   - When a temporary representation has neither a usable suggested name nor a source
     filename, the target uses the preferred extension recorded for
     `public.utf8-plain-text`. Preferred extension lookup for other identifiers traps
     with `nashiUnimplemented`.
   - Identifier queries support case-insensitive equality, the file-option filter, and the
     conformance relationships from “Type declarations and registry coverage.” Object queries also
-    support the registered class and its declared identifiers. Further registry-derived
-    relationships are unimplemented in `hasItemConformingToTypeIdentifier`,
-    `hasRepresentationConforming`, and `canLoadObject(ofClass:)`. An unsuccessful lookup
-    in this limited graph does not establish a negative answer on iOS.
+    support the registered class and its declared identifiers. Return a Boolean when the
+    registration, option filter, declared identifiers, or recorded conformance facts settle
+    the answer. Any remaining registry-dependent lookup outside the recorded relationships
+    is `nashiUnimplemented` in `hasItemConformingToTypeIdentifier`,
+    `hasRepresentationConforming`, and `canLoadObject(ofClass:)`. A missing edge in the
+    recorded graph cannot by itself settle such a lookup.
 - CloudKit shares (`registerCloudKitShare…`, `registerCKShare…`), group activities
   (`registerGroupActivity…`), `Transferable` (`loadTransferable(type:…)`, `register(_:)`), the
   preview image (`previewImageHandler`, `loadPreviewImage(options:…)`), the presentation size and
@@ -506,10 +509,10 @@ The probe names below are relative to Foundation/NSItemProvider.
 ## Type declarations and registry coverage
 
 [System-Declared Uniform Type Identifiers (archived)](https://developer.apple.com/library/archive/documentation/Miscellaneous/Reference/UTIRef/Articles/System-DeclaredUniformTypeIdentifiers.html)
-lists JPEG, HTML, PDF and RTF extensions and describes their ancestry. The target adds
-JPEG under image, HTML and RTF under text, PDF under data and composite content,
-composite content under content, and URL under data. TXT, PNG and JSON lookup and the
-dynamic filename encoding also have the U-T5 oracle observations above.
+lists JPEG, HTML, PDF and RTF extensions and describes their ancestry. The recorded
+relationships include JPEG under image, HTML and RTF under text, PDF under data and
+composite content, composite content under content, and URL under data. The U-T5
+observations above cover TXT, PNG, JSON and the recorded dynamic filename tags.
 
 The follow-up U-T5 probe `contents_identifiers_declared_extensions` records
 `public.jpeg` for JPG and JPEG, `public.html` for HTM and HTML, `com.adobe.pdf`
