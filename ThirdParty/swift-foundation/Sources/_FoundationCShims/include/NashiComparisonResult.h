@@ -4,7 +4,7 @@
 
 #include <objc/NSObjCRuntime.h>
 
-typedef enum __attribute__((enum_extensibility(open))) NSComparisonResult : NSInteger NSComparisonResult;
+typedef enum __attribute__((enum_extensibility(open), swift_name("NSComparisonResult"))) NSComparisonResult : NSInteger NSComparisonResult;
 enum NSComparisonResult : NSInteger {
     NSOrderedAscending __attribute__((swift_name("orderedAscending"))) = -1,
     NSOrderedSame __attribute__((swift_name("orderedSame"))) = 0,
