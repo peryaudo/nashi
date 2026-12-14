@@ -323,6 +323,18 @@ say `null` for visionOS.
   `automaticallyNotifiesObservers(for:)` consulted for an `observe(_:)` registration and for a
   string registration (count of calls and resulting notifications)?
 
+- U25. Replace the only registration from its prior callback. Record each observer's
+  notification phases separately for the in-flight assignment and the next assignment.
+  The first set of logs tells whether the closing notification reaches the original
+  observer, the replacement, or neither. The second checks that the replacement took effect.
+- U26. Register a string observer first, then observe the same property through a key
+  path whose customization returns false. Assign once and record the new values in
+  separate logs to tell whether either or both registrations receive the automatic change.
+- U27. Assign through a dynamic setter on a class that overrides both public string
+  notification methods and calls super. Record the hook calls and the observer's new
+  values to tell whether automatic delivery goes through the overrides. Foundation/KVO
+  also covers this behavior with a different property type in `conformance/holdout/`.
+
 ## Ended the process
 
 Public oracle observations from run `001797222915500-39bf4a78`:
@@ -390,15 +402,8 @@ Probe IDs below refer to public goldens under `conformance/goldens/Foundation/KV
 
 - Relative order across different observers. R65 requires separate observer logs, so the
   public probes leave relative order unspecified.
-- Registration changes during prior delivery. Remove one registration and add another in
-  a prior callback to identify which callbacks receive the closing change.
-- Mixing typed and string registrations on a property with conflicting automatic answers.
-  Register both forms on a class returning false only for the typed path, then assign once.
 - Delivery after a string observer has deallocated with a registration still active. B7
   requires removing it first. A process probe would distinguish delivery failure from survival.
 - Indexed changes with an unnamed change kind or indexes outside the relationship bounds.
   Pair an unnamed kind with a valid index, then repeat with a known kind and an index equal to
   the relationship count for removal.
-- Whether automatic setters call an override of the public string notification pair.
-  Override both methods, call through to super, then assign through a notifying setter
-  and record the override calls and the observation callback.
