@@ -1787,3 +1787,10 @@ reported `Foundation/FileManager: public 449/451 PASS (2 FAIL)` and
 `regression cases: 10/10 PASS` on the Nashi target. Both type-cast probes
 passed. The command exited with status 2 for the two documented compile gaps.
 The shared compile-failure record lock could not be opened.
+
+At `a07c45777`, the Foundation fuzz probes again required the file type to cast
+to `FileAttributeType` and equal `.typeRegular`. With that check restored,
+`make conform FILTER=Foundation/FileManager` reported `449/451 PASS (2 FAIL)`
+for the area and `regression cases: 10/10 PASS`. The command exited with
+status 2 for the two documented compile gaps. The shared compile-failure
+record lock could not be opened.
