@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/compile_SearchPathDirectory_itemReplacementDirectory",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "687095e3e4f1d8fa18d7850b784bf176b56aadcd73f13fc5d2cfda688e80e927"
+}

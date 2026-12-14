@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/FileManager/NSFileProviderServiceName_init_forms_other",
+  "records": [
+    {
+      "key": "rawValue",
+      "kind": "value",
+      "value": "service.example"
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameHash",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7fc0f24040f39b5f32d90d8231abe5302c6ae623a10b061a6d32529040c56815"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/compile_VolumeEnumerationOptions_produceFileReferenceURLs",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a974d0b6df65aaecd57eb67e09edbf15d0b614181308c8c68b877818485b4e23"
+}

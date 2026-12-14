@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/FileManager/ItemReplacementOptions_raw_values",
+  "records": [
+    {
+      "key": "usingNewMetadataOnly",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "withoutDeletingBackupItem",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e7e1164f497e58ef4af7b23d40b03fa30eb0dfd35836dd4a0b5d6c21057964cf"
+}

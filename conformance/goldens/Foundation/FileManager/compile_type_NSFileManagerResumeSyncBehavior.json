@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/compile_type_NSFileManagerResumeSyncBehavior",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7508bcfb131e0265a5cc1d56fc3e453576ba0982d86d5a80a2f72567b44e4db9"
+}

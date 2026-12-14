@@ -1,0 +1,148 @@
+{
+  "probe": "Foundation/FileManager/SearchPathDirectory_raw_values",
+  "records": [
+    {
+      "key": "applicationDirectory",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "demoApplicationDirectory",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "developerApplicationDirectory",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "adminApplicationDirectory",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "libraryDirectory",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "developerDirectory",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "userDirectory",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "documentationDirectory",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "documentDirectory",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "coreServiceDirectory",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "autosavedInformationDirectory",
+      "kind": "value",
+      "value": 11
+    },
+    {
+      "key": "desktopDirectory",
+      "kind": "value",
+      "value": 12
+    },
+    {
+      "key": "cachesDirectory",
+      "kind": "value",
+      "value": 13
+    },
+    {
+      "key": "applicationSupportDirectory",
+      "kind": "value",
+      "value": 14
+    },
+    {
+      "key": "downloadsDirectory",
+      "kind": "value",
+      "value": 15
+    },
+    {
+      "key": "inputMethodsDirectory",
+      "kind": "value",
+      "value": 16
+    },
+    {
+      "key": "moviesDirectory",
+      "kind": "value",
+      "value": 17
+    },
+    {
+      "key": "musicDirectory",
+      "kind": "value",
+      "value": 18
+    },
+    {
+      "key": "picturesDirectory",
+      "kind": "value",
+      "value": 19
+    },
+    {
+      "key": "printerDescriptionDirectory",
+      "kind": "value",
+      "value": 20
+    },
+    {
+      "key": "sharedPublicDirectory",
+      "kind": "value",
+      "value": 21
+    },
+    {
+      "key": "preferencePanesDirectory",
+      "kind": "value",
+      "value": 22
+    },
+    {
+      "key": "itemReplacementDirectory",
+      "kind": "value",
+      "value": 99
+    },
+    {
+      "key": "allApplicationsDirectory",
+      "kind": "value",
+      "value": 100
+    },
+    {
+      "key": "allLibrariesDirectory",
+      "kind": "value",
+      "value": 101
+    },
+    {
+      "key": "trashDirectory",
+      "kind": "value",
+      "value": 102
+    },
+    {
+      "key": "lowInputResult",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "aboveMaximumResult",
+      "kind": "value",
+      "value": 103
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f1e3cccd433171c75414b839f3d403567fdde353916b75584b4f66860b52161f"
+}

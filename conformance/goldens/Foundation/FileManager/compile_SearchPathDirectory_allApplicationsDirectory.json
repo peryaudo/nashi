@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/compile_SearchPathDirectory_allApplicationsDirectory",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "054782846a4ad72f03ba564c8eef2b98ace093d50eab94df598239eac0d2ae54"
+}

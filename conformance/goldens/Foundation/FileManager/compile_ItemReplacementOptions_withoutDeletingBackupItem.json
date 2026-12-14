@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/compile_ItemReplacementOptions_withoutDeletingBackupItem",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "457e63eb06ddb44d2f4c1d06ea2aa6d0c479dfad2a453ee19ef856a88d8ca9c4"
+}

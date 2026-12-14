@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/compile_NSFileProviderService_getFileProviderConnection_completionHandler",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e8d385edadfce39d04a11aca79160b38b0bb208bbc2c114ec0fb0470f2c16084"
+}

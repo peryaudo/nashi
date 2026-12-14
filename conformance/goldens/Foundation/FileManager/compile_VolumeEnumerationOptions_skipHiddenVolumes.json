@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/compile_VolumeEnumerationOptions_skipHiddenVolumes",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b12f7d14aa3c064f2321af1f0bc614d74a7561a96988940983043cc0272a8966"
+}

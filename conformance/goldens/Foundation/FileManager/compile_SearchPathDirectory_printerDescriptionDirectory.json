@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/compile_SearchPathDirectory_printerDescriptionDirectory",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "318176a1bc8528e62eafe704bbd2506efa453ab6607a8c00406db97229b88602"
+}

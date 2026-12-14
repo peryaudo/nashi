@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/compile_ItemReplacementOptions_init_rawValue",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5449159258be02b7497280ec4243e72aea8415455fa0f7e2d11d07c86ad9fd87"
+}

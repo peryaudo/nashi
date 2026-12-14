@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/compile_conformances_NSFileManagerUploadLocalVersionConflictPolicy",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1354cb261e1ec70f416a18fedb6e620828906a5d5081521f24491577b0c43a06"
+}

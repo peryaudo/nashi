@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/FileManager/NSFileManagerUploadLocalVersionConflictPolicy_raw_values",
+  "records": [
+    {
+      "key": "conflictPolicyDefault",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "conflictPolicyFailOnConflict",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "lowInputResult",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "aboveMaximumResult",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "484576a8a92e29f76009a67a1378586249cb62337a86bb8a5a30a50f292c23f9"
+}

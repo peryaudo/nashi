@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/compile_conformances_NSFileProviderService",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "96bb47d9c7605676ee4621ae5ce1ca4159b7f321d4db504d255af5c5710754db"
+}

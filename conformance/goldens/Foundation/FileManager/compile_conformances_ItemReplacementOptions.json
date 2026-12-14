@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/compile_conformances_ItemReplacementOptions",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fc967476ce67100d3c1da8c5cfe81aee76b95cfe1d87979186b3299f394fe3e0"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/compile_NSFileManagerResumeSyncBehavior_preserveLocalChanges",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "79b2a1108489d74892f51a9c5ec3e309f8d678367da3f8b81efcb0fe063a2139"
+}

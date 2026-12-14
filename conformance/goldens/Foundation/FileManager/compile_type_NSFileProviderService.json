@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/compile_type_NSFileProviderService",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "39bf23b18e18576d00cc733f51b163ca69c5d2953a56520da6c6e63c447410aa"
+}

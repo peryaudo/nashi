@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/compile_conformances_VolumeEnumerationOptions",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1646b8355ce51aebc2dbc6160e71db1e7b7f5019e05ab049087bbcf0dccbfe8a"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/UbiquityIdentityDidChangeMessage_init_returns",
+  "records": [
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9a46a535f871cc2b8ffd04f045d4600746442383c007186927ccad2a931600b4"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/compile_conformances_SearchPathDomainMask",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "79876c4188f725718ca0cbe842cd164949d588250c952f8f1bfb67ba3e4434c6"
+}

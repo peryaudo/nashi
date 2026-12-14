@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/FileManager/SearchPathDomainMask_raw_values",
+  "records": [
+    {
+      "key": "userDomainMask",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "localDomainMask",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "networkDomainMask",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "systemDomainMask",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "allDomainsMask",
+      "kind": "value",
+      "value": 65535
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4bdf076221624d4e40ed18fce4e424a23693908052537b8d655f5920f4ce43aa"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/FileManager/VolumeEnumerationOptions_raw_values",
+  "records": [
+    {
+      "key": "skipHiddenVolumes",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "produceFileReferenceURLs",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4cb25327a9bd6da06287c556339d750d24c29a843576d12553985d138bb252e1"
+}

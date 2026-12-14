@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/compile_NSFileProviderServiceName_init_rawValue",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a77a08046a0f53ae3ef4e5b2bf415530d30fcaca331bfb514b5a8aee0d53c048"
+}

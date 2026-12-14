@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/compile_conformances_SearchPathDirectory",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e69326ee45e44d812644a4508818fb53fcc053fffc8e59dc237a5d13d14bbc19"
+}

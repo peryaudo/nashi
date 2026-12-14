@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/compile_URLRelationship_same",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "869b2b8a164f367f56d42e98846a9a2ca49811f0a572ed0e55bfd59172eff8f1"
+}

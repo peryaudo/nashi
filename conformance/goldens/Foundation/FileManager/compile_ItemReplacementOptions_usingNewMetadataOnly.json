@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/compile_ItemReplacementOptions_usingNewMetadataOnly",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ea8d1c4839f47ec2742e7ccc840de231bc3887339fbd30a627ca4de2f60e43fd"
+}

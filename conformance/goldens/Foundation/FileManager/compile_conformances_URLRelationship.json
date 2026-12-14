@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/compile_conformances_URLRelationship",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b4fd8c298d9637bbd45ceeed57abac2f517d5655bf9ebbd016f915808cb11364"
+}

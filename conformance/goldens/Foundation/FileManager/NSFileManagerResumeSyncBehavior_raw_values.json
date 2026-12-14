@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/FileManager/NSFileManagerResumeSyncBehavior_raw_values",
+  "records": [
+    {
+      "key": "preserveLocalChanges",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "afterUploadWithFailOnConflict",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "dropLocalChanges",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "lowInputResult",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "aboveMaximumResult",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ba1dbcd1fd9295fe8376e1a86a93de3dbedf2f2beaadef64395ae5dc747da769"
+}

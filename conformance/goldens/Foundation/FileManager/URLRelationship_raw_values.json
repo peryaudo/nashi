@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/FileManager/URLRelationship_raw_values",
+  "records": [
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "other",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "lowInputResult",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "aboveMaximumResult",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a85c2a5558a221aeff43444f8d47c2cd0590d61a03ef65484356d1925528529d"
+}
