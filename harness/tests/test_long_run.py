@@ -656,6 +656,11 @@ if 'approval_policy="never"' not in args:
 assert "--dangerously-bypass-approvals-and-sandbox" not in args
 assert args[args.index("-m") + 1] == "test-implementer-model"
 assert "--output-schema" in args and "--json" in args
+# A host with code mode enabled can complete the turn without direct command events.
+if not {"features.code_mode=false", "features.code_mode_only=false"} <= set(args):
+    print(json.dumps(dict(type="item.completed", item={"type": "agent_message", "text": "Wrapped tool output"})))
+    print(json.dumps(dict(type="turn.completed")))
+    sys.exit(0)
 assert "NASHI_ITEM" not in os.environ
 assert os.environ["NASHI_ROLE"] == "implementer"
 assert Path(os.environ["NASHI_LONG_RUN_SOCKET"]).is_socket()
@@ -685,6 +690,10 @@ if case == "unmatched-command":
     event("item.completed", item=dict(id="item_0", type="command_execution",
           command="harness/long-run start codex-session-check true",
           aggregated_output="harness/long-run: No such file or directory", exit_code=127))
+    sys.exit(0)
+if case == "no-tools":
+    event("item.completed", item={"type": "agent_message", "text": "Shell tool was unavailable"})
+    event("turn.completed")
     sys.exit(0)
 if case in ("deadline", "leftovers"):
     print("stdout before deadline", flush=True)
@@ -825,6 +834,7 @@ class CodexSessionCheckTest(unittest.TestCase):
                 ("launch-error", 1, "fails", "unexpected argument: --invalid"),
                 ("unmatched-command", 1, "fails", "unmatched command (exit 127): harness/long-run start"),
                 ("undetermined", 75, "undetermined", "usage limit reached"),
+                ("no-tools", 1, "fails", "Shell tool was unavailable"),
                 ("no-wait", 1, "fails", "No successful start and later completed wait"),
                 ("unmatched", 1, "fails", "unmatched command (exit 0): pwd"),
                 ("missing-file", 1, "fails", "missing or invalid long-run exit file")):

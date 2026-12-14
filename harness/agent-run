@@ -25,7 +25,7 @@ other place names a role's model. The session starts in the root checkout, as ev
   harness/agent-run --check-long-run   runs one Codex implementer session in a scratch Git
                                       directory under .harness/, using this checkout's hook,
                                       long-run scripts and supervisor and the active sandbox
-                                      setting. It judges start and later wait tool output and
+                                      setting. It judges direct shell output from start and later wait calls and
                                       the run's files, and prints one JSON line {status, reason}.
                                       Exit 0 for works, 1 for fails, 75 when an external cause
                                       prevents a verdict (undetermined).
@@ -962,6 +962,8 @@ def run_long_run_check(scratch):
           LongRunDiagnostics() as diagnostics):
         command = codex_command(role, front, schema_file, os.path.join(tmp, "answer-0"), cwd=scratch,
                                 listener=listener)
+        # The judge consumes command_execution events for individual shell calls.
+        command += ["-c", "features.code_mode=false", "-c", "features.code_mode_only=false"]
         cleanup = {}
         try:
             done, _, _ = run_session(command, task, role, cleanup, time.monotonic() + min(STEP_CAP_S, 200),

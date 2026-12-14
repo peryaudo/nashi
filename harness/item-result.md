@@ -135,7 +135,8 @@ The long-run check starts one Codex implementer session in a scratch Git directo
 under `.harness/`, using the checkout's hook, long-run scripts and supervisor,
 the implementer's model and the active sandbox setting. The fixed task starts a
 roughly twenty-second command that prints a token and exits 7, then waits in
-later tool calls. The judge reads the command events and run files.
+later tool calls. The check uses direct shell tools so the judge can read each
+command's event alongside the run files.
 
 The resume check uses a scratch Git directory under `.harness/`, this
 checkout's hook, the implementer's model and the active sandbox setting.

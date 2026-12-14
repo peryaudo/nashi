@@ -136,7 +136,8 @@ includes these workers and the runner reaps them before continuing or
 returning an answer. `harness/tests/test_long_run.py` exercises the exchange
 through separate tool calls and verifies cleanup at the step deadline.
 
-The real session check uses the active Codex sandbox setting and requires a
+`harness/agent-run --check-long-run` uses direct Codex shell tools and the
+active sandbox setting. It requires a
 successful start and a later completed wait in Codex's tool events, backed
 by the run's files. On failure it reports socket ownership and mode and the
 supervised launch's exit status or terminating signal, with its stderr.
