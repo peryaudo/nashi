@@ -688,16 +688,21 @@ check(Array("\u{9C7}\u{9BE}".precomposedStringWithCanonicalMapping.utf16) == [0x
 check("\u{308}n\u{303}\u{323}\u{1F600}".data(using: .ascii, allowLossyConversion: true) == Data([0xFF, 0x6E, 0xFF, 0xFF, 0xFF]),
       "lossy ASCII keeps the base and replaces each mark and supplementary scalar once")
 
-// Each legacy encoder handles an unencodable mark and a decomposed sequence.
-for encoding: String.Encoding in [.isoLatin1, .windowsCP1252, .macOSRoman] {
-    let text = "Xq\u{301}Z"
-    let decomposed: UInt8 = encoding == .macOSRoman ? 0x8E : 0xE9
-    check(text.data(using: encoding) == nil, "strict conversion of unencodable text in \(encoding)")
-    check(text.data(using: encoding, allowLossyConversion: true).map { Array($0) } == [0x58, 0x3F, 0x5A],
+// swift-foundation rejects scalars outside ISO Latin 1 even in lossy mode.
+for text in ["Xq\u{301}Z", "q\u{323}", "e\u{301}"] {
+    check(text.data(using: .isoLatin1, allowLossyConversion: true) == nil, "ISO Latin 1 rejects \(text)")
+}
+// ICU substitutes a byte for each unmappable mark and preserves the base.
+for (encoding, substitution) in [(String.Encoding.windowsCP1252, UInt8(0x1A)), (.macOSRoman, 0x3F)] {
+    check("Xq\u{301}Z".data(using: encoding, allowLossyConversion: true) == Data([0x58, 0x71, substitution, 0x5A]),
           "lossy conversion of a base and Latin mark in \(encoding)")
-    check("q\u{323}".data(using: encoding, allowLossyConversion: true).map { Array($0) } == [0x71, 0x3F],
+    check("q\u{323}".data(using: encoding, allowLossyConversion: true) == Data([0x71, substitution]),
           "lossy conversion of an unrelated mark in \(encoding)")
-    check("e\u{301}".data(using: encoding, allowLossyConversion: true).map { Array($0) } == [decomposed], "lossy conversion of decomposed text in \(encoding)")
+    check("e\u{301}".data(using: encoding, allowLossyConversion: true) == Data([0x65, substitution]),
+          "lossy conversion of decomposed text in \(encoding)")
+}
+for encoding: String.Encoding in [.isoLatin1, .windowsCP1252, .macOSRoman] {
+    check("Xq\u{301}Z".data(using: encoding) == nil, "strict conversion of unencodable text in \(encoding)")
 }
 
 // The toolchain's ICU EUC-JP converter includes JIS X 0212 (code set 3).
