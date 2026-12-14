@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/NSArray/n15_text_derived_numbers",
+  "records": [
+    {
+      "key": "empty_direct",
+      "kind": "value",
+      "value": "<__NSArray0 0xADDR>(\n\n)\n"
+    },
+    {
+      "key": "empty_subarray",
+      "kind": "value",
+      "value": "<__NSArray0 0xADDR>(\n\n)\n"
+    },
+    {
+      "key": "single_direct",
+      "kind": "value",
+      "value": "<__NSSingleObjectArrayI 0xADDR>(\n-7\n)\n"
+    },
+    {
+      "key": "single_adding",
+      "kind": "value",
+      "value": "<__NSArrayI_Transfer 0xADDR>(\n-7\n)\n"
+    },
+    {
+      "key": "single_subarray",
+      "kind": "value",
+      "value": "<__NSArrayI_Transfer 0xADDR>(\n-7\n)\n"
+    },
+    {
+      "key": "pair_direct",
+      "kind": "value",
+      "value": "<__NSArrayI 0xADDR>(\n-7,\n2.5\n)\n"
+    },
+    {
+      "key": "pair_adding",
+      "kind": "value",
+      "value": "<__NSArrayI_Transfer 0xADDR>(\n-7,\n2.5\n)\n"
+    },
+    {
+      "key": "pair_subarray",
+      "kind": "value",
+      "value": "<__NSArrayI_Transfer 0xADDR>(\n-7,\n2.5\n)\n"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b41877f83fcc426b4de944242edd02a618ce388dddde254941d374fb60e21f21"
+}
