@@ -965,10 +965,9 @@ Files added: `Sources/Foundation/StringUnlocalizedComparison.swift`,
 
 ### `legacy-string-encoding-bridge`
 
-On the Nashi target, send Japanese EUC through the Core Foundation encoding hooks.
-The target supplies these hooks and opens the toolchain's ICU converters for Japanese
-EUC and Shift JIS (String.md, ADR-0156). Mac OS Roman uses the existing NSString
-table on the target (ADR-0156).
+On the Nashi target, send Mac OS Roman and Japanese EUC through the Core Foundation
+encoding hooks for encoding and decoding. The target implements these hooks using the
+toolchain's ICU converters for both encodings and for Shift JIS (String.md, ADR-0156).
 
 Files changed: `Sources/FoundationEssentials/String/StringProtocol+Essentials.swift`,
 `Sources/FoundationEssentials/String/String+IO.swift`.
