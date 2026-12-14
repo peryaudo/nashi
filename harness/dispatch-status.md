@@ -37,6 +37,11 @@ without consulting the queue, processes or load itself.
   tick. A failed review's deadline is the end of the planner hold (zero
   if the hold has been cleared). `planner_review_answer` is the last line
   of the latest successful review's answer, or null before one has succeeded.
+- `monitor` contains `last` and `next`, each null or an object with a Unix
+  timestamp `at` and a `cause` of `alarm`, `harness-landing`, or `run-ended`.
+  `running` is true while the monitor process is alive. When the next pass is
+  due during a live pass, `next` shows its eligibility and it waits for that
+  process to end. Text status shows the same information.
 - `events` contains up to ten recent event records. An `item-ended` event
   with status `blocked` means the dispatcher parked the branch and
   held the item for one hour, as for `waiting-for-oracle`. The backlog
@@ -66,6 +71,23 @@ event records `cause` as `request`, `review`, `starved` or `batch`, along with
 the `starved` flag. Text status shows the starvation state, planner decision,
 waiting result count, batch due time, last review start, next review due time
 and last review answer line.
+
+The harness monitor continues its session through `harness/agent-run`.
+Each new alarm makes a pass due on the next scheduling decision, even while
+the dispatcher is paused. Each landing under `harness/` extends the frequent
+schedule to three hours after that landing. The first frequent pass is due
+20 minutes after the window opens and subsequent passes are spaced by
+20 minutes from the last start. Outside the window a pass is due four hours
+after the last start (or the first tick), when at least one other run ended
+after the last start. The environment settings
+`NASHI_DISPATCH_MONITOR_DENSE_S`, `NASHI_DISPATCH_MONITOR_WINDOW_S`, and
+`NASHI_DISPATCH_MONITOR_SPARSE_S` override those three durations in seconds.
+The dispatcher gives the monitor newly delivered alarms with their evidence
+and run completions recorded since the preceding start. Pending inputs and
+the schedule survive dispatcher restarts. A `harness-monitor-started` event
+records the cause and delivered alarm IDs. A `harness-monitor-ended` event
+records whether the command succeeded and its exit code, or null if the
+process left no exit record.
 
 The profiler omits the cgroup, events and log lines and sends only the count of stuck
 items. Its timestamps record when each attempt finished.

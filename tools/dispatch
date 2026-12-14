@@ -53,6 +53,8 @@ A tick (every NASHI_DISPATCH_TICK_S seconds, default 20):
     to retry still counts as work, a cancelled item does not. The failed planner hold still applies.
     The planner-started event records the cause (review for the daily review). Status shows the
     starvation state, planner decision, result count, batch due time and daily review details.
+ 5. Run the harness monitor on new alarms, more often after harness landings, and otherwise
+    only when a run has ended. It continues its own session independently of the planner.
 
 State, under harness/state/ (not in git): dispatch/{pid, control.json, memory.json, inbox.jsonl,
 events.jsonl, daemon.log} and runs/<slug>/ of each run (harness/run-flow), moved to history/ once
@@ -72,7 +74,7 @@ import sys
 import tempfile
 import time
 import uuid
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 from pathlib import Path
 
 sys.dont_write_bytecode = True
@@ -105,6 +107,7 @@ except ValueError:
     sys.exit("dispatch: NASHI_DISPATCH_PLANNER_REVIEW_S must be a finite, positive number")
 HISTORY_KEPT = 100
 PLANNER = "_planner"
+MONITOR = "_harness_monitor"
 NIGHTLY = "nightly"
 CONFIRM = "varying-confirm"
 CONFIRM_INTERVAL_NS = 6 * 3600 * 10**9
@@ -113,6 +116,38 @@ NIGHTLY_HOLD_S, NIGHTLY_FAILURE_LIMIT = 3600, 3
 FOREVER = 1e18
 SLICE = "nashi.slice"  # Same aggregate ceiling as builds and tests (harness/limited).
 STOP_SIGNALS = (signal.SIGTERM, signal.SIGINT)
+
+
+def monitor_period(setting, default):
+    name = f"NASHI_DISPATCH_MONITOR_{setting}_S"
+    try:
+        seconds = float(os.environ.get(name, default))
+        if math.isfinite(seconds) and seconds > 0:
+            return seconds
+    except ValueError:
+        pass
+    sys.exit(f"dispatch: {name} must be a finite, positive number")
+
+
+MONITOR_DENSE_S = monitor_period("DENSE", 20 * 60)
+MONITOR_WINDOW_S = monitor_period("WINDOW", 3 * 3600)
+MONITOR_SPARSE_S = monitor_period("SPARSE", 4 * 3600)
+
+
+def monitor_next(state, now):
+    if state.get("alarms"):
+        return {"at": now, "cause": "alarm"}
+    last = state.get("last", {}).get("at", state.get("baseline", now))
+    if landing := state.get("landing"):
+        end = landing["at"] + MONITOR_WINDOW_S
+        due = max(last, landing["window_started"]) + MONITOR_DENSE_S
+        if now < end and due < end:
+            return {"at": max(now, due), "cause": "harness-landing"}
+    else:
+        end = now
+    if state.get("runs"):
+        return {"at": max(now, end, last + MONITOR_SPARSE_S), "cause": "run-ended"}
+    return None
 
 
 def path(*parts):
@@ -228,16 +263,17 @@ def start(slug, meta, argv, stdin=None):
     shutil.rmtree(where, ignore_errors=True)
     os.makedirs(where)
     # item-result.md v1: register the child before it writes its flow commit.
-    with open(os.path.join(where, "meta.lock"), "a") as lock:
+    with (tempfile.TemporaryFile() if stdin is not None else nullcontext()) as task, \
+            open(os.path.join(where, "meta.lock"), "a") as lock:
+        if task is not None:
+            task.write(stdin.encode())
+            task.seek(0)
         fcntl.flock(lock, fcntl.LOCK_EX)
         with open(os.path.join(where, "out"), "w") as out:
-            child = subprocess.Popen(argv, cwd=ROOT, stdin=subprocess.PIPE if stdin is not None else subprocess.DEVNULL,
+            child = subprocess.Popen(argv, cwd=ROOT, stdin=task if task is not None else subprocess.DEVNULL,
                                      stdout=out, stderr=subprocess.STDOUT, start_new_session=True,
                                      env=dict(os.environ, NASHI_RUN_DIR=where))
         write_json(os.path.join(where, "meta.json"), dict(meta, pid=child.pid, started=int(time.time())))
-    if stdin is not None:
-        child.stdin.write(stdin.encode())
-        child.stdin.close()
     return child.pid
 
 
@@ -261,6 +297,7 @@ class Loop:
         self.memory = read_json(path("memory.json"), {})
         for key in ("fails", "hold", "confirm_started", "confirm_seen", "confirm_repairs"):
             self.memory.setdefault(key, {})
+        self.monitor = self.memory.setdefault("monitor", {"baseline": time.time()})
         self.said = set()
         self.watch_events = dispatch_watch.EventReader()
         self.watch_tip = None
@@ -362,6 +399,17 @@ class Loop:
 
     def record(self, slug, run):
         meta, result = run["meta"], run["result"]
+        if slug == MONITOR:
+            try:
+                with regular_file(os.path.join(run["dir"], "exit"), "r") as report:
+                    code = json.load(report)
+                if type(code) is not int or not 0 <= code <= 255:
+                    raise ValueError("expected an integer monitor exit code from 0 through 255")
+            except (OSError, ValueError) as error:
+                event("harness-monitor-ended", ok=False, exit_code=None, error=str(error))
+            else:
+                event("harness-monitor-ended", ok=code == 0, exit_code=code)
+            return True
         if meta.get("flow") == PLANNER:
             ok = meta.get("exit_file") and read_json(os.path.join(run["dir"], "exit"), 1) == 0
             with open(os.path.join(run["dir"], "out"), errors="replace") as f:
@@ -595,12 +643,81 @@ class Loop:
             if row is None:
                 row = event("dispatcher-alarm", alarm_id=alarm_id, alarm=delivery["alarm"])
             delivery["event"] = row
+            if not delivery.get("monitor_queued"):
+                self.monitor.setdefault("alarms", {})[alarm_id] = row
+                delivery["monitor_queued"] = True
             self.save()
             request = f"Investigate this dispatcher alarm: {json.dumps(row, sort_keys=True)}"
             add_inbox({"source": "dispatcher-alarm", "alarm_id": alarm_id, "request": request})
             delivered[alarm_key(delivery["alarm"])] = now
             del pending[alarm_id]
             self.save()
+
+    def observe_monitor_runs(self, found, now):
+        recorded = self.monitor.get("observed", {})
+        observed = {}
+        for slug, run in found.items():
+            if slug == MONITOR or run["alive"]:
+                continue
+            meta, result = run["meta"], run["result"]
+            identity = [meta.get("pid"), meta.get("started")]
+            observed[slug] = identity
+            if recorded.get(slug) == identity:
+                continue
+            item = meta["id"]
+            status = result.get("status") if isinstance(result, dict) and result.get("item") == item else None
+            self.monitor.setdefault("runs", []).append(
+                {"at": now, "item": item, "flow": meta.get("flow"), "status": status})
+            if item.startswith("harness/") and status == "landed":
+                previous = self.monitor.get("landing")
+                window_started = now
+                if previous and now < previous["at"] + MONITOR_WINDOW_S:
+                    window_started = previous["window_started"]
+                self.monitor["landing"] = {"at": now, "item": item, "window_started": window_started}
+        self.monitor["observed"] = observed
+        if observed != recorded:
+            self.save()
+
+    def remember_monitor_start(self, meta):
+        last = meta["monitor_start"]
+        if self.monitor.get("last") != last:
+            self.monitor["last"] = last
+            alarms = self.monitor.get("alarms", {})
+            for alarm_id in meta["alarm_ids"]:
+                alarms.pop(alarm_id, None)
+            del self.monitor.get("runs", [])[:meta["run_count"]]
+            self.save()
+
+    def start_monitor(self, found, now):
+        if MONITOR in found:
+            return
+        next_start = monitor_next(self.monitor, now)
+        if next_start is None or next_start["at"] > now:
+            return
+        cause = next_start["cause"]
+        alarms = self.monitor.get("alarms", {})
+        completed = self.monitor.get("runs", [])
+        since = self.monitor.get("last", {}).get("at", self.monitor["baseline"])
+        task = (
+            f"Review harness activity since {status_time(since)}. Start cause: {cause}. "
+            "Read dispatcher events and the run records for activity since that time.\n"
+            f"Latest harness landing: {json.dumps(self.monitor.get('landing'))}\n"
+            f"Runs ended since the preceding start: {json.dumps(completed)}\n"
+            f"New dispatcher alarms with evidence: {json.dumps(list(alarms.values()))}\n"
+            "ITEM: harness-monitor\n"
+        )
+        meta = {"flow": MONITOR, "id": "harness-monitor", "monitor_start": next_start,
+                "alarm_ids": list(alarms), "run_count": len(completed)}
+        command = ('harness/agent-run harness-monitor; code=$?; '
+                   'printf "%s\\n" "$code" > "$NASHI_RUN_DIR/exit" && exit "$code"')
+        try:
+            pid = start(MONITOR, meta, ["bash", "-c", command], stdin=task)
+        except OSError as error:
+            self.once("monitor-start", "harness-monitor-start-failed", cause=cause, error=str(error))
+            return
+        self.said.discard("monitor-start")
+        self.remember_monitor_start(meta)
+        event("harness-monitor-started", pid=pid, cause=cause, alarm_ids=meta["alarm_ids"])
 
     # -- 3. nightly
     def nightly_due(self, found):
@@ -719,6 +836,9 @@ class Loop:
         os.makedirs(RUNS, exist_ok=True)
         control = read_json(path("control.json"), {})
         found = runs()
+        if MONITOR in found:
+            self.remember_monitor_start(found[MONITOR]["meta"])
+        self.observe_monitor_runs(found, time.time())
         # cancellations asked for by `tools/dispatch cancel`
         for item in control.get("cancel", []):
             slug = item.replace("/", "_")
@@ -728,6 +848,9 @@ class Loop:
                 flow = cancelled["meta"].get("flow")
                 if flow in ("area", "fix") and not alive(cancelled["meta"]["pid"]):
                     record_cancel(item, flow, cancelled["meta"]["pid"])
+                    self.monitor.setdefault("runs", []).append(
+                        {"at": time.time(), "item": item, "flow": flow, "status": "cancelled"})
+                    self.save()
             tool("harness/item", "park", item)
             if slug in found:
                 retire(found[slug])
@@ -742,12 +865,13 @@ class Loop:
             found = runs()
         planning = PLANNER in found and found[PLANNER]["alive"]
         for slug, run in list(found.items()):
-            if run["alive"] or (planning and run["meta"].get("flow") not in (PLANNER, NIGHTLY, CONFIRM)):
+            if run["alive"] or (planning and run["meta"].get("flow") not in (PLANNER, MONITOR, NIGHTLY, CONFIRM)):
                 continue
             if self.record(slug, run):
                 retire(run)
                 del found[slug]
-        live = {slug for slug, run in found.items() if run["alive"]}
+                self.monitor["observed"].pop(slug, None)
+        live = {slug for slug, run in found.items() if slug != MONITOR and run["alive"]}
         self.save()
 
         observed = None
@@ -770,6 +894,7 @@ class Loop:
         except ValueError as error:
             self.once("next-work", "next-work-failed", error=str(error)[-300:])
             self.watch(found, None, False)
+            self.start_monitor(found, time.time())
             return
         self.said.discard("next-work")
         self.prune_holds(work)
@@ -781,6 +906,7 @@ class Loop:
             self.said.discard("disk")
         enabled = not control.get("paused") and not short
         self.watch(found, work, enabled)
+        self.start_monitor(found, time.time())
         if enabled:
             for item in work["runnable"]:
                 slug = item["id"].replace("/", "_")
@@ -1264,8 +1390,12 @@ def status(as_json):
     elif holds.get(PLANNER, 0) > now:
         decision = "held"
     else:
-        decision = planner_decision(memory, work, starved, any(run["alive"] for run in running),
+        decision = planner_decision(memory, work, starved, any(run["alive"] and run["flow"] != MONITOR for run in running),
                                     any("request" in line for line in inbox), results, now)
+    monitor = memory.get("monitor", {})
+    monitor_run = found.get(MONITOR)
+    monitor_running = bool(monitor_run and monitor_run["alive"])
+    monitor_last = monitor_run["meta"]["monitor_start"] if monitor_run else monitor.get("last")
     answer = {
         "dispatcher": d,
         "load": read_json_text(tool("tools/load").stdout),
@@ -1283,6 +1413,7 @@ def status(as_json):
         "planner_review_started": review.get("started"),
         "planner_review_due": review_due,
         "planner_review_answer": review.get("answer"),
+        "monitor": {"last": monitor_last, "next": monitor_next(monitor, now), "running": monitor_running},
         "events": events,
         "alarms": list(memory.get("alarms", {}).values()),
         "flaky_tests": flaky,
@@ -1312,6 +1443,12 @@ def status(as_json):
           (status_time(review.get("started")),
            "now" if review_due is not None and review_due <= now else status_time(review_due)))
     print("planner review answer: " + (review.get("answer") or "none"))
+    def monitor_start_text(entry):
+        return f"{status_time(entry['at'])} ({entry['cause']})" if entry else "none"
+
+    print("harness monitor: last start %s   next due %s%s" %
+          (monitor_start_text(monitor_last), monitor_start_text(answer["monitor"]["next"]),
+           "   (running)" if monitor_running else ""))
     print("flaky unit tests:" + ("" if flaky else " none"))
     for row in flaky:
         print("  {case} ({command}) → {repair}".format(**row))
