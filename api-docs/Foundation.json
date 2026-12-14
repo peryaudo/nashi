@@ -112178,6 +112178,25 @@
       "compileProbe": "Foundation/LocalizedStrings/compile_localization_value"
     },
     {
+      "name": "String.LocalizationValue.StringInterpolation.appendInterpolation(_:)",
+      "kind": "method",
+      "declaration": "@available(*, unavailable) mutating func appendInterpolation(_ values: Never...)",
+      "requirementOf": "StringInterpolationProtocol",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
+        "macOS": null,
+        "tvOS": null,
+        "visionOS": null,
+        "watchOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/stringinterpolationprotocol",
+      "area": "Foundation/LocalizedStrings",
+      "note": "Not an Apple API. The one appendInterpolation witness the Swift compiler requires for the documented StringInterpolationProtocol conformance (the protocol page says conforming types supply appendInterpolation methods; swiftlang/swift TypeCheckProtocol.cpp rejects a conformance without one). Unavailable to callers; body nashiUnimplemented. Apple's own overloads have no documentation page: docs/known-gaps.md."
+    },
+    {
       "name": "String.LocalizationValue.StringInterpolation:StringInterpolationProtocol",
       "kind": "conformance",
       "declaration": "extension String.LocalizationValue.StringInterpolation : StringInterpolationProtocol",

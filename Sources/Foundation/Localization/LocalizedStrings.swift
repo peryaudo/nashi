@@ -77,8 +77,7 @@ extension String {
                 text += literal
             }
 
-            // Swift requires an appendInterpolation declaration to validate the conformance.
-            @_spi(CompilerSupport)
+            // The witness the compiler requires for the conformance; not an Apple API (docs/known-gaps.md).
             @available(*, unavailable, message: "Interpolated localization values are unsupported")
             public mutating func appendInterpolation(_ values: Never...) {
                 nashiUnimplemented("String.LocalizationValue.StringInterpolation.appendInterpolation")

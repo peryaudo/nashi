@@ -78,7 +78,8 @@ Entries of `api-docs/Foundation.json` with `"area": "Foundation/LocalizedStrings
   entry points at the associated-type requirement of `ExpressibleByStringInterpolation` and lists
   only the `StringInterpolationProtocol` requirements [SIP] (`init(literalCapacity:interpolationCount:)`,
   `appendLiteral(_:)`). None of its `appendInterpolation` overloads has a documented declaration
-  (see "The interpolation type and its `appendInterpolation` overloads" and `docs/known-gaps.md`).
+  (see "The interpolation type and its `appendInterpolation` overloads" and `docs/known-gaps.md`);
+  its one further entry is the compiler's witness, unavailable to callers and not Apple's API.
 - `LocalizedStringResource` [LSR]: the four initializers [LSRi], `init(stringLiteral:)`,
   `init(stringInterpolation:)` [LSRl], `key`, `defaultValue`, `table`, `bundle`, `locale`,
   `localizedStringResource` [LSRp], the witnesses `init(from:)`, `encode(to:)`, `==`, and the ten
@@ -189,11 +190,26 @@ the overloads. That assumption was not checked when the ADR was written:
   `appendInterpolation`. The compiler does not accept an internal or fileprivate witness; it
   rejects that too.
 
-As a result, no source this memo may use gives the declaration of any overload. Under R13,
-nothing public can be declared without inventing a signature. ADR-0225 rejects a public
-placeholder witness. Until a documented declaration is available, the documented
-`ExpressibleByStringInterpolation` conformances of `String.LocalizationValue` and
-`LocalizedStringResource` cannot compile without such a witness (`docs/known-gaps.md`).
+As a result, no source this memo may use gives the declaration of any Apple overload, and
+none is declared; they are listed in `docs/known-gaps.md` as open for want of a page. The
+documented conformance stays. Following ADR-0225 as corrected on 2026-12-14, the type carries
+the single witness the compiler requires and nothing more:
+`appendInterpolation(_ values: Never...)`. It is public because the compiler needs that, has no
+`@_spi`, and is marked `@available(*, unavailable)`, so no caller can use it. Its body is
+`nashiUnimplemented("String.LocalizationValue.StringInterpolation.appendInterpolation")`. Its
+entry in `api-docs/Foundation.json` cites [SIP], gives no availability on any platform, and says
+in `note` that the declaration is not Apple's. A `Never` variadic parameter can only be called
+with no arguments, so no interpolated value can reach it.
+`LocalizedStringResource` has no interpolation type of its own (see above), so this one witness
+serves both conformances.
+
+Consequences on the target, until a documented overload is available:
+- A literal without interpolations (`String(localized: "Hello")`, `let r: LocalizedStringResource
+  = "Hello"`) compiles and goes through `init(stringLiteral:)`.
+- A literal with an interpolated value (`"\(n) items"`) does not compile against Nashi. On the
+  simulator it compiles. Not probed: a compile probe that interpolates an `Int`, a `String` and a
+  `Date` into `String(localized:)` would record which overloads the simulator accepts. Under R6
+  that record alone does not let Nashi declare them.
 
 ### The table files [RG] [PL]
 
