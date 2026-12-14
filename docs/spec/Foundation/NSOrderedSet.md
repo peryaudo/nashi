@@ -59,6 +59,8 @@ repository at the tag named. The exact URL of each symbol is in `api-docs/Founda
 | [OSc] | https://developer.apple.com/documentation/foundation/nsorderedset/init(coder:) (refetched 2026-12-14: a declaration and availability only, no text; the page of the mutable class, https://developer.apple.com/documentation/foundation/nsmutableorderedset/init(coder:), is under [MOSm]) |
 | [CL] | https://github.com/swiftlang/swift-corelibs-foundation/blob/main/Sources/Foundation/NSOrderedSet.swift and https://github.com/swiftlang/swift-corelibs-foundation/blob/main/Sources/Foundation/NSSet.swift (Apple's official open source, Apache-2.0 with the runtime library exception, read 2026-12-14 on `main`: the `encode(with:)`, `init(coder:)` and `supportsSecureCoding` of the Linux Foundation's ordered sets and the decoding helper they share with `NSSet`) |
 | [NC] | `docs/spec/Foundation/NSCoding.md`: the keyed archiver, the unarchiver, secure coding, the reader errors, and the keyed form of the archives of `NSArray`, `NSSet`, `NSDictionary` and their mutable classes (its items Y10, Y10a, Y16 to Y19, S10) |
+| [CFP] | https://github.com/swiftlang/swift-corelibs-foundation/blob/main/Sources/CoreFoundation/CFPropertyList.c and https://github.com/swiftlang/swift-corelibs-foundation/blob/main/Sources/CoreFoundation/CFBinaryPList.c (Apple's official open source, read 2026-12-14 on `main`: the validity check admits a keyed-archiver UID in every format but the old ASCII one; the XML writer writes a UID as a one-key dictionary `CF$UID` whose value is an `integer` element holding the UID's number; the XML reader turns such a dictionary back into a UID; the description of a UID ends with `{value = <n>}`) |
+| [PL] | `docs/spec/Foundation/PropertyList.md`: its means of telling the kind of a number (integer, real, Boolean) by writing it back as XML and reading the element name |
 | [Ov] | https://github.com/apple/swift/blob/swift-5.4-RELEASE/stdlib/public/Darwin/Foundation/NSSet.swift (Apple's official open source, Apache-2.0 with the runtime library exception: the overlay's `Sequence` conformance of `NSOrderedSet`, its `init(objects:)` and its `init(arrayLiteral:)`) |
 
 The pages read as lists only were the topic sections of [OS] and [MOS]; the member pages of the
@@ -371,6 +373,12 @@ themselves are the probe author's stage.
 
 ### Means of observation of archives
 
+- **Foundation alone.** An archive probe imports `Foundation` and `ProbeKit` and no other module:
+  not `CoreFoundation`, `ObjectiveC` or `Darwin`. It calls no `CF` function and compares with
+  no `kCF` constant; every fact below is read through Foundation's public API on the values the
+  property-list reader returns. A probe written earlier that imported `CoreFoundation` (to ask
+  `CFGetTypeID` whether a number is a `CFBoolean`) is rewritten this way, records the same facts,
+  and is answered anew by the oracle; its earlier golden does not stand for the rewritten probe.
 - An archive is made with `NSKeyedArchiver.archivedData(withRootObject:requiringSecureCoding:)`
   unless the item names `NSKeyedArchiver(requiringSecureCoding:)` and `outputFormat`; it is read
   with `PropertyListSerialization.propertyList(from:options:format:)` and recorded as Swift values
@@ -378,11 +386,25 @@ themselves are the probe author's stage.
   of the root dictionary, the value of each key of the root other than `$class` resolved through
   the table (a reference as the leaf it reaches, a list of references as the list of leaves in
   the archive's order, never sorted, since the order is what is asked), and `$classname` and
-  `$classes` of the class dictionary `$class` reaches. A UID is read from the property list's
-  `CFKeyedArchiverUID` value through the same means the probes of [NC] Y10 and Y16 use, and the
-  raw UID numbers are recorded only where the item asks.
-- Leaves are short ASCII strings and small integers; a number leaf is recorded as an `Int` where
-  it is one and as a `Double` only where the member was a `Double`.
+  `$classes` of the class dictionary `$class` reaches.
+- **A reference (UID).** The value is wrapped in a one-element array and written back with
+  `PropertyListSerialization.data(fromPropertyList:format: .xml, options: 0)`; the text, decoded as
+  UTF-8, holds a `dict` whose only key is `CF$UID` and whose `integer` element gives the number
+  ([CFP]: the validity check admits a UID and the XML writer spells it so). A value whose
+  write-back holds no such dictionary is not a reference. A value the reader hands back as an
+  ordinary one-key dictionary `["CF$UID": n]` is read as the same reference `n`. The raw UID
+  numbers are recorded only where the item asks; otherwise only what they reach.
+- **The kind of a leaf.** A leaf is written back the same way and recorded by the first element
+  inside the outer `array`: `string` with the text; `integer` with `intValue`; `real` with
+  `doubleValue`; `true` or `false` as a Boolean ([PL] uses the same means). Neither `objCType`
+  nor `===` with `NSNumber(value: true)` decides a Boolean, since `NSNumber(value: Int8(1))`
+  shares the Boolean's `objCType` ([PL]). Leaves are short ASCII strings and small integers.
+- **What the target must give.** On the target the same calls must answer as on the oracle: the
+  reader returns for a UID a value the XML writer accepts and spells as above (the writer
+  accepting a UID is the point a probe depends on), `NSKeyedArchiveRootObjectKey` is `"root"`,
+  and the writer spells a Boolean `true`/`false` and an integer and a real by their elements.
+  Whatever of the reader, the XML writer or `NSKeyedUnarchiver` the rewritten probes need and the
+  target lacks is implemented in this item.
 - A recording coder is the `NSCoder` subclass of [NC] Y10a and Y18 (keyed, `requiresSecureCoding`
   `false`, logging method, key, and the kind of object or the scalar), driven by calling
   `encode(with:)` on the set and then `init(coder:)` of the class with the log replayed.
@@ -465,8 +487,22 @@ for the public observations and “Not probed” for the remaining questions.
 - Y16. A recording coder with `allowsKeyedCoding` `false` handed to `encode(with:)` of an ordered
   set `["a"]`: see the observed precondition under “Ended the process”. The keyed boundary
   probes log the calls for an immutable and a mutable singleton.
+- Y17. The means itself, as a control without an ordered set: the write-back of a one-element
+  array holding each of `NSNumber(value: true)`, `NSNumber(value: false)`, `NSNumber(value: 1)`,
+  `NSNumber(value: Int8(1))`, `NSNumber(value: 2.5)` and the string `"a"`: the element name and
+  its text for each (`true`, `false`, `integer` 1, `integer` 1 or `true` for the `Int8`, `real`
+  2.5, `string` a); and the `$top` `root` value of the archive of Y1 written back the same way:
+  whether the write succeeds, and if so the key (`CF$UID` or another) and the number, or the
+  thrown domain and code (a refusal would leave the description form of [CFP] as the only
+  Foundation-alone means: Unspecified: confirm with a probe).
 
 ### Oracle answers of archiving
+
+The answers below are those of the earlier probes, some of which imported `CoreFoundation` to
+read a Boolean. The probes rewritten under "Foundation alone" ask the same questions and need
+goldens of their own; until the oracle answers them, a fact below that only such a probe
+recorded (the Boolean leaf of Y4 above all) stands as the earlier observation, not as the answer
+of the rewritten probe. Y17 is not probed yet.
 
 - Y1–Y2 (`y1_immutable_binary`, `y2_mutable_binary`). The binary envelope names
   `NSKeyedArchiver`, has version 100000 and has one top-level key, `root`. The six object-table
@@ -909,7 +945,7 @@ statement about Apple's behavior.
 - `init(capacity:)`: C9.
 - `init(coder:)` of both classes, `NSCoding` (with `encode(with:)`), `NSSecureCoding` (with
   `supportsSecureCoding`): normal Y1, Y2, Y9, Y13, Y14; boundary Y3, Y5, Y11, Y12, Y15, Y16;
-  interaction Y4, Y6, Y7, Y8, Y10.
+  interaction Y4, Y6, Y7, Y8, Y10; control of the means of observation Y17.
 - `count`, `contains(_:)`, `index(of:)`, `firstObject`, `lastObject`, `object(at:)`, the
   subscript getter, `objects(at:)`: Q1–Q6, K10, X2, X3.
 - `index(of:inSortedRange:options:usingComparator:)`: B1–B4, K6.
