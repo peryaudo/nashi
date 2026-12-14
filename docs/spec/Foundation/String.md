@@ -1574,11 +1574,8 @@ With the mixed character-set and regex replacement bounds changes,
 `make conform FILTER=Foundation/String` exited 0 and reported
 **1058/1058 PASS** on the Nashi target.
 
-After the legacy encoding changes,
-`make conform FILTER=Foundation/String` reported **953/1061 PASS (108 FAIL)**
-on the Nashi target. All 477 probes in the item branch's protected list passed.
-The 108 failures are enabled and listed by member and difference in
-[Known gaps](../../known-gaps.md#foundationstring).
+The current public conformance result and enabled failures are tracked by
+member and kind of text difference in [Known gaps](../../known-gaps.md#foundationstring).
 
 Main at `bd9328b78ae2` lists 496 protected String probes. The item branch has
 byte-identical sources and goldens for 477. The comparator judged all 19
@@ -2296,8 +2293,7 @@ Unspecified: confirm with a probe (target declarations; probes named per item):
   `Substring` search range starts at a trailing surrogate and extends to
   or past the end of its pair. Both searches return the whole pair at
   base-relative UTF-16 offsets 2..<4, for both the inverted set of `b`
-  and the set containing the pair's scalar. Nashi includes the preceding
-  high surrogate for such a lower bound before searching through `NSString`.
+  and the set containing the pair's scalar.
   If the pair ends at a grapheme boundary and the upper bound lands inside
   a BMP-starting grapheme at a scalar boundary, the set containing
   both the lower pair and the starter and its inverse can test the split initial
@@ -2311,8 +2307,10 @@ Unspecified: confirm with a probe (target declarations; probes named per item):
   just after the pair and before its combining marks, the whole pair is still
   selectable in a backwards anchored search
   (`rangeOfCharacter_surrogate_start_grapheme_end`).
-  The swift-foundation framework path slices first and searches the
-  Unicode scalar view (`StringProtocol+Essentials.swift`, `String+Comparison.swift`).
+  The target follows the swift-foundation path, slicing first and searching
+  the Unicode scalar view (`StringProtocol+Essentials.swift`, `String+Comparison.swift`).
+  Differences in scalar boundaries are listed in
+  [known gaps](../../known-gaps.md#foundationstring).
 - Y9. In `data_ascii_lossy_receivers`, concrete `String` gives
   [97, 255, 101, 255, 255, 122] for ASCII surrounding precomposed and
   decomposed é and a supplementary scalar. The `Substring` and both
