@@ -425,11 +425,13 @@ unless an item says otherwise.
   equivalents. The dated input list of the whole range is `URLResponse-media-types.txt` in this
   directory (2395 `type/subtype` values as written in the registry, mixed case kept, after three
   `#` header lines).
-- U32 (archive class shapes settled by O35) the two original archive probes disagreed over three oracle runs (see N10).
+- U32 (archive class shapes settled by O35 and O36) the two original archive probes
+  disagreed over three oracle runs (see N10).
   `response_secure_coding_class_shapes` replaces the slot traversal with sorted sets of
-  archived class names and keyed-object key sets. O6 already covers property values after a
-  round trip. The fixture capture remains quarantined because its result is the serialized
-  byte sequence, which varied across the oracle runs.
+  archived class names and keyed-object key sets. `http_secure_coding_metadata_shapes`
+  isolates the MIME type, charset, content length, and HTTP version (O36). O6 covers
+  property values after a round trip. The fixture capture remains quarantined because
+  its serialized byte sequence varied across the oracle runs.
 
 
 ### URLError
@@ -733,6 +735,12 @@ record only that the four names compile.
   and its response object has protocol keys 0 through 4. The O6 HTTP archive contains
   both MIME type and text encoding and additionally has protocol keys 5 and 6 and an
   object with an `NS.string` key.
+- O36 (`http_secure_coding_metadata_shapes`, extends O35) records HTTP protocol
+  keys 0 through 4 when Content-Type is absent or contains only a charset. A MIME
+  type, with or without a charset, adds both protocol keys 5 and 6 and a
+  `NSMutableString` object with an `NS.string` key. These shapes are the same
+  with and without Content-Length and with and without an HTTP version in the
+  recorded cases.
 
 ## Ended the process
 
@@ -770,14 +778,10 @@ Nothing recorded yet.
   input, and local round trips cannot establish interchange.
   `response_secure_coding_slot_values` was discarded after the same three-run failure.
   Its replacement records class names and key sets without slot order or UIDs (O35).
-  Nashi ties HTTP protocol keys 5 and 6 to the presence of the parsed MIME type and
-  text encoding respectively, and uses a mutable string for the parsed MIME type.
-  O6 and O35 do not isolate those choices. The public probe
-  `http_secure_coding_metadata_shapes` records sorted archive key sets and class names
-  for four Content-Type inputs (absent, MIME type alone, charset alone, and both).
-  Each input is combined with absent or present Content-Length and nil or non-nil
-  HTTP version. The oracle results are pending. Per-slot values and archive
-  interchange remain unverified.
+  O36 establishes when protocol keys 5 and 6 and a mutable string occur in
+  the sampled HTTP archives. Nashi encodes the HTTP MIME type as that mutable
+  string. The class and key sets do not identify what individual slots hold.
+  Per-slot values and archive interchange remain unverified.
 - N11 O14 records decimal strings. Probe Content-Length with a nonfinite spelling, a
   fraction, and a nonnumeric prefix to distinguish prefix parsing from strict validation.
   For reason accessors, probe boxed NaN, infinity, fractions, and integers outside Int.

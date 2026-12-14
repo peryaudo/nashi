@@ -59,14 +59,10 @@ open class URLResponse: NSObject, NSSecureCoding, NSCopying, @unchecked Sendable
         coder.encode(textEncodingName as NSString?)
         coder.encode(expectedContentLength, forKey: Self.protocolPropertyKey(0))
         coder.encode(version as NSString?, forKey: Self.protocolPropertyKey(1))
-        for index in 2...4 {
+        // O36: HTTP has both extra protocol keys only when it has a MIME type.
+        let lastProtocolProperty = isHTTP && mimeType == nil ? 4 : 6
+        for index in 2...lastProtocolProperty {
             coder.encode(nil, forKey: Self.protocolPropertyKey(index))
-        }
-        if !isHTTP || mimeType != nil {
-            coder.encode(nil, forKey: Self.protocolPropertyKey(5))
-        }
-        if !isHTTP || textEncodingName != nil {
-            coder.encode(nil, forKey: Self.protocolPropertyKey(6))
         }
     }
 
