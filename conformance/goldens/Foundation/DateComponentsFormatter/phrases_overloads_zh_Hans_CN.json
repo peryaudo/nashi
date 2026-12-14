@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/phrases_overloads_zh_Hans_CN",
+  "records": [
+    {
+      "key": "interval",
+      "kind": "value",
+      "value": "About 1小时5分钟 remaining"
+    },
+    {
+      "key": "dates",
+      "kind": "value",
+      "value": "About 1小时5分钟 remaining"
+    },
+    {
+      "key": "components",
+      "kind": "value",
+      "value": "About 1小时5分钟 remaining"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3377ff0d44f2b31d00115e8d0d39999964f851967d1f81722cb52512edfb5772"
+}

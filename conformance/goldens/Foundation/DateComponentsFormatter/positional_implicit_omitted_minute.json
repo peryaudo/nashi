@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/positional_implicit_omitted_minute",
+  "records": [
+    {
+      "key": "omitted",
+      "kind": "value",
+      "value": "1"
+    },
+    {
+      "key": "zeroMinute",
+      "kind": "value",
+      "value": "1:00"
+    },
+    {
+      "key": "zeroBoth",
+      "kind": "value",
+      "value": "1:00:00"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6d42acf262fc6e17e4402c6c71c704aed3dae9ba2b265accab0c882dec13738d"
+}

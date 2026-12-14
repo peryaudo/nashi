@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/pad_positional_omitted_zero",
+  "records": [
+    {
+      "key": "omitted",
+      "kind": "value",
+      "value": "01:02"
+    },
+    {
+      "key": "zero",
+      "kind": "value",
+      "value": "01:02:00"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "974cc4223ac363a21562f745289330e13057f6744afb3197046d09d1d27c8497"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/interval_large_negative_7e11",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "-6,712y 11mo"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "04b8946140d2e7749719d8231c7a18c8ecc7671310f9193a3497c56a47d53a0a"
+}

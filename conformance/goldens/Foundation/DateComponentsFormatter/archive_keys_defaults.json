@@ -1,0 +1,22 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/archive_keys_defaults",
+  "records": [
+    {
+      "key": "entries",
+      "kind": "value",
+      "value": {
+        "NS.allowedUnits": "<integer>0</integer>",
+        "NS.calendar": "reference",
+        "NS.unitsStyle": "<integer>0</integer>"
+      }
+    },
+    {
+      "key": "hasClassName",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cfcc2a5985f3b8a0712c73f51483206d5edc93b2395d680bb720c70215b93c5f"
+}

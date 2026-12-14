@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/collapses_sweep_minute_second_ten",
+  "records": [
+    {
+      "key": "texts",
+      "kind": "value",
+      "value": ["9m", "9m 1s", "9m 2s", "9m 3s", "9m 4s", "9m 5s", "9m 6s", "9m 7s", "9m 8s", "9m 9s", "9m 10s", "9m 11s", "9m 12s", "9m 13s", "9m 14s", "9m 15s", "9m 16s", "9m 17s", "9m 18s", "9m 19s", "9m 20s", "9m 21s", "9m 22s", "9m 23s", "9m 24s", "9m 25s", "9m 26s", "9m 27s", "9m 28s", "9m 29s", "9m 30s", "9m 31s", "9m 32s", "9m 33s", "9m 34s", "9m 35s", "9m 36s", "9m 37s", "9m 38s", "9m 39s", "9m 40s", "9m 41s", "9m 42s", "9m 43s", "9m 44s", "9m 45s", "9m 46s", "9m 47s", "9m 48s", "9m 49s", "9m 50s", "9m 51s", "9m 52s", "9m 53s", "9m 54s", "9m 55s", "9m 56s", "9m 57s", "9m 58s", "9m 59s", "10m", "10m 1s", "10m 2s", "10m 3s", "10m 4s", "10m 5s", "10m 6s", "10m 7s", "10m 8s", "10m 9s", "10m 10s", "10m 11s", "10m 12s", "10m 13s", "10m 14s", "10m 15s", "10m 16s", "10m 17s", "10m 18s", "10m 19s", "10m 20s", "10m 21s", "10m 22s", "10m 23s", "10m 24s", "10m 25s", "10m 26s", "10m 27s", "10m 28s", "10m 29s", "10m 30s", "10m 31s", "10m 32s", "10m 33s", "10m 34s", "10m 35s", "10m 36s", "10m 37s", "10m 38s", "10m 39s", "10m 40s", "10m 41s", "10m 42s", "10m 43s", "10m 44s", "10m 45s", "10m 46s", "10m 47s", "10m 48s", "10m 49s", "10m 50s", "10m 51s", "10m 52s", "10m 53s", "10m 54s", "10m 55s", "10m 56s", "10m 57s", "10m 58s", "10m 59s", "11m", "11m 1s", "11m 2s", "11m 3s", "11m 4s", "11m 5s"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e2943770c10d0fbdba2c7659d907b10f74090a0ded0f89be785f257e97d7619c"
+}

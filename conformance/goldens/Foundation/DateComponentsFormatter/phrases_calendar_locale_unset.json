@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/phrases_calendar_locale_unset",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "About 1 hour, 5 minutes remaining"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "82e009ad2712b3dc111610f2adc69c09004c776243822b862b479b096a70299c"
+}

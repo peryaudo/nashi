@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/collapses_sweep_components_minute_second",
+  "records": [
+    {
+      "key": "one",
+      "kind": "value",
+      "value": ["60s", "61s", "62s", "63s", "64s", "65s", "1m 6s", "1m 7s", "1m 8s", "1m 9s", "1m 10s", "1m 11s", "1m 12s", "1m 13s", "1m 14s", "1m 15s", "1m 16s", "1m 17s", "1m 18s", "1m 19s", "1m 20s", "1m 21s", "1m 22s", "1m 23s", "1m 24s", "1m 25s", "1m 26s", "1m 27s", "1m 28s", "1m 29s", "1m 30s", "1m 31s", "1m 32s", "1m 33s", "1m 34s", "1m 35s", "1m 36s", "1m 37s", "1m 38s", "1m 39s", "1m 40s", "1m 41s", "1m 42s", "1m 43s", "1m 44s", "1m 45s", "1m 46s", "1m 47s", "1m 48s", "1m 49s", "1m 50s", "1m 51s", "1m 52s", "1m 53s", "1m 54s", "115s", "116s", "117s", "118s", "119s"]
+    },
+    {
+      "key": "two",
+      "kind": "value",
+      "value": ["2m", "2m 1s", "2m 2s", "2m 3s", "2m 4s", "2m 5s", "2m 6s", "2m 7s", "2m 8s", "2m 9s", "2m 10s", "2m 11s", "2m 12s", "2m 13s", "2m 14s", "2m 15s", "2m 16s", "2m 17s", "2m 18s", "2m 19s", "2m 20s", "2m 21s", "2m 22s", "2m 23s", "2m 24s", "2m 25s", "2m 26s", "2m 27s", "2m 28s", "2m 29s", "2m 30s", "2m 31s", "2m 32s", "2m 33s", "2m 34s", "2m 35s", "2m 36s", "2m 37s", "2m 38s", "2m 39s", "2m 40s", "2m 41s", "2m 42s", "2m 43s", "2m 44s", "2m 45s", "2m 46s", "2m 47s", "2m 48s", "2m 49s", "2m 50s", "2m 51s", "2m 52s", "2m 53s", "2m 54s", "2m 55s", "2m 56s", "2m 57s", "2m 58s", "2m 59s"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9d3d3b75e69fe9b52d32409cfb94431f1a8e0e2410abcfeb08625533b708d09a"
+}

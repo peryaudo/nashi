@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/positional_implicit_omitted_leading",
+  "records": [
+    {
+      "key": "omitted",
+      "kind": "value",
+      "value": "2:03"
+    },
+    {
+      "key": "zero",
+      "kind": "value",
+      "value": "2:03"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5550d29457c4052686a0815fef941dd7a09205a9345ef27101492046220f7b30"
+}

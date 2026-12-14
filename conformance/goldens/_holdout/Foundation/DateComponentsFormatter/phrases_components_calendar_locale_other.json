@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/phrases_components_calendar_locale_other",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "About 4 heures et 20 minutes remaining"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "46707e6b61732db306555ca841791f8381c92977e0aba61374fdbdd670718131"
+}

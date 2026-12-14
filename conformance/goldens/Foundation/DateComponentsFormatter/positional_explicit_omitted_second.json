@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/positional_explicit_omitted_second",
+  "records": [
+    {
+      "key": "omitted",
+      "kind": "value",
+      "value": "1:02:00"
+    },
+    {
+      "key": "zero",
+      "kind": "value",
+      "value": "1:02:00"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4b69759866d9676f3506b800d55a889b95330d251898dc06e9f2edd5f5c4522f"
+}

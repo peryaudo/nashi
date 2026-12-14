@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/components_large_seconds",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "11,574,074d 1h 46m 40s"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c6bb3f8d2456abb68ca3b56d913b64ae7f460a87c9d40c4b0759858b9bbfe90e"
+}

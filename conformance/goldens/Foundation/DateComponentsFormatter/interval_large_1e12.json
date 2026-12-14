@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/interval_large_1e12",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "31,688y 8mo 26d 1h 46m 40s"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b0d1f9d9f67fa12f6c7d489ba9c9137a076dff9aba3ba5fb1bedf8b2886eb7cc"
+}

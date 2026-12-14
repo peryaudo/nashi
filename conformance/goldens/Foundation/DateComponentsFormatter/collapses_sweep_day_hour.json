@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/collapses_sweep_day_hour",
+  "records": [
+    {
+      "key": "texts",
+      "kind": "value",
+      "value": ["0h", "1h", "2h", "3h", "4h", "5h", "6h", "7h", "8h", "9h", "10h", "11h", "12h", "13h", "14h", "15h", "16h", "17h", "18h", "19h", "20h", "21h", "22h", "23h", "24h", "25h", "26h", "1d 3h", "1d 4h", "1d 5h", "1d 6h", "1d 7h", "1d 8h", "1d 9h", "1d 10h", "1d 11h", "1d 12h", "1d 13h", "1d 14h", "1d 15h", "1d 16h", "1d 17h", "1d 18h", "1d 19h", "1d 20h", "1d 21h", "46h", "47h", "2d", "2d 1h", "2d 2h", "2d 3h", "2d 4h", "2d 5h", "2d 6h", "2d 7h", "2d 8h", "2d 9h", "2d 10h", "2d 11h", "2d 12h", "2d 13h", "2d 14h", "2d 15h", "2d 16h", "2d 17h", "2d 18h", "2d 19h", "2d 20h", "2d 21h", "2d 22h", "2d 23h", "3d", "3d 1h", "3d 2h", "3d 3h", "3d 4h", "3d 5h", "3d 6h", "3d 7h", "3d 8h", "3d 9h", "3d 10h", "3d 11h", "3d 12h", "3d 13h", "3d 14h", "3d 15h", "3d 16h", "3d 17h", "3d 18h", "3d 19h", "3d 20h", "3d 21h", "3d 22h", "3d 23h", "4d", "4d 1h", "4d 2h", "4d 3h", "4d 4h"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "23f7e17ccf9c5aa59eef27a0282a14d7c03cbd87fef50547e96776668f96b2ca"
+}

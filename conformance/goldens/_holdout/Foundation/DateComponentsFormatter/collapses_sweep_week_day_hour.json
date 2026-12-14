@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/collapses_sweep_week_day_hour",
+  "records": [
+    {
+      "key": "texts",
+      "kind": "value",
+      "value": ["0 days", "1 day", "2 days", "3 days", "4 days", "5 days", "6 days", "1 wk", "1 wk, 1 day", "1 wk, 2 days", "1 wk, 3 days", "1 wk, 4 days", "1 wk, 5 days", "1 wk, 6 days", "2 wks", "2 wks, 1 day", "2 wks, 2 days", "2 wks, 3 days", "2 wks, 4 days", "2 wks, 5 days", "2 wks, 6 days", "3 wks", "3 wks, 1 day", "3 wks, 2 days", "3 wks, 3 days", "3 wks, 4 days", "3 wks, 5 days", "3 wks, 6 days", "4 wks", "4 wks, 1 day", "4 wks, 2 days"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7a485ccf176c94ea11c57db918621c9e6009d631cc8952e82113a811fc924447"
+}

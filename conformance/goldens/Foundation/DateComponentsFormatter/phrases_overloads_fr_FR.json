@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/phrases_overloads_fr_FR",
+  "records": [
+    {
+      "key": "interval",
+      "kind": "value",
+      "value": "About 1 heure et 5 minutes remaining"
+    },
+    {
+      "key": "dates",
+      "kind": "value",
+      "value": "About 1 heure et 5 minutes remaining"
+    },
+    {
+      "key": "components",
+      "kind": "value",
+      "value": "About 1 heure et 5 minutes remaining"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2216f2c4755ac379a1ab5ed4975a6ba2812bd16074e75a6638c14236f6b4cbd8"
+}

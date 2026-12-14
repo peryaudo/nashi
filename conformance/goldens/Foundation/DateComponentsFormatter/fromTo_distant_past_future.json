@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/fromTo_distant_past_future",
+  "records": [
+    {
+      "key": "forward",
+      "kind": "value",
+      "value": "4,000y"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fffc9bd1dbc9f164882a6e5c8beb58dea1248af098bac2d688122353dee801e3"
+}

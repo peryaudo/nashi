@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/interval_greatest_finite",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "0h"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2b0ee344ee79dad3e93be3be971a1b546384b8575717a03aa7437769ac356380"
+}

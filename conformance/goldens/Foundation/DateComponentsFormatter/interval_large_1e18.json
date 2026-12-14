@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/interval_large_1e18",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "184,342,309d"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "829576ef9146aed3f06ab32597da9b5d8ea7a8addacbdff194af21e5eb45f6c0"
+}

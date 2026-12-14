@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/abbreviated_implicit_omitted_zero",
+  "records": [
+    {
+      "key": "omitted",
+      "kind": "value",
+      "value": "1h 2m"
+    },
+    {
+      "key": "zero",
+      "kind": "value",
+      "value": "1h 2m"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0d73626df8b040a98c273ac26ee160b1e3c2b9cbd303cadb413c57858656c41e"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/archive_keys_configured",
+  "records": [
+    {
+      "key": "entries",
+      "kind": "value",
+      "value": {
+        "NS.allowedUnits": "<integer>96</integer>",
+        "NS.allowsFractionalUnits": "<true/>",
+        "NS.calendar": "reference",
+        "NS.collapsesLargestUnit": "<true/>",
+        "NS.includesApproximationPhrase": "<true/>",
+        "NS.includesTimeRemainingPhrase": "<true/>",
+        "NS.maximumUnitCount": "<integer>2</integer>",
+        "NS.unitsStyle": "<integer>3</integer>",
+        "NS.zeroFormattingBehavior": "<integer>65536</integer>"
+      }
+    },
+    {
+      "key": "hasClassName",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "67fa2264988a9c4f6f0065d727bc4e204242e76a33288a909a44a971ff4359ac"
+}

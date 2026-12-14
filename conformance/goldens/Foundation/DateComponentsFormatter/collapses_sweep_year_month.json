@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/collapses_sweep_year_month",
+  "records": [
+    {
+      "key": "texts",
+      "kind": "value",
+      "value": ["0mo", "1mo", "2mo", "3mo", "4mo", "5mo", "6mo", "7mo", "8mo", "9mo", "10mo", "11mo", "1y", "13mo", "14mo", "1y 3mo", "1y 4mo", "1y 5mo", "1y 6mo", "1y 7mo", "1y 8mo", "1y 9mo", "1y 10mo", "1y 11mo", "2y", "2y 1mo", "2y 2mo", "2y 3mo", "2y 4mo", "2y 5mo", "2y 6mo"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "18a4945cbc602726b46ece30f82528ebfe1768e4148a4debc67c467232ad230b"
+}

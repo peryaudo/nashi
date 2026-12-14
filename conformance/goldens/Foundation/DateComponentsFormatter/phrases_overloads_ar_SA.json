@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/phrases_overloads_ar_SA",
+  "records": [
+    {
+      "key": "interval",
+      "kind": "value",
+      "value": "About ⁨ساعتان و٥ دقائق⁩ remaining"
+    },
+    {
+      "key": "dates",
+      "kind": "value",
+      "value": "About ⁨ساعتان و٥ دقائق⁩ remaining"
+    },
+    {
+      "key": "components",
+      "kind": "value",
+      "value": "About ⁨ساعتان و٥ دقائق⁩ remaining"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3173c01b270fb583c219f08a205c91e732051588c27065a81018dc975bda0b9e"
+}

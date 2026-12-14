@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/phrases_overloads_de_DE",
+  "records": [
+    {
+      "key": "interval",
+      "kind": "value",
+      "value": "About 3 Std., 12 Min. remaining"
+    },
+    {
+      "key": "dates",
+      "kind": "value",
+      "value": "About 3 Std., 12 Min. remaining"
+    },
+    {
+      "key": "components",
+      "kind": "value",
+      "value": "About 3 Std., 12 Min. remaining"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b595de50b05be7da36340bca050b12b8ba3d9975164fc07ef695656dacde5220"
+}

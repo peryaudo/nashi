@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/components_large_years",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "504,712y 1mo"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f39c0da22d5b81fdc82c94bb55bdceceb5ca16d859ff37e7c1b649868dadb27a"
+}
