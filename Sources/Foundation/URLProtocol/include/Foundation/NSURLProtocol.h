@@ -4,14 +4,6 @@
 
 #include <Foundation/NSObject.h>
 
-#if defined(__OBJC__)
-// The open enumeration preserves unknown raw values (URLProtocol.md, U12).
-typedef enum __attribute__((enum_extensibility(open))) NSURLCacheStoragePolicy : NSUInteger NSURLCacheStoragePolicy;
-enum NSURLCacheStoragePolicy : NSUInteger {
-    NSURLCacheStorageAllowed = 0,
-    NSURLCacheStorageAllowedInMemoryOnly = 1,
-    NSURLCacheStorageNotAllowed = 2,
-};
-#endif
+// URLCache.StoragePolicy is declared by the Foundation/URLCache area (URLCache.md).
 
 #endif

@@ -2,8 +2,9 @@
 # Foundation/URLProtocol
 
 This is the spec memo for the area `Foundation/URLProtocol` (PROMPT.md §7.6 step 2). It covers the
-abstract class `URLProtocol`, the protocol `URLProtocolClient`, and the enumeration
-`URLCache.StoragePolicy` that the client's response callback takes. Everything below is a summary
+abstract class `URLProtocol`, the protocol `URLProtocolClient`, and the observed behavior of the
+enumeration `URLCache.StoragePolicy` that the client's response callback takes (the URLCache memo
+owns its declaration). Everything below is a summary
 in our own words. The pages are cited by URL and not quoted. The pinned oracle is iOS 26.2
 (`oracle/ORACLE_ENV.json`).
 
@@ -63,18 +64,16 @@ raw values. The public probes cover the same behaviors with independent inputs.
     listed.
   - `URLProtocolClient`: its eight requirements (D-client). It refines `NSObjectProtocol` and
     `Sendable`.
-  - `URLCache.StoragePolicy`: the three cases, `init(rawValue:)` and `rawValue`, and the
-    conformances D-policy lists (`BitwiseCopyable`, `Equatable`, `Hashable`, `RawRepresentable`,
-    `Sendable`, `SendableMetatype`).
-- `URLCache.StoragePolicy` is nested in `URLCache`, whose type entry is still in
-  `Foundation/TypeIndex` with members not transcribed. `tools/api-docs-check` refuses a member of
-  such a type in a listed area. So the enumeration's entries carry the area `Foundation/URLCache`,
-  which no line lists yet, while their compile probes live with this area's probes, since the
-  client's response callback cannot be written without it. See `docs/known-gaps.md`.
-- `URLSessionTask`, `CachedURLResponse`, `URLCache` and `URLAuthenticationChallenge` appear in the
-  signatures above. Their type entries stay in `Foundation/TypeIndex`. This area declares each as an
-  empty class (no members of its own) so that the signatures compile. Their members belong to
-  `Foundation/URLSession` and to whichever item implements the cache and authentication types.
+- `URLCache`, `CachedURLResponse` and `URLCache.StoragePolicy` (cases, `init(rawValue:)`,
+  `rawValue`, and the conformances D-policy lists) are specified by
+  [the URLCache memo](URLCache.md), declared under `Sources/Foundation/URLCache/`, and carry the
+  area `Foundation/URLCache`, which `conformance/TARGET_AREAS.txt` lists. Their compile probes are
+  that area's. This area only uses them in its signatures. The storage-policy observations
+  U12 and U13 below were recorded by this area's probes and stay here as oracle answers.
+- `URLSessionTask` and `URLAuthenticationChallenge` appear in the signatures above. Their type
+  entries stay in `Foundation/TypeIndex`. This area declares each as an empty class (no members of
+  its own) so that the signatures compile. Their members belong to `Foundation/URLSession` and to
+  whichever item implements the authentication types.
 - Out of scope: how `URLSession` drives a protocol object (which class it picks, the order and
   thread of its calls, how client callbacks become delegate calls and completion values). That
   needs a loading system, and `Foundation/URLSession` (after this area) probes it. The points this
@@ -92,8 +91,9 @@ raw values. The public probes cover the same behaviors with independent inputs.
   describes the setter. The Swift properties are read-only, so it is recorded in `api-docs` only.
 - `URLProtocolClient` is an Objective-C protocol (`NSURLProtocolClient`) with all eight members
   required.
-- `URLCache.StoragePolicy` is an open Objective-C enumeration. The oracle recorded raw values
-  0, 1 and 2 for the named cases and preserved the unnamed raw values tested (U12).
+- `URLCache.StoragePolicy` (declared by `Foundation/URLCache`) behaves as an open enumeration:
+  the oracle recorded raw values 0, 1 and 2 for the named cases and preserved the unnamed raw
+  values tested (U12).
 
 ## Behavior the documentation states
 
