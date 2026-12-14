@@ -991,8 +991,8 @@ is stated as a property of the receiver and the inputs, and the probes named bou
 
 What the probe files of the area hold; nothing here is a statement about Apple's behavior.
 
-- Public probes are in `conformance/probes/Foundation/NSDictionary/`: the 144 compile probes the
-  `api-docs` entries name, and 308 probes of the items above. Each probe's name begins with the
+- Public probes are in `conformance/probes/Foundation/NSDictionary/`: the 145 compile probes the
+  `api-docs` entries name, and 336 probes of the items above. Each probe's name begins with the
   item it observes in lower case (`c1_`, `t2_`), and each case of an item that a section above
   lists has its own probe; every item of "Unspecified" has at least one public probe
   (`nashi-probe-author.md` R59), except the cases the oracle's first run answered without a golden:
@@ -1000,25 +1000,12 @@ What the probe files of the area hold; nothing here is a statement about Apple's
   calls of C9, L4 and O2 that ended the process ("Ended the process"), whose probes were removed; O2
   is bounded by `k5_nsenumerator_init`. The other calls marked "May end the process" are each alone
   in a public probe.
-- The holdout, in `conformance/holdout/Foundation/NSDictionary/`, holds 117 probes (20.6% of
-  569): 39 compile probes that reach a declaration in another form than its public compile probe, and
-  78 probes of the groups K (2), C (6), L (6), Y (4), V (2), A (2), E (7), S (4), M (9), Q (6),
-  B (6), T (11), F (10), R (1), O (1) and X (1). Each holdout probe has a public probe that
+- The holdout, in `conformance/holdout/Foundation/NSDictionary/`, holds 125 probes (20.6% of
+  606): 40 compile probes that reach a declaration in another form than its public compile probe, and
+  85 probes of the groups K (2), C (6), L (6), Y (4), V (2), A (2), E (7), S (4), M (9), Q (6),
+  B (7), T (12), F (14), R (2), O (1) and X (1). Each holdout probe has a public probe that
   observes the same case of the same item with other inputs (`nashi-probe-author.md` R60); no item
   and no case is observed by the holdout alone.
-
-- Still asked for (2026-12-13), to be written by the probe author: the compile probe
-  `compile_NSMutableDictionary_init_contentsOf` of the new entry; F8a and F8b (the mutability
-  of what the readers return, F8, R2 and D40); R5; T11 (`description(withLocale:)` and
-  `description(withLocale:indent:)` with `NSNumber` keys, D37); B11; and F12, the third probe of
-  each of the fourteen file-attribute accessors that `tools/api-coverage Foundation` lists with
-  two probes (`fileCreationDate()`, `fileModificationDate()`, `filePosixPermissions()`,
-  `fileOwnerAccountID()`, `fileOwnerAccountName()`, `fileGroupOwnerAccountID()`,
-  `fileGroupOwnerAccountName()`, `fileExtensionHidden()`, `fileIsImmutable()`,
-  `fileIsAppendOnly()`, `fileSystemFileNumber()`, `fileSystemNumber()`, `fileHFSTypeCode()`,
-  `fileHFSCreatorCode()`), B11 being the third of `_toCustomAnyHashable()`, the fifteenth
-  symbol it lists. The symbols the tool does not count (subscripts, conformances, the
-  `requirementOf` members) take their three cases from the table above.
 
 ## For the implementer
 
