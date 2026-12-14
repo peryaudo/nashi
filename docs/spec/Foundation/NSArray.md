@@ -1432,6 +1432,11 @@ fact of the compiler, not of the pages, and the compiler decides what source can
   When the subclass overrides `classForCoder` to return its own class,
   `f10_keyed_class_array_subclass_self` records that class for `classForKeyedArchiver`.
   The last case has a holdout twin.
+  The same three checks are asked of an application `NSMutableArray` subclass that implements
+  the primitive methods and holds two strings, to learn whether the inherited coding classes are
+  `NSMutableArray` and whether an override answering the subclass itself is followed:
+  `f10_class_for_coder_mutable_array_subclass`, `f10_keyed_class_mutable_array_subclass` and
+  `f10_keyed_class_mutable_array_subclass_self`, the last with a holdout twin.
 
 ### R: archiving
 
@@ -1606,7 +1611,7 @@ is not a symbol of this area's entries and is listed so that its cases are not l
 | `sort(_:context:)`, `sort(using:)` | S14 | S12 (empty) | K10 |
 | `sort(comparator:)`, `sort(options:usingComparator:)` | S12, S13 | S12 (empty, one) | X6 |
 | `NSBinarySearchingOptions`, `firstEqual`, `lastEqual`, `insertionIndex`, `init(rawValue:)`, the 8 conformances | O1 | O2 | I12, I13, I16 |
-| `NSObject.classForCoder` | F10 (arrays), F10 (plain subclass) | F10 (empty array) | F10 (`classForKeyedArchiver` with an override; an `NSArray` subclass), F8 (strings of an array read from a file) |
+| `NSObject.classForCoder` | F10 (arrays), F10 (plain subclass) | F10 (empty array) | F10 (`classForKeyedArchiver` with an override; `NSArray` and `NSMutableArray` subclasses), F8 (strings of an array read from a file) |
 | the bridge between `Array` and `NSArray` (D68 to D71) | B1, B2, B3 | B2 (empty), B8, B10 | B4, B5, B6, B7, B9, B11, X8 |
 
 ## Not probed
@@ -1691,11 +1696,6 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
   return distinct strings. The target uses the runtime name for application subclasses and the
   element's ordinary description for non-array elements.
 
-- N16. Coding classes of an application `NSMutableArray` subclass. Repeat the three
-  F10 subclass checks with a mutable subclass implementing the array primitives and
-  holding two strings. The target uses `NSMutableArray` for the inherited coding class
-  and follows an override of `classForCoder` in `classForKeyedArchiver`.
-
 ## Ended the process
 
 Each case below ended the oracle host's process on the area's first run
@@ -1751,11 +1751,11 @@ M25 at the count) did not end it and have goldens; M14 has no probe (K6).
 What the probe files of the area hold; nothing here is a statement about Apple's behavior.
 
 - Public probes are in `conformance/probes/Foundation/NSArray/`: the 135 compile probes the
-  `api-docs` entries name, and 644 probes of the items above. Each probe's name begins with the
+  `api-docs` entries name, and 647 probes of the items above. Each probe's name begins with the
   item it observes in lower case (`c1_`, `i13_`), and each case of an item that a section above
   lists has its own probe; every item of "Unspecified" has at least one public probe whose inputs
   make the answers it leaves open differ (`nashi-probe-author.md` R59): K (45), C (35), G (36), I
-  (95), E (42), Q (30), W (18), S (43), T (70), V (8), M (88), B (48), F (58), R (7), O (4) and X
+  (95), E (42), Q (30), W (18), S (43), T (70), V (8), M (88), B (48), F (61), R (7), O (4) and X
   (17), except the cases the oracle's first run answered without a golden: the spellings of K1, K2,
   K6 and K7 that did not build ("What the oracle's build refused"), with them M13 and M14, which
   call a member that does not build, and the calls of C11, I11, M5, M11, M19, M24, T12 and V2 that
@@ -1764,10 +1764,10 @@ What the probe files of the area hold; nothing here is a statement about Apple's
   refused their first spelling. The spellings of
   K1, K2, K6 and K7 that build are each in a probe that holds nothing else, and the other calls
   marked "May end the process" are each alone in a public probe.
-- The holdout, in `conformance/holdout/Foundation/NSArray/`, holds 200 probes (20.4% of 979):
+- The holdout, in `conformance/holdout/Foundation/NSArray/`, holds 201 probes (20.4% of 983):
   34 compile probes that reach a declaration in another form than its public compile probe, and
-  166 probes of the groups K (8), C (7), G (8), I (18), E (11), Q (9), W (5), S (12), T (15),
-  V (3), M (22), B (19), F (14), R (2), O (1) and X (12). Each holdout probe has a public probe
+  167 probes of the groups K (8), C (7), G (8), I (18), E (11), Q (9), W (5), S (12), T (15),
+  V (3), M (22), B (19), F (15), R (2), O (1) and X (12). Each holdout probe has a public probe
   that observes the same case of the same item with other inputs (`nashi-probe-author.md` R60); no
   item and no case is observed by the holdout alone, and no call marked "May end the process" is in
   the holdout. The holdout has a probe in every group but not of every item: B6, B8, C1, C5, C7,
