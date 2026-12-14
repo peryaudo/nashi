@@ -27,3 +27,8 @@ flow as `NASHI_DISPATCH_RUN_ID` and included in its refusal records and
 `item-ended` event. The watch raises a `worker-hook-rejection` alarm with
 the end event and matching refusals when the item ends stuck or blocked.
 The run ID is the alarm subject.
+
+For an implementer Work step, the flow supplies a unique
+`NASHI_WORK_STEP_ID`. The pre-tool hook includes it as `step_id` on
+refusals from that step. The flow uses the item, role and step ID to
+find the most recent rule message for its one follow-up on `unmet`.

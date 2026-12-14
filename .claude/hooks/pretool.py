@@ -1284,6 +1284,8 @@ def record_rejection(event, role, message):
             fields["session"] = session
         if fields["item"] and (run_id := os.environ.get("NASHI_DISPATCH_RUN_ID")):
             fields["run_id"] = run_id
+        if role == "implementer" and (step_id := os.environ.get("NASHI_WORK_STEP_ID")):
+            fields["step_id"] = step_id
         inp = event.get("tool_input")
         command = inp.get("command") if tool == "Bash" and isinstance(inp, dict) else None
         # A command can name a probe without naming its path.

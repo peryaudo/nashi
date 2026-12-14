@@ -96,6 +96,18 @@ def emit(answer):
         answer = dict(answer=answer, session_mode=mode)
     print(json.dumps(answer))
 
+if refusal := how.get("hookRefusal"):
+    hook = os.path.join(root, ".claude/hooks/codex.py")
+    env = dict(os.environ, NASHI_ROLE=role, NASHI_AGENT_SESSION="1")
+    assert env["NASHI_WORK_STEP_ID"]
+    if refusal == "earlier":
+        env["NASHI_WORK_STEP_ID"] = "earlier-work-step"
+    event = dict(cwd=wt, session_id="worker-session", tool_name="Bash",
+                 tool_input={"command": "git diff"})
+    result = subprocess.run([sys.executable, hook], input=json.dumps(event), capture_output=True, text=True,
+                            env=env, timeout=5)
+    assert result.returncode == 2 and "explicit pathspecs" in result.stderr, result
+
 if raw := os.environ.get("NASHI_REBASE_PATHS"):
     paths = json.loads(raw)
     stopped = subprocess.check_output(["git", "-C", wt, "rev-parse", "REBASE_HEAD"], text=True).strip()
@@ -243,7 +255,7 @@ def scratch_env():
     """Keep the enclosing flow's output and executable overrides out of the scratch repository."""
     env = os.environ.copy()
     for key in ("NASHI_RUN_DIR", "NASHI_STATE_DIR", "NASHI_FLOWS_DIR", "NASHI_AGENT_RUN", "NASHI_ITEM",
-                "NASHI_ROLE", "NASHI_AGENT_SESSION", "NASHI_DISPATCH_RUN_ID"):
+                "NASHI_ROLE", "NASHI_AGENT_SESSION", "NASHI_DISPATCH_RUN_ID", "NASHI_WORK_STEP_ID"):
         env.pop(key, None)
     return env
 
@@ -3356,6 +3368,55 @@ else:
         self.assertEqual(json.loads(self.calls()[-2]["task"].splitlines()[1]), [finding])
 
     unmet_question = "Could a probe settle what you reported in unmet?"
+    refusal_question = "The hook refused a tool call in this Work step."
+
+    def assert_hook_refusal_retry(self, second, *, landed):
+        self.scenario({"implementer": {"turns": [
+            {"unmet": "The hook refused my read.", "hookRefusal": "current"}, second]}})
+        result = self.run_item([])
+        journal = Path(self.root, "harness/state/dispatch/events.jsonl")
+        self.assertTrue(journal.is_file(), result)
+        records = [json.loads(line) for line in journal.read_text().splitlines()]
+        self.assertEqual(len(records), 1 + int("hookRefusal" in second))
+        message = records[0]["message"]
+        worker, retry = [call for call in self.calls() if call["role"] == "implementer"]
+        self.assertNotIn(self.refusal_question, worker["task"])
+        self.assertEqual(retry["mode"], "fresh" if second.get("loseSession") else "continued")
+        self.assertEqual(retry["task"].count(self.refusal_question), 1)
+        self.assertIn("Hook rule: " + message, retry["task"])
+        self.assertIn("`cat`, `sed -n`, `grep` or `rg` on its path, each as a plain command", retry["task"])
+        self.assertIn("Never work around a rule about the holdout or PROMPT.md §2.", retry["task"])
+        self.assertNotIn(self.unmet_question, retry["task"])
+        self.assert_route(self.work + ["implementer"] + (self.review + self.land if landed else []))
+        if landed:
+            self.assertEqual(result["status"], "landed", result)
+        else:
+            self.assertEqual(result, dict(status="stuck", item=ITEM, branch="item/Foundation_Demo",
+                                          reason=second["unmet"] + "\nHook rule: " + message))
+
+    def test_work_hook_refusal_hands_rule_back_and_lands_after_work(self):
+        self.assert_hook_refusal_retry({"summary": "Finished the work."}, landed=True)
+
+    def test_work_hook_refusal_hands_rule_back_after_losing_session(self):
+        self.assert_hook_refusal_retry({"summary": "Finished the work.", "loseSession": True}, landed=True)
+
+    def test_work_hook_refusal_stops_with_rule_after_second_unmet(self):
+        self.assert_hook_refusal_retry({"unmet": "The restriction still blocks the work.",
+                                        "hookRefusal": "current"}, landed=False)
+
+    def test_work_hook_refusal_from_earlier_step_does_not_prompt(self):
+        self.scenario({"implementer": {"turns": [
+            {"unmet": "The work is blocked.", "hookRefusal": "earlier"},
+            {"unmet": "The work remains blocked."}]}})
+        result = self.run_item([])
+        self.assertEqual(result["status"], "stuck", result)
+        self.assertEqual(result["reason"], "The work remains blocked.")
+        journal = Path(self.root, "harness/state/dispatch/events.jsonl")
+        record = json.loads(journal.read_text())
+        self.assertEqual(record["step_id"], "earlier-work-step")
+        self.assert_route(self.work + ["implementer"])
+        for call in self.calls():
+            self.assertNotIn(self.refusal_question, call["task"])
 
     def test_unmet_worker_goal_keeps_branch_without_review_or_landing(self):
         reason = "The real session could not start.\nThe worker verified the fixture only."
@@ -3368,6 +3429,7 @@ else:
         first, retry = [call for call in self.calls() if call["role"] == "implementer"]
         self.assertNotIn(self.unmet_question, first["task"])
         self.assertIn(self.unmet_question, retry["task"])
+        self.assertNotIn(self.refusal_question, retry["task"])
         self.assertEqual(retry["mode"], "continued")
         self.assertEqual(git(self.root, "rev-parse", "main"), main)
         self.assertEqual(git(self.root, "show", "item/Foundation_Demo:Sources/demo.txt"), "x\nx\n")

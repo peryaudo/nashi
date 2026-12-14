@@ -24,6 +24,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from importlib import import_module
 from pathlib import Path
+from uuid import uuid4
 
 sys.dont_write_bytecode = True
 
@@ -299,6 +300,26 @@ class Driver:
         if changed:
             raise Stuck("the implementer changed paths it may not change: " + ", ".join(changed[:5]))
 
+    def work_hook_refusal(self, step):
+        journal = self.load_helper("dispatch_watch")
+        path = self.state_dir / "dispatch/events.jsonl"
+        message = None
+        try:
+            with journal.record_file(path) as stream:
+                for number, raw in enumerate(stream, 1):
+                    _, row = journal.parse_event(raw, f"{path}:{number}")
+                    if (row.get("event") != "worker-hook-rejection" or row.get("role") != "implementer"
+                            or row.get("item") != self.item or row.get("step_id") != step):
+                        continue
+                    message = row.get("message")
+                    if not isinstance(message, str) or not message.strip():
+                        raise ValueError(f"{path}:{number}: expected a hook rule message")
+        except FileNotFoundError:
+            return None  # The hook creates the journal on the first event.
+        except (OSError, ValueError) as error:
+            raise HarnessDefect(f"could not read the hook refusal record: {error}") from error
+        return message
+
     def agent(self, agent_type, task, phase, label, schema=None, *, validate=None, fresh_task=None, owned=None, rebase_inputs=(), sealed=False):
         role = agent_type.removeprefix("nashi-")
         if not re.fullmatch("[a-z][a-z-]*", role):
@@ -321,6 +342,10 @@ class Driver:
                 fresh_task = f"{body}{newline}{failure}\n{item_line}"
             self.previous_failure = ""
         env = dict(self.env)
+        env.pop("NASHI_WORK_STEP_ID", None)
+        work_step = role == "implementer" and phase == "Work" and owned is None and self.name != "nightly"
+        if work_step:
+            env["NASHI_WORK_STEP_ID"] = uuid4().hex
         if owned is not None:
             env["NASHI_REBASE_PATHS"] = self.common.compact(owned)
             env["NASHI_REBASE_INPUTS"] = self.common.compact(list(rebase_inputs))
@@ -347,6 +372,7 @@ class Driver:
 
         first_failure = None
         holdout_refused = False
+        hook_message = None
         while True:
             guarded = role == "implementer" and self.name != "nightly" and owned is None
             before = self.protected_state() if guarded else None
@@ -381,6 +407,24 @@ class Driver:
             if code == os.EX_TEMPFAIL:
                 continue
             if not reason:
+                if work_step and answer.get("unmet") and not answer.get("raisedAgain"):
+                    if hook_message:
+                        raise Stuck(f"{answer['unmet']}\nHook rule: {hook_message}")
+                    hook_message = self.work_hook_refusal(env["NASHI_WORK_STEP_ID"])
+                    if hook_message:
+                        notice = (
+                            f"The hook refused a tool call in this Work step. Hook rule: {hook_message}\n"
+                            "Read a file your role may read with `cat`, `sed -n`, `grep` or `rg` on its path, "
+                            "each as a plain command. Never work around a rule about the holdout or PROMPT.md §2. "
+                            "Continue the work if you can. Return unmet again only if the limitation remains."
+                        )
+                        task = f"{notice}\nITEM: {self.item}"
+                        if fresh_task is not None:
+                            body, _, item_line = fresh_task.rpartition("\n")
+                            fresh_task = f"{body}\n{notice}\n{item_line}"
+                        first_failure = None
+                        self.log("ask implementer to address a recorded hook refusal")
+                        continue
                 if owned is None:
                     self.owner_only_sessions.discard(role)
                 elif answer_mode == "fresh":

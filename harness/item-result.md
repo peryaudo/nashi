@@ -171,7 +171,12 @@ a new streak. Goal findings have the separate stopping rule below.
   For `varying` failures alone the flow retries landing once, including
   pre-landing lints, without another worker. A second consecutive
   landing with only `varying` failures ends the run `blocked`.
-- If the implementer returns `unmet` without `probeFindings`, the flow
+- If the implementer returns `unmet` in Work after a hook refusal
+  recorded for that step, the flow asks once with the recorded rule
+  message and the plain ways to read a file the role may read
+  (ADR-0219). A second `unmet` stops the run with that answer and the
+  recorded message.
+- Otherwise, if the implementer returns `unmet` without `probeFindings`, the flow
   asks once in the same session whether a probe could settle the issue
   (ADR-0205). If the second answer still has `unmet` without findings,
   the flow stops with that reason. Findings go through the regular probe
