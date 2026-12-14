@@ -476,6 +476,80 @@ def main():
         shutil.rmtree(REVIEW_ROOT, ignore_errors=True)
 
 
+def python_read_cases():
+    """Run the same command text through Claude Code and the Codex adapter."""
+    harness_reason = "workers edit .claude/, harness/, tools/, Makefile, or Package.swift"
+    snippets = [
+        ('with open("tools/check") as f: print(f.read())', ""),
+        ('open(".claude/hooks/pretool.py", "r").read()', ""),
+        ('open("harness/env.sh", mode="rb").read()', ""),
+        ('open("Makefile", "rt", encoding="utf-8").read()', ""),
+        ('from pathlib import Path; Path("Package.swift").read_text()', ""),
+        ('from pathlib import Path; Path("tools/check").read_bytes()', ""),
+        ('from pathlib import Path; Path("tools/check").exists()', ""),
+        ('import pathlib; pathlib.Path("tools/check").stat()', ""),
+        ('from pathlib import Path; Path("tools/check").open("rb").read()', ""),
+        ('open("tools/check", "w")', harness_reason),
+        ('open("tools/check", "a")', harness_reason),
+        ('open("tools/check", "x")', harness_reason),
+        ('open("tools/check", "r+")', harness_reason),
+        ('mode = "r"; open("tools/check", mode)', harness_reason),
+        ('path = "tools/check"; open(path)', harness_reason),
+        ('open("tools/check" + suffix)', harness_reason),
+        ('open("tools/" + name)', harness_reason),
+        ('from pathlib import Path; (Path("tools") / name).read_text()', harness_reason),
+        ('open("tools/check", opener=custom_opener)', harness_reason),
+        ('from pathlib import Path; Path("tools/check").write_text("x")', harness_reason),
+        ('from pathlib import Path; Path("tools/check").write_bytes(b"x")', harness_reason),
+        ('from pathlib import Path; Path("tools/check").unlink()', harness_reason),
+        ('from pathlib import Path; Path("tools/check").rename("tools/old")', harness_reason),
+        ('import os; os.remove("tools/check")', harness_reason),
+        ('import shutil; shutil.rmtree("tools/subdir")', harness_reason),
+        ('open("tools/check").read(); open("tools/check", "w")', harness_reason),
+    ]
+    for role in ("implementer", "probe-author"):
+        cases = snippets + ([('open("conformance/holdout/Demo/Area/example.swift")', "must not read or run the holdout")]
+                            if role == "implementer" else [])
+        commands = [
+            ("tools/build --build-tests && " + shlex.join(["/usr/bin/time", "-v", "python3", "-c", snippet]), reason)
+            for snippet, reason in cases
+        ]
+        commands.extend((command, harness_reason) for command in (
+            "echo x > tools/check", "tee tools/check", "cp temp tools/check",
+            "mv temp tools/check", "rm tools/check", "sed -i 's/x/y/' tools/check",
+        ))
+        commands.extend([
+            (shlex.join(["python3", "-c", 'open("tools/check").read()']), ""),
+            (shlex.join(["python3", "-c", 'open("tools/check", "w")']), harness_reason),
+            (shlex.join(["python3", "-c", 'open("tools/check").read()']) + " > tools/check", harness_reason),
+            (shlex.join(["python3", "-c", 'open("CLAUDE.md").read()']), "only the supervisor edits"),
+            (shlex.join(["python3", "-c", 'open("conformance/goldens/Demo/Area/example.json").read()']),
+             "goldens and judge outputs are written only"),
+        ])
+        for direct, reason in commands:
+            for command in (direct, shlex.join([ROOT_LONG_RUN, "start", "read-test", direct])):
+                yield role, command, reason
+
+
+def run_python_read_cases():
+    failures = ran = 0
+    codex = os.path.join(ROOT, ".claude", "hooks", "codex.py")
+    for role, command, reason in python_read_cases():
+        claude_event = dict(at(bash(command), ITEM), hook_event_name="PreToolUse", agent_type="nashi-" + role)
+        codex_event = dict(at(tool("exec_command", command=command), ITEM), hook_event_name="PreToolUse")
+        for hook, event in ((HOOK, claude_event), (codex, codex_event)):
+            ran += 1
+            env = dict(os.environ, CLAUDE_PROJECT_DIR=ROOT, NASHI_ROLE=role)
+            proc = subprocess.run([sys.executable, hook], input=json.dumps(event), text=True,
+                                  capture_output=True, env=env, timeout=60)
+            if (reason and (proc.returncode != DENY or reason not in proc.stderr)
+                    or not reason and (proc.returncode != ALLOW or proc.stderr)):
+                failures += 1
+                print(f"hook-test: FAIL {hook} {role} {command!r}: expected {reason or 'permission'}, "
+                      f"got exit {proc.returncode} {proc.stderr.strip()}")
+    return ran, failures
+
+
 def run_cases():
     failures = ran = 0
     env = dict(os.environ, CLAUDE_PROJECT_DIR=ROOT)
@@ -514,7 +588,9 @@ def run_cases():
     if subprocess.run([sys.executable, HOOK], input="not json", text=True, capture_output=True).returncode != DENY:
         failures += 1
         print("hook-test: FAIL malformed input must fail closed")
-    print("hook-test: %d cases, %d failures" % (ran + 4, failures))
+    python_ran, python_failures = run_python_read_cases()
+    failures += python_failures
+    print("hook-test: %d cases, %d failures" % (ran + 4 + python_ran, failures))
     return 1 if failures else 0
 
 

@@ -8,6 +8,8 @@ stderr is returned to the agent. Malformed input is rejected.
 The hook stops mistakes by cooperating agents; it parses shell text heuristically and is not a
 sandbox. The judges (make check at landing, adversarial review, the nightly) are the second line.
 """
+import ast
+import getopt
 import json
 import os
 import re
@@ -464,7 +466,90 @@ def redirection(word):
     return bool(re.match(r"^\d*(&?[<>]+[&|]?\d*-?|<>)$", word))
 
 
-def paths_written(words, start, cwd, deleting_counts):
+INLINE_WRITES = re.compile(r"open\(|write|unlink|remove|rename|truncate|copy|move")
+PATH_READS = {"read_text", "read_bytes", "exists", "stat", "lstat", "is_file", "is_dir",
+              "is_symlink", "is_socket", "is_fifo", "is_block_device", "is_char_device", "readlink"}
+PATH_WRITES = {"touch", "mkdir", "rmdir", "replace", "symlink_to", "hardlink_to", "chmod", "lchmod"}
+PYTHON_FILE_CALLS = re.compile(r"\bopen\s*\(|\bshutil\s*\.|\.(?:"
+                               + "|".join(sorted(PATH_READS | PATH_WRITES)) + r")\s*\(")
+HARNESS_DIRECTORY_LITERAL = re.compile(r"""(['"])((?:[\w./-]*/)?(?:\.claude|harness|tools))/?\1""")
+
+
+def read_mode(call, position):
+    """Allow implicit and literal read modes, with no custom opener or unpacking."""
+    if any(isinstance(arg, ast.Starred) for arg in call.args):
+        return False
+    if any(kw.arg not in {"mode", "buffering", "encoding", "errors", "newline"} for kw in call.keywords):
+        return False
+    modes = [kw.value for kw in call.keywords if kw.arg == "mode"]
+    modes += call.args[position:position + 1]
+    return not modes or (len(modes) == 1 and isinstance(modes[0], ast.Constant)
+                         and modes[0].value in ("r", "rb", "rt"))
+
+
+def literal_read_path(call):
+    func = call.func
+    if isinstance(func, ast.Name) and func.id == "open" and 1 <= len(call.args) <= 6 and read_mode(call, 1):
+        return call.args[0]
+    if not isinstance(func, ast.Attribute) or not isinstance(func.value, ast.Call):
+        return None
+    path = func.value
+    constructor = path.func
+    if not (isinstance(constructor, ast.Name) and constructor.id == "Path"
+            or isinstance(constructor, ast.Attribute) and constructor.attr == "Path"
+            and isinstance(constructor.value, ast.Name) and constructor.value.id == "pathlib"):
+        return None
+    if len(path.args) == 1 and not path.keywords:
+        if func.attr in PATH_READS or (func.attr == "open" and len(call.args) <= 5 and read_mode(call, 0)):
+            return path.args[0]
+    return None
+
+
+def mask_python_reads(source):
+    """Blank only proven read operands, leaving other occurrences of the path visible."""
+    try:
+        tree = ast.parse(source)
+    except (SyntaxError, ValueError, RecursionError):
+        return source
+    data = bytearray(source, "utf-8")
+    offsets = [0, *(m.end() for m in re.finditer(rb"\r\n?|\n", data))]
+    for call in ast.walk(tree):
+        if not isinstance(call, ast.Call):
+            continue
+        path = literal_read_path(call)
+        if isinstance(path, ast.Constant) and isinstance(path.value, str):
+            start = offsets[path.lineno - 1] + path.col_offset
+            end = offsets[path.end_lineno - 1] + path.end_col_offset
+            data[start:end] = b" " * (end - start)
+    return data.decode("utf-8")
+
+
+def inline_writes(prog, args, harness_rule):
+    if harness_rule and prog == "time":
+        try:
+            _, command = getopt.getopt(args, "af:o:pvqV", ["append", "format=", "output=", "portability",
+                                                          "verbose", "quiet", "version", "help"])
+        except getopt.GetoptError:
+            return []
+        start, prog = program(command)
+        args = command[start + 1:]
+    if prog not in {"python", "python3", "node", "perl", "ruby"}:
+        return []
+    paths = []
+    for flag, source in zip(args, args[1:]):
+        if flag not in {"-c", "-e"}:
+            continue
+        python = harness_rule and prog in {"python", "python3"} and flag == "-c"
+        if INLINE_WRITES.search(source) or (python and PYTHON_FILE_CALLS.search(source)):
+            if python:
+                source = mask_python_reads(source)
+                # A protected directory literal may be the base of a path assembled at runtime.
+                paths.extend(match[2] + "/" for match in HARNESS_DIRECTORY_LITERAL.finditer(source))
+            paths.extend(re.findall(r"[\w./-]+", source))
+    return paths
+
+
+def paths_written(words, start, cwd, deleting_counts, harness_rule=False):
     """Paths that the simple command modifies, by a conservative reading of its arguments."""
     prog = os.path.basename(words[start]) if start < len(words) else ""
     args = words[start + 1:]
@@ -493,10 +578,7 @@ def paths_written(words, start, cwd, deleting_counts):
         if a in {"-o", "-O", "--output", "--out", "--output-document"}:
             out.append(args[i + 1])
     out += [a.split("=", 1)[1] for a in args if re.match(r"^--(output|out|output-document)=.", a)]
-    if prog in {"python", "python3", "node", "perl", "ruby"}:
-        for i, a in enumerate(args[:-1]):
-            if a in {"-c", "-e"} and re.search(r"open\(|write|unlink|remove|rename|truncate|copy|move", args[i + 1]):
-                out += re.findall(r"[\w./-]+", args[i + 1])
+    out += inline_writes(prog, args, harness_rule)
     return [os.path.join(cwd, p) for p in out]
 
 
@@ -513,9 +595,10 @@ def check_bash_writes(words, start, cwd, role, write_rules):
     for deleting_counts, pattern, message in write_rules:
         if pattern is None:
             continue
-        for path in paths_written(words, start, cwd, deleting_counts):
+        for path in paths_written(words, start, cwd, deleting_counts, harness_rule=pattern is HARNESS_PROTECTED):
             r = rel(path, cwd)
-            if not os.path.isabs(r) and pattern.search(r) and not (pattern is HARNESS_PROTECTED and slug_of(path, cwd).startswith("harness_")):
+            subject = r + "/" if pattern is HARNESS_PROTECTED and path.endswith("/") else r
+            if not os.path.isabs(r) and pattern.search(subject) and not (pattern is HARNESS_PROTECTED and slug_of(path, cwd).startswith("harness_")):
                 deny(message)
 
 
