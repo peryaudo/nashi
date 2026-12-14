@@ -106,7 +106,8 @@ THIRD_PARTY_NOTICES.md:
   CFStringTransform.c, CFStringUtilities.c, CFStringEncodings.c, CFUniChar.c,
   CFStringEncodingConverter.c, CFBuiltinConverters.c and Sources/Foundation/NSString.swift also supply
   String's folding, localized comparison and formatting, transforms,
-  non-lossy ASCII length, character sets, Latin precomposition and substitution,
+  non-lossy ASCII escapes and length, character sets, the Latin combining set,
+  Latin precomposition and substitution,
   and option values (StringICU.swift, CFStringMembers.swift,
   CFStringLocalizedFormat.swift and CFStringComparison.swift in the same
   Foundation directory). Sources/CoreFoundation/CFBasicHash.c, for the

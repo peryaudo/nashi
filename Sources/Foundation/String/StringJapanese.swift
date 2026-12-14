@@ -4,7 +4,6 @@
 internal import _FoundationICU
 
 enum ICUStringEncoding: String {
-    case windows1252 = "windows-1252"
     case shiftJIS = "Shift_JIS"
     case japaneseEUC = "EUC-JP"
 
@@ -18,10 +17,6 @@ enum ICUStringEncoding: String {
     }
 
     func decode(_ bytes: UnsafeRawBufferPointer) -> [UInt16]? {
-        if self == .windows1252 {
-            // Share the strict code-page decoder's rejection of undefined bytes.
-            return decodePropertyListText(bytes, codePage: 1252)
-        }
         return decodeICUText(bytes, encoding: rawValue)
     }
 

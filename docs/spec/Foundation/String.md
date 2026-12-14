@@ -223,7 +223,8 @@ the category-based sets.
 | E3 `range(of:)` with `regularExpression` ignores `backwards`; empty matches; anchored replacement; an invalid pattern leaves the string unchanged; X15 and X24 template and option combinations | A | swift-corelibs-foundation `NSString.swift` and `NSRegularExpression.swift` (the vendored implementation); `apps/kickstarter-ios-oss/src/Library/Sources/Library/Library/Format.swift:317` |
 | E4, Y4 URL allowed sets, and the colon and bracket rules of the path and host sets | A | swift-foundation `URLEncoder.swift`, `URLParser.swift`; `apps/raivo-otp-ios-application/src/Raivo/Models/Password.swift:97`, `apps/dimeApp/src/app/dime/Models/SupportEmail.swift:26` |
 | E5, E16, "E16 follow-up": compatibility and canonical composition of half-width kana, starter pairs and Hangul LV plus a trailing jamo | G | normalization |
-| E6, E19, Y9, Y11, Y12, Y16, "Lossy `data(using:)` after a successful composition", "Conversion with a supplementary combining mark between two marks", "E6 and E19 follow-up": the bytes and substitutions of ISO Latin 1, Windows Latin 1, Mac OS Roman, ASCII and non-lossy ASCII | G | ICU converters. Main's Mac OS Roman table stays until `Foundation/NSStringTables` (ADR-0156 (3)) |
+| E6, E19, Y9, Y12, "Lossy `data(using:)` after a successful composition", "Conversion with a supplementary combining mark between two marks", "E6 and E19 follow-up": receiver dispatch, Latin precomposition and loss bytes | A | `CFBuiltinConverters.c`, `CFStringEncodingConverter.c` and the public conversion probes |
+| Single-byte encoding repertoire and canonical composition | G | ICU Windows Latin 1 mapping and Unicode composition. Main's Mac OS Roman table stays until `Foundation/NSStringTables` (ADR-0156 (3)) |
 | E7, E18, X8 (now E18), "Bounds, mark runs and dotted I ordering": Turkic folding and search by language code, Swedish and German order | G | ICU case folding and collation |
 | E8, X4, Y7, Y13, "Swiss French separators ...", "Format symbols of each locale identifier", "Locale spelling, explicit numbering and grouping widths": which symbols and widths each locale uses | G | ICU locale data. The separators table of the branch (`ThirdParty/swift-foundation/.../Locale_NumberSeparators.swift`) is removed under ADR-0156 |
 | E8 that a locale is applied, and that the argument-array and variadic forms agree | A | [fmtLoc], [fmtLocArgs]; `apps/damus/src/damus/Core/Nostr/Mentions.swift:311` |
@@ -235,7 +236,7 @@ the category-based sets.
 | E13, E14, E15, X13, X21, "Shift JIS `data(using:)` of half-width katakana ...", "Shift JIS voicing marks", "Split bounds, Japanese marks ...", "Japanese voicing runs", "Japanese EUC slices": Shift JIS and Japanese EUC bytes in both directions, code sets 2 and 3, lossy substitutions | G | ICU converters (ADR-0134). `StringJapaneseTables.swift` is removed under ADR-0156; where ICU differs, the difference is a known gap |
 | E17 `forcedOrdering` with a locale | A as an option ([CmpOpt]); G for the order it gives | ICU collation |
 | X1 an out-of-range `padding` argument traps | A | [pad] names an exception |
-| X2 non-lossy ASCII escape widths | G | an encoding conversion |
+| X2, Y11, Y16 non-lossy ASCII escape widths and receiver dispatch | A | `CFStringEncodings.c`, swift-foundation overloads and the public receiver probes |
 | X6 `localized` enumeration | A | [EnumOpt] |
 | X7, Y3 `newlines` | A | the `newlines` page above |
 | Y5, Y6 `alphanumerics`, `letters` and `punctuationCharacters` beyond their categories | G | Unicode version of the general categories |
@@ -1575,11 +1576,16 @@ With the mixed character-set and regex replacement bounds changes,
 `make conform FILTER=Foundation/String` exited 0 and reported
 **1058/1058 PASS** on the Nashi target.
 
-Under ADR-0155 and ADR-0156, `make conform FILTER=Foundation/String` reported
-**928/1061 PASS (133 FAIL)** on the Nashi target. All 477 probes in the public
-passing list for this area on the item branch passed after restoring category-based
-sets. The 133 failures are enabled and listed by member and difference in
+After the Windows Latin 1 and non-lossy ASCII changes,
+`make conform FILTER=Foundation/String` reported **942/1061 PASS (119 FAIL)**
+on the Nashi target. All 477 probes in the item branch's protected list passed.
+The 119 failures are enabled and listed by member and difference in
 [Known gaps](../../known-gaps.md#foundationstring).
+
+Main at `bd9328b78ae2` lists 496 protected String probes. The item branch has
+byte-identical sources and goldens for 477. The comparator judged all 19
+additional main fixtures as PASS against the Nashi target after the star-width
+fix, using main's original sources and goldens. The flow verifies the holdout.
 
 Every one of the 41 entries has one compile
 probe (`compile_*`, PROMPT.md §7.5 item 2; `api-docs` names it under `compileProbe`). A member
@@ -1741,13 +1747,17 @@ The unlocalized comparison and percent-encoding files live under `ThirdParty/swi
   `CFStringGetMaximumSizeForEncoding` in `CFString.c` does; 2 for Shift JIS and 3 for Japanese
   EUC, where the simulator contradicts that function's default of 1 (E12, E14); 1 for the
   others, Windows Latin 1 among them),
-  `canBeConverted`; Windows Latin 1, Shift JIS and Japanese EUC use the toolchain's
-  ICU converters under ADR-0156 (the tables the oracle
-  recorded whole, E15, are no longer used). E13 to E15 record that the simulator's Japanese EUC
+  `canBeConverted`; Windows Latin 1 shares the Latin precomposition and loss handling
+  from `CFStringEncodingConverter.c`. Its byte repertoire comes from the strict ICU-backed
+  decoder shared with PropertyList. Shift JIS and Japanese EUC use the toolchain's
+  ICU converters under ADR-0156. E13 to E15 record that the simulator's Japanese EUC
   writes ASCII, JIS X 0201 kana and JIS X 0208 and rejects 0x8F as a lead byte. Where ICU
   differs, the probe is a known gap. The ICU converters report maximum widths of two
-  and three bytes respectively. String uses swift-foundation's ISO Latin 1, ASCII, and
-  non-lossy ASCII paths. Mac OS Roman uses the existing table from the NSString area.
+  and three bytes respectively. Concrete String uses swift-foundation's fast paths for
+  strict ISO Latin 1, ASCII, and non-lossy ASCII. Lossy ISO Latin 1 uses the shared Latin
+  encoder. The protocol overload uses the Core Foundation encoding bridge for lossy ASCII
+  and for non-lossy ASCII (Y9, Y11, Y12 and Y16). Mac OS Roman uses the existing table from
+  the NSString area.
   These legacy encodings reach Nashi through replacements for `_cfStringEncodingConvert`
   and `_cfMakeStringFromBytes`.
 - `String` conforms to `CVarArg` by the string object it bridges to, autoreleased.
@@ -2089,7 +2099,11 @@ Oracle results for the target:
 - X4. The locale formatting probes confirm the reading of `__CFStringFormatLocalizedNumber`.
   For `de_DE`, `%-6d` gives `[42    ]` inside brackets, `%05d` gives `00.042` and `%+d`
   gives `+42` (`format_locale_width_flags`). Integer precision also pads before grouping
-  (`%8.5d` gives `[  00.042]` in `format_locale_integer_precision`). For 1234.5,
+  (`%8.5d` gives `[  00.042]` in `format_locale_integer_precision`). Main's
+  `format_locale_star_width` records left padding with a positive star width and
+  no padding with a negative star width for grouped decimal integers in German
+  and French. Nashi omits negative star widths in the localized numeric formatter.
+  For 1234.5,
   `%e` gives `1,234500E+03` and `%g` gives `1.234,5` (`format_locale_exponent_general`).
   For `fr_FR`, `%05d` groups `00` and `007` with U+202F, while nil locale gives `00007`
   (`format_locale_flags_mixed`). See E8 for `%@` with an `NSNumber`.
@@ -2378,6 +2392,11 @@ Unspecified: confirm with a probe (target declarations; probes named per item):
   (`init_data_non_lossy_ascii_raw_bytes`).
 
 ### Not probed
+
+Negative star width in the localized decimal and scientific floating-point
+formats and in unsigned decimal formatting follows the signed decimal rule.
+A probe with positive and negative star widths and a field shorter than the
+positive width would settle each of those conversions.
 
 The three questions on split-bound backwards search, spacing voicing marks in Japanese EUC
 and tr_TR ordering of supplementary digits now have probes; they are listed under

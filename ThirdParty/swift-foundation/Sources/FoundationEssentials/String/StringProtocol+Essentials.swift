@@ -235,6 +235,9 @@ extension String {
             return data + swapped
 #if !FOUNDATION_FRAMEWORK
         case .isoLatin1:
+            if allowLossyConversion {
+                return _cfStringEncodingConvert(string: self, using: encoding.rawValue, allowLossyConversion: true)
+            }
             // ISO Latin 1 encodes code points 0x0 through 0xFF (a maximum of 2 UTF-8 scalars per ISO Latin 1 Scalar)
             // The UTF-8 count is a cheap, reasonable starting capacity as it is precise for the all-ASCII case and it will only over estimate by 1 byte per non-ASCII character
             return try? Data(capacity: self.utf8.count) { buffer in
@@ -327,6 +330,9 @@ extension StringProtocol {
                 using: encoding.rawValue,
                 allowLossyConversion: allowLossyConversion)
 #else
+            if encoding == .nonLossyASCII || (encoding == .ascii && allowLossyConversion) {
+                return _cfStringEncodingConvert(string: String(self), using: encoding.rawValue, allowLossyConversion: allowLossyConversion)
+            }
             // Get a String, use the concrete implementation there
             return String(self).data(using: encoding, allowLossyConversion: allowLossyConversion)
 #endif

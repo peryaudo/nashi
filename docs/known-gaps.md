@@ -11,7 +11,6 @@ Things Nashi does not do, with the reason. Entries are added by the decision rul
 Public probes whose golden the toolchain's Foundation does not match on Linux (FAIL or TRAP at the baseline gate, PROMPT.md §7.6). They stay out of `PASSING.txt` and are queued under M4 in `BACKLOG.md`.
 
 - 2026-11-25 403 public probes in thirteen areas: IndexSet 11, URLComponents 3, Measurement 1, String 26, Data 14, Date 22, Calendar 23, NumberFormatter 144, JSONDecoder 10, JSONEncoder 2, URL 41, DateFormatter 98, ISO8601DateFormatter 8. In each area they are the probes `conformance/PASSING.txt` does not list (`tools/conform --filter Foundation/<Area>` prints each).
-  - On 2026-12-13, with `Foundation/String` listed in `conformance/TARGET_AREAS.txt`, `tools/conform` reported 1040/1040 public probes passing on the Nashi target, including the 26 String cases above (see [String probe results](spec/Foundation/String.md#probes)).
 - 2026-12-01 `Foundation/NotificationCenter` (baseline, cycle 46; 151 public and 38 holdout probes with goldens): 35 public probes are FAIL or TRAP on Linux against the toolchain's Foundation, by the first letter of the memo item: b 3, compile 8, l 1, m 2, n 1, o 4, p 4, r 5, v 7 (`b` `NSNotification` as a class; `v` equality and hash of `Notification`; `r` removal; `o` the order of delivery; `p` senders that are not objects). The ids are in the cycle's merge of `conformance/STATUS.json`; queued as the second line of `Foundation/NotificationCenter` under `## M4`. Open from its review (14, 2 must-fix fixed: two goldens rested on the reuse of a freed address): the memo does not yet state what the goldens answered (R4 and D16, L1, L2); `addObserver(_:selector:name:object:)` has only a compile probe; `Int` and `String` senders are probed with small values only; `n4_empty_name`, `v8_hash`, `b6_description_contains` and `p11_default_identity` do not tell their open answers apart; `b9_post_nsnotification` checks two behaviors; the holdout has no probe of the queue, lifetime, order and change-during-delivery items.
 - 2026-12-04 `Foundation/Threading` (baseline, cycle 55; 350 public and 79 holdout probes with goldens): 51 public probes are FAIL or TRAP on Linux against the toolchain's Foundation, by the first letter of the memo item: compile 10, e 5, g 2, k 1, m 2, o 6, t 25 (`t` `Thread`; `o` `Operation`; `e` the priority and quality-of-service types; `compile` among others `BlockOperation.executionBlocks`, `Operation.isConcurrent` and `threadPriority`, the `BitwiseCopyable` conformances). They are the probes of the area `conformance/PASSING.txt` does not list (`tools/conform --filter Foundation/Threading` prints each); queued as the implementing line `Foundation/Threading`.
 - 2026-12-04 `Foundation/NSDictionary` (baseline, cycle 57; 452 public and 117 holdout probe files with goldens): 254 public probes are FAIL or TRAP on Linux against the toolchain's Foundation, by the first letter of the memo item: compile 38, a 12, b 16, c 10, e 16, f 50, k 6, l 14, m 9, q 19, r 4, s 10, t 41, v 2, x 2, y 5 (`f` mostly the sixteen file-attribute accessors, `t` the descriptions). They are the probes of the area `conformance/PASSING.txt` does not list (`tools/conform --filter Foundation/NSDictionary` prints each); queued as the implementing line `Foundation/NSDictionary`.
@@ -119,7 +118,7 @@ Public probes whose golden the toolchain's Foundation does not match on Linux (F
 
 ## Foundation/String
 
-`make conform FILTER=Foundation/String` reported **928/1061 PASS (133 FAIL)** on the Nashi target. All 477 Foundation/String probes on the item branch’s protected list passed after restoring the category-based sets. Verification against main’s passing list and the holdout is pending in the flow. The following public probes remain enabled under ADR-0155 and ADR-0156.
+`make conform FILTER=Foundation/String` reported **942/1061 PASS (119 FAIL)** on the Nashi target after the Windows Latin 1 and non-lossy ASCII fixes. All 477 String probes on the item branch’s protected list passed. The enabled failures from that run are listed below under ADR-0155 and ADR-0156. The final rebuild with the lossy ASCII and ISO Latin 1 dispatch changes has no recorded verdict yet.
 
 - `canBeConverted(to:)`. Legacy encoding repertoire and decomposed inputs.
 
@@ -144,7 +143,7 @@ Public probes whose golden the toolchain's Foundation does not match on Linux (F
 
   - `characterSet_punctuation_plane1`
 
-- `data(using:allowLossyConversion:)`. Single-byte encoding repertoire, composition, substitutions, or ASCII escape widths.
+- `data(using:allowLossyConversion:)`. Single-byte encoding repertoire, composition and substitutions.
 
   - `data_ascii_lossy_receivers`
   - `data_ascii_lossy_receivers_combining`
@@ -153,23 +152,10 @@ Public probes whose golden the toolchain's Foundation does not match on Linux (F
   - `data_iso_latin1_lossy_receivers`
   - `data_latin1_lossy_other`
   - `data_lossy_composed_outside_latin_isoLatin1`
-  - `data_lossy_composed_outside_latin_windows1252`
   - `data_lossy_composed_then_musical_mark_isoLatin1`
-  - `data_lossy_composed_then_musical_mark_windows1252`
   - `data_lossy_composed_then_overline_isoLatin1`
-  - `data_lossy_composed_then_overline_windows1252`
   - `data_lossy_composed_then_sheva_isoLatin1`
-  - `data_lossy_composed_then_sheva_windows1252`
   - `data_lossy_latin1_ascii_variant`
-  - `data_lossy_stacked_acute_windows1252`
-  - `data_lossy_stacked_diaeresis_acute_windows1252`
-  - `data_lossy_windows_1252`
-  - `data_non_lossy_ascii_receivers`
-  - `data_non_lossy_ascii_receivers_ascii`
-  - `data_non_lossy_ascii_receivers_controls_marks`
-  - `data_non_lossy_ascii_receivers_latin1_marks`
-  - `windows_1252_encode_scalars_0000_02ff`
-  - `windows_1252_encode_scalars_0300_ffff`
 
 - `String.init(data:encoding:)` and `String.init(bytes:encoding:)`. ICU EUC-JP byte mappings and code sets.
 
@@ -216,7 +202,7 @@ Public probes whose golden the toolchain's Foundation does not match on Linux (F
   - `shift_jis_encode_scalars_3100_9fff`
   - `shift_jis_encode_scalars_a000_ffff`
 
-- `String.init(format:locale:...)` and `Locale` separator properties. ICU number symbols, grouping widths, and numbering overrides.
+- `String.init(format:locale:...)` and `Locale` separator properties. ICU number symbols, grouping widths, and numbering overrides. For Swiss French, the target ICU supplies a comma and U+202F for the default and Swiss region override. The oracle records a period and U+2019. With explicit Latin numbering, the oracle records nil separator properties.
 
   - `format_locale_default_non_latin_override`
   - `format_locale_explicit_latin_hex_float`
@@ -250,10 +236,6 @@ Public probes whose golden the toolchain's Foundation does not match on Linux (F
   - `shift_jis_decode_pairs_lead_81_9f`
   - `shift_jis_decode_pairs_lead_e0_fc`
   - `shift_jis_decode_single_bytes`
-
-- `lengthOfBytes(using:)` and `data(using:allowLossyConversion:)`. Non-lossy ASCII escape output across receiver types.
-
-  - `lengthOfBytes_non_lossy_ascii_receivers`
 
 - `precomposedStringWithCanonicalMapping`. ICU canonical composition of Hangul.
 

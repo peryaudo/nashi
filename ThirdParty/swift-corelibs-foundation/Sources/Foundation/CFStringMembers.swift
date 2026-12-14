@@ -134,7 +134,7 @@ extension StringProtocol {
         case .standard(.utf8): return count * 3
         case .standard(.utf16): return count * 2
         case .standard(.utf32): return count * 4
-        case .standard: return count
+        case .standard, .windows1252: return count
         case .legacy(let encoding): return count * encoding.maximumBytesPerUnit
         case .nonLossyASCII: return count * 6
         }
@@ -198,7 +198,8 @@ extension String {
 
     /// The number of a decimal integer or a decimal or scientific floating-point conversion as
     /// the locale writes it; nil for the other conversions, which the locale does not change.
-    static func localizedNumber(_ conversion: UInt8, layout: [UInt8], modifier: [UInt8], word: Int, locale: Locale) -> [UInt8]? {
+    static func localizedNumber(_ conversion: UInt8, layout: [UInt8], modifier: [UInt8], word: Int, locale: Locale,
+                                negativeStarWidth: Bool) -> [UInt8]? {
         if locale.decimalSeparator == nil, locale.groupingSeparator == nil {
             return nil
         }
@@ -224,7 +225,9 @@ extension String {
         default:
             return nil
         }
-        return LocalizedFormatNumber.localizedNumber(value, style: style, locale: locale, flags: flags, width: width, precision: precision)
+        // Localized numbers omit a negative star width (String memo X4).
+        return LocalizedFormatNumber.localizedNumber(value, style: style, locale: locale, flags: flags,
+                                                      width: negativeStarWidth ? 0 : width, precision: precision)
             .map { Array(String(decoding: $0, as: UTF16.self).utf8) }
     }
 }

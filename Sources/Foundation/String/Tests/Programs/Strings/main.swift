@@ -691,27 +691,13 @@ check("\u{308}n\u{303}\u{323}\u{1F600}".data(using: .ascii, allowLossyConversion
 // Each legacy encoder handles an unencodable mark and a decomposed sequence.
 for encoding: String.Encoding in [.isoLatin1, .windowsCP1252, .macOSRoman] {
     let text = "Xq\u{301}Z"
-    let substitution: [UInt8]?
-    let mark: [UInt8]?
-    let decomposed: [UInt8]?
-    switch encoding {
-    case .windowsCP1252:
-        substitution = [0x58, 0x71, 0x1A, 0x5A]
-        mark = [0x71, 0x1A]
-        decomposed = [0x65, 0x1A]
-    case .macOSRoman:
-        substitution = [0x58, 0x3F, 0x5A]
-        mark = [0x71, 0x3F]
-        decomposed = [0x8E]
-    default:
-        substitution = nil
-        mark = nil
-        decomposed = nil
-    }
+    let decomposed: UInt8 = encoding == .macOSRoman ? 0x8E : 0xE9
     check(text.data(using: encoding) == nil, "strict conversion of unencodable text in \(encoding)")
-    check(text.data(using: encoding, allowLossyConversion: true).map { Array($0) } == substitution, "lossy conversion in \(encoding)")
-    check("q\u{323}".data(using: encoding, allowLossyConversion: true).map { Array($0) } == mark, "lossy conversion of a mark in \(encoding)")
-    check("e\u{301}".data(using: encoding, allowLossyConversion: true).map { Array($0) } == decomposed, "lossy conversion of decomposed text in \(encoding)")
+    check(text.data(using: encoding, allowLossyConversion: true).map { Array($0) } == [0x58, 0x3F, 0x5A],
+          "lossy conversion of a base and Latin mark in \(encoding)")
+    check("q\u{323}".data(using: encoding, allowLossyConversion: true).map { Array($0) } == [0x71, 0x3F],
+          "lossy conversion of an unrelated mark in \(encoding)")
+    check("e\u{301}".data(using: encoding, allowLossyConversion: true).map { Array($0) } == [decomposed], "lossy conversion of decomposed text in \(encoding)")
 }
 
 // The toolchain's ICU EUC-JP converter includes JIS X 0212 (code set 3).

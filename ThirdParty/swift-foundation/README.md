@@ -979,3 +979,12 @@ Restore the vendored ICU implementation of decimal and grouping separators.
 String formatting also takes grouping widths from its ICU formatter (ADR-0156).
 
 Files changed: none.
+
+### `legacy-string-encoding-overloads`
+
+Send non-lossy ASCII and lossy ASCII through the Core Foundation encoding
+hook on the StringProtocol overload. The concrete String overload uses the
+same hook for lossy ISO Latin 1. The ASCII overloads preserve the simulator's
+distinct bytes for the different receivers (String.md, Y9, Y11, Y12 and Y16).
+
+Files changed: `Sources/FoundationEssentials/String/StringProtocol+Essentials.swift`.
