@@ -365,6 +365,15 @@ explicitly; no probe depends on the default locale (PROMPT.md §7.1). The oracle
   and short standard names are an abbreviation, a localized Greenwich Mean Time name or an
   offset form, and whether the London answer holds for the other zones
   (`names_greenwich_zones_more_locales`).
+- U48. `localizedName(for:locale:)` for every style, with the U45 and U47 locales, of the
+  accepted alias `GB-Eire` and of `Europe/London` (nil zone recorded as not known). Settles
+  whether the alias has the London names, standard and short standard included
+  (`names_greenwich_alias_gb_eire`).
+- U49. The six styles of every identifier of `knownTimeZoneIdentifiers` in `en_US_POSIX` and
+  `en_CA`, split like the `en_US` domain of U10. Compared with the `names_en_us_` goldens,
+  settles where the names in these two locales differ from US English, among them
+  `Africa/Addis_Ababa` in the short generic style (the seven `names_en_us_posix_` and the
+  seven `names_en_ca_` probes).
 
 ## Not probed
 
@@ -379,12 +388,6 @@ explicitly; no probe depends on the default locale (PROMPT.md §7.1). The oracle
   outside the pinned-default setup: assign the GMT identifier to a calendar
   already set to the UTC identifier and repeat in the opposite direction, then
   read `calendar.timeZone.description` after each assignment.
-
-- C6. Compare the standard and short standard styles of the accepted `GB-Eire` alias
-  with `Europe/London` in the U45 and U47 locales.
-- C7. Compare the six styles for the U10 identifier domain in `en_US_POSIX` and
-  `en_CA`, including `Africa/Addis_Ababa` in the short generic style, to distinguish
-  differences in locale data from differences in name selection.
 
 ## Ended the process
 
