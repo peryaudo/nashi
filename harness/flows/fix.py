@@ -242,7 +242,7 @@ class Item(ItemStart):
             exchange = f"{original}\nProbe author's answer:\n{answer}"
             self.probe_answers[number] = exchange
             # Findings routed directly to the author can include protected review text.
-            if given is not None or not self.steps.names_holdout(self.wt, exchange):
+            if given is not None:
                 self.work_probe_numbers.add(number)
         self.request_goldens(authored.get("areas", []))
         self.require_goldens(self.check_goldens())
@@ -350,13 +350,13 @@ class Item(ItemStart):
         must = [(i, f) for i, f in enumerate(findings) if f.get("mustFix")]
         if not must:
             self.previous_goal_finding = False
-            self.last_review = compact([f for f in findings if not self.steps.names_holdout(self.wt, compact(f))])
+            self.last_review = compact([])
             return None, []
         # Keep indexes in the complete review, including findings that need no repair.
         held = self.naming_holdout(findings)
-        self.last_review = compact([f for i, f in enumerate(findings) if i not in held])
         probes = [(i, f) for i, f in must if f.get("where") == "probe" or i in held]
         code = [f for i, f in must if f.get("where") != "probe" and i not in held]
+        self.last_review = compact(code)
         goal_finding = next((f["problem"] for f in code
                              if f["where"] == "other" and f["problem"].startswith("Goal unmet: ")), None)
         if goal_finding and self.previous_goal_finding:

@@ -125,21 +125,35 @@ class RoleHandoffs(unittest.TestCase):
         self.assert_answered_stop()
         self.assertEqual(len(self.tasks("probe-author")), 2)
 
-    def test_author_identifies_finding_whose_answer_implementer_never_received(self):
+    def test_review_routed_exchange_stays_with_probe_author(self):
+        review_finding = dict(PROBE_REVIEW, problem="Review-only observation")
+        advisory = dict(REVIEW, mustFix=False, problem="Advisory observation")
         steps = HandoffSteps([work(), work(probeFindings=[FINDING]), work()],
                              [work(REFUSAL), work("Same question", alreadyAnswered=[1])],
-                             [{"findings": [PROBE_REVIEW]}], [])
-        steps.held = [0]
-        steps.names_holdout = lambda directory, task: compact(PROBE_REVIEW) in task
+                             [{"findings": [review_finding, REVIEW, advisory]}], [])
         run = steps.run(dict(id="Foundation/Demo", kind="fix", milestone=4, goal="Demo"))
         self.result, self.events = run["result"], run["events"]
         # The author can identify a finding even when its first answer was withheld.
         self.assertEqual(self.result["status"], "landed")
         _, before_answer, after_answer = self.tasks("implementer")
-        self.assertNotIn(REFUSAL, before_answer)
+        self.assertIn(REVIEW["problem"], before_answer)
+        handoffs = [event["handoff"] for event in self.events
+                    if event["type"] == "nashi-implementer"]
+        self.assertIn(REVIEW["problem"], handoffs[1])
+        for task in (before_answer, after_answer, *handoffs):
+            for withheld in (review_finding["problem"], advisory["problem"], REFUSAL):
+                self.assertNotIn(withheld, task)
         self.assert_exchange(after_answer, 2, FINDING, "Same question")
         self.assertNotIn(REFUSAL, self.tasks("probe-author")[1])
 
+    def test_advisory_only_review_stays_out_of_landing_repair_handoff(self):
+        advisory = dict(PROBE_REVIEW, mustFix=False)
+        dirty = dict(status="dirty", item="Foundation/Demo", protected=False, paths=["Sources/Demo.swift"])
+        self.run_flow([work(), work()], [], [{"findings": [advisory]}], [dirty])
+        self.assertEqual(self.result["status"], "landed")
+        _, repair = [event for event in self.events if event["type"] == "nashi-implementer"]
+        self.assertIn("Landing found uncommitted changes", repair["handoff"])
+        self.assertNotIn(advisory["problem"], repair["handoff"])
 
     def test_landing_diagnostic_survives_later_probe_handoff(self):
         dirty = dict(status="dirty", item="Foundation/Demo", protected=False, paths=["Sources/Demo.swift"])
