@@ -710,10 +710,6 @@ a fresh formatter's object archive in `coding_round_trip_settings`.
 
 ## Not probed
 
-- The full integer conversion rule for the archived `formattingContext` in `init(coder:)`.
-  Supply 65,796 and 4,294,967,556, which have the same low 16 bits as 260 and differ in
-  their low 32 bits. Record initialization success and the decoded context's public raw
-  value. The current implementation narrows to 32 bits before looking up the context.
 - The text of `localizedString(from:dateStyle:timeStyle:)` and of a relative phrase such as the
   one for tomorrow: they depend on the current locale, time zone, and date (PROMPT.md §7.1).
 - The defaults of `locale`, `timeZone`, and `calendar` as values, for the same reason; only the
