@@ -1067,6 +1067,13 @@ The compile probes follow the `compileProbe` fields. Behavior probes cover U1–
 Probes that touch the filesystem stay below a directory they make in the temporary directory
 and mask that prefix in their records.
 
+`attributes_item_type_casts` and `enumerator_path_type_casts` record the
+optional results of casting the type attribute to `FileAttributeType` and
+`String` independently. Both cover a regular file, a directory and a symbolic
+link. The path enumerator probe reads `fileAttributes` and
+`directoryAttributes` at each visit and reads the root's `directoryAttributes`
+before iteration. The oracle still needs to settle which casts succeed.
+
 For U45–U47, the raw-value probes record each documented iOS option or case and the
 specified initializer boundaries for the enums. The new public probes also record
 the optional raw value for 24 and `UInt.max` in `SearchPathDirectory` and for
