@@ -51,6 +51,7 @@ private enum AuthenticationArchive {
         private var numbers: [UInt: NSNumber] = [:]
         private var strings: [String: NSString] = [:]
         private var dictionaryOrder: [ObjectIdentifier: [NSString]] = [:]
+        private var activeErrors: Set<ObjectIdentifier> = []
 
         func number(_ value: UInt) -> NSNumber {
             if let number = numbers[value] { return number }
@@ -91,9 +92,11 @@ private enum AuthenticationArchive {
             }
         }
 
-        func errorFields(_ error: NSError, allowsUserInfo: Bool = true) -> NSMutableDictionary? {
+        func errorFields(_ error: NSError) -> NSMutableDictionary? {
+            let identity = ObjectIdentifier(error)
+            guard activeErrors.insert(identity).inserted else { return nil }
+            defer { activeErrors.remove(identity) }
             let info = error.userInfo
-            guard allowsUserInfo || info.isEmpty else { return nil }
             var fields: [(String, Any)] = []
             for key in info.keys.sorted() {
                 let value = info[key]
@@ -104,7 +107,7 @@ private enum AuthenticationArchive {
                 } else if let url = value as? URL {
                     fields.append((key, (AuthenticationArchive.urlTag, NSString(string: url.absoluteString))))
                 } else if let nested = value as? NSError,
-                          let archived = errorFields(nested, allowsUserInfo: false) {
+                          let archived = errorFields(nested) {
                     fields.append((key, (AuthenticationArchive.errorTag, archived)))
                 } else {
                     return nil
@@ -171,12 +174,19 @@ private enum AuthenticationArchive {
         return fields
     }
 
-    static func decodeError(_ fields: NSDictionary, allowsUserInfo: Bool = true) -> NSError? {
+    static func decodeError(_ fields: NSDictionary) -> NSError? {
+        var activeErrors: Set<ObjectIdentifier> = []
+        return decodeError(fields, activeErrors: &activeErrors)
+    }
+
+    private static func decodeError(_ fields: NSDictionary, activeErrors: inout Set<ObjectIdentifier>) -> NSError? {
+        let identity = ObjectIdentifier(fields)
+        guard activeErrors.insert(identity).inserted else { return nil }
+        defer { activeErrors.remove(identity) }
         guard let domain = fields["domain"] as? String,
               let code = integer(fields["code"]),
               let paired = fields["userinfo"] as? NSDictionary,
-              var info = unpairFields(paired) as? [String: Any],
-              allowsUserInfo || info.isEmpty
+              var info = unpairFields(paired) as? [String: Any]
         else { return nil }
         for index in 0..<info.count {
             let slotKey = "ix\(index)"
@@ -190,7 +200,7 @@ private enum AuthenticationArchive {
                 info[key] = url
             case errorTag:
                 guard let nested = value as? NSDictionary,
-                      let error = decodeError(nested, allowsUserInfo: false)
+                      let error = decodeError(nested, activeErrors: &activeErrors)
                 else { return nil }
                 info[key] = error
             default:

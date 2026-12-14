@@ -455,7 +455,7 @@ can acquire it first. The simulator golden records `returned` followed by
   is one object encoded by `URLResponse`'s own secure coding, multi-entry user info takes slots
   in sorted source-key order, and decoding restores what was archived. No further probe or
   finding asks for it. See "Nashi's own layout" in `docs/spec/Foundation/URLCredential.md`.
-  The target area judge reported 282 of 290 public probes passing; the eight failures are the
+  The target area judge reported 284 of 292 public probes passing; the eight failures are the
   Security and Swift reflection differences listed above.
 
 ## ObjC runtime (`ThirdParty/objc4`, the ELF port)

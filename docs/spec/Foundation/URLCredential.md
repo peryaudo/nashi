@@ -540,6 +540,13 @@ Probe IDs below are relative to `Foundation/URLCredential`.
   `NSURLErrorDomain`, code -1001 and empty user info
   (`a_decode_fixture_challenge_error_single_url`,
   `a_decode_fixture_challenge_error_single_underlying_error`).
+- An underlying error with one string entry uses the same error dictionary and
+  paired-slot layout. Both errors share the domain string, and their user-info
+  dictionaries share the integer count of one. Archiving and decoding complete,
+  and the restored underlying error has domain `NSURLErrorDomain`, code -1001
+  and `reason` equal to `request timed out`
+  (`a_capture_xml_challenge_error_underlying_error_with_string`,
+  `a_restore_challenge_error_underlying_error_with_string`).
 
 - U-R1–U-R2. The four `a_record_root_calls_challenge_*` goldens record a
   single `encodeObject:forKey:` call under
@@ -619,7 +626,7 @@ archive as XML. `a_restore_challenge_error_underlying_error_with_string`
 records whether secure archiving and decoding complete, and the restored
 underlying error's domain, code and user info.
 
-The target area judge reported 282 of 290 public probes passing. The six
+The target area judge reported 284 of 292 public probes passing. The six
 Security-dependent probes failed to compile, and the two Swift reflected-name
 copy probes failed at runtime. The companion copy probes passed. See
 [known gaps](../../known-gaps.md) for the target exceptions.
