@@ -184,19 +184,20 @@ outside the condition that names Apple's framework build (which the target does 
    `resumeSyncForUbiquitousItem(at:with:completionHandler:)` and
    `uploadLocalVersionOfUbiquitousItem(at:withConflictResolutionPolicy:completionHandler:)`, declared
    in `FileManagerUndeclared.swift` with `nashiUnimplemented` bodies. The same file declares
-   `VolumeEnumerationOptions` as an option set (stored `rawValue`, both options
-   `nashiUnimplemented`), `UbiquityIdentityDidChangeMessage` with `init()`, the two
-   `NSFileManager…` enums with their cases (`init?(rawValue:)` and `rawValue` are
-   `nashiUnimplemented`, since no page gives the raw values), `NSFileProviderServiceName` (a
+   `VolumeEnumerationOptions` with the option bits observed in U45 and
+   `UbiquityIdentityDidChangeMessage` with the initializer observed in U49. The two
+   `NSFileManager…` types use raw-value wrappers to preserve unnamed values (U47).
+   It also declares `NSFileProviderServiceName` (a
    string wrapper whose two initializers keep the string they are given) and
    `NSFileProviderService` with `name`. Not declared: `NSFileProviderService.getFileProviderConnection(completionHandler:)`
    (it names `NSXPCConnection`, which the target lacks) and the conformance of
    `UbiquityIdentityDidChangeMessage` to `NotificationCenter.MainActorMessage` (the target lacks
    the protocol); both are in `docs/known-gaps.md`.
 7. `SearchPathDirectory`, `SearchPathDomainMask`, `URLRelationship` and `ItemReplacementOptions`
-   come from the vendored class (item 4). Their transcribed members and conformances are to be
-   checked against what the vendored types declare; a documented member the vendored type lacks
-   is declared by the implementer with a `nashiUnimplemented` body.
+   come from the vendored class (item 4). All four explicitly conform to
+   `BitwiseCopyable`. `SearchPathDirectory` and `URLRelationship` use raw-value
+   wrappers for the behavior observed in U46–U47. The other two retain the
+   vendored option bits, which match U45.
 
 8. `init(authorization:)`, `homeDirectoryForCurrentUser`, `homeDirectory(forUser:)`,
    `unmountVolume(at:options:completionHandler:)` and `UnmountOptions` are unavailable on iOS
@@ -641,25 +642,30 @@ Links as the root of an enumerator
   `enumerator_url_root_dangling_and_file_link`. Holdout probes observe links with absolute
   destinations.
 
-The option, policy and message types named by the signatures ([D-sig])
-- U45. What is the `rawValue` of each of `VolumeEnumerationOptions.skipHiddenVolumes` and
-  `.produceFileReferenceURLs`, of the five `SearchPathDomainMask` masks, and of the two
-  `ItemReplacementOptions` options? (One unsigned integer each; no page gives them.)
-- U46. What is the `rawValue` of each of the 26 `SearchPathDirectory` cases available on iOS, and
-  what does `SearchPathDirectory(rawValue:)` answer for 0 and for a value one above the largest
-  recorded? (An integer per case; a case or `nil` for each input.)
-- U47. What is the `rawValue` of `URLRelationship.contains`, `.same` and `.other`, of the three
-  `NSFileManagerResumeSyncBehavior` cases and of the two `NSFileManagerUploadLocalVersionConflictPolicy`
-  cases, and what does `init(rawValue:)` of each enum answer for -1 and for one above its largest
-  recorded raw value? (An integer per case; a case or `nil` per input.)
-- U48. Does `NSFileProviderServiceName("x").rawValue` equal `"x"`, and are
-  `NSFileProviderServiceName("x")` and `NSFileProviderServiceName(rawValue: "x")` equal with the
-  same hash value? (A string and two Booleans.)
-- U49. Does `FileManager.UbiquityIdentityDidChangeMessage()` return without ending the process?
-  (Returned, or the process ended.) Its conformance to `NotificationCenter.MainActorMessage` is
-  checked by a compile probe only.
-
 ## Observed
+
+The option, policy and message types named by the signatures ([D-sig])
+
+- U45. `VolumeEnumerationOptions_raw_values` records 2 for `skipHiddenVolumes`
+  and 4 for `produceFileReferenceURLs`. `SearchPathDomainMask_raw_values` records
+  1, 2, 4, 8 and 65535 for user, local, network, system and all domains.
+  `ItemReplacementOptions_raw_values` records 1 for `usingNewMetadataOnly`
+  and 2 for `withoutDeletingBackupItem`.
+- U46. `SearchPathDirectory_raw_values` records 1 through 22 and 99 through 102
+  for the named iOS cases, with the mapping in the golden. The failable
+  initializer preserves the tested unnamed inputs 0 and 103.
+- U47. `URLRelationship_raw_values` records 0, 1 and 2 for contains, same and
+  other. `NSFileManagerResumeSyncBehavior_raw_values` records 0, 1 and 2 for
+  preserve local changes, upload with fail-on-conflict and drop local changes.
+  `NSFileManagerUploadLocalVersionConflictPolicy_raw_values` records 0 and 1
+  for default and fail-on-conflict. All three initializers preserve the tested
+  input -1 and the integer immediately above their highest named raw value.
+- U48. `NSFileProviderServiceName_init_forms` records raw value `"x"` from
+  the unlabeled initializer and equal values with equal hashes across the two
+  initializer forms for that string.
+- U49. `UbiquityIdentityDidChangeMessage_init_returns` records that the
+  initializer returns. The message protocol conformance is compile-only.
+
 
 - U1. The shared instance has stable identity and a separately initialized manager is distinct.
   See `default_same_object` and `init_distinct_object`. The
@@ -956,6 +962,12 @@ The option, policy and message types named by the signatures ([D-sig])
   statement about following links to directories.
 
 ## Not probed
+
+- The initializers in U46–U47 preserve unnamed raw values on Nashi. Inputs
+  beyond the observed boundary examples, such as 24 and `UInt.max` for
+  `SearchPathDirectory` or `Int.min` and `Int.max` for the three signed
+  types, would test the rest of that rule.
+
 
 - `isExecutableFile` and `isDeletableFile` on items of other owners, `setAttributes` of owner and
   group, `.immutable` and `.appendOnly`: the simulator's process owns every item it makes; items

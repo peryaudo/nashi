@@ -9,28 +9,22 @@ internal import NashiRuntime
 // https://developer.apple.com/documentation/foundation/filemanager/<member>.
 extension FileManager {
     // https://developer.apple.com/documentation/foundation/filemanager/volumeenumerationoptions
-    public struct VolumeEnumerationOptions: OptionSet, Sendable {
+    @frozen
+    public struct VolumeEnumerationOptions: OptionSet, Sendable, BitwiseCopyable {
         public let rawValue: UInt
 
         public init(rawValue: UInt) {
             self.rawValue = rawValue
         }
 
-        public static var skipHiddenVolumes: FileManager.VolumeEnumerationOptions {
-            nashiUnimplemented("FileManager.VolumeEnumerationOptions.skipHiddenVolumes")
-        }
-
-        public static var produceFileReferenceURLs: FileManager.VolumeEnumerationOptions {
-            nashiUnimplemented("FileManager.VolumeEnumerationOptions.produceFileReferenceURLs")
-        }
+        public static let skipHiddenVolumes = Self(rawValue: 1 << 1)
+        public static let produceFileReferenceURLs = Self(rawValue: 1 << 2)
     }
 
     // https://developer.apple.com/documentation/foundation/filemanager/ubiquityidentitydidchangemessage
     @available(iOS 26.0, *)
     public struct UbiquityIdentityDidChangeMessage: Sendable {
-        public init() {
-            nashiUnimplemented("FileManager.UbiquityIdentityDidChangeMessage.init()")
-        }
+        public init() {}
     }
 
     public var ubiquityIdentityToken: (any NSCoding & NSCopying & NSObjectProtocol)? {
@@ -182,33 +176,39 @@ public class NSFileVersion: NSObject {
 
 // https://developer.apple.com/documentation/foundation/nsfilemanagerresumesyncbehavior
 @available(iOS 26.0, *)
-public enum NSFileManagerResumeSyncBehavior: RawRepresentable, Hashable, Sendable {
-    case preserveLocalChanges
-    case afterUploadWithFailOnConflict
-    case dropLocalChanges
+@frozen
+public struct NSFileManagerResumeSyncBehavior: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
+    public let rawValue: Int
 
     public init?(rawValue: Int) {
-        nashiUnimplemented("NSFileManagerResumeSyncBehavior.init(rawValue:)")
+        self.init(rawValue)
     }
 
-    public var rawValue: Int {
-        nashiUnimplemented("NSFileManagerResumeSyncBehavior.rawValue")
+    private init(_ rawValue: Int) {
+        self.rawValue = rawValue
     }
+
+    public static let preserveLocalChanges = Self(0)
+    public static let afterUploadWithFailOnConflict = Self(1)
+    public static let dropLocalChanges = Self(2)
 }
 
 // https://developer.apple.com/documentation/foundation/nsfilemanageruploadlocalversionconflictpolicy
 @available(iOS 26.0, *)
-public enum NSFileManagerUploadLocalVersionConflictPolicy: RawRepresentable, Hashable, Sendable {
-    case conflictPolicyDefault
-    case conflictPolicyFailOnConflict
+@frozen
+public struct NSFileManagerUploadLocalVersionConflictPolicy: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
+    public let rawValue: Int
 
     public init?(rawValue: Int) {
-        nashiUnimplemented("NSFileManagerUploadLocalVersionConflictPolicy.init(rawValue:)")
+        self.init(rawValue)
     }
 
-    public var rawValue: Int {
-        nashiUnimplemented("NSFileManagerUploadLocalVersionConflictPolicy.rawValue")
+    private init(_ rawValue: Int) {
+        self.rawValue = rawValue
     }
+
+    public static let conflictPolicyDefault = Self(0)
+    public static let conflictPolicyFailOnConflict = Self(1)
 }
 
 // https://developer.apple.com/documentation/foundation/nsfileproviderservicename

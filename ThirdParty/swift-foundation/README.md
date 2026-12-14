@@ -919,3 +919,13 @@ Linux denies read access to the xattr on the owned item. Keep xattr precedence
 when read access is available (FileManager U35).
 
 Files changed: `Sources/FoundationEssentials/FileManager/FileManager+Files.swift`.
+
+### `FileManager search path and relationship raw values`
+
+`SearchPathDirectory` and `URLRelationship` store their raw integer so their
+failable initializers can preserve unnamed values, as observed by the
+`SearchPathDirectory_raw_values` and `URLRelationship_raw_values` public probes.
+These types, `SearchPathDomainMask`, and `ItemReplacementOptions` explicitly
+export their documented `BitwiseCopyable` conformances.
+
+File changed: `Sources/FoundationEssentials/FileManager/SwiftFileManager.swift`.

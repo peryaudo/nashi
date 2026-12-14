@@ -167,42 +167,54 @@ extension FileManager {
         public static let producesRelativePathURLs = Self(rawValue: 1 << 4)
     }
     
-    public enum SearchPathDirectory : UInt, Sendable {
+    @frozen
+    public struct SearchPathDirectory: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
+        public let rawValue: UInt
+
+        public init?(rawValue: UInt) {
+            self.init(rawValue)
+        }
+
+        private init(_ rawValue: UInt) {
+            self.rawValue = rawValue
+        }
+
         // The following are Darwin-only and will not produce directories on non-Darwin
-        case applicationDirectory = 1
-        case demoApplicationDirectory = 2
-        case developerApplicationDirectory = 3
-        case adminApplicationDirectory = 4
-        case libraryDirectory = 5
-        case developerDirectory = 6
-        case documentationDirectory = 8
-        case coreServiceDirectory = 10
-        case inputMethodsDirectory = 16
-        case preferencePanesDirectory = 22
-        case allApplicationsDirectory = 100
-        case allLibrariesDirectory = 101
-        case itemReplacementDirectory = 99
-        case printerDescriptionDirectory = 20
+        public static let applicationDirectory = Self(1)
+        public static let demoApplicationDirectory = Self(2)
+        public static let developerApplicationDirectory = Self(3)
+        public static let adminApplicationDirectory = Self(4)
+        public static let libraryDirectory = Self(5)
+        public static let developerDirectory = Self(6)
+        public static let documentationDirectory = Self(8)
+        public static let coreServiceDirectory = Self(10)
+        public static let inputMethodsDirectory = Self(16)
+        public static let preferencePanesDirectory = Self(22)
+        public static let allApplicationsDirectory = Self(100)
+        public static let allLibrariesDirectory = Self(101)
+        public static let itemReplacementDirectory = Self(99)
+        public static let printerDescriptionDirectory = Self(20)
         
         // The following will not produce paths in swift-foundation because it requires the code signing identifier
-        case applicationScriptsDirectory = 23
+        public static let applicationScriptsDirectory = Self(23)
         
         // The following are cross-platform and may produce valid paths on non-Darwin
-        case userDirectory = 7
-        case documentDirectory = 9
-        case autosavedInformationDirectory = 11
-        case desktopDirectory = 12
-        case cachesDirectory = 13
-        case applicationSupportDirectory = 14
-        case downloadsDirectory = 15
-        case moviesDirectory = 17
-        case musicDirectory = 18
-        case picturesDirectory = 19
-        case sharedPublicDirectory = 21
-        case trashDirectory = 102
+        public static let userDirectory = Self(7)
+        public static let documentDirectory = Self(9)
+        public static let autosavedInformationDirectory = Self(11)
+        public static let desktopDirectory = Self(12)
+        public static let cachesDirectory = Self(13)
+        public static let applicationSupportDirectory = Self(14)
+        public static let downloadsDirectory = Self(15)
+        public static let moviesDirectory = Self(17)
+        public static let musicDirectory = Self(18)
+        public static let picturesDirectory = Self(19)
+        public static let sharedPublicDirectory = Self(21)
+        public static let trashDirectory = Self(102)
     }
     
-    public struct SearchPathDomainMask : OptionSet, Sendable {
+    @frozen
+    public struct SearchPathDomainMask : OptionSet, Sendable, BitwiseCopyable {
         public let rawValue: UInt
         
         public init(rawValue: UInt) {
@@ -216,13 +228,25 @@ extension FileManager {
         public static let allDomainsMask = Self(rawValue: 0xFFFF)
     }
     
-    public enum URLRelationship : Int, Sendable {
-        case contains = 0
-        case same = 1
-        case other = 2
+    @frozen
+    public struct URLRelationship: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
+        public let rawValue: Int
+
+        public init?(rawValue: Int) {
+            self.init(rawValue)
+        }
+
+        private init(_ rawValue: Int) {
+            self.rawValue = rawValue
+        }
+
+        public static let contains = Self(0)
+        public static let same = Self(1)
+        public static let other = Self(2)
     }
     
-    public struct ItemReplacementOptions : OptionSet, Sendable {
+    @frozen
+    public struct ItemReplacementOptions : OptionSet, Sendable, BitwiseCopyable {
         public let rawValue: UInt
         
         public init(rawValue: UInt) {
