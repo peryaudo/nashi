@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/CharacterSet/bridge_identity_value",
+  "records": [
+    {
+      "key": "sameFirstAndSecond",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "castsToMutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "copyIsDistinct",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameFirstAndThird",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "membershipAfterCopyMutation",
+      "kind": "value",
+      "value": [false, false, false, false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b933ee23af21e6bb75e4c25dcb61c7361f6ddc301f4888cb511ee29778673913"
+}
