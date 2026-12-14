@@ -186,64 +186,32 @@ The names below refer to public goldens in this area.
   (`write_stream_open`, `write_stream_pretty`, `write_stream_fragment`).
   See the process exits below for unopened streams and invalid objects.
 
-## Prior coverage
+## Awaiting oracle observations
 
-The NSSet Z8 write probe records `[null]` with empty options. To settle scalar
-formatting in arrays, record the UTF-8 output for strings containing a slash,
-quotes, backslashes and control characters, both booleans, signed and unsigned
-integer bounds, and numbers boxed from `Float(0.1)`, `Double(0.1)` and
-`Double(1.0)`. The dictionary member probes record some small integer spellings
-in dictionaries.
-
-## What is observed
-
-The compile goldens show that the recorded declarations build against the simulator's
-SDK. The public `r` and `w` goldens record the read errors and dictionary writes
-described above. The round trip of JSON null is recorded by Z8 of `Foundation/NSSet`.
-Every behavior a holdout probe of this area observes also has a public probe.
-
-## Implementation coverage
-
-The SortDescriptor coding fixture uses the default-options data entry points to
-read and write a dictionary with a nested dictionary and scalar values
-(`Foundation/SortDescriptor/decode_reject_descriptor`). The same collection
-conversion supports arrays and Foundation nulls, as needed by NSSet Z8.
-The implementation delegates parsing and scalar encoding to the Codable JSON
-machinery. It emits dictionary entries in Foundation enumeration order.
-`w3_top_level_order` records that the output matches `allKeys` in its example,
-`w3_reversed_insertion` records a change of output order with reversed insertion,
-and `w4_order_in_array` records that the nested example matches both `allKeys`
-and the top-level order. The target passes `w2_members`, which compares members
-and output length independently of order. The target fails the exact key order
-and the comparison against `allKeys` in `w3_top_level_order` and
-`w4_order_in_array`. This partial coverage supports the SortDescriptor fixture,
-which reads the dictionary members without relying on their order. Read
-diagnostics and invalid-object writes remain unimplemented. To settle invalid-write diagnostics,
-try a non-string dictionary key, a nonfinite number, a scalar root with empty
-options, and nested arrays on either side of the supported depth limit.
+- `diagnostic_after_crlf` and `diagnostic_after_multibyte` record the
+  diagnostic and index after a line break and after a multibyte character.
+  `diagnostic_eof_after_comma_space` and `diagnostic_eof_after_value` use
+  different array endings to distinguish the last consumed byte from the
+  position after it. The other new `diagnostic_*` cases record an incomplete
+  exponent, a standalone low surrogate, and a high surrogate followed by
+  an escape for a non-low-surrogate code unit.
+- `write_stream_short_buffer` uses an open fixed-size buffer that cannot
+  hold the complete JSON. It records the byte count, the bytes in the
+  buffer, and the domain and code from both error channels.
+- `writer_depth_boundary` checks validity at depths 512 and 513. It
+  attempts the data write at each depth that passes validity, since D5
+  advises preflight before writing.
+- `write_repaired_utf16` records the output bytes for a string with an
+  explicit replacement character produced by the Swift UTF-16 decoder.
 
 ## Not probed
 
-- The U21 case of writing an unpaired surrogate in an NSString has no
-  stable recording. Oracle result `001797237557518-f200aba7` reported
-  disagreement across three runs. The writer uses the ordinary NSString-to-String
-  bridge for this case.
+- Writing an NSString that still contains an unpaired surrogate needs
+  a follow-up. Oracle result `001797237557518-f200aba7` reported
+  disagreement across three runs. The repaired UTF-16 control above
+  covers the writer once the input is valid Unicode.
 - D2 thread safety has no probe because a single deterministic record
   cannot decide a race.
-- I/O failure on an already opened stream is not recorded. A writable
-  fixed-size buffer smaller than the serialized data would distinguish
-  a Cocoa write error from a forwarded stream error.
-- Malformed input following CRLF or a multibyte character would distinguish
-  UTF-8 byte offsets from character counts in the line and column.
-- End of input in arrays with whitespace after a comma or with no comma
-  has no detailed recording. Inputs such as `[1, ` and `[1` would
-  distinguish the last consumed byte from the position after it.
-- Writing and validating containers at depths 512 and 513 would establish
-  whether the reader's observed limit also applies to these entry points.
-- Errors for malformed exponents, a standalone low surrogate, and a high
-  surrogate followed by a non-low escape need descriptions and index
-  records. Inputs such as `[1e+]`, `["\udc00"]`, and
-  `["\ud800\u0061"]` would settle those messages.
 
 ## Ended the process
 
@@ -280,7 +248,9 @@ The public set includes declaration checks and experiments for U1–U32. The pre
 nearby valid calls above bracket the process exits documented by the initial oracle run.
 The depth search caps each input at 10,000 levels, and the string escaping probe covers all 32 C0
 control scalars. The number probes preserve integer values and record a string representation
-of the double to retain overflow and signed-zero distinctions. The stream probes use fixed
+of the double to retain overflow and signed-zero distinctions. The JSON value recorders
+use the parsed number encodings observed in U6–U8 to distinguish Boolean literals
+from integer values. The stream probes use fixed
 in-memory bytes. They compare both reading overloads and compare stream output with data output.
 
 The holdout set repeats public behaviors with different inputs. For reading it covers malformed

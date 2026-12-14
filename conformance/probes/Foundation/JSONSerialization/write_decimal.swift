@@ -18,7 +18,7 @@ private func describe(_ error: Error) -> [String: Any] {
 
 func probe_Foundation_JSONSerialization_write_decimal(_ r: Recorder) {
     do {
-        let data = try JSONSerialization.data(withJSONObject: [NSDecimalNumber(string: "12.340", locale: Locale(identifier: "en_US_POSIX"))], options: [])
+        let data = try JSONSerialization.data(withJSONObject: [Decimal(sign: .plus, exponent: -3, significand: Decimal(12340)) as NSDecimalNumber], options: [])
         r.record("text", String(decoding: data, as: UTF8.self))
         r.record("byteCount", data.count)
     } catch {

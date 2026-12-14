@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
 // U18: reading a stream that was never opened.
-import CoreFoundation
 import Foundation
 import ProbeKit
 
@@ -13,10 +12,8 @@ private func recordedJSON(_ value: Any) -> JSONValue {
     case let array as [Any]:
         return .array(array.map(recordedJSON))
     case let number as NSNumber:
-        if CFGetTypeID(number) == CFBooleanGetTypeID() {
-            return .bool(number.boolValue)
-        }
         switch String(cString: number.objCType) {
+        case "c": return .bool(number.boolValue)
         case "f", "d": return .number(number.doubleValue)
         case "C", "S", "I", "L", "Q": return .unsignedInteger(number.uint64Value)
         default: return .integer(number.int64Value)
