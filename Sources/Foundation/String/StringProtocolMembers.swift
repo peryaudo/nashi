@@ -492,8 +492,6 @@ enum StringConversion {
         switch self {
         case .standard(let encoding):
             return decodeText(bytes, encoding)
-        case .legacy(.windows1252):
-            return decodePropertyListText(bytes, codePage: 1252)
         case .legacy(let encoding):
             return encoding.decode(bytes)
         case .nonLossyASCII:

@@ -19,7 +19,13 @@ enum ICUStringEncoding: String {
     }
 
     func decode(_ bytes: UnsafeRawBufferPointer) -> [UInt16]? {
-        return decodeICUText(bytes, encoding: rawValue)
+        guard let units = decodeICUText(bytes, encoding: rawValue) else { return nil }
+        // ICU maps unassigned Windows-1252 bytes to C1 controls. String rejects
+        // unassigned bytes (String memo, Windows-1252 single-byte sweep).
+        if self == .windows1252, units.contains(where: { (0x80...0x9F).contains($0) }) {
+            return nil
+        }
+        return units
     }
 
     func encode(_ units: [UInt16], lossy: Bool) -> [UInt8]? {

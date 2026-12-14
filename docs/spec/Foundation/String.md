@@ -1781,7 +1781,9 @@ The unlocalized comparison and percent-encoding files live under `ThirdParty/swi
   ICU supplies Windows Latin 1, Mac OS Roman, Shift JIS and Japanese EUC.
   Swift-foundation's Core Foundation encoding hooks reach these converters through
   `StringConversion`. The strict decoder is shared with `PropertyListText.swift`
-  (ADR-0134). Windows Latin 1 decoding also uses the property-list code-page validation.
+  (ADR-0134). Windows Latin 1 uses ICU's `windows-1252` converter in both directions.
+  The decoder rejects C1 control output because ICU emits it for unassigned bytes
+  that the simulator rejects (`windows_1252_decode_single_bytes`).
   ICU reports maximum widths of two bytes for Shift JIS and three for Japanese EUC.
   E13 to E15 record Japanese EUC samples of ASCII, JIS X 0201 kana and JIS X 0208,
   and a rejected sequence beginning with 0x8F. Differences are listed
