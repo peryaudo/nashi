@@ -300,6 +300,12 @@ entries, not as members.
   builtin alone or alongside a conflicting primary letter builtin. They record
   decode success, error domain and code, and samples that distinguish the sets.
 
+- Paired String and NSString probes exercise trimming when all characters are
+  members and when a matching character is interior, splitting with adjacent
+  separators and with no match, bounded backwards search with and without a
+  match, and percent encoding with a selective set and with an existing escape.
+  A compile probe checks the same API families on Substring.
+
 ## Probe coverage
 
 `make conform FILTER=Foundation/CharacterSet` reported 490/490 public probes
