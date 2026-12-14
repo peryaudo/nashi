@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSPredicate/variables_independent_thresholds",
+  "records": [
+    {
+      "key": "broad",
+      "kind": "value",
+      "value": [false, true, true]
+    },
+    {
+      "key": "narrow",
+      "kind": "value",
+      "value": [false, false, true]
+    },
+    {
+      "key": "template",
+      "kind": "value",
+      "value": [true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e272dd0766d40d3d67698d585ff1e3b2d631e891f0aefcd843313a612fd6457c"
+}

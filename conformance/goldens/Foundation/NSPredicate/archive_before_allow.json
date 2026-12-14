@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/archive_before_allow",
+  "records": [
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "a == 1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0bd2161b257da1476fd83039f5263e1449aba972dc388fc386573074e097e829"
+}

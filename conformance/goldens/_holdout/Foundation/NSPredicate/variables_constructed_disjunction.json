@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/variables_constructed_disjunction",
+  "records": [
+    {
+      "key": "bound",
+      "kind": "value",
+      "value": [true, false, false, true]
+    },
+    {
+      "key": "direct",
+      "kind": "value",
+      "value": [true, false, false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0ae9b28aecf28fe15bfc8f92d9a302f9a48ef31bf4ad36908adbbf5180f8a161"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/kvc_struct_before_evaluation",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "number == 7"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "84c9f979001a7eeccf15e4de54784f8a8a581172c21a990d793fb175412ae5b0"
+}

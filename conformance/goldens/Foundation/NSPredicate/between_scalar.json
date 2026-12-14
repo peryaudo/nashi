@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/between_scalar",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": [false, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b90a391a4f1203a0180ac40bb366b8580381b2dda96c0ad433bec78263245b8"
+}

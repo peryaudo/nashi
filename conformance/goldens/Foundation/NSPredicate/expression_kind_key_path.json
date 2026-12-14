@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSPredicate/expression_kind_key_path",
+  "records": [
+    {
+      "key": "property",
+      "kind": "value",
+      "value": "a.b"
+    },
+    {
+      "key": "withContext",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "withoutContext",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0ecb5e37c32c9bfb755445057c8d59cd1b982741e4f707f401599f9cd44fbdd2"
+}

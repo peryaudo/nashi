@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/expression_block_alias",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "directCall",
+      "kind": "value",
+      "value": 6
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c76596137fbaa738ccb38e4a04b059a2217b4c61841e0fa2be9432c7f7492c93"
+}

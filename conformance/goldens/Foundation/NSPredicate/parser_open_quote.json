@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/parser_open_quote",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "a == \"x\""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e39c1442d0ec3a5d33e92cf023646ce5d65d36a400e2cc88b4848d766301e67f"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/evaluate_sum_before_evaluation",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "@sum.SELF == 3"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "55fb2fbf828351e85b842bb734e8b7bb81c4a5f497ae20290ebe3123578ef2b3"
+}

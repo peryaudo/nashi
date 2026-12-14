@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/evaluate_maximum_before_evaluation",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "@max.SELF == 3"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1e51038245dc2441927f32d9c17b483b7e33abd37db5c50f0641cc07d383f86f"
+}

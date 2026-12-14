@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/variables_missing_before_evaluation",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "a == $v"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3dad5516b3aafa2c391998d14b0a245abfbf545976a84432590f2daae1cdcb42"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/evaluate_average_before_evaluation",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "@avg.SELF == 2"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e0fd69a9016a9c70d25d18995b31957af29c0a58505115e60cf7bc7f06f1042f"
+}

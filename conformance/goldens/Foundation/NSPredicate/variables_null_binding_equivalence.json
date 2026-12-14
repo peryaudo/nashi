@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/variables_null_binding_equivalence",
+  "records": [
+    {
+      "key": "direct",
+      "kind": "value",
+      "value": [true, true, false]
+    },
+    {
+      "key": "bound",
+      "kind": "value",
+      "value": [true, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a6e7cbe4726147dd4912866213e07c24827a7af65ad6268887c319f393fa1586"
+}

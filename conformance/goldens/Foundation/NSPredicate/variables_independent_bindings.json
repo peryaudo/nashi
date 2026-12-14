@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSPredicate/variables_independent_bindings",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": [true, false, false]
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": [false, true, false]
+    },
+    {
+      "key": "template",
+      "kind": "value",
+      "value": [false, false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "72fb8bc041dc7a0cb9532d5a3c6373fc7cad3bdfac0c2eae451f67a72cad3f52"
+}

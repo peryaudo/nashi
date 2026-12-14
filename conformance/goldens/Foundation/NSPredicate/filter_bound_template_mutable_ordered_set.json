@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/filter_bound_template_mutable_ordered_set",
+  "records": [
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": [5, 3, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "da6ee8ff535290955d29188bf5789ae927d35063f564def5a5fcaa05581e073c"
+}

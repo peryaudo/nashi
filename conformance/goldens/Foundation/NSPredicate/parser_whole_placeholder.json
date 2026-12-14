@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/parser_whole_placeholder",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "SELF == \"TRUEPREDICATE\""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "356829b7f4eef006c1ae3904ad0256f444d794c10c4b0127463e1d7fd63ab0cc"
+}

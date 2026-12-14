@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/kvc_struct",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ba558556371188d534d8d4bbc3a5d861d7ac85f5756f6e04aea6e591e2e1523d"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/evaluate_maximum",
+  "records": [
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": [true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bbc632dc6814d36cc8e8709d66de7f610d787f46aa5bc07ee89e03e8f32347bf"
+}

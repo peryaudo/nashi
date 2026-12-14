@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/filter_bound_template_array_order",
+  "records": [
+    {
+      "key": "remaining",
+      "kind": "value",
+      "value": [7, 4, 7, 5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "073333a1c280f087dbd192afb4e61451cdeb578cf94f3d413a491698f01848d7"
+}

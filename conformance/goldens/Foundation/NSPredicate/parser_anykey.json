@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/parser_anykey",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "ANYKEY == \"leaf\""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a0f66fa2a715c290a5e59140d9a0926ddf0f64362fe75acc86f3b29936f49853"
+}

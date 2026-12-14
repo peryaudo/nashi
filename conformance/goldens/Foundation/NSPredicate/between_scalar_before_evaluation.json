@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/between_scalar_before_evaluation",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "SELF BETWEEN 2"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "99ff8fbab47cac01e33c7d311c3ba83b4762ae8ff70ed35a9694cc8eeedf264e"
+}

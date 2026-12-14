@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSPredicate/expression_kind_function",
+  "records": [
+    {
+      "key": "property",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "withContext",
+      "kind": "value",
+      "value": "SAMPLE"
+    },
+    {
+      "key": "withoutContext",
+      "kind": "value",
+      "value": "SAMPLE"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "28c92bbad03a9ab55e8122acdd84c5b7857f89b7a7498eb2063d423a2efa3f0d"
+}

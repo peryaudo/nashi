@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/variables_constructed_compound",
+  "records": [
+    {
+      "key": "bound",
+      "kind": "value",
+      "value": [false, true, true, false]
+    },
+    {
+      "key": "direct",
+      "kind": "value",
+      "value": [false, true, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ea27594dba26dbd76bab6e67b198cb921ab72dce775e461000b1e082c6e0f2d2"
+}

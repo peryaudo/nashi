@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSPredicate/expression_kind_aggregate",
+  "records": [
+    {
+      "key": "property",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "withContext",
+      "kind": "value",
+      "value": [2, 5]
+    },
+    {
+      "key": "withoutContext",
+      "kind": "value",
+      "value": [2, 5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "432fc71d2431fa2ab21f6e50afebd7a0890f197052283e4dbd440626dfae71f4"
+}

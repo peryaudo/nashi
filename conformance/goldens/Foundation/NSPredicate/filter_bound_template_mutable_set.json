@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/filter_bound_template_mutable_set",
+  "records": [
+    {
+      "key": "remaining",
+      "kind": "value",
+      "value": [1, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e7cf3f56ce686d3b001186383179cd5c4bca1257170cf3eb17ac8e7c6a9009ed"
+}

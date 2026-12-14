@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/expression_wrong_kind",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "constant",
+      "kind": "value",
+      "value": "sample"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a0c0dea3e432fa8de3ea57f3a1068ab68699a3fcb6cfc06ee75066e184cd931d"
+}

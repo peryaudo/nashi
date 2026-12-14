@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/expression_kind_variable",
+  "records": [
+    {
+      "key": "property",
+      "kind": "value",
+      "value": "item"
+    },
+    {
+      "key": "withContext",
+      "kind": "value",
+      "value": 8
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1d725cfb1914bbff7a38eae6783f97d9c6a36773fe0a2a7768ba8e6a3bdf4d39"
+}

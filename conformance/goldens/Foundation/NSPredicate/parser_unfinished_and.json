@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/parser_unfinished_and",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "a == 1 AND b == 2"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "31ae9474ae57aad0040b161ed0ba535c2f3a966e5e523fdd4005d5b102293c7d"
+}

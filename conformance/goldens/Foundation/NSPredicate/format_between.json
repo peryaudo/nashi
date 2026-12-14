@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSPredicate/format_between",
+  "records": [
+    {
+      "key": "format0",
+      "kind": "value",
+      "value": "a BETWEEN {1, 2}"
+    },
+    {
+      "key": "format1",
+      "kind": "value",
+      "value": "a BETWEEN {1, 2}"
+    },
+    {
+      "key": "format2",
+      "kind": "value",
+      "value": "a BETWEEN {1, 2}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1117af33d9b6d8e6384795aabfdff23b67a2f30b081c108ab5a4096771bf9b4a"
+}

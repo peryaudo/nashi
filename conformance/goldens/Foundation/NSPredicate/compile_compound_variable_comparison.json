@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/compile_compound_variable_comparison",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1b707ded26c50b26060c40cb95710ac93ed2634ac3c23307216226db7495324b"
+}

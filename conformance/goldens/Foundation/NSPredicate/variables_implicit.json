@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/variables_implicit",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "a == $v"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a415214e85524af60f4175a4d2e4be199e9234714c527ee37ade0dcbf2caaa94"
+}

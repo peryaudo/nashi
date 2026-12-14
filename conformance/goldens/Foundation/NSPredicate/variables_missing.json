@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/variables_missing",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f2b3fb5f8b189505292ad074a0ea305d7a2a832939f3ab3eeeb1ce5f5bb0b852"
+}

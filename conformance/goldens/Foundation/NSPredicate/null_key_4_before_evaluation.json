@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/null_key_4_before_evaluation",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "a BEGINSWITH \"x\""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "23960fb7da9c230c5f44b4b38bdc4d97944805a173536ba8e2a8bc2e33170f78"
+}

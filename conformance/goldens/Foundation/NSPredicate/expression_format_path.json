@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/expression_format_path",
+  "records": [
+    {
+      "key": "type",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "59cec22d17d323ce9346ee69806923b0e6b3d41dae54f54334d6d87248c82b7a"
+}

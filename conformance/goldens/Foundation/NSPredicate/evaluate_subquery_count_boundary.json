@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/evaluate_subquery_count_boundary",
+  "records": [
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": [false, false, true, false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "66666f8492919c14e854a3c2a8611306d4ac47e636032d9ee8d04685faac94ba"
+}

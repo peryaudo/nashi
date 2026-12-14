@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/comparison_compound_expression_evaluation",
+  "records": [
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": [true, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eea3454b0ffc81d0a88049f9e769939f1b098e08b94f778fb9cf3af137a0c80d"
+}

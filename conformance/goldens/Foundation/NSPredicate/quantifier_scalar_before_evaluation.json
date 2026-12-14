@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/quantifier_scalar_before_evaluation",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "ANY a > 2"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "21dcf1ddbc5f07ef4d255e5f7626cc9c4122e11d8ab43bf4398b0feb789be244"
+}

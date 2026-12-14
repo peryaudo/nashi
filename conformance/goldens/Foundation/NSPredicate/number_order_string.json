@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/number_order_string",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": [true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "32eac3d6a334ce725e66db0b4a0cbb661a2ac816964a2fc357efee7442e062e5"
+}

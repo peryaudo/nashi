@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/filter_bound_template_array_duplicates",
+  "records": [
+    {
+      "key": "remaining",
+      "kind": "value",
+      "value": [3, 0, 1, 3, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5f9b911922c9fa388e7aff4287c72f527cc21b2bfc3a333258ca68e316f54ef9"
+}

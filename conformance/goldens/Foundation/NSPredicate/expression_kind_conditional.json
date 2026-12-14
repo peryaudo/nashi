@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSPredicate/expression_kind_conditional",
+  "records": [
+    {
+      "key": "property",
+      "kind": "value",
+      "value": "high"
+    },
+    {
+      "key": "withContext",
+      "kind": "value",
+      "value": "high"
+    },
+    {
+      "key": "withoutContext",
+      "kind": "value",
+      "value": "high"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2583d1525977733c2cf72efec673194a8ccb4aff19ac314c09abebb882d44cb4"
+}

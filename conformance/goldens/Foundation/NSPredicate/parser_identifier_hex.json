@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/parser_identifier_hex",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "a61 == 1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "51b60d5221b4521102b42bd934eb1d27f228e19162c8b3a829189fcea5f22ba1"
+}

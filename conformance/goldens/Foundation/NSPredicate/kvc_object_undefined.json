@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/kvc_object_undefined",
+  "records": [
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "58df77179f14b510635d04cb8a120f7e93fc2d62cf31e7bea9d78ec8173a9e4f"
+}

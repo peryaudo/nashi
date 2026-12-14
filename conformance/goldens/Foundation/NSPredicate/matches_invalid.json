@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSPredicate/matches_invalid",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": [true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3ce42193c6bd3e3780adf528b13ad3b8585307cf97cb92b5509e654ba9b75654"
+}

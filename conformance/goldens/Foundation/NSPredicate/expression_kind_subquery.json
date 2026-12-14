@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSPredicate/expression_kind_subquery",
+  "records": [
+    {
+      "key": "property",
+      "kind": "value",
+      "value": "$item > 2"
+    },
+    {
+      "key": "withContext",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "withoutContext",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "restored",
+      "kind": "value",
+      "value": 99
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ac29acdb14b69c339167baf1b9f89fa42c2beffd8b285cc5606a862ee02bf7d8"
+}

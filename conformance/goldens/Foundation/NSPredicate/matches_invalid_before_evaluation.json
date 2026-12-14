@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/matches_invalid_before_evaluation",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "SELF MATCHES \"(\""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2561a61987f65b73da19a345ff517e0a1c0b416654b5994bee169ceae9598514"
+}

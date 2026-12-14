@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/number_order_string_before_evaluation",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "a < 2"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5609d002b45bf7a2a060797224fe76327d0d748364db27da98e62da74167d01d"
+}

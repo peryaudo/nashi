@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/parser_identifier_unicode",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "a0061 == 1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5f5789a951ca8f16432982b2f7f62e6121d6b5d8e7c1bedc8b88c42fca204c89"
+}

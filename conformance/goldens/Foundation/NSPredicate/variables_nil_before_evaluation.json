@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/variables_nil_before_evaluation",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "a == $v"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "80b644cb78cb3d874a8f523c94a794593481c82f6b215f1fe6a31fd52064a8d2"
+}

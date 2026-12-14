@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/parser_identifier_octal",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "a141 == 1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6f8d8d97346aa1127dd98fc26d927b79151bff267213f846e8da02028d1162a6"
+}

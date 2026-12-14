@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/alternate_evaluate_average",
+  "records": [
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": [true, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fa77d69b3e980a87a635fb4579982c49b9ac8a2ec1c6b58846ceb56075f4751e"
+}
