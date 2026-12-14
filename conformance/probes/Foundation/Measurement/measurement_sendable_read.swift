@@ -1,0 +1,13 @@
+// SPDX-License-Identifier: Apache-2.0
+import Foundation
+import ProbeKit
+
+func probe_Foundation_Measurement_measurement_sendable_read(_ r: Recorder) {
+    let measurement = Measurement(value: 12.5, unit: Unit(symbol: "points"))
+    let read: @Sendable () -> (Double, String) = {
+        (measurement.value, measurement.unit.symbol)
+    }
+    let (value, symbol) = DispatchQueue(label: "measurement.read").sync(execute: read)
+    r.record("value", value)
+    r.record("symbol", symbol)
+}

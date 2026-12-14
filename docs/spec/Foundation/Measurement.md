@@ -457,11 +457,18 @@ subclasses return a value and are recorded: `equal_plain_unit_class`,
 
 ## Probes
 
-Every public probe of the area has a golden. Every member and operator of `Measurement` has
-one compile probe (`compile_*`, PROMPT.md §7.5 item 2; `api-docs` names it under
-`compileProbe`) and at least three behavior probes (normal, boundary, interaction). The nine
-class entries (`Unit`, `Dimension`, the unit classes, the converters, `NSMeasurement`) and the
-`Measurement` conformances to `Sendable` and `ReferenceConvertible` have only compile probes.
+Each catalog entry names a compile probe (PROMPT.md §7.5 item 2). The behavior
+probes below and in "Members of the unit classes" exercise the types through their public
+members and operators. The `Measurement` conformance to `ReferenceConvertible` is checked
+at compile time as described in "Scope".
+
+The `Measurement` conformance to `Sendable` listed by [M] also has behavior probes.
+They capture a measurement in a closure typed `@Sendable` and run it synchronously on a
+dispatch queue. `measurement_sendable_read` records the amount and symbol,
+`measurement_sendable_signed_zero` records the sign of a zero amount, and
+`measurement_sendable_convert` records the converted copy's amount and the original amount.
+The holdout repeats the amount and symbol read with different inputs.
+
 For the members and conformances of the unit and converter classes and `NSMeasurement`, see
 "Members of the unit classes" for the compile mapping and the behavior groups. That section also
 records the simulator's rejection of a positive `UnitConverterLinear: Sendable` check. The
