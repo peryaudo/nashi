@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSItemProvider/item_load_conforming_order",
+  "records": [
+    {
+      "key": "forward",
+      "kind": "value",
+      "value": ["NSData", null, "65", null, null, null]
+    },
+    {
+      "key": "reverse",
+      "kind": "value",
+      "value": ["NSData", null, "66", null, null, null]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "98d45addc271d0b48930b1af33c9feb4cc681c0d3f98b6f4dc354a1c73976165"
+}

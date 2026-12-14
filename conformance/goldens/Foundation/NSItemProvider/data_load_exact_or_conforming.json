@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSItemProvider/data_load_exact_or_conforming",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": ["66", null, null, null]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "67a926cc47537b0087b3e3aa05ae8d81c8bb290fd8f50237bf5daea4f7ff7515"
+}
