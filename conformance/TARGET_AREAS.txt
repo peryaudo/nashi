@@ -74,3 +74,4 @@ Foundation/FileManager
 Foundation/SandboxDirectories
 Foundation/NSCoding
 Foundation/String
+Foundation/UserDefaults

@@ -8,7 +8,7 @@ and volatile) and the order in which a lookup searches them, `dictionaryRepresen
 notifications, and where the settings are stored in the app's sandbox. Every statement under
 "Documented behavior" is an own-words summary of the cited page; nothing is quoted. Items marked
 "Unspecified: confirm with a probe" name the inputs whose observed answers tell the open
-possibilities apart. Simulator observations from the first run are recorded under
+possibilities apart. Simulator observations are recorded under
 "Oracle answers" and "Ended the process."
 
 ## Sources
@@ -77,10 +77,15 @@ no deprecation version; their entries are not marked deprecated.
 
 ### What Nashi declares
 
-`Sources/Foundation/UserDefaults/UserDefaults.swift` declares the open class (Objective-C name
-`NSUserDefaults`) with every member above; each body is `nashiUnimplemented("UserDefaults.<member>")`.
-The five type-level string and notification-name constants are declared as class computed
-properties so that they too can carry an unimplemented body.
+`Sources/Foundation/UserDefaults/UserDefaults.swift` implements the open class with Objective-C
+name `NSUserDefaults`. The two members unavailable on iOS retain unimplemented bodies.
+
+The Nashi target build succeeded, and the public judge reported 139 passes, 11 compile
+failures, and one existing quarantine. The 11 compile failures need `Bundle.main` or
+`NSHomeDirectory()` from the Bundle and SandboxDirectories areas. A separate Nashi target
+smoke test read both binary preference files after synchronize and recovered both settings
+in a fresh process. It also exercised a home-relative file URL and app, suite, and
+registration precedence.
 
 ### Not in this area
 
@@ -313,9 +318,59 @@ launches of the probe app.
 
 ## Oracle answers
 
-The iOS simulator compiler rejected `init(user:)` and `persistentDomainNames()` as unavailable.
-It recommends `init()` for the former. The API entries record the iOS availability reported
-by the compiler.
+Probe names below are relative to the public Foundation/UserDefaults area.
+
+- U1. The `value_*` probes confirm the constants listed under [CL]. The size-limit name is
+  `com.apple.CFPreferences.byteCountLimitReached`. The cloud names are
+  `NSUbiquitousUserDefaultsCompletedInitialSyncNotification`,
+  `NSUbiquitousUserDefaultsDidChangeAccountsNotification`, and
+  `NSUbiquitousUserDefaultsNoCloudAccountNotification`.
+- U2–U3. `standard_identity`, `default_sharing`, and `nil_suite_sharing` show stable standard
+  identity, separate objects for both initializers, and immediate shared reads in both directions.
+- U4–U5. `suite_init_bundle` and `suite_init_global` return nil. `suite_init_empty` and
+  `suite_init_named` succeed and share values with another object for the same suite.
+  `suite_search` confirms app-first precedence, then suites in insertion order, with writes
+  still going to the app domain.
+- U6. `bool_conversion` gives true for the tested case variants of true and yes and the string 1.
+  Y returns false. Tested nonzero numbers return true. Date, data, and array return false.
+- U7. `integer_conversion` truncates fractions toward zero, contrary to D9's floor. Positive
+  overflow saturates, NaN gives zero, and both signed endpoints survive. An integer string accepts
+  leading space. Trailing text, decimal points, exponents, and hexadecimal notation give zero.
+- U8. `float_conversion`, `double_conversion`, and `floating_setter_precision` show decimal
+  prefixes with leading space, optional exponents and trailing text. The strings inf and nan
+  give zero. Widening preserves the Float's binary value and the tested narrowing gives infinity.
+- U9. `string_conversion` records -0 and 0.1, and 1 and 0 for Booleans. The tested date, data,
+  and array give nil.
+- U10. Unlike D12's rule that URLs are archived, `url_home` and `url_outside` show strings
+  that read back as equivalent file URLs. `url_web` shows a binary archive and matching read.
+  `url_string_conversion` gives root-relative file URLs and expands the tested tilde.
+  `url_malformed_archive` returns nil and `url_nil` removes the key.
+- U11. `object_round_trip` gives the exact tested numeric casts, including from 1 to true and
+  from true to 1. It preserves the tested date digits, data bytes, and nested collection values.
+- U12–U13. `any_nil` shows removal and registration fallback, and `notification_any_nil`
+  records a post. The invalid-value precondition is described under Ended the process.
+- U14. `registration_merge` and `registration_shared` show a merged, shared registration
+  domain visible after removal of an overriding value. `notification_register` records a post.
+- U15–U17. `volatile_names` lists registration followed by argument. `volatile_lookup` shows
+  that custom domains can be listed and read by name while ordinary lookup follows app, suite,
+  and registration precedence. `volatile_unknown` and `volatile_app` return empty
+  dictionaries, where D21 describes nil. `persistent_names`, `persistent_volatile_name`, and
+  `persistent_app_after_removal` show nil for the tested missing, volatile, and emptied app
+  domains. `registration_removal` still finds the registered value after removal.
+- U18. `dictionary_union` confirms the controlled union and overlap precedence.
+- U19. The `notification_*` probes give one synchronous notification with the writer and
+  nil userInfo for each tested mutation, including same-value writes and absent removals.
+  The standard-only observer receives no post from a separate writer.
+- U20. `forced_keys` returns false for missing and written settings. `storage_application`
+  and `storage_suite` return true from synchronize.
+- U21. The iOS simulator compiler rejected `init(user:)` and `persistentDomainNames()` as unavailable.
+  It recommends `init()` for the former. The API entries record the compiler-reported availability.
+- U22. The two storage probes record an existing preferences directory at entry, a binary plist
+  at the expected path before and after synchronize, and its continued existence after removal.
+  The suite plist contained the written value. The application plist read did not find it.
+- U23. `object_copy` records an immutable copy of the array and shared identity across reads.
+- U24–U25. `key_spelling` stores empty, dotted and slash-containing keys. `reset_standard`
+  preserves identity and written and registered settings.
 
 ## Ended the process
 
@@ -348,3 +403,12 @@ suite preference files.
 - The write-through behavior of an object initialized with the global domain's name, if initialization
   succeeds. The probe checks initialization only because the app is documented to read that domain
   without writing to it (D18).
+- Numeric strings with trailing whitespace, overflow, or signed Boolean values, and getters
+  on stored infinities or unsigned overflow. The implementation uses existing number and
+  decimal prefix conversions, a whole integer parse, and case-folded Boolean words.
+- Setting or removing built-in volatile domains across receivers, adding a suite twice,
+  and persisting suite names containing path separators. The argument domain is seeded once
+  from launch arguments and accepts per-object overrides.
+- Persistence across relaunch and two processes sharing a suite. Nashi reads the app identifier
+  from an Info.plist beside the executable when present and uses the executable name otherwise.
+  It writes files atomically during mutation and retries failed writes on synchronize.
