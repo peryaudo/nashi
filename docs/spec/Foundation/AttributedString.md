@@ -40,7 +40,7 @@ names the pages the statements below rest on.
 
 ## Scope
 
-`api-docs/Foundation.json` holds 230 entries with `"area": "Foundation/AttributedString"`. The type
+`api-docs/Foundation.json` holds 232 entries with `"area": "Foundation/AttributedString"`. The type
 entries `AttributedString`, `AttributedSubstring`, `AttributedStringProtocol` and `AttributeScope`
 moved here from `Foundation/TypeIndex` (ADR-0131 Decision 1) and keep their compile probe.
 
@@ -302,8 +302,8 @@ the source positions are not in the vendored build. The initializers and option 
 `docs/known-gaps.md`. The public probes check their declarations. The oracle reports `Int` raw values for both enums. `FailurePolicy` uses 0 for `throwError` and 1 for
 `returnPartiallyParsedIfPossible`. `InterpretedSyntax` uses 0 for `full`, 1 for `inlineOnly`,
 and 2 for `inlineOnlyPreservingWhitespace`. See `markdown_failure_policy_raw_values` and
-`markdown_interpreted_syntax_raw_values`. The target declarations need API inventory
-entries for the raw-value conformances before they can expose the corresponding members. The two
+`markdown_interpreted_syntax_raw_values`. The API inventory lists the documented
+`RawRepresentable` conformances, with compile probes requiring `RawValue == Int`. The two
 initializers of `MarkdownParsingOptions` both take only defaulted parameters, so `.init()` must
 resolve to one of them; the build of the declarations is the check.
 

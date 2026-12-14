@@ -124045,6 +124045,42 @@
       "url": "https://developer.apple.com/documentation/foundation/urlauthenticationchallengesender/rejectprotectionspaceandcontinue(with:)",
       "area": "Foundation/URLCredential",
       "compileProbe": "Foundation/URLCredential/compile_URLAuthenticationChallengeSender_rejectProtectionSpaceAndContinue_with"
+    },
+    {
+      "name": "AttributedString.MarkdownParsingOptions.FailurePolicy:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension AttributedString.MarkdownParsingOptions.FailurePolicy : RawRepresentable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/markdownparsingoptions/failurepolicy-swift.enum",
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_MarkdownParsingOptions_FailurePolicy_conforms_RawRepresentable"
+    },
+    {
+      "name": "AttributedString.MarkdownParsingOptions.InterpretedSyntax:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension AttributedString.MarkdownParsingOptions.InterpretedSyntax : RawRepresentable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedstring/markdownparsingoptions/interpretedsyntax-swift.enum",
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_MarkdownParsingOptions_InterpretedSyntax_conforms_RawRepresentable"
     }
   ]
 }
