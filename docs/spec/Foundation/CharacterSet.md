@@ -404,17 +404,14 @@ entries, not as members.
   was present before union. The plane-one bit count falls by one rather than
   rising by one as it does with string insertion. This differs from D6.
 
-## Not probed
-
-- Q26 tests the supplementary-only union against inverted predefined
-  storage. To check whether it also applies to inverted range and bitmap
-  storage, invert a singleton containing U+10400 and union with the
-  string set containing U+10400 and U+1F600. Record membership for both
-  scalars and the resulting plane-one bitmap.
+  `inverted_singleton_string_union` also records both incoming scalars
+  absent for inverted range and bitmap receivers containing only U+10400
+  before inversion. Both union forms record the same plane-one bitmap
+  for the two receiver constructions.
 
 ## Probe coverage
 
-`make conform FILTER=Foundation/CharacterSet` reported 541/541 public probes
+`make conform FILTER=Foundation/CharacterSet` reported 542/542 public probes
 passing on the Nashi target. The related runs reported 2071/2071 for
 Foundation/NSString, 464/464 for Foundation/Locale, and 1010/1132 for Foundation/String.
 None of the String failures appear in the recorded passing list.
