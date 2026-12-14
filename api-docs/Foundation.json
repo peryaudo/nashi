@@ -59183,9 +59183,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nssortdescriptor",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_NSSortDescriptor",
-      "membersTranscribed": false
+      "area": "Foundation/NSSortDescriptor",
+      "compileProbe": "Foundation/TypeIndex/compile_NSSortDescriptor"
     },
     {
       "name": "ComparisonResult",
@@ -80627,6 +80626,578 @@
       "url": "https://developer.apple.com/documentation/foundation/nskeyvalueobservingcustomization/keypathsaffectingvalue(for:)",
       "area": "Foundation/KVO",
       "compileProbe": "Foundation/KVO/compile_NSKeyValueObservingCustomization_keyPathsAffectingValue_for"
+    },
+    {
+      "name": "NSSortDescriptor:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension NSSortDescriptor : CVarArg",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nssortdescriptor",
+      "area": "Foundation/NSSortDescriptor"
+    },
+    {
+      "name": "NSSortDescriptor:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NSSortDescriptor : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nssortdescriptor",
+      "area": "Foundation/NSSortDescriptor"
+    },
+    {
+      "name": "NSSortDescriptor:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NSSortDescriptor : CustomStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nssortdescriptor",
+      "area": "Foundation/NSSortDescriptor"
+    },
+    {
+      "name": "NSSortDescriptor:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NSSortDescriptor : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nssortdescriptor",
+      "area": "Foundation/NSSortDescriptor"
+    },
+    {
+      "name": "NSSortDescriptor:Hashable",
+      "kind": "conformance",
+      "declaration": "extension NSSortDescriptor : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nssortdescriptor",
+      "area": "Foundation/NSSortDescriptor"
+    },
+    {
+      "name": "NSSortDescriptor:NSCoding",
+      "kind": "conformance",
+      "declaration": "extension NSSortDescriptor : NSCoding",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nssortdescriptor",
+      "area": "Foundation/NSSortDescriptor"
+    },
+    {
+      "name": "NSSortDescriptor:NSCopying",
+      "kind": "conformance",
+      "declaration": "extension NSSortDescriptor : NSCopying",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nssortdescriptor",
+      "area": "Foundation/NSSortDescriptor"
+    },
+    {
+      "name": "NSSortDescriptor:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension NSSortDescriptor : NSObjectProtocol",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nssortdescriptor",
+      "area": "Foundation/NSSortDescriptor"
+    },
+    {
+      "name": "NSSortDescriptor:NSSecureCoding",
+      "kind": "conformance",
+      "declaration": "extension NSSortDescriptor : NSSecureCoding",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nssortdescriptor",
+      "area": "Foundation/NSSortDescriptor"
+    },
+    {
+      "name": "NSSortDescriptor.init(key:ascending:)",
+      "kind": "init",
+      "declaration": "init(key: String?, ascending: Bool)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nssortdescriptor/init(key:ascending:)",
+      "area": "Foundation/NSSortDescriptor"
+    },
+    {
+      "name": "NSSortDescriptor.init(key:ascending:selector:)",
+      "kind": "init",
+      "declaration": "init(key: String?, ascending: Bool, selector: Selector?)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nssortdescriptor/init(key:ascending:selector:)",
+      "area": "Foundation/NSSortDescriptor"
+    },
+    {
+      "name": "NSSortDescriptor.init(keyPath:ascending:)",
+      "kind": "init",
+      "declaration": "convenience init<Root, Value>(keyPath: KeyPath<Root, Value>, ascending: Bool)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nssortdescriptor/init(keypath:ascending:)",
+      "area": "Foundation/NSSortDescriptor"
+    },
+    {
+      "name": "NSSortDescriptor.init(key:ascending:comparator:)",
+      "kind": "init",
+      "declaration": "init(key: String?, ascending: Bool, comparator cmptr: @escaping Comparator)",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nssortdescriptor/init(key:ascending:comparator:)",
+      "area": "Foundation/NSSortDescriptor"
+    },
+    {
+      "name": "NSSortDescriptor.init(keyPath:ascending:comparator:)",
+      "kind": "init",
+      "declaration": "convenience init<Root, Value>(keyPath: KeyPath<Root, Value>, ascending: Bool, comparator cmptr: @escaping Comparator)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nssortdescriptor/init(keypath:ascending:comparator:)",
+      "area": "Foundation/NSSortDescriptor"
+    },
+    {
+      "name": "NSSortDescriptor.init(coder:)",
+      "kind": "init",
+      "declaration": "init?(coder: NSCoder)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nssortdescriptor/init(coder:)",
+      "area": "Foundation/NSSortDescriptor"
+    },
+    {
+      "name": "NSSortDescriptor.init(_:)",
+      "kind": "init",
+      "declaration": "convenience init<Compared>(_ sortDescriptor: SortDescriptor<Compared>)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0"
+      },
+      "url": "https://developer.apple.com/documentation/foundation/nssortdescriptor/init(_:)-7qf91",
+      "area": "Foundation/NSSortDescriptor"
+    },
+    {
+      "name": "NSSortDescriptor.init(_:)",
+      "kind": "init",
+      "declaration": "convenience init<Compared>(_ sortDescriptor: SortDescriptor<Compared>) where Compared : NSObject",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nssortdescriptor/init(_:)-527yl",
+      "area": "Foundation/NSSortDescriptor"
+    },
+    {
+      "name": "NSSortDescriptor.ascending",
+      "kind": "property",
+      "declaration": "var ascending: Bool { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nssortdescriptor/ascending",
+      "area": "Foundation/NSSortDescriptor"
+    },
+    {
+      "name": "NSSortDescriptor.key",
+      "kind": "property",
+      "declaration": "var key: String? { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nssortdescriptor/key",
+      "area": "Foundation/NSSortDescriptor"
+    },
+    {
+      "name": "NSSortDescriptor.keyPath",
+      "kind": "property",
+      "declaration": "var keyPath: AnyKeyPath? { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nssortdescriptor/keypath",
+      "area": "Foundation/NSSortDescriptor"
+    },
+    {
+      "name": "NSSortDescriptor.selector",
+      "kind": "property",
+      "declaration": "var selector: Selector? { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nssortdescriptor/selector",
+      "area": "Foundation/NSSortDescriptor"
+    },
+    {
+      "name": "NSSortDescriptor.comparator",
+      "kind": "property",
+      "declaration": "var comparator: Comparator { get }",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nssortdescriptor/comparator",
+      "area": "Foundation/NSSortDescriptor"
+    },
+    {
+      "name": "NSSortDescriptor.compare(_:to:)",
+      "kind": "method",
+      "declaration": "func compare(_ object1: Any, to object2: Any) -> ComparisonResult",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nssortdescriptor/compare(_:to:)",
+      "area": "Foundation/NSSortDescriptor"
+    },
+    {
+      "name": "NSSortDescriptor.reversedSortDescriptor",
+      "kind": "property",
+      "declaration": "var reversedSortDescriptor: Any { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nssortdescriptor/reversedsortdescriptor",
+      "area": "Foundation/NSSortDescriptor"
+    },
+    {
+      "name": "NSSortDescriptor.allowEvaluation()",
+      "kind": "method",
+      "declaration": "func allowEvaluation()",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nssortdescriptor/allowevaluation()",
+      "area": "Foundation/NSSortDescriptor"
+    },
+    {
+      "name": "NSSortDescriptor.copy(with:)",
+      "kind": "method",
+      "declaration": "func copy(with zone: NSZone? = nil) -> Any",
+      "requirementOf": "NSCopying",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscopying/copy(with:)",
+      "area": "Foundation/NSSortDescriptor"
+    },
+    {
+      "name": "NSSortDescriptor.encode(with:)",
+      "kind": "method",
+      "declaration": "func encode(with coder: NSCoder)",
+      "requirementOf": "NSCoding",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoding/encode(with:)",
+      "area": "Foundation/NSSortDescriptor"
+    },
+    {
+      "name": "NSSortDescriptor.supportsSecureCoding",
+      "kind": "property",
+      "declaration": "class var supportsSecureCoding: Bool { get }",
+      "requirementOf": "NSSecureCoding",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nssecurecoding/supportssecurecoding",
+      "area": "Foundation/NSSortDescriptor"
+    },
+    {
+      "name": "NSArray.sortedArray(using:)",
+      "kind": "method",
+      "declaration": "func sortedArray(using sortDescriptors: [NSSortDescriptor]) -> [Any]",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsarray/sortedarray(using:)-82wi1",
+      "area": "Foundation/NSSortDescriptor"
+    },
+    {
+      "name": "NSMutableArray.sort(using:)",
+      "kind": "method",
+      "declaration": "func sort(using sortDescriptors: [NSSortDescriptor])",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutablearray/sort(using:)-4eh07",
+      "area": "Foundation/NSSortDescriptor"
+    },
+    {
+      "name": "NSSet.sortedArray(using:)",
+      "kind": "method",
+      "declaration": "func sortedArray(using sortDescriptors: [NSSortDescriptor]) -> [Any]",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsset/sortedarray(using:)",
+      "area": "Foundation/NSSortDescriptor"
+    },
+    {
+      "name": "NSOrderedSet.sortedArray(using:)",
+      "kind": "method",
+      "declaration": "func sortedArray(using sortDescriptors: [NSSortDescriptor]) -> [Any]",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsorderedset/sortedarray(using:)",
+      "area": "Foundation/NSSortDescriptor"
+    },
+    {
+      "name": "NSMutableOrderedSet.sort(using:)",
+      "kind": "method",
+      "declaration": "func sort(using sortDescriptors: [NSSortDescriptor])",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableorderedset/sort(using:)",
+      "area": "Foundation/NSSortDescriptor"
     }
   ]
 }
