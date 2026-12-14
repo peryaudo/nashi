@@ -47,8 +47,9 @@ not claim to match Darwin, so this memo takes nothing from it.
 
 ### Oracle coverage
 
-The area has probes awaiting their first oracle run. The documented behavior and the
-questions below carry no oracle results.
+The first simulator run recorded goldens for this area. The process-ending observation below
+comes from oracle request `001797287429849-cdb2d320`. The redirect-decline and task-cache
+repairs await a fresh run.
 
 Public probes exercise raw enum domains, configuration defaults and copies, task creation,
 enumeration and lifecycle, completion handlers, async transfers, delegate delivery, invalidation,
@@ -293,8 +294,8 @@ or run-loop wait and prints what it observed in the order observed.
 - U14 `finishTasksAndInvalidate()` with one task in flight: the order of the task's
   `didCompleteWithError` and the session's `didBecomeInvalidWithError`, and the error passed.
   `invalidateAndCancel()` with one task in flight: the same order, and the task's error code.
-  Making a task after invalidation is run in isolation: it either returns a task (record its
-  state and its completion error) or the process ends. The probe records which.
+  The simulator outcome for creating a task after invalidation is listed under
+  [Ended the process](#ended-the-process).
 - U15 `URLSession.shared.finishTasksAndInvalidate()` followed by a data task on `shared`: the
   task completes normally (S1).
 - U16 `ResponseDisposition`: `.cancel` gives the completion error code and final state.
@@ -325,7 +326,10 @@ or run-loop wait and prints what it observed in the order observed.
   after the call returns. The probe never prints paths.
 - U23 Redirects: the protocol calls `wasRedirectedTo` with a 302 `HTTPURLResponse`. Record whether
   `willPerformHTTPRedirection` is called. Passing the new request versus nil changes what is
-  delivered: record the final `response` status, `currentRequest.url` and `originalRequest.url`.
+  delivered. The follow probe records the final status and both request paths. In the decline
+  case, the fixture sent only a redirect notification and the completion callback did not arrive
+  within the probe's wait. The repair records the redirect decision callback and request paths,
+  then explicitly invalidates the session for cleanup.
 - U24 `getTasksWithCompletionHandler` and `getAllTasks`: the count with a created, never resumed
   task, with a running task, and after its completion.
 - U25 Initial values of a new task: `taskDescription`, `priority`, `earliestBeginDate`,
@@ -336,11 +340,15 @@ or run-loop wait and prints what it observed in the order observed.
 - U27 `description` of a session, a configuration and a task. The format is not documented. The
   probe records only whether it begins with `<` and contains the class name.
 
-### Bounding probes for process-ending cases
+### Ended the process
 
-U2, U14 and U26 may end the process. Each such case is in its own probe that prints a marker
-before the call, so the golden decides between "returned" and "ended". No crash has been
-recorded yet.
+- U14. On the pinned simulator, calling `dataTask(with:completionHandler:)` on a configured
+  `URLSession` after `invalidateAndCancel()` and delivery of its invalidation callback raised
+  an uncaught `NSGenericException`. The input was a custom-scheme fixture URL and a completion
+  handler. Create tasks only while the configured session accepts new tasks, before invalidation.
+  The boundary probe creates a suspended task immediately before invalidating the session. The
+  existing shared-session probe creates and runs a task after calling the same invalidation method
+  on `URLSession.shared`.
 
 ## Not probed
 

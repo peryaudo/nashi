@@ -74,15 +74,22 @@ func probe_Foundation_URLSession_task_cache_overloads(_ r: Recorder) {
     let task = session.dataTask(with: request)
     let response = URLResponse(url: url, mimeType: "text/plain", expectedContentLength: 3, textEncodingName: nil)
     let cached = CachedURLResponse(response: response, data: Data("abc".utf8), userInfo: nil, storagePolicy: .allowedInMemoryOnly)
-    cache.storeCachedResponse(cached, for: task)
-    r.record("taskLookup", cache.cachedResponse(for: task).map { String(decoding: $0.data, as: UTF8.self) })
-    r.record("requestLookup", cache.cachedResponse(for: request).map { String(decoding: $0.data, as: UTF8.self) })
     let complete = DispatchSemaphore(value: 0)
-    cache.getCachedResponse(for: task) { result in
-        r.record("callbackLookup", result.map { String(decoding: $0.data, as: UTF8.self) })
-        complete.signal()
+    Task.detached {
+        defer { complete.signal() }
+        cache.storeCachedResponse(cached, for: task)
+        let taskLookup = await cache.cachedResponse(for: task)
+        r.record("taskLookup", taskLookup.map { String(decoding: $0.data, as: UTF8.self) })
+        r.record("requestLookup", cache.cachedResponse(for: request).map { String(decoding: $0.data, as: UTF8.self) })
+        let callbackBody: String? = await withCheckedContinuation { continuation in
+            cache.getCachedResponse(for: task) { result in
+                continuation.resume(returning: result.map { String(decoding: $0.data, as: UTF8.self) })
+            }
+        }
+        r.record("callbackLookup", callbackBody)
+        cache.removeCachedResponse(for: task)
+        let remaining = await cache.cachedResponse(for: task)
+        r.record("remains", remaining != nil)
     }
     waitFor(complete)
-    cache.removeCachedResponse(for: task)
-    r.record("remains", cache.cachedResponse(for: task) != nil)
 }
