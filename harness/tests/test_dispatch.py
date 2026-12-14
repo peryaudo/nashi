@@ -4605,7 +4605,7 @@ class CommittedBacklogTest(Scratch):
             "runs": [{"item": "A/Ended", "flow": "fix", "alive": False, "minutes": 0,
                       "phase": "Review", "last": "t done", "ended_unrecorded": True}],
             "runnable": [ITEM], "held": {ITEM: "until released"}, "stuck": [],
-            "starved": True, "planner_decision": "paused",
+            "starved": True, "planner_decision": "paused", "planner_cause": None,
             "planner_inbox": 0, "planner_results": 0, "planner_batch_due": None,
             "planner_review_started": None, "planner_review_due": None, "planner_review_answer": None,
             "events": [], "flaky_tests": [], "flaky_probes": [],
@@ -4948,20 +4948,34 @@ class PlannerBatchTest(Scratch):
         self.now = time.time()
         self.queue({"from": "nightly", "forPlanner": {"status": "failed"}})
 
-        def assert_status(starved, decision):
+        def assert_status(starved, decision, cause=None):
             status = self.dispatch("status", "--json")
             self.assertEqual(status.returncode, 0, status.stderr)
             snapshot = json.loads(status.stdout)
-            self.assertEqual([(run["item"], run["alive"]) for run in snapshot["runs"]],
-                             [("Foundation/Worker", True)])
+            expected_runs = [("Foundation/Worker", True)]
+            if decision == "running":
+                expected_runs.append(("backlog", True))
+            self.assertCountEqual([(run["item"], run["alive"]) for run in snapshot["runs"]], expected_runs)
             self.assertEqual((snapshot["starved"], snapshot["planner_decision"]), (starved, decision))
+            self.assertEqual(snapshot["planner_cause"], cause)
+            self.assertNotIn("planner-started", [event["event"] for event in snapshot["events"]])
 
         assert_status(False, "waiting-for-batch")
         Path(self.root, "BACKLOG.md").write_text(self.stuck + "\n")
         self.commit_backlog()
         self.work = self.dispatcher.next_work()
         assert_status(True, "starved")
-        self.finish(self.assert_plan(self.plan(), "starved", results=self.loop.inbox()), 0)
+        meta = self.assert_plan(self.plan(), "starved", results=self.loop.inbox())
+        planner_meta = Path(self.dispatcher.RUNS, self.dispatcher.PLANNER, "meta.json")
+        write(planner_meta, json.dumps(dict(meta, pid=os.getpid())))
+        for _ in range(10):
+            self.dispatcher.event("item-started")
+        assert_status(True, "running", "starved")
+        status = self.dispatch("status")
+        self.assertEqual(status.returncode, 0, status.stderr)
+        self.assertIn("starved: yes   planner decision: running (starved)", status.stdout.splitlines())
+        planner_meta.unlink()
+        self.finish(meta, 0)
         assert_status(True, "nothing-new")
 
     def test_request_has_priority_over_due_results(self):

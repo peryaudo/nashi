@@ -28,7 +28,9 @@ without consulting the queue, processes or load itself.
 - `starved` is true when the runnable queue is empty or every runnable item
   is held until released. `planner_decision` gives the current scheduling
   reason. It is `running`, `paused`, `held`, `waiting-for-batch`,
-  `nothing-new`, or a start cause listed below.
+  `nothing-new`, or a start cause listed below. `planner_cause` is the
+  running planner's recorded start cause, or null when no live planner
+  has a recorded cause. Text status shows it in parentheses after `running`.
 - `planner_review_started` is the Unix timestamp of the last daily review
   start, or null before the first review. `planner_review_due` is the Unix
   timestamp of the next review deadline, or null before the first planning

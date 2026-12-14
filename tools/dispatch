@@ -1021,8 +1021,9 @@ def status(as_json):
     control = read_json(path("control.json"), {})
     memory = read_json(path("memory.json"), {})
     now = time.time()
+    found = runs()
     running = []
-    for slug, run in runs().items():
+    for run in found.values():
         last = phase = ""
         try:
             with open(os.path.join(run["dir"], "log")) as f:
@@ -1068,8 +1069,11 @@ def status(as_json):
     review_due = planner_review_due(memory)
     holds = memory.get("hold", {})
     starved = work_starved(work, holds)
-    if any(run["flow"] == PLANNER and run["alive"] for run in running):
+    planner = found.get(PLANNER)
+    cause = None
+    if planner and planner["alive"]:
         decision = "running"
+        cause = planner["meta"].get("cause")
     elif d["paused"]:
         decision = "paused"
     elif holds.get(PLANNER, 0) > now:
@@ -1086,6 +1090,7 @@ def status(as_json):
         "stuck": [line[:240] for line in work["stuck"]],
         "starved": starved,
         "planner_decision": decision,
+        "planner_cause": cause,
         "planner_inbox": len(inbox),
         "planner_results": len(results),
         "planner_batch_due": due,
@@ -1111,7 +1116,8 @@ def status(as_json):
     print("runnable: %s" % (", ".join(answer["runnable"]) or "none"))
     if answer["held"]:
         print("held: %s" % ", ".join("%s (%s)" % pair for pair in answer["held"].items()))
-    print("starved: %s   planner decision: %s" % ("yes" if starved else "no", decision))
+    print("starved: %s   planner decision: %s%s" %
+          ("yes" if starved else "no", decision, f" ({cause})" if cause else ""))
     print("stuck: %d   planner inbox: %d" % (len(answer["stuck"]), answer["planner_inbox"]))
     due_text = "now" if due is not None and due <= now else status_time(due)
     print("planner results: %d   batch due: %s" % (len(results), due_text))
