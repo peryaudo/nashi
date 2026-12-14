@@ -247,15 +247,19 @@ No golden exists yet for this area; nothing is stated here.
 
 ## Ended the process
 
-Oracle run `001797250903076-41ce4a65` ended during `String(localized: resource)`
-after constructing a `LocalizedStringResource` with key `nashi.fixture.absent`, default
-value `D`, no table, locale `en`, and bundle description `.atURL(URL(string: "about:blank")!)`.
-The diagnostic says the supplied bundle URL was not a file URL. The precondition for
-resolving a resource with an `.atURL` bundle description is that the URL be a file URL.
+Oracle run `001797250903076-41ce4a65` ended in a probe that constructed and resolved
+a `LocalizedStringResource` with key `nashi.fixture.absent`, default value `D`, no table,
+locale `en`, and bundle description `.atURL(URL(string: "about:blank")!)`. The follow-up
+run `001797250995209-3b401056` also ended when the probe constructed the same resource and
+read its `bundle` property. Both runs reported that the supplied bundle URL was not a
+file URL. The runs do not isolate whether construction or reading `bundle` triggers the
+failure. The observed precondition for constructing and inspecting a resource with an
+`.atURL` bundle description is that the URL be a file URL.
 
-The bounding probe stops after construction and checks whether the resource retains the
-same URL. The existing file-URL probes resolve resources using a fixture bundle and
-a missing directory.
+The bounding probe constructs the `BundleDescription` alone and checks its associated
+URL. A nearby probe constructs a resource with a file URL and reads back its bundle
+description. The existing file-URL probes resolve resources using a fixture bundle
+and a missing directory.
 
 ## Not probed
 
