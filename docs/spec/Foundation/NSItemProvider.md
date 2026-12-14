@@ -534,10 +534,13 @@ recorded for the oracle's configured locale.
 
 Apple’s documentation for the string-based APIs describes registry lookups without
 defining a closed list of extensions, reverse mappings or ancestry pairs
-[InitURL][Has][HasRep][Can]. The simulator has not confirmed the registration order for
-`a.jpg`, `a.html` or `a.pdf`, or the result of querying `public.html` or `public.rtf`
-against `public.text` and `public.url` against `public.data`. Those observations
-would settle the named inputs. The open registry domain still needs a declaration source.
+[InitURL][Has][HasRep][Can]. The public probe `contents_identifiers_declared_extensions`
+records the complete ordered registration lists for `a.jpg`, `a.jpeg`, `a.htm`, `a.html`,
+`a.pdf` and `a.rtf`. The public probes `item_conformance_declared_types` and
+`open_in_place_conformance_declared_types` each ask whether `public.html` and `public.rtf`
+conform to `public.text`, and whether `public.url` conforms to `public.data`. Each query
+uses a fresh provider with a single representation. Simulator answers for these probes
+are pending. The open registry domain still needs a declaration source.
 The activity probe establishes the binary plist signature and public round trip. It does not
 establish the plist schema or cross-platform interchange. The attributed-string payload
 signature alone does not establish its archive schema.
