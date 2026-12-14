@@ -360,6 +360,8 @@ Probe names below are under `Foundation/URLSession`.
   empty defaults described in C2. These probes record the names `_NSURLHTTPProtocol`,
   `_NSURLDataProtocol`, `_NSURLFTPProtocol`, `_NSURLFileProtocol` and `NSAboutURLProtocol`.
   The target carries their class identities in configuration while loading through custom protocols.
+  `configuration_ephemeral_cache_capacities` records an initial memory capacity of 512,000 bytes
+  and a disk capacity of zero for the private ephemeral cache.
 - U5. `configuration_default_identity`, `configuration_ephemeral_identity`,
   `configuration_copy`, `configuration_mutable_copy`, `session_configuration_copy` and
   `copy_identity` record independent configuration objects and identity copies of session and
@@ -486,11 +488,7 @@ informational responses and challenges have compile coverage where applicable. T
 suite exercises background configuration without starting a background session. Starting
 a background transfer on the target reaches `nashiUnimplemented`.
 
-`configuration_ephemeral` records the presence of a private cache. It does not read
-`memoryCapacity` or `diskCapacity`. The target keeps the cache in memory and leaves its
-initial capacity values unimplemented. To establish them, read both capacities on the
-cache of a fresh ephemeral configuration before mutation. Nonempty
-resume data still has no runtime observation. A localized cancellation description depends
+Nonempty resume data still has no runtime observation. A localized cancellation description depends
 on process language and the probes record only its key.
 
 ### Authentication challenge fixture
