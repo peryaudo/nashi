@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONSerialization/compile_jsonObject_with_options",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0ef8a57c653ad032a2cd6ea7bf0b4e97252ecc3e3f47894b539ac26aad5f6872"
+}

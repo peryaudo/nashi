@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONSerialization/compile_ReadingOptions_init_rawValue",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1426049576b2208d4521d54c3accbbce58613d2cf3a98da05117aeff992a4111"
+}

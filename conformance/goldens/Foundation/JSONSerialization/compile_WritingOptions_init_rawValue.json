@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONSerialization/compile_WritingOptions_init_rawValue",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7b05cf3bff9a355077605cc2c59dea92ed6c862414b4bbe905ef872326978b77"
+}

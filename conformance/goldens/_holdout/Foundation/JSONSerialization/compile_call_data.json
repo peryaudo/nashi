@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONSerialization/compile_call_data",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "149826aeeee93b679a0fc6361cb898b364a96ebee3f75d24c91c03671d7cdf51"
+}
