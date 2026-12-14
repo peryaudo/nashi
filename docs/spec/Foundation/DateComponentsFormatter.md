@@ -224,22 +224,30 @@ the four-unit lists in French, German and Japanese. The implementation uses the 
 data (ADR-0041) for numbers, spell-out, unit patterns and list joining, with duration-specific
 adjustments where the recorded output differs.
 
-## Open items not yet written up
-
-The answers of this table are not in the table above yet; their public goldens
-are the record. The middle column says what in the recorded values
-tells the open answers apart.
-
-| Item | What tells the answers apart | Public probes |
+| Item | Recorded behavior | Public probes |
 |---|---|---|
-| U24, collapse thresholds | Every text over a whole range, one second or one unit apart: the inputs where the text changes from the two-unit form to the single-unit form and back are the thresholds, for leading values of one, two and ten. `hour_second` leaves minutes out; `components` uses the `DateComponents` overload. | `collapses_sweep_minute_second`, `collapses_sweep_minute_second_ten`, `collapses_sweep_hour_minute`, `collapses_sweep_day_hour`, `collapses_sweep_month_day`, `collapses_sweep_hour_second`, `collapses_sweep_year_month`, `collapses_sweep_components_minute_second` |
-| U25, omitted against zero components | The same amount with the trailing, leading or all smaller fields omitted and set to 0: equal texts mean omission is zero, different ones that the implicit mask follows the fields given. The gap cases set hour and second and either set the minute to 0 or use another style; the positional form without the minute ends the process (below). | `positional_implicit_omitted_second`, `positional_implicit_omitted_minute`, `positional_implicit_omitted_leading`, `positional_implicit_gap_minute_zero`, `abbreviated_implicit_gap_components`, `positional_explicit_omitted_second`, `abbreviated_implicit_omitted_zero`, `pad_implicit_omitted_zero`, `pad_positional_omitted_zero` |
-| U26, phrase wording and calendar locale | Calendar locales whose language is not the host process's: an English wrapper follows the process, a translated one the calendar. The three overloads, an unset calendar locale, and a components calendar with a third locale are separate. | `phrases_overloads_fr_FR`, `phrases_overloads_ar_SA`, `phrases_overloads_zh_Hans_CN`, `phrases_calendar_locale_unset`, `phrases_components_calendar_locale` |
-| U28, far out-of-range input | Nil, a text (exact, clamped or wrapped digits), or the end of the process. | `interval_large_1e12`, `interval_large_negative_1e12`, `interval_large_1e18`, `interval_greatest_finite`, `fromTo_distant_past_future`, `components_large_seconds`, `components_large_years` |
-| U30, keyed archive contents | The key names of the formatter's own archived object and the property list element of each value (an object value is only named a reference), for default and configured instances. They decide whether an archive of one platform can be read on the other. | `archive_keys_defaults`, `archive_keys_configured` |
+| U24 | With a leading value of one, minute/second and hour/minute collapse at remainders 0–5 and 55–59. A gapped hour/second mask collapses at 0–5 and 55–60. Day/hour collapses at 0–2 and 22–23. From the default reference date, month/day collapses at remainders 1–3 and 27, and year/month collapses at 1–2. Exact months and years in those sweeps keep their unit names. The sweeps record no collapses with leading values of two or ten. | `collapses_sweep_minute_second`, `collapses_sweep_minute_second_ten`, `collapses_sweep_hour_minute`, `collapses_sweep_day_hour`, `collapses_sweep_month_day`, `collapses_sweep_hour_second`, `collapses_sweep_year_month`, `collapses_sweep_components_minute_second` |
+| U25 | With the implicit mask, explicitly setting a trailing field to zero adds that field in positional and padded output. Setting a leading hour to zero leaves the default positional output unchanged. An explicit mask already containing seconds produces the same positional text for omitted and zero seconds. An implicit hour/second gap formats with labels in abbreviated style. Setting the missing minute to zero produces a positional clock. | `positional_implicit_omitted_second`, `positional_implicit_omitted_minute`, `positional_implicit_omitted_leading`, `positional_implicit_gap_minute_zero`, `abbreviated_implicit_gap_components`, `positional_explicit_omitted_second`, `abbreviated_implicit_omitted_zero`, `pad_implicit_omitted_zero`, `pad_positional_omitted_zero` |
+| U26 | The interval, date-pair and components overloads use English wrappers with French, Arabic and Chinese unit text. Arabic text is enclosed by U+2068 and U+2069. A calendar without a locale produces English unit text in this run. The components' German calendar supplies the unit text when the formatter's calendar is Japanese. | `phrases_overloads_fr_FR`, `phrases_overloads_ar_SA`, `phrases_overloads_zh_Hans_CN`, `phrases_calendar_locale_unset`, `phrases_components_calendar_locale` |
+| U28 | The interval 10¹² seconds produces `31,688y 8mo 26d 1h 46m 40s`. Its negative produces `-6,712y 11mo 30d 12h`. With days and hours allowed, 10¹⁸ seconds gives `184,342,309d`, the greatest finite positive value gives `0h`, and its negative gives `-2,451,910d 12h`. Distant past to distant future gives `4,000y`. Large second and year components produce `11,574,074d 1h 46m 40s` and `504,712y 1mo` respectively. | `interval_large_1e12`, `interval_large_negative_1e12`, `interval_large_1e18`, `interval_greatest_finite`, `interval_negative_greatest_finite`, `fromTo_distant_past_future`, `components_large_seconds`, `components_large_years` |
+| U30 | The default keyed object has the integer keys `NS.allowedUnits` and `NS.unitsStyle` and a reference at `NS.calendar`. The configured archive also has integer keys for `NS.maximumUnitCount` and `NS.zeroFormattingBehavior` and separate Boolean keys prefixed with `NS.` for the four flags. | `archive_keys_defaults`, `archive_keys_configured` |
 
 ## Not probed
 
+- Collapse sweeps at other reference dates and calendars, such as a February start for
+  month/day with remainders 0–30, Hebrew year/month in a leap year, and day/hour across a
+  DST change. Sweep skipped combinations such as year/day and month/hour, and more than
+  two active units, to separate rules based on the lower field from calendar ratios.
+- Positive interval endpoints around the largest finite ICU millisecond value and
+  out-of-range date pairs. A sweep around `Double.greatestFiniteMagnitude / 1000` with
+  day/hour output would distinguish a conversion overflow from a calendar limit.
+- Mixed oversized civil offsets with opposing signs. Try year and month values outside
+  Int32 in both directions, alone and together, with nearby values on each side.
+- Phrase wrapping in additional right-to-left languages, such as Hebrew and Persian,
+  with and without each flag. Vary the components' calendar identifier as well as its
+  locale to distinguish which calendar supplies duration arithmetic.
+- Archive keys for a nil calendar, an empty behavior, a negative count or one enabled
+  flag at a time, and decoding archives across platforms.
 - A process locale that differs from the calendar's by a chosen language: the process language
   is fixed when the oracle host is launched, a probe has no public call that changes it for
   itself alone, and changing the stored language defaults would leak into other probes (R20,

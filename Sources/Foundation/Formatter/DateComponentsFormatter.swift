@@ -33,7 +33,11 @@ open class DateComponentsFormatter: Formatter, @unchecked Sendable {
     open var includesApproximationPhrase = false
     open var includesTimeRemainingPhrase = false
     open var maximumUnitCount = 0
-    open var unitsStyle: UnitsStyle = .positional
+    open var unitsStyle: UnitsStyle = .positional {
+        didSet {
+            precondition(Self.isSupported(unitsStyle), "Unsupported duration units style")
+        }
+    }
     open var zeroFormattingBehavior: ZeroFormattingBehavior = .default
     open var formattingContext: Formatter.Context = .unknown
     open var referenceDate: Date?
@@ -43,36 +47,39 @@ open class DateComponentsFormatter: Formatter, @unchecked Sendable {
     public required init?(coder: NSCoder) {
         super.init()
         guard coder.allowsKeyedCoding,
-              let style = UnitsStyle(rawValue: coder.decodeInteger(forKey: "unitsStyle"))
+              let style = UnitsStyle(rawValue: coder.decodeInteger(forKey: "NS.unitsStyle")),
+              Self.isSupported(style)
         else { return nil }
-        let units = NSCalendar.Unit(rawValue: UInt(bitPattern: coder.decodeInteger(forKey: "allowedUnits")))
+        let units = NSCalendar.Unit(rawValue: UInt(bitPattern: coder.decodeInteger(forKey: "NS.allowedUnits")))
         guard units.isSubset(of: Self.allUnits) else { return nil }
         allowedUnits = units
         unitsStyle = style
-        zeroFormattingBehavior = .init(rawValue: UInt(bitPattern: coder.decodeInteger(forKey: "zeroFormattingBehavior")))
-        maximumUnitCount = coder.decodeInteger(forKey: "maximumUnitCount")
-        let options = ArchiveOptions(rawValue: coder.decodeInteger(forKey: "options"))
-        allowsFractionalUnits = options.contains(.fractional)
-        collapsesLargestUnit = options.contains(.collapse)
-        includesApproximationPhrase = options.contains(.approximation)
-        includesTimeRemainingPhrase = options.contains(.remaining)
-        calendar = coder.decodeObject(of: NSCalendar.self, forKey: "calendar")?.value
+        zeroFormattingBehavior = .init(rawValue: UInt(bitPattern: coder.decodeInteger(forKey: "NS.zeroFormattingBehavior")))
+        maximumUnitCount = coder.decodeInteger(forKey: "NS.maximumUnitCount")
+        allowsFractionalUnits = coder.decodeBool(forKey: "NS.allowsFractionalUnits")
+        collapsesLargestUnit = coder.decodeBool(forKey: "NS.collapsesLargestUnit")
+        includesApproximationPhrase = coder.decodeBool(forKey: "NS.includesApproximationPhrase")
+        includesTimeRemainingPhrase = coder.decodeBool(forKey: "NS.includesTimeRemainingPhrase")
+        if coder.containsValue(forKey: "NS.calendar") {
+            calendar = coder.decodeObject(of: NSCalendar.self, forKey: "NS.calendar")?.value
+        } else {
+            calendar = nil
+        }
     }
 
     open override func encode(with coder: NSCoder) {
         precondition(coder.allowsKeyedCoding)
-        coder.encode(unitsStyle.rawValue, forKey: "unitsStyle")
-        coder.encode(Int(bitPattern: allowedUnits.rawValue), forKey: "allowedUnits")
-        let zeroBehavior = zeroFormattingBehavior == .default ? [] : zeroFormattingBehavior
-        coder.encode(Int(bitPattern: zeroBehavior.rawValue), forKey: "zeroFormattingBehavior")
-        coder.encode(maximumUnitCount, forKey: "maximumUnitCount")
-        var options: ArchiveOptions = []
-        if allowsFractionalUnits { options.insert(.fractional) }
-        if collapsesLargestUnit { options.insert(.collapse) }
-        if includesApproximationPhrase { options.insert(.approximation) }
-        if includesTimeRemainingPhrase { options.insert(.remaining) }
-        coder.encode(options.rawValue, forKey: "options")
-        coder.encode(calendar.map(NSCalendar.init), forKey: "calendar")
+        coder.encode(unitsStyle.rawValue, forKey: "NS.unitsStyle")
+        coder.encode(Int(bitPattern: allowedUnits.rawValue), forKey: "NS.allowedUnits")
+        if zeroFormattingBehavior != .default && !zeroFormattingBehavior.isEmpty {
+            coder.encode(Int(bitPattern: zeroFormattingBehavior.rawValue), forKey: "NS.zeroFormattingBehavior")
+        }
+        if maximumUnitCount != 0 { coder.encode(maximumUnitCount, forKey: "NS.maximumUnitCount") }
+        if allowsFractionalUnits { coder.encode(true, forKey: "NS.allowsFractionalUnits") }
+        if collapsesLargestUnit { coder.encode(true, forKey: "NS.collapsesLargestUnit") }
+        if includesApproximationPhrase { coder.encode(true, forKey: "NS.includesApproximationPhrase") }
+        if includesTimeRemainingPhrase { coder.encode(true, forKey: "NS.includesTimeRemainingPhrase") }
+        if let calendar { coder.encode(NSCalendar(calendar), forKey: "NS.calendar") }
     }
 
     open override func copy(with zone: NSZone? = nil) -> Any {
@@ -90,7 +97,7 @@ open class DateComponentsFormatter: Formatter, @unchecked Sendable {
     }
 
     open func string(from components: DateComponents) -> String? {
-        let calendar = durationCalendar
+        let calendar = components.calendar ?? durationCalendar
         let start = referenceDate ?? Self.epoch
         var components = components
         // Calendar arithmetic treats these as offsets. Subsecond components do
@@ -99,21 +106,31 @@ open class DateComponentsFormatter: Formatter, @unchecked Sendable {
         let additionalOffsets: [Calendar.Component] = [
             .era, .yearForWeekOfYear, .weekOfYear, .weekdayOrdinal, .dayOfYear, .weekday
         ]
-        let offsets = DurationUnit.allCases.map(\.component) + additionalOffsets
-        guard start.isValidForEnumeration,
-              offsets.allSatisfy({ field in
-                  components.value(for: field).map { Int32(exactly: $0) != nil } ?? true
-              }),
-              let end = calendar.date(byAdding: components, to: start)
-        else { return nil }
-        var smallest: DurationUnit?
-        if allowedUnits.isEmpty {
-            smallest = DurationUnit.allCases.last { components.value(for: $0.component) != nil }
-            if components.weekOfYear != nil { smallest = max(smallest ?? .week, .week) }
-            if components.weekday != nil { smallest = max(smallest ?? .day, .day) }
-            guard smallest != nil else { return nil }
+        let clockSeconds = Double(components.hour ?? 0) * 3600
+            + Double(components.minute ?? 0) * 60 + Double(components.second ?? 0)
+        var civil = components
+        civil.hour = nil
+        civil.minute = nil
+        civil.second = nil
+        for field in DurationUnit.allCases.filter({ $0 < .hour }).map(\.component) + additionalOffsets {
+            guard let offset = civil.value(for: field), Int32(exactly: offset) == nil else { continue }
+            let range = Date.validCalendarRange
+            let boundary = offset < 0 ? range.lowerBound : range.upperBound
+            guard let limit = calendar.dateComponents([field], from: start, to: boundary).value(for: field),
+                  Int32(exactly: limit) != nil
+            else { return nil }
+            // Move just outside the range so decomposition uses the calendar boundary.
+            civil.setValue(limit + (offset < 0 ? -1 : 1), for: field)
         }
-        return format(from: start, to: end, calendar: calendar, through: smallest ?? .second)
+        guard let base = calendar.date(byAdding: civil, to: start) else { return nil }
+        let end = base.addingTimeInterval(clockSeconds)
+        let units = DurationUnit.allCases.filter { unit in
+            if !allowedUnits.isEmpty { return allowedUnits.contains(unit.flag) }
+            if components.value(for: unit.component) != nil { return true }
+            return (unit == .week && components.weekOfYear != nil) || (unit == .day && components.weekday != nil)
+        }
+        guard !units.isEmpty else { return nil }
+        return format(from: start, to: end, calendar: calendar, units: units)
     }
 
     open override func string(for obj: Any?) -> String? {
@@ -128,9 +145,13 @@ open class DateComponentsFormatter: Formatter, @unchecked Sendable {
     }
 
     open func string(from ti: TimeInterval) -> String? {
-        guard ti.isFinite else { return nil }
+        precondition(ti.isFinite, "Expected a finite time interval")
         let start = referenceDate ?? Self.epoch
-        return format(from: start, to: start.addingTimeInterval(ti.rounded(.towardZero)), calendar: durationCalendar)
+        let end = start.addingTimeInterval(ti.rounded(.towardZero))
+        // A positive endpoint outside the finite ICU millisecond domain
+        // yields an empty duration. Calendar caps other out-of-range dates.
+        let endpoint = end.timeIntervalSince1970 * 1000 == .infinity ? start : end
+        return format(from: start, to: endpoint, calendar: durationCalendar)
     }
 
     open class func localizedString(from components: DateComponents, unitsStyle: UnitsStyle) -> String? {
@@ -144,13 +165,11 @@ open class DateComponentsFormatter: Formatter, @unchecked Sendable {
         false
     }
 
-    private struct ArchiveOptions: OptionSet {
-        let rawValue: Int
-
-        static let fractional = Self(rawValue: 1 << 0)
-        static let collapse = Self(rawValue: 1 << 1)
-        static let approximation = Self(rawValue: 1 << 2)
-        static let remaining = Self(rawValue: 1 << 3)
+    private static func isSupported(_ style: UnitsStyle) -> Bool {
+        switch style {
+        case .positional, .abbreviated, .short, .full, .spellOut, .brief: true
+        @unknown default: false
+        }
     }
 
     private static let epoch = Date(timeIntervalSinceReferenceDate: 0)
@@ -164,14 +183,28 @@ open class DateComponentsFormatter: Formatter, @unchecked Sendable {
         return calendar
     }
 
+    private static func shouldCollapse(_ leading: DurationUnit, with next: DurationAmount) -> Bool {
+        let remainder = next.value
+        switch (leading, next.unit) {
+        case (.year, .month): return (1...2).contains(remainder)
+        case (.month, .day): return (1...3).contains(remainder) || remainder >= 27
+        case (.day, .hour): return remainder < 3 || remainder >= 22
+        case (.hour, .minute), (.hour, .second), (.minute, .second):
+            return remainder < 6 || (55...60).contains(remainder)
+        default: return false
+        }
+    }
+
     private func format(from first: Date, to second: Date, calendar: Calendar,
-                        through lastUnit: DurationUnit = .second) -> String? {
-        guard first.isValidForEnumeration, second.isValidForEnumeration else { return nil }
+                        units selectedUnits: [DurationUnit]? = nil) -> String? {
+        let firstInterval = first.timeIntervalSinceReferenceDate
+        let secondInterval = second.timeIntervalSinceReferenceDate
+        guard firstInterval.isFinite, secondInterval.isFinite else { return nil }
         let negative = second < first
-        let start = min(first, second)
-        let end = max(first, second)
-        var units = DurationUnit.allCases.filter {
-            allowedUnits.isEmpty ? $0 <= lastUnit : allowedUnits.contains($0.flag)
+        let start = min(first, second).capped
+        let end = max(first, second).capped
+        var units = selectedUnits ?? DurationUnit.allCases.filter {
+            allowedUnits.isEmpty || allowedUnits.contains($0.flag)
         }
         let style = unitsStyle
         if style == .positional {
@@ -184,24 +217,13 @@ open class DateComponentsFormatter: Formatter, @unchecked Sendable {
         }
         var values = amounts(units, through: end)
 
-        // Collapse a single leading unit near either end of the next unit's
-        // range. The exact transitions still need oracle coverage.
         if collapsesLargestUnit,
            let leading = values.firstIndex(where: { $0.value != 0 }),
            leading + 1 < values.count, values[leading].value == 1,
-           values[leading].unit >= .day {
-            let smaller = values[leading + 1].unit
+           Self.shouldCollapse(values[leading].unit, with: values[leading + 1]) {
             let collapsed = amounts(Array(units.dropFirst(leading + 1)), through: end)
-            let one = calendar.date(byAdding: values[leading].unit.component, value: 1, to: start)
-            if let one {
-                let scale = calendar.dateComponents([smaller.component], from: start, to: one)
-                    .value(for: smaller.component) ?? 0
-                let remainder = values[leading + 1].value
-                if scale > 0 && (Double(remainder) < Double(scale) * 0.1 || Double(remainder) > Double(scale) * 0.9) {
-                    units.remove(at: leading)
-                    values.replaceSubrange(leading..., with: collapsed)
-                }
-            }
+            units.remove(at: leading)
+            values.replaceSubrange(leading..., with: collapsed)
         }
 
         let flags = zeroFormattingBehavior
@@ -249,6 +271,9 @@ open class DateComponentsFormatter: Formatter, @unchecked Sendable {
         let phrases = includesApproximationPhrase || includesTimeRemainingPhrase
         let renderer = DurationText(locale: locale, style: phrases && style == .positional ? .abbreviated : style)
         guard var text = renderer.render(displayed, pad: flags.contains(.pad), negative: negative) else { return nil }
+        if phrases && locale.language.characterDirection == .rightToLeft {
+            text = "\u{2068}" + text + "\u{2069}"
+        }
         if includesApproximationPhrase { text = "About " + text }
         if includesTimeRemainingPhrase { text += " remaining" }
         return text
