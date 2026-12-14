@@ -274,11 +274,17 @@ in this area.
 
 ## Not probed
 
-- U3: Sweep disk capacities between 1,024 and 10 MiB and repeat small assignments from a
-  nonzero capacity to determine normalization. The implementation retains nonnegative byte
+- U3: For each initializer, record the capacity read back for 1 byte, 64 KiB, 256 KiB,
+  512 KiB, 1 MiB and 2 MiB, then narrow any transition with adjacent values. For the setter,
+  start independent caches at zero and 10 MiB, apply the same inputs and also -1, and record
+  capacity immediately before and after each assignment. This distinguishes ignoring a small
+  assignment from resetting the capacity to zero. The implementation retains nonnegative byte
   counts and uses the observed initialization default for negative capacities.
-- U12: Measure the debit for removal across multiple payload lengths with fixed metadata,
-  then vary URL, headers and user info independently. The implementation debits the data length.
+- U12: With the metadata from `remove_one`, repeat removal with selected payloads of 0,
+  1, 200 and 1,000 bytes, holding the other entry fixed at 200 bytes. Then hold the payload
+  fixed and vary URL length, headers and user info independently. Record memory usage
+  immediately before and after each removal and verify both lookups. This distinguishes a
+  fixed debit from payload and metadata costs. The implementation debits the data length.
 - Compare consecutive inserts whose total size exceeds capacity, replacement with a larger
   response and lookups before subsequent inserts to determine eviction. The implementation
   rejects inserts that exceed the remaining budget.
