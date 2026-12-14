@@ -692,15 +692,6 @@ Left open under PROMPT.md §4.4 (a process item is queued only when a judge is w
 - 2026-12-14 `Foundation/AttributedString` (spec): `NSRange.init(_:in:)` from a range of `AttributedString.Index` has no documentation page (only swift-foundation's framework build declares it), so it has no `api-docs` entry, no declaration and no probe.
 - `Foundation/AttributedString`: `u1_string_description_all_types` and `u1_string_description_multiple_keys` were discarded after their oracle runs disagreed. The public replacements, `u1_description_lines_five_keys` and `u1_description_lines_two_keys`, compare the description lines without assuming attribute order.
 
-## Foundation/CharacterSet
-
-- 2026-12-14 `UTF32Char`, the parameter type of `NSCharacterSet.longCharacterIsMember(_:)`, has no documentation page (`foundation/utf32char`, `kernel/utf32char` and `corefoundation/utf32char` answered 404), so it is not declared (R6). The method is declared with `UInt32`, so a client that spells the type `UTF32Char` does not compile.
-- 2026-12-14 `NSCharacterSet.init(charactersInString:)` is documented and the simulator compiler diagnoses it as obsoleted in Swift 3. The supported spelling is `init(charactersIn:)` (`docs/spec/Foundation/CharacterSet.md` Q16).
-- 2026-12-14 The simulator compiler rejects `NSMutableCharacterSet` instance `Sendable` conformance. The metatype compiles as `SendableMetatype` (`docs/spec/Foundation/CharacterSet.md` D15).
-- 2026-12-14 `Foundation/NSPredicate`: `comparison_all`, `comparison_any`,
-  `comparison_case`, and `comparison_direct` report a nonnil `customSelector` for
-  built-in comparisons. The public records omit its identity, and the documented
-  nil behavior remains in use for comparisons created without a selector.
 - 2026-12-14 `Foundation/NSPredicate`:
   `UTI-CONFORMS-TO` between two different identifiers needs the hierarchy of
   uniform type identifiers, which this area does not carry (ADR-0211); it is
@@ -708,8 +699,14 @@ Left open under PROMPT.md §4.4 (a process item is queued only when a judge is w
   area supplies it. The public probes that evaluate such a pair stay failing,
   unskipped and unedited: `parser_uti_conforms` and
   `evaluate_uti_conformance_direction`.
-  The focused target judge reported `public 520/522 PASS (2 TRAP)`, with both traps
+  The focused target judge reported `public 541/543 PASS (2 TRAP)`, with both traps
   reporting `NSPredicate.UTI-CONFORMS-TO`.
-  `format_block` is quarantined because three oracle runs disagreed.
+  `format_block` was discarded after three oracle runs disagreed.
   The raw-value types preserve unrecognized words with frozen Swift structs.
   Client switches over those types require a default branch.
+
+## Foundation/CharacterSet
+
+- 2026-12-14 `UTF32Char`, the parameter type of `NSCharacterSet.longCharacterIsMember(_:)`, has no documentation page (`foundation/utf32char`, `kernel/utf32char` and `corefoundation/utf32char` answered 404), so it is not declared (R6). The method is declared with `UInt32`, so a client that spells the type `UTF32Char` does not compile.
+- 2026-12-14 `NSCharacterSet.init(charactersInString:)` is documented and the simulator compiler diagnoses it as obsoleted in Swift 3. The supported spelling is `init(charactersIn:)` (`docs/spec/Foundation/CharacterSet.md` Q16).
+- 2026-12-14 The simulator compiler rejects `NSMutableCharacterSet` instance `Sendable` conformance. The metatype compiles as `SendableMetatype` (`docs/spec/Foundation/CharacterSet.md` D15).

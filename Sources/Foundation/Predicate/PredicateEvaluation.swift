@@ -46,10 +46,10 @@ private func predicateOrder(_ left: Any, _ right: Any, _ options: NSComparisonPr
         return (a as NSString).compare(b, options: predicateStringOptions(options))
     }
     if let a = left as? NSNumber, let b = right as? NSNumber {
-        // Predicate ordering places NaN above negative infinity (memo E1).
+        // Predicate ordering places NaN between negative numbers and zero (memo E1).
         let (lhs, rhs) = (a.doubleValue, b.doubleValue)
-        if lhs.isNaN && rhs == -.infinity { return .orderedDescending }
-        if lhs == -.infinity && rhs.isNaN { return .orderedAscending }
+        if lhs.isNaN && rhs < 0 { return .orderedDescending }
+        if lhs < 0 && rhs.isNaN { return .orderedAscending }
         return a.compare(b)
     }
     if let a = left as? Date, let b = right as? Date {
@@ -257,6 +257,14 @@ internal func evaluatePredicateFunction(_ name: String, _ values: [Any?]) -> Any
     }
     func integer(_ index: Int) -> Int64 { number(values[index]).int64Value }
     func real(_ index: Int) -> Double { number(values[index]).doubleValue }
+    func arithmetic(_ integral: (Int64, Int64) -> Int64,
+                    _ floating: (Double, Double) -> Double) -> NSNumber {
+        let left = number(values[0]), right = number(values[1])
+        if case let .integer(a) = left.contents, case let .integer(b) = right.contents {
+            return NSNumber(value: integral(a, b))
+        }
+        return NSNumber(value: floating(left.doubleValue, right.doubleValue))
+    }
     switch name {
     case "now": return NSDate(timeIntervalSinceReferenceDate: RunLoopClock.now().seconds)
     case "random": return NSNumber(value: Double.random(in: 0..<1))
@@ -275,22 +283,20 @@ internal func evaluatePredicateFunction(_ name: String, _ values: [Any?]) -> Any
         guard let entries = predicateElements(values[0]) else { preconditionFailure("Expression requires a collection") }
         if name == "count:" { return NSNumber(value: entries.count) }
         return predicateAggregate(name, entries.map { number($0).doubleValue })
-    case "add:to:": return NSNumber(value: real(0) + real(1))
-    case "from:subtract:": return NSNumber(value: real(0) - real(1))
-    case "multiply:by:": return NSNumber(value: real(0) * real(1))
+    case "add:to:": return arithmetic(&+, +)
+    case "from:subtract:": return arithmetic(&-, -)
+    case "multiply:by:": return arithmetic(&*, *)
     case "divide:by:":
         let a = number(values[0]), b = number(values[1])
         if case .integer = a.contents, case .integer = b.contents {
             let left = a.int64Value, right = b.int64Value
             if right == 0 { return NSNumber(value: 0) }
-            if left == Int64.min, right == -1 { return NSNumber(value: UInt64(Int64.max) + 1) }
-            return NSNumber(value: left / right)
+            return NSNumber(value: left.dividedReportingOverflow(by: right).partialValue)
         }
         return NSNumber(value: a.doubleValue / b.doubleValue)
     case "modulus:by:":
         let left = integer(0), right = integer(1)
-        precondition(right != 0, "Modulo divisor must be nonzero")
-        return NSNumber(value: right == -1 ? 0 : left % right)
+        return NSNumber(value: right == 0 || right == -1 ? 0 : left % right)
     case "raise:toPower:": return NSNumber(value: pow(real(0), real(1)))
     case "sqrt:": return NSNumber(value: sqrt(real(0)))
     case "log:": return NSNumber(value: log10(real(0)))
@@ -303,8 +309,8 @@ internal func evaluatePredicateFunction(_ name: String, _ values: [Any?]) -> Any
     case "bitwiseAnd:with:": return NSNumber(value: integer(0) & integer(1))
     case "bitwiseOr:with:": return NSNumber(value: integer(0) | integer(1))
     case "bitwiseXor:with:": return NSNumber(value: integer(0) ^ integer(1))
-    case "leftshift:by:": return NSNumber(value: integer(0) << integer(1))
-    case "rightshift:by:": return NSNumber(value: integer(0) >> integer(1))
+    case "leftshift:by:": return NSNumber(value: integer(0) &<< integer(1))
+    case "rightshift:by:": return NSNumber(value: integer(0) &>> integer(1))
     case "onesComplement:": return NSNumber(value: ~integer(0))
     default: preconditionFailure("Unknown predicate function")
     }

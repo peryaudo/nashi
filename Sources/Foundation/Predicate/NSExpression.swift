@@ -299,8 +299,12 @@ open class NSExpression: NSObject, NSCopying, NSSecureCoding {
             case "LAST": return elements.last
             case "SIZE": return elements.count
             default:
-                guard let index, let number = evaluate(index) as? NSNumber,
-                      let offset = Int(exactly: number.doubleValue), elements.indices.contains(offset) else { return nil }
+                guard let index, let number = evaluate(index) as? NSNumber else { return nil }
+                let position = number.doubleValue
+                guard position.isFinite, position.rounded(.towardZero) == position else { return nil }
+                guard let offset = Int(exactly: position), elements.indices.contains(offset) else {
+                    preconditionFailure("Expression array index out of range")
+                }
                 return elements[offset]
             }
         case let .assignment(name, expression):

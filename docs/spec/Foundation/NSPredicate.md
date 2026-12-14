@@ -368,8 +368,8 @@ No rule generates the rendering; each construct below is its own datum, recorded
   NaN, and NaN below positive infinity, in both operand directions. Each of the three values
   compares equal to itself only within this set.
   `number_nan_less_finite` and `number_nan_greater_finite` check both operand directions
-  against the most negative finite Double, −1, −0.5, zero, and 1. Together the two
-  operators distinguish strict ordering from an unordered pair.
+  against the most negative finite Double, −1, −0.5, zero, and 1. The oracle orders
+  NaN above all three negative operands and below zero and 1.
 - E2. Strings: `==`, `<`, `>` between `"a"`, `"B"`, `"b"`, `"é"`, `"e"`, with and without `[c]`,
   `[d]`, `[cd]`; case folding of `"ß"`/`"SS"`, `"İ"`/`"i"`, `"Σ"`/`"ς"`; precomposed `"é"`
   against decomposed `"e\u{301}"` with no option, `[d]` and `[n]`; `[n]` with mixed case.
@@ -393,13 +393,20 @@ No rule generates the rendering; each construct below is its own datum, recorded
   an array of dictionaries.
 - E10. Arithmetic: `a + 1 == 3`, `a / 0 == 0` (result or ended), `2 ** 10 == 1024`, `-a == -2`,
   integer vs floating division `7 / 2 == 3.5`.
-  The arithmetic boundary probes evaluate `divide:by:` with `Int64.min` and divisors
-  −2 and −1, and `modulus:by:` with `Int64.min` and −1 and with 7 and divisors
-  −1, 0, and 1. They also evaluate addition, subtraction, and multiplication with
-  exact integer results beyond 2^53 that a Double cannot represent, and both shifts
-  of 3 by 63, 64, and 65. Each call runs in a separate probe and records whether
-  evaluation returned and, for an NSNumber result, its string value and Objective-C
-  type encoding. The string preserves distinctions that converting to Double would erase.
+  The boundary probes all return an NSNumber encoded as `q`:
+  - `function_add_int64_overflow` records `Int64.min` for `Int64.max + 1`.
+    The `function_add_beyond_double_precision`, `function_subtract_beyond_double_precision`,
+    and `function_multiply_beyond_double_precision` probes record exact integer results
+    beyond 2^53 as strings.
+  - `function_divide_min_neg_two` and `function_divide_min_neg_one` record 4611686018427387904
+    and `Int64.min` respectively for division of `Int64.min`.
+  - `function_modulus_min_neg_one`, `function_modulus_neg_one`, `function_modulus_zero`,
+    and `function_modulus_one` record zero for the remainder of `Int64.min` by −1 and
+    of 7 by −1, 0, and 1.
+  - `function_leftshift_63`, `function_leftshift_64`, and `function_leftshift_65` record
+    `Int64.min`, 3, and 6 for left shifts of 3. `function_rightshift_63`,
+    `function_rightshift_64`, and `function_rightshift_65` record 0, 3, and 1 for
+    right shifts of 3. These results follow shift counts masked to six bits.
 - E11. Compounds: AND of none true, OR of none false (K1 confirmation), NOT of none (constructed
   with `init(type: .not, subpredicates: [])`: result or ended, [CL] ends), NOT of two (which one
   counts), short-circuit counted with block subpredicates (D11: does `false AND block` call the
@@ -640,15 +647,6 @@ from the crashing run. Recorder conversion errors are probe errors.
   - `parser_unquoted_star` used `let predicate = NSPredicate(format: "SELF like[c] %@*", argumentArray: ["a"])`.
   - `parser_whole_placeholder` used `let predicate = NSPredicate(format: "%@", argumentArray: [NSPredicate(value: true)])`.
 
-## Pending boundary observations
-
-- For S8, the repaired public probes record the expressions for the boxed
-  negative index and the index one past the end before evaluation. The public
-  and holdout sets both check index zero with different singleton inputs.
-- The public addition probe at `Int64.max + 1` records whether evaluation returns
-  and, if it does, the boxed value and numeric encoding. These records can
-  distinguish signed wraparound, saturation, and a wider representation.
-
 ## Not probed
 
 - The block format probe was discarded after three disagreeing oracle runs.
@@ -656,7 +654,10 @@ from the crashing run. Recorder conversion errors are probe errors.
 - The repaired inputs record valid calls, while the original process-ending inputs remain
   documented above. The negative compile results for plain `Sendable` on the two predicate
   subclasses and for the `forBlock:` spelling still need compile-failure measurements.
-- Other numeric overflow and indexing bounds, including FIRST and LAST on empty arrays, remain open.
+- For E10, record the returned value and numeric encoding for `Int64.min - 1`,
+  `Int64.max * 2`, arithmetic mixing `UInt64.max` with signed 1, and shifts of 3 by −1.
+- For S8, record the result or whether evaluation ends for indices 0.5, NaN, infinity,
+  and `UInt64.max` on `[7]`, and for FIRST and LAST on an empty array.
 - `NSCoding` records establish round-trip behavior and the evaluation gate. Interoperability
   would require recording the archive keys and allowed classes for each expression kind and
   predicate class, including nested classes and absent bindings.
