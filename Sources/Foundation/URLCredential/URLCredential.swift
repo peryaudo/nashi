@@ -234,6 +234,7 @@ open class URLCredential: NSObject, NSSecureCoding, NSCopying {
         nashiUnimplemented("URLCredential.init(identity:certificates:persistence:)")
     }
 
+    // docs/spec/Foundation/URLCredential.md, U-C3.
     open var identity: SecIdentity? { nil }
     #endif
 
@@ -248,6 +249,7 @@ open class URLCredential: NSObject, NSSecureCoding, NSCopying {
         super.init()
     }
 
+    // docs/spec/Foundation/URLCredential.md, U-C4.
     open class var supportsSecureCoding: Bool { true }
 
     private static func decodeFields(_ fields: NSDictionary) -> (String, String, Persistence)? {
@@ -285,8 +287,10 @@ open class URLCredential: NSObject, NSSecureCoding, NSCopying {
 
     open var user: String? { username }
     open var password: String? { secret }
+    // docs/spec/Foundation/URLCredential.md, U-C1–U-C2.
     open var hasPassword: Bool { true }
     open var persistence: URLCredential.Persistence { storageDuration }
+    // docs/spec/Foundation/URLCredential.md, U-C3.
     open var certificates: [Any] { [] }
 
     open override func isEqual(_ object: Any?) -> Bool {
@@ -465,6 +469,7 @@ open class URLProtectionSpace: NSObject, NSSecureCoding, NSCopying {
         super.init()
     }
 
+    // docs/spec/Foundation/URLCredential.md, U-S7.
     open class var supportsSecureCoding: Bool { true }
 
     open func encode(with coder: NSCoder) {
@@ -485,6 +490,7 @@ open class URLProtectionSpace: NSObject, NSSecureCoding, NSCopying {
     }
     #endif
 
+    // docs/spec/Foundation/URLCredential.md, U-S6.
     open var distinguishedNames: [Data]? { nil }
     open var host: String { fields.host }
     open var port: Int { fields.port }
@@ -517,26 +523,36 @@ open class URLProtectionSpace: NSObject, NSSecureCoding, NSCopying {
 
 extension URLProtectionSpace: @unchecked Sendable {}
 
+// docs/spec/Foundation/URLCredential.md, U-K2.
 public var NSURLAuthenticationMethodDefault: String { "NSURLAuthenticationMethodDefault" }
 
+// docs/spec/Foundation/URLCredential.md, U-K2.
 public var NSURLAuthenticationMethodHTTPBasic: String { "NSURLAuthenticationMethodHTTPBasic" }
 
+// docs/spec/Foundation/URLCredential.md, U-K2.
 public var NSURLAuthenticationMethodHTTPDigest: String { "NSURLAuthenticationMethodHTTPDigest" }
 
+// docs/spec/Foundation/URLCredential.md, U-K2.
 public var NSURLAuthenticationMethodHTMLForm: String { "NSURLAuthenticationMethodHTMLForm" }
 
+// docs/spec/Foundation/URLCredential.md, U-K2.
 public var NSURLAuthenticationMethodNegotiate: String { "NSURLAuthenticationMethodNegotiate" }
 
+// docs/spec/Foundation/URLCredential.md, U-K2.
 public var NSURLAuthenticationMethodNTLM: String { "NSURLAuthenticationMethodNTLM" }
 
+// docs/spec/Foundation/URLCredential.md, U-K2.
 @available(iOS 3.0, *)
 public var NSURLAuthenticationMethodClientCertificate: String { "NSURLAuthenticationMethodClientCertificate" }
 
+// docs/spec/Foundation/URLCredential.md, U-K2.
 @available(iOS 3.0, *)
 public var NSURLAuthenticationMethodServerTrust: String { "NSURLAuthenticationMethodServerTrust" }
 
+// docs/spec/Foundation/URLCredential.md, U-K2.
 public var NSURLProtectionSpaceHTTP: String { "http" }
 
+// docs/spec/Foundation/URLCredential.md, U-K2.
 public var NSURLProtectionSpaceHTTPS: String { "https" }
 
 private let ftpProtectionSpaceScheme = "ftp"
@@ -544,13 +560,16 @@ private let ftpProtectionSpaceScheme = "ftp"
 @available(iOS, introduced: 2.0, deprecated: 18.4)
 public var NSURLProtectionSpaceFTP: String { ftpProtectionSpaceScheme }
 
+// docs/spec/Foundation/URLCredential.md, U-K2.
 public var NSURLProtectionSpaceHTTPProxy: String { "http" }
 
+// docs/spec/Foundation/URLCredential.md, U-K2.
 public var NSURLProtectionSpaceHTTPSProxy: String { "https" }
 
 @available(iOS, introduced: 2.0, deprecated: 18.4)
 public var NSURLProtectionSpaceFTPProxy: String { ftpProtectionSpaceScheme }
 
+// docs/spec/Foundation/URLCredential.md, U-K2.
 public var NSURLProtectionSpaceSOCKSProxy: String { "SOCKS" }
 
 @objc(NSURLAuthenticationChallengeSender)
@@ -644,6 +663,7 @@ open class URLAuthenticationChallenge: NSObject, NSSecureCoding {
         super.init()
     }
 
+    // docs/spec/Foundation/URLCredential.md, U-H6.
     open class var supportsSecureCoding: Bool { true }
 
     open func encode(with coder: NSCoder) {
