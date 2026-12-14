@@ -570,6 +570,8 @@ All probe names in this section are under `Foundation/Locale`.
   for the corresponding keys. On `en_US`, a key constructed from `nonsense` returns nil,
   and one constructed from `kCFLocaleLanguageCodeKey` returns `en`.
   `nslocale_key_raw_values` records the raw key spellings.
+  `compile_NSLocale_Key_equal` and `compile_NSLocale_Key_hash_into` confirm direct
+  use of key equality and `hash(into:)`.
   `nslocale_key_custom_raw_value` records that initialization preserves the empty string
   and `Example.LocaleKey` as raw values.
   `nslocale_language_identifier_scripts` records `zh-Hans-HK`, `sr-Latn-RS`,
