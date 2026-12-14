@@ -19,7 +19,7 @@ import Darwin
 internal import _FoundationCShims
 
 #if canImport(_NashiTimeZoneNameStyle)
-public import _NashiTimeZoneNameStyle
+@_exported public import _NashiTimeZoneNameStyle
 #endif
 
 /// Information about standard time conventions associated with a specific geopolitical region.
