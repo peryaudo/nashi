@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSUserActivity/g4_rewrite_replace_clean_settled",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": ["willSave"]
+    },
+    {
+      "key": "needs_save_after_spin",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "195fd718173b34653639cf23bf06e1de871e32d8ef4a8ba6fc713fecdcda11f2"
+}
