@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/SortDescriptor/string_width_insensitive",
+  "records": [
+    {
+      "key": "baseline",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "insensitive",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "48eacc0528bd16ccae315ebe80b9bfa941380d93898827ce54cd77342e0999b4"
+}

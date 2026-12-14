@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/SortDescriptor/string_standard_forced_ordering",
+  "records": [
+    {
+      "key": "case",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "leading_zero",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "efd5ec622667f63c6386166eb083eba62eee490e15ec9565662cd2e304eea5e7"
+}

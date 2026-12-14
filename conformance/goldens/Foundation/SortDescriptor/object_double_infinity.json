@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/SortDescriptor/object_double_infinity",
+  "records": [
+    {
+      "key": "results",
+      "kind": "value",
+      "value": [-1, 1, -1, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3fea6bd63fd532c2779eeee6b60144409b6fa6733eaa2b053e323f5ef61e3a68"
+}

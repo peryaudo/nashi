@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/SortDescriptor/string_diacritic_insensitive",
+  "records": [
+    {
+      "key": "baseline",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "insensitive",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1e79186a316505c10c518783afcf323494386d7fd5c5f3b75cad16fa72cb8616"
+}

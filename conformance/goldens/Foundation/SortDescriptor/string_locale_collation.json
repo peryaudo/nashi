@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/SortDescriptor/string_locale_collation",
+  "records": [
+    {
+      "key": "sv_SE",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "de_DE",
+      "kind": "value",
+      "value": -1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ea323fa1dfdf9a36b8b71d5cb2dd27e58bad9e2a540690d22add4fded9e319f0"
+}

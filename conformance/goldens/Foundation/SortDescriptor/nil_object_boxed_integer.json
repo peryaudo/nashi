@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/SortDescriptor/nil_object_boxed_integer",
+  "records": [
+    {
+      "key": "forward",
+      "kind": "value",
+      "value": [-1, 1, 0]
+    },
+    {
+      "key": "reverse",
+      "kind": "value",
+      "value": [1, -1, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "88e2ee3a46868332385d967ee8c9bd9aa0c20b3a69b750d679c98494fe529177"
+}

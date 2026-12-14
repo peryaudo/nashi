@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/SortDescriptor/decode_selector_object",
+  "records": [
+    {
+      "key": "with_key",
+      "kind": "value",
+      "value": "accepted"
+    },
+    {
+      "key": "without_key",
+      "kind": "value",
+      "value": "accepted"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "181a5d4a942606e281fb87b7bd4a7ca34fa3c81009ce470e474052d3bc609ff7"
+}
