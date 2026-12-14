@@ -224,32 +224,32 @@ the four-unit lists in French, German and Japanese. The implementation uses the 
 data (ADR-0041) for numbers, spell-out, unit patterns and list joining, with duration-specific
 adjustments where the recorded output differs.
 
+## Open items with probes awaiting the oracle
+
+No golden exists yet for the probes of this table; nothing in it is an observed answer. The
+middle column says what in the recorded values tells the open answers apart.
+
+| Item | What tells the answers apart | Public probes |
+|---|---|---|
+| U24, collapse thresholds | Every text over a whole range, one second or one unit apart: the inputs where the text changes from the two-unit form to the single-unit form and back are the thresholds, for leading values of one, two and ten. `hour_second` leaves minutes out; `components` uses the `DateComponents` overload. | `collapses_sweep_minute_second`, `collapses_sweep_minute_second_ten`, `collapses_sweep_hour_minute`, `collapses_sweep_day_hour`, `collapses_sweep_month_day`, `collapses_sweep_hour_second`, `collapses_sweep_year_month`, `collapses_sweep_components_minute_second` |
+| U25, omitted against zero components | The same amount with the trailing, leading or all smaller fields omitted and set to 0: equal texts mean omission is zero, different ones that the implicit mask follows the fields given. The gap case omits the minute between hour and second. | `positional_implicit_omitted_second`, `positional_implicit_omitted_minute`, `positional_implicit_omitted_leading`, `positional_implicit_gap_components`, `positional_explicit_omitted_second`, `abbreviated_implicit_omitted_zero`, `pad_implicit_omitted_zero`, `pad_positional_omitted_zero` |
+| U26, phrase wording and calendar locale | Calendar locales whose language is not the host process's: an English wrapper follows the process, a translated one the calendar. The three overloads, an unset calendar locale, and a components calendar with a third locale are separate. | `phrases_overloads_fr_FR`, `phrases_overloads_ar_SA`, `phrases_overloads_zh_Hans_CN`, `phrases_calendar_locale_unset`, `phrases_components_calendar_locale` |
+| U27, non-finite intervals | [sti] requires a finite value. Nil, a text, or the end of the process, one call per probe. | `interval_nan`, `interval_infinity`, `interval_negative_infinity` |
+| U28, far out-of-range input | Nil, a text (exact, clamped or wrapped digits), or the end of the process. | `interval_large_1e12`, `interval_large_negative_1e12`, `interval_large_1e18`, `interval_greatest_finite`, `fromTo_distant_past_future`, `components_large_seconds`, `components_large_years` |
+| U29, unnamed units styles | U1 gives a value for raw -1, 6 and 100. The text for 3725 seconds names which named style, if any, each behaves as. | `unitsStyle_unnamed_minus_one`, `unitsStyle_unnamed_six`, `unitsStyle_unnamed_hundred` |
+| U30, keyed archive contents | The key names of the formatter's own archived object and the property list element of each value (an object value is only named a reference), for default and configured instances. They decide whether an archive of one platform can be read on the other. | `archive_keys_defaults`, `archive_keys_configured` |
+
 ## Not probed
 
-- Non-finite intervals ([sti] requires a finite value): `string(from: .nan)`, `.infinity`,
-  `-.infinity`. The target returns nil. A probe distinguishes nil from ending the process.
+- A process locale that differs from the calendar's by a chosen language: the process language
+  is fixed when the oracle host is launched, a probe has no public call that changes it for
+  itself alone, and changing the stored language defaults would leak into other probes (R20,
+  R67). U26 varies the calendar side against the host's one process language.
 - Documented exceptions: `string(for:)` with an object that is not `NSDateComponents` (for
   example `NSNumber(value: 5)`), and `allowedUnits` assigned a unit outside the seven (for
   example `.era`, `.weekOfYear`, `.nanosecond`). The pages say these raise an exception; a probe
   that ends the process gets no golden. Bounding probes: the same calls with an
   `NSDateComponents` and with each of the seven allowed units alone succeed (U19, U3).
-- Collapse boundaries and non-adjacent units: sweep minutes and seconds through one minute
-  and through two minutes with collapse on, then compare hours and seconds with minutes absent.
-  The target uses the first and last tenth of the smaller unit’s range for a leading value of
-  one, and currently limits this to days and clock units.
-- A calendar locale that differs from the process locale with phrase flags on: compare the
-  same values through all three overloads and vary both locales independently.
-- Positional components with an implicit mask: record direct strings for hour and minute
-  with seconds missing versus explicitly zero. The target ends the implicit unit range at the
-  smallest provided field.
-- Text formatting with an unknown units style: set raw values -1 and 6 and format 3725 seconds.
-  The target uses narrow unit names for these styles.
-- Key names and the representation of Apple archives: decode an archive from a configured
-  simulator instance and record the keys and value types through a public NSCoder subclass.
-- Finite inputs outside the calendar's representation: exercise large positive and negative
-  intervals and calendar offsets through each overload. The target returns nil for dates
-  outside swift-foundation's calendar range and component offsets that ICU cannot accept
-  without truncation (swift-foundation `Date.swift` and `Calendar_ICU.swift`, ADR-0041).
 - Thread safety ([C]): not a value.
 - The behavior of `calendar`'s autoupdating default when the user changes locale: not
   reachable in a probe.
