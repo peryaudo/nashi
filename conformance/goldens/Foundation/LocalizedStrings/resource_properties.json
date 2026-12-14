@@ -22,9 +22,14 @@
       "value": "LocalizationValue(arguments: [], key: \"abc\")"
     },
     {
-      "key": "implicit.bundle",
+      "key": "implicit.bundleCase",
       "kind": "value",
-      "value": "atURL(file:///Users/tetsui/Library/Developer/CoreSimulator/Devices/BECC05C4-0A20-4BCA-B59C-E6E3E4CFD443/data/Containers/Bundle/Application/0365CCAE-1B9A-465E-A57D-6077D1295EC8/OracleHost.app/)"
+      "value": "atURL"
+    },
+    {
+      "key": "implicit.bundleURLMatchesMain",
+      "kind": "value",
+      "value": true
     },
     {
       "key": "explicit.key",
@@ -47,9 +52,14 @@
       "value": "LocalizationValue(arguments: [], key: \"D\")"
     },
     {
-      "key": "explicit.bundle",
+      "key": "explicit.bundleCase",
       "kind": "value",
-      "value": "atURL(file:///Users/tetsui/Library/Developer/CoreSimulator/Devices/BECC05C4-0A20-4BCA-B59C-E6E3E4CFD443/data/Containers/Bundle/Application/0365CCAE-1B9A-465E-A57D-6077D1295EC8/OracleHost.app/)"
+      "value": "atURL"
+    },
+    {
+      "key": "explicit.bundleURLMatchesMain",
+      "kind": "value",
+      "value": true
     },
     {
       "key": "literal.key",
@@ -72,12 +82,17 @@
       "value": "LocalizationValue(arguments: [], key: \"nashi.fixture.literal\")"
     },
     {
-      "key": "literal.bundle",
+      "key": "literal.bundleCase",
       "kind": "value",
-      "value": "atURL(file:///Users/tetsui/Library/Developer/CoreSimulator/Devices/BECC05C4-0A20-4BCA-B59C-E6E3E4CFD443/data/Containers/Bundle/Application/0365CCAE-1B9A-465E-A57D-6077D1295EC8/OracleHost.app/)"
+      "value": "atURL"
+    },
+    {
+      "key": "literal.bundleURLMatchesMain",
+      "kind": "value",
+      "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "c279944f0ccd0bd7c291b26600986150185b3ba27a45aa530b4dc59e9936eec1"
+  "source_sha256": "8ff95645388ca401c11910b7d54f23dd4f370883f8b74f6fc3970dfb1060fa34"
 }

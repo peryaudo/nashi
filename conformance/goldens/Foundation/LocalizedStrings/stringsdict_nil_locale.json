@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/LocalizedStrings/stringsdict_nil_locale",
+  "records": [
+    {
+      "key": "withoutLocale",
+      "kind": "value",
+      "value": ["one:1", "other:2"]
+    },
+    {
+      "key": "nilLocale",
+      "kind": "value",
+      "value": ["one:1", "other:2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c5492770b78d4b343e0a0e04a5096423ef2f4c4c27310c06c274018a4b86bafe"
+}

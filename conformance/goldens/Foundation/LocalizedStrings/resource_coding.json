@@ -2,9 +2,29 @@
   "probe": "Foundation/LocalizedStrings/resource_coding",
   "records": [
     {
-      "key": "json",
+      "key": "key",
       "kind": "value",
-      "value": "{\"bundleURL\":\"file:\\/\\/\\/Users\\/tetsui\\/Library\\/Developer\\/CoreSimulator\\/Devices\\/BECC05C4-0A20-4BCA-B59C-E6E3E4CFD443\\/data\\/Containers\\/Bundle\\/Application\\/0365CCAE-1B9A-465E-A57D-6077D1295EC8\\/OracleHost.app\\/\",\"defaultValue\":{\"arguments\":[],\"key\":\"D\"},\"key\":\"k\",\"locale\":{\"current\":0,\"identifier\":\"en\"},\"sandboxExtensionToken\":\"c8446b5666437cd2bda18193ba24e258ee297bac17d864f0440a677d1b5978ac;00;00000000;00000000;00000000;000000000000001a;com.apple.app-sandbox.read;01;01000011;0000000007e13ef4;01;\\/users\\/tetsui\\/library\\/developer\\/coresimulator\\/devices\\/becc05c4-0a20-4bca-b59c-e6e3e4cfd443\\/data\\/containers\\/bundle\\/application\\/0365ccae-1b9a-465e-a57d-6077d1295ec8\\/oraclehost.app\",\"table\":\"T\"}"
+      "value": "k"
+    },
+    {
+      "key": "defaultValueKey",
+      "kind": "value",
+      "value": "D"
+    },
+    {
+      "key": "table",
+      "kind": "value",
+      "value": "T"
+    },
+    {
+      "key": "localeIdentifier",
+      "kind": "value",
+      "value": "en"
+    },
+    {
+      "key": "bundleURLMatchesMain",
+      "kind": "value",
+      "value": true
     },
     {
       "key": "equalAfterDecoding",
@@ -14,5 +34,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "7cf5744a53d80709a2c04f46d9fe3c9c8fbd1ee5003f3a953d0894655473a87f"
+  "source_sha256": "b351722382fd1205b95c6d2327c6807401f1f4b3f0688f5943ea4a208bbf5e82"
 }

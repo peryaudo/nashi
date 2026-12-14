@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/LocalizedStrings/stringsdict_floating_counts",
+  "records": [
+    {
+      "key": "localized",
+      "kind": "value",
+      "value": ["other", "other", "one", "other", "other", "other"]
+    },
+    {
+      "key": "explicitLocale",
+      "kind": "value",
+      "value": ["other", "other", "one", "other", "other", "other"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a05fa2579e55a034485680a5877fee191e1d5ab3d5cb267e70bcb40b81da81cc"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/LocalizedStrings/stringsdict_sequential_arguments",
+  "records": [
+    {
+      "key": "localized",
+      "kind": "value",
+      "value": "before=17 plural=one:1 after=29"
+    },
+    {
+      "key": "explicitLocale",
+      "kind": "value",
+      "value": "before=17 plural=one:1 after=29"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2628619ef9bbf5dbf756b9060f01c9b3970396e7c3ad99b4ae264265a99a9e53"
+}

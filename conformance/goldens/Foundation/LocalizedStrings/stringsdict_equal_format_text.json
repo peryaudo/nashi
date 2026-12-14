@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/LocalizedStrings/stringsdict_equal_format_text",
+  "records": [
+    {
+      "key": "sameRawText",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "first.localized",
+      "kind": "value",
+      "value": ["first-one:1", "first-other:2"]
+    },
+    {
+      "key": "first.explicitLocale",
+      "kind": "value",
+      "value": ["first-one:1", "first-other:2"]
+    },
+    {
+      "key": "second.localized",
+      "kind": "value",
+      "value": ["second-one:1", "second-other:2"]
+    },
+    {
+      "key": "second.explicitLocale",
+      "kind": "value",
+      "value": ["second-one:1", "second-other:2"]
+    },
+    {
+      "key": "independent.localized",
+      "kind": "value",
+      "value": ["%#@n@", "%#@n@"]
+    },
+    {
+      "key": "independent.explicitLocale",
+      "kind": "value",
+      "value": ["%#@n@", "%#@n@"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0b0d262556697ab2aa79f9e14eb7baf52c64559b564054a007001605a2b46067"
+}

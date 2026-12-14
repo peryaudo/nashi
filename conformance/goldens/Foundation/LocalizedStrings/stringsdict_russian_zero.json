@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/LocalizedStrings/stringsdict_russian_zero",
+  "records": [
+    {
+      "key": "formatted",
+      "kind": "value",
+      "value": ["zero", "many"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a9fcd68481aec508efb48d788dd7618d9b12446763e8094c1f83bc93b03d6c64"
+}
