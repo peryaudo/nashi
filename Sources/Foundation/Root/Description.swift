@@ -20,5 +20,5 @@ internal func describe(_ object: AnyObject) -> NSString {
 }
 
 public func NSStringFromClass(_ aClass: AnyClass) -> String {
-    String(cString: class_getName(aClass))
+    String(cString: class_getName(kvoOriginalClass(aClass)))
 }

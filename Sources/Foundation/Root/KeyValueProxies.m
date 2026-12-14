@@ -4,11 +4,11 @@
 
 #import <Foundation/NSKeyValueCoding.h>
 #import "NashiUnimplemented.h"
+#import "KeyValueObservingInternal.h"
 #import <objc/message.h>
 #import <objc/runtime.h>
 
 extern Ivar _NashiKeyInstanceVariable(Class, const char *);
-extern SEL _NashiKeySelector(NSString *, const char *, _Bool, const char *);
 extern void _NashiSetKeyObjectIvar(id, Ivar, id);
 extern id _NashiCreateMutableOrderedSet(void);
 
@@ -16,7 +16,7 @@ extern id _NashiCreateMutableOrderedSet(void);
 - (instancetype)initWithIndex:(NSUInteger)index;
 @end
 
-static NSIndexSet *indexes(NSUInteger index) {
+NSIndexSet *_NashiKVOIndex(NSUInteger index) {
     return [[[NSIndexSet alloc] initWithIndex:index] autorelease];
 }
 
@@ -42,7 +42,7 @@ static SEL accessor(id owner, NSString *key, const char *prefix, const char *suf
 }
 - (id)objectAtIndex:(NSUInteger)index {
     if (objectAt) return ((id (*)(id, SEL, NSUInteger))objc_msgSend)(owner, objectAt, index);
-    NSArray *objects = ((id (*)(id, SEL, id))objc_msgSend)(owner, objectsAt, indexes(index));
+    NSArray *objects = ((id (*)(id, SEL, id))objc_msgSend)(owner, objectsAt, _NashiKVOIndex(index));
     return [objects objectAtIndex:0];
 }
 @end
@@ -144,7 +144,7 @@ static void finishMutation(id owner, NSString *key, SEL setter, id target) {
 
 // Arrays and ordered sets have the same indexed mutation methods. Use them
 // only when both insertion and removal are available.
-void _NashiEditRelationship(id owner, NSString *key, NSUInteger index, id object, _Bool replace, _Bool atEnd, _Bool ordered, const char *api) {
+static void editRelationship(id owner, NSString *key, NSUInteger index, id object, _Bool replace, _Bool atEnd, _Bool ordered, const char *api) {
     SEL insert = accessor(owner, key, "insertObject:in", "AtIndex:");
     SEL remove = accessor(owner, key, "removeObjectFrom", "AtIndex:");
     SEL insertMany = accessor(owner, key, "insert", ":atIndexes:");
@@ -188,14 +188,35 @@ void _NashiEditRelationship(id owner, NSString *key, NSUInteger index, id object
     }
     if (!object || replace) {
         if (remove) ((void (*)(id, SEL, NSUInteger))objc_msgSend)(owner, remove, index);
-        else ((void (*)(id, SEL, id))objc_msgSend)(owner, removeMany, indexes(index));
+        else ((void (*)(id, SEL, id))objc_msgSend)(owner, removeMany, _NashiKVOIndex(index));
     }
     if (object) {
         if (insert) ((void (*)(id, SEL, id, NSUInteger))objc_msgSend)(owner, insert, object, index);
         else {
             NSArray *objects = [[[NSArray alloc] initWithObject:object] autorelease];
-            ((void (*)(id, SEL, id, id))objc_msgSend)(owner, insertMany, objects, indexes(index));
+            ((void (*)(id, SEL, id, id))objc_msgSend)(owner, insertMany, objects, _NashiKVOIndex(index));
         }
+    }
+}
+
+void _NashiEditRelationship(id owner, NSString *key, NSUInteger index, id object, _Bool replace, _Bool atEnd, _Bool ordered, const char *api) {
+    if (!_NashiKVOHasAutomatic(owner, key)) {
+        editRelationship(owner, key, index, object, replace, atEnd, ordered, api);
+        return;
+    }
+    NSUInteger changed = index;
+    if (atEnd) {
+        changed = [[owner valueForKey:key] count];
+        if (!object && changed) --changed;
+    }
+    NSKeyValueChange kind = replace ? NSKeyValueChangeReplacement :
+        object ? NSKeyValueChangeInsertion : NSKeyValueChangeRemoval;
+    BOOL notify = _NashiKVOBeginAutomatic(owner, key, kind, _NashiKVOIndex(changed), 0, nil);
+    if (notify) _NashiKVOSuppress(owner, key, YES);
+    editRelationship(owner, key, index, object, replace, atEnd, ordered, api);
+    if (notify) {
+        _NashiKVOSuppress(owner, key, NO);
+        _NashiKVOEnd(owner, key);
     }
 }
 
@@ -271,6 +292,21 @@ id _NashiMutableArray(id owner, NSString *key) {
     [self edit:object adding:NO];
 }
 - (void)edit:(id)object adding:(BOOL)adding {
+    if (!_NashiKVOHasAutomatic(owner, key)) {
+        [self editStorage:object adding:adding];
+        return;
+    }
+    NSSet *objects = [[[NSSet alloc] initWithObject:object] autorelease];
+    BOOL notify = _NashiKVOBeginAutomatic(owner, key, NSKeyValueChangeSetting, nil,
+        adding ? NSKeyValueUnionSetMutation : NSKeyValueMinusSetMutation, objects);
+    if (notify) _NashiKVOSuppress(owner, key, YES);
+    [self editStorage:object adding:adding];
+    if (notify) {
+        _NashiKVOSuppress(owner, key, NO);
+        _NashiKVOEnd(owner, key);
+    }
+}
+- (void)editStorage:(id)object adding:(BOOL)adding {
     SEL add = accessor(owner, key, "add", "Object:");
     SEL remove = accessor(owner, key, "remove", "Object:");
     SEL addMany = accessor(owner, key, "add", ":");

@@ -14,9 +14,8 @@ key-path API (`observe(_:options:changeHandler:)`, `NSKeyValueObservation`,
 
 Everything under "Documented behavior" is my own summary of the cited source. Nothing is quoted.
 "Unspecified: confirm with a probe" marks what the sources leave open; each such item names the
-inputs that tell the possible answers apart and what a probe records (R59). No golden exists yet
-for this area, so no item below is an oracle answer (R70). When the oracle disagrees with a
-documented statement, the oracle decides (PROMPT.md §3).
+inputs that distinguish the possible answers (R59). The recorded results are under “Oracle
+answers”. When the oracle disagrees with a documented statement, the oracle decides (PROMPT.md §3).
 
 ## Sources
 
@@ -112,16 +111,13 @@ say `null` for visionOS.
   `init(rawValue:)` and no unlabeled initializer, as [key] shows), and the categories of
   `NSObject` with the eleven members that Objective-C can express. Swift's importer gives
   `options` of `addObserver` its `= []` default because the type is an option set.
-- The integer values in that header are placeholders, not facts: no page gives them. U1 settles
-  them, and the implementer replaces them with the recorded values.
-- `Sources/Foundation/Root/KeyValueObserving.m` holds the bodies of those members, each
-  `NASHI_UNIMPLEMENTED("NSObject.<member>")`.
-- `Sources/Foundation/Root/KeyValueObserving.swift` declares the five change-key constants (as
-  read-only static properties whose getters are unimplemented), the two `IndexSet` members of
+- The integer values in that header match the U1 goldens.
+- `Sources/Foundation/Root/KeyValueObserving.m` holds the Objective-C entry points and notifying subclass accessors.
+  `KeyValueObservationState.swift` manages registrations, dependencies and pending deliveries.
+- `Sources/Foundation/Root/KeyValueObserving.swift` declares the five change-key constants (as read-only static properties), the two `IndexSet` members of
   `NSObject`, `_KeyValueCodingAndObserving`, `NSKeyValueObservedChange`,
   `NSKeyValueObservingCustomization`, `NSKeyValueObservation` (runtime name
-  `_NSKeyValueObservation`, as its page's declaration shows) and the key-path members. Every
-  body is `nashiUnimplemented("<Type.member>")`.
+  `_NSKeyValueObservation`, as its page's declaration shows) and the key-path members.
 - `willChange(_:valuesAt:forKey:)` and `didChange(_:valuesAt:forKey:)` are plain Swift members
   of an `NSObject` extension, because `IndexSet` has no Objective-C bridge here yet; as such a
   subclass cannot override them. The implementer may move them to Objective-C once the bridge
@@ -354,14 +350,48 @@ Public oracle observations from run `001797222915500-39bf4a78`:
   `u23_key_path_set_mutation_minus`
   covers a nearby scalar input with a different operation and options.
 
-The same oracle run produced a golden for `e3_did_without_will`, which calls
-`didChangeValue(forKey:)` without a matching `willChangeValue(forKey:)` while an observer
-is registered.
+E3 survived and delivered no callback despite the unmatched `didChangeValue(forKey:)` and
+an active observer (`e3_did_without_will`). The repaired E1 removal and E2 registration
+cases also survived (`e1_remove_unregistered`, `e1_remove_unregistered_context`,
+`e2_observer_without_override`).
+
+## Oracle answers
+
+Probe IDs below refer to public goldens under `conformance/goldens/Foundation/KVO/`.
+
+| Item | Recorded behavior | Public probes |
+|---|---|---|
+| U1 | Change kinds setting, insertion, removal, replacement and set mutations union, minus, intersect, set each use 1 through 4 in that order. Options new, old, initial, prior use 1, 2, 4, 8 respectively. Unnamed mutation raw values round-trip at 0, 5 and 6. | `u1_change_raw_values`, `u1_mutation_raw_values`, `u1_option_raw_values`, `u1_mutation_init_raw`, `u1_option_set_algebra` |
+| U2 | Change key strings are `indexes`, `kind`, `new`, `notificationIsPrior` and `old`. Unnamed change raw values round-trip at 0, 5 and 6. The empty change-key string is distinct from the kind key. | `u2_change_key_raw_values`, `u2_change_init_raw`, `u2_change_key_init_raw` |
+| U3–U4 | A setting carries kind 1 and the requested old and new values. Assigning the same value delivers a change. | `u3_setting_none`, `u3_setting_old`, `u3_setting_new`, `u3_setting_old_new`, `u4_same_value` |
+| U5–U7 | Initial delivery precedes the return from registration, carries kind 1 and includes only the requested new value. Setting prior delivery includes a true prior flag and the requested old value. It omits the new value. The later delivery has no prior flag. Requested nil values are `NSNull`. | `u5_initial_none`, `u5_initial_old`, `u5_initial_new_old`, `u6_prior_old_new`, `u6_prior_only`, `u6_prior_initial`, `u7_optional_nil`, `u7_optional_initial_nil` |
+| U8–U10 | Both observers receive their own option payloads. Duplicate registration delivers twice and one removal leaves one registration. Contextless removal picked the last of two and of three registrations. The two-observer probe records separate logs and leaves relative order between observers open. | `u8_two_observers`, `u9_duplicate_registration`, `u10_remove_without_context_two`, `u10_remove_without_context_three` |
+| U11 | Distinct manual pairs can close in either order. Prior deliveries occur at opening and ordinary deliveries at closing. Same-key nesting produces two deliveries. The manual pair around an automatic setter produces one delivery at the setter and a second at manual close. | `a4_u11_nested_two_keys`, `u11_nested_prior`, `u11_nested_same_key`, `u11_manual_pairs_closed_in_opening_order`, `u11_manual_with_automatic` |
+| U12 | Indexed edits carry the edit kind and indexes even without options. Insertions give new elements only, removals old elements only, and replacements both when requested. Whole-array assignment gives a setting. Proxy and direct collection accessor edits use indexed changes. | `u12_manual_insert`, `u12_manual_removal`, `u12_manual_replacement`, `u12_manual_two_indexes`, `u12_manual_no_values`, `u12_manual_prior`, `u12_proxy_add`, `u12_proxy_insert`, `u12_proxy_remove`, `u12_proxy_replace`, `u12_whole_array_set`, `n2_collection_accessor_insert`, `n2_collection_accessor_remove` |
+| U13 | Union reports inserted members and stays an insertion when that set is empty. Minus and intersect report removed members. Set replacement reported both removed and added members for disjoint sets. A union prior delivery already contains the inserted set, an exception to O3. | `u13_union`, `u13_union_present`, `u13_minus`, `u13_minus_absent`, `u13_intersect`, `u13_set`, `u13_union_prior`, `u13_proxy_add_remove` |
+| U14 | Class-method dependencies and overrides deliver the dependent key's old and new values. Prior delivery includes the dependent old value. The two paired dependency changes with automatic setters produced four deliveries. Dependencies can be transitive and can name a key path. | `u14_dependent_class_method`, `u14_dependent_override`, `u14_dependent_prior`, `u14_dependent_both_in_pair`, `d1_dependent_transitive`, `d1_dependent_on_path` |
+| U15 | Leaf changes and intermediate replacement notify on the original root and path. Replaced intermediates stop notifying. A nil intermediate contributes `NSNull`, and paths with three components are observed. | `b1_u15_path_change_leaf`, `u15_path_replace_middle`, `u15_path_old_middle_after_replace`, `u15_path_middle_nil`, `u15_path_prior`, `u15_three_component_path` |
+| U16–U18 | Class-method and override switches suppress automatic delivery only when false. Defaults are automatic and no dependencies. Observation info is per object, becomes non-nil during registration and clears after removal. An override receives the pointer to store. The runtime class changes during observation and is restored after removal. The reported class name, kind and membership are preserved. | `u16_class_method_false`, `u16_class_method_true`, `u16_override_false`, `u17_default_answers`, `u17_observation_info`, `u17_observation_info_other_instance`, `i1_observation_info_stored_by_class`, `u18_class_after_observe` |
+| U19–U20 | Swift delivery gives the setting kind, requested values, and the prior flag. Initial delivery is synchronous. A missing or null old or new value maps to `.some(nil)` for an optional property in the tested cases, including with empty options. S3 is therefore limited to nonoptional values. Indexed changes carry the changed slice and indexes. | `u19_observe_initial`, `u19_observe_no_options`, `u19_observe_old_new`, `u19_observe_prior`, `u19_observe_set_value`, `u20_observe_optional_none`, `u20_observe_optional_initial`, `u20_observe_optional_old_new`, `s4_observe_array_insert`, `s4_observe_array_remove`, `s4_observe_array_replace_prior` |
+| U21–U22 | Invalidating or dropping the token stops delivery. Repeated invalidation and invalidation after the root is gone survive. Registration and change delivery are synchronous, with the handler running on the mutating thread. | `u21_discarded_observation`, `u21_invalidate_twice`, `u21_invalidate_then_change`, `u21_invalidate_after_object_gone`, `u21_release_observation`, `u22_add_observer_synchronous`, `u22_handler_synchronous` |
+| U23 | Key-path pairs notify string registrations. Indexed pairs carry the edit kind and slice. Set union on a set property reports the inserted set, and scalar minus with only prior requested delivers removal kind before and after without reading the scalar as a set. | `u23_key_path_pair`, `u23_key_path_pair_no_change`, `u23_key_path_to_string_pair`, `u23_key_path_indexed`, `u23_key_path_indexed_removal`, `u23_key_path_set_mutation`, `u23_key_path_set_mutation_minus` |
+| U24 | Swift observation consults key-path customization for the automatic switch and dependencies. String registration does not consult the Swift automatic customization. | `u24_customization_direct`, `u24_customization_observe`, `u24_customization_affecting`, `u24_customization_string` |
 
 ## Not probed
 
-Public probes cover the U, E and documented items above; their file names under
-`conformance/probes/Foundation/KVO/` start with the item's tag (`u12_…`, `d1_…`, `s4_…`), and
-`compile_…` probes cover each `api-docs` entry. The successful public observations are
-under `conformance/goldens/Foundation/KVO/`. The updated E1, E2, and U23 probes await
-an oracle run.
+- Relative order across different observers. A shared callback log for two registrations
+  with the same options would distinguish registration order from reverse order.
+- Set replacement with overlapping sets. Replace `{a, b}` with `{b, c}` with old, new and
+  prior options to distinguish full sets from membership differences.
+- Registration changes during prior delivery. Remove one registration and add another in
+  a prior callback to identify which callbacks receive the closing change.
+- Mixing typed and string registrations on a property with conflicting automatic answers.
+  Register both forms on a class returning false only for the typed path, then assign once.
+- Delivery after a string observer has deallocated with a registration still active. B7
+  requires removing it first. A process probe would distinguish delivery failure from survival.
+- Indexed changes with an unnamed change kind or indexes outside the relationship bounds.
+  Pair an unnamed kind with a valid index, then repeat with a known kind and an index equal to
+  the relationship count for removal.
+- Whether automatic setters call an override of the public string notification pair.
+  Override both methods, call through to super, then assign through a notifying setter
+  and record the override calls and the observation callback.

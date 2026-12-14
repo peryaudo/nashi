@@ -49,6 +49,7 @@ Foundation/CombineAliases
 Foundation/CombineMemberLookup
 Foundation/NSLog
 Foundation/KVC
+Foundation/KVO
 Foundation/NSUserActivity
 Foundation/Decimal
 Foundation/NSDictionary

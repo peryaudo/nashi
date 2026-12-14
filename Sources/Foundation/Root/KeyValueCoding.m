@@ -6,11 +6,11 @@
 #import <objc/runtime.h>
 #import <objc/message.h>
 #import "NashiUnimplemented.h"
+#import "KeyValueObservingInternal.h"
 #include <stddef.h>
 #include <stdlib.h>
 #include <string.h>
 
-extern SEL _NashiKeySelector(NSString *, const char *, _Bool, const char *);
 extern id _NashiKeyNumber(NSString *, unsigned char);
 extern id _NashiKeyOperator(id, NSString *, NSString *);
 extern id _NashiRelationship(id, NSString *);
@@ -319,8 +319,11 @@ static id destination(id object, NSString *path, NSString **key) {
         return;
     }
     Ivar ivar = field(self, key);
-    if (ivar) writeValue(self, key, value, NULL, ivar, typeOf(ivar_getTypeEncoding(ivar)));
-    else [self setValue:value forUndefinedKey:key];
+    if (ivar) {
+        BOOL notify = _NashiKVOBeginAutomatic(self, key, NSKeyValueChangeSetting, nil, 0, nil);
+        writeValue(self, key, value, NULL, ivar, typeOf(ivar_getTypeEncoding(ivar)));
+        if (notify) _NashiKVOEnd(self, key);
+    } else [self setValue:value forUndefinedKey:key];
 }
 
 - (BOOL)validateValue:(id *)ioValue forKey:(NSString *)key error:(NSError **)error {
