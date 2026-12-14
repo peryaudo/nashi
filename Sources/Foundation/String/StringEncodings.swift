@@ -37,21 +37,13 @@ enum StringEncoding {
     }
 }
 
-let macOSRomanBytes: [UInt16: UInt8] = {
-    var table: [UInt16: UInt8] = [0x2126: 0xBD]
-    for (offset, unit) in macOSRomanHighUnits.enumerated() {
-        table[unit] = UInt8(0x80 + offset)
-    }
-    return table
-}()
-
 /// The code units the bytes stand for, or nil where they are not text in the encoding.
 func decodeText(_ bytes: UnsafeRawBufferPointer, _ encoding: StringEncoding) -> [UInt16]? {
     switch encoding {
     case .ascii, .latin1:
         return bytes.map { UInt16($0) }
     case .macRoman:
-        return bytes.map { $0 < 0x80 ? UInt16($0) : macOSRomanHighUnits[Int($0) - 0x80] }
+        return ICUStringEncoding.macRoman.decode(bytes)
     case .utf8:
         guard let text = String(validating: bytes, as: UTF8.self) else {
             return nil
@@ -118,7 +110,11 @@ func decodeText(_ bytes: UnsafeRawBufferPointer, _ encoding: StringEncoding) -> 
 func encodeText(_ units: [UInt16], _ encoding: StringEncoding, lossy: Bool, external: Bool) -> [UInt8]? {
     var bytes: [UInt8] = []
     switch encoding {
-    case .ascii, .latin1, .macRoman:
+    case .macRoman:
+        // A3: both the ohm sign and its canonical equivalent encode as omega.
+        let romanUnits = units.map { $0 == 0x2126 ? 0x03A9 : $0 }
+        return ICUStringEncoding.macRoman.encode(romanUnits, lossy: lossy)
+    case .ascii, .latin1:
         var index = 0
         while index < units.count {
             let unit = units[index]
@@ -127,8 +123,6 @@ func encodeText(_ units: [UInt16], _ encoding: StringEncoding, lossy: Bool, exte
                 bytes.append(UInt8(unit))
             } else if case .latin1 = encoding, unit < 0x100 {
                 bytes.append(UInt8(unit))
-            } else if case .macRoman = encoding, let byte = macOSRomanBytes[unit] {
-                bytes.append(byte)
             } else if !lossy {
                 return nil
             } else if case .ascii = encoding {

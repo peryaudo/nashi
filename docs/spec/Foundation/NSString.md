@@ -294,11 +294,12 @@ without a selector is not reachable from Objective-C and a subclass cannot overr
   and, in `ThirdParty/swift-overlay/Sources/Foundation/CollectionMembers.swift`,
   `String.init(_:)` and the representation of a string object inside `AnyHashable` (D72).
   The work of the members is in the files beside it: `StringEncodings.swift` with
-  `StringEncodingTables.swift` (the bytes of Mac OS Roman from A3, the lossy ASCII
-  spellings from A5), `StringComparison.swift` with `StringWidth.swift`
+  `StringLegacyEncodings.swift` (the toolchain ICU's Mac OS Roman converter, A3) and
+  `StringEncodingTables.swift` (the lossy ASCII spellings from A5), `StringComparison.swift`
+  with `StringWidth.swift`
   (its table is `ThirdParty/ucd/Sources/Foundation/HalfwidthFullwidthForms.swift`),
-  `StringClusters.swift`, `StringCase.swift` with `StringCaseTables.swift` (the characters
-  that are passed over and the cased letters, from A11 and A29), `StringNumbers.swift`,
+  `StringClusters.swift`, `StringCase.swift` (case mappings and the Unicode category predicates
+  for A11 and A29), `StringNumbers.swift`,
   `StringPaths.swift` (`path(withComponents:)` and `isAbsolutePath`; the other path members are in
   `ThirdParty/swift-foundation/Sources/Foundation/PathStrings.swift`). What is adapted from Apple's
   CoreFoundation is in
@@ -343,8 +344,8 @@ canonical decompositions, combining classes, grapheme breaking) are the standard
 for the characters version 16.0 of the Unicode Character Database assigns; a later character
 is unassigned (O-U, A32). CoreFoundation reads its own tables of character properties, which are data files of the
 system; where one of them differs from the standard library's property the goldens show it
-only for the characters they hold (N18). The two sets that capitalizing and the final sigma
-ask for are held as the oracle recorded them and not taken from the standard library (O-S).
+only for the characters they hold (N18). Capitalizing and final sigma use the standard library's
+general categories and the simulator's word rules (O-S).
 
 - `Sources/Foundation/String/NSStringAdditions.swift` (ADR-0142): `NSRange.init(_:in:)` and
   `NSString.localizedStringWithFormat(_:_:)`, both without a selector. Range conversion uses
@@ -2028,15 +2029,29 @@ the item names unless stated.
   A1: `NSString()` has length 0, equals `""`, hashes like the literal `""` and answers
   `is NSMutableString` with true. A2: read as ASCII, every byte from 0x80 to 0xFF gives the
   code unit of its value, through all three initializers; written as ASCII without loss, a
-  unit above U+007F gives `nil`. A3: the 128 bytes above 0x7F of Mac OS Roman give the units
-  held in `StringEncodingTables.swift`; writing is the inverse, and U+2126 is also written as
-  0xBD. A4: ISO Latin 1 is the identity below U+0100 in both directions and `nil` above. A5:
+  unit above U+007F gives `nil`. A3: `a3_macroman_decode_all` and
+  `a3_macroman_roundtrip_all` record all bytes and their inverse. The toolchain ICU's
+  `macintosh` converter supplies these mappings. The encoder also accepts U+2126 as
+  U+03A9 (0xBD), preserving the A5 result in `a5_lossy_macroman_block_2`. A4: ISO Latin 1 is
+  the identity below U+0100 in both directions and `nil` above. A5:
   lossy ASCII writes the spellings held in `StringEncodingTables.swift` for 600 characters of
   the basic plane (some of them empty), `?` for every other unit and one
-  `?` for a surrogate pair; lossy ISO Latin 1 and Mac OS Roman write `?` for each code unit
-  they cannot write, so two for a pair. U+FEFF is the one point of the range without an
-  answer: the sweeps made it with `init(string:)`, which had dropped it (O-S, N26). A6 to A9, A27 and A28: every
-  recorded comparison, search and replacement is the answer of the algorithm of `CFString.c`
+  `?` for a surrogate pair. The ASCII table is retained under ADR-0156. ICU's
+  `Latin-ASCII` transform gives `ss` for U+00DF, where `e6_lossy_ascii_sharp_s` records
+  `s`. Replacing output outside ASCII with `?` gives these representative differences:
+
+  | Protected probe | Input | Simulator bytes | ICU-derived bytes |
+  | --- | --- | --- | --- |
+  | `a5_lossy_ascii_block_0` | U+0080 | 00 | 3F |
+  | `a5_lossy_ascii_block_1` | U+1680 | 20 | 3F |
+  | `a5_lossy_ascii_block_2` | U+200B | 20 | 3F |
+  | `a5_lossy_ascii_block_3` | U+3001 | 3F | 2C |
+  | `a5_lossy_ascii_block_A` | U+A730 | 3F | 46 |
+  | `a5_lossy_ascii_block_F` | U+FB00 | 3F | 66 66 |
+
+  Lossy ISO Latin 1 and Mac OS Roman write `?` for each code unit they cannot write, so two
+  for a pair. U+FEFF has no answer in this sweep because `init(string:)` dropped it (O-S, N26).
+  A6 to A9, A27 and A28: each recorded comparison, search and replacement follows `CFString.c`
   (`CFStringCompareWithOptionsAndLocale`, `CFStringFindWithOptionsAndLocale`) with the
   standard library's decompositions, case foldings and combining classes; of A6, rule (a).
   A10: the hash reads every unit of a string of at most 96 units, and of a longer one the
@@ -2116,11 +2131,13 @@ the item names unless stated.
     scalars: the second answer), and the characters that are passed over (2734 scalars: the
     first answer without the second). A character that is passed over and stands first, before
     the sigma, leaves it final: the search backwards that meets nothing else does not refuse,
-    which is what `CFUniCharGetConditionalCaseMappingFlags` does. `StringCaseTables.swift`
-    holds both sets as recorded. Against the general categories of version 15.0 of the Unicode
-    Character Database (Lu, Ll, Lt for the first; Mn, Me, Cf, Lm, Sk with U+0027 and U+2019
-    for the second) they differ only in scalars that version leaves unassigned and in U+1171E,
-    which is Mn there and is not passed over.
+    which is what `CFUniCharGetConditionalCaseMappingFlags` does. `StringCase.swift` gets
+    the sets from the standard library's general categories for scalars assigned on the target
+    (N28): Lu, Ll and Lt are cased, and Mn, Me, Cf, Lm and Sk are passed over, as are U+0027
+    and U+2019. U+0295 is cased on the simulator even though the toolchain puts it in Lo.
+    In `a11_capitalized_c_b_0000_to_3FFF` it keeps the following `b` lowercase, and in
+    `a29_lowercased_A_sigma_c_0000_to_3FFF` it prevents the preceding sigma from taking its
+    final form. The two predicates match the previous sets on every Unicode code point.
 - O-U. What A30 to A33 recorded (fourth run).
   - A30. `init(string:)` of a `String` built from scalars at run time drops one U+FEFF that
     begins it at every size asked: the mark alone gives length 0 and no `NSMutableString`;
@@ -2332,8 +2349,9 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
   of `"a"` in `"a\u{200D}b"`.
 - N19. The characters that capitalizing and the final sigma pass over, and the cased letters,
   outside the ranges the sweeps of A11 and A29 hold (O-S): the planes from U+20000 to U+DFFFF,
-  U+E1000 to U+10FFFF, and a surrogate without its partner. Nashi takes them as in neither
-  set. Inputs: the five forms of A11 and A29 over those ranges, and with U+D800 and U+DC00
+  U+E1000 to U+10FFFF, and a surrogate without its partner. The standard library categories
+  put the assigned scalars outside both sets, and a lone surrogate has no scalar property.
+  Inputs: the five forms of A11 and A29 over those ranges, and with U+D800 and U+DC00
   as `c` through `init(characters:length:)`. Whether a character can be in both sets is not
   observable through the two members: the functions ask for the second set only where the
   first has refused.

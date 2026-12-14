@@ -4,6 +4,7 @@
 internal import _FoundationICU
 
 enum ICUStringEncoding: String {
+    case macRoman = "macintosh"
     case windows1252 = "windows-1252"
     case shiftJIS = "Shift_JIS"
     case japaneseEUC = "EUC-JP"
@@ -31,17 +32,17 @@ enum ICUStringEncoding: String {
         var status = U_ZERO_ERROR
         guard let converter = swift_ucnv_open(rawValue, &status) else { return nil }
         defer { swift_ucnv_close(converter) }
-        if !lossy || self == .windows1252 {
+        if !lossy || self == .windows1252 || self == .macRoman {
             swift_ucnv_setFromUCallBack(converter, swift_UCNV_FROM_U_CALLBACK_STOP, nil, nil, nil, &status)
         }
         guard status.rawValue <= 0, let count = Int32(exactly: units.count) else { return nil }
         guard count > 0 else { return [] }
-        if lossy, self == .windows1252 {
-            // Foundation writes one question mark per unencodable UTF-16 unit (String.md E6).
+        if lossy, self == .windows1252 || self == .macRoman {
+            // Foundation writes one question mark per unencodable UTF-16 unit (String.md E6, NSString.md A5).
             var bytes: [UInt8] = []
             bytes.reserveCapacity(units.count)
             for var unit in units {
-                if Self.isC1Control(unit) {
+                if self == .windows1252, Self.isC1Control(unit) {
                     bytes.append(UInt8(ascii: "?"))
                     continue
                 }
@@ -54,6 +55,8 @@ enum ICUStringEncoding: String {
                     return nil
                 } else if written == 1 {
                     bytes.append(UInt8(bitPattern: byte))
+                } else if self == .macRoman {
+                    bytes.append(UInt8(ascii: "?"))
                 }
             }
             return bytes
@@ -61,6 +64,7 @@ enum ICUStringEncoding: String {
         if self == .windows1252, units.contains(where: Self.isC1Control) { return nil }
         let size = swift_ucnv_fromUChars(converter, nil, 0, units, count, &status)
         guard size >= 0, status == U_BUFFER_OVERFLOW_ERROR || status.rawValue <= 0 else { return nil }
+        if self == .macRoman, size != count { return nil }
         status = U_ZERO_ERROR
         var bytes = [UInt8](repeating: 0, count: Int(size))
         let written = bytes.withUnsafeMutableBufferPointer { output in
