@@ -27896,8 +27896,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/characterset",
-      "area": "Foundation/NSString",
-      "membersTranscribed": false,
+      "area": "Foundation/CharacterSet",
+      "membersTranscribed": true,
       "compileProbe": "Foundation/NSString/compile_CharacterSet"
     },
     {
@@ -27915,7 +27915,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/characterset/init()",
-      "area": "Foundation/NSString",
+      "area": "Foundation/CharacterSet",
       "compileProbe": "Foundation/NSString/compile_CharacterSet_init"
     },
     {
@@ -27933,7 +27933,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/characterset/init(charactersin:)-87m2b",
-      "area": "Foundation/NSString",
+      "area": "Foundation/CharacterSet",
       "compileProbe": "Foundation/NSString/compile_CharacterSet_init_charactersIn"
     },
     {
@@ -27951,7 +27951,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/characterset/whitespaces",
-      "area": "Foundation/NSString",
+      "area": "Foundation/CharacterSet",
       "compileProbe": "Foundation/NSString/compile_CharacterSet_whitespaces"
     },
     {
@@ -27969,7 +27969,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/characterset/whitespacesandnewlines",
-      "area": "Foundation/NSString",
+      "area": "Foundation/CharacterSet",
       "compileProbe": "Foundation/NSString/compile_CharacterSet_whitespacesAndNewlines"
     },
     {
@@ -27987,7 +27987,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/characterset/decimaldigits",
-      "area": "Foundation/NSString",
+      "area": "Foundation/CharacterSet",
       "compileProbe": "Foundation/NSString/compile_CharacterSet_decimalDigits"
     },
     {
@@ -28005,7 +28005,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/characterset/letters",
-      "area": "Foundation/NSString",
+      "area": "Foundation/CharacterSet",
       "compileProbe": "Foundation/NSString/compile_CharacterSet_letters"
     },
     {
@@ -128482,6 +128482,2088 @@
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/markdownparsingoptions/interpretedsyntax-swift.enum",
       "area": "Foundation/AttributedString",
       "compileProbe": "Foundation/AttributedString/compile_AttributedString_MarkdownParsingOptions_InterpretedSyntax_conforms_RawRepresentable"
+    },
+    {
+      "name": "NSCharacterSet",
+      "kind": "class",
+      "declaration": "class NSCharacterSet",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscharacterset",
+      "area": "Foundation/CharacterSet",
+      "membersTranscribed": true
+    },
+    {
+      "name": "NSMutableCharacterSet",
+      "kind": "class",
+      "declaration": "class NSMutableCharacterSet",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutablecharacterset",
+      "area": "Foundation/CharacterSet",
+      "membersTranscribed": true
+    },
+    {
+      "name": "CharacterSet.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: CharacterSet, rhs: CharacterSet) -> Bool",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/characterset/==(_:_:)",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "CharacterSet.bitmapRepresentation",
+      "kind": "property",
+      "declaration": "@nonobjc var bitmapRepresentation: Data { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/characterset/bitmaprepresentation",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "CharacterSet.capitalizedLetters",
+      "kind": "property",
+      "declaration": "static var capitalizedLetters: CharacterSet { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/characterset/capitalizedletters",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "CharacterSet.controlCharacters",
+      "kind": "property",
+      "declaration": "static var controlCharacters: CharacterSet { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/characterset/controlcharacters",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "CharacterSet.decomposables",
+      "kind": "property",
+      "declaration": "static var decomposables: CharacterSet { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/characterset/decomposables",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "CharacterSet.formIntersection(_:)",
+      "kind": "method",
+      "declaration": "mutating func formIntersection(_ other: CharacterSet)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/characterset/formintersection(_:)",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "CharacterSet.formSymmetricDifference(_:)",
+      "kind": "method",
+      "declaration": "mutating func formSymmetricDifference(_ other: CharacterSet)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/characterset/formsymmetricdifference(_:)",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "CharacterSet.formUnion(_:)",
+      "kind": "method",
+      "declaration": "mutating func formUnion(_ other: CharacterSet)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/characterset/formunion(_:)",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "CharacterSet.hasMember(inPlane:)",
+      "kind": "method",
+      "declaration": "func hasMember(inPlane plane: UInt8) -> Bool",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/characterset/hasmember(inplane:)",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "CharacterSet.illegalCharacters",
+      "kind": "property",
+      "declaration": "static var illegalCharacters: CharacterSet { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/characterset/illegalcharacters",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "CharacterSet.init(bitmapRepresentation:)",
+      "kind": "init",
+      "declaration": "init(bitmapRepresentation data: Data)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/characterset/init(bitmaprepresentation:)",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "CharacterSet.init(charactersIn:)",
+      "kind": "init",
+      "declaration": "init(charactersIn range: ClosedRange<Unicode.Scalar>)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/characterset/init(charactersin:)-87iva",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "CharacterSet.init(charactersIn:)",
+      "kind": "init",
+      "declaration": "init(charactersIn range: Range<Unicode.Scalar>)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/characterset/init(charactersin:)-8tcll",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "CharacterSet.init(contentsOfFile:)",
+      "kind": "init",
+      "declaration": "init?(contentsOfFile file: String)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/characterset/init(contentsoffile:)",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "CharacterSet.insert(_:)",
+      "kind": "method",
+      "declaration": "@discardableResult mutating func insert(_ character: Unicode.Scalar) -> (inserted: Bool, memberAfterInsert: Unicode.Scalar)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/characterset/insert(_:)",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "CharacterSet.insert(charactersIn:)",
+      "kind": "method",
+      "declaration": "mutating func insert(charactersIn string: String)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/characterset/insert(charactersin:)-2syuj",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "CharacterSet.insert(charactersIn:)",
+      "kind": "method",
+      "declaration": "mutating func insert(charactersIn range: Range<Unicode.Scalar>)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/characterset/insert(charactersin:)-7urdg",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "CharacterSet.insert(charactersIn:)",
+      "kind": "method",
+      "declaration": "mutating func insert(charactersIn range: ClosedRange<Unicode.Scalar>)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/characterset/insert(charactersin:)-803uz",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "CharacterSet.intersection(_:)",
+      "kind": "method",
+      "declaration": "func intersection(_ other: CharacterSet) -> CharacterSet",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/characterset/intersection(_:)",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "CharacterSet.invert()",
+      "kind": "method",
+      "declaration": "mutating func invert()",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/characterset/invert()",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "CharacterSet.isSuperset(of:)",
+      "kind": "method",
+      "declaration": "func isSuperset(of other: CharacterSet) -> Bool",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/characterset/issuperset(of:)",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "CharacterSet.lowercaseLetters",
+      "kind": "property",
+      "declaration": "static var lowercaseLetters: CharacterSet { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/characterset/lowercaseletters",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "CharacterSet.nonBaseCharacters",
+      "kind": "property",
+      "declaration": "static var nonBaseCharacters: CharacterSet { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/characterset/nonbasecharacters",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "CharacterSet.remove(_:)",
+      "kind": "method",
+      "declaration": "@discardableResult mutating func remove(_ character: Unicode.Scalar) -> Unicode.Scalar?",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/characterset/remove(_:)",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "CharacterSet.remove(charactersIn:)",
+      "kind": "method",
+      "declaration": "mutating func remove(charactersIn range: ClosedRange<Unicode.Scalar>)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/characterset/remove(charactersin:)-1kqte",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "CharacterSet.remove(charactersIn:)",
+      "kind": "method",
+      "declaration": "mutating func remove(charactersIn string: String)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/characterset/remove(charactersin:)-3sayw",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "CharacterSet.remove(charactersIn:)",
+      "kind": "method",
+      "declaration": "mutating func remove(charactersIn range: Range<Unicode.Scalar>)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/characterset/remove(charactersin:)-5td97",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "CharacterSet.subtract(_:)",
+      "kind": "method",
+      "declaration": "mutating func subtract(_ other: CharacterSet)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/characterset/subtract(_:)",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "CharacterSet.subtracting(_:)",
+      "kind": "method",
+      "declaration": "func subtracting(_ other: CharacterSet) -> CharacterSet",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/characterset/subtracting(_:)",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "CharacterSet.symbols",
+      "kind": "property",
+      "declaration": "static var symbols: CharacterSet { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/characterset/symbols",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "CharacterSet.symmetricDifference(_:)",
+      "kind": "method",
+      "declaration": "func symmetricDifference(_ other: CharacterSet) -> CharacterSet",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/characterset/symmetricdifference(_:)",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "CharacterSet.union(_:)",
+      "kind": "method",
+      "declaration": "func union(_ other: CharacterSet) -> CharacterSet",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/characterset/union(_:)",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "CharacterSet.update(with:)",
+      "kind": "method",
+      "declaration": "@discardableResult mutating func update(with character: Unicode.Scalar) -> Unicode.Scalar?",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/characterset/update(with:)",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "CharacterSet.uppercaseLetters",
+      "kind": "property",
+      "declaration": "static var uppercaseLetters: CharacterSet { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/characterset/uppercaseletters",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "NSCharacterSet.alphanumerics",
+      "kind": "property",
+      "declaration": "class var alphanumerics: CharacterSet { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscharacterset/alphanumerics",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "NSCharacterSet.bitmapRepresentation",
+      "kind": "property",
+      "declaration": "var bitmapRepresentation: Data { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscharacterset/bitmaprepresentation",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "NSCharacterSet.capitalizedLetters",
+      "kind": "property",
+      "declaration": "class var capitalizedLetters: CharacterSet { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscharacterset/capitalizedletters",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "NSCharacterSet.characterIsMember(_:)",
+      "kind": "method",
+      "declaration": "func characterIsMember(_ aCharacter: unichar) -> Bool",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscharacterset/characterismember(_:)",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "NSCharacterSet.controlCharacters",
+      "kind": "property",
+      "declaration": "class var controlCharacters: CharacterSet { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscharacterset/controlcharacters",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "NSCharacterSet.decimalDigits",
+      "kind": "property",
+      "declaration": "class var decimalDigits: CharacterSet { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscharacterset/decimaldigits",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "NSCharacterSet.decomposables",
+      "kind": "property",
+      "declaration": "class var decomposables: CharacterSet { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscharacterset/decomposables",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "NSCharacterSet.hasMemberInPlane(_:)",
+      "kind": "method",
+      "declaration": "func hasMemberInPlane(_ thePlane: UInt8) -> Bool",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscharacterset/hasmemberinplane(_:)",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "NSCharacterSet.illegalCharacters",
+      "kind": "property",
+      "declaration": "class var illegalCharacters: CharacterSet { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscharacterset/illegalcharacters",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "NSCharacterSet.init(bitmapRepresentation:)",
+      "kind": "init",
+      "declaration": "init(bitmapRepresentation data: Data)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscharacterset/init(bitmaprepresentation:)",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "NSCharacterSet.init(charactersIn:)",
+      "kind": "init",
+      "declaration": "init(charactersIn aString: String)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscharacterset/init(charactersin:)",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "NSCharacterSet.init(charactersInString:)",
+      "kind": "init",
+      "declaration": "init(charactersInString aString: String)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscharacterset/init(charactersinstring:)",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "NSCharacterSet.init(coder:)",
+      "kind": "init",
+      "declaration": "init(coder: NSCoder)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscharacterset/init(coder:)",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "NSCharacterSet.init(contentsOfFile:)",
+      "kind": "init",
+      "declaration": "init?(contentsOfFile fName: String)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscharacterset/init(contentsoffile:)",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "NSCharacterSet.init(range:)",
+      "kind": "init",
+      "declaration": "init(range aRange: NSRange)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscharacterset/init(range:)",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "NSCharacterSet.inverted",
+      "kind": "property",
+      "declaration": "var inverted: CharacterSet { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscharacterset/inverted",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "NSCharacterSet.isSuperset(of:)",
+      "kind": "method",
+      "declaration": "func isSuperset(of theOtherSet: CharacterSet) -> Bool",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscharacterset/issuperset(of:)",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "NSCharacterSet.letters",
+      "kind": "property",
+      "declaration": "class var letters: CharacterSet { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscharacterset/letters",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "NSCharacterSet.longCharacterIsMember(_:)",
+      "kind": "method",
+      "declaration": "func longCharacterIsMember(_ theLongChar: UTF32Char) -> Bool",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscharacterset/longcharacterismember(_:)",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "NSCharacterSet.lowercaseLetters",
+      "kind": "property",
+      "declaration": "class var lowercaseLetters: CharacterSet { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscharacterset/lowercaseletters",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "NSCharacterSet.newlines",
+      "kind": "property",
+      "declaration": "class var newlines: CharacterSet { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscharacterset/newlines",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "NSCharacterSet.nonBaseCharacters",
+      "kind": "property",
+      "declaration": "class var nonBaseCharacters: CharacterSet { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscharacterset/nonbasecharacters",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "NSCharacterSet.punctuationCharacters",
+      "kind": "property",
+      "declaration": "class var punctuationCharacters: CharacterSet { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscharacterset/punctuationcharacters",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "NSCharacterSet.symbols",
+      "kind": "property",
+      "declaration": "class var symbols: CharacterSet { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscharacterset/symbols",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "NSCharacterSet.uppercaseLetters",
+      "kind": "property",
+      "declaration": "class var uppercaseLetters: CharacterSet { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscharacterset/uppercaseletters",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "NSCharacterSet.urlFragmentAllowed",
+      "kind": "property",
+      "declaration": "class var urlFragmentAllowed: CharacterSet { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscharacterset/urlfragmentallowed",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "NSCharacterSet.urlHostAllowed",
+      "kind": "property",
+      "declaration": "class var urlHostAllowed: CharacterSet { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscharacterset/urlhostallowed",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "NSCharacterSet.urlPasswordAllowed",
+      "kind": "property",
+      "declaration": "class var urlPasswordAllowed: CharacterSet { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscharacterset/urlpasswordallowed",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "NSCharacterSet.urlPathAllowed",
+      "kind": "property",
+      "declaration": "class var urlPathAllowed: CharacterSet { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscharacterset/urlpathallowed",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "NSCharacterSet.urlQueryAllowed",
+      "kind": "property",
+      "declaration": "class var urlQueryAllowed: CharacterSet { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscharacterset/urlqueryallowed",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "NSCharacterSet.urlUserAllowed",
+      "kind": "property",
+      "declaration": "class var urlUserAllowed: CharacterSet { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscharacterset/urluserallowed",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "NSCharacterSet.whitespaces",
+      "kind": "property",
+      "declaration": "class var whitespaces: CharacterSet { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscharacterset/whitespaces",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "NSCharacterSet.whitespacesAndNewlines",
+      "kind": "property",
+      "declaration": "class var whitespacesAndNewlines: CharacterSet { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscharacterset/whitespacesandnewlines",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "NSMutableCharacterSet.addCharacters(in:)",
+      "kind": "method",
+      "declaration": "func addCharacters(in aRange: NSRange)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutablecharacterset/addcharacters(in:)-4ppyw",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "NSMutableCharacterSet.addCharacters(in:)",
+      "kind": "method",
+      "declaration": "func addCharacters(in aString: String)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutablecharacterset/addcharacters(in:)-7q02",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "NSMutableCharacterSet.alphanumeric()",
+      "kind": "method",
+      "declaration": "class func alphanumeric() -> NSMutableCharacterSet",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutablecharacterset/alphanumeric()",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "NSMutableCharacterSet.capitalizedLetter()",
+      "kind": "method",
+      "declaration": "class func capitalizedLetter() -> NSMutableCharacterSet",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutablecharacterset/capitalizedletter()",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "NSMutableCharacterSet.control()",
+      "kind": "method",
+      "declaration": "class func control() -> NSMutableCharacterSet",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutablecharacterset/control()",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "NSMutableCharacterSet.decimalDigit()",
+      "kind": "method",
+      "declaration": "class func decimalDigit() -> NSMutableCharacterSet",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutablecharacterset/decimaldigit()",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "NSMutableCharacterSet.decomposable()",
+      "kind": "method",
+      "declaration": "class func decomposable() -> NSMutableCharacterSet",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutablecharacterset/decomposable()",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "NSMutableCharacterSet.formIntersection(with:)",
+      "kind": "method",
+      "declaration": "func formIntersection(with otherSet: CharacterSet)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutablecharacterset/formintersection(with:)",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "NSMutableCharacterSet.formUnion(with:)",
+      "kind": "method",
+      "declaration": "func formUnion(with otherSet: CharacterSet)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutablecharacterset/formunion(with:)",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "NSMutableCharacterSet.illegal()",
+      "kind": "method",
+      "declaration": "class func illegal() -> NSMutableCharacterSet",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutablecharacterset/illegal()",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "NSMutableCharacterSet.init(bitmapRepresentation:)",
+      "kind": "init",
+      "declaration": "init(bitmapRepresentation data: Data)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutablecharacterset/init(bitmaprepresentation:)",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "NSMutableCharacterSet.init(charactersIn:)",
+      "kind": "init",
+      "declaration": "init(charactersIn aString: String)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutablecharacterset/init(charactersin:)",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "NSMutableCharacterSet.init(contentsOfFile:)",
+      "kind": "init",
+      "declaration": "init?(contentsOfFile fName: String)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutablecharacterset/init(contentsoffile:)",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "NSMutableCharacterSet.init(range:)",
+      "kind": "init",
+      "declaration": "init(range aRange: NSRange)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutablecharacterset/init(range:)",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "NSMutableCharacterSet.invert()",
+      "kind": "method",
+      "declaration": "func invert()",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutablecharacterset/invert()",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "NSMutableCharacterSet.letter()",
+      "kind": "method",
+      "declaration": "class func letter() -> NSMutableCharacterSet",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutablecharacterset/letter()",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "NSMutableCharacterSet.lowercaseLetter()",
+      "kind": "method",
+      "declaration": "class func lowercaseLetter() -> NSMutableCharacterSet",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutablecharacterset/lowercaseletter()",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "NSMutableCharacterSet.newline()",
+      "kind": "method",
+      "declaration": "class func newline() -> NSMutableCharacterSet",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutablecharacterset/newline()",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "NSMutableCharacterSet.nonBase()",
+      "kind": "method",
+      "declaration": "class func nonBase() -> NSMutableCharacterSet",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutablecharacterset/nonbase()",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "NSMutableCharacterSet.punctuation()",
+      "kind": "method",
+      "declaration": "class func punctuation() -> NSMutableCharacterSet",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutablecharacterset/punctuation()",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "NSMutableCharacterSet.removeCharacters(in:)",
+      "kind": "method",
+      "declaration": "func removeCharacters(in aRange: NSRange)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutablecharacterset/removecharacters(in:)-70nqp",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "NSMutableCharacterSet.removeCharacters(in:)",
+      "kind": "method",
+      "declaration": "func removeCharacters(in aString: String)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutablecharacterset/removecharacters(in:)-762gt",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "NSMutableCharacterSet.symbol()",
+      "kind": "method",
+      "declaration": "class func symbol() -> NSMutableCharacterSet",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutablecharacterset/symbol()",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "NSMutableCharacterSet.uppercaseLetter()",
+      "kind": "method",
+      "declaration": "class func uppercaseLetter() -> NSMutableCharacterSet",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutablecharacterset/uppercaseletter()",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "NSMutableCharacterSet.whitespace()",
+      "kind": "method",
+      "declaration": "class func whitespace() -> NSMutableCharacterSet",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutablecharacterset/whitespace()",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "NSMutableCharacterSet.whitespaceAndNewline()",
+      "kind": "method",
+      "declaration": "class func whitespaceAndNewline() -> NSMutableCharacterSet",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutablecharacterset/whitespaceandnewline()",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "CharacterSet.hash(into:)",
+      "kind": "method",
+      "declaration": "func hash(into hasher: inout Hasher)",
+      "requirementOf": "Hashable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable/hash(into:)",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "CharacterSet.description",
+      "kind": "property",
+      "declaration": "var description: String { get }",
+      "requirementOf": "CustomStringConvertible",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/customstringconvertible/description",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "CharacterSet.debugDescription",
+      "kind": "property",
+      "declaration": "var debugDescription: String { get }",
+      "requirementOf": "CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/customdebugstringconvertible/debugdescription",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "CharacterSet.encode(to:)",
+      "kind": "method",
+      "declaration": "func encode(to encoder: any Encoder) throws",
+      "requirementOf": "Encodable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/encodable/encode(to:)",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "CharacterSet.init(from:)",
+      "kind": "init",
+      "declaration": "init(from decoder: any Decoder) throws",
+      "requirementOf": "Decodable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/decodable/init(from:)",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "CharacterSet.ReferenceType",
+      "kind": "typealias",
+      "declaration": "typealias ReferenceType = NSCharacterSet",
+      "requirementOf": "ReferenceConvertible",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/referenceconvertible/referencetype",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "CharacterSet:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension CharacterSet : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/characterset",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "CharacterSet:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension CharacterSet : CustomStringConvertible",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/characterset",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "CharacterSet:Decodable",
+      "kind": "conformance",
+      "declaration": "extension CharacterSet : Decodable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/characterset",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "CharacterSet:Encodable",
+      "kind": "conformance",
+      "declaration": "extension CharacterSet : Encodable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/characterset",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "CharacterSet:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CharacterSet : Equatable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/characterset",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "CharacterSet:ExpressibleByArrayLiteral",
+      "kind": "conformance",
+      "declaration": "extension CharacterSet : ExpressibleByArrayLiteral",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/characterset",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "CharacterSet:Hashable",
+      "kind": "conformance",
+      "declaration": "extension CharacterSet : Hashable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/characterset",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "CharacterSet:ReferenceConvertible",
+      "kind": "conformance",
+      "declaration": "extension CharacterSet : ReferenceConvertible",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/characterset",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "CharacterSet:Sendable",
+      "kind": "conformance",
+      "declaration": "extension CharacterSet : Sendable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/characterset",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "CharacterSet:SetAlgebra",
+      "kind": "conformance",
+      "declaration": "extension CharacterSet : SetAlgebra",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/characterset",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "NSCharacterSet:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension NSCharacterSet : CVarArg",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscharacterset",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "NSCharacterSet:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NSCharacterSet : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscharacterset",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "NSCharacterSet:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NSCharacterSet : CustomStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscharacterset",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "NSCharacterSet:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NSCharacterSet : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscharacterset",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "NSCharacterSet:Hashable",
+      "kind": "conformance",
+      "declaration": "extension NSCharacterSet : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscharacterset",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "NSCharacterSet:NSCoding",
+      "kind": "conformance",
+      "declaration": "extension NSCharacterSet : NSCoding",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscharacterset",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "NSCharacterSet:NSCopying",
+      "kind": "conformance",
+      "declaration": "extension NSCharacterSet : NSCopying",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscharacterset",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "NSCharacterSet:NSMutableCopying",
+      "kind": "conformance",
+      "declaration": "extension NSCharacterSet : NSMutableCopying",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscharacterset",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "NSCharacterSet:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension NSCharacterSet : NSObjectProtocol",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscharacterset",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "NSCharacterSet:NSSecureCoding",
+      "kind": "conformance",
+      "declaration": "extension NSCharacterSet : NSSecureCoding",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscharacterset",
+      "area": "Foundation/CharacterSet"
+    },
+    {
+      "name": "NSMutableCharacterSet:Sendable",
+      "kind": "conformance",
+      "declaration": "extension NSMutableCharacterSet : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutablecharacterset",
+      "area": "Foundation/CharacterSet"
     }
   ]
 }

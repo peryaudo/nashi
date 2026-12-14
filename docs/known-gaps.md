@@ -717,3 +717,8 @@ Left open under PROMPT.md §4.4 (a process item is queued only when a judge is w
 - 2026-12-14 `Foundation/AttributedString` (spec): the `Codable` form of `AttributedString` and `AttributeContainer` and their coding with `AttributeScopeCodableConfiguration` are undocumented beyond the requirements; the configured `encode(to:configuration:)` and `init(from:configuration:)` entry points on both types are unimplemented traps, and no probe of the area records encoded output (`docs/spec/Foundation/AttributedString.md`, "Encoding").
 - 2026-12-14 `Foundation/AttributedString` (spec): `NSRange.init(_:in:)` from a range of `AttributedString.Index` has no documentation page (only swift-foundation's framework build declares it), so it has no `api-docs` entry, no declaration and no probe.
 - `Foundation/AttributedString`: `u1_string_description_all_types` and `u1_string_description_multiple_keys` were discarded after their oracle runs disagreed. The public replacements, `u1_description_lines_five_keys` and `u1_description_lines_two_keys`, compare the description lines without assuming attribute order.
+
+## Foundation/CharacterSet
+
+- 2026-12-14 `UTF32Char`, the parameter type of `NSCharacterSet.longCharacterIsMember(_:)`, has no documentation page (`foundation/utf32char`, `kernel/utf32char` and `corefoundation/utf32char` answered 404), so it is not declared (R6). The method is declared with `UInt32`, so a client that spells the type `UTF32Char` does not compile.
+- 2026-12-14 `NSOpenStepUnicodeReservedBase` has a page that shows no Swift declaration and no value; it is not declared (`docs/spec/Foundation/CharacterSet.md` D19, Q19).

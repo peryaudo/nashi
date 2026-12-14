@@ -149,7 +149,8 @@ guides date from 2014 and are treated the same way wherever a reference page say
   `CharacterSet`, the target's Foundation has no such type and no other area has transcribed
   it. Only what "Means of observation" lets a probe of this area write is transcribed; the
   rest of the type ([CS] lists two more `init(charactersIn:)`, the set operations and 13
-  conformances) belongs to the area that will own it, and nothing here states its behavior
+  conformances) belongs to the area that will own it (`Foundation/CharacterSet`, which now
+  holds these six entries too: `docs/spec/Foundation/CharacterSet.md`), and nothing here states its behavior
   beyond D74.
 
 ADR-0142 moves the class `NSString`, the alias `NSRange`, and the struct `_NSRange`
