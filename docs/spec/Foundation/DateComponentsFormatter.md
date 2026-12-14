@@ -242,19 +242,20 @@ adjustments where the recorded output differs.
 | U34 | With either phrase flag, Hebrew and Persian unit text is isolated by U+2068 and U+2069 inside the English wrappers. The Hebrew full-style list joins hours and numeric minutes with `ו` immediately before the number. A one-month component with its own Hebrew calendar gives 29 days, and one with its own Persian calendar gives 30 days, with each calendar supplying the locale. | `phrases_flags_he_IL`, `phrases_flags_fa_IR`, `components_calendar_hebrew_month`, `components_calendar_persian_month` |
 | U35 | Encoding writes a reference at the calendar key even when the calendar is nil, writes a zero integer for an explicitly empty zero behavior, preserves a negative count and writes each enabled flag under its own key. Decoding the scalar keys restores their values. An empty keyed archive decodes to style and bit masks with raw value zero, count zero, false flags and a nil calendar. | `archive_keys_nil_calendar`, `archive_keys_empty_behavior`, `archive_keys_negative_count`, `archive_keys_single_flags`, `decoding_written_keys`, `decoding_no_keys` |
 
+## Asked of the oracle, no answer yet
+
+| Item | Question | Public probes |
+|---|---|---|
+| U36 | Whether the inferred collapse windows hold from a 30-day month and from January 31, across the day of 25 hours, and at both ends of the second year of a year/day amount. | `collapses_sweep_month_day_june`, `collapses_sweep_month_day_january_end`, `collapses_sweep_day_hour_fall_back`, `collapses_sweep_year_day_start_window`, `collapses_sweep_year_day_end_window` |
+| U37 | Where between 10¹⁸ seconds and 2⁶³ seconds and beyond a positive interval turns into a zero duration, whether the negative side changes there, and whether the limit applies to the interval or to the reference date plus the interval. The implementation uses the upper bound of signed whole seconds, which is an inference. | `interval_cutoff_below_two63`, `interval_cutoff_from_two63`, `interval_cutoff_negative`, `interval_cutoff_reference_shift` |
+| U38 | How Hebrew joins other unit pairs and three units, in each labeled style, with numeric and with word-form quantities. | `language_list_he_IL_full_pairs`, `language_list_he_IL_short_pairs`, `language_list_he_IL_brief_pairs`, `language_list_he_IL_abbreviated_pairs`, `language_list_he_IL_spellOut_pairs`, `language_list_he_IL_full_word_forms`, `language_list_he_IL_abbreviated_word_forms` |
+
 ## Not probed
 
-- Collapse sweeps beyond those of U31. Calendar, reference date, time zone and unit set
-  still need a general rule. Sweep month/day from April 1 and January 31, days/hours across
-  fall-back, and year/day past the first 15 remainder days to locate the transitions. For
-  day remainders after a year or month, the implementation uses the length of the next year
-  or month in the formatting calendar, with windows of one seventh at the start and one
-  fourteenth at the end. Those fractions are an inference from the sweeps.
-- The first positive interval that produces a zero duration above 10¹⁸ seconds. The
-  implementation uses the upper bound of signed whole seconds. Probe finite values on each
-  side of 2⁶³ seconds with the U32 calendar and unit mask.
-- Hebrew list joining across widths and unit pairs: repeat the U34 two-unit call in the
-  abbreviated, short and brief styles and with days and hours in full style.
+- A general collapse rule over calendar, reference date, time zone and unit set. For day
+  remainders after a year or month, the implementation uses the length of the next year or month
+  in the formatting calendar, with windows of one seventh at the start and one fourteenth at the
+  end. Those fractions are an inference from the sweeps of U31; the probes of U36 test them.
 - Moving archive bytes written on one platform to the other: a probe runs on one side and
   cannot read what the other side produced. U35 instead decodes, on both, an archive written
   by the probe with the keys and value types U30 recorded; its calendar entry is left out.

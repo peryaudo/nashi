@@ -76,3 +76,10 @@ With this round's probes set aside, the run printed public 360/360 PASS; holdout
   the last of these. The cause is in the declaration or the toolchain, not in the probe sources.
 - The fifth compiled and is not one of those four; `phrases_overloads_de_DE` is the holdout result
   whose records differ from its golden.
+
+## Coverage of the memo's asked items U36-U38
+
+- U36: `collapses_sweep_month_day_november` (month/day from a 30-day month only; no holdout for
+  January 31, fall-back or year/day).
+- U37: `interval_cutoff_other` (positive intervals only).
+- U38: `language_list_he_IL_short_other`, `language_list_he_IL_full_other`.
