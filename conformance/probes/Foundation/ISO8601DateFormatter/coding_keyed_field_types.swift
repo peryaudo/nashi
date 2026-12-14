@@ -1,12 +1,17 @@
 // SPDX-License-Identifier: Apache-2.0
-import CoreFoundation
 import Foundation
 import ProbeKit
 
 private func fieldType(_ value: Any) -> String {
     if let number = value as? NSNumber {
-        if CFGetTypeID(number) == CFBooleanGetTypeID() { return "boolean" }
-        return ["f", "d"].contains(String(cString: number.objCType)) ? "real" : "integer"
+        // The property-list tags distinguish booleans from integers that bridge to NSNumber.
+        if let data = try? PropertyListSerialization.data(fromPropertyList: [number], format: .xml, options: 0) {
+            let xml = String(decoding: data, as: UTF8.self)
+            if xml.contains("<true/>") || xml.contains("<false/>") { return "boolean" }
+            if xml.contains("<real>") { return "real" }
+            if xml.contains("<integer>") { return "integer" }
+        }
+        return "number"
     }
     if value is String { return "string" }
     if value is Data { return "data" }
