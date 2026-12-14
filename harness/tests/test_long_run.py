@@ -57,10 +57,10 @@ import ctypes
 import json
 import os
 from pathlib import Path
+import select
 import signal
 import subprocess
 import sys
-import time
 
 
 def run_with_tree_cleanup(command, **kwargs):
@@ -68,22 +68,15 @@ def run_with_tree_cleanup(command, **kwargs):
     if ctypes.CDLL(None, use_errno=True).prctl(36, 1, 0, 0, 0) == -1:
         error = ctypes.get_errno()
         raise OSError(error, os.strerror(error))
-    result = subprocess.run(command, check=True, timeout=5, **kwargs)
+    result = subprocess.run(command, **kwargs)
     children = Path("/proc/thread-self/children")
-    deadline = time.monotonic() + 5
-    while time.monotonic() < deadline:
-        for pid in map(int, children.read_text().split()):
-            try:
-                os.kill(pid, signal.SIGKILL)
-            except ProcessLookupError:
-                pass
-        try:
-            pid, _ = os.waitpid(-1, os.WNOHANG)
-        except ChildProcessError:
-            return result
-        if pid == 0:
-            time.sleep(0.01)
-    raise RuntimeError("tool command descendants survived cleanup")
+    while pids := list(map(int, children.read_text().split())):
+        for pid in pids:
+            os.kill(pid, signal.SIGKILL)
+        for pid in pids:
+            os.waitpid(pid, 0)
+    return result
+
 
 args = sys.argv[1:]
 if args[0] == "sandbox":
@@ -105,14 +98,16 @@ prompt = sys.stdin.read()
 def run(*argv):
     command = [script, *argv]
     cwd = os.environ["TEST_START_CWD"] if argv[0] == "start" else repo
-    if argv[0] == "start" and os.environ.get("TEST_TOOL_CLEANUP") == "1":
-        done = run_with_tree_cleanup(command, cwd=cwd, capture_output=True, text=True)
-    else:
-        done = subprocess.run(command, cwd=cwd, capture_output=True, text=True, check=True)
+    launch = run_with_tree_cleanup if (
+        argv[0] == "start" and os.environ["TEST_TOOL_CLEANUP"] == "1"
+    ) else subprocess.run
+    done = launch(command, cwd=cwd, capture_output=True, text=True, check=True, timeout=90)
     return done.stdout
 
+
 def status():
-    return run("wait", "worker", "5")
+    return run("wait", "worker", "0")
+
 
 if case == "command-shapes":
     cases = json.loads(Path(repo, "command-shapes.json").read_text())
@@ -143,30 +138,54 @@ elif "resume" in args:
     assert "Reaped process results: exit 7." in prompt, prompt
     answer = status()
 else:
+    release = Path(repo, "release")
+    command = 'IFS= read -r release < "$1" && echo finished; exit 7'
     if case == "subdirectory":
-        command = "test -f local-input || exit 9; touch ../build-output && " + (
-            "until [ -f ../release ]; do sleep 0.05; done; echo finished; exit 7")
+        command = "test -f local-input && touch ../build-output || exit 9; " + command
     elif case == "wait":
         assert f"`{script} start <name>" in prompt, prompt
         assert f"`{script} wait <name>" in prompt, prompt
-        command = ("until [ -f release ]; do sleep 0.05; done; echo finished; exit 7")
-    elif case == "early":
-        command = "sleep 1; echo finished; exit 7"
-    else:
-        command = "sleep 30; exit 7"
-    assert run("start", "worker", command) == "start=ok\\n"
+
+    assert run("start", "worker", "bash", "-c", command, "gated", str(release)) == "start=ok\\n"
     assert Path(repo, "sandbox-started-worker").exists() == (mode == "on")
-    observed = run("wait", "worker", "0")
+    observed = status()
     if observed != "state=running\\n":
         sys.exit(f"long-run failed across tool calls: {observed.splitlines()!r}")
     if case in ("wait", "subdirectory"):
-        Path(repo, "release").touch()
+        pid = int(Path(repo, ".harness/long-run/worker/pid").read_text())
+        worker = os.pidfd_open(pid)
+        try:
+            release.write_text("finish\\n")
+            # The exit file can appear before the wrapper becomes reapable.
+            assert select.select([worker], [], [], 90)[0], "worker did not exit"
+        finally:
+            os.close(worker)
         answer = status()
     else:
         answer = "early answer"
 
 Path(args[args.index("-o") + 1]).write_text(answer)
 print(json.dumps({"type": "thread.started", "thread_id": "test-session"}))
+"""
+
+
+RELEASE_ON_REAP = r"""
+import os
+from pathlib import Path
+import sys
+
+if Path(sys.argv[0]).name == "agent-run":
+    waitpid = os.waitpid
+
+    def release_on_reap(pid, options):
+        result = waitpid(pid, options)
+        if pid == -1 and options == os.WNOHANG and result == (0, 0):
+            # The reaper has seen a live descendant and will request a continuation.
+            os.waitpid = waitpid
+            Path(os.environ["TEST_REPO"], "release").write_text("finish\n")
+        return result
+
+    os.waitpid = release_on_reap
 """
 
 
@@ -538,12 +557,16 @@ class AgentLongRunTest(unittest.TestCase):
                     script = stale / name
                     script.write_text("#!/bin/sh\nexit 99\n")
                     script.chmod(0o755)
+            os.mkfifo(repo / "release")
             env = dict(os.environ, PATH=str(root) + os.pathsep + os.environ["PATH"],
                        NASHI_CODEX_SANDBOX=sandbox, TEST_CASE=case, TEST_LONG_RUN=LONG_RUN,
-                       TEST_REPO=str(repo), NASHI_RUN_DIR=str(root), NASHI_LONG_RUN_LIMIT_S="15",
+                       TEST_REPO=str(repo), NASHI_RUN_DIR=str(root), NASHI_LONG_RUN_LIMIT_S="3600",
                        TEST_WORKSPACE=str(workspace), TEST_START_CWD=str(start_cwd),
                        TEST_TOOL_CLEANUP="1" if tool_cleanup else "0",
-                       NASHI_AGENT_STEP_CAP_S="3" if case == "deadline" else "10")
+                       NASHI_AGENT_STEP_CAP_S="10" if case == "deadline" else "180")
+            if case == "early":
+                (root / "sitecustomize.py").write_text(RELEASE_ON_REAP)
+                env["PYTHONPATH"] = os.pathsep.join(filter(None, (str(root), env.get("PYTHONPATH"))))
             env.pop("NASHI_ITEM", None)
             if case == "subdirectory":
                 env["NASHI_ITEM"] = repo.name
@@ -552,7 +575,7 @@ class AgentLongRunTest(unittest.TestCase):
                 env.update(TEST_LONG_RUN_CLIENT=CLIENT, TEST_REQUEST_LIMIT=str(REQUEST_LIMIT))
             done = subprocess.run([os.path.join(HARNESS, "agent-run"), "implementer"],
                                   input="test a long command", capture_output=True,
-                                  env=env, text=True, timeout=20)
+                                  env=env, text=True, timeout=210)
             record = json.loads((root / "steps.jsonl").read_text())
             if case == "command-shapes":
                 self.assertEqual(done.returncode, 0, done.stderr)
@@ -560,11 +583,11 @@ class AgentLongRunTest(unittest.TestCase):
                 self.assertEqual(record.get("continuations", []), [])
                 return
             settled = subprocess.run([LONG_RUN, "wait", "worker", "0"], cwd=repo,
-                                     capture_output=True, text=True, timeout=5)
+                                     capture_output=True, text=True, timeout=90)
             self.assertEqual(settled.returncode, 0, done.stderr + settled.stderr)
             if case == "deadline":
                 self.assertEqual((done.returncode, done.stdout), (1, ""), done.stderr)
-                self.assertIn("a descendant process ran past the 3-second step cap", done.stderr)
+                self.assertIn("a descendant process ran past the 10-second step cap", done.stderr)
                 self.assertTrue(record["terminated_descendants"])
                 self.assertEqual(settled.stdout, "state=exited\nexit=killed\n")
             else:
@@ -583,7 +606,6 @@ class AgentLongRunTest(unittest.TestCase):
             else:
                 self.assertEqual(continuations, [])
 
-    @unittest.skip("flaky under a full machine: fails and passes on the same tree (ADR-0161); harness/long-run-test-flaky repairs and re-enables it")
     def test_codex_worker_waits_for_its_run_between_commands(self):
         for sandbox in ("on", "off"):
             with self.subTest(sandbox=sandbox):
@@ -607,7 +629,6 @@ class AgentLongRunTest(unittest.TestCase):
             with self.subTest(sandbox=sandbox):
                 self.run_case(sandbox, "deadline")
 
-    @unittest.skip("flaky under a full machine: fails and passes on the same tree (ADR-0161); harness/long-run-test-flaky repairs and re-enables it")
     def test_codex_session_runs_survive_tool_cleanup(self):
         for sandbox in ("on", "off"):
             for case in ("wait", "early", "deadline"):
