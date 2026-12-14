@@ -377,6 +377,9 @@ Bridge
   `Locale.autoupdatingCurrent as NSLocale` back to `Locale`: equal to the original or not.
 - U28. `NSLocale` equality and hash: `NSLocale(localeIdentifier: "en_US")` against another of
   the same identifier, against `en-US`, and against the bridged `Locale` (`isEqual(_:)`).
+  `nslocale_current_bridge_equality` compares the fixed and autoupdating bridges from
+  the pinned current locale with an explicit reference using the current identifier.
+  It records equality in both directions and whether the hashes match.
 
 Further questions
 - U29. `available_identifiers_many_reads`: whether 20 reads of each available-identifier API
@@ -449,6 +452,11 @@ and `NSLocale`, with every string written in ASCII escapes.
 - U52. `nslocale_measurement_system_measure_alphabet`: which strings the legacy key gives for
   `measure=imperial`, for unrecognized values holding hyphens, underscores or digits, and for
   values holding a period, plus sign, slash or space, on U.S., U.K. and metric regions.
+  `nslocale_measurement_system_measure_ascii` inserts each printable ASCII character
+  between two letters on a U.S. locale to distinguish a metric result from a regional
+  fallback. `nslocale_measurement_system_measure_case` checks every capitalization of
+  `ussystem` on a U.K. locale and of `uksystem` on a U.S. locale, so a recognized
+  override, a metric result and a regional fallback produce distinct values.
 - U53. `nslocale_measurement_system_long_language_codes`: the legacy key for language-only
   identifiers of more than three letters, including language names, and with a script, a
   variant, a region or a keyword added.
@@ -777,14 +785,7 @@ All probe names in this section are under `Foundation/Locale`.
 - The text of the deprecation warnings of the members deprecated in iOS 16 and of
   `NSLocale.countryCode`: compiler diagnostics, which an oracle compile probe would record; until
   then the declarations carry the deprecation version without a message.
-- Legacy `measure` values with punctuation outside U52 or differently capitalized
-  `uksystem` and `ussystem`. Adding those values to a locale with a nonmetric
-  regional default would distinguish a metric fallback from an ignored override.
-- Behavior of `NSLocale` subclasses, and reference equality between an autoupdating
-  bridge and an explicitly initialized reference with the same identifier. The target
-  keeps them distinct as the value type does. Comparing `Locale.autoupdatingCurrent`
-  bridged to `NSLocale` against `NSLocale(localeIdentifier: Locale.current.identifier)`
-  would settle reference equality.
+- Behavior of `NSLocale` subclasses.
 - Whether any member ends the process: no page names a precondition. If a probe ends the process
   on the oracle, only that fact, its input and the bounding inputs are recorded (R66).
 
