@@ -322,24 +322,25 @@ string comparator defaults. Default string ordering uses lowercase ASCII words w
 runs. The default-locale checks compare locale values directly and do not record the host
 locale identifier.
 
-The following public probes await oracle goldens:
+The follow-up public goldens record these results:
 
-- `nil_object_boxed_integer` checks nil placement for a KVC-backed `NSNumber?` holding
-  an integer through the `compare:` selector, in both orders and for two nil values.
-- `string_locale_collation` and `string_literal_collation` compare “ä” with “z” in
-  Swedish and German. `string_width_insensitive` and `string_diacritic_insensitive`
-  compare fullwidth “Ａ” with “A” and “é” with “e”, respectively, with and without each
-  option in en_US_POSIX. `string_standard_forced_ordering` checks the sign of the
-  localized-standard comparison for “A2” vs “a2” and “a02” vs “a2”. These pairs
-  exercise case and numeric ties with the same base letter. The standard comparator
-  uses the current locale by definition (D9).
-- `comparable_infinity` and `object_double_infinity` compare both infinities with a
-  finite Double and each other, and compare positive infinity with itself.
-  `object_double_nan` compares NaN with a finite KVC-backed Double in both operand
-  orders and compares two NaNs.
-- `decode_selector_object` and `decode_selector_struct` record decoding acceptance or
-  the error category for the `compare:` payload with and without its key. The fixture
-  uses the payload recorded by `encode_object_value`. The probes stop at decoding.
+- `nil_object_boxed_integer` records nil before a boxed integer in forward order,
+  after it in reverse order, and equal to nil in both orders.
+- `string_locale_collation` and `string_literal_collation` both record “ä” after “z”
+  in Swedish and before “z” in German. The supplied locale still affects these
+  comparisons when `.literal` is set.
+- In en_US_POSIX, `string_width_insensitive` records fullwidth “Ａ” before “A” by
+  default and equal with width insensitivity. `string_diacritic_insensitive` records
+  “é” after “e” by default and equal with diacritic insensitivity.
+- `string_standard_forced_ordering` records “A2” after “a2” and “a02” after “a2”.
+  The lowercase-before-uppercase order also appears in the selector-based
+  `Foundation/NSSortDescriptor/strings_localizedStandardCompare_ascending` golden.
+- `comparable_infinity` and `object_double_infinity` record negative infinity below
+  the finite operand, positive infinity above it, negative infinity below positive
+  infinity, and positive infinity equal to itself. `object_double_nan` records NaN
+  below its finite operand and equal to NaN.
+- `decode_selector_object` and `decode_selector_struct` accept the recorded
+  `compare:` payload with or without a key. Their goldens record decoding alone.
 
 Holdout coverage includes stability, order mutation, nil placement, numeric string ordering,
 coding, selector conversion, comparator chains, explicit-locale string comparison, and
@@ -359,6 +360,10 @@ stored property of the same class (expected to end).
   A runtime fixture needs a Swift optional primitive key path with a KVC key string
   (O6 and O7). The boxed integer probe reaches the selector through a nullable
   Objective-C object property and the public descriptor conversion (D8 and O9).
+- The forced order of width variants under localized-standard comparison needs a
+  direct comparison of “Ａ2” and “A2” through both the selector and the Swift
+  comparator. The explicit width-insensitive golden records equality without
+  forced ordering.
 - Whether `SortComparator.localized` and `String.StandardComparator.localized` follow a change of
   the current locale made after first use (both are fixed objects in [OSS-STR]); settling it needs
   a probe that compares `"ä"` and `"z"` under two locales, which the oracle app cannot set at run
@@ -370,4 +375,5 @@ The value-type implementations come from the vendored swift-foundation (ADR-0099
 The NSObject overloads and conversions share the KVC and selector evaluation of
 NSSortDescriptor. Selector-based descriptors keep the KVC key for coding and
 conversion. Swift key-path descriptors keep their typed comparison and reject encoding.
-The localized string comparators use the bundled ICU collation support.
+The localized string comparators and the corresponding selector comparisons
+share the bundled ICU collation implementation.

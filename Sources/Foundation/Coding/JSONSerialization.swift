@@ -28,7 +28,9 @@ open class JSONSerialization: NSObject {
         guard opt.isEmpty else {
             nashiUnimplemented("JSONSerialization.jsonObject(with:options:)")
         }
-        let value = try JSONCollectionValue.decode(from: data)
+        guard let value = try? JSONDecoder().decode(JSONCollectionValue.self, from: data), value.isCollection else {
+            nashiUnimplemented("JSONSerialization.jsonObject(with:options:)")
+        }
         return value.object
     }
 
@@ -36,19 +38,17 @@ open class JSONSerialization: NSObject {
         guard opt.isEmpty else {
             nashiUnimplemented("JSONSerialization.data(withJSONObject:options:)")
         }
-        let value = try JSONCollectionValue(object: obj as AnyObject, depth: 0)
-        guard value.isCollection else { throw invalidJSONObject(obj) }
-        return try JSONEncoder().encode(value)
+        let value = JSONCollectionValue(object: obj as AnyObject, depth: 0)
+        guard value.isCollection else {
+            nashiUnimplemented("JSONSerialization.data(withJSONObject:options:)")
+        }
+        return try value.encoded(using: JSONEncoder())
     }
 }
 
-private func invalidJSONObject(_ object: Any) -> EncodingError {
-    .invalidValue(object, .init(codingPath: [], debugDescription: "Expected a JSON array or dictionary of JSON values."))
-}
-
-private enum JSONCollectionValue: Codable {
+private enum JSONCollectionValue: Decodable {
     case array([JSONCollectionValue])
-    case dictionary([String: JSONCollectionValue])
+    case dictionary([(String, JSONCollectionValue)])
     case string(String)
     case boolean(Bool)
     case integer(Int64)
@@ -67,7 +67,7 @@ private enum JSONCollectionValue: Codable {
     var object: AnyObject {
         switch self {
         case .array(let values): NSArray(array: values.map(\.object))
-        case .dictionary(let values): NSDictionary(dictionary: values.mapValues(\.object))
+        case .dictionary(let values): NSDictionary(objects: values.map { $0.1.object }, forKeys: values.map { $0.0 as NSString })
         case .string(let value): value as NSString
         case .boolean(let value): NSNumber(value: value)
         case .integer(let value): NSNumber(value: value)
@@ -78,27 +78,12 @@ private enum JSONCollectionValue: Codable {
         }
     }
 
-    static func decode(from data: Data) throws -> Self {
-        do {
-            let value = try JSONDecoder().decode(Self.self, from: data)
-            if value.isCollection { return value }
-        } catch {
-            throw NSError(domain: NSCocoaErrorDomain, code: 3840, userInfo: [
-                "NSDebugDescription": String(describing: error)
-            ])
-        }
-        throw NSError(domain: NSCocoaErrorDomain, code: 3840, userInfo: [
-            "NSDebugDescription": "JSON text did not start with array or object and option to allow fragments not set. around line 1, column 0.",
-            "NSJSONSerializationErrorIndex": "0"
-        ])
-    }
-
     init(from decoder: any Decoder) throws {
         let container = try decoder.singleValueContainer()
         if container.decodeNil() {
             self = .null
         } else if let value = try? container.decode([String: Self].self) {
-            self = .dictionary(value)
+            self = .dictionary(Array(value))
         } else if let value = try? container.decode([Self].self) {
             self = .array(value)
         } else if let value = try? container.decode(String.self) {
@@ -114,25 +99,28 @@ private enum JSONCollectionValue: Codable {
         }
     }
 
-    init(object: AnyObject, depth: Int) throws {
-        guard depth < 512 else { throw invalidJSONObject(object) }
+    init(object: AnyObject, depth: Int) {
+        guard depth < 512 else {
+            nashiUnimplemented("JSONSerialization.data(withJSONObject:options:)")
+        }
         switch object {
         case let array as NSArray:
-            self = .array(try (0..<array.count).map {
-                try Self(object: array.object(at: $0) as AnyObject, depth: depth + 1)
+            self = .array((0..<array.count).map {
+                Self(object: array.object(at: $0) as AnyObject, depth: depth + 1)
             })
         case let dictionary as NSDictionary:
-            var values: [String: Self] = [:]
-            for key in dictionary.allKeys {
+            self = .dictionary(dictionary.allKeys.map { key in
                 guard let string = key as? String, let value = dictionary.object(forKey: key) else {
-                    throw invalidJSONObject(dictionary)
+                    nashiUnimplemented("JSONSerialization.data(withJSONObject:options:)")
                 }
-                values[string] = try Self(object: value as AnyObject, depth: depth + 1)
-            }
-            self = .dictionary(values)
+                return (string, Self(object: value as AnyObject, depth: depth + 1))
+            })
         case let string as NSString:
             self = .string(string as String)
         case let number as NSNumber:
+            guard number.doubleValue.isFinite else {
+                nashiUnimplemented("JSONSerialization.data(withJSONObject:options:)")
+            }
             if number.isBoolean {
                 self = .boolean(number.boolValue)
             } else {
@@ -146,22 +134,37 @@ private enum JSONCollectionValue: Codable {
         case is NSNull:
             self = .null
         default:
-            throw invalidJSONObject(object)
+            nashiUnimplemented("JSONSerialization.data(withJSONObject:options:)")
         }
     }
 
-    func encode(to encoder: any Encoder) throws {
-        var container = encoder.singleValueContainer()
+    func encoded(using encoder: JSONEncoder) throws -> Data {
         switch self {
-        case .array(let value): try container.encode(value)
-        case .dictionary(let value): try container.encode(value)
-        case .string(let value): try container.encode(value)
-        case .boolean(let value): try container.encode(value)
-        case .integer(let value): try container.encode(value)
-        case .unsigned(let value): try container.encode(value)
-        case .float(let value): try container.encode(value)
-        case .double(let value): try container.encode(value)
-        case .null: try container.encodeNil()
+        case .array(let values):
+            var data = Data("[".utf8)
+            for (index, value) in values.enumerated() {
+                if index > 0 { data.append(0x2C) }
+                data.append(try value.encoded(using: encoder))
+            }
+            data.append(0x5D)
+            return data
+        case .dictionary(let entries):
+            var data = Data("{".utf8)
+            for (index, entry) in entries.enumerated() {
+                if index > 0 { data.append(0x2C) }
+                data.append(try encoder.encode(entry.0))
+                data.append(0x3A)
+                data.append(try entry.1.encoded(using: encoder))
+            }
+            data.append(0x7D)
+            return data
+        case .string(let value): return try encoder.encode(value)
+        case .boolean(let value): return try encoder.encode(value)
+        case .integer(let value): return try encoder.encode(value)
+        case .unsigned(let value): return try encoder.encode(value)
+        case .float(let value): return try encoder.encode(value)
+        case .double(let value): return try encoder.encode(value)
+        case .null: return Data("null".utf8)
         }
     }
 }

@@ -87,6 +87,16 @@ The SortDescriptor coding fixture uses the default-options data entry points to
 read and write a dictionary with a nested dictionary and scalar values
 (`Foundation/SortDescriptor/decode_reject_descriptor`). The same collection
 conversion supports arrays and Foundation nulls, as needed by NSSet Z8.
-The implementation delegates parsing and encoding to the Codable JSON machinery.
-JSONSerialization's malformed-input diagnostics and dictionary key order still
-belong to this area's implementation and oracle checks.
+The implementation delegates parsing and scalar encoding to the Codable JSON
+machinery. It emits dictionary entries in Foundation enumeration order.
+`w3_top_level_order` records that the output matches `allKeys` in its example,
+`w3_reversed_insertion` records a change of output order with reversed insertion,
+and `w4_order_in_array` records that the nested example matches both `allKeys`
+and the top-level order. The target passes `w2_members`, which compares members
+and output length independently of order. The target fails the exact key order
+and the comparison against `allKeys` in `w3_top_level_order` and
+`w4_order_in_array`. This partial coverage supports the SortDescriptor fixture,
+which reads the dictionary members without relying on their order. Read
+diagnostics and invalid-object writes remain unimplemented. To settle invalid-write diagnostics,
+try a non-string dictionary key, a nonfinite number, a scalar root with empty
+options, and nested arrays on either side of the supported depth limit.

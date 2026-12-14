@@ -242,34 +242,18 @@ private func compareValues(_ lhs: Any, _ rhs: Any, using selector: Selector) -> 
         if name == "caseInsensitiveCompare:" {
             return string.caseInsensitiveCompare(other as String)
         }
-        if name == "localizedCompare:" || name == "localizedCaseInsensitiveCompare:" || name == "localizedStandardCompare:" {
-            return localizedOrder(string as String, other as String,
-                                  caseInsensitive: name == "localizedCaseInsensitiveCompare:",
-                                  numeric: name == "localizedStandardCompare:")
+        switch name {
+        case "localizedCompare:":
+            return String.StandardComparator.localized.compare(string as String, other as String)
+        case "localizedStandardCompare:":
+            return String.StandardComparator.localizedStandard.compare(string as String, other as String)
+        case "localizedCaseInsensitiveCompare:":
+            return String.Comparator(options: .caseInsensitive).compare(string as String, other as String)
+        default:
+            break
         }
     }
     preconditionFailure("Compared value does not implement \(name)")
-}
-
-@_silgen_name("_NashiSortCompareLocalized")
-private func compareLocalized(_ locale: UnsafePointer<CChar>,
-                              _ lhs: UnsafePointer<CChar>, _ lhsCount: Int32,
-                              _ rhs: UnsafePointer<CChar>, _ rhsCount: Int32,
-                              _ caseInsensitive: Bool, _ numeric: Bool) -> Int32
-
-private func localizedOrder(_ lhs: String, _ rhs: String, caseInsensitive: Bool, numeric: Bool) -> ComparisonResult {
-    let result = Locale.current.identifier.withCString { locale in
-        lhs.withCString { left in
-            rhs.withCString { right in
-                compareLocalized(locale, left, Int32(lhs.utf8.count), right, Int32(rhs.utf8.count),
-                                 caseInsensitive, numeric)
-            }
-        }
-    }
-    if result == 0, numeric {
-        return (lhs as NSString).compare(rhs, options: [.numeric, .caseInsensitive, .widthInsensitive, .forcedOrdering])
-    }
-    return result < 0 ? .orderedAscending : result > 0 ? .orderedDescending : .orderedSame
 }
 
 private func compareByDescriptors(_ lhs: Any, _ rhs: Any, _ descriptors: [NSSortDescriptor]) -> ComparisonResult {

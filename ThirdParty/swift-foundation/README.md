@@ -738,3 +738,12 @@ Files changed: `Sources/FoundationInternationalization/String/SortDescriptor.swi
 `Sources/FoundationEssentials/ComparisonResult.swift`,
 `Sources/FoundationEssentials/Decimal/Decimal+Math.swift`, and the comparison result
 header and module declaration in `Sources/_FoundationCShims/include/`.
+
+### `shared-sort-collation`
+
+Use the same localized comparison for the Foundation selectors and Swift
+comparators. Preserve locale collation with literal options and use numeric
+run length and collation for forced ties. See
+`docs/spec/Foundation/SortDescriptor.md`.
+
+File changed: `Sources/FoundationInternationalization/String/String+SortComparator.swift`.

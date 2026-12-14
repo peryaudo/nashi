@@ -275,7 +275,7 @@ extension SortComparator where Self == String.Comparator {
 private func compareStrings(_ lhs: String, _ rhs: String, options: String.CompareOptions, locale: Locale?) -> ComparisonResult {
     let caseInsensitive = options.contains(.caseInsensitive)
     let diacriticInsensitive = options.contains(.diacriticInsensitive)
-    let useCollation = locale != nil && !options.contains(.literal)
+    let useCollation = locale != nil
 
     func prepare(_ string: String) -> String {
         var text = options.contains(.widthInsensitive) ? foldWidth(string) : string
@@ -299,6 +299,14 @@ private func compareStrings(_ lhs: String, _ rhs: String, options: String.Compar
         collate(left, right, locale: $0, options: options)
     } : nil) ?? left.compare(right, options: lexicalOptions)
     if result == .orderedSame && options.contains(.forcedOrdering) {
+        if options.contains(.numeric) {
+            let numericOrder = left.compare(right, options: [.numeric, .forcedOrdering])
+            if numericOrder != .orderedSame { return numericOrder }
+        }
+        if let locale, let order = collate(lhs, rhs, locale: locale, options: options.subtracting(.caseInsensitive)),
+           order != .orderedSame {
+            return order
+        }
         return lhs.compare(rhs, options: .literal)
     }
     return result
