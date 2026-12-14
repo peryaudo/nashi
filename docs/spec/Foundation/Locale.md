@@ -41,18 +41,23 @@ about one page per second. `L` stands for
 
 ## Scope
 
-The `struct Locale` declaration and its compile probe are indexed under `Foundation/TypeIndex`
-(ADR-0137). This item preserves the type entry from main, including
-`membersTranscribed: false`. The Locale member inventory and its coverage are
-tracked under `Foundation/Locale`. An index check that requires the type entry
-to move or its flag to change needs a decision that reconciles the check with
-the item's requirement to preserve that entry.
+The `struct Locale` type entry has left `Foundation/TypeIndex` for this area. It names the
+compile probe `Foundation/Locale/compile_type_Locale` and carries `membersTranscribed: true`,
+since every member the topics of [L] list is transcribed here. The entries of `NSLocale` and its
+nested types also belong here, including `NSLocale.localeIdentifier` (earlier held by
+`Foundation/DateComponents`) and `NSLocale.Key` with `decimalSeparator`, `init(rawValue:)`,
+`rawValue` and its conformances (earlier held by `Foundation/Decimal`). These entries keep the
+compile probes those areas wrote.
+
+The four `_ObjectiveCBridgeable` requirements and the conformance have no developer.apple.com
+page. The entries cite the bridging probes (`bridge_locale_to_nslocale`,
+`bridge_nslocale_to_locale`), which exercise them through `as` and `is` and never call them
+directly.
 
 The index assigns the `CharacterSet` and `NSNumber` type declarations to
-`Foundation/NSString` and `Foundation/NumberFormatter`, respectively. Their
-incomplete transcription flags describe those type entries. This area covers
-their Locale-facing uses. Clearing either flag requires a completeness audit
-of that type's public members in its owning area.
+`Foundation/NSString` and `Foundation/NumberFormatter`, respectively. The entry this area
+added for `CharacterSet.contains(_:)` carries `Foundation/CharacterSet`, the area of the
+members of `CharacterSet`. This area uses it only to read exemplar character sets.
 
 The `Foundation/Locale` area has 430 entries in `api-docs/Foundation.json`, including:
 
@@ -804,7 +809,7 @@ All probe names in this section are under `Foundation/Locale`.
   The target uses the region from ICU likely subtags when there is an explicit script
   and no region override.
 
-- `CharacterSet.contains(_:)` is already in `api-docs/Foundation.json`; the implementation is not a probe matter.
+- `CharacterSet.contains(_:)` is in `api-docs/Foundation.json` under `Foundation/CharacterSet`. Its behavior is not specified here.
 
 ## Not probed
 

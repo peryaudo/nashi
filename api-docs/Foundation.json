@@ -57788,9 +57788,9 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/locale",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_Locale",
-      "membersTranscribed": false
+      "area": "Foundation/Locale",
+      "compileProbe": "Foundation/Locale/compile_type_Locale",
+      "membersTranscribed": true
     },
     {
       "name": "NSOrthography",
@@ -66625,7 +66625,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nslocale/localeidentifier",
-      "area": "Foundation/DateComponents",
+      "area": "Foundation/Locale",
       "compileProbe": "Foundation/DateComponents/compile_NSLocale_localeIdentifier"
     },
     {
@@ -73481,7 +73481,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nslocale/key",
-      "area": "Foundation/Decimal",
+      "area": "Foundation/Locale",
       "compileProbe": "Foundation/Decimal/compile_type_NSLocale_Key"
     },
     {
@@ -73499,7 +73499,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nslocale/key/decimalseparator",
-      "area": "Foundation/Decimal",
+      "area": "Foundation/Locale",
       "compileProbe": "Foundation/Decimal/compile_static_NSLocale_Key_decimalSeparator"
     },
     {
@@ -73517,7 +73517,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nslocale/key",
-      "area": "Foundation/Decimal",
+      "area": "Foundation/Locale",
       "compileProbe": "Foundation/Decimal/compile_conforms_NSLocale_Key_Equatable"
     },
     {
@@ -73535,7 +73535,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nslocale/key",
-      "area": "Foundation/Decimal",
+      "area": "Foundation/Locale",
       "compileProbe": "Foundation/Decimal/compile_conforms_NSLocale_Key_Hashable"
     },
     {
@@ -73553,7 +73553,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nslocale/key",
-      "area": "Foundation/Decimal",
+      "area": "Foundation/Locale",
       "compileProbe": "Foundation/Decimal/compile_conforms_NSLocale_Key_RawRepresentable"
     },
     {
@@ -73571,7 +73571,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nslocale/key",
-      "area": "Foundation/Decimal",
+      "area": "Foundation/Locale",
       "compileProbe": "Foundation/Decimal/compile_conforms_NSLocale_Key_Sendable"
     },
     {
@@ -73589,7 +73589,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nslocale/key/init(rawvalue:)",
-      "area": "Foundation/Decimal",
+      "area": "Foundation/Locale",
       "compileProbe": "Foundation/Decimal/compile_init_NSLocale_Key_rawValue"
     },
     {
@@ -73608,7 +73608,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
-      "area": "Foundation/Decimal",
+      "area": "Foundation/Locale",
       "compileProbe": "Foundation/Decimal/compile_property_NSLocale_Key_rawValue"
     },
     {
@@ -97180,7 +97180,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationInternationalization/Locale/Locale_ObjC.swift",
-      "area": "Foundation/Locale"
+      "area": "Foundation/Locale",
+      "compileProbe": "Foundation/Locale/bridge_locale_to_nslocale"
     },
     {
       "name": "Locale._bridgeToObjectiveC()",
@@ -97189,7 +97190,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationInternationalization/Locale/Locale_ObjC.swift",
-      "area": "Foundation/Locale"
+      "area": "Foundation/Locale",
+      "compileProbe": "Foundation/Locale/bridge_locale_to_nslocale"
     },
     {
       "name": "Locale._forceBridgeFromObjectiveC(_:result:)",
@@ -97198,7 +97200,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationInternationalization/Locale/Locale_ObjC.swift",
-      "area": "Foundation/Locale"
+      "area": "Foundation/Locale",
+      "compileProbe": "Foundation/Locale/bridge_nslocale_to_locale"
     },
     {
       "name": "Locale._conditionallyBridgeFromObjectiveC(_:result:)",
@@ -97207,7 +97210,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationInternationalization/Locale/Locale_ObjC.swift",
-      "area": "Foundation/Locale"
+      "area": "Foundation/Locale",
+      "compileProbe": "Foundation/Locale/bridge_nslocale_to_locale"
     },
     {
       "name": "Locale._unconditionallyBridgeFromObjectiveC(_:)",
@@ -97216,7 +97220,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationInternationalization/Locale/Locale_ObjC.swift",
-      "area": "Foundation/Locale"
+      "area": "Foundation/Locale",
+      "compileProbe": "Foundation/Locale/bridge_nslocale_to_locale"
     },
     {
       "name": "NSLocale:NSCoding",
@@ -101139,7 +101144,7 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/characterset/contains(_:)",
-      "area": "Foundation/Locale",
+      "area": "Foundation/CharacterSet",
       "compileProbe": "Foundation/Locale/exemplar_character_set"
     }
   ]
