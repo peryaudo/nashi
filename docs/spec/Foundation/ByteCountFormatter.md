@@ -275,9 +275,15 @@ English (`environment_language`).
 - `binary_limit_kb_transition_positive` and `binary_limit_kb_transition_negative`
   show the quotient behavior on both sides of ±2^60 and ±2^61 bytes. For example,
   one byte below either positive power formats as one KB below the power's value.
-- `binary_limit_kb_cutoff_positive` and `binary_limit_kb_cutoff_negative` ask where
-  whole binary KB changes from rounding to the quotient: counts around ±(10^15 × 1024)
-  bytes, and a bisection between 2^49 and 2^50 KB that records the last rounded quotient.
+- `binary_limit_kb_cutoff_positive` and `binary_limit_kb_cutoff_negative` locate
+  the transition for whole binary KB. With a remainder of 768 bytes, the last
+  quotient that rounds is 999,999,999,999,999 KB for both signs. Around
+  ±(10^15 × 1024) bytes, the results already use the quotient path one byte before
+  the exact boundary. The sampled transition is consistent with comparing the
+  magnitude after conversion to Double against 10^15 KB, then dividing the
+  original integer on the quotient path. For example, one byte below the
+  positive boundary formats as “999,999,999,999,999 KB”. Its negative
+  counterpart formats as “17,014,398,509,481,984 KB”.
 
 ## Not probed
 
