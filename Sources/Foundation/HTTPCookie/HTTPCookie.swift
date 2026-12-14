@@ -94,22 +94,24 @@ open class HTTPCookie: NSObject {
             ports = (properties[.port] as? String).map { [NSNumber(value: Self.integer($0))] }
         }
 
+        let expiry: Date?
         if let age = properties[.maximumAge] {
-            expiration = properties[.discard] == nil
+            expiry = properties[.discard] == nil
                 ? Date(timeIntervalSinceReferenceDate: creationTime + Double(Self.integer(age))) : nil
         } else if let date = properties[.expires] as? Date, date.timeIntervalSinceReferenceDate.isFinite {
-            expiration = date
+            expiry = date
         } else {
-            expiration = nil
+            expiry = nil
         }
-        let discard = (properties[.discard] as? String).map { $0.uppercased() != "FALSE" || expiration == nil }
-            ?? (expiration == nil)
+        expiration = expiry
+        let discard = (properties[.discard] as? String).map { $0.uppercased() != "FALSE" || expiry == nil }
+            ?? (expiry == nil)
         if discard {
             result[.discard] = "TRUE"
         } else if properties[.discard] != nil {
             result[.discard] = "FALSE"
         }
-        if let expiration { result[.expires] = expiration }
+        if let expiry { result[.expires] = expiry }
         attributes = result
         super.init()
     }
