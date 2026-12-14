@@ -77,9 +77,9 @@ ADR-0142, ADR-0186), and 105 entries for their members:
 ### What Nashi declares
 
 The three classes and the sender protocol are implemented in
-`Sources/Foundation/URLCredential/URLCredential.swift`. The members whose signatures name
-`SecTrust`, `SecIdentity` or `SecCertificate` are types of the `Security` module, which the target
-lacks and M4 does not bring (ADR-0196). Those members are `init(trust:)`,
+`Sources/Foundation/URLCredential/URLCredential.swift`. `SecTrust`, `SecIdentity` and
+`SecCertificate` belong to the `Security` module, which the target lacks and M4 does not bring
+(ADR-0196). The members that depend on that module are `init(trust:)`,
 `init(identity:certificates:persistence:)`, `URLCredential.identity` and
 `URLProtectionSpace.serverTrust`. They keep their `api-docs` entries, because each is documented,
 but they stay undeclared on the target. A block guarded by `canImport(Security)` is not compiled
@@ -531,6 +531,11 @@ can name `SecTrust` and `SecIdentity`, as recorded in `docs/known-gaps.md`. Thes
 `c_identity_password`, `compile_URLCredential_identity`, `compile_URLCredential_init_trust`,
 `compile_URLCredential_init_forTrust`, `compile_URLCredential_init_identity_certificates_persistence`,
 and `compile_URLProtectionSpace_serverTrust`.
+
+The target's area judge reported 259 of 267 public probes passing. The six probes above failed
+to build at the `Security` import. `e_copy_credential` and `e_copy_space` differed in their
+Swift reflected class names. The copy probes that record identity, equality and
+`NSStringFromClass` passed, as did the recorded XML archive comparisons.
 
 The holdout repeats public observations with other inputs for password credentials (empty
 strings, Unicode, persistence and certificates), invalid persistence integers, host and proxy
