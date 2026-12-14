@@ -1576,10 +1576,10 @@ With the mixed character-set and regex replacement bounds changes,
 `make conform FILTER=Foundation/String` exited 0 and reported
 **1058/1058 PASS** on the Nashi target.
 
-After the Windows Latin 1 and non-lossy ASCII changes,
-`make conform FILTER=Foundation/String` reported **942/1061 PASS (119 FAIL)**
+After the legacy encoding changes,
+`make conform FILTER=Foundation/String` reported **953/1061 PASS (108 FAIL)**
 on the Nashi target. All 477 probes in the item branch's protected list passed.
-The 119 failures are enabled and listed by member and difference in
+The 108 failures are enabled and listed by member and difference in
 [Known gaps](../../known-gaps.md#foundationstring).
 
 Main at `bd9328b78ae2` lists 496 protected String probes. The item branch has

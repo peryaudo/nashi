@@ -118,7 +118,7 @@ Public probes whose golden the toolchain's Foundation does not match on Linux (F
 
 ## Foundation/String
 
-`make conform FILTER=Foundation/String` reported **942/1061 PASS (119 FAIL)** on the Nashi target after the Windows Latin 1 and non-lossy ASCII fixes. All 477 String probes on the item branch’s protected list passed. The enabled failures from that run are listed below under ADR-0155 and ADR-0156. The final rebuild with the lossy ASCII and ISO Latin 1 dispatch changes has no recorded verdict yet.
+`make conform FILTER=Foundation/String` reported **953/1061 PASS (108 FAIL)** on the Nashi target after the encoding fixes. All 477 String probes on the item branch’s protected list passed. The enabled failures are listed below under ADR-0155 and ADR-0156.
 
 - `canBeConverted(to:)`. Legacy encoding repertoire and decomposed inputs.
 
@@ -142,20 +142,6 @@ Public probes whose golden the toolchain's Foundation does not match on Linux (F
 - `CharacterSet.punctuationCharacters`. Unicode general-category membership.
 
   - `characterSet_punctuation_plane1`
-
-- `data(using:allowLossyConversion:)`. Single-byte encoding repertoire, composition and substitutions.
-
-  - `data_ascii_lossy_receivers`
-  - `data_ascii_lossy_receivers_combining`
-  - `data_isoLatin1_lossy_cyrillic_ligature`
-  - `data_iso_latin1_lossy`
-  - `data_iso_latin1_lossy_receivers`
-  - `data_latin1_lossy_other`
-  - `data_lossy_composed_outside_latin_isoLatin1`
-  - `data_lossy_composed_then_musical_mark_isoLatin1`
-  - `data_lossy_composed_then_overline_isoLatin1`
-  - `data_lossy_composed_then_sheva_isoLatin1`
-  - `data_lossy_latin1_ascii_variant`
 
 - `String.init(data:encoding:)` and `String.init(bytes:encoding:)`. ICU EUC-JP byte mappings and code sets.
 
