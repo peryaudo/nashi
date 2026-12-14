@@ -101,7 +101,7 @@ open class ByteCountFormatter: Formatter {
 
     open class func string(fromByteCount byteCount: Int64, countStyle: CountStyle) -> String {
         let formatter = ByteCountFormatter()
-        formatter.countStyle = countStyle
+        formatter.storedStyle = countStyle
         return formatter.string(fromByteCount: byteCount)
     }
 
@@ -175,7 +175,7 @@ open class ByteCountFormatter: Formatter {
     private func fractionDigits(for magnitude: Double, unit: Int) -> Int {
         guard unit > 0 else { return 0 }
         if isAdaptive { return min(unit - 1, 2) }
-        if magnitude == 0 { return 2 }
+        if magnitude == 0 { return 0 }
         if magnitude >= 100 { return 0 }
         if magnitude >= 10 { return 1 }
         var digits = 2

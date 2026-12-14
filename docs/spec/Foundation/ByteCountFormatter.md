@@ -290,8 +290,9 @@ English (`environment_language`).
 - U33, a count style that no case names. `unknown_style_four`, `unknown_style_negative`,
   `unknown_style_max` and `unknown_style_class_method` show the decimal radix for the sampled
   styles. Raw value 4 reads back as 4; the negative value of `unknown_style_negative` and
-  `Int.max` both read back as -1. `unknown_style_upper_bits` compares the stored raw value
-  and formatting of styles made from 1 and 2³² + 1, which differ only above the low 32 bits.
+  `Int.max` both read back as -1. In `unknown_style_upper_bits`, assigning either 1 or 2³² + 1
+  to the instance property reads back as 1 and uses the binary radix. The class byte-count
+  method uses the binary radix for 1 and the decimal radix for 2³² + 1.
 - U34, unnamed bits and part of `useYBOrHigher`. `mask_unknown_bit*` show that bit 20 alone
   formats the sampled counts as automatic selection does, and that bit 20 with `useMB` formats
   them in MB. `mask_partial_yb_*` show that bit 8 or bit 9 alone gives “0 YB” for the sampled
@@ -300,6 +301,8 @@ English (`environment_language`).
 - U35, nonadaptive precision below one of the smallest permitted unit. `nonadaptive_below_*`
   show three significant digits in KB, MB and binary GB, with trailing zeros only when
   padding is requested. 999,999 bytes in padded MB is “1.000 MB”.
+  In `archive_apple_layout_decodes`, nonadaptive padded MB uses no fraction digits
+  for exact zero, giving “0 MB (0 bytes)”.
 - U36, coders. `coder_encode_keyed_default` shows that a default formatter writes no value.
   `coder_encode_keyed_changed` shows the keys, with every setting changed: the Booleans
   `NSActual`, `NSNoAdaptive`, `NSNoCount`, `NSNoNonnumeric`, `NSNoUnit`, `NSZeroPad` and the
@@ -313,8 +316,9 @@ English (`environment_language`).
   XML keyed archive written out by hand with the class names, keys and values of that layout
   (not bytes captured from Apple Foundation) and records the settings and output.
   `archive_apple_layout_matches` records the class chain the archiver writes and whether its
-  class chain and formatter entry equal the hand-written ones, so the simulator's golden
-  says whether the decoded text is what Apple Foundation itself would have written.
+  class chain and formatter entry equal the hand-written ones. Both match in the
+  simulator's golden, which records the chain as `NSByteCountFormatter`, `NSFormatter`,
+  `NSObject`.
 
 - `coder_encode_keyed_binary_mb` records only `NSNoAdaptive` (true), `NSKBSize` (3),
   and `NSUnits` (4). `coder_unkeyed_before_encode` and
@@ -338,6 +342,12 @@ probe was removed. Precondition for both: the coder's `allowsKeyedCoding` is tru
   `coder_decode_keyed_empty` (the same values from a keyed coder).
 
 ## Not probed
+
+- The class measurement method with a style whose upper bits are set. Compare
+  1,000 bytes with styles of raw value 1 and 2³² + 1.
+- Numeric zero with adaptive precision and padding enabled. Format zero with
+  `allowedUnits = .useMB`, `allowsNonnumericFormatting = false`, and
+  `zeroPadsFractionDigits = true`.
 
 - Number formatting and unit labels in other locales. The class page [C] lists no locale
   setting, and a probe may not depend on or change the host's defaults (R20), so output is
