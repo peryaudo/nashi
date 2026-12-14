@@ -36,3 +36,24 @@ second. Both probes are discarded.
   interval is not finite.
 - `unitsStyle_unnamed_other`: the `unitsStyle` setter with `UnitsStyle(rawValue: 42)`.
   Precondition: the value is none of the six named styles.
+
+## Coverage of the memo's open-coverage items U31-U35
+
+- U31: `collapses_sweep_month_day_april`, `collapses_sweep_hebrew_year_month_other`,
+  `collapses_sweep_minute_three_units`.
+- U32: `interval_overflow_boundary_other` (intervals only; no holdout date pair).
+- U33: `components_oversized_opposing_other`.
+- U34: `phrases_flags_ur_PK` (wrapping only; no holdout for the components' calendar).
+- U35: `decoding_written_keys_other` (decoding only; no holdout for the key sets).
+
+## Holdout build failure seen while compiling these probes
+
+The holdout run of this worktree's build printed holdout 96/108 PASS (5 FAIL, 7 NO_GOLDEN); the 7
+are the probes listed above. The 5 failures are build failures: the Nashi Swift frontend aborts in
+`TypeConverter::verifyTrivialLowering` on the `BitwiseCopyable` conformance of
+`DateComponentsFormatter.ZeroFormattingBehavior` (assertion in `TypeLowering.cpp`), during SILGen of
+`zeroBehavior_init_rawValue_other`. The results with status for these probes are
+`coding_round_trip_other_settings`, `copy_keeps_other_properties`, `zeroBehavior_getter_other`,
+`zeroBehavior_init_rawValue_other` and one more of the same run; all sources predate this round.
+The public probes all compile. No probe source was changed for it: the calls are public API the
+oracle accepted, so the cause is in the declaration or the toolchain.

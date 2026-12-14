@@ -232,22 +232,26 @@ adjustments where the recorded output differs.
 | U28 | The interval 10¹² seconds produces `31,688y 8mo 26d 1h 46m 40s`. Its negative produces `-6,712y 11mo 30d 12h`. With days and hours allowed, 10¹⁸ seconds gives `184,342,309d`, the greatest finite positive value gives `0h`, and its negative gives `-2,451,910d 12h`. Distant past to distant future gives `4,000y`. Large second and year components produce `11,574,074d 1h 46m 40s` and `504,712y 1mo` respectively. | `interval_large_1e12`, `interval_large_negative_1e12`, `interval_large_1e18`, `interval_greatest_finite`, `interval_negative_greatest_finite`, `fromTo_distant_past_future`, `components_large_seconds`, `components_large_years` |
 | U30 | The default keyed object has the integer keys `NS.allowedUnits` and `NS.unitsStyle` and a reference at `NS.calendar`. The configured archive also has integer keys for `NS.maximumUnitCount` and `NS.zeroFormattingBehavior` and separate Boolean keys prefixed with `NS.` for the four flags. | `archive_keys_defaults`, `archive_keys_configured` |
 
+## Open-coverage probes (goldens pending the next oracle run)
+
+No behavior is stated here until the oracle records it.
+
+| Item | What is asked | Public probes |
+|---|---|---|
+| U31 | Collapse past the earlier sweeps: month/day from a February start (common and leap year), Hebrew year/month in a leap year, day/hour across a spring-forward change, year/day, month/hour, and three active units. | `collapses_sweep_month_day_february`, `collapses_sweep_month_day_leap_february`, `collapses_sweep_hebrew_year_month`, `collapses_sweep_day_hour_dst`, `collapses_sweep_year_day`, `collapses_sweep_month_hour`, `collapses_sweep_day_hour_minute`, `collapses_sweep_hour_minute_second` |
+| U32 | Intervals around the largest finite value divided by 1000 and at large powers of ten, and date pairs far outside the calendar's range. | `interval_overflow_boundary_positive`, `interval_overflow_boundary_negative`, `interval_huge_powers`, `fromTo_huge_end`, `fromTo_huge_both_sides`, `fromTo_greatest_finite_end` |
+| U33 | Year and month offsets on both sides of the Int32 limits, alone and with opposing signs. | `components_year_int32_boundary`, `components_month_int32_boundary`, `components_oversized_opposing` |
+| U34 | Phrase wrapping in Hebrew and Persian with each flag combination, and which calendar supplies the month length when the components carry a Hebrew or Persian one. | `phrases_flags_he_IL`, `phrases_flags_fa_IR`, `components_calendar_hebrew_month`, `components_calendar_persian_month` |
+| U35 | Archive keys for a nil calendar, an empty behavior, a negative count and one flag at a time; decoding a written archive with all scalar keys or none. | `archive_keys_nil_calendar`, `archive_keys_empty_behavior`, `archive_keys_negative_count`, `archive_keys_single_flags`, `decoding_written_keys`, `decoding_no_keys` |
+
 ## Not probed
 
-- Collapse sweeps at other reference dates and calendars, such as a February start for
-  month/day with remainders 0–30, Hebrew year/month in a leap year, and day/hour across a
-  DST change. Sweep skipped combinations such as year/day and month/hour, and more than
-  two active units, to separate rules based on the lower field from calendar ratios.
-- Positive interval endpoints around the largest finite ICU millisecond value and
-  out-of-range date pairs. A sweep around `Double.greatestFiniteMagnitude / 1000` with
-  day/hour output would distinguish a conversion overflow from a calendar limit.
-- Mixed oversized civil offsets with opposing signs. Try year and month values outside
-  Int32 in both directions, alone and together, with nearby values on each side.
-- Phrase wrapping in additional right-to-left languages, such as Hebrew and Persian,
-  with and without each flag. Vary the components' calendar identifier as well as its
-  locale to distinguish which calendar supplies duration arithmetic.
-- Archive keys for a nil calendar, an empty behavior, a negative count or one enabled
-  flag at a time, and decoding archives across platforms.
+- Collapse sweeps beyond those of U31. Calendar, reference date, time zone and unit set
+  span no domain a rule generates; U31 takes one input for each way the candidate rules
+  (lower-field value or calendar ratio) can come apart.
+- Moving archive bytes written on one platform to the other: a probe runs on one side and
+  cannot read what the other side produced. U35 instead decodes, on both, an archive written
+  by the probe with the keys and value types U30 recorded; its calendar entry is left out.
 - A process locale that differs from the calendar's by a chosen language: the process language
   is fixed when the oracle host is launched, a probe has no public call that changes it for
   itself alone, and changing the stored language defaults would leak into other probes (R20,
