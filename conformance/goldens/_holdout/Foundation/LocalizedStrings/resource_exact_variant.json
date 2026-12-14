@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/LocalizedStrings/resource_exact_variant",
+  "records": [
+    {
+      "key": "translation",
+      "kind": "value",
+      "value": "Mexican Spanish"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "94aa3a448bdeced21e83fae17378ced2bbb5b5fbab824e556925e461423174c1"
+}

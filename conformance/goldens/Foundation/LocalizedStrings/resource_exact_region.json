@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/LocalizedStrings/resource_exact_region",
+  "records": [
+    {
+      "key": "translation",
+      "kind": "value",
+      "value": "Canadian French"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c9c79d490edd3169dfeedd382b7401ad82ecd54e8b317ccab4a81697afc5510d"
+}
