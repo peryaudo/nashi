@@ -17,6 +17,7 @@ class Steps:
 
     def run(self, args):
         self.sessions.clear()
+        self.disputes = {}
         result = runpy.run_path(str(self.path))["flow"](args, self)
         return {"events": self.events, "result": result}
 
@@ -40,6 +41,9 @@ class Steps:
 
     def branch_changes(self, directory, paths):
         return False
+
+    def branch_tip(self, directory):
+        return "unchanged"
 
     def names_holdout(self, directory, text):
         return False

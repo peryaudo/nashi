@@ -315,6 +315,14 @@ class Finished(Exception):
     """End this item, including from inside a repair loop."""
 
 
+def include_disputes(result, disputes):
+    if disputes:
+        reason = "\n\n".join(filter(None, [*disputes.values(), result["reason"]]))
+        result.update(status="stuck", reason=reason, _end_kind="item")
+        result.setdefault("forPlanner", {}).update(status="stuck", reason=reason)
+    return result
+
+
 class ItemStart:
     """Shared item state and repairs for Start and prelanding."""
 
@@ -328,9 +336,11 @@ class ItemStart:
         self.phase = "Oracle" if args.get("started") else None
         self.planner = {}
         self.probe_answers = {}
+        self.disputes = steps.disputes
+        self.next_probe_number = 1
         self.work_probe_numbers = set()
         self.open_points = list(args.get("open_points", []))
-        self.sent_exchanges = 0
+        self.sent_exchanges = set()
         self.last_review = ""
         self.review_history = []
         self.review_pending = False
@@ -353,7 +363,7 @@ class ItemStart:
             result["_end_failure"] = failure
         if self.planner:
             result["forPlanner"] = self.planner
-        raise Finished(result)
+        raise Finished(include_disputes(result, self.disputes))
 
     def stuck(self, reason, *, failure=None):
         self.finish("stuck", reason, failure=failure)
@@ -368,6 +378,9 @@ class ItemStart:
         return phase
 
     def completed(self, phase):
+        # Resuming at a later phase would skip exchanges held only in this run.
+        if self.disputes:
+            return
         result = None
         if self.kind in ("app", "fuzz") and "exit" in self.planner:
             result = {key: self.planner[key] for key in ("item", "exit", "result", "fuzz") if key in self.planner}
@@ -398,7 +411,7 @@ class ItemStart:
     def with_open_points(self, task):
         return with_history(task, "Open goal points reported by workers:", self.open_points)
 
-    def stop_on_answered(self, number, finding, explanation=None):
+    def record_dispute(self, number, finding, explanation=None):
         parts = [f"answered probe finding raised again: {finding}"]
         if explanation:
             parts.append(explanation.strip())
@@ -406,16 +419,19 @@ class ItemStart:
         reason = "\n".join(parts)
         if self.steps.names_holdout(self.wt, reason):
             self.stuck("a repeated probe finding names a holdout probe")
-        self.stuck(reason.encode("utf-8", "backslashreplace").decode("utf-8"))
+        self.disputes[number] = reason.encode("utf-8", "backslashreplace").decode("utf-8")
 
-    def stop_on_implementer_repeat(self, answer):
+    def collect_implementer_disputes(self, answer, before):
         for number, explanation in zip(answer.get(RAISED_AGAIN, []),
                                        answer.get(RAISED_AGAIN_REASONS, [])):
-            self.stop_on_answered(number, self.probe_answers[number].finding, explanation)
+            self.record_dispute(number, self.probe_answers[number].finding, explanation)
+        if (answer.get(RAISED_AGAIN) and not answer.get("probeFindings") and not answer.get("open")
+                and before == self.steps.branch_tip(self.wt)):
+            self.stuck("")
 
     def implement(self, task, phase="Work"):
         self.enter(phase)
-        given = frozenset(self.work_probe_numbers)
+        given = frozenset(self.work_probe_numbers - self.disputes.keys())
 
         def validate(answer):
             error = (work_error(answer) or open_point_error(self.steps, self.wt, answer)
@@ -426,8 +442,8 @@ class ItemStart:
             if findings and self.steps.names_holdout(self.wt, "\n".join(findings)):
                 return HoldoutAnswer("the implementer's probe finding names a holdout probe")
 
-        exchanges = [f"Probe finding {number}:\n{self.probe_answers[number]}"
-                     for number in self.probe_answers if number in given]
+        exchanges = {number: f"Probe finding {number}:\n{exchange}"
+                     for number, exchange in self.probe_answers.items() if number in given}
         if self.open_points and self.steps.names_holdout(self.wt, "\n".join(self.open_points)):
             self.stuck("an open goal point names a holdout probe")
         if self.args.get("baseline"):
@@ -437,23 +453,29 @@ class ItemStart:
         task += "\n" + OBSERVATION_GUIDANCE
         numbers = finding_number_task(RAISED_AGAIN, given)
         task += "\n" + numbers
-        delta = with_history(task, "New probe findings and answers:", exchanges[self.sent_exchanges:])
+        delta = with_history(task, "New probe findings and answers:",
+                             [exchange for number, exchange in exchanges.items() if number not in self.sent_exchanges])
         label = f"implementer: {self.item}"
+        before = self.steps.branch_tip(self.wt) if given else None
         done = self.steps.agent("nashi-implementer", delta, self.phase, label,
                                 HANDOFF_WORK, validate=validate,
-                                fresh_task=self.worker_handoff(task, exchanges, IMPLEMENTER_GOAL))
-        self.sent_exchanges = len(exchanges)
-        self.stop_on_implementer_repeat(done)
+                                fresh_task=self.worker_handoff(task, exchanges.values(), IMPLEMENTER_GOAL))
+        self.sent_exchanges.update(exchanges)
+        self.collect_implementer_disputes(done, before)
         if done.get("unmet") and not done.get("probeFindings"):
             self.open_points.extend(open_points("implementer", done))
             question = ("Could a probe settle what you reported in unmet? "
                         "If so, return it in probeFindings. Otherwise, return the remaining unmet.")
-            retry = f"{question}\n{OBSERVATION_GUIDANCE}\n{numbers}"
-            retry_task = f"{task}\nPrior unmet:\n{done['unmet']}\n{question}"
+            given = given - self.disputes.keys()
+            retry_numbers = finding_number_task(RAISED_AGAIN, given)
+            retry = f"{question}\n{OBSERVATION_GUIDANCE}\n{retry_numbers}"
+            retry_task = f"{task.removesuffix(numbers)}{retry_numbers}\nPrior unmet:\n{done['unmet']}\n{question}"
+            before = self.steps.branch_tip(self.wt) if given else None
             done = self.steps.agent("nashi-implementer", retry, self.phase, label,
                                     HANDOFF_WORK, validate=validate,
-                                    fresh_task=self.worker_handoff(retry_task, exchanges, IMPLEMENTER_GOAL))
-            self.stop_on_implementer_repeat(done)
+                                    fresh_task=self.worker_handoff(retry_task,
+                                        [exchanges[number] for number in exchanges if number in given], IMPLEMENTER_GOAL))
+            self.collect_implementer_disputes(done, before)
         if done.get("unmet") and not done.get("probeFindings"):
             self.stuck(done["unmet"])
         self.open_points.extend(open_points("implementer", done))

@@ -120,6 +120,7 @@ class RoleHandoffs(unittest.TestCase):
                       [work(REFUSAL, probeFindings=[NEXT], areas=[])])
         self.assert_answered_stop(FINDING, DISPUTE + "\n")
         self.assertEqual(len(self.tasks("probe-author")), 1)
+        self.assertEqual(self.tasks("reviewer"), [])
 
     def test_answered_finding_stops_even_with_unmet(self):
         self.run_flow([work(probeFindings=[FINDING]), work(raisedAgain=[1], raisedAgainReasons=[DISPUTE], unmet="Still blocked.")],
@@ -136,10 +137,49 @@ class RoleHandoffs(unittest.TestCase):
         self.assert_exchange(followup, 1, FINDING, SECOND)
 
     def test_author_identifies_reworded_finding(self):
-        self.run_flow([work(probeFindings=[FINDING]), work(probeFindings=[NEXT, "Could this API be probed?"])],
-                      [work(REFUSAL), work("Same question", alreadyAnswered=[1], alreadyAnsweredCurrent=[3])])
+        self.run_flow([work(probeFindings=[FINDING]), work(probeFindings=["Could this API be probed?"])],
+                      [work(REFUSAL), work("Same question", alreadyAnswered=[1], alreadyAnsweredCurrent=[2])])
         self.assert_answered_stop("Could this API be probed?")
         self.assertEqual(len(self.tasks("probe-author")), 2)
+        self.assertEqual(self.tasks("reviewer"), [])
+
+    def test_disputes_stay_out_of_later_handoffs_and_stop_after_review(self):
+        earlier = "An earlier finding about callback inputs."
+        reworded = "Could the oracle capture the callback inputs?"
+        self.run_flow([
+            work(probeFindings=[FINDING, earlier]),
+            work(probeFindings=[reworded, NEXT], raisedAgain=[1], raisedAgainReasons=[DISPUTE]),
+            work(),
+        ], [work(REFUSAL), work(SECOND, areas=["Foundation/Demo"],
+                                alreadyAnswered=[2], alreadyAnsweredCurrent=[3])])
+        self.assertEqual((self.result["status"], self.result["reason"]), (
+            "stuck",
+            f"answered probe finding raised again: {FINDING}\n{DISPUTE}\nProbe author's answer:\n{REFUSAL}\n\n"
+            f"answered probe finding raised again: {reworded}\nProbe author's answer:\n{REFUSAL}",
+        ))
+        first, second = self.tasks("probe-author")
+        self.assertIn(earlier, first)
+        self.assertEqual(json.loads(second.splitlines()[1]), [reworded, NEXT])
+        last_author = [event for event in self.events if event["type"] == "nashi-probe-author"][-1]
+        self.assertIn("Available finding numbers for alreadyAnswered: [2].", last_author["handoff"])
+        self.assertNotIn(FINDING, last_author["handoff"])
+        final_implementer = [event for event in self.events if event["type"] == "nashi-implementer"][-1]
+        for task in (final_implementer["prompt"], final_implementer["handoff"]):
+            self.assert_exchange(task, 4, NEXT, SECOND)
+            self.assertIn("Available finding numbers for raisedAgain: [4].", task)
+            for withheld in (FINDING, earlier, reworded, DISPUTE):
+                self.assertNotIn(withheld, task)
+        self.assertEqual(len(self.tasks("reviewer")), 1)
+        commands = [event["command"] for event in self.events if event["type"] == "nashi-runner"]
+        request = next(index for index, event in enumerate(self.events)
+                       if event.get("command") == "harness/oracle-request --area Foundation/Demo")
+        goldens = next(index for index, event in enumerate(self.events)
+                       if event.get("command", "").startswith("../../harness/commit-goldens "))
+        review = next(index for index, event in enumerate(self.events) if event["type"] == "nashi-reviewer")
+        self.assertLess(request, goldens)
+        self.assertLess(goldens, self.events.index(final_implementer))
+        self.assertLess(self.events.index(final_implementer), review)
+        self.assertFalse(any(cmd.startswith(("harness/land ", "harness/preland-lints ")) for cmd in commands))
 
     def test_review_routed_exchange_stays_with_probe_author(self):
         review_finding = dict(PROBE_REVIEW, problem="Review-only observation")

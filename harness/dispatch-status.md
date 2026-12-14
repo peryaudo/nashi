@@ -147,6 +147,9 @@ each source.
   planner's `[M<n>][backlog]` convention or consecutive landings of an item
   without a planner queue transition between them. Evidence includes the
   landing events and the close and requeue commits when available.
+- `repeated-stuck-item` reports an item with at least three stuck
+  ends in the preceding 24 hours. Its evidence contains those end
+  events.
 - `shared-reason` groups current stuck and blocked items by reason, ignoring
   case and repeated whitespace. It compares distinct items sharing a reason
   with 1.5 times the median size of groups for other recent reasons. A single item is

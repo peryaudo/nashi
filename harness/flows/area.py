@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
-from flow_common import (INITIAL_AUTHOR_GOAL, QUARANTINED, WORK, Finished, ItemStart,
-                         author_error, open_point_error, open_points, oracle_record_args, text, utf16_tail, work_error)
+from flow_common import (ALREADY_ANSWERED, INITIAL_AUTHOR_GOAL, QUARANTINED, WORK, Finished, ItemStart,
+                         author_error, open_point_error, open_points, oracle_record_args, repeat_error,
+                         text, utf16_tail, work_error)
 
 # After Start, resume from the checkpoint selected under harness/item-result.md.
 # Enter the first phase on any doubt. Land is always required.
@@ -56,7 +57,9 @@ def run_area(startup):
         task = ("Write the compile probes and the public and holdout probes of the area from its spec memo, and commit.\n"
                 + QUARANTINED)
         probes = steps.agent("nashi-probe-author", task, "Spec and probes", f"probes: {item}", WORK,
-                             validate=lambda answer: author_error(answer) or open_point_error(steps, wt, answer), fresh_task=task + "\n" + INITIAL_AUTHOR_GOAL + suffix)
+                             validate=lambda answer: (author_error(answer) or repeat_error(answer, ALREADY_ANSWERED, ())
+                                                      or open_point_error(steps, wt, answer)),
+                             fresh_task=task + "\n" + INITIAL_AUTHOR_GOAL + suffix)
         return probes.get("unmet"), open_points("spec-author", spec) + open_points("probe-author", probes)
 
     resume = startup.resume_from()
@@ -69,6 +72,7 @@ def run_area(startup):
         startup.completed("Spec and probes")
         resume = "Oracle"
 
+    # Both flows use fix for numbered exchanges and the dispute gate before Land.
     follow = dict(id=item, kind=kind, goal=goal, milestone=milestone, started=True, baseline=baseline,
                   open_points=startup.open_points, startup=startup.startup_state(), resume=resume,
                   restored_areas=sorted((restored_areas or set()) - {item}))

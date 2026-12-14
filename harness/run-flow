@@ -820,6 +820,7 @@ class Driver:
 
     def execute(self, args):
         self.worker_step_id = None
+        self.disputes = {}
         try:
             return self.workflow(self.name, args)
         except Exception as error:
@@ -833,7 +834,7 @@ class Driver:
                     result["step_id"] = self.worker_step_id
                 if isinstance(error, HarnessDefect):
                     result["_end_kind"] = "outside"
-        return result
+        return self.common.include_disputes(result, self.disputes)
 
 
 def main(argv):

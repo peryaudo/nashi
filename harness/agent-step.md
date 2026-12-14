@@ -35,7 +35,10 @@ current finding match. Use empty arrays for unused fields in Codex's
 strict schema. An absent field otherwise means an empty array.
 
 Keep holdout names out of all four fields and the findings and answers
-they refer to. The [item result](item-result.md) defines the stop reason.
+they refer to. The flow records disputes and withholds them from
+further handoffs while it processes the remaining work. A dispute-only
+step ends immediately. Otherwise the flow reports every dispute
+together and ends stuck before Land. See the [item result](item-result.md).
 The continuation includes newly available exchanges. A fresh task includes
 the exchanges available to the role from the run's record.
 Each reviewer starts fresh and receives its previous findings and the

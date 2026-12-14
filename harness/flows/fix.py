@@ -104,13 +104,13 @@ class History:
 
 class Item(ItemStart):
     def author(self, task, *, oracle_repair=False, shared_answer=False, sealed=False, coverage_error=None,
-               current=None, given=()):
+               current=None):
         if self.phase != "Spec and probes":
             self.enter("Spec and probes")
         if oracle_repair:
             task += "\n" + QUARANTINED
 
-        available = frozenset(self.probe_answers) if current else frozenset()
+        available = frozenset(self.probe_answers.keys() - self.disputes.keys()) if current else frozenset()
         task += "\n" + finding_number_task(ALREADY_ANSWERED, available)
 
         def validate(answer):
@@ -124,17 +124,16 @@ class Item(ItemStart):
                     or open_point_error(self.steps, self.wt, answer)
                     or (coverage_error(answer) if coverage_error and not answer.get("unmet") else None))
 
-        exchanges = (f"Probe finding {number}:\n{exchange}" for number, exchange in self.probe_answers.items())
+        exchanges = (f"Probe finding {number}:\n{exchange}" for number, exchange in self.probe_answers.items()
+                     if number not in self.disputes)
         handoff_task = task if oracle_repair else f"{task}\n{QUARANTINED}"
         answer = self.steps.agent("nashi-probe-author", task, self.phase, f"probe-author: {self.item}",
                                   HOLDOUT_AUTHOR_WORK if sealed else HANDOFF_WORK, validate=validate,
                                   fresh_task=self.worker_handoff(handoff_task, exchanges, AUTHOR_GOAL),
                                   sealed=sealed)
-        for number, match in zip(answer.get(ALREADY_ANSWERED, []),
-                                 answer.get(ALREADY_ANSWERED_CURRENT, [])):
-            if number in given:
-                self.stop_on_answered(number, current[match])
         if unmet := answer.get("unmet"):
+            if current is not None:
+                return answer
             self.stuck(unmet)
         self.open_points.extend(open_points("probe-author", answer))
         return answer
@@ -360,7 +359,8 @@ class Item(ItemStart):
     def probes(self, findings, task=None, *, warn=False, given=None, landing=False,
                earlier=(), refresh=(), holdouts=None):
         warning = "\n" + REPEAT if warn else ""
-        first = len(self.probe_answers) + 1
+        first = self.next_probe_number
+        self.next_probe_number += len(findings)
         current = {number: finding if isinstance(finding, str) else compact(finding)
                    for number, finding in enumerate(findings, first)}
         prompt = ("Answer these findings in the probes or the spec memo of the item (repair, add, or say why not), and commit. "
@@ -381,10 +381,22 @@ class Item(ItemStart):
             def coverage_error(answer):
                 return self.covering_probe_error(answer, holdouts, before)
 
+        prior_tip = self.steps.branch_tip(self.wt) if given else None
         authored = self.author(with_history(prompt, "Earlier landing repairs:", earlier),
                                shared_answer=given is not None, sealed=bool(holdouts),
-                               coverage_error=coverage_error, current=current, given=given or ())
+                               coverage_error=coverage_error, current=current)
+        disputed = False
+        for number, match in zip(authored.pop(ALREADY_ANSWERED, []),
+                                 authored.pop(ALREADY_ANSWERED_CURRENT, [])):
+            if given and number in given:
+                self.record_dispute(number, current.pop(match))
+                disputed = True
+        if unmet := authored.get("unmet"):
+            self.stuck(unmet)
         areas = list(authored.get("areas", []))
+        if (disputed and not (current or areas or task or holdouts or refresh or authored.get("open"))
+                and prior_tip == self.steps.branch_tip(self.wt)):
+            self.stuck("")
         summary = authored["summary"]
         if holdouts:
             task, summary = self.repair_holdout_coverage(holdouts, before, authored, areas, task)
@@ -756,6 +768,8 @@ class Item(ItemStart):
         return task, []
 
     def land(self):
+        if self.disputes:
+            self.stuck("")
         # Only a varying failure retries the same tree without another review.
         previous_varying = None
         while True:

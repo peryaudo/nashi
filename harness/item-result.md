@@ -251,12 +251,19 @@ earlier number in `alreadyAnswered` with its current finding number in
 without the required explanation or match.
 
 If either role identifies a repeat and the implementer received the
-earlier answer before raising it, the run ends `stuck` with a reason
-starting `answered probe finding raised again:`. The reason gives the
-finding as raised this time, the implementer's sentence if supplied, and
-the earlier probe author's summary, in that order. The flow checks that
-these contain no holdout names. The separate three-in-a-row rule still
-applies.
+earlier answer before raising it, the flow records a dispute. Each
+entry starts with `answered probe finding raised again:` and gives the
+current finding, the implementer's sentence if supplied, and the
+earlier probe author's summary, in that order. The flow checks for
+holdout names before recording each entry.
+
+Disputed findings are withheld from further exchanges. The flow
+continues with other findings, requested oracle runs, Work and Review.
+A step that returns only disputes ends the run immediately. Committed
+work, new findings, requested oracle areas and open goal points are
+processed when supplied alongside a dispute. Before entering Land,
+the flow ends `stuck` with all recorded disputes in its reason. No run
+lands with a dispute open. The separate three-in-a-row rule still applies.
 
 Each task that accepts a repeat field lists the earlier numbers available
 to that role, including on continuation, and asks for an empty array if

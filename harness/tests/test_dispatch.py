@@ -144,7 +144,7 @@ if raw := os.environ.get("NASHI_REBASE_PATHS"):
                                      "both sides resolved\n"))
     emit({"summary": "owner answer", "unmet": how.get("unmet", "")})
     sys.exit(0)
-if role == "implementer":
+if role == "implementer" and not how.get("noWrite"):
     path = os.path.join(wt, how.get("write", "Sources/demo.txt"))
     os.makedirs(os.path.dirname(path), exist_ok=True)
     if how.get("resolve") == "rebase":
@@ -954,8 +954,8 @@ class RunFlowTest(Scratch):
             "implementer": {"turns": [
                 {"output": '{"summary":"First attempt","raisedAgain":[1]}'},
                 {"probeFindings": ["Missing coverage"]},
-                {"output": '{"summary":"Missing explanation","raisedAgain":[1]}'},
-                {"output": '{"summary":"Still missing","raisedAgain":[1],'
+                {"noWrite": True, "output": '{"summary":"Missing explanation","raisedAgain":[1]}'},
+                {"noWrite": True, "output": '{"summary":"Still missing","raisedAgain":[1],'
                            '"raisedAgainReasons":["The new golden omits the result."]}'},
             ]},
             "probe-author": {"summary": "Oracle cannot measure it"},
@@ -975,6 +975,44 @@ class RunFlowTest(Scratch):
         self.assertEqual(repeat["mode"], "continued")
         self.assertIn("Available finding numbers for raisedAgain: [1].", repeat["task"])
         self.assertIn("Probe finding 1:\nMissing coverage", repeat["task"])
+
+    def test_fix_reviews_committed_work_from_the_same_turn_as_a_dispute(self):
+        self.scenario({
+            "implementer": {"turns": [
+                {"probeFindings": ["Missing coverage"]},
+                {"output": '{"summary":"Implemented the remaining behavior","raisedAgain":[1],'
+                           '"raisedAgainReasons":["The new golden omits the result."]}'},
+            ]},
+            "probe-author": {"summary": "Oracle cannot measure it"},
+        })
+        result = self.flow("fix", ARGS)
+        self.assertEqual((result["status"], result["reason"]),
+                         ("stuck", "answered probe finding raised again: Missing coverage\n"
+                          "The new golden omits the result.\n"
+                          "Probe author's answer:\nOracle cannot measure it"))
+        self.assertEqual([call["role"] for call in self.calls()],
+                         ["implementer", "probe-author", "implementer", "reviewer"])
+        log = Path(self.root, "harness/state/runs/Foundation_Demo/log").read_text()
+        self.assertNotIn(" phase Land\n", log)
+
+    def test_fix_reports_disputes_when_a_later_worker_step_fails(self):
+        self.scenario({
+            "implementer": {"turns": [
+                {"probeFindings": ["Missing coverage"]},
+                {"output": '{"summary":"Two findings","raisedAgain":[1],'
+                           '"raisedAgainReasons":["The new golden omits the result."],'
+                           '"probeFindings":["Missing callback coverage"]}'},
+            ]},
+            "probe-author": {"turns": [{"summary": "Oracle cannot measure it"}, {"fail": 3}, {"fail": 9}]},
+        })
+        result = self.flow("fix", ARGS)
+        self.assertEqual((result["status"], result["reason"]),
+                         ("stuck", "answered probe finding raised again: Missing coverage\n"
+                          "The new golden omits the result.\n"
+                          "Probe author's answer:\nOracle cannot measure it\n\n"
+                          "the probe-author gave no answer twice "
+                          "(first: exit 3: stand-in: probe-author fails, second: exit 9: stand-in: probe-author fails)"))
+        self.assertEqual(result["forPlanner"], {"status": "stuck", "reason": result["reason"]})
 
     def test_area_retries_present_author_number_and_stops_on_valid_earlier_number(self):
         write(Path(self.root, "harness/oracle-request"), """#!/bin/sh
@@ -5300,6 +5338,25 @@ class DispatcherWatchTest(Scratch):
         self.assert_report(self.collect(work=work, events=[row]), "shared-reason:checkout unavailable",
                            {"items": [row[1], dict(item="A/One", status="stuck",
                                                   reason="checkout unavailable", line=line)]})
+
+    def test_repeated_stuck_item_alarms_on_third_end_within_a_day(self):
+        item = "A/One"
+        first, second, third = [
+            self.row(f"2026-12-14T03:{minute}:00-08:00", "item-ended",
+                     item=item, status="stuck", run_id=f"run-{minute}", reason=f"reason {minute}")
+            for minute in ("00", "10", "20")
+        ]
+        self.assertEqual(self.collect(events=[first, second]), {})
+        self.assertEqual(self.collect(events=[first, second, second]), {})
+        for changes in (dict(item="B/Two"), dict(status="blocked")):
+            self.assertEqual(self.collect(events=[first, second, (third[0], third[1] | changes)]), {})
+        self.assertEqual(self.collect(now=first[0] + self.watch.NIGHTLY_PERIOD,
+                                      events=[first, second, third]), {})
+        alarms = self.collect(events=[first, second, third])
+        key = "repeated-stuck-item:" + item
+        self.assertEqual(list(self.watch.evidence_times(alarms[key], {})),
+                         [first[0], second[0], third[0]])
+        self.assert_report(alarms, key, {"items": [first[1], second[1], third[1]]})
 
     def test_phrase_alarm_uses_the_configured_phrase_and_reason(self):
         row = self.row("2026-12-14T03:00:00-08:00", "item-ended", item="A/One",

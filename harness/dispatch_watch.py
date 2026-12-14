@@ -317,6 +317,8 @@ def evidence_times(alarm, stuck_times):
     elif kind == "repeated-item":
         yield from (epoch(row["t"]) for row in evidence["landed"])
         yield from (row["at"] for row in evidence["backlog_closes"])
+    elif kind == "repeated-stuck-item":
+        yield from (epoch(row["t"]) for row in evidence["items"])
     elif kind == "nightly-uncommitted":
         yield from (epoch(attempt["end"]["t"]) for attempt in evidence["attempts"])
     elif kind == "nightly-status-stale":
@@ -340,6 +342,7 @@ def detect(now, events, changes, nightlies, status, timings, work, load, results
         alarms[f"{kind}:{key}"] = dict(kind=kind, subject=key, evidence=evidence)
 
     ends = defaultdict(list)
+    recent_stuck = defaultdict(dict)
     landing_times = defaultdict(list)
     item_starts = defaultdict(list)
     latest = {}
@@ -375,6 +378,8 @@ def detect(now, events, changes, nightlies, status, timings, work, load, results
             item = row["item"]
             latest[item] = row
             run_id = row.get("run_id")
+            if row.get("status") == "stuck" and now - NIGHTLY_PERIOD < timestamp <= now:
+                recent_stuck[item].setdefault(run_id or timestamp, row)
             if run_id and row.get("status") in ("stuck", "blocked"):
                 refusals = worker_rejections.get((item, run_id), [])
                 step_id = row.get("step_id")
@@ -418,6 +423,9 @@ def detect(now, events, changes, nightlies, status, timings, work, load, results
                 uncommitted.append(dict(start=start_row, end=row, backlog_changes=[
                     change for change in changes if started <= change["at"] <= timestamp]))
             nightly_start = None
+    for item, runs in recent_stuck.items():
+        if len(runs) >= 3:
+            alarm("repeated-stuck-item", item, items=list(runs.values()))
     if uncommitted:
         alarm("nightly-uncommitted", "nightly", attempts=uncommitted, last_status=status)
     if status and nightly_due_since is not None and now - nightly_due_since > NIGHTLY_PERIOD:
