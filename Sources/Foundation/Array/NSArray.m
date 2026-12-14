@@ -348,6 +348,11 @@ static NSArray *arrayTakingObjects(id *objects, NSUInteger count) {
         free(objects);
         return newArrayOf(NULL, 0);
     }
+    for (NSUInteger index = 0; index < count; index++) {
+        if (objects[index] == nil) {
+            NASHI_UNIMPLEMENTED("NSArray.init(objects:count:)");
+        }
+    }
     return [[[_NashiTransferredArray alloc] initTakingObjects:objects count:count] autorelease];
 }
 
