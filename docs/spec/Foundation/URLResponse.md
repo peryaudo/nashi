@@ -758,9 +758,11 @@ Nothing recorded yet.
 - N2 What a real load would put in these objects (canonicalization done by the loading system,
   guessed MIME types, the error codes of real failures) needs a network or `URLProtocol`, and
   belongs to `Foundation/URLProtocol` and the URLSession areas.
-- N3 `compile_URLError_failureURLPeerTrust` checks the documented `SecTrust?` property
-  type on the oracle. The probe requires Security, which Nashi lacks. Accessor behavior
-  remains unverified.
+- N3 `compile_URLError_failureURLPeerTrust` compiles on the oracle and confirms the
+  documented `SecTrust?` property type. The Nashi target judge reports a build
+  error at `import Security` because that module is unavailable. Target signature
+  coverage depends on the Security module and its `SecTrust` type. Accessor
+  behavior remains unverified.
 - N4 U23 requires the undocumented URL error code matcher. U24 and U25 use Swift's cast syntax.
 - N5 The oracle build log records the diagnostics for the obsoleted initializer spellings and
   `NSErrorFailingURLStringKey` (see Scope). The current probe format records values after a
