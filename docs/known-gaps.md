@@ -433,9 +433,13 @@ can acquire it first. The simulator golden records `returned` followed by
   `SecTrust` and `SecIdentity`. The probe with the historical `forTrust` spelling in its
   ID checks the current `init(trust:)` call. Certificate-backed credentials and issuer
   lists from real TLS challenges are also unavailable. See `docs/spec/Foundation/URLCredential.md`.
-- 2026-12-14 `Foundation/URLCredential`: `e_copy_credential` and `e_copy_space` pass
-  their identity, equality and Objective-C class name assertions. Their Swift reflection
-  strings use the Swift class names on Nashi and the Objective-C class names on the simulator.
+- 2026-12-14 `Foundation/URLCredential`: `e_copy_credential` and `e_copy_space` stay
+  failing on the target, unskipped and unedited (ADR-0142). Their `class` record is Swift's
+  reflected name (`String(describing: type(of:))`), which the simulator answers with the
+  Objective-C names `NSURLCredential` and `NSURLProtectionSpace` and the target's Swift
+  runtime with the Swift names `URLCredential` and `URLProtectionSpace`. Their identity,
+  equality and `NSStringFromClass` records match; separate probes of the same copies
+  record those without the reflected name.
 - 2026-12-14 `Foundation/URLCredential`: `a_capture_xml_password`, `a_capture_xml_host`,
   `a_capture_xml_proxy`, and `a_capture_xml_challenge_nil_fields` fail the raw XML comparison.
   Nashi and the simulator use different keyed archive representations. The simulator payloads

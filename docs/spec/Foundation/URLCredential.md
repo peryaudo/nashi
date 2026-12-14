@@ -359,9 +359,10 @@ Probe IDs below are relative to `Foundation/URLCredential`.
 ## Follow-up oracle answers
 
 - Both `String(describing: type(of:))` and `NSStringFromClass` report the Objective-C
-  spelling on the simulator (`e_copy_credential`, `e_copy_space`). Nashi matches the
-  Objective-C name, copy identity and equality. Swift reflection reports the Swift name
-  of each Nashi class.
+  spelling on the simulator (`e_copy_credential`, `e_copy_space`). The target's Swift
+  runtime reflects the Swift class name instead, so these two probes stay failing on the
+  target (named in `docs/known-gaps.md`); identity, equality and `NSStringFromClass` of
+  the copies are to be recorded by probes that do not read the reflected name.
 - Absent, empty and nonempty proxy realms all read back as nil before archiving.
   All three pairs compare equal and have matching hashes (`s_proxy_realm_comparison`).
 - HTTP, nil, uppercase HTTP and an unknown host scheme all read back as `http`.
