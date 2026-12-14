@@ -60784,7 +60784,7 @@
       "url": "https://developer.apple.com/documentation/foundation/jsonserialization",
       "area": "Foundation/JSONSerialization",
       "compileProbe": "Foundation/JSONSerialization/compile_type_JSONSerialization",
-      "membersTranscribed": false
+      "membersTranscribed": true
     },
     {
       "name": "PropertyListDecoder",
@@ -79128,7 +79128,7 @@
       "url": "https://developer.apple.com/documentation/foundation/jsonserialization/readingoptions",
       "area": "Foundation/JSONSerialization",
       "compileProbe": "Foundation/JSONSerialization/compile_type_ReadingOptions",
-      "membersTranscribed": false
+      "membersTranscribed": true
     },
     {
       "name": "JSONSerialization.ReadingOptions:OptionSet",
@@ -79201,7 +79201,7 @@
       "url": "https://developer.apple.com/documentation/foundation/jsonserialization/writingoptions",
       "area": "Foundation/JSONSerialization",
       "compileProbe": "Foundation/JSONSerialization/compile_type_WritingOptions",
-      "membersTranscribed": false
+      "membersTranscribed": true
     },
     {
       "name": "JSONSerialization.WritingOptions:OptionSet",
@@ -85094,6 +85094,249 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/decodable/init(from:)",
       "area": "Foundation/SortDescriptor"
+    },
+    {
+      "name": "JSONSerialization.jsonObject(with:options:)",
+      "kind": "method",
+      "declaration": "class func jsonObject(with stream: InputStream, options opt: JSONSerialization.ReadingOptions = []) throws -> Any",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsonserialization/jsonobject(with:options:)-3afap",
+      "area": "Foundation/JSONSerialization",
+      "compileProbe": "Foundation/JSONSerialization/compile_jsonObject_with_stream_options"
+    },
+    {
+      "name": "JSONSerialization.isValidJSONObject(_:)",
+      "kind": "method",
+      "declaration": "class func isValidJSONObject(_ obj: Any) -> Bool",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsonserialization/isvalidjsonobject(_:)",
+      "area": "Foundation/JSONSerialization",
+      "compileProbe": "Foundation/JSONSerialization/compile_isValidJSONObject"
+    },
+    {
+      "name": "JSONSerialization.writeJSONObject(_:to:options:error:)",
+      "kind": "method",
+      "declaration": "class func writeJSONObject(_ obj: Any, to stream: OutputStream, options opt: JSONSerialization.WritingOptions = [], error: NSErrorPointer) -> Int",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsonserialization/writejsonobject(_:to:options:error:)",
+      "area": "Foundation/JSONSerialization",
+      "compileProbe": "Foundation/JSONSerialization/compile_writeJSONObject_to_options_error"
+    },
+    {
+      "name": "JSONSerialization.ReadingOptions.mutableContainers",
+      "kind": "property",
+      "declaration": "static var mutableContainers: JSONSerialization.ReadingOptions { get }",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsonserialization/readingoptions/mutablecontainers",
+      "area": "Foundation/JSONSerialization",
+      "compileProbe": "Foundation/JSONSerialization/compile_ReadingOptions_mutableContainers"
+    },
+    {
+      "name": "JSONSerialization.ReadingOptions.mutableLeaves",
+      "kind": "property",
+      "declaration": "static var mutableLeaves: JSONSerialization.ReadingOptions { get }",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsonserialization/readingoptions/mutableleaves",
+      "area": "Foundation/JSONSerialization",
+      "compileProbe": "Foundation/JSONSerialization/compile_ReadingOptions_mutableLeaves"
+    },
+    {
+      "name": "JSONSerialization.ReadingOptions.fragmentsAllowed",
+      "kind": "property",
+      "declaration": "static var fragmentsAllowed: JSONSerialization.ReadingOptions { get }",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsonserialization/readingoptions/fragmentsallowed",
+      "area": "Foundation/JSONSerialization",
+      "compileProbe": "Foundation/JSONSerialization/compile_ReadingOptions_fragmentsAllowed"
+    },
+    {
+      "name": "JSONSerialization.ReadingOptions.allowFragments",
+      "kind": "property",
+      "declaration": "static var allowFragments: JSONSerialization.ReadingOptions { get }",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "27.3",
+        "iPadOS": "27.3",
+        "macCatalyst": "27.3",
+        "macOS": "27.3",
+        "tvOS": "27.3",
+        "visionOS": "27.3",
+        "watchOS": "27.3"
+      },
+      "url": "https://developer.apple.com/documentation/foundation/jsonserialization/readingoptions/allowfragments",
+      "area": "Foundation/JSONSerialization",
+      "compileProbe": "Foundation/JSONSerialization/compile_ReadingOptions_allowFragments"
+    },
+    {
+      "name": "JSONSerialization.ReadingOptions.json5Allowed",
+      "kind": "property",
+      "declaration": "static var json5Allowed: JSONSerialization.ReadingOptions { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsonserialization/readingoptions/json5allowed",
+      "area": "Foundation/JSONSerialization",
+      "compileProbe": "Foundation/JSONSerialization/compile_ReadingOptions_json5Allowed"
+    },
+    {
+      "name": "JSONSerialization.ReadingOptions.topLevelDictionaryAssumed",
+      "kind": "property",
+      "declaration": "static var topLevelDictionaryAssumed: JSONSerialization.ReadingOptions { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsonserialization/readingoptions/topleveldictionaryassumed",
+      "area": "Foundation/JSONSerialization",
+      "compileProbe": "Foundation/JSONSerialization/compile_ReadingOptions_topLevelDictionaryAssumed"
+    },
+    {
+      "name": "JSONSerialization.WritingOptions.prettyPrinted",
+      "kind": "property",
+      "declaration": "static var prettyPrinted: JSONSerialization.WritingOptions { get }",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsonserialization/writingoptions/prettyprinted",
+      "area": "Foundation/JSONSerialization",
+      "compileProbe": "Foundation/JSONSerialization/compile_WritingOptions_prettyPrinted"
+    },
+    {
+      "name": "JSONSerialization.WritingOptions.sortedKeys",
+      "kind": "property",
+      "declaration": "static var sortedKeys: JSONSerialization.WritingOptions { get }",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsonserialization/writingoptions/sortedkeys",
+      "area": "Foundation/JSONSerialization",
+      "compileProbe": "Foundation/JSONSerialization/compile_WritingOptions_sortedKeys"
+    },
+    {
+      "name": "JSONSerialization.WritingOptions.fragmentsAllowed",
+      "kind": "property",
+      "declaration": "static var fragmentsAllowed: JSONSerialization.WritingOptions { get }",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsonserialization/writingoptions/fragmentsallowed",
+      "area": "Foundation/JSONSerialization",
+      "compileProbe": "Foundation/JSONSerialization/compile_WritingOptions_fragmentsAllowed"
+    },
+    {
+      "name": "JSONSerialization.WritingOptions.withoutEscapingSlashes",
+      "kind": "property",
+      "declaration": "static var withoutEscapingSlashes: JSONSerialization.WritingOptions { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/jsonserialization/writingoptions/withoutescapingslashes",
+      "area": "Foundation/JSONSerialization",
+      "compileProbe": "Foundation/JSONSerialization/compile_WritingOptions_withoutEscapingSlashes"
     }
   ]
 }

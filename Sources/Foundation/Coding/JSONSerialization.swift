@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// The data-based entry points recorded in api-docs/Foundation.json.
+// The members recorded in api-docs/Foundation.json; docs/spec/Foundation/JSONSerialization.md.
 // NSSet.md Z8 records the Foundation null object at the JSON boundary.
 
 import ObjectiveC
@@ -14,6 +14,38 @@ open class JSONSerialization: NSObject {
         public init(rawValue: UInt) {
             self.rawValue = rawValue
         }
+
+        public static var mutableContainers: JSONSerialization.ReadingOptions {
+            nashiUnimplemented("JSONSerialization.ReadingOptions.mutableContainers")
+        }
+
+        public static var mutableLeaves: JSONSerialization.ReadingOptions {
+            nashiUnimplemented("JSONSerialization.ReadingOptions.mutableLeaves")
+        }
+
+        public static var fragmentsAllowed: JSONSerialization.ReadingOptions {
+            nashiUnimplemented("JSONSerialization.ReadingOptions.fragmentsAllowed")
+        }
+
+        @available(iOS, deprecated: 27.3, renamed: "fragmentsAllowed")
+        @available(macOS, deprecated: 27.3, renamed: "fragmentsAllowed")
+        @available(tvOS, deprecated: 27.3, renamed: "fragmentsAllowed")
+        @available(watchOS, deprecated: 27.3, renamed: "fragmentsAllowed")
+        @available(visionOS, deprecated: 27.3, renamed: "fragmentsAllowed")
+        @available(macCatalyst, deprecated: 27.3, renamed: "fragmentsAllowed")
+        public static var allowFragments: JSONSerialization.ReadingOptions {
+            nashiUnimplemented("JSONSerialization.ReadingOptions.allowFragments")
+        }
+
+        @available(iOS 15.0, macOS 12.0, tvOS 15.0, watchOS 8.0, *)
+        public static var json5Allowed: JSONSerialization.ReadingOptions {
+            nashiUnimplemented("JSONSerialization.ReadingOptions.json5Allowed")
+        }
+
+        @available(iOS 15.0, macOS 12.0, tvOS 15.0, watchOS 8.0, *)
+        public static var topLevelDictionaryAssumed: JSONSerialization.ReadingOptions {
+            nashiUnimplemented("JSONSerialization.ReadingOptions.topLevelDictionaryAssumed")
+        }
     }
 
     public struct WritingOptions: OptionSet {
@@ -21,6 +53,24 @@ open class JSONSerialization: NSObject {
 
         public init(rawValue: UInt) {
             self.rawValue = rawValue
+        }
+
+        public static var prettyPrinted: JSONSerialization.WritingOptions {
+            nashiUnimplemented("JSONSerialization.WritingOptions.prettyPrinted")
+        }
+
+        @available(iOS 11.0, macOS 10.13, tvOS 11.0, watchOS 4.0, *)
+        public static var sortedKeys: JSONSerialization.WritingOptions {
+            nashiUnimplemented("JSONSerialization.WritingOptions.sortedKeys")
+        }
+
+        public static var fragmentsAllowed: JSONSerialization.WritingOptions {
+            nashiUnimplemented("JSONSerialization.WritingOptions.fragmentsAllowed")
+        }
+
+        @available(iOS 13.0, macOS 10.15, tvOS 13.0, watchOS 6.0, *)
+        public static var withoutEscapingSlashes: JSONSerialization.WritingOptions {
+            nashiUnimplemented("JSONSerialization.WritingOptions.withoutEscapingSlashes")
         }
     }
 
@@ -32,6 +82,20 @@ open class JSONSerialization: NSObject {
             nashiUnimplemented("JSONSerialization.jsonObject(with:options:)")
         }
         return value.object
+    }
+
+    open class func jsonObject(with stream: InputStream, options opt: ReadingOptions = []) throws -> Any {
+        nashiUnimplemented("JSONSerialization.jsonObject(with:options:)")
+    }
+
+    open class func isValidJSONObject(_ obj: Any) -> Bool {
+        nashiUnimplemented("JSONSerialization.isValidJSONObject(_:)")
+    }
+
+    open class func writeJSONObject(
+        _ obj: Any, to stream: OutputStream, options opt: WritingOptions = [], error: NSErrorPointer
+    ) -> Int {
+        nashiUnimplemented("JSONSerialization.writeJSONObject(_:to:options:error:)")
     }
 
     open class func data(withJSONObject obj: Any, options opt: WritingOptions = []) throws -> Data {
