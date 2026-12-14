@@ -316,6 +316,13 @@ launches of the probe app.
 
 None yet: the oracle has not run for this area, so there is no golden to cite.
 
+## Holdout coverage
+
+The holdout samples the public behaviors for shared app and suite settings, suite precedence,
+typed getter conversion and floating-point setters, copying mutable arrays, registration merge and
+fallback, persistent-domain replacement, repeated writes and notification sender filtering, and
+suite preference files.
+
 ## Not probed
 
 - The managed and educational managed domains (need an administered device), the argument domain
@@ -326,3 +333,6 @@ None yet: the oracle has not run for this area, so there is no golden to cite.
   `init(user:)` beyond compile-only coverage.
 - Key-value observing of settings (left to Foundation/KVO).
 - Concurrency (D5): many threads writing different keys; only the end state would be compared.
+- The write-through behavior of an object initialized with the global domain's name, if initialization
+  succeeds. The probe checks initialization only because the app is documented to read that domain
+  without writing to it (D18).

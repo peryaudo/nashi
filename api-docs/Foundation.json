@@ -110962,7 +110962,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/userdefaults",
-      "area": "Foundation/UserDefaults"
+      "area": "Foundation/UserDefaults",
+      "compileProbe": "Foundation/UserDefaults/compile_conforms_CVarArg"
     },
     {
       "name": "UserDefaults:CustomDebugStringConvertible",
@@ -110979,7 +110980,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/userdefaults",
-      "area": "Foundation/UserDefaults"
+      "area": "Foundation/UserDefaults",
+      "compileProbe": "Foundation/UserDefaults/compile_conforms_CustomDebugStringConvertible"
     },
     {
       "name": "UserDefaults:CustomStringConvertible",
@@ -110996,7 +110998,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/userdefaults",
-      "area": "Foundation/UserDefaults"
+      "area": "Foundation/UserDefaults",
+      "compileProbe": "Foundation/UserDefaults/compile_conforms_CustomStringConvertible"
     },
     {
       "name": "UserDefaults:Equatable",
@@ -111013,7 +111016,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/userdefaults",
-      "area": "Foundation/UserDefaults"
+      "area": "Foundation/UserDefaults",
+      "compileProbe": "Foundation/UserDefaults/compile_conforms_Equatable"
     },
     {
       "name": "UserDefaults:Hashable",
@@ -111030,7 +111034,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/userdefaults",
-      "area": "Foundation/UserDefaults"
+      "area": "Foundation/UserDefaults",
+      "compileProbe": "Foundation/UserDefaults/compile_conforms_Hashable"
     },
     {
       "name": "UserDefaults:NSObjectProtocol",
@@ -111047,7 +111052,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/userdefaults",
-      "area": "Foundation/UserDefaults"
+      "area": "Foundation/UserDefaults",
+      "compileProbe": "Foundation/UserDefaults/compile_conforms_NSObjectProtocol"
     },
     {
       "name": "UserDefaults.standard",
@@ -111064,7 +111070,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/userdefaults/standard",
-      "area": "Foundation/UserDefaults"
+      "area": "Foundation/UserDefaults",
+      "compileProbe": "Foundation/UserDefaults/compile_standard"
     },
     {
       "name": "UserDefaults.init()",
@@ -111081,7 +111088,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/userdefaults/init()",
-      "area": "Foundation/UserDefaults"
+      "area": "Foundation/UserDefaults",
+      "compileProbe": "Foundation/UserDefaults/compile_init_default"
     },
     {
       "name": "UserDefaults.init(suiteName:)",
@@ -111098,7 +111106,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/userdefaults/init(suitename:)",
-      "area": "Foundation/UserDefaults"
+      "area": "Foundation/UserDefaults",
+      "compileProbe": "Foundation/UserDefaults/compile_init_suite"
     },
     {
       "name": "UserDefaults.register(defaults:)",
@@ -111115,7 +111124,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/userdefaults/register(defaults:)",
-      "area": "Foundation/UserDefaults"
+      "area": "Foundation/UserDefaults",
+      "compileProbe": "Foundation/UserDefaults/compile_register"
     },
     {
       "name": "UserDefaults.bool(forKey:)",
@@ -111132,7 +111142,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/userdefaults/bool(forkey:)",
-      "area": "Foundation/UserDefaults"
+      "area": "Foundation/UserDefaults",
+      "compileProbe": "Foundation/UserDefaults/compile_bool"
     },
     {
       "name": "UserDefaults.integer(forKey:)",
@@ -111149,7 +111160,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/userdefaults/integer(forkey:)",
-      "area": "Foundation/UserDefaults"
+      "area": "Foundation/UserDefaults",
+      "compileProbe": "Foundation/UserDefaults/compile_integer"
     },
     {
       "name": "UserDefaults.float(forKey:)",
@@ -111166,7 +111178,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/userdefaults/float(forkey:)",
-      "area": "Foundation/UserDefaults"
+      "area": "Foundation/UserDefaults",
+      "compileProbe": "Foundation/UserDefaults/compile_float"
     },
     {
       "name": "UserDefaults.double(forKey:)",
@@ -111183,7 +111196,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/userdefaults/double(forkey:)",
-      "area": "Foundation/UserDefaults"
+      "area": "Foundation/UserDefaults",
+      "compileProbe": "Foundation/UserDefaults/compile_double"
     },
     {
       "name": "UserDefaults.url(forKey:)",
@@ -111200,7 +111214,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/userdefaults/url(forkey:)",
-      "area": "Foundation/UserDefaults"
+      "area": "Foundation/UserDefaults",
+      "compileProbe": "Foundation/UserDefaults/compile_url"
     },
     {
       "name": "UserDefaults.string(forKey:)",
@@ -111217,7 +111232,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/userdefaults/string(forkey:)",
-      "area": "Foundation/UserDefaults"
+      "area": "Foundation/UserDefaults",
+      "compileProbe": "Foundation/UserDefaults/compile_string"
     },
     {
       "name": "UserDefaults.stringArray(forKey:)",
@@ -111234,7 +111250,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/userdefaults/stringarray(forkey:)",
-      "area": "Foundation/UserDefaults"
+      "area": "Foundation/UserDefaults",
+      "compileProbe": "Foundation/UserDefaults/compile_stringArray"
     },
     {
       "name": "UserDefaults.data(forKey:)",
@@ -111251,7 +111268,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/userdefaults/data(forkey:)",
-      "area": "Foundation/UserDefaults"
+      "area": "Foundation/UserDefaults",
+      "compileProbe": "Foundation/UserDefaults/compile_data"
     },
     {
       "name": "UserDefaults.object(forKey:)",
@@ -111268,7 +111286,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/userdefaults/object(forkey:)",
-      "area": "Foundation/UserDefaults"
+      "area": "Foundation/UserDefaults",
+      "compileProbe": "Foundation/UserDefaults/compile_object"
     },
     {
       "name": "UserDefaults.array(forKey:)",
@@ -111285,7 +111304,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/userdefaults/array(forkey:)",
-      "area": "Foundation/UserDefaults"
+      "area": "Foundation/UserDefaults",
+      "compileProbe": "Foundation/UserDefaults/compile_array"
     },
     {
       "name": "UserDefaults.dictionary(forKey:)",
@@ -111302,7 +111322,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/userdefaults/dictionary(forkey:)",
-      "area": "Foundation/UserDefaults"
+      "area": "Foundation/UserDefaults",
+      "compileProbe": "Foundation/UserDefaults/compile_dictionary"
     },
     {
       "name": "UserDefaults.dictionaryRepresentation()",
@@ -111319,7 +111340,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/userdefaults/dictionaryrepresentation()",
-      "area": "Foundation/UserDefaults"
+      "area": "Foundation/UserDefaults",
+      "compileProbe": "Foundation/UserDefaults/compile_dictionaryRepresentation"
     },
     {
       "name": "UserDefaults.set(_:forKey:)",
@@ -111336,7 +111358,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/userdefaults/set(_:forkey:)-3nn5m",
-      "area": "Foundation/UserDefaults"
+      "area": "Foundation/UserDefaults",
+      "compileProbe": "Foundation/UserDefaults/compile_set_Bool"
     },
     {
       "name": "UserDefaults.set(_:forKey:)",
@@ -111353,7 +111376,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/userdefaults/set(_:forkey:)-3v852",
-      "area": "Foundation/UserDefaults"
+      "area": "Foundation/UserDefaults",
+      "compileProbe": "Foundation/UserDefaults/compile_set_Int"
     },
     {
       "name": "UserDefaults.set(_:forKey:)",
@@ -111370,7 +111394,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/userdefaults/set(_:forkey:)-1t5ec",
-      "area": "Foundation/UserDefaults"
+      "area": "Foundation/UserDefaults",
+      "compileProbe": "Foundation/UserDefaults/compile_set_Float"
     },
     {
       "name": "UserDefaults.set(_:forKey:)",
@@ -111387,7 +111412,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/userdefaults/set(_:forkey:)-2w22f",
-      "area": "Foundation/UserDefaults"
+      "area": "Foundation/UserDefaults",
+      "compileProbe": "Foundation/UserDefaults/compile_set_Double"
     },
     {
       "name": "UserDefaults.set(_:forKey:)",
@@ -111404,7 +111430,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/userdefaults/set(_:forkey:)-2bqjt",
-      "area": "Foundation/UserDefaults"
+      "area": "Foundation/UserDefaults",
+      "compileProbe": "Foundation/UserDefaults/compile_set_URL"
     },
     {
       "name": "UserDefaults.set(_:forKey:)",
@@ -111421,7 +111448,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/userdefaults/set(_:forkey:)-8ab6d",
-      "area": "Foundation/UserDefaults"
+      "area": "Foundation/UserDefaults",
+      "compileProbe": "Foundation/UserDefaults/compile_set_Any"
     },
     {
       "name": "UserDefaults.didChangeNotification",
@@ -111438,7 +111466,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/userdefaults/didchangenotification",
-      "area": "Foundation/UserDefaults"
+      "area": "Foundation/UserDefaults",
+      "compileProbe": "Foundation/UserDefaults/compile_didChangeNotification"
     },
     {
       "name": "UserDefaults.sizeLimitExceededNotification",
@@ -111455,7 +111484,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/userdefaults/sizelimitexceedednotification",
-      "area": "Foundation/UserDefaults"
+      "area": "Foundation/UserDefaults",
+      "compileProbe": "Foundation/UserDefaults/compile_sizeLimitExceededNotification"
     },
     {
       "name": "UserDefaults.removeObject(forKey:)",
@@ -111472,7 +111502,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/userdefaults/removeobject(forkey:)",
-      "area": "Foundation/UserDefaults"
+      "area": "Foundation/UserDefaults",
+      "compileProbe": "Foundation/UserDefaults/compile_removeObject"
     },
     {
       "name": "UserDefaults.addSuite(named:)",
@@ -111489,7 +111520,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/userdefaults/addsuite(named:)",
-      "area": "Foundation/UserDefaults"
+      "area": "Foundation/UserDefaults",
+      "compileProbe": "Foundation/UserDefaults/compile_addSuite"
     },
     {
       "name": "UserDefaults.removeSuite(named:)",
@@ -111506,7 +111538,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/userdefaults/removesuite(named:)",
-      "area": "Foundation/UserDefaults"
+      "area": "Foundation/UserDefaults",
+      "compileProbe": "Foundation/UserDefaults/compile_removeSuite"
     },
     {
       "name": "UserDefaults.argumentDomain",
@@ -111523,7 +111556,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/userdefaults/argumentdomain",
-      "area": "Foundation/UserDefaults"
+      "area": "Foundation/UserDefaults",
+      "compileProbe": "Foundation/UserDefaults/compile_argumentDomain"
     },
     {
       "name": "UserDefaults.globalDomain",
@@ -111540,7 +111574,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/userdefaults/globaldomain",
-      "area": "Foundation/UserDefaults"
+      "area": "Foundation/UserDefaults",
+      "compileProbe": "Foundation/UserDefaults/compile_globalDomain"
     },
     {
       "name": "UserDefaults.registrationDomain",
@@ -111557,7 +111592,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/userdefaults/registrationdomain",
-      "area": "Foundation/UserDefaults"
+      "area": "Foundation/UserDefaults",
+      "compileProbe": "Foundation/UserDefaults/compile_registrationDomain"
     },
     {
       "name": "UserDefaults.volatileDomainNames",
@@ -111574,7 +111610,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/userdefaults/volatiledomainnames",
-      "area": "Foundation/UserDefaults"
+      "area": "Foundation/UserDefaults",
+      "compileProbe": "Foundation/UserDefaults/compile_volatileDomainNames"
     },
     {
       "name": "UserDefaults.persistentDomain(forName:)",
@@ -111591,7 +111628,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/userdefaults/persistentdomain(forname:)",
-      "area": "Foundation/UserDefaults"
+      "area": "Foundation/UserDefaults",
+      "compileProbe": "Foundation/UserDefaults/compile_persistentDomain"
     },
     {
       "name": "UserDefaults.setPersistentDomain(_:forName:)",
@@ -111608,7 +111646,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/userdefaults/setpersistentdomain(_:forname:)",
-      "area": "Foundation/UserDefaults"
+      "area": "Foundation/UserDefaults",
+      "compileProbe": "Foundation/UserDefaults/compile_setPersistentDomain"
     },
     {
       "name": "UserDefaults.volatileDomain(forName:)",
@@ -111625,7 +111664,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/userdefaults/volatiledomain(forname:)",
-      "area": "Foundation/UserDefaults"
+      "area": "Foundation/UserDefaults",
+      "compileProbe": "Foundation/UserDefaults/compile_volatileDomain"
     },
     {
       "name": "UserDefaults.setVolatileDomain(_:forName:)",
@@ -111642,7 +111682,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/userdefaults/setvolatiledomain(_:forname:)",
-      "area": "Foundation/UserDefaults"
+      "area": "Foundation/UserDefaults",
+      "compileProbe": "Foundation/UserDefaults/compile_setVolatileDomain"
     },
     {
       "name": "UserDefaults.removePersistentDomain(forName:)",
@@ -111659,7 +111700,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/userdefaults/removepersistentdomain(forname:)",
-      "area": "Foundation/UserDefaults"
+      "area": "Foundation/UserDefaults",
+      "compileProbe": "Foundation/UserDefaults/compile_removePersistentDomain"
     },
     {
       "name": "UserDefaults.removeVolatileDomain(forName:)",
@@ -111676,7 +111718,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/userdefaults/removevolatiledomain(forname:)",
-      "area": "Foundation/UserDefaults"
+      "area": "Foundation/UserDefaults",
+      "compileProbe": "Foundation/UserDefaults/compile_removeVolatileDomain"
     },
     {
       "name": "UserDefaults.objectIsForced(forKey:)",
@@ -111693,7 +111736,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/userdefaults/objectisforced(forkey:)",
-      "area": "Foundation/UserDefaults"
+      "area": "Foundation/UserDefaults",
+      "compileProbe": "Foundation/UserDefaults/compile_objectIsForced"
     },
     {
       "name": "UserDefaults.objectIsForced(forKey:inDomain:)",
@@ -111710,7 +111754,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/userdefaults/objectisforced(forkey:indomain:)",
-      "area": "Foundation/UserDefaults"
+      "area": "Foundation/UserDefaults",
+      "compileProbe": "Foundation/UserDefaults/compile_objectIsForced_inDomain"
     },
     {
       "name": "UserDefaults.init(user:)",
@@ -111735,7 +111780,8 @@
         "watchOS": "2.0"
       },
       "url": "https://developer.apple.com/documentation/foundation/userdefaults/init(user:)",
-      "area": "Foundation/UserDefaults"
+      "area": "Foundation/UserDefaults",
+      "compileProbe": "Foundation/UserDefaults/compile_init_user"
     },
     {
       "name": "UserDefaults.synchronize()",
@@ -111752,7 +111798,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/userdefaults/synchronize()",
-      "area": "Foundation/UserDefaults"
+      "area": "Foundation/UserDefaults",
+      "compileProbe": "Foundation/UserDefaults/compile_synchronize"
     },
     {
       "name": "UserDefaults.resetStandardUserDefaults()",
@@ -111769,7 +111816,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/userdefaults/resetstandarduserdefaults()",
-      "area": "Foundation/UserDefaults"
+      "area": "Foundation/UserDefaults",
+      "compileProbe": "Foundation/UserDefaults/compile_resetStandardUserDefaults"
     },
     {
       "name": "UserDefaults.persistentDomainNames()",
@@ -111794,7 +111842,8 @@
         "watchOS": "2.0"
       },
       "url": "https://developer.apple.com/documentation/foundation/userdefaults/persistentdomainnames()",
-      "area": "Foundation/UserDefaults"
+      "area": "Foundation/UserDefaults",
+      "compileProbe": "Foundation/UserDefaults/compile_persistentDomainNames"
     },
     {
       "name": "UserDefaults.completedInitialCloudSyncNotification",
@@ -111819,7 +111868,8 @@
         "watchOS": "2.0"
       },
       "url": "https://developer.apple.com/documentation/foundation/userdefaults/completedinitialcloudsyncnotification",
-      "area": "Foundation/UserDefaults"
+      "area": "Foundation/UserDefaults",
+      "compileProbe": "Foundation/UserDefaults/compile_completedInitialCloudSyncNotification"
     },
     {
       "name": "UserDefaults.didChangeCloudAccountsNotification",
@@ -111844,7 +111894,8 @@
         "watchOS": "2.0"
       },
       "url": "https://developer.apple.com/documentation/foundation/userdefaults/didchangecloudaccountsnotification",
-      "area": "Foundation/UserDefaults"
+      "area": "Foundation/UserDefaults",
+      "compileProbe": "Foundation/UserDefaults/compile_didChangeCloudAccountsNotification"
     },
     {
       "name": "UserDefaults.noCloudAccountNotification",
@@ -111869,7 +111920,8 @@
         "watchOS": "2.0"
       },
       "url": "https://developer.apple.com/documentation/foundation/userdefaults/nocloudaccountnotification",
-      "area": "Foundation/UserDefaults"
+      "area": "Foundation/UserDefaults",
+      "compileProbe": "Foundation/UserDefaults/compile_noCloudAccountNotification"
     }
   ]
 }
