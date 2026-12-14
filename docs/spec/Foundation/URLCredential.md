@@ -406,24 +406,26 @@ Probe IDs below are relative to `Foundation/URLCredential`.
   and integer tags are 2031619 and 1966083
   (`a_capture_xml_challenge_nil_fields`, `a_decode_fixture_challenge_nil_fields`).
 
-## Follow-up probes awaiting oracle answers
-
-- `a_resolved_archive_fields` follows keyed archive references for the password
-  credential, HTTPS proxy space, and challenge. It compares fields by key and
-  pairs the challenge's nested indexed values with their decoded member names,
-  independent of dictionary order, object numbering, and reference sharing.
-  The raw XML captures remain as fixture sources.
-- The same probe records the archive layout and nested types for challenges with
-  each of the proposed credential, failure response, and error present alone,
-  all three present, and all three absent. It decodes those archives and records
-  the restored protection space, failure count, sender presence, and optional
-  field presence and values.
-- `a_unknown_persistence_4` and `a_unknown_persistence_max` record whether a password
-  credential with each unknown persistence value can be encoded and decoded,
-  and its returned raw value.
+- Password credentials constructed with unknown persistence raw values 4 and
+  `UInt.max` encode and decode successfully and return their original raw values
+  (`a_unknown_persistence_4`, `a_unknown_persistence_max`). These probes record
+  the round trip. Nashi uses its earlier keyed representation for unknown values.
 
 ## Not probed
 
+- The archive representation of unknown persistence values. Record the keyed
+  persistence field for raw values 4 and `UInt.max` separately from the round trip.
+- The version 3 challenge layout with a proposed credential, failure response, or
+  error present. The simulator's three runs of `a_resolved_archive_fields` disagreed,
+  so the probe is quarantined. It grouped the resolved archive records with the
+  restored public fields for challenges carrying each optional member alone and
+  all three together. Stable observations of each member's keyed fields and nested
+  types, alongside independent round trips, would establish the format. Nashi uses
+  its earlier keyed representation for populated challenges.
+- A stable oracle comparison of the resolved keyed fields of the password credential,
+  HTTPS proxy space, and challenge with all optional fields absent. These cases were
+  also grouped in the quarantined `a_resolved_archive_fields`. The raw XML captures
+  remain fixed-input fixture sources.
 - Whether `.permanent` or `.synchronizable` puts the credential in the keychain at creation:
   would need reading the keychain or `URLCredentialStorage`, which this area does not cover;
   settled by a probe of `URLCredentialStorage.shared.credentials(for:)` after making such a

@@ -444,7 +444,8 @@ can acquire it first. The simulator golden records `returned` followed by
   and `a_capture_xml_challenge_nil_fields` fail full XML string comparison. Their keyed
   fields match after resolving object references and pairing the challenge's nested fields
   by member name. The four simulator captures pass fixed-input decoding probes. `a_capture_xml_challenge_with_fields` is
-  quarantined. Challenges with a credential, response, or error use Nashi's earlier keyed
+  quarantined, as is `a_resolved_archive_fields` after three simulator runs disagreed.
+  Challenges with a credential, response, or error use Nashi's earlier keyed
   representation pending observations of the corresponding simulator fields.
 
 ## ObjC runtime (`ThirdParty/objc4`, the ELF port)
