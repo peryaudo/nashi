@@ -1,0 +1,98 @@
+{
+  "probe": "Foundation/NSAttributedString/w12_round_trip_plain_other",
+  "records": [
+    {
+      "key": "immutable",
+      "kind": "value",
+      "value": {
+        "equal": true,
+        "length": 4,
+        "mutable": false,
+        "runs": [
+          {
+            "attributes": [],
+            "length": 4,
+            "location": 0
+          }
+        ],
+        "status": "decoded",
+        "text": "moss"
+      }
+    },
+    {
+      "key": "mutable",
+      "kind": "value",
+      "value": {
+        "equal": true,
+        "length": 4,
+        "mutable": true,
+        "runs": [
+          {
+            "attributes": [],
+            "length": 4,
+            "location": 0
+          }
+        ],
+        "status": "decoded",
+        "text": "moss"
+      }
+    },
+    {
+      "key": "mutable_as_immutable",
+      "kind": "value",
+      "value": {
+        "equal": true,
+        "length": 4,
+        "mutable": true,
+        "runs": [
+          {
+            "attributes": [],
+            "length": 4,
+            "location": 0
+          }
+        ],
+        "status": "decoded",
+        "text": "moss"
+      }
+    },
+    {
+      "key": "immutable_ordinary",
+      "kind": "value",
+      "value": {
+        "equal": true,
+        "length": 4,
+        "mutable": false,
+        "runs": [
+          {
+            "attributes": [],
+            "length": 4,
+            "location": 0
+          }
+        ],
+        "status": "decoded",
+        "text": "moss"
+      }
+    },
+    {
+      "key": "mutable_ordinary",
+      "kind": "value",
+      "value": {
+        "equal": true,
+        "length": 4,
+        "mutable": true,
+        "runs": [
+          {
+            "attributes": [],
+            "length": 4,
+            "location": 0
+          }
+        ],
+        "status": "decoded",
+        "text": "moss"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8990a475ad4175fa670761d56afde6cefdc4330c825878b17ce97de2929b5aa7"
+}

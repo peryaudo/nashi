@@ -1,0 +1,35 @@
+{
+  "probe": "Foundation/NSAttributedString/w13_double_implicit",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "equal": true,
+        "length": 2,
+        "mutable": false,
+        "runs": [
+          {
+            "attributes": [
+              {
+                "key": "w.k",
+                "value": {
+                  "kind": "number",
+                  "objCType": "d",
+                  "value": "1.5"
+                }
+              }
+            ],
+            "length": 2,
+            "location": 0
+          }
+        ],
+        "status": "decoded",
+        "text": "ab"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "858745edd4d0e3eaffe70a7844f4393d12f6c2362ea37b69ad969a4db1f85ab9"
+}

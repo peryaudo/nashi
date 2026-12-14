@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSAttributedString/w14_nonsecure_ordinary_read",
+  "records": [
+    {
+      "key": "wrote_archive",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "payload",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ea38e7489d4f2c00a9c02e5607a021348c855a65e8265a11b6614d7b684f65fb"
+}

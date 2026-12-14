@@ -1,0 +1,35 @@
+{
+  "probe": "Foundation/NSAttributedString/w12_round_trip_value_integer_other",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "equal": true,
+        "length": 3,
+        "mutable": false,
+        "runs": [
+          {
+            "attributes": [
+              {
+                "key": "w.alt",
+                "value": {
+                  "kind": "number",
+                  "objCType": "q",
+                  "value": "11"
+                }
+              }
+            ],
+            "length": 3,
+            "location": 0
+          }
+        ],
+        "status": "decoded",
+        "text": "elm"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a5a8cc3fe6f8cc7081909822487ea78fbe619a96672cedd6f602a58046e26671"
+}

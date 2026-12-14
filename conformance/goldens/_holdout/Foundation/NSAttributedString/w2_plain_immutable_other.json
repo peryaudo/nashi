@@ -1,0 +1,233 @@
+{
+  "probe": "Foundation/NSAttributedString/w2_plain_immutable_other",
+  "records": [
+    {
+      "key": "archive",
+      "kind": "value",
+      "value": {
+        "count": 6,
+        "objects": [
+          {
+            "kind": "string",
+            "value": "$null"
+          },
+          {
+            "entries": [
+              {
+                "key": "$class",
+                "value": {
+                  "index": 5,
+                  "kind": "reference"
+                }
+              },
+              {
+                "key": "NSAttributes",
+                "value": {
+                  "index": 3,
+                  "kind": "reference"
+                }
+              },
+              {
+                "key": "NSString",
+                "value": {
+                  "index": 2,
+                  "kind": "reference"
+                }
+              }
+            ],
+            "kind": "dictionary"
+          },
+          {
+            "kind": "string",
+            "value": "moss"
+          },
+          {
+            "entries": [
+              {
+                "key": "$class",
+                "value": {
+                  "index": 4,
+                  "kind": "reference"
+                }
+              },
+              {
+                "key": "NS.keys",
+                "value": {
+                  "count": 0,
+                  "kind": "array",
+                  "values": []
+                }
+              },
+              {
+                "key": "NS.objects",
+                "value": {
+                  "count": 0,
+                  "kind": "array",
+                  "values": []
+                }
+              }
+            ],
+            "kind": "dictionary"
+          },
+          {
+            "entries": [
+              {
+                "key": "$classes",
+                "value": {
+                  "count": 2,
+                  "kind": "array",
+                  "values": [
+                    {
+                      "kind": "string",
+                      "value": "NSDictionary"
+                    },
+                    {
+                      "kind": "string",
+                      "value": "NSObject"
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "$classname",
+                "value": {
+                  "kind": "string",
+                  "value": "NSDictionary"
+                }
+              }
+            ],
+            "kind": "dictionary"
+          },
+          {
+            "entries": [
+              {
+                "key": "$classes",
+                "value": {
+                  "count": 2,
+                  "kind": "array",
+                  "values": [
+                    {
+                      "kind": "string",
+                      "value": "NSAttributedString"
+                    },
+                    {
+                      "kind": "string",
+                      "value": "NSObject"
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "$classname",
+                "value": {
+                  "kind": "string",
+                  "value": "NSAttributedString"
+                }
+              }
+            ],
+            "kind": "dictionary"
+          }
+        ],
+        "rootFields": [
+          {
+            "key": "$class",
+            "target": {
+              "entries": [
+                {
+                  "key": "$classes",
+                  "value": {
+                    "count": 2,
+                    "kind": "array",
+                    "values": [
+                      {
+                        "kind": "string",
+                        "value": "NSAttributedString"
+                      },
+                      {
+                        "kind": "string",
+                        "value": "NSObject"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "key": "$classname",
+                  "value": {
+                    "kind": "string",
+                    "value": "NSAttributedString"
+                  }
+                }
+              ],
+              "kind": "dictionary"
+            },
+            "value": {
+              "index": 5,
+              "kind": "reference"
+            }
+          },
+          {
+            "key": "NSAttributes",
+            "target": {
+              "entries": [
+                {
+                  "key": "$class",
+                  "value": {
+                    "index": 4,
+                    "kind": "reference"
+                  }
+                },
+                {
+                  "key": "NS.keys",
+                  "value": {
+                    "count": 0,
+                    "kind": "array",
+                    "values": []
+                  }
+                },
+                {
+                  "key": "NS.objects",
+                  "value": {
+                    "count": 0,
+                    "kind": "array",
+                    "values": []
+                  }
+                }
+              ],
+              "kind": "dictionary"
+            },
+            "value": {
+              "index": 3,
+              "kind": "reference"
+            }
+          },
+          {
+            "key": "NSString",
+            "target": {
+              "kind": "string",
+              "value": "moss"
+            },
+            "value": {
+              "index": 2,
+              "kind": "reference"
+            }
+          }
+        ],
+        "top": {
+          "entries": [
+            {
+              "key": "root",
+              "value": {
+                "index": 1,
+                "kind": "reference"
+              }
+            }
+          ],
+          "kind": "dictionary"
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "01bb8e9dc677548b9559dc0f42d9a040b70d5f9a1608589a77c54c3c193d40fa"
+}

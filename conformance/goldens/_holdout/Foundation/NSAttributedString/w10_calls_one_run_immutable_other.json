@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/w10_calls_one_run_immutable_other",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": ["encode(_:forKey:) NSString NSString", "encode(_:forKey:) NSAttributes NSDictionary"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "acb0cd3af547d28610735d7312d1df5d4158dd37f19d62b9fe9a5cc80be9eb30"
+}

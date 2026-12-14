@@ -1,0 +1,17 @@
+{
+  "probe": "Foundation/NSAttributedString/w13_custom_implicit_other",
+  "records": [
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 4864,
+        "domain": "NSCocoaErrorDomain",
+        "status": "error"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a968794549c1505e3362d5fd075c04d5c3f68c23e98e9fa9be56cf74611c7952"
+}

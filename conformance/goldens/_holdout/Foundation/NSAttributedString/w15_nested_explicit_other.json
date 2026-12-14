@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSAttributedString/w15_nested_explicit_other",
+  "records": [
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nested_text",
+      "kind": "value",
+      "value": "moss"
+    },
+    {
+      "key": "nested_equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4fb60944350aa79522b65387bd31df122ea933cbebe5f095e27ee5f79304ee9e"
+}

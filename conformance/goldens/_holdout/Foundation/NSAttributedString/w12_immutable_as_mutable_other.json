@@ -1,0 +1,35 @@
+{
+  "probe": "Foundation/NSAttributedString/w12_immutable_as_mutable_other",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "equal": true,
+        "length": 4,
+        "mutable": false,
+        "runs": [
+          {
+            "attributes": [
+              {
+                "key": "w.alt",
+                "value": {
+                  "kind": "number",
+                  "objCType": "q",
+                  "value": "4"
+                }
+              }
+            ],
+            "length": 4,
+            "location": 0
+          }
+        ],
+        "status": "decoded",
+        "text": "moss"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "39ec6c3099b6cb48ad18923cd64ee4100b1cd12db662cfd7a6bb8770affa485c"
+}

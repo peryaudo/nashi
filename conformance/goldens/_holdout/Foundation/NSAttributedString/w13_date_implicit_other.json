@@ -1,0 +1,17 @@
+{
+  "probe": "Foundation/NSAttributedString/w13_date_implicit_other",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "code": 4864,
+        "domain": "NSCocoaErrorDomain",
+        "status": "error"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "54f73fcfbb4484447894e2e23f671196e3c2185b7a51b8aa3bb4d2951f8f0756"
+}

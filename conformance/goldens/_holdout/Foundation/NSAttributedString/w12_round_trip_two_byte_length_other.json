@@ -1,0 +1,49 @@
+{
+  "probe": "Foundation/NSAttributedString/w12_round_trip_two_byte_length_other",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "equal": true,
+        "length": 201,
+        "mutable": false,
+        "runs": [
+          {
+            "attributes": [
+              {
+                "key": "w.alt",
+                "value": {
+                  "kind": "number",
+                  "objCType": "q",
+                  "value": "4"
+                }
+              }
+            ],
+            "length": 131,
+            "location": 0
+          },
+          {
+            "attributes": [
+              {
+                "key": "w.alt",
+                "value": {
+                  "kind": "number",
+                  "objCType": "q",
+                  "value": "8"
+                }
+              }
+            ],
+            "length": 70,
+            "location": 131
+          }
+        ],
+        "status": "decoded",
+        "text": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dfc490aafc0342467a1912445706a5653c5992480a0eeb00a75e5b20f841d51e"
+}

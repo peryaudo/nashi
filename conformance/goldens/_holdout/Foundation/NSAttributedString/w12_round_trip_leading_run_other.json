@@ -1,0 +1,40 @@
+{
+  "probe": "Foundation/NSAttributedString/w12_round_trip_leading_run_other",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "equal": true,
+        "length": 7,
+        "mutable": false,
+        "runs": [
+          {
+            "attributes": [
+              {
+                "key": "w.alt",
+                "value": {
+                  "kind": "number",
+                  "objCType": "q",
+                  "value": "4"
+                }
+              }
+            ],
+            "length": 4,
+            "location": 0
+          },
+          {
+            "attributes": [],
+            "length": 3,
+            "location": 4
+          }
+        ],
+        "status": "decoded",
+        "text": "starlit"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8a72cce51111459f7ac5b7f22a9f455608961fdd45ffcbd5358057dd438e26ad"
+}

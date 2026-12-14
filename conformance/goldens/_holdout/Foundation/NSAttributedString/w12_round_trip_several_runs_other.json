@@ -1,0 +1,318 @@
+{
+  "probe": "Foundation/NSAttributedString/w12_round_trip_several_runs_other",
+  "records": [
+    {
+      "key": "immutable",
+      "kind": "value",
+      "value": {
+        "equal": true,
+        "length": 7,
+        "mutable": false,
+        "runs": [
+          {
+            "attributes": [
+              {
+                "key": "w.alt",
+                "value": {
+                  "kind": "number",
+                  "objCType": "q",
+                  "value": "4"
+                }
+              }
+            ],
+            "length": 1,
+            "location": 0
+          },
+          {
+            "attributes": [
+              {
+                "key": "w.alt",
+                "value": {
+                  "kind": "number",
+                  "objCType": "q",
+                  "value": "8"
+                }
+              }
+            ],
+            "length": 3,
+            "location": 1
+          },
+          {
+            "attributes": [
+              {
+                "key": "w.alt",
+                "value": {
+                  "kind": "number",
+                  "objCType": "q",
+                  "value": "9"
+                }
+              },
+              {
+                "key": "w.extra",
+                "value": {
+                  "kind": "string",
+                  "value": "v"
+                }
+              }
+            ],
+            "length": 3,
+            "location": 4
+          }
+        ],
+        "status": "decoded",
+        "text": "starlit"
+      }
+    },
+    {
+      "key": "mutable",
+      "kind": "value",
+      "value": {
+        "equal": true,
+        "length": 7,
+        "mutable": true,
+        "runs": [
+          {
+            "attributes": [
+              {
+                "key": "w.alt",
+                "value": {
+                  "kind": "number",
+                  "objCType": "q",
+                  "value": "4"
+                }
+              }
+            ],
+            "length": 1,
+            "location": 0
+          },
+          {
+            "attributes": [
+              {
+                "key": "w.alt",
+                "value": {
+                  "kind": "number",
+                  "objCType": "q",
+                  "value": "8"
+                }
+              }
+            ],
+            "length": 3,
+            "location": 1
+          },
+          {
+            "attributes": [
+              {
+                "key": "w.alt",
+                "value": {
+                  "kind": "number",
+                  "objCType": "q",
+                  "value": "9"
+                }
+              },
+              {
+                "key": "w.extra",
+                "value": {
+                  "kind": "string",
+                  "value": "v"
+                }
+              }
+            ],
+            "length": 3,
+            "location": 4
+          }
+        ],
+        "status": "decoded",
+        "text": "starlit"
+      }
+    },
+    {
+      "key": "mutable_as_immutable",
+      "kind": "value",
+      "value": {
+        "equal": true,
+        "length": 7,
+        "mutable": true,
+        "runs": [
+          {
+            "attributes": [
+              {
+                "key": "w.alt",
+                "value": {
+                  "kind": "number",
+                  "objCType": "q",
+                  "value": "4"
+                }
+              }
+            ],
+            "length": 1,
+            "location": 0
+          },
+          {
+            "attributes": [
+              {
+                "key": "w.alt",
+                "value": {
+                  "kind": "number",
+                  "objCType": "q",
+                  "value": "8"
+                }
+              }
+            ],
+            "length": 3,
+            "location": 1
+          },
+          {
+            "attributes": [
+              {
+                "key": "w.alt",
+                "value": {
+                  "kind": "number",
+                  "objCType": "q",
+                  "value": "9"
+                }
+              },
+              {
+                "key": "w.extra",
+                "value": {
+                  "kind": "string",
+                  "value": "v"
+                }
+              }
+            ],
+            "length": 3,
+            "location": 4
+          }
+        ],
+        "status": "decoded",
+        "text": "starlit"
+      }
+    },
+    {
+      "key": "immutable_ordinary",
+      "kind": "value",
+      "value": {
+        "equal": true,
+        "length": 7,
+        "mutable": false,
+        "runs": [
+          {
+            "attributes": [
+              {
+                "key": "w.alt",
+                "value": {
+                  "kind": "number",
+                  "objCType": "q",
+                  "value": "4"
+                }
+              }
+            ],
+            "length": 1,
+            "location": 0
+          },
+          {
+            "attributes": [
+              {
+                "key": "w.alt",
+                "value": {
+                  "kind": "number",
+                  "objCType": "q",
+                  "value": "8"
+                }
+              }
+            ],
+            "length": 3,
+            "location": 1
+          },
+          {
+            "attributes": [
+              {
+                "key": "w.alt",
+                "value": {
+                  "kind": "number",
+                  "objCType": "q",
+                  "value": "9"
+                }
+              },
+              {
+                "key": "w.extra",
+                "value": {
+                  "kind": "string",
+                  "value": "v"
+                }
+              }
+            ],
+            "length": 3,
+            "location": 4
+          }
+        ],
+        "status": "decoded",
+        "text": "starlit"
+      }
+    },
+    {
+      "key": "mutable_ordinary",
+      "kind": "value",
+      "value": {
+        "equal": true,
+        "length": 7,
+        "mutable": true,
+        "runs": [
+          {
+            "attributes": [
+              {
+                "key": "w.alt",
+                "value": {
+                  "kind": "number",
+                  "objCType": "q",
+                  "value": "4"
+                }
+              }
+            ],
+            "length": 1,
+            "location": 0
+          },
+          {
+            "attributes": [
+              {
+                "key": "w.alt",
+                "value": {
+                  "kind": "number",
+                  "objCType": "q",
+                  "value": "8"
+                }
+              }
+            ],
+            "length": 3,
+            "location": 1
+          },
+          {
+            "attributes": [
+              {
+                "key": "w.alt",
+                "value": {
+                  "kind": "number",
+                  "objCType": "q",
+                  "value": "9"
+                }
+              },
+              {
+                "key": "w.extra",
+                "value": {
+                  "kind": "string",
+                  "value": "v"
+                }
+              }
+            ],
+            "length": 3,
+            "location": 4
+          }
+        ],
+        "status": "decoded",
+        "text": "starlit"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a3d031a36df5bf3a71a966eb6701be8511a0c5260be2376107a5a82be1a4b1a4"
+}

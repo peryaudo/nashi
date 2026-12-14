@@ -1,0 +1,45 @@
+{
+  "probe": "Foundation/NSAttributedString/w13_array_explicit",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "equal": true,
+        "length": 2,
+        "mutable": false,
+        "runs": [
+          {
+            "attributes": [
+              {
+                "key": "w.k",
+                "value": {
+                  "kind": "array",
+                  "values": [
+                    {
+                      "kind": "number",
+                      "objCType": "q",
+                      "value": "1"
+                    },
+                    {
+                      "kind": "number",
+                      "objCType": "q",
+                      "value": "2"
+                    }
+                  ]
+                }
+              }
+            ],
+            "length": 2,
+            "location": 0
+          }
+        ],
+        "status": "decoded",
+        "text": "ab"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "35784e26d6e7ae851761081e4f662dd1e7dd322d2f3f6eab4e97854215aa8833"
+}

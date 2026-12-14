@@ -1,0 +1,35 @@
+{
+  "probe": "Foundation/NSAttributedString/w12_round_trip_value_double",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "equal": true,
+        "length": 2,
+        "mutable": false,
+        "runs": [
+          {
+            "attributes": [
+              {
+                "key": "w.k",
+                "value": {
+                  "kind": "number",
+                  "objCType": "d",
+                  "value": "1.5"
+                }
+              }
+            ],
+            "length": 2,
+            "location": 0
+          }
+        ],
+        "status": "decoded",
+        "text": "ab"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ba2efdcfa9ffd7523b133f1d37befc72ba5decb11248405ffe4444b102e82328"
+}

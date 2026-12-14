@@ -1,0 +1,428 @@
+{
+  "probe": "Foundation/NSAttributedString/w6_leading_run",
+  "records": [
+    {
+      "key": "archive",
+      "kind": "value",
+      "value": {
+        "count": 13,
+        "objects": [
+          {
+            "kind": "string",
+            "value": "$null"
+          },
+          {
+            "entries": [
+              {
+                "key": "$class",
+                "value": {
+                  "index": 12,
+                  "kind": "reference"
+                }
+              },
+              {
+                "key": "NSAttributeInfo",
+                "value": {
+                  "index": 10,
+                  "kind": "reference"
+                }
+              },
+              {
+                "key": "NSAttributes",
+                "value": {
+                  "index": 3,
+                  "kind": "reference"
+                }
+              },
+              {
+                "key": "NSString",
+                "value": {
+                  "index": 2,
+                  "kind": "reference"
+                }
+              }
+            ],
+            "kind": "dictionary"
+          },
+          {
+            "kind": "string",
+            "value": "abcdef"
+          },
+          {
+            "entries": [
+              {
+                "key": "$class",
+                "value": {
+                  "index": 9,
+                  "kind": "reference"
+                }
+              },
+              {
+                "key": "NS.objects",
+                "value": {
+                  "count": 2,
+                  "kind": "array",
+                  "values": [
+                    {
+                      "index": 4,
+                      "kind": "reference"
+                    },
+                    {
+                      "index": 8,
+                      "kind": "reference"
+                    }
+                  ]
+                }
+              }
+            ],
+            "kind": "dictionary"
+          },
+          {
+            "entries": [
+              {
+                "key": "$class",
+                "value": {
+                  "index": 7,
+                  "kind": "reference"
+                }
+              },
+              {
+                "key": "NS.keys",
+                "value": {
+                  "count": 1,
+                  "kind": "array",
+                  "values": [
+                    {
+                      "index": 5,
+                      "kind": "reference"
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "NS.objects",
+                "value": {
+                  "count": 1,
+                  "kind": "array",
+                  "values": [
+                    {
+                      "index": 6,
+                      "kind": "reference"
+                    }
+                  ]
+                }
+              }
+            ],
+            "kind": "dictionary"
+          },
+          {
+            "kind": "string",
+            "value": "w.k"
+          },
+          {
+            "kind": "number",
+            "objCType": "q",
+            "value": "1"
+          },
+          {
+            "entries": [
+              {
+                "key": "$classes",
+                "value": {
+                  "count": 2,
+                  "kind": "array",
+                  "values": [
+                    {
+                      "kind": "string",
+                      "value": "NSDictionary"
+                    },
+                    {
+                      "kind": "string",
+                      "value": "NSObject"
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "$classname",
+                "value": {
+                  "kind": "string",
+                  "value": "NSDictionary"
+                }
+              }
+            ],
+            "kind": "dictionary"
+          },
+          {
+            "entries": [
+              {
+                "key": "$class",
+                "value": {
+                  "index": 7,
+                  "kind": "reference"
+                }
+              },
+              {
+                "key": "NS.keys",
+                "value": {
+                  "count": 0,
+                  "kind": "array",
+                  "values": []
+                }
+              },
+              {
+                "key": "NS.objects",
+                "value": {
+                  "count": 0,
+                  "kind": "array",
+                  "values": []
+                }
+              }
+            ],
+            "kind": "dictionary"
+          },
+          {
+            "entries": [
+              {
+                "key": "$classes",
+                "value": {
+                  "count": 3,
+                  "kind": "array",
+                  "values": [
+                    {
+                      "kind": "string",
+                      "value": "NSMutableArray"
+                    },
+                    {
+                      "kind": "string",
+                      "value": "NSArray"
+                    },
+                    {
+                      "kind": "string",
+                      "value": "NSObject"
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "$classname",
+                "value": {
+                  "kind": "string",
+                  "value": "NSMutableArray"
+                }
+              }
+            ],
+            "kind": "dictionary"
+          },
+          {
+            "entries": [
+              {
+                "key": "$class",
+                "value": {
+                  "index": 11,
+                  "kind": "reference"
+                }
+              },
+              {
+                "key": "NS.data",
+                "value": {
+                  "bytes": [3, 0, 3, 1],
+                  "kind": "data"
+                }
+              }
+            ],
+            "kind": "dictionary"
+          },
+          {
+            "entries": [
+              {
+                "key": "$classes",
+                "value": {
+                  "count": 3,
+                  "kind": "array",
+                  "values": [
+                    {
+                      "kind": "string",
+                      "value": "NSMutableData"
+                    },
+                    {
+                      "kind": "string",
+                      "value": "NSData"
+                    },
+                    {
+                      "kind": "string",
+                      "value": "NSObject"
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "$classname",
+                "value": {
+                  "kind": "string",
+                  "value": "NSMutableData"
+                }
+              }
+            ],
+            "kind": "dictionary"
+          },
+          {
+            "entries": [
+              {
+                "key": "$classes",
+                "value": {
+                  "count": 2,
+                  "kind": "array",
+                  "values": [
+                    {
+                      "kind": "string",
+                      "value": "NSAttributedString"
+                    },
+                    {
+                      "kind": "string",
+                      "value": "NSObject"
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "$classname",
+                "value": {
+                  "kind": "string",
+                  "value": "NSAttributedString"
+                }
+              }
+            ],
+            "kind": "dictionary"
+          }
+        ],
+        "rootFields": [
+          {
+            "key": "$class",
+            "target": {
+              "entries": [
+                {
+                  "key": "$classes",
+                  "value": {
+                    "count": 2,
+                    "kind": "array",
+                    "values": [
+                      {
+                        "kind": "string",
+                        "value": "NSAttributedString"
+                      },
+                      {
+                        "kind": "string",
+                        "value": "NSObject"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "key": "$classname",
+                  "value": {
+                    "kind": "string",
+                    "value": "NSAttributedString"
+                  }
+                }
+              ],
+              "kind": "dictionary"
+            },
+            "value": {
+              "index": 12,
+              "kind": "reference"
+            }
+          },
+          {
+            "key": "NSAttributeInfo",
+            "target": {
+              "entries": [
+                {
+                  "key": "$class",
+                  "value": {
+                    "index": 11,
+                    "kind": "reference"
+                  }
+                },
+                {
+                  "key": "NS.data",
+                  "value": {
+                    "bytes": [3, 0, 3, 1],
+                    "kind": "data"
+                  }
+                }
+              ],
+              "kind": "dictionary"
+            },
+            "value": {
+              "index": 10,
+              "kind": "reference"
+            }
+          },
+          {
+            "key": "NSAttributes",
+            "target": {
+              "entries": [
+                {
+                  "key": "$class",
+                  "value": {
+                    "index": 9,
+                    "kind": "reference"
+                  }
+                },
+                {
+                  "key": "NS.objects",
+                  "value": {
+                    "count": 2,
+                    "kind": "array",
+                    "values": [
+                      {
+                        "index": 4,
+                        "kind": "reference"
+                      },
+                      {
+                        "index": 8,
+                        "kind": "reference"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "kind": "dictionary"
+            },
+            "value": {
+              "index": 3,
+              "kind": "reference"
+            }
+          },
+          {
+            "key": "NSString",
+            "target": {
+              "kind": "string",
+              "value": "abcdef"
+            },
+            "value": {
+              "index": 2,
+              "kind": "reference"
+            }
+          }
+        ],
+        "top": {
+          "entries": [
+            {
+              "key": "root",
+              "value": {
+                "index": 1,
+                "kind": "reference"
+              }
+            }
+          ],
+          "kind": "dictionary"
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e38c910bc8bdb179931f4aaf80560c34e0d51e0858e1768bf93dcd4cf084b047"
+}

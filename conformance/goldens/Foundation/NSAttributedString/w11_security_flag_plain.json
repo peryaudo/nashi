@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSAttributedString/w11_security_flag_plain",
+  "records": [
+    {
+      "key": "immutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mutable",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "33110072967fa34dfe81a581cdf9c50c3521280258cb85774267e899ee2ffc0f"
+}

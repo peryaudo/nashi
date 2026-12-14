@@ -1,0 +1,22 @@
+{
+  "probe": "Foundation/NSAttributedString/w14_nonsecure_secure_read_other",
+  "records": [
+    {
+      "key": "wrote_archive",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 4864,
+        "domain": "NSCocoaErrorDomain",
+        "status": "error"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "49819be9fdc13d53e2484f12990fbd26eccfbf9d45607097284a3e5d82704fb4"
+}

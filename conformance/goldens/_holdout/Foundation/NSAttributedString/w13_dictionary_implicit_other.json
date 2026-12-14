@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/NSAttributedString/w13_dictionary_implicit_other",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "equal": true,
+        "length": 3,
+        "mutable": false,
+        "runs": [
+          {
+            "attributes": [
+              {
+                "key": "w.alt",
+                "value": {
+                  "entries": [
+                    {
+                      "key": "y",
+                      "value": {
+                        "kind": "number",
+                        "objCType": "q",
+                        "value": "4"
+                      }
+                    }
+                  ],
+                  "kind": "dictionary"
+                }
+              }
+            ],
+            "length": 3,
+            "location": 0
+          }
+        ],
+        "status": "decoded",
+        "text": "elm"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3b6e00bb2190128acf18258e7568cd4209ed8b1ec9cbcd4f74a8f31de878f647"
+}

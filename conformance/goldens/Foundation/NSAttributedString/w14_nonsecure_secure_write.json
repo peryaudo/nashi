@@ -1,0 +1,17 @@
+{
+  "probe": "Foundation/NSAttributedString/w14_nonsecure_secure_write",
+  "records": [
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 4866,
+        "domain": "NSCocoaErrorDomain",
+        "status": "error"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "59cfe0b68175581fc948df00c106ee08f74814dc0b9719c7ebb424c25db7f136"
+}

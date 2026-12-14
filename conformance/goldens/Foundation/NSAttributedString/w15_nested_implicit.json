@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSAttributedString/w15_nested_implicit",
+  "records": [
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nested_text",
+      "kind": "value",
+      "value": "abc"
+    },
+    {
+      "key": "nested_equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bd05054411131d9cd51ea0125062d41da4d8d478536bb40b31132d30585ed3ea"
+}

@@ -1,0 +1,17 @@
+{
+  "probe": "Foundation/NSAttributedString/w12_round_trip_value_date_other",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "code": 4864,
+        "domain": "NSCocoaErrorDomain",
+        "status": "error"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cf80cb793c80b937885809aa5a3c011f6d9b8d277614775c8565c45527166da3"
+}

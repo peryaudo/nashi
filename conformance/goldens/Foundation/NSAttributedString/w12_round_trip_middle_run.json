@@ -1,0 +1,45 @@
+{
+  "probe": "Foundation/NSAttributedString/w12_round_trip_middle_run",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "equal": true,
+        "length": 6,
+        "mutable": false,
+        "runs": [
+          {
+            "attributes": [],
+            "length": 2,
+            "location": 0
+          },
+          {
+            "attributes": [
+              {
+                "key": "w.k",
+                "value": {
+                  "kind": "number",
+                  "objCType": "q",
+                  "value": "1"
+                }
+              }
+            ],
+            "length": 2,
+            "location": 2
+          },
+          {
+            "attributes": [],
+            "length": 2,
+            "location": 4
+          }
+        ],
+        "status": "decoded",
+        "text": "abcdef"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ba263e5cb22725de80a3f0c8474f2a65a4e96c75dcf5dd43c5d607543dad5450"
+}

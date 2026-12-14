@@ -1,0 +1,45 @@
+{
+  "probe": "Foundation/NSAttributedString/w12_round_trip_value_array",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "equal": true,
+        "length": 2,
+        "mutable": false,
+        "runs": [
+          {
+            "attributes": [
+              {
+                "key": "w.k",
+                "value": {
+                  "kind": "array",
+                  "values": [
+                    {
+                      "kind": "number",
+                      "objCType": "q",
+                      "value": "1"
+                    },
+                    {
+                      "kind": "number",
+                      "objCType": "q",
+                      "value": "2"
+                    }
+                  ]
+                }
+              }
+            ],
+            "length": 2,
+            "location": 0
+          }
+        ],
+        "status": "decoded",
+        "text": "ab"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b33983ea2c097272f2bbd114b3306367c6f010c86b38c82e2a6613337c29ac50"
+}

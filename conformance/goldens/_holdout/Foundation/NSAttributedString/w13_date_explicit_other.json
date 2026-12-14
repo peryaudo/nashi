@@ -1,0 +1,34 @@
+{
+  "probe": "Foundation/NSAttributedString/w13_date_explicit_other",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "equal": true,
+        "length": 3,
+        "mutable": false,
+        "runs": [
+          {
+            "attributes": [
+              {
+                "key": "w.alt",
+                "value": {
+                  "kind": "date",
+                  "seconds": 123.0
+                }
+              }
+            ],
+            "length": 3,
+            "location": 0
+          }
+        ],
+        "status": "decoded",
+        "text": "elm"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a569bf7f3c6a0ea315c8bb5e5971302fdef0af8e9d867d5dd08d97dbe68d7b3e"
+}

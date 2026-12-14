@@ -1,0 +1,34 @@
+{
+  "probe": "Foundation/NSAttributedString/w13_string_explicit",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "equal": true,
+        "length": 2,
+        "mutable": false,
+        "runs": [
+          {
+            "attributes": [
+              {
+                "key": "w.k",
+                "value": {
+                  "kind": "string",
+                  "value": "v"
+                }
+              }
+            ],
+            "length": 2,
+            "location": 0
+          }
+        ],
+        "status": "decoded",
+        "text": "ab"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "832b3301730ab316822311311a90d2d46e4e9ae137e8a2019365bf34d1b342ef"
+}

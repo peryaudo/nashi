@@ -1,0 +1,34 @@
+{
+  "probe": "Foundation/NSAttributedString/w13_url_implicit",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "equal": true,
+        "length": 2,
+        "mutable": false,
+        "runs": [
+          {
+            "attributes": [
+              {
+                "key": "w.k",
+                "value": {
+                  "kind": "url",
+                  "value": "https://example.com/a"
+                }
+              }
+            ],
+            "length": 2,
+            "location": 0
+          }
+        ],
+        "status": "decoded",
+        "text": "ab"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b9aebc4fa3ded3da620efb0704d9ddf4f6eb23a80739f92527654972ea101275"
+}

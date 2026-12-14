@@ -1,0 +1,35 @@
+{
+  "probe": "Foundation/NSAttributedString/w13_integer_implicit_other",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "equal": true,
+        "length": 3,
+        "mutable": false,
+        "runs": [
+          {
+            "attributes": [
+              {
+                "key": "w.alt",
+                "value": {
+                  "kind": "number",
+                  "objCType": "q",
+                  "value": "11"
+                }
+              }
+            ],
+            "length": 3,
+            "location": 0
+          }
+        ],
+        "status": "decoded",
+        "text": "elm"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "63c5b6045ccb30cf5246a2a766f72b8ae5e92848741a757d370a731d448660b1"
+}

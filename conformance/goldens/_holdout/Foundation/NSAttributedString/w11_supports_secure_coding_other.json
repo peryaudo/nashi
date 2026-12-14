@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSAttributedString/w11_supports_secure_coding_other",
+  "records": [
+    {
+      "key": "immutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mutable",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0689bff53983fce918e6208b34af9dab231c1c43cdf0ace06fd30b85a634bd58"
+}

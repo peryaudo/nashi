@@ -1,0 +1,35 @@
+{
+  "probe": "Foundation/NSAttributedString/w13_integer_explicit",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "equal": true,
+        "length": 2,
+        "mutable": false,
+        "runs": [
+          {
+            "attributes": [
+              {
+                "key": "w.k",
+                "value": {
+                  "kind": "number",
+                  "objCType": "q",
+                  "value": "7"
+                }
+              }
+            ],
+            "length": 2,
+            "location": 0
+          }
+        ],
+        "status": "decoded",
+        "text": "ab"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "898809b89d6f8c980980ca704fbd672fc42a0e9be79a1c4ba8909dfc7dc88778"
+}

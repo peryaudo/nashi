@@ -1,0 +1,34 @@
+{
+  "probe": "Foundation/NSAttributedString/w12_round_trip_value_url",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "equal": true,
+        "length": 2,
+        "mutable": false,
+        "runs": [
+          {
+            "attributes": [
+              {
+                "key": "w.k",
+                "value": {
+                  "kind": "url",
+                  "value": "https://example.com/a"
+                }
+              }
+            ],
+            "length": 2,
+            "location": 0
+          }
+        ],
+        "status": "decoded",
+        "text": "ab"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "559b543389b2fe565505eaab6428c10bac8c99b5be6a416ef508fed86aeb8a78"
+}

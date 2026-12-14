@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/NSAttributedString/w12_round_trip_empty_other",
+  "records": [
+    {
+      "key": "immutable",
+      "kind": "value",
+      "value": {
+        "equal": true,
+        "length": 0,
+        "mutable": false,
+        "runs": [],
+        "status": "decoded",
+        "text": ""
+      }
+    },
+    {
+      "key": "mutable",
+      "kind": "value",
+      "value": {
+        "equal": true,
+        "length": 0,
+        "mutable": true,
+        "runs": [],
+        "status": "decoded",
+        "text": ""
+      }
+    },
+    {
+      "key": "mutable_as_immutable",
+      "kind": "value",
+      "value": {
+        "equal": true,
+        "length": 0,
+        "mutable": true,
+        "runs": [],
+        "status": "decoded",
+        "text": ""
+      }
+    },
+    {
+      "key": "immutable_ordinary",
+      "kind": "value",
+      "value": {
+        "equal": true,
+        "length": 0,
+        "mutable": false,
+        "runs": [],
+        "status": "decoded",
+        "text": ""
+      }
+    },
+    {
+      "key": "mutable_ordinary",
+      "kind": "value",
+      "value": {
+        "equal": true,
+        "length": 0,
+        "mutable": true,
+        "runs": [],
+        "status": "decoded",
+        "text": ""
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "75c141d38803802f311e81c37e9310392b6a594a8b802708931d8e72a6277029"
+}

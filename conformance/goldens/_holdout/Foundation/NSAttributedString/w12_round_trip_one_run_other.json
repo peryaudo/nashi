@@ -1,0 +1,143 @@
+{
+  "probe": "Foundation/NSAttributedString/w12_round_trip_one_run_other",
+  "records": [
+    {
+      "key": "immutable",
+      "kind": "value",
+      "value": {
+        "equal": true,
+        "length": 4,
+        "mutable": false,
+        "runs": [
+          {
+            "attributes": [
+              {
+                "key": "w.alt",
+                "value": {
+                  "kind": "number",
+                  "objCType": "q",
+                  "value": "4"
+                }
+              }
+            ],
+            "length": 4,
+            "location": 0
+          }
+        ],
+        "status": "decoded",
+        "text": "moss"
+      }
+    },
+    {
+      "key": "mutable",
+      "kind": "value",
+      "value": {
+        "equal": true,
+        "length": 4,
+        "mutable": true,
+        "runs": [
+          {
+            "attributes": [
+              {
+                "key": "w.alt",
+                "value": {
+                  "kind": "number",
+                  "objCType": "q",
+                  "value": "4"
+                }
+              }
+            ],
+            "length": 4,
+            "location": 0
+          }
+        ],
+        "status": "decoded",
+        "text": "moss"
+      }
+    },
+    {
+      "key": "mutable_as_immutable",
+      "kind": "value",
+      "value": {
+        "equal": true,
+        "length": 4,
+        "mutable": true,
+        "runs": [
+          {
+            "attributes": [
+              {
+                "key": "w.alt",
+                "value": {
+                  "kind": "number",
+                  "objCType": "q",
+                  "value": "4"
+                }
+              }
+            ],
+            "length": 4,
+            "location": 0
+          }
+        ],
+        "status": "decoded",
+        "text": "moss"
+      }
+    },
+    {
+      "key": "immutable_ordinary",
+      "kind": "value",
+      "value": {
+        "equal": true,
+        "length": 4,
+        "mutable": false,
+        "runs": [
+          {
+            "attributes": [
+              {
+                "key": "w.alt",
+                "value": {
+                  "kind": "number",
+                  "objCType": "q",
+                  "value": "4"
+                }
+              }
+            ],
+            "length": 4,
+            "location": 0
+          }
+        ],
+        "status": "decoded",
+        "text": "moss"
+      }
+    },
+    {
+      "key": "mutable_ordinary",
+      "kind": "value",
+      "value": {
+        "equal": true,
+        "length": 4,
+        "mutable": true,
+        "runs": [
+          {
+            "attributes": [
+              {
+                "key": "w.alt",
+                "value": {
+                  "kind": "number",
+                  "objCType": "q",
+                  "value": "4"
+                }
+              }
+            ],
+            "length": 4,
+            "location": 0
+          }
+        ],
+        "status": "decoded",
+        "text": "moss"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "94b03438fd8060c40b13e42a358c9ae6c2288eb6fb7d6f35dac3e76dea908f18"
+}

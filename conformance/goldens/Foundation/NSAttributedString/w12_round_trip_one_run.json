@@ -1,0 +1,143 @@
+{
+  "probe": "Foundation/NSAttributedString/w12_round_trip_one_run",
+  "records": [
+    {
+      "key": "immutable",
+      "kind": "value",
+      "value": {
+        "equal": true,
+        "length": 3,
+        "mutable": false,
+        "runs": [
+          {
+            "attributes": [
+              {
+                "key": "w.k",
+                "value": {
+                  "kind": "number",
+                  "objCType": "q",
+                  "value": "1"
+                }
+              }
+            ],
+            "length": 3,
+            "location": 0
+          }
+        ],
+        "status": "decoded",
+        "text": "abc"
+      }
+    },
+    {
+      "key": "mutable",
+      "kind": "value",
+      "value": {
+        "equal": true,
+        "length": 3,
+        "mutable": true,
+        "runs": [
+          {
+            "attributes": [
+              {
+                "key": "w.k",
+                "value": {
+                  "kind": "number",
+                  "objCType": "q",
+                  "value": "1"
+                }
+              }
+            ],
+            "length": 3,
+            "location": 0
+          }
+        ],
+        "status": "decoded",
+        "text": "abc"
+      }
+    },
+    {
+      "key": "mutable_as_immutable",
+      "kind": "value",
+      "value": {
+        "equal": true,
+        "length": 3,
+        "mutable": true,
+        "runs": [
+          {
+            "attributes": [
+              {
+                "key": "w.k",
+                "value": {
+                  "kind": "number",
+                  "objCType": "q",
+                  "value": "1"
+                }
+              }
+            ],
+            "length": 3,
+            "location": 0
+          }
+        ],
+        "status": "decoded",
+        "text": "abc"
+      }
+    },
+    {
+      "key": "immutable_ordinary",
+      "kind": "value",
+      "value": {
+        "equal": true,
+        "length": 3,
+        "mutable": false,
+        "runs": [
+          {
+            "attributes": [
+              {
+                "key": "w.k",
+                "value": {
+                  "kind": "number",
+                  "objCType": "q",
+                  "value": "1"
+                }
+              }
+            ],
+            "length": 3,
+            "location": 0
+          }
+        ],
+        "status": "decoded",
+        "text": "abc"
+      }
+    },
+    {
+      "key": "mutable_ordinary",
+      "kind": "value",
+      "value": {
+        "equal": true,
+        "length": 3,
+        "mutable": true,
+        "runs": [
+          {
+            "attributes": [
+              {
+                "key": "w.k",
+                "value": {
+                  "kind": "number",
+                  "objCType": "q",
+                  "value": "1"
+                }
+              }
+            ],
+            "length": 3,
+            "location": 0
+          }
+        ],
+        "status": "decoded",
+        "text": "abc"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "30fba0e379d9253ca9003eceb045005a25c0bd0b2eeb6b0e2f34e5c4973f2593"
+}

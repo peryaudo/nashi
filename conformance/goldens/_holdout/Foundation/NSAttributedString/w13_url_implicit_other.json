@@ -1,0 +1,34 @@
+{
+  "probe": "Foundation/NSAttributedString/w13_url_implicit_other",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "equal": true,
+        "length": 3,
+        "mutable": false,
+        "runs": [
+          {
+            "attributes": [
+              {
+                "key": "w.alt",
+                "value": {
+                  "kind": "url",
+                  "value": "https://example.com/b"
+                }
+              }
+            ],
+            "length": 3,
+            "location": 0
+          }
+        ],
+        "status": "decoded",
+        "text": "elm"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ddcd3149b63f2a6df28a8bb7c5c7a5da7a12d3a39caa794e7cb17dd9b1371e07"
+}

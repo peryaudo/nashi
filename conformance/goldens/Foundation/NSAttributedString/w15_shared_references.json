@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSAttributedString/w15_shared_references",
+  "records": [
+    {
+      "key": "read_three",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "shared_identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal_identity",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equal_value",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0d309981f29fb3692833a1b87cf14d9506e6cbaf311b2eceb57db67d9a700582"
+}

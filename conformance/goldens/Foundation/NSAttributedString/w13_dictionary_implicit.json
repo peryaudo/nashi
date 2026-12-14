@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/NSAttributedString/w13_dictionary_implicit",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "equal": true,
+        "length": 2,
+        "mutable": false,
+        "runs": [
+          {
+            "attributes": [
+              {
+                "key": "w.k",
+                "value": {
+                  "entries": [
+                    {
+                      "key": "x",
+                      "value": {
+                        "kind": "number",
+                        "objCType": "q",
+                        "value": "1"
+                      }
+                    }
+                  ],
+                  "kind": "dictionary"
+                }
+              }
+            ],
+            "length": 2,
+            "location": 0
+          }
+        ],
+        "status": "decoded",
+        "text": "ab"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b14a9d90a5ab552277ce720fec87cb5209c9dba56781f9b3cea5d5993ed97409"
+}

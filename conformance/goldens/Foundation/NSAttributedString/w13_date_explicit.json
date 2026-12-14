@@ -1,0 +1,34 @@
+{
+  "probe": "Foundation/NSAttributedString/w13_date_explicit",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "equal": true,
+        "length": 2,
+        "mutable": false,
+        "runs": [
+          {
+            "attributes": [
+              {
+                "key": "w.k",
+                "value": {
+                  "kind": "date",
+                  "seconds": 0.0
+                }
+              }
+            ],
+            "length": 2,
+            "location": 0
+          }
+        ],
+        "status": "decoded",
+        "text": "ab"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e84574cf358326c51aae408d3e7258251511d0d20ac8cc23a64c3671eea76e01"
+}

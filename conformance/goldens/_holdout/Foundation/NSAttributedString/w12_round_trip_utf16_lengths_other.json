@@ -1,0 +1,54 @@
+{
+  "probe": "Foundation/NSAttributedString/w12_round_trip_utf16_lengths_other",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "equal": true,
+        "length": 4,
+        "mutable": false,
+        "runs": [
+          {
+            "attributes": [
+              {
+                "key": "w.alt",
+                "value": {
+                  "kind": "number",
+                  "objCType": "q",
+                  "value": "4"
+                }
+              }
+            ],
+            "length": 1,
+            "location": 0
+          },
+          {
+            "attributes": [
+              {
+                "key": "w.alt",
+                "value": {
+                  "kind": "number",
+                  "objCType": "q",
+                  "value": "8"
+                }
+              }
+            ],
+            "length": 2,
+            "location": 1
+          },
+          {
+            "attributes": [],
+            "length": 1,
+            "location": 3
+          }
+        ],
+        "status": "decoded",
+        "text": "ø🐱b"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "af90a9b78aad6657f4de4f9045ae8a2be64ea3ff01c3bde38dc75d96859ca758"
+}

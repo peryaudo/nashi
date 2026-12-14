@@ -1,0 +1,63 @@
+{
+  "probe": "Foundation/NSAttributedString/w12_round_trip_repeated_dictionary_other",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "equal": true,
+        "length": 7,
+        "mutable": false,
+        "runs": [
+          {
+            "attributes": [
+              {
+                "key": "w.alt",
+                "value": {
+                  "kind": "number",
+                  "objCType": "q",
+                  "value": "4"
+                }
+              }
+            ],
+            "length": 2,
+            "location": 0
+          },
+          {
+            "attributes": [
+              {
+                "key": "w.alt",
+                "value": {
+                  "kind": "number",
+                  "objCType": "q",
+                  "value": "8"
+                }
+              }
+            ],
+            "length": 3,
+            "location": 2
+          },
+          {
+            "attributes": [
+              {
+                "key": "w.alt",
+                "value": {
+                  "kind": "number",
+                  "objCType": "q",
+                  "value": "4"
+                }
+              }
+            ],
+            "length": 2,
+            "location": 5
+          }
+        ],
+        "status": "decoded",
+        "text": "starlit"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "66e1234d6504c4876a595ca2ba7eecb60998fc7096479d3499fd5b2e4749cfff"
+}
