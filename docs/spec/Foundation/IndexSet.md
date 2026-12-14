@@ -303,12 +303,14 @@ Text and encoded forms
   (`codable_round_trip`).
 - Decoding ranges that overlap (location 1 length 5, location 3 length 5) gives the one range
   1..<8 (`codable_decode_overlapping`); ranges in descending order (10 length 2, then 1 length
-  2) give 1..<3, 10..<12 (`codable_decode_unsorted`); neither throws. The key order without
-  `.sortedKeys` has no golden: the oracle's three runs did not agree (`quarantine.txt`).
+  2) give 1..<3, 10..<12 (`codable_decode_unsorted`); neither throws.
 - Without `.sortedKeys`, the encoding of 5, 6, 20 is 66 bytes long; decoded, its one top key is
   `indexes`, holding two objects whose keys are `length` and `location`: length 2 location 5,
   then length 1 location 20 (`codable_json_unsorted_contents`). The golden records no key
   order; 66 is the length of the form with no whitespace, which the implementation writes.
+- The replacement probe `codable_json_default_encoding` records 65 bytes, a single top-level
+  key `indexes`, and two range objects in array order. Their lengths and locations are
+  (2, 2) and (1, 9). Both objects have the keys `length` and `location`.
 - `IndexSet` builds as `SetAlgebra`, `BidirectionalCollection`, `Hashable`, `Codable`,
   `Sendable`, `CustomStringConvertible`, `CustomDebugStringConvertible`, `CustomReflectable`
   and `ExpressibleByArrayLiteral` together (`compile_conformances_IndexSet_unbridged`).
@@ -685,7 +687,8 @@ golden. `remove(integersIn: Int.min..<1)`, whose length [OvI] would also trap on
 The oracle's three runs of `codable_json_key_order` disagreed on the encoded text without
 `.sortedKeys`. The probe was discarded under §7.2. On the same input, its replacement
 `codable_json_default_encoding` records sorted object keys, range values in array order,
-and the encoded byte count, following `codable_json_unsorted_contents`.
+and the encoded byte count, following `codable_json_unsorted_contents`. The oracle recorded
+a golden for the replacement after the three runs agreed.
 
 ### Equality and hash of sets holding a negative integer
 
@@ -954,6 +957,10 @@ probes) every one of the 350 public probes has a golden but the quarantined
 `codable_json_key_order`. Built for the target before `==` and the hash followed the rule
 above, 346 passed and three of the seven failed; with the rule, 349 of the 350 pass and the
 other is the quarantined one (`make conform FILTER=Foundation/IndexSet`, 2026-12-11).
+
+With the oracle golden for `codable_json_default_encoding`,
+`make conform FILTER=Foundation/IndexSet` reported 350 of 350 public probes passing
+against the Nashi target.
 
 ## Declarations
 
