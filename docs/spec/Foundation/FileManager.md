@@ -29,6 +29,7 @@ in our own words; pages are cited by URL and not quoted. The pinned oracle is iO
 | D-sysuti | https://developer.apple.com/documentation/uniformtypeidentifiers/system-declared-uniform-type-identifiers and the 133 type pages it lists under `https://developer.apple.com/documentation/uniformtypeidentifiers/uttype-swift.struct/<name>` (fetched 2026-12-14 in JSON form, one request per 1.1 s) |
 | SF-F | `S/SwiftFileManager.swift`: the public class, `FileAttributeKey`, `FileAttributeType`, `DirectoryEnumerationOptions` outside Apple's framework build |
 | SF-D | `S/SwiftFileManagerDelegate.swift`: the delegate protocol outside the framework build |
+| D-sig | the type pages named by FileManager's member signatures, each with its member pages, fetched 2026-12-14 in JSON form, one per 1.1 s (11 type pages, 59 member pages): https://developer.apple.com/documentation/foundation/filemanager/itemreplacementoptions, …/filemanager/searchpathdirectory, …/filemanager/searchpathdomainmask, …/filemanager/ubiquityidentitydidchangemessage, …/filemanager/unmountoptions, …/filemanager/urlrelationship, …/filemanager/volumeenumerationoptions, https://developer.apple.com/documentation/foundation/nsfilemanagerresumesyncbehavior, …/foundation/nsfilemanageruploadlocalversionconflictpolicy, …/foundation/nsfileproviderservicename, …/foundation/nsfileproviderservice |
 
 The pages were fetched on 2026-12-13, one at a time with more than a second between requests, in
 their JSON form under `https://developer.apple.com/tutorials/data/documentation/...`; 102 pages
@@ -37,7 +38,7 @@ their 62 member pages). [SF] was read only for its public declarations, for "Wha
 
 ## Scope
 
-- Entries (184 `api-docs` entries with area `Foundation/FileManager`). By ADR-0186 (2) this area
+- Entries (317 `api-docs` entries with area `Foundation/FileManager`). By ADR-0186 (2) this area
   owns the types `FileManager` and `FileManagerDelegate` whole: both type entries carry this area
   and `membersTranscribed` true, and every member that D-type and D-del list has an entry here.
   The members whose behavior the area does not take up (see "Out") have entries for their
@@ -45,6 +46,25 @@ their 62 member pages). [SF] was read only for its public declarations, for "Wha
   The type entries keep the compile probes `Foundation/TypeIndex/compile_FileManager` and
   `Foundation/TypeIndex/compile_FileManagerDelegate`, and this area's
   `compile_type_FileManager` and `compile_type_FileManagerDelegate` stay.
+- The types that the documented members of `FileManager` name in their signatures and that no
+  other area owns are owned here whole ([D-sig]; `membersTranscribed` true, every member and
+  conformance their pages list has an entry, availability per member page):
+  `FileManager.ItemReplacementOptions`, `.SearchPathDirectory` (27 cases and `init?(rawValue:)`),
+  `.SearchPathDomainMask`, `.UbiquityIdentityDidChangeMessage`, `.UnmountOptions`,
+  `.URLRelationship`, `.VolumeEnumerationOptions`, and the top-level `NSFileManagerResumeSyncBehavior`,
+  `NSFileManagerUploadLocalVersionConflictPolicy`, `NSFileProviderServiceName` and
+  `NSFileProviderService`. The last four are documented as types of the Foundation module (their
+  pages name the module `Foundation`), and the oracle golden of
+  `compile_getFileProviderServicesForItem_at_completionHandler` records that the signature compiles
+  with `import Foundation` alone; so no type named by that signature belongs to the FileProvider
+  framework. `NSFileVersion` and `NSXPCConnection` (named by `uploadLocalVersionOfUbiquitousItem`
+  and by `NSFileProviderService.getFileProviderConnection(completionHandler:)`) stay with the area
+  that owns them (`Foundation/TypeIndex`). The protocol `NotificationCenter.MainActorMessage`, to
+  which `UbiquityIdentityDidChangeMessage` conforms, is not owned here and has no entry yet.
+  `UnmountOptions` and `SearchPathDirectory.applicationScriptsDirectory` have no iOS version on
+  their pages, so their entries name no compile probe. `SearchPathDirectory.trashDirectory` is
+  iOS 11.0, its other cases iOS 2.0 or 4.0. The two `NSFileManager…` enums are iOS 26.0,
+  `NSFileProviderService` iOS 11.0, `NSFileProviderServiceName` iOS 2.0.
 - Not owned here: `URL.resourceValues(forKeys:)`, `URLResourceKey` with `isPackageKey` and its
   conformances (including the string bridge `_ObjectiveCBridgeable`, U39), and `URLResourceValues`
   with `isPackage`. They carry the area `Foundation/URLResourceValues` (both type entries, the two
@@ -158,21 +178,25 @@ outside the condition that names Apple's framework build (which the target does 
    `replaceItem(at:withItemAt:backupItemName:options:resultingItemURL:)`,
    `url(forPublishingUbiquitousItemAt:expiration:)`,
    `mountedVolumeURLs(includingResourceValuesForKeys:options:)`,
-   `fetchLatestRemoteVersionOfItem(at:completionHandler:)`, and
-   `pauseSyncForUbiquitousItem(at:completionHandler:)`. These declarations use
-   `nashiUnimplemented` bodies. The target declares the nominal types
-   `VolumeEnumerationOptions`, `UbiquityIdentityDidChangeMessage`, and
-   `NSFileVersion` from the inventory. The option and message types still need
-   their members and conformances transcribed. The mounted-volume declaration
-   accepts its documented default argument.
-7. Three declaration probes still require types that have no entries in the API
-   inventory. Their member pages specify the signatures, including these types:
-
-   | FileManager member | Missing inventory entries |
-   | --- | --- |
-   | `getFileProviderServicesForItem(at:completionHandler:)` | `NSFileProviderServiceName`, `NSFileProviderService` |
-   | `resumeSyncForUbiquitousItem(at:with:completionHandler:)` | `NSFileManagerResumeSyncBehavior` |
-   | `uploadLocalVersionOfUbiquitousItem(at:withConflictResolutionPolicy:completionHandler:)` | `NSFileManagerUploadLocalVersionConflictPolicy` |
+   `fetchLatestRemoteVersionOfItem(at:completionHandler:)`,
+   `pauseSyncForUbiquitousItem(at:completionHandler:)`,
+   `getFileProviderServicesForItem(at:completionHandler:)`,
+   `resumeSyncForUbiquitousItem(at:with:completionHandler:)` and
+   `uploadLocalVersionOfUbiquitousItem(at:withConflictResolutionPolicy:completionHandler:)`, declared
+   in `FileManagerUndeclared.swift` with `nashiUnimplemented` bodies. The same file declares
+   `VolumeEnumerationOptions` as an option set (stored `rawValue`, both options
+   `nashiUnimplemented`), `UbiquityIdentityDidChangeMessage` with `init()`, the two
+   `NSFileManager…` enums with their cases (`init?(rawValue:)` and `rawValue` are
+   `nashiUnimplemented`, since no page gives the raw values), `NSFileProviderServiceName` (a
+   string wrapper whose two initializers keep the string they are given) and
+   `NSFileProviderService` with `name`. Not declared: `NSFileProviderService.getFileProviderConnection(completionHandler:)`
+   (it names `NSXPCConnection`, which the target lacks) and the conformance of
+   `UbiquityIdentityDidChangeMessage` to `NotificationCenter.MainActorMessage` (the target lacks
+   the protocol); both are in `docs/known-gaps.md`.
+7. `SearchPathDirectory`, `SearchPathDomainMask`, `URLRelationship` and `ItemReplacementOptions`
+   come from the vendored class (item 4). Their transcribed members and conformances are to be
+   checked against what the vendored types declare; a documented member the vendored type lacks
+   is declared by the implementer with a `nashiUnimplemented` body.
 
 8. `init(authorization:)`, `homeDirectoryForCurrentUser`, `homeDirectory(forUser:)`,
    `unmountVolume(at:options:completionHandler:)` and `UnmountOptions` are unavailable on iOS
@@ -616,6 +640,24 @@ Links as the root of an enumerator
   `enumerator_url_root_directory_link` (with the root URL made as a file and as a directory) and
   `enumerator_url_root_dangling_and_file_link`. Holdout probes observe links with absolute
   destinations.
+
+The option, policy and message types named by the signatures ([D-sig])
+- U45. What is the `rawValue` of each of `VolumeEnumerationOptions.skipHiddenVolumes` and
+  `.produceFileReferenceURLs`, of the five `SearchPathDomainMask` masks, and of the two
+  `ItemReplacementOptions` options? (One unsigned integer each; no page gives them.)
+- U46. What is the `rawValue` of each of the 26 `SearchPathDirectory` cases available on iOS, and
+  what does `SearchPathDirectory(rawValue:)` answer for 0 and for a value one above the largest
+  recorded? (An integer per case; a case or `nil` for each input.)
+- U47. What is the `rawValue` of `URLRelationship.contains`, `.same` and `.other`, of the three
+  `NSFileManagerResumeSyncBehavior` cases and of the two `NSFileManagerUploadLocalVersionConflictPolicy`
+  cases, and what does `init(rawValue:)` of each enum answer for -1 and for one above its largest
+  recorded raw value? (An integer per case; a case or `nil` per input.)
+- U48. Does `NSFileProviderServiceName("x").rawValue` equal `"x"`, and are
+  `NSFileProviderServiceName("x")` and `NSFileProviderServiceName(rawValue: "x")` equal with the
+  same hash value? (A string and two Booleans.)
+- U49. Does `FileManager.UbiquityIdentityDidChangeMessage()` return without ending the process?
+  (Returned, or the process ended.) Its conformance to `NotificationCenter.MainActorMessage` is
+  checked by a compile probe only.
 
 ## Observed
 

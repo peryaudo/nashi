@@ -8,13 +8,30 @@ internal import NashiRuntime
 // outside Apple's framework build. Each page is
 // https://developer.apple.com/documentation/foundation/filemanager/<member>.
 extension FileManager {
-    public struct VolumeEnumerationOptions {
-        @usableFromInline
-        internal static var empty: Self { Self() }
+    // https://developer.apple.com/documentation/foundation/filemanager/volumeenumerationoptions
+    public struct VolumeEnumerationOptions: OptionSet, Sendable {
+        public let rawValue: UInt
+
+        public init(rawValue: UInt) {
+            self.rawValue = rawValue
+        }
+
+        public static var skipHiddenVolumes: FileManager.VolumeEnumerationOptions {
+            nashiUnimplemented("FileManager.VolumeEnumerationOptions.skipHiddenVolumes")
+        }
+
+        public static var produceFileReferenceURLs: FileManager.VolumeEnumerationOptions {
+            nashiUnimplemented("FileManager.VolumeEnumerationOptions.produceFileReferenceURLs")
+        }
     }
 
+    // https://developer.apple.com/documentation/foundation/filemanager/ubiquityidentitydidchangemessage
     @available(iOS 26.0, *)
-    public struct UbiquityIdentityDidChangeMessage {}
+    public struct UbiquityIdentityDidChangeMessage: Sendable {
+        public init() {
+            nashiUnimplemented("FileManager.UbiquityIdentityDidChangeMessage.init()")
+        }
+    }
 
     public var ubiquityIdentityToken: (any NSCoding & NSCopying & NSObjectProtocol)? {
         nashiUnimplemented("FileManager.ubiquityIdentityToken")
@@ -30,7 +47,7 @@ extension FileManager {
 
     public func mountedVolumeURLs(
         includingResourceValuesForKeys propertyKeys: [URLResourceKey]?,
-        options: VolumeEnumerationOptions = .empty
+        options: FileManager.VolumeEnumerationOptions = []
     ) -> [URL]? {
         nashiUnimplemented("FileManager.mountedVolumeURLs(includingResourceValuesForKeys:options:)")
     }
@@ -51,6 +68,34 @@ extension FileManager {
         resultingItemURL resultingURL: AutoreleasingUnsafeMutablePointer<NSURL?>?
     ) throws {
         nashiUnimplemented("FileManager.replaceItem(at:withItemAt:backupItemName:options:resultingItemURL:)")
+    }
+
+    @available(iOS 11.0, *)
+    public func getFileProviderServicesForItem(
+        at url: URL,
+        completionHandler: @escaping @Sendable ([NSFileProviderServiceName: NSFileProviderService]?, (any Error)?) -> Void
+    ) {
+        nashiUnimplemented("FileManager.getFileProviderServicesForItem(at:completionHandler:)")
+    }
+
+    @available(iOS 26.0, *)
+    public func resumeSyncForUbiquitousItem(
+        at url: URL,
+        with behavior: NSFileManagerResumeSyncBehavior,
+        completionHandler: @escaping @Sendable ((any Error)?) -> Void
+    ) {
+        nashiUnimplemented("FileManager.resumeSyncForUbiquitousItem(at:with:completionHandler:)")
+    }
+
+    @available(iOS 26.0, *)
+    public func uploadLocalVersionOfUbiquitousItem(
+        at url: URL,
+        withConflictResolutionPolicy conflictResolutionPolicy: NSFileManagerUploadLocalVersionConflictPolicy,
+        completionHandler: @escaping @Sendable (NSFileVersion?, (any Error)?) -> Void
+    ) {
+        nashiUnimplemented(
+            "FileManager.uploadLocalVersionOfUbiquitousItem(at:withConflictResolutionPolicy:completionHandler:)"
+        )
     }
 
     public func trashItem(at url: URL, resultingItemURL: AutoreleasingUnsafeMutablePointer<NSURL?>?) throws {
@@ -132,5 +177,63 @@ extension FileManager {
 public class NSFileVersion: NSObject {
     private init(unavailable: Void) {
         nashiUnimplemented("NSFileVersion.init")
+    }
+}
+
+// https://developer.apple.com/documentation/foundation/nsfilemanagerresumesyncbehavior
+@available(iOS 26.0, *)
+public enum NSFileManagerResumeSyncBehavior: RawRepresentable, Hashable, Sendable {
+    case preserveLocalChanges
+    case afterUploadWithFailOnConflict
+    case dropLocalChanges
+
+    public init?(rawValue: Int) {
+        nashiUnimplemented("NSFileManagerResumeSyncBehavior.init(rawValue:)")
+    }
+
+    public var rawValue: Int {
+        nashiUnimplemented("NSFileManagerResumeSyncBehavior.rawValue")
+    }
+}
+
+// https://developer.apple.com/documentation/foundation/nsfilemanageruploadlocalversionconflictpolicy
+@available(iOS 26.0, *)
+public enum NSFileManagerUploadLocalVersionConflictPolicy: RawRepresentable, Hashable, Sendable {
+    case conflictPolicyDefault
+    case conflictPolicyFailOnConflict
+
+    public init?(rawValue: Int) {
+        nashiUnimplemented("NSFileManagerUploadLocalVersionConflictPolicy.init(rawValue:)")
+    }
+
+    public var rawValue: Int {
+        nashiUnimplemented("NSFileManagerUploadLocalVersionConflictPolicy.rawValue")
+    }
+}
+
+// https://developer.apple.com/documentation/foundation/nsfileproviderservicename
+public struct NSFileProviderServiceName: RawRepresentable, Hashable, Sendable {
+    public let rawValue: String
+
+    public init(_ rawValue: String) {
+        self.rawValue = rawValue
+    }
+
+    public init(rawValue: String) {
+        self.rawValue = rawValue
+    }
+}
+
+// https://developer.apple.com/documentation/foundation/nsfileproviderservice
+// `getFileProviderConnection(completionHandler:)` names `NSXPCConnection`, which the target lacks.
+@available(iOS 11.0, *)
+@objc(NSFileProviderService)
+public class NSFileProviderService: NSObject {
+    private init(unavailable: Void) {
+        nashiUnimplemented("NSFileProviderService.init")
+    }
+
+    public var name: NSFileProviderServiceName {
+        nashiUnimplemented("NSFileProviderService.name")
     }
 }

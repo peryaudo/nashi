@@ -105237,7 +105237,7 @@
       "url": "https://developer.apple.com/documentation/foundation/filemanager/itemreplacementoptions",
       "area": "Foundation/FileManager",
       "compileProbe": "Foundation/FileManager/compile_type_ItemReplacementOptions",
-      "membersTranscribed": false
+      "membersTranscribed": true
     },
     {
       "name": "FileManager.mountedVolumeURLs(includingResourceValuesForKeys:options:)",
@@ -105380,7 +105380,7 @@
       "url": "https://developer.apple.com/documentation/foundation/filemanager/searchpathdirectory",
       "area": "Foundation/FileManager",
       "compileProbe": "Foundation/FileManager/compile_type_SearchPathDirectory",
-      "membersTranscribed": false
+      "membersTranscribed": true
     },
     {
       "name": "FileManager.SearchPathDomainMask",
@@ -105399,7 +105399,7 @@
       "url": "https://developer.apple.com/documentation/foundation/filemanager/searchpathdomainmask",
       "area": "Foundation/FileManager",
       "compileProbe": "Foundation/FileManager/compile_type_SearchPathDomainMask",
-      "membersTranscribed": false
+      "membersTranscribed": true
     },
     {
       "name": "FileManager.setUbiquitous(_:itemAt:destinationURL:)",
@@ -105508,7 +105508,7 @@
       "url": "https://developer.apple.com/documentation/foundation/filemanager/ubiquityidentitydidchangemessage",
       "area": "Foundation/FileManager",
       "compileProbe": "Foundation/FileManager/compile_type_UbiquityIdentityDidChangeMessage",
-      "membersTranscribed": false
+      "membersTranscribed": true
     },
     {
       "name": "FileManager.ubiquityIdentityToken",
@@ -105544,7 +105544,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/filemanager/unmountoptions",
       "area": "Foundation/FileManager",
-      "membersTranscribed": false
+      "membersTranscribed": true
     },
     {
       "name": "FileManager.unmountVolume(at:options:completionHandler:)",
@@ -105652,7 +105652,7 @@
       "url": "https://developer.apple.com/documentation/foundation/filemanager/urlrelationship",
       "area": "Foundation/FileManager",
       "compileProbe": "Foundation/FileManager/compile_type_URLRelationship",
-      "membersTranscribed": false
+      "membersTranscribed": true
     },
     {
       "name": "FileManager.urls(for:in:)",
@@ -105689,7 +105689,2393 @@
       "url": "https://developer.apple.com/documentation/foundation/filemanager/volumeenumerationoptions",
       "area": "Foundation/FileManager",
       "compileProbe": "Foundation/FileManager/compile_type_VolumeEnumerationOptions",
-      "membersTranscribed": false
+      "membersTranscribed": true
+    },
+    {
+      "name": "FileManager.ItemReplacementOptions:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension FileManager.ItemReplacementOptions : BitwiseCopyable",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/itemreplacementoptions",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_conformances_ItemReplacementOptions"
+    },
+    {
+      "name": "FileManager.ItemReplacementOptions:Equatable",
+      "kind": "conformance",
+      "declaration": "extension FileManager.ItemReplacementOptions : Equatable",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/itemreplacementoptions",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_conformances_ItemReplacementOptions"
+    },
+    {
+      "name": "FileManager.ItemReplacementOptions:ExpressibleByArrayLiteral",
+      "kind": "conformance",
+      "declaration": "extension FileManager.ItemReplacementOptions : ExpressibleByArrayLiteral",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/itemreplacementoptions",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_conformances_ItemReplacementOptions"
+    },
+    {
+      "name": "FileManager.ItemReplacementOptions:OptionSet",
+      "kind": "conformance",
+      "declaration": "extension FileManager.ItemReplacementOptions : OptionSet",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/itemreplacementoptions",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_conformances_ItemReplacementOptions"
+    },
+    {
+      "name": "FileManager.ItemReplacementOptions:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension FileManager.ItemReplacementOptions : RawRepresentable",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/itemreplacementoptions",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_conformances_ItemReplacementOptions"
+    },
+    {
+      "name": "FileManager.ItemReplacementOptions:Sendable",
+      "kind": "conformance",
+      "declaration": "extension FileManager.ItemReplacementOptions : Sendable",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/itemreplacementoptions",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_conformances_ItemReplacementOptions"
+    },
+    {
+      "name": "FileManager.ItemReplacementOptions:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension FileManager.ItemReplacementOptions : SendableMetatype",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/itemreplacementoptions",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_conformances_ItemReplacementOptions"
+    },
+    {
+      "name": "FileManager.ItemReplacementOptions:SetAlgebra",
+      "kind": "conformance",
+      "declaration": "extension FileManager.ItemReplacementOptions : SetAlgebra",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/itemreplacementoptions",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_conformances_ItemReplacementOptions"
+    },
+    {
+      "name": "FileManager.ItemReplacementOptions.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: UInt)",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/itemreplacementoptions/init(rawvalue:)",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_ItemReplacementOptions_init_rawValue"
+    },
+    {
+      "name": "FileManager.ItemReplacementOptions.usingNewMetadataOnly",
+      "kind": "property",
+      "declaration": "static var usingNewMetadataOnly: FileManager.ItemReplacementOptions { get }",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/itemreplacementoptions/usingnewmetadataonly",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_ItemReplacementOptions_usingNewMetadataOnly"
+    },
+    {
+      "name": "FileManager.ItemReplacementOptions.withoutDeletingBackupItem",
+      "kind": "property",
+      "declaration": "static var withoutDeletingBackupItem: FileManager.ItemReplacementOptions { get }",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/itemreplacementoptions/withoutdeletingbackupitem",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_ItemReplacementOptions_withoutDeletingBackupItem"
+    },
+    {
+      "name": "FileManager.SearchPathDirectory:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension FileManager.SearchPathDirectory : BitwiseCopyable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/searchpathdirectory",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_conformances_SearchPathDirectory"
+    },
+    {
+      "name": "FileManager.SearchPathDirectory:Equatable",
+      "kind": "conformance",
+      "declaration": "extension FileManager.SearchPathDirectory : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/searchpathdirectory",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_conformances_SearchPathDirectory"
+    },
+    {
+      "name": "FileManager.SearchPathDirectory:Hashable",
+      "kind": "conformance",
+      "declaration": "extension FileManager.SearchPathDirectory : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/searchpathdirectory",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_conformances_SearchPathDirectory"
+    },
+    {
+      "name": "FileManager.SearchPathDirectory:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension FileManager.SearchPathDirectory : RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/searchpathdirectory",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_conformances_SearchPathDirectory"
+    },
+    {
+      "name": "FileManager.SearchPathDirectory:Sendable",
+      "kind": "conformance",
+      "declaration": "extension FileManager.SearchPathDirectory : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/searchpathdirectory",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_conformances_SearchPathDirectory"
+    },
+    {
+      "name": "FileManager.SearchPathDirectory:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension FileManager.SearchPathDirectory : SendableMetatype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/searchpathdirectory",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_conformances_SearchPathDirectory"
+    },
+    {
+      "name": "FileManager.SearchPathDirectory.applicationDirectory",
+      "kind": "case",
+      "declaration": "case applicationDirectory",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/searchpathdirectory/applicationdirectory",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_SearchPathDirectory_applicationDirectory"
+    },
+    {
+      "name": "FileManager.SearchPathDirectory.demoApplicationDirectory",
+      "kind": "case",
+      "declaration": "case demoApplicationDirectory",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/searchpathdirectory/demoapplicationdirectory",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_SearchPathDirectory_demoApplicationDirectory"
+    },
+    {
+      "name": "FileManager.SearchPathDirectory.developerApplicationDirectory",
+      "kind": "case",
+      "declaration": "case developerApplicationDirectory",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/searchpathdirectory/developerapplicationdirectory",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_SearchPathDirectory_developerApplicationDirectory"
+    },
+    {
+      "name": "FileManager.SearchPathDirectory.adminApplicationDirectory",
+      "kind": "case",
+      "declaration": "case adminApplicationDirectory",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/searchpathdirectory/adminapplicationdirectory",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_SearchPathDirectory_adminApplicationDirectory"
+    },
+    {
+      "name": "FileManager.SearchPathDirectory.libraryDirectory",
+      "kind": "case",
+      "declaration": "case libraryDirectory",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/searchpathdirectory/librarydirectory",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_SearchPathDirectory_libraryDirectory"
+    },
+    {
+      "name": "FileManager.SearchPathDirectory.developerDirectory",
+      "kind": "case",
+      "declaration": "case developerDirectory",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/searchpathdirectory/developerdirectory",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_SearchPathDirectory_developerDirectory"
+    },
+    {
+      "name": "FileManager.SearchPathDirectory.userDirectory",
+      "kind": "case",
+      "declaration": "case userDirectory",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/searchpathdirectory/userdirectory",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_SearchPathDirectory_userDirectory"
+    },
+    {
+      "name": "FileManager.SearchPathDirectory.documentationDirectory",
+      "kind": "case",
+      "declaration": "case documentationDirectory",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/searchpathdirectory/documentationdirectory",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_SearchPathDirectory_documentationDirectory"
+    },
+    {
+      "name": "FileManager.SearchPathDirectory.documentDirectory",
+      "kind": "case",
+      "declaration": "case documentDirectory",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/searchpathdirectory/documentdirectory",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_SearchPathDirectory_documentDirectory"
+    },
+    {
+      "name": "FileManager.SearchPathDirectory.coreServiceDirectory",
+      "kind": "case",
+      "declaration": "case coreServiceDirectory",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/searchpathdirectory/coreservicedirectory",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_SearchPathDirectory_coreServiceDirectory"
+    },
+    {
+      "name": "FileManager.SearchPathDirectory.autosavedInformationDirectory",
+      "kind": "case",
+      "declaration": "case autosavedInformationDirectory",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/searchpathdirectory/autosavedinformationdirectory",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_SearchPathDirectory_autosavedInformationDirectory"
+    },
+    {
+      "name": "FileManager.SearchPathDirectory.desktopDirectory",
+      "kind": "case",
+      "declaration": "case desktopDirectory",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/searchpathdirectory/desktopdirectory",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_SearchPathDirectory_desktopDirectory"
+    },
+    {
+      "name": "FileManager.SearchPathDirectory.cachesDirectory",
+      "kind": "case",
+      "declaration": "case cachesDirectory",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/searchpathdirectory/cachesdirectory",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_SearchPathDirectory_cachesDirectory"
+    },
+    {
+      "name": "FileManager.SearchPathDirectory.applicationSupportDirectory",
+      "kind": "case",
+      "declaration": "case applicationSupportDirectory",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/searchpathdirectory/applicationsupportdirectory",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_SearchPathDirectory_applicationSupportDirectory"
+    },
+    {
+      "name": "FileManager.SearchPathDirectory.downloadsDirectory",
+      "kind": "case",
+      "declaration": "case downloadsDirectory",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/searchpathdirectory/downloadsdirectory",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_SearchPathDirectory_downloadsDirectory"
+    },
+    {
+      "name": "FileManager.SearchPathDirectory.inputMethodsDirectory",
+      "kind": "case",
+      "declaration": "case inputMethodsDirectory",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/searchpathdirectory/inputmethodsdirectory",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_SearchPathDirectory_inputMethodsDirectory"
+    },
+    {
+      "name": "FileManager.SearchPathDirectory.moviesDirectory",
+      "kind": "case",
+      "declaration": "case moviesDirectory",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/searchpathdirectory/moviesdirectory",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_SearchPathDirectory_moviesDirectory"
+    },
+    {
+      "name": "FileManager.SearchPathDirectory.musicDirectory",
+      "kind": "case",
+      "declaration": "case musicDirectory",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/searchpathdirectory/musicdirectory",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_SearchPathDirectory_musicDirectory"
+    },
+    {
+      "name": "FileManager.SearchPathDirectory.picturesDirectory",
+      "kind": "case",
+      "declaration": "case picturesDirectory",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/searchpathdirectory/picturesdirectory",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_SearchPathDirectory_picturesDirectory"
+    },
+    {
+      "name": "FileManager.SearchPathDirectory.printerDescriptionDirectory",
+      "kind": "case",
+      "declaration": "case printerDescriptionDirectory",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/searchpathdirectory/printerdescriptiondirectory",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_SearchPathDirectory_printerDescriptionDirectory"
+    },
+    {
+      "name": "FileManager.SearchPathDirectory.sharedPublicDirectory",
+      "kind": "case",
+      "declaration": "case sharedPublicDirectory",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/searchpathdirectory/sharedpublicdirectory",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_SearchPathDirectory_sharedPublicDirectory"
+    },
+    {
+      "name": "FileManager.SearchPathDirectory.preferencePanesDirectory",
+      "kind": "case",
+      "declaration": "case preferencePanesDirectory",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/searchpathdirectory/preferencepanesdirectory",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_SearchPathDirectory_preferencePanesDirectory"
+    },
+    {
+      "name": "FileManager.SearchPathDirectory.applicationScriptsDirectory",
+      "kind": "case",
+      "declaration": "case applicationScriptsDirectory",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
+        "macOS": "10.8",
+        "tvOS": null,
+        "visionOS": null,
+        "watchOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/searchpathdirectory/applicationscriptsdirectory",
+      "area": "Foundation/FileManager"
+    },
+    {
+      "name": "FileManager.SearchPathDirectory.itemReplacementDirectory",
+      "kind": "case",
+      "declaration": "case itemReplacementDirectory",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/searchpathdirectory/itemreplacementdirectory",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_SearchPathDirectory_itemReplacementDirectory"
+    },
+    {
+      "name": "FileManager.SearchPathDirectory.allApplicationsDirectory",
+      "kind": "case",
+      "declaration": "case allApplicationsDirectory",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/searchpathdirectory/allapplicationsdirectory",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_SearchPathDirectory_allApplicationsDirectory"
+    },
+    {
+      "name": "FileManager.SearchPathDirectory.allLibrariesDirectory",
+      "kind": "case",
+      "declaration": "case allLibrariesDirectory",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/searchpathdirectory/alllibrariesdirectory",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_SearchPathDirectory_allLibrariesDirectory"
+    },
+    {
+      "name": "FileManager.SearchPathDirectory.trashDirectory",
+      "kind": "case",
+      "declaration": "case trashDirectory",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.8",
+        "tvOS": null,
+        "visionOS": "1.0",
+        "watchOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/searchpathdirectory/trashdirectory",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_SearchPathDirectory_trashDirectory"
+    },
+    {
+      "name": "FileManager.SearchPathDirectory.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: UInt)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/searchpathdirectory/init(rawvalue:)",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_SearchPathDirectory_init_rawValue"
+    },
+    {
+      "name": "FileManager.SearchPathDomainMask:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension FileManager.SearchPathDomainMask : BitwiseCopyable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/searchpathdomainmask",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_conformances_SearchPathDomainMask"
+    },
+    {
+      "name": "FileManager.SearchPathDomainMask:Equatable",
+      "kind": "conformance",
+      "declaration": "extension FileManager.SearchPathDomainMask : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/searchpathdomainmask",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_conformances_SearchPathDomainMask"
+    },
+    {
+      "name": "FileManager.SearchPathDomainMask:ExpressibleByArrayLiteral",
+      "kind": "conformance",
+      "declaration": "extension FileManager.SearchPathDomainMask : ExpressibleByArrayLiteral",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/searchpathdomainmask",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_conformances_SearchPathDomainMask"
+    },
+    {
+      "name": "FileManager.SearchPathDomainMask:OptionSet",
+      "kind": "conformance",
+      "declaration": "extension FileManager.SearchPathDomainMask : OptionSet",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/searchpathdomainmask",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_conformances_SearchPathDomainMask"
+    },
+    {
+      "name": "FileManager.SearchPathDomainMask:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension FileManager.SearchPathDomainMask : RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/searchpathdomainmask",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_conformances_SearchPathDomainMask"
+    },
+    {
+      "name": "FileManager.SearchPathDomainMask:Sendable",
+      "kind": "conformance",
+      "declaration": "extension FileManager.SearchPathDomainMask : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/searchpathdomainmask",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_conformances_SearchPathDomainMask"
+    },
+    {
+      "name": "FileManager.SearchPathDomainMask:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension FileManager.SearchPathDomainMask : SendableMetatype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/searchpathdomainmask",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_conformances_SearchPathDomainMask"
+    },
+    {
+      "name": "FileManager.SearchPathDomainMask:SetAlgebra",
+      "kind": "conformance",
+      "declaration": "extension FileManager.SearchPathDomainMask : SetAlgebra",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/searchpathdomainmask",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_conformances_SearchPathDomainMask"
+    },
+    {
+      "name": "FileManager.SearchPathDomainMask.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: UInt)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/searchpathdomainmask/init(rawvalue:)",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_SearchPathDomainMask_init_rawValue"
+    },
+    {
+      "name": "FileManager.SearchPathDomainMask.userDomainMask",
+      "kind": "property",
+      "declaration": "static var userDomainMask: FileManager.SearchPathDomainMask { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/searchpathdomainmask/userdomainmask",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_SearchPathDomainMask_userDomainMask"
+    },
+    {
+      "name": "FileManager.SearchPathDomainMask.localDomainMask",
+      "kind": "property",
+      "declaration": "static var localDomainMask: FileManager.SearchPathDomainMask { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/searchpathdomainmask/localdomainmask",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_SearchPathDomainMask_localDomainMask"
+    },
+    {
+      "name": "FileManager.SearchPathDomainMask.networkDomainMask",
+      "kind": "property",
+      "declaration": "static var networkDomainMask: FileManager.SearchPathDomainMask { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/searchpathdomainmask/networkdomainmask",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_SearchPathDomainMask_networkDomainMask"
+    },
+    {
+      "name": "FileManager.SearchPathDomainMask.systemDomainMask",
+      "kind": "property",
+      "declaration": "static var systemDomainMask: FileManager.SearchPathDomainMask { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/searchpathdomainmask/systemdomainmask",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_SearchPathDomainMask_systemDomainMask"
+    },
+    {
+      "name": "FileManager.SearchPathDomainMask.allDomainsMask",
+      "kind": "property",
+      "declaration": "static var allDomainsMask: FileManager.SearchPathDomainMask { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/searchpathdomainmask/alldomainsmask",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_SearchPathDomainMask_allDomainsMask"
+    },
+    {
+      "name": "FileManager.UbiquityIdentityDidChangeMessage:NotificationCenter.MainActorMessage",
+      "kind": "conformance",
+      "declaration": "extension FileManager.UbiquityIdentityDidChangeMessage : NotificationCenter.MainActorMessage",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/ubiquityidentitydidchangemessage",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_conformances_UbiquityIdentityDidChangeMessage"
+    },
+    {
+      "name": "FileManager.UbiquityIdentityDidChangeMessage:Sendable",
+      "kind": "conformance",
+      "declaration": "extension FileManager.UbiquityIdentityDidChangeMessage : Sendable",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/ubiquityidentitydidchangemessage",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_conformances_UbiquityIdentityDidChangeMessage"
+    },
+    {
+      "name": "FileManager.UbiquityIdentityDidChangeMessage:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension FileManager.UbiquityIdentityDidChangeMessage : SendableMetatype",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/ubiquityidentitydidchangemessage",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_conformances_UbiquityIdentityDidChangeMessage"
+    },
+    {
+      "name": "FileManager.UbiquityIdentityDidChangeMessage.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/ubiquityidentitydidchangemessage/init()",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_UbiquityIdentityDidChangeMessage_init"
+    },
+    {
+      "name": "FileManager.UnmountOptions:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension FileManager.UnmountOptions : BitwiseCopyable",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
+        "macOS": "10.11",
+        "tvOS": null,
+        "visionOS": null,
+        "watchOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/unmountoptions",
+      "area": "Foundation/FileManager"
+    },
+    {
+      "name": "FileManager.UnmountOptions:Equatable",
+      "kind": "conformance",
+      "declaration": "extension FileManager.UnmountOptions : Equatable",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
+        "macOS": "10.11",
+        "tvOS": null,
+        "visionOS": null,
+        "watchOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/unmountoptions",
+      "area": "Foundation/FileManager"
+    },
+    {
+      "name": "FileManager.UnmountOptions:ExpressibleByArrayLiteral",
+      "kind": "conformance",
+      "declaration": "extension FileManager.UnmountOptions : ExpressibleByArrayLiteral",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
+        "macOS": "10.11",
+        "tvOS": null,
+        "visionOS": null,
+        "watchOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/unmountoptions",
+      "area": "Foundation/FileManager"
+    },
+    {
+      "name": "FileManager.UnmountOptions:OptionSet",
+      "kind": "conformance",
+      "declaration": "extension FileManager.UnmountOptions : OptionSet",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
+        "macOS": "10.11",
+        "tvOS": null,
+        "visionOS": null,
+        "watchOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/unmountoptions",
+      "area": "Foundation/FileManager"
+    },
+    {
+      "name": "FileManager.UnmountOptions:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension FileManager.UnmountOptions : RawRepresentable",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
+        "macOS": "10.11",
+        "tvOS": null,
+        "visionOS": null,
+        "watchOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/unmountoptions",
+      "area": "Foundation/FileManager"
+    },
+    {
+      "name": "FileManager.UnmountOptions:Sendable",
+      "kind": "conformance",
+      "declaration": "extension FileManager.UnmountOptions : Sendable",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
+        "macOS": "10.11",
+        "tvOS": null,
+        "visionOS": null,
+        "watchOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/unmountoptions",
+      "area": "Foundation/FileManager"
+    },
+    {
+      "name": "FileManager.UnmountOptions:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension FileManager.UnmountOptions : SendableMetatype",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
+        "macOS": "10.11",
+        "tvOS": null,
+        "visionOS": null,
+        "watchOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/unmountoptions",
+      "area": "Foundation/FileManager"
+    },
+    {
+      "name": "FileManager.UnmountOptions:SetAlgebra",
+      "kind": "conformance",
+      "declaration": "extension FileManager.UnmountOptions : SetAlgebra",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
+        "macOS": "10.11",
+        "tvOS": null,
+        "visionOS": null,
+        "watchOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/unmountoptions",
+      "area": "Foundation/FileManager"
+    },
+    {
+      "name": "FileManager.UnmountOptions.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: UInt)",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
+        "macOS": "10.11",
+        "tvOS": null,
+        "visionOS": null,
+        "watchOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/unmountoptions/init(rawvalue:)",
+      "area": "Foundation/FileManager"
+    },
+    {
+      "name": "FileManager.UnmountOptions.allPartitionsAndEjectDisk",
+      "kind": "property",
+      "declaration": "static var allPartitionsAndEjectDisk: FileManager.UnmountOptions { get }",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
+        "macOS": "10.11",
+        "tvOS": null,
+        "visionOS": null,
+        "watchOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/unmountoptions/allpartitionsandejectdisk",
+      "area": "Foundation/FileManager"
+    },
+    {
+      "name": "FileManager.UnmountOptions.withoutUI",
+      "kind": "property",
+      "declaration": "static var withoutUI: FileManager.UnmountOptions { get }",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
+        "macOS": "10.11",
+        "tvOS": null,
+        "visionOS": null,
+        "watchOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/unmountoptions/withoutui",
+      "area": "Foundation/FileManager"
+    },
+    {
+      "name": "FileManager.URLRelationship:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension FileManager.URLRelationship : BitwiseCopyable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/urlrelationship",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_conformances_URLRelationship"
+    },
+    {
+      "name": "FileManager.URLRelationship:Equatable",
+      "kind": "conformance",
+      "declaration": "extension FileManager.URLRelationship : Equatable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/urlrelationship",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_conformances_URLRelationship"
+    },
+    {
+      "name": "FileManager.URLRelationship:Hashable",
+      "kind": "conformance",
+      "declaration": "extension FileManager.URLRelationship : Hashable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/urlrelationship",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_conformances_URLRelationship"
+    },
+    {
+      "name": "FileManager.URLRelationship:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension FileManager.URLRelationship : RawRepresentable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/urlrelationship",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_conformances_URLRelationship"
+    },
+    {
+      "name": "FileManager.URLRelationship:Sendable",
+      "kind": "conformance",
+      "declaration": "extension FileManager.URLRelationship : Sendable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/urlrelationship",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_conformances_URLRelationship"
+    },
+    {
+      "name": "FileManager.URLRelationship:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension FileManager.URLRelationship : SendableMetatype",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/urlrelationship",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_conformances_URLRelationship"
+    },
+    {
+      "name": "FileManager.URLRelationship.contains",
+      "kind": "case",
+      "declaration": "case contains",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/urlrelationship/contains",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_URLRelationship_contains"
+    },
+    {
+      "name": "FileManager.URLRelationship.same",
+      "kind": "case",
+      "declaration": "case same",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/urlrelationship/same",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_URLRelationship_same"
+    },
+    {
+      "name": "FileManager.URLRelationship.other",
+      "kind": "case",
+      "declaration": "case other",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/urlrelationship/other",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_URLRelationship_other"
+    },
+    {
+      "name": "FileManager.URLRelationship.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/urlrelationship/init(rawvalue:)",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_URLRelationship_init_rawValue"
+    },
+    {
+      "name": "FileManager.VolumeEnumerationOptions:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension FileManager.VolumeEnumerationOptions : BitwiseCopyable",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/volumeenumerationoptions",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_conformances_VolumeEnumerationOptions"
+    },
+    {
+      "name": "FileManager.VolumeEnumerationOptions:Equatable",
+      "kind": "conformance",
+      "declaration": "extension FileManager.VolumeEnumerationOptions : Equatable",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/volumeenumerationoptions",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_conformances_VolumeEnumerationOptions"
+    },
+    {
+      "name": "FileManager.VolumeEnumerationOptions:ExpressibleByArrayLiteral",
+      "kind": "conformance",
+      "declaration": "extension FileManager.VolumeEnumerationOptions : ExpressibleByArrayLiteral",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/volumeenumerationoptions",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_conformances_VolumeEnumerationOptions"
+    },
+    {
+      "name": "FileManager.VolumeEnumerationOptions:OptionSet",
+      "kind": "conformance",
+      "declaration": "extension FileManager.VolumeEnumerationOptions : OptionSet",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/volumeenumerationoptions",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_conformances_VolumeEnumerationOptions"
+    },
+    {
+      "name": "FileManager.VolumeEnumerationOptions:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension FileManager.VolumeEnumerationOptions : RawRepresentable",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/volumeenumerationoptions",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_conformances_VolumeEnumerationOptions"
+    },
+    {
+      "name": "FileManager.VolumeEnumerationOptions:Sendable",
+      "kind": "conformance",
+      "declaration": "extension FileManager.VolumeEnumerationOptions : Sendable",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/volumeenumerationoptions",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_conformances_VolumeEnumerationOptions"
+    },
+    {
+      "name": "FileManager.VolumeEnumerationOptions:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension FileManager.VolumeEnumerationOptions : SendableMetatype",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/volumeenumerationoptions",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_conformances_VolumeEnumerationOptions"
+    },
+    {
+      "name": "FileManager.VolumeEnumerationOptions:SetAlgebra",
+      "kind": "conformance",
+      "declaration": "extension FileManager.VolumeEnumerationOptions : SetAlgebra",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/volumeenumerationoptions",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_conformances_VolumeEnumerationOptions"
+    },
+    {
+      "name": "FileManager.VolumeEnumerationOptions.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: UInt)",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/volumeenumerationoptions/init(rawvalue:)",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_VolumeEnumerationOptions_init_rawValue"
+    },
+    {
+      "name": "FileManager.VolumeEnumerationOptions.skipHiddenVolumes",
+      "kind": "property",
+      "declaration": "static var skipHiddenVolumes: FileManager.VolumeEnumerationOptions { get }",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/volumeenumerationoptions/skiphiddenvolumes",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_VolumeEnumerationOptions_skipHiddenVolumes"
+    },
+    {
+      "name": "FileManager.VolumeEnumerationOptions.produceFileReferenceURLs",
+      "kind": "property",
+      "declaration": "static var produceFileReferenceURLs: FileManager.VolumeEnumerationOptions { get }",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/volumeenumerationoptions/producefilereferenceurls",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_VolumeEnumerationOptions_produceFileReferenceURLs"
+    },
+    {
+      "name": "NSFileManagerResumeSyncBehavior",
+      "kind": "enum",
+      "declaration": "enum NSFileManagerResumeSyncBehavior",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": null,
+        "visionOS": "26.0",
+        "watchOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsfilemanagerresumesyncbehavior",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_type_NSFileManagerResumeSyncBehavior",
+      "membersTranscribed": true
+    },
+    {
+      "name": "NSFileManagerResumeSyncBehavior:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension NSFileManagerResumeSyncBehavior : BitwiseCopyable",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": null,
+        "visionOS": "26.0",
+        "watchOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsfilemanagerresumesyncbehavior",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_conformances_NSFileManagerResumeSyncBehavior"
+    },
+    {
+      "name": "NSFileManagerResumeSyncBehavior:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NSFileManagerResumeSyncBehavior : Equatable",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": null,
+        "visionOS": "26.0",
+        "watchOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsfilemanagerresumesyncbehavior",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_conformances_NSFileManagerResumeSyncBehavior"
+    },
+    {
+      "name": "NSFileManagerResumeSyncBehavior:Hashable",
+      "kind": "conformance",
+      "declaration": "extension NSFileManagerResumeSyncBehavior : Hashable",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": null,
+        "visionOS": "26.0",
+        "watchOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsfilemanagerresumesyncbehavior",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_conformances_NSFileManagerResumeSyncBehavior"
+    },
+    {
+      "name": "NSFileManagerResumeSyncBehavior:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension NSFileManagerResumeSyncBehavior : RawRepresentable",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": null,
+        "visionOS": "26.0",
+        "watchOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsfilemanagerresumesyncbehavior",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_conformances_NSFileManagerResumeSyncBehavior"
+    },
+    {
+      "name": "NSFileManagerResumeSyncBehavior:Sendable",
+      "kind": "conformance",
+      "declaration": "extension NSFileManagerResumeSyncBehavior : Sendable",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": null,
+        "visionOS": "26.0",
+        "watchOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsfilemanagerresumesyncbehavior",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_conformances_NSFileManagerResumeSyncBehavior"
+    },
+    {
+      "name": "NSFileManagerResumeSyncBehavior:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension NSFileManagerResumeSyncBehavior : SendableMetatype",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": null,
+        "visionOS": "26.0",
+        "watchOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsfilemanagerresumesyncbehavior",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_conformances_NSFileManagerResumeSyncBehavior"
+    },
+    {
+      "name": "NSFileManagerResumeSyncBehavior.preserveLocalChanges",
+      "kind": "case",
+      "declaration": "case preserveLocalChanges",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": null,
+        "visionOS": "26.0",
+        "watchOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsfilemanagerresumesyncbehavior/preservelocalchanges",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_NSFileManagerResumeSyncBehavior_preserveLocalChanges"
+    },
+    {
+      "name": "NSFileManagerResumeSyncBehavior.afterUploadWithFailOnConflict",
+      "kind": "case",
+      "declaration": "case afterUploadWithFailOnConflict",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": null,
+        "visionOS": "26.0",
+        "watchOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsfilemanagerresumesyncbehavior/afteruploadwithfailonconflict",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_NSFileManagerResumeSyncBehavior_afterUploadWithFailOnConflict"
+    },
+    {
+      "name": "NSFileManagerResumeSyncBehavior.dropLocalChanges",
+      "kind": "case",
+      "declaration": "case dropLocalChanges",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": null,
+        "visionOS": "26.0",
+        "watchOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsfilemanagerresumesyncbehavior/droplocalchanges",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_NSFileManagerResumeSyncBehavior_dropLocalChanges"
+    },
+    {
+      "name": "NSFileManagerResumeSyncBehavior.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": null,
+        "visionOS": "26.0",
+        "watchOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsfilemanagerresumesyncbehavior/init(rawvalue:)",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_NSFileManagerResumeSyncBehavior_init_rawValue"
+    },
+    {
+      "name": "NSFileManagerUploadLocalVersionConflictPolicy",
+      "kind": "enum",
+      "declaration": "enum NSFileManagerUploadLocalVersionConflictPolicy",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": null,
+        "visionOS": "26.0",
+        "watchOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsfilemanageruploadlocalversionconflictpolicy",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_type_NSFileManagerUploadLocalVersionConflictPolicy",
+      "membersTranscribed": true
+    },
+    {
+      "name": "NSFileManagerUploadLocalVersionConflictPolicy:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension NSFileManagerUploadLocalVersionConflictPolicy : BitwiseCopyable",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": null,
+        "visionOS": "26.0",
+        "watchOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsfilemanageruploadlocalversionconflictpolicy",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_conformances_NSFileManagerUploadLocalVersionConflictPolicy"
+    },
+    {
+      "name": "NSFileManagerUploadLocalVersionConflictPolicy:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NSFileManagerUploadLocalVersionConflictPolicy : Equatable",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": null,
+        "visionOS": "26.0",
+        "watchOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsfilemanageruploadlocalversionconflictpolicy",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_conformances_NSFileManagerUploadLocalVersionConflictPolicy"
+    },
+    {
+      "name": "NSFileManagerUploadLocalVersionConflictPolicy:Hashable",
+      "kind": "conformance",
+      "declaration": "extension NSFileManagerUploadLocalVersionConflictPolicy : Hashable",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": null,
+        "visionOS": "26.0",
+        "watchOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsfilemanageruploadlocalversionconflictpolicy",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_conformances_NSFileManagerUploadLocalVersionConflictPolicy"
+    },
+    {
+      "name": "NSFileManagerUploadLocalVersionConflictPolicy:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension NSFileManagerUploadLocalVersionConflictPolicy : RawRepresentable",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": null,
+        "visionOS": "26.0",
+        "watchOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsfilemanageruploadlocalversionconflictpolicy",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_conformances_NSFileManagerUploadLocalVersionConflictPolicy"
+    },
+    {
+      "name": "NSFileManagerUploadLocalVersionConflictPolicy:Sendable",
+      "kind": "conformance",
+      "declaration": "extension NSFileManagerUploadLocalVersionConflictPolicy : Sendable",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": null,
+        "visionOS": "26.0",
+        "watchOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsfilemanageruploadlocalversionconflictpolicy",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_conformances_NSFileManagerUploadLocalVersionConflictPolicy"
+    },
+    {
+      "name": "NSFileManagerUploadLocalVersionConflictPolicy:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension NSFileManagerUploadLocalVersionConflictPolicy : SendableMetatype",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": null,
+        "visionOS": "26.0",
+        "watchOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsfilemanageruploadlocalversionconflictpolicy",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_conformances_NSFileManagerUploadLocalVersionConflictPolicy"
+    },
+    {
+      "name": "NSFileManagerUploadLocalVersionConflictPolicy.conflictPolicyDefault",
+      "kind": "case",
+      "declaration": "case conflictPolicyDefault",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": null,
+        "visionOS": "26.0",
+        "watchOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsfilemanageruploadlocalversionconflictpolicy/conflictpolicydefault",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_NSFileManagerUploadLocalVersionConflictPolicy_conflictPolicyDefault"
+    },
+    {
+      "name": "NSFileManagerUploadLocalVersionConflictPolicy.conflictPolicyFailOnConflict",
+      "kind": "case",
+      "declaration": "case conflictPolicyFailOnConflict",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": null,
+        "visionOS": "26.0",
+        "watchOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsfilemanageruploadlocalversionconflictpolicy/conflictpolicyfailonconflict",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_NSFileManagerUploadLocalVersionConflictPolicy_conflictPolicyFailOnConflict"
+    },
+    {
+      "name": "NSFileManagerUploadLocalVersionConflictPolicy.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": null,
+        "visionOS": "26.0",
+        "watchOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsfilemanageruploadlocalversionconflictpolicy/init(rawvalue:)",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_NSFileManagerUploadLocalVersionConflictPolicy_init_rawValue"
+    },
+    {
+      "name": "NSFileProviderServiceName",
+      "kind": "struct",
+      "declaration": "struct NSFileProviderServiceName",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsfileproviderservicename",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_type_NSFileProviderServiceName",
+      "membersTranscribed": true
+    },
+    {
+      "name": "NSFileProviderServiceName:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NSFileProviderServiceName : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsfileproviderservicename",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_conformances_NSFileProviderServiceName"
+    },
+    {
+      "name": "NSFileProviderServiceName:Hashable",
+      "kind": "conformance",
+      "declaration": "extension NSFileProviderServiceName : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsfileproviderservicename",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_conformances_NSFileProviderServiceName"
+    },
+    {
+      "name": "NSFileProviderServiceName:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension NSFileProviderServiceName : RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsfileproviderservicename",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_conformances_NSFileProviderServiceName"
+    },
+    {
+      "name": "NSFileProviderServiceName:Sendable",
+      "kind": "conformance",
+      "declaration": "extension NSFileProviderServiceName : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsfileproviderservicename",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_conformances_NSFileProviderServiceName"
+    },
+    {
+      "name": "NSFileProviderServiceName:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension NSFileProviderServiceName : SendableMetatype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsfileproviderservicename",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_conformances_NSFileProviderServiceName"
+    },
+    {
+      "name": "NSFileProviderServiceName.init(_:)",
+      "kind": "init",
+      "declaration": "init(_ rawValue: String)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsfileproviderservicename/init(_:)",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_NSFileProviderServiceName_init"
+    },
+    {
+      "name": "NSFileProviderServiceName.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: String)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsfileproviderservicename/init(rawvalue:)",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_NSFileProviderServiceName_init_rawValue"
+    },
+    {
+      "name": "NSFileProviderService",
+      "kind": "class",
+      "declaration": "class NSFileProviderService",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": null,
+        "visionOS": "1.0",
+        "watchOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsfileproviderservice",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_type_NSFileProviderService",
+      "membersTranscribed": true
+    },
+    {
+      "name": "NSFileProviderService:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension NSFileProviderService : CVarArg",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": null,
+        "visionOS": "1.0",
+        "watchOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsfileproviderservice",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_conformances_NSFileProviderService"
+    },
+    {
+      "name": "NSFileProviderService:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NSFileProviderService : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": null,
+        "visionOS": "1.0",
+        "watchOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsfileproviderservice",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_conformances_NSFileProviderService"
+    },
+    {
+      "name": "NSFileProviderService:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NSFileProviderService : CustomStringConvertible",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": null,
+        "visionOS": "1.0",
+        "watchOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsfileproviderservice",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_conformances_NSFileProviderService"
+    },
+    {
+      "name": "NSFileProviderService:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NSFileProviderService : Equatable",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": null,
+        "visionOS": "1.0",
+        "watchOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsfileproviderservice",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_conformances_NSFileProviderService"
+    },
+    {
+      "name": "NSFileProviderService:Hashable",
+      "kind": "conformance",
+      "declaration": "extension NSFileProviderService : Hashable",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": null,
+        "visionOS": "1.0",
+        "watchOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsfileproviderservice",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_conformances_NSFileProviderService"
+    },
+    {
+      "name": "NSFileProviderService:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension NSFileProviderService : NSObjectProtocol",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": null,
+        "visionOS": "1.0",
+        "watchOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsfileproviderservice",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_conformances_NSFileProviderService"
+    },
+    {
+      "name": "NSFileProviderService.name",
+      "kind": "property",
+      "declaration": "var name: NSFileProviderServiceName { get }",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": null,
+        "visionOS": "1.0",
+        "watchOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsfileproviderservice/name",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_NSFileProviderService_name"
+    },
+    {
+      "name": "NSFileProviderService.getFileProviderConnection(completionHandler:)",
+      "kind": "method",
+      "declaration": "func getFileProviderConnection(completionHandler: @escaping @Sendable (NSXPCConnection?, (any Error)?) -> Void)",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": null,
+        "visionOS": "1.0",
+        "watchOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsfileproviderservice/getfileproviderconnection(completionhandler:)",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_NSFileProviderService_getFileProviderConnection_completionHandler"
     }
   ]
 }
