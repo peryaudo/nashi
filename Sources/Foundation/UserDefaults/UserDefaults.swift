@@ -36,6 +36,7 @@ open class UserDefaults: NSObject {
         nashiUnimplemented("UserDefaults.init(user:)")
     }
 
+    // D4 and U25. Reset preserves the shared instance and its values.
     open class func resetStandardUserDefaults() {}
 
     open func register(defaults registrationDictionary: [String: Any]) {
@@ -186,8 +187,11 @@ open class UserDefaults: NSObject {
         Self.shared.withLock { _ in suites.removeAll { $0 == suiteName } }
     }
 
+    // docs/spec/Foundation/UserDefaults.md U1 confirms this constant.
     public class var argumentDomain: String { "NSArgumentDomain" }
+    // docs/spec/Foundation/UserDefaults.md U1 confirms this constant.
     public class var globalDomain: String { "NSGlobalDomain" }
+    // docs/spec/Foundation/UserDefaults.md U1 confirms this constant.
     public class var registrationDomain: String { "NSRegistrationDomain" }
 
     open var volatileDomainNames: [String] {
@@ -255,6 +259,7 @@ open class UserDefaults: NSObject {
 
     // D24 and U20. The Nashi sandbox has no managed preferences.
     open func objectIsForced(forKey key: String) -> Bool { false }
+    // D24 and U20. Named domains in the Nashi sandbox have no managed preferences.
     open func objectIsForced(forKey key: String, inDomain domain: String) -> Bool { false }
 
     open func synchronize() -> Bool {
