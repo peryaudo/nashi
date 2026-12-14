@@ -40,9 +40,11 @@ Each reviewer starts fresh and receives its previous findings and the
 implementer's following summary and probe findings, when available.
 Before an author's answer enters implementer history, the driver checks
 the formatted answer with the same holdout-name matcher used for review
-findings. A match stops the item with a diagnostic that omits the answer.
-The driver also checks the open points before sending them to an
-implementer.
+findings. The driver also checks open points and explanations of rebase
+stops during validation. A match refuses the answer and asks the worker
+once more in its session to describe the probe by area only (ADR-0193).
+The refusal omits the answer and the probe name. A second match ends the
+item stuck.
 
 Exit 0 supplies an answer. Exit 1 reports no answer and exit 2 reports
 bad arguments. Exit 143 reports a stopped session. Exit 75 means every session in the configured batch hit

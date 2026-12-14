@@ -2,10 +2,10 @@
 """Implement, review, repair and land one item (harness/item-result.md, version 1)."""
 import re
 
-from flow_common import (ALREADY_ANSWERED, AREA, AUTHOR_GOAL, HANDOFF_WORK,
+from flow_common import (ALREADY_ANSWERED, AREA, AUTHOR_GOAL, HANDOFF_WORK, HoldoutAnswer,
                          QUARANTINED, REPEAT, WORK, Finished, ItemStart, area_error,
                          author_error, canonical, check_owner, compact, digest, finding_number_error, finding_number_task,
-                         open_points, oracle_path, oracle_record_args, parse_json, parsed, quote, text, utf16_tail, valid_paths,
+                         open_point_error, open_points, oracle_path, oracle_record_args, parse_json, parsed, quote, text, utf16_tail, valid_paths,
                          with_history, work_answer_text, work_error)
 
 # Standalone fixes start at Work on any doubt. An area handoff uses the
@@ -92,7 +92,7 @@ class History:
 
 
 class Item(ItemStart):
-    def author(self, task, *, oracle_repair=False):
+    def author(self, task, *, oracle_repair=False, shared_answer=False):
         if self.phase != "Spec and probes":
             self.enter("Spec and probes")
         if oracle_repair:
@@ -102,7 +102,12 @@ class Item(ItemStart):
         task += "\n" + finding_number_task(ALREADY_ANSWERED, available)
 
         def validate(answer):
-            return author_error(answer) or finding_number_error(answer, ALREADY_ANSWERED, available)
+            reason = author_error(answer) or open_point_error(self.steps, self.wt, answer)
+            if reason:
+                return reason
+            if shared_answer and self.steps.names_holdout(self.wt, work_answer_text(answer)):
+                return HoldoutAnswer("the probe author's answer names a holdout probe")
+            return finding_number_error(answer, ALREADY_ANSWERED, available)
 
         exchanges = (f"Probe finding {number}:\n{exchange}" for number, exchange in self.probe_answers.items())
         handoff_task = task if oracle_repair else f"{task}\n{QUARANTINED}"
@@ -237,11 +242,10 @@ class Item(ItemStart):
         prompt = ("Answer these findings in the probes or the spec memo of the item (repair, add, or say why not), and commit. "
                                "Return every Module/Area needing an oracle request in areas.\n"
                                + compact(findings) + f"\nCurrent finding numbers in order: {current}." + warning)
-        authored = self.author(with_history(prompt, "Earlier landing repairs:", earlier))
+        authored = self.author(with_history(prompt, "Earlier landing repairs:", earlier),
+                               shared_answer=given is not None)
         answer = work_answer_text(authored)
         if given is not None:
-            if self.steps.names_holdout(self.wt, answer):
-                self.stuck("the probe author's answer names a holdout probe")
             self.stop_on_answered(authored.get(ALREADY_ANSWERED, []), given)
         for finding in findings:
             number = len(self.probe_answers) + 1
@@ -560,7 +564,8 @@ class Item(ItemStart):
             if area_flow:
                 self.enter("Spec and probes")
                 answer = self.steps.agent("nashi-spec-author", task, self.phase, f"spec: {self.item}", WORK,
-                                          validate=work_error, fresh_task=self.prompt(task, AUTHOR_GOAL))
+                                          validate=lambda answer: work_error(answer) or open_point_error(self.steps, self.wt, answer),
+                                          fresh_task=self.prompt(task, AUTHOR_GOAL))
                 if unmet := answer.get("unmet"):
                     self.stuck(unmet)
                 self.open_points.extend(open_points("spec-author", answer))

@@ -68,7 +68,7 @@ import sys
 import tempfile
 import time
 from pathlib import Path
-from stat import S_IMODE, S_ISREG
+from stat import S_IMODE, S_ISDIR, S_ISREG
 
 sys.dont_write_bytecode = True
 
@@ -522,6 +522,19 @@ def enable_subreaper():
         raise OSError(error, os.strerror(error))
 
 
+def worker_output_dir():
+    """Keep raw output from an item worker inside the protected paths."""
+    run = os.environ.get("NASHI_RUN_DIR")
+    if run and os.environ.get("NASHI_ITEM"):
+        directory = Path(run).resolve(strict=True)
+        for part in ("conformance", "holdout"):
+            directory /= part
+            directory.mkdir(mode=0o700, exist_ok=True)
+            if not S_ISDIR(directory.lstat().st_mode):
+                raise OSError("invalid directory for private worker output")
+        return directory
+
+
 def run_session(command, task, role, cleanup, deadline, listener=None, *, scratch=None, diagnostics=None):
     enable_subreaper()
     if time.monotonic() >= deadline:
@@ -536,8 +549,9 @@ def run_session(command, task, role, cleanup, deadline, listener=None, *, scratc
     previous = {sig: signal.signal(sig, stop) for sig in signals}
     try:
         # Inherited output pipes would keep communicate() waiting after the leader exits.
-        with (tempfile.TemporaryFile(mode="w+", encoding="utf-8", errors="replace") as stdout,
-              tempfile.TemporaryFile(mode="w+", encoding="utf-8", errors="replace") as stderr):
+        output_dir = worker_output_dir()
+        with (tempfile.TemporaryFile(mode="w+", encoding="utf-8", errors="replace", dir=output_dir) as stdout,
+              tempfile.TemporaryFile(mode="w+", encoding="utf-8", errors="replace", dir=output_dir) as stderr):
             pending = memoryview(task.encode("utf-8"))
             env = checkout_env(scratch or item_worktree() or ROOT, child_env(role))
             if scratch is not None:
@@ -800,13 +814,14 @@ def codex_files(schema):
 
 
 def run_codex(role, front, body, schema, task, cleanup, deadline, saved_session=None, *, scratch=None):
-    with codex_files(schema) as (tmp, listener, schema_file):
+    with (codex_files(schema) as (_, listener, schema_file),
+          tempfile.TemporaryDirectory(prefix="answer-", dir=worker_output_dir()) as answers):
         session = saved_session
         conflict_continued = False
         continuations = []
         prompt = task if session else codex_task(role, body, task)
         for turn in range(MAX_CONTINUATIONS + 1):
-            answer_file = os.path.join(tmp, f"answer-{turn}")
+            answer_file = os.path.join(answers, f"answer-{turn}")
             command = codex_command(role, front, schema_file, answer_file, session, cwd=str(scratch or ROOT),
                                     listener=listener)
             done, results, waited = run_session(command, prompt, role, cleanup, deadline, listener, scratch=scratch)

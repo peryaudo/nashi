@@ -331,15 +331,22 @@ class Driver:
             self.log(f"agent {role} start")
             payload = self.common.compact([task, fresh_task]) if fresh_task is not None else task
             code, out, err = self.session(argv, payload, env)
+            refusal = None
             if code == os.EX_TEMPFAIL:
                 outcome = "waited on a limit"
             elif code:
-                why = "" if owned is not None else err.decode(errors="replace").strip().split("\n")[-1][-300:]
+                why = "" if owned is not None else err.decode(errors="replace").strip().split("\n")[-1]
+                if why and fresh_task is not None and self.names_holdout(f".worktrees/{self.slug}", why):
+                    why = "the worker diagnostic named a holdout probe"
+                why = why[-300:]
                 reason = f"exit {code}" + (f": {why}" if why else "")
                 outcome = "no answer: " + reason
             else:
                 answer, reason, answer_mode = read_answer(out, validate, self.common.parse_json,
                                                          worker=fresh_task is not None)
+                if isinstance(reason, self.common.HoldoutAnswer):
+                    refusal = reason
+                    reason = refusal.instruction
                 outcome = "no answer: " + reason if reason else "ok"
             self.log(f"agent {role} end {elapsed(start)}s {outcome}")
             if before is not None:
@@ -355,9 +362,13 @@ class Driver:
                     self.update_metadata(lambda meta: meta.update(workFinished=True))
                 return answer
             if first is not None:
+                if isinstance(first, self.common.HoldoutAnswer) and refusal is not None:
+                    raise Stuck(refusal.stop_reason)
+                if isinstance(first, self.common.HoldoutAnswer):
+                    first = first.instruction
                 raise HarnessDefect(f"the {role} gave no answer twice (first: {first}, second: {reason})")
-            first = reason
-            if fresh_task is not None:
+            first = refusal or reason
+            if fresh_task is not None and refusal is None:
                 (self.run_dir / f"{role}.session").unlink(missing_ok=True)
 
             def retry(prompt):
@@ -366,7 +377,10 @@ class Driver:
                     return f"{body}{newline}The previous session gave no valid answer ({reason}).\n{item_line}"
                 return f"{prompt}\nThe previous session gave no valid answer ({reason})."
 
-            task = retry(task)
+            if refusal is not None and fresh_task is not None:
+                task = f"{reason} Give your corrected final answer for this step.\nITEM: {self.item}"
+            else:
+                task = retry(task)
             if fresh_task is not None:
                 fresh_task = retry(fresh_task)
 

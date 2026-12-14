@@ -7,7 +7,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-from flow_common import AREA, compact, parsed, work_error
+from flow_common import AREA, HoldoutAnswer, compact, parsed, work_error
 
 ROLES = ("spec-author", "probe-author", "implementer")
 GOLDEN_AREA = re.compile(r"conformance/goldens/(?:_holdout/)?(" + AREA + r")/")
@@ -281,17 +281,23 @@ def resolve(driver, root, item, error, report):
                     inputs = []
                     for number, (path, detail) in enumerate(driver_paths.items()):
                         task += driver_task(driver, item, Path(directory), number, path, detail, inputs, error)
+
+                    def validate(answer):
+                        if reason := work_error(answer):
+                            return reason
+                        if answer.get("unmet") and driver.names_holdout(item.wt, answer["unmet"]):
+                            author = "probe author" if role == "probe-author" else "worker"
+                            return HoldoutAnswer(f"{role} could not resolve {display(owned)}\n"
+                                                 f"the {author}'s explanation named a private probe")
+
                     retry = ""
                     for _ in range(2):
                         answer = driver.agent(f"nashi-{role}", task + retry + f"\nITEM: {item.item}",
                                               item.phase, f"rebase: {role}", driver.common.WORK,
-                                              validate=work_error, owned=owned, rebase_inputs=inputs)
+                                              validate=validate, owned=owned, rebase_inputs=inputs)
                         if git("ls-files", "--stage", "-z") != index:
                             item.stuck(f"{role} changed the index while resolving {display(owned)}")
                         if unmet := answer.get("unmet"):
-                            if (any(path.startswith("conformance/holdout/") for path in owned)
-                                    and driver.names_holdout(item.wt, unmet)):
-                                unmet = "the probe author's explanation named a private probe"
                             item.stuck(f"{role} could not resolve {display(owned)}\n{unmet}")
                         problems = validate_documents(root, worktree, driver_paths, error)
                         if markers(owned):

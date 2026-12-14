@@ -1900,6 +1900,40 @@ class StartRebaseTest(Scratch):
     def test_land_mixed_owners_and_later_stop(self):
         self.owner_multiple_stops(True)
 
+    def owner_holdout_explanation(self, *, landing, repeats):
+        write(Path(self.root, HELD), "// private fixture\n")
+        self.commit(self.root, "set up private fixture", HELD)
+        name = Path(HELD).stem
+        refusal = {"unmet": f"The conflict concerns {name}."}
+        correction = refusal if repeats else {"resolve": "owned"}
+        result, events, stopped, _ = self.owner_fixture(
+            [([self.protected], None)], landing=landing,
+            turns={"spec-author": [refusal, correction]})
+        self.assertEqual(result["status"], "stuck" if repeats else "landed", result)
+        if repeats:
+            self.assertTrue(result["reason"].endswith("the worker's explanation named a private probe"))
+        notice = "The answer named a holdout probe. Say the same by area only."
+        retry, = [call for call in self.calls() if notice in call["task"]]
+        self.assertEqual(retry["role"], "spec-author")
+        self.assertEqual(retry["mode"], "continued")
+        route = dict(role="spec-author", paths=[self.protected], stopped=stopped[0],
+                     phase="Land" if landing else "Start")
+        self.assertEqual(events, [dict(route, session="continued" if landing else "fresh"),
+                                  dict(route, session="continued")])
+        log = (self.run_dir / "log").read_text()
+        continuations = [line for line in log.splitlines()
+                         if " shell start [.] harness/preland-lints --continue-rebase " in line]
+        self.assertEqual(len(continuations), 0 if repeats else 1)
+        self.assertEqual(log.count(notice), 2 if repeats else 1)
+        self.assertNotIn(name, log)
+        self.assertNotIn(name, (self.run_dir / "result.json").read_text())
+
+    def test_start_rebase_owner_corrects_holdout_explanation(self):
+        self.owner_holdout_explanation(landing=False, repeats=False)
+
+    def test_landing_rebase_owner_repeats_holdout_explanation(self):
+        self.owner_holdout_explanation(landing=True, repeats=True)
+
     def owner_stops_run(self, landing, *, refuses):
         reason = "the public interface has incompatible intents"
         turns = {"spec-author": [{"unmet": reason}] if refuses else [{}, {}]}

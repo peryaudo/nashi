@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 from flow_common import (INITIAL_AUTHOR_GOAL, QUARANTINED, WORK, Finished, ItemStart,
-                         author_error, open_points, oracle_record_args, text, utf16_tail, work_error)
+                         author_error, open_point_error, open_points, oracle_record_args, text, utf16_tail, work_error)
 
 # After Start, resume from the checkpoint selected under harness/item-result.md.
 # Enter the first phase on any doubt. Land is always required.
@@ -48,7 +48,7 @@ def run_area(startup):
         task = ("Write the spec memo, the api-docs entries and the API declarations of the area, and commit."
                 + extra + "\n" + INITIAL_AUTHOR_GOAL + suffix)
         spec = steps.agent("nashi-spec-author", task, "Spec and probes", f"spec: {item}", WORK,
-                           validate=spec_error, fresh_task=task)
+                           validate=lambda answer: spec_error(answer) or open_point_error(steps, wt, answer), fresh_task=task)
         if isinstance(spec, str):
             spec = {}
         if spec.get("unmet"):
@@ -56,7 +56,7 @@ def run_area(startup):
         task = ("Write the compile probes and the public and holdout probes of the area from its spec memo, and commit.\n"
                 + QUARANTINED)
         probes = steps.agent("nashi-probe-author", task, "Spec and probes", f"probes: {item}", WORK,
-                             validate=author_error, fresh_task=task + "\n" + INITIAL_AUTHOR_GOAL + suffix)
+                             validate=lambda answer: author_error(answer) or open_point_error(steps, wt, answer), fresh_task=task + "\n" + INITIAL_AUTHOR_GOAL + suffix)
         return probes.get("unmet"), open_points("spec-author", spec) + open_points("probe-author", probes)
 
     resume = startup.resume_from()

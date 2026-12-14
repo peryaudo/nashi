@@ -30,6 +30,18 @@ FOREIGN_MODULE_IMPLEMENTER = ("When a public probe fails to compile on the targe
                               "Never leave a probe listed in `conformance/PASSING.txt` failing this way.")
 
 
+class HoldoutAnswer:
+    instruction = "The answer named a holdout probe. Say the same by area only."
+
+    def __init__(self, stop_reason):
+        self.stop_reason = stop_reason
+
+
+def open_point_error(steps, directory, answer):
+    if isinstance(answer, dict) and answer.get("open") and steps.names_holdout(directory, "\n".join(answer["open"])):
+        return HoldoutAnswer("an open goal point names a holdout probe")
+
+
 def open_points(role, answer):
     return [f"{role}:\n{point}" for point in answer.get("open", [])]
 
@@ -350,7 +362,8 @@ class ItemStart:
         given = frozenset(self.work_probe_numbers)
 
         def validate(answer):
-            return work_error(answer) or finding_number_error(answer, RAISED_AGAIN, given)
+            return (work_error(answer) or open_point_error(self.steps, self.wt, answer)
+                    or finding_number_error(answer, RAISED_AGAIN, given))
 
         exchanges = [f"Probe finding {number}:\n{self.probe_answers[number]}"
                      for number in self.probe_answers if number in given]

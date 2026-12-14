@@ -272,29 +272,92 @@ class WorkflowsKeepHoldoutNamesFromTheImplementerTest(Scratch):
                 self.assertEqual(json.loads(review[0].split("\n")[1]), [FINDINGS[1]])
 
     def run_with_holdout_check(self, steps, args):
+        import flow_common
+
         driver_type = runpy.run_path(os.path.join(HARNESS, "run-flow"))["Driver"]
         driver = driver_type(steps.path.stem, args["id"])
+        driver.run_dir = Path(self.root, "run")
+        driver.run_dir.mkdir(exist_ok=True)
+        log = driver.run_dir / "log"
+        log.unlink(missing_ok=True)
+        driver.common = flow_common
         driver.holdout_names = driver.load_helper("holdout_names").HoldoutNames
+        driver.protected_state = lambda: {}
+        driver.update_metadata = lambda update: None
+
+        def session(argv, payload, env):
+            role = argv[1]
+            mode, handoff = "fresh", None
+            if "--task-pair" in argv:
+                payload, handoff = json.loads(payload)
+                record = driver.run_dir / f"{role}.session"
+                if record.exists():
+                    mode = "continued"
+                else:
+                    payload = handoff
+                    record.touch()
+            role = "nashi-" + role
+            steps.events.append(dict(type=role, prompt=payload, mode=mode, handoff=handoff))
+            answer = steps.answer(role, payload)
+            if handoff is not None:
+                answer = dict(answer=answer, session_mode=mode)
+            return 0, json.dumps(answer).encode(), b""
+
+        driver.session = session
+        steps.agent = driver.agent
         steps.names_holdout = driver.names_holdout
+        driver.workflow = lambda name, args: steps.run(args)["result"]
         with patch.dict(driver_type.names_holdout.__globals__, ROOT=Path(self.root)):
-            return steps.run(args)
+            result = driver.execute(args)
+        return dict(events=steps.events, result=result, log=log.read_text())
+
+    def assert_holdout_retry(self, out, role, stops, reason):
+        self.assertEqual(out["result"]["status"], "stuck" if stops else "landed")
+        if stops:
+            self.assertEqual(out["result"]["reason"], reason)
+        self.assertNotIn(SECRET, json.dumps(out["result"]))
+        self.assertNotIn(SECRET, out["log"])
+        notice = "The answer named a holdout probe. Say the same by area only."
+        self.assertEqual(out["log"].count(notice), 2 if stops else 1)
+        retries = [event for event in out["events"] if event["type"] == role and notice in event["prompt"]]
+        retry, = retries
+        self.assertEqual(retry["mode"], "continued")
+        self.assertNotIn(SECRET, retry["prompt"])
 
     def test_author_cannot_quote_held_review_text_in_a_later_handoff(self):
         class QuotingSteps(ReviewSteps):
+            def __init__(self, path, scenario, stops):
+                super().__init__(path, scenario)
+                self.stops = stops
+                self.started_work = False
+
             def answer(self, role, prompt):
-                if role == "nashi-implementer" and self.reviews == 1:
+                if role == "nashi-implementer" and not self.started_work:
+                    self.started_work = True
                     return dict(summary="Committed", probeFindings=["Missing public coverage"])
+                if role == "nashi-probe-author" and "Say the same by area only" in prompt:
+                    if self.stops:
+                        return dict(summary=FINDINGS[0]["problem"])
+                    return dict(summary="Covered in Foundation/NSSet.")
+                if role == "nashi-probe-author" and "Missing public coverage" in prompt:
+                    return dict(summary="Coverage added", probeFindings=[FINDINGS[0]["problem"]])
+                return super().answer(role, prompt)
+
+        # Preserve the original handoff check after a protected review finding.
+        class ReviewHandoffSteps(QuotingSteps):
+            def answer(self, role, prompt):
+                if role == "nashi-implementer" and self.reviews == 0:
+                    return dict(summary="Committed", probeFindings=[])
                 if role == "nashi-probe-author" and "Missing public coverage" in prompt:
                     return dict(summary="Same as finding 1", alreadyAnswered=[1],
                                 probeFindings=[FINDINGS[0]["problem"]])
                 return super().answer(role, prompt)
 
-        steps = QuotingSteps(os.path.join(WORKFLOWS, "fix.py"),
-                             dict(root=self.root, findings=FINDINGS[:2], unwritten=False))
+        steps = ReviewHandoffSteps(os.path.join(WORKFLOWS, "fix.py"),
+                                   dict(root=self.root, findings=FINDINGS[:2], unwritten=False), True)
         out = self.run_with_holdout_check(steps, FIX_ARGS)
-        self.assertEqual(out["result"]["status"], "stuck")
-        self.assertEqual(out["result"]["reason"], "the probe author's answer names a holdout probe")
-        first_author, second_author = prompts(out, "nashi-probe-author")
+        self.assert_holdout_retry(out, "nashi-probe-author", True, "the probe author's answer names a holdout probe")
+        first_author, second_author, _ = prompts(out, "nashi-probe-author")
         self.assertIn(FINDINGS[0]["problem"], first_author)
         self.assertIn("Missing public coverage", second_author)
         continued = [event for event in out["events"] if event["type"] == "nashi-probe-author"][1]
@@ -303,21 +366,47 @@ class WorkflowsKeepHoldoutNamesFromTheImplementerTest(Scratch):
         self.assertEqual(len(prompts(out, "nashi-implementer")), 2)
         self.assert_no_leak(out)
 
-    def test_open_point_naming_a_holdout_probe_stops_before_implementation(self):
+        for path, args in self.cases():
+            for stops in (False, True):
+                with self.subTest(flow=args["kind"], stops=stops):
+                    steps = QuotingSteps(path, dict(root=self.root, findings=[], unwritten=False), stops)
+                    out = self.run_with_holdout_check(steps, args)
+                    self.assert_holdout_retry(out, "nashi-probe-author", stops,
+                                              "the probe author's answer names a holdout probe")
+                    self.assert_no_leak(out)
+                    if not stops:
+                        self.assertTrue(any("Covered in Foundation/NSSet." in prompt
+                                            for prompt in prompts(out, "nashi-implementer")))
+
+    def test_open_point_naming_a_holdout_probe_is_refused(self):
         class OpenPointSteps(ReviewSteps):
+            def __init__(self, path, scenario, worker, stops):
+                super().__init__(path, scenario)
+                self.worker, self.stops = worker, stops
+
             def answer(self, role, prompt):
-                if role == "nashi-probe-author":
-                    return dict(summary="Committed", open=[FINDINGS[0]["problem"]])
+                if role == self.worker:
+                    point = FINDINGS[0]["problem"]
+                    if "Say the same by area only" in prompt and not self.stops:
+                        point = "Verify Foundation/NSSet."
+                    return dict(summary="Committed", open=[point])
                 return super().answer(role, prompt)
 
-        steps = OpenPointSteps(os.path.join(WORKFLOWS, "area.py"),
-                               dict(root=self.root, findings=[], unwritten=False))
-        out = self.run_with_holdout_check(steps, AREA_ARGS)
-        self.assertEqual(out["result"]["status"], "stuck")
-        self.assertEqual(out["result"]["reason"], "an open goal point names a holdout probe")
-        self.assertEqual(len(prompts(out, "nashi-probe-author")), 1)
-        self.assertEqual(prompts(out, "nashi-implementer"), [])
-        self.assertEqual(prompts(out, "nashi-reviewer"), [])
+        for path, args in self.cases():
+            for stops in (False, True):
+                with self.subTest(flow=args["kind"], stops=stops):
+                    worker = "nashi-probe-author" if args["kind"] == "area" else "nashi-implementer"
+                    steps = OpenPointSteps(path, dict(root=self.root, findings=[], unwritten=False), worker, stops)
+                    out = self.run_with_holdout_check(steps, args)
+                    self.assert_holdout_retry(out, worker, stops, "an open goal point names a holdout probe")
+                    self.assertEqual(len(prompts(out, worker)), 2)
+                    if stops:
+                        self.assertEqual(prompts(out, "nashi-reviewer"), [])
+                        if args["kind"] == "area":
+                            self.assertEqual(prompts(out, "nashi-implementer"), [])
+                    else:
+                        self.assert_no_leak(out)
+                        self.assertIn("Verify Foundation/NSSet.", prompts(out, "nashi-reviewer")[0])
 
     def test_reviewer_defers_implementer_open_point_to_landing_judges(self):
         point = "The landing judges must verify the affected modules."
