@@ -1232,9 +1232,10 @@ What the answers of cycle 55 left open and the code has to hold.
 
 What is open. D22 and A4 show that an input `p` from 0.1 up is read back as `(p * 62).rounded()`
 sixty-seconds (halves away from zero), that the call with an input of steps 0 to 3 had not
-returned within the limit, and that step 6 returned. The inputs that round to step 4 or to
-step 5 have no golden: the two probes that asked them (A4's and A5's third lists) started ten
-threads together against one limit, three oracle runs did not agree, and both are quarantined.
+returned within the limit, and that step 6 returned. At the start of cycle 63, the inputs
+that round to step 4 or 5 had no grouped golden. The two original probes (A4's and A5's
+third lists) started ten threads together against one limit, and each was quarantined after
+three oracle runs disagreed.
 No page says at which step the call begins to return [Thm], [G-TM]. The open answers for each
 of the two steps are: the call does not return, as at step 3; it returns `true` and the thread
 reads that step in 62nds, as at step 6; it returns `false`; or it returns and the thread reads
@@ -2214,8 +2215,13 @@ the next the 22 of cycle 63, and the last the 5 written after it for R26.
     `s1_set_priority_step5` and `s1_set_priority_half_4_5`; for step 5 through the property
     `s2_instance_priority_step5` and `s2_instance_priority_half_4_5`. Their names are kept out of
     this memo (R56).
-  - The quarantined `a4_priority_mapping_gap` and `a5_priority_instance_gap` are left as they
-    are.
+  - The quarantined `a4_priority_mapping_gap` and `a5_priority_instance_gap` were discarded.
+    Their replacements, `a4_priority_mapping_observed_steps` and
+    `a5_priority_instance_observed_steps`, group the same ten inputs on each route under
+    one 0.6-second deadline. For the six inputs outside step 4, each records the observed
+    priority in whole steps or null when there was no read. For the four step-4 inputs,
+    each records only S4's unexpected-result flag for that route. The grouped replacements
+    await the oracle.
 - After cycle 63, for R26 (at least three probes per symbol): `init(target:selector:object:)`,
   `isAsynchronous`, `isConcurrent` and the `name` of an operation had fewer than three public
   behavior probes. Four public probes of items already listed, with the documented behavior of
