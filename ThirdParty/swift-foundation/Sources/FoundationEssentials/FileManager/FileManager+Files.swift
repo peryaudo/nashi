@@ -785,6 +785,7 @@ extension _FileManagerImpl {
             var attributes = statAtPath.fileAttributes
             #if os(iOS) && canImport(Glibc)
             attributes[.type] = mode_t(statAtPath.st_mode).fileType.rawValue._bridgeToObjectiveCImpl()
+            attributes[.size] = UInt(statAtPath.st_size) as AnyObject
             attributes[.ownerAccountName] = nil
             let metadata = _filemanager_shims_metadata(fsRep, false)
             attributes[.immutable] = _writeFileAttributePrimitive(metadata.immutable)

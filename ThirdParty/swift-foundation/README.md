@@ -985,3 +985,12 @@ the Foundation encoding hook to share canonical composition with the byte-count
 and convertibility queries. The hook uses the vendored Mac Roman scalar mapping.
 
 Files changed: `Sources/FoundationEssentials/String/StringProtocol+Essentials.swift`.
+
+### `FileManager file size attribute bridging`
+
+Bridge the item size to an Objective-C number on the Nashi target so it can
+cast to either Swift integer type when representable. The UserDefaults
+`storage_application_location` oracle completes a scan that requires the
+size of every regular file to cast to `Int`.
+
+Files changed: `Sources/FoundationEssentials/FileManager/FileManager+Files.swift`.
