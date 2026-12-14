@@ -871,7 +871,8 @@ https://developer.apple.com/documentation/foundation/nsstring/localizedcompare(_
   lists (those of `Foundation/SortDescriptor` and `Foundation/String` among them) passes as it
   does on `main`. A change of collation belongs to an item of the text areas, not to this one.
 - No Apple-specific difference is recorded for collation: none of the pages cited here states one,
-  and this memo marks none. No probe is added to find a rule for it.
+  and this memo marks none. The only collation probes of this area are those of U57, which ask
+  whether `en_US_POSIX` given explicitly orders as the pinned current locale does.
 - Consequence for the probes: a public probe of this area or of another whose golden records an
   order or an equality that the toolchain's ICU answers differently stays unchanged, unskipped and
   failing, and `docs/known-gaps.md` names it under the area with its member and "collation"
@@ -888,6 +889,49 @@ by `conformance/PASSING.txt`: `bridge_localized_standard_width_ordering`,
 unchanged comparator uses the locale identifier to open ICU's collator. U6 pins
 the target's current identifier to `en_US_POSIX`, where main's target cache
 previously supplied `en_001`.
+
+### Explicit `en_US_POSIX` against the pinned current locale
+
+Sources: https://developer.apple.com/documentation/swift/string/comparator,
+https://developer.apple.com/documentation/swift/string/comparator/init(options:locale:order:),
+https://developer.apple.com/documentation/swift/string/standardcomparator,
+https://developer.apple.com/documentation/foundation/nsstring/localizedstandardcompare(_:),
+https://developer.apple.com/documentation/foundation/nsstring/compare(_:options:range:locale:),
+and [SF] (`String+SortComparator.swift`, `SortDescriptor.swift`).
+
+- The documentation says that `String.Comparator(options:locale:order:)` compares with the given
+  options under the given locale, and that `localizedStandardCompare(_:)` and the
+  `localizedStandard` comparators use the current locale. The documentation pages do not list
+  the options of the "localized standard" comparison. [SF], Apple's official OSS, defines
+  `String.StandardComparator.localizedStandard` as the options `numeric`, `caseInsensitive`,
+  `widthInsensitive` and `forcedOrdering`, localized. It maps the `localizedStandardCompare:`
+  selector of an `NSSortDescriptor` to that comparator.
+- Three probes of `Foundation/SortDescriptor` in `conformance/PASSING.txt` compare under the
+  current locale. Their goldens record the following `ComparisonResult` raw values:
+  `string_standard_width_ordering` gives 1 for `"Ａ2"` (fullwidth A) against `"A2"`.
+  `string_standard_forced_ordering` gives 1 for `"A2"` against `"a2"` and 1 for `"a02"` against
+  `"a2"`. `bridge_localized_standard_width_ordering` gives 1 for `"Ａ2"` against `"A2"` through a
+  `SortDescriptor` converted from an `NSSortDescriptor` with `localizedStandardCompare:`.
+  On the oracle the current locale is `en_US_POSIX` (U6).
+- U57. Unspecified: confirm with a probe. The probes make the same three comparisons with the same
+  strings and option set, under `Locale(identifier: "en_US_POSIX")` given explicitly. They use
+  `String.Comparator(options: [.numeric, .caseInsensitive, .widthInsensitive, .forcedOrdering],
+  locale: Locale(identifier: "en_US_POSIX"))` for the two `String` probes. For the bridged probe
+  they use `NSString.compare(_:options:range:locale:)` with the full range. Each pair is its own
+  record, the raw value -1, 0 or 1. The open answers are:
+  (a) every record is 1, as under the current locale, so strings under `en_US_POSIX` are collated
+  by one rule wherever the locale comes from;
+  (b) some record differs from the current locale's golden, so the explicit locale and the
+  current one collate differently.
+  The probe author adds holdout twins.
+- Rule once answered. Under (a), Nashi uses one collation rule for `en_US_POSIX`, whether the
+  locale is `current` or explicit. The three `Foundation/SortDescriptor` probes pass as on `main`
+  with no change specific to the current locale. Under (b), the implementation reproduces the
+  difference that U57's goldens show between the current locale and the explicit one, and this
+  memo cites those goldens here. Not probed until the oracle answers U57.
+- No other collation probe is added. Any other order or equality is the toolchain ICU's (the text
+  row of PROMPT.md §3). If a public probe of this area differs from its golden for another
+  collation reason, it stays unchanged and failing, and `docs/known-gaps.md` names it.
 
 ## Not probed
 
