@@ -65,6 +65,8 @@ extension Decimal : _ObjectiveCBridgeable {
 /// - Returns: The result of raising `x` to the power `y`. Returns `NaN` if the operation fails.
 @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
 public func pow(_ x: Decimal, _ y: Int) -> Decimal {
+    precondition(y != Int.min || x.isZero || x.isNaN,
+                 "Decimal power exponent must be negatable for a nonzero number")
     let result = try? x._power(
         exponent: y, roundingMode: .plain
     )

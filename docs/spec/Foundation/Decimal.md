@@ -516,3 +516,6 @@ E5. `pow(_:_:)` with the exponent `Int.min`.
   entry and the bridge. The bridge needs
   `NSDecimalNumber(decimal:)`-like construction from the class of `Foundation/NumberFormatter`
   and `decimalValue`, whose members are not this area's.
+- The free `pow` checks the exponent precondition in E5 before calling the shared
+  power routine. The zero and NaN paths still return NaN at `Int.min`, as recorded by
+  `pow_int_min_of_zero` and `pow_int_min_of_nan`.

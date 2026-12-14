@@ -627,3 +627,10 @@ Files changed: `Sources/_FoundationCShims/include/decimal_shims.h`,
 `Sources/FoundationEssentials/Decimal/Decimal.swift`,
 `Sources/FoundationEssentials/Decimal/Decimal+Compatibility.swift`,
 `Sources/FoundationEssentials/Decimal/Decimal+Math.swift`.
+
+### `decimal-minimum-power-exponent`
+
+Match the free Decimal power function's minimum-exponent precondition
+(Foundation/Decimal memo, E5). Zero and NaN still return NaN for that exponent.
+
+File changed: `Sources/FoundationEssentials/Decimal/Decimal+Compatibility.swift`.
