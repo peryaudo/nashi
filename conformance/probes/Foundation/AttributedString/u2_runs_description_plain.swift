@@ -1,0 +1,13 @@
+// SPDX-License-Identifier: Apache-2.0
+import Foundation
+import ProbeKit
+
+func probe_Foundation_AttributedString_u2_runs_description_plain(_ r: Recorder) {
+    var value = AttributedString("abcdef")
+    let middle = value.index(value.startIndex, offsetByCharacters: 3)
+    value[..<middle].languageIdentifier = "en"
+    value[middle...].languageIdentifier = "fr"
+
+    value.setAttributes(.init())
+    r.record("description", String(describing: value.runs))
+}

@@ -1,0 +1,13 @@
+// SPDX-License-Identifier: Apache-2.0
+import Foundation
+import ProbeKit
+
+func probe_Foundation_AttributedString_d19_add_assign_empty(_ r: Recorder) {
+    var value = AttributedString("abc", attributes: .languageIdentifier("fr"))
+    let inserted = AttributedString("XY", attributes: .replacementIndex(2))
+    let middle = value.index(afterCharacter: value.startIndex)
+    value += AttributedString()
+    r.record("text", String(value.characters))
+    r.record("languages", value.runs.map { $0.languageIdentifier })
+    r.record("indices", value.runs.map { $0.replacementIndex })
+}

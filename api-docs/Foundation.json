@@ -110896,7 +110896,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/init()",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_init_empty"
     },
     {
       "name": "AttributedString.init(_:)",
@@ -110913,7 +110914,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/init(_:)-8tnoq",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_init_attributed_substring"
     },
     {
       "name": "AttributedString.init(_:attributes:)",
@@ -110930,7 +110932,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/init(_:attributes:)-2a45h",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_init_attributes_string"
     },
     {
       "name": "AttributedString.init(_:attributes:)",
@@ -110947,7 +110950,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/init(_:attributes:)-8jqhp",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_init_attributes_substring"
     },
     {
       "name": "AttributedString.init(_:attributes:)",
@@ -110964,7 +110968,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/init(_:attributes:)-8l0iq",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_init_attributes_characters"
     },
     {
       "name": "AttributedString.init(stringLiteral:)",
@@ -110981,7 +110986,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/init(stringliteral:)",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_init_stringLiteral"
     },
     {
       "name": "AttributedString.init(_:including:)",
@@ -110998,7 +111004,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/init(_:including:)-9no47",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_init_including_ns_scope_type"
     },
     {
       "name": "AttributedString.init(_:including:)",
@@ -111015,7 +111022,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/init(_:including:)-puv0",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_init_including_ns_scope_path"
     },
     {
       "name": "AttributedString.init(_:)",
@@ -111032,7 +111040,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/init(_:)-1fru0",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_init_ns_attributed_string"
     },
     {
       "name": "AttributedString.init(_:including:)",
@@ -111049,7 +111058,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/init(_:including:)-6u3ho",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_init_including_attributed_scope_type"
     },
     {
       "name": "AttributedString.init(_:including:)",
@@ -111066,7 +111076,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/init(_:including:)-9ejyj",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_init_including_attributed_scope_path"
     },
     {
       "name": "AttributedString.setAttributes(_:)",
@@ -111083,7 +111094,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/setattributes(_:)",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_setAttributes"
     },
     {
       "name": "AttributedString.mergeAttributes(_:mergePolicy:)",
@@ -111100,7 +111112,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/mergeattributes(_:mergepolicy:)",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_mergeAttributes_mergePolicy"
     },
     {
       "name": "AttributedString.AttributeMergePolicy",
@@ -111117,7 +111130,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/attributemergepolicy",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_AttributeMergePolicy"
     },
     {
       "name": "AttributedString.AttributeMergePolicy.keepCurrent",
@@ -111134,7 +111148,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/attributemergepolicy/keepcurrent",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_AttributeMergePolicy_keepCurrent"
     },
     {
       "name": "AttributedString.AttributeMergePolicy.keepNew",
@@ -111151,7 +111166,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/attributemergepolicy/keepnew",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_AttributeMergePolicy_keepNew"
     },
     {
       "name": "AttributedString.replaceAttributes(_:with:)",
@@ -111168,7 +111184,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/replaceattributes(_:with:)",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_replaceAttributes_with"
     },
     {
       "name": "AttributedString.subscript(_:)",
@@ -111185,7 +111202,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/subscript(_:)-2vqsz",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_subscript"
     },
     {
       "name": "AttributedString.characters",
@@ -111202,7 +111220,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/characters",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_characters"
     },
     {
       "name": "AttributedString.CharacterView",
@@ -111219,7 +111238,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/characterview",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_CharacterView"
     },
     {
       "name": "AttributedString.unicodeScalars",
@@ -111236,7 +111256,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/unicodescalars",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_unicodeScalars"
     },
     {
       "name": "AttributedString.UnicodeScalarView",
@@ -111253,7 +111274,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/unicodescalarview",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_UnicodeScalarView"
     },
     {
       "name": "AttributedString.runs",
@@ -111270,7 +111292,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/runs-swift.property",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_runs_property"
     },
     {
       "name": "AttributedString.Runs",
@@ -111287,7 +111310,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/runs-swift.struct",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_Runs_struct"
     },
     {
       "name": "AttributedString.insert(_:at:)",
@@ -111304,7 +111328,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/insert(_:at:)",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_insert_at"
     },
     {
       "name": "AttributedString.Index",
@@ -111321,7 +111346,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/index",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_Index"
     },
     {
       "name": "AttributedString.removeSubrange(_:)",
@@ -111338,7 +111364,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/removesubrange(_:)",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_removeSubrange"
     },
     {
       "name": "AttributedString.replaceSubrange(_:with:)",
@@ -111355,7 +111382,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/replacesubrange(_:with:)",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_replaceSubrange_with"
     },
     {
       "name": "AttributedString.subscript(dynamicMember:)",
@@ -111372,7 +111400,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/subscript(dynamicmember:)-34zdf",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_subscript_dynamicMember_key"
     },
     {
       "name": "AttributedString.subscript(dynamicMember:)",
@@ -111389,7 +111418,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/subscript(dynamicmember:)-9modq",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_subscript_dynamicMember_scope"
     },
     {
       "name": "AttributedString.append(_:)",
@@ -111406,7 +111436,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/append(_:)",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_append"
     },
     {
       "name": "AttributedString.+(_:_:)",
@@ -111423,7 +111454,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/+(_:_:)-8sbsq",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_add_string"
     },
     {
       "name": "AttributedString.+(_:_:)",
@@ -111440,7 +111472,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/+(_:_:)-drfc",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_add_protocol"
     },
     {
       "name": "AttributedString.+=(_:_:)",
@@ -111457,7 +111490,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/+=(_:_:)-4dk88",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_add_assign_string"
     },
     {
       "name": "AttributedString.+=(_:_:)",
@@ -111474,7 +111508,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/+=(_:_:)-6yimu",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_add_assign_protocol"
     },
     {
       "name": "AttributedString.startIndex",
@@ -111491,7 +111526,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/startindex",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_startIndex"
     },
     {
       "name": "AttributedString.endIndex",
@@ -111508,7 +111544,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/endindex",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_endIndex"
     },
     {
       "name": "AttributedString.init(markdown:options:baseURL:)",
@@ -111525,7 +111562,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/init(markdown:options:baseurl:)-52n3u",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_init_markdown_options_baseURL_string"
     },
     {
       "name": "AttributedString.init(markdown:options:baseURL:)",
@@ -111542,7 +111580,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/init(markdown:options:baseurl:)-2sg1o",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_init_markdown_options_baseURL_data"
     },
     {
       "name": "AttributedString.init(markdown:including:options:baseURL:)",
@@ -111559,7 +111598,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/init(markdown:including:options:baseurl:)-4co46",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_init_markdown_including_options_baseURL_data_scope_type"
     },
     {
       "name": "AttributedString.init(markdown:including:options:baseURL:)",
@@ -111576,7 +111616,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/init(markdown:including:options:baseurl:)-4m51b",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_init_markdown_including_options_baseURL_string_scope_type"
     },
     {
       "name": "AttributedString.init(markdown:including:options:baseURL:)",
@@ -111593,7 +111634,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/init(markdown:including:options:baseurl:)-5nap7",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_init_markdown_including_options_baseURL_data_scope_path"
     },
     {
       "name": "AttributedString.init(markdown:including:options:baseURL:)",
@@ -111610,7 +111652,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/init(markdown:including:options:baseurl:)-89e48",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_init_markdown_including_options_baseURL_string_scope_path"
     },
     {
       "name": "AttributedString.init(contentsOf:options:baseURL:)",
@@ -111627,7 +111670,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/init(contentsof:options:baseurl:)",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_init_contentsOf_options_baseURL"
     },
     {
       "name": "AttributedString.init(contentsOf:including:options:baseURL:)",
@@ -111644,7 +111688,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/init(contentsof:including:options:baseurl:)-1x6fz",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_init_contentsOf_including_options_baseURL_scope_type"
     },
     {
       "name": "AttributedString.init(contentsOf:including:options:baseURL:)",
@@ -111661,7 +111706,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/init(contentsof:including:options:baseurl:)-1fcpy",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_init_contentsOf_including_options_baseURL_scope_path"
     },
     {
       "name": "AttributedString.MarkdownParsingOptions",
@@ -111678,7 +111724,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/markdownparsingoptions",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_MarkdownParsingOptions"
     },
     {
       "name": "AttributedString.MarkdownParsingOptions.init(allowsExtendedAttributes:interpretedSyntax:failurePolicy:languageCode:)",
@@ -111695,7 +111742,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/markdownparsingoptions/init(allowsextendedattributes:interpretedsyntax:failurepolicy:languagecode:)",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_MarkdownParsingOptions_init_allowsExtendedAttributes_interpretedSyntax_failurePolicy_languageCode"
     },
     {
       "name": "AttributedString.MarkdownParsingOptions.init(allowsExtendedAttributes:interpretedSyntax:failurePolicy:languageCode:appliesSourcePositionAttributes:)",
@@ -111712,7 +111760,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/markdownparsingoptions/init(allowsextendedattributes:interpretedsyntax:failurepolicy:languagecode:appliessourcepositionattributes:)",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_MarkdownParsingOptions_init_allowsExtendedAttributes_interpretedSyntax_failurePolicy_languageCode_appliesSourcePositionAttributes"
     },
     {
       "name": "AttributedString.MarkdownParsingOptions.allowsExtendedAttributes",
@@ -111729,7 +111778,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/markdownparsingoptions/allowsextendedattributes",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_MarkdownParsingOptions_allowsExtendedAttributes"
     },
     {
       "name": "AttributedString.MarkdownParsingOptions.appliesSourcePositionAttributes",
@@ -111746,7 +111796,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/markdownparsingoptions/appliessourcepositionattributes",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_MarkdownParsingOptions_appliesSourcePositionAttributes"
     },
     {
       "name": "AttributedString.MarkdownParsingOptions.failurePolicy",
@@ -111763,7 +111814,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/markdownparsingoptions/failurepolicy-swift.property",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_MarkdownParsingOptions_failurePolicy_property"
     },
     {
       "name": "AttributedString.MarkdownParsingOptions.FailurePolicy",
@@ -111780,7 +111832,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/markdownparsingoptions/failurepolicy-swift.enum",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_MarkdownParsingOptions_FailurePolicy"
     },
     {
       "name": "AttributedString.MarkdownParsingOptions.interpretedSyntax",
@@ -111797,7 +111850,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/markdownparsingoptions/interpretedsyntax-swift.property",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_MarkdownParsingOptions_interpretedSyntax_property"
     },
     {
       "name": "AttributedString.MarkdownParsingOptions.InterpretedSyntax",
@@ -111814,7 +111868,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/markdownparsingoptions/interpretedsyntax-swift.enum",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_MarkdownParsingOptions_InterpretedSyntax"
     },
     {
       "name": "AttributedString.MarkdownParsingOptions.languageCode",
@@ -111831,7 +111886,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/markdownparsingoptions/languagecode",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_MarkdownParsingOptions_languageCode"
     },
     {
       "name": "AttributeScopeCodableConfiguration",
@@ -111848,7 +111904,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributescopecodableconfiguration",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributeScopeCodableConfiguration"
     },
     {
       "name": "AttributedSubstring",
@@ -111883,7 +111940,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedsubstring/init()",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedSubstring_init_empty"
     },
     {
       "name": "AttributedSubstring.setAttributes(_:)",
@@ -111900,7 +111958,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedsubstring/setattributes(_:)",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedSubstring_setAttributes"
     },
     {
       "name": "AttributedSubstring.mergeAttributes(_:mergePolicy:)",
@@ -111917,7 +111976,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedsubstring/mergeattributes(_:mergepolicy:)",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedSubstring_mergeAttributes_mergePolicy"
     },
     {
       "name": "AttributedSubstring.replaceAttributes(_:with:)",
@@ -111934,7 +111994,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedsubstring/replaceattributes(_:with:)",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedSubstring_replaceAttributes_with"
     },
     {
       "name": "AttributedSubstring.subscript(_:)",
@@ -111951,7 +112012,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedsubstring/subscript(_:)-96fey",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedSubstring_subscript_range"
     },
     {
       "name": "AttributedSubstring.characters",
@@ -111968,7 +112030,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedsubstring/characters",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedSubstring_characters"
     },
     {
       "name": "AttributedSubstring.unicodeScalars",
@@ -111985,7 +112048,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedsubstring/unicodescalars",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedSubstring_unicodeScalars"
     },
     {
       "name": "AttributedSubstring.runs",
@@ -112002,7 +112066,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedsubstring/runs",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedSubstring_runs"
     },
     {
       "name": "AttributedSubstring.base",
@@ -112019,7 +112084,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedsubstring/base",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedSubstring_base"
     },
     {
       "name": "AttributedSubstring.subscript(_:)",
@@ -112036,7 +112102,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedsubstring/subscript(_:)-2hp64",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedSubstring_subscript_key"
     },
     {
       "name": "AttributedSubstring.subscript(dynamicMember:)",
@@ -112053,7 +112120,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedsubstring/subscript(dynamicmember:)-3o8o1",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedSubstring_subscript_dynamicMember_key"
     },
     {
       "name": "AttributedSubstring.subscript(dynamicMember:)",
@@ -112070,7 +112138,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedsubstring/subscript(dynamicmember:)-548k0",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedSubstring_subscript_dynamicMember_scope"
     },
     {
       "name": "AttributedStringProtocol",
@@ -112105,7 +112174,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstringprotocol/settingattributes(_:)",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedStringProtocol_settingAttributes"
     },
     {
       "name": "AttributedStringProtocol.mergingAttributes(_:mergePolicy:)",
@@ -112122,7 +112192,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstringprotocol/mergingattributes(_:mergepolicy:)",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedStringProtocol_mergingAttributes_mergePolicy"
     },
     {
       "name": "AttributedStringProtocol.replacingAttributes(_:with:)",
@@ -112139,7 +112210,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstringprotocol/replacingattributes(_:with:)",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedStringProtocol_replacingAttributes_with"
     },
     {
       "name": "AttributedStringProtocol.range(of:options:locale:)",
@@ -112156,7 +112228,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstringprotocol/range(of:options:locale:)",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedStringProtocol_range_of_options_locale"
     },
     {
       "name": "AttributedStringProtocol.subscript(_:)",
@@ -112173,7 +112246,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstringprotocol/subscript(_:)-109me",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedStringProtocol_subscript_range"
     },
     {
       "name": "AttributedStringProtocol.startIndex",
@@ -112190,7 +112264,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstringprotocol/startindex",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedStringProtocol_startIndex"
     },
     {
       "name": "AttributedStringProtocol.endIndex",
@@ -112207,7 +112282,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstringprotocol/endindex",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedStringProtocol_endIndex"
     },
     {
       "name": "AttributedStringProtocol.index(_:offsetByCharacters:)",
@@ -112224,7 +112300,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstringprotocol/index(_:offsetbycharacters:)",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedStringProtocol_index_offsetByCharacters"
     },
     {
       "name": "AttributedStringProtocol.index(_:offsetByRuns:)",
@@ -112241,7 +112318,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstringprotocol/index(_:offsetbyruns:)",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedStringProtocol_index_offsetByRuns"
     },
     {
       "name": "AttributedStringProtocol.index(_:offsetByUnicodeScalars:)",
@@ -112258,7 +112336,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstringprotocol/index(_:offsetbyunicodescalars:)",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedStringProtocol_index_offsetByUnicodeScalars"
     },
     {
       "name": "AttributedStringProtocol.index(afterCharacter:)",
@@ -112275,7 +112354,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstringprotocol/index(aftercharacter:)",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedStringProtocol_index_afterCharacter"
     },
     {
       "name": "AttributedStringProtocol.index(afterRun:)",
@@ -112292,7 +112372,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstringprotocol/index(afterrun:)",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedStringProtocol_index_afterRun"
     },
     {
       "name": "AttributedStringProtocol.index(afterUnicodeScalar:)",
@@ -112309,7 +112390,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstringprotocol/index(afterunicodescalar:)",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedStringProtocol_index_afterUnicodeScalar"
     },
     {
       "name": "AttributedStringProtocol.index(beforeCharacter:)",
@@ -112326,7 +112408,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstringprotocol/index(beforecharacter:)",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedStringProtocol_index_beforeCharacter"
     },
     {
       "name": "AttributedStringProtocol.index(beforeRun:)",
@@ -112343,7 +112426,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstringprotocol/index(beforerun:)",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedStringProtocol_index_beforeRun"
     },
     {
       "name": "AttributedStringProtocol.index(beforeUnicodeScalar:)",
@@ -112360,7 +112444,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstringprotocol/index(beforeunicodescalar:)",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedStringProtocol_index_beforeUnicodeScalar"
     },
     {
       "name": "AttributedStringProtocol.characters",
@@ -112377,7 +112462,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstringprotocol/characters",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedStringProtocol_characters"
     },
     {
       "name": "AttributedStringProtocol.unicodeScalars",
@@ -112394,7 +112480,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstringprotocol/unicodescalars",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedStringProtocol_unicodeScalars"
     },
     {
       "name": "AttributedStringProtocol.runs",
@@ -112411,7 +112498,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstringprotocol/runs",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedStringProtocol_runs"
     },
     {
       "name": "AttributedStringProtocol.subscript(_:)",
@@ -112428,7 +112516,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstringprotocol/subscript(_:)-4thnp",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedStringProtocol_subscript_key"
     },
     {
       "name": "AttributedStringProtocol.subscript(dynamicMember:)",
@@ -112445,7 +112534,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstringprotocol/subscript(dynamicmember:)-2wake",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedStringProtocol_subscript_dynamicMember_key"
     },
     {
       "name": "AttributedStringProtocol.subscript(dynamicMember:)",
@@ -112462,7 +112552,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstringprotocol/subscript(dynamicmember:)-55pcu",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedStringProtocol_subscript_dynamicMember_scope"
     },
     {
       "name": "AttributedStringProtocol.==(_:_:)",
@@ -112479,7 +112570,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstringprotocol/==(_:_:)",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedStringProtocol_equal"
     },
     {
       "name": "AttributedStringAttributeMutation",
@@ -112496,7 +112588,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstringattributemutation",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedStringAttributeMutation"
     },
     {
       "name": "AttributedStringAttributeMutation.setAttributes(_:)",
@@ -112513,7 +112606,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstringattributemutation/setattributes(_:)",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedStringAttributeMutation_setAttributes"
     },
     {
       "name": "AttributedStringAttributeMutation.mergeAttributes(_:mergePolicy:)",
@@ -112530,7 +112624,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstringattributemutation/mergeattributes(_:mergepolicy:)",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedStringAttributeMutation_mergeAttributes_mergePolicy"
     },
     {
       "name": "AttributedStringAttributeMutation.replaceAttributes(_:with:)",
@@ -112547,7 +112642,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstringattributemutation/replaceattributes(_:with:)",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedStringAttributeMutation_replaceAttributes_with"
     },
     {
       "name": "AttributeContainer",
@@ -112564,7 +112660,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributecontainer",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributeContainer"
     },
     {
       "name": "AttributeContainer.init()",
@@ -112581,7 +112678,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributecontainer/init()",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributeContainer_init_empty"
     },
     {
       "name": "AttributeContainer.init(_:including:)",
@@ -112598,7 +112696,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributecontainer/init(_:including:)-2mw0o",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributeContainer_init_including_scope_type"
     },
     {
       "name": "AttributeContainer.init(_:including:)",
@@ -112615,7 +112714,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributecontainer/init(_:including:)-28n0g",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributeContainer_init_including_scope_path"
     },
     {
       "name": "AttributeContainer.init(_:)",
@@ -112632,7 +112732,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributecontainer/init(_:)",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributeContainer_init"
     },
     {
       "name": "AttributeContainer.subscript(_:)",
@@ -112649,7 +112750,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributecontainer/subscript(_:)",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributeContainer_subscript"
     },
     {
       "name": "AttributeContainer.subscript(dynamicMember:)",
@@ -112666,7 +112768,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributecontainer/subscript(dynamicmember:)-657oj",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributeContainer_subscript_dynamicMember_key"
     },
     {
       "name": "AttributeContainer.subscript(dynamicMember:)",
@@ -112683,7 +112786,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributecontainer/subscript(dynamicmember:)-3jcvx",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributeContainer_subscript_dynamicMember_scope"
     },
     {
       "name": "AttributeContainer.subscript(dynamicMember:)",
@@ -112700,7 +112804,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributecontainer/subscript(dynamicmember:)-60ps5",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributeContainer_subscript_dynamicMember_builder"
     },
     {
       "name": "AttributeContainer.subscript(dynamicMember:)",
@@ -112717,7 +112822,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributecontainer/subscript(dynamicmember:)-swift.type.subscript",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributeContainer_subscript_dynamicMember_static_builder"
     },
     {
       "name": "AttributeContainer.Builder",
@@ -112734,7 +112840,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributecontainer/builder",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributeContainer_Builder"
     },
     {
       "name": "AttributeContainer.Builder.callAsFunction(_:)",
@@ -112751,7 +112858,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributecontainer/builder/callasfunction(_:)",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributeContainer_Builder_callAsFunction"
     },
     {
       "name": "AttributeContainer.merge(_:mergePolicy:)",
@@ -112768,7 +112876,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributecontainer/merge(_:mergepolicy:)",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributeContainer_merge_mergePolicy"
     },
     {
       "name": "AttributeContainer.merging(_:mergePolicy:)",
@@ -112785,7 +112894,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributecontainer/merging(_:mergepolicy:)",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributeContainer_merging_mergePolicy"
     },
     {
       "name": "AttributedString.Runs.Run",
@@ -112802,7 +112912,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/runs-swift.struct/run",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_Runs_Run"
     },
     {
       "name": "AttributedString.Runs.Run.attributes",
@@ -112819,7 +112930,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/runs-swift.struct/run/attributes",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_Runs_Run_attributes"
     },
     {
       "name": "AttributedString.Runs.Run.range",
@@ -112836,7 +112948,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/runs-swift.struct/run/range",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_Runs_Run_range"
     },
     {
       "name": "AttributedString.Runs.Run.subscript(_:)",
@@ -112853,7 +112966,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/runs-swift.struct/run/subscript(_:)",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_Runs_Run_subscript"
     },
     {
       "name": "AttributedString.Runs.Run.subscript(dynamicMember:)",
@@ -112870,7 +112984,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/runs-swift.struct/run/subscript(dynamicmember:)-66vfm",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_Runs_Run_subscript_dynamicMember_scope"
     },
     {
       "name": "AttributedString.Runs.Run.subscript(dynamicMember:)",
@@ -112887,7 +113002,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/runs-swift.struct/run/subscript(dynamicmember:)-6royv",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_Runs_Run_subscript_dynamicMember_key"
     },
     {
       "name": "AttributedString.Runs.subscript(_:)",
@@ -112904,7 +113020,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/runs-swift.struct/subscript(_:)-5vfpg",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_Runs_subscript_key_type"
     },
     {
       "name": "AttributedString.Runs.subscript(_:)",
@@ -112921,7 +113038,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/runs-swift.struct/subscript(_:)-6aptr",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_Runs_subscript_key_path"
     },
     {
       "name": "AttributedString.Runs.subscript(_:)",
@@ -112938,7 +113056,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/runs-swift.struct/subscript(_:)-8hdu9",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_Runs_subscript_position"
     },
     {
       "name": "AttributedString.Runs.AttributesSlice1",
@@ -112955,7 +113074,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/runs-swift.struct/attributesslice1",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_Runs_AttributesSlice1"
     },
     {
       "name": "AttributedString.Index.init(_:within:)",
@@ -112972,7 +113092,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/index/init(_:within:)",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_Index_init_within"
     },
     {
       "name": "AttributedStringKey",
@@ -112989,7 +113110,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstringkey",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedStringKey"
     },
     {
       "name": "AttributedStringKey.name",
@@ -113006,7 +113128,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstringkey/name",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedStringKey_name"
     },
     {
       "name": "AttributedStringKey.Value",
@@ -113023,7 +113146,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstringkey/value",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedStringKey_Value"
     },
     {
       "name": "AttributedStringKey.description",
@@ -113040,7 +113164,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstringkey/description",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedStringKey_description"
     },
     {
       "name": "AttributeScope",
@@ -113075,7 +113200,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributescopes",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributeScopes"
     },
     {
       "name": "AttributeScopes.foundation",
@@ -113092,7 +113218,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributescopes/foundation",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributeScopes_foundation"
     },
     {
       "name": "AttributeScopes.FoundationAttributes",
@@ -113109,7 +113236,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributescopes/foundationattributes",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributeScopes_FoundationAttributes"
     },
     {
       "name": "AttributeScopes.FoundationAttributes.link",
@@ -113126,7 +113254,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributescopes/foundationattributes/link",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributeScopes_FoundationAttributes_link"
     },
     {
       "name": "AttributeScopes.FoundationAttributes.LinkAttribute",
@@ -113143,7 +113272,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributescopes/foundationattributes/linkattribute",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributeScopes_FoundationAttributes_LinkAttribute"
     },
     {
       "name": "AttributeScopes.FoundationAttributes.languageIdentifier",
@@ -113160,7 +113290,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributescopes/foundationattributes/languageidentifier",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributeScopes_FoundationAttributes_languageIdentifier"
     },
     {
       "name": "AttributeScopes.FoundationAttributes.LanguageIdentifierAttribute",
@@ -113177,7 +113308,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributescopes/foundationattributes/languageidentifierattribute",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributeScopes_FoundationAttributes_LanguageIdentifierAttribute"
     },
     {
       "name": "AttributeScopes.FoundationAttributes.imageURL",
@@ -113194,7 +113326,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributescopes/foundationattributes/imageurl",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributeScopes_FoundationAttributes_imageURL"
     },
     {
       "name": "AttributeScopes.FoundationAttributes.ImageURLAttribute",
@@ -113211,7 +113344,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributescopes/foundationattributes/imageurlattribute",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributeScopes_FoundationAttributes_ImageURLAttribute"
     },
     {
       "name": "AttributeScopes.FoundationAttributes.alternateDescription",
@@ -113228,7 +113362,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributescopes/foundationattributes/alternatedescription",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributeScopes_FoundationAttributes_alternateDescription"
     },
     {
       "name": "AttributeScopes.FoundationAttributes.AlternateDescriptionAttribute",
@@ -113245,7 +113380,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributescopes/foundationattributes/alternatedescriptionattribute",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributeScopes_FoundationAttributes_AlternateDescriptionAttribute"
     },
     {
       "name": "AttributeScopes.FoundationAttributes.replacementIndex",
@@ -113262,7 +113398,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributescopes/foundationattributes/replacementindex",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributeScopes_FoundationAttributes_replacementIndex"
     },
     {
       "name": "AttributeScopes.FoundationAttributes.ReplacementIndexAttribute",
@@ -113279,7 +113416,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributescopes/foundationattributes/replacementindexattribute",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributeScopes_FoundationAttributes_ReplacementIndexAttribute"
     },
     {
       "name": "AttributeDynamicLookup",
@@ -113296,7 +113434,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedynamiclookup",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributeDynamicLookup"
     },
     {
       "name": "AttributeDynamicLookup.subscript(_:)",
@@ -113313,7 +113452,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedynamiclookup/subscript(_:)",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributeDynamicLookup_subscript"
     },
     {
       "name": "AttributeDynamicLookup.subscript(dynamicMember:)",
@@ -113330,7 +113470,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedynamiclookup/subscript(dynamicmember:)-3nor6",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributeDynamicLookup_subscript_dynamicMember"
     },
     {
       "name": "ScopedAttributeContainer",
@@ -113347,7 +113488,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/scopedattributecontainer",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_ScopedAttributeContainer"
     },
     {
       "name": "ScopedAttributeContainer.subscript(dynamicMember:)",
@@ -113364,7 +113506,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/scopedattributecontainer/subscript(dynamicmember:)",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_ScopedAttributeContainer_subscript_dynamicMember"
     },
     {
       "name": "ObjectiveCConvertibleAttributedStringKey",
@@ -113381,7 +113524,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/objectivecconvertibleattributedstringkey",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_ObjectiveCConvertibleAttributedStringKey"
     },
     {
       "name": "ObjectiveCConvertibleAttributedStringKey.ObjectiveCValue",
@@ -113398,7 +113542,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/objectivecconvertibleattributedstringkey/objectivecvalue",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_ObjectiveCConvertibleAttributedStringKey_ObjectiveCValue"
     },
     {
       "name": "ObjectiveCConvertibleAttributedStringKey.objectiveCValue(for:)",
@@ -113415,7 +113560,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/objectivecconvertibleattributedstringkey/objectivecvalue(for:)",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_ObjectiveCConvertibleAttributedStringKey_objectiveCValue_for"
     },
     {
       "name": "ObjectiveCConvertibleAttributedStringKey.value(for:)",
@@ -113432,7 +113578,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/objectivecconvertibleattributedstringkey/value(for:)",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_ObjectiveCConvertibleAttributedStringKey_value_for"
     },
     {
       "name": "NSAttributedString.init(_:)",
@@ -113449,7 +113596,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/init(_:)",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_NSAttributedString_init"
     },
     {
       "name": "NSAttributedString.init(_:including:)",
@@ -113466,7 +113614,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/init(_:including:)-9gogq",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_NSAttributedString_init_including_scope_type"
     },
     {
       "name": "NSAttributedString.init(_:including:)",
@@ -113483,7 +113632,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/init(_:including:)-8iy4i",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_NSAttributedString_init_including_scope_path"
     },
     {
       "name": "Dictionary.init(_:)",
@@ -113501,7 +113651,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/dictionary/init(_:)-6rac8",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_Dictionary_init"
     },
     {
       "name": "Dictionary.init(_:including:)",
@@ -113519,7 +113670,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/dictionary/init(_:including:)-7afz2",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_Dictionary_init_including_scope_type"
     },
     {
       "name": "Dictionary.init(_:including:)",
@@ -113537,7 +113689,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/dictionary/init(_:including:)-8ls7v",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_Dictionary_init_including_scope_path"
     },
     {
       "name": "Range.init(_:in:)",
@@ -113555,7 +113708,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/range/init(_:in:)-24465",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_Range_init_in_ns_range"
     },
     {
       "name": "Range.init(_:in:)",
@@ -113573,7 +113727,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/range/init(_:in:)-612lr",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_Range_init_in_string_range"
     },
     {
       "name": "Range.init(_:in:)",
@@ -113591,7 +113746,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/range/init(_:in:)-75xo3",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_Range_init_in_attributed_range"
     },
     {
       "name": "String.Index.init(_:within:)",
@@ -113608,7 +113764,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/string/index/init(_:within:)-379kg",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_String_Index_init_within"
     },
     {
       "name": "AttributedString:AttributedStringProtocol",
@@ -113625,7 +113782,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_conforms_AttributedStringProtocol"
     },
     {
       "name": "AttributedString:AttributedStringAttributeMutation",
@@ -113642,7 +113800,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_conforms_AttributedStringAttributeMutation"
     },
     {
       "name": "AttributedString:CustomStringConvertible",
@@ -113659,7 +113818,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_conforms_CustomStringConvertible"
     },
     {
       "name": "AttributedString:Equatable",
@@ -113676,7 +113836,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_conforms_Equatable"
     },
     {
       "name": "AttributedString:Hashable",
@@ -113693,7 +113854,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_conforms_Hashable"
     },
     {
       "name": "AttributedString:ExpressibleByStringLiteral",
@@ -113710,7 +113872,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_conforms_ExpressibleByStringLiteral"
     },
     {
       "name": "AttributedString:Sendable",
@@ -113727,7 +113890,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_conforms_Sendable"
     },
     {
       "name": "AttributedString:Encodable",
@@ -113744,7 +113908,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_conforms_Encodable"
     },
     {
       "name": "AttributedString:Decodable",
@@ -113761,7 +113926,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_conforms_Decodable"
     },
     {
       "name": "AttributedString:EncodableWithConfiguration",
@@ -113778,7 +113944,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_conforms_EncodableWithConfiguration"
     },
     {
       "name": "AttributedString:DecodableWithConfiguration",
@@ -113795,7 +113962,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_conforms_DecodableWithConfiguration"
     },
     {
       "name": "AttributedSubstring:AttributedStringProtocol",
@@ -113812,7 +113980,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedsubstring",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedSubstring_conforms_AttributedStringProtocol"
     },
     {
       "name": "AttributedSubstring:AttributedStringAttributeMutation",
@@ -113829,7 +113998,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedsubstring",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedSubstring_conforms_AttributedStringAttributeMutation"
     },
     {
       "name": "AttributedSubstring:CustomStringConvertible",
@@ -113846,7 +114016,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedsubstring",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedSubstring_conforms_CustomStringConvertible"
     },
     {
       "name": "AttributedSubstring:Equatable",
@@ -113863,7 +114034,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedsubstring",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedSubstring_conforms_Equatable"
     },
     {
       "name": "AttributedSubstring:Hashable",
@@ -113880,7 +114052,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedsubstring",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedSubstring_conforms_Hashable"
     },
     {
       "name": "AttributedSubstring:Sendable",
@@ -113897,7 +114070,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedsubstring",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedSubstring_conforms_Sendable"
     },
     {
       "name": "AttributeContainer:CustomStringConvertible",
@@ -113914,7 +114088,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributecontainer",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributeContainer_conforms_CustomStringConvertible"
     },
     {
       "name": "AttributeContainer:Equatable",
@@ -113931,7 +114106,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributecontainer",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributeContainer_conforms_Equatable"
     },
     {
       "name": "AttributeContainer:Hashable",
@@ -113948,7 +114124,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributecontainer",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributeContainer_conforms_Hashable"
     },
     {
       "name": "AttributeContainer:Sendable",
@@ -113965,7 +114142,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributecontainer",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributeContainer_conforms_Sendable"
     },
     {
       "name": "AttributeContainer:EncodableWithConfiguration",
@@ -113982,7 +114160,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributecontainer",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributeContainer_conforms_EncodableWithConfiguration"
     },
     {
       "name": "AttributeContainer:DecodableWithConfiguration",
@@ -113999,7 +114178,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributecontainer",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributeContainer_conforms_DecodableWithConfiguration"
     },
     {
       "name": "AttributedString.CharacterView:BidirectionalCollection",
@@ -114016,7 +114196,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/characterview",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_CharacterView_conforms_BidirectionalCollection"
     },
     {
       "name": "AttributedString.CharacterView:RangeReplaceableCollection",
@@ -114033,7 +114214,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/characterview",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_CharacterView_conforms_RangeReplaceableCollection"
     },
     {
       "name": "AttributedString.CharacterView:Sendable",
@@ -114050,7 +114232,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/characterview",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_CharacterView_conforms_Sendable"
     },
     {
       "name": "AttributedString.UnicodeScalarView:BidirectionalCollection",
@@ -114067,7 +114250,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/unicodescalarview",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_UnicodeScalarView_conforms_BidirectionalCollection"
     },
     {
       "name": "AttributedString.UnicodeScalarView:RangeReplaceableCollection",
@@ -114084,7 +114268,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/unicodescalarview",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_UnicodeScalarView_conforms_RangeReplaceableCollection"
     },
     {
       "name": "AttributedString.UnicodeScalarView:Sendable",
@@ -114101,7 +114286,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/unicodescalarview",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_UnicodeScalarView_conforms_Sendable"
     },
     {
       "name": "AttributedString.Runs:BidirectionalCollection",
@@ -114118,7 +114304,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/runs-swift.struct",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_Runs_conforms_BidirectionalCollection"
     },
     {
       "name": "AttributedString.Runs:CustomStringConvertible",
@@ -114135,7 +114322,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/runs-swift.struct",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_Runs_conforms_CustomStringConvertible"
     },
     {
       "name": "AttributedString.Runs:Equatable",
@@ -114152,7 +114340,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/runs-swift.struct",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_Runs_conforms_Equatable"
     },
     {
       "name": "AttributedString.Runs:Sendable",
@@ -114169,7 +114358,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/runs-swift.struct",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_Runs_conforms_Sendable"
     },
     {
       "name": "AttributedString.Runs.Run:CustomStringConvertible",
@@ -114186,7 +114376,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/runs-swift.struct/run",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_Runs_Run_conforms_CustomStringConvertible"
     },
     {
       "name": "AttributedString.Runs.Run:Equatable",
@@ -114203,7 +114394,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/runs-swift.struct/run",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_Runs_Run_conforms_Equatable"
     },
     {
       "name": "AttributedString.Runs.Run:Sendable",
@@ -114220,7 +114412,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/runs-swift.struct/run",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_Runs_Run_conforms_Sendable"
     },
     {
       "name": "AttributedString.Index:Comparable",
@@ -114237,7 +114430,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/index",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_Index_conforms_Comparable"
     },
     {
       "name": "AttributedString.Index:Sendable",
@@ -114254,7 +114448,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/index",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_Index_conforms_Sendable"
     },
     {
       "name": "AttributedString.AttributeMergePolicy:Hashable",
@@ -114271,7 +114466,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/attributemergepolicy",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_AttributeMergePolicy_conforms_Hashable"
     },
     {
       "name": "AttributedString.AttributeMergePolicy:Sendable",
@@ -114288,7 +114484,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/attributemergepolicy",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_AttributeMergePolicy_conforms_Sendable"
     },
     {
       "name": "AttributeScopeCodableConfiguration:Sendable",
@@ -114305,7 +114502,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributescopecodableconfiguration",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributeScopeCodableConfiguration_conforms_Sendable"
     },
     {
       "name": "AttributedString.MarkdownParsingOptions:Sendable",
@@ -114322,7 +114520,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/markdownparsingoptions",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_MarkdownParsingOptions_conforms_Sendable"
     },
     {
       "name": "AttributedString.description",
@@ -114340,7 +114539,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/customstringconvertible/description",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_description"
     },
     {
       "name": "AttributedString.==(_:_:)",
@@ -114358,7 +114558,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_equal"
     },
     {
       "name": "AttributeContainer.description",
@@ -114376,7 +114577,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/customstringconvertible/description",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributeContainer_description"
     },
     {
       "name": "AttributeContainer.==(_:_:)",
@@ -114394,7 +114596,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributeContainer_equal"
     },
     {
       "name": "AttributedString.Runs.description",
@@ -114412,7 +114615,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/customstringconvertible/description",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_Runs_description"
     },
     {
       "name": "AttributedString.Runs.==(_:_:)",
@@ -114430,7 +114634,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_Runs_equal"
     },
     {
       "name": "AttributedString.Runs.Run.description",
@@ -114448,7 +114653,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/customstringconvertible/description",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_Runs_Run_description"
     },
     {
       "name": "AttributedString.Runs.Run.==(_:_:)",
@@ -114466,7 +114672,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_Runs_Run_equal"
     },
     {
       "name": "AttributedString.hash(into:)",
@@ -114484,7 +114691,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/hashable/hash(into:)",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_hash_into"
     },
     {
       "name": "AttributedString.encode(to:configuration:)",
@@ -114502,7 +114710,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/encodablewithconfiguration/encode(to:configuration:)",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_encode_to_configuration"
     },
     {
       "name": "AttributedString.init(from:configuration:)",
@@ -114520,7 +114729,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/decodablewithconfiguration/init(from:configuration:)",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_init_from_configuration"
     },
     {
       "name": "AttributeContainer.hash(into:)",
@@ -114538,7 +114748,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/hashable/hash(into:)",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributeContainer_hash_into"
     },
     {
       "name": "AttributeContainer.encode(to:configuration:)",
@@ -114556,7 +114767,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/encodablewithconfiguration/encode(to:configuration:)",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributeContainer_encode_to_configuration"
     },
     {
       "name": "AttributeContainer.init(from:configuration:)",
@@ -114574,7 +114786,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/decodablewithconfiguration/init(from:configuration:)",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributeContainer_init_from_configuration"
     },
     {
       "name": "AttributedString.encode(to:)",
@@ -114592,7 +114805,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/encodable/encode(to:)",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_encode_to"
     },
     {
       "name": "AttributedString.init(from:)",
@@ -114610,7 +114824,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/decodable/init(from:)",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_init_from"
     },
     {
       "name": "AttributedString.MarkdownParsingOptions.FailurePolicy.returnPartiallyParsedIfPossible",
@@ -114627,7 +114842,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/markdownparsingoptions/failurepolicy-swift.enum/returnpartiallyparsedifpossible",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_MarkdownParsingOptions_FailurePolicy_returnPartiallyParsedIfPossible"
     },
     {
       "name": "AttributedString.MarkdownParsingOptions.FailurePolicy.throwError",
@@ -114644,7 +114860,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/markdownparsingoptions/failurepolicy-swift.enum/throwerror",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_MarkdownParsingOptions_FailurePolicy_throwError"
     },
     {
       "name": "AttributedString.MarkdownParsingOptions.FailurePolicy:Equatable",
@@ -114661,7 +114878,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/markdownparsingoptions/failurepolicy-swift.enum",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_MarkdownParsingOptions_FailurePolicy_conforms_Equatable"
     },
     {
       "name": "AttributedString.MarkdownParsingOptions.FailurePolicy:Hashable",
@@ -114678,7 +114896,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/markdownparsingoptions/failurepolicy-swift.enum",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_MarkdownParsingOptions_FailurePolicy_conforms_Hashable"
     },
     {
       "name": "AttributedString.MarkdownParsingOptions.FailurePolicy:Sendable",
@@ -114695,7 +114914,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/markdownparsingoptions/failurepolicy-swift.enum",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_MarkdownParsingOptions_FailurePolicy_conforms_Sendable"
     },
     {
       "name": "AttributedString.MarkdownParsingOptions.InterpretedSyntax.full",
@@ -114712,7 +114932,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/markdownparsingoptions/interpretedsyntax-swift.enum/full",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_MarkdownParsingOptions_InterpretedSyntax_full"
     },
     {
       "name": "AttributedString.MarkdownParsingOptions.InterpretedSyntax.inlineOnly",
@@ -114729,7 +114950,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/markdownparsingoptions/interpretedsyntax-swift.enum/inlineonly",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_MarkdownParsingOptions_InterpretedSyntax_inlineOnly"
     },
     {
       "name": "AttributedString.MarkdownParsingOptions.InterpretedSyntax.inlineOnlyPreservingWhitespace",
@@ -114746,7 +114968,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/markdownparsingoptions/interpretedsyntax-swift.enum/inlineonlypreservingwhitespace",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_MarkdownParsingOptions_InterpretedSyntax_inlineOnlyPreservingWhitespace"
     },
     {
       "name": "AttributedString.MarkdownParsingOptions.InterpretedSyntax:Equatable",
@@ -114763,7 +114986,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/markdownparsingoptions/interpretedsyntax-swift.enum",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_MarkdownParsingOptions_InterpretedSyntax_conforms_Equatable"
     },
     {
       "name": "AttributedString.MarkdownParsingOptions.InterpretedSyntax:Hashable",
@@ -114780,7 +115004,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/markdownparsingoptions/interpretedsyntax-swift.enum",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_MarkdownParsingOptions_InterpretedSyntax_conforms_Hashable"
     },
     {
       "name": "AttributedString.MarkdownParsingOptions.InterpretedSyntax:Sendable",
@@ -114797,7 +115022,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedstring/markdownparsingoptions/interpretedsyntax-swift.enum",
-      "area": "Foundation/AttributedString"
+      "area": "Foundation/AttributedString",
+      "compileProbe": "Foundation/AttributedString/compile_AttributedString_MarkdownParsingOptions_InterpretedSyntax_conforms_Sendable"
     },
     {
       "name": "UserDefaults:CVarArg",

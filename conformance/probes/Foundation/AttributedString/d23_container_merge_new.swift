@@ -1,0 +1,14 @@
+// SPDX-License-Identifier: Apache-2.0
+import Foundation
+import ProbeKit
+
+func probe_Foundation_AttributedString_d23_container_merge_new(_ r: Recorder) {
+    var value = AttributeContainer.languageIdentifier("en")
+    let other = AttributeContainer.languageIdentifier("fr").replacementIndex(1)
+    let policy: AttributedString.AttributeMergePolicy = .keepNew
+    value.merge(other, mergePolicy: policy)
+    let result = value
+    r.record("language", result.languageIdentifier)
+    r.record("index", result.replacementIndex)
+    r.record("receiver", value.languageIdentifier)
+}

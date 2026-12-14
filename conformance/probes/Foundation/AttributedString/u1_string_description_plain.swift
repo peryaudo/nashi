@@ -1,0 +1,8 @@
+// SPDX-License-Identifier: Apache-2.0
+import Foundation
+import ProbeKit
+
+func probe_Foundation_AttributedString_u1_string_description_plain(_ r: Recorder) {
+    let value = AttributedString("abc")
+    r.record("description", String(describing: value))
+}

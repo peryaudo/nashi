@@ -308,3 +308,10 @@ form is a later area's, and `docs/known-gaps.md` names it.
 
 None yet. Every `U` item and every `d` item is "Not probed" until a golden of this area records
 it; the inputs above are the ones that settle each.
+
+## Holdout coverage
+
+The holdout uses different inputs for construction, text views and edits, attribute reads and
+writes, container operations, run boundaries and equality, searching and index conversions,
+descriptions and hashing, scope filtering, copy on write, and the Objective-C conversions.
+Each behavior also has a public probe.

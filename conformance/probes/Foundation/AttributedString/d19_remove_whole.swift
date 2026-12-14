@@ -1,0 +1,13 @@
+// SPDX-License-Identifier: Apache-2.0
+import Foundation
+import ProbeKit
+
+func probe_Foundation_AttributedString_d19_remove_whole(_ r: Recorder) {
+    var value = AttributedString("abc", attributes: .languageIdentifier("fr"))
+    let inserted = AttributedString("XY", attributes: .replacementIndex(2))
+    let middle = value.index(afterCharacter: value.startIndex)
+    value.removeSubrange(value.startIndex...)
+    r.record("text", String(value.characters))
+    r.record("languages", value.runs.map { $0.languageIdentifier })
+    r.record("indices", value.runs.map { $0.replacementIndex })
+}
