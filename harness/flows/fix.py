@@ -331,9 +331,11 @@ class Item:
                                "Return every Module/Area needing an oracle request in areas. "
                                "In alreadyAnswered, give the earlier numbers of any findings here that you have already answered.\n"
                                + compact(findings) + warning)
-        if given is not None:
-            self.stop_on_answered(authored.get(ALREADY_ANSWERED, []), given)
         answer = work_answer_text(authored)
+        if given is not None:
+            if self.steps.names_holdout(self.wt, answer):
+                self.stuck("the probe author's answer names a holdout probe")
+            self.stop_on_answered(authored.get(ALREADY_ANSWERED, []), given)
         for finding in findings:
             number = len(self.probe_answers) + 1
             original = finding if isinstance(finding, str) else compact(finding)

@@ -310,6 +310,12 @@ class Driver:
                 text = line.rstrip("\r\n")
                 dst.write(held.safe(text) + line[len(text):])
 
+    def names_holdout(self, directory, text):
+        try:
+            return bool(HoldoutNames(ROOT / directory).named(text))
+        except (OSError, SystemExit) as error:
+            raise Stuck("could not check the probe author's answer for holdout names") from error
+
     def keep_signature(self, judge, signature):
         """Pair the validated check-signature.md v1 answer with the report that produced it."""
         report = self.step_output(judge).with_suffix(".judge.out")

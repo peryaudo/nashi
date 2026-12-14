@@ -24,6 +24,9 @@ class Steps:
     def branch_changes(self, directory, paths):
         return False
 
+    def names_holdout(self, directory, text):
+        return False
+
     def parallel(self, *tasks):
         return [task() for task in tasks]
 

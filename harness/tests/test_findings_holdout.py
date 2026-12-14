@@ -22,11 +22,14 @@ in the scratch worktree, whose branch starts from a commit of main, and that scr
 import json
 import os
 import re
+import runpy
 import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
+from pathlib import Path
+from unittest.mock import patch
 
 from flow_steps import Steps
 
@@ -267,6 +270,32 @@ class WorkflowsKeepHoldoutNamesFromTheImplementerTest(Scratch):
                 review = [p for p in prompts(out, "nashi-implementer") if "must-fix review findings" in p]
                 self.assertEqual(len(review), 1)
                 self.assertEqual(json.loads(review[0].split("\n")[1]), [FINDINGS[1]])
+
+    def test_author_cannot_quote_held_review_text_in_a_later_handoff(self):
+        check = runpy.run_path(os.path.join(HARNESS, "run-flow"))["Driver"].names_holdout
+
+        class QuotingSteps(ReviewSteps):
+            names_holdout = check
+
+            def answer(self, role, prompt):
+                if role == "nashi-implementer" and self.reviews == 1:
+                    return dict(summary="Committed", probeFindings=["Missing public coverage"])
+                if role == "nashi-probe-author" and "Earlier probe findings and your answers:" in prompt:
+                    return dict(summary="Same as finding 1", alreadyAnswered=[1],
+                                probeFindings=[FINDINGS[0]["problem"]])
+                return super().answer(role, prompt)
+
+        steps = QuotingSteps(os.path.join(WORKFLOWS, "fix.py"),
+                             dict(root=self.root, findings=FINDINGS[:2], unwritten=False))
+        with patch.dict(check.__globals__, ROOT=Path(self.root)):
+            out = steps.run(FIX_ARGS)
+        self.assertEqual(out["result"]["status"], "stuck")
+        self.assertEqual(out["result"]["reason"], "the probe author's answer names a holdout probe")
+        first_author, second_author = prompts(out, "nashi-probe-author")
+        self.assertIn(FINDINGS[0]["problem"], first_author)
+        self.assertIn(FINDINGS[0]["problem"], second_author)
+        self.assertEqual(len(prompts(out, "nashi-implementer")), 2)
+        self.assert_no_leak(out)
 
     def test_a_code_finding_naming_a_public_probe_a_holdout_file_shares_its_name_with_reaches_the_implementer(self):
         twin = {"file": "Sources/Foundation/NSSet.swift", "line": 4, "problem": "fails the public probe %s" % TWIN, "mustFix": True, "where": "code"}

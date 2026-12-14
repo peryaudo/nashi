@@ -29,6 +29,9 @@ findings. The [item result](item-result.md) defines when this stops the
 flow. The tasks carry the exchanges regardless of session continuity.
 Each reviewer starts fresh and receives its previous findings and the
 implementer's following summary and probe findings, when available.
+Before an author's answer enters implementer history, the driver checks
+the formatted answer with the same holdout-name matcher used for review
+findings. A match stops the item with a diagnostic that omits the answer.
 
 Exit 0 supplies an answer. Exit 1 reports no answer and exit 2 reports
 bad arguments. Exit 143 reports a stopped session. Exit 75 means every session in the configured batch hit
