@@ -446,25 +446,16 @@ can acquire it first. The simulator golden records `returned` followed by
   runtime with the Swift names `URLCredential` and `URLProtectionSpace`. Their identity,
   equality and `NSStringFromClass` records match. The area judge passes
   `e_copy_credential_class` and `e_copy_space_class`, which record those three values.
-- 2026-12-14 `Foundation/URLCredential`: Simulator runs disagreed on three
-  keyed XML captures, for a failure response alone, a response with a proposed
-  credential and error, and an error with two user-info entries. Those captures
-  remain quarantined. The simulator accepts the recording coder and encodes a
-  mutable dictionary under the challenge key. The nested HTTP traces also
-  varied between runs, so Nashi stores the response under the observed
-  `response` key using the response's existing secure coding. The stable
-  two-entry error trace supplies the traversal of the error's paired
-  dictionaries. See U-R1–U-R3 in `docs/spec/Foundation/URLCredential.md`.
-
-
-- 2026-12-14 `Foundation/URLCredential`: The public judge reported 261 of 293
-  passing and five quarantined. All challenge archive and restore cases with
-  goldens passed. The four root recorder comparisons fail on the concrete
-  mutable-dictionary class name, and the fifteen nested recorder comparisons
-  fail on trace length. The nested recorders call each dictionary or scalar
-  object's own `encode(with:)`, so these comparisons include the platforms'
-  collection and scalar coding behavior. The eight Security and reflected-name
-  failures listed above account for the other failures.
+- 2026-12-14 `Foundation/URLCredential`: The simulator accepts the recording
+  coder and encodes a dictionary under the challenge key. The root recorders
+  establish the `response` field for the two HTTP cases. Full XML or payload
+  records for those cases, a plain response, and multiple user-info entries
+  varied across oracle runs. The unstable probes were discarded. Nashi uses
+  the response object's secure coding and sorts multi-entry user info by
+  source key before assigning paired slots. See U-R1–U-R3 and “Not probed”
+  in `docs/spec/Foundation/URLCredential.md`. The target area judge reported
+  280 of 288 public probes passing. The eight failures are the Security and
+  Swift reflection differences listed above.
 
 ## ObjC runtime (`ThirdParty/objc4`, the ELF port)
 

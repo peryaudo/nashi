@@ -536,25 +536,35 @@ Probe IDs below are relative to `Foundation/URLCredential`.
   string, and both halves of the nested empty user info share their zero count
   (`a_capture_xml_challenge_error_single_underlying_error`).
 
-- U-R1–U-R2. The simulator accepts the recording coder. Each of the four
-  original `a_record_root_calls_challenge_*` goldens records one object call under
-  `__nsurlauthenticationchallenge_proto_plist`, with a mutable dictionary.
-  The response adds `response` to the root dictionary, and a proposed credential
-  and error add `proposed` and `error`. The root recorder sorts the dictionary
-  keys, so this observation establishes membership. The original two-string nested
-  trace traverses version, space, count, error and kind, and each side of the
-  error's paired dictionaries traverses count, slot 0 and slot 1
-  (from the first oracle run of the since-discarded trace). Nashi assigns the slots
-  in sorted user-info key order because the trace records the lengths of the
-  keys and values but leaves the mapping to individual slots unresolved.
+- U-R1–U-R2. The four `a_record_root_calls_challenge_*` goldens record a
+  single `encodeObject:forKey:` call under
+  `__nsurlauthenticationchallenge_proto_plist`, with a dictionary. The HTTP
+  cases add the `response` field. The case with a credential and error also
+  includes `proposed` and `error`. The recorder sorts each root dictionary's
+  keys. The stable `a_record_calls_challenge_*` goldens record payload values
+  directly, including source keys and tags for paired slots.
+- U-R3. The plain-response round trip restores URL
+  `https://slot.example.com/auth`, MIME type `text/plain`, text encoding
+  `utf-8`, content length 17 and nil sender
+  (`a_restore_challenge_plain_response`). The HTTP and two-string error
+  round trips continue to restore their recorded fields
+  (`a_restore_challenge_response_only`, `a_restore_challenge_all_members`,
+  `a_restore_challenge_error_user_info_two_strings`).
 
 ## Not probed
 
-- A stable archive layout for the two HTTP cases, the plain response payload, and
-  the exact slot assignments for a multi-entry error remains unavailable. The oracle
-  runs disagreed on the full captures or payload records for those cases, and the
-  unstable probes were discarded. The HTTP root calls and secure round trips still
-  observe the response field and the restored fields, respectively.
+- The value kind, fields and traversal under `response` for HTTP 401 alone,
+  HTTP 401 with a proposed credential and error, and a plain URL response.
+  Oracle runs of the full captures or direct payload recorders disagreed.
+  A probe would need to report stable parts of the response payload
+  individually. Nashi stores the response object under the observed key
+  through its existing secure coding.
+- Exact slot assignment for multiple error user-info entries. The discarded
+  mixed string and integer payload trace had no golden. To settle the rule,
+  record each source key and paired value tag separately and any ordering
+  constraints the traces share. Nashi assigns slots in sorted source-key
+  order, and traverses the count before indexed entries as in the stable
+  single-entry captures.
 - Decoding a challenge with a URL or underlying error in user info. Restore
   the two captured archives and record the value type and absolute URL or
   nested error domain, code and user info. A nested error with nonempty user
