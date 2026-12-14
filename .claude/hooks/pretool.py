@@ -530,7 +530,7 @@ def directory_base(path):
     while True:
         match path:
             case ast.Constant(value=str() as value) if HARNESS_DIRECTORY.fullmatch(value):
-                return value.rstrip("/") + "/"
+                return value.rstrip("/")
             case ast.BinOp(left=base, op=ast.Add() | ast.Div()):
                 path = base
             case ast.Call(args=[base, *_], func=(
@@ -579,14 +579,15 @@ def write_operands(call):
 
 
 def mask_python_reads(source, legacy_write):
-    """Blank only proven read operands, leaving other occurrences of the path visible."""
+    """Mask literal reads and collect Python write operands and their protected directory bases."""
     try:
         tree = ast.parse(source)
     except (SyntaxError, ValueError, RecursionError):
-        return (source if legacy_write else ""), []
+        return (source if legacy_write else ""), [], []
     data = bytearray(source, "utf-8")
     offsets = [0, *(m.end() for m in re.finditer(rb"\r\n?|\n", data))]
     paths = []
+    directories = []
     for call in ast.walk(tree):
         if not isinstance(call, ast.Call):
             continue
@@ -599,12 +600,12 @@ def mask_python_reads(source, legacy_write):
             for operand in write_operands(call):
                 directory = directory_base(operand)
                 if directory:
-                    paths.append(directory)
+                    directories.append(directory)
                 elif not legacy_write:
                     segment = ast.get_source_segment(source, operand)
                     if segment is not None:
                         paths.extend(word.rstrip("/") or "/" for word in re.findall(r"[\w./-]+", segment))
-    return (data.decode("utf-8") if legacy_write else ""), paths
+    return (data.decode("utf-8") if legacy_write else ""), paths, directories
 
 
 def inline_writes(prog, args, harness_rule):
@@ -613,12 +614,13 @@ def inline_writes(prog, args, harness_rule):
             _, command = getopt.getopt(args, "af:o:pvqV", ["append", "format=", "output=", "portability",
                                                           "verbose", "quiet", "version", "help"])
         except getopt.GetoptError:
-            return []
+            return [], []
         start, prog = program(command)
         args = command[start + 1:]
     if prog not in {"python", "python3", "node", "perl", "ruby"}:
-        return []
+        return [], []
     paths = []
+    directories = []
     for flag, source in zip(args, args[1:]):
         if flag not in {"-c", "-e"}:
             continue
@@ -626,18 +628,18 @@ def inline_writes(prog, args, harness_rule):
         legacy_write = bool(INLINE_WRITES.search(source))
         if legacy_write or (python and PYTHON_FILE_CALLS.search(source)):
             if python:
-                source, directories = mask_python_reads(source, legacy_write)
-                paths.extend(directories)
+                source, operands, directory_operands = mask_python_reads(source, legacy_write)
+                paths.extend(operands)
+                directories.extend(directory_operands)
             words = re.findall(r"[\w./-]+", source)
-            # Only AST-derived directory operands mark writes below the directory.
             if python:
                 words = [word.rstrip("/") or "/" for word in words]
             paths.extend(words)
-    return paths
+    return paths, directories
 
 
 def paths_written(words, start, cwd, deleting_counts, harness_rule=False):
-    """Paths that the simple command modifies, by a conservative reading of its arguments."""
+    """Return candidate write paths and protected directory bases from Python write operands."""
     prog = os.path.basename(words[start]) if start < len(words) else ""
     args = words[start + 1:]
     out = []
@@ -665,8 +667,9 @@ def paths_written(words, start, cwd, deleting_counts, harness_rule=False):
         if a in {"-o", "-O", "--output", "--out", "--output-document"}:
             out.append(args[i + 1])
     out += [a.split("=", 1)[1] for a in args if re.match(r"^--(output|out|output-document)=.", a)]
-    out += inline_writes(prog, args, harness_rule)
-    return [os.path.join(cwd, p) for p in out]
+    inline_paths, directories = inline_writes(prog, args, harness_rule)
+    return ([os.path.join(cwd, p) for p in out + inline_paths],
+            [os.path.join(cwd, p) for p in directories])
 
 
 def planner_may_write(path):
@@ -676,15 +679,18 @@ def planner_may_write(path):
 
 def check_bash_writes(words, start, cwd, role, write_rules):
     if role == PLANNER:
-        for path in paths_written(words, start, cwd, True):
+        paths, _ = paths_written(words, start, cwd, True)
+        for path in paths:
             if rel(path, cwd) not in PLANNER_DISCARD and not planner_may_write(path):
                 deny(PLANNER_MESSAGE)
     for deleting_counts, pattern, message in write_rules:
         if pattern is None:
             continue
-        for path in paths_written(words, start, cwd, deleting_counts, harness_rule=pattern is HARNESS_PROTECTED):
+        paths, directories = paths_written(words, start, cwd, deleting_counts,
+                                           harness_rule=pattern is HARNESS_PROTECTED)
+        for path, suffix in [(p, "") for p in paths] + [(p, "/") for p in directories]:
             r = rel(path, cwd)
-            subject = r + "/" if pattern is HARNESS_PROTECTED and path.endswith("/") else r
+            subject = r + suffix
             if not os.path.isabs(r) and pattern.search(subject) and not (pattern is HARNESS_PROTECTED and slug_of(path, cwd).startswith("harness_")):
                 deny(message)
 

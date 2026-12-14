@@ -548,6 +548,10 @@ def python_read_cases():
             for snippet, reason in cases
         ]
         commands.extend(substitution_cases)
+        commands.append((shlex.join([
+            "node", "-e",
+            r'const fs=require("fs"); for (const f of fs.readdirSync("tools/")) process.stdout.write(f+"\n")',
+        ]), ""))
         commands.extend((shlex.join(["python3", "-c", snippet]), "") for snippet in (
             'import shutil; print(shutil.which("tools/check"))',
             'import os, subprocess; os.mkdir("/tmp/o"); subprocess.run(["tools/check"])',
