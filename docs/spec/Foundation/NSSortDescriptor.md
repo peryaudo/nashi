@@ -270,20 +270,31 @@ ended, the precondition it shows, and the probes that bound it are recorded.
   Bounding probes: the decoded properties read before evaluation; comparison and sorting after
   `allowEvaluation()`, each in its own probe.
 
+## Probes awaiting oracle observation
+
+- `secure_archive_field_forms` inspects a secure archive of a descending `"name"`
+  descriptor with `caseInsensitiveCompare:`. It records the descriptor's field names,
+  their property-list forms, and the strings in the object table.
+- `evaluation_secure_reversed_before_allow` compares two numbers after reversing a
+  securely decoded descriptor, before enabling evaluation. Its outcome distinguishes
+  a preserved evaluation restriction from an immediately usable reverse.
+  `evaluation_secure_reversed_after_allow` enables evaluation on the reversed
+  descriptor and records the comparison result. `evaluation_secure_reversed_properties`
+  reads the reversed descriptor's key, direction and selector before evaluation.
+- The `compare_comparator_nil_ascending`, `compare_comparator_nil_descending`,
+  `compare_comparator_null_ascending` and `compare_comparator_null_descending` probes
+  compare an absent optional property or an explicit `NSNull` with a string. Each
+  records the comparison result and the kinds of arguments received by the block.
+  The block puts the string first, so the comparison distinguishes its order from
+  a missing-first comparison that bypasses it.
+
 ## Not probed
 
 The deprecated `init(_:)` without the `NSObject` constraint has compile-only coverage.
 
 Additional observations would settle the following cases.
 
-- Keyed archive field names and representations, by decoding an oracle-produced archive
-  with a recording keyed coder or inspecting its property-list fields.
-- Reversal of a securely decoded descriptor before evaluation is enabled, and the
-  description marker before and after enabling it. The implementation preserves the
-  evaluation restriction when reversing.
-- A comparator descriptor given a nil property or NSNull, with a block that records
-  whether it received an argument for the missing value. The implementation orders missing
-  values before present values in forward order before invoking the comparator.
+- The description marker on the reversed descriptor before and after enabling evaluation.
 - Localized string collation in a nondefault locale and with width variants, canonically
   equivalent strings, punctuation, and equal numeric runs of different lengths.
 - Conversion of explicitly chosen Swift string comparators, including the lexical and localized
