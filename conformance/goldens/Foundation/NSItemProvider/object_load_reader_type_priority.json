@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSItemProvider/object_load_reader_type_priority",
+  "records": [
+    {
+      "key": "callback_received",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "reader_type_identifier",
+      "kind": "value",
+      "value": "public.image"
+    },
+    {
+      "key": "reader_payload",
+      "kind": "value",
+      "value": [1, 2, 3]
+    },
+    {
+      "key": "error_domain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "error_code",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1eb1f587599aa56eab12f2701c455f1cd2b7617cdf249dbf9f5476a3385f6b69"
+}
