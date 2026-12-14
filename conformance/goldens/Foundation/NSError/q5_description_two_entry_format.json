@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSError/q5_description_two_entry_format",
+  "records": [
+    {
+      "key": "matches_either_entry_order",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8a68fb17774f93036fcd84fc79099743656c9e18d78860aff75c14fdb1bfc8d2"
+}
