@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSPredicate/expression_string_selector_availability",
+  "records": [
+    {
+      "key": "hasPrefix:",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hasSuffix:",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "uppercaseString",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "lowercaseString",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ee1dab2c3ef9755c0480546b5973f0fadb0c09cc4ffa727dce276c82532d7eda"
+}
