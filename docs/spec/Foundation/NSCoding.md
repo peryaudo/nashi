@@ -767,6 +767,11 @@ fact of the compiler, not of the pages, and the compiler decides what source can
   Observed in `o1_classes_set_form`, `o1_shared_string_identity`, `o1_shared_string_objects`. Both
   references are identical and mutable. The set-of-classes overload also preserves identity. Five
   objects include only one top-level string, $null.
+- `o1_secure_shared_array` and `o1_secure_shared_uuid` encode the same
+  object under two top-level keys with secure coding required. The reader
+  requires secure coding for both reads and uses the same allowed classes
+  each time. The probes record payload and error after each read, and
+  compare the identity of both results when both decode successfully.
 - O2. A root `NSMutableArray` holding two distinct `NSMutableString`s of equal contents: whether
   the decoded elements are `===` (whether the archiver merges equal objects), and the count of
   string elements of `$objects`.
@@ -1538,9 +1543,14 @@ and in Y18 also `init(coder:)` ([Cg]).
   class cases above, these observations support checking that the class
   declares secure coding itself, regardless of the archive's class-name
   mapping or superclass list. Nashi applies this check to the resolved
-  class along with the allowed-class and true-value checks. Built-in
-  concrete classes that support secure archives declare that support
-  on the class itself.
+  class along with the allowed-class and true-value checks.
+
+  `y15_secure_decimal_number`, `y15_secure_mutable_ordered_set` and
+  `y15_secure_mutable_attributed_string` require secure coding on both
+  write and read. They record which stage reports an error, whether the
+  result belongs to the requested subclass, and its payload. The allowed
+  lists include the corresponding base class, so returning a base object
+  is distinguishable from returning the subclass or failing the read.
 
   `y15_string_inherited_character_plain` and
   `y15_string_inherited_character_mapped` archive a leaf string subclass
