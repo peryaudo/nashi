@@ -285,17 +285,28 @@ English (`environment_language`).
   positive boundary formats as “999,999,999,999,999 KB”. Its negative
   counterpart formats as “17,014,398,509,481,984 KB”.
 
+## Awaiting the oracle
+
+These public probes have no golden yet, so the behavior they observe is not established.
+
+- U33, a count style that no case names. `unknown_style_four`, `unknown_style_negative`,
+  `unknown_style_max` and `unknown_style_class_method` format counts that decimal and binary
+  radices write differently (1000, 1023, 1024, 1_000_000).
+- U34, a mask with only unnamed bits, or only part of `useYBOrHigher`. `mask_unknown_bit*`
+  (bit 20, alone and with `useMB`) and `mask_partial_yb_*` (bit 8, bit 9, and bit 9 with
+  `useKB`) format counts from 1 to `Int64.max`; the `*_zero` probes record zero with the word
+  form on and off.
+- U35, nonadaptive precision below one of the smallest permitted unit. `nonadaptive_below_*`
+  format such counts in KB (padded and not), MB and binary GB.
+- U36, coders. `coder_encode_unkeyed` and `coder_decode_unkeyed` record what a formatter
+  sends to and asks of an unkeyed recording coder. `coder_encode_keyed_default` and
+  `coder_encode_keyed_changed` record the keys, types and scalar values the formatter writes,
+  `coder_decode_keyed_empty` the keys it reads when the coder holds none, and `archive_keys`
+  the class names and keys in an `NSKeyedArchiver` archive. These are the facts Apple-archive
+  interoperability rests on; decoding an archive produced by Apple Foundation is not probed.
+
 ## Not probed
 
-- Coding with an unkeyed coder or interoperability with keyed archives written by Apple
-  Foundation. Try a round trip through an unkeyed coder and decoding a keyed archive
-  produced by the simulator with default and nondefault settings.
-
-- Formatting when the mask contains only unknown bits, or only some bits of
-  `.useYBOrHigher`. Try 0 bytes and 1 TB with masks `1 << 20` and `1 << 9`.
-- Formatting with an unknown count style, such as 1000 bytes with raw style 4.
-- Nonadaptive fractional precision below the smallest permitted unit. Try 123 bytes
-  with `.useKB` and `zeroPadsFractionDigits` enabled.
 - Number formatting and unit labels in other locales. The class page [C] lists no locale
   setting, and a probe may not depend on or change the host's defaults (R20), so output is
   observed only in the recorded English (`environment_language`).
