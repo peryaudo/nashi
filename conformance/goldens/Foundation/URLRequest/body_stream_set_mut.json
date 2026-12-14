@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/body_stream_set_mut",
+  "records": [
+    {
+      "key": "sameStream",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "27ff130df149487cd2138eeb5435a6b04067e7558749ef344a812b3708f5f7ee"
+}

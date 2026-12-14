@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/body_stream_default_ns",
+  "records": [
+    {
+      "key": "hasStream",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0d72d21c28aa0028295e2712c9bb05dd2e398ff3f3662638bd358982cc987737"
+}
