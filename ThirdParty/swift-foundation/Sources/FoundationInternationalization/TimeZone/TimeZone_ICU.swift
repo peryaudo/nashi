@@ -324,16 +324,19 @@ final class _TimeZoneICU: _TimeZoneProtocol, Sendable {
             case .shortGeneric:
                 return Self.timeZoneDisplayName(for: c, timeZoneName: identifier, localeName: locID, isShort: true, isGeneric: true, isDaylight: false)
             default:
-                let standard = Self.timeZoneDisplayName(for: c, timeZoneName: identifier, localeName: locID, isShort: false, isGeneric: false, isDaylight: false)
-                // A seasonal zone whose standard name is Greenwich Mean Time uses the short GMT form.
-                let gmt = _TimeZoneGMTICU(identifier: "GMT")!
-                if standard == gmt.localizedName(for: .standard, locale: locale) {
-                    let short = Self.timeZoneDisplayName(for: c, timeZoneName: identifier, localeName: locID, isShort: true, isGeneric: false, isDaylight: false)
-                    let daylight = Self.timeZoneDisplayName(for: c, timeZoneName: identifier, localeName: locID, isShort: true, isGeneric: false, isDaylight: true)
-                    if short != daylight { return short }
-                }
-                return standard
+                return Self.timeZoneDisplayName(for: c, timeZoneName: identifier, localeName: locID, isShort: Self.usesShortStandardName(identifier), isGeneric: false, isDaylight: false)
             }
+        }
+    }
+
+    private static func usesShortStandardName(_ identifier: String) -> Bool {
+        // See the Greenwich standard names in docs/spec/Foundation/TimeZone.md (U45).
+        switch identifier {
+        case "Europe/London", "Europe/Belfast", "GB", "Europe/Dublin", "Eire",
+             "Europe/Guernsey", "Europe/Isle_of_Man", "Europe/Jersey":
+            return true
+        default:
+            return false
         }
     }
 

@@ -669,3 +669,11 @@ nonzero fixed offsets retain their numeric GMT description, as recorded by
 `Foundation/DateComponents/description_fixed_offset_and_named_zone`.
 
 File changed: `Sources/FoundationEssentials/Calendar/DateComponents.swift`.
+
+### `greenwich-standard-zone-names`
+
+Use the short standard name for the UK and Irish identifiers and aliases
+recorded in `Foundation/TimeZone/names_greenwich_standard_zones`. Keep ICU's
+long standard name for other zones outside the US English name table.
+
+File changed: `Sources/FoundationInternationalization/TimeZone/TimeZone_ICU.swift`.

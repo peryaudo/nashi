@@ -375,6 +375,10 @@ explicitly; no probe depends on the default locale (PROMPT.md §7.1). The oracle
   already set to the UTC identifier and repeat in the opposite direction, then
   read `calendar.timeZone.description` after each assignment.
 
+- C6. For the U45 zones other than London, compare `.standard` and
+  `.shortStandard` in `de_DE`, `ar_EG` and `en_US_POSIX`. Compare both styles
+  in `es_ES` for all U45 zones.
+
 ## Ended the process
 
 Source: the oracle run `001797200144790-1988b3ed` of this area. One public probe ended the oracle
@@ -531,6 +535,15 @@ Only what the cited goldens record (R70); everything else is open above.
   `timeZone` field with the same zone text
   (`datecomponents_description_zero_offset_calendar`).
 
+- U45. In `names_greenwich_standard_zones`, the standard and short standard names
+  agree for London, Belfast, GB, Dublin, Eire, Guernsey, Isle of Man, and Jersey:
+  `GMT` in British English, Japanese, and nil locale, and `UTC` in French.
+  Troll gives the full localized Greenwich Mean Time name in British English,
+  French, and Japanese, and gives `GMT` with nil locale. The US English Troll row
+  in `names_en_us_antarctica_arctic_atlantic` also gives `Greenwich Mean Time`.
+- U46. Both revised switches compile (`compile_switch_NameStyle_without_default`
+  and `compile_switch_NameStyle_unknown_default`).
+
 ## On the target
 
 - The vendored `TimeZone` uses the oracle's whole ordered identifier list and complete
@@ -548,11 +561,11 @@ Only what the cited goldens record (R70); everything else is open above.
 - Nashi declares `NSTimeZone.NameStyle` as an alias of the vendored enum, so both names
   reach the same type. It uses a raw-value representation to preserve unknown cases.
 - The target's default locale is `en_001`. For this default, time-zone abbreviations use
-  the American English short names matching the oracle's pinned locale. In the named-zone
-  standard style, a seasonal zone whose ICU long standard name is Greenwich Mean Time
-  uses the short localized name. The London goldens show this in `names_ar_eg_posix`,
-  `names_en_gb_ja_jp`, and `names_fr_fr_de_de`. Those goldens show it for London only; U45 is
-  open for the other zones.
+  the American English short names matching the oracle's pinned locale. The
+  named-zone fallback uses the ICU short standard name for the UK and Irish
+  identifiers and aliases observed in U45. The London goldens also show this in
+  `names_ar_eg_posix`, `names_en_gb_ja_jp`, and `names_fr_fr_de_de`. Other named
+  zones use the ICU long standard name when no recorded US English row applies.
 - Calendar descriptions use the stored time zone's description, including in
   DateComponents (U42, U44). On the target, assigning an equal zone to a Calendar
   leaves its stored representation in place. A probe that sets the process default zone
