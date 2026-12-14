@@ -1160,3 +1160,9 @@ M0 was recorded complete on 2026-11-23 (cycle 1): `make build` and `make check` 
 - Rejected: reading the sealed answer or the landing report to name the probe in the goal (the planner's files are open to implementers); telling the String implementer in the goal to pass every public probe of the area (it contradicts the text rule for the differences that never passed anywhere); letting the author's explanation alone send the run on to another Land (the same failure, 50 minutes each time).
 - Also read in this turn: the `slow-Land` alarm for `harness_monitor-role@1797265473.666` is the pattern of ADR-0207 (two comparables, one of 39 s).
 - Not verified: nothing was run; that the author chose "already covered" is inferred from the flow's code and the 42 seconds, not from its answer.
+
+## ADR-0210 — `PROMPT.md` names the role `nashi-harness-monitor` and the harness's watch of itself
+
+- Purpose: the rules list every role and how the loop runs it, now that ADR-0204's role landed (source: `harness/monitor-role`, landed 2026-12-14 08:49 as b0c9d5c495; ADR-0204 (E) leaves these rows to the supervisor, §2.4.5).
+- 2026-12-14 (supervisor). Added to the table of roles in §3 a row for `nashi-harness-monitor` (Fable 5.2, the human's choice), and to the flow of §4 a bullet "Harness monitor" after the planner's: the dispatcher's mechanical watch at every tick, the monitor woken densely after a harness item lands, at once on an alarm and sparsely otherwise, reading records and asking the planner through `tools/dispatch plan --from harness-monitor`, and no automatic revert.
+- Verified: `tools/lint-integrity` and `tools/claudemd-check` exit 0 with the change. Not verified: the waking of the monitor (`harness/monitor-schedule`) has not landed; the bullet describes ADR-0204's design.
