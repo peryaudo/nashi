@@ -331,9 +331,8 @@ English (`environment_language`).
 
 ## Ended the process
 
-Each case below ended the oracle host's process (`nashi-probe-author.md` R64) with an
-`NSInvalidArgumentException` whose reason is that the formatter needs a keyed archiver. The
-probe was removed. Precondition for both: the coder's `allowsKeyedCoding` is true.
+Each case below ended the simulator process. Both operations require a coder whose
+`allowsKeyedCoding` is true.
 
 - `encode(with:)` on a `ByteCountFormatter` with `countStyle` `.binary`, `allowedUnits`
   `.useMB` and `isAdaptive` false, given an `NSCoder` subclass whose `allowsKeyedCoding` is
