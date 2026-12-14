@@ -1,1 +1,5 @@
 Foundation/URLResponse/plain_secure_coding_fixture_capture oracle: 3 runs did not agree
+Foundation/NSAttributedString/w16_key_order_immutable_forward oracle: 3 runs did not agree
+Foundation/NSAttributedString/w16_key_order_immutable_reverse oracle: 3 runs did not agree
+Foundation/NSAttributedString/w16_key_order_mutable_forward oracle: 3 runs did not agree
+Foundation/NSAttributedString/w16_key_order_mutable_reverse oracle: 3 runs did not agree
