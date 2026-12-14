@@ -861,6 +861,17 @@ present, is recorded whole as a list of bytes (its size is bounded by the run co
   with the instance method `setClassName(_:for:)` where a name of the probe's class would appear
   in a recorded archive, as [NSC] does.
 
+### Probe coverage
+
+- W3's ordered object tables also cover W8 for both concrete inputs. The tables record the
+  class dictionaries alongside the objects that reference them.
+- W12 records ordinary and secure reconstruction separately from archive layout. W13 separates the
+  implicit and explicit allowlists so an unsuccessful read in one case cannot hide the other.
+  W14 likewise separates the secure write and both read modes.
+- The archiving probes in the holdout set cover the same W behaviors as the public set,
+  varying text, run lengths, attribute keys, or payloads where the behavior allows it.
+  The empty string and the secure-coding class properties have fixed inputs.
+
 ### Linux results
 
 None yet for the W items.
@@ -938,8 +949,8 @@ What the probe files of the area hold; nothing here is a statement about Apple's
   column "Ends the process (documented)" have no probe: the pages say each raises, and a probe
   of one would only end the host's process; the inputs `NSNotFound` and an overflowing range
   have none either.
-- The holdout, in `conformance/holdout/Foundation/NSAttributedString/`, holds 82 probes (20.3% of
-  403): 14 compile probes that reach a declaration in another form than its public compile
+- Before the archiving additions, the holdout in `conformance/holdout/Foundation/NSAttributedString/`
+  held 82 probes (20.3% of 403): 14 compile probes that reach a declaration in another form than its public compile
   probe (a direct call in place of a function reference), and 68 probes of the groups C (4),
   S (2), A (4), L (3), E (5), Q (2), M (13), K (1), O (1) and U (33). Each holdout probe has a
   public probe that observes the same case of the same item with other inputs
