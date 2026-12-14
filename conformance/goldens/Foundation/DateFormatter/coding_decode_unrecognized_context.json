@@ -30,9 +30,29 @@
       "key": "max.rawValue",
       "kind": "value",
       "value": 1
+    },
+    {
+      "key": "aboveUInt16.initialized",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "aboveUInt16.rawValue",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "aboveUInt32.initialized",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "aboveUInt32.rawValue",
+      "kind": "value",
+      "value": 2
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "6293e86c7b6a383610459ba8ea64de45b66106077346c9ae88b462d541e480d6"
+  "source_sha256": "7c5774603c201fc62b41fbfc33cc1a7565451d32d85a2e210e883fbc4ac27b3e"
 }
