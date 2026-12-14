@@ -1243,6 +1243,8 @@ quarantined under PROMPT.md §7.2, not re-read here.
   itself.
 - Z8 (`z8_`): the element is the null object itself; writing gives `[null]`.
 - Z9 (`z9_null_value_forkey`): looking up the key `x` completes and returns an NSNull value.
+- Z9 (`z9_null_value_forkey_description`): looking up `description` also returns a non-nil
+  NSNull value. Casting the result to `String` gives `nil`.
 - X1 (`x1_`): 3; `a, b, c` when sorting with the `NSString.compare(_:)` selector
   (`x1_sorted_allobjects`); 4.
 - X2 (`x2_`): 1.
@@ -1309,6 +1311,9 @@ Where the three kinds of case of §7.6 step 4 lie for each symbol; the item name
 ## Not probed
 
 Each case is left unobserved on purpose; the inputs that would settle it are named.
+
+- Z9 beyond the recorded keys. NSNull uses the same null result for other key lookups.
+  Looking up `debugDescription` would test another inherited accessor.
 
 - N1. The exceptions the sources document: `init(set:copyItems: true)` with a member that does
   not adopt `NSCopying` (D12); changing a set while an enumerator or a `for`-`in` loop runs
@@ -1564,18 +1569,12 @@ What the probe files of the area hold; nothing here is a statement about Apple's
 
 Not a statement about Apple's behavior.
 
-- The area is a baseline area; nothing under `Sources/` is written for it. `Foundation/NSSetCarrier`
-  implements `NSNull`, the three set classes and the bridge to `Set` from this memo and the
-  public probes; `Foundation/CodingMembers` and `Foundation/KVC` carry the coding and key-value
-  members; `Foundation/NSSetListing` lists the area in `conformance/TARGET_AREAS.txt` and is
-  judged by the goldens of these probes.
-- `Foundation/NSSet` has no `TARGET_AREAS.txt` line until `Foundation/NSSetListing` adds it,
-  so `make conform FILTER=Foundation/NSSet` runs the probes against the
-  toolchain's Foundation and says nothing about the sets under `Sources/` (four of the five `n12_`
-  probes, all but `n12_isequal_removes_member_short`, and most `a2_` orders after removals fail
-  there; `n12_isequal_removes_member` and `n12_isequal_reads_count` end the process, by Swift's
-  exclusive-access check). Only the target test program `SetTests` confirms the N12 counts and orders until
-  the area is listed by `Foundation/NSSetListing`.
+- `Sources/Foundation/Set/` contains the three set classes, `NSNull`, and the bridge to Swift
+  `Set`. The coding and key-value members share Foundation's collection infrastructure.
+- The `Foundation/NSSet` entry in `conformance/TARGET_AREAS.txt` makes
+  `make conform FILTER=Foundation/NSSet` judge the Nashi target against the public goldens.
+  `z8_json_null` and `z8_json_write_null` require the separate `Foundation/JSONSerialization`
+  implementation before they can compile on the target.
 - The one-character answers of T2 are a table recorded whole; hold them as the goldens give them.
   For strings of several units hold only the sampled cases the `t2_control_` goldens record.
 - A statement of this memo marked [Ov] describes the overlay as published for Swift 5.4; where a

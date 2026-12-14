@@ -39,7 +39,11 @@ static void makeNull(void) {
     return [self retain];
 }
 
-// NSSet.md Z9: looking up an undefined key returns an NSNull value.
+// NSSet.md Z9: NSNull answers with null even for a key that names an accessor.
+- (id)valueForKey:(NSString *)key {
+    return self;
+}
+
 - (id)valueForUndefinedKey:(NSString *)key {
     return self;
 }
