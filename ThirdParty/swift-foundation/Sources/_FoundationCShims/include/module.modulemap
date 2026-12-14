@@ -28,3 +28,8 @@ module _NashiTimeZoneNameStyle [system] {
     header "NashiTimeZoneNameStyle.h"
     export *
 }
+
+module _NashiComparisonResult [system] {
+    header "NashiComparisonResult.h"
+    export *
+}

@@ -150,6 +150,10 @@ extension Decimal {
                 result._length = UInt32(subtraction.count)
                 result._isNegative = a._isNegative
                 try result.copyVariableLengthInteger(subtraction)
+#if canImport(_NashiComparisonResult)
+            @unknown default:
+                preconditionFailure("Unexpected integer comparison result")
+#endif
             }
         }
         result._isCompact = 0
@@ -458,6 +462,10 @@ extension Decimal {
                 return .orderedDescending
             case .orderedDescending:
                 return .orderedAscending
+#if canImport(_NashiComparisonResult)
+            @unknown default:
+                preconditionFailure("Unexpected integer comparison result")
+#endif
             }
         }
         return result

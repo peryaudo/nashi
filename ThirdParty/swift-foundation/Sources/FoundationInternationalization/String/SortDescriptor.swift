@@ -28,13 +28,11 @@ public struct SortDescriptor<Compared>: SortComparator, Codable, Sendable {
         /// Compares using `Swift.Comparable` implementation.
         case comparable(AnySortComparator, PartialKeyPath<Compared> & Sendable)
         
-#if FOUNDATION_FRAMEWORK
         /// Compares using the `compare` selector on the given type.
         case compare
         
         /// Compares `String`s using the given standard string comparator.
         case compareString(String.StandardComparator)
-#endif
 
         enum CodingKeys: String, CodingKey {
             case rawValue
@@ -51,12 +49,10 @@ public struct SortDescriptor<Compared>: SortComparator, Codable, Sendable {
                 return lhsComp == rhsComp && lhsKeypath == rhsKeypath
             case (.comparable(let lhsComp, let lhsKeypath), .comparable(let rhsComp, let rhsKeypath)):
                 return lhsComp == rhsComp && lhsKeypath == rhsKeypath
-#if FOUNDATION_FRAMEWORK
             case (.compare, .compare):
                 return true
             case (.compareString(let lhsComp), .compareString(let rhsComp)):
                 return lhsComp == rhsComp
-#endif
             default:
                 return false
             }
@@ -73,12 +69,10 @@ public struct SortDescriptor<Compared>: SortComparator, Codable, Sendable {
             case .comparable(let comp, let kp):
                 hasher.combine(comp)
                 hasher.combine(kp)
-#if FOUNDATION_FRAMEWORK
             case .compare:
                 hasher.combine(1)
             case .compareString(let comp):
                 hasher.combine(comp)
-#endif
             }
         }
 #endif
@@ -101,16 +95,9 @@ public struct SortDescriptor<Compared>: SortComparator, Codable, Sendable {
             let rawValue = try container.decode(UInt.self, forKey: .rawValue)
             switch rawValue {
             case 0: 
-#if FOUNDATION_FRAMEWORK
                 self = .compare
-#else
-                throw DecodingError.dataCorruptedError(
-                    forKey: .rawValue,
-                    in: container,
-                    debugDescription: "`compare` is not supported on this platform.")
-#endif
+
             case 1:
-#if FOUNDATION_FRAMEWORK
                 let comparator = try container.decode(String.StandardComparator.self, forKey: .stringComparator)
                 if comparator.equalsIgnoringOrder(.lexical) {
                     throw DecodingError.dataCorruptedError(
@@ -122,12 +109,7 @@ public struct SortDescriptor<Compared>: SortComparator, Codable, Sendable {
                         """)
                 }
                 self = .compareString(comparator)
-#else
-                throw DecodingError.dataCorruptedError(
-                    forKey: .rawValue,
-                    in: container,
-                    debugDescription: "`compareString` is not supported on this platform.")
-#endif
+
             default:
                 throw DecodingError.dataCorruptedError(
                     forKey: .rawValue,
@@ -157,13 +139,11 @@ public struct SortDescriptor<Compared>: SortComparator, Codable, Sendable {
         public func encode(to encoder: Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
-#if FOUNDATION_FRAMEWORK
             case .compare:
                 try container.encode(0, forKey: .rawValue)
             case let .compareString(comparator):
                 try container.encode(1, forKey: .rawValue)
                 try container.encode(comparator, forKey: .stringComparator)
-#endif
             case .comparable, .comparableString, .comparableOptionalString:
                 throw EncodingError.invalidValue(
                     self,
@@ -191,10 +171,8 @@ public struct SortDescriptor<Compared>: SortComparator, Codable, Sendable {
             return keyPath
         case .comparableOptionalString(_, let keyPath):
             return keyPath
-#if FOUNDATION_FRAMEWORK
         case .compare, .compareString(_:):
             return nil
-#endif
         }
     }
 
@@ -210,10 +188,8 @@ public struct SortDescriptor<Compared>: SortComparator, Codable, Sendable {
             result = comparator
         case .comparableOptionalString(let comparator, _):
             result = comparator
-#if FOUNDATION_FRAMEWORK
         case .compareString(let comparator):
             result = comparator
-#endif
         default:
             result = nil
         }
@@ -231,6 +207,21 @@ public struct SortDescriptor<Compared>: SortComparator, Codable, Sendable {
     /// The comparison used to compare specified properties.
     let comparison: AllowedComparison
 
+
+#if !FOUNDATION_FRAMEWORK
+    @_spi(Nashi) public init(_keyString: String, order: SortOrder, comparator: String.StandardComparator?) {
+        self.keyString = _keyString
+        self.order = order
+        let forward = comparator.map { String.StandardComparator($0, order: .forward) }
+        if let forward, forward != .lexical {
+            self.comparison = .compareString(forward)
+        } else {
+            self.comparison = .compare
+        }
+    }
+
+    @_spi(Nashi) public var _comparisonKey: String? { keyString }
+#endif
 
     // MARK: - Initializers for supported types.
     
@@ -575,22 +566,19 @@ public struct SortDescriptor<Compared>: SortComparator, Codable, Sendable {
         self.comparison = .comparableOptionalString(comparator, keyPath._unsafeAssumeSendable)
     }
 #else
-    /// Temporarily available as a replacement for `init(_:comparator:)` with a default argument.
-    public init(_ keyPath: KeyPath<Compared, String> & Sendable, comparator: String.StandardComparator) {
+    public init(_ keyPath: KeyPath<Compared, String> & Sendable, comparator: String.StandardComparator = .localizedStandard) {
         self.order = comparator.order
         self.keyString = nil
         self.comparison = .comparableString(comparator, keyPath)
     }
 
-    /// Temporarily available as a replacement for `init(_:comparator:)` with a default argument.
-    public init(_ keyPath: KeyPath<Compared, String?> & Sendable, comparator: String.StandardComparator) {
+    public init(_ keyPath: KeyPath<Compared, String?> & Sendable, comparator: String.StandardComparator = .localizedStandard) {
         self.order = comparator.order
         self.keyString = nil
         self.comparison = .comparableOptionalString(comparator, keyPath)
     }
 
-    /// Temporarily available as a replacement for `init(_:comparator:)` with a default argument.
-    public init(_ keyPath: KeyPath<Compared, String> & Sendable, comparator: String.StandardComparator, order: SortOrder) {
+    public init(_ keyPath: KeyPath<Compared, String> & Sendable, comparator: String.StandardComparator = .localizedStandard, order: SortOrder) {
         self.order = order
         self.keyString = nil
         var comparator = comparator
@@ -598,8 +586,7 @@ public struct SortDescriptor<Compared>: SortComparator, Codable, Sendable {
         self.comparison = .comparableString(comparator, keyPath)
     }
 
-    /// Temporarily available as a replacement for `init(_:comparator:)` with a default argument.
-    public init(_ keyPath: KeyPath<Compared, String?> & Sendable, comparator: String.StandardComparator, order: SortOrder) {
+    public init(_ keyPath: KeyPath<Compared, String?> & Sendable, comparator: String.StandardComparator = .localizedStandard, order: SortOrder) {
         self.order = order
         self.keyString = nil
         var comparator = comparator
@@ -1147,6 +1134,12 @@ public struct SortDescriptor<Compared>: SortComparator, Codable, Sendable {
         case .compare, .compareString(_):
             let bridged = NSSortDescriptor(_sortDescriptor: self)
             return bridged.compare(lhs, to: rhs)
+#else
+        case .compare, .compareString(_):
+            guard let keyString, let objectType = Compared.self as? any _SortDescriptorObject.Type else {
+                preconditionFailure("Selector-based sorting requires a key and an NSObject type")
+            }
+            return objectType._compareForSortDescriptor(lhs, rhs, key: keyString, order: order, comparator: stringComparator)
 #endif
         }
     }
@@ -1232,4 +1225,13 @@ extension NSSortDescriptor {
 
 }
 
+#endif
+
+
+#if !FOUNDATION_FRAMEWORK
+@_spi(Nashi) public protocol _SortDescriptorObject {
+    static func _compareForSortDescriptor(
+        _ lhs: Any, _ rhs: Any, key: String, order: SortOrder, comparator: String.StandardComparator?
+    ) -> ComparisonResult
+}
 #endif

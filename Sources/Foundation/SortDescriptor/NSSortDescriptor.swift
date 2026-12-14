@@ -3,7 +3,7 @@
 
 import ObjectiveC
 import FoundationEssentials
-import FoundationInternationalization
+@_spi(Nashi) import FoundationInternationalization
 
 @objc(NSSortDescriptor)
 open class NSSortDescriptor: NSObject, NSCopying, NSSecureCoding {
@@ -193,17 +193,14 @@ extension NSSortDescriptor {
     }
 
     private convenience init<Compared>(converting descriptor: SortDescriptor<Compared>) {
-        guard Compared.self is NSObject.Type, let path = descriptor.keyPath else {
+        guard let key = descriptor._comparisonKey else {
             preconditionFailure("Conversion requires a SortDescriptor with a key-value coding key")
         }
-        let valueType = type(of: path).valueType
-        let selector = descriptor.stringComparator == nil && (valueType == String.self || valueType == String?.self)
-            ? NSSelectorFromString("localizedStandardCompare:") : nil
-        self.init(key: codingKey(for: path), ascending: descriptor.order == .forward, selector: selector)
+        self.init(key: key, ascending: descriptor.order == .forward, selector: sortSelector(for: descriptor.stringComparator))
     }
 }
 
-private func codingKey(for path: AnyKeyPath) -> String {
+func codingKey(for path: AnyKeyPath) -> String {
     guard let key = path._kvcKeyPathString else {
         preconditionFailure("The key path must support key-value coding")
     }

@@ -96,13 +96,7 @@ public struct KeyPathComparator<Compared>: SortComparator {
         let sendableKP = keyPath._unsafeAssumeSendable
         self.keyPath = sendableKP
         if Value.self is String.Type {
-#if FOUNDATION_FRAMEWORK
             self.comparator = AnySortComparator(String.StandardComparator.localizedStandard)
-#else
-            // TODO: Until we support String.compare(_:options:locale:) in FoundationInternationalization, use the lexical default
-            // https://github.com/apple/swift-foundation/issues/284
-            self.comparator = AnySortComparator(String.StandardComparator.lexical)
-#endif
         } else {
             self.comparator = AnySortComparator(ComparableComparator<Value>())
         }
@@ -134,13 +128,7 @@ public struct KeyPathComparator<Compared>: SortComparator {
         let sendableKP = keyPath._unsafeAssumeSendable
         self.keyPath = sendableKP
         if Value.self is String.Type {
-#if FOUNDATION_FRAMEWORK
             self.comparator = AnySortComparator(OptionalComparator(String.StandardComparator.localizedStandard))
-#else
-            // TODO: Until we support String.compare(_:options:locale:) in FoundationInternationalization, use the lexical default
-            // https://github.com/apple/swift-foundation/issues/284
-            self.comparator = AnySortComparator(OptionalComparator(String.StandardComparator.lexical))
-#endif
         } else {
             self.comparator = AnySortComparator(OptionalComparator(ComparableComparator<Value>()))
         }

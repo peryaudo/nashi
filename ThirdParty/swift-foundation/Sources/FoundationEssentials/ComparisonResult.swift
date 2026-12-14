@@ -10,7 +10,11 @@
 //
 //===----------------------------------------------------------------------===//
 
-#if !FOUNDATION_FRAMEWORK
+#if !FOUNDATION_FRAMEWORK && canImport(_NashiComparisonResult)
+@_exported public import _NashiComparisonResult
+
+public typealias ComparisonResult = NSComparisonResult
+#elseif !FOUNDATION_FRAMEWORK
 
 /// Constants that indicate sort order.
 ///
@@ -37,8 +41,16 @@ public enum ComparisonResult : Int, Sendable {
 
 #endif // !FOUNDATION_FRAMEWORK
 
+#if !FOUNDATION_FRAMEWORK && canImport(_NashiComparisonResult)
 @available(macOS 14, iOS 17, tvOS 17, watchOS 10, *)
-extension ComparisonResult : Codable {
+extension ComparisonResult: @retroactive Codable {}
+#else
+@available(macOS 14, iOS 17, tvOS 17, watchOS 10, *)
+extension ComparisonResult: Codable {}
+#endif
+
+@available(macOS 14, iOS 17, tvOS 17, watchOS 10, *)
+extension ComparisonResult {
     public func encode(to encoder: Encoder) throws {
         var container = encoder.singleValueContainer()
         try container.encode(rawValue)

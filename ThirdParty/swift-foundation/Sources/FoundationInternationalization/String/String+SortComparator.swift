@@ -13,15 +13,17 @@
 import FoundationEssentials
 #endif
 
+#if !FOUNDATION_FRAMEWORK
+@_spi(_Unicode) import Swift
+internal import _FoundationICU
+#endif
+
 @available(iOS 15.0, macOS 12.0, tvOS 15.0, watchOS 8.0, *)
 extension String {
     /// Compares `String`s using one of a fixed set of standard comparison
     /// algorithms.
     public struct StandardComparator: SortComparator, Codable, Sendable {
         public typealias Compared = String
-#if FOUNDATION_FRAMEWORK
-        // https://github.com/apple/swift-foundation/issues/284
-        
         /// Compares `String`s as compared by the Finder.
         ///
         /// Uses a localized, numeric comparison in the current locale.
@@ -40,7 +42,6 @@ extension String {
         /// Compares `String`s using a localized comparison in the current
         /// locale.
         public static let localized = StandardComparator(options: [], localized: true)
-#endif
 
         /// Compares `String`s lexically.
         public static let lexical = StandardComparator(options: [], localized: false)
@@ -59,6 +60,10 @@ extension String {
 #else
         // https://github.com/apple/swift-foundation/issues/284
         private static let validAlgorithms: [StandardComparator: Bool] = [
+            .localized: true,
+            .localized.flipped: true,
+            .localizedStandard: true,
+            .localizedStandard.flipped: true,
             .lexical: true,
             .lexical.flipped: true,
         ]
@@ -151,8 +156,7 @@ extension String {
                 return lhs.compare(rhs, options: options).withOrder(order)
             }
 #else
-            // TODO: Until compare(_:options:locale:) is ported to FoundationInternationalization, only support unlocalized
-            return lhs.compare(rhs, options: options).withOrder(order)
+            return compareStrings(lhs, rhs, options: options, locale: isLocalized ? .current : nil).withOrder(order)
 #endif
         }
 
@@ -188,9 +192,6 @@ extension String {
 
         public var order: SortOrder
 
-#if FOUNDATION_FRAMEWORK
-        // https://github.com/apple/swift-foundation/issues/284
-        
         /// Creates a `String.Comparator` with the given `CompareOptions` and
         /// `Locale`.
         ///
@@ -204,14 +205,6 @@ extension String {
             self.locale = locale
             self.order = order
         }
-#else
-        // TODO: Until we support String.compare(_:options:locale:) in FoundationInternationalization, only support unlocalized comparisons
-        public init(options: String.CompareOptions, order: SortOrder = .forward) {
-            self.options = options
-            self.locale = nil
-            self.order = order
-        }
-#endif
 
         /// Creates a `String.Comparator` that represents the same comparison
         /// as the given `String.StandardComparator`.
@@ -221,13 +214,7 @@ extension String {
         public init(_ standardComparison: StandardComparator) {
             self.order = standardComparison.order
             self.options = standardComparison.options
-#if FOUNDATION_FRAMEWORK
             self.locale = Locale.current
-#else
-            // TODO: Until we support String.compare(_:options:locale:) in FoundationInternationalization, only support unlocalized comparisons
-            // https://github.com/apple/swift-foundation/issues/284
-            self.locale = nil
-#endif
         }
 
         public init(from decoder: Decoder) throws {
@@ -242,9 +229,7 @@ extension String {
 #if FOUNDATION_FRAMEWORK
             return lhs.compare(rhs, options: options, locale: locale).withOrder(order)
 #else
-            // TODO: Until we support String.compare(_:options:locale:) in FoundationInternationalization, only support unlocalized comparisons
-            // https://github.com/apple/swift-foundation/issues/284
-            return lhs.compare(rhs, options: options).withOrder(order)
+            return compareStrings(lhs, rhs, options: options, locale: locale).withOrder(order)
 #endif
         }
 
@@ -267,9 +252,6 @@ extension String {
 // in the generic case.
 @available(iOS 15.0, macOS 12.0, tvOS 15.0, watchOS 8.0, *)
 extension SortComparator where Self == String.Comparator {
-#if FOUNDATION_FRAMEWORK
-    // https://github.com/apple/swift-foundation/issues/284
-    
     /// A comparator that compares a string using a localized, numeric
     /// comparison in the current locale.
     public static var localizedStandard: String.Comparator {
@@ -281,7 +263,6 @@ extension SortComparator where Self == String.Comparator {
     public static var localized: String.Comparator {
         String.Comparator(.localized)
     }
-#endif
 
     /// Compares `String`s lexically.
     static var lexical: String.Comparator {
@@ -289,3 +270,95 @@ extension SortComparator where Self == String.Comparator {
     }
 }
 
+
+#if !FOUNDATION_FRAMEWORK
+private func compareStrings(_ lhs: String, _ rhs: String, options: String.CompareOptions, locale: Locale?) -> ComparisonResult {
+    let caseInsensitive = options.contains(.caseInsensitive)
+    let diacriticInsensitive = options.contains(.diacriticInsensitive)
+    let useCollation = locale != nil && !options.contains(.literal)
+
+    func prepare(_ string: String) -> String {
+        var text = options.contains(.widthInsensitive) ? foldWidth(string) : string
+        if caseInsensitive, text.utf8.count <= Int32.max {
+            if let locale {
+                text = text._lowercased(with: locale)
+            } else {
+                text = ICU.CaseMap.caseMappingForLocale(nil)?.foldcase(text) ?? text.lowercased()
+            }
+        }
+        if diacriticInsensitive && !useCollation {
+            text = String(String.UnicodeScalarView(text._nfd.filter { $0.properties.canonicalCombiningClass.rawValue == 0 }))
+        }
+        return text
+    }
+
+    let left = prepare(lhs)
+    let right = prepare(rhs)
+    let lexicalOptions = options.intersection([.literal, .numeric])
+    let result = (useCollation ? locale.flatMap {
+        collate(left, right, locale: $0, options: options)
+    } : nil) ?? left.compare(right, options: lexicalOptions)
+    if result == .orderedSame && options.contains(.forcedOrdering) {
+        return lhs.compare(rhs, options: .literal)
+    }
+    return result
+}
+
+private func collate(_ lhs: String, _ rhs: String, locale: Locale, options: String.CompareOptions) -> ComparisonResult? {
+    guard let lhsCount = Int32(exactly: lhs.utf8.count), let rhsCount = Int32(exactly: rhs.utf8.count) else {
+        return nil
+    }
+
+    var status = U_ZERO_ERROR
+    guard let collator = locale.identifier.withCString({ ucol_open($0, &status) }) else {
+        return nil
+    }
+    defer { ucol_close(collator) }
+
+    if options.contains(.diacriticInsensitive) {
+        ucol_setStrength(collator, UCOL_PRIMARY)
+        if !options.contains(.caseInsensitive) {
+            ucol_setAttribute(collator, UCOL_CASE_LEVEL, UCOL_ON, &status)
+        }
+    } else if options.contains(.caseInsensitive) {
+        ucol_setStrength(collator, UCOL_SECONDARY)
+    }
+    if options.contains(.numeric) {
+        ucol_setAttribute(collator, UCOL_NUMERIC_COLLATION, UCOL_ON, &status)
+    }
+    let result = lhs.withCString { left in
+        rhs.withCString { right in
+            ucol_strcollUTF8(collator, left, lhsCount, right, rhsCount, &status)
+        }
+    }
+    guard status.rawValue <= U_ZERO_ERROR.rawValue else { return nil }
+    if result == UCOL_LESS { return .orderedAscending }
+    if result == UCOL_GREATER { return .orderedDescending }
+    return .orderedSame
+}
+
+private func foldWidth(_ string: String) -> String {
+    var status = U_ZERO_ERROR
+    guard let normalizer = unorm2_getNFKCInstance(&status) else { return string }
+    var result = String()
+    for scalar in string.unicodeScalars {
+        let value = Int32(scalar.value)
+        switch u_getIntPropertyValue(value, UCHAR_DECOMPOSITION_TYPE) {
+        case Int32(U_DT_WIDE.rawValue), Int32(U_DT_NARROW.rawValue):
+            // Width decompositions map one character to one Unicode scalar.
+            withUnsafeTemporaryAllocation(of: UInt16.self, capacity: 2) { buffer in
+                var status = U_ZERO_ERROR
+                let count = unorm2_getRawDecomposition(normalizer, value, buffer.baseAddress, 2, &status)
+                if status == U_ZERO_ERROR && (1...2).contains(count) {
+                    result += String(decoding: buffer.prefix(Int(count)), as: UTF16.self)
+                } else {
+                    result.unicodeScalars.append(scalar)
+                }
+            }
+        default:
+            result.unicodeScalars.append(scalar)
+        }
+    }
+    return result
+}
+#endif

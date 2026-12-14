@@ -269,7 +269,50 @@ From public goldens already recorded (other areas):
   (`Foundation/NSSortDescriptor/convert_age`, `convert_age_reverse`, `convert_name`,
   `convert_name_reverse`).
 
-The area's probes await their first oracle run.
+The following answers cite the public `Foundation/SortDescriptor` goldens:
+
+- Q1. Both operations retain the input order within each group of equal keys in
+  `stability_sorted` and `stability_sort`.
+- Q2. Mutating order flips the comparison in `mutate_descriptor_object` and
+  `mutate_key_path`. The Swift value and optional-integer descriptors retain their initial
+  comparison in `mutate_descriptor_value` and `mutate_descriptor_optional`.
+- Q3. In `nil_descriptor_optional`, `nil_descriptor_optional_string`,
+  `nil_key_path_optional`, `nil_key_path_optional_custom`, and
+  `nil_object_optional_string`, forward puts nil first and reverse puts nil last.
+  Two nils compare equal in both directions.
+- Q4. `string_descriptor_default`, `string_key_path_default`, and
+  `string_localized_standard` put a2 before a10. `string_lexical` and
+  `string_localized` put a10 before a2.
+- Q5. `properties_value` and `properties_string` expose the original Swift key path,
+  contrary to D7's description of non-NSObject types. `properties_object_value` and
+  `properties_object_string` expose no Swift key path. The localized string descriptors
+  expose a forward comparator even when created in reverse order. `bridge_compare`,
+  `bridge_localized`, and `bridge_localized_standard` expose no Swift key path and
+  expose a string comparator for the two localized selectors.
+- Q6. `equality_descriptor` and `equality_key_path` distinguish changes in order,
+  key path, and algorithm. `equality_key_path_default` equates the default string
+  comparator with an explicit localized-standard comparator.
+- Q7. `encode_order` and `encode_result` record Boolean and integer single values.
+  `encode_standard_string` records options, isLocalized and order, with options 833
+  for localized-standard. `encode_custom_string` records a null locale for an explicit
+  nil locale. `encode_object_value` and `encode_object_string` match O10's keyed
+  encoding. `encode_generic` records invalidValue.
+- Q8. `decode_reject_order` records typeMismatch. `decode_reject_standard_string` and
+  `decode_reject_descriptor` record dataCorrupted. `decode_reject_result` accepts 2,
+  contrary to O3's vendored Swift implementation. `raw_result` preserves 2 and both
+  Int bounds through raw-value initialization.
+- Q9. `bridge_compare`, `bridge_localized`, and `bridge_localized_standard` accept
+  their selectors and compare in the given direction. `bridge_block`,
+  `bridge_nil_key`, `bridge_case_insensitive`, and
+  `bridge_localized_case_insensitive` reject their inputs.
+- Q10. `empty_sort` and `empty_in_place` preserve input order, and `empty_compare`
+  returns same. `tie_compare`, `tie_sort`, `sort_multiple`, and `sorted_multiple`
+  show that later comparators break ties.
+- Q11. `comparable_nan` compares NaN and 1 as same in each operand order.
+  `key_path_nan` retains the input order of [3, NaN, 1, 2].
+- Q12. `string_default_locale` records a non-nil locale for the lexical conversion,
+  current locale for the localized conversion and default options initializer, and
+  raw options 833 for localized-standard.
 
 ## Probe coverage
 
@@ -298,6 +341,20 @@ stored property of the same class (expected to end).
   `NSObject` optional strings and Swift optional integers.
 - The default string probes distinguish numeric from lexical ordering. Localized case
   ordering uses an explicit locale in the custom string comparator probe.
+- For explicit locales, the public comparison covers case and numeric options together
+  in en_US_POSIX. To distinguish locale-specific collation from unlocalized comparison,
+  compare “ä” with “z” in sv_SE and de_DE. Compare fullwidth “Ａ” with “A” under
+  width-insensitive comparison, and “é” with “e” under diacritic-insensitive comparison.
+  The implementation compares literally without locale collation when .literal is requested.
+  Comparing “ä” and “z” in sv_SE and de_DE with .literal would distinguish that choice.
+  To check the forced tie-break, compare “A2” with “a2” and “a02” with “a2” using
+  localized-standard comparison.
+- The public numeric edge probes cover NaN in Swift comparisons. Comparing positive and
+  negative infinity with finite values, and NaN through KVC-backed Double properties,
+  would cover the remaining floating-point cases.
+- Decoding selector-based descriptors without a KVC key, or into a struct type, is
+  unprobed. Decode the same selector payload with and without the key field into both
+  a struct descriptor and an NSObject descriptor.
 - Whether `SortComparator.localized` and `String.StandardComparator.localized` follow a change of
   the current locale made after first use (both are fixed objects in [OSS-STR]); settling it needs
   a probe that compares `"ä"` and `"z"` under two locales, which the oracle app cannot set at run
@@ -305,21 +362,8 @@ stored property of the same class (expected to end).
 
 ## Declarations in Nashi
 
-The types and most members come from the vendored swift-foundation, which Nashi compiles without
-the framework branch. What Apple ships that the package build leaves out is declared in
-`Sources/Foundation/SortDescriptor/SortDescriptor+NSObject.swift`, every body
-`nashiUnimplemented`: `SortDescriptor.init?(_:comparing:)`; the 30 `NSObject` forms of
-`init(_:order:)` and the four `NSObject` string forms with the `.localizedStandard` default;
-`String.StandardComparator.localized` and `.localizedStandard`; and
-`SortComparator.localized`/`.localizedStandard` for `String.Comparator`. The two standard
-comparators are declared as computed properties there (the page shows `static let`).
-
-Three differences need the vendored files themselves corrected (ADR-0099), since a second
-declaration beside them would make calls ambiguous:
-
-- The unconstrained iOS 17 `SortDescriptor` string initializers lack the `.localizedStandard`
-  default in the package build.
-- `String.Comparator` has `init(options:order:)` in the package build in place of Apple's
-  `init(options:locale:order:)`, and `init(_:)` sets `locale` to `nil`.
-- `KeyPathComparator.init(_:order:)` on a `String` or `String?` property compares with
-  `lexical` in the package build where Apple uses `localizedStandard` (O5).
+The value-type implementations come from the vendored swift-foundation (ADR-0099).
+The NSObject overloads and conversions share the KVC and selector evaluation of
+NSSortDescriptor. Selector-based descriptors keep the KVC key for coding and
+conversion. Swift key-path descriptors keep their typed comparison and reject encoding.
+The localized string comparators use the bundled ICU collation support.

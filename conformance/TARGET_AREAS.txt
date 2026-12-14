@@ -60,3 +60,4 @@ Foundation/NSSet
 Foundation/NSArray
 Foundation/NSSortDescriptor
 Foundation/HTTPCookie
+Foundation/SortDescriptor

@@ -724,3 +724,17 @@ Nashi's NSTimeZone storage and archive classes. See
 `docs/spec/Foundation/TimeZone.md` for declarations and observations.
 
 Files added: `Sources/Foundation/TimeZoneBridging.swift`.
+
+
+### `sort-descriptor-comparators`
+
+Use localized-standard string defaults, locale-aware string comparators, and the
+selector-based descriptor coding observed in Foundation/SortDescriptor. Integrate
+selector evaluation with the NSObject overlay and use an open Objective-C comparison
+result to preserve unknown integer raw values.
+
+Files changed: `Sources/FoundationInternationalization/String/SortDescriptor.swift`,
+`String+SortComparator.swift` and `KeyPathComparator.swift` in the same directory,
+`Sources/FoundationEssentials/ComparisonResult.swift`,
+`Sources/FoundationEssentials/Decimal/Decimal+Math.swift`, and the comparison result
+header and module declaration in `Sources/_FoundationCShims/include/`.

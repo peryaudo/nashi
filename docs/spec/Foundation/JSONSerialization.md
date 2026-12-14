@@ -80,3 +80,13 @@ The compile goldens show that the recorded declarations build against the simula
 SDK. The public `r` and `w` goldens record the read errors and dictionary writes
 described above. The round trip of JSON null is recorded by Z8 of `Foundation/NSSet`.
 Every behavior a holdout probe of this area observes also has a public probe.
+
+## Implementation coverage
+
+The SortDescriptor coding fixture uses the default-options data entry points to
+read and write a dictionary with a nested dictionary and scalar values
+(`Foundation/SortDescriptor/decode_reject_descriptor`). The same collection
+conversion supports arrays and Foundation nulls, as needed by NSSet Z8.
+The implementation delegates parsing and encoding to the Codable JSON machinery.
+JSONSerialization's malformed-input diagnostics and dictionary key order still
+belong to this area's implementation and oracle checks.
