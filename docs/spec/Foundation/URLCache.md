@@ -267,6 +267,8 @@ in this area.
 - O13: `remove_all` and `remove_all_empty` record no hits and zero usage after clearing.
 - O14: The `remove_since_*` goldens preserve both entries and their usage even for dates
   before storage and for the tested HTTP Date header. This differs from D10 for those entries.
+  Nashi applies the date cutoff to its disk records and reports the sum of their sizes.
+  Its direct storage path leaves the disk tier empty, as in the observations in O5 and O16.
 - O15: The `shrink_memory_*` goldens retain entries and usage after a reduction, including
   to zero, contrary to D12. The `shrink_disk_*` goldens start and finish with no hits or usage.
 - O16: `directory_reopen` records misses in all caches, including the original disk-only cache.

@@ -12,11 +12,18 @@ open class URLCache: NSObject, @unchecked Sendable {
         let size: Int
     }
 
+    private struct DiskRecord {
+        let storedAt: Date
+        let size: Int
+    }
+
     private struct State {
         var memoryCapacity: Int
         var diskCapacity: Int
         var memoryUsage = 0
         var entries: [String: Entry] = [:]
+        // Direct stores leave the disk tier empty (O5, O16).
+        var diskRecords: [String: DiskRecord] = [:]
     }
 
     // Disk initialization and assignment use different limits (O3).
@@ -92,6 +99,7 @@ open class URLCache: NSObject, @unchecked Sendable {
     open func removeCachedResponse(for request: URLRequest) {
         guard let key = Self.key(for: request) else { return }
         let removed = state.withLock { state -> Entry? in
+            state.diskRecords.removeValue(forKey: key)
             guard let entry = state.entries.removeValue(forKey: key) else { return nil }
             // Individual removal debits the payload and a fixed overhead (O12).
             state.memoryUsage -= entry.size
@@ -104,6 +112,9 @@ open class URLCache: NSObject, @unchecked Sendable {
     @available(iOS 8.0, macOS 10.10, *)
     open func removeCachedResponses(since date: Date) {
         // O14: date-based removal leaves the directly stored memory entries in place.
+        state.withLock { state in
+            state.diskRecords = state.diskRecords.filter { $0.value.storedAt <= date }
+        }
     }
 
     open func removeAllCachedResponses() {
@@ -111,12 +122,15 @@ open class URLCache: NSObject, @unchecked Sendable {
             let entries = state.entries
             state.entries = [:]
             state.memoryUsage = 0
+            state.diskRecords.removeAll()
             return entries
         }
         withExtendedLifetime(removed) {}
     }
 
-    open var currentDiskUsage: Int { 0 }
+    open var currentDiskUsage: Int {
+        state.withLock { $0.diskRecords.values.reduce(0) { $0 + $1.size } }
+    }
 
     open var diskCapacity: Int {
         get { state.withLock { $0.diskCapacity } }
@@ -186,7 +200,9 @@ open class CachedURLResponse: NSObject, NSSecureCoding, NSCopying, @unchecked Se
         super.init()
     }
 
-    open class var supportsSecureCoding: Bool { true }
+    open class var supportsSecureCoding: Bool {
+        URLResponse.supportsSecureCoding && NSData.supportsSecureCoding
+    }
 
     open func encode(with coder: NSCoder) {
         coder.encode(storedResponse, forKey: "response")
