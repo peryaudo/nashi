@@ -190,6 +190,14 @@ Storage policy (D-policy and its case pages)
   Accept-Encoding and Accept-Language defaults added alongside the existing header. It disables
   HTTP pipelining and preserves the remaining recorded fields. The inherited subclass call ends the process. `canonical_override`
   records an idempotent concrete override.
+  The `canonical_accept_language_short` and `canonical_accept_language_long` probes replace
+  the volatile argument domain's AppleLanguages value for one call and restore the domain
+  afterward. They record the requested list, the list reported by
+  [Locale.preferredLanguages](https://developer.apple.com/documentation/foundation/locale/preferredlanguages),
+  and the canonical Accept-Language header. The short list tests ordering and weighting, and
+  the longer list can reveal truncation or a lower weight limit. Oracle results are pending.
+  If the effective languages stay fixed under the override, these calls cannot establish how
+  the header varies across effective lists.
 - U4. `equivalence_identical`, `equivalence_method`, `equivalence_header`, `equivalence_body` and
   `equivalence_policy` return true. `equivalence_host_case`, `equivalence_scheme_case`,
   `equivalence_root_slash` and `equivalence_relative` also return true. `equivalence_path` and
@@ -279,8 +287,8 @@ them, each by a session whose configuration's `protocolClasses` holds a probe su
 
 Additional direct-call cases remain unprobed.
 
-- Base canonicalization of an HTTP request with caller-specified Accept headers, an HTTPS
-  request under another preferred language, or a request with a custom scheme. The implementation
+- Base canonicalization of an HTTP request with caller-specified Accept headers or a request
+  with a custom scheme. The implementation
   preserves explicit headers and applies the observed defaults only to HTTP and HTTPS.
 - Base cache equivalence for nil URLs, explicit default ports, and escapes in paths, queries or
   hosts. Normalization is limited to scheme and host case and empty HTTP(S) root paths.
