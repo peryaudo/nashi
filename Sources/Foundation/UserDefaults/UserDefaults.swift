@@ -29,7 +29,7 @@ open class UserDefaults: NSObject {
         }
         writeDomain = suitename ?? DefaultsStore.application
         super.init()
-        Self.shared.withLock { $0.prepareDirectory() }
+        _ = Self.shared
     }
 
     @available(iOS, unavailable)
@@ -89,7 +89,12 @@ open class UserDefaults: NSObject {
         let value = object(forKey: defaultName)
         if let path = value as? String {
             if path == "~" { return DefaultsStore.home }
-            let filePath = path.hasPrefix("/") || path.hasPrefix("~/") ? path : "/" + path
+            let filePath: String
+            if path.hasPrefix("~/") {
+                filePath = DefaultsStore.home.path + path.dropFirst()
+            } else {
+                filePath = path.hasPrefix("/") ? path : "/" + path
+            }
             return URL(fileURLWithPath: filePath).standardizedFileURL
         }
         guard let data = value as? Data,
@@ -308,12 +313,9 @@ open class UserDefaults: NSObject {
 }
 
 private struct DefaultsStore {
-    static let application: String = {
-        let executable = URL(fileURLWithPath: CommandLine.arguments[0])
-        let directory = executable.deletingLastPathComponent()
-        let metadata = directory.appendingPathComponent("Info.plist")
-        return read(metadata)["CFBundleIdentifier"] as? String ?? executable.lastPathComponent
-    }()
+    static let application = Bundle.main.bundleIdentifier
+        ?? Bundle.main.executableURL?.lastPathComponent
+        ?? URL(fileURLWithPath: CommandLine.arguments[0]).lastPathComponent
 
     static let arguments: [String: String] = {
         var result: [String: String] = [:]
@@ -327,7 +329,7 @@ private struct DefaultsStore {
         return result
     }()
 
-    static let home = URL(fileURLWithPath: "~/", isDirectory: true)
+    static let home = URL(fileURLWithPath: NSHomeDirectory(), isDirectory: true)
 
     private let directory = DefaultsStore.home
         .appendingPathComponent("Library", isDirectory: true)
@@ -347,10 +349,6 @@ private struct DefaultsStore {
             .replacingOccurrences(of: "/", with: "%2F")
             .replacingOccurrences(of: "\u{0}", with: "%00")
         return directory.appendingPathComponent(filename + ".plist")
-    }
-
-    func prepareDirectory() {
-        try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
     }
 
     mutating func domain(_ name: String) -> [String: Any] {

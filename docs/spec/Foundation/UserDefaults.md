@@ -351,7 +351,9 @@ Probe names below are relative to the public Foundation/UserDefaults area.
   domain visible after removal of an overriding value. `notification_register` records a post.
 - U15–U17. `volatile_names` lists registration followed by argument. `volatile_lookup` shows
   that custom domains can be listed and read by name while ordinary lookup follows app, suite,
-  and registration precedence. `volatile_unknown` and `volatile_app` return empty
+  and registration precedence. `argument_domain_precedence` records that an inserted argument
+  value wins over the suite value, which becomes visible again once the previous arguments
+  are restored. `volatile_unknown` and `volatile_app` return empty
   dictionaries, where D21 describes nil. `persistent_names`, `persistent_volatile_name`, and
   `persistent_app_after_removal` show nil for the tested missing, volatile, and emptied app
   domains. `registration_removal` still finds the registered value after removal.
@@ -367,9 +369,10 @@ Probe names below are relative to the public Foundation/UserDefaults area.
   at the expected path before and after synchronize, and its continued existence after removal.
   The suite plist contained the written value. The application plist read did not find it.
 - U23. `object_copy` records an immutable copy of the array and shared identity across reads.
-- D22 (replacement). Three oracle runs disagreed on the discarded `persistent_replacement`
-  probe. `persistent_replacement_synchronized` queries the named suite and ordinary lookup
-  after synchronizing each write. Its oracle answer is pending.
+- D22 (replacement). `persistent_replacement_synchronized` records that, after synchronizing,
+  the named suite initially has no persistent domain, the first write exposes both keys, and a
+  replacement exposes the new value and removes the omitted key through both direct and ordinary
+  lookup. After removal and synchronization, the named persistent domain is absent.
 - U24–U25. `key_spelling` stores empty, dotted and slash-containing keys. `reset_standard`
   preserves identity and written and registered settings.
 
@@ -410,6 +413,12 @@ notification sender filtering, and suite preference files.
 - Setting or removing built-in volatile domains across receivers, adding a suite twice,
   and persisting suite names containing path separators. The argument domain is seeded once
   from launch arguments and accepts per-object overrides.
-- Persistence across relaunch and two processes sharing a suite. Nashi reads the app identifier
-  from an Info.plist beside the executable when present and uses the executable name otherwise.
-  It writes files atomically during mutation and retries failed writes on synchronize.
+- Persistence across relaunch and two processes sharing a suite. A second process opening the
+  same sandbox and suite could record whether it sees a synchronized write, and whether an
+  already open reader notices a later write. Nashi uses the main bundle identifier for the
+  application domain, falling back to the executable name for unbundled programs. It writes
+  files atomically during mutation and retries failed writes on synchronize.
+- The application plist read in U22 does not establish whether the key was absent from the
+  file or the read or decode did not yield the expected dictionary. For a fresh app key written
+  via `UserDefaults.standard`, record the direct persistent-domain value, read and decode
+  outcomes, and the decoded key's value and type before and after synchronization.
