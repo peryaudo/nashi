@@ -166,7 +166,7 @@ open class NSRegularExpression: NSObject, NSCopying, NSSecureCoding, @unchecked 
                     }, context, &status)
                 }
 
-                var previousMatchWasEmpty = false
+                var anchorIndex = range.location
                 var completion: MatchingFlags = [.completed]
                 while status.rawValue <= 0 {
                     let found = swift_uregex_findNext(matcher, &status) != 0
@@ -181,9 +181,11 @@ open class NSRegularExpression: NSObject, NSCopying, NSSecureCoding, @unchecked 
                     } else {
                         completion.formUnion(flags)
                     }
-                    // After an empty match ICU advances by one code point, so
-                    // a subsequent match cannot start at the previous match's end.
-                    guard found && (!anchored || !previousMatchWasEmpty) else { break }
+                    guard found else { break }
+                    // ICU can find a later line start before calling the progress callback.
+                    if anchored && swift_uregex_start64(matcher, 0, &status) > Int64(anchorIndex) {
+                        break
+                    }
 
                     let ranges = (0...captureCount).map { index -> NSRange in
                         let start = Int(swift_uregex_start64(matcher, Int32(index), &status))
@@ -193,7 +195,7 @@ open class NSRegularExpression: NSObject, NSCopying, NSSecureCoding, @unchecked 
                     guard status.rawValue <= 0 else { break }
                     reporting.send(regexResult(ranges, self), flags)
                     if reporting.stopped { return }
-                    previousMatchWasEmpty = ranges[0].length == 0
+                    if anchored { anchorIndex = NSMaxRange(ranges[0]) }
                 }
                 if options.contains(.reportCompletion) {
                     if status.rawValue > 0 { completion.insert(.internalError) }

@@ -646,6 +646,14 @@ probe has no golden and was discarded (R64). Nashi must end the process there to
   (`m4_anchored_reporting_after_match`). Anchored `ab` on `"aba"` sends
   `{0, 2}` with no flags, then completion with `hitEnd`
   (`m4_anchored_reporting_partial`).
+- M4. With `anchorsMatchLines` and `.anchored`, `^b` finds no matches when
+  the search range starts on any of the tested line terminators, including LF
+  and CRLF, in either line separator mode (`m4_anchored_lines_leading_terminator`).
+  For the tested LF and CRLF strings, a range beginning on the `b` matches it
+  and a range beginning within the separator finds no match
+  (`m4_anchored_lines_range_start`). On `"a\na"`, `^a` matches only the first
+  `a`. On `"a\na\n"`, `^a\n` matches both lines because the second match
+  starts where the first ends (`m4_anchored_lines_later_line`).
 - R10. On the result `NSTextCheckingResult()` makes, `range(withName: "group")` returns
   `{NSNotFound, 0}` (`r10_bare_result_range_withName`). Its `encode(with:)` raises; see
   "Ended the process". The direct keyed encode of a matched result writes
