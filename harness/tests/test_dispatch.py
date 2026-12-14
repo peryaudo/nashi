@@ -443,7 +443,7 @@ class RunFlowTest(Scratch):
         argv = self.calls()[0]["argv"]
         self.assertEqual(argv[:2], ["implementer", "--schema"])
         self.assertEqual(set(json.loads(argv[2])["properties"]),
-                         {"unmet", "summary", "probeFindings", "areas", "raisedAgain", "alreadyAnswered"})
+                         {"unmet", "open", "summary", "probeFindings", "areas", "raisedAgain", "alreadyAnswered"})
 
     def test_an_implementer_that_commits_a_probe_ends_the_run_stuck(self):
         for how in ({"write": "conformance/probes/Foundation/Demo/p.swift"},
