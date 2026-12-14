@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UserDefaults/volatile_unknown",
+  "records": [
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": {}
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "edc1548859ab73e3767cd8b511cae91d20128e89155b542aeb8c46d9fc1ad4f8"
+}

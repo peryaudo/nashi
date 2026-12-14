@@ -1,0 +1,24 @@
+{
+  "probe": "Foundation/UserDefaults/notification_default_writer",
+  "records": [
+    {
+      "key": "all",
+      "kind": "value",
+      "value": [
+        {
+          "beforeReturn": "true",
+          "sender": "writer",
+          "userInfo": "nil"
+        }
+      ]
+    },
+    {
+      "key": "standardOnly",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6668a71efd283372b7ccc30099bfde6ac54fd0a33069ba3748d29746f7f88883"
+}

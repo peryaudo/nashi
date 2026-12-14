@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UserDefaults/compile_noCloudAccountNotification",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "34aeeaaea53cfad3c31c876353766f1af300d3bb04cfef73c5f80e2f14d7d5bd"
+}

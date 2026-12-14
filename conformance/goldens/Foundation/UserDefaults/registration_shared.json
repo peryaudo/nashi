@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UserDefaults/registration_shared",
+  "records": [
+    {
+      "key": "standard",
+      "kind": "value",
+      "value": "shared"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ba6957dcf68ca6c13da7d99afe07abae5f655cc01a54639e44dc9adc0db999c2"
+}

@@ -1,0 +1,19 @@
+{
+  "probe": "Foundation/UserDefaults/notification_remove_persistent",
+  "records": [
+    {
+      "key": "all",
+      "kind": "value",
+      "value": [
+        {
+          "beforeReturn": "true",
+          "sender": "writer",
+          "userInfo": "nil"
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "178c40caade0c3e71953e31523e9a6d9c176d7b169f2861858dd7d84f51757e5"
+}

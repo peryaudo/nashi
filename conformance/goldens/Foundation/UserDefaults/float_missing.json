@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UserDefaults/float_missing",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "096b66c7f991ee64619ca5d860915baa44c5cc0805c6cf6c9d19583a09593083"
+}

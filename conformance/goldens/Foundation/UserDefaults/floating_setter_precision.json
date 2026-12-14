@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/UserDefaults/floating_setter_precision",
+  "records": [
+    {
+      "key": "widened",
+      "kind": "value",
+      "value": "3fb99999a0000000"
+    },
+    {
+      "key": "narrowed",
+      "kind": "value",
+      "value": "7f800000"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9c149a00e033dd1356be7a60cb5c3ca003327103e98bbec21f76436a0d606b3a"
+}

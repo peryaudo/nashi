@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/UserDefaults/registration_removal",
+  "records": [
+    {
+      "key": "lookup",
+      "kind": "value",
+      "value": "registered"
+    },
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": "registered"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e61872c0b5ef5b9ed6521237f31793619079f1f8fb4f63736b6f5168c4e1cfef"
+}

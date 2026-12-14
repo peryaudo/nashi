@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UserDefaults/compile_init_suite",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b5c719269457595eaf2a2232957304a594e60607431b23bf07fa78bc6cf3490a"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UserDefaults/bool_boundary",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aeffa4f7ffbc26ce2f3ff30e9fc2267b5e55954e4ec35994ead2cd5662344d5c"
+}

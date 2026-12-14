@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UserDefaults/string_round_trip",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "text"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b45202d82819b8781b9b6ceccc77516dfd181d6b22cb38deb7983f78e567456"
+}

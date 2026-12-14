@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/UserDefaults/registration_merge_variant",
+  "records": [
+    {
+      "key": "object",
+      "kind": "value",
+      "value": "86"
+    },
+    {
+      "key": "other",
+      "kind": "value",
+      "value": "retained"
+    },
+    {
+      "key": "integer",
+      "kind": "value",
+      "value": 86
+    },
+    {
+      "key": "dictionary",
+      "kind": "value",
+      "value": "86"
+    },
+    {
+      "key": "persistent",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "volatile",
+      "kind": "value",
+      "value": "86"
+    },
+    {
+      "key": "shadowed",
+      "kind": "value",
+      "value": "written"
+    },
+    {
+      "key": "revealed",
+      "kind": "value",
+      "value": "86"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d2324bc30919cbb8d16596765062bbe844fbbbd600bf1d1b706573bab4c81327"
+}

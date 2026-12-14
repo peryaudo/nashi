@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UserDefaults/standard_identity",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "23187ec4dda4bc1b739c3d6b5168f0540d374298ecbee494c3571b0432827e44"
+}

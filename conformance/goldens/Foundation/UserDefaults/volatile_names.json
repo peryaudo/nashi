@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/UserDefaults/volatile_names",
+  "records": [
+    {
+      "key": "standard",
+      "kind": "value",
+      "value": ["NSRegistrationDomain", "NSArgumentDomain"]
+    },
+    {
+      "key": "default",
+      "kind": "value",
+      "value": ["NSRegistrationDomain", "NSArgumentDomain"]
+    },
+    {
+      "key": "suite",
+      "kind": "value",
+      "value": ["NSRegistrationDomain", "NSArgumentDomain"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3e90cee71d7f3b07a138d52fbdb3848b46f6d4f58416e2c79b8e739f871ff25d"
+}

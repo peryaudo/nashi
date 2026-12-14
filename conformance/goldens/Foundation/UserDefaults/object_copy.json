@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/UserDefaults/object_copy",
+  "records": [
+    {
+      "key": "contents",
+      "kind": "value",
+      "value": ["original"]
+    },
+    {
+      "key": "mutable",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sameObject",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1444abaab98792a021e2237d4261a4f576df0630609a4ab83dc625575ddbdffb"
+}

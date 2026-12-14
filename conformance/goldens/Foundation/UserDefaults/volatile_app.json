@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UserDefaults/volatile_app",
+  "records": [
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": {}
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d7f68ab3055866e65fe43433b589966f1dd3fb69528cc2acd02fbfb1ffb51d87"
+}

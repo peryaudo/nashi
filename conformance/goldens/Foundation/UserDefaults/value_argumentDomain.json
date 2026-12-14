@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UserDefaults/value_argumentDomain",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "NSArgumentDomain"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "583832b2145276d1cdc1a5a66ec5a14a241f327b27875b4c8865160b8c5921a9"
+}

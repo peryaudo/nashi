@@ -1,0 +1,19 @@
+{
+  "probe": "Foundation/UserDefaults/notification_same_value",
+  "records": [
+    {
+      "key": "all",
+      "kind": "value",
+      "value": [
+        {
+          "beforeReturn": "true",
+          "sender": "writer",
+          "userInfo": "nil"
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c7bcf7779d57aab288fa9c5df464fe86cff2e3152ebd7769d3fc5f743628e43e"
+}

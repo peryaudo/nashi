@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UserDefaults/compile_url",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "94a7da4cfbb5f7d64a0691a72894f3c68c25568e713cdbbad25d85a87802ec19"
+}

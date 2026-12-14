@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UserDefaults/compile_set_Int",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "72b6c7ee06c6c3c51c710cad684deb673cd36e680386f2cb6e80ef132680ecbf"
+}

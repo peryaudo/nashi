@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UserDefaults/data_round_trip",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": [0, 127, 255]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "925113b52c6744d46e5ac45281c547b17fd34ac395f600a00fb0054a13bca019"
+}

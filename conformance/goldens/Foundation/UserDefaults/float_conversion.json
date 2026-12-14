@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/UserDefaults/float_conversion",
+  "records": [
+    {
+      "key": "0",
+      "kind": "value",
+      "value": "42f6cccd"
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": "447a0000"
+    },
+    {
+      "key": "2",
+      "kind": "value",
+      "value": "3fc00000"
+    },
+    {
+      "key": "3",
+      "kind": "value",
+      "value": "3fc00000"
+    },
+    {
+      "key": "4",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "5",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "6",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "7",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "8",
+      "kind": "value",
+      "value": "5f000000"
+    },
+    {
+      "key": "9",
+      "kind": "value",
+      "value": "7f800000"
+    },
+    {
+      "key": "10",
+      "kind": "value",
+      "value": "3f800000"
+    },
+    {
+      "key": "11",
+      "kind": "value",
+      "value": "0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "04099b9036e3421de385309525736371c7b2919163ad51351c5af9fea8dbe22d"
+}

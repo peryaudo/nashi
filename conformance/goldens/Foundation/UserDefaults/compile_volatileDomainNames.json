@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UserDefaults/compile_volatileDomainNames",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2756902096170ec5817a957fc4cf8f5efcc76a828566ad542826f9ef3c541ef4"
+}

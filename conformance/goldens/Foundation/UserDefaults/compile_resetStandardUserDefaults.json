@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UserDefaults/compile_resetStandardUserDefaults",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2d21fc5a620d3d932add1bfec445609816b1aa5e8c10704e0eb583498c06b415"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UserDefaults/compile_didChangeCloudAccountsNotification",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "88734617ecc7de8aa63a8aad89ccabc6756d2c19ef403e8eb266bc2cdcb7045e"
+}

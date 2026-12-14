@@ -1,0 +1,19 @@
+{
+  "probe": "Foundation/UserDefaults/notification_absent_removal",
+  "records": [
+    {
+      "key": "all",
+      "kind": "value",
+      "value": [
+        {
+          "beforeReturn": "true",
+          "sender": "writer",
+          "userInfo": "nil"
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dfe9be508360dfe623962adc77b4126cf9c2593a7d0b5c58bacf10ddd576fbf3"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UserDefaults/persistent_volatile_name",
+  "records": [
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3c914a6125697df9c31e3e452989893c0873dd4679ae3abaec5909df355247ea"
+}

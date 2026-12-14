@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UserDefaults/integer_round_trip",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "47"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "45ea37eeaee87979c7baa8ffd3baacbe369cc86cadd3fe34e4aa66d7a197e597"
+}

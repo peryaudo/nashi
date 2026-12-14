@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/UserDefaults/forced_keys",
+  "records": [
+    {
+      "key": "missing",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "missingInDomain",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "written",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "writtenInDomain",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fec3e52738146f5750657095f4045ad8ab62d36b5b81942e33042c4ce3cf582c"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UserDefaults/data_missing",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aa172fb0a414746a42c987cf0eb0ac83fdf63722d47653a9ed05dffb08ae280d"
+}

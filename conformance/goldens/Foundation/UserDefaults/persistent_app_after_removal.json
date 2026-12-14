@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/UserDefaults/persistent_app_after_removal",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": "written"
+    },
+    {
+      "key": "domainExists",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "domainEmpty",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "keyRemoved",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "81e24b33f7d40e8b2e9e5ff77d7e8833b7654023d043c062f6404a3f619b83de"
+}

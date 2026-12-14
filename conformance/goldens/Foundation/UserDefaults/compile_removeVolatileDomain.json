@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UserDefaults/compile_removeVolatileDomain",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "82feda4f8fdac27fb90f30e6499d234089909fd896b13f5aa05156b2e7704c3e"
+}

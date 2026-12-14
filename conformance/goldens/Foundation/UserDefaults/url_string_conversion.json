@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/UserDefaults/url_string_conversion",
+  "records": [
+    {
+      "key": "0",
+      "kind": "value",
+      "value": "file:///https:/example.com"
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": "file:///tmp/x"
+    },
+    {
+      "key": "2",
+      "kind": "value",
+      "value": "~/x"
+    },
+    {
+      "key": "3",
+      "kind": "value",
+      "value": "file:///not%20a%20url"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6dfaae7b21ef3c2ae22053d421aac3e22735128d7482cab88e867d35ad908e7d"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UserDefaults/url_malformed_archive",
+  "records": [
+    {
+      "key": "returnedURL",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d8443664eef8eed6bd4ab5246b6827563634976694911da6108abf787fbbb89f"
+}

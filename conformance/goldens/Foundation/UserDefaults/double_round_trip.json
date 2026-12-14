@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UserDefaults/double_round_trip",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "3ffc000000000000"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3848522ca4098e4085f642e993bd02224f039ba123a0bed53fc36f68c5576319"
+}

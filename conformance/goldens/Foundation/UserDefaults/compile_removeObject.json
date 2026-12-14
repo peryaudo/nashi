@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UserDefaults/compile_removeObject",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "68ad876820b8e1fb7538bf5ed26f89d12a7a6eb0164c06c241fb2afc1545e150"
+}

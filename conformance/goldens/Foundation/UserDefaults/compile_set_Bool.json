@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UserDefaults/compile_set_Bool",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8a109cbfb24b9ff1ecab921fc4cbe84d4c6d9ae7c972fe9216d41d97bc94fb7b"
+}

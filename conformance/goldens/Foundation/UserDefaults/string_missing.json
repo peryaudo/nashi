@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UserDefaults/string_missing",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "852bf8e01022195969b86096dc901162df04b74f01faf5eece6fc4062474e725"
+}

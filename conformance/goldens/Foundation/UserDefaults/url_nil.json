@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/UserDefaults/url_nil",
+  "records": [
+    {
+      "key": "objectRemoved",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "urlRemoved",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "066d126996a5c3bfc79d211064386a9a052c8535471e43f006c520fbcf3f70f3"
+}

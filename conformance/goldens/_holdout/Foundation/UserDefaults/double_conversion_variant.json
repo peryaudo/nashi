@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/UserDefaults/double_conversion_variant",
+  "records": [
+    {
+      "key": "0",
+      "kind": "value",
+      "value": "4004000000000000"
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "2",
+      "kind": "value",
+      "value": "3fc99999a0000000"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "06a30623592362d01afebf3772c0f66612098579332722a090a14aae7eb6736d"
+}

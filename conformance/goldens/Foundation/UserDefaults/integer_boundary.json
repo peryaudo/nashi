@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UserDefaults/integer_boundary",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "-9223372036854775808"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e7a25df8716d120ff2d441fe70c9e568af769a1545c2bd0181407e4ae3d70ba6"
+}

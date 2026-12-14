@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UserDefaults/object_missing",
+  "records": [
+    {
+      "key": "missing",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "282d42fa525271e0bca5b01fe16ac01c77dc990a7249139ffa1cb34129bdd96b"
+}

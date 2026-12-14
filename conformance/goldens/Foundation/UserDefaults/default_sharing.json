@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/UserDefaults/default_sharing",
+  "records": [
+    {
+      "key": "sameObject",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "standardRead",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "otherRead",
+      "kind": "value",
+      "value": "standard"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8d89412506c99393316f814d0adbde446c912d99856fb306e9b2b692ccec5a60"
+}

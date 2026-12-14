@@ -1,0 +1,19 @@
+{
+  "probe": "Foundation/UserDefaults/notification_repeat_variant",
+  "records": [
+    {
+      "key": "all",
+      "kind": "value",
+      "value": [
+        {
+          "beforeReturn": "true",
+          "sender": "writer",
+          "userInfo": "nil"
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "510f75d99184b41dd50ca324a80a23870a28df0f17ec9568ff9b4a1c4cd78c31"
+}

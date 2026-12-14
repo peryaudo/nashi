@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UserDefaults/value_completedInitialCloudSyncNotification",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "NSUbiquitousUserDefaultsCompletedInitialSyncNotification"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f31eaa3aac43015079b61c03becbb61d6193bba49e38f06b8d945f4f376a3c32"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UserDefaults/compile_removeSuite",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ffc87eb62c7fcaf9cad214849e725197dce87cedfbafc1fdbf9bcdbc91c19f70"
+}

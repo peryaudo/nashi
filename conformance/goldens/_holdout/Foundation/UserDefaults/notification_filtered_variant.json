@@ -1,0 +1,24 @@
+{
+  "probe": "Foundation/UserDefaults/notification_filtered_variant",
+  "records": [
+    {
+      "key": "all",
+      "kind": "value",
+      "value": [
+        {
+          "beforeReturn": "true",
+          "sender": "writer",
+          "userInfo": "nil"
+        }
+      ]
+    },
+    {
+      "key": "standardOnly",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aef26c07f17f1babad01fde232ac74d9193d1d6f82cc4506adce3c24f9c4e76c"
+}

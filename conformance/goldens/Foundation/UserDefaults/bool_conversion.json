@@ -1,0 +1,103 @@
+{
+  "probe": "Foundation/UserDefaults/bool_conversion",
+  "records": [
+    {
+      "key": "0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "3",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "4",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "5",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "6",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "7",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "8",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "9",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "10",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "11",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "12",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "13",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "14",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "15",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "16",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "17",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "18",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "57dcc86d689203df604a19941f7cf5e0330af0e3b18717d832f92b8f99ea9547"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UserDefaults/value_registrationDomain",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "NSRegistrationDomain"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1a99f94eef412ecabc7f21632bc265e439ca093561be3db4a30736fe78baa596"
+}

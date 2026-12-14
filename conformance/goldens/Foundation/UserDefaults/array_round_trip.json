@@ -1,0 +1,25 @@
+{
+  "probe": "Foundation/UserDefaults/array_round_trip",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "nested",
+      "kind": "value",
+      "value": {
+        "k": "v"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1ad5fe1cb987304c99f5a6559dd7f8405852fe60fe6a010445bb5b0d43d117fe"
+}

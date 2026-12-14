@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UserDefaults/compile_conforms_CVarArg",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e114ac0e93f36ca40f98155b300889cd8203187ff59465e288103ead7822c5f0"
+}

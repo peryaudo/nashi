@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UserDefaults/compile_set_Double",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "79cd611790724e04640eb9e113ec325058504001e1378a788b135a19ab6818f3"
+}

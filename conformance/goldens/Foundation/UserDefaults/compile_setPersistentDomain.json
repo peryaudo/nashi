@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UserDefaults/compile_setPersistentDomain",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0ec9e61074e3240cd70404724c4f8f146e5cc38bd00da5c66701c33ecd2b192a"
+}

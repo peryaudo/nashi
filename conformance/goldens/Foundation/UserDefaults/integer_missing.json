@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UserDefaults/integer_missing",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "38480caca09796124a0e424382d6204e91df11e42c7baee6a518540b0ce1b1d0"
+}

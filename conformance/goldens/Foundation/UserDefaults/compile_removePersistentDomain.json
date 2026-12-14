@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UserDefaults/compile_removePersistentDomain",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5b39b12f056d08f4e5c3650b37641224a927ace047960ecd6fd9ea6a291585a0"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UserDefaults/value_sizeLimitExceededNotification",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "com.apple.CFPreferences.byteCountLimitReached"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c67fc5752380bad0c313b2f4e926ec4ecd8e3b3c19ccbd27cdb74fe447de367d"
+}

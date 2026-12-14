@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/UserDefaults/url_web",
+  "records": [
+    {
+      "key": "isData",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "header",
+      "kind": "value",
+      "value": [98, 112, 108, 105, 115, 116, 48, 48]
+    },
+    {
+      "key": "containsTilde",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isString",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "matchesInput",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2ea0e7f24663d10238f232d0352d4c177884ed343deddeb7b9e9e049c5374486"
+}

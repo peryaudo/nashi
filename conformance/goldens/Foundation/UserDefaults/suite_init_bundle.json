@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/UserDefaults/suite_init_bundle",
+  "records": [
+    {
+      "key": "firstExists",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "secondExists",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b606f07b0642e327e50ca62bad49c240619c18a0217acc90d8b7a5672b06b5ae"
+}

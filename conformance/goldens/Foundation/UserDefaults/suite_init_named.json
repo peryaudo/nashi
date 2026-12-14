@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/UserDefaults/suite_init_named",
+  "records": [
+    {
+      "key": "firstExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "secondExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "standard",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": "value"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9428092ceffa8af911ed28bf2a2838db6ee5b684f4d2bb2d42a3ddf55e64ccc3"
+}

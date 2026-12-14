@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UserDefaults/dictionary_boundary",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {}
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "510ddbc8b563a71bc2eea345c40f677c64cb73962dfa31ce4b89f354d925138f"
+}

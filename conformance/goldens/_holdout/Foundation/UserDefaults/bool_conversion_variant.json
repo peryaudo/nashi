@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/UserDefaults/bool_conversion_variant",
+  "records": [
+    {
+      "key": "0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f4ba460f3715eb67b64ee0578cd3bd220d61eb3a860e3aba369e885c34e36e2d"
+}

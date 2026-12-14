@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/UserDefaults/key_spelling",
+  "records": [
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": "stored"
+    },
+    {
+      "key": "nashi.defaults.key-spelling",
+      "kind": "value",
+      "value": "stored"
+    },
+    {
+      "key": "nashi/defaults/key-spelling",
+      "kind": "value",
+      "value": "stored"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5b3ddd991d81e709fed758904b2ef25c0333c0d5c376613c6378a8c25b515840"
+}

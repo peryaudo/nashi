@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UserDefaults/float_boundary",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ac8079f115092bfac09c7dd111eed8ca718d1c91a49a3b6e8c44bc5bfa1b4592"
+}

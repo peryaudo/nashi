@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UserDefaults/compile_synchronize",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "54dc67a23caa8ccdeaac200db82b03d64f9a702fe9d17c626f2376c846d5ec4f"
+}

@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/UserDefaults/suite_search",
+  "records": [
+    {
+      "key": "beforeAdding",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "firstAdded",
+      "kind": "value",
+      "value": "first"
+    },
+    {
+      "key": "bothAdded",
+      "kind": "value",
+      "value": "first"
+    },
+    {
+      "key": "appWins",
+      "kind": "value",
+      "value": "app"
+    },
+    {
+      "key": "appDomain",
+      "kind": "value",
+      "value": "app"
+    },
+    {
+      "key": "suiteUnchanged",
+      "kind": "value",
+      "value": "first"
+    },
+    {
+      "key": "secondWins",
+      "kind": "value",
+      "value": "second"
+    },
+    {
+      "key": "afterRemoving",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "85b64852142339f25642bb701a204daa6d670aa47469ebdca91de4b9b779a47a"
+}

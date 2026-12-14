@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UserDefaults/compile_globalDomain",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5bc82956f27331d50e6b132c49604100edddf45996ba87f14b84ce8e5f2c408f"
+}

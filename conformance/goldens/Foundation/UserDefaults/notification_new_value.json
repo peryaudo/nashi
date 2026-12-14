@@ -1,0 +1,19 @@
+{
+  "probe": "Foundation/UserDefaults/notification_new_value",
+  "records": [
+    {
+      "key": "all",
+      "kind": "value",
+      "value": [
+        {
+          "beforeReturn": "true",
+          "sender": "writer",
+          "userInfo": "nil"
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9907656b68104f0d0936c79241e5d9b106d1a99a88b33d44f1f987674961e75f"
+}

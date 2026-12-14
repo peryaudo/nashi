@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/UserDefaults/url_round_trip_variant",
+  "records": [
+    {
+      "key": "isData",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "matchesInput",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cfe0874eba203700b80c1bd477d42baea6873cb262269c76ca13ce15e595507a"
+}

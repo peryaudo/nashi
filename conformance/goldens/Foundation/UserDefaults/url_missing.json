@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UserDefaults/url_missing",
+  "records": [
+    {
+      "key": "missing",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a693f8a6bf146c7c5ecb28d7e64962d4d3ddbf8d46a5f53d2b1ee2657a51ef27"
+}

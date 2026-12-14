@@ -1,0 +1,19 @@
+{
+  "probe": "Foundation/UserDefaults/notification_remove_volatile",
+  "records": [
+    {
+      "key": "all",
+      "kind": "value",
+      "value": [
+        {
+          "beforeReturn": "true",
+          "sender": "writer",
+          "userInfo": "nil"
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a242efc2d781365229a8d4e3c89e85a3746de6068a09a29136fb29b6eb25adaf"
+}

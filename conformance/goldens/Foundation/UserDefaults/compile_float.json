@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UserDefaults/compile_float",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6c5451976a861763abf4d9e9048666fe385533c01fabf48a730e75468b0eff68"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/UserDefaults/float_conversion_variant",
+  "records": [
+    {
+      "key": "0",
+      "kind": "value",
+      "value": "40200000"
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "2",
+      "kind": "value",
+      "value": "ff800000"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ae9ca260bf4b1d4cc3fd98b022cc29c259bfb34c688e9bdeae6e83d0de0b427a"
+}

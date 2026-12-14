@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/UserDefaults/integer_conversion_variant",
+  "records": [
+    {
+      "key": "0",
+      "kind": "value",
+      "value": "-4"
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "2",
+      "kind": "value",
+      "value": "-32768"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e422adc6123ffc58b5cc2bf4ecc2da1d4e3fc44680f7acabb3abe4bfd9a9047f"
+}

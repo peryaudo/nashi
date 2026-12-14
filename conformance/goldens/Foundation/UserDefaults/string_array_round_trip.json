@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UserDefaults/string_array_round_trip",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": ["one", "two"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "18f2a98b8f80585d01a73eff6fea24152b711af82cdf1222961798488a0535a3"
+}

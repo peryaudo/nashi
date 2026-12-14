@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UserDefaults/bool_round_trip",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0f0ead398ac1647b9d7405481cf0561a10fee60a7e494c013635d9a661abee7a"
+}

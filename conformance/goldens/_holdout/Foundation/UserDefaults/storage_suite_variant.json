@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/UserDefaults/storage_suite_variant",
+  "records": [
+    {
+      "key": "directoryAtEntry",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "beforeSynchronize",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "synchronized",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterSynchronize",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "header",
+      "kind": "value",
+      "value": [98, 112, 108, 105, 115, 116, 48, 48]
+    },
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": "other suite"
+    },
+    {
+      "key": "existsAfterRemoval",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e9a39750e1914ae9b8b0fe32a48531515b2fd39c9d69b50ee8c15df50a3d286f"
+}

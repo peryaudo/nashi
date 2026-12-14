@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/UserDefaults/dictionary_union",
+  "records": [
+    {
+      "key": "overlap",
+      "kind": "value",
+      "value": "app"
+    },
+    {
+      "key": "suiteOnly",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "registrationOnly",
+      "kind": "value",
+      "value": "fallback"
+    },
+    {
+      "key": "afterRemoval",
+      "kind": "value",
+      "value": "suite"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3e78f2d1f7a64831c9b64d3ea7d8d7f5c24c99a56d906984c711c73401b9f20a"
+}

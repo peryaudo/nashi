@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UserDefaults/double_missing",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "79f95de0717e916b815f55a85d62280e7c7926cb2e2f35ba74e3bca6e1253219"
+}

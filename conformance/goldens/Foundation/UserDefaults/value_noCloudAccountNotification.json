@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UserDefaults/value_noCloudAccountNotification",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "NSUbiquitousUserDefaultsNoCloudAccountNotification"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4a68c475f9f9c6e36684d830f71b6cb0b4cb21b54a53549f5e6177cb4a2efd3e"
+}

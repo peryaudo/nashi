@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UserDefaults/compile_dictionaryRepresentation",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f1be86c5f2fd01031c7e1ec904a5dfdbff66c776d76bf0e6170a07dedb60db55"
+}

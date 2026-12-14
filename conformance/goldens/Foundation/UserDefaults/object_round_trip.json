@@ -1,0 +1,608 @@
+{
+  "probe": "Foundation/UserDefaults/object_round_trip",
+  "records": [
+    {
+      "key": "0.int",
+      "kind": "value",
+      "value": "1"
+    },
+    {
+      "key": "0.bool",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.float",
+      "kind": "value",
+      "value": "3f800000"
+    },
+    {
+      "key": "0.double",
+      "kind": "value",
+      "value": "3ff0000000000000"
+    },
+    {
+      "key": "0.int8",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "0.uint64",
+      "kind": "value",
+      "value": "1"
+    },
+    {
+      "key": "0.date",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "0.data",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "0.arrayCount",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "0.arrayString",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "0.arrayNested",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "0.dictionaryNested",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "1.int",
+      "kind": "value",
+      "value": "1"
+    },
+    {
+      "key": "1.bool",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.float",
+      "kind": "value",
+      "value": "3f800000"
+    },
+    {
+      "key": "1.double",
+      "kind": "value",
+      "value": "3ff0000000000000"
+    },
+    {
+      "key": "1.int8",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "1.uint64",
+      "kind": "value",
+      "value": "1"
+    },
+    {
+      "key": "1.date",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "1.data",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "1.arrayCount",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "1.arrayString",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "1.arrayNested",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "1.dictionaryNested",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "2.int",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "2.bool",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "2.float",
+      "kind": "value",
+      "value": "3dcccccd"
+    },
+    {
+      "key": "2.double",
+      "kind": "value",
+      "value": "3fb99999a0000000"
+    },
+    {
+      "key": "2.int8",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "2.uint64",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "2.date",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "2.data",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "2.arrayCount",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "2.arrayString",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "2.arrayNested",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "2.dictionaryNested",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "3.int",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "3.bool",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "3.float",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "3.double",
+      "kind": "value",
+      "value": "3fb999999999999a"
+    },
+    {
+      "key": "3.int8",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "3.uint64",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "3.date",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "3.data",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "3.arrayCount",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "3.arrayString",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "3.arrayNested",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "3.dictionaryNested",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "4.int",
+      "kind": "value",
+      "value": "-8"
+    },
+    {
+      "key": "4.bool",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "4.float",
+      "kind": "value",
+      "value": "c1000000"
+    },
+    {
+      "key": "4.double",
+      "kind": "value",
+      "value": "c020000000000000"
+    },
+    {
+      "key": "4.int8",
+      "kind": "value",
+      "value": -8
+    },
+    {
+      "key": "4.uint64",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "4.date",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "4.data",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "4.arrayCount",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "4.arrayString",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "4.arrayNested",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "4.dictionaryNested",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "5.int",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "5.bool",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "5.float",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "5.double",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "5.int8",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "5.uint64",
+      "kind": "value",
+      "value": "18446744073709551615"
+    },
+    {
+      "key": "5.date",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "5.data",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "5.arrayCount",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "5.arrayString",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "5.arrayNested",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "5.dictionaryNested",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "6.int",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "6.bool",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "6.float",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "6.double",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "6.int8",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "6.uint64",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "6.date",
+      "kind": "value",
+      "value": "40450fcd6e9b9cb2"
+    },
+    {
+      "key": "6.data",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "6.arrayCount",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "6.arrayString",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "6.arrayNested",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "6.dictionaryNested",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "7.int",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "7.bool",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "7.float",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "7.double",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "7.int8",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "7.uint64",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "7.date",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "7.data",
+      "kind": "value",
+      "value": [0, 255]
+    },
+    {
+      "key": "7.arrayCount",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "7.arrayString",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "7.arrayNested",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "7.dictionaryNested",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "8.int",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "8.bool",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "8.float",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "8.double",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "8.int8",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "8.uint64",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "8.date",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "8.data",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "8.arrayCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "8.arrayString",
+      "kind": "value",
+      "value": "a"
+    },
+    {
+      "key": "8.arrayNested",
+      "kind": "value",
+      "value": [2]
+    },
+    {
+      "key": "8.dictionaryNested",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "9.int",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "9.bool",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "9.float",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "9.double",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "9.int8",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "9.uint64",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "9.date",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "9.data",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "9.arrayCount",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "9.arrayString",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "9.arrayNested",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "9.dictionaryNested",
+      "kind": "value",
+      "value": [2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "908cadecc9321692f5d8a1fa8c92ef6390e97d7dec949dae879f0dde0b3864af"
+}

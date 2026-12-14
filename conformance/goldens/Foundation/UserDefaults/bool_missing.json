@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UserDefaults/bool_missing",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ae5382cf9d78dbf95696772366de7471794a317b8828373a656ceb203d7f668b"
+}

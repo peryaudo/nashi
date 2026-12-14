@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UserDefaults/compile_setVolatileDomain",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9250685ddbc6ae612321f16c4faa1c7d77d5a287923e2c65365b68703098469b"
+}

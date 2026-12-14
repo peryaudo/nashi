@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UserDefaults/value_globalDomain",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "NSGlobalDomain"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a64888f5b748fbec975ebde3a9031d334c6c01f3bd67eaeede6bc29a52162439"
+}

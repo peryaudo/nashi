@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UserDefaults/value_didChangeCloudAccountsNotification",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "NSUbiquitousUserDefaultsDidChangeAccountsNotification"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e56d299bd5c237a489aaa05cd35d91ba985d2da73189ac3caab8705731133775"
+}

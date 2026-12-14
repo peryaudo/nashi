@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UserDefaults/array_missing",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "963964481812295294b10d4efcdbf45299c9c936145737f754f9fde4d029a48d"
+}

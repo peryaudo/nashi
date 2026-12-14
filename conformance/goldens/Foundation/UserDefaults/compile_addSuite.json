@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UserDefaults/compile_addSuite",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1ad766610c45325c346dbb6e4ef54868610faa97e746fe619a1c50df13f7f658"
+}

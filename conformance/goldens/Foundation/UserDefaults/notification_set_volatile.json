@@ -1,0 +1,19 @@
+{
+  "probe": "Foundation/UserDefaults/notification_set_volatile",
+  "records": [
+    {
+      "key": "all",
+      "kind": "value",
+      "value": [
+        {
+          "beforeReturn": "true",
+          "sender": "writer",
+          "userInfo": "nil"
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b0842a2a167f8f286491236ded0a729541d9a4a75d7e2d3170186b2276f06c78"
+}

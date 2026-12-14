@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/UserDefaults/nil_suite_sharing",
+  "records": [
+    {
+      "key": "sameObject",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "standardRead",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "otherRead",
+      "kind": "value",
+      "value": "standard"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5f1eb42f6a511ffb328eb5322f9c59045b5616891fabe785fcd49a4c6eae0c53"
+}

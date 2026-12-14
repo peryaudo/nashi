@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/UserDefaults/storage_application",
+  "records": [
+    {
+      "key": "directoryAtEntry",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "beforeSynchronize",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "synchronized",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterSynchronize",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "header",
+      "kind": "value",
+      "value": [98, 112, 108, 105, 115, 116, 48, 48]
+    },
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "existsAfterRemoval",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7195203a40ff86dc6d7bd54828435ad08e7cf5c7b72fb11c97e968592b12c91f"
+}

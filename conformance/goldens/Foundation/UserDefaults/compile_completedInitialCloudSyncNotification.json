@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UserDefaults/compile_completedInitialCloudSyncNotification",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9ce1e188c47025c6061de31cc77b917936c37d4bd05f8c73155634bc85d66bd9"
+}

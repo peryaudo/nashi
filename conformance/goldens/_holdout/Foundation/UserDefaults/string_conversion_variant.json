@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/UserDefaults/string_conversion_variant",
+  "records": [
+    {
+      "key": "0",
+      "kind": "value",
+      "value": "-83"
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": "0.2"
+    },
+    {
+      "key": "2",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7d69cdb723de8cb2af1d891fb9774d5bd29b405bb7c48fca93802cca10b8a929"
+}

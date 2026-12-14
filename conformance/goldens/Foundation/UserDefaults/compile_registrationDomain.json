@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UserDefaults/compile_registrationDomain",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8fdfc135e608b9b4f86a15cf3eb731bded32fdabe42116612fe06075cefe3341"
+}

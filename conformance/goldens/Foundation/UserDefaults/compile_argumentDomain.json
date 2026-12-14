@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UserDefaults/compile_argumentDomain",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5831979a729104274c62e7a9bd1e4322236359e0465b179a2123692208a6dda4"
+}

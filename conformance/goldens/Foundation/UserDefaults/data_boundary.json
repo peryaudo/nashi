@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UserDefaults/data_boundary",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1ea52e3f9d94d79b97a686ecaefd3accc0f270e64636cd2b08e694362b52006f"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UserDefaults/float_round_trip",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "3fa00000"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d4b0a0988bba66a7ec5f1c59d82dfaba9478d046820c99ae7652e39e5b0d36cf"
+}

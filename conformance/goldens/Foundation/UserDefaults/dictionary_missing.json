@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UserDefaults/dictionary_missing",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "566cc5401aac53edbafac3e28d6ce114e03381d2e3300d6019fcdd9df9f3ce84"
+}

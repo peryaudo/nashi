@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/UserDefaults/suite_init_global",
+  "records": [
+    {
+      "key": "firstExists",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "secondExists",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3a847085fbda3a4caac8773e4810b3ba81449dde9bb75ee3841140579ac7c9bc"
+}

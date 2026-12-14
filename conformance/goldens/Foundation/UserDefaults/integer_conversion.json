@@ -1,0 +1,83 @@
+{
+  "probe": "Foundation/UserDefaults/integer_conversion",
+  "records": [
+    {
+      "key": "0",
+      "kind": "value",
+      "value": "2"
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": "-2"
+    },
+    {
+      "key": "2",
+      "kind": "value",
+      "value": "2"
+    },
+    {
+      "key": "3",
+      "kind": "value",
+      "value": "9223372036854775807"
+    },
+    {
+      "key": "4",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "5",
+      "kind": "value",
+      "value": "123"
+    },
+    {
+      "key": "6",
+      "kind": "value",
+      "value": "123"
+    },
+    {
+      "key": "7",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "8",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "9",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "10",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "11",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "12",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "13",
+      "kind": "value",
+      "value": "9223372036854775807"
+    },
+    {
+      "key": "14",
+      "kind": "value",
+      "value": "-9223372036854775808"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "978b4f04387df626bd4695af309b234af3cb3e33ab80a94477b5fdac20803e83"
+}

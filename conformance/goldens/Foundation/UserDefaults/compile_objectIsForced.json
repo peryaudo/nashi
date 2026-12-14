@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UserDefaults/compile_objectIsForced",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5f467a27e52013fe7e88cab252e7d1d070b0d3b44c0ab94ab784adbc563b0732"
+}

@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/UserDefaults/double_conversion",
+  "records": [
+    {
+      "key": "0",
+      "kind": "value",
+      "value": "405ed9999999999a"
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": "408f400000000000"
+    },
+    {
+      "key": "2",
+      "kind": "value",
+      "value": "3ff8000000000000"
+    },
+    {
+      "key": "3",
+      "kind": "value",
+      "value": "3ff8000000000000"
+    },
+    {
+      "key": "4",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "5",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "6",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "7",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "8",
+      "kind": "value",
+      "value": "43e0000000000000"
+    },
+    {
+      "key": "9",
+      "kind": "value",
+      "value": "3fb99999a0000000"
+    },
+    {
+      "key": "10",
+      "kind": "value",
+      "value": "3ff0000000000000"
+    },
+    {
+      "key": "11",
+      "kind": "value",
+      "value": "0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a749b05d150e4e9f910595beeae7d5b55c5d4d18eda74b20e3fb204742ff1452"
+}

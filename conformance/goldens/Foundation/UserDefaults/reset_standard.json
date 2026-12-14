@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/UserDefaults/reset_standard",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "written",
+      "kind": "value",
+      "value": "written"
+    },
+    {
+      "key": "registered",
+      "kind": "value",
+      "value": "registered"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2835265126e5ea1198807269591464a530224f382fd4e019f9f964eae902a545"
+}

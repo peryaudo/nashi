@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/UserDefaults/array_conversion",
+  "records": [
+    {
+      "key": "0",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "2",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0e8618b7f45cf9283afa005690dc3d34cce1145f233e8a2f08aa33f7e12f1ca3"
+}

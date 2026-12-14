@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UserDefaults/value_didChangeNotification",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "NSUserDefaultsDidChangeNotification"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "71edf12828067078c41b026c41a84d7bc2a50ed6407f3cbbec669be5d0ae633b"
+}

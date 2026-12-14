@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/UserDefaults/any_nil",
+  "records": [
+    {
+      "key": "removed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fallback",
+      "kind": "value",
+      "value": "fallback"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "af81d8c85e98164d1de29e71d4dd14145b5986dc9188e2b53b7dcd1efab09bca"
+}
