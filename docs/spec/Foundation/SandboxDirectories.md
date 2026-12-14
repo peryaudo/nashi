@@ -1,0 +1,306 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+# Foundation/SandboxDirectories
+
+Spec memo for the directory layout an iOS app sees in its sandbox (PROMPT.md §8 L2): the home
+directory of the app (`NSHomeDirectory()`), the temporary directory (`NSTemporaryDirectory()`,
+`FileManager.temporaryDirectory`, `URL.temporaryDirectory`), the search-path lookups
+(`FileManager.urls(for:in:)`, `FileManager.url(for:in:appropriateFor:create:)`,
+`URL.init(for:in:appropriateFor:create:)`, `NSSearchPathForDirectoriesInDomains(_:_:_:)`), the
+static directory properties of `URL` (`documentsDirectory` and its siblings, `homeDirectory`,
+`homeDirectory(forUser:)`, `currentDirectory()`), the app-group container
+(`FileManager.containerURL(forSecurityApplicationGroupIdentifier:)`), and the user functions
+around them (`NSHomeDirectoryForUser(_:)`, `NSUserName()`, `NSFullUserName()`,
+`NSOpenStepRootDirectory()`).
+
+Every statement under "Documented behavior" is an own-words summary of the cited page or of
+Apple's official OSS; nothing is quoted. "Unspecified: confirm with a probe" items name the inputs
+that make the possible answers differ and what a probe records to tell them apart. No golden of
+this area exists yet, so there is no "Oracle answers" section; everything the simulator answers
+stays unspecified until a golden `conformance/goldens/Foundation/SandboxDirectories/<name>.json`
+records it.
+
+## Sources
+
+Fetched 2026-12-14, one page at a time, more than one second apart, as the page data the
+documentation site renders (`https://developer.apple.com/tutorials/data/documentation/<path>.json`
+for the page `https://developer.apple.com/documentation/<path>`). The exact URL of each entry's
+page is in `api-docs/Foundation.json` under `url`.
+
+| Tag | Source |
+|---|---|
+| [Urls] | https://developer.apple.com/documentation/foundation/filemanager/urls(for:in:) |
+| [Url] | https://developer.apple.com/documentation/foundation/filemanager/url(for:in:appropriatefor:create:) |
+| [Tmp] | https://developer.apple.com/documentation/foundation/filemanager/temporarydirectory |
+| [Group] | https://developer.apple.com/documentation/foundation/filemanager/containerurl(forsecurityapplicationgroupidentifier:) |
+| [Home] | https://developer.apple.com/documentation/foundation/nshomedirectory() |
+| [HomeFor] | https://developer.apple.com/documentation/foundation/nshomedirectoryforuser(_:) |
+| [User] | https://developer.apple.com/documentation/foundation/nsusername(), …/foundation/nsfullusername() |
+| [Root] | https://developer.apple.com/documentation/foundation/nsopensteprootdirectory() |
+| [Search] | https://developer.apple.com/documentation/foundation/nssearchpathfordirectoriesindomains(_:_:_:) |
+| [Docs] | https://developer.apple.com/documentation/foundation/url/documentsdirectory (with its topic group "Accessing common directories") |
+| [Trash] | https://developer.apple.com/documentation/foundation/url/trashdirectory |
+| [UInit] | https://developer.apple.com/documentation/foundation/url/init(for:in:appropriatefor:create:) |
+| [UHome] | https://developer.apple.com/documentation/foundation/url/homedirectory, …/url/homedirectory(foruser:) |
+| [FSPG] | File System Programming Guide, "File System Basics": https://developer.apple.com/library/archive/documentation/FileManagement/Conceptual/FileSystemProgrammingGuide/FileSystemOverview/FileSystemOverview.html |
+| [OSS] | Apple's swift-foundation at the commit pinned in `toolchain/PINS.json`, vendored under `ThirdParty/swift-foundation`: `Sources/FoundationEssentials/URL/URL.swift` (the extension of `URL` under `!NO_FILESYSTEM`), `Sources/FoundationEssentials/FileManager/FileManager+Directories.swift`, `Sources/FoundationEssentials/FileManager/SearchPaths/FileManager+SearchPaths.swift` and `FileManager+DarwinSearchPaths.swift`, `Sources/FoundationEssentials/String/String+Path.swift` (`temporaryDirectoryPath`). Upstream: https://github.com/swiftlang/swift-foundation |
+
+The `SearchPathDirectory` and `SearchPathDomainMask` types, their cases and raw values, belong to
+`docs/spec/Foundation/FileManager.md` (source D-sig there); this memo uses them.
+
+## Entries of the area
+
+`api-docs/Foundation.json`, area `Foundation/SandboxDirectories`:
+
+- moved here from `Foundation/FileManager` (their compile probes stay where they are):
+  `FileManager.urls(for:in:)`, `FileManager.url(for:in:appropriateFor:create:)`,
+  `FileManager.temporaryDirectory`,
+  `FileManager.containerURL(forSecurityApplicationGroupIdentifier:)`;
+- moved here from `Foundation/ValueClasses`: `NSTemporaryDirectory()`;
+- added: `NSHomeDirectory()`, `NSHomeDirectoryForUser(_:)`, `NSUserName()`, `NSFullUserName()`,
+  `NSOpenStepRootDirectory()`, `NSSearchPathForDirectoriesInDomains(_:_:_:)`,
+  `URL.init(for:in:appropriateFor:create:)`, `URL.currentDirectory()`, `URL.homeDirectory`,
+  `URL.homeDirectory(forUser:)`, and the fourteen static properties `URL.applicationDirectory`,
+  `applicationSupportDirectory`, `cachesDirectory`, `desktopDirectory`, `documentsDirectory`,
+  `downloadsDirectory`, `libraryDirectory`, `moviesDirectory`, `musicDirectory`,
+  `picturesDirectory`, `sharedPublicDirectory`, `temporaryDirectory`, `trashDirectory`,
+  `userDirectory`. The added entries have no `compileProbe` yet; the probe author adds one per
+  entry.
+
+Declarations: the six global functions, `URL.init(for:in:appropriateFor:create:)` and the
+thirteen static properties other than `temporaryDirectory` are declared in
+`Sources/Foundation/FileManager/SandboxDirectories.swift` with `nashiUnimplemented` bodies,
+because the vendored swift-foundation declares them only in Apple's framework build
+(`FOUNDATION_FRAMEWORK`, [OSS] `URL.swift`). `URL.currentDirectory()`, `URL.homeDirectory`,
+`URL.homeDirectory(forUser:)` and `URL.temporaryDirectory` and the four `FileManager` members are
+declared by the vendored swift-foundation itself, which on Linux answers from the process's home
+and `/tmp` ([OSS] `String+Path.swift`, `FileManager+XDGSearchPaths.swift`), not from an app
+container; making them answer the container is the implementer's work.
+
+Left out: `FileManager.homeDirectoryForCurrentUser` and `FileManager.homeDirectory(forUser:)` stay
+in `Foundation/FileManager`: their pages list macOS only, so no iOS app calls them.
+
+## Documented behavior
+
+### The container ([FSPG], [Home])
+
+- D1. On iOS the home directory that `NSHomeDirectory()` answers is the app's sandbox directory
+  ([Home]); on macOS it is the sandbox directory only for a sandboxed app.
+- D2. The installer gives an app a bundle container, which holds the signed, read-only `.app`
+  bundle, and a data container for the app's and the user's data; more containers (iCloud) can be
+  asked for at run time ([FSPG]).
+- D3. The data container's documented subdirectories ([FSPG]): `Documents/` (user content, may be
+  shown through file sharing, backed up), `Documents/Inbox/` (files other apps hand over; the app
+  may read and delete them but not create or change them), `Library/` (app files that are not
+  user content; everything below it except `Caches/` is backed up), `Library/Application
+  Support/`, `Library/Caches/` (regenerable, not backed up, may be purged), `Library/Preferences/`
+  (managed through `UserDefaults`, not written directly), and `tmp/` (short-lived, may be purged
+  while the app is not running, not backed up).
+- D4. The guide does not say which of these directories exist when the app first starts; it says
+  an app that needs `Application Support` should create it.
+
+### Search paths ([Urls], [Url], [Search], [UInit])
+
+- D5. `urls(for:in:)` answers the URLs of a well-known directory in every domain of the mask,
+  ordered by the domain constants: the user domain's first, the system domain's last ([Urls]).
+- D6. `NSSearchPathForDirectoriesInDomains` answers path strings in the order to search them; with
+  `expandTilde` true a leading `~` is expanded as `expandingTildeInPath` does, with false it is
+  kept ([Search]). The directories it names need not exist; the page recommends the `FileManager`
+  URL forms instead.
+- D7. `url(for:in:appropriateFor:create:)` takes exactly one domain; `allDomainsMask` is not
+  allowed. If the domain holds more than one match, the first is answered. `appropriateFor` is
+  read only when the directory is `itemReplacementDirectory` and the domain is `userDomainMask`,
+  and then only its volume matters; otherwise it is ignored ([Url]).
+- D8. With `create` true the directory is created if missing; for `itemReplacementDirectory` it
+  is always created, whatever `create` says. The page's macOS example of that temporary directory
+  lies below `/private/var/folders/…/T/TemporaryItems/`; the caller should remove it when done
+  ([Url]).
+- D9. A directory that makes no sense in the domain (the page's example: `desktopDirectory` with
+  `networkDomainMask`) raises an exception ([Url]). In Swift an Objective-C exception ends the
+  process; see U12.
+- D10. `URL(for:in:appropriateFor:create:)` has the same parameters and rules as the
+  `FileManager` method, with `appropriateFor` defaulting to `nil` and `create` to `false`
+  ([UInit]); [OSS] `URL.swift` forwards it to `FileManager.default.url(for:in:appropriateFor:create:)`.
+
+### The URL properties ([Docs], [Trash], [UHome], [OSS])
+
+- D11. `URL.documentsDirectory` is the documents directory; on iOS it lies inside the app's
+  sandbox, and it corresponds to the search path of `.documentDirectory` ([Docs]). The page of
+  `trashDirectory` says the same of the trash: inside the sandbox on iOS ([Trash]); its page lists
+  no tvOS or watchOS, and [OSS] marks it unavailable there.
+- D12. [OSS] `URL.swift`, framework build: `cachesDirectory`, `libraryDirectory`,
+  `documentsDirectory`, `desktopDirectory`, `applicationSupportDirectory`, `downloadsDirectory`,
+  `moviesDirectory`, `musicDirectory`, `picturesDirectory`, `sharedPublicDirectory` and
+  `trashDirectory` take the first result of the matching search-path directory in the user
+  domain; `applicationDirectory` and `userDirectory` take the first result in the **local**
+  domain. Each is either `urls(for:in:).first!` or element 0 of
+  `NSSearchPathForDirectoriesInDomains(…, true)` as a directory URL, so an empty result ends the
+  process (see U9).
+- D13. `URL.homeDirectory` is the current user's home, like the shell's `~/` ([UHome]); in [OSS]
+  the framework build on iOS makes it a directory URL of `NSHomeDirectory()`.
+  `URL.homeDirectory(forUser:)` answers a named user's home or `nil` ([UHome]); in [OSS] on iOS it
+  is a directory URL of `NSHomeDirectoryForUser(user)`, `nil` where that is `nil`.
+- D14. `URL.temporaryDirectory` in [OSS] is either a directory URL of `NSTemporaryDirectory()` or
+  `FileManager.default.temporaryDirectory`. `URL.currentDirectory()` in [OSS] is a directory URL of
+  `FileManager.default.currentDirectoryPath`.
+- D15. `FileManager.temporaryDirectory` is the current user's temporary directory ([Tmp]); in
+  [OSS] it is a directory URL of the temporary path, which on Darwin is the per-user temporary
+  directory the C library reports (`confstr(_CS_DARWIN_USER_TEMP_DIR)`), with a trailing slash.
+
+### Search paths in Apple's OSS ([OSS])
+
+These describe the code of swift-foundation's framework build; how much of it the iOS simulator
+runs is not documented, so each is also an unspecified point below.
+
+- D16. On Darwin the search paths come from the C library's `sysdir` enumeration of the directory
+  and the mask, after the mask is cut to the four public domains (and private ones); every path
+  has its `~` expanded when asked and becomes a directory URL. `urls(for:in:)` and
+  `url(for:in:appropriateFor:create:)` expand the tilde.
+- D17. `url(for:in:appropriateFor:create:)`: with `systemDomainMask` it searches a private
+  partitioned system domain and takes the **last** result; otherwise the first. No result throws
+  `CocoaError(.fileReadUnknown)`. With `create` it creates the directory with intermediate
+  directories, mode `0o700` in the user domain. `itemReplacementDirectory` with a URL in the user
+  domain and `trashDirectory` with a URL go to private helpers.
+- D18. `containerURL(forSecurityApplicationGroupIdentifier:)` asks the container system to create
+  or look up the group's path and answers it as a directory file URL, or `nil`.
+
+### App groups ([Group])
+
+- D19. The identifier must equal one of the app's application-group entitlement strings; on iOS
+  such identifiers start with `group.`. On iOS the method answers `nil` for an invalid identifier.
+  The location of the directory is not promised; the system creates it on first use with only
+  `Library/Caches` inside, and removes it when the last app of the group is deleted.
+
+### Users ([HomeFor], [User], [Root])
+
+- D20. `NSHomeDirectoryForUser(_:)` answers the named user's home path (optional; the page does
+  not say when it is `nil`). `NSUserName()` answers the logon name, `NSFullUserName()` the full
+  name, `NSOpenStepRootDirectory()` the root directory of the system. None of the pages says what
+  an iOS app gets.
+
+## Recording rule
+
+Every value of this area is a path on the host. A probe records nothing that depends on the Mac,
+the simulator device or the install: no user name, no device or container UUID, no absolute path.
+Let `H` be `NSHomeDirectory()` as the probe sees it. A path `p` is recorded as
+
+- `"~H"` when `p == H`, `"~H/<rest>"` when `p` starts with `H + "/"` (the rest as is, with a
+  trailing slash kept if `p` has one);
+- otherwise as `"OUT:<shape>"`, where `<shape>` is the path's last two components with each
+  component that is a UUID (8-4-4-4-12 hexadecimal digits, either case) replaced by `<UUID>`;
+  `"OUT:/"` for `/`.
+
+A URL is recorded as `isFileURL`, `hasDirectoryPath`, its `path` by the rule above, and whether
+`absoluteString` equals `"file://"` + the percent-encoded `path` + (`"/"` when `hasDirectoryPath`).
+The shape of `H` itself is recorded as its last four components with UUIDs replaced, and the count
+of components replaced; the probe also records whether `H` starts with `/` and ends with `/`.
+The comparison on the target is therefore of the container's shape, not of its location.
+
+The oracle runs every probe three times in one container (`oracle/OracleHost/README.md`); the
+container keeps what an earlier run wrote. A probe that creates a directory therefore records
+nothing that depends on whether it existed before, removes what it created when it can, and the
+listing of the container (U3) names only directories no probe of this area creates.
+
+## Unspecified: confirm with a probe
+
+The home and the temporary directory
+- U1. The shape of `H`: does it start with `/`, end without `/`, and are its last four components
+  `Containers`, `Data`, `Application`, `<UUID>` (the replaced-UUID count 1)? Any other answer (a
+  different parent chain, no UUID) is told apart by the recorded components.
+- U2. `NSTemporaryDirectory()`: is it `"~H/tmp/"` (with the trailing slash), `"~H/tmp"`, or
+  `OUT:…` (a per-user directory outside the container, as on macOS)?
+  `FileManager.default.temporaryDirectory` and `URL.temporaryDirectory`: the URL record of each,
+  and whether each `path` equals `NSTemporaryDirectory()` with or without its trailing slash.
+- U3. Which of `Documents`, `Library`, `Library/Caches`, `Library/Preferences`, `tmp`,
+  `SystemData` exist below `H` as directories when the probe runs (one boolean each, by
+  `fileExists(atPath:isDirectory:)`)? `Library/Application Support` is not asked here (U8 may
+  create it).
+- U4. `URL.homeDirectory`: its URL record; is its `path` `"~H"`?
+- U5. `NSHomeDirectoryForUser(nil)`, `NSHomeDirectoryForUser(NSUserName())`,
+  `NSHomeDirectoryForUser("")`, `NSHomeDirectoryForUser("nashi-no-such-user")`: `nil` or the
+  recorded path of each. `URL.homeDirectory(forUser:)` with the last three names: `nil` or its URL
+  record.
+- U6. `NSUserName()` and `NSFullUserName()`: is each empty, equal to `"mobile"`, equal to
+  `"root"`? (Three booleans each; the value itself is never recorded, as it may be the Mac's user.)
+  `NSOpenStepRootDirectory()`: is it `"/"`, else the recorded path?
+
+The search paths
+- U7. For every `SearchPathDirectory` case available on iOS (`applicationDirectory`,
+  `demoApplicationDirectory`, `developerApplicationDirectory`, `adminApplicationDirectory`,
+  `libraryDirectory`, `developerDirectory`, `userDirectory`, `documentationDirectory`,
+  `documentDirectory`, `coreServiceDirectory`, `autosavedInformationDirectory`,
+  `desktopDirectory`, `cachesDirectory`, `applicationSupportDirectory`, `downloadsDirectory`,
+  `inputMethodsDirectory`, `moviesDirectory`, `musicDirectory`, `picturesDirectory`,
+  `printerDescriptionDirectory`, `sharedPublicDirectory`, `preferencePanesDirectory`,
+  `itemReplacementDirectory`, `allApplicationsDirectory`, `allLibrariesDirectory`,
+  `trashDirectory`) and each mask `userDomainMask`, `localDomainMask`, `networkDomainMask`,
+  `systemDomainMask`, `allDomainsMask` and `[]`: the list `urls(for:in:)` answers (count and the
+  URL record of each, in order). No rule of the documentation generates this table — which
+  directories the user domain holds below `H`, under which names, and which domains are empty —
+  so it must be recorded whole: every directory with every mask, one probe per directory so that
+  a missing case stays one failing line.
+- U8. `NSSearchPathForDirectoriesInDomains` over the same table, with `expandTilde` true and
+  false: the recorded strings. With false in the user domain, is the answer `"~/Documents"`, the
+  expanded path, or something else? With true, does every answer equal the `path` of the
+  matching `urls(for:in:)` element (one boolean per element)?
+- U9. Each of the fourteen `URL` static properties: its URL record, and whether it equals
+  `urls(for:in:)` of the directory and domain D12 names, element 0. `userDirectory` and
+  `applicationDirectory` use the local domain; if U7 finds that list empty, the property may end
+  the process (D12), so each property gets its own probe (see "Crashes").
+- U10. `url(for:in:appropriateFor:create:)` with `create` false and `appropriateFor` nil, for
+  every directory of U7 in `userDomainMask`, `localDomainMask` and `systemDomainMask`: the URL
+  record, or the thrown error as `NSError` (domain, code, sorted keys of `userInfo`, with
+  `NSFilePath` values recorded by the rule above). In the user domain, is the answer element 0 of
+  U7's list? In the system domain, the first or the last (D17)? Which directories throw, and with
+  domain `NSCocoaErrorDomain` code 256 (D17) or another? `URL(for:in:)` with the same inputs:
+  the same answer (one boolean each, or the error record when they differ).
+- U11. `url(for: .applicationSupportDirectory, in: .userDomainMask, appropriateFor: nil, create:
+  true)` after removing `~H/Library/Application Support` if present: the URL record, whether the
+  directory exists afterwards, and its `posixPermissions` (0o700 by D17, or another). With
+  `create: true` for `documentDirectory` and `cachesDirectory`: the same record as with `false`?
+- U12. `itemReplacementDirectory` in `userDomainMask` with `appropriateFor` a file URL below
+  `~H/tmp/` and below `~H/Documents/`, `create` false: the recorded path (its components after
+  `~H`, with UUIDs replaced and digits of any component replaced by `#`), whether the directory
+  exists (D8 says it is always created), and whether a second call answers the same path. The
+  probe removes each directory it got. With `appropriateFor` nil: URL record or error record.
+- U13. `url(for:in:appropriateFor:create:)` with `allDomainsMask`, with `[]`, and with
+  `desktopDirectory` in `networkDomainMask`: an answer, a thrown error, or the end of the process
+  (D7, D9). One probe per input (see "Crashes").
+
+The app group
+- U14. `containerURL(forSecurityApplicationGroupIdentifier:)` with `"group.com.example.nashi"`,
+  with `""` and with `"com.example.nashi"` (no `group.` prefix), in the probe app, which has no
+  application-group entitlement: `nil` (as D19 says for an invalid identifier), or a URL? For a URL:
+  its record, the number of trailing components of `H` not shared with it, its components after
+  the prefix it shares with `H` (UUIDs replaced), whether the directory exists, and whether
+  `Library/Caches` exists in it. Whether a URL answers twice the same: one boolean.
+
+Crashes
+- The inputs of U9 (`userDirectory`, `applicationDirectory`) and of U13 may end the process on the
+  simulator. Each is a probe of its own, so that a process end is the whole record of that probe
+  and bounds nothing else. If the oracle's run ends the process, the memo will record only that the
+  process ended, the precondition (the input) and the probe's name, and the probe is handled by
+  the quarantine rules.
+
+## Not probed
+
+- What `Documents/Inbox` holds and the rule that the app may not create files there (D3): it needs
+  another app to hand over a file. Settled by: a document handed in by `open-url` or a share, which
+  the probe host cannot make.
+- Purging of `tmp/` and `Library/Caches/` and backup exclusion (D3): settled only by device
+  storage pressure and a backup, which no probe makes.
+- An app group the app is entitled to (D19): the probe app's signing has no group entitlement.
+  Settled by: a probe app built with `com.apple.security.application-groups` naming
+  `group.<id>`, recording U14's fields for that identifier.
+- `trashDirectory` with an `appropriateFor` URL (D17): it reaches a private helper; U7 and U10
+  record the plain lookups only.
+
+## Notes for the target
+
+- The container root on the target is Nashi's sandbox (`nashi fs path`, PROMPT.md §8.1); the
+  target's answers are compared by the recording rule, so the target must make `H` end in the four
+  components U1 finds and put every directory where U7–U12 find it relative to `H`.
+- The four vendored members (`FileManager.urls(for:in:)`, `url(for:in:appropriateFor:create:)`,
+  `temporaryDirectory`, and `URL.homeDirectory` and friends) answer XDG paths of the Linux user
+  today ([OSS] `FileManager+XDGSearchPaths.swift`); they must answer the container instead.
+- Probes of other areas that work in `temporaryDirectory` (`docs/spec/Foundation/FileManager.md`)
+  keep working only if the temporary directory stays writable and per-run removable.

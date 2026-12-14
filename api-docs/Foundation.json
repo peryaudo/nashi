@@ -56521,7 +56521,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nstemporarydirectory()",
-      "area": "Foundation/ValueClasses",
+      "area": "Foundation/SandboxDirectories",
       "compileProbe": "Foundation/ValueClasses/compile_func_NSTemporaryDirectory"
     },
     {
@@ -104937,7 +104937,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/filemanager/containerurl(forsecurityapplicationgroupidentifier:)",
-      "area": "Foundation/FileManager",
+      "area": "Foundation/SandboxDirectories",
       "compileProbe": "Foundation/FileManager/compile_containerURL_forSecurityApplicationGroupIdentifier"
     },
     {
@@ -105470,7 +105470,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/filemanager/temporarydirectory",
-      "area": "Foundation/FileManager",
+      "area": "Foundation/SandboxDirectories",
       "compileProbe": "Foundation/FileManager/compile_temporaryDirectory"
     },
     {
@@ -105596,7 +105596,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/filemanager/url(for:in:appropriatefor:create:)",
-      "area": "Foundation/FileManager",
+      "area": "Foundation/SandboxDirectories",
       "compileProbe": "Foundation/FileManager/compile_url_for_in_appropriateFor_create"
     },
     {
@@ -105669,7 +105669,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/filemanager/urls(for:in:)",
-      "area": "Foundation/FileManager",
+      "area": "Foundation/SandboxDirectories",
       "compileProbe": "Foundation/FileManager/compile_urls_for_in"
     },
     {
@@ -109191,6 +109191,414 @@
       "url": "https://developer.apple.com/documentation/foundation/nssecurecoding/supportssecurecoding",
       "area": "Foundation/URLCache",
       "compileProbe": "Foundation/URLCache/compile_CachedURLResponse_supportsSecureCoding"
+    },
+    {
+      "name": "NSHomeDirectory()",
+      "kind": "function",
+      "declaration": "func NSHomeDirectory() -> String",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nshomedirectory()",
+      "area": "Foundation/SandboxDirectories"
+    },
+    {
+      "name": "NSHomeDirectoryForUser(_:)",
+      "kind": "function",
+      "declaration": "func NSHomeDirectoryForUser(_ userName: String?) -> String?",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nshomedirectoryforuser(_:)",
+      "area": "Foundation/SandboxDirectories"
+    },
+    {
+      "name": "NSUserName()",
+      "kind": "function",
+      "declaration": "func NSUserName() -> String",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsusername()",
+      "area": "Foundation/SandboxDirectories"
+    },
+    {
+      "name": "NSFullUserName()",
+      "kind": "function",
+      "declaration": "func NSFullUserName() -> String",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsfullusername()",
+      "area": "Foundation/SandboxDirectories"
+    },
+    {
+      "name": "NSOpenStepRootDirectory()",
+      "kind": "function",
+      "declaration": "func NSOpenStepRootDirectory() -> String",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsopensteprootdirectory()",
+      "area": "Foundation/SandboxDirectories"
+    },
+    {
+      "name": "NSSearchPathForDirectoriesInDomains(_:_:_:)",
+      "kind": "function",
+      "declaration": "func NSSearchPathForDirectoriesInDomains(_ directory: FileManager.SearchPathDirectory, _ domainMask: FileManager.SearchPathDomainMask, _ expandTilde: Bool) -> [String]",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nssearchpathfordirectoriesindomains(_:_:_:)",
+      "area": "Foundation/SandboxDirectories"
+    },
+    {
+      "name": "URL.init(for:in:appropriateFor:create:)",
+      "kind": "init",
+      "declaration": "init(for directory: FileManager.SearchPathDirectory, in domain: FileManager.SearchPathDomainMask, appropriateFor url: URL? = nil, create shouldCreate: Bool = false) throws",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/url/init(for:in:appropriatefor:create:)",
+      "area": "Foundation/SandboxDirectories"
+    },
+    {
+      "name": "URL.currentDirectory()",
+      "kind": "method",
+      "declaration": "static func currentDirectory() -> URL",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/url/currentdirectory()",
+      "area": "Foundation/SandboxDirectories"
+    },
+    {
+      "name": "URL.homeDirectory",
+      "kind": "property",
+      "declaration": "static var homeDirectory: URL { get }",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/url/homedirectory",
+      "area": "Foundation/SandboxDirectories"
+    },
+    {
+      "name": "URL.homeDirectory(forUser:)",
+      "kind": "method",
+      "declaration": "static func homeDirectory(forUser user: String) -> URL?",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/url/homedirectory(foruser:)",
+      "area": "Foundation/SandboxDirectories"
+    },
+    {
+      "name": "URL.applicationDirectory",
+      "kind": "property",
+      "declaration": "static var applicationDirectory: URL { get }",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/url/applicationdirectory",
+      "area": "Foundation/SandboxDirectories"
+    },
+    {
+      "name": "URL.applicationSupportDirectory",
+      "kind": "property",
+      "declaration": "static var applicationSupportDirectory: URL { get }",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/url/applicationsupportdirectory",
+      "area": "Foundation/SandboxDirectories"
+    },
+    {
+      "name": "URL.cachesDirectory",
+      "kind": "property",
+      "declaration": "static var cachesDirectory: URL { get }",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/url/cachesdirectory",
+      "area": "Foundation/SandboxDirectories"
+    },
+    {
+      "name": "URL.desktopDirectory",
+      "kind": "property",
+      "declaration": "static var desktopDirectory: URL { get }",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/url/desktopdirectory",
+      "area": "Foundation/SandboxDirectories"
+    },
+    {
+      "name": "URL.documentsDirectory",
+      "kind": "property",
+      "declaration": "static var documentsDirectory: URL { get }",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/url/documentsdirectory",
+      "area": "Foundation/SandboxDirectories"
+    },
+    {
+      "name": "URL.downloadsDirectory",
+      "kind": "property",
+      "declaration": "static var downloadsDirectory: URL { get }",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/url/downloadsdirectory",
+      "area": "Foundation/SandboxDirectories"
+    },
+    {
+      "name": "URL.libraryDirectory",
+      "kind": "property",
+      "declaration": "static var libraryDirectory: URL { get }",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/url/librarydirectory",
+      "area": "Foundation/SandboxDirectories"
+    },
+    {
+      "name": "URL.moviesDirectory",
+      "kind": "property",
+      "declaration": "static var moviesDirectory: URL { get }",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/url/moviesdirectory",
+      "area": "Foundation/SandboxDirectories"
+    },
+    {
+      "name": "URL.musicDirectory",
+      "kind": "property",
+      "declaration": "static var musicDirectory: URL { get }",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/url/musicdirectory",
+      "area": "Foundation/SandboxDirectories"
+    },
+    {
+      "name": "URL.picturesDirectory",
+      "kind": "property",
+      "declaration": "static var picturesDirectory: URL { get }",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/url/picturesdirectory",
+      "area": "Foundation/SandboxDirectories"
+    },
+    {
+      "name": "URL.sharedPublicDirectory",
+      "kind": "property",
+      "declaration": "static var sharedPublicDirectory: URL { get }",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/url/sharedpublicdirectory",
+      "area": "Foundation/SandboxDirectories"
+    },
+    {
+      "name": "URL.temporaryDirectory",
+      "kind": "property",
+      "declaration": "static var temporaryDirectory: URL { get }",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/url/temporarydirectory",
+      "area": "Foundation/SandboxDirectories"
+    },
+    {
+      "name": "URL.trashDirectory",
+      "kind": "property",
+      "declaration": "static var trashDirectory: URL { get }",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": null,
+        "visionOS": "1.0",
+        "watchOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/url/trashdirectory",
+      "area": "Foundation/SandboxDirectories"
+    },
+    {
+      "name": "URL.userDirectory",
+      "kind": "property",
+      "declaration": "static var userDirectory: URL { get }",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/url/userdirectory",
+      "area": "Foundation/SandboxDirectories"
     }
   ]
 }
