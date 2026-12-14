@@ -443,10 +443,12 @@ can acquire it first. The simulator golden records `returned` followed by
   runtime with the Swift names `URLCredential` and `URLProtectionSpace`. Their identity,
   equality and `NSStringFromClass` records match. The area judge passes
   `e_copy_credential_class` and `e_copy_space_class`, which record those three values.
-- 2026-12-14 `Foundation/URLCredential`: `a_capture_xml_challenge_with_fields` and
-  `a_resolved_archive_fields` are quarantined after the simulator runs disagreed.
-  Challenges with a credential, response, or error use Nashi's earlier keyed
-  representation pending stable simulator XML captures.
+- 2026-12-14 `Foundation/URLCredential`: `a_capture_xml_challenge_with_fields`,
+  `a_resolved_archive_fields`, `a_capture_xml_challenge_all_members`, and
+  `a_capture_xml_challenge_response_only` are quarantined after simulator runs
+  disagreed. Challenges with a response or nonempty error user info use Nashi's
+  earlier keyed representation. The stable credential-only and empty-user-info
+  error captures use the version 3 dictionaries.
 
 
 ## ObjC runtime (`ThirdParty/objc4`, the ELF port)

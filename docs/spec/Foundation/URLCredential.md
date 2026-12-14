@@ -410,8 +410,7 @@ Probe IDs below are relative to `Foundation/URLCredential`.
   round-trip with their original values (`a_unknown_persistence_4`,
   `a_unknown_persistence_max`). Their version 3 archive persistence codes are
   5 and 0 respectively (`a_capture_xml_unknown_persistence_4`,
-  `a_capture_xml_unknown_persistence_max`). Nashi adds and removes the offset
-  with unsigned wrapping arithmetic.
+  `a_capture_xml_unknown_persistence_max`). The archive adds one before storing the code.
 - The credential dictionary traverses persistence, username, version, password,
   credential kind and kind in that order. The proxy dictionary traverses port,
   version, host, type, scheme and kind. The host dictionary with a realm
@@ -426,22 +425,41 @@ Probe IDs below are relative to `Foundation/URLCredential`.
   including the nested space's type code and the challenge's count
   (`a_capture_xml_challenge_nil_fields`).
 
-## Pending archive observations
-
-- The populated challenge XML and combined resolved-field probes are quarantined
-  after their simulator runs disagreed. The new `a_capture_xml_challenge_*`
-  probes capture each optional member alone and all three together. The separate
-  `a_restore_challenge_*` probes record the restored fields.
-- The realm-less host and HTTPS proxy challenge captures preserve the nested slot
-  order. The equal-string password credential capture preserves the object
-  references for user and password.
-- The `a_capture_xml_persistence_int_max*` probes capture the integer representation
-  at and immediately below `Int.max`. The corresponding
-  `a_restore_persistence_int_max*` probes record the decoded raw values as decimal
-  strings to preserve all digits.
+- Challenges whose space omits the realm use the same slot assignment for the
+  host and proxy samples: port, version, host, type, scheme and kind. The slot
+  traversal omits slot 6 (`a_capture_xml_challenge_realmless_host`,
+  `a_capture_xml_challenge_proxy_space`).
+- A challenge with only a proposed credential adds `proposed` before `count`.
+  It uses paired dictionaries in the credential field order and shares the
+  structural strings and integer values with the containing graph
+  (`a_capture_xml_challenge_credential_only`).
+- A challenge with only an error adds `error` after `count`. The error dictionary
+  traverses code, userinfo and domain. Empty user info consists of paired
+  dictionaries with a shared zero count (`a_capture_xml_challenge_error_only`).
+- The standalone credential with equal user and password strings encodes two
+  separate string objects (`a_capture_xml_password_shared_string`).
+- For raw persistence `UInt(Int.max) - 1` and `UInt(Int.max)`, the XML stores
+  codes -1 and 0. Decoding returns `UInt.max - 1` and `UInt.max`, respectively
+  (`a_capture_xml_persistence_int_max_minus_one`, `a_capture_xml_persistence_int_max`,
+  `a_restore_persistence_int_max_minus_one`, `a_restore_persistence_int_max`).
+  Nashi writes the offset as a signed 32-bit integer and sign-extends it on
+  decode before subtracting one.
+- Each `a_restore_challenge_*` probe records successful restoration with the
+  supplied credential, HTTP response and error fields when present, plus the
+  protection space, failure count and nil sender.
 
 ## Not probed
 
+- Stable full XML for challenges carrying a response. The response-only and
+  all-member XML captures are quarantined after three simulator runs disagreed.
+  Nashi uses its earlier keyed representation for a challenge with a response.
+- The full layout of a challenge error with nonempty user info, and the ordering
+  of the proposed credential and error when both are present without a response.
+  Record full XML for a string user-info entry and for a challenge combining a
+  credential with an empty-user-info error. Nashi uses its earlier representation
+  for nonempty user info and composes the two observed field layouts otherwise.
+- The persistence encoding width. Record full XML and the decoded raw values for
+  `UInt(Int32.max)` and `UInt(UInt32.max)` to check the assumed 32-bit boundary.
 - Whether `.permanent` or `.synchronizable` puts the credential in the keychain at creation:
   would need reading the keychain or `URLCredentialStorage`, which this area does not cover;
   settled by a probe of `URLCredentialStorage.shared.credentials(for:)` after making such a

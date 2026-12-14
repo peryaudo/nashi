@@ -35,11 +35,11 @@ private enum AuthenticationArchive {
         }
     }
 
-    static func unsignedInteger(_ value: Any?) -> UInt? {
+    static func persistence(_ value: Any?) -> URLCredential.Persistence? {
         guard let number = value as? NSNumber, !number.isBoolean else { return nil }
         switch number.contents {
-        case .integer(let value): return UInt(exactly: value)
-        case .unsigned(let value): return UInt(exactly: value)
+        case .integer(let value): return URLCredential.Persistence(rawValue: UInt(truncatingIfNeeded: value) &- 1)
+        case .unsigned(let value): return URLCredential.Persistence(rawValue: UInt(truncatingIfNeeded: value) &- 1)
         case .float, .double: return nil
         }
     }
@@ -88,7 +88,7 @@ private enum AuthenticationArchive {
             }
         }
 
-        func nestedSpace(_ fields: [(String, Any)]) -> NSMutableDictionary {
+        func pairedFields(_ fields: [(String, Any)]) -> NSMutableDictionary {
             var keys: [(String, Any)] = []
             var values: [(String, Any)] = []
             for (index, field) in fields.enumerated() {
@@ -111,7 +111,7 @@ private enum AuthenticationArchive {
         }
     }
 
-    static func spaceFields(_ nested: NSDictionary) -> NSDictionary? {
+    static func unpairFields(_ nested: NSDictionary) -> NSDictionary? {
         guard let keys = nested["keys"] as? NSDictionary,
               let values = nested["vals"] as? NSDictionary,
               let count = integer(keys["count"]),
@@ -151,15 +151,9 @@ open class URLCredential: NSObject, NSSecureCoding, NSCopying {
         if coder.containsValue(forKey: AuthenticationArchive.credentialKey) {
             guard let fields = AuthenticationArchive.fields(coder, key: AuthenticationArchive.credentialKey,
                                                             kind: "credential"),
-                  AuthenticationArchive.integer(fields["credKind"]) == 0,
-                  let username = fields["username"] as? String,
-                  let secret = fields["password"] as? String,
-                  let code = AuthenticationArchive.unsignedInteger(fields["persistence"]),
-                  let duration = Persistence(rawValue: code &- 1)
+                  let contents = Self.decodeFields(fields)
             else { return nil }
-            self.username = username
-            self.secret = secret
-            storageDuration = duration
+            (username, secret, storageDuration) = contents
             super.init()
             return
         }
@@ -175,15 +169,35 @@ open class URLCredential: NSObject, NSSecureCoding, NSCopying {
 
     open class var supportsSecureCoding: Bool { true }
 
-    open func encode(with coder: NSCoder) {
-        let archive = AuthenticationArchive.Builder()
-        let fields = archive.dictionary([
-            ("persistence", archive.number(storageDuration.rawValue &+ 1)),
+    private static func decodeFields(_ fields: NSDictionary) -> (String, String, Persistence)? {
+        guard fields["_kind"] as? String == "credential",
+              AuthenticationArchive.integer(fields["_version"]) == 3,
+              AuthenticationArchive.integer(fields["credKind"]) == 0,
+              let username = fields["username"] as? String,
+              let password = fields["password"] as? String,
+              let duration = AuthenticationArchive.persistence(fields["persistence"])
+        else { return nil }
+        return (username, password, duration)
+    }
+
+    fileprivate convenience init?(archive: NSDictionary) {
+        guard let (username, password, duration) = Self.decodeFields(archive) else { return nil }
+        self.init(user: username, password: password, persistence: duration)
+    }
+
+    fileprivate func archiveFields(_ archive: AuthenticationArchive.Builder) -> [(String, Any)] {
+        let code = Int(Int32(truncatingIfNeeded: storageDuration.rawValue &+ 1))
+        return [
+            ("persistence", archive.number(code)),
             ("username", NSString(string: username)), ("_version", archive.number(3)),
             ("password", NSString(string: secret)), ("credKind", archive.number(0)),
             ("_kind", archive.string("credential")),
-        ])
-        archive.encode(fields, forKey: AuthenticationArchive.credentialKey, with: coder)
+        ]
+    }
+
+    open func encode(with coder: NSCoder) {
+        let archive = AuthenticationArchive.Builder()
+        archive.encode(archive.dictionary(archiveFields(archive)), forKey: AuthenticationArchive.credentialKey, with: coder)
     }
 
     open func copy(with zone: NSZone? = nil) -> Any { self }
@@ -307,13 +321,8 @@ open class URLProtectionSpace: NSObject, NSSecureCoding, NSCopying {
         let scheme = ("scheme", archive.number(method))
         let kind = ("_kind", archive.string("protection_space"))
         let typeField = ("type", archive.number(type))
-        if fields.proxy {
-            return [port, version, host, typeField, scheme, kind]
-        }
-        var entries: [(String, Any)] = [port, scheme, version, kind, host]
-        if let realm = fields.realm { entries.append(("realm", NSString(string: realm))) }
-        entries.append(typeField)
-        return entries
+        guard let realm = fields.realm else { return [port, version, host, typeField, scheme, kind] }
+        return [port, scheme, version, kind, host, ("realm", NSString(string: realm)), typeField]
     }
 
     private static func scheme(_ scheme: String?, proxy: Bool) -> String {
@@ -529,17 +538,36 @@ open class URLAuthenticationChallenge: NSObject, NSSecureCoding {
         if coder.containsValue(forKey: AuthenticationArchive.challengeKey) {
             guard let archive = AuthenticationArchive.fields(coder, key: AuthenticationArchive.challengeKey,
                                                              kind: "auth_challenge"),
-                  archive.count == 4,
                   let encodedSpace = archive["space"] as? NSDictionary,
-                  let spaceFields = AuthenticationArchive.spaceFields(encodedSpace),
+                  let spaceFields = AuthenticationArchive.unpairFields(encodedSpace),
                   let space = URLProtectionSpace(archive: spaceFields),
                   let count = AuthenticationArchive.integer(archive["count"])
             else { return nil }
+            var proposed: URLCredential?
+            if let encoded = archive["proposed"] {
+                guard let paired = encoded as? NSDictionary,
+                      let fields = AuthenticationArchive.unpairFields(paired),
+                      let decoded = URLCredential(archive: fields)
+                else { return nil }
+                proposed = decoded
+            }
+            var decodedError: NSError?
+            if let encoded = archive["error"] {
+                guard let fields = encoded as? NSDictionary,
+                      let domain = fields["domain"] as? String,
+                      let code = AuthenticationArchive.integer(fields["code"]),
+                      let paired = fields["userinfo"] as? NSDictionary,
+                      let info = AuthenticationArchive.unpairFields(paired), info.count == 0
+                else { return nil }
+                decodedError = NSError(domain: domain, code: code, userInfo: nil)
+            }
+            let expectedCount = 4 + (proposed == nil ? 0 : 1) + (decodedError == nil ? 0 : 1)
+            guard archive.count == expectedCount else { return nil }
             self.space = space
-            credential = nil
+            credential = proposed
             failureCount = count
             response = nil
-            failure = nil
+            failure = decodedError
             challengeSender = nil
             super.init()
             return
@@ -559,19 +587,30 @@ open class URLAuthenticationChallenge: NSObject, NSSecureCoding {
 
     open func encode(with coder: NSCoder) {
         let archive = AuthenticationArchive.Builder()
-        if credential == nil, response == nil, failure == nil, let fields = space.archiveFields(archive) {
-            let entries = archive.dictionary([
-                ("_version", archive.number(3)), ("space", archive.nestedSpace(fields)),
-                ("count", archive.number(failureCount)), ("_kind", archive.string("auth_challenge")),
-            ])
-            archive.encode(entries, forKey: AuthenticationArchive.challengeKey, with: coder)
+        let error = failure.map { $0 as NSError }
+        if response == nil, error?.userInfo.isEmpty != false, let fields = space.archiveFields(archive) {
+            var entries: [(String, Any)] = [
+                ("_version", archive.number(3)), ("space", archive.pairedFields(fields)),
+            ]
+            if let credential {
+                entries.append(("proposed", archive.pairedFields(credential.archiveFields(archive))))
+            }
+            entries.append(("count", archive.number(failureCount)))
+            if let error {
+                entries.append(("error", archive.dictionary([
+                    ("code", archive.number(error.code)), ("userinfo", archive.pairedFields([])),
+                    ("domain", NSString(string: error.domain)),
+                ])))
+            }
+            entries.append(("_kind", archive.string("auth_challenge")))
+            archive.encode(archive.dictionary(entries), forKey: AuthenticationArchive.challengeKey, with: coder)
             return
         }
         coder.encode(space, forKey: "protectionSpace")
         coder.encode(credential, forKey: "proposedCredential")
         coder.encode(failureCount, forKey: "previousFailureCount")
         coder.encode(response, forKey: "failureResponse")
-        coder.encode(failure.map { $0 as NSError }, forKey: "error")
+        coder.encode(error, forKey: "error")
     }
 
     open var protectionSpace: URLProtectionSpace { space }
