@@ -1,17 +1,33 @@
 // SPDX-License-Identifier: Apache-2.0
 // Y12: member order across a secure round trip.
-import CoreFoundation
 import Foundation
 import ProbeKit
 
-// The UID description is the same observation used in NSCoding Y16.
-private func uid(_ value: Any) -> Int? {
-    if let dictionary = value as? [String: Any] {
-        return dictionary.count == 1 ? dictionary["CF$UID"] as? Int : nil
+private func xmlArrayContents(_ value: Any) throws -> String {
+    let data = try PropertyListSerialization.data(fromPropertyList: [value], format: .xml, options: 0)
+    let xml = String(decoding: data, as: UTF8.self)
+    guard let start = xml.range(of: "<array>"),
+          let end = xml.range(of: "</array>", range: start.upperBound..<xml.endIndex) else {
+        return ""
     }
-    let description = String(describing: value)
-    guard let range = description.range(of: "value = ") else { return nil }
-    return Int(description[range.upperBound...].prefix { $0.isASCII && $0.isNumber })
+    return xml[start.upperBound..<end.lowerBound].trimmingCharacters(in: .whitespacesAndNewlines)
+}
+
+private func xmlUIDFields(_ contents: String) -> (key: String, index: Int)? {
+    let compact = contents.filter { !$0.isWhitespace }
+    guard compact.hasPrefix("<dict><key>"), compact.hasSuffix("</integer></dict>"),
+          let separator = compact.range(of: "</key><integer>") else { return nil }
+    let key = compact.dropFirst("<dict><key>".count)
+        .prefix { $0 != "<" }
+    let digits = compact[separator.upperBound...].dropLast("</integer></dict>".count)
+    guard let index = Int(digits) else { return nil }
+    return (String(key), index)
+}
+
+private func uid(_ value: Any) -> Int? {
+    guard let contents = try? xmlArrayContents(value),
+          let fields = xmlUIDFields(contents), fields.key == "CF$UID" else { return nil }
+    return fields.index
 }
 
 private struct Archive {
@@ -46,16 +62,13 @@ private struct Archive {
 }
 
 private func leaf(_ value: Any) -> Any {
-    if let string = value as? String { return string }
-    if let number = value as? NSNumber {
-        if CFGetTypeID(number) == CFBooleanGetTypeID() {
-            return ["boolean": number.boolValue]
-        }
-        if ["f", "d"].contains(String(cString: number.objCType)) {
-            return ["real": number.doubleValue]
-        }
-        return ["integer": number.intValue]
-    }
+    guard let contents = try? xmlArrayContents(value) else { return "<non-leaf>" }
+    if contents.hasPrefix("<string"), let string = value as? String { return string }
+    guard let number = value as? NSNumber else { return "<non-leaf>" }
+    if contents == "<true/>" { return ["boolean": true] }
+    if contents == "<false/>" { return ["boolean": false] }
+    if contents.hasPrefix("<real>") { return ["real": number.doubleValue] }
+    if contents.hasPrefix("<integer>") { return ["integer": number.intValue] }
     return "<non-leaf>"
 }
 

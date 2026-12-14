@@ -502,7 +502,7 @@ The answers below are those of the earlier probes, some of which imported `CoreF
 read a Boolean. The probes rewritten under "Foundation alone" ask the same questions and need
 goldens of their own; until the oracle answers them, a fact below that only such a probe
 recorded (the Boolean leaf of Y4 above all) stands as the earlier observation, not as the answer
-of the rewritten probe. Y17 is not probed yet.
+of the rewritten probe. The Y17 scalar and UID write-back controls also await oracle answers.
 
 - Y1–Y2 (`y1_immutable_binary`, `y2_mutable_binary`). The binary envelope names
   `NSKeyedArchiver`, has version 100000 and has one top-level key, `root`. The six object-table
@@ -1432,6 +1432,6 @@ initializers, numbers), Q1 to Q5, B1 to B3, S1 to S6, E1 to E5, R1 to R3, V1 to 
 O1 to O4, T1 to T4, M1 to M17, W1 to W4, P1 and P2. No holdout probe observes an item of K, a
 case that may end the process, X, or T5.
 
-The archiving holdout covers Y1, Y2, Y3, Y4, Y9, Y10, Y12 and Y15. The empty
+The archiving holdout covers Y1, Y2, Y3, Y4, Y9, Y10, Y12, Y15 and Y17. The empty
 cases exercise the same zero-member boundary in both sets. The flow still needs
 to record oracle goldens.

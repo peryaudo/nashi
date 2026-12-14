@@ -1,20 +1,26 @@
 // SPDX-License-Identifier: Apache-2.0
 // Y14: an insecure round trip preserves nested collection kinds.
-import CoreFoundation
 import Foundation
 import ProbeKit
 
-private func leaf(_ value: Any) -> Any {
-    if let string = value as? String { return string }
-    if let number = value as? NSNumber {
-        if CFGetTypeID(number) == CFBooleanGetTypeID() {
-            return ["boolean": number.boolValue]
-        }
-        if ["f", "d"].contains(String(cString: number.objCType)) {
-            return ["real": number.doubleValue]
-        }
-        return ["integer": number.intValue]
+private func xmlArrayContents(_ value: Any) throws -> String {
+    let data = try PropertyListSerialization.data(fromPropertyList: [value], format: .xml, options: 0)
+    let xml = String(decoding: data, as: UTF8.self)
+    guard let start = xml.range(of: "<array>"),
+          let end = xml.range(of: "</array>", range: start.upperBound..<xml.endIndex) else {
+        return ""
     }
+    return xml[start.upperBound..<end.lowerBound].trimmingCharacters(in: .whitespacesAndNewlines)
+}
+
+private func leaf(_ value: Any) -> Any {
+    guard let contents = try? xmlArrayContents(value) else { return "<non-leaf>" }
+    if contents.hasPrefix("<string"), let string = value as? String { return string }
+    guard let number = value as? NSNumber else { return "<non-leaf>" }
+    if contents == "<true/>" { return ["boolean": true] }
+    if contents == "<false/>" { return ["boolean": false] }
+    if contents.hasPrefix("<real>") { return ["real": number.doubleValue] }
+    if contents.hasPrefix("<integer>") { return ["integer": number.intValue] }
     return "<non-leaf>"
 }
 
