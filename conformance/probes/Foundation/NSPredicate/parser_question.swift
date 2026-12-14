@@ -4,6 +4,6 @@ import ProbeKit
 
 func probe_Foundation_NSPredicate_parser_question(_ r: Recorder) {
     r.record("before", true)
-    let predicate = NSPredicate(format: "a == ?")
+    let predicate = NSPredicate(format: "a == '?'")
     r.record("format", predicate.predicateFormat)
 }

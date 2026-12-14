@@ -131293,24 +131293,6 @@
       "compileProbe": "Foundation/NSPredicate/compile_conforms_NSComparisonPredicate_NSSecureCoding"
     },
     {
-      "name": "NSComparisonPredicate:Sendable",
-      "kind": "conformance",
-      "declaration": "extension NSComparisonPredicate : Sendable",
-      "availability": {
-        "iOS": "3.0",
-        "iPadOS": "3.0",
-        "macCatalyst": "13.1",
-        "macOS": "10.4",
-        "tvOS": "9.0",
-        "visionOS": "1.0",
-        "watchOS": "2.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/foundation/nscomparisonpredicate",
-      "area": "Foundation/NSPredicate",
-      "compileProbe": "Foundation/NSPredicate/compile_conforms_NSComparisonPredicate_Sendable"
-    },
-    {
       "name": "NSComparisonPredicate:SendableMetatype",
       "kind": "conformance",
       "declaration": "extension NSComparisonPredicate : SendableMetatype",
@@ -132538,24 +132520,6 @@
       "compileProbe": "Foundation/NSPredicate/compile_conforms_NSCompoundPredicate_NSSecureCoding"
     },
     {
-      "name": "NSCompoundPredicate:Sendable",
-      "kind": "conformance",
-      "declaration": "extension NSCompoundPredicate : Sendable",
-      "availability": {
-        "iOS": "3.0",
-        "iPadOS": "3.0",
-        "macCatalyst": "13.1",
-        "macOS": "10.4",
-        "tvOS": "9.0",
-        "visionOS": "1.0",
-        "watchOS": "2.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/foundation/nscompoundpredicate",
-      "area": "Foundation/NSPredicate",
-      "compileProbe": "Foundation/NSPredicate/compile_conforms_NSCompoundPredicate_Sendable"
-    },
-    {
       "name": "NSCompoundPredicate:SendableMetatype",
       "kind": "conformance",
       "declaration": "extension NSCompoundPredicate : SendableMetatype",
@@ -133401,24 +133365,6 @@
       "url": "https://developer.apple.com/documentation/foundation/nsexpression/init(block:arguments:)",
       "area": "Foundation/NSPredicate",
       "compileProbe": "Foundation/NSPredicate/compile_expression_init_block"
-    },
-    {
-      "name": "NSExpression.init(forBlock:arguments:)",
-      "kind": "init",
-      "declaration": "init(forBlock block: @escaping (Any?, [NSExpression], NSMutableDictionary?) -> Any, arguments: [NSExpression]?)",
-      "availability": {
-        "iOS": "4.0",
-        "iPadOS": "4.0",
-        "macCatalyst": "13.1",
-        "macOS": "10.6",
-        "tvOS": "9.0",
-        "visionOS": "1.0",
-        "watchOS": "2.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/foundation/nsexpression/init(forblock:arguments:)",
-      "area": "Foundation/NSPredicate",
-      "compileProbe": "Foundation/NSPredicate/compile_expression_init_forBlock"
     },
     {
       "name": "NSExpression.init(forFunction:arguments:)",

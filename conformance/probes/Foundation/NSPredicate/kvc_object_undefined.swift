@@ -8,7 +8,6 @@ private final class PredicateKVCAbsentObject: NSObject {
 
 func probe_Foundation_NSPredicate_kvc_object_undefined(_ r: Recorder) {
     let object = PredicateKVCAbsentObject()
-    let predicate = NSPredicate(format: "absent == 7")
-    r.record("before", true)
+    let predicate = NSPredicate(format: "number == 7")
     r.record("matches", predicate.evaluate(with: object))
 }

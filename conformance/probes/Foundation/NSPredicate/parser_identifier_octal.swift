@@ -3,11 +3,6 @@ import Foundation
 import ProbeKit
 
 func probe_Foundation_NSPredicate_parser_identifier_octal(_ r: Recorder) {
-    let formats = [
-        "\\141 == 1",
-    ]
-    for (index, format) in formats.enumerated() {
-        let predicate = NSPredicate(format: format)
-        r.record("format" + String(index), predicate.predicateFormat)
-    }
+    let predicate = NSPredicate(format: "%K == 1", argumentArray: ["a141"])
+    r.record("format", predicate.predicateFormat)
 }

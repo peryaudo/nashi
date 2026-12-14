@@ -5,5 +5,5 @@ import ProbeKit
 func probe_Foundation_NSPredicate_expression_wrong_kind(_ r: Recorder) {
     let expression = NSExpression(forConstantValue: "sample")
     r.record("before", true)
-    r.record("keyPath", expression.keyPath)
+    r.record("constant", expression.constantValue as? String)
 }

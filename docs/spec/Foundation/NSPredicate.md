@@ -8,9 +8,8 @@ need it, and for the six members of the collection classes that filter with a pr
 `NSOrderedSet`, `NSMutableOrderedSet`). Every statement under "Documented behavior" is an
 own-words summary of the cited page; nothing is quoted. Statements marked [CL] come from Apple's
 official OSS (swift-corelibs-foundation) and say what that implementation does, which is not
-necessarily what iOS does; each such point is also an item under "Unspecified". No oracle run has
-answered this area yet: "Answers of the oracle run" and "Ended the process" are empty, and every
-open point is under "Unspecified" with the inputs that tell its answers apart.
+necessarily what iOS does; each such point is also an item under "Unspecified". The first iOS oracle run recorded
+successful calls and the process exits described below.
 
 ## Sources
 
@@ -77,18 +76,17 @@ to this area).
   `init(block:)`, `init(coder:)`, `withSubstitutionVariables(_:)`, `evaluate(with:)`,
   `evaluate(with:substitutionVariables:)`, `predicateFormat`, `allowEvaluation()`) and the three
   protocol requirements it implements (`copy(with:)`, `encode(with:)`, `supportsSecureCoding`).
-- `NSComparisonPredicate` (moved here), its eleven conformances (those of `NSPredicate` plus
-  `Sendable`, `SendableMetatype`), its nine members, and its three nested types: the enumerations
+- `NSComparisonPredicate` (moved here), its ten conformances (those of `NSPredicate` plus
+  `SendableMetatype`), its nine members, and its three nested types: the enumerations
   `Modifier` (3 cases) and `Operator` (14 cases), each with `init?(rawValue: UInt)`, `rawValue` and
   six conformances (`BitwiseCopyable`, `Equatable`, `Hashable`, `RawRepresentable`, `Sendable`,
   `SendableMetatype`), and the option set `Options` (3 constants, `init(rawValue: UInt)`,
   `rawValue`, eight conformances).
-- `NSCompoundPredicate` (moved here), its eleven conformances, seven members, and the enumeration
+- `NSCompoundPredicate` (moved here), its ten conformances, seven members, and the enumeration
   `LogicalType` (3 cases, the same shape as `Modifier`).
-- `NSExpression` (moved here), the nine conformances of `NSPredicate`, 37 documented members (both
+- `NSExpression` (moved here), the nine conformances of `NSPredicate`, 36 documented members (both
   `init(forKeyPath:)` overloads, the one taking a `String` and the generic one taking a Swift
-  `KeyPath`; `init(block:arguments:)` and `init(forBlock:arguments:)`, which the class page lists
-  separately with the same signature apart from the first label), the three protocol
+  `KeyPath`, and the `init(block:arguments:)` initializer), the three protocol
   requirements, and the enumeration `ExpressionType` (13 cases).
 - The six filtering members of [F].
 
@@ -421,15 +419,76 @@ No rule generates the rendering; each construct below is its own datum, recorded
 
 ## Answers of the oracle run
 
-None yet: no golden of this area exists.
+The first iOS oracle compiler rejected Sendable constraints on NSComparisonPredicate and
+NSCompoundPredicate because NSPredicate's conformance is unavailable. It also reported that
+Swift uses `NSExpression.init(block:arguments:)` for the block initializer. The similarly named
+`forBlock:` spelling was obsoleted in Swift 3.
+
+Successful public observations are recorded in `conformance/goldens/Foundation/NSPredicate/`.
+For example, `between_bounds.json` records the two endpoints, and `archive_after_allow.json`
+records evaluations of a decoded predicate after calling `allowEvaluation()`.
 
 ## Ended the process
 
-None recorded yet. The calls documented to raise (F1 unparsable formats, X2 wrong-kind
-accessors, X4 unknown function names, E9 undefined keys) are expected to end the probe's process;
-each such probe records a value before the call, and its bounding probe is the same call with
-the documented-valid input.
+The first iOS oracle run ended the process for the public calls below. Each name identifies the
+probe that now stops before the failing call or uses a nearby input. The inputs listed here are
+from the crashing run. Recorder conversion errors are probe errors.
+
+- Decoded predicates need evaluation enabled before evaluating.
+  - `archive_before_allow` used `let original = NSPredicate(format: "a == 1")`, `let data = try NSKeyedArchiver.archivedData(withRootObject: original, requiringSecureCoding: true)`, `guard let decoded = try NSKeyedUnarchiver.unarchivedObject(ofClass: NSPredicate.self, from: data) else {`, `r.record("matches", decoded.evaluate(with: ["a": 1]))`.
+
+- BETWEEN requires an array of bounds. ANY and ALL require an array or set as the left operand.
+  - `between_scalar` used `let predicate = NSPredicate(format: "SELF BETWEEN 2")`, `let objects: [Any?] = [1]`, `r.record("matches", objects.map { predicate.evaluate(with: $0) })`.
+  - `quantifier_scalar` used `let predicate = NSPredicate(format: "ANY a > 2")`, `let objects: [Any?] = [["a": 3]]`, `r.record("matches", objects.map { predicate.evaluate(with: $0) })`.
+
+- Construct a NOT compound with a child predicate.
+  - `compound_not_0` used `let children: [NSPredicate] = []`, `let predicate = NSCompoundPredicate(type: .not, subpredicates: children)`, `r.record("matches", predicate.evaluate(with: nil))`.
+
+- Use supported aggregate function syntax when evaluating a predicate on an array. These SELF key paths reached undefined keys.
+  - `evaluate_average` used `let predicate = NSPredicate(format: "SELF.@avg.self == 2")`, `let objects: [Any?] = [[1, 3], [9]]`, `r.record("matches", objects.map { predicate.evaluate(with: $0) })`.
+  - `evaluate_maximum` used `let predicate = NSPredicate(format: "SELF.@max.self == 3")`, `let objects: [Any?] = [[1, 3], [9]]`, `r.record("matches", objects.map { predicate.evaluate(with: $0) })`.
+  - `evaluate_sum` used `let predicate = NSPredicate(format: "SELF.@sum.self == 3")`, `let objects: [Any?] = [[1, 2], [9], [Int]()]`, `r.record("matches", objects.map { predicate.evaluate(with: $0) })`.
+
+- Bind the referenced variable in the evaluation context or predicate substitutions before evaluating.
+  - `expression_format_variable` used `let expression = NSExpression(format: "$v")`, `let value = expression.expressionValue(with: nil, context: nil)`.
+  - `expression_unbound_variable` used `let expression = NSExpression(forVariable: "item")`, `r.record("value", expression.expressionValue(with: nil, context: nil))`.
+  - `variables_implicit` used `let predicate = NSPredicate(format: "a == $v")`, `let objects: [Any?] = [["a": 1]]`, `r.record("matches", objects.map { predicate.evaluate(with: $0) })`.
+  - `variables_missing` used `let predicate = NSPredicate(format: "a == $v")`, `r.record("matches", predicate.evaluate(with: ["a": 1], substitutionVariables: [:]))`.
+  - `variables_nil` used `let predicate = NSPredicate(format: "a == $v")`, `r.record("matches", predicate.evaluate(with: ["a": 1], substitutionVariables: nil))`.
+
+- Use a supported function name and arity when constructing an expression.
+  - `expression_unknown_function` used `let expression = NSExpression(forFunction: "nashiUnknownFunction:", arguments: [NSExpression(forConstantValue: [1, 2])])`.
+  - `function_random_bound` used `let expression = NSExpression(forFunction: "random:", arguments: [NSExpression(forConstantValue: 8)])`, `let value = expression.expressionValue(with: nil, context: nil)`.
+
+- Read an accessor appropriate to the expression kind.
+  - `expression_wrong_kind` used `let expression = NSExpression(forConstantValue: "sample")`, `r.record("keyPath", expression.keyPath)`.
+
+- Evaluate key paths on receivers that expose the named key through KVC.
+  - `kvc_object_undefined` used `let object = PredicateKVCAbsentObject()`, `let predicate = NSPredicate(format: "absent == 7")`, `r.record("matches", predicate.evaluate(with: object))`.
+  - `kvc_struct` used `let number: Int`, `let predicate = NSPredicate(format: "number == 7")`, `r.record("matches", predicate.evaluate(with: Value(number: 7)))`.
+
+- Use a valid regular expression with string operands. Use strings for substring operations and compatible types for ordering.
+  - `matches_invalid` used `let predicate = NSPredicate(format: "SELF MATCHES '('")`, `let objects: [Any?] = ["abc"]`, `r.record("matches", objects.map { predicate.evaluate(with: $0) })`.
+  - `matches_number` used `let predicate = NSPredicate(format: "SELF MATCHES '1'")`, `let objects: [Any?] = [1]`, `r.record("matches", objects.map { predicate.evaluate(with: $0) })`.
+  - `null_key_4` used `let predicate = NSPredicate(format: "a BEGINSWITH 'x'")`, `let objects: [Any?] = [[:] as [String: Any], ["a": NSNull()], ["a": 1]]`, `r.record("matches", objects.map { predicate.evaluate(with: $0) })`.
+  - `number_order_string` used `let predicate = NSPredicate(format: "a < 2")`, `let objects: [Any?] = [["a": "1"]]`, `r.record("matches", objects.map { predicate.evaluate(with: $0) })`.
+
+- Reserve in-memory evaluation for predicates without Spotlight-only ANYKEY.
+  - `parser_anykey` used `let predicate = NSPredicate(format: "ANYKEY == 'leaf'")`, `r.record("matches", predicate.evaluate(with: ["name": "leaf"]))`.
+
+- Supply a complete predicate grammar, valid identifiers and operators, and enough arguments for placeholders in expression positions.
+  - `format_between` used `format = "a BETWEEN[c] {1, 2}"`, `let predicate = NSPredicate(format: format)`.
+  - `parser_identifier_hex` used `"\\x61 == 1"` with `NSPredicate(format:)`.
+  - `parser_identifier_octal` used `"\\141 == 1"` with `NSPredicate(format:)`.
+  - `parser_identifier_unicode` used `"\\u0061 == 1"` with `NSPredicate(format:)`.
+  - `parser_missing_arguments` used `let predicate = NSPredicate(format: "SELF == %@", argumentArray: [])`.
+  - `parser_open_paren` used `let predicate = NSPredicate(format: "(a == 1")`.
+  - `parser_open_quote` used `let predicate = NSPredicate(format: "a == 'x")`.
+  - `parser_question` used `let predicate = NSPredicate(format: "a == ?")`.
+  - `parser_unfinished_and` used `let predicate = NSPredicate(format: "a == 1 AND")`.
+  - `parser_unquoted_star` used `let predicate = NSPredicate(format: "SELF like[c] %@*", argumentArray: ["a"])`.
+  - `parser_whole_placeholder` used `let predicate = NSPredicate(format: "%@", argumentArray: [NSPredicate(value: true)])`.
 
 ## Not probed
 
-Everything above. No golden is cited, so this memo states no oracle answer.
+The repaired inputs still need oracle values. The original process-ending inputs are recorded above.

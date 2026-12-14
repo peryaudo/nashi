@@ -3,11 +3,6 @@ import Foundation
 import ProbeKit
 
 func probe_Foundation_NSPredicate_parser_identifier_unicode(_ r: Recorder) {
-    let formats = [
-        "\\u0061 == 1",
-    ]
-    for (index, format) in formats.enumerated() {
-        let predicate = NSPredicate(format: format)
-        r.record("format" + String(index), predicate.predicateFormat)
-    }
+    let predicate = NSPredicate(format: "%K == 1", argumentArray: ["a0061"])
+    r.record("format", predicate.predicateFormat)
 }

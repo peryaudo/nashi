@@ -9,5 +9,5 @@ func probe_Foundation_NSPredicate_expression_format_path(_ r: Recorder) {
         r.record("function", expression.function)
     }
     let value = expression.expressionValue(with: ["a": ["b": 4]], context: nil)
-    r.record("value", value)
+    r.record("value", value as? Int)
 }

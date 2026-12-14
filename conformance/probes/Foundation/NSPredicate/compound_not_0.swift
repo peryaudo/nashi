@@ -3,7 +3,7 @@ import Foundation
 import ProbeKit
 
 func probe_Foundation_NSPredicate_compound_not_0(_ r: Recorder) {
-    let children: [NSPredicate] = []
+    let children: [NSPredicate] = [NSPredicate(value: false)]
     r.record("before", true)
     let predicate = NSCompoundPredicate(type: .not, subpredicates: children)
     r.record("type", predicate.compoundPredicateType.rawValue)

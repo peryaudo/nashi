@@ -8,6 +8,6 @@ func probe_Foundation_NSPredicate_expression_format_variable(_ r: Recorder) {
     if expression.expressionType == .function {
         r.record("function", expression.function)
     }
-    let value = expression.expressionValue(with: nil, context: nil)
-    r.record("value", value)
+    let value = expression.expressionValue(with: nil, context: NSMutableDictionary(dictionary: ["v": 7]))
+    r.record("value", value as? Int)
 }
