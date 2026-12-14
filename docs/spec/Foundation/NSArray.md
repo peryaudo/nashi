@@ -1189,6 +1189,15 @@ fact of the compiler, not of the pages, and the compiler decides what source can
   are `__NSArray0` for empty, `__NSSingleObjectArrayI` for the nested single-element array and
   `__NSArrayI` for the arrays of three. The mutable label is `__NSArrayM` throughout.
   `t9_string_describing` records equality with `description` for both describing and interpolation.
+  Those texts hold only one-letter strings, short strings and arrays. Further `t9_text_*` probes
+  record `debugDescription`, and whether `String(reflecting:)` equals it, for the elements and
+  the ways of making an array that those leave open. Elements: strings that `description` quotes
+  or escapes, numbers, `NSNull`, dictionaries, and an object whose `description` and
+  `debugDescription` differ. Construction: arrays of one element, literals, arrays made empty by
+  `array:` or `capacity:`, `copy()` of a mutable array, `mutableCopy()`, the Swift results of
+  `subarray(with:)`, `adding(_:)` and `addingObjects(from:)` converted to `NSArray`, bridged Swift
+  arrays, and application subclasses of `NSArray` and `NSMutableArray`. What labels and element
+  texts these show is what their goldens record; nothing above extends to them before that.
 - T10. `customMirror` of an empty array, of the strings `a`, `b`, `c` and of an `NSMutableArray`
   of two: the number of children, the `displayStyle` as a string made by the probe from the
   enum's case (or `"nil"`), the labels of the children (each a string or `"nil"`), whether the
@@ -1760,7 +1769,7 @@ What the probe files of the area hold; nothing here is a statement about Apple's
   item it observes in lower case (`c1_`, `i13_`), and each case of an item that a section above
   lists has its own probe; every item of "Unspecified" has at least one public probe whose inputs
   make the answers it leaves open differ (`nashi-probe-author.md` R59): K (45), C (35), G (36), I
-  (95), E (42), Q (30), W (18), S (43), T (70), V (8), M (88), B (48), F (61), R (7), O (4) and X
+  (95), E (42), Q (30), W (18), S (43), T (86), V (8), M (88), B (48), F (61), R (7), O (4) and X
   (17), except the cases the oracle's first run answered without a golden: the spellings of K1, K2,
   K6 and K7 that did not build ("What the oracle's build refused"), with them M13 and M14, which
   call a member that does not build, and the calls of C11, I11, M5, M11, M19, M24, T12 and V2 that
@@ -1769,9 +1778,9 @@ What the probe files of the area hold; nothing here is a statement about Apple's
   refused their first spelling. The spellings of
   K1, K2, K6 and K7 that build are each in a probe that holds nothing else, and the other calls
   marked "May end the process" are each alone in a public probe.
-- The holdout, in `conformance/holdout/Foundation/NSArray/`, holds 201 probes (20.4% of 983):
+- The holdout, in `conformance/holdout/Foundation/NSArray/`, holds 219 probes (21.5% of 1017):
   34 compile probes that reach a declaration in another form than its public compile probe, and
-  167 probes of the groups K (8), C (7), G (8), I (18), E (11), Q (9), W (5), S (12), T (15),
+  185 probes of the groups K (8), C (7), G (8), I (18), E (11), Q (9), W (5), S (12), T (33),
   V (3), M (22), B (19), F (15), R (2), O (1) and X (12). Each holdout probe has a public probe
   that observes the same case of the same item with other inputs (`nashi-probe-author.md` R60); no
   item and no case is observed by the holdout alone, and no call marked "May end the process" is in
