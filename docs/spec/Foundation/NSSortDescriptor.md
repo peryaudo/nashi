@@ -239,42 +239,40 @@ and `nick: String?`, and arrays of `NSNumber`, `NSString` and `NSDictionary`.
 
 ## Ended the process
 
-Public observations from oracle run `001797231028474-05547ed0`:
+Public observations from oracle run `001797231028474-05547ed0`. For each, only that the process
+ended, the precondition it shows, and the probes that bound it are recorded.
 
-- P1 and P3. An `NSArray` containing two `Person` instances aged 2 and 1 ended the process
-  in `sortedArray(using:)` with an ascending descriptor for `"missing"`. An ascending descriptor
-  for `"age"` also ended the process in `compare(_:to:)` when invoked with a compliant person
-  and a plain `NSObject`. Both reported `NSUnknownKeyException`. Objects whose keys are
-  evaluated must support key-value coding for the descriptor's key. The public probes check
-  the getter before comparison, sort a singleton with an unavailable key, and exercise the
-  comparison and two-element sort with the available key.
-- P2. An `NSArray` of `"b"` and `"a"` ended the process in `sortedArray(using:)` with an
-  ascending `"self"` descriptor configured with `noSuchCompare:`. The exception was
-  `NSInvalidArgumentException`. Values sent the selector must implement it. The public probes
-  check the singleton boundary and sort two strings with the supported `compare:` selector.
-- U2. The process ended while evaluating `descriptor.comparator(lhs, rhs)` in each of two
-  cases. The receivers were an ascending default descriptor for `"age"` with numbers 1 and 2,
-  and an ascending descriptor for `"name"` with `caseInsensitiveCompare:` and strings
-  `"a"` and `"B"`. The oracle output did not locate the failure within the expression.
-  No general precondition can be inferred. The public probes record descriptor properties
-  before accessing the block and access and invoke a block on a descriptor supplied with one.
-- U9. Sorting an `NSArray` containing `NSNumber(2)` and `NSString("1")` with an ascending
-  default `"self"` descriptor ended the process with `NSInvalidArgumentException` involving
-  `objCType`. The compared values must support the selected comparison with one another.
-  The public probes sort homogeneous numbers with the default comparison and the mixed
-  pair with an explicit comparator that defines an order for both types.
-- U14. Constructing an ascending descriptor with `NSSortDescriptor(keyPath:ascending:)`
-  and the plain Swift struct key path `\Row.score` ended the process before either inspecting
-  the descriptor or sorting the rows. The diagnostic reported that the initializer could
-  not extract a string from the key path. This initializer requires a key path that can be
-  represented as an Objective-C key. The public probes read the plain Swift property through
-  its key path and use an Objective-C-exposed key path to construct a descriptor and sort rows.
-- U17. Securely decoding an ascending descriptor for `"self"` succeeded, then calling
-  `compare(_:to:)` with numbers 1 and 2 or sorting an `NSArray` of `[3, 1, 2]` with that
-  descriptor ended the process. Both reported `NSInternalInconsistencyException`. A descriptor
-  decoded securely must have evaluation enabled with `allowEvaluation()` before it evaluates
-  values. The public probes read the decoded properties before enabling evaluation, then
-  exercise comparison and sorting in separate probes with evaluation enabled.
+- P1 and P3. The process ended in `sortedArray(using:)` on an `NSArray` of two `Person` objects
+  (ages 2 and 1) with an ascending descriptor for a key the objects do not have (`"missing"`), and
+  in `compare(_:to:)` of an ascending `"age"` descriptor given a compliant person and a plain
+  `NSObject`. Precondition: every object whose value is read must be key-value-coding compliant
+  for the descriptor's key (D13). Bounding probes: the getters read before any comparison; a
+  one-element array sorted with the unavailable key (no value is read); comparison and a
+  two-element sort with the available key.
+- P2. The process ended in `sortedArray(using:)` on `["b", "a"]` with an ascending `"self"`
+  descriptor whose selector is `noSuchCompare:`. Precondition: the values must implement the
+  descriptor's selector (D13). Bounding probes: the same selector on a one-element array; two
+  strings sorted with `compare:`.
+- U2. The process ended while evaluating `descriptor.comparator(lhs, rhs)` for an ascending
+  default `"age"` descriptor with numbers 1 and 2, and for an ascending `"name"` descriptor with
+  `caseInsensitiveCompare:` and strings `"a"`, `"B"`. Which part of the expression (reading the
+  property or calling the block) ended it is not known. Precondition: read `comparator` only from
+  descriptors made with a comparator (D5). Bounding probes: the other properties of those
+  descriptors; reading and calling the block of descriptors made with one.
+- U9. The process ended sorting an `NSArray` of `NSNumber(2)` and `NSString("1")` with an
+  ascending default `"self"` descriptor. Precondition: the values must be comparable with each
+  other by the selector. Bounding probes: homogeneous numbers with the default selector; the
+  mixed pair with a comparator block that orders both classes.
+- U14. The process ended in `NSSortDescriptor(keyPath:ascending:)` given `\Row.score`, a key path
+  of a plain Swift struct, before the descriptor could be inspected or used. Precondition: the key
+  path must have a key-value-coding string form (a property exposed to Objective-C). Bounding
+  probes: reading the plain Swift property through the key path; building a descriptor from an
+  exposed key path and sorting with it.
+- U17. Secure decoding of an ascending `"self"` descriptor succeeded; then `compare(_:to:)` with 1
+  and 2, and `sortedArray(using:)` on `[3, 1, 2]`, each ended the process. Precondition: a
+  descriptor decoded with secure coding must receive `allowEvaluation()` before it compares (D10).
+  Bounding probes: the decoded properties read before evaluation; comparison and sorting after
+  `allowEvaluation()`, each in its own probe.
 
 ## Not probed
 
