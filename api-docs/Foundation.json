@@ -60676,8 +60676,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/jsonserialization",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_JSONSerialization",
+      "area": "Foundation/JSONSerialization",
+      "compileProbe": "Foundation/JSONSerialization/compile_type_JSONSerialization",
       "membersTranscribed": false
     },
     {
@@ -78989,7 +78989,8 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/jsonserialization/readingoptions",
       "area": "Foundation/JSONSerialization",
-      "compileProbe": "Foundation/JSONSerialization/compile_type_ReadingOptions"
+      "compileProbe": "Foundation/JSONSerialization/compile_type_ReadingOptions",
+      "membersTranscribed": false
     },
     {
       "name": "JSONSerialization.ReadingOptions:OptionSet",
@@ -79061,7 +79062,8 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/jsonserialization/writingoptions",
       "area": "Foundation/JSONSerialization",
-      "compileProbe": "Foundation/JSONSerialization/compile_type_WritingOptions"
+      "compileProbe": "Foundation/JSONSerialization/compile_type_WritingOptions",
+      "membersTranscribed": false
     },
     {
       "name": "JSONSerialization.WritingOptions:OptionSet",

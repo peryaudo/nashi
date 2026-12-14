@@ -212,8 +212,8 @@ area is a baseline area, and the declarations are owed by `Foundation/NSSetCarri
 - `NSArray`, `NSDictionary`, `NSNumber`, `NSString`, `NSKeyedArchiver`, `NSKeyedUnarchiver`,
   `JSONSerialization`: used here as members and as tools. Z8 calls
   `jsonObject(with:)` and `data(withJSONObject:)`; the members of `JSONSerialization` belong to
-  the area of that class (the class's own `api-docs` entry is in `Foundation/TypeIndex` with
-  `membersTranscribed` false; see "For the implementer").
+  `Foundation/JSONSerialization` (`docs/spec/Foundation/JSONSerialization.md`; see also "For the
+  implementer").
 - Key-value coding beyond what `value(forKey:)` and `setValue(_:forKey:)` of `NSSet` say (key
   paths, the collection operators): `Foundation/KVC`.
 - Subclassing the set classes ([NS], [MS], [CS] "Subclassing Notes"): what a subclass must

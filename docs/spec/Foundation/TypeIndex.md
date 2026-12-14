@@ -386,7 +386,8 @@ version. Its URL is in `api-docs/Foundation.json`.
 - `DecodingConfigurationProviding` (protocol, iOS 15.0)
 - `EncodableWithConfiguration` (protocol, iOS 15.0)
 - `EncodingConfigurationProviding` (protocol, iOS 15.0)
-- `JSONSerialization` (class, iOS 5.0)
+- `JSONSerialization` (class, iOS 5.0; its entry has since moved to
+  `Foundation/JSONSerialization`)
 - `NSArchiver` (class, iOS 2.0, deprecated)
 - `NSKeyedArchiverDelegate` (protocol, iOS 2.0)
 - `NSKeyedUnarchiverDelegate` (protocol, iOS 2.0)
