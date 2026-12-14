@@ -32,20 +32,21 @@ takes nothing from it.
 
 ### Oracle coverage
 
-None yet. No golden of this area exists. Every point below is either stated by the documentation
-or is open ("Unspecified: confirm with a probe"). No sentence of this memo is an oracle answer.
+The first iOS 26.2 oracle run produced goldens and found the process-ending calls documented
+below. The goldens record the other observations made by that run.
 
 ### Probe coverage
 
 Compile probes check the declared types, conformances, initializers, methods, properties and
 client callback signatures. The runtime probes cover the observations in U1–U8 and U10–U14 that
-can be made with direct calls and a request-based initializer. The task overloads and the client
+can be made with direct calls and a request-based initializer, with the process-ending cases
+recorded below. The task overloads and the client
 callbacks have compile coverage here. Loading-system behavior, task-based initialization behavior
 and a non-nil cached response are deferred as described under "Not probed".
 
-The holdout samples duplicate registration, inherited request admission and canonicalization,
+The holdout samples duplicate registration, request admission and canonicalization,
 cache equivalence, property identity, copying, mutation, removal and secure archiving,
-request-based initialization, inherited cancellation, description, equality and storage-policy
+request-based initialization, cancellation, description, equality and storage-policy
 raw values. The public probes cover the same behaviors with independent inputs.
 
 ## Scope
@@ -243,6 +244,27 @@ it needs a client (C1 says apps should not, but the compiler allows it).
   or another form).
 - U14. The class's Objective-C name: `NSStringFromClass(URLProtocol.self)` is `NSURLProtocol`, or
   another name.
+
+## Ended the process
+
+The first iOS 26.2 oracle run ended with an uncaught `NSInvalidArgumentException` for each of
+these public calls.
+
+- U2. `canInit(with:)` received a request for `https://example.invalid/resource` on the
+  `URLProtocol` metatype and on the metatype of a subclass without an override. The request
+  overload requires a subclass with a concrete implementation.
+- U3. `canonicalRequest(for:)` received a PATCH request for `https://example.invalid/resource`
+  with the X-Probe header, a two-byte body, and nondefault request settings. The receiver was
+  the metatype of a subclass without an override. A subclass needs a concrete implementation
+  of this method. The base-class call produced a golden.
+- U8. `startLoading()` and `stopLoading()` were called separately on newly initialized subclass
+  instances that inherited the respective method. Each instance held a PUT request for
+  `https://example.invalid/resource` with an X-Probe header, a test client, and no cached response.
+  The receiver needs an implementation of the method being called.
+
+The registration and request-based initializer probes exercise setup without making an abstract
+call. The override probes exercise the nearest callable cases through the base type. The admission
+probe sends both an accepted and a declined request to the same concrete override.
 
 ## Not probed
 
