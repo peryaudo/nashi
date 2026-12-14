@@ -85,7 +85,7 @@ def line_for(repair, tests, evidence):
                            row["item"]) for row in evidence[command, case]})
         details = ", ".join(f"{day} in {item}" for day, item in history) or "no observations recorded"
         descriptions.append(f"`{case}` under `{command}` ({details})")
-    return (f"- [ ] fix {repair} -- Make {'; '.join(descriptions)} give the same result on an idle "
+    return (f"- [ ] fix {repair} -- Make {' and '.join(descriptions)} give the same result on an idle "
             "and a fully loaded machine, delete their lines from `harness/flaky-tests.txt`, "
             "and assert at least what they asserted.")
 
