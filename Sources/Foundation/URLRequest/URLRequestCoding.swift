@@ -105,7 +105,7 @@ private func encodeRequestArchive(_ state: RequestState, isMutable: Bool, with c
     if hasHTTPProperties {
         let headers = NSMutableDictionary()
         let arrays = NSMutableDictionary()
-        for (name, value) in state.archiveHeaderFields.sorted(by: { $0.key < $1.key }) {
+        for (name, value) in (state.allHTTPHeaderFields ?? [:]).sorted(by: { $0.key < $1.key }) {
             headers.setObject(value, forKey: name as NSString)
             arrays.setObject(NSArray(array: [value]), forKey: name as NSString)
         }

@@ -546,6 +546,13 @@ The overlay's storage and forwarding details are historical implementation detai
 
 ### Not probed
 
+- The target uses `Accept` as the canonical spelling across header writes,
+  following U37, U39, U55 and U56. Those observations do not establish which
+  other standard fields may have canonical spellings, or whether a first
+  write of `accept` without an earlier `Accept` takes the same path. A first
+  lowercase write and a mixed-case set/append sequence for each field, with
+  both request and archive keys recorded, would distinguish these cases.
+
 - The UID probes mask both addresses. The target uses the UID object address
   and a shared type address for the two positions.
 

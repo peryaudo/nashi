@@ -32,13 +32,7 @@ internal struct RequestState: Sendable {
     var attribution: NSURLRequest.Attribution = .developer
     private(set) var allHTTPHeaderFields: [String : String]? = nil
     private var setHeaderNames: Set<String> = []
-    private var appendedHeaderNames: [String: String] = [:]
-
-    var archiveHeaderFields: [String: String] {
-        Dictionary(uniqueKeysWithValues: (allHTTPHeaderFields ?? [:]).map { name, value in
-            (appendedHeaderNames[name.lowercased()] ?? name, value)
-        })
-    }
+    private var headerNamesBeforeAppend: [String: String] = [:]
     var httpBody: Data? = nil
     // Request copies retain the stream reference. Request state never operates it.
     nonisolated(unsafe) private(set) var httpBodyStream: InputStream? = nil
@@ -70,7 +64,7 @@ internal struct RequestState: Sendable {
         if allHTTPHeaderFields == nil { allHTTPHeaderFields = [:] }
         if let value, value.utf8.contains(where: { $0 == 10 || $0 == 13 }) { return }
         let folded = field.lowercased()
-        let name = appendedHeaderNames[folded] ?? field
+        let name = headerNamesBeforeAppend[folded] ?? headerName(for: field, folded: folded)
         storeHeader(value, for: name)
         if value == nil {
             setHeaderNames.remove(folded)
@@ -79,9 +73,14 @@ internal struct RequestState: Sendable {
         }
     }
 
-    private mutating func storeHeader(_ value: String?, for field: String, archiveName: String? = nil) {
+    // URLRequest.md U55–U56. Accept has a canonical spelling; custom fields keep their casing.
+    private func headerName(for field: String, folded: String) -> String {
+        folded == "accept" ? "Accept" : field
+    }
+
+    private mutating func storeHeader(_ value: String?, for field: String, nameBeforeAppend: String? = nil) {
         let existing = headerKey(for: field)
-        appendedHeaderNames[field.lowercased()] = archiveName
+        headerNamesBeforeAppend[field.lowercased()] = nameBeforeAppend
         if let existing { allHTTPHeaderFields?.removeValue(forKey: existing) }
         allHTTPHeaderFields?[field] = value
     }
@@ -90,9 +89,11 @@ internal struct RequestState: Sendable {
         if allHTTPHeaderFields == nil { allHTTPHeaderFields = [:] }
         guard !value.utf8.contains(where: { $0 == 10 || $0 == 13 }) else { return }
         let combined = self.value(for: field).map { $0 + "," + value } ?? value
-        let previousWasSet = setHeaderNames.remove(field.lowercased()) != nil
-        let archiveName = previousWasSet ? headerKey(for: field) : nil
-        storeHeader(combined, for: field, archiveName: archiveName == field ? nil : archiveName)
+        let folded = field.lowercased()
+        let name = headerName(for: field, folded: folded)
+        let previousWasSet = setHeaderNames.remove(folded) != nil
+        let previousName = previousWasSet ? headerKey(for: field) : nil
+        storeHeader(combined, for: name, nameBeforeAppend: previousName == name ? nil : previousName)
     }
 
     mutating func mergeHeaders(_ fields: [String: String]?) {
