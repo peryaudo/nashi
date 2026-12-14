@@ -125,10 +125,10 @@ abandoned branch supplied the eight Root compile probes.
 - Oracle answer (U2). Swift source can name both `NSObject.initialize()` and `NSObject.load()`
   in the closures listed above. The goldens for `compile_NSObject_initialize` and
   `compile_NSObject_load` each record `compiled` = `true` [G].
-- Unspecified: confirm with the oracle (U3). Can Swift source with only Foundation and ProbeKit
-  imported name `IMP?` and type-check both method calls with a `Selector?` argument and an
-  `IMP?` result? The two typed probes above record `compiled` = `true` if they build. The prior
-  goldens [G] came from probes that inferred the return type and never named `IMP`.
+- Oracle answer (U3). With Foundation and ProbeKit imported, Swift source can name `IMP?` and
+  type-check both method calls with a `Selector?` argument and an `IMP?` result. The current
+  goldens for `compile_NSObject_method_for` and `compile_NSObject_instanceMethod_for` each record
+  `compiled` = `true` for the typed closures listed above [G].
 
 ## D3. Compile probes of the `Foundation/NSObject` and `Foundation/KVC` entries
 
