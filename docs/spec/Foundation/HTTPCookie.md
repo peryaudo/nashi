@@ -427,19 +427,30 @@ Probe names below refer to the public goldens for this area.
   run-loop spin on both caller threads. Neither policy assignment probe sees a delivery,
   including the changed assignment documented in [NPol]. `n_names` records the two notification names.
 
+## Additional public cases awaiting oracle results
+
+- `n_batch_acceptance` records the immediate and settled delivery counts alongside the
+  entries actually stored for empty, one-cookie, two-cookie, partially accepted and refused
+  batches. Repeat the three-cookie observation to check stability across runs.
+- `s_main_document_host_relationship` compares an exact subdomain match, a parent
+  document, sibling subdomains and suffix matches without a label boundary in either direction.
+  The cookie domain always matches the request host.
+- `s_remove_time_basis` distinguishes the time basis in [Since] from construction time.
+  One cookie is constructed and stored before the cutoff, one is constructed before and
+  stored after it, and one is constructed and stored after it.
+- `c_expiry_ceiling` compares dates two seconds below, at and two seconds above the nominal
+  400-day boundary and tests a backdated Created entry obtained through the public properties
+  dictionary. It checks the returned expiry against both the requested date and the
+  construction-relative ceiling. `c_max_age_ceiling` compares Max-Age values of 399, 400
+  and 401 days. `r_expires_readback` compares valid past and future header dates and an
+  invalid value, recording exact header-date matches and proximity to the construction-relative
+  ceiling so any clock-relative clamping can be compared across runs.
+
 ## Not probed
 
-- The exact expiry boundary and the effect of an explicitly supplied creation time remain
-  unmeasured. Compare dates just below and above 400 days from construction with and
-  without an explicit Created value. The implementation clamps absolute dates to 400 days
-  from construction.
 - Relative URL matching order with path length, domain dot, explicit ports and insertion order
   independently varied. The implementation prioritizes longer paths, dot domains, and explicit
   ports, keeping insertion order for ties.
-- Delivery timing for empty, one-cookie, two-cookie, rejected and partially accepted batches.
-  The implementation posts for each accepted entry, deferring the last delivery to the
-  caller's run loop. Repeat the three-cookie observation to check stability across runs.
-- Removal time basis. Construct cookies separately across a cutoff and insert both after it.
 - Persistence across launches and sharing with app extensions or web views [Store]. The
   implementation currently keeps the shared store in process.
 - Site matching for third-party domains such as co.uk and github.io.
