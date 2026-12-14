@@ -223,11 +223,16 @@ The names below refer to public goldens in this area.
   reported disagreement across three runs for the discarded lone-surrogate
   probe.
 
+## Awaiting oracle observation
+
+- `read_stream_negative_with_error` and `read_stream_negative_without_error`
+  use open input streams whose reads return −1. One stream reports a
+  distinctive error and the other reports nil. The probes record whether
+  parsing throws, the thrown error's identity and debug description, any
+  underlying error's identity, and the read attempt count.
+
 ## Not probed
 
-- An open input stream returning −1 with and without a stream error needs
-  a public observation of the thrown error. The implementation marks that
-  path unimplemented.
 - A custom output stream returning zero twice before accepting bytes would
   establish whether the writer retries past the first zero-byte retry.
   The implementation allows one retry per offset.
