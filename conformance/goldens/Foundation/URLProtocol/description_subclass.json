@@ -4,10 +4,10 @@
     {
       "key": "description",
       "kind": "value",
-      "value": "<OracleHost.DescriptionProbeProtocol: <address>>"
+      "value": "<<probe module>.DescriptionProbeProtocol: <address>>"
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "f39759bb15a13a9edea163ebafe8fa55598c043625511a2274b4cc2b11445ba0"
+  "source_sha256": "26b30dc7e0b2ffa5481755b894d33994549eb052cb295635f008e021843c04cf"
 }
