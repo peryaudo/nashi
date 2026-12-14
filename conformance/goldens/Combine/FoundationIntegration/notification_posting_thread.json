@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/FoundationIntegration/notification_posting_thread",
+  "records": [
+    {
+      "key": "post returned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "same thread",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "122aa2816bab5bec53aacd020ff123754113c8ae1bff277f80cb383087cecba4"
+}

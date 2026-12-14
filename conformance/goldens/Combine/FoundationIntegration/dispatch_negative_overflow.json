@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/FoundationIntegration/dispatch_negative_overflow",
+  "records": [
+    {
+      "key": "magnitude",
+      "kind": "value",
+      "value": -9223372036854775808
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3cddd9ff8fe4f61652d4dcbf8f710bbb5386bf04e15ec02083967dac801a592d"
+}

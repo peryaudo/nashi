@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/FoundationIntegration/plist_encoder_failure",
+  "records": [
+    {
+      "key": "encoding failure",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "372c086e4373ccf94df5d8dc67b3869ce2fce1c1c1b4c9163f47ba464e521d11"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/FoundationIntegration/compile_run_loop_scheduler",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "578fbcc779f2ca3da6a8cc9daeb5af8d7cc5b3b600f4ff491cec64ad8e8f89e2"
+}

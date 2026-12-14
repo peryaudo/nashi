@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/FoundationIntegration/dispatch_millisecond_overflow",
+  "records": [
+    {
+      "key": "magnitude",
+      "kind": "value",
+      "value": 9223372036854775807
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cb4a2f4e2a9932a8694cd1bfad66c345446a4812e5ad31a84f032f2c9e8abae8"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/FoundationIntegration/run_loop_tolerance",
+  "records": [
+    {
+      "key": "minimum",
+      "kind": "value",
+      "value": 0.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "06fb6bf30fcd8b4356e31b5c85554e63b58a45a939e9433cbd5cd37a9ec31a3e"
+}

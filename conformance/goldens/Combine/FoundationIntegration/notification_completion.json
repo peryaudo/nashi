@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/FoundationIntegration/notification_completion",
+  "records": [
+    {
+      "key": "finished",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b703fff71b46e16e9f07b93bde205d997661e2f6eadeac1fb0e0fe81e0cb234f"
+}

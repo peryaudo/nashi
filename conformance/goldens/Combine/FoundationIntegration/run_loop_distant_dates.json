@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/FoundationIntegration/run_loop_distant_dates",
+  "records": [
+    {
+      "key": "finite",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "seconds",
+      "kind": "value",
+      "value": "126227980800.0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5f5d73be52f453d91277323eee13766e6bf5901b87b0d77b5217c474b8be9fa0"
+}

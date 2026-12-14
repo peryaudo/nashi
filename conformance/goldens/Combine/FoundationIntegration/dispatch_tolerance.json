@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/FoundationIntegration/dispatch_tolerance",
+  "records": [
+    {
+      "key": "minimum",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5451757568644ce50dfb28a617a3083c32e8f767536af20c2c1c6f061aaa4838"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/FoundationIntegration/run_loop_later_deadline",
+  "records": [
+    {
+      "key": "early",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "eventually",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5c62fb5e4fe252e01a02fad7626af081bd9f3204710c3fb6e7bff2cd0d0ecb05"
+}

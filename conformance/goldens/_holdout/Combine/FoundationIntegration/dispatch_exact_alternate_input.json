@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/FoundationIntegration/dispatch_exact_alternate_input",
+  "records": [
+    {
+      "key": "small",
+      "kind": "value",
+      "value": 11000000000
+    },
+    {
+      "key": "unsigned max",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cdf2a85f12aa693f9b5ea48deca3f5cdddebda5934cf6d8fc6bf09e282bb3953"
+}

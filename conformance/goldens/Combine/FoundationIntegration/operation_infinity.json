@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/FoundationIntegration/operation_infinity",
+  "records": [
+    {
+      "key": "positive infinity",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "33b9b7ac2e98e0f782eb684e5f73db9316b44d8fe5a42104ac24091affc59ad1"
+}

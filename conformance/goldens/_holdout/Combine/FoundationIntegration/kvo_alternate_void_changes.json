@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/FoundationIntegration/kvo_alternate_void_changes",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bbef7b0be0a016655945f5e48dbd4ff97fbb457701dc06ac16d2ae543069413a"
+}

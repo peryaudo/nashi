@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/FoundationIntegration/timer_zero_interval",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5ed41d7d66b10e141423736b85b6cee75d9e3f6771a47f19b5b83f9597fc70a4"
+}

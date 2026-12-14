@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/FoundationIntegration/kvo_publisher_retention",
+  "records": [
+    {
+      "key": "retained",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c8a4d3fe11cfecb23e76ee92b1c6c01d6a35b8f12adef5ee1ef8e263b77f4f9d"
+}

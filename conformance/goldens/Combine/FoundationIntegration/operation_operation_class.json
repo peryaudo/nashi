@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/FoundationIntegration/operation_operation_class",
+  "records": [
+    {
+      "key": "block operation",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after resume",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9eb3859b92a5f42b4f18c8db67dd90aea7f5cd70b2d0de866931da741b4c604e"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/FoundationIntegration/kvo_dropped_changes",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0ca835864efe166e1f92e8101355a5f0ad03f5623a7baada743246f2bf3424bb"
+}

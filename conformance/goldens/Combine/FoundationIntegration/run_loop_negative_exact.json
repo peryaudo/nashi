@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/FoundationIntegration/run_loop_negative_exact",
+  "records": [
+    {
+      "key": "interval",
+      "kind": "value",
+      "value": -5.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "43d35dfc5cbfa0f89ea208144d1d121c7ee4011af41c72da495e48ea6ecd6e01"
+}

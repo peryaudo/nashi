@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/FoundationIntegration/dispatch_nan",
+  "records": [
+    {
+      "key": "magnitude",
+      "kind": "value",
+      "value": -9223372036854775808
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "08c9fa342e769511dc3e1ade901f04d9cb5e256ea3cac199f1d6508e02f3d284"
+}

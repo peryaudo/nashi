@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/FoundationIntegration/operation_cancel_repeating",
+  "records": [
+    {
+      "key": "pending cancelled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "ran",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7cbdfff1df30201add63175e638e1dd181f4ee0ef6b30bb9ec9b9d180fe2f202"
+}

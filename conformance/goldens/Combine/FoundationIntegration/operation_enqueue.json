@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/FoundationIntegration/operation_enqueue",
+  "records": [
+    {
+      "key": "enqueued",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "after resume",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "94ca39a81ab9bbccf8098c2e7ab76c94a194901ce99f717afabc6b2ebf73a6c8"
+}

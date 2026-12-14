@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/FoundationIntegration/run_loop_receive_on",
+  "records": [
+    {
+      "key": "inline",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "after turn",
+      "kind": "value",
+      "value": ["1", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bcb9468d3ea17bd634cb6812ee52e0c34c5c14338d35106d1889c1386ee06982"
+}

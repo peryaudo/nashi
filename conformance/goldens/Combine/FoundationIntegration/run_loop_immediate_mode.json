@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/FoundationIntegration/run_loop_immediate_mode",
+  "records": [
+    {
+      "key": "private mode",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "default mode",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9652dc74e1a36cac9bdf950bddbd7210abf543a514c62d6672414b0a45fa6b4b"
+}

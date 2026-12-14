@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/FoundationIntegration/run_loop_alternate_repeat",
+  "records": [
+    {
+      "key": "repeated",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "continued after cancel",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1bc7a98ab8f5a1ea41fb082d9848a5e5e258c6b253f0083c109ecde4ab7e4c1c"
+}

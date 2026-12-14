@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/FoundationIntegration/kvo_did_change",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eb39e81cfcea58b020205d2fead7cb4de797d9b22a165d23b498872541673ca3"
+}

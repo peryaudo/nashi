@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/FoundationIntegration/kvo_equality",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "other options",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "other object",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d43c17a570544118c8e68b5f54bc067dfb92f12a65e35f41ec1ef455acd12f41"
+}

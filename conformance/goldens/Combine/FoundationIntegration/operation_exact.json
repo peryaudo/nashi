@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/FoundationIntegration/operation_exact",
+  "records": [
+    {
+      "key": "small",
+      "kind": "value",
+      "value": 3.0
+    },
+    {
+      "key": "signed max",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "unsigned max",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "above exact double range",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b4f09a3bd1a58bb73e85fcbc57b8d79ba790dcf5f6e13925e22d2db0dd96d499"
+}

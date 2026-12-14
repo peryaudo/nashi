@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/FoundationIntegration/dispatch_now",
+  "records": [
+    {
+      "key": "inside bracket",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "55a5d6e2dee7069f5f4f7bfd5ed9515fd9e6eceb38e715b7a1f4ef14835d67ff"
+}

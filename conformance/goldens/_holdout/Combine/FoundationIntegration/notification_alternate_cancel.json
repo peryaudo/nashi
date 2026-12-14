@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/FoundationIntegration/notification_alternate_cancel",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "928da6a15a0cf2a0358781135722e16fc7ab4660984d20a4444ac1786ab16535"
+}

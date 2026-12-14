@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/FoundationIntegration/compile_run_loop_stride",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "100c002eeb3494786f1defee588f9537aae3d7fb048ac6f81eebb9e23fbebcd5"
+}

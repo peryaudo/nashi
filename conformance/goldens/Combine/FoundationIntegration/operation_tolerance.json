@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/FoundationIntegration/operation_tolerance",
+  "records": [
+    {
+      "key": "minimum",
+      "kind": "value",
+      "value": 0.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a876ec294742119dc8933fb9a07d6909f9d3172978b894fbb73257bf5713a8d5"
+}

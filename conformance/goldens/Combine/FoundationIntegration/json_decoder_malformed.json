@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/FoundationIntegration/json_decoder_malformed",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "corrupt"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3d0ff9c1d9e07a743c762d91caca146e1ced74e584a75567ec541ab185d65b10"
+}

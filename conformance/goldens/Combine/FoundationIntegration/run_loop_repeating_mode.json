@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/FoundationIntegration/run_loop_repeating_mode",
+  "records": [
+    {
+      "key": "private mode",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "default mode",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f73030e81f306d0613b59cdde99bffc1987bff0b6a19c402d29c27ebd93ebc21"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/FoundationIntegration/timer_completion",
+  "records": [
+    {
+      "key": "started",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "finished",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5e996b97278d0c3b65f3c98b5ae59297b23ca41e758230daf3f234305c25e883"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/FoundationIntegration/operation_units_alternate_input",
+  "records": [
+    {
+      "key": "seconds",
+      "kind": "value",
+      "value": ["3.0", "0.25", "2.75", "3e-06", "3e-09"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "35ec7d0a51e1ccb67daf80781d407a29eb069cd15bc84bbe09cd5c29f3087c73"
+}

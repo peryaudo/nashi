@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/FoundationIntegration/operation_repeating_first",
+  "records": [
+    {
+      "key": "first delayed by interval",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ff4ac2ac9ed12c83e6977291b138d8b095373ce95b2f92c86dd773b26920a022"
+}

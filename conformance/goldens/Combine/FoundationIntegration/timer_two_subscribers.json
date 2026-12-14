@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/FoundationIntegration/timer_two_subscribers",
+  "records": [
+    {
+      "key": "first received three",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "second received three",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "matching dates",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b7e932f1a95b4ebbc6078394211b1b4eb4284e71a36b9d7cb590e094b87169de"
+}

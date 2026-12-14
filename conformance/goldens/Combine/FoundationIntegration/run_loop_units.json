@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/FoundationIntegration/run_loop_units",
+  "records": [
+    {
+      "key": "seconds",
+      "kind": "value",
+      "value": ["3.0", "0.25", "1.5", "3e-06", "3e-09"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f5a747bbb1dd16edb372c6246251e97d931a66dac16cd3d72db844abfec0862d"
+}

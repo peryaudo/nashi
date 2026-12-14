@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/FoundationIntegration/timer_common_mode",
+  "records": [
+    {
+      "key": "default mode received common timer",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8389fb677e0f64157c136299e6f31e4afc623f99e95263c1a72d0a7c2edf6f93"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/FoundationIntegration/run_loop_dated_future",
+  "records": [
+    {
+      "key": "early",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "eventually",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2a587941bc0f64a1e6424f19fc77651af4ac409204d3bd56f00c74ee17d697f9"
+}

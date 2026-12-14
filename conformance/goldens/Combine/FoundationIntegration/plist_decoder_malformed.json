@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/FoundationIntegration/plist_decoder_malformed",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "corrupt"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e326cdac02777316c7be819df95880756f268b03090f50fa5b1c02ae3633ddbe"
+}

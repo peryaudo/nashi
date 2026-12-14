@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/FoundationIntegration/compile_dispatch_time",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "502ec12718ddf2f3a2208650d1d54adbefc200c521a37a685c76df2c41226e9c"
+}

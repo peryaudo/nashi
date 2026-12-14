@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/FoundationIntegration/kvo_prior_option",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [0, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "98ac4a333c23f5b14d9886546776af356d5d328133905b5228c66ec643ce4fe2"
+}

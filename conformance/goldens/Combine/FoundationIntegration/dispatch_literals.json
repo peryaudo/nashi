@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/FoundationIntegration/dispatch_literals",
+  "records": [
+    {
+      "key": "integer",
+      "kind": "value",
+      "value": 2000000000
+    },
+    {
+      "key": "decimal",
+      "kind": "value",
+      "value": 1500000000
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ecb5dfa3e9026ef80339c6459abb318dd6f107d93ee37e94bdbcc5c2c5095bf8"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/FoundationIntegration/operation_distance",
+  "records": [
+    {
+      "key": "forward",
+      "kind": "value",
+      "value": 2.5
+    },
+    {
+      "key": "reverse",
+      "kind": "value",
+      "value": -2.5
+    },
+    {
+      "key": "advanced",
+      "kind": "value",
+      "value": 1001.5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "25dd38c932c33e1cc297f37c41125466d29375f1606d9a1281d9830d82e5e78c"
+}

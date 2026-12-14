@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/FoundationIntegration/operation_alternate_deadline",
+  "records": [
+    {
+      "key": "enqueued",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "early",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "eventually",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "76f69299aaef2b64c9ec047e069c8a9dcdce9bd28bbfa91fcad7ae86ac0f4a9f"
+}

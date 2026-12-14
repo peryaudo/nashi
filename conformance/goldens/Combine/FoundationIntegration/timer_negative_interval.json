@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/FoundationIntegration/timer_negative_interval",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "36f3ae5696da8ab4b550074fc09c6d2bfff0733bf3785c219723114cf14224b1"
+}

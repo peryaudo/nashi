@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/FoundationIntegration/dispatch_never",
+  "records": [
+    {
+      "key": "magnitude",
+      "kind": "value",
+      "value": 9223372036854775807
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f104f5fe26c853eb06bb012f8d0982c97f85a5fdb49cc1ea37fc5bd1c694936f"
+}

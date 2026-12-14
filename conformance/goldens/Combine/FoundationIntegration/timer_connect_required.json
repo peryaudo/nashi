@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/FoundationIntegration/timer_connect_required",
+  "records": [
+    {
+      "key": "before connect",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "after connect",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "114ac4039cf06e74fdc09c49ed7faf1e46f3a44d6ad9f9fd0b6d7c3a6786e8b7"
+}

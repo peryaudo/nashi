@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/FoundationIntegration/run_loop_infinity",
+  "records": [
+    {
+      "key": "positive infinity",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "85848de76f1c0994e8690b9a2885e0a172f63f4c4f6252686d53cbb85463f82d"
+}

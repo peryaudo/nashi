@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/FoundationIntegration/operation_literals",
+  "records": [
+    {
+      "key": "integer",
+      "kind": "value",
+      "value": 2.0
+    },
+    {
+      "key": "decimal",
+      "kind": "value",
+      "value": 0.5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bc9149af3a3632aba186176f8ae67c27c91ed5358af44181ad001adff0e4c75c"
+}

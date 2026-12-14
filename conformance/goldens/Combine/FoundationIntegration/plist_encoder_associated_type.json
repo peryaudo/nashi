@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/FoundationIntegration/plist_encoder_associated_type",
+  "records": [
+    {
+      "key": "Data",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e5e1868135c853b6124eb6734f950e7c4fae2e7d3c1bd2f9b77672a0e8e969ec"
+}

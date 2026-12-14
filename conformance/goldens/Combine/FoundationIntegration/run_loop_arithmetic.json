@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/FoundationIntegration/run_loop_arithmetic",
+  "records": [
+    {
+      "key": "binary",
+      "kind": "value",
+      "value": [5.0, -1.0, 6.0]
+    },
+    {
+      "key": "compound",
+      "kind": "value",
+      "value": [5.0, 2.0, 6.0]
+    },
+    {
+      "key": "negation and zero",
+      "kind": "value",
+      "value": [-2.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b2613739d99bf7eaa91093a24375ccf8ba4dbdb267747ae7f6252e7842f54815"
+}

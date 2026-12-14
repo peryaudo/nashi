@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/FoundationIntegration/timer_date_values",
+  "records": [
+    {
+      "key": "inside window",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nondecreasing",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "spacing in range",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ddab94c13b7898f42b4d997f77a9d8930877ab6ab95498affac8ff052cb21539"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/FoundationIntegration/operation_main_schedule",
+  "records": [
+    {
+      "key": "inline",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "on main",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "316d25676d66bd4629612689bed70f44ccc9f8e57e444ffc9c89c943d6a75d4b"
+}

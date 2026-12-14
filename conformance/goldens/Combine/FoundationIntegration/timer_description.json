@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/FoundationIntegration/timer_description",
+  "records": [
+    {
+      "key": "subscription",
+      "kind": "value",
+      "value": ["x: receive subscription: ((extension in Foundation):__C.NSTimer.TimerPublisher.Inner<Combine.Publishers.Print<(extension in Foundation):__C.NSTimer.TimerPublisher>.(unknown context at $1c2f6ac90).Inner<Combine.Subscribers.Sink<Foundation.Date, Swift.Never>>>)"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "38e5687212e2cd05dc5c280b961e0448a1ba709b4c885739687616205bf90cca"
+}

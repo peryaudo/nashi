@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/FoundationIntegration/json_decoder_associated_type",
+  "records": [
+    {
+      "key": "Data",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "663271dfbfd554fb41abfb5a32e629b0ac4119c78beec64fe7131d289894368a"
+}

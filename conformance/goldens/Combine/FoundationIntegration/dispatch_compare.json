@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/FoundationIntegration/dispatch_compare",
+  "records": [
+    {
+      "key": "forward",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "reverse",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal hashes",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "855c859ca6e89d1562715ba393ce40b4369c6d9e16c60f06a157a88bb1aa4d82"
+}

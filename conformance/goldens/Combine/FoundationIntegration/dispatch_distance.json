@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/FoundationIntegration/dispatch_distance",
+  "records": [
+    {
+      "key": "forward",
+      "kind": "value",
+      "value": 2000000000
+    },
+    {
+      "key": "reverse",
+      "kind": "value",
+      "value": -2000000000
+    },
+    {
+      "key": "interval",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5a91017e4f448058798724473e0ff23ce34a22c30be0a4d9e8e1d0f909ba6f20"
+}

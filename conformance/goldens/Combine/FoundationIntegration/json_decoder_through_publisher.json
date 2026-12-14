@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/FoundationIntegration/json_decoder_through_publisher",
+  "records": [
+    {
+      "key": "x",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "y",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0c2f15e98041c516cc43a70d5fddc9257b9f6c186001b381f3f5ba666d0149b8"
+}

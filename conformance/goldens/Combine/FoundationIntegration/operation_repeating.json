@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/FoundationIntegration/operation_repeating",
+  "records": [
+    {
+      "key": "ran",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "repeated",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "824356579b7b9b63bebf7e33f0303757f5b3a5b7f7b3f542863a8a691d656058"
+}

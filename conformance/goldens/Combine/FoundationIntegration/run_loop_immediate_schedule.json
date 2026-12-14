@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/FoundationIntegration/run_loop_immediate_schedule",
+  "records": [
+    {
+      "key": "inline",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "after turn",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fd2b579f8906244886473b63994768e25fe885831a2d031f526de45f860993bb"
+}

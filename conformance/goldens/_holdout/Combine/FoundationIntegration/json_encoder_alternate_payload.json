@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/FoundationIntegration/json_encoder_alternate_payload",
+  "records": [
+    {
+      "key": "matches direct bytes",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "{\"x\":-7,\"y\":2}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f370a7b8dd742c4e8fe0df338d2375c8eb056aa36b76a00b66ac742eabd69a24"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "Combine/FoundationIntegration/notification_equality",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "other name",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "other sender",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "other center",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "both nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "32d7fdfedb7769c3d43991e0bcdb3c9cd4e200538985ec6b481418e8d8b16932"
+}

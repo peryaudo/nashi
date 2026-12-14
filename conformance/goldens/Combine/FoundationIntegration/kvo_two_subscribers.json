@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/FoundationIntegration/kvo_two_subscribers",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": [0, 1, 2]
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": [0, 1, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "54236165a80a54b58ffa285a6a3739b4b04c302c73d13fcb856e774450cf0cff"
+}

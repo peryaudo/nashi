@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/FoundationIntegration/kvo_retained_initial",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "63278b2a58c0c4e688433d85babe9b91ff83cfcf5380f774bd860d6439210c5f"
+}

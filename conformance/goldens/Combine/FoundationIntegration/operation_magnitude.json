@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/FoundationIntegration/operation_magnitude",
+  "records": [
+    {
+      "key": "magnitude",
+      "kind": "value",
+      "value": -2.0
+    },
+    {
+      "key": "interval",
+      "kind": "value",
+      "value": -2.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ba0e10724c03d7d4c5cd68c7953ecb677640b130fde7c7f222a671b10f69b80f"
+}

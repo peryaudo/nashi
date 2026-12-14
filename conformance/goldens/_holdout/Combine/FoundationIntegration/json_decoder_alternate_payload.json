@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/FoundationIntegration/json_decoder_alternate_payload",
+  "records": [
+    {
+      "key": "x",
+      "kind": "value",
+      "value": -7
+    },
+    {
+      "key": "y",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8cb8d2675260be7be8b3092f12f4dadcc9a980d6a06e675e4fcf68e95ac37df4"
+}

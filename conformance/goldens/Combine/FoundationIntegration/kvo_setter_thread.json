@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/FoundationIntegration/kvo_setter_thread",
+  "records": [
+    {
+      "key": "setter returned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "same thread",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "20b9f67022806d40bed5499319d111cd221e3330b7125650724062b4e11b977e"
+}

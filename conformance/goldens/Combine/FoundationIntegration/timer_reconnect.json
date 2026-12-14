@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/FoundationIntegration/timer_reconnect",
+  "records": [
+    {
+      "key": "started",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after cancel",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "after reconnect",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4c4ee613b494e9bc3982cd37ff73988370798332533a476438a5d7ec30fc67b4"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/FoundationIntegration/timer_factory_tolerance",
+  "records": [
+    {
+      "key": "explicit",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "omitted",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6d7c55ff1e48bcc7b295579aada8b7e97e022f6227226662addd7e27c0f24f48"
+}

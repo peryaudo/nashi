@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/FoundationIntegration/run_loop_now",
+  "records": [
+    {
+      "key": "inside bracket",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2ac51aaa83217975fd5008bddbd7397b105f2e2947d2e389c706f9a523fbb741"
+}

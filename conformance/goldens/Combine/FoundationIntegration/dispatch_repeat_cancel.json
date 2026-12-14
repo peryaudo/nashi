@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/FoundationIntegration/dispatch_repeat_cancel",
+  "records": [
+    {
+      "key": "repeated",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "continued after cancel",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "31e11010cf973e8861fada1ae51b7cea24d1b346ed7d36a046eb15ba27eb4c55"
+}

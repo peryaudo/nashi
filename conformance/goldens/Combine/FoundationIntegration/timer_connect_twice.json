@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/FoundationIntegration/timer_connect_twice",
+  "records": [
+    {
+      "key": "same connection",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "first firing delivered once",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1295e340eab569d9b24600a46fdfe6be459bd62039c25b1f419fc10b3e26a256"
+}

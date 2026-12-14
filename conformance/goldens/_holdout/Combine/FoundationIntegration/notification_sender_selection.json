@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/FoundationIntegration/notification_sender_selection",
+  "records": [
+    {
+      "key": "filtered",
+      "kind": "value",
+      "value": [8]
+    },
+    {
+      "key": "unfiltered",
+      "kind": "value",
+      "value": [8, 5, 13]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2fac8b4d0ed4ffa98adb97805fde114bc4993a5abfd603b8a259a5dbfe329e89"
+}

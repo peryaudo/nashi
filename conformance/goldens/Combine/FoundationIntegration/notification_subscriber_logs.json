@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/FoundationIntegration/notification_subscriber_logs",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "318bb92ef9d8d464128844073d6d344d31743e73d823a82f3132e9fa755c5d75"
+}

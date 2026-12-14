@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/FoundationIntegration/compile_coders",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a3178a86b670d8710093a487e1dec34f5fa496e525899b0ab6742c27d0e95c7b"
+}

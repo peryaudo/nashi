@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/FoundationIntegration/run_loop_epoch_distance",
+  "records": [
+    {
+      "key": "finite",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "seconds",
+      "kind": "value",
+      "value": "125000.0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e016b1f587aa34c4c8bf8e1321f143213f9803f18c19ebea5ef2e5aae9225521"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/FoundationIntegration/dispatch_multiply",
+  "records": [
+    {
+      "key": "seconds product",
+      "kind": "value",
+      "value": 2000000000
+    },
+    {
+      "key": "nanoseconds product",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8945a6bc3e5f0bcbe6c9f608fa7be5d9758a4a7d050cd9475796e11337264a24"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/FoundationIntegration/operation_dated_past",
+  "records": [
+    {
+      "key": "ran",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "64ff49294d761d9173c1340da6da49ee3cbb5a85c3321e59af4a11fd0ea324c9"
+}

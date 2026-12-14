@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/FoundationIntegration/compile_foundation_only_notification",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1c498f390351b6faed3f2c42ff1b715c4afb90c966acc4a2da5a585a63a9a56b"
+}

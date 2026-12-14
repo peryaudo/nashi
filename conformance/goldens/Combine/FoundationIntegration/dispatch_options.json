@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/FoundationIntegration/dispatch_options",
+  "records": [
+    {
+      "key": "unspecified QoS",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "empty flags",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "no group",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1e30545e412b21e166d96e1e6a35b77147db2b07ed2fbd8e8a8418ff598a9629"
+}

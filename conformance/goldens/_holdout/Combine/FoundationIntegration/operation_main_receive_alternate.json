@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/FoundationIntegration/operation_main_receive_alternate",
+  "records": [
+    {
+      "key": "inline",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "after turn",
+      "kind": "value",
+      "value": ["18", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8717a21b0ae60a32d44e87cdae7a3c04b05c582247386526a31f163cbd52ccd0"
+}

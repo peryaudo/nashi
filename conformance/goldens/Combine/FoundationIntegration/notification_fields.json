@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/FoundationIntegration/notification_fields",
+  "records": [
+    {
+      "key": "center",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "name",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sender",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "default sender omitted",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "80abcd12b816de416b2d46dd0be6f133a287e3723537f041ea246a67ed9402c3"
+}

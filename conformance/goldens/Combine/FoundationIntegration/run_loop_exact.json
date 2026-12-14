@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/FoundationIntegration/run_loop_exact",
+  "records": [
+    {
+      "key": "small",
+      "kind": "value",
+      "value": 3.0
+    },
+    {
+      "key": "signed max",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "unsigned max",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "above exact double range",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6678cd7876e13c766403298dc013ba6208d07aa8447d5a8079c939de91939ac8"
+}

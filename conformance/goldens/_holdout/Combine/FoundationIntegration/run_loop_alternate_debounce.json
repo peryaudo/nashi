@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/FoundationIntegration/run_loop_alternate_debounce",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [32]
+    },
+    {
+      "key": "last delivery in bounds",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b49d0dfee83b7e70ee9ab9de475672a7ee23ce809677fb008edcb59a20e3db25"
+}

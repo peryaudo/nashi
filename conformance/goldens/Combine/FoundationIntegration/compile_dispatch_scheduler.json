@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/FoundationIntegration/compile_dispatch_scheduler",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a226dfa01f941c30a740215b56eac0f9565038ef53fda6cc8954fc2dee54c28a"
+}

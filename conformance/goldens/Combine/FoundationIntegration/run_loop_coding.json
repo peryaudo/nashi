@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/FoundationIntegration/run_loop_coding",
+  "records": [
+    {
+      "key": "time",
+      "kind": "value",
+      "value": "{\"date\":1000}"
+    },
+    {
+      "key": "time round trip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "stride",
+      "kind": "value",
+      "value": "{\"magnitude\":2.5}"
+    },
+    {
+      "key": "stride round trip",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bba026af2be0b4494da4f9731be657bd488d0586774f4e9074d956bb527a92b4"
+}

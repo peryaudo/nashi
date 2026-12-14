@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/FoundationIntegration/dispatch_units",
+  "records": [
+    {
+      "key": "nanoseconds",
+      "kind": "value",
+      "value": [2000000000, 500000000, 3000000, 3000, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7072afb6452859af52c8c8da271b1590d55c5b1442f69dada44d666be9499cc7"
+}

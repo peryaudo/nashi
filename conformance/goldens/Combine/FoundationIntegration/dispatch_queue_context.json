@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/FoundationIntegration/dispatch_queue_context",
+  "records": [
+    {
+      "key": "while suspended",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "on selected queue",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "932641e2f263cbb88a22e2ccf6281e2e3d8f65651c34522ea81f003751a9319b"
+}

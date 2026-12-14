@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/FoundationIntegration/notification_other_observers",
+  "records": [
+    {
+      "key": "block observers",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "publisher",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7dbe54b4d68dd34dbbe02949b6caf7995f05375b0804fe179b041f513264ed8e"
+}

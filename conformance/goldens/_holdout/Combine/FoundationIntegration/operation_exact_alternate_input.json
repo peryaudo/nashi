@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/FoundationIntegration/operation_exact_alternate_input",
+  "records": [
+    {
+      "key": "small",
+      "kind": "value",
+      "value": 9.0
+    },
+    {
+      "key": "signed max",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "unsigned max",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "above exact double range",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "823d171f05989d66597cf8c5b1a665fff77fb019df61eda983457b95fcafdafc"
+}

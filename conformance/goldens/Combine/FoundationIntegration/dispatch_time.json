@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/FoundationIntegration/dispatch_time",
+  "records": [
+    {
+      "key": "same time",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "780325b0b8895c0e2a7b07cdcd2e945207ba948a9e7a98226029c3e9883da483"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/FoundationIntegration/dispatch_group",
+  "records": [
+    {
+      "key": "entered group",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "finished",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "ran when group finished",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7a3b7e40dfa34584c69107e6351e763066824861b368a81ca49c81edc562808c"
+}

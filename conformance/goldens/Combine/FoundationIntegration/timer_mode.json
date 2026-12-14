@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/FoundationIntegration/timer_mode",
+  "records": [
+    {
+      "key": "private mode",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "default mode",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cac859a6c19bb1de2998a1382f9f713e56b3b20bae33c26cf32842a4a263fcf3"
+}

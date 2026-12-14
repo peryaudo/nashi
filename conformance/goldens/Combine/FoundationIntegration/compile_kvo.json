@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/FoundationIntegration/compile_kvo",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "254f4f241172e6fb4770af2b9898a1397f3d95be4c7ed689b31e283548b165e4"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/FoundationIntegration/plist_encoder_alternate_payload",
+  "records": [
+    {
+      "key": "matches direct bytes",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<dict>\n\t<key>x</key>\n\t<integer>-7</integer>\n\t<key>y</key>\n\t<integer>2</integer>\n</dict>\n</plist>\n"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "97e8b671b8fc7bddc5f5ab2da07236b3e5d6fdb902238c8e2cb24ced60369816"
+}

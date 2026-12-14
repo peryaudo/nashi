@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/FoundationIntegration/notification_returned_demand",
+  "records": [
+    {
+      "key": "received",
+      "kind": "value",
+      "value": [1, 2, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5bdbdd9a1f18fb07642e9bf4c650c6b41e769892811b593e2b10ff2caa4dfe87"
+}

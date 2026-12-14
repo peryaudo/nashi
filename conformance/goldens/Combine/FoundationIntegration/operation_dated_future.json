@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/FoundationIntegration/operation_dated_future",
+  "records": [
+    {
+      "key": "enqueued",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "early",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "eventually",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b9499054172d45b72626384810cfcd4421c48f31157094f2b6a1cdb63836d7a6"
+}

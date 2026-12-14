@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/FoundationIntegration/run_loop_equal_dates",
+  "records": [
+    {
+      "key": "less",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "greater",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0991a2197df0284743d426350a6a0316482f13b14983e37b5818fe169c473f9e"
+}

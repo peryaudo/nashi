@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/FoundationIntegration/timer_cancel_subscriber",
+  "records": [
+    {
+      "key": "started",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "second continues",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aa597a7fe841abd19feecc59cfe554c6c4e73ccce9acbb71de6a65246cf9e539"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/FoundationIntegration/plist_decoder_alternate_payload",
+  "records": [
+    {
+      "key": "x",
+      "kind": "value",
+      "value": -7
+    },
+    {
+      "key": "y",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bc03ca7b5c6bc5544291153c4dbdaa31fbf52dcf6b88b76da84924c7f745a5f1"
+}

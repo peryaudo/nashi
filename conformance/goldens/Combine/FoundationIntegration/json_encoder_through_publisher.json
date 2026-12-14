@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/FoundationIntegration/json_encoder_through_publisher",
+  "records": [
+    {
+      "key": "matches direct bytes",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "{\"x\":1,\"y\":2}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ffe95739423b0d5e7cef32c7278452d8e21f31b40b3eb5aa792b2857cab4c7f5"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/FoundationIntegration/dispatch_coding_alternate_input",
+  "records": [
+    {
+      "key": "time",
+      "kind": "value",
+      "value": "4000000000"
+    },
+    {
+      "key": "time round trip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "stride",
+      "kind": "value",
+      "value": "{\"_nanoseconds\":2000000000}"
+    },
+    {
+      "key": "stride round trip",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6ce8e636c63c9b7c49c7c27a28a1e18568de4c2673b937eff4dbf6450b124641"
+}

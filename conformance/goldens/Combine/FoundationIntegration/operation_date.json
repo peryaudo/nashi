@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/FoundationIntegration/operation_date",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "abab6760fad75631783ea69306295d75ee68f6f8d6fb3300216dee114326ce9b"
+}

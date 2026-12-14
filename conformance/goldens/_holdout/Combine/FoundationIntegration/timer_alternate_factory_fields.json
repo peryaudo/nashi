@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/FoundationIntegration/timer_alternate_factory_fields",
+  "records": [
+    {
+      "key": "interval",
+      "kind": "value",
+      "value": 0.75
+    },
+    {
+      "key": "run loop",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "default mode",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "options omitted",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b6cf86857427a8b5cc95eb27987b984bd5a5ca71f661eca0deeab1dc8ddff97c"
+}

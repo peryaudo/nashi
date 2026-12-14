@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/FoundationIntegration/dispatch_alternate_deadline",
+  "records": [
+    {
+      "key": "early",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "eventually",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c40618b81e8e63410620e1bc2e1a73c5b74672ed39e4d57aa19c4599cedccafa"
+}

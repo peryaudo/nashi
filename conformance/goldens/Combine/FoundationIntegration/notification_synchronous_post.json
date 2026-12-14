@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/FoundationIntegration/notification_synchronous_post",
+  "records": [
+    {
+      "key": "before post returns",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "307bcb6f1396750b8366725493ffbfbcd821c348dbabe1367e63a9b4f3e1883a"
+}

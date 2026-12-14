@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/FoundationIntegration/compile_operation_options",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4693c940bf4def59504fabbdbfc8ec0169fc4db0a56cee6c56c3a0868ac28db3"
+}

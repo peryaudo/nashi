@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/FoundationIntegration/dispatch_receive_on",
+  "records": [
+    {
+      "key": "inline",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "after turn",
+      "kind": "value",
+      "value": ["1", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c025c3268fc5af21213ccd4b7c3cb77134367f0eb378a3fe886968832df6baa1"
+}

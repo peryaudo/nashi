@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/FoundationIntegration/kvo_description",
+  "records": [
+    {
+      "key": "subscription",
+      "kind": "value",
+      "value": ["x: receive subscription: (KVOSubscription)"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dcd9251da812ea33b87f59d58889ac2507ba1aaa7be2e38cbf9eeaa8efbe38cd"
+}

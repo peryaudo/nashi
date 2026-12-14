@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/FoundationIntegration/operation_coding_alternate_input",
+  "records": [
+    {
+      "key": "time",
+      "kind": "value",
+      "value": "{\"date\":256}"
+    },
+    {
+      "key": "time round trip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "stride",
+      "kind": "value",
+      "value": "{\"magnitude\":7.25}"
+    },
+    {
+      "key": "stride round trip",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cd3dc64ef747f9f3c834147a3ac9cf2ac67b5da8e8b0abb1758427ffb39bb4dc"
+}

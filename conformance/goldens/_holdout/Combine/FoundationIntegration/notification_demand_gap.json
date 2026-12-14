@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/FoundationIntegration/notification_demand_gap",
+  "records": [
+    {
+      "key": "received",
+      "kind": "value",
+      "value": [5, 6, 9]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "67ac999852ac86979d77693d58d1e655b2bb2acf2c7becea8601c2388be79806"
+}

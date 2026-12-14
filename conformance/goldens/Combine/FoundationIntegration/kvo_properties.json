@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/FoundationIntegration/kvo_properties",
+  "records": [
+    {
+      "key": "default options",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "key path",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "object",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a1da85f7466772274366dd31da5360f60debf947e1fa3ee72999b0f960c83adc"
+}

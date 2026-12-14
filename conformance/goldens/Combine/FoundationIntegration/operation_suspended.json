@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/FoundationIntegration/operation_suspended",
+  "records": [
+    {
+      "key": "ran while suspended",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "after resume",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "11576be51953c45d5425d9c18dd9281601eb782b593674c9cc7856b91a9349ca"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/FoundationIntegration/kvo_subscription_retention",
+  "records": [
+    {
+      "key": "retained",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b7394ceef88957036ad470f51223a0f9d7485ef248cdbae50a4efd5a04621496"
+}

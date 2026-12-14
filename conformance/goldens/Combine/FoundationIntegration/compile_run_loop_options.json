@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/FoundationIntegration/compile_run_loop_options",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "84302e72a7282692d1c9d0e91501868ef4c5052346092200384380afcf7d592e"
+}

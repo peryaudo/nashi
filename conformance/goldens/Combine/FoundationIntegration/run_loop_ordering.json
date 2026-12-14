@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/FoundationIntegration/run_loop_ordering",
+  "records": [
+    {
+      "key": "stride order",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "stride equality",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "time order",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "58cf1fb96258327e0ddb46cad8588925e954315be8d284927d342f5e23ae4d8e"
+}

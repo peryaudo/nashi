@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/FoundationIntegration/run_loop_subscribe_on",
+  "records": [
+    {
+      "key": "inline",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "after turn",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "47abb15f954f17eb5e300b965fccd84ec63744effe3f1557d8ac543032f1d349"
+}

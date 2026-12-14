@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/FoundationIntegration/dispatch_options_fields",
+  "records": [
+    {
+      "key": "explicit QoS",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "explicit flags",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "explicit group",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "updated",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "592a49915dbecc2266fd56db2f90d3b4538192551af48e055ecd839030db5ab6"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/FoundationIntegration/json_encoder_failure",
+  "records": [
+    {
+      "key": "forwarded error",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aa956ae1c26784d4348e42f97940bf8c115f26ed5ab214e507d2af55e4e1c5a9"
+}

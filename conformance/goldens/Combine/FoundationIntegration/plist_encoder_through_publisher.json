@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/FoundationIntegration/plist_encoder_through_publisher",
+  "records": [
+    {
+      "key": "matches direct bytes",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<dict>\n\t<key>x</key>\n\t<integer>1</integer>\n\t<key>y</key>\n\t<integer>2</integer>\n</dict>\n</plist>\n"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7fdf1c5d8b51713ef4e223da4ca606b1e6a6c2e84d9cbcae0831d404fe892c7d"
+}

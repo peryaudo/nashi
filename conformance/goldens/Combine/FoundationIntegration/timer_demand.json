@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/FoundationIntegration/timer_demand",
+  "records": [
+    {
+      "key": "initial demand",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "extra value",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "extra value newer than request",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2e462067401479551b84226eab0856ccae779baf8d1a335806d168e02351fd98"
+}

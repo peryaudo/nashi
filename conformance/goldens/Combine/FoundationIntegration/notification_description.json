@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/FoundationIntegration/notification_description",
+  "records": [
+    {
+      "key": "subscription",
+      "kind": "value",
+      "value": ["x: receive subscription: (NotificationCenter Observer)"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3cc5ca3e9e40a6092931c4888b10adb5e9f9ae174e4d983a6946283047e2d68a"
+}

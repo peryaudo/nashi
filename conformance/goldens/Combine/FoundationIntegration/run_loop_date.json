@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/FoundationIntegration/run_loop_date",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "11f2798f07172f110048164ee07c9cc957f398b56178b77b3948e68026ff0698"
+}

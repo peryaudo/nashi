@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/FoundationIntegration/compile_dispatch_with_combine_and_dispatch",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3e08d9dc2dca483e6bfdafb5225ecdf92730fffb85dfb71023f0b1e2ecfc2413"
+}

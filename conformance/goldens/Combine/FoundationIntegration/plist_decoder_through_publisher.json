@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/FoundationIntegration/plist_decoder_through_publisher",
+  "records": [
+    {
+      "key": "x",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "y",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6da8d83176997815d43e949e0dddba1a029a33821600d6a3a35b38e5a26de82b"
+}

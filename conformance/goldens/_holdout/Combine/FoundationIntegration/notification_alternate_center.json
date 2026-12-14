@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/FoundationIntegration/notification_alternate_center",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "other center",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ab5a1da61d443cee388a5d47eebd1593d87a7aee7f50801a7bbbebc9d5fda422"
+}

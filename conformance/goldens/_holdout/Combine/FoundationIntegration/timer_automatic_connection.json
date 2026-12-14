@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/FoundationIntegration/timer_automatic_connection",
+  "records": [
+    {
+      "key": "three values",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d64010c3312cb16e0dd79e0c18cdabcd54ebede96a66838b3db9674d469faccb"
+}

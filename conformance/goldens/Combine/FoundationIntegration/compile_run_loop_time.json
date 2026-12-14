@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/FoundationIntegration/compile_run_loop_time",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "11aa7cdd75e617a63805c2509d8b1dceb54c6cc81b0bde24a2b80a33a28a0478"
+}

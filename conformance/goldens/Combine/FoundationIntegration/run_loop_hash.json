@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/FoundationIntegration/run_loop_hash",
+  "records": [
+    {
+      "key": "equal hashes",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8f19f901bbfbb1cb1d082e374e858e5cf4bf8e4c2a36874fa1b7ff9929651ad1"
+}

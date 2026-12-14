@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/FoundationIntegration/run_loop_dated_past",
+  "records": [
+    {
+      "key": "inline",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "ran",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b61b45a9fa7d329cee6c0a79d6800f9189fd1fc83bf915f04f7b60e79b1aa31b"
+}
