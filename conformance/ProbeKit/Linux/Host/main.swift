@@ -340,6 +340,14 @@ private func hostMain() -> Never {
         guard token == plan.stage else {
             throw HostError("this host was built from the stage \(token), and the plan is of the stage \(plan.stage)")
         }
+        #if NASHI_TARGET_PROBE_HOST
+        let executable = try FileManager.default.destinationOfSymbolicLink(atPath: "/proc/self/exe")
+        let metadata = URL(fileURLWithPath: executable).deletingLastPathComponent()
+            .appendingPathComponent("Info.plist")
+        let info = try PropertyListSerialization.data(
+            fromPropertyList: ["CFBundleIdentifier": "org.nashi.ProbeHost"], format: .xml, options: 0)
+        try info.write(to: metadata, options: .atomic)
+        #endif
         run = try HostRun(plan: plan, table: ProbeHostStage.table, output: URL(fileURLWithPath: arguments[2], isDirectory: true))
     } catch {
         refuse("\(error)")

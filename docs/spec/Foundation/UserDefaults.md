@@ -82,9 +82,9 @@ name `NSUserDefaults`. The two members unavailable on iOS retain unimplemented b
 
 Probes that locate the app's files read `Bundle.main.bundleIdentifier` and `NSHomeDirectory()`;
 on the target they depend on the Foundation/Bundle and Foundation/SandboxDirectories areas.
-The target host builder in `conformance/ProbeKit/Linux/target.py` emits an Info.plist next to
-`bin/ProbeHost` so probes obtain the application domain through `Bundle.main.bundleIdentifier`
-on both platforms.
+The Nashi target probe host writes an Info.plist next to its executable before running probes.
+Both the self-check host and the staged host supply metadata so probes obtain the application
+domain through `Bundle.main.bundleIdentifier` on both platforms.
 
 ### Not in this area
 
