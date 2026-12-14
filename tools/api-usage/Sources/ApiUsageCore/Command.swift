@@ -81,6 +81,15 @@ public enum Command {
 
     /// Runs the tool; `arguments` excludes the program name. Returns the exit status.
     public static func run(_ arguments: [String], output: (String) -> Void, diagnostics: (String) -> Void) -> Int32 {
+        if arguments == ["--alias-targets"] {
+            do {
+                output(try AliasTargets.read())
+                return ok
+            } catch {
+                diagnostics("api-usage: \((error as? Failure)?.message ?? "\(error)")\n")
+                return cannot
+            }
+        }
         if arguments == ["--help"] {
             output(help)
             return ok

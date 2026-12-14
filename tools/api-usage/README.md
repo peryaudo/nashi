@@ -84,7 +84,7 @@ not, the check fails as any run does.
 0 written, or equal under `--check`; 1 `--check` found a difference; 2 wrong command line; 5 an
 input or output could not be used (named on standard error), or the build of the tool failed.
 
-## Cumulative coverage (ADR-0131)
+## Cumulative coverage (ADR-0131 and ADR-0142)
 
     tools/api-usage/coverage Foundation tally.json
     tools/api-usage/coverage Foundation tally.json --json --complete
@@ -107,10 +107,17 @@ there is no exact API entry for the row. For other initializer and method calls 
 exact entry, coverage checks documented signatures of the same qualified name that contain every
 written argument label in order. This accommodates omitted default arguments and trailing
 closures. The tally does not resolve overloads or establish which parameters can be omitted, so
-coverage checks every candidate. Other names are checked as written. A missing member of an
-indexed owner contributes to the total and has no area if there is no matching API entry.
+coverage checks every candidate. Other names are checked as written.
 
-A row needs a current API entry. Every current entry for the row must be in an area listed in
+Rows with only explicitly unavailable iOS entries and member rows of aliases to types outside
+the module are excluded before the prefix is computed. The API-docs type index resolves alias
+targets. The tool uses the SwiftSyntax-backed tally executable to parse type alias declarations.
+Missing iOS availability is treated as unspecified. When every iOS-available entry is deprecated,
+the row is judged by those entries. A member without a matching entry follows the verdict of its
+receiver type when the type's applicable entries are in listed areas and none has
+`membersTranscribed: false`. Otherwise it is unimplemented with no area.
+
+Every applicable entry for the row must be in an area listed in
 `conformance/TARGET_AREAS.txt`, have a public compile probe that passes on Linux, and have no
 unimplemented trap naming the entry. The entry, verdict, and trap rules are those of
 `tools/api-coverage`. Unrelated traps and the number of behavioral probes do not enter this
@@ -122,6 +129,14 @@ The version 1 JSON report has `module`, `verdicts` (the verdict source), `total`
 `unattributed`, `top95` (ordered `{name, count, kind}` rows, where `kind` is `types` or `members`), `top95Count` (their summed count),
 `unimplemented` (rows with a `gaps` array of `{area, reason}` objects), and `complete`
 (whether there are zero unimplemented rows in the prefix). A gap with no known area uses null.
+`rowClasses` reports `unavailable`, `foreignAliasMembers`, `deprecatedOnly`, `typeFallback`, and
+`noMemberEntry` across the whole tally for the module. Each class has ordered `rows` and a `total`
+of their reference counts. The text report lists each populated class with its rows and total.
+
+The internal `run --alias-targets` exchange reads a JSON array of declaration strings on stdin
+and writes a parallel JSON array of target identifier paths on stdout. A non-named target has
+an empty path. This exchange and the coverage report use version 1 of the row classification
+format described here.
 
 Exit status is 0 for a report, or 1 with `--complete` when a prefix row is unimplemented.
 A wrong command line exits 2, an unusable input exits 3, and a report that cannot be written

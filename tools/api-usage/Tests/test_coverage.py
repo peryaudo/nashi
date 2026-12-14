@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""CLI tests for the ADR-0131 usage condition."""
+"""CLI tests for the ADR-0131 usage condition as read by ADR-0142."""
 import json
 import os
 from pathlib import Path
@@ -45,11 +45,11 @@ class UsageCoverage(unittest.TestCase):
             apps.append(dict(name="Second", types=second, members={}))
         self.put(self.tally, json.dumps(dict(version=1, apps=apps, removed=[])))
 
-    def cli(self, *args, status=0, as_json=True):
+    def cli(self, *args, status=0, as_json=True, timeout=10):
         command = [TOOL, "Kit", self.tally, "--root", self.root, *args]
         if as_json:
             command.append("--json")
-        result = subprocess.run(command, capture_output=True, text=True, timeout=10)
+        result = subprocess.run(command, capture_output=True, text=True, timeout=timeout)
         self.assertEqual(result.returncode, status, result.stderr)
         if status in (0, 1):
             self.assertEqual(result.stderr, "")
@@ -58,7 +58,7 @@ class UsageCoverage(unittest.TestCase):
         return result.stderr
 
     def test_population_includes_all_owner_kinds_and_missing_names(self):
-        self.docs(symbol("Reference", "class"), symbol("Value", "struct"),
+        self.docs(symbol("Reference", "class"), symbol("Value", "struct", membersTranscribed=False),
                   symbol("Choice", "enum"), symbol("Contract", "protocol"),
                   symbol("Alias", "typealias"), symbol("Make(_:)", "function"),
                   symbol("Value.Nested", "struct"), symbol("Value.make(_:)", "method"),
@@ -126,7 +126,7 @@ class UsageCoverage(unittest.TestCase):
                   symbol("Value.gone", "property", compileProbe=nonexistent),
                   symbol("Value.stub", "property"),
                   symbol("Value.noProbe", "property", compileProbe=None),
-                  symbol("Value.retired", "property", deprecated=True),
+                  symbol("Value.retired", "property", deprecated=True, compileProbe=None),
                   symbol("Value.call()", "method", declaration="old", deprecated=True, area="Kit/Old"),
                   symbol("Value.call()", "method", declaration="unavailable",
                          availability={"iOS": None}, area="Kit/Unavailable"))
@@ -144,7 +144,7 @@ class UsageCoverage(unittest.TestCase):
             dict(name="Value.noProbe", count=10, kind="members", gaps=[
                 dict(area="Kit/Main", reason="api-docs names no compile probe")]),
             dict(name="Value.retired", count=10, kind="members", gaps=[
-                dict(area="Kit/Main", reason="no current api-docs entry")]),
+                dict(area="Kit/Main", reason="api-docs names no compile probe")]),
             dict(name="Value.stub", count=10, kind="members", gaps=[
                 dict(area="Kit/Main", reason="an unimplemented trap names Value.stub")]),
         ])
@@ -274,6 +274,85 @@ sys.exit(module["main"]())
         ])
         self.put(TARGETS, "Kit/Main\nKit/Other\n")
         self.assertTrue(self.cli("--complete")["complete"])
+
+    def test_exclusions_precede_prefix_and_deprecated_entries_are_judged(self):
+        self.docs(symbol("Value", "struct"),
+                  symbol("Rect", "struct", availability={"iOS": None}),
+                  symbol("Size", "struct", availability={"iOS": None}, deprecated=True),
+                  symbol("Value.old()", "method", deprecated=True),
+                  symbol("Value.old()", "method", declaration="unavailable overload",
+                         availability={"iOS": None}, compileProbe=None),
+                  symbol("Value.tail", "property", compileProbe=None))
+        self.usage({"Value": 90, "Rect": 200, "Size": 100},
+                   {"Value.old()": 5, "Value.tail": 5})
+        result = self.cli("--complete")
+        old = dict(name="Value.old()", kind="members", count=5)
+        self.assertEqual(result["top95"], [dict(name="Value", kind="types", count=90), old])
+        self.assertEqual((result["total"], result["top95Count"]), (100, 95))
+        self.assertEqual(result["rowClasses"]["unavailable"], dict(total=300, rows=[
+            dict(name="Rect", kind="types", count=200), dict(name="Size", kind="types", count=100),
+        ]))
+        self.assertEqual(result["rowClasses"]["deprecatedOnly"], dict(total=5, rows=[old]))
+        self.assertEqual(self.cli("--complete", as_json=False).splitlines()[-5:], [
+            "Unavailable on iOS (excluded): 2 rows, 300 references",
+            "  200  Rect (types)", "  100  Size (types)",
+            "Judged by deprecated entries: 1 rows, 5 references", "  5  Value.old() (members)",
+        ])
+
+    def test_foreign_alias_members_are_excluded_but_module_alias_members_are_judged(self):
+        self.docs(symbol("Value", "struct"),
+                  symbol("External", "typealias", declaration="typealias External = Swift.Double"),
+                  symbol("Indirect", "typealias", declaration="typealias Indirect = External"),
+                  symbol("Local", "typealias", declaration="typealias Local = Kit.Value"))
+        self.usage({"External": 10}, {"External.init(_:)": 50, "Indirect.init(_:)": 25, "Local.init()": 10})
+        result = self.cli("--complete", timeout=60)
+        local = dict(name="Local.init()", kind="members", count=10)
+        self.assertEqual(result["top95"], [dict(name="External", kind="types", count=10), local])
+        self.assertEqual(result["total"], 20)
+        self.assertEqual(result["rowClasses"]["foreignAliasMembers"], dict(total=75, rows=[
+            dict(name="External.init(_:)", kind="members", count=50),
+            dict(name="Indirect.init(_:)", kind="members", count=25),
+        ]))
+        self.assertEqual(result["rowClasses"]["typeFallback"], dict(total=10, rows=[local]))
+
+    def test_missing_members_follow_their_type_verdict_only_with_eligible_entries(self):
+        self.docs(symbol("Value", "struct"),
+                  symbol("Value.Nested", "struct", compileProbe=None, membersTranscribed=True),
+                  symbol("Unlisted", "struct", area="Kit/Other"),
+                  symbol("Untranscribed", "class", membersTranscribed=False))
+        self.usage({}, {"Value.init()": 10, "Value.Nested.init()": 10,
+                        "Unlisted.member": 10, "Untranscribed.member": 10})
+        result = self.cli("--complete", status=1)
+        unlisted = dict(name="Unlisted.member", kind="members", count=10)
+        untranscribed = dict(name="Untranscribed.member", kind="members", count=10)
+        nested = dict(name="Value.Nested.init()", kind="members", count=10)
+        value = dict(name="Value.init()", kind="members", count=10)
+        self.assertEqual(result["top95"], [unlisted, untranscribed, nested, value])
+        self.assertEqual(result["rowClasses"]["typeFallback"], dict(total=20, rows=[nested, value]))
+        self.assertEqual(result["rowClasses"]["noMemberEntry"], dict(total=20, rows=[unlisted, untranscribed]))
+        self.assertEqual(result["unimplemented"], [
+            dict(unlisted, gaps=[dict(area=None, reason="no api-docs entry")]),
+            dict(untranscribed, gaps=[dict(area=None, reason="no api-docs entry")]),
+            dict(nested, gaps=[dict(area="Kit/Main", reason="api-docs names no compile probe")]),
+        ])
+        self.assertEqual(self.cli("--complete", status=1, as_json=False).splitlines()[-6:], [
+            "Judged by their type entries: 2 rows, 20 references",
+            "  10  Value.Nested.init() (members)", "  10  Value.init() (members)",
+            "Missing member entry without an eligible type fallback: 2 rows, 20 references",
+            "  10  Unlisted.member (members)", "  10  Untranscribed.member (members)",
+        ])
+
+    def test_invalid_type_alias_declaration_refuses_to_report(self):
+        self.docs(symbol("Alias", "typealias", declaration="struct Alias {}"))
+        self.usage({}, {"Alias.init()": 1})
+        self.assertIn("invalid API-docs type alias declaration: struct Alias {}",
+                      self.cli(status=3, timeout=60))
+
+    def test_invalid_members_transcribed_refuses_to_report(self):
+        self.docs(symbol("Value", "struct", membersTranscribed="false"))
+        self.usage({}, {"Value.init()": 1})
+        self.assertEqual(self.cli(status=3), "api-usage coverage: api-docs/Kit.json: Value: "
+                                             "membersTranscribed must be true or false\n")
 
     def test_target_file_rejects_missing_malformed_and_duplicate_inputs(self):
         self.usage({"Value": 1})

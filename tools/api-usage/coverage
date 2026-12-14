@@ -1,19 +1,28 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""Report the cumulative API usage condition of ADR-0131."""
+"""Report the cumulative API usage condition of ADR-0131 and ADR-0142."""
 import argparse
 from collections import Counter, defaultdict
 import json
 import os
 from pathlib import Path
 import runpy
+import subprocess
 import sys
 from types import SimpleNamespace
 
 TOOLS = Path(__file__).resolve().parents[1]
 coverage = SimpleNamespace(**runpy.run_path(str(TOOLS / "api-coverage")))
 judge = coverage.judge
-OWNER_KINDS = {"class", "struct", "enum", "protocol", "typealias", "function"}
+TYPE_KINDS = {"class", "struct", "enum", "protocol", "typealias"}
+OWNER_KINDS = TYPE_KINDS | {"function"}
+ROW_CLASSES = {
+    "unavailable": "Unavailable on iOS (excluded)",
+    "foreignAliasMembers": "Members of aliases to foreign types (excluded)",
+    "deprecatedOnly": "Judged by deprecated entries",
+    "typeFallback": "Judged by their type entries",
+    "noMemberEntry": "Missing member entry without an eligible type fallback",
+}
 MAX_COUNT = (1 << 63) - 1  # Swift Int on the tally producer's supported architectures.
 
 
@@ -106,15 +115,63 @@ def match_member_call(name, functions, member_calls):
     return matches
 
 
+def relevant_entries(entries):
+    available = [entry for entry in entries if entry["availability"].get("iOS", "") is not None]
+    return [entry for entry in available if not entry["deprecated"]] or available
+
+
+def foreign_aliases(types, module):
+    aliases = {name: [entry.get("declaration") for entry in relevant_entries(entries)]
+               for name, entries in types.items()
+               if all(entry["kind"] == "typealias" for entry in entries)}
+    declarations = sorted({declaration for group in aliases.values()
+                           for declaration in group if declaration is not None})
+    if not declarations:
+        return set()
+    # The JSON exchange is defined in tools/api-usage/README.md.
+    result = subprocess.run([TOOLS / "api-usage" / "run", "--alias-targets"],
+                            input=json.dumps(declarations), capture_output=True, text=True)
+    if result.returncode:
+        raise coverage.Unusable(f"API-docs alias parser exited {result.returncode}: {result.stderr.strip()}")
+    parsed = coverage.parsed(result.stdout.encode("utf-8"), "API-docs alias parser output")
+    if (not isinstance(parsed, list) or len(parsed) != len(declarations)
+            or any(not isinstance(path, list) or any(not isinstance(part, str) or not part
+                                                    for part in path) for path in parsed)):
+        raise coverage.Unusable("API-docs alias parser returned invalid target paths")
+    targets = dict(zip(declarations, parsed))
+
+    def is_foreign(name, seen):
+        if name in seen or name not in aliases:
+            return False
+        group = aliases[name]
+        return bool(group) and all(declaration is not None and
+                                   target_is_foreign(name, targets[declaration], seen | {name})
+                                   for declaration in group)
+
+    def target_is_foreign(name, path, seen):
+        if not path:
+            return True
+        if path[0] == module:
+            candidates = [".".join(path[1:])]
+        else:
+            scope = name.split(".")[:-1]
+            candidates = [".".join(scope[:depth] + path) for depth in range(len(scope), -1, -1)]
+        for candidate in candidates:
+            # Unqualified same-name re-exports have no separate local target.
+            if candidate == name and len(path) == 1:
+                continue
+            if candidate in types:
+                return is_foreign(candidate, seen)
+        return True
+
+    return {name for name in aliases if is_foreign(name, set())}
+
+
 def gaps_for(entries, targets, public, why_not_passing, trapped):
     if not entries:
         return [{"area": None, "reason": "no api-docs entry"}]
-    current = [entry for entry in entries if coverage.is_current(entry)]
-    if not current:
-        return [{"area": area, "reason": "no current api-docs entry"}
-                for area in sorted({entry["area"] for entry in entries})]
     gaps = set()
-    for entry in current:
+    for entry in entries:
         area = entry["area"]
         if area not in targets:
             gaps.add((area, f"area is not listed in {judge.TARGET_AREAS}"))
@@ -129,6 +186,9 @@ def gaps_for(entries, targets, public, why_not_passing, trapped):
 def report(root, module, tally, verdicts_path):
     counts, unattributed = load_tally(tally)
     symbols = coverage.load_symbols(root, module)
+    for entry in symbols:
+        if "membersTranscribed" in entry and type(entry["membersTranscribed"]) is not bool:
+            raise coverage.Unusable(f"api-docs/{module}.json: {entry['name']}: membersTranscribed must be true or false")
     data = coverage.read(root, judge.TARGET_AREAS_FILE, judge.TARGET_AREAS)
     if data is None:
         raise coverage.Unusable(f"{judge.TARGET_AREAS} is missing")
@@ -142,24 +202,53 @@ def report(root, module, tally, verdicts_path):
     ranked = sorted(((name, kind, count) for (name, kind), count in counts.items()
                      if name.partition(".")[0] in owners),
                     key=lambda row: (-row[2], row[0], row[1]))
-    total = sum(count for _, _, count in ranked)
+    types = {name: [entry for entry in group if entry["kind"] in TYPE_KINDS]
+             for name, group in entries.items()}
+    types = {name: group for name, group in types.items() if group}
+    foreign = foreign_aliases(types, module)
+    classes = {key: [] for key in ROW_CLASSES}
+    population = []
+    for name, kind, count in ranked:
+        row = {"name": name, "count": count, "kind": kind}
+        matches = entries.get(name, [])
+        receiver = call_parts(name)[0].rpartition(".")[0] if kind == "members" else ""
+        if receiver and not matches:
+            matches = match_member_call(name, functions, member_calls)
+        selected = relevant_entries(matches)
+        if matches and not selected:
+            classes["unavailable"].append(row)
+            continue
+        if receiver in foreign:
+            classes["foreignAliasMembers"].append(row)
+            continue
+        if selected and all(entry["deprecated"] for entry in selected):
+            classes["deprecatedOnly"].append(row)
+        if receiver and not matches:
+            receiver_entries = relevant_entries(types.get(receiver, []))
+            if receiver_entries and all(entry["area"] in targets and entry.get("membersTranscribed") is not False
+                                        for entry in receiver_entries):
+                selected = receiver_entries
+                classes["typeFallback"].append(row)
+            else:
+                classes["noMemberEntry"].append(row)
+        population.append((row, selected))
+
+    total = sum(row["count"] for row, _ in population)
     top = []
     missing = []
     cumulative = 0
-    for name, kind, count in ranked:
+    for row, selected in population:
         if cumulative * 100 >= total * 95:
             break
-        cumulative += count
-        row = {"name": name, "count": count, "kind": kind}
+        cumulative += row["count"]
         top.append(row)
-        matches = entries.get(name)
-        if matches is None and kind == "members":
-            matches = match_member_call(name, functions, member_calls)
-        gaps = gaps_for(matches, targets, public, why_not_passing, trapped)
+        gaps = gaps_for(selected, targets, public, why_not_passing, trapped)
         if gaps:
             missing.append(dict(row, gaps=gaps))
     return {"version": 1, "module": module, "verdicts": verdicts, "total": total,
             "unattributed": unattributed, "top95": top, "top95Count": cumulative,
+            "rowClasses": {key: {"rows": rows, "total": sum(row["count"] for row in rows)}
+                           for key, rows in classes.items()},
             "unimplemented": missing, "complete": not missing}
 
 
@@ -177,6 +266,12 @@ def render(result):
         for gap in row["gaps"]:
             area = gap["area"] or "no area"
             lines.append(f"    {area}: {gap['reason']}")
+    for key, label in ROW_CLASSES.items():
+        group = result["rowClasses"][key]
+        rows = group["rows"]
+        if rows:
+            lines.append(f"{label}: {len(rows)} rows, {group['total']} references")
+            lines.extend(f"  {row['count']}  {row['name']} ({row['kind']})" for row in rows)
     return "\n".join(lines) + "\n"
 
 
