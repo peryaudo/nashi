@@ -191,12 +191,6 @@ final class _TimeZoneICU: _TimeZoneProtocol, Sendable {
     func abbreviation(for date: Date) -> String? {
         let dst = isDaylightSavingTime(for: date)
         let locale = Locale.current
-        // The target's unlocalized default has no regional abbreviations.
-        if ["en_001", "en_US", "en_US_POSIX"].contains(locale.identifier),
-           let names = NashiTimeZoneNames.englishUS[identifier] {
-            let style: TimeZone.NameStyle = dst ? .shortDaylightSaving : .shortStandard
-            return names[style.rawValue]
-        }
         return lock.withLock {
             guard let c = $0.calendar(identifier) else { return nil }
             return Self.timeZoneDisplayName(for: c, timeZoneName: identifier, localeName: locale.identifier, isShort: true, isGeneric: false, isDaylight: dst)
@@ -307,9 +301,6 @@ final class _TimeZoneICU: _TimeZoneProtocol, Sendable {
 
     func localizedName(for style: TimeZone.NameStyle, locale: Locale?) -> String? {
         let locID = locale?.identifier ?? ""
-        if locID == "en_US", let names = NashiTimeZoneNames.englishUS[identifier] {
-            return names[names.indices.contains(style.rawValue) ? style.rawValue : TimeZone.NameStyle.standard.rawValue]
-        }
         return lock.withLock {
             guard let c = $0.calendar(identifier) else { return nil }
             switch style {
@@ -329,15 +320,27 @@ final class _TimeZoneICU: _TimeZoneProtocol, Sendable {
         }
     }
 
+    private static let metazoneInfo = try? ICU.ResourceBundle(
+        packageName: nil, bundleName: "metaZones", direct: true
+    ).resourceBundle(forKey: "metazoneInfo")
+
     private static func usesShortStandardName(_ identifier: String) -> Bool {
-        // See the Greenwich standard names in docs/spec/Foundation/TimeZone.md (U45).
-        switch identifier {
-        case "Europe/London", "Europe/Belfast", "GB", "Europe/Dublin", "Eire",
-             "Europe/Guernsey", "Europe/Isle_of_Man", "Europe/Jersey":
-            return true
-        default:
+        // See U45 and U47 in docs/spec/Foundation/TimeZone.md.
+        guard let canonical = getCanonicalTimeZoneID(for: identifier) else { return false }
+        let key = String(canonical.map { $0 == "/" ? ":" : $0 })
+        guard let mappings = try? metazoneInfo?.resourceBundle(forKey: key),
+              let current = try? mappings.resourceBundle(forIndex: mappings.size - 1),
+              let metazone = try? current.resourceBundle(forIndex: 0)?.asString(),
+              metazone == "GMT" else {
             return false
         }
+
+        var status = U_ZERO_ERROR
+        let zone = Array(canonical.utf16) + [0]
+        let savings = zone.withUnsafeBufferPointer {
+            ucal_getDSTSavings($0.baseAddress, &status)
+        }
+        return status.isSuccess && savings == 3_600_000
     }
 
     static var timeZoneDataVersion: String {
@@ -632,7 +635,7 @@ let icuTZIdentifiers: [String] = {
 extension TimeZone {
     /// Returns an array of strings listing the identifier of all the time zones known to the system.
     public static var knownTimeZoneIdentifiers : [String] {
-        NashiTimeZoneNames.identifiers
+        NashiTimeZoneIdentifiers.all
     }
 
     /// Returns the time zone data version.

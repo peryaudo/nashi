@@ -688,3 +688,16 @@ Files changed: `Sources/FoundationEssentials/TimeZone/TimeZone.swift`,
 `Sources/_FoundationCShims/include/module.modulemap`.
 
 File added: `Sources/_FoundationCShims/include/NashiTimeZoneNameStyle.h`.
+
+### `icu-named-time-zone-display-names`
+
+Use ICU display names for every locale, including the current locale for
+abbreviations. Remove the US English name table. Select the short standard form
+using the canonical zone's CLDR metazone and ICU daylight saving adjustment.
+See `docs/spec/Foundation/TimeZone.md` (U45 and U47).
+
+File changed: `Sources/FoundationInternationalization/TimeZone/TimeZone_ICU.swift`.
+
+File removed: `Sources/FoundationInternationalization/TimeZone/NashiTimeZoneNames.swift`.
+
+File added: `Sources/FoundationInternationalization/TimeZone/NashiTimeZoneIdentifiers.swift`.
