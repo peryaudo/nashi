@@ -31,7 +31,8 @@ public func NSSearchPathForDirectoriesInDomains(
     _ domainMask: FileManager.SearchPathDomainMask,
     _ expandTilde: Bool
 ) -> [String] {
-    SandboxPaths.search(directory, in: domainMask, expandTilde: expandTilde)
+    SandboxPaths.search(directory, in: domainMask, expandTilde: expandTilde,
+                        api: "NSSearchPathForDirectoriesInDomains(_:_:_:)")
 }
 
 extension URL {

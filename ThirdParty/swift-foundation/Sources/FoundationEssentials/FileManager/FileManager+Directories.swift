@@ -100,7 +100,8 @@ extension _FileManagerImpl {
         }
         let path = domain == .systemDomainMask
             ? SandboxPaths.systemLookup(directory)
-            : SandboxPaths.search(directory, in: domain, expandTilde: true).first
+            : SandboxPaths.search(directory, in: domain, expandTilde: true,
+                                  api: "FileManager.url(for:in:appropriateFor:create:)").first
         let url = path.map { URL(filePath: $0, directoryHint: .isDirectory) }
         #endif
         
@@ -145,7 +146,7 @@ extension _FileManagerImpl {
         #if FOUNDATION_FRAMEWORK
         Array(_SearchPathURLs(for: directory, in: domainMask, expandTilde: true))
         #else
-        SandboxPaths.search(directory, in: domainMask, expandTilde: true).map {
+        SandboxPaths.search(directory, in: domainMask, expandTilde: true, api: "FileManager.urls(for:in:)").map {
             URL(filePath: $0, directoryHint: .isDirectory)
         }
         #endif

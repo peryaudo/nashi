@@ -52,31 +52,36 @@ package enum SandboxPaths {
     package static var home: String { container.home }
     static var temporary: String { home + "/tmp/" }
 
+    private struct PartialMasks {
+        var localSystem: [String]? = nil
+        var allPublic: [String]? = nil
+    }
+
     private struct Locations {
         var user: [String] = []
         var local: [String] = []
         var network: [String] = []
         var system: [String] = []
-        var systemWithLocal: [String]?
+        var partialMasks: PartialMasks?
         var allDomainSystem: [String]?
 
         init(user: [String] = [], local: [String] = [], network: [String] = [],
-             system: [String] = [], systemWithLocal: [String]? = nil,
+             system: [String] = [], partialMasks: PartialMasks? = nil,
              allDomainSystem: [String]? = nil) {
             self.user = user
             self.local = local
             self.network = network
             self.system = system
-            self.systemWithLocal = systemWithLocal
+            self.partialMasks = partialMasks
             self.allDomainSystem = allDomainSystem
         }
 
         init(_ path: String, local: Bool = false, network: Bool = false,
-             system: [String] = [], systemWithLocal: [String]? = nil,
+             system: [String] = [], partialMasks: PartialMasks? = nil,
              allDomainSystem: [String]? = nil) {
             self.init(user: ["~/" + path], local: local ? ["/" + path] : [],
                       network: network ? ["/Network/" + path] : [],
-                      system: system, systemWithLocal: systemWithLocal, allDomainSystem: allDomainSystem)
+                      system: system, partialMasks: partialMasks, allDomainSystem: allDomainSystem)
         }
     }
 
@@ -88,7 +93,8 @@ package enum SandboxPaths {
         case .applicationDirectory:
             return Locations("Applications", local: true, network: true,
                              system: ["/Applications", app + "/Applications"],
-                             systemWithLocal: [app + "/Applications"],
+                             partialMasks: PartialMasks(localSystem: [app + "/Applications"],
+                                                        allPublic: [app + "/Applications"]),
                              allDomainSystem: [app + "/Applications", os + "/Applications"])
         case .adminApplicationDirectory:
             return Locations("Applications/Utilities", local: true, network: true,
@@ -104,25 +110,26 @@ package enum SandboxPaths {
         case .allApplicationsDirectory:
             let paths = ["Applications", "Applications/Utilities", "Developer/Applications",
                          "Applications/Demos"]
+            let appPaths = paths.map { app + "/" + $0 }
             return Locations(user: paths.map { "~/" + $0 }, local: paths.map { "/" + $0 },
                              network: paths.map { "/Network/" + $0 },
-                             system: paths.map { "/" + $0 } + paths.map { app + "/" + $0 },
-                             systemWithLocal: paths.map { app + "/" + $0 },
-                             allDomainSystem: paths.map { app + "/" + $0 }
-                                 + paths.map { os + "/" + $0 })
+                             system: paths.map { "/" + $0 } + appPaths,
+                             partialMasks: PartialMasks(localSystem: appPaths, allPublic: appPaths),
+                             allDomainSystem: appPaths + paths.map { os + "/" + $0 })
         case .libraryDirectory:
             return Locations("Library", local: true, network: true,
-                             system: [system + "/Library", app + "/Library"],
+                             system: [system + "/Library", app + "/Library"], partialMasks: PartialMasks(),
                              allDomainSystem: [app + "/Library",
                                                os + "/Library", system + "/Library"])
         case .developerDirectory:
             return Locations("Developer", local: true, network: true, system: ["/Developer"],
-                             systemWithLocal: [], allDomainSystem: [])
+                             partialMasks: PartialMasks(localSystem: [], allPublic: []), allDomainSystem: [])
         case .allLibrariesDirectory:
             return Locations(user: ["~/Library", "~/Developer"], local: ["/Library", "/Developer"],
                              network: ["/Network/Library", "/Network/Developer"],
                              system: [system + "/Library", "/Developer",
                                       app + "/Library", app + "/Developer"],
+                             partialMasks: PartialMasks(),
                              allDomainSystem: [app + "/Library", app + "/Developer",
                                                os + "/Library", os + "/Developer",
                                                system + "/Library", "/Developer"])
@@ -167,19 +174,41 @@ package enum SandboxPaths {
                          system: [base, app], allDomainSystem: [app, os, base])
     }
 
-    package static func search(_ directory: Directory, in domain: Domain, expandTilde: Bool) -> [String] {
+    package static func search(
+        _ directory: Directory, in domain: Domain, expandTilde: Bool, api: String
+    ) -> [String] {
         let paths = locations(for: directory)
+        let system: [String]
+        switch domain {
+        case [], .userDomainMask, .localDomainMask, .networkDomainMask:
+            system = []
+        case .systemDomainMask:
+            system = paths.system
+        case .allDomainsMask:
+            system = paths.allDomainSystem ?? paths.system
+        default:
+            guard let partialMasks = paths.partialMasks else { nashiUnimplemented(api) }
+            switch domain {
+            case [.userDomainMask, .networkDomainMask]:
+                system = []
+            case [.userDomainMask, .systemDomainMask], [.networkDomainMask, .systemDomainMask]:
+                system = paths.system
+            case [.localDomainMask, .systemDomainMask]:
+                system = partialMasks.localSystem ?? paths.system
+            case [.userDomainMask, .localDomainMask, .networkDomainMask, .systemDomainMask]:
+                system = partialMasks.allPublic ?? paths.system
+            default:
+                nashiUnimplemented(api)
+            }
+        }
+
         var result: [String] = []
         if domain.contains(.userDomainMask) {
             result += expandTilde ? paths.user.map { home + $0.dropFirst() } : paths.user
         }
         if domain.contains(.localDomainMask) { result += paths.local }
         if domain.contains(.networkDomainMask) { result += paths.network }
-        if domain.contains(.systemDomainMask) {
-            let system = domain.contains(.localDomainMask) ? paths.systemWithLocal ?? paths.system : paths.system
-            result += domain == .allDomainsMask ? paths.allDomainSystem ?? system : system
-        }
-        return result
+        return result + system
     }
 
     static func replacementDirectory(for reference: URL, using manager: FileManager) throws -> URL {

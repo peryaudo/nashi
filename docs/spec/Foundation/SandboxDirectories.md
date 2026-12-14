@@ -322,7 +322,14 @@ Crashes
   and `search_partial_library` records the local library followed by the two
   system paths. With user and network selected together, all five partial-mask
   probes record the user paths followed by the network paths. The corresponding
-  `urls_partial_*` probes agree with these ordered results.
+  `urls_partial_*` probes agree with these ordered results. The five
+  `search_system_combinations_*` probes, with matching `urls_system_combinations_*`
+  probes, show that adding user or network alone to system preserves the standalone
+  system list. With the explicit union of the four public bits, application and
+  all-applications use their local-plus-system contribution, and developer omits
+  the standalone system contribution. Library and all-libraries retain their
+  standalone system contributions. The
+  explicit union therefore has its own records apart from `allDomainsMask`.
 - U9. The `url_property_*` probes record directory URLs. In particular,
   `url_property_application` and `url_property_user` find nonempty local-domain
   results. The guarded trash lookup has no result, contrary to the iOS sandbox location
@@ -391,8 +398,17 @@ leading tilde for U8 and replaces username components outside the home.
   on the target for every domain and either `create` value. U7 and U10 record
   the plain lookups. A probe using a reference inside the sandbox can record
   the returned URL, error or process exit for the separate trash route.
-- Other directory and partial-mask combinations are outside the recorded table.
-  Their results and order have no public oracle record.
+- Partial masks are implemented for the five directories and exact masks in the
+  public partial-mask and system-combination goldens. Other directory and mask
+  combinations are unimplemented. To extend the table, probe each missing mask
+  directly, including user plus local plus system, and record the ordered URL and
+  both string lists. The empty mask, four single masks and `allDomainsMask`
+  continue to use the main table.
+- For a supported partial mask, a single-result lookup selects the first
+  enumerated path following D17. The partial-mask probes record enumeration.
+  A single-result probe can compare the selected path and error with the
+  enumeration for `allLibrariesDirectory` in local plus system and the
+  explicit four-bit union, with `create: false`.
 - Creation outside the data container is unimplemented pending an oracle record.
   A probe can request creation for a local- or system-domain path and record the
   error, resulting URL or process exit.
@@ -411,8 +427,8 @@ leading tilde for U8 and replaces username components outside the home.
 
 ## Target conformance
 
-With the partial-mask goldens and the separate trash lookup route,
-`make conform FILTER=Foundation/SandboxDirectories` reported 189/189 public
+With the system-combination goldens and exact mask selection,
+`make conform FILTER=Foundation/SandboxDirectories` reported 199/199 public
 probes and 10/10 regression cases passing on the Nashi target.
 
 In a configured-container smoke check, the target passed `home_directories`
