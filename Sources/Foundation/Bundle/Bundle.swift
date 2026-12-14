@@ -4,7 +4,7 @@
 import ObjectiveC
 import FoundationEssentials
 internal import Synchronization
-internal import Glibc
+import Glibc
 
 @objc(NSBundle)
 open class Bundle: NSObject {
