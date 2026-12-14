@@ -243,12 +243,12 @@ def runs():
     return found
 
 
-def record_cancel(item, flow, pid):
+def record_cancel(item, flow, pid, *, restart=False):
     # Import the shared item-result.md record format from the live checkout.
     sys.path.insert(0, os.path.join(ROOT, "harness"))
     try:
         from phase_resume import cancel
-        cancel(Path(STATE), item, flow, pid)
+        cancel(Path(STATE), item, flow, pid, restart=restart)
     finally:
         sys.path.pop(0)
 
@@ -313,6 +313,9 @@ class Loop:
         self.nightly_due_check = "unchecked"
         self.watch_timings = {}
         self.starvation_waiting = (set(), set())
+        self.plan_tip = None
+        self.plan_changes = {}
+        self.prerequisite_alarms = {}
 
     def save(self):
         write_json(path("memory.json"), self.memory)
@@ -328,6 +331,84 @@ class Loop:
         self.memory["fails"].pop(item, None)
         if item == NIGHTLY:
             self.memory.pop("nightly_block", None)
+
+    def cancel_item(self, item, run, *, planner=None):
+        if run and run["alive"]:
+            stop_run(run)
+            if alive(run["meta"]["pid"]):
+                raise ValueError("the run is still alive after stopping it")
+        if run and run["meta"].get("flow") in ("area", "fix"):
+            meta = run["meta"]
+            record_cancel(item, meta["flow"], meta["pid"], restart=bool(planner and planner["restart"]))
+        parked = tool("harness/item", "park", item)
+        if parked.returncode:
+            raise ValueError(f"harness/item park exited {parked.returncode}: {parked.stderr.strip()}")
+        if run:
+            self.monitor.setdefault("runs", []).append(
+                {"at": time.time(), "item": item, "flow": run["meta"]["flow"], "status": "cancelled"})
+            retire(run)
+        if planner:
+            self.release(item)
+            row = event("item-cancelled", item=item, commit=planner["commit"], reason=planner["reason"])
+            recent = self.memory.get("planner_cancellations", [])
+            self.memory["planner_cancellations"] = [*recent, row][-HISTORY_KEPT:]
+        else:
+            self.memory["hold"][item] = FOREVER
+            event("item-cancelled", item=item)
+
+    def apply_live_plan(self, found, tip):
+        if self.plan_tip != tip:
+            self.plan_tip = tip
+            self.plan_changes.clear()
+        legacy_base = self.memory.setdefault("live_plan_baseline", tip)
+        self.prerequisite_alarms = {}
+        retry = set()
+        for slug, run in list(found.items()):
+            meta = run["meta"]
+            if meta.get("flow") not in ("area", "fix"):
+                continue
+            item = meta["id"]
+            pending_path = os.path.join(run["dir"], "planner-cancel.json")
+            try:
+                with regular_file(pending_path, "r") as stream:
+                    pending = json.load(stream, object_pairs_hook=dispatch_watch.unique)
+            except FileNotFoundError:
+                pending = None
+            else:
+                if (not isinstance(pending, dict) or not re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}",
+                        pending.get("commit") if isinstance(pending.get("commit"), str) else "")
+                        or not isinstance(pending.get("reason"), str) or not pending["reason"]
+                        or type(pending.get("restart")) is not bool):
+                    raise ValueError(f"{pending_path}: invalid planner cancellation record")
+            if run["alive"] and pending is None:
+                base = meta.get("backlog_commit") or meta.get("flowCommit") or legacy_base
+                if base not in self.plan_changes:
+                    self.plan_changes[base] = list(dispatch_watch.live_plan_changes(ROOT, base, tip)) if base != tip else []
+                prerequisites = {}
+                for changed, evidence, added, removed, reason, restart in self.plan_changes[base]:
+                    if changed != item:
+                        continue
+                    for dependency in removed:
+                        prerequisites.pop(dependency, None)
+                    prerequisites.update(dict.fromkeys(added, evidence))
+                    if reason:
+                        pending = dict(commit=evidence["commit"], reason=reason, restart=restart)
+                if pending is not None:
+                    write_json(pending_path, pending)
+                elif prerequisites:
+                    self.prerequisite_alarms[item] = prerequisites
+            if pending is not None:
+                try:
+                    self.cancel_item(item, run, planner=pending)
+                except (OSError, ValueError) as error:
+                    self.once(("planner-cancel", slug), "cancel-failed", item=item, error=str(error))
+                    retry.add(slug)
+                else:
+                    self.said.discard(("planner-cancel", slug))
+                    self.monitor.get("observed", {}).pop(slug, None)
+                    self.save()
+                    del found[slug]
+        return retry
 
     def prune_holds(self, work):
         now = time.time()
@@ -628,11 +709,18 @@ class Loop:
             for alarm in alarms.values():
                 if alarm["kind"].startswith("nightly-"):
                     alarm["evidence"]["checked_main"] = tip
+            listed = set(work["listed"])
+            for item, prerequisites in self.prerequisite_alarms.items():
+                pending = {key: prerequisites[key] for key in sorted(prerequisites.keys() & listed)}
+                if pending:
+                    alarms[f"live-run-prerequisite:{item}"] = dict(
+                        kind="live-run-prerequisite", subject=item, evidence={"prerequisites": pending})
             for key, alarm in self.memory.get("alarms", {}).items():
                 kind = alarm["kind"]
                 if (not due_known and kind == "nightly-status-stale"
                         or timings is None and (kind.startswith("slow-") or kind in dispatch_watch.REPETITION_ALARMS)
-                        or not have_work and kind in ("shared-reason", "reason-phrase", "starvation")):
+                        or not have_work and kind in ("shared-reason", "reason-phrase", "starvation",
+                                                     "live-run-prerequisite")):
                     alarms[key] = alarm
             self.publish_alarms(alarms, events, now=now)
         except (OSError, ValueError, KeyError, TypeError, RecursionError, subprocess.CalledProcessError) as error:
@@ -897,34 +985,36 @@ class Loop:
         found = runs()
         if MONITOR in found:
             self.remember_monitor_start(found[MONITOR]["meta"])
-        self.observe_monitor_runs(found, time.time())
         # cancellations asked for by `tools/dispatch cancel`
+        cancelled, retry = [], set()
         for item in control.get("cancel", []):
             slug = item.replace("/", "_")
-            if slug in found and found[slug]["alive"]:
-                cancelled = found[slug]
-                stop_run(cancelled)
-                flow = cancelled["meta"].get("flow")
-                if flow in ("area", "fix") and not alive(cancelled["meta"]["pid"]):
-                    record_cancel(item, flow, cancelled["meta"]["pid"])
-                    self.monitor.setdefault("runs", []).append(
-                        {"at": time.time(), "item": item, "flow": flow, "status": "cancelled"})
-                    self.save()
-            tool("harness/item", "park", item)
-            if slug in found:
-                retire(found[slug])
-            self.memory["hold"][item] = FOREVER
-            event("item-cancelled", item=item)
+            try:
+                self.cancel_item(item, found.get(slug))
+            except (OSError, ValueError) as error:
+                self.once(("cancel", slug), "cancel-failed", item=item, error=str(error))
+                retry.add(slug)
+            else:
+                self.said.discard(("cancel", slug))
+                cancelled.append(item)
+                found.pop(slug, None)
         for item in control.get("release", []):
             self.release(item)
             event("item-released", item=item)
         if control.get("cancel") or control.get("release"):
-            update_control(lambda c: c.update(cancel=[i for i in c.get("cancel", []) if i not in control.get("cancel", [])],
+            update_control(lambda c: c.update(cancel=[i for i in c.get("cancel", []) if i not in cancelled],
                                               release=[i for i in c.get("release", []) if i not in control.get("release", [])]))
-            found = runs()
+        tip = main_commit()
+        try:
+            retry.update(self.apply_live_plan(found, tip))
+        except (OSError, ValueError) as error:
+            self.once("live-plan", "live-plan-failed", error=str(error))
+            return
+        self.said.discard("live-plan")
+        self.observe_monitor_runs({slug: run for slug, run in found.items() if slug not in retry}, time.time())
         planning = PLANNER in found and found[PLANNER]["alive"]
         for slug, run in list(found.items()):
-            if run["alive"] or (planning and run["meta"].get("flow") not in (PLANNER, MONITOR, NIGHTLY, CONFIRM)):
+            if slug in retry or run["alive"] or (planning and run["meta"].get("flow") not in (PLANNER, MONITOR, NIGHTLY, CONFIRM)):
                 continue
             if self.record(slug, run):
                 retire(run)
@@ -949,7 +1039,8 @@ class Loop:
             self.said.discard("flaky-sync")
 
         try:
-            work = next_work()
+            tip = main_commit()
+            work = next_work(tip)
         except ValueError as error:
             self.once("next-work", "next-work-failed", error=str(error)[-300:])
             self.watch(found, None, False)
@@ -977,7 +1068,7 @@ class Loop:
                 args = {"id": item["id"], "kind": item["kind"], "goal": item["goal"], "milestone": work["milestone"]}
                 run_id = uuid.uuid4().hex
                 pid = start(slug, {"flow": FLOW_OF[item["kind"]], "id": item["id"],
-                                   "kind": item["kind"], "run_id": run_id},
+                                   "kind": item["kind"], "run_id": run_id, "backlog_commit": tip},
                             [os.path.join(ROOT, "harness", "run-flow"), FLOW_OF[item["kind"]], json.dumps(args)])
                 event("item-started", item=item["id"], kind=item["kind"], pid=pid, load=load)
                 live.add(slug)
@@ -1036,7 +1127,7 @@ def main_commit():
                           capture_output=True, text=True, check=True).stdout.strip()
 
 
-def committed_backlog():
+def committed_backlog(tip="refs/heads/main"):
     """Read the regular file by blob id so a concurrent commit cannot change it between calls."""
     def git(*args):
         done = subprocess.run(["git", "-C", ROOT, *args], capture_output=True, text=True)
@@ -1044,7 +1135,7 @@ def committed_backlog():
             raise ValueError("git %s: %s" % (args[0], done.stderr.strip()))
         return done.stdout
 
-    entry = git("ls-tree", "refs/heads/main", "--", "BACKLOG.md").split()
+    entry = git("ls-tree", tip, "--", "BACKLOG.md").split()
     if len(entry) != 4 or entry[0] not in ("100644", "100755") or entry[1] != "blob" or entry[3] != "BACKLOG.md":
         raise ValueError("main:BACKLOG.md is missing or not a regular file")
     return git("cat-file", "blob", entry[2])
@@ -1054,9 +1145,9 @@ def backlog_hash(backlog):
     return hashlib.sha256(backlog.encode()).hexdigest()
 
 
-def next_work():
+def next_work(tip="refs/heads/main"):
     """Read the complete queue for this tick (harness/next-work.md, version 1)."""
-    backlog = committed_backlog()
+    backlog = committed_backlog(tip)
     done = tool("tools/next-work", "--stdin", input=backlog)
     if done.returncode:
         raise ValueError((done.stderr or done.stdout).strip() or "next-work exited %d" % done.returncode)
@@ -1482,6 +1573,7 @@ def status(as_json):
                     "next": monitor_next(monitor, now, monitor_run["meta"] if monitor_running else None),
                     "running": monitor_running},
         "events": events,
+        "planner_cancellations": memory.get("planner_cancellations", []),
         "alarms": list(memory.get("alarms", {}).values()),
         "flaky_tests": flaky,
         "flaky_probes": probe_repairs,
@@ -1498,6 +1590,8 @@ def status(as_json):
         print("  %-40s %-8s %4d min  %s%s" % (run["item"], run["flow"], run["minutes"], run["phase"], "" if run["alive"] else "  (ended, not yet recorded)"))
         if run.get("start_phase"):
             print("    began at %s (%s)" % (run["start_phase"], run["start_reason"]))
+    for row in answer["planner_cancellations"]:
+        print('  {item} ended by planner ({commit}) — {reason}'.format(**row))
     print("runnable: %s" % (", ".join(answer["runnable"]) or "none"))
     if answer["held"]:
         print("held: %s" % ", ".join("%s (%s)" % pair for pair in answer["held"].items()))

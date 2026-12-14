@@ -140,16 +140,18 @@ def start_record(item, flow, pid, previous):
     return dict(version=1, item=item, flow=flow, pid=pid, completed=completed, end=None)
 
 
-def cancel(state_dir, item, flow, pid):
+def cancel(state_dir, item, flow, pid, *, restart=False):
     path = record_path(state_dir, item)
     previous, _ = read_record(path, item)
     if previous and previous["pid"] == pid:
-        if previous["end"] is not None:
+        if previous["end"] is not None and not restart:
             return
         state = previous
     else:
         # The dispatcher may stop the child before its driver opens the journal.
         state = start_record(item, flow, pid, previous)
+    if restart:
+        state["completed"] = None
     state["end"] = dict(kind="outside", failure="cancelled by the dispatcher")
     write(path, state)
 

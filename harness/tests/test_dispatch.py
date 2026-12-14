@@ -2401,6 +2401,14 @@ class PhaseResumeTest(Scratch):
         self.assertEqual(self.record.read_bytes(), original)
         self.assert_lands("area", "Land", [])
 
+    def test_goal_cancellation_discards_a_checkpoint_even_if_the_goal_returns(self):
+        self.prior_review("fix")
+        dispatcher = self.load_script("tools/dispatch")
+        dispatcher.record_cancel(ITEM, "fix", self.read_record()["pid"], restart=True)
+        self.assertIsNone(self.read_record()["completed"])
+        self.item("park")
+        self.assert_lands("fix", "Work", ["implementer", "reviewer"])
+
     def test_fix_review_checkpoint_survives_clean_start_rebase(self):
         self.prior_review("fix")
         old_tip = git(self.wt, "rev-parse", "HEAD").strip()
@@ -7489,6 +7497,92 @@ echo '%s' > "$NASHI_RUN_DIR/result.json"
         time.sleep(1)
         self.assertEqual(len([e for e in self.events() if e["event"] == "item-started"]), 1)
         self.assertEqual(json.loads(self.dispatch("status", "--json").stdout)["held"], {ITEM: "until released"})
+
+    def start_slow_item(self):
+        write(Path(self.root, "Makefile"), "build:\n\tsleep 600\ncheck:\n\ttrue\n")
+        git(self.root, "commit", "-q", "-am", "a slow build")
+        shutil.copy2(Path(ROOT, "harness/git-hooks/commit-msg"), Path(self.root, ".git/hooks/commit-msg"))
+        self.start()
+        started = self.wait_for(lambda e: e["event"] == "item-started")
+        worktree = Path(self.root, ".worktrees/Foundation_Demo")
+        deadline = time.monotonic() + 15
+        while not worktree.is_dir() and time.monotonic() < deadline:
+            time.sleep(0.05)
+        self.assertTrue(worktree.is_dir())
+        return started
+
+    def change_live_line(self, line, *, planner=True):
+        write(Path(self.root, "BACKLOG.md"), f"# Backlog\n\n{line}\n")
+        env = scratch_env()
+        if planner:
+            env.update(NASHI_ROLE="planner", NASHI_AGENT_SESSION="1")
+        subprocess.run(["harness/commit-main", "BACKLOG.md", "-m",
+                        "[M4][backlog] Amend the queue\n\nUpdate the plan for the demo."],
+                       cwd=self.root, env=env, check=True, capture_output=True, text=True, timeout=5)
+        return git(self.root, "rev-parse", "main").strip()
+
+    def assert_planner_cancel(self, started, commit, reason):
+        cancelled = self.wait_for(lambda e: e["event"] == "item-cancelled")
+        self.assertEqual((cancelled["item"], cancelled["commit"], cancelled["reason"]), (ITEM, commit, reason))
+        with self.assertRaises(ProcessLookupError):
+            os.kill(started["pid"], 0)
+        self.assertNotIn(".worktrees", git(self.root, "worktree", "list"))
+        self.assertEqual(git(self.root, "branch", "--list", "item/Foundation_Demo").strip(), "item/Foundation_Demo")
+        self.assertIn(cancelled, json.loads(self.dispatch("status", "--json").stdout)["planner_cancellations"])
+        self.assertIn(f"  {ITEM} ended by planner ({commit}) — {reason}", self.dispatch("status").stdout.splitlines())
+
+    def test_planner_stuck_line_stops_and_parks_the_run(self):
+        started = self.start_slow_item()
+        reason = "stuck: planner: withdraw the demo"
+        line = LINE.replace("[ ]", "[!]") + " -- " + reason
+        commit = self.change_live_line(line)
+        self.assert_planner_cancel(started, commit, reason)
+        self.assertIn(line, self.backlog().splitlines())
+        self.assertEqual(json.loads(self.dispatch("status", "--json").stdout)["runnable"], [])
+
+    def test_planner_goal_change_stops_parks_and_requeues_the_run(self):
+        started = self.start_slow_item()
+        self.assertEqual(self.dispatch("pause").returncode, 0)
+        line = LINE.replace("make the demo true", "build the other demo")
+        commit = self.change_live_line(line)
+        self.assert_planner_cancel(started, commit, "planner changed the goal")
+        status = json.loads(self.dispatch("status", "--json").stdout)
+        self.assertEqual(status["runnable"], [ITEM])
+        self.assertEqual(status["held"], {})
+        self.assertIn(line, self.backlog().splitlines())
+        self.assertEqual(self.dispatch("resume").returncode, 0)
+        restarted = self.wait_for(lambda e: e["event"] == "item-started" and e["pid"] != started["pid"])
+        self.assertEqual(restarted["item"], ITEM)
+
+    def test_after_change_alarms_only_for_an_unlanded_prerequisite_and_keeps_the_run(self):
+        started = self.start_slow_item()
+        dependency = "Foundation/Prerequisite"
+        line = LINE.replace(" -- ", f" after={dependency},Foundation/Landed -- ")
+        commit = self.change_live_line(line + f"\n- [ ] fix {dependency} -- prerequisite")
+        alarm = self.wait_for(lambda e: e["event"] == "dispatcher-alarm"
+                              and e["alarm"]["kind"] == "live-run-prerequisite")["alarm"]
+        self.assertEqual(alarm["subject"], ITEM)
+        prerequisites = alarm["evidence"]["prerequisites"]
+        self.assertEqual(list(prerequisites), [dependency])
+        self.assertEqual(prerequisites[dependency]["commit"], commit)
+        self.change_live_line(LINE)
+        self.assertEqual(self.dispatch("pause").returncode, 0)
+        self.stop()
+        self.load_script("tools/dispatch").Loop().tick()
+        self.assertEqual(json.loads(self.dispatch("status", "--json").stdout)["alarms"], [])
+        os.kill(started["pid"], 0)
+        self.assertFalse(any(e["event"] == "item-cancelled" for e in self.events()))
+
+    def test_next_work_stuck_and_untagged_goal_edits_keep_the_run(self):
+        started = self.start_slow_item()
+        self.change_live_line(LINE.replace("make the demo true", "other goal"), planner=False)
+        subprocess.run(["tools/next-work", "--stuck", ITEM, "planner: text alone grants no authority"],
+                       cwd=self.root, env=scratch_env(), check=True, capture_output=True, text=True, timeout=5)
+        self.assertEqual(self.dispatch("pause").returncode, 0)
+        self.stop()
+        self.load_script("tools/dispatch").Loop().tick()
+        os.kill(started["pid"], 0)
+        self.assertFalse(any(e["event"] == "item-cancelled" for e in self.events()))
 
     def test_the_planner_runs_when_nothing_is_runnable_and_not_again_until_the_backlog_changes(self):
         write(os.path.join(self.root, "BACKLOG.md"), "# Backlog\n")

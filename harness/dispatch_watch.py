@@ -19,7 +19,7 @@ FULL_OUTCOME = {"Land": "check-completed", "failure-origin": "0"}
 MIN_TIMING_SAMPLES = 5
 SHARED_RATIO = 1.5
 # harness/next-work.md, version 1.
-BACKLOG_LINE = re.compile(r"^- \[([ !x])\] (?:area|baseline|fix|fuzz|app) (\S+)(?: after=\S+)? -- .*")
+BACKLOG_LINE = re.compile(r"^- \[([ !x])\] (?:area|baseline|fix|fuzz|app) (\S+)(?: after=(\S+))? -- (.*)")
 BACKLOG_SUBJECT = re.compile(r"^\[M\d+\]\[backlog\] (.*)$")
 NIGHTLY_SUBJECT = re.compile(r"^\[M\d+\]\[nightly\] Record the full run of (\d{4}-\d{2}-\d{2})$")
 ORIGIN = re.compile(r"\] (?:.* )?harness/failure-origin \S+$")
@@ -114,7 +114,7 @@ def backlog_changes(patch):
         for line in diff.splitlines():
             if line.startswith(("+", "-")) and (match := BACKLOG_LINE.fullmatch(line[1:])):
                 target = after if line.startswith("+") else before
-                state, item = match.groups()
+                state, item = match.group(1, 2)
                 if item in target:
                     raise ValueError(f"{sha}: duplicate backlog transition for {item}")
                 target[item] = state
@@ -122,6 +122,43 @@ def backlog_changes(patch):
                   if state == " " and (after.get(item) == "x" or (closing and item not in after))]
         queued = [item for item, state in after.items() if state == " " and before.get(item) != " "]
         yield dict(commit=sha, at=int(ts), closed=closed, queued=queued, planner=backlog_subject is not None)
+
+
+def live_plan_changes(root, base, tip):
+    """Compare each committed transition since a run took its queue snapshot."""
+    patch = git(root, "log", "--first-parent", "--reverse",
+                "--format=%x1e%H %ct %(trailers:key=Nashi-Role,valueonly,unfold)%x00",
+                "--diff-merges=first-parent", "-p", "-U0", "--no-color", "--no-ext-diff", "--no-textconv",
+                f"{base}..{tip}", "--", "BACKLOG.md")
+    for record in patch.split("\x1e"):
+        if not record.strip():
+            continue
+        header, _, diff = record.partition("\0")
+        commit, at, role = header.split(" ", 2)
+        before, after = {}, {}
+        for line in diff.splitlines():
+            if line.startswith(("+", "-")) and (match := BACKLOG_LINE.fullmatch(line[1:])):
+                state, item, prerequisites, body = match.groups()
+                target = after if line.startswith("+") else before
+                if item in target:
+                    raise ValueError(f"{commit}: duplicate backlog transition for {item}")
+                goal, reason = body, ""
+                if state == "!":
+                    goal, sep, detail = body.partition(" -- stuck: ")
+                    goal, reason = (goal, "stuck: " + detail) if sep else (body, "")
+                target[item] = (state, set((prerequisites or "").split(",")) - {""}, goal, reason)
+        for item in before.keys() | after.keys():
+            old = before.get(item)
+            new = after.get(item)
+            added = new[1] - old[1] if old and new and new[0] != "x" else set()
+            removed = old[1] - new[1] if old and new and new[0] != "x" else (old[1] if old else set())
+            reason, restart = "", False
+            if role.strip() == "planner" and old and new:
+                if old[0] != "!" and new[0] == "!" and new[3].startswith("stuck: planner:"):
+                    reason = new[3]
+                elif new[0] == " " and old[2] != new[2]:
+                    reason, restart = "planner changed the goal", True
+            yield item, dict(commit=commit, at=int(at)), added, removed, reason, restart
 
 
 def git_records(root, tip, since):
@@ -400,6 +437,8 @@ def evidence_times(alarm, stuck_times):
         yield evidence["interval"]["start"]
     elif kind in REPETITION_ALARMS:
         yield evidence["at"]
+    elif kind == "live-run-prerequisite":
+        yield from (row["at"] for row in evidence["prerequisites"].values())
     elif kind == "repeated-item":
         yield from (epoch(row["t"]) for row in evidence["landed"])
         yield from (row["at"] for row in evidence["backlog_closes"])

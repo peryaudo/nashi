@@ -49,6 +49,17 @@ without consulting the queue, processes or load itself.
   line stays `[ ]` and the missing-result count stays unchanged. The
   [item result](item-result.md) sends the blocking failure units to
   the planner's inbox with holdout names redacted.
+- `planner_cancellations` contains up to 100 recent `item-cancelled` events
+  caused by planner commits under ADR-0232. Each records the item, commit
+  and reason. Text status shows these under runs.
+
+The commit hook records the planner session as `Nashi-Role: planner`.
+Each new item run records the main commit used to read its starting queue.
+The dispatcher checks subsequent first-parent backlog transitions before
+recording results or starting items. It parks a live run when the planner
+marks its line `[!]` with `stuck: planner:` or changes the goal on a queued
+line. The stuck line stays in the queue as written. A goal edit clears the
+phase checkpoint so the queued item can start from its first phase.
 
 Each inbox entry records its arrival time. On the next eligible tick a human
 request takes priority and the planner receives only requests. A dispatcher
@@ -143,6 +154,9 @@ failure. Alarms make no changes to the backlog, run holds or pause state.
 The lookback is seven nightly periods, using the records still available in
 each source.
 
+- `live-run-prerequisite` reports newly added prerequisites still listed in
+  the backlog for a live run. Evidence maps each prerequisite to the commit
+  and timestamp that added it. The run continues.
 - `repeated-item` reports a closed item queued by a commit outside the
   planner's `[M<n>][backlog]` convention or consecutive landings of an item
   without a planner queue transition between them. Evidence includes the
