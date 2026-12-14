@@ -1,0 +1,220 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""Exercise failure-origin.md's observation and repair protocols in scratch Git repos."""
+from contextlib import redirect_stdout
+import io
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import time
+import unittest
+from unittest.mock import patch
+
+sys.dont_write_bytecode = True
+import test_dispatch as dispatch_tests
+
+COMMAND = "python3 harness/tests/test_long_run.py"
+CASE = "test_wait (__main__.Runner)"
+OTHER = "test_start (__main__.Runner)"
+REPAIR = "harness/flaky-test_long_run"
+LEDGER = "harness/state/flaky/observations.jsonl"
+LIST = "harness/flaky-tests.txt"
+
+
+class FlakySyncTest(dispatch_tests.Scratch):
+    def setUp(self):
+        super().setUp()
+        self.path = Path(self.root)
+        self.tip = self.git("rev-parse", "HEAD").strip()
+        self.now = time.time_ns() - 10**9
+        self.observation = self.path / LEDGER
+        self.observation.parent.mkdir(parents=True)
+
+    def git(self, *command):
+        return dispatch_tests.git(self.root, *command)
+
+    def observe(self, item=dispatch_tests.ITEM, case=CASE, branch=None, stamp=None):
+        with self.observation.open("a") as stream:
+            self.now += 1
+            stream.write(json.dumps(dict(time_ns=stamp if stamp is not None else self.now,
+                                         item=item, branch=branch or self.tip, main=self.tip,
+                                         command=COMMAND, case=case)) + "\n")
+
+    def two_items(self, case=CASE):
+        self.observe(case=case)
+        self.observe("Foundation/Other", case=case)
+
+    def run_sync(self):
+        return subprocess.run(["harness/flaky", "sync"], cwd=self.root, env=dispatch_tests.scratch_env(),
+                              text=True, capture_output=True, timeout=10)
+
+    def sync(self):
+        done = self.run_sync()
+        self.assertEqual(done.returncode, 0, done.stderr)
+        return json.loads(done.stdout)
+
+    def assert_repair(self):
+        matches = [line for line in self.backlog().splitlines() if f"fix {REPAIR} -- " in line]
+        line, = matches
+        self.assertGreater(self.backlog().index(line), self.backlog().index(dispatch_tests.LINE))
+        return line
+
+    def test_single_observation_does_not_list(self):
+        self.observe()
+        self.assertEqual(self.sync(), [])
+        self.assertEqual(self.git("rev-parse", "HEAD").strip(), self.tip)
+
+    def test_two_items_make_one_commit_and_one_repair(self):
+        self.two_items()
+        test = dict(command=COMMAND, case=CASE)
+        self.assertEqual(self.sync(), [dict(repair=REPAIR, tests=[test])])
+        self.assertEqual(self.git("rev-list", "--count", f"{self.tip}..HEAD").strip(), "1")
+        self.assertEqual(self.git("diff-tree", "--no-commit-id", "--name-only", "-r", "HEAD").splitlines(),
+                         ["BACKLOG.md", LIST])
+        self.assertEqual((self.path / LIST).read_text().splitlines()[-1], f"{COMMAND}\t{CASE}\t{REPAIR}")
+        line = self.assert_repair()
+        for phrase in (COMMAND, CASE, dispatch_tests.ITEM, "Foundation/Other", "idle",
+                       "fully loaded", LIST, "assert at least"):
+            self.assertIn(phrase, line)
+        self.assertEqual(self.sync(), [])
+        self.assertEqual(self.git("rev-list", "--count", f"{self.tip}..HEAD").strip(), "1")
+
+    def test_status_shows_committed_test_and_repair(self):
+        self.two_items()
+        self.sync()
+        dispatcher = self.load_script("tools/dispatch")
+        with redirect_stdout(io.StringIO()) as output:
+            self.assertEqual(dispatcher.status(True), 0)
+        self.assertEqual(json.loads(output.getvalue())["flaky_tests"],
+                         [dict(command=COMMAND, case=CASE, repair=REPAIR)])
+        with redirect_stdout(io.StringIO()) as output:
+            self.assertEqual(dispatcher.status(False), 0)
+        self.assertIn(f"  {CASE} ({COMMAND}) → {REPAIR}", output.getvalue().splitlines())
+
+    def test_invalid_ledger_entries_fail_without_mutation(self):
+        for entry in ("symlink", "fifo", "directory", "malformed", "duplicate", "nonfinite", "out-of-range"):
+            with self.subTest(entry=entry):
+                if entry == "symlink":
+                    self.observation.symlink_to(self.path / "BACKLOG.md")
+                elif entry == "fifo":
+                    os.mkfifo(self.observation)
+                elif entry == "directory":
+                    self.observation.mkdir()
+                elif entry == "malformed":
+                    self.observation.write_text("{")
+                elif entry == "duplicate":
+                    self.observe()
+                    self.observation.write_bytes(self.observation.read_bytes() * 2)
+                else:
+                    self.observe(stamp=float("inf") if entry == "nonfinite" else 2**63)
+                result = self.run_sync()
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn("observations.jsonl", result.stderr)
+                self.assertEqual(self.git("rev-parse", "HEAD").strip(), self.tip)
+                if entry == "directory":
+                    self.observation.rmdir()
+                else:
+                    self.observation.unlink()
+
+    def test_two_cases_in_one_file_share_the_repair(self):
+        self.two_items()
+        self.two_items(OTHER)
+        group, = self.sync()
+        self.assertEqual(group, dict(repair=REPAIR, tests=[dict(command=COMMAND, case=case)
+                                                          for case in (OTHER, CASE)]))
+        line = self.assert_repair()
+        self.assertIn(CASE, line)
+        self.assertIn(OTHER, line)
+
+    def test_two_landings_of_unchanged_item_list(self):
+        self.observe()
+        self.observe()
+        group, = self.sync()
+        self.assertEqual(group["repair"], REPAIR)
+
+    def test_one_item_that_changes_the_test_or_its_code_does_not_list(self):
+        for path in ("harness/tests/test_long_run.py", "harness/long-run"):
+            with self.subTest(path=path):
+                self.git("switch", "-qc", "test-branch", self.tip)
+                dispatch_tests.write(self.path / path, "branch change\n")
+                self.git("add", "--", path)
+                self.git("commit", "-qm", "branch change")
+                branch = self.git("rev-parse", "HEAD").strip()
+                self.git("switch", "-q", "main")
+                self.git("branch", "-D", "test-branch")
+                self.observation.unlink(missing_ok=True)
+                self.observe(branch=branch)
+                self.observe(branch=branch)
+                self.assertEqual(self.sync(), [])
+                self.assertEqual(self.git("rev-parse", "main").strip(), self.tip)
+
+    def test_old_observation_does_not_confirm(self):
+        self.observe(stamp=self.now - 8 * 86400 * 10**9)
+        self.observe("Foundation/Other")
+        self.assertEqual(self.sync(), [])
+        self.assertEqual(self.git("rev-parse", "HEAD").strip(), self.tip)
+
+    def test_missing_and_closed_repairs_are_restored(self):
+        self.two_items()
+        self.sync()
+        line = self.assert_repair()
+        for replacement in ("", line.replace("[ ]", "[x]", 1) + "\n"):
+            with self.subTest(replacement=replacement):
+                (self.path / "BACKLOG.md").write_text(self.backlog().replace(line + "\n", replacement))
+                self.commit_backlog()
+                self.assertEqual(self.sync(), [])
+                self.assertEqual(self.assert_repair(), line)
+                self.assertNotIn("[x]", self.backlog())
+
+    def test_landed_repair_is_not_relisted_from_old_evidence(self):
+        self.two_items()
+        self.sync()
+        listing = self.path / LIST
+        listing.write_text(listing.read_text().split(f"{COMMAND}\t")[0])
+        (self.path / "BACKLOG.md").write_text(self.backlog().replace(self.assert_repair() + "\n", ""))
+        self.git("commit", "-qm", "repair landed", "--", LIST, "BACKLOG.md")
+        repaired = self.git("rev-parse", "HEAD")
+        self.assertEqual(self.sync(), [])
+        self.assertEqual(self.git("rev-parse", "HEAD"), repaired)
+        self.assertNotIn(REPAIR, self.backlog())
+        self.assertNotIn(CASE, listing.read_text())
+
+    def test_failed_commit_restores_worktree_and_index(self):
+        self.two_items()
+        dispatch_tests.write(self.path / ".git/hooks/pre-commit", "#!/bin/sh\necho refused >&2\nexit 1\n", 0o755)
+        before = [(self.path / file).read_bytes() for file in (LIST, "BACKLOG.md")]
+        done = self.run_sync()
+        self.assertNotEqual(done.returncode, 0)
+        self.assertIn("refused", done.stderr.splitlines())
+        self.assertEqual(self.git("status", "--porcelain"), "")
+        self.assertEqual(self.git("rev-parse", "HEAD").strip(), self.tip)
+        self.assertEqual([(self.path / file).read_bytes() for file in (LIST, "BACKLOG.md")], before)
+
+    def test_dispatch_tick_lists_then_reads_work_and_survives_sync_failure(self):
+        self.two_items()
+        dispatcher = self.load_script("tools/dispatch")
+        seen = []
+        next_work = dispatcher.next_work
+
+        def read_work():
+            seen.append(REPAIR in next_work()["listed"])
+            return next_work()
+
+        with patch.object(dispatcher, "next_work", side_effect=read_work), patch.object(dispatcher, "start", return_value=123):
+            runner = dispatcher.Loop()
+            runner.tick()
+            dispatch_tests.write(self.path / "harness/flaky", "#!/bin/sh\necho refused >&2\nexit 9\n", 0o755)
+            runner.tick()
+            runner.tick()
+        self.assertEqual(seen, [True, True, True])
+        events = [entry for entry in self.events() if entry["event"].startswith("flaky-")]
+        self.assertEqual([entry["event"] for entry in events], ["flaky-listed", "flaky-sync-failed"])
+        self.assertEqual(events[0]["tests"], [dict(command=COMMAND, case=CASE)])
+        self.assertEqual(events[0]["repair"], REPAIR)
+        self.assertEqual(events[1]["error"], "refused")
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -24,7 +24,10 @@ A tick (every NASHI_DISPATCH_TICK_S seconds, default 20):
     and leave the failure count unchanged (ADR-0105); root-dirty at landing, or no
     result for this item -> park, the item stays queued and is held for five minutes, and after three
     such runs in a row it is marked stuck. What a result carries for the planner goes to its inbox.
-    Nothing is recorded while the planner runs, since both write BACKLOG.md.
+    Run results wait while the planner runs, since recording them can write BACKLOG.md.
+    Run harness/flaky sync before reading the queue. The loop owns the listed unit tests' repair
+    lines. The planner may reword their goals and reorder them among process items, keeping
+    every line after the product items until the corresponding tests leave the list.
  2. Unless paused or short of disk space (less than 10% free): start the first runnable item of
     tools/next-work from main's committed BACKLOG.md that is not held, when tools/load says there
     is room; one item per tick. Kind area or baseline runs the flow `area`, kind fix, fuzz or app
@@ -140,6 +143,26 @@ def daemon_pid():
 
 def tool(*argv, **more):
     return subprocess.run([os.path.join(ROOT, argv[0])] + list(argv[1:]), cwd=ROOT, capture_output=True, text=True, **more)
+
+
+def flaky_records(mode):
+    answer = tool("harness/flaky", mode)
+    if answer.returncode:
+        raise ValueError(answer.stderr.strip() or f"harness/flaky exited {answer.returncode}")
+    rows = json.loads(answer.stdout)
+
+    def fields(row, *keys):
+        return isinstance(row, dict) and all(isinstance(row.get(key), str) and row[key] for key in keys)
+
+    def valid(row):
+        if mode == "status":
+            return fields(row, "repair", "command", "case")
+        return (fields(row, "repair") and isinstance(row.get("tests"), list) and row["tests"]
+                and all(fields(test, "command", "case") for test in row["tests"]))
+
+    if not isinstance(rows, list) or not all(map(valid, rows)):
+        raise ValueError(f"harness/flaky {mode} returned invalid records")
+    return rows
 
 
 def runs():
@@ -492,6 +515,14 @@ class Loop:
                 del found[slug]
         live = {slug for slug, run in found.items() if run["alive"]}
         self.save()
+
+        try:
+            for listing in flaky_records("sync"):
+                event("flaky-listed", tests=listing["tests"], repair=listing["repair"])
+        except (OSError, ValueError) as error:
+            self.once("flaky-sync", "flaky-sync-failed", error=str(error)[-300:])
+        else:
+            self.said.discard("flaky-sync")
 
         try:
             work = next_work()
@@ -914,6 +945,10 @@ def status(as_json):
             inbox = read_inbox()
     except (OSError, ValueError) as error:
         sys.exit("dispatch: %s" % error)
+    try:
+        flaky = flaky_records("status")
+    except (OSError, ValueError) as error:
+        sys.exit("dispatch: %s" % error)
     results = [line for line in inbox if "forPlanner" in line]
     due = planner_batch_due(results)
     review = memory.get("planner_review", {})
@@ -933,6 +968,7 @@ def status(as_json):
         "planner_review_due": review_due,
         "planner_review_answer": review.get("answer"),
         "events": events,
+        "flaky_tests": flaky,
     }
     if as_json:
         print(json.dumps(answer))
@@ -956,6 +992,9 @@ def status(as_json):
           (status_time(review.get("started")),
            "now" if review_due is not None and review_due <= now else status_time(review_due)))
     print("planner review answer: " + (review.get("answer") or "none"))
+    print("flaky unit tests:" + ("" if flaky else " none"))
+    for row in flaky:
+        print("  {case} ({command}) → {repair}".format(**row))
     print("last events:")
     for line in answer["events"]:
         print("  " + json.dumps(line))

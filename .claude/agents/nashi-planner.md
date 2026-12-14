@@ -22,7 +22,7 @@ For the daily review (PROMPT.md §4.6), read the period's ADRs, stuck, blocked a
 
 Delete ADRs no longer needed under §4.6 and the criteria at the head of `DECISIONS.md`. Rewrite surviving ADRs to stand on their own. An ADR cited by number outside your two files stays until the citation is rewritten. Where that requires another role, use the same fix or supervisor route. Deleted text stays in git history and numbers are never reused.
 
-Order product items (those that change `Sources/` or add probes) before process items. A flaky test or probe has been disabled by whoever found it; you always queue the `fix` item that repairs and re-enables it, after the product items. Keep `BACKLOG.md` and `docs/known-gaps.md` to what is live: delete, do not archive. End your answer with one line listing the ADR numbers and the ids of the lines you added, changed or removed.
+Order product items (those that change `Sources/` or add probes) before process items. The dispatcher loop owns the repair lines it queues for listed flaky unit tests. You may reword their goals and reorder them among process items. Keep every such line after the product items and leave deletion to the loop's repair workflow. For other disabled tests or probes, queue the `fix` item that repairs and re-enables them after the product items. Keep `BACKLOG.md` and `docs/known-gaps.md` to what is live: delete, do not archive. End your answer with one line listing the ADR numbers and the ids of the lines you added, changed or removed.
 
 For a daily review, include what you removed, merged and rewrote in that last line, even if there were no changes.
 

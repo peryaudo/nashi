@@ -12,6 +12,8 @@ import tempfile
 
 sys.dont_write_bytecode = True
 from check_worker import Unavailable, worker
+from flaky_observations import record
+from flaky_tests import ITEM_ID
 from holdout_names import HoldoutNames, fail
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -46,6 +48,8 @@ def classify(item):
 
     signature = runpy.run_path(regular(ROOT / "harness/check-signature"))
     report = Path(os.environ.pop("NASHI_CHECK_OUTPUT", ".build/check.out"))
+    landing_time = report.stat().st_mtime_ns
+    branch_tip = git("rev-parse", "HEAD").decode().strip()
     commands, lint = signature["failures"](signature["read_output"](report))
     if lint:
         fail("expected a failed landing")
@@ -71,6 +75,7 @@ def classify(item):
             main = Path(parent) / "main"
             git("worktree", "add", "--quiet", "--detach", main, "refs/heads/main")
             try:
+                main_tip = git("-C", str(main), "rev-parse", "HEAD").decode().strip()
                 status, main_results = worker(main, "main", commands)
                 if status != "results":
                     raise Unavailable(replay_reason(status, main_results, "main"))
@@ -82,12 +87,13 @@ def classify(item):
         return dict(item=sorted(original), main=[], varying=[], unavailable=reason)
 
     repeated = original & branch
-    return dict(item=sorted(repeated - baseline), main=sorted(repeated & baseline),
-                varying=sorted(original - branch))
+    varying = sorted(original - branch)
+    record(ROOT, item, branch_tip, main_tip, landing_time, varying)
+    return dict(item=sorted(repeated - baseline), main=sorted(repeated & baseline), varying=varying)
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2 or not re.fullmatch(r"[A-Za-z0-9_./+-]+", sys.argv[1]):
+    if len(sys.argv) != 2 or not ITEM_ID.fullmatch(sys.argv[1]):
         fail("usage: harness/failure-origin <id>")
     try:
         print(json.dumps(classify(sys.argv[1])))

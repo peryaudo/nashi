@@ -47,3 +47,35 @@ give exit 2 with a diagnostic on stderr and no JSON. The flow rejects
 an invalid result or a partition that disagrees with the original
 signature. See [item results](item-result.md) for retry and blocking
 rules. `harness/tests/test_dispatch.py` exercises both sides.
+
+## Unit-test observations, version 1
+
+Every failed landing judged here contributes each varying case of a
+command eligible for [unit-test quarantine](check-signature.md) to
+`harness/state/flaky/observations.jsonl`. Each JSON line has
+`time_ns` (the failed report's modification time in Unix nanoseconds),
+`item`, `branch` (the replayed item commit), `main` (the replayed
+main commit), `command` and `case` (the test ID without sub-test
+parameters). The sibling `observations.lock` serializes writers and
+readers. Re-reading a landing report leaves its existing records intact.
+
+In the root checkout, `harness/flaky sync` uses observations from
+the last seven days. Two distinct items confirm a case. Two landings
+of one item confirm it when both observed branches leave the test and
+the command's identifiable code scope unchanged since their merge base
+with the observed main. After a repair removes a case, it takes new
+observations on main at or after that repair to confirm it again.
+Older records can still supply dates and item IDs when restoring a
+listed test's repair line.
+
+Sync commits the quarantine list and the repair queue together. On
+success it prints a JSON array of new listings grouped by repair,
+with `repair` and `tests` fields. Each test has `command` and `case`.
+`harness/flaky status` prints a JSON array of all committed listings,
+each with `command`, `case` and `repair`.
+
+The dispatcher loop owns the repair lines it queues. The planner may
+reword goals and reorder these lines among process items. Every line
+stays after the product items and deletion belongs to the loop's repair
+workflow. While a test remains listed, sync restores a missing or closed
+repair line.

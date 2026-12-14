@@ -53,7 +53,7 @@ UNIT_PATHS = re.compile(r"(Sources/|ThirdParty/|toolchain/|conformance/ProbeKit/
                         r"|tools/swift-decls/|tools/build$|tools/check$|harness/env\.sh$|Package\.(swift|resolved)$)")
 TOOL_TESTS = ["python3 -B tools/api-usage/Tests/test_coverage.py", "tools/gen-registry --self-test", "tools/clone-apps --self-test", "conformance/ProbeKit/check-suites --self-test",
               "python3 harness/tests/test_api_docs_merge.py", "python3 harness/tests/test_lines_merge.py", "python3 harness/tests/test_appends_merge.py", "python3 harness/tests/test_adr_number.py", "python3 harness/tests/test_adr_purpose.py", "python3 harness/tests/test_long_run.py", "python3 harness/tests/test_next_work.py", "python3 harness/tests/test_oracle_goldens.py", "python3 harness/tests/test_findings_holdout.py", "python3 harness/tests/test_holdout_names_check.py", "python3 harness/tests/test_r2_exists.py", "python3 harness/tests/test_quarantined_probe_repair.py", "python3 harness/tests/test_thirdparty_similarity.py", "python3 harness/tests/test_dispatch.py", "python3 harness/tests/test_profiler.py",
-              "python3 harness/tests/test_role_handoffs.py", "python3 harness/tests/test_flaky_tests.py",
+              "python3 harness/tests/test_role_handoffs.py", "python3 harness/tests/test_flaky_tests.py", "python3 harness/tests/test_flaky_loop.py",
               "python3 -B harness/tests/test_module_cache.py",
               "python3 -B harness/tests/test_check.py",
               "python3 harness/tests/test_build_tools_silent.py",

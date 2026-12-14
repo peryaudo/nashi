@@ -60,3 +60,14 @@ due time and last review answer line.
 
 The profiler omits the cgroup, events and log lines and sends only the count of stuck
 items. Its timestamps record when each attempt finished.
+
+The `flaky_tests` array lists committed unit-test quarantines. Each entry
+has `command`, `case` and `repair`. Text status prints the same tests
+with their repair items. Before reading the work queue each tick, the
+dispatcher calls `harness/flaky sync` and emits `flaky-listed` with
+`tests` and `repair` for each new listing group. It reports a persistent
+sync failure once as `flaky-sync-failed` and continues the tick.
+
+The dispatcher loop owns these repair lines. The planner may reword
+goals and reorder the lines among process items. Every line stays after
+the product items and deletion belongs to the loop's repair workflow.

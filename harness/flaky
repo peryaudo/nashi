@@ -1,0 +1,180 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""Reconcile varying unit tests with the quarantine and repair queue."""
+from collections import defaultdict
+from datetime import datetime, timezone
+import json
+from pathlib import Path, PurePosixPath
+import runpy
+import shlex
+import subprocess
+import sys
+import tempfile
+import time
+
+sys.dont_write_bytecode = True
+from flaky_observations import eligible, ledger, observations
+from flaky_tests import LIST, parse
+
+ROOT = Path(__file__).resolve().parent.parent
+BACKLOG = "BACKLOG.md"
+WINDOW = 7 * 86400 * 10**9
+MESSAGE = "[M4][harness] Sync flaky unit tests\n\nList confirmed flakes and keep their repairs queued."
+
+
+def git(*args):
+    return subprocess.check_output(["git", *args], cwd=ROOT)
+
+
+def blob(tip, path):
+    if not git("ls-tree", tip, "--", path).startswith((b"100644 blob ", b"100755 blob ")):
+        raise ValueError(f"{path}: expected a committed regular file")
+    return git("cat-file", "blob", f"{tip}:{path}")
+
+
+def test_scope(command, case):
+    args = shlex.split(command)
+    if args[0] == "conformance/ProbeKit/check-suites" and args[1:] != ["--self-test"]:
+        suite = case.rsplit(".", 1)[0].rsplit(".", 1)[-1]
+        if suite.startswith("ApiUsage"):
+            directory = "tools/api-usage"
+        elif suite == "SwiftDeclsTests":
+            directory = "tools/swift-decls"
+        elif suite in {"HostPlanTests", "HostRunTests"}:
+            directory = "oracle/OracleHost"
+        elif suite == "UnimplementedTests":
+            return suite, [args[0], "Tests/NashiRuntimeTests", "Sources/NashiRuntime", "Package.swift"]
+        else:
+            directory = "conformance/ProbeKit"
+        return suite, [args[0], directory, "Package.swift"]
+    program = PurePosixPath(next((arg for arg in args[1:] if arg.endswith(".py")), args[0]))
+    directory = program.parent
+    if directory.name.lower() in {"tests", "pytests", "runner-tests"}:
+        directory = directory.parent
+    if not program.suffix and directory == PurePosixPath("tools"):
+        return program.stem, [str(program)]
+    return program.stem, [str(program), str(directory)]
+
+
+def unchanged(row, paths):
+    base = git("merge-base", row["main"], row["branch"]).decode().strip()
+    return not git("diff", "--no-ext-diff", "--name-only", base, row["branch"], "--", *paths)
+
+
+def ancestor(base, tip):
+    done = subprocess.run(["git", "merge-base", "--is-ancestor", base, tip], cwd=ROOT)
+    if done.returncode not in (0, 1):
+        done.check_returncode()
+    return done.returncode == 0
+
+
+def qualifies(rows, paths):
+    by_item = defaultdict(list)
+    for row in rows:
+        by_item[row["item"]].append(row)
+    return len(by_item) > 1 or any(
+        sum(unchanged(row, paths) for row in group) >= 2
+        for group in by_item.values() if len(group) >= 2
+    )
+
+
+def line_for(repair, tests, evidence):
+    descriptions = []
+    for command, case in sorted(tests):
+        history = sorted({(datetime.fromtimestamp(row["time_ns"] // 10**9, timezone.utc).date().isoformat(),
+                           row["item"]) for row in evidence[command, case]})
+        details = ", ".join(f"{day} in {item}" for day, item in history) or "no observations recorded"
+        descriptions.append(f"`{case}` under `{command}` ({details})")
+    return (f"- [ ] fix {repair} -- Make {'; '.join(descriptions)} give the same result on an idle "
+            "and a fully loaded machine, delete their lines from `harness/flaky-tests.txt`, "
+            "and assert at least what they asserted.")
+
+
+def sync(tip, raw_list, entries, commands):
+    with ledger(ROOT) as stream:
+        history = [row for _, row in observations(stream)]
+    evidence = defaultdict(list)
+    for row in history:
+        evidence[row["command"], row["case"]].append(row)
+    repairs = defaultdict(set)
+    for command, case, repair in entries:
+        repairs[repair].add((command, case))
+    now = time.time_ns()
+    added = defaultdict(list)
+    existing = {(command, case) for command, case, _ in entries}
+    for (command, case), rows in sorted(evidence.items()):
+        if command not in commands or (command, case) in existing:
+            continue
+        recent = [row for row in rows if now - WINDOW <= row["time_ns"] <= now]
+        if len(recent) < 2:
+            continue
+        name, paths = test_scope(command, case)
+        # Some Python commands run different files with the same basename.
+        if command.startswith("python3 ") and sum(
+            test_scope(other, case)[0] == name for other in commands if other.startswith("python3 ")
+        ) > 1:
+            name = paths[0].removesuffix(".py").replace("/", "-")
+        repair = f"harness/flaky-{name}"
+        removed = git("log", "--first-parent", "-1", "--format=%H", "-S",
+                      f"{command}\t{case}\t", tip, "--", LIST).decode().strip()
+        if removed:
+            recent = [row for row in recent if ancestor(removed, row["main"])]
+        if qualifies(recent, paths):
+            evidence[command, case] = recent
+            added[repair].append(dict(command=command, case=case))
+            repairs[repair].add((command, case))
+            raw_list += f"{command}\t{case}\t{repair}\n".encode()
+    parse(raw_list, commands)
+
+    backlog = blob(tip, BACKLOG)
+    queue = subprocess.run([str(ROOT / "tools/next-work"), "--stdin"], cwd=ROOT,
+                           input=backlog, capture_output=True)
+    if queue.returncode:
+        raise ValueError(queue.stderr.decode().strip() or f"next-work exited {queue.returncode}")
+    missing = repairs.keys() - set(json.loads(queue.stdout)["listed"])
+    if missing:
+        item_line = runpy.run_path(str(ROOT / "tools/next-work"))["LINE"]
+        lines = backlog.decode().split("\n")
+        last = -1
+        kept = []
+        for line in lines:
+            match = item_line.fullmatch(line)
+            if match and match[3] in missing and match[1] == "x":
+                continue
+            kept.append(line)
+            if match:
+                last = len(kept) - 1
+        if last == -1:
+            last = len(kept) - 2 if kept[-1] == "" else len(kept) - 1
+        kept[last + 1:last + 1] = [line_for(repair, repairs[repair], evidence) for repair in sorted(missing)]
+        backlog = "\n".join(kept).encode()
+    if added or missing:
+        with tempfile.TemporaryDirectory(prefix="nashi-flaky-") as parent:
+            staged = Path(parent)
+            (staged / "flaky-tests.txt").write_bytes(raw_list)
+            (staged / BACKLOG).write_bytes(backlog)
+            subprocess.run([str(ROOT / "harness/commit-main"), "--from-flaky", parent, tip,
+                            LIST, BACKLOG, "-m", MESSAGE], cwd=ROOT, check=True)
+    return [dict(repair=repair, tests=tests) for repair, tests in sorted(added.items())]
+
+
+def main():
+    mode, = sys.argv[1:]
+    if mode not in ("sync", "status") or Path.cwd() != ROOT or not (ROOT / ".git").is_dir():
+        raise ValueError("run harness/flaky sync or status from the root checkout")
+    tip = git("rev-parse", "refs/heads/main").decode().strip()
+    raw = blob(tip, LIST)
+    commands = eligible(ROOT)
+    entries = parse(raw, commands)
+    if mode == "sync":
+        answer = sync(tip, raw, entries, commands)
+    else:
+        answer = [dict(command=command, case=case, repair=repair) for command, case, repair in sorted(entries)]
+    print(json.dumps(answer))
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (OSError, ValueError, subprocess.CalledProcessError) as error:
+        sys.exit(f"flaky: {error}")

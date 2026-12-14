@@ -37,7 +37,7 @@ ROOT = os.path.dirname(HARNESS)
 COPIED = ["tools/dispatch", "tools/next-work", "tools/check", "harness/run-flow", "harness/flow_common.py",
           "harness/checkout_env.py", "harness/check_worker.py", "harness/phase_resume.py",
           "harness/item", "harness/land", "harness/commit-main", "harness/check-signature", "harness/check_details.py",
-          "harness/flaky_tests.py",
+          "harness/flaky_tests.py", "harness/flaky_observations.py", "harness/flaky", "harness/flaky-tests.txt",
           "harness/failure-origin", "harness/holdout_names.py", "harness/long_run_client.py",
           "harness/preland-lints", "harness/flows/area.py", "harness/flows/fix.py", "harness/flows/nightly.py", ".claude/hooks/pretool.py"]
 LINTS = ("tools/lint-integrity", "tools/license-check", "tools/thirdparty-similarity")
@@ -2202,6 +2202,24 @@ sys.exit(1)
         self.assertEqual([line.split("|")[-1] for line in self.log.read_text().splitlines()],
                          [self.command, self.build, self.command])
 
+    def test_each_failed_landing_records_eligible_varying_cases_without_parameters(self):
+        command = "python3 harness/tests/test_long_run.py"
+        case = "test_example (__main__.Runner)"
+        script = "harness/tests/test_long_run.py"
+        write(self.path / script, "pass\n")
+        git(self.root, "add", "--", script)
+        git(self.root, "commit", "-qm", "add passing test replay")
+        report = CheckSignatureTest.check([(command, f"FAIL: {case} (size=1)\nFAIL: {case} (size=2)")])
+        result = self.run_reports([report, report])
+        self.assertEqual(result["status"], "blocked", result)
+        ledger = self.path / "harness/state/flaky/observations.jsonl"
+        first, second = map(json.loads, ledger.read_text().splitlines())
+        self.assertLess(first["time_ns"], second["time_ns"])
+        for row in (first, second):
+            self.assertEqual(row, dict(time_ns=row["time_ns"], item=ITEM, case=case, command=command,
+                                       branch=git(self.wt, "rev-parse", "HEAD").strip(),
+                                       main=git(self.root, "rev-parse", "main").strip()))
+
     def test_missing_checkout_falls_back_and_next_invocation_reads_the_new_report(self):
         subprocess.run(["harness/item", "start", ITEM], cwd=self.root, check=True, capture_output=True)
         report = self.wt / ".build/check.out"
@@ -3732,7 +3750,7 @@ class CommittedBacklogTest(Scratch):
             "runnable": [ITEM], "held": {ITEM: "until released"}, "stuck": [],
             "planner_inbox": 0, "planner_results": 0, "planner_batch_due": None,
             "planner_review_started": None, "planner_review_due": None, "planner_review_answer": None,
-            "events": [],
+            "events": [], "flaky_tests": [],
         })
 
     def test_status_shows_the_phase_the_run_began_from_and_why(self):
@@ -3766,7 +3784,7 @@ class CommittedBacklogTest(Scratch):
                 self.assertEqual(status.stderr, "")
                 tail = [f"stuck: {stuck}   planner inbox: {inbox}", "planner results: 0   batch due: none",
                         "planner review: last started none   next due none", "planner review answer: none",
-                        "last events:"]
+                        "flaky unit tests: none", "last events:"]
                 tail.extend("  " + line for line in events)
                 self.assertEqual(status.stdout.splitlines()[-len(tail):], tail)
 
