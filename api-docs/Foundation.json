@@ -18484,7 +18484,15 @@
       "name": "NSObjectProtocol.autorelease",
       "kind": "method",
       "declaration": "- (instancetype) autorelease;",
-      "availability": {},
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
+        "macOS": null,
+        "tvOS": null,
+        "visionOS": null,
+        "watchOS": null
+      },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/objectivec/nsobject-c.protocol/autorelease",
       "area": "Foundation/Root"
@@ -18493,7 +18501,15 @@
       "name": "NSObjectProtocol.class",
       "kind": "method",
       "declaration": "- (Class) class;",
-      "availability": {},
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
+        "macOS": null,
+        "tvOS": null,
+        "visionOS": null,
+        "watchOS": null
+      },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/objectivec/nsobject-c.protocol/class",
       "area": "Foundation/Root"
@@ -18502,7 +18518,15 @@
       "name": "NSObjectProtocol.release",
       "kind": "method",
       "declaration": "- (void) release;",
-      "availability": {},
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
+        "macOS": null,
+        "tvOS": null,
+        "visionOS": null,
+        "watchOS": null
+      },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/objectivec/nsobject-c.protocol/release",
       "area": "Foundation/Root"
@@ -18511,7 +18535,15 @@
       "name": "NSObjectProtocol.retain",
       "kind": "method",
       "declaration": "- (instancetype) retain;",
-      "availability": {},
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
+        "macOS": null,
+        "tvOS": null,
+        "visionOS": null,
+        "watchOS": null
+      },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/objectivec/nsobject-c.protocol/retain",
       "area": "Foundation/Root"
@@ -18520,7 +18552,15 @@
       "name": "NSObjectProtocol.retainCount",
       "kind": "method",
       "declaration": "- (NSUInteger) retainCount;",
-      "availability": {},
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
+        "macOS": null,
+        "tvOS": null,
+        "visionOS": null,
+        "watchOS": null
+      },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/objectivec/nsobject-c.protocol/retaincount",
       "area": "Foundation/Root"
@@ -18529,7 +18569,15 @@
       "name": "NSObjectProtocol.zone",
       "kind": "method",
       "declaration": "- (struct _NSZone *) zone;",
-      "availability": {},
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
+        "macOS": null,
+        "tvOS": null,
+        "visionOS": null,
+        "watchOS": null
+      },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/objectivec/nsobject-c.protocol/zone",
       "area": "Foundation/Root"
