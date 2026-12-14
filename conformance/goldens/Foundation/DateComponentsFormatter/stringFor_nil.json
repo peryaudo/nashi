@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/stringFor_nil",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3ce0f7392dc1f264d2434b892a7b090606b889b4e8158311c61cef93f4f8cee6"
+}

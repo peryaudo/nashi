@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/fromTo_default_units_long",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "1 year, 3 months, 1 week, 23 hours, 6 minutes, 40 seconds"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2a3afe9ad67688462f30328be90b01d66e57aaa4844b0c9bbac75b6f0f96df5f"
+}

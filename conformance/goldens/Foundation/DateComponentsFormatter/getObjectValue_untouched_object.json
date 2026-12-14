@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/getObjectValue_untouched_object",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "unchanged",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4be7abe65fdf97dfb6c542e729567e78c04439f0a197478171349bae6c1e9698"
+}

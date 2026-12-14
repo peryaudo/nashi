@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/maximumUnitCount_other_two",
+  "records": [
+    {
+      "key": "s93599",
+      "kind": "value",
+      "value": "1 day, 2 hr"
+    },
+    {
+      "key": "s176461",
+      "kind": "value",
+      "value": "2 days, 1 hr"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "28b4fe6f5cef62a6a68ab0e397c4a45ea564c7589ccb1fb1803708a325d1fcae"
+}

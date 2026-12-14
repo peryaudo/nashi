@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/phrases_two_units",
+  "records": [
+    {
+      "key": "approximation",
+      "kind": "value",
+      "value": "About 1 hour, 5 minutes"
+    },
+    {
+      "key": "remaining",
+      "kind": "value",
+      "value": "1 hour, 5 minutes remaining"
+    },
+    {
+      "key": "both",
+      "kind": "value",
+      "value": "About 1 hour, 5 minutes remaining"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f79bf4fcfc2d669aee2a00fa2f7d4046642051e14d4c2c2de87da851dd1d394d"
+}

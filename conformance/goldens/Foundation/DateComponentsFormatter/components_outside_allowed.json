@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/components_outside_allowed",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": "86,405s"
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": "7,200s"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1d261a9cb4b70755739e8d25c56753eb4936e41641320db81b70e4b940606ffe"
+}

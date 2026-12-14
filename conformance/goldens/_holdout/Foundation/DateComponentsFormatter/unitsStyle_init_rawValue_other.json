@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/unitsStyle_init_rawValue_other",
+  "records": [
+    {
+      "key": "isNil_neg100",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isNil_neg2",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isNil_7",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isNil_42",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isNil_9223372036854775807",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ce91c09f637cb7994d4bce20cb4e842cf9fcc4f56675e08cfdb87bf9b5fb1d88"
+}

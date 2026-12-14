@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/coding_round_trip_settings",
+  "records": [
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unitsStyle",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "allowedUnits",
+      "kind": "value",
+      "value": 112
+    },
+    {
+      "key": "zeroBehavior",
+      "kind": "value",
+      "value": 65536
+    },
+    {
+      "key": "maximumUnitCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "fractional",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "collapses",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "approximation",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "remaining",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "referenceDate",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "context",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "calendarLocale",
+      "kind": "value",
+      "value": "fr_FR"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "45d4ac45fe25654ecfdd1fa346ce56343dc14dc16f5171ba7543e8eb9ad8074b"
+}

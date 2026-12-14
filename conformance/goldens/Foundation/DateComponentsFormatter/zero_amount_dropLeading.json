@@ -1,0 +1,98 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/zero_amount_dropLeading",
+  "records": [
+    {
+      "key": "positional_interval",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "positional_components",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "positional_empty",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "abbreviated_interval",
+      "kind": "value",
+      "value": "0s"
+    },
+    {
+      "key": "abbreviated_components",
+      "kind": "value",
+      "value": "0s"
+    },
+    {
+      "key": "abbreviated_empty",
+      "kind": "value",
+      "value": "0s"
+    },
+    {
+      "key": "short_interval",
+      "kind": "value",
+      "value": "0 sec"
+    },
+    {
+      "key": "short_components",
+      "kind": "value",
+      "value": "0 sec"
+    },
+    {
+      "key": "short_empty",
+      "kind": "value",
+      "value": "0 sec"
+    },
+    {
+      "key": "full_interval",
+      "kind": "value",
+      "value": "0 seconds"
+    },
+    {
+      "key": "full_components",
+      "kind": "value",
+      "value": "0 seconds"
+    },
+    {
+      "key": "full_empty",
+      "kind": "value",
+      "value": "0 seconds"
+    },
+    {
+      "key": "spellOut_interval",
+      "kind": "value",
+      "value": "zero seconds"
+    },
+    {
+      "key": "spellOut_components",
+      "kind": "value",
+      "value": "zero seconds"
+    },
+    {
+      "key": "spellOut_empty",
+      "kind": "value",
+      "value": "zero seconds"
+    },
+    {
+      "key": "brief_interval",
+      "kind": "value",
+      "value": "0sec"
+    },
+    {
+      "key": "brief_components",
+      "kind": "value",
+      "value": "0sec"
+    },
+    {
+      "key": "brief_empty",
+      "kind": "value",
+      "value": "0sec"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bf650edcc4cc523fdacebec01d53b2da83ee4bdfebcdc023a4509322e00aba34"
+}

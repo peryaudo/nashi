@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/components_overflow_other",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": "2:30"
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": "2:15"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7ed069e0c0a193d6aeb504f71b5b826bf9638d8ae096e042c4242f68911a8075"
+}

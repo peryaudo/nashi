@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/compile_includesApproximationPhrase",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "933535a57e5e200fc4c397b8e63869f407e785bedf8c1b599655c52b2111a2b9"
+}

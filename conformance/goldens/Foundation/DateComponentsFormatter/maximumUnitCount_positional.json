@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/maximumUnitCount_positional",
+  "records": [
+    {
+      "key": "s3725",
+      "kind": "value",
+      "value": "1:02"
+    },
+    {
+      "key": "one",
+      "kind": "value",
+      "value": "1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "917ed2a1699896ecb7fa10eac4ec5d40a57779e3b0585171f4a9fc9cd45dc224"
+}

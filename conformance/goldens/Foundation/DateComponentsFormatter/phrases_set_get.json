@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/phrases_set_get",
+  "records": [
+    {
+      "key": "approximation",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "remainingUnchanged",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "approximationOff",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "remaining",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a1e9900bfab9179746711f8a775a8bcd588033329acf472b336fa1ad842bce2d"
+}

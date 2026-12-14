@@ -1,0 +1,218 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/names_de_DE_spellOut",
+  "records": [
+    {
+      "key": "year_0",
+      "kind": "value",
+      "value": "null Jahre"
+    },
+    {
+      "key": "year_1",
+      "kind": "value",
+      "value": "eins Jahr"
+    },
+    {
+      "key": "year_2",
+      "kind": "value",
+      "value": "zwei Jahre"
+    },
+    {
+      "key": "year_5",
+      "kind": "value",
+      "value": "fünf Jahre"
+    },
+    {
+      "key": "year_21",
+      "kind": "value",
+      "value": "ein­und­zwanzig Jahre"
+    },
+    {
+      "key": "year_1234",
+      "kind": "value",
+      "value": "ein­tausend­zwei­hundert­vier­und­dreißig Jahre"
+    },
+    {
+      "key": "month_0",
+      "kind": "value",
+      "value": "null Monate"
+    },
+    {
+      "key": "month_1",
+      "kind": "value",
+      "value": "eins Monat"
+    },
+    {
+      "key": "month_2",
+      "kind": "value",
+      "value": "zwei Monate"
+    },
+    {
+      "key": "month_5",
+      "kind": "value",
+      "value": "fünf Monate"
+    },
+    {
+      "key": "month_21",
+      "kind": "value",
+      "value": "ein­und­zwanzig Monate"
+    },
+    {
+      "key": "month_1234",
+      "kind": "value",
+      "value": "ein­tausend­zwei­hundert­vier­und­dreißig Monate"
+    },
+    {
+      "key": "weekOfMonth_0",
+      "kind": "value",
+      "value": "null Wochen"
+    },
+    {
+      "key": "weekOfMonth_1",
+      "kind": "value",
+      "value": "eins Woche"
+    },
+    {
+      "key": "weekOfMonth_2",
+      "kind": "value",
+      "value": "zwei Wochen"
+    },
+    {
+      "key": "weekOfMonth_5",
+      "kind": "value",
+      "value": "fünf Wochen"
+    },
+    {
+      "key": "weekOfMonth_21",
+      "kind": "value",
+      "value": "ein­und­zwanzig Wochen"
+    },
+    {
+      "key": "weekOfMonth_1234",
+      "kind": "value",
+      "value": "ein­tausend­zwei­hundert­vier­und­dreißig Wochen"
+    },
+    {
+      "key": "day_0",
+      "kind": "value",
+      "value": "null Tage"
+    },
+    {
+      "key": "day_1",
+      "kind": "value",
+      "value": "eins Tag"
+    },
+    {
+      "key": "day_2",
+      "kind": "value",
+      "value": "zwei Tage"
+    },
+    {
+      "key": "day_5",
+      "kind": "value",
+      "value": "fünf Tage"
+    },
+    {
+      "key": "day_21",
+      "kind": "value",
+      "value": "ein­und­zwanzig Tage"
+    },
+    {
+      "key": "day_1234",
+      "kind": "value",
+      "value": "ein­tausend­zwei­hundert­vier­und­dreißig Tage"
+    },
+    {
+      "key": "hour_0",
+      "kind": "value",
+      "value": "null Stunden"
+    },
+    {
+      "key": "hour_1",
+      "kind": "value",
+      "value": "eins Stunde"
+    },
+    {
+      "key": "hour_2",
+      "kind": "value",
+      "value": "zwei Stunden"
+    },
+    {
+      "key": "hour_5",
+      "kind": "value",
+      "value": "fünf Stunden"
+    },
+    {
+      "key": "hour_21",
+      "kind": "value",
+      "value": "ein­und­zwanzig Stunden"
+    },
+    {
+      "key": "hour_1234",
+      "kind": "value",
+      "value": "ein­tausend­zwei­hundert­vier­und­dreißig Stunden"
+    },
+    {
+      "key": "minute_0",
+      "kind": "value",
+      "value": "null Minuten"
+    },
+    {
+      "key": "minute_1",
+      "kind": "value",
+      "value": "eins Minute"
+    },
+    {
+      "key": "minute_2",
+      "kind": "value",
+      "value": "zwei Minuten"
+    },
+    {
+      "key": "minute_5",
+      "kind": "value",
+      "value": "fünf Minuten"
+    },
+    {
+      "key": "minute_21",
+      "kind": "value",
+      "value": "ein­und­zwanzig Minuten"
+    },
+    {
+      "key": "minute_1234",
+      "kind": "value",
+      "value": "ein­tausend­zwei­hundert­vier­und­dreißig Minuten"
+    },
+    {
+      "key": "second_0",
+      "kind": "value",
+      "value": "null Sekunden"
+    },
+    {
+      "key": "second_1",
+      "kind": "value",
+      "value": "eins Sekunde"
+    },
+    {
+      "key": "second_2",
+      "kind": "value",
+      "value": "zwei Sekunden"
+    },
+    {
+      "key": "second_5",
+      "kind": "value",
+      "value": "fünf Sekunden"
+    },
+    {
+      "key": "second_21",
+      "kind": "value",
+      "value": "ein­und­zwanzig Sekunden"
+    },
+    {
+      "key": "second_1234",
+      "kind": "value",
+      "value": "ein­tausend­zwei­hundert­vier­und­dreißig Sekunden"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "325953d81201ce6a60e451f92c65a928e1bba281d5c78715eb941617ad214af6"
+}

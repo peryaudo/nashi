@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/fractional_components",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": "1h"
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": "0h"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bf7db00483f851b03d3ba19a7138db2162b104b7b66bd1a1f9880c820796dccc"
+}

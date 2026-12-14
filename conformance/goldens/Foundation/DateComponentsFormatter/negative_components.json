@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/negative_components",
+  "records": [
+    {
+      "key": "minute",
+      "kind": "value",
+      "value": "-5m"
+    },
+    {
+      "key": "mixed",
+      "kind": "value",
+      "value": "30m"
+    },
+    {
+      "key": "both",
+      "kind": "value",
+      "value": "-1h 30m"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7ed3b6c4d0186e2e90f56873fe9d4f44c8d283cda59bc8e5456157562cb24a4e"
+}

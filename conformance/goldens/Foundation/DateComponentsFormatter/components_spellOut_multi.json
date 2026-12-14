@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/components_spellOut_multi",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": "three years, nine months, three weeks, five days, nineteen hours, seventeen seconds"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b78b96b7f4debd8601725443431a29ed0d74a2ce95a37561182ac575dfed3f7"
+}

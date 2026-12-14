@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/formattingContext_remaining_middle",
+  "records": [
+    {
+      "key": "middle",
+      "kind": "value",
+      "value": "10 minutes remaining"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "38f1f395c3208f9f6e445db1c10aa3309adec1a8c218741334ff49c169401ca8"
+}

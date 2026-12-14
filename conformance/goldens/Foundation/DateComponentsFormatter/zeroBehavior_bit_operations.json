@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/zeroBehavior_bit_operations",
+  "records": [
+    {
+      "key": "intersection",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "subtracting",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "unnamed",
+      "kind": "value",
+      "value": 2097152
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f28d6717e9a031da86aa0045d1a128476953b2163ad15f7698bab3471b98be90"
+}

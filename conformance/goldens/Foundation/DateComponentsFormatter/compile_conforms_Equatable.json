@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/compile_conforms_Equatable",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1af5f6b7bee9ef8c1da9a3b8441c84228b4a6d1276f93bd2fd691a53d0a2f571"
+}

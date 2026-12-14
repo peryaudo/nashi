@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/allowedUnits_interval_hour_only",
+  "records": [
+    {
+      "key": "s90000",
+      "kind": "value",
+      "value": "25h"
+    },
+    {
+      "key": "s1",
+      "kind": "value",
+      "value": "0h"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "18b5e492672de52e3a325fe93067c09b4a95f2f6d6d18cf03a4f58bf9a5b50a3"
+}

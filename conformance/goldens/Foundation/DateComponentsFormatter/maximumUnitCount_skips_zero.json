@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/maximumUnitCount_skips_zero",
+  "records": [
+    {
+      "key": "s3605",
+      "kind": "value",
+      "value": "1h 5s"
+    },
+    {
+      "key": "s3601",
+      "kind": "value",
+      "value": "1h 1s"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "477328a112dbacf0a3fa8a7ed48a38511cfdebb5eecd55022084b1878d9a5de2"
+}

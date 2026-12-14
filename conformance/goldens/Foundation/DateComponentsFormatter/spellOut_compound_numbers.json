@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/spellOut_compound_numbers",
+  "records": [
+    {
+      "key": "s0",
+      "kind": "value",
+      "value": "zero seconds"
+    },
+    {
+      "key": "s21",
+      "kind": "value",
+      "value": "twenty-one seconds"
+    },
+    {
+      "key": "s45",
+      "kind": "value",
+      "value": "forty-five seconds"
+    },
+    {
+      "key": "s101",
+      "kind": "value",
+      "value": "one hundred one seconds"
+    },
+    {
+      "key": "s1000",
+      "kind": "value",
+      "value": "one thousand seconds"
+    },
+    {
+      "key": "s1001",
+      "kind": "value",
+      "value": "one thousand one seconds"
+    },
+    {
+      "key": "s1000000",
+      "kind": "value",
+      "value": "one million seconds"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "97b23442eef4a6a0cb96236f0cbeee26be7eeeb0f979d85e661616934cc9dfdd"
+}

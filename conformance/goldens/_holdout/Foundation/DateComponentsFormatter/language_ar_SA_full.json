@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/language_ar_SA_full",
+  "records": [
+    {
+      "key": "s7500",
+      "kind": "value",
+      "value": "ساعتان و٥ دقائق"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "baf62639b90ebf251c7dbb14a4e99e8c9ebeeb54f5ab2b87fe66aecdf0c9292b"
+}

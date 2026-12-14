@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/positional_single_units",
+  "records": [
+    {
+      "key": "hour",
+      "kind": "value",
+      "value": "2"
+    },
+    {
+      "key": "minute",
+      "kind": "value",
+      "value": "122"
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": "7,322"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8ad8c6c9f147ca37ed293c23c618357c1652f1cca349c911c9b06eae7659807c"
+}

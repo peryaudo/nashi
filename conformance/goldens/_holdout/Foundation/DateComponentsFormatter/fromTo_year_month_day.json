@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/fromTo_year_month_day",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "3 yrs, 1 mth, 19 days"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8962c3dcc773c3a3dbb5db62f2e7a8f2ac6e9399a593cb4f13505cb66b7c8951"
+}

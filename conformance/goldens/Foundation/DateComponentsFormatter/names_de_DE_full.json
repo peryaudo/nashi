@@ -1,0 +1,218 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/names_de_DE_full",
+  "records": [
+    {
+      "key": "year_0",
+      "kind": "value",
+      "value": "0 Jahre"
+    },
+    {
+      "key": "year_1",
+      "kind": "value",
+      "value": "1 Jahr"
+    },
+    {
+      "key": "year_2",
+      "kind": "value",
+      "value": "2 Jahre"
+    },
+    {
+      "key": "year_5",
+      "kind": "value",
+      "value": "5 Jahre"
+    },
+    {
+      "key": "year_21",
+      "kind": "value",
+      "value": "21 Jahre"
+    },
+    {
+      "key": "year_1234",
+      "kind": "value",
+      "value": "1.234 Jahre"
+    },
+    {
+      "key": "month_0",
+      "kind": "value",
+      "value": "0 Monate"
+    },
+    {
+      "key": "month_1",
+      "kind": "value",
+      "value": "1 Monat"
+    },
+    {
+      "key": "month_2",
+      "kind": "value",
+      "value": "2 Monate"
+    },
+    {
+      "key": "month_5",
+      "kind": "value",
+      "value": "5 Monate"
+    },
+    {
+      "key": "month_21",
+      "kind": "value",
+      "value": "21 Monate"
+    },
+    {
+      "key": "month_1234",
+      "kind": "value",
+      "value": "1.234 Monate"
+    },
+    {
+      "key": "weekOfMonth_0",
+      "kind": "value",
+      "value": "0 Wochen"
+    },
+    {
+      "key": "weekOfMonth_1",
+      "kind": "value",
+      "value": "1 Woche"
+    },
+    {
+      "key": "weekOfMonth_2",
+      "kind": "value",
+      "value": "2 Wochen"
+    },
+    {
+      "key": "weekOfMonth_5",
+      "kind": "value",
+      "value": "5 Wochen"
+    },
+    {
+      "key": "weekOfMonth_21",
+      "kind": "value",
+      "value": "21 Wochen"
+    },
+    {
+      "key": "weekOfMonth_1234",
+      "kind": "value",
+      "value": "1.234 Wochen"
+    },
+    {
+      "key": "day_0",
+      "kind": "value",
+      "value": "0 Tage"
+    },
+    {
+      "key": "day_1",
+      "kind": "value",
+      "value": "1 Tag"
+    },
+    {
+      "key": "day_2",
+      "kind": "value",
+      "value": "2 Tage"
+    },
+    {
+      "key": "day_5",
+      "kind": "value",
+      "value": "5 Tage"
+    },
+    {
+      "key": "day_21",
+      "kind": "value",
+      "value": "21 Tage"
+    },
+    {
+      "key": "day_1234",
+      "kind": "value",
+      "value": "1.234 Tage"
+    },
+    {
+      "key": "hour_0",
+      "kind": "value",
+      "value": "0 Stunden"
+    },
+    {
+      "key": "hour_1",
+      "kind": "value",
+      "value": "1 Stunde"
+    },
+    {
+      "key": "hour_2",
+      "kind": "value",
+      "value": "2 Stunden"
+    },
+    {
+      "key": "hour_5",
+      "kind": "value",
+      "value": "5 Stunden"
+    },
+    {
+      "key": "hour_21",
+      "kind": "value",
+      "value": "21 Stunden"
+    },
+    {
+      "key": "hour_1234",
+      "kind": "value",
+      "value": "1.234 Stunden"
+    },
+    {
+      "key": "minute_0",
+      "kind": "value",
+      "value": "0 Minuten"
+    },
+    {
+      "key": "minute_1",
+      "kind": "value",
+      "value": "1 Minute"
+    },
+    {
+      "key": "minute_2",
+      "kind": "value",
+      "value": "2 Minuten"
+    },
+    {
+      "key": "minute_5",
+      "kind": "value",
+      "value": "5 Minuten"
+    },
+    {
+      "key": "minute_21",
+      "kind": "value",
+      "value": "21 Minuten"
+    },
+    {
+      "key": "minute_1234",
+      "kind": "value",
+      "value": "1.234 Minuten"
+    },
+    {
+      "key": "second_0",
+      "kind": "value",
+      "value": "0 Sekunden"
+    },
+    {
+      "key": "second_1",
+      "kind": "value",
+      "value": "1 Sekunde"
+    },
+    {
+      "key": "second_2",
+      "kind": "value",
+      "value": "2 Sekunden"
+    },
+    {
+      "key": "second_5",
+      "kind": "value",
+      "value": "5 Sekunden"
+    },
+    {
+      "key": "second_21",
+      "kind": "value",
+      "value": "21 Sekunden"
+    },
+    {
+      "key": "second_1234",
+      "kind": "value",
+      "value": "1.234 Sekunden"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a0d538eb650569ded49484375c211fbfaf271feccae1d5a79d96ebd87998d92b"
+}

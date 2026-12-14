@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/collapses_hours_other",
+  "records": [
+    {
+      "key": "flag",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "s4500",
+      "kind": "value",
+      "value": "1 hour, 15 minutes"
+    },
+    {
+      "key": "s8100",
+      "kind": "value",
+      "value": "2 hours, 15 minutes"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "38968a9fd34c05ed497c700b52c1e91980303eea4dcda72e86f698f31ac3e234"
+}

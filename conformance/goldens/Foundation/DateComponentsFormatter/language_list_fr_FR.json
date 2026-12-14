@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/language_list_fr_FR",
+  "records": [
+    {
+      "key": "positional",
+      "kind": "value",
+      "value": "2j 3:04:05"
+    },
+    {
+      "key": "abbreviated",
+      "kind": "value",
+      "value": "2j 3h 4min 5s"
+    },
+    {
+      "key": "short",
+      "kind": "value",
+      "value": "2 j, 3 h, 4 min et 5 s"
+    },
+    {
+      "key": "full",
+      "kind": "value",
+      "value": "2 jours, 3 heures, 4 minutes et 5 secondes"
+    },
+    {
+      "key": "spellOut",
+      "kind": "value",
+      "value": "deux jours, trois heures, quatre minutes et cinq secondes"
+    },
+    {
+      "key": "brief",
+      "kind": "value",
+      "value": "2 j 3 h 4 min 5 s"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "35d658a74eb6a66db0c4fae516ea85960851af422b75c2d00b8a910b720c86db"
+}

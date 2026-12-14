@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/allowedUnits_interval_month_only",
+  "records": [
+    {
+      "key": "s10000000",
+      "kind": "value",
+      "value": "3mo"
+    },
+    {
+      "key": "s1",
+      "kind": "value",
+      "value": "0mo"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "be4bc72fe047edffe8c4afa948b1eb889c420f552a05af0c086862371f84f7b2"
+}

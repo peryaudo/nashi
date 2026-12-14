@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/positional_weeks",
+  "records": [
+    {
+      "key": "s777777",
+      "kind": "value",
+      "value": "1w 2d 0:02:57"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "98e2a8e4310f1af97add43297dc334ed4609b42be259fbf246e3c7bf8a695439"
+}

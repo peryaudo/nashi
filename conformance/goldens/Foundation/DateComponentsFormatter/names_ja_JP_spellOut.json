@@ -1,0 +1,218 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/names_ja_JP_spellOut",
+  "records": [
+    {
+      "key": "year_0",
+      "kind": "value",
+      "value": "〇年"
+    },
+    {
+      "key": "year_1",
+      "kind": "value",
+      "value": "一年"
+    },
+    {
+      "key": "year_2",
+      "kind": "value",
+      "value": "二年"
+    },
+    {
+      "key": "year_5",
+      "kind": "value",
+      "value": "五年"
+    },
+    {
+      "key": "year_21",
+      "kind": "value",
+      "value": "二十一年"
+    },
+    {
+      "key": "year_1234",
+      "kind": "value",
+      "value": "千二百三十四年"
+    },
+    {
+      "key": "month_0",
+      "kind": "value",
+      "value": "〇か月"
+    },
+    {
+      "key": "month_1",
+      "kind": "value",
+      "value": "一か月"
+    },
+    {
+      "key": "month_2",
+      "kind": "value",
+      "value": "二か月"
+    },
+    {
+      "key": "month_5",
+      "kind": "value",
+      "value": "五か月"
+    },
+    {
+      "key": "month_21",
+      "kind": "value",
+      "value": "二十一か月"
+    },
+    {
+      "key": "month_1234",
+      "kind": "value",
+      "value": "千二百三十四か月"
+    },
+    {
+      "key": "weekOfMonth_0",
+      "kind": "value",
+      "value": "〇週間"
+    },
+    {
+      "key": "weekOfMonth_1",
+      "kind": "value",
+      "value": "一週間"
+    },
+    {
+      "key": "weekOfMonth_2",
+      "kind": "value",
+      "value": "二週間"
+    },
+    {
+      "key": "weekOfMonth_5",
+      "kind": "value",
+      "value": "五週間"
+    },
+    {
+      "key": "weekOfMonth_21",
+      "kind": "value",
+      "value": "二十一週間"
+    },
+    {
+      "key": "weekOfMonth_1234",
+      "kind": "value",
+      "value": "千二百三十四週間"
+    },
+    {
+      "key": "day_0",
+      "kind": "value",
+      "value": "〇日"
+    },
+    {
+      "key": "day_1",
+      "kind": "value",
+      "value": "一日"
+    },
+    {
+      "key": "day_2",
+      "kind": "value",
+      "value": "二日"
+    },
+    {
+      "key": "day_5",
+      "kind": "value",
+      "value": "五日"
+    },
+    {
+      "key": "day_21",
+      "kind": "value",
+      "value": "二十一日"
+    },
+    {
+      "key": "day_1234",
+      "kind": "value",
+      "value": "千二百三十四日"
+    },
+    {
+      "key": "hour_0",
+      "kind": "value",
+      "value": "〇時間"
+    },
+    {
+      "key": "hour_1",
+      "kind": "value",
+      "value": "一時間"
+    },
+    {
+      "key": "hour_2",
+      "kind": "value",
+      "value": "二時間"
+    },
+    {
+      "key": "hour_5",
+      "kind": "value",
+      "value": "五時間"
+    },
+    {
+      "key": "hour_21",
+      "kind": "value",
+      "value": "二十一時間"
+    },
+    {
+      "key": "hour_1234",
+      "kind": "value",
+      "value": "千二百三十四時間"
+    },
+    {
+      "key": "minute_0",
+      "kind": "value",
+      "value": "〇分"
+    },
+    {
+      "key": "minute_1",
+      "kind": "value",
+      "value": "一分"
+    },
+    {
+      "key": "minute_2",
+      "kind": "value",
+      "value": "二分"
+    },
+    {
+      "key": "minute_5",
+      "kind": "value",
+      "value": "五分"
+    },
+    {
+      "key": "minute_21",
+      "kind": "value",
+      "value": "二十一分"
+    },
+    {
+      "key": "minute_1234",
+      "kind": "value",
+      "value": "千二百三十四分"
+    },
+    {
+      "key": "second_0",
+      "kind": "value",
+      "value": "〇秒"
+    },
+    {
+      "key": "second_1",
+      "kind": "value",
+      "value": "一秒"
+    },
+    {
+      "key": "second_2",
+      "kind": "value",
+      "value": "二秒"
+    },
+    {
+      "key": "second_5",
+      "kind": "value",
+      "value": "五秒"
+    },
+    {
+      "key": "second_21",
+      "kind": "value",
+      "value": "二十一秒"
+    },
+    {
+      "key": "second_1234",
+      "kind": "value",
+      "value": "千二百三十四秒"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c39765c038d622e76b3a78869c93184f6e471eec9a3962aad70541bcbda7e2e8"
+}

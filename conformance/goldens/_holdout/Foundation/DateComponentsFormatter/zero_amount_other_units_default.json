@@ -1,0 +1,98 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/zero_amount_other_units_default",
+  "records": [
+    {
+      "key": "positional_interval",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "positional_components",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "positional_empty",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "abbreviated_interval",
+      "kind": "value",
+      "value": "0h"
+    },
+    {
+      "key": "abbreviated_components",
+      "kind": "value",
+      "value": "0h"
+    },
+    {
+      "key": "abbreviated_empty",
+      "kind": "value",
+      "value": "0h"
+    },
+    {
+      "key": "short_interval",
+      "kind": "value",
+      "value": "0 hr"
+    },
+    {
+      "key": "short_components",
+      "kind": "value",
+      "value": "0 hr"
+    },
+    {
+      "key": "short_empty",
+      "kind": "value",
+      "value": "0 hr"
+    },
+    {
+      "key": "full_interval",
+      "kind": "value",
+      "value": "0 hours"
+    },
+    {
+      "key": "full_components",
+      "kind": "value",
+      "value": "0 hours"
+    },
+    {
+      "key": "full_empty",
+      "kind": "value",
+      "value": "0 hours"
+    },
+    {
+      "key": "spellOut_interval",
+      "kind": "value",
+      "value": "zero hours"
+    },
+    {
+      "key": "spellOut_components",
+      "kind": "value",
+      "value": "zero hours"
+    },
+    {
+      "key": "spellOut_empty",
+      "kind": "value",
+      "value": "zero hours"
+    },
+    {
+      "key": "brief_interval",
+      "kind": "value",
+      "value": "0hr"
+    },
+    {
+      "key": "brief_components",
+      "kind": "value",
+      "value": "0hr"
+    },
+    {
+      "key": "brief_empty",
+      "kind": "value",
+      "value": "0hr"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eb5f14a1ecaad20301ef159e0f30261c47124fc60ff5997bb1b566ded91dd0bd"
+}

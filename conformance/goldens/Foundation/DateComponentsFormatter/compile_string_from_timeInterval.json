@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/compile_string_from_timeInterval",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e2b8ae5100e8525027cf4224664a04e2dd5bf176a26cb59f1e251c0f7c755f17"
+}

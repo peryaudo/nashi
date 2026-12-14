@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/phrases_7200s_spellOut",
+  "records": [
+    {
+      "key": "approximation",
+      "kind": "value",
+      "value": "About two hours"
+    },
+    {
+      "key": "remaining",
+      "kind": "value",
+      "value": "two hours remaining"
+    },
+    {
+      "key": "both",
+      "kind": "value",
+      "value": "About two hours remaining"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b664586b92d76184165b3c2755eaf9ad3037ce817342481e3101f99fa5e33f7f"
+}

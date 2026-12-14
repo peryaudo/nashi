@@ -1,0 +1,218 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/names_ja_JP_full",
+  "records": [
+    {
+      "key": "year_0",
+      "kind": "value",
+      "value": "0年"
+    },
+    {
+      "key": "year_1",
+      "kind": "value",
+      "value": "1年"
+    },
+    {
+      "key": "year_2",
+      "kind": "value",
+      "value": "2年"
+    },
+    {
+      "key": "year_5",
+      "kind": "value",
+      "value": "5年"
+    },
+    {
+      "key": "year_21",
+      "kind": "value",
+      "value": "21年"
+    },
+    {
+      "key": "year_1234",
+      "kind": "value",
+      "value": "1,234年"
+    },
+    {
+      "key": "month_0",
+      "kind": "value",
+      "value": "0か月"
+    },
+    {
+      "key": "month_1",
+      "kind": "value",
+      "value": "1か月"
+    },
+    {
+      "key": "month_2",
+      "kind": "value",
+      "value": "2か月"
+    },
+    {
+      "key": "month_5",
+      "kind": "value",
+      "value": "5か月"
+    },
+    {
+      "key": "month_21",
+      "kind": "value",
+      "value": "21か月"
+    },
+    {
+      "key": "month_1234",
+      "kind": "value",
+      "value": "1,234か月"
+    },
+    {
+      "key": "weekOfMonth_0",
+      "kind": "value",
+      "value": "0週間"
+    },
+    {
+      "key": "weekOfMonth_1",
+      "kind": "value",
+      "value": "1週間"
+    },
+    {
+      "key": "weekOfMonth_2",
+      "kind": "value",
+      "value": "2週間"
+    },
+    {
+      "key": "weekOfMonth_5",
+      "kind": "value",
+      "value": "5週間"
+    },
+    {
+      "key": "weekOfMonth_21",
+      "kind": "value",
+      "value": "21週間"
+    },
+    {
+      "key": "weekOfMonth_1234",
+      "kind": "value",
+      "value": "1,234週間"
+    },
+    {
+      "key": "day_0",
+      "kind": "value",
+      "value": "0日"
+    },
+    {
+      "key": "day_1",
+      "kind": "value",
+      "value": "1日"
+    },
+    {
+      "key": "day_2",
+      "kind": "value",
+      "value": "2日"
+    },
+    {
+      "key": "day_5",
+      "kind": "value",
+      "value": "5日"
+    },
+    {
+      "key": "day_21",
+      "kind": "value",
+      "value": "21日"
+    },
+    {
+      "key": "day_1234",
+      "kind": "value",
+      "value": "1,234日"
+    },
+    {
+      "key": "hour_0",
+      "kind": "value",
+      "value": "0時間"
+    },
+    {
+      "key": "hour_1",
+      "kind": "value",
+      "value": "1時間"
+    },
+    {
+      "key": "hour_2",
+      "kind": "value",
+      "value": "2時間"
+    },
+    {
+      "key": "hour_5",
+      "kind": "value",
+      "value": "5時間"
+    },
+    {
+      "key": "hour_21",
+      "kind": "value",
+      "value": "21時間"
+    },
+    {
+      "key": "hour_1234",
+      "kind": "value",
+      "value": "1,234時間"
+    },
+    {
+      "key": "minute_0",
+      "kind": "value",
+      "value": "0分"
+    },
+    {
+      "key": "minute_1",
+      "kind": "value",
+      "value": "1分"
+    },
+    {
+      "key": "minute_2",
+      "kind": "value",
+      "value": "2分"
+    },
+    {
+      "key": "minute_5",
+      "kind": "value",
+      "value": "5分"
+    },
+    {
+      "key": "minute_21",
+      "kind": "value",
+      "value": "21分"
+    },
+    {
+      "key": "minute_1234",
+      "kind": "value",
+      "value": "1,234分"
+    },
+    {
+      "key": "second_0",
+      "kind": "value",
+      "value": "0秒"
+    },
+    {
+      "key": "second_1",
+      "kind": "value",
+      "value": "1秒"
+    },
+    {
+      "key": "second_2",
+      "kind": "value",
+      "value": "2秒"
+    },
+    {
+      "key": "second_5",
+      "kind": "value",
+      "value": "5秒"
+    },
+    {
+      "key": "second_21",
+      "kind": "value",
+      "value": "21秒"
+    },
+    {
+      "key": "second_1234",
+      "kind": "value",
+      "value": "1,234秒"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bd77ce0e44ea7732721fcf2fd1031ea8e5b638cc16815c7c9b361fc3dfd3a9ae"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/language_es_ES",
+  "records": [
+    {
+      "key": "s3660",
+      "kind": "value",
+      "value": "1 hora y 1 minuto"
+    },
+    {
+      "key": "s7320",
+      "kind": "value",
+      "value": "2 horas y 2 minutos"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2f1e86e96ceb97b0f3939fec57e455a827a25970146e54a9edc77195d177e637"
+}

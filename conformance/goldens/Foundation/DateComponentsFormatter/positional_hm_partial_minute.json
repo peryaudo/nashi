@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/positional_hm_partial_minute",
+  "records": [
+    {
+      "key": "s3725",
+      "kind": "value",
+      "value": "1:02"
+    },
+    {
+      "key": "s3599",
+      "kind": "value",
+      "value": "59"
+    },
+    {
+      "key": "s59",
+      "kind": "value",
+      "value": "0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0039aa5286b92ac4103fa841df319a9fcbb5d65f9bc0332522c4c4f9b9fde8ad"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/compile_zeroFormattingBehavior",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "42c8ecafca37dd2c6671c19ce96df987e93f54ed666986b88cfc51c9cff1885a"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/stringFor_nsdatecomponents_other",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "2 days, 7 hr"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2c5412bdd939b3d5c68edbbf4776f7722c6b09474b001689fcf783eaf646559b"
+}

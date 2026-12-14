@@ -1,0 +1,113 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/names_other_locale_en_GB_brief",
+  "records": [
+    {
+      "key": "year_1",
+      "kind": "value",
+      "value": "1yr"
+    },
+    {
+      "key": "year_2",
+      "kind": "value",
+      "value": "2yrs"
+    },
+    {
+      "key": "year_5",
+      "kind": "value",
+      "value": "5yrs"
+    },
+    {
+      "key": "month_1",
+      "kind": "value",
+      "value": "1mth"
+    },
+    {
+      "key": "month_2",
+      "kind": "value",
+      "value": "2mths"
+    },
+    {
+      "key": "month_5",
+      "kind": "value",
+      "value": "5mths"
+    },
+    {
+      "key": "weekOfMonth_1",
+      "kind": "value",
+      "value": "1wk"
+    },
+    {
+      "key": "weekOfMonth_2",
+      "kind": "value",
+      "value": "2wks"
+    },
+    {
+      "key": "weekOfMonth_5",
+      "kind": "value",
+      "value": "5wks"
+    },
+    {
+      "key": "day_1",
+      "kind": "value",
+      "value": "1day"
+    },
+    {
+      "key": "day_2",
+      "kind": "value",
+      "value": "2days"
+    },
+    {
+      "key": "day_5",
+      "kind": "value",
+      "value": "5days"
+    },
+    {
+      "key": "hour_1",
+      "kind": "value",
+      "value": "1hr"
+    },
+    {
+      "key": "hour_2",
+      "kind": "value",
+      "value": "2hrs"
+    },
+    {
+      "key": "hour_5",
+      "kind": "value",
+      "value": "5hrs"
+    },
+    {
+      "key": "minute_1",
+      "kind": "value",
+      "value": "1min"
+    },
+    {
+      "key": "minute_2",
+      "kind": "value",
+      "value": "2min"
+    },
+    {
+      "key": "minute_5",
+      "kind": "value",
+      "value": "5min"
+    },
+    {
+      "key": "second_1",
+      "kind": "value",
+      "value": "1sec"
+    },
+    {
+      "key": "second_2",
+      "kind": "value",
+      "value": "2secs"
+    },
+    {
+      "key": "second_5",
+      "kind": "value",
+      "value": "5secs"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "505858c475b28aaa5d7ab0c09bccdba38bb7d5e493223c26ec4c7e984ced0938"
+}

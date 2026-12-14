@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/calendar_japanese_identifier",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "1y 3mo 7d"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a44862e12646cb064c1c52cf4430c455ba329c32b9f0f18125c69a7c88e45d2a"
+}

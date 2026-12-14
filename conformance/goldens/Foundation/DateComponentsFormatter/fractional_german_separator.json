@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/fractional_german_separator",
+  "records": [
+    {
+      "key": "flag",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "s5400",
+      "kind": "value",
+      "value": "1 Stunde"
+    },
+    {
+      "key": "s4800",
+      "kind": "value",
+      "value": "1 Stunde"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "48cad521ed00c927999e7e15009dd97915f9933bbdd7d64f4d1ecd189a21b290"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/week_month_thirtyfive_days",
+  "records": [
+    {
+      "key": "s3024000",
+      "kind": "value",
+      "value": "1mo 4d"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b8ebae1ee712191fcce56ad1b063f9f0261e0ad75a8d185b488d937871f8f329"
+}

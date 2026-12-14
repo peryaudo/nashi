@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/referenceDate_nil_month",
+  "records": [
+    {
+      "key": "s2678400",
+      "kind": "value",
+      "value": "1mo"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a1fa5fdea4d6e31bdd7d3299644d21a78d9e8904b0b1fca6bea260c1cf1f758f"
+}

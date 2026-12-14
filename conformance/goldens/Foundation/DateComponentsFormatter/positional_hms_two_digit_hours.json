@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/positional_hms_two_digit_hours",
+  "records": [
+    {
+      "key": "s36000",
+      "kind": "value",
+      "value": "10:00:00"
+    },
+    {
+      "key": "s360000",
+      "kind": "value",
+      "value": "100:00:00"
+    },
+    {
+      "key": "s3600000",
+      "kind": "value",
+      "value": "1,000:00:00"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f458eb581484cfbe0c979479256eb4a5f6b2dcaf2e5eaca579a493e74070b659"
+}

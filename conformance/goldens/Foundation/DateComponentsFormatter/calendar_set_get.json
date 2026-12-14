@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/calendar_set_get",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "identifier",
+      "kind": "value",
+      "value": "gregorian"
+    },
+    {
+      "key": "locale",
+      "kind": "value",
+      "value": "fr_FR"
+    },
+    {
+      "key": "zone",
+      "kind": "value",
+      "value": "Asia/Tokyo"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f59d4b7279ddcb1692f7c042b3518de5be04ba48fb906532d9df3fad33b4cbd1"
+}

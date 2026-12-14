@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/fractional_spellOut",
+  "records": [
+    {
+      "key": "flag",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "s5400",
+      "kind": "value",
+      "value": "one hour"
+    },
+    {
+      "key": "s4800",
+      "kind": "value",
+      "value": "one hour"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bfc37f94a63c49b2e6ff98aa40d9b5ca89355e092b4f2eeacb153b4342b7b062"
+}

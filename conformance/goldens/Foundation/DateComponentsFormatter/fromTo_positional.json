@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/fromTo_positional",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "1:02:05"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b252a5a18e9c9dacc032c58ca4105ea357c6d6ba99b87fb3ea260384ce6ec3eb"
+}

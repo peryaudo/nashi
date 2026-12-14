@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/rounding_other_seconds",
+  "records": [
+    {
+      "key": "s125_5",
+      "kind": "value",
+      "value": "2m 5s"
+    },
+    {
+      "key": "s3599_5",
+      "kind": "value",
+      "value": "59m 59s"
+    },
+    {
+      "key": "s0_4",
+      "kind": "value",
+      "value": "0s"
+    },
+    {
+      "key": "s0_5",
+      "kind": "value",
+      "value": "0s"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "af1052c823a4bb014ef83459bf5bfb8c0077b677743acce4e8e80a055c762bae"
+}

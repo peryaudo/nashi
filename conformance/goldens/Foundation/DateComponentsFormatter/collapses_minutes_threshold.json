@@ -1,0 +1,73 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/collapses_minutes_threshold",
+  "records": [
+    {
+      "key": "flag",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "s60",
+      "kind": "value",
+      "value": "60s"
+    },
+    {
+      "key": "s61",
+      "kind": "value",
+      "value": "61s"
+    },
+    {
+      "key": "s63",
+      "kind": "value",
+      "value": "63s"
+    },
+    {
+      "key": "s90",
+      "kind": "value",
+      "value": "1m 30s"
+    },
+    {
+      "key": "s99",
+      "kind": "value",
+      "value": "1m 39s"
+    },
+    {
+      "key": "s100",
+      "kind": "value",
+      "value": "1m 40s"
+    },
+    {
+      "key": "s119",
+      "kind": "value",
+      "value": "119s"
+    },
+    {
+      "key": "s120",
+      "kind": "value",
+      "value": "2m"
+    },
+    {
+      "key": "s121",
+      "kind": "value",
+      "value": "2m 1s"
+    },
+    {
+      "key": "s125",
+      "kind": "value",
+      "value": "2m 5s"
+    },
+    {
+      "key": "s180",
+      "kind": "value",
+      "value": "3m"
+    },
+    {
+      "key": "s3600",
+      "kind": "value",
+      "value": "60m"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "481150eea2fd6398617c945533b7fdded258cadd66f62b9cca250ffa23be9f32"
+}

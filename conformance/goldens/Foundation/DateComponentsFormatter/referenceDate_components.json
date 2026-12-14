@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/referenceDate_components",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": "28d"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ccdb040c47c32be898700b00c55c29907c404c2b96435c1f74f89c846a0c5e52"
+}

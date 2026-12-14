@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/fromTo_dst_autumn",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "1d"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "89c22dd6a575eac9371e8a18ed0839b2c4402008bada30e1538b67b8326d8b2d"
+}

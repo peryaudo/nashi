@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/components_converted_other",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": "125 sec"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6555d2bb0cba536889d120671e4e62a5e9565a3dd2e4ab43e77c821f38730b9b"
+}

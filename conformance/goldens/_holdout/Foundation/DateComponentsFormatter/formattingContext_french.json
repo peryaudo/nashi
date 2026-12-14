@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/formattingContext_french",
+  "records": [
+    {
+      "key": "begin",
+      "kind": "value",
+      "value": "About 2 heures"
+    },
+    {
+      "key": "middle",
+      "kind": "value",
+      "value": "About 2 heures"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9038fb5ea188ba4f97a0c7d832ac53854364ae2f328f86a1ddbe1d432bbeaf98"
+}

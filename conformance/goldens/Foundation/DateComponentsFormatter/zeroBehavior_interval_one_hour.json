@@ -1,0 +1,73 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/zeroBehavior_interval_one_hour",
+  "records": [
+    {
+      "key": "default",
+      "kind": "value",
+      "value": "1h"
+    },
+    {
+      "key": "dropLeading",
+      "kind": "value",
+      "value": "1h 0m 0s"
+    },
+    {
+      "key": "dropMiddle",
+      "kind": "value",
+      "value": "1h 0s"
+    },
+    {
+      "key": "dropTrailing",
+      "kind": "value",
+      "value": "0d 1h"
+    },
+    {
+      "key": "dropAll",
+      "kind": "value",
+      "value": "1h"
+    },
+    {
+      "key": "pad",
+      "kind": "value",
+      "value": "0d 1h 0m 0s"
+    },
+    {
+      "key": "none",
+      "kind": "value",
+      "value": "0d 1h 0m 0s"
+    },
+    {
+      "key": "leadingTrailing",
+      "kind": "value",
+      "value": "1h"
+    },
+    {
+      "key": "leadingMiddle",
+      "kind": "value",
+      "value": "1h 0s"
+    },
+    {
+      "key": "middleTrailing",
+      "kind": "value",
+      "value": "1h"
+    },
+    {
+      "key": "padLeading",
+      "kind": "value",
+      "value": "1h 0m 0s"
+    },
+    {
+      "key": "padDropAll",
+      "kind": "value",
+      "value": "1h"
+    },
+    {
+      "key": "defaultPad",
+      "kind": "value",
+      "value": "0d 1h 0m 0s"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0843cd8e226863f70da131e2d2ba92aa74fa04971b1b2fbcb528603fb5da1c56"
+}

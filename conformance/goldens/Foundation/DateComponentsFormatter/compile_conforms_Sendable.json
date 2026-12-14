@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/compile_conforms_Sendable",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "71fbedfbacfe461afb26bf949ecf7ea6b6ba7071f8b4ca4c4e8a9d2b36e47a54"
+}

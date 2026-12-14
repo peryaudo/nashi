@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/positional_days_other",
+  "records": [
+    {
+      "key": "s950400",
+      "kind": "value",
+      "value": "11d 0:00:00"
+    },
+    {
+      "key": "s9000000",
+      "kind": "value",
+      "value": "104d 4:00:00"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "387a75c53df5e62aac5cb768b6653ac3c24c175789b2565c958f11fbaf07f91b"
+}

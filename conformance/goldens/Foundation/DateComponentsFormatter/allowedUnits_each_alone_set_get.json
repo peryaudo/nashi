@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/allowedUnits_each_alone_set_get",
+  "records": [
+    {
+      "key": "year",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "month",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "weekOfMonth",
+      "kind": "value",
+      "value": 4096
+    },
+    {
+      "key": "day",
+      "kind": "value",
+      "value": 16
+    },
+    {
+      "key": "hour",
+      "kind": "value",
+      "value": 32
+    },
+    {
+      "key": "minute",
+      "kind": "value",
+      "value": 64
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": 128
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6d89fc2cda8db9b6e2e682b3cfa0cb845658dcf478463b67e1d79d14aeda1925"
+}

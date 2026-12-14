@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/fromTo_dst_spring_hours",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "23h"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9ae2eef051d5443997361f9093fb5eafea324cf3cc31b25fddcae0ce67b2beeb"
+}

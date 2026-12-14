@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/fractional_hour_on",
+  "records": [
+    {
+      "key": "flag",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "s5400",
+      "kind": "value",
+      "value": "1h"
+    },
+    {
+      "key": "s4800",
+      "kind": "value",
+      "value": "1h"
+    },
+    {
+      "key": "s3600",
+      "kind": "value",
+      "value": "1h"
+    },
+    {
+      "key": "s3601",
+      "kind": "value",
+      "value": "1h"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3d23b7ede8d5e40c699f8b56f9176f41a9d8f3262bac8aad0dba2ed263cdda35"
+}

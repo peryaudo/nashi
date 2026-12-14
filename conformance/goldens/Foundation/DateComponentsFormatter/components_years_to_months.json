@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/components_years_to_months",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": "25mo"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d5bd75d461c9235cb2e5c8e01e91d325b3ea659b06f7e0313a6af7e45e02206c"
+}

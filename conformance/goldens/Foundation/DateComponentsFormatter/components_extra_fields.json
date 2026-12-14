@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/components_extra_fields",
+  "records": [
+    {
+      "key": "nanosecond",
+      "kind": "value",
+      "value": "1m 2s"
+    },
+    {
+      "key": "eraWeekday",
+      "kind": "value",
+      "value": "5,763m"
+    },
+    {
+      "key": "calendarSet",
+      "kind": "value",
+      "value": "4m"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4a67c1e5b4a9b116cf10c34c761008fe7b21320edb04c23cf6b23a00db142e46"
+}

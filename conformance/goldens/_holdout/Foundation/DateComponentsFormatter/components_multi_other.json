@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/components_multi_other",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": "1y 2w 4d 8m"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "815340ac8a0d386f9664f49387dc47d68c8574db80054a916ef09cadd73b497c"
+}

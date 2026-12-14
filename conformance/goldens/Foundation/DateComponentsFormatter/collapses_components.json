@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/collapses_components",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": "63s"
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": "2m 3s"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c21c5b3074c530664f0dec467945b4e51862f16420d40df939ea6b9abdeb572f"
+}

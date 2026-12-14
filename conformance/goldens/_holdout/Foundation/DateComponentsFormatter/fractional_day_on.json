@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/fractional_day_on",
+  "records": [
+    {
+      "key": "flag",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "s129600",
+      "kind": "value",
+      "value": "1 day"
+    },
+    {
+      "key": "s100000",
+      "kind": "value",
+      "value": "1 day"
+    },
+    {
+      "key": "s172800",
+      "kind": "value",
+      "value": "2 days"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6933758b60ba78c765f7ee4e23e54f8ae2a631c662ec8fff02ed911705bd24ad"
+}

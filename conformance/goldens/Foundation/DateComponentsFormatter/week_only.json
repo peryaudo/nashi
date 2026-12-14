@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/week_only",
+  "records": [
+    {
+      "key": "s302399",
+      "kind": "value",
+      "value": "0w"
+    },
+    {
+      "key": "s302400",
+      "kind": "value",
+      "value": "0w"
+    },
+    {
+      "key": "s691200",
+      "kind": "value",
+      "value": "1w"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8a96e914ac4186d1ab43c9ba6f50a7f0cf29edf2535bbfefc3a1679b82da2afb"
+}

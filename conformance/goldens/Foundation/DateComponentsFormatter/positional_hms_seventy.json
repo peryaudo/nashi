@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/positional_hms_seventy",
+  "records": [
+    {
+      "key": "s70",
+      "kind": "value",
+      "value": "1:10"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "791b25218c28bdf40cab8831010921c9510a41de2cd34cd838c6130500b21409"
+}

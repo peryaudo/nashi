@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/components_overflow_kept",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": "1h 30m"
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": "1h"
+    },
+    {
+      "key": "c",
+      "kind": "value",
+      "value": "30h"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d5b33e0d5cad101df85cdae044704e9aa48387efe9fd4ffbda256d581ad99b9d"
+}

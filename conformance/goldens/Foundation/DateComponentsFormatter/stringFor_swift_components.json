@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/stringFor_swift_components",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "5m"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ee9c23dafc7ccc76aa45598282f5c755b5a76807520c1436158a142967942792"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/language_large_number_grouping",
+  "records": [
+    {
+      "key": "s1234567",
+      "kind": "value",
+      "value": "1.234.567 Sekunden"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "95c9ffba2cdb36882c27e676f9000f5e41c2ec7c09e52c6d9263a2373d833414"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/rounding_hm_truncation",
+  "records": [
+    {
+      "key": "s3599",
+      "kind": "value",
+      "value": "59m"
+    },
+    {
+      "key": "s3629",
+      "kind": "value",
+      "value": "1h"
+    },
+    {
+      "key": "s3630",
+      "kind": "value",
+      "value": "1h"
+    },
+    {
+      "key": "s3661",
+      "kind": "value",
+      "value": "1h 1m"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5fb013907a5de783efd79d437122502ec87c9cceefd3bae3c5aa0f49633f575a"
+}

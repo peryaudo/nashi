@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/maximumUnitCount_edges",
+  "records": [
+    {
+      "key": "getterNegative",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "negative",
+      "kind": "value",
+      "value": "1h 2m 5s"
+    },
+    {
+      "key": "getterLarge",
+      "kind": "value",
+      "value": 100
+    },
+    {
+      "key": "large",
+      "kind": "value",
+      "value": "1h 2m 5s"
+    },
+    {
+      "key": "zero",
+      "kind": "value",
+      "value": "1h 2m 5s"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "617b6bb90c25b4d3d112335ec6a19939d8ccaef37aa9e4c4b55193941df3d14f"
+}

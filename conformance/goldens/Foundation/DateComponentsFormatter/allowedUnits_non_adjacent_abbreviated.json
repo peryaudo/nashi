@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/allowedUnits_non_adjacent_abbreviated",
+  "records": [
+    {
+      "key": "s90065",
+      "kind": "value",
+      "value": "1d 3,665s"
+    },
+    {
+      "key": "monthMinute",
+      "kind": "value",
+      "value": "1mo 360m"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "21391eecbd283b2028d02f7653bb730b1c8dccb0c6e76437f3658b5786495c15"
+}

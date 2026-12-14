@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/rounding_minute_only",
+  "records": [
+    {
+      "key": "s29",
+      "kind": "value",
+      "value": "0m"
+    },
+    {
+      "key": "s30",
+      "kind": "value",
+      "value": "0m"
+    },
+    {
+      "key": "s31",
+      "kind": "value",
+      "value": "0m"
+    },
+    {
+      "key": "s89",
+      "kind": "value",
+      "value": "1m"
+    },
+    {
+      "key": "s90",
+      "kind": "value",
+      "value": "1m"
+    },
+    {
+      "key": "s119",
+      "kind": "value",
+      "value": "1m"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fdaf6f1fe3257e8b5576d56ff69e34dce81cfecd4c6821baf157cfe18be2310c"
+}

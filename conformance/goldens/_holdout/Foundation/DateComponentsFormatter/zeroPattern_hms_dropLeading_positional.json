@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/zeroPattern_hms_dropLeading_positional",
+  "records": [
+    {
+      "key": "p000",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "p001",
+      "kind": "value",
+      "value": "9"
+    },
+    {
+      "key": "p010",
+      "kind": "value",
+      "value": "7:00"
+    },
+    {
+      "key": "p011",
+      "kind": "value",
+      "value": "7:09"
+    },
+    {
+      "key": "p100",
+      "kind": "value",
+      "value": "11:00:00"
+    },
+    {
+      "key": "p101",
+      "kind": "value",
+      "value": "11:00:09"
+    },
+    {
+      "key": "p110",
+      "kind": "value",
+      "value": "11:07:00"
+    },
+    {
+      "key": "p111",
+      "kind": "value",
+      "value": "11:07:09"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ab6e100810a9b1cc58e765607a48cc8b9f4e41b2e84e37da1c2939ce4e1610d1"
+}

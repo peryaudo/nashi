@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/fromTo_hour_ten",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "1h 10m"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "31b32251b4122f9a41f27baa4083a7235c2732928605d3b3993af327fcff214b"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/formattingContext_remaining",
+  "records": [
+    {
+      "key": "standalone",
+      "kind": "value",
+      "value": "2 hours remaining"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8038e76e51d71c7e2f3f60bfe12baf46c64a4d562617439b10c772cef0208edb"
+}

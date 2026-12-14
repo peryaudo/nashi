@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/language_ko_KR",
+  "records": [
+    {
+      "key": "s3725",
+      "kind": "value",
+      "value": "1시간 2분 5초"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "62e9a972b8e52f7ec8a29e111d93f5384d2f11a0607308e9769292e283445c29"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/fromTo_leap_year",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "1y"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "15df65f7504e14957389ec1cfd4203b0cecc107483aa6567670ecc6bdc04d92b"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/rounding_seconds_to_minute",
+  "records": [
+    {
+      "key": "s59_4",
+      "kind": "value",
+      "value": "59s"
+    },
+    {
+      "key": "s59_5",
+      "kind": "value",
+      "value": "59s"
+    },
+    {
+      "key": "s59_999",
+      "kind": "value",
+      "value": "59s"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "886509eebbf6c4f01263a48e844b7a0cefb3e9ca92fe6308913e5ffa5b42daeb"
+}

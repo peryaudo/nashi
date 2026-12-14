@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/phrases_positional_maximum",
+  "records": [
+    {
+      "key": "s3725",
+      "kind": "value",
+      "value": "About 1h remaining"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f9914952390f34c8c35095d931f8c7820bdc98723af77de4254bc527aa01e5a3"
+}

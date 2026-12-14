@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/maximumUnitCount_full_components",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": "2 days"
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": "2 hours"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d2cb9b4d516a1fd26211a4f41717700cde95ffb98d512456b7134082817449d4"
+}

@@ -1,0 +1,113 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/phraseNames_one_fr_FR_abbreviated",
+  "records": [
+    {
+      "key": "year_approximation",
+      "kind": "value",
+      "value": "About 1a"
+    },
+    {
+      "key": "year_remaining",
+      "kind": "value",
+      "value": "1a remaining"
+    },
+    {
+      "key": "year_both",
+      "kind": "value",
+      "value": "About 1a remaining"
+    },
+    {
+      "key": "month_approximation",
+      "kind": "value",
+      "value": "About 1m"
+    },
+    {
+      "key": "month_remaining",
+      "kind": "value",
+      "value": "1m remaining"
+    },
+    {
+      "key": "month_both",
+      "kind": "value",
+      "value": "About 1m remaining"
+    },
+    {
+      "key": "weekOfMonth_approximation",
+      "kind": "value",
+      "value": "About 1sem"
+    },
+    {
+      "key": "weekOfMonth_remaining",
+      "kind": "value",
+      "value": "1sem remaining"
+    },
+    {
+      "key": "weekOfMonth_both",
+      "kind": "value",
+      "value": "About 1sem remaining"
+    },
+    {
+      "key": "day_approximation",
+      "kind": "value",
+      "value": "About 1j"
+    },
+    {
+      "key": "day_remaining",
+      "kind": "value",
+      "value": "1j remaining"
+    },
+    {
+      "key": "day_both",
+      "kind": "value",
+      "value": "About 1j remaining"
+    },
+    {
+      "key": "hour_approximation",
+      "kind": "value",
+      "value": "About 1h"
+    },
+    {
+      "key": "hour_remaining",
+      "kind": "value",
+      "value": "1h remaining"
+    },
+    {
+      "key": "hour_both",
+      "kind": "value",
+      "value": "About 1h remaining"
+    },
+    {
+      "key": "minute_approximation",
+      "kind": "value",
+      "value": "About 1min"
+    },
+    {
+      "key": "minute_remaining",
+      "kind": "value",
+      "value": "1min remaining"
+    },
+    {
+      "key": "minute_both",
+      "kind": "value",
+      "value": "About 1min remaining"
+    },
+    {
+      "key": "second_approximation",
+      "kind": "value",
+      "value": "About 1s"
+    },
+    {
+      "key": "second_remaining",
+      "kind": "value",
+      "value": "1s remaining"
+    },
+    {
+      "key": "second_both",
+      "kind": "value",
+      "value": "About 1s remaining"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "37cbe5bd3634454e92a4615bf5d595dc85ccec58712d4b02621cd4fcaf4d86fa"
+}

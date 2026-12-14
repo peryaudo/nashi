@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/week_twenty_days_short",
+  "records": [
+    {
+      "key": "s1728000",
+      "kind": "value",
+      "value": "2 wks, 6 days"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "351f6f077792b7dfaac112f2ddf74f7f56819d39248b4b2bdff39b3f920cc03f"
+}

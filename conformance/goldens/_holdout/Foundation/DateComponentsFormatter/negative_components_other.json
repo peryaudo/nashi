@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/negative_components_other",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": "-5:10"
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": "1:59:59"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "25b123d04f3391ab9530747d1b4122038a3def9e0ef90c3e15f3f93d6ec3d482"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/phrases_300s_positional",
+  "records": [
+    {
+      "key": "approximation",
+      "kind": "value",
+      "value": "About 5m"
+    },
+    {
+      "key": "remaining",
+      "kind": "value",
+      "value": "5m remaining"
+    },
+    {
+      "key": "both",
+      "kind": "value",
+      "value": "About 5m remaining"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "39b6efa9768cb11bc05143eea7f6ce353d92967d35ff77e6c9eee604ae73fa9b"
+}

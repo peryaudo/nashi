@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/collapses_full",
+  "records": [
+    {
+      "key": "flag",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "s63",
+      "kind": "value",
+      "value": "63 seconds"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "61c832d399b6fcf3afcbdefcb216afdc20ceb11712f31e919e266e235d09ab8a"
+}

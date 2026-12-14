@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/stringFor_nsdatecomponents",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "5m"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9d194dd0f2248905d5128ed47e1a23a21c126f094e02718d746d7e78906fe8fe"
+}

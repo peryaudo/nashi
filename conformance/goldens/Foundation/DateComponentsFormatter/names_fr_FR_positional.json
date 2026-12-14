@@ -1,0 +1,218 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/names_fr_FR_positional",
+  "records": [
+    {
+      "key": "year_0",
+      "kind": "value",
+      "value": "0a"
+    },
+    {
+      "key": "year_1",
+      "kind": "value",
+      "value": "1a"
+    },
+    {
+      "key": "year_2",
+      "kind": "value",
+      "value": "2a"
+    },
+    {
+      "key": "year_5",
+      "kind": "value",
+      "value": "5a"
+    },
+    {
+      "key": "year_21",
+      "kind": "value",
+      "value": "21a"
+    },
+    {
+      "key": "year_1234",
+      "kind": "value",
+      "value": "1 234a"
+    },
+    {
+      "key": "month_0",
+      "kind": "value",
+      "value": "0m"
+    },
+    {
+      "key": "month_1",
+      "kind": "value",
+      "value": "1m"
+    },
+    {
+      "key": "month_2",
+      "kind": "value",
+      "value": "2m"
+    },
+    {
+      "key": "month_5",
+      "kind": "value",
+      "value": "5m"
+    },
+    {
+      "key": "month_21",
+      "kind": "value",
+      "value": "21m"
+    },
+    {
+      "key": "month_1234",
+      "kind": "value",
+      "value": "1 234m"
+    },
+    {
+      "key": "weekOfMonth_0",
+      "kind": "value",
+      "value": "0sem"
+    },
+    {
+      "key": "weekOfMonth_1",
+      "kind": "value",
+      "value": "1sem"
+    },
+    {
+      "key": "weekOfMonth_2",
+      "kind": "value",
+      "value": "2sem"
+    },
+    {
+      "key": "weekOfMonth_5",
+      "kind": "value",
+      "value": "5sem"
+    },
+    {
+      "key": "weekOfMonth_21",
+      "kind": "value",
+      "value": "21sem"
+    },
+    {
+      "key": "weekOfMonth_1234",
+      "kind": "value",
+      "value": "1 234sem"
+    },
+    {
+      "key": "day_0",
+      "kind": "value",
+      "value": "0j"
+    },
+    {
+      "key": "day_1",
+      "kind": "value",
+      "value": "1j"
+    },
+    {
+      "key": "day_2",
+      "kind": "value",
+      "value": "2j"
+    },
+    {
+      "key": "day_5",
+      "kind": "value",
+      "value": "5j"
+    },
+    {
+      "key": "day_21",
+      "kind": "value",
+      "value": "21j"
+    },
+    {
+      "key": "day_1234",
+      "kind": "value",
+      "value": "1 234j"
+    },
+    {
+      "key": "hour_0",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "hour_1",
+      "kind": "value",
+      "value": "1"
+    },
+    {
+      "key": "hour_2",
+      "kind": "value",
+      "value": "2"
+    },
+    {
+      "key": "hour_5",
+      "kind": "value",
+      "value": "5"
+    },
+    {
+      "key": "hour_21",
+      "kind": "value",
+      "value": "21"
+    },
+    {
+      "key": "hour_1234",
+      "kind": "value",
+      "value": "1 234"
+    },
+    {
+      "key": "minute_0",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "minute_1",
+      "kind": "value",
+      "value": "1"
+    },
+    {
+      "key": "minute_2",
+      "kind": "value",
+      "value": "2"
+    },
+    {
+      "key": "minute_5",
+      "kind": "value",
+      "value": "5"
+    },
+    {
+      "key": "minute_21",
+      "kind": "value",
+      "value": "21"
+    },
+    {
+      "key": "minute_1234",
+      "kind": "value",
+      "value": "1 234"
+    },
+    {
+      "key": "second_0",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "second_1",
+      "kind": "value",
+      "value": "1"
+    },
+    {
+      "key": "second_2",
+      "kind": "value",
+      "value": "2"
+    },
+    {
+      "key": "second_5",
+      "kind": "value",
+      "value": "5"
+    },
+    {
+      "key": "second_21",
+      "kind": "value",
+      "value": "21"
+    },
+    {
+      "key": "second_1234",
+      "kind": "value",
+      "value": "1 234"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "adf5ab254c175ff48d351516790016e95988708fe35c69684ea23a274190b929"
+}

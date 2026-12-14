@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/zeroPattern_hms_dropMiddle_positional",
+  "records": [
+    {
+      "key": "p000",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "p001",
+      "kind": "value",
+      "value": "9"
+    },
+    {
+      "key": "p010",
+      "kind": "value",
+      "value": "7:00"
+    },
+    {
+      "key": "p011",
+      "kind": "value",
+      "value": "7:09"
+    },
+    {
+      "key": "p100",
+      "kind": "value",
+      "value": "11h 0s"
+    },
+    {
+      "key": "p101",
+      "kind": "value",
+      "value": "11h 9s"
+    },
+    {
+      "key": "p110",
+      "kind": "value",
+      "value": "11:07:00"
+    },
+    {
+      "key": "p111",
+      "kind": "value",
+      "value": "11:07:09"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1d6a02c058d13f9873c44cd864b90e6693867f7343aaba30ec5f2fac122d7155"
+}

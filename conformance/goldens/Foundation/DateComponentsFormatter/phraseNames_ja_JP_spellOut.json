@@ -1,0 +1,113 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/phraseNames_ja_JP_spellOut",
+  "records": [
+    {
+      "key": "year_approximation",
+      "kind": "value",
+      "value": "About 五年"
+    },
+    {
+      "key": "year_remaining",
+      "kind": "value",
+      "value": "五年 remaining"
+    },
+    {
+      "key": "year_both",
+      "kind": "value",
+      "value": "About 五年 remaining"
+    },
+    {
+      "key": "month_approximation",
+      "kind": "value",
+      "value": "About 五か月"
+    },
+    {
+      "key": "month_remaining",
+      "kind": "value",
+      "value": "五か月 remaining"
+    },
+    {
+      "key": "month_both",
+      "kind": "value",
+      "value": "About 五か月 remaining"
+    },
+    {
+      "key": "weekOfMonth_approximation",
+      "kind": "value",
+      "value": "About 五週間"
+    },
+    {
+      "key": "weekOfMonth_remaining",
+      "kind": "value",
+      "value": "五週間 remaining"
+    },
+    {
+      "key": "weekOfMonth_both",
+      "kind": "value",
+      "value": "About 五週間 remaining"
+    },
+    {
+      "key": "day_approximation",
+      "kind": "value",
+      "value": "About 五日"
+    },
+    {
+      "key": "day_remaining",
+      "kind": "value",
+      "value": "五日 remaining"
+    },
+    {
+      "key": "day_both",
+      "kind": "value",
+      "value": "About 五日 remaining"
+    },
+    {
+      "key": "hour_approximation",
+      "kind": "value",
+      "value": "About 五時間"
+    },
+    {
+      "key": "hour_remaining",
+      "kind": "value",
+      "value": "五時間 remaining"
+    },
+    {
+      "key": "hour_both",
+      "kind": "value",
+      "value": "About 五時間 remaining"
+    },
+    {
+      "key": "minute_approximation",
+      "kind": "value",
+      "value": "About 五分"
+    },
+    {
+      "key": "minute_remaining",
+      "kind": "value",
+      "value": "五分 remaining"
+    },
+    {
+      "key": "minute_both",
+      "kind": "value",
+      "value": "About 五分 remaining"
+    },
+    {
+      "key": "second_approximation",
+      "kind": "value",
+      "value": "About 五秒"
+    },
+    {
+      "key": "second_remaining",
+      "kind": "value",
+      "value": "五秒 remaining"
+    },
+    {
+      "key": "second_both",
+      "kind": "value",
+      "value": "About 五秒 remaining"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a1d710ca5798cdb733fdc9fdbcfa0d333376a0ff80ed4a3ae279d95b2b86a240"
+}

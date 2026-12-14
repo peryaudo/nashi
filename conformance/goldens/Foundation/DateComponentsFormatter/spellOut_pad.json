@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/spellOut_pad",
+  "records": [
+    {
+      "key": "s3725",
+      "kind": "value",
+      "value": "one hour, two minutes, five seconds"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "13376134d9c35a232525e24418cd6cf193bf75611639ef1c40096930866363f1"
+}

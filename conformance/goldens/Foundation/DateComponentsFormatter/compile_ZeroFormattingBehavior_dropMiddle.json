@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/compile_ZeroFormattingBehavior_dropMiddle",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8214ba5cef40da1d333c20ec65eaac98174c0841b2cbdeaa9654fc153674e155"
+}

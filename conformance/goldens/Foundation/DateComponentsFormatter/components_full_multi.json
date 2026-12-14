@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/components_full_multi",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": "3 years, 9 months, 3 weeks, 5 days, 19 hours, 17 seconds"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a7891eaae5afbdde155bb96362b026ead8c574c5dece53af194837467570a100"
+}

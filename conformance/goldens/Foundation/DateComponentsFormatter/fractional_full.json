@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/fractional_full",
+  "records": [
+    {
+      "key": "flag",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "s90",
+      "kind": "value",
+      "value": "1 minute"
+    },
+    {
+      "key": "s100",
+      "kind": "value",
+      "value": "1 minute"
+    },
+    {
+      "key": "s60",
+      "kind": "value",
+      "value": "1 minute"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6e6a1a682efc5d26e495c799bb906c3c21a2775a0fe2a76fdadb52d669e4646b"
+}

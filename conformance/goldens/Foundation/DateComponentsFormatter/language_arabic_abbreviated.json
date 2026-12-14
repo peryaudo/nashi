@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/language_arabic_abbreviated",
+  "records": [
+    {
+      "key": "s3725",
+      "kind": "value",
+      "value": "١س ٢د ٥ث"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "19a6d75b5f3d283ab706e9bc193c3a0f7e548d7d395886922df47d25a5b28422"
+}

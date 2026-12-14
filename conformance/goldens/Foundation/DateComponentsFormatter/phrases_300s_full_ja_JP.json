@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/phrases_300s_full_ja_JP",
+  "records": [
+    {
+      "key": "approximation",
+      "kind": "value",
+      "value": "About 5分"
+    },
+    {
+      "key": "remaining",
+      "kind": "value",
+      "value": "5分 remaining"
+    },
+    {
+      "key": "both",
+      "kind": "value",
+      "value": "About 5分 remaining"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8c0cacce8de60abba24f307466a7988fbce6b47aa505f913372994894cd8dfdc"
+}

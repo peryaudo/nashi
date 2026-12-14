@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/getObjectValue_garbage",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "objectIsNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cc74a608e57d5f05b8945c7230880afb9d16392bda990deb74e3fb544f24edd0"
+}

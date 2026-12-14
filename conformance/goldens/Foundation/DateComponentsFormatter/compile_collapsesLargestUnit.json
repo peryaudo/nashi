@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/compile_collapsesLargestUnit",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f565aec167c6b8cd8230ca8a3cb3cc1e6f8bef04ff01c448c034642b9498263d"
+}

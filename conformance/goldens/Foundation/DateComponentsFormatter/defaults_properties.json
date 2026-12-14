@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/defaults_properties",
+  "records": [
+    {
+      "key": "allowedUnits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "unitsStyle",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "isPositional",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "zeroBehavior",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "maximumUnitCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "collapses",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "approximation",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "remaining",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fractional",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "context",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "referenceDateIsNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "referenceDate",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "66467945cf328b2ceed2b2126a5c1e13ae564c469d76002630a6f71a4203aa62"
+}

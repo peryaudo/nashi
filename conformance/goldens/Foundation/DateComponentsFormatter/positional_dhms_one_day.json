@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/positional_dhms_one_day",
+  "records": [
+    {
+      "key": "s90061",
+      "kind": "value",
+      "value": "1d 1:01:01"
+    },
+    {
+      "key": "s86400",
+      "kind": "value",
+      "value": "1d 0:00:00"
+    },
+    {
+      "key": "s172800",
+      "kind": "value",
+      "value": "2d 0:00:00"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "54ed8b60ffc13cac1e364c22557a0ec75f4a95599ffc90e274de189120dd9442"
+}

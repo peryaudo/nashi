@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/components_weekOfYear_ignored",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "3w 2d"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1afe33e6854ca925cc08c910be581fac8331b1e736b211390b2807eb0819f6cf"
+}

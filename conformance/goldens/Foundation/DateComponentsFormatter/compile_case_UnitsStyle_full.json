@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/compile_case_UnitsStyle_full",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9bea98baaa6a23e9e8acc1dc89b125328a33ec13a58271bcd54f9da526db9364"
+}

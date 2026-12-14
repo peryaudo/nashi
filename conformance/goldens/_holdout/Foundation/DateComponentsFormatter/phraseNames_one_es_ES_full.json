@@ -1,0 +1,113 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/phraseNames_one_es_ES_full",
+  "records": [
+    {
+      "key": "year_approximation",
+      "kind": "value",
+      "value": "About 1 año"
+    },
+    {
+      "key": "year_remaining",
+      "kind": "value",
+      "value": "1 año remaining"
+    },
+    {
+      "key": "year_both",
+      "kind": "value",
+      "value": "About 1 año remaining"
+    },
+    {
+      "key": "month_approximation",
+      "kind": "value",
+      "value": "About 1 mes"
+    },
+    {
+      "key": "month_remaining",
+      "kind": "value",
+      "value": "1 mes remaining"
+    },
+    {
+      "key": "month_both",
+      "kind": "value",
+      "value": "About 1 mes remaining"
+    },
+    {
+      "key": "weekOfMonth_approximation",
+      "kind": "value",
+      "value": "About 1 semana"
+    },
+    {
+      "key": "weekOfMonth_remaining",
+      "kind": "value",
+      "value": "1 semana remaining"
+    },
+    {
+      "key": "weekOfMonth_both",
+      "kind": "value",
+      "value": "About 1 semana remaining"
+    },
+    {
+      "key": "day_approximation",
+      "kind": "value",
+      "value": "About 1 día"
+    },
+    {
+      "key": "day_remaining",
+      "kind": "value",
+      "value": "1 día remaining"
+    },
+    {
+      "key": "day_both",
+      "kind": "value",
+      "value": "About 1 día remaining"
+    },
+    {
+      "key": "hour_approximation",
+      "kind": "value",
+      "value": "About 1 hora"
+    },
+    {
+      "key": "hour_remaining",
+      "kind": "value",
+      "value": "1 hora remaining"
+    },
+    {
+      "key": "hour_both",
+      "kind": "value",
+      "value": "About 1 hora remaining"
+    },
+    {
+      "key": "minute_approximation",
+      "kind": "value",
+      "value": "About 1 minuto"
+    },
+    {
+      "key": "minute_remaining",
+      "kind": "value",
+      "value": "1 minuto remaining"
+    },
+    {
+      "key": "minute_both",
+      "kind": "value",
+      "value": "About 1 minuto remaining"
+    },
+    {
+      "key": "second_approximation",
+      "kind": "value",
+      "value": "About 1 segundo"
+    },
+    {
+      "key": "second_remaining",
+      "kind": "value",
+      "value": "1 segundo remaining"
+    },
+    {
+      "key": "second_both",
+      "kind": "value",
+      "value": "About 1 segundo remaining"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7b38bad165718f8da63161f8c37acc1b0ba7fc8abedc696f57874bc63f163ec5"
+}

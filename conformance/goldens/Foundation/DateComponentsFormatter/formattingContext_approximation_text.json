@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/formattingContext_approximation_text",
+  "records": [
+    {
+      "key": "unknown",
+      "kind": "value",
+      "value": "About 5 minutes"
+    },
+    {
+      "key": "dynamic",
+      "kind": "value",
+      "value": "About 5 minutes"
+    },
+    {
+      "key": "standalone",
+      "kind": "value",
+      "value": "About 5 minutes"
+    },
+    {
+      "key": "listItem",
+      "kind": "value",
+      "value": "About 5 minutes"
+    },
+    {
+      "key": "beginningOfSentence",
+      "kind": "value",
+      "value": "About 5 minutes"
+    },
+    {
+      "key": "middleOfSentence",
+      "kind": "value",
+      "value": "About 5 minutes"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "76f0f1860f581c9682f46c41868d204a219533b04d5913d0c3c6f17784a9eb21"
+}

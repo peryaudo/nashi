@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/string_time_interval_seventy_abbreviated",
+  "records": [
+    {
+      "key": "s70",
+      "kind": "value",
+      "value": "1m 10s"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c3b6e09f5498481a9bd2636e6677cc3fc3d5a6156e90b02f97426dd8d9fc5a11"
+}

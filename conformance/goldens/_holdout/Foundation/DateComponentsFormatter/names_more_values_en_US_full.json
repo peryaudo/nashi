@@ -1,0 +1,148 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/names_more_values_en_US_full",
+  "records": [
+    {
+      "key": "year_3",
+      "kind": "value",
+      "value": "3 years"
+    },
+    {
+      "key": "year_11",
+      "kind": "value",
+      "value": "11 years"
+    },
+    {
+      "key": "year_100",
+      "kind": "value",
+      "value": "100 years"
+    },
+    {
+      "key": "year_1000000",
+      "kind": "value",
+      "value": "504,712 years"
+    },
+    {
+      "key": "month_3",
+      "kind": "value",
+      "value": "3 months"
+    },
+    {
+      "key": "month_11",
+      "kind": "value",
+      "value": "11 months"
+    },
+    {
+      "key": "month_100",
+      "kind": "value",
+      "value": "100 months"
+    },
+    {
+      "key": "month_1000000",
+      "kind": "value",
+      "value": "1,000,000 months"
+    },
+    {
+      "key": "weekOfMonth_3",
+      "kind": "value",
+      "value": "3 weeks"
+    },
+    {
+      "key": "weekOfMonth_11",
+      "kind": "value",
+      "value": "11 weeks"
+    },
+    {
+      "key": "weekOfMonth_100",
+      "kind": "value",
+      "value": "100 weeks"
+    },
+    {
+      "key": "weekOfMonth_1000000",
+      "kind": "value",
+      "value": "1,000,000 weeks"
+    },
+    {
+      "key": "day_3",
+      "kind": "value",
+      "value": "3 days"
+    },
+    {
+      "key": "day_11",
+      "kind": "value",
+      "value": "11 days"
+    },
+    {
+      "key": "day_100",
+      "kind": "value",
+      "value": "100 days"
+    },
+    {
+      "key": "day_1000000",
+      "kind": "value",
+      "value": "1,000,000 days"
+    },
+    {
+      "key": "hour_3",
+      "kind": "value",
+      "value": "3 hours"
+    },
+    {
+      "key": "hour_11",
+      "kind": "value",
+      "value": "11 hours"
+    },
+    {
+      "key": "hour_100",
+      "kind": "value",
+      "value": "100 hours"
+    },
+    {
+      "key": "hour_1000000",
+      "kind": "value",
+      "value": "1,000,000 hours"
+    },
+    {
+      "key": "minute_3",
+      "kind": "value",
+      "value": "3 minutes"
+    },
+    {
+      "key": "minute_11",
+      "kind": "value",
+      "value": "11 minutes"
+    },
+    {
+      "key": "minute_100",
+      "kind": "value",
+      "value": "100 minutes"
+    },
+    {
+      "key": "minute_1000000",
+      "kind": "value",
+      "value": "1,000,000 minutes"
+    },
+    {
+      "key": "second_3",
+      "kind": "value",
+      "value": "3 seconds"
+    },
+    {
+      "key": "second_11",
+      "kind": "value",
+      "value": "11 seconds"
+    },
+    {
+      "key": "second_100",
+      "kind": "value",
+      "value": "100 seconds"
+    },
+    {
+      "key": "second_1000000",
+      "kind": "value",
+      "value": "1,000,000 seconds"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1088e596981ca20126fa73ab7545bc539c8e4edb1ec413f8c74a74311549122f"
+}

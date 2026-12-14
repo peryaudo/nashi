@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/equality_after_setting_change",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalAfterChange",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "02e19c740934333b39980040e70032ed660d0015e61dad64e833608bac872ada"
+}

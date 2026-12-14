@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/equality_two_new",
+  "records": [
+    {
+      "key": "equalNew",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalSelf",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashSelf",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "setCount",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "30a0726ffa48eacd0a7635c8419de4e7eb0b64aef31ee603b49e69dc1b59a36a"
+}

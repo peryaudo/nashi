@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/referenceDate_leap_february",
+  "records": [
+    {
+      "key": "s2592000",
+      "kind": "value",
+      "value": "1 mth, 1 day"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5dd18f48f07e7fbe3ba387c8cd2062d6e985654c0f71571f79c8084793e974c2"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/maximumUnitCount_one_boundary",
+  "records": [
+    {
+      "key": "s3599",
+      "kind": "value",
+      "value": "59m"
+    },
+    {
+      "key": "s5399",
+      "kind": "value",
+      "value": "1h"
+    },
+    {
+      "key": "s5400",
+      "kind": "value",
+      "value": "2h"
+    },
+    {
+      "key": "s5401",
+      "kind": "value",
+      "value": "2h"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e0252e9bc7205434bfe79e47e88ff090476e337adbdcfdfb91f90f29d560feb8"
+}

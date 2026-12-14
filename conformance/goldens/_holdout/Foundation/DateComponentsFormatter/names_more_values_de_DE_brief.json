@@ -1,0 +1,148 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/names_more_values_de_DE_brief",
+  "records": [
+    {
+      "key": "year_3",
+      "kind": "value",
+      "value": "3J"
+    },
+    {
+      "key": "year_11",
+      "kind": "value",
+      "value": "11J"
+    },
+    {
+      "key": "year_100",
+      "kind": "value",
+      "value": "100J"
+    },
+    {
+      "key": "year_1000000",
+      "kind": "value",
+      "value": "504.712J"
+    },
+    {
+      "key": "month_3",
+      "kind": "value",
+      "value": "3Mon."
+    },
+    {
+      "key": "month_11",
+      "kind": "value",
+      "value": "11Mon."
+    },
+    {
+      "key": "month_100",
+      "kind": "value",
+      "value": "100Mon."
+    },
+    {
+      "key": "month_1000000",
+      "kind": "value",
+      "value": "1.000.000Mon."
+    },
+    {
+      "key": "weekOfMonth_3",
+      "kind": "value",
+      "value": "3Wo."
+    },
+    {
+      "key": "weekOfMonth_11",
+      "kind": "value",
+      "value": "11Wo."
+    },
+    {
+      "key": "weekOfMonth_100",
+      "kind": "value",
+      "value": "100Wo."
+    },
+    {
+      "key": "weekOfMonth_1000000",
+      "kind": "value",
+      "value": "1.000.000Wo."
+    },
+    {
+      "key": "day_3",
+      "kind": "value",
+      "value": "3Tg."
+    },
+    {
+      "key": "day_11",
+      "kind": "value",
+      "value": "11Tg."
+    },
+    {
+      "key": "day_100",
+      "kind": "value",
+      "value": "100Tg."
+    },
+    {
+      "key": "day_1000000",
+      "kind": "value",
+      "value": "1.000.000Tg."
+    },
+    {
+      "key": "hour_3",
+      "kind": "value",
+      "value": "3Std."
+    },
+    {
+      "key": "hour_11",
+      "kind": "value",
+      "value": "11Std."
+    },
+    {
+      "key": "hour_100",
+      "kind": "value",
+      "value": "100Std."
+    },
+    {
+      "key": "hour_1000000",
+      "kind": "value",
+      "value": "1.000.000Std."
+    },
+    {
+      "key": "minute_3",
+      "kind": "value",
+      "value": "3Min."
+    },
+    {
+      "key": "minute_11",
+      "kind": "value",
+      "value": "11Min."
+    },
+    {
+      "key": "minute_100",
+      "kind": "value",
+      "value": "100Min."
+    },
+    {
+      "key": "minute_1000000",
+      "kind": "value",
+      "value": "1.000.000Min."
+    },
+    {
+      "key": "second_3",
+      "kind": "value",
+      "value": "3Sek."
+    },
+    {
+      "key": "second_11",
+      "kind": "value",
+      "value": "11Sek."
+    },
+    {
+      "key": "second_100",
+      "kind": "value",
+      "value": "100Sek."
+    },
+    {
+      "key": "second_1000000",
+      "kind": "value",
+      "value": "1.000.000Sek."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aefa661b6bc1ca53b88b87801cde5231f35012b143a3c1f12c3eab0bd5351879"
+}

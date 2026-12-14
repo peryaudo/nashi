@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/negative_from_to",
+  "records": [
+    {
+      "key": "backward",
+      "kind": "value",
+      "value": "-1h"
+    },
+    {
+      "key": "forward",
+      "kind": "value",
+      "value": "1h"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "503515e3e637e2ea9918ff6c8c45254206b99ed5367dd9c355fcbdf1a23e6b7a"
+}

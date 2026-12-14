@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/spellOut_large_days",
+  "records": [
+    {
+      "key": "s9999999",
+      "kind": "value",
+      "value": "one hundred fifteen days, one thousand sixty-six minutes"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c4d55a48b05c514919496b4657bd01e8cfb648d63f233c64528223253e3dd0d4"
+}

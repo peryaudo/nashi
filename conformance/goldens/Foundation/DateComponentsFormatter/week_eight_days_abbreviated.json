@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/week_eight_days_abbreviated",
+  "records": [
+    {
+      "key": "s691200",
+      "kind": "value",
+      "value": "1w 1d"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cc491a06bed70b801c096ab453c1dbb5a3486a3e9c966ef92a3861c96aad10f5"
+}

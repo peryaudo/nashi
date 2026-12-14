@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/negative_interval_other",
+  "records": [
+    {
+      "key": "sneg90061",
+      "kind": "value",
+      "value": "-1 day, 1 hr, 1 min, 1 sec"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "80fe4345c5bfa2e8be05d0f2a491cfeda31431ca6cdf85bcbaf66129efa328bf"
+}

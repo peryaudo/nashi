@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/zeroPattern_hms_default_positional",
+  "records": [
+    {
+      "key": "p000",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "p001",
+      "kind": "value",
+      "value": "9"
+    },
+    {
+      "key": "p010",
+      "kind": "value",
+      "value": "7:00"
+    },
+    {
+      "key": "p011",
+      "kind": "value",
+      "value": "7:09"
+    },
+    {
+      "key": "p100",
+      "kind": "value",
+      "value": "11:00:00"
+    },
+    {
+      "key": "p101",
+      "kind": "value",
+      "value": "11:00:09"
+    },
+    {
+      "key": "p110",
+      "kind": "value",
+      "value": "11:07:00"
+    },
+    {
+      "key": "p111",
+      "kind": "value",
+      "value": "11:07:09"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4fcf2872d56bf6fd329db27c39c3a3ab30f83b122ba055f0db6a8e77846463ae"
+}

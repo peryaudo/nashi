@@ -1,0 +1,113 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/phraseNames_en_US_POSIX_full",
+  "records": [
+    {
+      "key": "year_approximation",
+      "kind": "value",
+      "value": "About 5 years"
+    },
+    {
+      "key": "year_remaining",
+      "kind": "value",
+      "value": "5 years remaining"
+    },
+    {
+      "key": "year_both",
+      "kind": "value",
+      "value": "About 5 years remaining"
+    },
+    {
+      "key": "month_approximation",
+      "kind": "value",
+      "value": "About 5 months"
+    },
+    {
+      "key": "month_remaining",
+      "kind": "value",
+      "value": "5 months remaining"
+    },
+    {
+      "key": "month_both",
+      "kind": "value",
+      "value": "About 5 months remaining"
+    },
+    {
+      "key": "weekOfMonth_approximation",
+      "kind": "value",
+      "value": "About 5 weeks"
+    },
+    {
+      "key": "weekOfMonth_remaining",
+      "kind": "value",
+      "value": "5 weeks remaining"
+    },
+    {
+      "key": "weekOfMonth_both",
+      "kind": "value",
+      "value": "About 5 weeks remaining"
+    },
+    {
+      "key": "day_approximation",
+      "kind": "value",
+      "value": "About 5 days"
+    },
+    {
+      "key": "day_remaining",
+      "kind": "value",
+      "value": "5 days remaining"
+    },
+    {
+      "key": "day_both",
+      "kind": "value",
+      "value": "About 5 days remaining"
+    },
+    {
+      "key": "hour_approximation",
+      "kind": "value",
+      "value": "About 5 hours"
+    },
+    {
+      "key": "hour_remaining",
+      "kind": "value",
+      "value": "5 hours remaining"
+    },
+    {
+      "key": "hour_both",
+      "kind": "value",
+      "value": "About 5 hours remaining"
+    },
+    {
+      "key": "minute_approximation",
+      "kind": "value",
+      "value": "About 5 minutes"
+    },
+    {
+      "key": "minute_remaining",
+      "kind": "value",
+      "value": "5 minutes remaining"
+    },
+    {
+      "key": "minute_both",
+      "kind": "value",
+      "value": "About 5 minutes remaining"
+    },
+    {
+      "key": "second_approximation",
+      "kind": "value",
+      "value": "About 5 seconds"
+    },
+    {
+      "key": "second_remaining",
+      "kind": "value",
+      "value": "5 seconds remaining"
+    },
+    {
+      "key": "second_both",
+      "kind": "value",
+      "value": "About 5 seconds remaining"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8ab32ebd415a9758f4e1cfa575f1ed898f914d2a55aba3061d53dac20f67c5fb"
+}

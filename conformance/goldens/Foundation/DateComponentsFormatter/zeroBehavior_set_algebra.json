@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/zeroBehavior_set_algebra",
+  "records": [
+    {
+      "key": "dropAllIsUnion",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dropAllContainsLeading",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dropAllContainsPad",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "padContainsDefault",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "unionRaw",
+      "kind": "value",
+      "value": 65538
+    },
+    {
+      "key": "initIsEmpty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "initRaw",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d688c0edca8a2c5aaa0a5f681d0be41496cbb74ab09c86a47f325570019892fa"
+}

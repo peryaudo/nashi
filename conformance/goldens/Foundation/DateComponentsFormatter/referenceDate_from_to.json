@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/referenceDate_from_to",
+  "records": [
+    {
+      "key": "unset",
+      "kind": "value",
+      "value": "1mo"
+    },
+    {
+      "key": "set",
+      "kind": "value",
+      "value": "1mo"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2895bc972639311be475319753ea8f14dbc04344180e1d3212198b2cdedd8a74"
+}

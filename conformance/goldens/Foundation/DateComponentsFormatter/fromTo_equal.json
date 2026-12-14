@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/fromTo_equal",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "0s"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ab56c356098d0d5dfab6239f5238c4bb8ff0eddbc018bbeb003f21729ac17493"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/components_converted_up",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": "90m"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "688547226b92f0add779c860e021560590a4c3ca7e03a71d2721b40684ccad37"
+}

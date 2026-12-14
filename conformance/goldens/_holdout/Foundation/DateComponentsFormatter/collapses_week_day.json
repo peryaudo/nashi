@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/collapses_week_day",
+  "records": [
+    {
+      "key": "flag",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "s604800",
+      "kind": "value",
+      "value": "1w"
+    },
+    {
+      "key": "s691200",
+      "kind": "value",
+      "value": "1w 1d"
+    },
+    {
+      "key": "s1209600",
+      "kind": "value",
+      "value": "2w"
+    },
+    {
+      "key": "s1296000",
+      "kind": "value",
+      "value": "2w 1d"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "af85b3c36f2af1a923acf0c0bb26d07bc064d8458f8aa907b2f42d96ce6f4414"
+}

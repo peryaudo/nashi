@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/allowedUnits_default_abbreviated",
+  "records": [
+    {
+      "key": "s3725",
+      "kind": "value",
+      "value": "1h 2m 5s"
+    },
+    {
+      "key": "s90061",
+      "kind": "value",
+      "value": "1d 1h 1m 1s"
+    },
+    {
+      "key": "s40000000",
+      "kind": "value",
+      "value": "1y 3mo 1w 23h 6m 40s"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2651ce22ad98eabf06d94579b33a476d9181e7298c4475b2e642d12c5ff768b5"
+}

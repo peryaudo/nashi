@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/language_one_hour_ja_JP",
+  "records": [
+    {
+      "key": "s3600",
+      "kind": "value",
+      "value": "1時間"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3fef1fe4ff5504f636867651290e9e92ccc24f06ea38c171b7b11264560db3b4"
+}

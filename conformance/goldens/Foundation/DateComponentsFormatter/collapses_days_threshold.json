@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/collapses_days_threshold",
+  "records": [
+    {
+      "key": "flag",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "s86400",
+      "kind": "value",
+      "value": "24h"
+    },
+    {
+      "key": "s90000",
+      "kind": "value",
+      "value": "25h"
+    },
+    {
+      "key": "s129600",
+      "kind": "value",
+      "value": "1d 12h"
+    },
+    {
+      "key": "s172800",
+      "kind": "value",
+      "value": "2d"
+    },
+    {
+      "key": "s176400",
+      "kind": "value",
+      "value": "2d 1h"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9a286a681e37078b490d198c2fe9482eceaf4a5f47928d071335ce3edc702ac7"
+}

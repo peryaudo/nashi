@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/rounding_hour_only",
+  "records": [
+    {
+      "key": "s1799",
+      "kind": "value",
+      "value": "0h"
+    },
+    {
+      "key": "s1800",
+      "kind": "value",
+      "value": "0h"
+    },
+    {
+      "key": "s3599",
+      "kind": "value",
+      "value": "0h"
+    },
+    {
+      "key": "s5400",
+      "kind": "value",
+      "value": "1h"
+    },
+    {
+      "key": "s7199",
+      "kind": "value",
+      "value": "1h"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "799a6eb853de60b8cc2b84e895bfa792f8c1ef3b96caee89e03b32a4d7160bbf"
+}

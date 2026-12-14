@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/referenceDate_set_get_other",
+  "records": [
+    {
+      "key": "set",
+      "kind": "value",
+      "value": -86400.5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "638023f8edcd84add85d18c7851c86cc9fc844a9de7372c5c1852cc9ea60b937"
+}

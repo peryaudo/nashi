@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/zeroBehavior_getter_keeps_assigned",
+  "records": [
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "leadingTrailing",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "defaultDropAll",
+      "kind": "value",
+      "value": 15
+    },
+    {
+      "key": "pad",
+      "kind": "value",
+      "value": 65536
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "24c3be3a57c0ceaa58c686e3cec972a7e0f4ad760122a38b0d5756b17922da95"
+}

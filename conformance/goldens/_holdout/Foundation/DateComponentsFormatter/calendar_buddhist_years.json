@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/calendar_buddhist_years",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "2 years, 80 days"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1648dceb7b3bbd8313ae4498e4a273deadda33ccf62e86d13ce4bfc9592d8927"
+}

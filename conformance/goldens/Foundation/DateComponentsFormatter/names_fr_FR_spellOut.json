@@ -1,0 +1,218 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/names_fr_FR_spellOut",
+  "records": [
+    {
+      "key": "year_0",
+      "kind": "value",
+      "value": "zéro an"
+    },
+    {
+      "key": "year_1",
+      "kind": "value",
+      "value": "un an"
+    },
+    {
+      "key": "year_2",
+      "kind": "value",
+      "value": "deux ans"
+    },
+    {
+      "key": "year_5",
+      "kind": "value",
+      "value": "cinq ans"
+    },
+    {
+      "key": "year_21",
+      "kind": "value",
+      "value": "vingt-et-un ans"
+    },
+    {
+      "key": "year_1234",
+      "kind": "value",
+      "value": "mille deux cent trente-quatre ans"
+    },
+    {
+      "key": "month_0",
+      "kind": "value",
+      "value": "zéro mois"
+    },
+    {
+      "key": "month_1",
+      "kind": "value",
+      "value": "un mois"
+    },
+    {
+      "key": "month_2",
+      "kind": "value",
+      "value": "deux mois"
+    },
+    {
+      "key": "month_5",
+      "kind": "value",
+      "value": "cinq mois"
+    },
+    {
+      "key": "month_21",
+      "kind": "value",
+      "value": "vingt-et-un mois"
+    },
+    {
+      "key": "month_1234",
+      "kind": "value",
+      "value": "mille deux cent trente-quatre mois"
+    },
+    {
+      "key": "weekOfMonth_0",
+      "kind": "value",
+      "value": "zéro semaine"
+    },
+    {
+      "key": "weekOfMonth_1",
+      "kind": "value",
+      "value": "un semaine"
+    },
+    {
+      "key": "weekOfMonth_2",
+      "kind": "value",
+      "value": "deux semaines"
+    },
+    {
+      "key": "weekOfMonth_5",
+      "kind": "value",
+      "value": "cinq semaines"
+    },
+    {
+      "key": "weekOfMonth_21",
+      "kind": "value",
+      "value": "vingt-et-un semaines"
+    },
+    {
+      "key": "weekOfMonth_1234",
+      "kind": "value",
+      "value": "mille deux cent trente-quatre semaines"
+    },
+    {
+      "key": "day_0",
+      "kind": "value",
+      "value": "zéro jour"
+    },
+    {
+      "key": "day_1",
+      "kind": "value",
+      "value": "un jour"
+    },
+    {
+      "key": "day_2",
+      "kind": "value",
+      "value": "deux jours"
+    },
+    {
+      "key": "day_5",
+      "kind": "value",
+      "value": "cinq jours"
+    },
+    {
+      "key": "day_21",
+      "kind": "value",
+      "value": "vingt-et-un jours"
+    },
+    {
+      "key": "day_1234",
+      "kind": "value",
+      "value": "mille deux cent trente-quatre jours"
+    },
+    {
+      "key": "hour_0",
+      "kind": "value",
+      "value": "zéro heure"
+    },
+    {
+      "key": "hour_1",
+      "kind": "value",
+      "value": "un heure"
+    },
+    {
+      "key": "hour_2",
+      "kind": "value",
+      "value": "deux heures"
+    },
+    {
+      "key": "hour_5",
+      "kind": "value",
+      "value": "cinq heures"
+    },
+    {
+      "key": "hour_21",
+      "kind": "value",
+      "value": "vingt-et-un heures"
+    },
+    {
+      "key": "hour_1234",
+      "kind": "value",
+      "value": "mille deux cent trente-quatre heures"
+    },
+    {
+      "key": "minute_0",
+      "kind": "value",
+      "value": "zéro minute"
+    },
+    {
+      "key": "minute_1",
+      "kind": "value",
+      "value": "un minute"
+    },
+    {
+      "key": "minute_2",
+      "kind": "value",
+      "value": "deux minutes"
+    },
+    {
+      "key": "minute_5",
+      "kind": "value",
+      "value": "cinq minutes"
+    },
+    {
+      "key": "minute_21",
+      "kind": "value",
+      "value": "vingt-et-un minutes"
+    },
+    {
+      "key": "minute_1234",
+      "kind": "value",
+      "value": "mille deux cent trente-quatre minutes"
+    },
+    {
+      "key": "second_0",
+      "kind": "value",
+      "value": "zéro seconde"
+    },
+    {
+      "key": "second_1",
+      "kind": "value",
+      "value": "un seconde"
+    },
+    {
+      "key": "second_2",
+      "kind": "value",
+      "value": "deux secondes"
+    },
+    {
+      "key": "second_5",
+      "kind": "value",
+      "value": "cinq secondes"
+    },
+    {
+      "key": "second_21",
+      "kind": "value",
+      "value": "vingt-et-un secondes"
+    },
+    {
+      "key": "second_1234",
+      "kind": "value",
+      "value": "mille deux cent trente-quatre secondes"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "897a2d79e16c3a8417901e2a7fd22261434555c807f822c4954a0d7486e0d9ed"
+}

@@ -1,0 +1,88 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/zeroPattern_padDropAll_positional",
+  "records": [
+    {
+      "key": "p0000",
+      "kind": "value",
+      "value": "00"
+    },
+    {
+      "key": "p0001",
+      "kind": "value",
+      "value": "05"
+    },
+    {
+      "key": "p0010",
+      "kind": "value",
+      "value": "04"
+    },
+    {
+      "key": "p0011",
+      "kind": "value",
+      "value": "04:05"
+    },
+    {
+      "key": "p0100",
+      "kind": "value",
+      "value": "03"
+    },
+    {
+      "key": "p0101",
+      "kind": "value",
+      "value": "3h 5s"
+    },
+    {
+      "key": "p0110",
+      "kind": "value",
+      "value": "03:04"
+    },
+    {
+      "key": "p0111",
+      "kind": "value",
+      "value": "03:04:05"
+    },
+    {
+      "key": "p1000",
+      "kind": "value",
+      "value": "2d"
+    },
+    {
+      "key": "p1001",
+      "kind": "value",
+      "value": "2d 5s"
+    },
+    {
+      "key": "p1010",
+      "kind": "value",
+      "value": "2d 4m"
+    },
+    {
+      "key": "p1011",
+      "kind": "value",
+      "value": "2d 04:05"
+    },
+    {
+      "key": "p1100",
+      "kind": "value",
+      "value": "2d 3h"
+    },
+    {
+      "key": "p1101",
+      "kind": "value",
+      "value": "2d 3h 5s"
+    },
+    {
+      "key": "p1110",
+      "kind": "value",
+      "value": "2d 03:04"
+    },
+    {
+      "key": "p1111",
+      "kind": "value",
+      "value": "2d 03:04:05"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b8b62905ce52bb7e4e5791d20a378fb80d137f7cd8344024b1fe8448df181856"
+}

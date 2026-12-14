@@ -1,0 +1,218 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/names_en_US_POSIX_full",
+  "records": [
+    {
+      "key": "year_0",
+      "kind": "value",
+      "value": "0 years"
+    },
+    {
+      "key": "year_1",
+      "kind": "value",
+      "value": "1 year"
+    },
+    {
+      "key": "year_2",
+      "kind": "value",
+      "value": "2 years"
+    },
+    {
+      "key": "year_5",
+      "kind": "value",
+      "value": "5 years"
+    },
+    {
+      "key": "year_21",
+      "kind": "value",
+      "value": "21 years"
+    },
+    {
+      "key": "year_1234",
+      "kind": "value",
+      "value": "1234 years"
+    },
+    {
+      "key": "month_0",
+      "kind": "value",
+      "value": "0 months"
+    },
+    {
+      "key": "month_1",
+      "kind": "value",
+      "value": "1 month"
+    },
+    {
+      "key": "month_2",
+      "kind": "value",
+      "value": "2 months"
+    },
+    {
+      "key": "month_5",
+      "kind": "value",
+      "value": "5 months"
+    },
+    {
+      "key": "month_21",
+      "kind": "value",
+      "value": "21 months"
+    },
+    {
+      "key": "month_1234",
+      "kind": "value",
+      "value": "1234 months"
+    },
+    {
+      "key": "weekOfMonth_0",
+      "kind": "value",
+      "value": "0 weeks"
+    },
+    {
+      "key": "weekOfMonth_1",
+      "kind": "value",
+      "value": "1 week"
+    },
+    {
+      "key": "weekOfMonth_2",
+      "kind": "value",
+      "value": "2 weeks"
+    },
+    {
+      "key": "weekOfMonth_5",
+      "kind": "value",
+      "value": "5 weeks"
+    },
+    {
+      "key": "weekOfMonth_21",
+      "kind": "value",
+      "value": "21 weeks"
+    },
+    {
+      "key": "weekOfMonth_1234",
+      "kind": "value",
+      "value": "1234 weeks"
+    },
+    {
+      "key": "day_0",
+      "kind": "value",
+      "value": "0 days"
+    },
+    {
+      "key": "day_1",
+      "kind": "value",
+      "value": "1 day"
+    },
+    {
+      "key": "day_2",
+      "kind": "value",
+      "value": "2 days"
+    },
+    {
+      "key": "day_5",
+      "kind": "value",
+      "value": "5 days"
+    },
+    {
+      "key": "day_21",
+      "kind": "value",
+      "value": "21 days"
+    },
+    {
+      "key": "day_1234",
+      "kind": "value",
+      "value": "1234 days"
+    },
+    {
+      "key": "hour_0",
+      "kind": "value",
+      "value": "0 hours"
+    },
+    {
+      "key": "hour_1",
+      "kind": "value",
+      "value": "1 hour"
+    },
+    {
+      "key": "hour_2",
+      "kind": "value",
+      "value": "2 hours"
+    },
+    {
+      "key": "hour_5",
+      "kind": "value",
+      "value": "5 hours"
+    },
+    {
+      "key": "hour_21",
+      "kind": "value",
+      "value": "21 hours"
+    },
+    {
+      "key": "hour_1234",
+      "kind": "value",
+      "value": "1234 hours"
+    },
+    {
+      "key": "minute_0",
+      "kind": "value",
+      "value": "0 minutes"
+    },
+    {
+      "key": "minute_1",
+      "kind": "value",
+      "value": "1 minute"
+    },
+    {
+      "key": "minute_2",
+      "kind": "value",
+      "value": "2 minutes"
+    },
+    {
+      "key": "minute_5",
+      "kind": "value",
+      "value": "5 minutes"
+    },
+    {
+      "key": "minute_21",
+      "kind": "value",
+      "value": "21 minutes"
+    },
+    {
+      "key": "minute_1234",
+      "kind": "value",
+      "value": "1234 minutes"
+    },
+    {
+      "key": "second_0",
+      "kind": "value",
+      "value": "0 seconds"
+    },
+    {
+      "key": "second_1",
+      "kind": "value",
+      "value": "1 second"
+    },
+    {
+      "key": "second_2",
+      "kind": "value",
+      "value": "2 seconds"
+    },
+    {
+      "key": "second_5",
+      "kind": "value",
+      "value": "5 seconds"
+    },
+    {
+      "key": "second_21",
+      "kind": "value",
+      "value": "21 seconds"
+    },
+    {
+      "key": "second_1234",
+      "kind": "value",
+      "value": "1234 seconds"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ad6477bd8d7e1cb1fa478be7e5bb22ba33e7e12b00a1fe755eca9a941d97fa1c"
+}

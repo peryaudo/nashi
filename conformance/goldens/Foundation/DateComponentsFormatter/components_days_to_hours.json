@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/components_days_to_hours",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": "49h"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "84859c737d46761a54a4d96dc1255040d6b777caa109b1472fa945d8bd753f78"
+}

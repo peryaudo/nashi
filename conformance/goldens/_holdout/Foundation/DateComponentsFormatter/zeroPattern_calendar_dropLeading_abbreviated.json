@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/zeroPattern_calendar_dropLeading_abbreviated",
+  "records": [
+    {
+      "key": "p000",
+      "kind": "value",
+      "value": "0d"
+    },
+    {
+      "key": "p001",
+      "kind": "value",
+      "value": "6d"
+    },
+    {
+      "key": "p010",
+      "kind": "value",
+      "value": "4mo 0d"
+    },
+    {
+      "key": "p011",
+      "kind": "value",
+      "value": "4mo 6d"
+    },
+    {
+      "key": "p100",
+      "kind": "value",
+      "value": "3y 0mo 0d"
+    },
+    {
+      "key": "p101",
+      "kind": "value",
+      "value": "3y 0mo 6d"
+    },
+    {
+      "key": "p110",
+      "kind": "value",
+      "value": "3y 4mo 0d"
+    },
+    {
+      "key": "p111",
+      "kind": "value",
+      "value": "3y 4mo 6d"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "afd208abe741544d42da89f68207f15aa46323e76d68f3a99b1d1c314ca64e62"
+}

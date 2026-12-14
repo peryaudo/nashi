@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/collapses_positional",
+  "records": [
+    {
+      "key": "flag",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "s63",
+      "kind": "value",
+      "value": "63"
+    },
+    {
+      "key": "s119",
+      "kind": "value",
+      "value": "119"
+    },
+    {
+      "key": "s125",
+      "kind": "value",
+      "value": "2:05"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "843c42faa7eb3898d1276fa5e08951781576efc266658099e16fc7b086122bd3"
+}

@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/language_list_ja_JP",
+  "records": [
+    {
+      "key": "positional",
+      "kind": "value",
+      "value": "2日 3:04:05"
+    },
+    {
+      "key": "abbreviated",
+      "kind": "value",
+      "value": "2日3時間4分5秒"
+    },
+    {
+      "key": "short",
+      "kind": "value",
+      "value": "2日 3時間 4分 5秒"
+    },
+    {
+      "key": "full",
+      "kind": "value",
+      "value": "2日 3時間 4分 5秒"
+    },
+    {
+      "key": "spellOut",
+      "kind": "value",
+      "value": "二日 三時間 四分 五秒"
+    },
+    {
+      "key": "brief",
+      "kind": "value",
+      "value": "2日3時間4分5秒"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4e9a21a5047bf3c1742dba42bd12ee587e84dcf92de2cbc2d7b2d64d37028a16"
+}

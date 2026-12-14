@@ -1,0 +1,113 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/phraseNames_de_DE_full",
+  "records": [
+    {
+      "key": "year_approximation",
+      "kind": "value",
+      "value": "About 5 Jahre"
+    },
+    {
+      "key": "year_remaining",
+      "kind": "value",
+      "value": "5 Jahre remaining"
+    },
+    {
+      "key": "year_both",
+      "kind": "value",
+      "value": "About 5 Jahre remaining"
+    },
+    {
+      "key": "month_approximation",
+      "kind": "value",
+      "value": "About 5 Monate"
+    },
+    {
+      "key": "month_remaining",
+      "kind": "value",
+      "value": "5 Monate remaining"
+    },
+    {
+      "key": "month_both",
+      "kind": "value",
+      "value": "About 5 Monate remaining"
+    },
+    {
+      "key": "weekOfMonth_approximation",
+      "kind": "value",
+      "value": "About 5 Wochen"
+    },
+    {
+      "key": "weekOfMonth_remaining",
+      "kind": "value",
+      "value": "5 Wochen remaining"
+    },
+    {
+      "key": "weekOfMonth_both",
+      "kind": "value",
+      "value": "About 5 Wochen remaining"
+    },
+    {
+      "key": "day_approximation",
+      "kind": "value",
+      "value": "About 5 Tage"
+    },
+    {
+      "key": "day_remaining",
+      "kind": "value",
+      "value": "5 Tage remaining"
+    },
+    {
+      "key": "day_both",
+      "kind": "value",
+      "value": "About 5 Tage remaining"
+    },
+    {
+      "key": "hour_approximation",
+      "kind": "value",
+      "value": "About 5 Stunden"
+    },
+    {
+      "key": "hour_remaining",
+      "kind": "value",
+      "value": "5 Stunden remaining"
+    },
+    {
+      "key": "hour_both",
+      "kind": "value",
+      "value": "About 5 Stunden remaining"
+    },
+    {
+      "key": "minute_approximation",
+      "kind": "value",
+      "value": "About 5 Minuten"
+    },
+    {
+      "key": "minute_remaining",
+      "kind": "value",
+      "value": "5 Minuten remaining"
+    },
+    {
+      "key": "minute_both",
+      "kind": "value",
+      "value": "About 5 Minuten remaining"
+    },
+    {
+      "key": "second_approximation",
+      "kind": "value",
+      "value": "About 5 Sekunden"
+    },
+    {
+      "key": "second_remaining",
+      "kind": "value",
+      "value": "5 Sekunden remaining"
+    },
+    {
+      "key": "second_both",
+      "kind": "value",
+      "value": "About 5 Sekunden remaining"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a46511d30c1d14b372ebf19f843af72eae983c9de0d9300f98c8c0e1bb16a0c8"
+}

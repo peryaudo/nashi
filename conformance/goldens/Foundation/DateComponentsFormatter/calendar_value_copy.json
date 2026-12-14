@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/calendar_value_copy",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "1 hour"
+    },
+    {
+      "key": "locale",
+      "kind": "value",
+      "value": "en_US"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3b5a8490df16ae6d7ad2006153432c29d632b10b8c85e570e40aaa70ff310386"
+}

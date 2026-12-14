@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/calendar_nil_full_text",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "1 hour, 2 minutes"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8883ebe07bd684b400a4129884b9731446f20863a097f39d8f008d7e5a2f6ffa"
+}

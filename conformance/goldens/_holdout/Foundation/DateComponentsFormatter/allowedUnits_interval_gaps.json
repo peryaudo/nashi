@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/allowedUnits_interval_gaps",
+  "records": [
+    {
+      "key": "s93784",
+      "kind": "value",
+      "value": "1 day, 123 min"
+    },
+    {
+      "key": "yearHour",
+      "kind": "value",
+      "value": "1 yr, 2,351 hr"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ebea60c92f5795572c39386ad4760b4f4668437fe611a4ff953a91055624e57b"
+}

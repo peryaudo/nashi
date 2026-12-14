@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/unitsStyle_init_rawValue_round_trip",
+  "records": [
+    {
+      "key": "roundTrip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "distinct",
+      "kind": "value",
+      "value": 6
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a4d01816191a0eb164d8ac7e5b44940f6d2474b215262e426de93f89a737832f"
+}

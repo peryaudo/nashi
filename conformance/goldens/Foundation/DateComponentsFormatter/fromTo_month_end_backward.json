@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/fromTo_month_end_backward",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "-1mo 1d"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "65e9d3a8fb7127917d465a4f23d2799360a50b0d8ca67bb3079e059fc3a94db2"
+}

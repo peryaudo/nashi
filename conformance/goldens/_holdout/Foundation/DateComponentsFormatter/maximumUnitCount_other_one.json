@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/maximumUnitCount_other_one",
+  "records": [
+    {
+      "key": "s129599",
+      "kind": "value",
+      "value": "1d"
+    },
+    {
+      "key": "s129600",
+      "kind": "value",
+      "value": "2d"
+    },
+    {
+      "key": "s216000",
+      "kind": "value",
+      "value": "3d"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "059d41b2cd8afdb1fb8baf9c0ce2cdaa10f2dcce71be919c8c0bffc98ead9b75"
+}

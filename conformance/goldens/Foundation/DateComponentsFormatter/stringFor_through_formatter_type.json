@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/stringFor_through_formatter_type",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "1h 2m"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "13a467ee2e60a384b8e60336f0c47235ad921a7f6885d9433453574dbbe8c62e"
+}

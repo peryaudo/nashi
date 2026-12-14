@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/string_time_interval_page_example",
+  "records": [
+    {
+      "key": "s300",
+      "kind": "value",
+      "value": "About 5 minutes remaining"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "431ff506fa179e7e6e154e8e36e0e85d1d516c53d5b4f5ce2d46200d1e6d8986"
+}

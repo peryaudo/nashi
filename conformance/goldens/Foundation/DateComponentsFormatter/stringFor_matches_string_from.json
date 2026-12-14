@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/stringFor_matches_string_from",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "1 day, 2 hours, 3 minutes"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "89b417508a918291052f0e55e2b6c7a71823d857320f02002e5ed95ad774a266"
+}

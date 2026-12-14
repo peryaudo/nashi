@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/fromTo_month_end_other",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "1 month"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6cc6c521eac337fd17dce4687db97cb33e62b4cbb06de6487494f27a3cb6ce0c"
+}

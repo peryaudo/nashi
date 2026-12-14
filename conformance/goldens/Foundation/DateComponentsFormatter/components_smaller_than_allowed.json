@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/components_smaller_than_allowed",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": "1h"
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": "0h"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "214a4a4500466efa064bc88aeb2e52d197030586c49cfd20c90f5488501967df"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/fractional_minute_on",
+  "records": [
+    {
+      "key": "flag",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "s75",
+      "kind": "value",
+      "value": "1m"
+    },
+    {
+      "key": "s80",
+      "kind": "value",
+      "value": "1m"
+    },
+    {
+      "key": "s3",
+      "kind": "value",
+      "value": "0m"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0927d97a0005b460086830c32718b2110436a0857804fa59c2eb8070b271dda2"
+}

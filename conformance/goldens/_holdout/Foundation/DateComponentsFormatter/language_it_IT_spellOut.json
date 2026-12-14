@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/language_it_IT_spellOut",
+  "records": [
+    {
+      "key": "s3660",
+      "kind": "value",
+      "value": "uno ora e uno minuto"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "714d23b32aec420aef9991af4151204e7351e46c9cd0ed419a9ead35d78a65dd"
+}

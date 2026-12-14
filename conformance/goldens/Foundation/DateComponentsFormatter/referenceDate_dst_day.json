@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/referenceDate_dst_day",
+  "records": [
+    {
+      "key": "s82800",
+      "kind": "value",
+      "value": "1d"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e8b7ab7bd9873187cee50f98f478ff9e6b9bde9fa5c2e40ae5dee9b44d7bf58d"
+}

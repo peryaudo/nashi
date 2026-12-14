@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/allowedUnits_interval_second_large",
+  "records": [
+    {
+      "key": "s1234567",
+      "kind": "value",
+      "value": "1,234,567 seconds"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a7faa4f211c67cd7dd7e4b3cd2aa74373070033cfa29630b5375793e2d9aa460"
+}

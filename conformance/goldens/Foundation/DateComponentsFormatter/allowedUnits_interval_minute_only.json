@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/allowedUnits_interval_minute_only",
+  "records": [
+    {
+      "key": "s7200",
+      "kind": "value",
+      "value": "120m"
+    },
+    {
+      "key": "s1",
+      "kind": "value",
+      "value": "0m"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9275205a7bba9b4cc68441c6e079492c7b94895ce7a7d46597c17b7b917ebb41"
+}

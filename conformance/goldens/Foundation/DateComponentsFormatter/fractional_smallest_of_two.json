@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/fractional_smallest_of_two",
+  "records": [
+    {
+      "key": "flag",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "s5430",
+      "kind": "value",
+      "value": "1h 30m"
+    },
+    {
+      "key": "s5400",
+      "kind": "value",
+      "value": "1h 30m"
+    },
+    {
+      "key": "s3601",
+      "kind": "value",
+      "value": "1h"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "44f9f2785db2536ed989cc4c312cf24e2f1e61cefa319c679d3c31ce7c4fbfbd"
+}

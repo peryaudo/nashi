@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/spellOut_french_numbers",
+  "records": [
+    {
+      "key": "s1260",
+      "kind": "value",
+      "value": "vingt-et-un minutes"
+    },
+    {
+      "key": "s4860",
+      "kind": "value",
+      "value": "quatre-vingt-un minutes"
+    },
+    {
+      "key": "s5460",
+      "kind": "value",
+      "value": "quatre-vingt-onze minutes"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "01dafdfbf60742621cc970dfce57084d6663c6e2961f1fd395f7cedd291aa041"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/phrases_components",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": "About 1 hour, 1 minute remaining"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6024948e22236df0a698674303bc0214874eba8d576be76544f1c35a3ce5d1ec"
+}

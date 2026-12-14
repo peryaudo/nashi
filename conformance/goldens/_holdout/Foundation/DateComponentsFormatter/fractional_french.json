@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/fractional_french",
+  "records": [
+    {
+      "key": "flag",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "s90",
+      "kind": "value",
+      "value": "1 minute"
+    },
+    {
+      "key": "s130",
+      "kind": "value",
+      "value": "2 minutes"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2cd49a30cab7078e272c380c61d7f1c5c602e7ce0bf1ca6cfaa9099b0fb8693c"
+}

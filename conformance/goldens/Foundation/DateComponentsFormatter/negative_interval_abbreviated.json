@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/negative_interval_abbreviated",
+  "records": [
+    {
+      "key": "sneg70",
+      "kind": "value",
+      "value": "-1m 10s"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c228c19d5f0ba93d0b3e84b579de8e873d2fa1b7ae9b4131f36bec87225b97fc"
+}

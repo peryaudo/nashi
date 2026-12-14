@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/collapses_three_units",
+  "records": [
+    {
+      "key": "flag",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "s63",
+      "kind": "value",
+      "value": "63s"
+    },
+    {
+      "key": "s3600",
+      "kind": "value",
+      "value": "60m"
+    },
+    {
+      "key": "s3663",
+      "kind": "value",
+      "value": "61m 3s"
+    },
+    {
+      "key": "s7263",
+      "kind": "value",
+      "value": "2h 1m 3s"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f0f8bb648d448c6662131217be77d96de385d2271519d45007f6ac84f2f324ae"
+}

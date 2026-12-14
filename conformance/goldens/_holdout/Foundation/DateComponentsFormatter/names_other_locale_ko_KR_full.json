@@ -1,0 +1,113 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/names_other_locale_ko_KR_full",
+  "records": [
+    {
+      "key": "year_1",
+      "kind": "value",
+      "value": "1년"
+    },
+    {
+      "key": "year_2",
+      "kind": "value",
+      "value": "2년"
+    },
+    {
+      "key": "year_5",
+      "kind": "value",
+      "value": "5년"
+    },
+    {
+      "key": "month_1",
+      "kind": "value",
+      "value": "1개월"
+    },
+    {
+      "key": "month_2",
+      "kind": "value",
+      "value": "2개월"
+    },
+    {
+      "key": "month_5",
+      "kind": "value",
+      "value": "5개월"
+    },
+    {
+      "key": "weekOfMonth_1",
+      "kind": "value",
+      "value": "1주"
+    },
+    {
+      "key": "weekOfMonth_2",
+      "kind": "value",
+      "value": "2주"
+    },
+    {
+      "key": "weekOfMonth_5",
+      "kind": "value",
+      "value": "5주"
+    },
+    {
+      "key": "day_1",
+      "kind": "value",
+      "value": "1일"
+    },
+    {
+      "key": "day_2",
+      "kind": "value",
+      "value": "2일"
+    },
+    {
+      "key": "day_5",
+      "kind": "value",
+      "value": "5일"
+    },
+    {
+      "key": "hour_1",
+      "kind": "value",
+      "value": "1시간"
+    },
+    {
+      "key": "hour_2",
+      "kind": "value",
+      "value": "2시간"
+    },
+    {
+      "key": "hour_5",
+      "kind": "value",
+      "value": "5시간"
+    },
+    {
+      "key": "minute_1",
+      "kind": "value",
+      "value": "1분"
+    },
+    {
+      "key": "minute_2",
+      "kind": "value",
+      "value": "2분"
+    },
+    {
+      "key": "minute_5",
+      "kind": "value",
+      "value": "5분"
+    },
+    {
+      "key": "second_1",
+      "kind": "value",
+      "value": "1초"
+    },
+    {
+      "key": "second_2",
+      "kind": "value",
+      "value": "2초"
+    },
+    {
+      "key": "second_5",
+      "kind": "value",
+      "value": "5초"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b96b11e14c0adc6c54aa4c36b53edcec50c1f0a8b6768de55e36dc18b03d25a"
+}

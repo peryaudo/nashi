@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/language_arabic_positional",
+  "records": [
+    {
+      "key": "s3725",
+      "kind": "value",
+      "value": "١:٠٢:٠٥"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "db6c068eff62af39971448ec2663908907154e59b39a4732fdb0758c6c57833c"
+}

@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/zeroPattern_pad_spellOut",
+  "records": [
+    {
+      "key": "p000",
+      "kind": "value",
+      "value": "zero hours, zero minutes, zero seconds"
+    },
+    {
+      "key": "p001",
+      "kind": "value",
+      "value": "zero hours, zero minutes, three seconds"
+    },
+    {
+      "key": "p010",
+      "kind": "value",
+      "value": "zero hours, two minutes, zero seconds"
+    },
+    {
+      "key": "p011",
+      "kind": "value",
+      "value": "zero hours, two minutes, three seconds"
+    },
+    {
+      "key": "p100",
+      "kind": "value",
+      "value": "one hour, zero minutes, zero seconds"
+    },
+    {
+      "key": "p101",
+      "kind": "value",
+      "value": "one hour, zero minutes, three seconds"
+    },
+    {
+      "key": "p110",
+      "kind": "value",
+      "value": "one hour, two minutes, zero seconds"
+    },
+    {
+      "key": "p111",
+      "kind": "value",
+      "value": "one hour, two minutes, three seconds"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "68d1b638a845a18f777d133ef25cd6cc5765ae7ba8779789c7d9e2a2b1d73474"
+}

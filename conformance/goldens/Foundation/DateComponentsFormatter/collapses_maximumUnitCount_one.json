@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/collapses_maximumUnitCount_one",
+  "records": [
+    {
+      "key": "flag",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "s63",
+      "kind": "value",
+      "value": "63s"
+    },
+    {
+      "key": "s119",
+      "kind": "value",
+      "value": "119s"
+    },
+    {
+      "key": "s125",
+      "kind": "value",
+      "value": "2m"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fc37d7071e90f2e1d5597b3058a40c6a1ccdb84ccd6760c6b8c3382736add3c4"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/stringFor_swift_components_other",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "2:00:08"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eb21901927f0807b906fe7a3f09d158de7958c498e25b764c31fdaf15ce36f85"
+}

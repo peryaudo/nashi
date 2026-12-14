@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/getObjectValue_nil_pointers",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "310e45831c302fa10314c2efd188b922b8438d8c3045e7d65b9a702e95e1b6e9"
+}

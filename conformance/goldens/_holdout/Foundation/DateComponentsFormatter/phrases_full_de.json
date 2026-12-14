@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/phrases_full_de",
+  "records": [
+    {
+      "key": "approximation",
+      "kind": "value",
+      "value": "About 3 Stunden"
+    },
+    {
+      "key": "remaining",
+      "kind": "value",
+      "value": "3 Stunden remaining"
+    },
+    {
+      "key": "both",
+      "kind": "value",
+      "value": "About 3 Stunden remaining"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "61198c76554e2e0b75f2de31fc13648b2aa5ff75d14a30ec19f446c23a58646d"
+}

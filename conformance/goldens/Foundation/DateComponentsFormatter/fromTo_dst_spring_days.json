@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/fromTo_dst_spring_days",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "1d"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f918b0bb986db1b9f6f2efd09cbd67a0c660f22fece8e3e4b44840f174171c01"
+}

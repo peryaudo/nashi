@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/referenceDate_leap_year",
+  "records": [
+    {
+      "key": "s31536000",
+      "kind": "value",
+      "value": "365d"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eb17124fe3f8721785b31893f82edaa9b4d2300bff218084d2a811e91b83b90d"
+}

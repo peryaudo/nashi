@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/collapses_hours_threshold",
+  "records": [
+    {
+      "key": "flag",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "s3600",
+      "kind": "value",
+      "value": "60m"
+    },
+    {
+      "key": "s3660",
+      "kind": "value",
+      "value": "61m"
+    },
+    {
+      "key": "s5400",
+      "kind": "value",
+      "value": "1h 30m"
+    },
+    {
+      "key": "s7140",
+      "kind": "value",
+      "value": "119m"
+    },
+    {
+      "key": "s7200",
+      "kind": "value",
+      "value": "2h"
+    },
+    {
+      "key": "s7260",
+      "kind": "value",
+      "value": "2h 1m"
+    },
+    {
+      "key": "s36000",
+      "kind": "value",
+      "value": "10h"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "348bee4fdb91d75f33a5d3e14dbaab6a8f09b583d5a37d46699f98ffbd63df3e"
+}

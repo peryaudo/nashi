@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/language_one_hour_de_DE",
+  "records": [
+    {
+      "key": "s3600",
+      "kind": "value",
+      "value": "1 Stunde"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ba84e98dcd749c3d2c1148868efa5e0797819486a4184a627350de81599f79c4"
+}

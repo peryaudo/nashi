@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/rounding_other_minutes",
+  "records": [
+    {
+      "key": "s7170",
+      "kind": "value",
+      "value": "1h 59m"
+    },
+    {
+      "key": "s7199_5",
+      "kind": "value",
+      "value": "1h 59m"
+    },
+    {
+      "key": "s86370",
+      "kind": "value",
+      "value": "23h 59m"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0ba8c53f0c548f10585b8374b5f82414b8d76a0b5a7526ad99df7b238e499cf5"
+}

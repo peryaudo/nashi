@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/allowedUnits_interval_year_only",
+  "records": [
+    {
+      "key": "s100000000",
+      "kind": "value",
+      "value": "3y"
+    },
+    {
+      "key": "s1",
+      "kind": "value",
+      "value": "0y"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "32d4cd4a51076eb74dfd489089fbe0d4887735dad30e629c2ba6964a3d994934"
+}

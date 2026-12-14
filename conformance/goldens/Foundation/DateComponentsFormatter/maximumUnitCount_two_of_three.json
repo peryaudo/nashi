@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/maximumUnitCount_two_of_three",
+  "records": [
+    {
+      "key": "s3629",
+      "kind": "value",
+      "value": "1h 29s"
+    },
+    {
+      "key": "s3690",
+      "kind": "value",
+      "value": "1h 2m"
+    },
+    {
+      "key": "s7199",
+      "kind": "value",
+      "value": "2h"
+    },
+    {
+      "key": "s3725",
+      "kind": "value",
+      "value": "1h 2m"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1d962f2c69c35257fab8bf816f6dd4b4b969cdf0460ffeb7d0201cb642d15341"
+}

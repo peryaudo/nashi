@@ -1,0 +1,128 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/localizedString_year_month",
+  "records": [
+    {
+      "key": "positional_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "positional_matchesDefault",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "positional_matchesAllUnits",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "positional_matchesClockUnits",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "abbreviated_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "abbreviated_matchesDefault",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "abbreviated_matchesAllUnits",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "abbreviated_matchesClockUnits",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "short_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "short_matchesDefault",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "short_matchesAllUnits",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "short_matchesClockUnits",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "full_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "full_matchesDefault",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "full_matchesAllUnits",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "full_matchesClockUnits",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "spellOut_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "spellOut_matchesDefault",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "spellOut_matchesAllUnits",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "spellOut_matchesClockUnits",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "brief_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "brief_matchesDefault",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "brief_matchesAllUnits",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "brief_matchesClockUnits",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1f130b33659e7659c73d1c41adba741f1c6aa86d921161d6049f5d31d4d70534"
+}

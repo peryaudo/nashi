@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/maximumUnitCount_one_days",
+  "records": [
+    {
+      "key": "s90061",
+      "kind": "value",
+      "value": "1d"
+    },
+    {
+      "key": "s129600",
+      "kind": "value",
+      "value": "2d"
+    },
+    {
+      "key": "s172799",
+      "kind": "value",
+      "value": "2d"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1cfef89f04be3b6a71eee279ca415e88e07cbfec6f5a04d875ff4d0a8b514652"
+}

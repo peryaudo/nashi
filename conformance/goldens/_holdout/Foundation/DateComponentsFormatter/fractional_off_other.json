@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/fractional_off_other",
+  "records": [
+    {
+      "key": "flag",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "s129600",
+      "kind": "value",
+      "value": "1 day"
+    },
+    {
+      "key": "s100000",
+      "kind": "value",
+      "value": "1 day"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "46fb31ede1dc55e089f0e4cd1b47e53f566d6543d2d0c173da4f8613604b6fbe"
+}

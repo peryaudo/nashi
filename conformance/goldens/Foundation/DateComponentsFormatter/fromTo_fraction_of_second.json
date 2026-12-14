@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/fromTo_fraction_of_second",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "1m 9s"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "43c9b310ca5252d62f06ab3615cbce164f213e002f9178310363e0eb8d38c8ef"
+}

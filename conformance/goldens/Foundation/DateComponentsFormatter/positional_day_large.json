@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/positional_day_large",
+  "records": [
+    {
+      "key": "s2678400",
+      "kind": "value",
+      "value": "31d 0:00:00"
+    },
+    {
+      "key": "s34560000",
+      "kind": "value",
+      "value": "400d 0:00:00"
+    },
+    {
+      "key": "s1000000000",
+      "kind": "value",
+      "value": "11,574d 1:46:40"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8dd753753915a56687fe3e6181ec2acfc98a8477197df709332936167335c4a6"
+}

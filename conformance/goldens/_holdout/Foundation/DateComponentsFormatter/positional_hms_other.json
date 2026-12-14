@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/positional_hms_other",
+  "records": [
+    {
+      "key": "s45296",
+      "kind": "value",
+      "value": "12:34:56"
+    },
+    {
+      "key": "s61",
+      "kind": "value",
+      "value": "1:01"
+    },
+    {
+      "key": "s9",
+      "kind": "value",
+      "value": "9"
+    },
+    {
+      "key": "s86399",
+      "kind": "value",
+      "value": "23:59:59"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3c5d1fdecc1fcd236d4f872cb0a6e4094bb690d11d4a0bce0f7a7da6bf95b372"
+}

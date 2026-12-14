@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/zeroBehavior_getter_other",
+  "records": [
+    {
+      "key": "middlePad",
+      "kind": "value",
+      "value": 65540
+    },
+    {
+      "key": "unnamed",
+      "kind": "value",
+      "value": 1048576
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7dc66e8608f501f07cb0110753d272792b26a8335b53e30ac8199f4a7791c60d"
+}

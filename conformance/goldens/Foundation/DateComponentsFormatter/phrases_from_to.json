@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/phrases_from_to",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": "About 2 days"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1508c4747d7931ddcccdb4e4cef14f84ea3a0491ff2d66e73fbe4bf4ed7f3431"
+}

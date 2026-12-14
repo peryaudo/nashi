@@ -1,0 +1,128 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/localizedString_empty_components",
+  "records": [
+    {
+      "key": "positional_isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "positional_matchesDefault",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "positional_matchesAllUnits",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "positional_matchesClockUnits",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "abbreviated_isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "abbreviated_matchesDefault",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "abbreviated_matchesAllUnits",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "abbreviated_matchesClockUnits",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "short_isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "short_matchesDefault",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "short_matchesAllUnits",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "short_matchesClockUnits",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "full_isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "full_matchesDefault",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "full_matchesAllUnits",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "full_matchesClockUnits",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "spellOut_isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "spellOut_matchesDefault",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "spellOut_matchesAllUnits",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "spellOut_matchesClockUnits",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "brief_isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "brief_matchesDefault",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "brief_matchesAllUnits",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "brief_matchesClockUnits",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5618febf52b66d5f4ca96c9552803d4f07ef235a44164aaad10ca01e94efcbf0"
+}

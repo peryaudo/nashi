@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/zeroBehavior_init_rawValue_other",
+  "records": [
+    {
+      "key": "high",
+      "kind": "value",
+      "value": 1099511627776
+    },
+    {
+      "key": "five",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "fiveContainsLeading",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "intersection",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "subtracting",
+      "kind": "value",
+      "value": 6
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "acf141cb2ad5e259d5f72fedbadd6d59faf5f1623e217fe10f0d8f78f13162bd"
+}

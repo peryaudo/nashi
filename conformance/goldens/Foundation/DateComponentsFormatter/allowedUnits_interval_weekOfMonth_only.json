@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/allowedUnits_interval_weekOfMonth_only",
+  "records": [
+    {
+      "key": "s2000000",
+      "kind": "value",
+      "value": "3w"
+    },
+    {
+      "key": "s1",
+      "kind": "value",
+      "value": "0w"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "463289785fa114ed41c9be999afaa6074faccb096a702c43d3fe89a814c8c4ac"
+}

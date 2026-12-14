@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/copy_change_is_independent",
+  "records": [
+    {
+      "key": "original",
+      "kind": "value",
+      "value": "1 hour, 1 minute"
+    },
+    {
+      "key": "copy",
+      "kind": "value",
+      "value": "1h 1m"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "32a4155d3ed21cc70de71cc240619cd9281b977be7c33a69eba814d32b70d278"
+}

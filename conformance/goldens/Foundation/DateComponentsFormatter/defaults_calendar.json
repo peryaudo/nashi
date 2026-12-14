@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/defaults_calendar",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isAutoupdatingCurrent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "localeIsCurrent",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8e8eb65084ce0c3856f5249e34d0b56f07bd0ef91a32c9b696872d4d94d258e3"
+}

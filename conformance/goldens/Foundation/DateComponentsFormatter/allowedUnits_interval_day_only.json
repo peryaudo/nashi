@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/allowedUnits_interval_day_only",
+  "records": [
+    {
+      "key": "s500000",
+      "kind": "value",
+      "value": "5d"
+    },
+    {
+      "key": "s1",
+      "kind": "value",
+      "value": "0d"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "df660c618cd20aa088b4823efc37d2c7bd7a8b4fd480dfb5f09031578bb50da0"
+}

@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/copy_keeps_other_properties",
+  "records": [
+    {
+      "key": "distinct",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unitsStyle",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "allowedUnits",
+      "kind": "value",
+      "value": 132
+    },
+    {
+      "key": "zeroBehavior",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "maximumUnitCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "fractional",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "collapses",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "approximation",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "remaining",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "referenceDate",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "context",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "calendarLocale",
+      "kind": "value",
+      "value": "de_DE"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e7aca7c2179e33839bd42b7803e943fa4e52808306f0d31af9c1a81cc851c3f9"
+}

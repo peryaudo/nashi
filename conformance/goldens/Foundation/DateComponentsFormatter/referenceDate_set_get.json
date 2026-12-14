@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/referenceDate_set_get",
+  "records": [
+    {
+      "key": "set",
+      "kind": "value",
+      "value": 12345.0
+    },
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterNil",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aa6582291843874ca5e7b258c53d04d94fbd61886ea4b5aac56ac885ce0e0516"
+}

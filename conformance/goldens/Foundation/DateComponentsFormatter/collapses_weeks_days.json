@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/collapses_weeks_days",
+  "records": [
+    {
+      "key": "flag",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "s604800",
+      "kind": "value",
+      "value": "1 week"
+    },
+    {
+      "key": "s777600",
+      "kind": "value",
+      "value": "1 week, 2 days"
+    },
+    {
+      "key": "s1382400",
+      "kind": "value",
+      "value": "2 weeks, 2 days"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1065d9f00c580c382e1d2e7e2aa7d12f8cae16a966a9ea8c741e7dab32a1c8ee"
+}

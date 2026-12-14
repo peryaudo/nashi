@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/allowedUnits_interval_second_only",
+  "records": [
+    {
+      "key": "s3725",
+      "kind": "value",
+      "value": "3,725s"
+    },
+    {
+      "key": "s1",
+      "kind": "value",
+      "value": "1s"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3a25a17cc123c9be59a902c5de5da4b207dc5abb1eaac664fe68a585c9b8c1d6"
+}

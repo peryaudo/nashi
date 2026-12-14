@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/week_month_other",
+  "records": [
+    {
+      "key": "s6000000",
+      "kind": "value",
+      "value": "2 months, 1 week"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ffbbb420cac49a97c9e32d76ff5dd712f74ebac20ed974203d3fc7d1d13e82df"
+}

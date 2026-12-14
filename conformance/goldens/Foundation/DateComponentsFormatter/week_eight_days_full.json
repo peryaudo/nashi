@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/week_eight_days_full",
+  "records": [
+    {
+      "key": "s691200",
+      "kind": "value",
+      "value": "1 week, 1 day"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "26e817f96caf1dd6ef3c6a4fbbde1a9bd76c45e971e4731867569723d676cc09"
+}

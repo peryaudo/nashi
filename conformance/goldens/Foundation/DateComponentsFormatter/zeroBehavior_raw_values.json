@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/zeroBehavior_raw_values",
+  "records": [
+    {
+      "key": "default",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "dropLeading",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "dropMiddle",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "dropTrailing",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "dropAll",
+      "kind": "value",
+      "value": 14
+    },
+    {
+      "key": "pad",
+      "kind": "value",
+      "value": 65536
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "696dfafd751eff5945a0d24f05fd370474f9c322a1965bc6a5f0c5cff1828a6d"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/spellOut_large_hours",
+  "records": [
+    {
+      "key": "s1234567",
+      "kind": "value",
+      "value": "three hundred forty-two hours, fifty-six minutes, seven seconds"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "729d5637c82cc2025f699534b2ab77ecdedc3e320f018943e3e54758a6062b9a"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/maximumUnitCount_other_edges",
+  "records": [
+    {
+      "key": "getter",
+      "kind": "value",
+      "value": -100
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "2h 1m"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e77ae3ed755f6d7c3d9f2179ef78139c3ca7d36c2eacabab9d6fb37bbca0b331"
+}

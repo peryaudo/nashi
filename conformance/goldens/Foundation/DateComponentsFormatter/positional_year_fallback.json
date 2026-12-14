@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/positional_year_fallback",
+  "records": [
+    {
+      "key": "s2678400",
+      "kind": "value",
+      "value": "1mo 0w 0d 0:00:00"
+    },
+    {
+      "key": "s34560000",
+      "kind": "value",
+      "value": "1y 1mo 0w 4d 0:00:00"
+    },
+    {
+      "key": "s1000000000",
+      "kind": "value",
+      "value": "31y 8mo 1w 1d 1:46:40"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a3fa947f934e3e233d6ddc2261ea20effb298ce56e979a4e89bee12164624751"
+}

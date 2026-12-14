@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/settings_reused_after_change",
+  "records": [
+    {
+      "key": "first3660",
+      "kind": "value",
+      "value": "1 hour, 1 minute"
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": "1 hr, 1 min"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c78a85ae628a55ae44904476a44237e825d7cb7ed960e35ce422b380513e91c2"
+}

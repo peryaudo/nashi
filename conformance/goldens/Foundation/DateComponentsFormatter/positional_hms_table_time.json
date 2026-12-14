@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/positional_hms_table_time",
+  "records": [
+    {
+      "key": "s34890",
+      "kind": "value",
+      "value": "9:41:30"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "90509857168d3439893cfe86bf6cf40475eb7568b57b39f66f7dfdff5bd9aabb"
+}

@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/zeroPattern_hms_dropTrailing_positional",
+  "records": [
+    {
+      "key": "p000",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "p001",
+      "kind": "value",
+      "value": "0:00:09"
+    },
+    {
+      "key": "p010",
+      "kind": "value",
+      "value": "0:07"
+    },
+    {
+      "key": "p011",
+      "kind": "value",
+      "value": "0:07:09"
+    },
+    {
+      "key": "p100",
+      "kind": "value",
+      "value": "11"
+    },
+    {
+      "key": "p101",
+      "kind": "value",
+      "value": "11:00:09"
+    },
+    {
+      "key": "p110",
+      "kind": "value",
+      "value": "11:07"
+    },
+    {
+      "key": "p111",
+      "kind": "value",
+      "value": "11:07:09"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5995096d0e7fac866d272e297a014cff371ceaa4bcc4ce4ecbf42e9a17e946e7"
+}

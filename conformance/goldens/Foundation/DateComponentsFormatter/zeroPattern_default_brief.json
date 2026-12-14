@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/zeroPattern_default_brief",
+  "records": [
+    {
+      "key": "p000",
+      "kind": "value",
+      "value": "0sec"
+    },
+    {
+      "key": "p001",
+      "kind": "value",
+      "value": "3sec"
+    },
+    {
+      "key": "p010",
+      "kind": "value",
+      "value": "2min"
+    },
+    {
+      "key": "p011",
+      "kind": "value",
+      "value": "2min 3sec"
+    },
+    {
+      "key": "p100",
+      "kind": "value",
+      "value": "1hr"
+    },
+    {
+      "key": "p101",
+      "kind": "value",
+      "value": "1hr 3sec"
+    },
+    {
+      "key": "p110",
+      "kind": "value",
+      "value": "1hr 2min"
+    },
+    {
+      "key": "p111",
+      "kind": "value",
+      "value": "1hr 2min 3sec"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "43e1c351c7f791940e1223e228cbd4c98f8dbef864b02e1bac0d978f64982cb2"
+}

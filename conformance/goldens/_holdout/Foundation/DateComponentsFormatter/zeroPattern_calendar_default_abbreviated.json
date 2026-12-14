@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/zeroPattern_calendar_default_abbreviated",
+  "records": [
+    {
+      "key": "p000",
+      "kind": "value",
+      "value": "0d"
+    },
+    {
+      "key": "p001",
+      "kind": "value",
+      "value": "6d"
+    },
+    {
+      "key": "p010",
+      "kind": "value",
+      "value": "4mo"
+    },
+    {
+      "key": "p011",
+      "kind": "value",
+      "value": "4mo 6d"
+    },
+    {
+      "key": "p100",
+      "kind": "value",
+      "value": "3y"
+    },
+    {
+      "key": "p101",
+      "kind": "value",
+      "value": "3y 6d"
+    },
+    {
+      "key": "p110",
+      "kind": "value",
+      "value": "3y 4mo"
+    },
+    {
+      "key": "p111",
+      "kind": "value",
+      "value": "3y 4mo 6d"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d24c9c3c8f37773f8cf62dfeb7ffdabe6c2ce09770f115918b4c65ead4e19985"
+}

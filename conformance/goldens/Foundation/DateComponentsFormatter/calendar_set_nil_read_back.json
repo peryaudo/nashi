@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/calendar_set_nil_read_back",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "identifier",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "locale",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c586ebad26924cc288d3237c365342ca0651d20d34ab661fff24f15a6237fc4b"
+}

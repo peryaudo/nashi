@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/calendar_nil_after_french",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "2 days, 4 hours"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "27105601502d9f61ea4d8e9b553a63159d7c4d7b4059d65af4a1dff44d3d069d"
+}

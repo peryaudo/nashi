@@ -1,0 +1,113 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/phraseNames_de_DE_short",
+  "records": [
+    {
+      "key": "year_approximation",
+      "kind": "value",
+      "value": "About 5 J"
+    },
+    {
+      "key": "year_remaining",
+      "kind": "value",
+      "value": "5 J remaining"
+    },
+    {
+      "key": "year_both",
+      "kind": "value",
+      "value": "About 5 J remaining"
+    },
+    {
+      "key": "month_approximation",
+      "kind": "value",
+      "value": "About 5 Mon."
+    },
+    {
+      "key": "month_remaining",
+      "kind": "value",
+      "value": "5 Mon. remaining"
+    },
+    {
+      "key": "month_both",
+      "kind": "value",
+      "value": "About 5 Mon. remaining"
+    },
+    {
+      "key": "weekOfMonth_approximation",
+      "kind": "value",
+      "value": "About 5 Wo."
+    },
+    {
+      "key": "weekOfMonth_remaining",
+      "kind": "value",
+      "value": "5 Wo. remaining"
+    },
+    {
+      "key": "weekOfMonth_both",
+      "kind": "value",
+      "value": "About 5 Wo. remaining"
+    },
+    {
+      "key": "day_approximation",
+      "kind": "value",
+      "value": "About 5 Tg."
+    },
+    {
+      "key": "day_remaining",
+      "kind": "value",
+      "value": "5 Tg. remaining"
+    },
+    {
+      "key": "day_both",
+      "kind": "value",
+      "value": "About 5 Tg. remaining"
+    },
+    {
+      "key": "hour_approximation",
+      "kind": "value",
+      "value": "About 5 Std."
+    },
+    {
+      "key": "hour_remaining",
+      "kind": "value",
+      "value": "5 Std. remaining"
+    },
+    {
+      "key": "hour_both",
+      "kind": "value",
+      "value": "About 5 Std. remaining"
+    },
+    {
+      "key": "minute_approximation",
+      "kind": "value",
+      "value": "About 5 Min."
+    },
+    {
+      "key": "minute_remaining",
+      "kind": "value",
+      "value": "5 Min. remaining"
+    },
+    {
+      "key": "minute_both",
+      "kind": "value",
+      "value": "About 5 Min. remaining"
+    },
+    {
+      "key": "second_approximation",
+      "kind": "value",
+      "value": "About 5 Sek."
+    },
+    {
+      "key": "second_remaining",
+      "kind": "value",
+      "value": "5 Sek. remaining"
+    },
+    {
+      "key": "second_both",
+      "kind": "value",
+      "value": "About 5 Sek. remaining"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "462117caa39fa243903c72d2e33371a46ca4fad5ca718f12caeff3065285a92b"
+}

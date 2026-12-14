@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/positional_ms_other",
+  "records": [
+    {
+      "key": "s6000",
+      "kind": "value",
+      "value": "100:00"
+    },
+    {
+      "key": "s36000",
+      "kind": "value",
+      "value": "600:00"
+    },
+    {
+      "key": "s9",
+      "kind": "value",
+      "value": "9"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e07c0de71d5f6b8431718bf8b5bb6981ab1f24b2807fb5bf89097d7a33b48270"
+}

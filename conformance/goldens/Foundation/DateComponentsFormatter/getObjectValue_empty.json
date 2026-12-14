@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/getObjectValue_empty",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "objectIsNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bfc07b2742c7471a09b2606dbedcc2059506dcfca14428fc1c14fb4fbc05e53a"
+}

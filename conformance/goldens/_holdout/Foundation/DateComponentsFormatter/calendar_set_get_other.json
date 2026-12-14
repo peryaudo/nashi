@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/calendar_set_get_other",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "locale",
+      "kind": "value",
+      "value": "de_DE"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "44f55d0272f4e926f2366c97faf1681fcf1105232b0c007c9ae24cb7bdad6061"
+}

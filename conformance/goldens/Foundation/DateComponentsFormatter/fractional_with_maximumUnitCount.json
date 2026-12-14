@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/fractional_with_maximumUnitCount",
+  "records": [
+    {
+      "key": "s5400",
+      "kind": "value",
+      "value": "2h"
+    },
+    {
+      "key": "s4800",
+      "kind": "value",
+      "value": "1h"
+    },
+    {
+      "key": "s3661",
+      "kind": "value",
+      "value": "1h"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f38b15c5f645058803877da951cb0836379c45ec0d27fdbc84782e32e3b7c4c9"
+}

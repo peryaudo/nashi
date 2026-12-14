@@ -1,0 +1,148 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/names_more_values_ja_JP_spellOut",
+  "records": [
+    {
+      "key": "year_3",
+      "kind": "value",
+      "value": "三年"
+    },
+    {
+      "key": "year_11",
+      "kind": "value",
+      "value": "十一年"
+    },
+    {
+      "key": "year_100",
+      "kind": "value",
+      "value": "百年"
+    },
+    {
+      "key": "year_1000000",
+      "kind": "value",
+      "value": "五十万四千七百十二年"
+    },
+    {
+      "key": "month_3",
+      "kind": "value",
+      "value": "三か月"
+    },
+    {
+      "key": "month_11",
+      "kind": "value",
+      "value": "十一か月"
+    },
+    {
+      "key": "month_100",
+      "kind": "value",
+      "value": "百か月"
+    },
+    {
+      "key": "month_1000000",
+      "kind": "value",
+      "value": "百万か月"
+    },
+    {
+      "key": "weekOfMonth_3",
+      "kind": "value",
+      "value": "三週間"
+    },
+    {
+      "key": "weekOfMonth_11",
+      "kind": "value",
+      "value": "十一週間"
+    },
+    {
+      "key": "weekOfMonth_100",
+      "kind": "value",
+      "value": "百週間"
+    },
+    {
+      "key": "weekOfMonth_1000000",
+      "kind": "value",
+      "value": "百万週間"
+    },
+    {
+      "key": "day_3",
+      "kind": "value",
+      "value": "三日"
+    },
+    {
+      "key": "day_11",
+      "kind": "value",
+      "value": "十一日"
+    },
+    {
+      "key": "day_100",
+      "kind": "value",
+      "value": "百日"
+    },
+    {
+      "key": "day_1000000",
+      "kind": "value",
+      "value": "百万日"
+    },
+    {
+      "key": "hour_3",
+      "kind": "value",
+      "value": "三時間"
+    },
+    {
+      "key": "hour_11",
+      "kind": "value",
+      "value": "十一時間"
+    },
+    {
+      "key": "hour_100",
+      "kind": "value",
+      "value": "百時間"
+    },
+    {
+      "key": "hour_1000000",
+      "kind": "value",
+      "value": "百万時間"
+    },
+    {
+      "key": "minute_3",
+      "kind": "value",
+      "value": "三分"
+    },
+    {
+      "key": "minute_11",
+      "kind": "value",
+      "value": "十一分"
+    },
+    {
+      "key": "minute_100",
+      "kind": "value",
+      "value": "百分"
+    },
+    {
+      "key": "minute_1000000",
+      "kind": "value",
+      "value": "百万分"
+    },
+    {
+      "key": "second_3",
+      "kind": "value",
+      "value": "三秒"
+    },
+    {
+      "key": "second_11",
+      "kind": "value",
+      "value": "十一秒"
+    },
+    {
+      "key": "second_100",
+      "kind": "value",
+      "value": "百秒"
+    },
+    {
+      "key": "second_1000000",
+      "kind": "value",
+      "value": "百万秒"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5db9f642d49eb4915f70ece9e5b9a7decf532e9b832404ebf94a11024abde6c7"
+}

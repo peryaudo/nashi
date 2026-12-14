@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/string_time_interval_table_styles",
+  "records": [
+    {
+      "key": "positional",
+      "kind": "value",
+      "value": "9:41:30"
+    },
+    {
+      "key": "abbreviated",
+      "kind": "value",
+      "value": "9h 41m 30s"
+    },
+    {
+      "key": "short",
+      "kind": "value",
+      "value": "9 hr, 41 min, 30 sec"
+    },
+    {
+      "key": "full",
+      "kind": "value",
+      "value": "9 hours, 41 minutes, 30 seconds"
+    },
+    {
+      "key": "spellOut",
+      "kind": "value",
+      "value": "nine hours, forty-one minutes, thirty seconds"
+    },
+    {
+      "key": "brief",
+      "kind": "value",
+      "value": "9hr 41min 30sec"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0f4cad31f6b2ecbbd83494be0212b5076f92039fc835d6c42193f6286afe963a"
+}

@@ -1,0 +1,148 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/names_more_values_fr_FR_short",
+  "records": [
+    {
+      "key": "year_3",
+      "kind": "value",
+      "value": "3 ans"
+    },
+    {
+      "key": "year_11",
+      "kind": "value",
+      "value": "11 ans"
+    },
+    {
+      "key": "year_100",
+      "kind": "value",
+      "value": "100 ans"
+    },
+    {
+      "key": "year_1000000",
+      "kind": "value",
+      "value": "504 712 ans"
+    },
+    {
+      "key": "month_3",
+      "kind": "value",
+      "value": "3 m"
+    },
+    {
+      "key": "month_11",
+      "kind": "value",
+      "value": "11 m"
+    },
+    {
+      "key": "month_100",
+      "kind": "value",
+      "value": "100 m"
+    },
+    {
+      "key": "month_1000000",
+      "kind": "value",
+      "value": "1 000 000 m"
+    },
+    {
+      "key": "weekOfMonth_3",
+      "kind": "value",
+      "value": "3 sem."
+    },
+    {
+      "key": "weekOfMonth_11",
+      "kind": "value",
+      "value": "11 sem."
+    },
+    {
+      "key": "weekOfMonth_100",
+      "kind": "value",
+      "value": "100 sem."
+    },
+    {
+      "key": "weekOfMonth_1000000",
+      "kind": "value",
+      "value": "1 000 000 sem."
+    },
+    {
+      "key": "day_3",
+      "kind": "value",
+      "value": "3 j"
+    },
+    {
+      "key": "day_11",
+      "kind": "value",
+      "value": "11 j"
+    },
+    {
+      "key": "day_100",
+      "kind": "value",
+      "value": "100 j"
+    },
+    {
+      "key": "day_1000000",
+      "kind": "value",
+      "value": "1 000 000 j"
+    },
+    {
+      "key": "hour_3",
+      "kind": "value",
+      "value": "3 h"
+    },
+    {
+      "key": "hour_11",
+      "kind": "value",
+      "value": "11 h"
+    },
+    {
+      "key": "hour_100",
+      "kind": "value",
+      "value": "100 h"
+    },
+    {
+      "key": "hour_1000000",
+      "kind": "value",
+      "value": "1 000 000 h"
+    },
+    {
+      "key": "minute_3",
+      "kind": "value",
+      "value": "3 min"
+    },
+    {
+      "key": "minute_11",
+      "kind": "value",
+      "value": "11 min"
+    },
+    {
+      "key": "minute_100",
+      "kind": "value",
+      "value": "100 min"
+    },
+    {
+      "key": "minute_1000000",
+      "kind": "value",
+      "value": "1 000 000 min"
+    },
+    {
+      "key": "second_3",
+      "kind": "value",
+      "value": "3 s"
+    },
+    {
+      "key": "second_11",
+      "kind": "value",
+      "value": "11 s"
+    },
+    {
+      "key": "second_100",
+      "kind": "value",
+      "value": "100 s"
+    },
+    {
+      "key": "second_1000000",
+      "kind": "value",
+      "value": "1 000 000 s"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c4c47ac164d56f59fc72fbecd710e0d5428ca4ee2f462fc905ed9ece0ec03256"
+}

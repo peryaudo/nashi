@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/components_abbreviated_multi",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": "3y 9mo 3w 5d 19h 17s"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d6629b32d88ec7724408397689364e5589b705c2dceee3f5872361cfe659392f"
+}

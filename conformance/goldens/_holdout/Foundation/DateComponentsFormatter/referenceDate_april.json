@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/referenceDate_april",
+  "records": [
+    {
+      "key": "s2592000",
+      "kind": "value",
+      "value": "1 month"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8d23862b6b4a06f99ae8b36c39fec47cc4f76ea911310b5e51bc45e478f94ca6"
+}

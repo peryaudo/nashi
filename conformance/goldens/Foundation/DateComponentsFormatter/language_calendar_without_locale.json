@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/language_calendar_without_locale",
+  "records": [
+    {
+      "key": "matchesCurrentLocale",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "matchesEnglishUS",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "89cdb0a59e1cc7a103e79b7e60047b230b8f7c9a017334370e8e1c34964d6b97"
+}

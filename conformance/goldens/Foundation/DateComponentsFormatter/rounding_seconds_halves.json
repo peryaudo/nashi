@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/rounding_seconds_halves",
+  "records": [
+    {
+      "key": "s70_4",
+      "kind": "value",
+      "value": "1m 10s"
+    },
+    {
+      "key": "s70_5",
+      "kind": "value",
+      "value": "1m 10s"
+    },
+    {
+      "key": "s70_6",
+      "kind": "value",
+      "value": "1m 10s"
+    },
+    {
+      "key": "s71_5",
+      "kind": "value",
+      "value": "1m 11s"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d7d198f9ff246d1a570609b83a8c703f9e5a019eba6a4ec7fe9429fd079efafb"
+}

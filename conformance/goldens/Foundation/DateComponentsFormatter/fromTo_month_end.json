@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/fromTo_month_end",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "1mo 1d"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "70af590690d2578aee145af4cd04ab36ede50aadcd6f9a89a48dc1965ed4e654"
+}

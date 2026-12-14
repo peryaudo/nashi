@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/formattingContext_spellOut_text",
+  "records": [
+    {
+      "key": "unknown",
+      "kind": "value",
+      "value": "five minutes"
+    },
+    {
+      "key": "dynamic",
+      "kind": "value",
+      "value": "five minutes"
+    },
+    {
+      "key": "standalone",
+      "kind": "value",
+      "value": "five minutes"
+    },
+    {
+      "key": "listItem",
+      "kind": "value",
+      "value": "five minutes"
+    },
+    {
+      "key": "beginningOfSentence",
+      "kind": "value",
+      "value": "five minutes"
+    },
+    {
+      "key": "middleOfSentence",
+      "kind": "value",
+      "value": "five minutes"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b79d9c10713965caf39d3cc41fbe67dd7736b69764b084b414ae06aeeabeba9a"
+}

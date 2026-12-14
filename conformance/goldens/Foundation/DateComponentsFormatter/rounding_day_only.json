@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/rounding_day_only",
+  "records": [
+    {
+      "key": "s43199",
+      "kind": "value",
+      "value": "0d"
+    },
+    {
+      "key": "s43200",
+      "kind": "value",
+      "value": "0d"
+    },
+    {
+      "key": "s86399",
+      "kind": "value",
+      "value": "0d"
+    },
+    {
+      "key": "s129600",
+      "kind": "value",
+      "value": "1d"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "63242c1a34c66a0bfa9a3388f23f1b92053c6c46bd3c7245882f9732f3ee1b39"
+}

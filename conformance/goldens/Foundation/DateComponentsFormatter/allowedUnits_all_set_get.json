@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/allowedUnits_all_set_get",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 4348
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7aa3bb57bbe0ce4f1193a3ec34eb8b88374a7e826ff9d18c5323288e25ad8515"
+}

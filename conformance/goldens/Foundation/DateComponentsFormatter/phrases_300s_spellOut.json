@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/phrases_300s_spellOut",
+  "records": [
+    {
+      "key": "approximation",
+      "kind": "value",
+      "value": "About five minutes"
+    },
+    {
+      "key": "remaining",
+      "kind": "value",
+      "value": "five minutes remaining"
+    },
+    {
+      "key": "both",
+      "kind": "value",
+      "value": "About five minutes remaining"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6ac06d12ca8c6fc2814c60f7ee2af42af20397673ec213c2da477fe6973584d1"
+}

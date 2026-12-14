@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/positional_components",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": "1:02:03"
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": "27:11:20"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fdc7c6a19b9188d01d9db1f4068dbfad266195fa9a70090e968db458517f65cd"
+}

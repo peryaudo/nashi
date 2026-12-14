@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/zeroBehavior_init_rawValue_unnamed_bit",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 1048576
+    },
+    {
+      "key": "isEmpty",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0dd84e73fd007f4606e5c76422b56b0f312eca3c8862d0cb42a6356eba441bc9"
+}

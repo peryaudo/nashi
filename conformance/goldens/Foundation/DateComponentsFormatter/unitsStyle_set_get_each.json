@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/unitsStyle_set_get_each",
+  "records": [
+    {
+      "key": "positional",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "abbreviated",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "short",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "full",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "spellOut",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "brief",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "734d7692897794a7a4ba502c024ef7d486abb3d0dc123b131c547701e23cc3ff"
+}

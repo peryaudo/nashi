@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/allowedUnits_default_components_full",
+  "records": [
+    {
+      "key": "yearMonth",
+      "kind": "value",
+      "value": "1 year, 2 months"
+    },
+    {
+      "key": "dayHour",
+      "kind": "value",
+      "value": "2 days, 3 hours"
+    },
+    {
+      "key": "minuteSecond",
+      "kind": "value",
+      "value": "4 minutes, 5 seconds"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cddd4256e35b670e4d0f0021af2bdf51e736d5d64b502ff2340d396cd7ca7dd5"
+}

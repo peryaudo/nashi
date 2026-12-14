@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/negative_interval_full_rounding",
+  "records": [
+    {
+      "key": "sneg3725_5",
+      "kind": "value",
+      "value": "-1 hour, 2 minutes, 5 seconds"
+    },
+    {
+      "key": "sneg0_4",
+      "kind": "value",
+      "value": "0 seconds"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b113b6c2e1a3f9a979fdfda9723d750d34a9a0f4fc9781ab7b39f21d365e0900"
+}

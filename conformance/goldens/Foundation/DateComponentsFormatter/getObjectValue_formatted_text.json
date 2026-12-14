@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/getObjectValue_formatted_text",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "objectIsNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "12c396bf1b54383afe77ff5c8c736d4211156a4c65428e91ae219a797eb4de13"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/negative_interval_positional",
+  "records": [
+    {
+      "key": "sneg70",
+      "kind": "value",
+      "value": "-1:10"
+    },
+    {
+      "key": "sneg5",
+      "kind": "value",
+      "value": "-5"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e29969b83d4c575f1bdc40f43f761fdc7ffc425c505f12e9c060701eadfba6f3"
+}

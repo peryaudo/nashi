@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/collapses_minutes_other",
+  "records": [
+    {
+      "key": "flag",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "s75",
+      "kind": "value",
+      "value": "1 min, 15 sec"
+    },
+    {
+      "key": "s110",
+      "kind": "value",
+      "value": "1 min, 50 sec"
+    },
+    {
+      "key": "s130",
+      "kind": "value",
+      "value": "2 min, 10 sec"
+    },
+    {
+      "key": "s660",
+      "kind": "value",
+      "value": "11 min"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5437fd0a6adf3d17bfe7afe72303e7ac5dab9aee63bf6fd8fc4616c77dccc6a2"
+}

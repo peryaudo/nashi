@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/allowedUnits_default_other_positional",
+  "records": [
+    {
+      "key": "s59",
+      "kind": "value",
+      "value": "59"
+    },
+    {
+      "key": "s700000",
+      "kind": "value",
+      "value": "1w 1d 2:26:40"
+    },
+    {
+      "key": "s3000000",
+      "kind": "value",
+      "value": "1mo 0w 3d 17:20:00"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2b820caf69c8dfd9f52c6a648a34d4ec04814e1fb418b6016f6203d71d762967"
+}

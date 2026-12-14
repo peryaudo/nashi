@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/fractional_positional",
+  "records": [
+    {
+      "key": "flag",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "s5400",
+      "kind": "value",
+      "value": "1"
+    },
+    {
+      "key": "s4800",
+      "kind": "value",
+      "value": "1"
+    },
+    {
+      "key": "hm",
+      "kind": "value",
+      "value": "1:30"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4bc7ee4ef4f9c2ff14e930374d6524d23cab6ec420ec5df06701c1d0abcb060e"
+}
