@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Locale/coding_unknown_current_discriminator",
+  "records": [
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "dataCorrupted"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": ["current"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "947069071024bff278ff3aee98f76f49e16cbb27d05a7f5473bf2ee30a8ef3ea"
+}
