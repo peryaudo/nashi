@@ -316,7 +316,9 @@ for an asynchronous block (`performExpiringActivity`), and bounds that wait.
   race with the caller's return. In `a5_expiring_entry_gate`, the caller observed entry
   within the wait, the callback observed the gate open and finished, and the recorded
   entry count was one. In `a5_expiring_entry_order`, the callback entered within the
-  wait and the return marker preceded the entry marker.
+  wait and the return marker preceded the entry marker in the recorded run. The caller
+  writes its marker after the method returns. The worker and caller can acquire the
+  recorder lock in either order, even if the callback starts after the return.
 
 ## Ended the process
 
