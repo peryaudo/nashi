@@ -531,11 +531,18 @@ option that rules out the representation can settle an availability query withou
 resolving that source. A load that needs to select a representation also preserves
 registration order after checking for an exact match.
 
-The public probe `contents_identifiers_media_and_documents` records the full ordered
-registration lists for `a.gif`, `a.tiff`, `a.bmp`, `a.mp3`, `a.mp4`, `a.zip` and
-`a.xml`. The public probes `item_conformance_image_types` and
-`open_in_place_conformance_image_types` query `public.image` for separate registrations
-of `public.gif` and `public.tiff`. Simulator answers for these probes are pending.
+The follow-up U-T5 probe `contents_identifiers_media_and_documents` records
+`com.compuserve.gif` for GIF, `public.tiff` for TIFF, `com.microsoft.bmp` for BMP,
+`public.mp3` for MP3, `public.mpeg-4` for MP4, `public.zip-archive` for ZIP and
+`public.xml` for XML. Each list starts with the filename-derived identifier and ends
+with `public.file-url` and then `public.url`. The archived declarations also list
+TIF as an alias for TIFF and describe GIF, TIFF and BMP as image types and XML as text.
+
+The follow-up U-Q1 and U-Q3 probes `item_conformance_image_types` and
+`open_in_place_conformance_image_types` both record true for `public.tiff` queried
+as `public.image` and false for the same query with the literal identifier
+`public.gif`. The false answer applies to that pair. The simulator uses
+`com.compuserve.gif` for GIF filenames.
 
 Neither the archived declarations nor the oracle answers supply a complete registry for
 the simulator. In particular, an initializer that receives a filename cannot distinguish an

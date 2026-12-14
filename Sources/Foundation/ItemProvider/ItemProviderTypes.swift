@@ -23,16 +23,27 @@ internal enum ItemProviderTypes {
         "public.rtf": ["public.text"],
         "com.adobe.pdf": ["public.data", "public.composite-content"],
         "public.jpeg": ["public.image"],
+        "public.tiff": ["public.image"],
+        "com.compuserve.gif": ["public.image"],
+        "com.microsoft.bmp": ["public.image"],
+        "public.xml": ["public.text"],
         "public.file-url": ["public.url"],
         "public.json": ["public.text"],
         "public.png": ["public.image"],
         "public.image": ["public.data", "public.content"],
     ]
 
+    // The system declares GIF under com.compuserve.gif. The oracle establishes
+    // the result of querying the alternate spelling against the image type.
+    private static let nonconformances: [String: Set<String>] = [
+        "public.gif": ["public.image"],
+    ]
+
     static func conformance(_ identifier: String, to target: String) -> Bool? {
         let identifier = identifier.lowercased()
         let target = target.lowercased()
         if identifier == target { return true }
+        if nonconformances[identifier]?.contains(target) == true { return false }
         guard parents[identifier] != nil else {
             return identifier.hasPrefix("public.") ? nil : false
         }
@@ -53,6 +64,14 @@ internal enum ItemProviderTypes {
         "jpg": "public.jpeg",
         "pdf": "com.adobe.pdf",
         "rtf": "public.rtf",
+        "gif": "com.compuserve.gif",
+        "tif": "public.tiff",
+        "tiff": "public.tiff",
+        "bmp": "com.microsoft.bmp",
+        "mp3": "public.mp3",
+        "mp4": "public.mpeg-4",
+        "zip": "public.zip-archive",
+        "xml": "public.xml",
     ]
 
     static func identifier(for filenameExtension: String) -> String {
