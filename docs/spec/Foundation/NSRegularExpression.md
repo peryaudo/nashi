@@ -293,6 +293,15 @@ process ended. Patterns that may backtrack heavily run on bounded input under
   `5e16`, the next double below `1e17`, and both ends negated). All digits
   (`10000000000000002`) or an exponent (`1.0000000000000002E+16`) tells where the localized
   text changes its notation.
+  How many significant digits the localized text keeps for a fraction and for a `Float`, each
+  native and boxed under code 2048. `e6_value_double_fraction_digits` gives the doubles next to
+  1, `0.1 + 0.2`, the square root of 2, `1.0 / 3.0`, the double above 100 negated and the one
+  above `1e-5`: `1.0000000000000002` or `1` for the double above 1 tells the shortest
+  round-trip digits from 16 significant ones. `e6_value_float_fraction_digits` and
+  `e6_value_float_large` give Floats such as `Float(1) / 3` and
+  `Float(2).squareRoot() * 1e17`: `0.3333333`, `0.33333334`, `0.333333343` or the widened
+  double's digits tell 7, shortest, 9 and 16 digits apart, and `10000000` or `1E+07` for
+  `Float(1e7)` shows where a Float turns to an exponent.
 - E7. Whether the user-info spellings of E6 apply across keys, codes and domains.
   What `description` reads for a
   Boolean, an infinite `Double` and a fractional `Float`, each native and as an `NSNumber` box,
@@ -738,10 +747,6 @@ probe has no golden and was discarded (R64). Nashi must end the process there to
 
 ## Not probed
 
-- Localized precision for smaller fractional doubles with more than 16 significant
-  digits, and for large native and boxed Float values. Samples such as
-  `Double(1).nextUp` and `Float(2).squareRoot() * 1e17` would distinguish
-  shortest-round-trip formatting from a fixed significant-digit precision.
 - Floating-point formatting outside Cocoa code 2048 beyond the E7 samples: the integer
   limits and zeros at other codes and domains. Probing those values at code 2049 and in a
   custom domain would settle it.
