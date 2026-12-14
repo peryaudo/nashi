@@ -53,7 +53,7 @@ private final class Obs: NSObject {
 }
 
 private final class Tagged: NSObject {
-    var store: Set<String> = ["a", "b"]
+    var store: Set<NSSet> = [NSSet(object: "a"), NSSet(object: "b")]
     @objc var tags: NSSet { NSSet(array: Array(store)) }
 }
 
@@ -62,9 +62,10 @@ func probe_Foundation_KVO_u23_key_path_set_mutation(_ r: Recorder) {
     let o = Obs()
     o.expected = m
     m.addObserver(o, forKeyPath: "tags", options: [.old, .new], context: nil)
-    m.willChangeValue(for: \.tags, withSetMutation: .union, using: ["x"])
-    m.store.insert("x")
-    m.didChangeValue(for: \.tags, withSetMutation: .union, using: ["x"])
+    let objects: Set<NSSet> = [NSSet(object: "x")]
+    m.willChangeValue(for: \.tags, withSetMutation: .union, using: objects)
+    m.store.formUnion(objects)
+    m.didChangeValue(for: \.tags, withSetMutation: .union, using: objects)
     m.removeObserver(o, forKeyPath: "tags")
     r.record("log", o.log)
 }

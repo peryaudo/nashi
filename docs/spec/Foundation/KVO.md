@@ -349,7 +349,9 @@ Public oracle observations from run `001797222915500-39bf4a78`:
   `willChangeValue(for:withSetMutation:using:)` with that key path, `.union`, and
   `["x"]` raised `NSInvalidArgumentException`. For this old-value set-mutation path
   the observed property must supply a set. The updated union probe uses an `NSSet`
-  property and the same options and inserted element. `u23_key_path_set_mutation_minus`
+  property and the same options. The simulator compiler requires `Set<NSSet>` for
+  this key path, so the probe inserts an `NSSet` containing `"x"`.
+  `u23_key_path_set_mutation_minus`
   covers a nearby scalar input with a different operation and options.
 
 The same oracle run produced a golden for `e3_did_without_will`, which calls
