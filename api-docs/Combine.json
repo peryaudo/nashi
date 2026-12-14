@@ -25674,7 +25674,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/dispatch/dispatchqueue",
-      "area": "Combine/FoundationIntegration"
+      "area": "Combine/FoundationIntegration",
+      "compileProbe": "Combine/FoundationIntegration/compile_dispatch_scheduler"
     },
     {
       "name": "DispatchQueue.SchedulerTimeType",
@@ -25691,7 +25692,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/dispatch/dispatchqueue/schedulertimetype",
-      "area": "Combine/FoundationIntegration"
+      "area": "Combine/FoundationIntegration",
+      "compileProbe": "Combine/FoundationIntegration/compile_dispatch_time"
     },
     {
       "name": "DispatchQueue.SchedulerTimeType:Comparable",
@@ -25708,7 +25710,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/dispatch/dispatchqueue/schedulertimetype",
-      "area": "Combine/FoundationIntegration"
+      "area": "Combine/FoundationIntegration",
+      "compileProbe": "Combine/FoundationIntegration/compile_dispatch_time"
     },
     {
       "name": "DispatchQueue.SchedulerTimeType:Decodable",
@@ -25725,7 +25728,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/dispatch/dispatchqueue/schedulertimetype",
-      "area": "Combine/FoundationIntegration"
+      "area": "Combine/FoundationIntegration",
+      "compileProbe": "Combine/FoundationIntegration/compile_dispatch_time"
     },
     {
       "name": "DispatchQueue.SchedulerTimeType:Encodable",
@@ -25742,7 +25746,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/dispatch/dispatchqueue/schedulertimetype",
-      "area": "Combine/FoundationIntegration"
+      "area": "Combine/FoundationIntegration",
+      "compileProbe": "Combine/FoundationIntegration/compile_dispatch_time"
     },
     {
       "name": "DispatchQueue.SchedulerTimeType:Equatable",
@@ -25759,7 +25764,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/dispatch/dispatchqueue/schedulertimetype",
-      "area": "Combine/FoundationIntegration"
+      "area": "Combine/FoundationIntegration",
+      "compileProbe": "Combine/FoundationIntegration/compile_dispatch_time"
     },
     {
       "name": "DispatchQueue.SchedulerTimeType:Hashable",
@@ -25776,7 +25782,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/dispatch/dispatchqueue/schedulertimetype",
-      "area": "Combine/FoundationIntegration"
+      "area": "Combine/FoundationIntegration",
+      "compileProbe": "Combine/FoundationIntegration/compile_dispatch_time"
     },
     {
       "name": "DispatchQueue.SchedulerTimeType:Sendable",
@@ -25793,7 +25800,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/dispatch/dispatchqueue/schedulertimetype",
-      "area": "Combine/FoundationIntegration"
+      "area": "Combine/FoundationIntegration",
+      "compileProbe": "Combine/FoundationIntegration/compile_dispatch_time"
     },
     {
       "name": "DispatchQueue.SchedulerTimeType:SendableMetatype",
@@ -25810,7 +25818,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/dispatch/dispatchqueue/schedulertimetype",
-      "area": "Combine/FoundationIntegration"
+      "area": "Combine/FoundationIntegration",
+      "compileProbe": "Combine/FoundationIntegration/compile_dispatch_time"
     },
     {
       "name": "DispatchQueue.SchedulerTimeType:Strideable",
@@ -25827,7 +25836,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/dispatch/dispatchqueue/schedulertimetype",
-      "area": "Combine/FoundationIntegration"
+      "area": "Combine/FoundationIntegration",
+      "compileProbe": "Combine/FoundationIntegration/compile_dispatch_time"
     },
     {
       "name": "DispatchQueue.SchedulerTimeType.init(_:)",
@@ -25844,7 +25854,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/dispatch/dispatchqueue/schedulertimetype/init(_:)",
-      "area": "Combine/FoundationIntegration"
+      "area": "Combine/FoundationIntegration",
+      "compileProbe": "Combine/FoundationIntegration/compile_dispatch_time"
     },
     {
       "name": "DispatchQueue.SchedulerTimeType.dispatchTime",
@@ -25861,7 +25872,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/dispatch/dispatchqueue/schedulertimetype/dispatchtime",
-      "area": "Combine/FoundationIntegration"
+      "area": "Combine/FoundationIntegration",
+      "compileProbe": "Combine/FoundationIntegration/compile_dispatch_time"
     },
     {
       "name": "DispatchQueue.SchedulerTimeType.distance(to:)",
@@ -25878,7 +25890,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/dispatch/dispatchqueue/schedulertimetype/distance(to:)",
-      "area": "Combine/FoundationIntegration"
+      "area": "Combine/FoundationIntegration",
+      "compileProbe": "Combine/FoundationIntegration/compile_dispatch_time"
     },
     {
       "name": "DispatchQueue.SchedulerTimeType.advanced(by:)",
@@ -25895,7 +25908,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/dispatch/dispatchqueue/schedulertimetype/advanced(by:)",
-      "area": "Combine/FoundationIntegration"
+      "area": "Combine/FoundationIntegration",
+      "compileProbe": "Combine/FoundationIntegration/compile_dispatch_time"
     },
     {
       "name": "DispatchQueue.SchedulerTimeType.==(_:_:)",
@@ -25913,7 +25927,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
-      "area": "Combine/FoundationIntegration"
+      "area": "Combine/FoundationIntegration",
+      "compileProbe": "Combine/FoundationIntegration/compile_dispatch_time"
     },
     {
       "name": "DispatchQueue.SchedulerTimeType.<(_:_:)",
@@ -25931,7 +25946,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/comparable/_(_:_:)-9jp4d",
-      "area": "Combine/FoundationIntegration"
+      "area": "Combine/FoundationIntegration",
+      "compileProbe": "Combine/FoundationIntegration/compile_dispatch_time"
     },
     {
       "name": "DispatchQueue.SchedulerTimeType.hash(into:)",
@@ -26660,7 +26676,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/dispatch/dispatchqueue/scheduleroptions",
-      "area": "Combine/FoundationIntegration"
+      "area": "Combine/FoundationIntegration",
+      "compileProbe": "Combine/FoundationIntegration/compile_dispatch_options"
     },
     {
       "name": "DispatchQueue.SchedulerOptions:Sendable",
@@ -26677,7 +26694,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/dispatch/dispatchqueue/scheduleroptions",
-      "area": "Combine/FoundationIntegration"
+      "area": "Combine/FoundationIntegration",
+      "compileProbe": "Combine/FoundationIntegration/compile_dispatch_options"
     },
     {
       "name": "DispatchQueue.SchedulerOptions:SendableMetatype",
@@ -26694,7 +26712,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/dispatch/dispatchqueue/scheduleroptions",
-      "area": "Combine/FoundationIntegration"
+      "area": "Combine/FoundationIntegration",
+      "compileProbe": "Combine/FoundationIntegration/compile_dispatch_options"
     },
     {
       "name": "DispatchQueue.SchedulerOptions.init(qos:flags:group:)",
@@ -26711,7 +26730,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/dispatch/dispatchqueue/scheduleroptions/init(qos:flags:group:)",
-      "area": "Combine/FoundationIntegration"
+      "area": "Combine/FoundationIntegration",
+      "compileProbe": "Combine/FoundationIntegration/compile_dispatch_options"
     },
     {
       "name": "DispatchQueue.SchedulerOptions.qos",
@@ -26728,7 +26748,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/dispatch/dispatchqueue/scheduleroptions/qos",
-      "area": "Combine/FoundationIntegration"
+      "area": "Combine/FoundationIntegration",
+      "compileProbe": "Combine/FoundationIntegration/compile_dispatch_options"
     },
     {
       "name": "DispatchQueue.SchedulerOptions.flags",
@@ -26745,7 +26766,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/dispatch/dispatchqueue/scheduleroptions/flags",
-      "area": "Combine/FoundationIntegration"
+      "area": "Combine/FoundationIntegration",
+      "compileProbe": "Combine/FoundationIntegration/compile_dispatch_options"
     },
     {
       "name": "DispatchQueue.SchedulerOptions.group",
@@ -26762,7 +26784,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/dispatch/dispatchqueue/scheduleroptions/group",
-      "area": "Combine/FoundationIntegration"
+      "area": "Combine/FoundationIntegration",
+      "compileProbe": "Combine/FoundationIntegration/compile_dispatch_options"
     },
     {
       "name": "DispatchQueue.now",
