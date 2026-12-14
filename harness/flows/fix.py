@@ -351,9 +351,9 @@ class Item(ItemStart):
         stats = self.planner["fuzz"] = dict(module=module, cases=cases, diffs=diffs, minimized=0, passed=None)
         if not diffs:
             self.completed("Work")
-            parked = self.run(".", f"harness/item park {self.item}")
-            if not parked or parked["exit"] != 0:
-                self.defect("could not park the clean fuzz item's worktree")
+            abandoned = self.run(".", f"harness/item abandon {self.item}")
+            if not abandoned or abandoned["exit"] != 0:
+                self.defect("could not remove the clean fuzz item's worktree and branch")
             self.finish("landed", "the fuzz run found zero diffs")
         regressions = []
         for path in paths:

@@ -5910,6 +5910,7 @@ echo '%s' > "$NASHI_RUN_DIR/result.json"
         self.assertEqual(self.calls(), [])
         self.assertEqual(git(self.root, "rev-parse", "main").strip(), before)
         self.assertFalse(Path(self.root, ".worktrees/Foundation_Demo").exists())
+        self.assertEqual(git(self.root, "for-each-ref", "refs/heads/item/Foundation_Demo"), "")
 
         dispatcher = self.load_script("tools/dispatch")
         loop = dispatcher.Loop()

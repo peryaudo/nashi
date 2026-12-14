@@ -122,7 +122,7 @@ class FuzzFlowTests(unittest.TestCase):
         self.assert_landed(run, 0, 0, None)
         self.assertEqual(self.actions(run), [RUN])
         self.assertEqual(run["events"][-1], dict(type="nashi-runner", dir=".",
-                                                 command=f"harness/item park {ITEM}"))
+                                                 command=f"harness/item abandon {ITEM}"))
         self.assertEqual(steps.saved_work, run["result"]["forPlanner"])
         self.assertEqual(run["result"]["forPlanner"]["result"], reply(steps.summary)["tail"])
 
