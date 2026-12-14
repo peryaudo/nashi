@@ -306,6 +306,10 @@ Public probes whose golden the toolchain's Foundation does not match on Linux (F
 - 2026-12-14 `Foundation/UserDefaults`: the application storage probes establish which
   files expose the synchronized value during the writer launch. An oracle writer and fresh
   reader in the same sandbox are still needed to establish cross-launch behavior (ADR-0222).
+  The full `dictionaryRepresentation()` inventory of host-supplied keys and types varied across
+  three simulator runs (UserDefaults memo U18). The inventory probe was discarded after quarantine.
+  The controlled domain union remains covered by `dictionary_union`. Any revised observation
+  must match exactly across three simulator runs before it can supply a golden (§7.2).
 
 - 2026-12-14 `Foundation/Bundle` (listed in `conformance/TARGET_AREAS.txt`): the public probe `class_bundle_uikit_identifier` names `UIView`, which Nashi's UIKit declares in M5; it stays unchanged and fails to compile on the target until then, and every other public probe of the area is expected to pass there. Its golden records the identifier `com.apple.UIKitCore` (memo A-C9).
 - 2026-11-30 `M4/foundation-value-types` (ADR-0041): Nashi's `Foundation` for the target now exports swift-foundation (`Data`, `Date`, `URL`, `URLComponents`, `TimeZone`, `Locale`, `Calendar`, `JSONEncoder`, `JSONDecoder`, the property-list coders, `UUID`, `Decimal`, `IndexPath`, `AttributedString`, the format styles, `FileManager`, `ProcessInfo`) and the C library. Not yet provided, each checked by compiling `import Foundation` and the name for the target:
