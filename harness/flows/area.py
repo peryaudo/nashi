@@ -58,3 +58,36 @@ def run_area(startup):
                 + QUARANTINED)
         probes = steps.agent("nashi-probe-author", task, "Spec and probes", f"probes: {item}", WORK,
                              validate=author_error, fresh_task=task + "\n" + INITIAL_AUTHOR_GOAL + suffix)
+        return probes.get("unmet"), open_points("spec-author", spec) + open_points("probe-author", probes)
+
+    resume = startup.resume_from()
+    if resume == "Spec and probes":
+        steps.phase("Spec and probes")
+        _, (unmet, points) = steps.parallel(lambda: run("build", wt, "make build", "Start"), write_area)
+        if unmet:
+            return result("stuck", unmet)
+        startup.open_points.extend(points)
+        startup.completed("Spec and probes")
+        resume = "Oracle"
+
+    follow = dict(id=item, kind=kind, goal=goal, milestone=milestone, started=True, baseline=baseline,
+                  open_points=startup.open_points, startup=startup.startup_state(), resume=resume)
+    if resume != "Oracle":
+        return steps.workflow("fix", follow)
+    steps.phase("Oracle")
+    oracle = run("oracle", wt, f"harness/oracle-request --area {item}", "Oracle")
+    if not oracle:
+        startup.defect("the oracle run gave no answer")
+    if oracle["exit"] == 2:
+        return steps.workflow("fix", dict(follow, refused=oracle))
+    if oracle["exit"] == 6:
+        return result("waiting-for-oracle", "the Mac is unreachable")
+    if oracle["exit"] not in (0, 1):
+        startup.defect(f"oracle-refused (exit {oracle['exit']}): {utf16_tail(oracle['tail'])}")
+    # A parked branch may predate the commit script. Run the root checkout's.
+    committed = run("goldens", wt, f"../../harness/commit-goldens {milestone} {item}", "Oracle")
+    if not committed or committed["exit"] != 0:
+        tail = utf16_tail(committed["tail"]) if committed else "no answer"
+        startup.defect(f"the goldens could not be committed: {tail}")
+    check = run("check", wt, "tools/conform --goldens", "Oracle")
+    return steps.workflow("fix", dict(follow, initial=dict(oracle=oracle, check=check)))

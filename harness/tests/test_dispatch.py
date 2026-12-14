@@ -47,34 +47,11 @@ HELD = "/".join(["conformance", "holdout", "Demo", "Zed", "zz_none.swift"])
 LINE = "- [ ] fix %s -- make the demo true" % ITEM
 
 AGENT_RUN = r'''#!/usr/bin/env python3
-import atexit, io, json, os, re, shlex, subprocess, sys
+import json, os, re, shlex, subprocess, sys
 if sys.argv[1:] == ["--preflight"]:
     sys.exit(0)
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 role, task = sys.argv[1], sys.stdin.read()
-if "--session-file" in sys.argv:
-    buffer = io.StringIO()
-    original = sys.stdout
-    sys.stdout = buffer
-    session = os.path.join(os.environ["NASHI_RUN_DIR"], sys.argv[sys.argv.index("--session-file") + 1])
-    def wrap():
-        output = buffer.getvalue()
-        try:
-            raw = output.removesuffix("\n").removesuffix("\r")
-            if "\n" in raw or "\r" in raw:
-                raise ValueError("not a single line")
-            def unique(pairs):
-                if len(dict(pairs)) != len(pairs):
-                    raise ValueError("duplicate keys")
-                return dict(pairs)
-            answer = json.loads(raw, object_pairs_hook=unique)
-        except ValueError:
-            original.write(output)
-            return
-        print(json.dumps({"answer": answer, "session_mode": "continued" if os.path.exists(session) else "fresh"}), file=original)
-        with open(session, "w") as stream:
-            stream.write("fixture session")
-    atexit.register(wrap)
 with open(os.path.join(root, "scenario.json")) as f:
     how = json.load(f).get(role, {})
 phase = None
@@ -108,6 +85,14 @@ if how.get("fail"):
     sys.exit(how["fail"])
 item = (re.findall(r"^ITEM: (\S+)$", task, re.M) or [os.environ.get("NASHI_ITEM", "")])[-1]
 wt = os.path.join(root, ".worktrees", item.replace("/", "_"))
+def emit(answer):
+    if session_path is not None:
+        if mode == "fresh":
+            with open(session_path, "w") as f:
+                f.write(f"{role}-{turn}\n")
+        answer = dict(answer=answer, session_mode=mode)
+    print(json.dumps(answer))
+
 if raw := os.environ.get("NASHI_REBASE_PATHS"):
     paths = json.loads(raw)
     stopped = subprocess.check_output(["git", "-C", wt, "rev-parse", "REBASE_HEAD"], text=True).strip()
@@ -116,7 +101,7 @@ if raw := os.environ.get("NASHI_REBASE_PATHS"):
     assert set(paths).issubset(unmerged)
     with open(os.path.join(root, ".git", "owner-calls.jsonl"), "a") as log:
         print(json.dumps(dict(role=role, paths=paths, stopped=stopped, phase=phase,
-                              session="continued" if os.path.exists(session) else "fresh")), file=log)
+                               session=mode)), file=log)
     if how.get("tryLock"):
         import fcntl
         with open(os.path.join(root, ".git/nashi-main.lock"), "a") as lock:
@@ -135,7 +120,7 @@ if raw := os.environ.get("NASHI_REBASE_PATHS"):
                 stream.write(how.get("resolution", f"both sides resolved {turn}\n"
                                      if os.path.exists(os.path.join(root, ".git/owner-default")) else
                                      "both sides resolved\n"))
-    print(json.dumps({"summary": "owner answer", "unmet": how.get("unmet", "")}))
+    emit({"summary": "owner answer", "unmet": how.get("unmet", "")})
     sys.exit(0)
 if role == "implementer":
     path = os.path.join(wt, how.get("write", "Sources/demo.txt"))
@@ -169,14 +154,6 @@ if role == "spec-author" and (path := how.get("align")):
     with open(os.path.join(wt, path), "wb") as f:
         f.write(contents)
     subprocess.run(["git", "-C", wt, "commit", "-qm", "align with main", "--", path], check=True)
-def emit(answer):
-    if session_path is not None:
-        if mode == "fresh":
-            with open(session_path, "w") as f:
-                f.write(f"{role}-{turn}\n")
-        answer = dict(answer=answer, session_mode=mode)
-    print(json.dumps(answer))
-
 if "output" in how:
     raw = how["output"]
     if session_path is not None and raw.strip() and "\n" not in raw.removesuffix("\n"):
@@ -206,7 +183,7 @@ elif role == "reviewer":
             json.dump(findings, f)
     print(json.dumps({"findings": findings}))
 elif role == "spec-author" and "--schema" in sys.argv:
-    print(json.dumps({"summary": "s"}))
+    emit({"summary": "s"})
 elif role == "probe-author" and "--schema" in sys.argv:
     emit({"summary": how.get("summary", "s"), "areas": how.get("areas", [])})
 elif role == "planner":
@@ -1034,12 +1011,8 @@ with open(".git/tasks", "a+") as log:
 if index in (0, 2):
     print(json.dumps({"is_error": True, "result": "usage limit" if index == 0 else "overloaded"}))
 else:
-<<<<<<< HEAD
-    print(json.dumps({"session_id": "test-session",
-=======
     assert "--resume" not in sys.argv
-    print(json.dumps({"session_id": "e0229f50-a540-4d07-8dc5-bf9542729d9d",
->>>>>>> 4e2eaa3dc ([M4][harness] Resolve paused rebases by path owner)
+    print(json.dumps({"session_id": "test-session",
                       "structured_output": {} if index == 1 else {"summary": "s", "areas": 7}}))
 """, 0o755)
         with patch.dict(os.environ, PATH=self.root + os.pathsep + os.environ["PATH"],
@@ -3536,7 +3509,9 @@ echo '{{"id":"job"}}'
         initial, first_call, second_call = [c for c in self.calls() if c["role"] == "probe-author"]
         self.assertEqual([c["mode"] for c in (initial, first_call, second_call)],
                          ["fresh", "continued", "continued"])
-        self.assertNotIn("--session-file", self.calls()[0]["argv"])
+        spec = self.calls()[0]
+        self.assertEqual((spec["role"], spec["mode"]), ("spec-author", "fresh"))
+        self.assertEqual(spec["argv"][-3:], ["--session-file", "spec-author.session", "--task-pair"])
         first, second = first_call["task"], second_call["task"]
         for task in (first, second):
             self.assertEqual(json.loads(task.splitlines()[1]), ["missing case"])

@@ -2,12 +2,8 @@
 # SPDX-License-Identifier: Apache-2.0
 """harness/run-flow <area|fix|nightly> '<args as JSON>'
 
-<<<<<<< HEAD
-Flows decide, Driver performs their steps. Each agent-run appends to steps.jsonl. Keep prompts and answers out of the log (§7.4).
-=======
 Flows decide, Driver performs their steps. Worker sessions are scoped to this run.
 Agent-run appends to steps.jsonl. Keep prompts and answers out of the log (§7.4).
->>>>>>> 4e2eaa3dc ([M4][harness] Resolve paused rebases by path owner)
 Publish one JSON line to result.json and stdout, including for a stuck item.
 Exit 0 with a result, 1 on driver failure, 2 on usage, 143 on cancellation.
 """
@@ -45,7 +41,7 @@ def regular(path):
     return path.is_file() and not path.is_symlink()
 
 
-SESSION_ROLES = ("implementer", "probe-author")
+SESSION_ROLES = ("implementer", "probe-author", "spec-author")
 
 
 def elapsed(start):
@@ -296,19 +292,14 @@ class Driver:
         if changed:
             raise Stuck("the implementer changed paths it may not change: " + ", ".join(changed[:5]))
 
-<<<<<<< HEAD
-    def agent(self, agent_type, task, phase, label, schema=None, *, validate=None, fresh_task=None):
-=======
-    def agent(self, agent_type, task, phase, label, schema=None, *, validate=None, owned=None):
->>>>>>> 4e2eaa3dc ([M4][harness] Resolve paused rebases by path owner)
+    def agent(self, agent_type, task, phase, label, schema=None, *, validate=None, fresh_task=None, owned=None):
         role = agent_type.removeprefix("nashi-")
         if not re.fullmatch("[a-z][a-z-]*", role):
             raise Stuck(f"a flow step names no role: {agent_type}")
         argv = [AGENT_RUN, role]
         if schema is not None:
             argv.extend(["--schema", self.common.compact(schema)])
-<<<<<<< HEAD
-        if role == "implementer" and self.previous_failure:
+        if role == "implementer" and owned is None and self.previous_failure:
             failure = f"Previous run's failure:\n{self.previous_failure}"
             if fresh_task is None:
                 body, newline, item_line = task.rpartition("\n")
@@ -317,45 +308,23 @@ class Driver:
                 body, newline, item_line = fresh_task.rpartition("\n")
                 fresh_task = f"{body}{newline}{failure}\n{item_line}"
             self.previous_failure = ""
+        env = dict(self.env)
+        if owned is not None:
+            env["NASHI_REBASE_PATHS"] = self.common.compact(owned)
+            fresh_task = task
         if fresh_task is not None:
             if role not in SESSION_ROLES:
                 raise Stuck(f"no worker session for {role}")
             argv.extend(["--session-file", f"{role}.session", "--task-pair"])
 
-        def validate_session(result):
-            if (not isinstance(result, dict) or result.get("session_mode") not in ("continued", "fresh")
-                    or "answer" not in result):
-                return "invalid worker session answer"
-            answer = result["answer"]
-            if isinstance(answer, dict) and answer.get("cappedCommand", "") != "":
-                return "run the command through harness/long-run in your session"
-            return validate(answer)
-
-=======
-        if role == "implementer" and owned is None and self.previous_failure:
-            body, newline, item_line = task.rpartition("\n")
-            task = f"{body}{newline}Previous run's failure:\n{self.previous_failure}\n{item_line}"
-            self.previous_failure = ""
-        worker = role in ("spec-author", "probe-author", "implementer") and self.name != "nightly"
-        session_file = f"{role}.session.json"
-        if worker:
-            argv.extend(["--session-file", session_file])
-        env = dict(self.env)
-        if owned is not None:
-            env["NASHI_REBASE_PATHS"] = self.common.compact(owned)
->>>>>>> 4e2eaa3dc ([M4][harness] Resolve paused rebases by path owner)
         first = None
         while True:
             guarded = role == "implementer" and self.name != "nightly" and owned is None
             before = self.protected_state() if guarded else None
             start = time.monotonic()
             self.log(f"agent {role} start")
-<<<<<<< HEAD
             payload = self.common.compact([task, fresh_task]) if fresh_task is not None else task
-            code, out, err = self.session(argv, payload)
-=======
-            code, out, err = self.session(argv, task, env)
->>>>>>> 4e2eaa3dc ([M4][harness] Resolve paused rebases by path owner)
+            code, out, err = self.session(argv, payload, env)
             if code == os.EX_TEMPFAIL:
                 outcome = "waited on a limit"
             elif code:
@@ -363,12 +332,7 @@ class Driver:
                 reason = f"exit {code}" + (f": {why}" if why else "")
                 outcome = "no answer: " + reason
             else:
-<<<<<<< HEAD
-                answer, reason = read_answer(out, validate_session if fresh_task is not None else validate,
-                                             self.common.parse_json)
-=======
-                answer, reason = read_answer(out, validate, self.common.parse_json, worker=worker)
->>>>>>> 4e2eaa3dc ([M4][harness] Resolve paused rebases by path owner)
+                answer, reason = read_answer(out, validate, self.common.parse_json, worker=fresh_task is not None)
                 outcome = "no answer: " + reason if reason else "ok"
             self.log(f"agent {role} end {elapsed(start)}s {outcome}")
             if before is not None:
@@ -376,8 +340,9 @@ class Driver:
             if code == os.EX_TEMPFAIL:
                 continue
             if not reason:
-<<<<<<< HEAD
-                return answer["answer"] if fresh_task is not None else answer
+                if guarded and phase == "Work" and not answer.get("unmet"):
+                    self.update_metadata(lambda meta: meta.update(workFinished=True))
+                return answer
             if first is not None:
                 raise HarnessDefect(f"the {role} gave no answer twice (first: {first}, second: {reason})")
             first = reason
@@ -390,18 +355,6 @@ class Driver:
             task = retry(task)
             if fresh_task is not None:
                 fresh_task = retry(fresh_task)
-=======
-                if guarded and phase == "Work" and not answer.get("unmet"):
-                    self.update_metadata(lambda meta: meta.update(workFinished=True))
-                return answer
-            if first is not None:
-                raise HarnessDefect(f"the {role} gave no answer twice (first: {first}, second: {reason})")
-            first = reason
-            if worker:
-                (self.run_dir / session_file).unlink(missing_ok=True)
-            body, newline, item_line = task.rpartition("\n")
-            task = f"{body}{newline}The previous session gave no valid answer ({reason}).\n{item_line}"
->>>>>>> 4e2eaa3dc ([M4][harness] Resolve paused rebases by path owner)
 
     def session(self, argv, task, env):
         try:
@@ -598,8 +551,6 @@ class Driver:
 
     def run(self, args, startup_error):
         self.run_dir.mkdir(parents=True, exist_ok=True)
-        for role in ("spec-author", "probe-author", "implementer"):
-            (self.run_dir / f"{role}.session.json").unlink(missing_ok=True)
         target = self.run_dir / "result.json"
         target.unlink(missing_ok=True)
         for name in ("pid", "log", *(f"{role}.session" for role in SESSION_ROLES)):

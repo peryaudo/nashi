@@ -485,3 +485,90 @@ class Item(ItemStart):
                     self.defect("invalid dirty report from harness/land")
                 self.last_judge = self.dirty_repair(land)
                 return self.last_judge, []
+            elif status == "check-failed":
+                if code != 1:
+                    self.defect("invalid check-failed report from harness/land")
+                signature = self.judge_failure(land.get("output"))
+                if not signature:
+                    self.defect("harness/check-signature gave no valid result for the failed landing")
+                origin = self.failure_origin(land["output"], signature)
+                if not origin:
+                    self.defect("harness/failure-origin gave no valid result for the failed landing")
+                main, varying = origin["main"], origin["varying"]
+                if not origin["item"]:
+                    if not main and not previous_varying:
+                        previous_varying = varying
+                        continue
+                    union = {tuple(unit): unit for unit in (previous_varying or []) + varying}
+                    self.planner.update(item=self.item, failures=dict(main=main, varying=list(union.values())))
+                    self.finish("blocked", "check also failed on main" if main else "only varying failures on two consecutive landings")
+                state = self.checks.record(origin["item"])
+                task, probes = self.check_tasks(land["output"], origin, state)
+                if state == "stuck":
+                    self.stuck("check-failed: same failure three times in a row", failure=task)
+                self.failed_landings += 1
+                if self.failed_landings == MAX_FAILED_LANDINGS:
+                    self.stuck(f"{MAX_FAILED_LANDINGS} failed landings, failed differently each time", failure=task)
+                if task:
+                    self.last_judge = task
+                return task, probes
+            elif status == "judge-changed":
+                paths = land.get("paths")
+                if code != 1 or not isinstance(paths, list) or not paths or not all(text(path) for path in paths):
+                    self.defect("invalid judge-changed report from harness/land")
+                self.stuck(status + ": " + ", ".join(paths[:5]))
+            else:
+                self.defect(f"invalid status from harness/land: {compact(status)}")
+
+    def cycle(self):
+        self.reviews = 0
+        self.previous_goal_finding = False
+        self.checks, self.lints = History(), History()
+        self.failed_landings = 0
+        initial = self.args.get("initial")
+        self.oracle_paths = [oracle_path(initial["oracle"])] if initial else []
+        task = self.start()
+        work = self.resume not in ("Review", "Land") and not self.args.get("baseline")
+        if self.start_findings:
+            task = self.probes(self.start_findings, task, given=frozenset())
+        probes = []
+        if self.resume == "Land":
+            task, probes = self.land()
+        reported = History()
+        while True:
+            if probes:
+                task = self.probes(probes, task)
+            while task:
+                work = True
+                findings, given = self.implement(task)
+                while session_repair := self.check_codex_sessions(after_implementer=True):
+                    self.last_judge = session_repair
+                    more_findings, _ = self.implement(session_repair)
+                    findings.extend(more_findings)
+                if not findings:
+                    break
+                state = reported.record((finding,) for finding in findings)
+                if state == "stuck":
+                    self.stuck("implementer probe findings repeated three times in a row")
+                task = self.probes(findings, warn=state == "warn", given=given)
+            if self.resume != "Review" or work:
+                if task := self.check_codex_sessions():
+                    self.last_judge = task
+                    probes = []
+                    continue
+            if work:
+                self.completed("Work")
+                work = False
+            self.resume = None
+            task, probes = self.review()
+            if not task and not probes:
+                self.completed("Review")
+                task, probes = self.land()
+
+
+def flow(args, steps):
+    item = Item(args, steps)
+    try:
+        item.cycle()
+    except Finished as end:
+        return end.args[0]
