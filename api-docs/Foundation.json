@@ -59618,9 +59618,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/bundle",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_Bundle",
-      "membersTranscribed": false
+      "area": "Foundation/Bundle",
+      "compileProbe": "Foundation/TypeIndex/compile_Bundle"
     },
     {
       "name": "NSBundleResourceRequest",
@@ -85337,6 +85336,873 @@
       "url": "https://developer.apple.com/documentation/foundation/jsonserialization/writingoptions/withoutescapingslashes",
       "area": "Foundation/JSONSerialization",
       "compileProbe": "Foundation/JSONSerialization/compile_WritingOptions_withoutEscapingSlashes"
+    },
+    {
+      "name": "Bundle.main",
+      "kind": "property",
+      "declaration": "class var main: Bundle { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bundle/main",
+      "area": "Foundation/Bundle"
+    },
+    {
+      "name": "Bundle.init(path:)",
+      "kind": "init",
+      "declaration": "init?(path: String)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bundle/init(path:)",
+      "area": "Foundation/Bundle"
+    },
+    {
+      "name": "Bundle.init(url:)",
+      "kind": "init",
+      "declaration": "convenience init?(url: URL)",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bundle/init(url:)-3n9rf",
+      "area": "Foundation/Bundle"
+    },
+    {
+      "name": "Bundle.init(for:)",
+      "kind": "init",
+      "declaration": "init(for aClass: AnyClass)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bundle/init(for:)",
+      "area": "Foundation/Bundle"
+    },
+    {
+      "name": "Bundle.bundleIdentifier",
+      "kind": "property",
+      "declaration": "var bundleIdentifier: String? { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bundle/bundleidentifier",
+      "area": "Foundation/Bundle"
+    },
+    {
+      "name": "Bundle.bundlePath",
+      "kind": "property",
+      "declaration": "var bundlePath: String { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bundle/bundlepath",
+      "area": "Foundation/Bundle"
+    },
+    {
+      "name": "Bundle.bundleURL",
+      "kind": "property",
+      "declaration": "var bundleURL: URL { get }",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bundle/bundleurl",
+      "area": "Foundation/Bundle"
+    },
+    {
+      "name": "Bundle.resourcePath",
+      "kind": "property",
+      "declaration": "var resourcePath: String? { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bundle/resourcepath",
+      "area": "Foundation/Bundle"
+    },
+    {
+      "name": "Bundle.resourceURL",
+      "kind": "property",
+      "declaration": "var resourceURL: URL? { get }",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bundle/resourceurl",
+      "area": "Foundation/Bundle"
+    },
+    {
+      "name": "Bundle.executablePath",
+      "kind": "property",
+      "declaration": "var executablePath: String? { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bundle/executablepath",
+      "area": "Foundation/Bundle"
+    },
+    {
+      "name": "Bundle.executableURL",
+      "kind": "property",
+      "declaration": "var executableURL: URL? { get }",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bundle/executableurl",
+      "area": "Foundation/Bundle"
+    },
+    {
+      "name": "Bundle.privateFrameworksPath",
+      "kind": "property",
+      "declaration": "var privateFrameworksPath: String? { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bundle/privateframeworkspath",
+      "area": "Foundation/Bundle"
+    },
+    {
+      "name": "Bundle.privateFrameworksURL",
+      "kind": "property",
+      "declaration": "var privateFrameworksURL: URL? { get }",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bundle/privateframeworksurl",
+      "area": "Foundation/Bundle"
+    },
+    {
+      "name": "Bundle.sharedFrameworksPath",
+      "kind": "property",
+      "declaration": "var sharedFrameworksPath: String? { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bundle/sharedframeworkspath",
+      "area": "Foundation/Bundle"
+    },
+    {
+      "name": "Bundle.sharedFrameworksURL",
+      "kind": "property",
+      "declaration": "var sharedFrameworksURL: URL? { get }",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bundle/sharedframeworksurl",
+      "area": "Foundation/Bundle"
+    },
+    {
+      "name": "Bundle.sharedSupportPath",
+      "kind": "property",
+      "declaration": "var sharedSupportPath: String? { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bundle/sharedsupportpath",
+      "area": "Foundation/Bundle"
+    },
+    {
+      "name": "Bundle.sharedSupportURL",
+      "kind": "property",
+      "declaration": "var sharedSupportURL: URL? { get }",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bundle/sharedsupporturl",
+      "area": "Foundation/Bundle"
+    },
+    {
+      "name": "Bundle.builtInPlugInsPath",
+      "kind": "property",
+      "declaration": "var builtInPlugInsPath: String? { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bundle/builtinpluginspath",
+      "area": "Foundation/Bundle"
+    },
+    {
+      "name": "Bundle.builtInPlugInsURL",
+      "kind": "property",
+      "declaration": "var builtInPlugInsURL: URL? { get }",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bundle/builtinpluginsurl",
+      "area": "Foundation/Bundle"
+    },
+    {
+      "name": "Bundle.path(forAuxiliaryExecutable:)",
+      "kind": "method",
+      "declaration": "func path(forAuxiliaryExecutable executableName: String) -> String?",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bundle/path(forauxiliaryexecutable:)",
+      "area": "Foundation/Bundle"
+    },
+    {
+      "name": "Bundle.url(forAuxiliaryExecutable:)",
+      "kind": "method",
+      "declaration": "func url(forAuxiliaryExecutable executableName: String) -> URL?",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bundle/url(forauxiliaryexecutable:)",
+      "area": "Foundation/Bundle"
+    },
+    {
+      "name": "Bundle.infoDictionary",
+      "kind": "property",
+      "declaration": "var infoDictionary: [String : Any]? { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bundle/infodictionary",
+      "area": "Foundation/Bundle"
+    },
+    {
+      "name": "Bundle.localizedInfoDictionary",
+      "kind": "property",
+      "declaration": "var localizedInfoDictionary: [String : Any]? { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bundle/localizedinfodictionary",
+      "area": "Foundation/Bundle"
+    },
+    {
+      "name": "Bundle.object(forInfoDictionaryKey:)",
+      "kind": "method",
+      "declaration": "func object(forInfoDictionaryKey key: String) -> Any?",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bundle/object(forinfodictionarykey:)",
+      "area": "Foundation/Bundle"
+    },
+    {
+      "name": "Bundle.url(forResource:withExtension:)",
+      "kind": "method",
+      "declaration": "func url(forResource name: String?, withExtension ext: String?) -> URL?",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bundle/url(forresource:withextension:)",
+      "area": "Foundation/Bundle"
+    },
+    {
+      "name": "Bundle.url(forResource:withExtension:subdirectory:)",
+      "kind": "method",
+      "declaration": "func url(forResource name: String?, withExtension ext: String?, subdirectory subpath: String?) -> URL?",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bundle/url(forresource:withextension:subdirectory:)",
+      "area": "Foundation/Bundle"
+    },
+    {
+      "name": "Bundle.url(forResource:withExtension:subdirectory:localization:)",
+      "kind": "method",
+      "declaration": "func url(forResource name: String?, withExtension ext: String?, subdirectory subpath: String?, localization localizationName: String?) -> URL?",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bundle/url(forresource:withextension:subdirectory:localization:)",
+      "area": "Foundation/Bundle"
+    },
+    {
+      "name": "Bundle.urls(forResourcesWithExtension:subdirectory:)",
+      "kind": "method",
+      "declaration": "func urls(forResourcesWithExtension ext: String?, subdirectory subpath: String?) -> [URL]?",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bundle/urls(forresourceswithextension:subdirectory:)",
+      "area": "Foundation/Bundle"
+    },
+    {
+      "name": "Bundle.urls(forResourcesWithExtension:subdirectory:localization:)",
+      "kind": "method",
+      "declaration": "func urls(forResourcesWithExtension ext: String?, subdirectory subpath: String?, localization localizationName: String?) -> [URL]?",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bundle/urls(forresourceswithextension:subdirectory:localization:)",
+      "area": "Foundation/Bundle"
+    },
+    {
+      "name": "Bundle.url(forResource:withExtension:subdirectory:in:)",
+      "kind": "method",
+      "declaration": "class func url(forResource name: String?, withExtension ext: String?, subdirectory subpath: String?, in bundleURL: URL) -> URL?",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bundle/url(forresource:withextension:subdirectory:in:)",
+      "area": "Foundation/Bundle"
+    },
+    {
+      "name": "Bundle.urls(forResourcesWithExtension:subdirectory:in:)",
+      "kind": "method",
+      "declaration": "class func urls(forResourcesWithExtension ext: String?, subdirectory subpath: String?, in bundleURL: URL) -> [URL]?",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bundle/urls(forresourceswithextension:subdirectory:in:)",
+      "area": "Foundation/Bundle"
+    },
+    {
+      "name": "Bundle.path(forResource:ofType:)",
+      "kind": "method",
+      "declaration": "func path(forResource name: String?, ofType ext: String?) -> String?",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bundle/path(forresource:oftype:)",
+      "area": "Foundation/Bundle"
+    },
+    {
+      "name": "Bundle.path(forResource:ofType:inDirectory:)",
+      "kind": "method",
+      "declaration": "func path(forResource name: String?, ofType ext: String?, inDirectory subpath: String?) -> String?",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bundle/path(forresource:oftype:indirectory:)-swift.method",
+      "area": "Foundation/Bundle"
+    },
+    {
+      "name": "Bundle.path(forResource:ofType:inDirectory:forLocalization:)",
+      "kind": "method",
+      "declaration": "func path(forResource name: String?, ofType ext: String?, inDirectory subpath: String?, forLocalization localizationName: String?) -> String?",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bundle/path(forresource:oftype:indirectory:forlocalization:)",
+      "area": "Foundation/Bundle"
+    },
+    {
+      "name": "Bundle.paths(forResourcesOfType:inDirectory:)",
+      "kind": "method",
+      "declaration": "func paths(forResourcesOfType ext: String?, inDirectory subpath: String?) -> [String]",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bundle/paths(forresourcesoftype:indirectory:)-swift.method",
+      "area": "Foundation/Bundle"
+    },
+    {
+      "name": "Bundle.paths(forResourcesOfType:inDirectory:forLocalization:)",
+      "kind": "method",
+      "declaration": "func paths(forResourcesOfType ext: String?, inDirectory subpath: String?, forLocalization localizationName: String?) -> [String]",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bundle/paths(forresourcesoftype:indirectory:forlocalization:)",
+      "area": "Foundation/Bundle"
+    },
+    {
+      "name": "Bundle.path(forResource:ofType:inDirectory:)",
+      "kind": "method",
+      "declaration": "class func path(forResource name: String?, ofType ext: String?, inDirectory bundlePath: String) -> String?",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bundle/path(forresource:oftype:indirectory:)-swift.type.method",
+      "area": "Foundation/Bundle"
+    },
+    {
+      "name": "Bundle.paths(forResourcesOfType:inDirectory:)",
+      "kind": "method",
+      "declaration": "class func paths(forResourcesOfType ext: String?, inDirectory bundlePath: String) -> [String]",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bundle/paths(forresourcesoftype:indirectory:)-swift.type.method",
+      "area": "Foundation/Bundle"
+    },
+    {
+      "name": "Bundle.localizations",
+      "kind": "property",
+      "declaration": "var localizations: [String] { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bundle/localizations",
+      "area": "Foundation/Bundle"
+    },
+    {
+      "name": "Bundle.preferredLocalizations",
+      "kind": "property",
+      "declaration": "var preferredLocalizations: [String] { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bundle/preferredlocalizations",
+      "area": "Foundation/Bundle"
+    },
+    {
+      "name": "Bundle.developmentLocalization",
+      "kind": "property",
+      "declaration": "var developmentLocalization: String? { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bundle/developmentlocalization",
+      "area": "Foundation/Bundle"
+    },
+    {
+      "name": "Bundle.preferredLocalizations(from:)",
+      "kind": "method",
+      "declaration": "class func preferredLocalizations(from localizationsArray: [String]) -> [String]",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bundle/preferredlocalizations(from:)",
+      "area": "Foundation/Bundle"
+    },
+    {
+      "name": "Bundle.preferredLocalizations(from:forPreferences:)",
+      "kind": "method",
+      "declaration": "class func preferredLocalizations(from localizationsArray: [String], forPreferences preferencesArray: [String]?) -> [String]",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bundle/preferredlocalizations(from:forpreferences:)",
+      "area": "Foundation/Bundle"
+    },
+    {
+      "name": "Bundle:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension Bundle : CVarArg",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bundle",
+      "area": "Foundation/Bundle"
+    },
+    {
+      "name": "Bundle:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension Bundle : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bundle",
+      "area": "Foundation/Bundle"
+    },
+    {
+      "name": "Bundle:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension Bundle : CustomStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bundle",
+      "area": "Foundation/Bundle"
+    },
+    {
+      "name": "Bundle:Equatable",
+      "kind": "conformance",
+      "declaration": "extension Bundle : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bundle",
+      "area": "Foundation/Bundle"
+    },
+    {
+      "name": "Bundle:Hashable",
+      "kind": "conformance",
+      "declaration": "extension Bundle : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bundle",
+      "area": "Foundation/Bundle"
+    },
+    {
+      "name": "Bundle:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension Bundle : NSObjectProtocol",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bundle",
+      "area": "Foundation/Bundle"
+    },
+    {
+      "name": "Bundle:Sendable",
+      "kind": "conformance",
+      "declaration": "extension Bundle : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bundle",
+      "area": "Foundation/Bundle"
+    },
+    {
+      "name": "Bundle:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension Bundle : SendableMetatype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/bundle",
+      "area": "Foundation/Bundle"
     }
   ]
 }
