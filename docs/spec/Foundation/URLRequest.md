@@ -594,10 +594,13 @@ The overlay's storage and forwarding details are historical implementation detai
   - `addValue("v", forHTTPHeaderField:)` on a fresh `URLRequest`, to show whether
     an append that creates the field spells it as a set does;
   - whether `value(forHTTPHeaderField:)` with the opposite case finds `"v"`.
-  Unspecified: confirm with a probe. The answers to tell apart for each name and
-  case: kept exactly as given / one spelling for both input cases (record it) /
-  a rewritten spelling for one input case only / a spelling that differs between
-  the structure and the class or between set and add.
+  The four public probes `header_iana_field_names_000`,
+  `header_iana_field_names_065`, `header_iana_field_names_130`, and
+  `header_iana_field_names_195` record the spelling of all 260 names. For
+  both cases, the three operations agree and every opposite-case lookup
+  finds the value. Of the 260 names, 53 share one recorded spelling across
+  both cases, 206 preserve both distinct input spellings, and the reserved
+  name `*` has identical input and output in both cases.
 - The public `header_iana_field_names_*` probes cover the registry in batches
   of 65 names. Each batch records the registry date and the stored keys and
   opposite-case lookup result for each first-write operation. The holdout
@@ -609,17 +612,22 @@ The overlay's storage and forwarding details are historical implementation detai
   matrix's `appendMixed` rows for its 30 names and is not extended to the range.
 - The target must take the spelling of each registry name from these goldens as a
   table over the whole range and write no rule or branch for a single name
-  (PROMPT.md §2.3.1). For names outside the range the target keeps the spelling of the
-  first write, the behavior the matrix records for the custom control
+  (PROMPT.md §2.3.1). On a first write outside the range, the target preserves
+  the supplied spelling, as the matrix records for the custom control
   `x-probe-field`.
 
 ### Not probed
 
-- Names outside the registry range other than the custom controls already
-  sampled (for example a registered name with a trailing space, or a name in
-  title case that the registry spells otherwise such as `Www-Authenticate` or
-  `Content-Md5`). A probe that sets each and records the stored key would settle
-  whether rewriting is keyed on the case-folded name.
+- For registry names outside the all-lowercase and all-uppercase inputs of
+  U58 and the spellings sampled by U57, the target uses the same lookup by
+  lowercase name. Setting a name such as `aLt-SvC` on a fresh request and
+  recording its stored key would test that choice. For names outside the
+  registry and the custom controls, a fresh set of `Host ` with a trailing
+  space would test whether the request preserves the input spelling.
+- U58 covers first writes. A set of `alt-svc` followed by an append through
+  `aLt-SvC`, with a read of the stored key, would test whether the later
+  write uses the same spelling for that registry name as the first. The
+  target uses the same table for subsequent writes.
 
 - The UID probes mask both addresses. The target uses the UID object address
   and a shared type address for the two positions.
