@@ -153,7 +153,7 @@ public struct CharacterSet: Sendable {
         } else {
             let other = Self(units: units, projectingMixedString: false)
             if isInverted, other.hasSupplementaryMembers {
-                let excludesFirstRun = isStringBacked &&
+                let excludesFirstRun = storedPlanes == 0 &&
                     words.dropFirst(Self.planeBytes / 8).allSatisfy { $0 == .max }
                 combine(other, forcingBitmap: true, usingMutableReference: true, |)
                 if excludesFirstRun { excludeFirstSupplementaryRun(in: units) }
@@ -171,9 +171,10 @@ public struct CharacterSet: Sendable {
         while index < units.count {
             let item = scalar(in: units, at: index)
             index += item.count
+            guard item.value > 0xFFFF else { continue }
             if finishedRun {
                 excluded.remove(item.value)
-            } else if item.value > 0xFFFF, item.value == (previous.map { $0 + 1 } ?? item.value) {
+            } else if previous.map({ item.value == $0 + 1 && item.value >> 16 == $0 >> 16 }) ?? true {
                 excluded.insert(item.value)
                 previous = item.value
             } else if previous != nil {

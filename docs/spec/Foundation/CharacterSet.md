@@ -460,10 +460,29 @@ entries, not as members.
   and mutable reference addition record each incoming scalar's membership
   and the relevant bitmap plane bytes as runs.
 
+- Q29. The two `inverted_supplementary_runs_*` probes report the same
+  insertion behavior for receivers built from 2, 64, and 66 BMP UTF-16 units.
+  The first increasing supplementary run remains excluded across a bitmap
+  word boundary and across intervening BMP input. A plane boundary ends the
+  run for membership. A later run restores membership for repeated scalars, including when
+  it overlaps only part of the first run. The value and mutable-reference
+  probes agree with each other. For the U+1FFFF, U+20000 pair, both report
+  U+20000 as a member but serialize plane two with bits for U+20000 and
+  U+2FFFF cleared.
+
+## Not probed
+
+- For the cross-plane pair in Q29, record membership for U+2FFFF and the
+  neighbors of both plane edges along with both complete blocks. Compare
+  U+1FFFF followed by U+20001, and U+2FFFF followed by U+30000, using the
+  same inverted receiver. These inputs distinguish the bitmap effect of
+  an adjacent run crossing planes from ordinary multi-plane insertion.
+
 ## Probe coverage
 
-`make conform FILTER=Foundation/CharacterSet` reported 552/552 public probes
-passing on the Nashi target. The related runs reported 2071/2071 for
+`make conform FILTER=Foundation/CharacterSet` reported 552/554 public probes
+passing on the Nashi target. Both supplementary run probes still disagree
+with the plane-two bitmap in Q29. The related runs reported 2071/2071 for
 Foundation/NSString, 464/464 for Foundation/Locale, and 1010/1132 for Foundation/String.
 None of the String failures appear in the recorded passing list.
 
