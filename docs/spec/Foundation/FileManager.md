@@ -192,7 +192,10 @@ outside the condition that names Apple's framework build (which the target does 
    `NSFileManager…` types use raw-value wrappers to preserve unnamed values (U47).
    It also declares `NSFileProviderServiceName` (a
    string wrapper whose two initializers keep the string they are given) and
-   `NSFileProviderService` with `name`. Not declared: `NSFileProviderService.getFileProviderConnection(completionHandler:)`
+   `NSFileProviderService` with `name`. The inventory records the
+   [`RawRepresentable.rawValue`](https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property)
+   witness for the volume options, the two policy types, and the service name.
+   The public probes in U45, U47 and U48 read these properties. Not declared: `NSFileProviderService.getFileProviderConnection(completionHandler:)`
    (it names `NSXPCConnection`, which the target lacks) and the conformance of
    `UbiquityIdentityDidChangeMessage` to `NotificationCenter.MainActorMessage` (the target lacks
    the protocol); both are in `docs/known-gaps.md`.

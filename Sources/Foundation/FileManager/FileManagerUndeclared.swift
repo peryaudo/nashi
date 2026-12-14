@@ -178,37 +178,37 @@ public class NSFileVersion: NSObject {
 @available(iOS 26.0, *)
 @frozen
 public struct NSFileManagerResumeSyncBehavior: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
+    public static let preserveLocalChanges = Self(value: 0)
+    public static let afterUploadWithFailOnConflict = Self(value: 1)
+    public static let dropLocalChanges = Self(value: 2)
+
     public let rawValue: Int
 
     public init?(rawValue: Int) {
-        self.init(rawValue)
-    }
-
-    private init(_ rawValue: Int) {
         self.rawValue = rawValue
     }
 
-    public static let preserveLocalChanges = Self(0)
-    public static let afterUploadWithFailOnConflict = Self(1)
-    public static let dropLocalChanges = Self(2)
+    private init(value: Int) {
+        rawValue = value
+    }
 }
 
 // https://developer.apple.com/documentation/foundation/nsfilemanageruploadlocalversionconflictpolicy
 @available(iOS 26.0, *)
 @frozen
 public struct NSFileManagerUploadLocalVersionConflictPolicy: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
+    public static let conflictPolicyDefault = Self(value: 0)
+    public static let conflictPolicyFailOnConflict = Self(value: 1)
+
     public let rawValue: Int
 
     public init?(rawValue: Int) {
-        self.init(rawValue)
-    }
-
-    private init(_ rawValue: Int) {
         self.rawValue = rawValue
     }
 
-    public static let conflictPolicyDefault = Self(0)
-    public static let conflictPolicyFailOnConflict = Self(1)
+    private init(value: Int) {
+        rawValue = value
+    }
 }
 
 // https://developer.apple.com/documentation/foundation/nsfileproviderservicename

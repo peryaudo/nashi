@@ -928,7 +928,7 @@ failable initializers can preserve unnamed values, as observed by the
 These types, `SearchPathDomainMask`, and `ItemReplacementOptions` explicitly
 export their documented `BitwiseCopyable` conformances.
 
-File changed: `Sources/FoundationEssentials/FileManager/SwiftFileManager.swift`.
+Files changed: `Sources/FoundationEssentials/FileManager/SwiftFileManager.swift`.
 
 ### `FileManager file type attribute bridging`
 
@@ -937,4 +937,4 @@ attribute on the Nashi target, matching the representation used by the Darwin
 branch. This supports both the string check recorded in FileManager U21 and
 casts to `FileAttributeType`, as exercised by the path enumerator in U44.
 
-File changed: `Sources/FoundationEssentials/FileManager/FileManager+Files.swift`.
+Files changed: `Sources/FoundationEssentials/FileManager/FileManager+Files.swift`.
