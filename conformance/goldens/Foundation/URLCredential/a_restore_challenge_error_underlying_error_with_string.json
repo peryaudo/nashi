@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/URLCredential/a_restore_challenge_error_underlying_error_with_string",
+  "records": [
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hasUnderlyingError",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": "NSURLErrorDomain"
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": -1001
+    },
+    {
+      "key": "userInfoJSON",
+      "kind": "value",
+      "value": "{\"reason\":\"request timed out\"}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c27f75cd45bc390a20a958225b3c06c8e23d55af164704ed9ce8623e14771ea2"
+}
