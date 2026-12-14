@@ -608,6 +608,11 @@ The secure round trips `a_restore_challenge_response_only`,
 `a_restore_challenge_all_members`, `a_restore_challenge_error_user_info_two_strings`
 and `a_restore_challenge_plain_response` check restoration independently.
 
+The target area judge reported 280 of 288 public probes passing. The six
+Security-dependent probes failed to compile, and the two Swift reflected-name
+copy probes failed at runtime. The companion copy probes passed. See
+[known gaps](../../known-gaps.md) for the target exceptions.
+
 The holdout also observes coder calls for a challenge with absent optional fields
 and stable error metadata for a challenge with two user-info entries. It records
 the encoded field counts and the source-key and value-tag pairs sorted by source key.
