@@ -22,7 +22,7 @@ typealias and `Foundation/NSRange.h` declares the C typedef. The public compile 
 for those four methods name the alias in their function types.
 
 Archiving with `NSKeyedArchiver` and `NSKeyedUnarchiver` is specified in the section
-"Archiving" (items W1 to W15), added by the item of 2026-12-14. Outside that section the area
+"Archiving" (items W1 to W16), added by the item of 2026-12-14. Outside that section the area
 names no archiver, no key-value coding, no key constant of `NSAttributedString.Key` (those belong
 to the frameworks that give them a meaning) and no drawing or measuring.
 
@@ -777,6 +777,16 @@ written as one depends on A2's history; the W probes therefore build every multi
   distinct, and a nested attributed string decodes when reading with the base class alone
   or with an explicit list. See `w15_shared_references` and `w15_nested_*`.
 
+### Unspecified pending oracle observation
+
+- W16. Key and value reference order for a single run with three distinct attribute keys and
+  distinct integer values. For each attributed-string class, insert the same pairs in forward
+  and reverse order. The ASCII key, a private-use BMP key, and a supplementary key distinguish
+  UTF-16 code-unit order from Unicode scalar order. The ordered reference arrays and their
+  targets in the object table distinguish lexical or insertion order from other traversal
+  orders and show which value goes with each key. See `w16_key_order_*`. Check stability across
+  oracle launches before adopting any ordering rule.
+
 ### Not probed
 
 - Unkeyed coding: iOS gives no public sequential archiver for a probe to pass, so a call of
@@ -791,15 +801,12 @@ written as one depends on A2's history; the W probes therefore build every multi
 - Implicit secure reading of other attribute classes such as NSUUID or NSSet. Repeat W13
   with an instance of each class, first naming only NSAttributedString and then naming the
   value class as well.
-- The order of keys for larger attribute dictionaries has no general oracle rule. To
-  distinguish enumeration order from lexical order, archive single runs with three or more
-  keys inserted in different orders and compare the ordered key and value references.
 - Attribute dictionaries whose keys are not strings: `NSAttributedString.Key` is a string type, so
   no Swift call makes one.
 
 ### Notes for the probe author (archiving)
 
-- Name the probes `w1_` to `w15_` after the item. Each W item has at least one public probe and
+- Name the probes `w1_` to `w16_` after the item. Each W item has at least one public probe and
   a holdout twin that observes the same case with other inputs (another text, other values, other
   run lengths), per `nashi-probe-author.md` R60. W7's twin uses other lengths on each side of 128
   and of 16384.
@@ -840,7 +847,7 @@ item (`u27`) means every probe whose name begins with it.
 | `init(string:)` | `c1_init_string_cells`, `c1_init_string_text` | `c1_init_string_empty`, `u1_length_surrogate_pair` | `u2_nil_empty_plain` |
 | `init(string:attributes:)` | `c2_init_attributes_cells`, `c2_init_attributes_longest` | `c2_init_attributes_one_char`, `u3` | `u2` |
 | `init(attributedString:)` | `c3_init_attributed_cells` | `c3_init_attributed_empty` | `c3_init_attributed_isequal`, `u4` |
-| `init(coder:)`, `:NSCoding`, `:NSSecureCoding` (both classes) | `w1`, `w2`, `w3`, `w4`, `w8`, `w10` | `w1` (the empty string), `w6`, `w7`, `w11` | `w5`, `w9`, `w12` to `w15` |
+| `init(coder:)`, `:NSCoding`, `:NSSecureCoding` (both classes) | `w1`, `w2`, `w3`, `w4`, `w8`, `w10` | `w1` (the empty string), `w6`, `w7`, `w11` | `w5`, `w9`, `w12` to `w16` |
 | `:CVarArg` (both classes) | compile probe only: no page gives `CVarArg` a behavior for this class | | |
 | `string` | `s1_string_ignores_attributes` | `c1_init_string_empty` | `s1_string_after_change`, `u5`, `u35_string_follows_at_once` |
 | `length` | `s2_length_ascii` | `c1_init_string_empty`, `u1_length_combining` | `s2_length_after_append`, `u1_index_unit` |
