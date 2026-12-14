@@ -61205,9 +61205,9 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/cachedurlresponse",
-      "area": "Foundation/TypeIndex",
+      "area": "Foundation/URLCache",
       "compileProbe": "Foundation/TypeIndex/compile_CachedURLResponse",
-      "membersTranscribed": false
+      "membersTranscribed": true
     },
     {
       "name": "URLCache",
@@ -61224,9 +61224,9 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/urlcache",
-      "area": "Foundation/TypeIndex",
+      "area": "Foundation/URLCache",
       "compileProbe": "Foundation/TypeIndex/compile_URLCache",
-      "membersTranscribed": false
+      "membersTranscribed": true
     },
     {
       "name": "URLAuthenticationChallenge",
@@ -108152,6 +108152,988 @@
       "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
       "area": "Foundation/FileManager",
       "compileProbe": "Foundation/FileManager/NSFileProviderServiceName_init_forms"
+    },
+    {
+      "name": "URLCache:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension URLCache : CVarArg",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlcache",
+      "area": "Foundation/URLCache"
+    },
+    {
+      "name": "URLCache:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension URLCache : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlcache",
+      "area": "Foundation/URLCache"
+    },
+    {
+      "name": "URLCache:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension URLCache : CustomStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlcache",
+      "area": "Foundation/URLCache"
+    },
+    {
+      "name": "URLCache:Equatable",
+      "kind": "conformance",
+      "declaration": "extension URLCache : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlcache",
+      "area": "Foundation/URLCache"
+    },
+    {
+      "name": "URLCache:Hashable",
+      "kind": "conformance",
+      "declaration": "extension URLCache : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlcache",
+      "area": "Foundation/URLCache"
+    },
+    {
+      "name": "URLCache:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension URLCache : NSObjectProtocol",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlcache",
+      "area": "Foundation/URLCache"
+    },
+    {
+      "name": "URLCache:Sendable",
+      "kind": "conformance",
+      "declaration": "extension URLCache : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlcache",
+      "area": "Foundation/URLCache"
+    },
+    {
+      "name": "URLCache:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension URLCache : SendableMetatype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlcache",
+      "area": "Foundation/URLCache"
+    },
+    {
+      "name": "URLCache.shared",
+      "kind": "property",
+      "declaration": "class var shared: URLCache { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlcache/shared",
+      "area": "Foundation/URLCache"
+    },
+    {
+      "name": "URLCache.init(memoryCapacity:diskCapacity:directory:)",
+      "kind": "init",
+      "declaration": "convenience init(memoryCapacity: Int, diskCapacity: Int, directory: URL? = nil)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlcache/init(memorycapacity:diskcapacity:directory:)",
+      "area": "Foundation/URLCache"
+    },
+    {
+      "name": "URLCache.init(memoryCapacity:diskCapacity:diskPath:)",
+      "kind": "init",
+      "declaration": "init(memoryCapacity: Int, diskCapacity: Int, diskPath path: String?)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "27.3",
+        "iPadOS": "27.3",
+        "macCatalyst": "27.3",
+        "macOS": "27.3",
+        "tvOS": "27.3",
+        "visionOS": "27.3",
+        "watchOS": "27.3"
+      },
+      "url": "https://developer.apple.com/documentation/foundation/urlcache/init(memorycapacity:diskcapacity:diskpath:)",
+      "area": "Foundation/URLCache"
+    },
+    {
+      "name": "URLCache.cachedResponse(for:)",
+      "kind": "method",
+      "declaration": "func cachedResponse(for request: URLRequest) -> CachedURLResponse?",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlcache/cachedresponse(for:)",
+      "area": "Foundation/URLCache"
+    },
+    {
+      "name": "URLCache.storeCachedResponse(_:for:)",
+      "kind": "method",
+      "declaration": "func storeCachedResponse(_ cachedResponse: CachedURLResponse, for request: URLRequest)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlcache/storecachedresponse(_:for:)-7p7bl",
+      "area": "Foundation/URLCache"
+    },
+    {
+      "name": "URLCache.getCachedResponse(for:completionHandler:)",
+      "kind": "method",
+      "declaration": "func getCachedResponse(for dataTask: URLSessionDataTask, completionHandler: @escaping @Sendable (CachedURLResponse?) -> Void)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlcache/getcachedresponse(for:completionhandler:)",
+      "area": "Foundation/URLCache"
+    },
+    {
+      "name": "URLCache.cachedResponse(for:)",
+      "kind": "method",
+      "declaration": "func cachedResponse(for dataTask: URLSessionDataTask) async -> CachedURLResponse?",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlcache/getcachedresponse(for:completionhandler:)",
+      "area": "Foundation/URLCache"
+    },
+    {
+      "name": "URLCache.storeCachedResponse(_:for:)",
+      "kind": "method",
+      "declaration": "func storeCachedResponse(_ cachedResponse: CachedURLResponse, for dataTask: URLSessionDataTask)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlcache/storecachedresponse(_:for:)-8uq91",
+      "area": "Foundation/URLCache"
+    },
+    {
+      "name": "URLCache.removeCachedResponse(for:)",
+      "kind": "method",
+      "declaration": "func removeCachedResponse(for request: URLRequest)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlcache/removecachedresponse(for:)-1dh89",
+      "area": "Foundation/URLCache"
+    },
+    {
+      "name": "URLCache.removeCachedResponse(for:)",
+      "kind": "method",
+      "declaration": "func removeCachedResponse(for dataTask: URLSessionDataTask)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlcache/removecachedresponse(for:)-1zwp6",
+      "area": "Foundation/URLCache"
+    },
+    {
+      "name": "URLCache.removeCachedResponses(since:)",
+      "kind": "method",
+      "declaration": "func removeCachedResponses(since date: Date)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlcache/removecachedresponses(since:)",
+      "area": "Foundation/URLCache"
+    },
+    {
+      "name": "URLCache.removeAllCachedResponses()",
+      "kind": "method",
+      "declaration": "func removeAllCachedResponses()",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlcache/removeallcachedresponses()",
+      "area": "Foundation/URLCache"
+    },
+    {
+      "name": "URLCache.currentDiskUsage",
+      "kind": "property",
+      "declaration": "var currentDiskUsage: Int { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlcache/currentdiskusage",
+      "area": "Foundation/URLCache"
+    },
+    {
+      "name": "URLCache.diskCapacity",
+      "kind": "property",
+      "declaration": "var diskCapacity: Int { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlcache/diskcapacity",
+      "area": "Foundation/URLCache"
+    },
+    {
+      "name": "URLCache.currentMemoryUsage",
+      "kind": "property",
+      "declaration": "var currentMemoryUsage: Int { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlcache/currentmemoryusage",
+      "area": "Foundation/URLCache"
+    },
+    {
+      "name": "URLCache.memoryCapacity",
+      "kind": "property",
+      "declaration": "var memoryCapacity: Int { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlcache/memorycapacity",
+      "area": "Foundation/URLCache"
+    },
+    {
+      "name": "URLCache.StoragePolicy",
+      "kind": "enum",
+      "declaration": "enum StoragePolicy",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlcache/storagepolicy",
+      "area": "Foundation/URLCache"
+    },
+    {
+      "name": "URLCache.StoragePolicy:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension URLCache.StoragePolicy : BitwiseCopyable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlcache/storagepolicy",
+      "area": "Foundation/URLCache"
+    },
+    {
+      "name": "URLCache.StoragePolicy:Equatable",
+      "kind": "conformance",
+      "declaration": "extension URLCache.StoragePolicy : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlcache/storagepolicy",
+      "area": "Foundation/URLCache"
+    },
+    {
+      "name": "URLCache.StoragePolicy:Hashable",
+      "kind": "conformance",
+      "declaration": "extension URLCache.StoragePolicy : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlcache/storagepolicy",
+      "area": "Foundation/URLCache"
+    },
+    {
+      "name": "URLCache.StoragePolicy:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension URLCache.StoragePolicy : RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlcache/storagepolicy",
+      "area": "Foundation/URLCache"
+    },
+    {
+      "name": "URLCache.StoragePolicy:Sendable",
+      "kind": "conformance",
+      "declaration": "extension URLCache.StoragePolicy : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlcache/storagepolicy",
+      "area": "Foundation/URLCache"
+    },
+    {
+      "name": "URLCache.StoragePolicy:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension URLCache.StoragePolicy : SendableMetatype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlcache/storagepolicy",
+      "area": "Foundation/URLCache"
+    },
+    {
+      "name": "URLCache.StoragePolicy.allowed",
+      "kind": "case",
+      "declaration": "case allowed",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlcache/storagepolicy/allowed",
+      "area": "Foundation/URLCache"
+    },
+    {
+      "name": "URLCache.StoragePolicy.allowedInMemoryOnly",
+      "kind": "case",
+      "declaration": "case allowedInMemoryOnly",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlcache/storagepolicy/allowedinmemoryonly",
+      "area": "Foundation/URLCache"
+    },
+    {
+      "name": "URLCache.StoragePolicy.notAllowed",
+      "kind": "case",
+      "declaration": "case notAllowed",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlcache/storagepolicy/notallowed",
+      "area": "Foundation/URLCache"
+    },
+    {
+      "name": "URLCache.StoragePolicy.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: UInt)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlcache/storagepolicy/init(rawvalue:)",
+      "area": "Foundation/URLCache"
+    },
+    {
+      "name": "URLCache.StoragePolicy.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: UInt { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue",
+      "area": "Foundation/URLCache"
+    },
+    {
+      "name": "CachedURLResponse:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension CachedURLResponse : CVarArg",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/cachedurlresponse",
+      "area": "Foundation/URLCache"
+    },
+    {
+      "name": "CachedURLResponse:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension CachedURLResponse : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/cachedurlresponse",
+      "area": "Foundation/URLCache"
+    },
+    {
+      "name": "CachedURLResponse:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension CachedURLResponse : CustomStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/cachedurlresponse",
+      "area": "Foundation/URLCache"
+    },
+    {
+      "name": "CachedURLResponse:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CachedURLResponse : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/cachedurlresponse",
+      "area": "Foundation/URLCache"
+    },
+    {
+      "name": "CachedURLResponse:Hashable",
+      "kind": "conformance",
+      "declaration": "extension CachedURLResponse : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/cachedurlresponse",
+      "area": "Foundation/URLCache"
+    },
+    {
+      "name": "CachedURLResponse:NSCoding",
+      "kind": "conformance",
+      "declaration": "extension CachedURLResponse : NSCoding",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/cachedurlresponse",
+      "area": "Foundation/URLCache"
+    },
+    {
+      "name": "CachedURLResponse:NSCopying",
+      "kind": "conformance",
+      "declaration": "extension CachedURLResponse : NSCopying",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/cachedurlresponse",
+      "area": "Foundation/URLCache"
+    },
+    {
+      "name": "CachedURLResponse:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension CachedURLResponse : NSObjectProtocol",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/cachedurlresponse",
+      "area": "Foundation/URLCache"
+    },
+    {
+      "name": "CachedURLResponse:NSSecureCoding",
+      "kind": "conformance",
+      "declaration": "extension CachedURLResponse : NSSecureCoding",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/cachedurlresponse",
+      "area": "Foundation/URLCache"
+    },
+    {
+      "name": "CachedURLResponse:Sendable",
+      "kind": "conformance",
+      "declaration": "extension CachedURLResponse : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/cachedurlresponse",
+      "area": "Foundation/URLCache"
+    },
+    {
+      "name": "CachedURLResponse:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension CachedURLResponse : SendableMetatype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/cachedurlresponse",
+      "area": "Foundation/URLCache"
+    },
+    {
+      "name": "CachedURLResponse.init(response:data:)",
+      "kind": "init",
+      "declaration": "init(response: URLResponse, data: Data)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/cachedurlresponse/init(response:data:)",
+      "area": "Foundation/URLCache"
+    },
+    {
+      "name": "CachedURLResponse.init(response:data:userInfo:storagePolicy:)",
+      "kind": "init",
+      "declaration": "init(response: URLResponse, data: Data, userInfo: [AnyHashable : Any]? = nil, storagePolicy: URLCache.StoragePolicy)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/cachedurlresponse/init(response:data:userinfo:storagepolicy:)",
+      "area": "Foundation/URLCache"
+    },
+    {
+      "name": "CachedURLResponse.init(coder:)",
+      "kind": "init",
+      "declaration": "init?(coder: NSCoder)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/cachedurlresponse/init(coder:)",
+      "area": "Foundation/URLCache"
+    },
+    {
+      "name": "CachedURLResponse.data",
+      "kind": "property",
+      "declaration": "var data: Data { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/cachedurlresponse/data",
+      "area": "Foundation/URLCache"
+    },
+    {
+      "name": "CachedURLResponse.response",
+      "kind": "property",
+      "declaration": "@NSCopying var response: URLResponse { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/cachedurlresponse/response",
+      "area": "Foundation/URLCache"
+    },
+    {
+      "name": "CachedURLResponse.storagePolicy",
+      "kind": "property",
+      "declaration": "var storagePolicy: URLCache.StoragePolicy { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/cachedurlresponse/storagepolicy",
+      "area": "Foundation/URLCache"
+    },
+    {
+      "name": "CachedURLResponse.userInfo",
+      "kind": "property",
+      "declaration": "var userInfo: [AnyHashable : Any]? { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/cachedurlresponse/userinfo",
+      "area": "Foundation/URLCache"
+    },
+    {
+      "name": "CachedURLResponse.copy(with:)",
+      "kind": "method",
+      "declaration": "func copy(with zone: NSZone? = nil) -> Any",
+      "requirementOf": "NSCopying",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscopying/copy(with:)",
+      "area": "Foundation/URLCache"
+    },
+    {
+      "name": "CachedURLResponse.encode(with:)",
+      "kind": "method",
+      "declaration": "func encode(with coder: NSCoder)",
+      "requirementOf": "NSCoding",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoding/encode(with:)",
+      "area": "Foundation/URLCache"
+    },
+    {
+      "name": "CachedURLResponse.supportsSecureCoding",
+      "kind": "property",
+      "declaration": "class var supportsSecureCoding: Bool { get }",
+      "requirementOf": "NSSecureCoding",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nssecurecoding/supportssecurecoding",
+      "area": "Foundation/URLCache"
     }
   ]
 }

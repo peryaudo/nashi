@@ -414,14 +414,14 @@ version. Its URL is in `api-docs/Foundation.json`.
 
 <https://developer.apple.com/documentation/foundation/url-loading-system>
 
-- `CachedURLResponse` (class, iOS 2.0)
+- `CachedURLResponse` (class, iOS 2.0; its entry has since moved to `Foundation/URLCache`)
 - `HTTPCookie` (class, iOS 2.0)
 - `HTTPCookieStorage` (class, iOS 2.0)
 - `HTTPURLResponse` (class, iOS 2.0)
 - `NSMutableURLRequest` (class, iOS 2.0)
 - `NSURLRequest` (class, iOS 2.0)
 - `URLAuthenticationChallenge` (class, iOS 2.0)
-- `URLCache` (class, iOS 2.0)
+- `URLCache` (class, iOS 2.0; its entry has since moved to `Foundation/URLCache`)
 - `URLCredential` (class, iOS 2.0)
 - `URLCredentialStorage` (class, iOS 2.0)
 - `URLError` (struct, iOS 8.0)
