@@ -823,6 +823,8 @@ fact of the compiler, not of the pages, and the compiler decides what source can
 - F8c. After `NSMutableDictionary(contentsOfFile:)` of a file holding a dictionary of strings,
   `setObject(_:forKey:)` under a new key and `removeObject(forKey:)` of one of the file's keys:
   the count, the two lookups, and whether a second read of the file still equals what was written.
+  The golden of `f8c_mutate_contentsOfFile` records a successful read, a count of two,
+  `"z"` at the new key, `nil` at the removed key, and a second read equal to the original.
 - F9. The file-attribute accessors on a dictionary built by hand under the raw values of the
   `FileAttributeKey` constants (`FileAttributeKey.size.rawValue` and the like, the dictionary
   made with those strings as keys): each of the sixteen accessors with its key holding an
@@ -851,11 +853,16 @@ fact of the compiler, not of the pages, and the compiler decides what source can
   its own key set to `false` where F9 had `true`), and then after `removeObject(forKey:)` of
   that key: the two answers of each accessor, one probe per accessor. They tell an accessor that
   reads the current contents from one that kept an earlier value, and show the D41 default after
-  the removal.
+  the removal. The fourteen `f12_` goldens record the replacement values above and the
+  D41 default for each accessor after removal.
 - F13. `fileHFSTypeCode()` and `fileHFSCreatorCode()` where the key holds `NSNumber(value:)` of
   `UInt32.min` and of `UInt32.max`, the answer taken as `FourCharCode` or `OSType`: the answer.
   Both answers, for codes of four distinct bytes or with the highest bit set, passed to a
-  function of a `FourCharCode` parameter: the four bytes it receives.
+  function of a `FourCharCode` parameter: the four bytes it receives. The
+  `f13_fileHFSTypeCode_min`, `f13_fileHFSTypeCode_max`, `f13_fileHFSCreatorCode_min` and
+  `f13_fileHFSCreatorCode_max` goldens record 0 and 4294967295 for each accessor.
+  `f13_fourcharcode_argument` records the bytes [65, 66, 67, 68] for the type code and
+  [255, 254, 128, 1] for the creator code.
 
 ### R: archiving
 
@@ -919,7 +926,7 @@ Where the three kinds of case of §7.6 step 4 lie for each symbol; the item name
 | `init(contentsOf:)`, `init(contentsOfFile:)` of `NSDictionary` | F5 | F6 | F8a |
 | `init(contentsOfFile:)` of `NSMutableDictionary` | F8a | F6 | F8c |
 | `init(contentsOf:)` of `NSMutableDictionary` | F8 | F6 | F8b |
-| `init(contentsOf:error:)` | F1 | F7 | F1 |
+| `init(contentsOf:error:)` | F1 | F7 | F8a |
 | `init(contentsOfURL:)` (both classes), `init(contentsOfURL:error:)` | K2 (refused) | — | — |
 | `init(coder:)` (both classes) | R1 | R3 | R2, R4, R5 |
 | `sharedKeySet(forKeys:)`, `init(sharedKeySet:)` | C11 | C11 (empty, duplicates) | M9, X2 |
