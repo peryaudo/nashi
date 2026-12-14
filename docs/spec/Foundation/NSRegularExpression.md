@@ -315,6 +315,15 @@ process ended. Patterns that may backtrack heavily run on bounded input under
   matches, in `"can't stop"`, `"3.14"`, `"a  b"`, `"日本語"`, with and without the option.
 - O7. The inline flags: whether `"(?i)a"` equals `caseInsensitive`, whether `"(?-i)a"` turns
   off the option given at creation, and whether `options` reads back unchanged.
+- O8. `ignoreMetacharacters` together with an option that could change what a literal pattern
+  matches (the options page calls the whole pattern a literal; [CL] corelibs compiles the
+  escaped pattern, escaping neither a space nor `#`, and keeps every flag). With
+  `allowCommentsAndWhitespace`: `"a b"` on `"ab a b"` (`o8_literal_comments_space`: `{3, 3}` if
+  the space stays literal, `{0, 2}` under the [CL] reading) and `"a#b"` on `"a#b ab"`
+  (`o8_literal_comments_hash`: `{0, 3}` if literal, `{0, 1}` and `{4, 1}` if `#` starts a
+  comment). With `caseInsensitive`: `"aB.c"` on `"ab.c AB.C aB.c abxc"`
+  (`o8_literal_case_insensitive`: `{0, 4}`, `{5, 4}`, `{10, 4}` if case is ignored, only
+  `{10, 4}` if not).
 
 ### M: matching
 
