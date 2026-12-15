@@ -321,7 +321,21 @@ class ReadingTest(unittest.TestCase):
         tokens = tool.lex(text, True, work)
         tool.read_steps(tokens, text, True, {}, work)
         tool.read_text(tokens, text, True, {}, work)
-        self.assertEqual(work, {"regex matches": 11, "step token visits": 11, "text token visits": 40})
+        self.assertEqual(work, {"lexer matches": 11, "lexer characters": 36,
+                                "step token visits": 11, "text token visits": 40})
+
+    def test_unclosed_delimiters_do_not_rescan_the_rest_of_the_file(self):
+        # Every raw opener lacks its closing quote and hashes. The C comment
+        # has no closer, so its inner openers must never start a new search.
+        for delimiter, swift, text, token_count in (
+                ("raw string", True, ('###" /* \n') * 512, 512 * 4),
+                ("raw multiline string", True, ('###""" /* """\n') * 512, 512 * 4),
+                ("block comment", False, ('/* " \n') * 512, 0)):
+            with self.subTest(delimiter=delimiter):
+                work = Counter()
+                tokens = tool.lex(text, swift, work)
+                self.assertIn(work["lexer characters"], range(1, 8 * len(text) + 1))
+                self.assertEqual(len(tokens), token_count)
 
     def test_the_languages_have_their_steps_in_common(self):
         for c, swift, expected in (
@@ -374,9 +388,10 @@ class TreeTest(unittest.TestCase):
         summary = re.fullmatch(r"thirdparty-similarity: ok \((\d+) files of Sources/, \d+ of ThirdParty/\)\n", output)
         self.assertIsNotNone(summary, output)
         self.assertGreaterEqual(int(summary.group(1)), 50)
+        self.assertIn(work["lexer characters"], range(1, 8 * work["source characters"] + 1))
         # Leave room for tree growth from the measured full-tree workload.
         for unit, limit in (("source characters", 36_000_000),
-                            ("regex matches", 5_200_000),
+                            ("lexer matches", 5_200_000),
                             ("step token visits", 5_100_000),
                             ("text token visits", 20_000_000),
                             ("fingerprints built", 5_500_000),

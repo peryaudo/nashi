@@ -45,14 +45,15 @@ READINGS = (Reading("steps", 8, 60, 0.60), Reading("text", 16, 80, 0.80))
 LEAST_SHARE = 0.2
 
 COMMON = r"""
-    |(?P<word>[@$\#]?[A-Za-z_$][\w$]*|`\w+`|\$\d+)
+    |(?P<word>[@$\#]?[A-Za-z_$][\w$]*|\$\d+)
     |(?P<number>\.?\d(?:[eEpP][+-]\d|'\w|\.(?!\.)|\w)*)
     |(?P<operator>&&|\|\||\.\.[.<]|->|<<=|>>=|[-+*/%&|^]=|&(?:<<|>>|[-+*])(?=\s)|\+\+|--|[=!]==?|[<>]=|<<|>>|\?\?|[^\w\s])"""
-COMMENT = r"//[^\n]*|/\*.*?(?:\*/|\Z)"
-SWIFT = re.compile(r"(?P<skipped>" + COMMENT + r"""|^[ \t]*\#(?:if|else|elseif|endif|sourceLocation)\b[^\n]*)
-    |(?P<string>(?P<raw>\#*)\"{3}.*?\"{3}(?P=raw)|(?P<pounds>\#+)".*?"(?P=pounds)|"(?:[^"\\\n]|\\.)*"?)""" + COMMON, re.M | re.S | re.X)
-C = re.compile(r"(?P<skipped>" + COMMENT + r"""|^[ \t]*\#(?:[ \t]*define[ \t]+\w+|(?:\\.|[^\\\n])*))
-    |(?P<string>@?"(?:[^"\\\n]|\\.)*"?|'(?:[^'\\\n]|\\.)*'?)""" + COMMON, re.M | re.S | re.X)
+SWIFT_DIRECTIVE = re.compile(r"[ \t]*\#(?:if|else|elseif|endif|sourceLocation)\b[^\n]*")
+C_DIRECTIVE = re.compile(r"[ \t]*\#(?:[ \t]*define[ \t]+\w+|(?:\\.|[^\\\n])*)", re.S)
+SWIFT = re.compile(r'(?P<string>"(?:[^"\\\n]|\\.)*"?)' + COMMON, re.S | re.X)
+C = re.compile(r"""(?P<string>@?"(?:[^"\\\n]|\\.)*"?|'(?:[^'\\\n]|\\.)*'?)""" + COMMON, re.S | re.X)
+HASHES = re.compile(r"#+")
+WORD_BODY = re.compile(r"\w+")
 
 # The tokens of `steps`: one character each, the operators for themselves but for these.
 OPERAND, LOOP = "x", "w"
@@ -72,17 +73,113 @@ class Failure(Exception):
     """The check itself could not run."""
 
 
+class LexerSearch:
+    def __init__(self, text, work):
+        self.text = text
+        self.work = work
+        self.raw_ends = None
+        self.no_more_triples = False
+
+    def charge(self, count):
+        if self.work is not None:
+            self.work["lexer characters"] += count
+
+    def find(self, delimiter, start):
+        end = self.text.find(delimiter, start)
+        scanned = len(self.text) - start if end < 0 else end - start + len(delimiter)
+        self.charge(scanned)
+        return end
+
+    def string_end(self, start, quotes, pounds):
+        if not pounds:
+            if self.no_more_triples:
+                return -1
+            end = self.find('"""', start)
+            self.no_more_triples = end < 0
+            return end + 3 if end >= 0 else -1
+
+        if self.raw_ends is None:
+            self.index_raw_ends()
+        ends = self.raw_ends.get((quotes, pounds), ())
+        i = bisect.bisect_left(ends, start)
+        return ends[i] + quotes + pounds if i < len(ends) else -1
+
+    def index_raw_ends(self):
+        # A run of N hashes can close any delimiter with 1 through N hashes.
+        # Index each prefix once so failed lookups never rescan the file.
+        self.raw_ends = collections.defaultdict(list)
+        position = 0
+        while (quote := self.find('"#', position)) >= 0:
+            hashes = HASHES.match(self.text, quote + 1)
+            self.charge(hashes.end() - quote + 2)
+            triple = quote >= 2 and self.text.startswith('"""', quote - 2)
+            for count in range(1, hashes.end() - quote):
+                self.raw_ends[1, count].append(quote)
+                if triple:
+                    self.raw_ends[3, count].append(quote - 2)
+            position = hashes.end()
+
+
 def lex(text, swift, work=None):
     """(kind, spelling, start, end) of each token that is no comment and no preprocessor line; the body of a macro is read."""
     tokens = []
-    for match in (SWIFT if swift else C).finditer(text):
-        if work is not None:
-            work["regex matches"] += 1
-        kind = match.lastgroup
-        if kind in ("raw", "pounds"):
+    search = LexerSearch(text, work)
+    pattern = SWIFT if swift else C
+    directive = SWIFT_DIRECTIVE if swift else C_DIRECTIVE
+    index = hash_end = 0
+    while index < len(text):
+        kind, end = "skipped", index
+        char = text[index]
+        search.charge(1)
+        if char in " \t#" and (index == 0 or text[index - 1] == "\n"):
+            match = directive.match(text, index)
+            if match:
+                end = match.end()
+                # A failed define prefix can also be visited by the C fallback.
+                search.charge((1 if swift else 2) * (end - index))
+            elif char != "#":
+                # A failed directive can only scan the indentation and a bounded prefix.
+                indentation = index
+                while indentation < len(text) and text[indentation] in " \t":
+                    indentation += 1
+                search.charge(2 * (indentation - index))
+                index = indentation
+                continue
+        if end == index and char == "/" and text.startswith(("//", "/*"), index):
+            delimiter = "\n" if text[index + 1] == "/" else "*/"
+            close = search.find(delimiter, index + 2)
+            end = len(text) if close < 0 else close + (2 if delimiter == "*/" else 0)
+        if end == index and swift and char in '#"':
+            if char == "#" and index >= hash_end:
+                hash_end = HASHES.match(text, index).end()
+                search.charge(hash_end - index)
+            quote = max(index, hash_end)
+            pounds = quote - index
+            if text.startswith('"""', quote):
+                end = search.string_end(quote + 3, 3, pounds)
+            if end <= index and pounds and text.startswith('"', quote):
+                end = search.string_end(quote + 1, 1, pounds)
             kind = "string"
+        if end <= index and char == "`":
+            match = WORD_BODY.match(text, index + 1)
+            if match:
+                search.charge(match.end() - index)
+                if text.startswith("`", match.end()):
+                    kind, end = "word", match.end() + 1
+        if end <= index:
+            # The anchored alternatives have bounded lookahead and consume
+            # their unbounded runs. Delimiter searches are charged separately.
+            match = pattern.match(text, index)
+            if match is None:
+                index += 1
+                continue
+            kind, end = match.lastgroup, match.end()
+            search.charge(end - index)
+        if work is not None:
+            work["lexer matches"] += 1
         if kind != "skipped":
-            tokens.append((kind, match.group(), match.start(), match.end()))
+            tokens.append((kind, text[index:end], index, end))
+        index = end
     return tokens
 
 
