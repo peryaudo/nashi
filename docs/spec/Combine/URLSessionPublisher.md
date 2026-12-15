@@ -187,6 +187,11 @@ records the requests it receives.
   sink sees an event. This race cannot be bounded. It is not to be probed; it is listed only so
   that no probe tries to.
 
+- P23 (cancel inside value delivery): request one value from a publisher whose protocol
+  delivers a successful response. Cancel synchronously inside `receive(_:)` and record the
+  ordered value, return from cancellation, and any completion. This distinguishes a delivered
+  `.finished` from suppression of completion or a failure.
+
 Domains: none of the outputs is one datum per point of an open domain. Error codes pass through
 (P6). A probe samples codes, and the passing through is a rule, not a table, so R68 does not apply.
 
@@ -221,10 +226,7 @@ P22 remains outside the suite because the cancellation window cannot be selected
 The process-ending P12 and P19 calls have oracle observations without goldens. Their adjacent
 non-crashing cases have goldens as listed above.
 
-A subscriber that cancels synchronously from `receive(_:)` after the task succeeds could
-record whether `.finished` still follows the value. The implementation commits the terminal
-delivery before calling the subscriber, following the order described in O5. No public golden
-records this reentrant case.
+The public probe for P23 (`cancel_from_value`) still needs an oracle result.
 
 ## Ended the process
 
