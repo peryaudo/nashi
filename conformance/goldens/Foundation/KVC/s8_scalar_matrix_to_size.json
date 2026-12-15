@@ -1,0 +1,128 @@
+{
+  "probe": "Foundation/KVC/s8_scalar_matrix_to_size",
+  "records": [
+    {
+      "key": "positive_fraction_width_nonfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "positive_fraction_width",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "positive_fraction_height_nonfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "positive_fraction_height",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "negative_fraction_width_nonfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "negative_fraction_width",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "negative_fraction_height_nonfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "negative_fraction_height",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "nan_width_nonfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nan_width",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "nan_height_nonfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nan_height",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "positive_infinity_width_nonfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "positive_infinity_width",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "positive_infinity_height_nonfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "positive_infinity_height",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "negative_infinity_width_nonfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "negative_infinity_width",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "negative_infinity_height_nonfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "negative_infinity_height",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "greatest_finite_width_nonfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "greatest_finite_width",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "greatest_finite_height_nonfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "greatest_finite_height",
+      "kind": "value",
+      "value": 0.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a4cd2aae14248551d368e6fe7291cdd47cfb8e91f43bef353832ff21ad6400fa"
+}

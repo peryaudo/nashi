@@ -1,0 +1,128 @@
+{
+  "probe": "Foundation/KVC/s8_number_matrix_to_point",
+  "records": [
+    {
+      "key": "positive_fraction_x_nonfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "positive_fraction_x",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "positive_fraction_y_nonfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "positive_fraction_y",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "negative_fraction_x_nonfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "negative_fraction_x",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "negative_fraction_y_nonfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "negative_fraction_y",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "nan_x_nonfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nan_x",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "nan_y_nonfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nan_y",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "positive_infinity_x_nonfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "positive_infinity_x",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "positive_infinity_y_nonfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "positive_infinity_y",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "negative_infinity_x_nonfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "negative_infinity_x",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "negative_infinity_y_nonfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "negative_infinity_y",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "greatest_finite_x_nonfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "greatest_finite_x",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "greatest_finite_y_nonfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "greatest_finite_y",
+      "kind": "value",
+      "value": 0.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e71fdf611eae36edb98d48088ec7765865e44da712acdad3f49a4451e29395b8"
+}
