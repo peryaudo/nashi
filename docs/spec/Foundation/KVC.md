@@ -399,6 +399,17 @@ Probe names below are relative to `Foundation/KVC`.
   For a scalar NSValue holding -2.5, `s8_scalar_value_to_size_height` records height = 0.
   For NSNumber holding -2.5, `s8_number_value_to_point_y` records y = 0 and
   `s8_number_value_to_size_height` records height = 0.
+- S8. `s8_number_matrix_to_point`, `s8_number_matrix_to_size`,
+  `s8_scalar_matrix_to_point` and `s8_scalar_matrix_to_size` each record two
+  finite zeros for all six scalar inputs (1.5, −2.5, NaN, both infinities
+  and the greatest finite double). The existing point and size conversion
+  zeros incompatible boxes without inspecting their payload.
+- S8. `s8_foreign_words_to_range` records location 13 and length 21 from
+  an NSValue of encoding `{Words=QQ}`. The range setter sends `rangeValue`,
+  which on the target reads the words from a box of the correct size.
+  `s8_foreign_rect_to_rect` records (1.5, −2.5, 3, 4) from
+  `{Quad={Pair=dd}{Pair=dd}}`. The rectangle fallback accepts the layout
+  of two nested, unnamed-field double pairs irrespective of the struct names.
 - S8. `s8_named_pair_value_to_point` and `s8_named_pair_value_to_size` box 1.5 and -2 as
   `{Pair="first"d"second"d}` and record two zeros. `s8_named_point_value_to_point` and
   `s8_named_size_value_to_size` also record two zeros with named fields and the destination's
@@ -763,6 +774,12 @@ for block IMP lookup and removal, a block IMP returning a large struct, and
 an NSString assignment to an NSRange setter reaching the unrecognized-selector
 handler.
 
+After the six additional S8 goldens, `make conform FILTER=Foundation/KVC`
+reported 258 of 291 public probes and 10 of 10 regression cases passing.
+The foreign range probe passed. The 33 failures are the existing geometry
+compile gaps plus the four scalar matrices and the foreign rectangle probe.
+Every listed KVC probe passed.
+
 ## Not probed
 
 - T4. Assign NSString values "-1", "4294967296" and "18446744073709551616" to a UInt32
@@ -778,22 +795,6 @@ handler.
 - O11. Check `@avg.self` on positive and negative inputs around the decimal division
   underflow boundary, with one member and with multiple members.
 - G12 with `superclass`; bulk accessors alone; identity of proxies across mutations.
-
-## S8 probes awaiting oracle results
-
-- The four `s8_number_matrix_to_*` and `s8_scalar_matrix_to_*` probes assign
-  1.5, −2.5, NaN, both infinities and the greatest finite double using NSNumber
-  and scalar NSValue boxes. Each assignment starts with a fresh holder at (7, 9).
-  The probes record both components and their finiteness individually. Strings
-  distinguish NaN and the two infinities.
-- `s8_foreign_words_to_range` and `s8_foreign_rect_to_rect` isolate assignments
-  of same-size NSValue boxes with foreign struct names. The boxes have different
-  fields from the initial properties, allowing the recorded fields to
-  distinguish copying, zeroing and preserving the initial values. The oracle
-  can report process termination for each assignment independently.
-- Target verification of the four matrix probes and the rectangle probe
-  requires the geometry areas to provide CGPoint, CGSize and CGRect through
-  `import Foundation` for Objective-C accessors. See [known gaps](../../known-gaps.md).
 
 ## Ended the process
 

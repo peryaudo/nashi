@@ -11,7 +11,8 @@ Things Nashi does not do, with the reason. Entries are added by the decision rul
 
 The following public probes require `CGPoint`, `CGSize` or `CGRect` through
 `import Foundation`, usable in Objective-C accessors. They fail to compile on
-the target until the geometry areas supply those types.
+the target until the geometry areas supply those types. The latest KVC judge
+reported 33 such failures and 258 passing public probes.
 
 - `s8_foreign_rect_to_rect`
 - `s8_ints_value_to_point`

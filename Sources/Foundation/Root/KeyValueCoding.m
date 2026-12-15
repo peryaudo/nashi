@@ -161,22 +161,36 @@ static BOOL isRangeEncoding(const char *type) {
     return strcmp(type, @encode(NSRange)) == 0 || strcmp(type, "{_NSRange=QQ}") == 0;
 }
 
+static const char *structFields(const char *type) {
+    if (!type || *type != '{') return NULL;
+    const char *delimiter = type + strcspn(type, "=}");
+    return *delimiter == '=' ? delimiter + 1 : NULL;
+}
+
+static const char *afterDoublePair(const char *type) {
+    const char *fields = structFields(type);
+    return fields && strncmp(fields, "dd}", 3) == 0 ? fields + 3 : NULL;
+}
+
 static BOOL unboxGeometry(NSValue *value, const char *type, void *bytes, NSUInteger size) {
     const char *source = [value objCType];
     if (strcmp(source, type) == 0) {
         [value getValue:bytes size:size];
         return YES;
     }
-    if (strcmp(type, "{CGPoint=dd}") != 0 && strcmp(type, "{CGSize=dd}") != 0) return NO;
-
-    // S8. Point and size copy plain double pairs and zero incompatible boxes.
     source = typeOf(source);
-    const char *fields = *source == '{' ? strchr(source, '=') : NULL;
-    if (fields && strcmp(fields, "=dd}") == 0) {
-        [value getValue:bytes size:size];
-        return YES;
+    if (strcmp(type, "{CGRect={CGPoint=dd}{CGSize=dd}}") == 0) {
+        const char *end = afterDoublePair(afterDoublePair(structFields(source)));
+        if (!end || strcmp(end, "}") != 0) return NO;
+    } else {
+        // S8. Point and size copy plain double pairs and zero incompatible boxes.
+        const char *end = afterDoublePair(source);
+        if (!end || *end) {
+            *(Pair *)bytes = (Pair){0, 0};
+            return YES;
+        }
     }
-    *(Pair *)bytes = (Pair){0, 0};
+    [value getValue:bytes size:size];
     return YES;
 }
 
