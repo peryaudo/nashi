@@ -669,8 +669,8 @@ class Item(ItemStart):
         self.review_pending = False
         self.review_holdouts = ()
         must = [(i, f) for i, f in enumerate(findings) if f.get("mustFix")]
-        held = self.naming_holdout(findings) if must else ()
-        self.record_review(state, findings if must else [], held, must)
+        held = self.naming_holdout(findings) if findings else ()
+        self.record_review(state, findings, held, must)
         if not must:
             self.previous_goal_finding = False
             self.last_review = compact([])

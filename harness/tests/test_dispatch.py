@@ -259,7 +259,8 @@ def scratch_env():
     """Keep the enclosing flow's output and executable overrides out of the scratch repository."""
     env = os.environ.copy()
     for key in ("NASHI_RUN_DIR", "NASHI_STATE_DIR", "NASHI_FLOWS_DIR", "NASHI_AGENT_RUN", "NASHI_ITEM",
-                "NASHI_ROLE", "NASHI_AGENT_SESSION", "NASHI_DISPATCH_RUN_ID", "NASHI_WORK_STEP_ID"):
+                "NASHI_ROLE", "NASHI_AGENT_SESSION", "NASHI_DISPATCH_RUN_ID", "NASHI_WORK_STEP_ID",
+                "NASHI_FLOW_REVIEW_LIMIT", "NASHI_FLOW_SPEC_AND_PROBES_LIMIT", "NASHI_FLOW_AGENT_LIMIT"):
         env.pop(key, None)
     return env
 
@@ -434,9 +435,9 @@ class Scratch(ScratchDirectory):
             loader.exec_module(module)
         return module
 
-    def flow(self, name, args, *, timeout=120):
+    def flow(self, name, args, *, timeout=120, settings=None):
         ran = subprocess.run([os.path.join(self.root, "harness/run-flow"), name, json.dumps(args)], cwd=self.root,
-                             env=scratch_env(), capture_output=True, text=True, timeout=timeout)
+                             env=dict(scratch_env(), **(settings or {})), capture_output=True, text=True, timeout=timeout)
         self.assertEqual(ran.returncode, 0, ran.stderr)
         return json.loads(ran.stdout.strip().splitlines()[-1])
 
@@ -3780,11 +3781,11 @@ else:
             subprocess.run(["harness/item", "park", ITEM], cwd=root, check=True, capture_output=True)
             write(root / ".git/owner-default", "")
 
-    def run_item(self, failures, *, delegated_spec=False):
+    def run_item(self, failures, *, delegated_spec=False, settings=None):
         self.seed_landing_conflicts(failures)
         path = Path(self.root, ".git/land-failures")
         path.write_text(json.dumps(failures))
-        result = self.flow(self.kind, dict(ARGS, kind=self.kind))
+        result = self.flow(self.kind, dict(ARGS, kind=self.kind), settings=settings)
         self.assertEqual(json.loads(path.read_text()), [], result)
         write(self.run_dir / "meta.json", json.dumps({"id": ITEM, "flow": self.kind}))
         self.assert_owners([call for call in self.calls() if not call["task"].startswith("Resolve this rebase stop")
@@ -4788,6 +4789,125 @@ exit 2
 
 class AreaConflictTest(FixConflictTest):
     kind = "area"
+
+    def assert_round_limit(self, result, name, limit, context=()):
+        self.assertEqual(result["status"], "stuck", result)
+        first, *exchange = result["reason"].split("\n\n")
+        self.assertEqual(first, f"Run limit reached for {name} ({limit}).")
+        for entry in context:
+            self.assertIn(entry, exchange)
+
+    def assert_phase_count(self, name, count):
+        lines = (self.run_dir / "log").read_text().splitlines()
+        self.assertEqual(sum(line.split(" ", 1)[1] == f"phase {name}" for line in lines), count)
+
+    def review_rounds(self, count):
+        earlier = dict(file="Sources/demo.txt", problem="Earlier code finding.", where="code", mustFix=True)
+        latest = dict(earlier, problem="Latest code finding.")
+        probe = dict(file=f"docs/spec/{ITEM}.md", problem="Latest probe finding.", where="probe", mustFix=True)
+        write(Path(self.root, HELD), "// private fixture\n")
+        git(self.root, "add", "--", HELD)
+        git(self.root, "commit", "-qm", "add private fixture", "--", HELD)
+        private = dict(file=HELD, problem="Advisory observation.", where="probe", mustFix=False)
+        self.scenario({
+            "reviewer": {"turns": [{"findings": [earlier]}] * (count - 1) + [{"findings": [latest, probe, private]}]},
+            "probe-author": {"summary": "Added coverage."},
+            "implementer": {"summary": "Corrected behavior."},
+        })
+        return "Review findings:\n" + json.dumps([latest, probe, {"holdoutFinding": 3, "mustFix": False}],
+                                                  separators=(",", ":"))
+
+    def test_review_limit_keeps_the_latest_findings_and_both_owners_answers(self):
+        latest = self.review_rounds(24)
+        result = self.run_item([])
+        self.assert_round_limit(result, "Review", 25, (
+            latest, "Probe author's answer:\nsummary:\nAdded coverage.\nareas:\n[]",
+            "Implementer's answer:\nsummary:\nCorrected behavior.\nprobeFindings:\n[]",
+        ))
+        self.assertNotIn("Earlier code finding.", result["reason"])
+        self.assert_holdout_privacy(Path(HELD).stem, result)
+        self.assert_phase_count("Review", 24)
+        self.assertEqual(sum(call["role"] == "reviewer" for call in self.calls()), 24)
+
+    def test_lands_after_24_reviews(self):
+        self.review_rounds(23)
+        result = self.run_item([])
+        self.assertEqual(result["status"], "landed", result)
+        self.assert_phase_count("Review", 24)
+
+    def spec_rounds(self, repairs):
+        self.scenario({"implementer": {"turns": [
+            {"probeFindings": [f"Missing observation {index}."]} for index in range(repairs)
+        ]}})
+        return self.run_item([])
+
+    def test_spec_and_probes_limit_counts_the_initial_entry(self):
+        result = self.spec_rounds(49)
+        self.assert_round_limit(result, "Spec and probes", 50)
+        self.assert_phase_count("Spec and probes", 49)
+        self.assertEqual(sum(call["role"] == "probe-author" for call in self.calls()), 49)
+
+    def test_lands_after_49_spec_and_probes_entries(self):
+        result = self.spec_rounds(48)
+        self.assertEqual(result["status"], "landed", result)
+        self.assert_phase_count("Spec and probes", 49)
+
+    def agent_rounds(self, retries):
+        finding = dict(file="Sources/demo.txt", problem="Repair required.", where="code", mustFix=True)
+        self.scenario({"reviewer": {"turns": [{"findings": [finding]}]},
+                       "implementer": {"turns": [{}] + [{"fail": os.EX_TEMPFAIL}] * retries,
+                                       "summary": "Repair committed."}})
+        return self.run_item([])
+
+    def test_agent_limit_counts_retries_across_the_area_handoff(self):
+        result = self.agent_rounds(194)
+        self.assert_round_limit(result, "agent starts", 200, (
+            "Implementer's answer:\nsummary:\nRepair committed.\nprobeFindings:\n[]",
+        ))
+        self.assertEqual(len(self.calls()), 199)
+        self.assertEqual(self.calls()[-1]["role"], "implementer")
+
+    def test_lands_after_199_agent_starts(self):
+        result = self.agent_rounds(193)
+        self.assertEqual(result["status"], "landed", result)
+        self.assertEqual(len(self.calls()), 199)
+
+    def test_agent_limit_can_be_lowered(self):
+        result = self.run_item([], settings={"NASHI_FLOW_AGENT_LIMIT": "2"})
+        self.assert_round_limit(result, "agent starts", 2)
+        self.assertEqual([call["role"] for call in self.calls()], ["spec-author"])
+
+    def test_spec_and_probes_limit_can_be_lowered(self):
+        result = self.flow(self.kind, dict(ARGS, kind=self.kind), settings={"NASHI_FLOW_SPEC_AND_PROBES_LIMIT": "1"})
+        self.assert_round_limit(result, "Spec and probes", 1)
+        self.assert_phase_count("Spec and probes", 0)
+        self.assertEqual(self.calls(), [])
+
+    def test_review_limit_can_be_lowered(self):
+        result = self.run_item([], settings={"NASHI_FLOW_REVIEW_LIMIT": "1"})
+        self.assert_round_limit(result, "Review", 1)
+        self.assert_phase_count("Review", 0)
+        self.assertEqual([call["role"] for call in self.calls()], ["spec-author", "probe-author", "implementer"])
+
+    def test_unchanged_tree_stops_before_the_review_limit(self):
+        finding = dict(file="Sources/demo.txt", problem="Unresolved code finding.", where="code", mustFix=True)
+        self.scenario({"reviewer": {"turns": [{"findings": [finding]}] * 2},
+                       "implementer": {"turns": [{}, {"noWrite": True, "summary": "No change."}]}})
+        result = self.run_item([], settings={"NASHI_FLOW_REVIEW_LIMIT": "3"})
+        self.assertEqual(result["status"], "stuck", result)
+        self.assertEqual(result["reason"].split("\n\n")[0],
+                         "Review returned must-fix findings again on the unchanged tree.")
+        self.assertIn("No change.", result["reason"])
+        self.assert_phase_count("Review", 2)
+
+    def test_invalid_round_limit_blocks_startup(self):
+        variable = "NASHI_FLOW_SPEC_AND_PROBES_LIMIT"
+        for value in ("", "0", "-1", "1.5", "NaN", "inf"):
+            with self.subTest(value=value):
+                result = self.flow(self.kind, dict(ARGS, kind=self.kind), settings={variable: value})
+                self.assertEqual((result["status"], result["reason"]),
+                                 ("blocked", f"{variable} must be a positive decimal integer"))
+                self.assertEqual(self.calls(), [])
 
     def test_preland_own_collision_goes_to_sealed_author_before_landing(self):
         private = Path("conformance/holdout", ITEM, Path(HELD).name)

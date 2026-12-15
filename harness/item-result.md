@@ -88,6 +88,23 @@ from the live root checkout. The area and fix flows run
 `tools/conform --goldens` from the item worktree. The existing versioned
 contracts govern the results these processes return.
 
+## Run limits (ADR-0237)
+
+The area and fix flows share these environment settings. Each accepts a
+positive decimal integer.
+
+| Variable | Default | Counts |
+| --- | ---: | --- |
+| `NASHI_FLOW_REVIEW_LIMIT` | 25 | Entries into Review |
+| `NASHI_FLOW_SPEC_AND_PROBES_LIMIT` | 50 | Entries into Spec and probes, including the initial phase |
+| `NASHI_FLOW_AGENT_LIMIT` | 200 | Agent launches by the flow, including retries |
+
+Counts start fresh on each run and continue across the area flow's handoff
+to fix. The run ends stuck before the entry or launch that reaches a limit.
+The reason includes the latest review findings and owners' answers when
+available, with holdout names withheld. An invalid setting blocks startup
+with a diagnostic.
+
 ## Rebase kept branches before the first build
 
 After `harness/item start` and before the first build, both flows rebase a

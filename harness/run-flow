@@ -33,12 +33,21 @@ FLOWS = ROOT / "harness/flows"
 AGENT_RUN = os.environ.get("NASHI_AGENT_RUN") or ROOT / "harness/agent-run"
 NAMES = ("area", "fix", "nightly")
 COMMAND_CAP = 8 * 3600
+ROUND_LIMITS = {
+    "Review": ("NASHI_FLOW_REVIEW_LIMIT", 25),
+    "Spec and probes": ("NASHI_FLOW_SPEC_AND_PROBES_LIMIT", 50),
+    "agent starts": ("NASHI_FLOW_AGENT_LIMIT", 200),
+}
 PROTECTED = re.compile(r"conformance/(?:(?:probes|holdout|goldens|regressions)/|(?:PASSING\.txt|STATUS\.json|quarantine\.txt)\Z)")
 RULES = re.compile(r"harness/|tools/|\.claude/|(?:Makefile|Package\.swift|PROMPT\.md|CLAUDE\.md)\Z")
 
 
 class Stuck(Exception):
     """A reason the flow cannot go on."""
+
+
+class RoundLimit(Stuck):
+    """A run stopped before entering a phase or starting an agent."""
 
 
 def regular(path):
@@ -98,6 +107,27 @@ class Driver:
         self.old_checkpoint = None
         self.start_repaired = False
         self.state_dir = Path(os.environ.get("NASHI_STATE_DIR") or ROOT / "harness/state")
+        self.review_exchange = []
+        self.round_counts = dict.fromkeys(ROUND_LIMITS, 0)
+        self.round_limits = {}
+
+    def load_round_limits(self):
+        for name, (variable, default) in ROUND_LIMITS.items():
+            value = self.env.get(variable, str(default))
+            try:
+                if not re.fullmatch(r"[0-9]+", value) or (limit := int(value)) < 1:
+                    raise ValueError
+            except ValueError:
+                raise Stuck(f"{variable} must be a positive decimal integer") from None
+            self.round_limits[name] = limit
+
+    def count_round(self, name):
+        if name not in self.round_limits:
+            return
+        self.round_counts[name] += 1
+        limit = self.round_limits[name]
+        if self.round_counts[name] >= limit:
+            raise RoundLimit("\n\n".join([f"Run limit reached for {name} ({limit}).", *self.review_exchange]))
 
     def log(self, text):
         stamp = datetime.now(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z")
@@ -385,6 +415,7 @@ class Driver:
         while True:
             guarded = role == "implementer" and self.name != "nightly" and owned is None
             before = self.protected_state() if guarded else None
+            self.count_round("agent starts")
             start = time.monotonic()
             self.log(f"agent {role} start")
             payload = self.common.compact([task, fresh_task]) if fresh_task is not None else task
@@ -814,6 +845,7 @@ class Driver:
         return self.rebase_owners.resolve(self, ROOT, item, Stuck, report)
 
     def phase(self, title, *, directory=None):
+        self.count_round(title)
         if self.journal is not None:
             self.journal.invalidate(title)
         if directory is not None:
@@ -912,6 +944,8 @@ class Driver:
             self.record_flow_commit()
             if startup_error is not None:
                 raise Stuck(startup_error)
+            if self.name != "nightly":
+                self.load_round_limits()
         except Exception as error:
             result = dict(status="blocked", item=self.item, reason=str(error))
             if self.name != "nightly":
@@ -938,7 +972,8 @@ class Driver:
         try:
             return self.workflow(self.name, args)
         except Exception as error:
-            self.log(f"failed: {error}")
+            if not isinstance(error, RoundLimit):
+                self.log(f"failed: {error}")
             reason = str(error) if isinstance(error, Stuck) else f"the flow failed: {str(error)[:300]}"
             if self.name == "nightly":
                 result = dict(status="failed", item=self.item, reason=reason)

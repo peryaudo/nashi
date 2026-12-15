@@ -427,6 +427,7 @@ class ItemStart:
             self.stuck(reason)
         self.reviewed_state = state
         self.review_exchange = exchange
+        self.steps.review_exchange = exchange
         self.review_history.append(exchange)
 
     def record_review_answer(self, owner, answer):
