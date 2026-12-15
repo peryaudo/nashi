@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSPredicate/evaluate_cast_nsdate",
+  "records": [
+    {
+      "key": "beforeConstruction",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "beforeEvaluation",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "secondsSinceReferenceDate",
+      "kind": "value",
+      "value": 42.5
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "99dc48b83cc723b4879d223200b1faac204268a60c8ad9e380463657535b343d"
+}

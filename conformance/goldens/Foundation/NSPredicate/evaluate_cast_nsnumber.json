@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/NSPredicate/evaluate_cast_nsnumber",
+  "records": [
+    {
+      "key": "beforeConstruction",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "beforeEvaluation",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": "42.5"
+    },
+    {
+      "key": "objCType",
+      "kind": "value",
+      "value": "d"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fffb68aa6e57115ab252c12afc484c45b6fede9b76e15452ebec88fe84ea1f33"
+}
