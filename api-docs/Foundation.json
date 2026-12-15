@@ -119984,6 +119984,195 @@
       "area": "Foundation/CombineIntegration"
     },
     {
+      "name": "URLSession.dataTaskPublisher(for:)",
+      "kind": "method",
+      "declaration": "func dataTaskPublisher(for url: URL) -> URLSession.DataTaskPublisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/datataskpublisher(for:)-5kiir",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "URLSession.dataTaskPublisher(for:)",
+      "kind": "method",
+      "declaration": "func dataTaskPublisher(for request: URLRequest) -> URLSession.DataTaskPublisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/datataskpublisher(for:)-61v3e",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "URLSession.DataTaskPublisher",
+      "kind": "struct",
+      "declaration": "struct DataTaskPublisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/datataskpublisher",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "URLSession.DataTaskPublisher:Publisher",
+      "kind": "conformance",
+      "declaration": "extension URLSession.DataTaskPublisher : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/datataskpublisher",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "URLSession.DataTaskPublisher:Sendable",
+      "kind": "conformance",
+      "declaration": "extension URLSession.DataTaskPublisher : Sendable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/datataskpublisher",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "URLSession.DataTaskPublisher.Output",
+      "kind": "typealias",
+      "declaration": "typealias Output = (data: Data, response: URLResponse)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/datataskpublisher/output",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "URLSession.DataTaskPublisher.Failure",
+      "kind": "typealias",
+      "declaration": "typealias Failure = URLError",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/datataskpublisher/failure",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "URLSession.DataTaskPublisher.init(request:session:)",
+      "kind": "init",
+      "declaration": "init(request: URLRequest, session: URLSession)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/datataskpublisher/init(request:session:)",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "URLSession.DataTaskPublisher.request",
+      "kind": "property",
+      "declaration": "let request: URLRequest",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/datataskpublisher/request",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "URLSession.DataTaskPublisher.session",
+      "kind": "property",
+      "declaration": "let session: URLSession",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsession/datataskpublisher/session",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
+      "name": "URLSession.DataTaskPublisher.receive(subscriber:)",
+      "kind": "method",
+      "declaration": "func receive<S>(subscriber: S)",
+      "where": "S : Subscriber, S.Failure == URLError, S.Input == (data: Data, response: URLResponse)",
+      "requirementOf": "Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Foundation/Publishers+URLSession.swift",
+      "area": "Foundation/CombineIntegration"
+    },
+    {
       "name": "URLProtocol",
       "kind": "class",
       "declaration": "class URLProtocol",
