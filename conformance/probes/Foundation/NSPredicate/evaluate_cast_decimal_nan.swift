@@ -5,10 +5,7 @@ import ProbeKit
 func probe_Foundation_NSPredicate_evaluate_cast_decimal_nan(_ r: Recorder) {
     let input = NSNumber(value: Double.nan)
     let expression = NSExpression(format: "CAST(value, 'NSDecimalNumber')")
-    r.record("beforeEvaluation", true)
-    let result = expression.expressionValue(with: ["value": input], context: nil)
-    r.record("returned", true)
-    let number = result as? NSNumber
-    r.record("class", number.map { NSStringFromClass(type(of: $0)) })
-    r.record("decimalValue", (number as? NSDecimalNumber)?.stringValue)
+    r.record("inputIsNaN", input.doubleValue.isNaN)
+    r.record("expressionType", expression.expressionType.rawValue)
+    r.record("description", expression.description)
 }

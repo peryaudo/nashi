@@ -573,6 +573,15 @@ record the `NSExpression.init(block:arguments:)` initializer
 
 ## Ended the process
 
+- Evaluate CAST to NSDecimalNumber only for inputs accepted by the conversion.
+  Boxed Double NaN and positive infinity are outside that domain. For each,
+  the iOS oracle terminated with an unsupported conversion exception from
+  `NSExpression.expressionValue(with:context:)` on
+  `CAST(value, 'NSDecimalNumber')`, with the boxed number under `value` in
+  the input dictionary and nil context. The repaired probes stop before
+  evaluation. The existing fractional and negative-infinity probes evaluate
+  the same expression with accepted Double inputs.
+
 - Evaluate a numeric array index only when it is in the array's bounds.
   The iOS oracle process ended with an array-index-out-of-range diagnostic when
   `NSExpression.expressionValue(with:context:)` evaluated `a[%@]` with a boxed
@@ -704,14 +713,17 @@ from the crashing run. Recorder conversion errors are probe errors.
 
 ## CAST oracle observations
 
-The next oracle run will distinguish whether CAST to NSDecimalNumber preserves
-the full boxed unsigned value, how it represents a fractional Double, and
-whether NaN and either infinity produce a decimal result or end evaluation.
-Each nonfinite input has its own probe. CAST to NSNumber from an NSDecimalNumber
-records the result class, object identity, and numeric string. The literal
-CAST probes record expression type and description to distinguish a folded
-constant from a function expression. The holdout covers fractional Double
-conversion and the structure of a literal CAST with different inputs.
+The holdout covers fractional Double conversion and the structure of a literal
+CAST with different inputs.
+
+- The iOS oracle returned NSDecimalNumber for boxed `UInt64.max`, boxed
+  Double `0.1`, and boxed negative infinity. The result strings were
+  `"18446744073709551615"`, `"0.1"`, and `"0"`, respectively. The NaN
+  and positive-infinity outcomes are under “Ended the process”.
+- CAST to NSNumber returned the original NSDecimalNumber object and retained
+  its class and string value `"0.1234567890123456789"`.
+- Construction folded the integer literal CASTs to NSNumber and
+  NSDecimalNumber into constant expressions with description `"42"`.
 
 - `format_expressions` records `nil` for a constant string cast to NSDate.
   With a key path as the source, `evaluate_cast_nsstring` records the string
@@ -745,12 +757,5 @@ conversion and the structure of a literal CAST with different inputs.
   predicate class, including nested classes and absent bindings.
 - For custom Swift subclasses, record copy and substitution identity and whether overriding
   `evaluate(with:)` changes compound evaluation.
-- For numeric CASTs to NSDecimalNumber, the target converts through
-  `NSNumber.decimalValue`. Probe boxed UInt64.max, a fractional Double,
-  NaN and both infinities to settle precision and nonfinite results.
-- For numeric CASTs to NSNumber, the target returns the boxed number.
-  Probe an NSDecimalNumber input and record result class, identity and
-  numeric value. Probe constant numeric casts to NSNumber and
-  NSDecimalNumber to settle whether their formats fold at construction.
 
 Other points under "Unspecified" remain open wherever the named inputs do not have records.
