@@ -33,7 +33,7 @@ It reimplements Apple's frameworks from official documentation and oracle observ
 - [§2.4.2] On `ORACLE_HOST`, change nothing but the working directory and the simulator; never install, update, or accept agreements.
 - [§2.4.3] Never run `git stash`, `git reset --hard`, `git clean`, a force push, or a rewrite of `main`'s history; `git rebase` only on item branches; commit only files you changed, by explicit path, inside your item worktree; `main` is written only by `harness/commit-main` and `harness/land`.
 - [§2.4.4] Reach the Mac only through the oracle daemon (`harness/oracle-request`); never `ssh`, `scp`, or `rsync`.
-- [§2.4.5] Only the supervisor edits `PROMPT.md` and `CLAUDE.md`, with an ADR for anything substantive; §2 changes only on the human's instruction.
+- [§2.4.5] Only the planner, or the console on the human's instruction, edits `PROMPT.md` and `CLAUDE.md`, with an ADR for anything substantive; §2 changes only on the human's instruction.
 
 ## How work is done
 
@@ -67,7 +67,7 @@ harness/land <id>                        # the flow only, from the root: rebase,
 harness/oracle-request --area <Module>/<Area>   # the flow only: queue the area's probes for the oracle daemon
 harness/commit-main <paths> -m <msg>     # the one way to commit on main in the root checkout
 tools/next-work                          # the next runnable items of BACKLOG.md (JSON)
-tools/dispatch status                    # supervisor only: what the dispatcher runs; pause | resume | cancel <id> | plan "<request>"
+tools/dispatch status                    # console only: what the dispatcher runs; pause | resume | cancel <id> | plan "<request>"
 ```
 
 ## When in doubt
