@@ -150,6 +150,13 @@ void _NashiSetKeyObjectIvar(id object, Ivar ivar, id value) {
 typedef struct { double x, y; } Pair;
 typedef struct { Pair origin, size; } Rect;
 
+@interface NSObject (NashiKeyValueStructConversions)
+- (NSRange)rangeValue;
+- (Pair)pointValue;
+- (Pair)sizeValue;
+- (Rect)rectValue;
+@end
+
 static BOOL isRangeEncoding(const char *type) {
     return strcmp(type, @encode(NSRange)) == 0 || strcmp(type, "{_NSRange=QQ}") == 0;
 }
@@ -228,23 +235,19 @@ static void writeValue(id object, NSString *key, id value, Method method, Ivar i
     }
 #undef UNBOX
 // S8. Prefer the typed conversion selector, then handle supported geometry boxes.
-#define STRUCTURE(T, selectorName, boxedBytes) do { \
-    SEL selector = sel_registerName(selectorName); \
+#define STRUCTURE(T, accessor) do { \
     T item; \
-    if ([value respondsToSelector:selector]) { \
-        IMP implementation = [value methodForSelector:selector]; \
-        item = ((T (*)(id, SEL))implementation)(value, selector); \
-    } else if (!boxedBytes || ![value isKindOfClass:[NSValue class]] || \
-               !unboxGeometry(value, type, &item, sizeof item)) { \
-        NASHI_UNIMPLEMENTED("NSObject.setValue(_:forKey:)"); \
+    if ([value respondsToSelector:@selector(accessor)] || \
+        ![value isKindOfClass:[NSValue class]] || \
+        !unboxGeometry(value, type, &item, sizeof item)) { \
+        item = [value accessor]; \
     } \
     WRITE(T, item); \
 } while (0)
-    if (isRangeEncoding(type))
-        STRUCTURE(NSRange, "rangeValue", NO);
-    if (strcmp(type, "{CGPoint=dd}") == 0) STRUCTURE(Pair, "pointValue", YES);
-    if (strcmp(type, "{CGSize=dd}") == 0) STRUCTURE(Pair, "sizeValue", YES);
-    if (strcmp(type, "{CGRect={CGPoint=dd}{CGSize=dd}}") == 0) STRUCTURE(Rect, "rectValue", YES);
+    if (isRangeEncoding(type)) WRITE(NSRange, [value rangeValue]);
+    if (strcmp(type, "{CGPoint=dd}") == 0) STRUCTURE(Pair, pointValue);
+    if (strcmp(type, "{CGSize=dd}") == 0) STRUCTURE(Pair, sizeValue);
+    if (strcmp(type, "{CGRect={CGPoint=dd}{CGSize=dd}}") == 0) STRUCTURE(Rect, rectValue);
 #undef STRUCTURE
 #undef WRITE
     NASHI_UNIMPLEMENTED("NSObject.setValue(_:forKey:)");

@@ -21,6 +21,7 @@ final class Scalar: NSObject {
     @objc var number = 1
     @objc var uint32: UInt32 = 0
     @objc var uint: UInt = 0
+    @objc var range = NSRange(location: 1, length: 2)
 }
 
 final class WithSetter: NSObject {
@@ -67,6 +68,7 @@ if let argument = CommandLine.arguments.dropFirst().first {
         _ = array.value(forKeyPath: path)
     case "averageUnderflow":
         _ = NSArray(array: [NSNumber(value: 1e-100)]).value(forKeyPath: "@avg.self")
+    case "rangeString": Scalar().setValue("{3, 4}" as NSString, forKey: "range")
     case "uintString": Scalar().setValue("42", forKey: "uint")
     case "missingPath": _ = NSArray().value(forKeyPath: "@sum")
     case "unknown": _ = NSArray().value(forKeyPath: "@unknown.self")

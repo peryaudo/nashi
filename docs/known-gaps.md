@@ -7,6 +7,41 @@ Things Nashi does not do, with the reason. Entries are added by the decision rul
 | HEIC / HEVC image decoding | Patent-royalty codec; never bundled. Available only as an optional external library when one is installed (PROMPT.md §2.3a, ADR-0012); absent otherwise. Not yet implemented. | 2026-11-23 |
 | `String.LocalizationValue.StringInterpolation` interpolation members (`appendInterpolation` overloads) | No documentation page gives a declaration. Checked 2026-12-14: the type page and both member pages that Apple's old numeric URLs redirect to (`appendInterpolation(_:options:)`, `appendInterpolation(_:format:)`) answer HTTP 404, and swift-foundation does not declare the type. The Swift compiler requires at least one public, non-static `appendInterpolation` for the documented `StringInterpolationProtocol` conformance. Under ADR-0225 (corrected 2026-12-14) the type carries only the compiler's witness `appendInterpolation(_ values: Never...)`, `@available(*, unavailable)`, with a `nashiUnimplemented` body and an api-docs entry that cites the `StringInterpolationProtocol` page; it is not Apple's API. So `String(localized: "…\(x)…")` and interpolated `LocalizedStringResource` literals are unsupported until a documented declaration is available (docs/spec/Foundation/LocalizedStrings.md, "The interpolation type"). | 2026-12-14 |
 
+## Foundation/KVC
+
+The following public probes require `CGPoint`, `CGSize` or `CGRect` through
+`import Foundation`, usable in Objective-C accessors. They fail to compile on
+the target until the geometry areas supply those types.
+
+- `s8_ints_value_to_point`
+- `s8_ints_value_to_size`
+- `s8_named_pair_value_to_point`
+- `s8_named_pair_value_to_size`
+- `s8_named_point_value_to_point`
+- `s8_named_size_value_to_size`
+- `s8_number_value_to_point`
+- `s8_number_value_to_point_y`
+- `s8_number_value_to_size`
+- `s8_number_value_to_size_height`
+- `s8_pair_value_to_point`
+- `s8_point_value_to_size`
+- `s8_range_value_to_point`
+- `s8_range_value_to_size`
+- `s8_responder_to_point`
+- `s8_responder_to_rect`
+- `s8_responder_to_size`
+- `s8_scalar_value_to_point`
+- `s8_scalar_value_to_point_y`
+- `s8_scalar_value_to_size`
+- `s8_scalar_value_to_size_height`
+- `s8_single_value_to_point`
+- `s8_single_value_to_point_y`
+- `s8_single_value_to_size`
+- `s8_size_value_to_point`
+- `s8_value_to_point`
+- `s8_value_to_rect`
+- `s8_value_to_size`
+
 ## Foundation (baseline areas, before M4)
 
 Public probes whose golden the toolchain's Foundation does not match on Linux (FAIL or TRAP at the baseline gate, PROMPT.md §7.6). They stay out of `PASSING.txt` and are queued under M4 in `BACKLOG.md`.

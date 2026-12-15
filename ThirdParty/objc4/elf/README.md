@@ -293,10 +293,6 @@ coverage for Objective-C literals is tracked in the [spec memo](../../../docs/sp
 The means of realization is the first of PROMPT.md §6.1: the objc4 sources themselves, with image
 registration and section scanning written anew for ELF. No switch under §6.2 was needed.
 
-- **Blocks as method implementations.** With blocks as objects (above) this is still missing.
-  `imp_implementationWithBlock` aborts with a message:
-  upstream builds its trampolines by remapping pages with Mach calls. `imp_getBlock` and
-  `imp_removeBlock` answer that no IMP was made from a block, which is true.
 - **Old method caches under threads.** Darwin frees a replaced cache once no thread's program
   counter is inside the messenger. Linux shows no thread's program counter to another thread, so
   the port frees them only while the process has a single thread, and keeps them otherwise. The
@@ -309,3 +305,12 @@ registration and section scanning written anew for ELF. No switch under §6.2 wa
   zones) and has not been run against the port.
 - **+load across images** sees fewer images than on Darwin, as said above; images that depend on
   each other in a cycle are registered in the order the loader initializes them.
+
+### `imp_implementationWithBlock`
+
+The ELF port adapts the argument-register layout from Apple's
+`runtime/objc-blocktramps-x86_64.s` and `runtime/objc-blocktramps-arm64.s`.
+Each live IMP owns one anonymous executable page and one copied block. The
+page is writable during setup and read-execute during dispatch. Removing an
+IMP unmaps its page and releases the block outside the runtime lock. As with
+the upstream implementation, callers must stop using the IMP before removal.

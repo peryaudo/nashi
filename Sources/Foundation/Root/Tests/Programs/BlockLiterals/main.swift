@@ -51,4 +51,5 @@ check(global.count == 2 && global[0] == global[1], "copy preserves the global cl
 check(Set(global + local).count == 3, "distinct global, stack and heap classes")
 check(local.count == 2 && local[1] == NSStringFromClass(type(of: object)),
       "the copied capturing literal has the Swift block's class")
+FRCheckBlockIMPs { holds, message in check(holds, String(cString: message)) }
 print("checks:", checks)

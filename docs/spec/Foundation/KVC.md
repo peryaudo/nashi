@@ -747,6 +747,22 @@ public probes passing with a worktree-local Clang module cache. The 44 failures
 were the same 28 geometry compile failures and 16 setup crashes at
 `imp_implementationWithBlock`.
 
+### S8 target verification
+
+The ELF runtime now installs copied blocks as method implementations using
+the argument layout from Apple's objc4 block trampolines. This lets the
+direct-ivar probes install their undefined-key hooks. See the
+[ELF port notes](../../../ThirdParty/objc4/elf/README.md#imp_implementationwithblock).
+
+`make conform FILTER=Foundation/KVC` reported 257 of 285 public probes passing
+and 10 of 10 regression cases passing. All 16 direct-ivar probes pass. The
+28 remaining failures are geometry compile errors listed in
+[known gaps](../../known-gaps.md#foundationkvc). Every KVC probe listed in
+`conformance/PASSING.txt` still passes. The focused x86_64 tests also passed
+for block IMP lookup and removal, a block IMP returning a large struct, and
+an NSString assignment to an NSRange setter reaching the unrecognized-selector
+handler.
+
 ## Not probed
 
 - T4. Assign NSString values "-1", "4294967296" and "18446744073709551616" to a UInt32
@@ -756,6 +772,11 @@ were the same 28 geometry compile failures and 16 setup crashes at
 - S8. A box of another struct assigned to an NSRange or CGRect setter. For CGRect, Nashi
   requires an exact encoding match when the typed accessor is unavailable. For
   NSRange, it uses the typed accessor.
+- S8. Assign `NSNumber` and scalar `NSValue` boxes holding NaN, ±infinity and
+  the greatest finite double to point and size setters. Record both components
+  for each input and record the full pair for 1.5 and −2.5 too. Nashi initializes
+  both components to zero when the box has no compatible encoding or typed
+  accessor.
 - U4. Follow a missing key with `.length` when the override returns a string. B3 predicts
   the string's length.
 - O13, O14, O23. Check distinct order with collisions and repeated runs. The array uses
@@ -842,7 +863,8 @@ the U and M probes), and operators on collections that support them.
   at the key is an NSRange, CGPoint, CGSize or CGRect ended the process: unrecognized
   selector `rangeValue`, `pointValue`, `sizeValue` or `rectValue` sent to the string.
   Precondition (general): the value given to a struct setter does not answer the selector
-  that unwraps that struct. Probes `s8_string_to_range`, `s8_string_to_point`,
+  that unwraps that struct and is not handled by the geometry box path. Nashi
+  sends the typed conversion message if that box path does not supply a value. Probes `s8_string_to_range`, `s8_string_to_point`,
   `s8_string_to_size` and `s8_string_to_rect` were discarded and have no golden. One step
   short: the `s8_responder_to_*` probes (`s8_responder_to_range` for NSRange); nearest inputs:
   the `s8_value_to_*` probes (`s8_value_to_rect` gives a CGRect setter an NSValue) and

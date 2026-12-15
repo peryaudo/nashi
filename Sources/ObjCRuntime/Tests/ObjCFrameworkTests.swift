@@ -641,7 +641,7 @@ final class ObjectiveCModuleTests: FrameworkTestCase {
 
 final class FoundationRootTests: FrameworkTestCase {
     func testBlockClassesBeforeAndAfterCopy() throws {
-        try expectChecks(27, of: try frameworks().program("BlockLiterals", in: rootPrograms))
+        try expectChecks(32, of: try frameworks().program("BlockLiterals", in: rootPrograms))
     }
 
     /// Foundation supplies descriptions of both classes and instances. ObjectiveCModuleTests
@@ -654,13 +654,15 @@ final class FoundationRootTests: FrameworkTestCase {
         try expectChecks(19, of: try frameworks().program("KeyValueCoding", in: rootPrograms))
     }
 
-    func testKeyValueCodingUIntStringEndsWithUnrecognizedSelector() throws {
+    func testKeyValueCodingStringEndsWithUnrecognizedConversionSelector() throws {
         let program = try frameworks().program("KeyValueCoding", in: rootPrograms)
-        let ended = try execute([program.path, "uintString"])
-        XCTAssertTrue(ended.signalled, "status \(ended.status)")
-        XCTAssertEqual(ended.output, "")
-        XCTAssertTrue(ended.errors.contains(" unsignedLongLongValue]: unrecognized selector"), ended.errors)
-        XCTAssertFalse(ended.errors.contains("nashi: unimplemented API reached:"), ended.errors)
+        for (argument, selector) in [("uintString", "unsignedLongLongValue"), ("rangeString", "rangeValue")] {
+            let ended = try execute([program.path, argument])
+            XCTAssertTrue(ended.signalled, "\(argument): status \(ended.status)")
+            XCTAssertEqual(ended.output, "")
+            XCTAssertTrue(ended.errors.contains(" \(selector)]: unrecognized selector"), ended.errors)
+            XCTAssertFalse(ended.errors.contains("nashi: unimplemented API reached:"), ended.errors)
+        }
     }
 
     func testKeyValueCodingExceptionPathsNameTheirMembers() throws {

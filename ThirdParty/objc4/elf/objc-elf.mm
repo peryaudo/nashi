@@ -465,10 +465,57 @@ size_t _objc_elf_thread_count(void)
 
 /***********************************************************************
 * Blocks as method implementations.
-* objc-block-trampolines.mm builds its trampolines by remapping pages of
-* the library's text with Mach calls. No ELF implementation exists yet,
-* so no IMP is ever made from a block.
+* Replace (self, _cmd) with (block, self), leaving the other arguments
+* and any indirect return address in place, as in objc-blocktramps-*.s.
+* Each IMP owns a mapping that is writable during setup and executable
+* after publication. The block pointer follows the position-independent code.
 **********************************************************************/
+
+extern "C" {
+extern const char elfBlockIMPStart[], elfBlockIMPEnd[];
+#if defined(__x86_64__)
+extern const char elfBlockStretIMPStart[], elfBlockStretIMPEnd[];
+#endif
+}
+
+asm(".pushsection .text\n"
+#if defined(__x86_64__)
+    "elfBlockIMPStart:\n"
+    "endbr64\n"
+    "movq %rdi, %rsi\n"
+    "movq elfBlockIMPEnd(%rip), %rdi\n"
+    "jmp *16(%rdi)\n"
+    ".p2align 3\n"
+    "elfBlockIMPEnd:\n"
+    "elfBlockStretIMPStart:\n"
+    "endbr64\n"
+    "movq %rsi, %rdx\n"
+    "movq elfBlockStretIMPEnd(%rip), %rsi\n"
+    "jmp *16(%rsi)\n"
+    ".p2align 3\n"
+    "elfBlockStretIMPEnd:\n"
+#elif defined(__aarch64__)
+    "elfBlockIMPStart:\n"
+    "hint #34\n" // bti c
+    "mov x1, x0\n"
+    "ldr x0, elfBlockIMPEnd\n"
+    "ldr x16, [x0, #16]\n"
+    "br x16\n"
+    ".p2align 3\n"
+    "elfBlockIMPEnd:\n"
+#else
+#error Unsupported block IMP ABI
+#endif
+    ".popsection\n");
+
+struct BlockIMP {
+    void *code;
+    size_t size;
+    id block;
+    BlockIMP *next;
+};
+
+static BlockIMP *BlockIMPs; // Protected by runtimeLock.
 
 void _imp_implementationWithBlock_init(void)
 {
@@ -476,24 +523,63 @@ void _imp_implementationWithBlock_init(void)
 
 IMP _imp_implementationWithBlockNoCopy(id block)
 {
-    _objc_fatal("imp_implementationWithBlock is not implemented in the ELF "
-                "port of the runtime");
+    lockdebug::assert_locked(&runtimeLock.get());
+    const char *start = elfBlockIMPStart;
+    const char *end = elfBlockIMPEnd;
+#if defined(__x86_64__)
+    // In a block with a signature, bit 29 marks indirect return.
+    constexpr uint32_t signatureAndStret = (1U << 30) | (1U << 29);
+    uint32_t flags;
+    memcpy(&flags, (const char *)block + sizeof(void *), sizeof flags);
+    if ((flags & signatureAndStret) == signatureAndStret) {
+        start = elfBlockStretIMPStart;
+        end = elfBlockStretIMPEnd;
+    }
+#endif
+    size_t codeSize = (uintptr_t)end - (uintptr_t)start;
+    size_t size = codeSize + sizeof block;
+    void *code = mmap(nullptr, size, PROT_READ | PROT_WRITE,
+                      MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+    if (code == MAP_FAILED) _objc_fatal("cannot allocate block IMP: %s", strerror(errno));
+    memcpy(code, start, codeSize);
+    memcpy((char *)code + codeSize, &block, sizeof block);
+    __builtin___clear_cache((char *)code, (char *)code + codeSize);
+    if (mprotect(code, size, PROT_READ | PROT_EXEC) != 0)
+        _objc_fatal("cannot make block IMP executable: %s", strerror(errno));
+    BlockIMPs = new BlockIMP{code, size, block, BlockIMPs};
+    return (IMP)code;
 }
 
 IMP imp_implementationWithBlock(id block)
 {
-    _objc_fatal("imp_implementationWithBlock is not implemented in the ELF "
-                "port of the runtime");
+    id copy = (id)_objc_elf_block_copy(block);
+    mutex_locker_t lock(runtimeLock);
+    return _imp_implementationWithBlockNoCopy(copy);
 }
 
 id imp_getBlock(IMP anImp)
 {
-    // No IMP was made from a block.
+    mutex_locker_t lock(runtimeLock);
+    for (auto entry = BlockIMPs; entry; entry = entry->next) {
+        if (entry->code == (void *)anImp) return entry->block;
+    }
     return nil;
 }
 
 BOOL imp_removeBlock(IMP anImp)
 {
-    // No IMP was made from a block.
-    return NO;
+    BlockIMP *removed;
+    {
+        mutex_locker_t lock(runtimeLock);
+        auto link = &BlockIMPs;
+        while (*link && (*link)->code != (void *)anImp) link = &(*link)->next;
+        if (!*link) return NO;
+        removed = *link;
+        *link = removed->next;
+        if (munmap(removed->code, removed->size) != 0)
+            _objc_fatal("cannot unmap block IMP: %s", strerror(errno));
+    }
+    objc_release(removed->block);
+    delete removed;
+    return YES;
 }
