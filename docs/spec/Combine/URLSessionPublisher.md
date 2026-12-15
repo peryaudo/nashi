@@ -219,14 +219,13 @@ Probe names below refer to the public goldens under `Combine/URLSessionPublisher
 | P19 | Attaching without demand either before or after invalidation delivers only the subscription and starts no load (`attach_before_invalidation`, `attach_after_invalidation`). See the process observation for positive demand after invalidation. |
 | P20 | The publisher description starts with `DataTaskPublisher(` and includes `request:`. The subscription describes itself as `DataTaskPublisher` and its mirror labels are `task`, `downstream`, `parent`, `demand` in that order (`subscription_description`). |
 | P21 | The session lists one running task with the original request URL while the protocol is waiting for the enumeration result, and zero tasks afterward (`task_state`). |
+| P23 | The subscriber receives its subscription and one value, returns from synchronous cancellation inside `receive(_:)`, and then receives `.finished` (`cancel_from_value`). |
 
 ## Not probed
 
 P22 remains outside the suite because the cancellation window cannot be selected deterministically.
 The process-ending P12 and P19 calls have oracle observations without goldens. Their adjacent
 non-crashing cases have goldens as listed above.
-
-The public probe for P23 (`cancel_from_value`) still needs an oracle result.
 
 ## Ended the process
 
@@ -244,7 +243,7 @@ Source for both observations: oracle request 001797294775437-124bb57d.
 
 ## Probe coverage
 
-The public suite exercises P1–P21, with the boundary probes above covering the conditions
+The public suite exercises P1–P21 and P23, with the boundary probes above covering the conditions
 adjacent to the two process-ending calls.
 
 The holdout varies inputs for successful delivery, chunk joining, HTTP status handling, URL
