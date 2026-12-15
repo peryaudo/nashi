@@ -17,6 +17,7 @@ reported 33 such failures and 258 passing public probes.
 - `s8_foreign_rect_to_rect`
 - `s8_ints_value_to_point`
 - `s8_ints_value_to_size`
+- `s8_named_fields_to_rect`
 - `s8_named_pair_value_to_point`
 - `s8_named_pair_value_to_size`
 - `s8_named_point_value_to_point`
@@ -28,8 +29,10 @@ reported 33 such failures and 258 passing public probes.
 - `s8_number_value_to_size`
 - `s8_number_value_to_size_height`
 - `s8_pair_value_to_point`
+- `s8_point_value_to_rect`
 - `s8_point_value_to_size`
 - `s8_range_value_to_point`
+- `s8_range_value_to_rect`
 - `s8_range_value_to_size`
 - `s8_responder_to_point`
 - `s8_responder_to_rect`
@@ -38,12 +41,14 @@ reported 33 such failures and 258 passing public probes.
 - `s8_scalar_matrix_to_size`
 - `s8_scalar_value_to_point`
 - `s8_scalar_value_to_point_y`
+- `s8_scalar_value_to_rect`
 - `s8_scalar_value_to_size`
 - `s8_scalar_value_to_size_height`
 - `s8_single_value_to_point`
 - `s8_single_value_to_point_y`
 - `s8_single_value_to_size`
 - `s8_size_value_to_point`
+- `s8_size_value_to_rect`
 - `s8_value_to_point`
 - `s8_value_to_rect`
 - `s8_value_to_size`

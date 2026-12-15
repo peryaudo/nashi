@@ -796,6 +796,17 @@ Every listed KVC probe passed.
   underflow boundary, with one member and with multiple members.
 - G12 with `superclass`; bulk accessors alone; identity of proxies across mutations.
 
+## S8 CGRect probes awaiting oracle results
+
+`s8_point_value_to_rect`, `s8_size_value_to_rect`, `s8_range_value_to_rect`
+and `s8_scalar_value_to_rect` each give a CGRect setter a smaller NSValue
+with a different encoding. `s8_named_fields_to_rect` uses the same nested
+foreign struct layout and inputs as `s8_foreign_rect_to_rect`, with field
+names added to the encoding. Each setter starts at (7, 9, 11, 13), and each
+probe independently records all four fields if the call returns. Target
+verification requires geometry types usable in Objective-C accessors
+through `import Foundation`. See [known gaps](../../known-gaps.md#foundationkvc).
+
 ## Ended the process
 
 G13, P4, U6, S4, M4, M6, O15, O17, O18, O20, O21 and O22. These calls ended the oracle process on an NSObject
