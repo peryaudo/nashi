@@ -193,7 +193,7 @@ Each role's model is written in exactly one place, the `model:` field of its def
 | `nashi-probe-author` | GPT-6.2-Sol (Codex) | Writes public and holdout probes and compile probes from the memo; repairs probes the oracle rejected; answers findings in probes. Never reads implementation code |
 | `nashi-implementer` | GPT-6.2-Sol (Codex) | Implements and applies review findings. Never reads the holdout. Never edits probes |
 | `nashi-harness-monitor` | Fable 5.2 | Watches the harness itself: reads run evidence broadly, tells harness defects from an item's own failures and from waits on a decision, and asks the planner to repair the cause; writes only sourced requests and notes for the human, never code, `BACKLOG.md` or `DECISIONS.md`, and never reverts (ADR-0204) |
-| `nashi-console` | Opus 5.5 | The human's console (§4.6); no role in the loop |
+| `nashi-console` | Opus 5.5 | The human's console (§4.6); keeps the loop working in a `/loop` and fixes the harness when it breaks |
 
 Each role's standing instructions are in its agent definition, so the system prompt is the same for every task of that role; agents are not told to read sections of this file as a first step. Task-specific content goes at the end of the first user message, which ends with the fixed line `ITEM: <id>`. Nothing volatile (dates, progress, counters) goes into `CLAUDE.md`, an agent definition, or the start of a task message.
 
@@ -233,7 +233,7 @@ Shared rules:
 
 ### 4.6 The dispatcher, the console and `./dev`
 
-`./dev`, at the repository root, is run by the human in their own terminal and never by an agent. It runs `make setup`, starts the profiler (`tools/profiler`, a read-only page on `0.0.0.0:8765`, for the human to read from another machine on the network, over Claude Code's transcripts) as a child process, starts the dispatcher in the background unless one is running, and runs Claude Code in the foreground as `nashi-console` in `auto` permission mode, inside a memory-limited scope when the system offers one. The hook and deny rules (§8.3) remain the hard guards. The dispatcher outlives the console; `tools/dispatch stop` ends it.
+`./dev`, at the repository root, is run by the human in their own terminal and never by an agent. It runs `make setup`, starts the profiler (`tools/profiler`, a read-only page on `0.0.0.0:8765`, for the human to read from another machine on the network, over Claude Code's transcripts) as a child process, starts the dispatcher in the background unless one is running, and runs Claude Code in the foreground as `nashi-console` in `auto` permission mode with the `/loop` of the console, inside a memory-limited scope when the system offers one. The hook and deny rules (§8.3) remain the hard guards. The dispatcher outlives the console; `tools/dispatch stop` ends it.
 
 **The dispatcher** (`tools/dispatch`) is a process without a model. It keeps nothing but what is in git, `BACKLOG.md` and `harness/state/`, and reads them anew on every tick (20 s), so it can be stopped and started at any time. It refuses to start while a role's harness cannot run on the machine (`harness/agent-run --preflight`).
 - **On start:** for every leftover item worktree that no run answers for, `harness/item park` if its branch has commits, otherwise `abandon`; the item stays in the backlog.
@@ -246,8 +246,8 @@ Shared rules:
 - **Harness monitor:** the dispatcher watches itself at every tick without a model and raises an alarm for a known pattern of breakage; `nashi-harness-monitor` runs in one continued session, woken densely for some hours after a harness item lands, at once on an alarm, and sparsely otherwise, so that a breakage of no known pattern is found as well. It reads the records, confirms a cause before it reports, and asks the planner through `tools/dispatch plan --from harness-monitor`; when a new kind of breakage could be detected mechanically it asks for that detection too. Nothing is reverted automatically (ADR-0204).
 - It writes one line per event to `harness/state/dispatch/events.jsonl`.
 
-**The console** is the session `./dev` leaves in the foreground, for the human to type into; it is no role of the loop, and nothing in the loop waits for it or addresses it. No agent, ADR or note asks the console to act: what the planner wants done it writes in `BACKLOG.md`, `DECISIONS.md`, `PROMPT.md` or `CLAUDE.md`, or queues as an item. The console starts no item, flow or worker, never decomposes work, never reads implementation details, and never reads `BACKLOG.md` whole.
-- It reports from `tools/dispatch status` and `tools/dispatch events`.
+**The console** is the session `./dev` leaves in the foreground, for the human to type into. `./dev` starts it with a `/loop` that keeps the loop working: it checks that the dispatcher, the planner and every run are alive and making progress, and fixes the harness when it breaks, covering what the planner and the harness monitor cannot do (ADR-0239). It leaves product code and the judges alone and asks the planner when the cause is there. Nothing in the loop waits for it: what the planner wants done it writes in `BACKLOG.md`, `DECISIONS.md`, `PROMPT.md` or `CLAUDE.md`, or queues as an item. While `./dev` is closed nobody does this watching.
+- It reports from `tools/dispatch status` and `tools/dispatch events`, and reads whatever else it needs.
 - A request for new work or a change of priority goes to the planner with `tools/dispatch plan "<request>"`.
 - `tools/dispatch pause` and `resume` stop and restart the starting of items; `tools/dispatch cancel <id>` stops one run, parks its branch and holds the item until `tools/dispatch release <id>`.
 - It edits `PROMPT.md` and `CLAUDE.md` on the human's instruction (§2.4 item 5).
