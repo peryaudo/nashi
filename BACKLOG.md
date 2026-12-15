@@ -13,4 +13,3 @@ line is gone. A completed milestone is one line under "Completed milestones". Ot
 - M3 Combine: complete 2026-12-07, ADR-0066
 
 - [ ] fuzz Foundation/fuzz-seeds-1300000 -- The Foundation fuzzer has run seeds 1300000 to 1499999 on main and its diffs, if any, are recorded for the planner and not repaired: `fuzz/Foundation/run --seeds 1300000 1499999 --record-only`.
-- [ ] fuzz Foundation/fuzz-seeds-1900000 -- The Foundation fuzzer has run seeds 1900000 to 2099999 on main and its diffs, if any, are recorded for the planner and not repaired: `fuzz/Foundation/run --seeds 1900000 2099999 --record-only`.
