@@ -655,19 +655,31 @@ from the crashing run. Recorder conversion errors are probe errors.
   - `parser_unquoted_star` used `let predicate = NSPredicate(format: "SELF like[c] %@*", argumentArray: ["a"])`.
   - `parser_whole_placeholder` used `let predicate = NSPredicate(format: "%@", argumentArray: [NSPredicate(value: true)])`.
 
-## Pending oracle observations
+## Additional oracle results for arithmetic and indexing
 
-- E10 probes check `Int64.min - 1`, `Int64.max * 2`, and addition,
-  subtraction, multiplication, and division of `UInt64.max` with signed 1.
-  They also check left and right shifts of 3 by −1. Each records whether
-  evaluation returns and the NSNumber string value and Objective-C encoding.
-- For S8, the iOS oracle returned 7 for boxed indices 0.5 and NaN on
-  `[7]`, and nil for FIRST and LAST on an empty array. The expression
-  construction probes and zero-index controls described under
-  “Ended the process” await oracle records.
+- E10. `function_subtract_int64_underflow` records `Int64.max` for
+  `Int64.min - 1` and `function_multiply_int64_overflow` records −2 for
+  `Int64.max * 2`, both encoded as `q`. With `UInt64.max` and signed 1
+  as operands, `function_add_uint64_signed` records 0 with encoding `q`,
+  and `function_subtract_uint64_signed` records `UInt64.max - 1` with
+  encoding `Q`. `function_multiply_uint64_signed` and
+  `function_divide_uint64_signed` both record `UInt64.max` with encoding
+  `Q`. `function_leftshift_negative` and `function_rightshift_negative`
+  record `Int64.min` and 0 respectively for shifts of 3 by −1, both
+  encoded as `q`.
+- S8. `evaluate_index_fractional` and `evaluate_index_nan` return 7 for
+  boxed indices 0.5 and NaN on `[7]`. `evaluate_index_double_zero` and
+  `evaluate_index_unsigned_zero` return 7 for boxed zero of those types.
+  `evaluate_index_empty_first` and `evaluate_index_empty_last` return nil
+  on an empty array. The construction-only goldens
+  `evaluate_index_positive_infinity` and `evaluate_index_uint64_max`
+  record `a[inf]` and `a[18446744073709551615]` respectively. The original
+  evaluation outcomes are recorded under “Ended the process”.
 
 ## Not probed
 
+- E10. Division of `UInt64.max` by signed −2 would distinguish unsigned
+  conversion of a negative operand from signed or floating-point promotion.
 - The block format probe was discarded after three disagreeing oracle runs.
   [CL] supplies the block format spelling used here.
 - The repaired inputs record valid calls, while the original process-ending inputs remain

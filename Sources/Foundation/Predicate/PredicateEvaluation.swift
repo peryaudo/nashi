@@ -258,12 +258,17 @@ internal func evaluatePredicateFunction(_ name: String, _ values: [Any?]) -> Any
     func integer(_ index: Int) -> Int64 { number(values[index]).int64Value }
     func real(_ index: Int) -> Double { number(values[index]).doubleValue }
     func arithmetic(_ integral: (Int64, Int64) -> Int64,
+                    _ unsigned: (UInt64, UInt64) -> UInt64,
                     _ floating: (Double, Double) -> Double) -> NSNumber {
         let left = number(values[0]), right = number(values[1])
-        if case let .integer(a) = left.contents, case let .integer(b) = right.contents {
+        switch (left.contents, right.contents) {
+        case let (.integer(a), .integer(b)):
             return NSNumber(value: integral(a, b))
+        case (.integer, .unsigned), (.unsigned, .integer), (.unsigned, .unsigned):
+            return NSNumber(value: unsigned(left.uint64Value, right.uint64Value))
+        default:
+            return NSNumber(value: floating(left.doubleValue, right.doubleValue))
         }
-        return NSNumber(value: floating(left.doubleValue, right.doubleValue))
     }
     switch name {
     case "now": return NSDate(timeIntervalSinceReferenceDate: RunLoopClock.now().seconds)
@@ -283,17 +288,15 @@ internal func evaluatePredicateFunction(_ name: String, _ values: [Any?]) -> Any
         guard let entries = predicateElements(values[0]) else { preconditionFailure("Expression requires a collection") }
         if name == "count:" { return NSNumber(value: entries.count) }
         return predicateAggregate(name, entries.map { number($0).doubleValue })
-    case "add:to:": return arithmetic(&+, +)
-    case "from:subtract:": return arithmetic(&-, -)
-    case "multiply:by:": return arithmetic(&*, *)
+    case "add:to:": return arithmetic(&+, &+, +)
+    case "from:subtract:": return arithmetic(&-, &-, -)
+    case "multiply:by:": return arithmetic(&*, &*, *)
     case "divide:by:":
-        let a = number(values[0]), b = number(values[1])
-        if case .integer = a.contents, case .integer = b.contents {
-            let left = a.int64Value, right = b.int64Value
-            if right == 0 { return NSNumber(value: 0) }
-            return NSNumber(value: left.dividedReportingOverflow(by: right).partialValue)
-        }
-        return NSNumber(value: a.doubleValue / b.doubleValue)
+        return arithmetic(
+            { $1 == 0 ? 0 : $0.dividedReportingOverflow(by: $1).partialValue },
+            { $1 == 0 ? 0 : $0 / $1 },
+            /
+        )
     case "modulus:by:":
         let left = integer(0), right = integer(1)
         return NSNumber(value: right == 0 || right == -1 ? 0 : left % right)

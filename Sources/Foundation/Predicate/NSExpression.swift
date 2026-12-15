@@ -300,11 +300,8 @@ open class NSExpression: NSObject, NSCopying, NSSecureCoding {
             case "SIZE": return elements.count
             default:
                 guard let index, let number = evaluate(index) as? NSNumber else { return nil }
-                let position = number.doubleValue
-                guard position.isFinite, position.rounded(.towardZero) == position else { return nil }
-                guard let offset = Int(exactly: position), elements.indices.contains(offset) else {
-                    preconditionFailure("Expression array index out of range")
-                }
+                let offset = Int(number.int64Value)
+                precondition(elements.indices.contains(offset), "Expression array index out of range")
                 return elements[offset]
             }
         case let .assignment(name, expression):
