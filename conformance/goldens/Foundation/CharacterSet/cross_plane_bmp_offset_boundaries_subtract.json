@@ -1,0 +1,1598 @@
+{
+  "probe": "Foundation/CharacterSet/cross_plane_bmp_offset_boundaries_subtract",
+  "records": [
+    {
+      "key": "99.131328.points",
+      "kind": "value",
+      "value": [0, 95, 96, 98, 99, 100, 103, 104, 255, 256, 257, 263, 264, 65535, 65536, 65631, 65632, 65634, 65635, 65636, 65639, 65640, 65791, 65792, 65793, 65799, 65800, 131071, 131072, 131167, 131168, 131170, 131171, 131172, 131175, 131176, 131327, 131328, 131329, 131335, 131336, 196607]
+    },
+    {
+      "key": "99.131328.membership",
+      "kind": "value",
+      "value": [true, true, true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, true, true, true, true, true, true, true, true, true, false, false, false, false, false, true, true, true, true, true, true, false, false, false, false]
+    },
+    {
+      "key": "99.131328.planeHeaders",
+      "kind": "value",
+      "value": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+    },
+    {
+      "key": "99.131328.plane1ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0],
+        [12, 248],
+        [13, 255],
+        [8191, 127]
+      ]
+    },
+    {
+      "key": "99.131328.plane2ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0],
+        [12, 248],
+        [13, 255],
+        [32, 1],
+        [33, 0]
+      ]
+    },
+    {
+      "key": "99.131328.plane3ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.131328.plane4ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.131328.plane5ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.131328.plane6ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.131328.plane7ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.131328.plane8ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.131328.plane9ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.131328.plane10ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.131328.plane11ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.131328.plane12ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.131328.plane13ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.131328.plane14ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.131328.plane15ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.131328.plane16ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.196607.points",
+      "kind": "value",
+      "value": [0, 95, 96, 98, 99, 100, 103, 104, 65527, 65528, 65534, 65535, 65536, 65631, 65632, 65634, 65635, 65636, 65639, 65640, 131063, 131064, 131070, 131071, 131072, 131167, 131168, 131170, 131171, 131172, 131175, 131176, 196599, 196600, 196606, 196607]
+    },
+    {
+      "key": "99.196607.membership",
+      "kind": "value",
+      "value": [true, true, true, false, false, false, false, false, false, false, false, false, false, false, false, false, true, true, true, true, true, true, true, false, false, false, false, false, true, true, true, true, true, true, true, false]
+    },
+    {
+      "key": "99.196607.planeHeaders",
+      "kind": "value",
+      "value": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+    },
+    {
+      "key": "99.196607.plane1ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0],
+        [12, 248],
+        [13, 255],
+        [8191, 127]
+      ]
+    },
+    {
+      "key": "99.196607.plane2ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0],
+        [12, 248],
+        [13, 255],
+        [8191, 127]
+      ]
+    },
+    {
+      "key": "99.196607.plane3ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.196607.plane4ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.196607.plane5ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.196607.plane6ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.196607.plane7ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.196607.plane8ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.196607.plane9ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.196607.plane10ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.196607.plane11ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.196607.plane12ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.196607.plane13ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.196607.plane14ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.196607.plane15ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.196607.plane16ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.131169.points",
+      "kind": "value",
+      "value": [0, 95, 96, 97, 98, 99, 100, 103, 104, 65535, 65536, 65631, 65632, 65633, 65634, 65635, 65636, 65639, 65640, 131071, 131072, 131167, 131168, 131169, 131170, 131171, 131172, 131175, 131176, 196607]
+    },
+    {
+      "key": "99.131169.membership",
+      "kind": "value",
+      "value": [true, true, true, false, false, false, false, false, false, false, false, false, false, false, false, true, true, true, true, false, false, false, false, false, false, false, false, false, false, false]
+    },
+    {
+      "key": "99.131169.planeHeaders",
+      "kind": "value",
+      "value": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+    },
+    {
+      "key": "99.131169.plane1ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0],
+        [12, 248],
+        [13, 255],
+        [8191, 127]
+      ]
+    },
+    {
+      "key": "99.131169.plane2ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.131169.plane3ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.131169.plane4ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.131169.plane5ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.131169.plane6ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.131169.plane7ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.131169.plane8ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.131169.plane9ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.131169.plane10ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.131169.plane11ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.131169.plane12ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.131169.plane13ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.131169.plane14ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.131169.plane15ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.131169.plane16ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.131171.points",
+      "kind": "value",
+      "value": [0, 95, 96, 98, 99, 100, 103, 104, 65535, 65536, 65631, 65632, 65634, 65635, 65636, 65639, 65640, 131071, 131072, 131167, 131168, 131170, 131171, 131172, 131175, 131176, 196607]
+    },
+    {
+      "key": "99.131171.membership",
+      "kind": "value",
+      "value": [true, true, true, false, false, false, false, false, false, false, false, false, false, true, true, true, true, false, false, false, false, false, true, false, false, false, false]
+    },
+    {
+      "key": "99.131171.planeHeaders",
+      "kind": "value",
+      "value": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+    },
+    {
+      "key": "99.131171.plane1ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0],
+        [12, 248],
+        [13, 255],
+        [8191, 127]
+      ]
+    },
+    {
+      "key": "99.131171.plane2ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0],
+        [12, 8],
+        [13, 0]
+      ]
+    },
+    {
+      "key": "99.131171.plane3ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.131171.plane4ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.131171.plane5ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.131171.plane6ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.131171.plane7ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.131171.plane8ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.131171.plane9ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.131171.plane10ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.131171.plane11ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.131171.plane12ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.131171.plane13ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.131171.plane14ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.131171.plane15ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.131171.plane16ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.131173.points",
+      "kind": "value",
+      "value": [0, 95, 96, 98, 99, 100, 101, 102, 103, 104, 65535, 65536, 65631, 65632, 65634, 65635, 65636, 65637, 65638, 65639, 65640, 131071, 131072, 131167, 131168, 131170, 131171, 131172, 131173, 131174, 131175, 131176, 196607]
+    },
+    {
+      "key": "99.131173.membership",
+      "kind": "value",
+      "value": [true, true, true, false, false, false, false, false, false, false, false, false, false, false, false, true, true, true, true, true, true, false, false, false, false, false, true, true, true, false, false, false, false]
+    },
+    {
+      "key": "99.131173.planeHeaders",
+      "kind": "value",
+      "value": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+    },
+    {
+      "key": "99.131173.plane1ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0],
+        [12, 248],
+        [13, 255],
+        [8191, 127]
+      ]
+    },
+    {
+      "key": "99.131173.plane2ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0],
+        [12, 56],
+        [13, 0]
+      ]
+    },
+    {
+      "key": "99.131173.plane3ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.131173.plane4ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.131173.plane5ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.131173.plane6ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.131173.plane7ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.131173.plane8ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.131173.plane9ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.131173.plane10ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.131173.plane11ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.131173.plane12ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.131173.plane13ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.131173.plane14ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.131173.plane15ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.131173.plane16ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "0.131080.points",
+      "kind": "value",
+      "value": [0, 1, 7, 8, 9, 15, 16, 65535, 65536, 65537, 65543, 65544, 65545, 65551, 65552, 131071, 131072, 131073, 131079, 131080, 131081, 131087, 131088, 196607]
+    },
+    {
+      "key": "0.131080.membership",
+      "kind": "value",
+      "value": [false, false, false, false, false, false, false, false, true, true, true, true, true, true, true, false, false, true, true, true, false, false, false, false]
+    },
+    {
+      "key": "0.131080.planeHeaders",
+      "kind": "value",
+      "value": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+    },
+    {
+      "key": "0.131080.plane1ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 255],
+        [8191, 127]
+      ]
+    },
+    {
+      "key": "0.131080.plane2ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 254],
+        [1, 1],
+        [2, 0]
+      ]
+    },
+    {
+      "key": "0.131080.plane3ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "0.131080.plane4ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "0.131080.plane5ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "0.131080.plane6ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "0.131080.plane7ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "0.131080.plane8ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "0.131080.plane9ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "0.131080.plane10ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "0.131080.plane11ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "0.131080.plane12ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "0.131080.plane13ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "0.131080.plane14ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "0.131080.plane15ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "0.131080.plane16ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "64.131080.points",
+      "kind": "value",
+      "value": [0, 7, 8, 9, 15, 16, 63, 64, 65, 71, 72, 65535, 65536, 65543, 65544, 65545, 65551, 65552, 65599, 65600, 65601, 65607, 65608, 131071, 131072, 131079, 131080, 131081, 131087, 131088, 131135, 131136, 131137, 131143, 131144, 196607]
+    },
+    {
+      "key": "64.131080.membership",
+      "kind": "value",
+      "value": [true, true, true, true, true, true, true, false, false, false, false, false, false, false, false, false, false, false, false, true, true, true, true, false, false, false, true, false, false, false, false, true, true, true, false, false]
+    },
+    {
+      "key": "64.131080.planeHeaders",
+      "kind": "value",
+      "value": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+    },
+    {
+      "key": "64.131080.plane1ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0],
+        [8, 255],
+        [8191, 127]
+      ]
+    },
+    {
+      "key": "64.131080.plane2ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0],
+        [1, 1],
+        [2, 0],
+        [8, 255],
+        [9, 0]
+      ]
+    },
+    {
+      "key": "64.131080.plane3ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "64.131080.plane4ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "64.131080.plane5ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "64.131080.plane6ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "64.131080.plane7ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "64.131080.plane8ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "64.131080.plane9ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "64.131080.plane10ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "64.131080.plane11ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "64.131080.plane12ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "64.131080.plane13ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "64.131080.plane14ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "64.131080.plane15ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "64.131080.plane16ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "65535.131080.points",
+      "kind": "value",
+      "value": [0, 7, 8, 9, 15, 16, 65527, 65528, 65534, 65535, 65536, 65543, 65544, 65545, 65551, 65552, 131063, 131064, 131070, 131071, 131072, 131079, 131080, 131081, 131087, 131088, 196599, 196600, 196606, 196607]
+    },
+    {
+      "key": "65535.131080.membership",
+      "kind": "value",
+      "value": [true, true, true, true, true, true, true, true, true, false, false, false, false, false, false, false, false, false, false, false, false, false, true, false, false, false, false, false, false, false]
+    },
+    {
+      "key": "65535.131080.planeHeaders",
+      "kind": "value",
+      "value": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+    },
+    {
+      "key": "65535.131080.plane1ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "65535.131080.plane2ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0],
+        [1, 1],
+        [2, 0]
+      ]
+    },
+    {
+      "key": "65535.131080.plane3ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "65535.131080.plane4ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "65535.131080.plane5ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "65535.131080.plane6ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "65535.131080.plane7ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "65535.131080.plane8ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "65535.131080.plane9ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "65535.131080.plane10ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "65535.131080.plane11ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "65535.131080.plane12ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "65535.131080.plane13ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "65535.131080.plane14ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "65535.131080.plane15ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "65535.131080.plane16ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.196616.points",
+      "kind": "value",
+      "value": [0, 7, 8, 9, 15, 16, 95, 96, 98, 99, 100, 103, 104, 65535, 65536, 65543, 65544, 65545, 65551, 65552, 65631, 65632, 65634, 65635, 65636, 65639, 65640, 131071, 131072, 131079, 131080, 131081, 131087, 131088, 131167, 131168, 131170, 131171, 131172, 131175, 131176, 196607, 196608, 196615, 196616, 196617, 196623, 196624, 196703, 196704, 196706, 196707, 196708, 196711, 196712, 262143]
+    },
+    {
+      "key": "99.196616.membership",
+      "kind": "value",
+      "value": [true, true, true, true, true, true, true, true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, true, true, true, true, false, false, false, false, false, false, false, false, false, false, true, true, true, true, false, false, false, true, false, false, false, false, false, false, true, true, true, false, false]
+    },
+    {
+      "key": "99.196616.planeHeaders",
+      "kind": "value",
+      "value": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+    },
+    {
+      "key": "99.196616.plane1ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0],
+        [12, 248],
+        [13, 255],
+        [8191, 127]
+      ]
+    },
+    {
+      "key": "99.196616.plane2ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0],
+        [12, 248],
+        [13, 255],
+        [8191, 127]
+      ]
+    },
+    {
+      "key": "99.196616.plane3ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0],
+        [1, 1],
+        [2, 0],
+        [12, 248],
+        [13, 0]
+      ]
+    },
+    {
+      "key": "99.196616.plane4ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.196616.plane5ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.196616.plane6ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.196616.plane7ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.196616.plane8ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.196616.plane9ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.196616.plane10ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.196616.plane11ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.196616.plane12ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.196616.plane13ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.196616.plane14ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.196616.plane15ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.196616.plane16ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.262400.points",
+      "kind": "value",
+      "value": [0, 95, 96, 98, 99, 100, 103, 104, 255, 256, 257, 263, 264, 65535, 65536, 65631, 65632, 65634, 65635, 65636, 65639, 65640, 65791, 65792, 65793, 65799, 65800, 131071, 131072, 131167, 131168, 131170, 131171, 131172, 131175, 131176, 131327, 131328, 131329, 131335, 131336, 196607, 196608, 196703, 196704, 196706, 196707, 196708, 196711, 196712, 196863, 196864, 196865, 196871, 196872, 262143, 262144, 262239, 262240, 262242, 262243, 262244, 262247, 262248, 262399, 262400, 262401, 262407, 262408, 327679]
+    },
+    {
+      "key": "99.262400.membership",
+      "kind": "value",
+      "value": [true, true, true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, true, true, true, true, true, true, true, true, true, false, false, false, false, false, true, true, true, true, true, true, true, true, true, false, false, false, false, false, true, true, true, true, true, true, true, true, true, true, false, false, false, false, true, true, true, true, true, true, false, false, false, false]
+    },
+    {
+      "key": "99.262400.planeHeaders",
+      "kind": "value",
+      "value": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+    },
+    {
+      "key": "99.262400.plane1ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0],
+        [12, 248],
+        [13, 255],
+        [8191, 127]
+      ]
+    },
+    {
+      "key": "99.262400.plane2ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0],
+        [12, 248],
+        [13, 255],
+        [8191, 127]
+      ]
+    },
+    {
+      "key": "99.262400.plane3ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0],
+        [12, 248],
+        [13, 255]
+      ]
+    },
+    {
+      "key": "99.262400.plane4ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0],
+        [12, 248],
+        [13, 255],
+        [32, 1],
+        [33, 0]
+      ]
+    },
+    {
+      "key": "99.262400.plane5ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.262400.plane6ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.262400.plane7ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.262400.plane8ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.262400.plane9ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.262400.plane10ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.262400.plane11ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.262400.plane12ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.262400.plane13ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.262400.plane14ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.262400.plane15ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.262400.plane16ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.65544.points",
+      "kind": "value",
+      "value": [0, 7, 8, 9, 15, 16, 95, 96, 98, 99, 100, 103, 104, 65535, 65536, 65543, 65544, 65545, 65551, 65552, 65631, 65632, 65634, 65635, 65636, 65639, 65640, 131071, 131072, 131079, 131080, 131081, 131087, 131088, 131167, 131168, 131170, 131171, 131172, 131175, 131176, 196607]
+    },
+    {
+      "key": "99.65544.membership",
+      "kind": "value",
+      "value": [true, true, true, true, true, true, true, true, false, false, false, false, false, false, false, false, true, false, false, false, false, false, false, true, true, true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false]
+    },
+    {
+      "key": "99.65544.planeHeaders",
+      "kind": "value",
+      "value": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+    },
+    {
+      "key": "99.65544.plane1ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0],
+        [1, 1],
+        [2, 0],
+        [12, 248],
+        [13, 0]
+      ]
+    },
+    {
+      "key": "99.65544.plane2ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.65544.plane3ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.65544.plane4ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.65544.plane5ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.65544.plane6ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.65544.plane7ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.65544.plane8ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.65544.plane9ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.65544.plane10ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.65544.plane11ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.65544.plane12ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.65544.plane13ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.65544.plane14ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.65544.plane15ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.65544.plane16ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.131071.points",
+      "kind": "value",
+      "value": [0, 95, 96, 98, 99, 100, 103, 104, 65527, 65528, 65534, 65535, 65536, 65631, 65632, 65634, 65635, 65636, 65639, 65640, 131063, 131064, 131070, 131071, 131072, 131167, 131168, 131170, 131171, 131172, 131175, 131176, 196599, 196600, 196606, 196607]
+    },
+    {
+      "key": "99.131071.membership",
+      "kind": "value",
+      "value": [true, true, true, false, false, false, false, false, false, false, false, false, false, false, false, false, true, true, true, true, true, true, true, false, false, false, false, false, false, false, false, false, false, false, false, false]
+    },
+    {
+      "key": "99.131071.planeHeaders",
+      "kind": "value",
+      "value": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+    },
+    {
+      "key": "99.131071.plane1ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0],
+        [12, 248],
+        [13, 255],
+        [8191, 127]
+      ]
+    },
+    {
+      "key": "99.131071.plane2ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.131071.plane3ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.131071.plane4ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.131071.plane5ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.131071.plane6ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.131071.plane7ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.131071.plane8ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.131071.plane9ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.131071.plane10ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.131071.plane11ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.131071.plane12ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.131071.plane13ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.131071.plane14ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.131071.plane15ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    },
+    {
+      "key": "99.131071.plane16ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "76ffcc06eb0c73dad39b504416bad45589493fbaf67fcad7e7cfa1b2cf7166f2"
+}
