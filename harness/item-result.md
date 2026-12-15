@@ -399,7 +399,8 @@ reason identifies sealed findings by their position in the review. The probe
 author receives them and the flow records them as unanswered when the author's
 step leaves the tree unchanged.
 
-The driver also records `entered phase <phase> patch-id <patch>` immediately
-before the corresponding `phase <phase>` line for item phases after Start.
-The dispatcher uses the entry's patch-id to track returns to earlier phases.
-It uses the most recently observed completed phase's patch-id in older logs.
+The driver records `entered phase <phase> patch-id <patch> tip <commit>`
+immediately before the corresponding `phase <phase>` line for item phases
+after Start. The tip is read from the item branch ref. The watcher tracks
+branch changes using that tip. For older records without tips, it uses
+patch-ids from phase entries and completions.

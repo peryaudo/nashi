@@ -197,8 +197,12 @@ each source.
   timestamps of the failed command and the repeated phase entry.
 - `repeated-phase-completion` reports the third completion of a phase with
   the same patch-id in a live run. `repeated-phase-return` reports the third
-  return to an earlier phase since the most recent change of patch-id in a
-  live run. Evidence identifies the run, phase, patch-id and timestamp.
+  return to an earlier phase in a live run with no intervening branch-tip
+  change or agent step lasting more than ten seconds. A branch-tip change
+  includes commits of oracle results. A failed goldens check's return to
+  Spec and probes does not count. The watch checks for progress through the
+  destination phase before counting the return. Evidence includes the run,
+  phases, patch-id, timestamp and branch tip when recorded.
 - `slow-Land` and `slow-failure-origin` compare completed or in-progress
   intervals with earlier completed intervals of the same kind and outcome. A Land with a
   complete check timing record is compared with other Lands that reached

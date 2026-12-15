@@ -5826,6 +5826,62 @@ class DispatcherWatchTest(Scratch):
         self.assert_report(self.phase_alarms(cycle * 4), f"repeated-phase-return:A_One@{self.now + 11}",
                            dict(patch_id=patch_id, phase="Work", previous_phase="Review", at=self.now + 11))
 
+    def watch_phase(self, phase, tip, patch="a" * 40):
+        return [f"entered phase {phase} patch-id {patch} tip {tip}", f"phase {phase}"]
+
+    def test_findings_rounds_with_long_work_and_oracle_commits_do_not_alarm(self):
+        for progress in ("long agent step", "commits", "both"):
+            with self.subTest(progress=progress):
+                tip = "1" * 40
+                messages = self.watch_phase("Review", tip)
+                for turn in range(5):
+                    messages += self.watch_phase("Work", tip)
+                    duration = 600 if progress != "commits" else 3
+                    messages += ["agent nashi-implementer start",
+                                 f"agent nashi-implementer end {duration}s ok"]
+                    messages += self.watch_phase("Spec and probes", tip)
+                    messages += ["agent nashi-probe-author start", "agent nashi-probe-author end 2s ok"]
+                    if progress != "long agent step":
+                        tip = f"{turn + 10:040x}"
+                    messages += self.watch_phase("Oracle", tip)
+                    messages += ["shell end 150s exit 0 [.] harness/oracle-request --area A/One",
+                                 "shell end 1s exit 0 [.] ../../harness/commit-goldens 4 A/One"]
+                    if progress != "long agent step":
+                        tip = f"{turn + 20:040x}"
+                    messages += self.watch_phase("Review", tip)
+                self.assertEqual(self.phase_alarms(messages), {})
+
+    def test_third_return_that_completes_work_with_new_commit_does_not_alarm(self):
+        tip, new_tip = "1" * 40, "2" * 40
+        review = self.watch_phase("Review", tip)
+        work = self.watch_phase("Work", tip)
+        short_step = ["agent nashi-implementer start", "agent nashi-implementer end 3s ok"]
+        messages = (review + work + short_step) * 3
+        self.assertEqual(self.phase_alarms(messages), {})
+        new_patch = "b" * 40
+        messages += [f"completed phase Work goal {'1' * 64} patch-id {new_patch}"]
+        messages += self.watch_phase("Review", new_tip, new_patch)
+        self.assertEqual(self.phase_alarms(messages), {})
+
+    def test_short_steps_on_unchanged_tip_alarm_once(self):
+        tip, patch = "1" * 40, "a" * 40
+        review = self.watch_phase("Review", tip, "b" * 40)
+        work = self.watch_phase("Work", tip, patch)
+        cycle = review + ["agent nashi-reviewer start", "agent nashi-reviewer end 2s ok"] + work + [
+            "agent nashi-implementer start", "agent nashi-implementer end 3s ok"]
+        at = self.now + 2 * len(cycle) + len(review) + 3
+        self.assert_report(self.phase_alarms(cycle * 5), f"repeated-phase-return:A_One@{at}",
+                           dict(tip=tip, patch_id=patch, phase="Work", previous_phase="Review", at=at))
+
+    def test_failed_goldens_checks_do_not_count_flow_returns_to_probe_author(self):
+        tip = "1" * 40
+        cycle = self.watch_phase("Work", tip) + [
+            "shell end 1s exit 1 [.] tools/conform --goldens",
+            "shell end 1s exit 0 [.] ../../harness/repair-sources"]
+        cycle += self.watch_phase("Spec and probes", tip)
+        cycle += ["agent nashi-probe-author start", "agent nashi-probe-author end 2s ok"]
+        self.assertEqual(self.phase_alarms(cycle * 5), {})
+
     def test_malformed_phase_patch_records_fail_the_timing_read(self):
         for message in ("entered phase Review patch-id bad",
                         f"completed phase Work goal {'1' * 64} patch-id bad"):

@@ -27,7 +27,10 @@ ORIGIN = re.compile(r"\] (?:.* )?harness/failure-origin \S+$")
 LAND_END = re.compile(r"^shell end \S+s exit 1 \[\.\] harness/land \S+$")
 PATCH = r"([0-9a-f]{40}|[0-9a-f]{64}|\(empty\))"
 PHASE_COMPLETED = re.compile(r"completed phase (.+) goal [0-9a-f]{64} patch-id " + PATCH)
-PHASE_ENTERED = re.compile(r"entered phase (.+) patch-id " + PATCH)
+PHASE_ENTERED = re.compile(r"entered phase (.+) patch-id " + PATCH + r"(?: tip ([0-9a-f]{40}|[0-9a-f]{64}))?")
+AGENT_END = re.compile(r"agent \S+ end ([0-9]+)s .+")
+GOLDENS_CHECK_END = re.compile(r"shell end [0-9]+s exit (-?[0-9]+) \[.*\] tools/conform --goldens")
+SHORT_AGENT_SECONDS = 10
 PHASE_ORDER = ("Start", "Spec and probes", "Oracle", "Work", "Review", "Land")
 REPETITION_ALARMS = {"repeated-landing-patch", "repeated-phase-completion", "repeated-phase-return"}
 TIMING_ALARMS = REPETITION_ALARMS | {"slow-" + name for name in FULL_OUTCOME}
@@ -201,8 +204,9 @@ def read_timing(path, now, live, starts=None):
     repetitions = []
     cycle_alarms = []
     completions = Counter()
-    patch = phase = None
+    patch = phase = tip = pending_return = None
     backwards = 0
+    failed_goldens = False
     try:
         with record_file(path) as file:
             for raw in file:
@@ -216,13 +220,21 @@ def read_timing(path, now, live, starts=None):
                 last = at
                 if message.startswith("phase "):
                     next_phase = message.removeprefix("phase ")
-                    if live and patch is not None and phase in PHASE_ORDER and next_phase in PHASE_ORDER:
-                        if (at >= starts.get("repeated-phase-return", -float("inf"))
-                                and PHASE_ORDER.index(next_phase) < PHASE_ORDER.index(phase)):
-                            backwards += 1
-                            if backwards == 3:
-                                cycle_alarms.append(dict(kind="repeated-phase-return", at=at, patch_id=patch,
-                                                         phase=next_phase, previous_phase=phase))
+                    # Confirm the previous return after its destination had a chance to work.
+                    if pending_return is not None:
+                        backwards += 1
+                        if backwards == 3:
+                            cycle_alarms.append(pending_return)
+                    pending_return = None
+                    if (live and patch is not None and phase in PHASE_ORDER and next_phase in PHASE_ORDER
+                            and at >= starts.get("repeated-phase-return", -float("inf"))
+                            and PHASE_ORDER.index(next_phase) < PHASE_ORDER.index(phase)
+                            and not (failed_goldens and next_phase == "Spec and probes")):
+                        pending_return = dict(kind="repeated-phase-return", at=at, patch_id=patch,
+                                              phase=next_phase, previous_phase=phase)
+                        if tip is not None:
+                            pending_return["tip"] = tip
+                    failed_goldens = False
                     phase = next_phase
                     if land is not None:
                         finished.append(("Land", land, at, "check-completed" if checked else "early"))
@@ -239,19 +251,25 @@ def read_timing(path, now, live, starts=None):
                         raise ValueError(f"{path}: unknown completed phase")
                     if completed_phase == "Review":
                         reviewed_patch = completed_patch
-                    if completed_patch != patch:
-                        patch, backwards = completed_patch, 0
+                    if tip is None and completed_patch != patch:
+                        patch, backwards, pending_return = completed_patch, 0, None
                     if live and at >= starts.get("repeated-phase-completion", -float("inf")):
                         key = (completed_phase, completed_patch)
                         completions[key] += 1
                         if completions[key] == 3:
-                            cycle_alarms.append(dict(kind="repeated-phase-completion", at=at, patch_id=patch,
+                            cycle_alarms.append(dict(kind="repeated-phase-completion", at=at, patch_id=completed_patch,
                                                      phase=completed_phase))
                 elif match := PHASE_ENTERED.fullmatch(message):
                     if match[1] not in PHASE_ORDER:
                         raise ValueError(f"{path}: unknown entered phase")
-                    if match[2] != patch:
-                        patch, backwards = match[2], 0
+                    _, entered_patch, entered_tip = match.groups()
+                    if entered_tip != tip or (tip is None and entered_patch != patch):
+                        backwards, pending_return = 0, None
+                    patch, tip = entered_patch, entered_tip
+                elif (match := AGENT_END.fullmatch(message)) and int(match[1]) > SHORT_AGENT_SECONDS:
+                    backwards, pending_return = 0, None
+                elif match := GOLDENS_CHECK_END.fullmatch(message):
+                    failed_goldens = match[1] == "1"
                 elif message.startswith(("completed phase ", "entered phase ")):
                     raise ValueError(f"{path}: malformed phase record")
                 elif (landing_patch is not None and at >= starts.get("repeated-landing-patch", -float("inf"))

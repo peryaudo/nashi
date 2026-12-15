@@ -732,7 +732,8 @@ class Driver:
         if directory is not None:
             self.item_worktree()
             patch = self.patch_id(directory)
-            self.log(f"entered phase {title} patch-id {patch or '(empty)'}")
+            tip = self.branch_tip(directory)
+            self.log(f"entered phase {title} patch-id {patch or '(empty)'} tip {tip}")
         self.log("phase " + title)
 
     def workflow(self, name, args):
