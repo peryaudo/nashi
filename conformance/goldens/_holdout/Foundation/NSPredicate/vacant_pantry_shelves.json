@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/vacant_pantry_shelves",
+  "records": [
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": [true, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a5f31bde46b095f7fc2b2d752be4fc2a3eaf5896f1beab30ad34b934e182943b"
+}

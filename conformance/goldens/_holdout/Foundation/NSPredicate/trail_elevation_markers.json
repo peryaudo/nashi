@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/trail_elevation_markers",
+  "records": [
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": [true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d04ecec49053a963ccda342582e796ff238865e1313eecff0b2caf99b79806cf"
+}

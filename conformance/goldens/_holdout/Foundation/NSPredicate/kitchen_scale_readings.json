@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/kitchen_scale_readings",
+  "records": [
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": [false, false, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f70e3cb23323f2f0ee9b4fd69a2e47086b30a127c7db1a90528a977c6d61ce3b"
+}

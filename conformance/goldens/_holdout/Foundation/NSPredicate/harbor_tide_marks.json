@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/harbor_tide_marks",
+  "records": [
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": [false, true, true, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "07e7ae6ac5a5d85d11e6d660aed830b98cea509b7d7b32a7f253a47810be5e37"
+}

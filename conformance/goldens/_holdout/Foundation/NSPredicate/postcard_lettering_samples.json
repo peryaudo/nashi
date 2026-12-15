@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/postcard_lettering_samples",
+  "records": [
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": [true, true, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cbdb44e8943f2ebbbe4edc34398e5d8fee11b52175ccf82237e4d9fcded8cfc5"
+}

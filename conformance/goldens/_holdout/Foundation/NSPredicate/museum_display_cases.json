@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/museum_display_cases",
+  "records": [
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": [true, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b7f877d71da471c8da07f29c5f0696611f25fa3cbf32572926b2d7b97ee40ebc"
+}

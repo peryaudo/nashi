@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/greenhouse_vent_controls",
+  "records": [
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": [true, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "51ec6fcddc87811326bdbfd3d2515a3b180597c2f7c40f4237075e345a569ec3"
+}

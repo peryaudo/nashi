@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/orchard_market_labels",
+  "records": [
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": [true, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "114b4638300a1150cc9585122a7ff46200894940b83af17a7e71c5a3106ff498"
+}
