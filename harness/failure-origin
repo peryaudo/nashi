@@ -3,6 +3,7 @@
 """Replay failed landing commands. See failure-origin.md and check-signature.md, version 1."""
 import json
 import os
+from contextlib import contextmanager
 from pathlib import Path
 import re
 import runpy
@@ -34,6 +35,51 @@ def replay_reason(status, reason, label):
                               or re.fullmatch(r"command replay exited -?[0-9]+", reason)):
         return reason
     return f"{label} check replay failed"
+
+
+@contextmanager
+def main_tree(revision):
+    parent_dir = ROOT / ".worktrees"
+    if parent_dir.is_symlink():
+        fail("invalid worktree directory")
+    parent_dir.mkdir(exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=parent_dir, prefix=".origin-") as parent:
+        tree = Path(parent) / "main"
+        git("worktree", "add", "--quiet", "--detach", tree, revision)
+        try:
+            yield tree
+        finally:
+            git("worktree", "remove", "--force", tree)
+
+
+def recheck(revision, units):
+    """Replay only the commands needed by a main hold."""
+    commands = {}
+    if not re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", revision) or not isinstance(units, list) or not units:
+        raise ValueError("invalid main recheck request")
+    for unit in units:
+        if (not isinstance(unit, list) or len(unit) not in (1, 2)
+                or any(not isinstance(field, str) or not field.strip() or "\0" in field
+                       or len(field.splitlines()) != 1 for field in unit)):
+            raise ValueError("invalid main recheck unit")
+        command = unit[0]
+        lines = commands.setdefault(command, [])
+        mode_error = f"lint: {command} has a shebang but is not executable"
+        if unit[1:] == [mode_error]:
+            lines.append(mode_error)
+    wanted = {tuple(unit) for unit in units}
+    if len(wanted) != len(units):
+        raise ValueError("duplicate main recheck unit")
+    signature = runpy.run_path(regular(ROOT / "harness/check-signature"))
+    with main_tree(revision) as tree:
+        status, results = worker(tree, "main", commands)
+        if status != "results":
+            raise Unavailable(replay_reason(status, results, "main"))
+        failures = {command: output.split("\n") for command, code, output in results if code}
+        observed = signature["failure_units"](failures, False, HoldoutNames(tree))
+    # A failed command with no details cannot establish that any of its units passed.
+    return all(unit not in observed and unit[:1] not in observed
+               and (len(unit) > 1 or unit[0] not in failures) for unit in wanted)
 
 
 def classify(item):
@@ -71,16 +117,11 @@ def classify(item):
             fail("unknown check command")
         if status != "results":
             raise Unavailable(replay_reason(status, item_results, "item"))
-        with tempfile.TemporaryDirectory(dir=wt.parent, prefix=".origin-") as parent:
-            main = Path(parent) / "main"
-            git("worktree", "add", "--quiet", "--detach", main, "refs/heads/main")
-            try:
-                main_tip = git("-C", str(main), "rev-parse", "HEAD").decode().strip()
-                status, main_results = worker(main, "main", commands)
-                if status != "results":
-                    raise Unavailable(replay_reason(status, main_results, "main"))
-            finally:
-                git("worktree", "remove", "--force", main)
+        with main_tree("refs/heads/main") as main:
+            main_tip = git("-C", str(main), "rev-parse", "HEAD").decode().strip()
+            status, main_results = worker(main, "main", commands)
+            if status != "results":
+                raise Unavailable(replay_reason(status, main_results, "main"))
         branch, baseline = units(item_results), units(main_results)
     except (OSError, subprocess.CalledProcessError, Unavailable) as error:
         reason = str(error) if isinstance(error, Unavailable) else "checkout or replay unavailable"
@@ -107,7 +148,19 @@ def classify(item):
     return answer
 
 
-if __name__ == "__main__":
+if __name__ == "__main__" and sys.argv[1:2] == ["--recheck"]:
+    try:
+        _, revision = sys.argv[1:]
+        if Path.cwd() != ROOT:
+            raise ValueError("main recheck must run from the root checkout")
+        resolved = recheck(revision, json.load(sys.stdin))
+        result = Path(os.environ["NASHI_RUN_DIR"]) / "result.json"
+        pending = result.with_suffix(".tmp")
+        pending.write_text(json.dumps({"resolved": resolved}), encoding="utf-8")
+        pending.replace(result)
+    except (OSError, ValueError, KeyError, Unavailable, subprocess.CalledProcessError):
+        fail("main check replay unavailable")
+elif __name__ == "__main__":
     if len(sys.argv) != 2 or not ITEM_ID.fullmatch(sys.argv[1]):
         fail("usage: harness/failure-origin <id>")
     try:

@@ -48,6 +48,18 @@ an invalid result or a partition that disagrees with the original
 signature. See [item results](item-result.md) for retry and blocking
 rules. `harness/tests/test_dispatch.py` exercises both sides.
 
+## Rechecking a main hold
+
+The dispatcher starts `harness/failure-origin --recheck <commit>` with a
+full main commit ID and a nonempty JSON array of distinct check signature
+units on standard input. It uses the same main checkout worker and
+builds the pinned tree before replaying the commands. A failed command
+without details provides no evidence that any of its named units passed.
+The runner writes `{"resolved":true}` to its run directory's `result.json`
+if every unit clears the check and `{"resolved":false}` if a unit remains
+unresolved. An invalid request or an unavailable replay exits with a
+diagnostic and leaves no result.
+
 ## Unit-test observations, version 1
 
 `tools/check --flaky-commands` prints one JSON array of unique,

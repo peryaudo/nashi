@@ -40,7 +40,7 @@ COPIED = ["tools/dispatch", "harness/dispatch_watch.py", "harness/dispatch_journ
           "harness/checkout_env.py", "harness/check_worker.py", "harness/phase_resume.py",
           "harness/item", "harness/land", "harness/commit-main", "harness/commit-goldens",
           "harness/check-signature", "harness/check_details.py", "harness/adr-purpose",
-          "harness/flaky_tests.py", "harness/flaky_observations.py", "harness/flaky", "harness/flaky-tests.txt",
+          "harness/flaky_tests.py", "harness/flaky_observations.py", "harness/flaky",
           "tools/comparator/judge.py", "tools/comparator/compare.py", "tools/comparator/probe-repairs.py",
           "harness/failure-origin", "harness/holdout-names-check", "harness/holdout_names.py", "harness/long_run_client.py",
           "harness/preland-lints", "harness/rebase_owners.py", "harness/flows/area.py", "harness/flows/fix.py", "harness/flows/nightly.py", ".claude/hooks/pretool.py", ".claude/hooks/codex.py"]
@@ -360,6 +360,8 @@ class Scratch(ScratchDirectory):
         for name in COPIED:
             os.makedirs(os.path.dirname(os.path.join(self.root, name)), exist_ok=True)
             shutil.copy2(os.path.join(ROOT, name), os.path.join(self.root, name))
+        write(Path(self.root, "harness/flaky-tests.txt"), "")
+        write(Path(self.root, "conformance/quarantine.txt"), "")
         write(os.path.join(self.root, "harness/agent-run"), AGENT_RUN, 0o755)
         write(os.path.join(self.root, "harness/push-main"), "#!/bin/sh\nexit 0\n", 0o755)
         write(Path(self.root, "harness/env.sh"), 'PATH="$PWD/test-bin:$PATH"\n')
@@ -480,6 +482,43 @@ class Scratch(ScratchDirectory):
                     return line
             time.sleep(0.1)
         self.fail("no such event within %d s; events: %s" % (seconds, self.events()))
+
+
+class ScratchStateIsolationTest(ScratchDirectory):
+    def test_both_suites_ignore_the_checkout_lists_and_ledger(self):
+        checkout = Path(self.root)
+        files = [*COPIED, "harness/tests/test_dispatch.py", "harness/tests/test_flaky_loop.py"]
+        for name in files:
+            (checkout / name).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(Path(ROOT, name), checkout / name)
+        git(checkout, "init", "-q", "-b", "main")
+        git(checkout, "config", "user.email", "t@example.invalid")
+        git(checkout, "config", "user.name", "t")
+
+        def sample():
+            result = subprocess.run([
+                sys.executable, "-B", "-m", "unittest", "-v",
+                "test_dispatch.FailureOriginTest.test_three_runs_blocked_by_main_park_and_report_without_counting_or_repair",
+                "test_flaky_loop.FlakySyncTest.test_single_observation_does_not_list",
+                "test_flaky_loop.ProbeLoopTest.test_untracked_hidden_fifo_is_outside_the_committed_record",
+            ], cwd=checkout / "harness/tests", env=scratch_env(), capture_output=True, text=True, timeout=90)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            outcomes = [line for line in result.stderr.splitlines() if line.endswith(" ... ok")]
+            self.assertEqual(len(outcomes), 3, result.stderr)
+            return outcomes
+
+        paths = ("harness/flaky-tests.txt", "conformance/quarantine.txt")
+        for name in paths:
+            write(checkout / name, "")
+        git(checkout, "add", "--", *paths)
+        git(checkout, "commit", "-qm", "empty checkout lists")
+        empty = sample()
+        write(checkout / paths[0], "python3 harness/tests/test_long_run.py\ttest_wait (__main__.Runner)\t"
+              "harness/flaky-test_long_run\n")
+        write(checkout / paths[1], "Foundation/Other/p oracle: 3 runs did not agree\n")
+        git(checkout, "commit", "-qm", "nonempty checkout lists", "--", *paths)
+        write(checkout / "harness/state/flaky/observations.jsonl", "invalid fixture ledger\n")
+        self.assertEqual(sample(), empty)
 
 
 ARGS = {"id": ITEM, "kind": "fix", "goal": "make the demo true", "milestone": 4}
@@ -3102,6 +3141,40 @@ if [ -n "$names" ]; then echo "conform: Foundation/Demo: summary; FAILED"; fi
                   for line in log.read_text().splitlines() if line.partition(" ")[2].startswith("start from ")]
         self.assertEqual(sorted(event.split(":", 1)[0] for event in starts),
                          ["start from Land", "start from Land", "start from Work"])
+
+    def test_main_hold_releases_only_after_all_its_units_pass(self):
+        d = self.dispatcher
+        result = self.run_reports([self.report(["first", "second"])], "first second", "first second")
+        main = [[self.command, f"{ITEM}/{name}"] for name in ("first", "second")]
+        now = time.time()
+        self.record_blocked(result, now, main, [])
+        script = self.path / "tools/conform"
+        original = script.read_text()
+        for names, resolved in (("second", False), ("unrelated", True)):
+            with self.subTest(main_failures=names):
+                script.write_text(original.replace("names=$MAIN_FAILURES", f"names={names}"))
+                git(self.root, "commit", "-qm", "change main verdict", "--", "tools/conform")
+                popen = subprocess.Popen
+                checks = []
+
+                def capture_check(*args, **kwargs):
+                    child = popen(*args, **kwargs)
+                    if kwargs.get("start_new_session"):
+                        checks.append(child)
+                    return child
+
+                with patch.dict(os.environ, REPLAYS=str(self.log), BUILD_STATUS="0"), \
+                        patch.object(subprocess, "Popen", side_effect=capture_check):
+                    d.Loop().tick()
+                check, = checks
+                self.assertEqual(check.wait(timeout=10), 0)
+                done = d.runs()[d.MAIN_RECHECK]
+                self.assertEqual(done["result"], {"resolved": resolved},
+                                 Path(done["dir"], "out").read_text())
+                d.Loop().tick()
+                self.assertEqual(ITEM in d.Loop().memory["hold"], not resolved)
+        releases = [row["reason"] for row in self.events() if row["event"] == "item-released"]
+        self.assertEqual(releases, ["failed units passed on main"])
 
     def test_early_case_and_probe_reach_the_archived_landing_and_signature(self):
         # Run the real reporting paths with just the two failing commands in the scratch repository.
@@ -5949,6 +6022,32 @@ class DispatcherWatchTest(Scratch):
         self.assertEqual(status.returncode, 0, status.stderr)
         self.assertEqual(json.loads(status.stdout)["alarms"], [alarm])
         self.assertEqual(json.loads(status.stdout)["held"], {})
+
+    def test_main_test_failure_burst_alarms_once_per_blocked_result(self):
+        command = "python3 harness/tests/test_dispatch.py"
+        other = "python3 harness/tests/test_long_run.py"
+        d = self.dispatcher
+        loop = d.Loop()
+        work = d.next_work()
+        loop.watch({}, work, False)
+        for count in (1, 2, 5, 6):
+            units = [[command, f"test_case_{index}"] for index in range(count)]
+            if count == 5:
+                units += [[other, "test_case_0"], [other, "test_case_1"]]
+            run = dict(meta=dict(id=ITEM, run_id=f"run-{count}"),
+                       result=dict(item=ITEM, status="blocked", reason="check also failed on main",
+                                   forPlanner={"failures": {"main": units, "varying": []}}))
+            self.assertTrue(loop.record(ITEM.replace("/", "_"), run))
+            loop.watch({}, work, False)
+            alarms = [row["alarm"] for row in self.events() if row["event"] == "dispatcher-alarm"]
+            if count <= 5:
+                self.assertEqual(alarms, [])
+            else:
+                alarm, = alarms
+                self.assertEqual((alarm["kind"], alarm["subject"]), ("main-test-failure-burst", "run-6"))
+                self.assertEqual(alarm["evidence"]["commands"], {command: 6})
+        d.Loop().watch({}, work, False)
+        self.assertEqual(len([row for row in self.events() if row["event"] == "dispatcher-alarm"]), 1)
 
     def december_14_records(self):
         # Journal rows and first-parent Git observations with backlog citations paraphrased.

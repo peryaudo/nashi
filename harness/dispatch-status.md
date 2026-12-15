@@ -138,6 +138,14 @@ of its units have listings or landed repairs. The dispatcher records
 `item-released` and can start the item that tick. If the resolution check
 fails, it records `varying-hold-check-failed` once while the error persists.
 
+For a result blocked by failures also seen on main, the dispatcher
+replays the commands for those units in a detached main checkout. It
+tries a changed main tip on the next tick when no recheck is running
+and retries an unchanged tip after five minutes. A successful result
+for the current tip releases the hold when every recorded unit clears
+the check. A missing or invalid replay result emits `main-recheck-failed`.
+The normal one-hour hold expiry still applies.
+
 The dispatcher loop owns these repair lines. The planner may reword
 goals and reorder the lines among process items. Every line stays after
 the product items and deletion belongs to the loop's repair workflow.
@@ -197,6 +205,10 @@ each source.
   message in one minute and sends one alarm per session.
   `monitor-hook-rejection` reports individual monitor refusals as they occur.
   These use the [dispatcher event journal](dispatch-journal.md).
+- `main-test-failure-burst` reports one alarm per blocked result when
+  more than five failing units on main belong to the same Python test
+  command under `harness/tests/`. Evidence includes the end event and
+  the counts for commands above the threshold.
 - `starvation` requires an empty runnable queue or one held until released,
   waiting stuck lines or planner results, and room according to `tools/load`.
   CPU busy must be at most the median measured at recent item starts with room

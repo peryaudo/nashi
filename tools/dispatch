@@ -97,6 +97,8 @@ DISPATCH, RUNS, HISTORY = os.path.join(STATE, "dispatch"), os.path.join(STATE, "
 TICK_S = float(os.environ.get("NASHI_DISPATCH_TICK_S", "20"))
 FLOW_OF = {"area": "area", "baseline": "area", "fix": "fix", "fuzz": "fix", "app": "fix"}
 ORACLE_HOLD_S, PLANNER_HOLD_S, RUNS_WITHOUT_RESULT = 3600, 600, 3
+MAIN_RECHECK = "_main-recheck"
+MAIN_RECHECK_INTERVAL = 300
 PLANNER_UNDERFILLED_S = 30 * 60
 RETRY_HOLD_S = float(os.environ.get("NASHI_DISPATCH_RETRY_HOLD_S", "300"))
 try:
@@ -307,7 +309,7 @@ def stop_run(run):
 class Loop:
     def __init__(self):
         self.memory = read_json(path("memory.json"), {})
-        for key in ("fails", "hold", "varying_holds", "confirm_started", "confirm_seen", "confirm_repairs"):
+        for key in ("fails", "hold", "varying_holds", "main_holds", "confirm_started", "confirm_seen", "confirm_repairs"):
             self.memory.setdefault(key, {})
         self.monitor = self.memory.setdefault("monitor", {"baseline": time.time()})
         self.said = set()
@@ -332,6 +334,7 @@ class Loop:
     def release(self, item):
         self.memory["hold"].pop(item, None)
         self.memory["varying_holds"].pop(item, None)
+        self.memory["main_holds"].pop(item, None)
         self.memory["fails"].pop(item, None)
         if item == NIGHTLY:
             self.memory.pop("nightly_block", None)
@@ -358,6 +361,7 @@ class Loop:
             self.memory["planner_cancellations"] = [*recent, row][-HISTORY_KEPT:]
         else:
             self.memory["varying_holds"].pop(item, None)
+            self.memory["main_holds"].pop(item, None)
             self.memory["hold"][item] = FOREVER
             event("item-cancelled", item=item)
 
@@ -450,6 +454,39 @@ class Loop:
                 del varying[item]
                 del self.memory["hold"][item]
                 event("item-released", item=item, reason="varying failures dealt with")
+
+    def start_main_recheck(self, found, tip):
+        holds = self.memory["main_holds"]
+        for item in holds.keys() - self.memory["hold"].keys():
+            del holds[item]
+        if MAIN_RECHECK in found:
+            return
+        now = time.time()
+        eligible = [(hold["checked_at"], item) for item, hold in holds.items()
+                    if hold["tip"] != tip or now >= hold["checked_at"] + MAIN_RECHECK_INTERVAL]
+        if not eligible:
+            return
+        _, item = min(eligible)
+        hold = holds[item]
+        meta = dict(id=MAIN_RECHECK, flow=MAIN_RECHECK, item=item, hold_id=hold["id"], tip=tip)
+        try:
+            start(MAIN_RECHECK, meta,
+                  [os.path.join(ROOT, "harness/failure-origin"), "--recheck", tip],
+                  stdin=json.dumps(hold["units"]))
+        except OSError:
+            event("main-recheck-failed", item=item, tip=tip, reason="could not start check")
+        hold.update(tip=tip, checked_at=now)
+
+    def record_main_recheck(self, meta, result):
+        item = meta["item"]
+        hold = self.memory["main_holds"].get(item)
+        if not isinstance(result, dict) or type(result.get("resolved")) is not bool:
+            event("main-recheck-failed", item=item, tip=meta["tip"], reason="missing or invalid check result")
+        elif (result["resolved"] and hold and hold["id"] == meta["hold_id"]
+                and main_commit() == meta["tip"]):
+            self.memory["main_holds"].pop(item)
+            self.memory["hold"].pop(item, None)
+            event("item-released", item=item, reason="failed units passed on main")
 
     # -- 1. record
     def record_nightly(self, item, result, started=None):
@@ -589,6 +626,9 @@ class Loop:
             self.save()
             event("planner-ended", ok=bool(ok), answer=answer_line[-600:])
             return True
+        if slug == MAIN_RECHECK:
+            self.record_main_recheck(meta, result)
+            return True
         item = meta["id"]
         if meta.get("flow") == CONFIRM:
             # Recover the cooldown if the dispatcher restarted after starting the child.
@@ -606,6 +646,8 @@ class Loop:
         status = result.get("status") if isinstance(result, dict) else None
         reason = str(result.get("reason") or "") if isinstance(result, dict) else "the run ended without a result"
         self.memory["varying_holds"].pop(item, None)
+        self.memory["main_holds"].pop(item, None)
+        main_counts = {}
         if status == "landed":
             area = item.removesuffix("Varying")
             varying_repair = area != item and PROBE_AREA.fullmatch(area)
@@ -638,6 +680,17 @@ class Loop:
                 self.memory["hold"][item] = time.time() + ORACLE_HOLD_S
                 planner = result.get("forPlanner")
                 failures = planner.get("failures") if isinstance(planner, dict) else None
+                main = failures.get("main") if isinstance(failures, dict) else None
+                if (status == "blocked" and reason == "check also failed on main"
+                        and isinstance(main, list) and main
+                        and all(isinstance(unit, list) and len(unit) in (1, 2)
+                                and all(isinstance(field, str) and field for field in unit) for unit in main)
+                        and len({tuple(unit) for unit in main}) == len(main)):
+                    self.memory["main_holds"][item] = dict(
+                        id=uuid.uuid4().hex, units=main, tip=main_commit(), checked_at=time.time())
+                    for command, *_ in main:
+                        if dispatch_watch.HARNESS_TEST_COMMAND.fullmatch(command):
+                            main_counts[command] = main_counts.get(command, 0) + 1
                 bases = result.get("varyingBases")
                 if (status == "blocked" and isinstance(failures, dict)
                         and failures.get("main") == [] and isinstance(failures.get("varying"), list)
@@ -676,6 +729,8 @@ class Loop:
             self.add_inbox(entry)
         end_details = {field: result[field] for field in ("step_id", "unmet")
                        if isinstance(result, dict) and field in result}
+        if main_counts:
+            end_details["main_test_failures"] = main_counts
         self.said.discard("record:" + item)
         event("item-ended", item=item, status=status, reason=reason[:400], run_id=run_id, **end_details)
         return True
@@ -852,7 +907,7 @@ class Loop:
             kind, evidence = alarm["kind"], alarm["evidence"]
             if at < starts.get(kind, -float("inf")):
                 return False
-            if kind == "worker-hook-rejection":
+            if kind in ("worker-hook-rejection", "main-test-failure-burst"):
                 item = evidence["end"]["item"]
             elif kind in dispatch_watch.TIMING_ALARMS:
                 slug = alarm["subject"].rsplit("@", 1)[0]
@@ -921,7 +976,7 @@ class Loop:
         recorded = self.monitor.get("observed", {})
         observed = {}
         for slug, run in found.items():
-            if slug == MONITOR or run["alive"]:
+            if slug in (MONITOR, MAIN_RECHECK) or run["alive"]:
                 continue
             meta, result = run["meta"], run["result"]
             identity = [meta.get("pid"), meta.get("started")]
@@ -1187,7 +1242,7 @@ class Loop:
         self.observe_monitor_runs({slug: run for slug, run in found.items() if slug not in retry}, time.time())
         planning = PLANNER in found and found[PLANNER]["alive"]
         for slug, run in list(found.items()):
-            if slug in retry or run["alive"] or (planning and run["meta"].get("flow") not in (PLANNER, MONITOR, NIGHTLY, CONFIRM)):
+            if slug in retry or run["alive"] or (planning and run["meta"].get("flow") not in (PLANNER, MONITOR, NIGHTLY, CONFIRM, MAIN_RECHECK)):
                 continue
             if self.record(slug, run):
                 retire(run)
@@ -1224,6 +1279,7 @@ class Loop:
             return
         self.said.discard("next-work")
         self.prune_holds(work)
+        self.start_main_recheck(found, tip)
         usage = shutil.disk_usage(ROOT)
         short = usage.free < usage.total / 10
         if short:

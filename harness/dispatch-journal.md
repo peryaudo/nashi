@@ -47,6 +47,11 @@ find the most recent rule message for its one follow-up on `unmet`.
 When that step ends the run with an exception, the flow includes the step ID
 in its [result](item-result.md). The dispatcher copies it into `item-ended`.
 
+`item-ended` events for results blocked by failing harness tests on main
+include `main_test_failures`, an object mapping test commands to the number
+of failing units on main. The watch uses these counts for
+`main-test-failure-burst` without copying case identifiers into the event.
+
 The dispatcher persists each alarm kind's first evaluation time in
 `memory.json` under `alarm_starts`. An alarm needs evidence at or after
 that time. A repeated stuck item uses the preceding 24 hours of distinct

@@ -40,7 +40,8 @@ PHASE_WINDOW = 3600
 UNCHANGED_PATCH_SECONDS = 2 * PHASE_WINDOW
 TIMING_ALARMS = REPETITION_ALARMS | LIVE_RUN_ALARMS | {"slow-" + name for name in FULL_OUTCOME}
 WORK_ALARMS = {"shared-reason", "reason-phrase", "starvation", "live-run-prerequisite"}
-JOURNAL_ALARMS = {"repeated-item", "repeated-stuck-item", "nightly-uncommitted",
+HARNESS_TEST_COMMAND = re.compile(r"python3 harness/tests/[\w.-]+\.py")
+JOURNAL_ALARMS = {"main-test-failure-burst", "repeated-item", "repeated-stuck-item", "nightly-uncommitted",
                   "monitor-hook-rejection", "worker-hook-rejection", "worker-hook-rejection-burst"}
 SHELL_EXIT = re.compile(r"^shell end \S+s exit (-?\d+) \[")
 
@@ -550,7 +551,7 @@ def evidence_times(alarm, stuck_times):
         yield evidence["observation"]["time_ns"] / 10**9
     elif kind == "monitor-hook-rejection":
         yield epoch(evidence["t"])
-    elif kind == "worker-hook-rejection":
+    elif kind in ("worker-hook-rejection", "main-test-failure-burst"):
         yield epoch(evidence["end"]["t"])
     elif kind == "worker-hook-rejection-burst":
         yield from (epoch(row["t"]) for row in evidence["rejections"])
@@ -682,6 +683,18 @@ def detect(now, events, changes, nightlies, status, timings, work, load, results
                 named = any(names_hook_refusal(row.get(field)) for field in ("reason", "unmet"))
                 if named or matching:
                     alarm("worker-hook-rejection", run_id, end=row, rejections=matching)
+            if "main_test_failures" in row:
+                counts = row["main_test_failures"]
+                if (not isinstance(counts, dict)
+                        or any(not HARNESS_TEST_COMMAND.fullmatch(command)
+                               or type(count) is not int or count < 1
+                               for command, count in counts.items())):
+                    raise ValueError("item-ended: invalid main test failure counts")
+                bursts = {command: count for command, count in counts.items() if count > 5}
+                kind = "main-test-failure-burst"
+                if (bursts and row.get("status") == "blocked" and row.get("reason") == "check also failed on main"
+                        and timestamp >= floor(kind)):
+                    alarm(kind, run_id or f"{item}@{row['t']}", end=row, commands=bursts)
             if row.get("status") == "landed":
                 last_landed[item] = max(last_landed.get(item, timestamp), timestamp)
                 if timestamp >= floor("repeated-item"):
