@@ -556,9 +556,18 @@ entries, not as members.
   membership around each offset and its byte boundaries together with every
   serialized supplementary block.
 
+  The `cross_plane_bmp_offset_boundaries_*` probes record the same results
+  for subtraction, value intersection, and mutable reference intersection.
+  They include terminal offsets below, equal to, and above the BMP start
+  offset within one byte, as well as endpoints in different bytes and in
+  planes 1 through 4. A reversed interval within one byte clears the
+  terminal block, while reversal across bytes retains the two endpoint
+  masks. For forward offsets the sampled blocks retain the inclusive
+  interval wherever the receiver's serialized bits are set.
+
 ## Probe coverage
 
-`make conform FILTER=Foundation/CharacterSet` reported 572/572 public probes
+`make conform FILTER=Foundation/CharacterSet` reported 575/575 public probes
 passing on the Nashi target. The related runs reported 2071/2071 for
 Foundation/NSString, 464/464 for Foundation/Locale, and 1010/1132 for Foundation/String.
 None of the String failures appear in the recorded passing list.
