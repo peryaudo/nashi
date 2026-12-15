@@ -693,14 +693,6 @@ Left open under PROMPT.md §4.4 (a process item is queued only when a judge is w
 - `Foundation/AttributedString`: `u1_string_description_all_types` and `u1_string_description_multiple_keys` were discarded after their oracle runs disagreed. The public replacements, `u1_description_lines_five_keys` and `u1_description_lines_two_keys`, compare the description lines without assuming attribute order.
 
 - 2026-12-14 `Foundation/NSPredicate`:
-  `UTI-CONFORMS-TO` between two different identifiers needs the hierarchy of
-  uniform type identifiers, which this area does not carry (ADR-0211); it is
-  `nashiUnimplemented("NSPredicate.UTI-CONFORMS-TO")` until a UniformTypeIdentifiers
-  area supplies it. The public probes that evaluate such a pair stay failing,
-  unskipped and unedited: `parser_uti_conforms` and
-  `evaluate_uti_conformance_direction`.
-  The focused target judge reported `public 600/602 PASS (2 TRAP)`, with
-  both traps reporting `NSPredicate.UTI-CONFORMS-TO`.
   `format_block` was discarded after three oracle runs disagreed.
   The raw-value types preserve unrecognized words with frozen Swift structs.
   Client switches over those types require a default branch.

@@ -100,18 +100,6 @@ to this area).
 - `NSPredicate.init(fromMetadataQueryString:)`: macOS only. Not declared.
 - Spotlight's `ANYKEY` parses and renders; its in-memory evaluation ends the process (see
   "Ended the process").
-- The hierarchy of uniform type identifiers (ADR-0211). `UTI-CONFORMS-TO` asks whether one
-  type conforms to another, and the answer for two different identifiers is data of the
-  UniformTypeIdentifiers framework (the system's declared types and their parents,
-  https://developer.apple.com/documentation/uniformtypeidentifiers/system-declared-uniform-type-identifiers),
-  not a rule of the predicate format. This area does not carry that table and asks for no
-  record of it. `UTI-EQUALS` and `UTI-CONFORMS-TO` are parsed and rendered here; an evaluation
-  is in scope only where the goldens answer it (U9). A conformance between two different
-  identifiers is left unimplemented (`nashiUnimplemented("NSPredicate.UTI-CONFORMS-TO")`)
-  until an area of a UniformTypeIdentifiers module supplies the hierarchy; its probes stay
-  failing and are named in `docs/known-gaps.md`. ADR-0223 places that table in Foundation,
-  brought by `Foundation/NSItemProvider`; the later item `Foundation/NSPredicateTypeConformance`
-  replaces the trap by a lookup in it. Neither is part of this area.
 - Core Data's use of predicates (fetch requests, `FETCH`), Cocoa bindings, and the macOS
   predicate editor.
 
@@ -451,7 +439,10 @@ No rule generates the rendering; each construct below is its own datum, recorded
 ### U. Other
 
 - U9. The records cover parsing, rendering and the evaluated identifier pairs below.
-  No record of the declared types or further hierarchy pairs is needed here (ADR-0211).
+  ADR-0223 sources the hierarchy from the internal Foundation registry documented in
+  [NSItemProvider's type declarations](NSItemProvider.md#type-declarations-and-registry-coverage).
+  `UTI-CONFORMS-TO` uses that registry for different identifiers and uses the observed
+  undeclared-identifier behavior for identifiers outside it.
 
 ## Answers of the oracle run
 
@@ -562,9 +553,10 @@ Records named below are public goldens under `conformance/goldens/Foundation/NSP
   `parser_uti_conforms` records the rendering of `UTI-CONFORMS-TO` and true for `public.png`
   against `public.image`. `evaluate_uti_equality_identifiers` records true for `public.png`
   against `PUBLIC.PNG` and false against `public.image` and the undeclared identifier.
-  `evaluate_uti_conformance_direction` records true for the undeclared identifier against
-  itself and for `public.png` against `PUBLIC.IMAGE`. Conformance between different
-  identifiers stays unimplemented here (ADR-0211).
+  `evaluate_uti_conformance_direction` records true for `public.png` against `public.image`,
+  `PUBLIC.IMAGE`, and the ancestor `public.item`. It records false for the reverse image-to-PNG
+  check and for PNG against `public.text`. It records false for the undeclared identifier
+  against `public.image` and true against itself.
 
 The public compile goldens require `SendableMetatype` on both predicate subclasses and
 record the `NSExpression.init(block:arguments:)` initializer

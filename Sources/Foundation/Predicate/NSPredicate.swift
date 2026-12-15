@@ -127,9 +127,8 @@ open class NSPredicate: NSObject, NSCopying, NSSecureCoding, SharedInstanceIniti
             guard let lhs = left.expressionValue(with: object, context: context) as? String,
                   let rhs = right.expressionValue(with: object, context: context) as? String
             else { preconditionFailure("UTI comparisons require strings") }
-            if lhs.lowercased() == rhs.lowercased() { return true }
-            if conforms { nashiUnimplemented("NSPredicate.UTI-CONFORMS-TO") }
-            return false
+            if conforms { return ItemProviderTypes.conformance(lhs, to: rhs) }
+            return lhs.lowercased() == rhs.lowercased()
         case let .comparison(left, right, modifier, op, options, selector):
             let context = bindings.map { NSMutableDictionary(dictionary: $0) }
             let lhs = left.expressionValue(with: object, context: context)
