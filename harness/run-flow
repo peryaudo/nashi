@@ -389,8 +389,6 @@ class Driver:
             self.log(f"agent {role} start")
             payload = self.common.compact([task, fresh_task]) if fresh_task is not None else task
             code, out, err = self.session(argv, payload, env)
-            if before is not None:
-                self.check_protected(before)
             refusal = None
             if code == os.EX_TEMPFAIL:
                 outcome = "waited on a limit"
@@ -415,14 +413,6 @@ class Driver:
                               and role in ("spec-author", "probe-author")):
                             answer = self.withhold_open_points(role, answer, refusal.indexes)
                             refusal = reason = None
-                if guarded and isinstance(answer, dict) and (
-                        not reason or isinstance(refusal, self.common.HoldoutOpenPoints)) and any(
-                            answer.get(key) for key in ("unmet", "probeFindings", self.common.RAISED_AGAIN_REASONS)):
-                    detector = self.read_holdout_names(directory)
-                    if detector.named(answer.get("unmet", "")):
-                        raise Stuck("the implementer's unmet names a holdout probe")
-                    if not reason:
-                        answer = self.withhold_implementer_findings(answer, detector)
                 if held is not None and not reason:
                     if sealed == "review":
                         answer = self.withhold_review_answer(answer, held, self.read_holdout_names(directory))
@@ -432,8 +422,18 @@ class Driver:
                             reason = "the probe author's answer names a holdout probe"
                 outcome = "no answer: " + reason if reason else "ok"
             self.log(f"agent {role} end {elapsed(start)}s {outcome}")
+            if before is not None:
+                self.check_protected(before)
             if code == os.EX_TEMPFAIL:
                 continue
+            if guarded and not code and isinstance(answer, dict) and (
+                    not reason or isinstance(refusal, self.common.HoldoutOpenPoints)) and any(
+                        answer.get(key) for key in ("unmet", "probeFindings", self.common.RAISED_AGAIN_REASONS)):
+                detector = self.read_holdout_names(directory)
+                if detector.named(answer.get("unmet", "")):
+                    raise Stuck("the implementer's unmet names a holdout probe")
+                if not reason:
+                    answer = self.withhold_implementer_findings(answer, detector)
             if not reason:
                 if work_step and answer.get("unmet") and not answer.get("raisedAgain"):
                     if hook_message:
