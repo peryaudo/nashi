@@ -28,6 +28,7 @@ open class URLSession: NSObject, @unchecked Sendable {
     internal let work = DispatchQueue(label: "org.nashi.URLSession")
     internal let settings: URLSessionConfiguration
     private let queue: OperationQueue
+    private let taskQueries = DispatchQueue(label: "org.nashi.URLSession.taskQueries")
     private let usesSuppliedQueue: Bool
     private let isShared: Bool
     private static let sharedSession = URLSession(configuration: .default, delegate: nil,
@@ -289,9 +290,15 @@ open class URLSession: NSObject, @unchecked Sendable {
     }
 
     open func getAllTasks(completionHandler: @escaping @Sendable ([URLSessionTask]) -> Void) {
-        callback {
+        let enumerate: @Sendable () -> Void = {
             let tasks = self.registry.withLock { $0.active.values.sorted { $0.taskIdentifier < $1.taskIdentifier } }
             completionHandler(tasks.filter { $0.state != .completed && $0.state != .canceling })
+        }
+        // Task enumeration can complete while the transfer worker is inside URLProtocol.
+        if usesSuppliedQueue {
+            queue.addOperation(enumerate)
+        } else {
+            taskQueries.async(execute: enumerate)
         }
     }
 }

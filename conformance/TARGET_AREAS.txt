@@ -82,3 +82,4 @@ Combine/FoundationIntegration
 Foundation/URLProtocol
 Foundation/AttributedString
 Foundation/URLSession
+Combine/URLSessionPublisher

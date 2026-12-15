@@ -4,9 +4,8 @@
 Spec memo for `URLSession.dataTaskPublisher(for:)` (two overloads) and
 `URLSession.DataTaskPublisher` (PROMPT.md §7.6 step 2; BACKLOG line `Combine/URLSessionPublisher`).
 Every statement is an own-words summary of a cited page or file. Nothing is quoted.
-"Unspecified: confirm with a probe" items are numbered P1, P2, … and each names the inputs and the
-answers a probe must tell apart. The oracle has not run for this area yet, so no statement below is
-an oracle answer. "Not probed" lists what the goldens still have to settle.
+P1 through P21 describe the questions put to the oracle. The public goldens and
+the two process-ending observations record the answers below.
 
 ## Sources
 
@@ -191,11 +190,41 @@ records the requests it receives.
 Domains: none of the outputs is one datum per point of an open domain. Error codes pass through
 (P6). A probe samples codes, and the passing through is a rule, not a table, so R68 does not apply.
 
+## Oracle observations
+
+Probe names below refer to the public goldens under `Combine/URLSessionPublisher`.
+
+| Item | Recorded answer and public probe |
+|---|---|
+| P1 | Attachment alone produces a subscription with zero starts and zero tasks (`no_demand`). |
+| P2 | The subscriber receives one value with the original bytes, HTTP status, URL and header, then finishes (`one_value`). |
+| P3 | An empty body yields one zero-length value, then finishes (`empty_body`). |
+| P4 | Multiple chunks yield one concatenated value, then finish (`joined_chunks`). |
+| P5 | Both HTTP 404 and 500 yield a value with the body and status, then finish (`client_status`, `server_status`). |
+| P6 | The four sampled URL error codes arrive unchanged as the sole event (`error_timeout`, `error_offline`, `error_host`, `error_response`). |
+| P7 | The private NSError domain yields code -1 with no user-info keys (`other_error_domain`). |
+| P8 | A plain response stays non-HTTP and retains its MIME type, encoding, expected length and URL (`plain_response`). |
+| P9–P10 | Canceling an in-flight load stops it without downstream value or completion. Canceling before demand causes zero starts, even if positive demand follows (`cancel_in_flight`, `cancel_before_demand`, `cancel_then_request`). |
+| P11–P12 | Repeated finite demand and finite followed by unlimited demand each produce one load, one value and a finish. First demand of either kind also succeeds (`repeat_finite_demand`, `repeat_unlimited_demand`, `one_demand`, `unlimited_demand`). See the process observation for zero demand. |
+| P13 | Two subscriptions start twice, two retries of an always-failing load start three times, and two subscribers through share start once (`two_subscriptions`, `retry_loads`, `shared_subscription`). |
+| P14–P15 | The default URL request compares equal to `URLRequest(url:)`, with GET, cache policy 0, timeout 60 and no headers. The request overload and initializer preserve the session identity and request, including the method, body and header seen by the loader (`url_properties`, `request_overload`, `direct_initializer`). |
+| P16 | Both callbacks run off the main thread. Both see the supplied operation queue as current. Neither sees the shared session's delegate queue as current (`delegate_queue`, `shared_queue`). This qualifies O8 for the shared session. |
+| P17 | Only the value and completion appear in the event sequence that also tracks the response, data and task completion delegate callbacks (`delegate_callbacks`). |
+| P18 | A redirect yields the response URL of the second request, then finishes (`redirect_url`). |
+| P19 | Attaching without demand either before or after invalidation delivers only the subscription and starts no load (`attach_before_invalidation`, `attach_after_invalidation`). See the process observation for positive demand after invalidation. |
+| P20 | The publisher description starts with `DataTaskPublisher(` and includes `request:`. The subscription describes itself as `DataTaskPublisher` and its mirror labels are `task`, `downstream`, `parent`, `demand` in that order (`subscription_description`). |
+| P21 | The session lists one running task with the original request URL while the protocol is waiting for the enumeration result, and zero tasks afterward (`task_state`). |
+
 ## Not probed
 
-The first oracle request recorded goldens for the surviving probes. The two calls below
-ended the host and were discarded without goldens. The new boundary probes still need goldens.
 P22 remains outside the suite because the cancellation window cannot be selected deterministically.
+The process-ending P12 and P19 calls have oracle observations without goldens. Their adjacent
+non-crashing cases have goldens as listed above.
+
+A subscriber that cancels synchronously from `receive(_:)` after the task succeeds could
+record whether `.finished` still follows the value. The implementation commits the terminal
+delivery before calling the subscriber, following the order described in O5. No public golden
+records this reentrant case.
 
 ## Ended the process
 
