@@ -30,6 +30,10 @@ def regular(path):
     return str(path)
 
 
+def load_signature():
+    return runpy.run_path(regular(ROOT / "harness/check-signature"))
+
+
 def replay_reason(status, reason, label):
     if status == "error" and (reason in ("main build failed", "could not set the check environment")
                               or re.fullmatch(r"command replay exited -?[0-9]+", reason)):
@@ -70,7 +74,7 @@ def recheck(revision, units):
     wanted = {tuple(unit) for unit in units}
     if len(wanted) != len(units):
         raise ValueError("duplicate main recheck unit")
-    signature = runpy.run_path(regular(ROOT / "harness/check-signature"))
+    signature = load_signature()
     with main_tree(revision) as tree:
         status, results = worker(tree, "main", commands)
         if status != "results":
@@ -92,7 +96,7 @@ def classify(item):
     if git("symbolic-ref", "HEAD").strip() != os.fsencode("refs/heads/item/" + slug):
         fail("wrong item branch")
 
-    signature = runpy.run_path(regular(ROOT / "harness/check-signature"))
+    signature = load_signature()
     report = Path(os.environ.pop("NASHI_CHECK_OUTPUT", ".build/check.out"))
     landing_time = report.stat().st_mtime_ns
     branch_tip = git("rev-parse", "HEAD").decode().strip()
