@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/evaluate_cast_invalid_nsnumber",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "CAST(value, \"NSNumber\")"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f1030b2242e60794608e1207ceaf6e16674c669ad9f6d0089aebe4176537f5f5"
+}

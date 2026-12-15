@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/evaluate_index_numeric_string_second",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "a[\"1\"]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b79623d1fefcd280152f26c3568748583dc43464e7ca50cab8c80ed8ed178936"
+}

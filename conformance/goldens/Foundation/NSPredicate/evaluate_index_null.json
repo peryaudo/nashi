@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/evaluate_index_null",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "a[<null>]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aba85a041349852923877d60462c9373f4f8fbd527c2987310c9e98ddc29e775"
+}
