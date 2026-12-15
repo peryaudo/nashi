@@ -587,6 +587,15 @@ record the `NSExpression.init(block:arguments:)` initializer
   probes stop after constructing the expressions. The adjacent valid
   position is zero, also probed with boxed Double and UInt64 inputs.
 
+- Evaluate CAST only when the target class exists and the conversion is
+  supported for the input value. With `["value": 42]` and a nil context,
+  `NSExpression.expressionValue(with:context:)` on
+  `CAST(value, 'NSNull')` ended with an unsupported conversion exception.
+  The same call on `CAST(value, 'NashiPredicateProbeUnknownCastTarget')`
+  ended with a missing class exception. The repaired probes stop after
+  constructing the expressions. The NSString probe evaluates the same
+  numeric input with a supported target.
+
 The first iOS oracle run ended the process for the public calls below. Each name identifies the
 probe that now stops before the failing call or uses a nearby input. The inputs listed here are
 from the crashing run. Recorder conversion errors are probe errors.
@@ -679,14 +688,15 @@ from the crashing run. Recorder conversion errors are probe errors.
   record `a[inf]` and `a[18446744073709551615]` respectively. The original
   evaluation outcomes are recorded under “Ended the process”.
 
-## Pending CAST observations
+## CAST oracle observations
 
-- P6 records the formatting of a string cast to NSDate. Separate public
-  evaluation probes use a key path to supply a number to NSString, a numeric
-  string to NSNumber, and a fractional number to NSDate. NSNull provides a
-  known class outside those three targets, and a separate probe uses an unknown
-  class name. Each probe records whether construction and evaluation finish,
-  followed by nil and the relevant returned value when evaluation returns.
+- P6 records the formatting of a string cast to NSDate. With a key path
+  as the source, the iOS oracle cast numeric 42 to the string `"42"`,
+  numeric string `"42.5"` to an NSNumber encoded as `d`, and numeric
+  42.5 to a date 42.5 seconds after the Foundation reference date.
+- CAST to NSNull and to an unknown class ended during evaluation as
+  recorded under “Ended the process”. The construction probes await
+  oracle records.
 
 ## Not probed
 
