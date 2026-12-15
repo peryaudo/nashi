@@ -109,7 +109,9 @@ to this area).
   is in scope only where the goldens answer it (U9). A conformance between two different
   identifiers is left unimplemented (`nashiUnimplemented("NSPredicate.UTI-CONFORMS-TO")`)
   until an area of a UniformTypeIdentifiers module supplies the hierarchy; its probes stay
-  failing and are named in `docs/known-gaps.md`.
+  failing and are named in `docs/known-gaps.md`. ADR-0223 places that table in Foundation,
+  brought by `Foundation/NSItemProvider`; the later item `Foundation/NSPredicateTypeConformance`
+  replaces the trap by a lookup in it. Neither is part of this area.
 - Core Data's use of predicates (fetch requests, `FETCH`), Cocoa bindings, and the macOS
   predicate editor.
 
