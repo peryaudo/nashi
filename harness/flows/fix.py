@@ -882,13 +882,16 @@ class Item(ItemStart):
                     if repair := self.landing_repair(patch):
                         return repair
                 if previous_varying:
-                    branch = self.steps.branch_tip(self.wt)
-                    query = self.run(".", f"harness/flaky resolve {quote(compact(previous_varying))} {quote(branch)} --new-listings", True)
-                    answer = parsed(query)
-                    if query is None or query["exit"] != 0 or answer is None or type(answer.get("resolved")) is not bool:
-                        detail = utf16_tail(query["tail"]) if query else "no answer"
-                        self.defect(f"harness/flaky resolve gave no valid result: {detail}")
-                    if answer["resolved"]:
+                    checked_tip = self.steps.branch_tip(self.wt)
+                    command = (f"harness/flaky resolve {quote(compact(previous_varying))}"
+                               f" {quote(checked_tip)} --new-listings")
+                    listing_check = self.run(".", command, True)
+                    listing_report = parsed(listing_check)
+                    if (listing_report is None or listing_check["exit"] != 0
+                            or type(listing_report.get("resolved")) is not bool):
+                        listing_error = utf16_tail(listing_check["tail"]) if listing_check else "no answer"
+                        self.defect(f"harness/flaky resolve gave no valid result: {listing_error}")
+                    if listing_report["resolved"]:
                         # Main gained a listing while pre-landing lints were running.
                         continue
                 ran = self.run(".", f"harness/land {self.item}")
