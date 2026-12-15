@@ -6682,6 +6682,32 @@ class MonitorScheduleTest(Scratch):
         self.assertIn(f"phase changes in last hour: 1   patch-id last changed: {dispatch.status_time(patch_at)}"
                       "   agent starts: 2", snapshot)
 
+    def test_malformed_live_log_keeps_status_and_monitor_available(self):
+        dispatch = self.dispatcher
+        alarm = dict(kind="reason-phrase", subject="incident", evidence={"item": ITEM})
+        dispatch.Loop().publish_alarms({"reason-phrase:incident": alarm}, [])
+        run = Path(dispatch.RUNS, "A_One")
+        write(run / "meta.json", json.dumps(dict(id="A/One", flow="fix", pid=os.getpid(),
+                                                 started=self.epoch - 5400)))
+        stamp = datetime.fromtimestamp(self.epoch - 1, timezone.utc).isoformat()
+        start = f'{stamp} run fix {{"kind":"fix"}}\n'
+        later_phase = f"{stamp} phase Work\n"
+        for invalid in ("t phase Land", f"{stamp} entered phase Review patch-id bad",
+                        f"{stamp} run fix {{", start.rstrip()):
+            with self.subTest(invalid=invalid):
+                write(run / "log", f"{start}{invalid}\n{later_phase}")
+                status = self.dispatch("status", "--json")
+                self.assertEqual(status.returncode, 0, status.stderr)
+                row, = json.loads(status.stdout)["runs"]
+                self.assertEqual((row["phase"], row["alive"], row["minutes"]), ("Work", True, 90))
+                self.assertEqual((row["phase_changes_last_hour"], row["patch_changed_at"], row["agent_starts"]),
+                                 (None, None, None))
+
+        started = self.tick(0, "alarm")
+        snapshot = started.kwargs["stdin"].split("Dispatcher status at start:\n", 1)[1]
+        self.assertRegex(snapshot, r"A/One +fix +90 min +Work\n    activity figures: unreadable run log\n")
+        self.assertIn("standing alarms:", snapshot)
+
     def test_pending_alarm_waits_for_live_session_then_starts(self):
         dispatch = self.dispatcher
         first = dict(kind="reason-phrase", subject="first", evidence={"item": "A/One"})
@@ -6867,7 +6893,7 @@ class CommittedBacklogTest(Scratch):
         reason = "Review completed on the same patch after an outside failure"
         write(run / "meta.json", json.dumps(dict(id=ITEM, flow="fix", pid=os.getpid(),
                                                  start_phase="Land", start_reason=reason)))
-        write(run / "log", "2026-12-14T03:40:00+00:00 phase Land\n")
+        write(run / "log", "t phase Land\n")
         status = self.dispatch("status")
         self.assertEqual(status.returncode, 0, status.stderr)
         self.assertIn(f"    began at Land ({reason})", status.stdout.splitlines())

@@ -19,7 +19,9 @@ without consulting the queue, processes or load itself.
   phase after Start, `start_phase` and `start_reason` give that phase and
   the reason it began there. Live entries include `phase_changes_last_hour`,
   `patch_changed_at` (a Unix timestamp or null before the first observed
-  patch-id), and `agent_starts`. Counts come from the run log.
+  patch-id), and `agent_starts`. Counts come from the run log. If the log
+  cannot be read or parsed for activity, all three fields are null and text
+  status marks the run's figures unreadable.
   [Item flow result](item-result.md).
 - `runnable` gives item IDs in queue order. `held` maps IDs to display
   strings in dispatcher local time (`HH:MM`) or `until released`. An item

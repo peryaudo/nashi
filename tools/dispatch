@@ -1643,25 +1643,35 @@ def status(as_json, *, found=None, now=None):
                 for raw in stream:
                     if run["alive"] and not raw.endswith(b"\n"):
                         break
-                    line = raw.decode("utf-8").rstrip("\n")
+                    try:
+                        line = raw.decode("utf-8").rstrip("\n")
+                    except UnicodeDecodeError:
+                        activity = None
+                        continue
                     last = line[:200]
                     stamp, _, message = line.partition(" ")
                     if message.startswith("phase "):
                         phase = message.removeprefix("phase ")
-                    if run["alive"] and meta.get("flow") in ("area", "fix"):
-                        activity.observe(dispatch_watch.epoch(stamp), message)
+                    if activity is not None and run["alive"] and meta.get("flow") in ("area", "fix"):
+                        try:
+                            activity.observe(dispatch_watch.epoch(stamp), message)
+                        except (ValueError, OverflowError, OSError, RecursionError):
+                            activity = None
         except FileNotFoundError:
             # A newly registered run may not have opened its log yet.
             pass
-        except (OSError, ValueError) as error:
-            sys.exit(f"dispatch: {log}: {error}")
+        except (OSError, ValueError):
+            activity = None
         snapshot = {"item": meta.get("id"), "flow": meta.get("flow"), "alive": run["alive"],
                     "minutes": round((now - meta.get("started", now)) / 60), "phase": phase, "last": last,
                     "ended_unrecorded": not run["alive"]}
         if isinstance(meta.get("start_phase"), str) and isinstance(meta.get("start_reason"), str):
             snapshot.update(start_phase=meta["start_phase"], start_reason=meta["start_reason"])
         if run["alive"]:
-            snapshot.update(activity.figures(now))
+            if activity is None:
+                snapshot.update(phase_changes_last_hour=None, patch_changed_at=None, agent_starts=None)
+            else:
+                snapshot.update(activity.figures(now))
         running.append(snapshot)
     try:
         work = next_work()
@@ -1754,7 +1764,9 @@ def status(as_json, *, found=None, now=None):
         print("  %-40s %-8s %4d min  %s%s" % (run["item"], run["flow"], run["minutes"], run["phase"], "" if run["alive"] else "  (ended, not yet recorded)"))
         if run.get("start_phase"):
             print("    began at %s (%s)" % (run["start_phase"], run["start_reason"]))
-        if run["alive"]:
+        if run["alive"] and run["phase_changes_last_hour"] is None:
+            print("    activity figures: unreadable run log")
+        elif run["alive"]:
             print(f"    phase changes in last hour: {run['phase_changes_last_hour']}   "
                   f"patch-id last changed: {status_time(run['patch_changed_at'])}   "
                   f"agent starts: {run['agent_starts']}")
