@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSPredicate/function_divide_uint64_negative",
+  "records": [
+    {
+      "key": "beforeEvaluation",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "1"
+    },
+    {
+      "key": "objCType",
+      "kind": "value",
+      "value": "q"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9476ee90ca6fa4bf26bab7ec100eca1546fef58175bb3a9945e34d6473e28828"
+}
