@@ -495,20 +495,29 @@ public struct CharacterSet: Sendable {
         bridgeCache = BridgeCache()
     }
 
-    // The range complement clears the retained supplementary blocks (memo Q30).
-    private mutating func intersectWithSupplementaryRangeComplement(_ range: Range<Int>) -> Bool {
-        guard range.lowerBound > 0xFFFF, !serializedDifferences.isEmpty,
-              serializedDifferences.contains(where: {
-                  ($0 >> 16) >= (range.lowerBound >> 16) &&
-                  ($0 >> 16) <= ((range.upperBound - 1) >> 16)
-              }) else { return false }
-        for plane in UInt8(1)...16 where hasMember(inPlane: plane) {
-            storedPlanes |= UInt32(1) << plane
-        }
+    private mutating func intersectSupplementaryBlocks(with operand: Self, complement: Bool) -> Bool {
+        guard !serializedDifferences.isEmpty else { return false }
         let planeWidth = Self.planeBytes / 8
-        var result = words
-        result.replaceSubrange(planeWidth..<result.count,
-                               with: repeatElement(0, count: result.count - planeWidth))
+        let operandWords = operand.words
+        let bmpWord: UInt64 = complement ? .max : 0
+        guard operandWords.prefix(planeWidth).allSatisfy({ $0 == bmpWord }),
+              operandWords.dropFirst(planeWidth).contains(where: { $0 != bmpWord }) else { return false }
+        let bitmapOperand: Bool
+        if case .bitmap = operand.representation { bitmapOperand = true } else { bitmapOperand = false }
+
+        var result = serializedWords
+        for plane in UInt8(1)...16 {
+            if hasMember(inPlane: plane) { storedPlanes |= UInt32(1) << plane }
+            let start = Int(plane) * planeWidth
+            let block = start..<(start + planeWidth)
+            let operandBlock = operandWords[block]
+            let hasOperandBlock = operandBlock.contains { $0 != bmpWord }
+            for word in block {
+                let operandBits = complement ? ~operandWords[word] : operandWords[word]
+                // Range and string operands intersect the serialized blocks directly (Q31).
+                result[word] &= bitmapOperand ? (hasOperandBlock ? ~operandBits : 0) : operandBits
+            }
+        }
         membership = .bitmap(result)
         serializedDifferences.removeAll()
         isInverted = false
@@ -518,8 +527,8 @@ public struct CharacterSet: Sendable {
     }
 
     mutating func subtractMembership(_ other: Self) {
-        if !other.isInverted, case .range(let range) = other.representation,
-           intersectWithSupplementaryRangeComplement(range) { return }
+        if !other.isInverted, !other.isEmpty,
+           intersectSupplementaryBlocks(with: other, complement: false) { return }
         combine(other) { $0 & ~$1 }
     }
 
@@ -535,15 +544,25 @@ public struct CharacterSet: Sendable {
         bridgeCache = BridgeCache()
     }
 
+    private mutating func removeCrossPlaneRun(_ range: Range<Int>) -> Bool {
+        guard !serializedDifferences.isEmpty, range.lowerBound > 0xFFFF,
+              range.lowerBound >> 16 != (range.upperBound - 1) >> 16 else { return false }
+        for point in range where holds(UInt32(point)) { serializedDifferences.insert(point) }
+        bridgeCache = BridgeCache()
+        return true
+    }
+
     mutating func removeString(_ other: Self) {
+        if case .points(let points) = other.membership, let first = points.min(), let last = points.max(),
+           Int(last - first + 1) == points.count, removeCrossPlaneRun(Int(first)..<(Int(last) + 1)) { return }
         restoreWrappedLeadingSingleton(removing: other)
         materializeSupplementaryPlanes(touchedBy: other)
         combine(other) { $0 & ~$1 }
     }
 
     mutating func intersect(_ other: Self) {
-        if other.isInverted, case .range(let range) = other.representation,
-           intersectWithSupplementaryRangeComplement(range) { return }
+        if other.isInverted,
+           intersectSupplementaryBlocks(with: other, complement: true) { return }
         let previousPlanes = storedPlanes
         for plane in UInt8(1)...16 where storedPlanes & (UInt32(1) << plane) != 0 {
             if !other.hasMember(inPlane: plane) {
@@ -565,7 +584,9 @@ public struct CharacterSet: Sendable {
             representation = .bitmap
             bridgeCache = BridgeCache()
         }
-        subtract(other)
+        if case .range(let range) = other.representation, removeCrossPlaneRun(range) { return }
+        materializeSupplementaryPlanes(touchedBy: other)
+        combine(other) { $0 & ~$1 }
     }
 
     @discardableResult

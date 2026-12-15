@@ -511,9 +511,21 @@ entries, not as members.
   construction. The probes record membership across all supplementary
   planes and preserve every serialized supplementary block as byte runs.
 
+- Q31. The `cross_plane_algebra_operands_*` probes distinguish value subtraction
+  and intersection with the inverted operand from direct mutable range and
+  string removal. For the sampled range and string operands, subtraction and
+  intersection keep supplementary members where the receiver's serialized
+  bits intersect the uninverted operand. For the bitmap operand, the result
+  keeps the difference within its populated supplementary plane and clears
+  the other supplementary planes. The recorded BMP memberships are preserved
+  and all sixteen supplementary headers remain. Direct removal within one
+  plane materializes that plane and clears the requested members. Direct
+  removal of the contiguous cross-plane input clears its serialized bits
+  while preserving the sampled membership.
+
 ## Probe coverage
 
-`make conform FILTER=Foundation/CharacterSet` reported 560/560 public probes
+`make conform FILTER=Foundation/CharacterSet` reported 565/565 public probes
 passing on the Nashi target. The related runs reported 2071/2071 for
 Foundation/NSString, 464/464 for Foundation/Locale, and 1010/1132 for Foundation/String.
 None of the String failures appear in the recorded passing list.
