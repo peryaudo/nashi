@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/KVC/s8_named_fields_to_rect",
+  "records": [
+    {
+      "key": "x",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "y",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "width",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "height",
+      "kind": "value",
+      "value": 0.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f0e674820511e6e91e92bf46ec2a699e9b375777d847621f97cfe2b7242b0cf8"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/KVC/s8_scalar_value_to_rect",
+  "records": [
+    {
+      "key": "x",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "y",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "width",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "height",
+      "kind": "value",
+      "value": 0.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4c9ec3bcccc0d2eb41789bdfc86ce7e4fa5ba4dbd0b8906d0a10c88531ef59ec"
+}

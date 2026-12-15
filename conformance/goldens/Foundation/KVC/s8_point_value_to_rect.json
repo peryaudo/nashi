@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/KVC/s8_point_value_to_rect",
+  "records": [
+    {
+      "key": "x",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "y",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "width",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "height",
+      "kind": "value",
+      "value": 0.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "034af5970d8247e86892edbf540de716d16ecd798625bb62201c35ab88a2fde7"
+}
