@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/URLSessionPublisher/unlimited_demand",
+  "records": [
+    {
+      "key": "starts",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fcd9abef8639311c995f97b70b22f56e55c833b0551d5937082754cf9d17a3ec"
+}

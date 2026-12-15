@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/URLSessionPublisher/attach_before_invalidation",
+  "records": [
+    {
+      "key": "didInvalidate",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "starts",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f3954748173f504991d2a2be6df67ad9d1106e3e70e79dcad3a9a413dfcd8b28"
+}
