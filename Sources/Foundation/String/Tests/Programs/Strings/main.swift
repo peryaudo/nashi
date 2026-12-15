@@ -621,8 +621,8 @@ for (content, lengths) in sequences {
 }
 
 // Character set membership, searching, splitting and trimming.
-// The domain_letters and domain_alphanumerics goldens agree on these members
-// within this window (docs/spec/Foundation/CharacterSet.md Q1).
+// The simulator reports the same letter and alphanumeric membership in
+// this window (docs/spec/Foundation/CharacterSet.md Q1).
 let tangutWindow: ClosedRange<UInt32> = 0x16FF1...0x1AFF0
 func isTangutWindowMember(_ value: UInt32) -> Bool {
     value == 0x16FF1 || (0x18800...0x18CD5).contains(value) || value == 0x18CFF || value == 0x1AFF0
