@@ -761,10 +761,16 @@ from the crashing run. Recorder conversion errors are probe errors.
 
 ## Empty aggregate inputs
 
-The iOS oracle recorded a boxed number with string value `"0"` and encoding
-`q` for both `sum:` with an empty constant array and `sum(SELF)` evaluated
-directly on an empty array. The other six empty-input calls terminated as
-described under “Ended the process”.
+- `function_sum_empty` and `function_sum_format_empty` record a boxed zero
+  with encoding `q` for `sum:` with an empty constant array and `sum(SELF)`
+  evaluated on an empty array, respectively. The other six aggregate calls
+  terminated on evaluation as described under “Ended the process”.
+- For a singleton integer array, `function_min_singleton`,
+  `function_max_singleton`, and `function_median_singleton` record the
+  element's value with encoding `q`. `function_average_singleton` records
+  the same value with encoding `d`, and `function_stddev_singleton` records
+  zero with encoding `d`. `function_mode_singleton` records a one-element
+  array containing the input's numeric value as a string.
 
 ## Not probed
 

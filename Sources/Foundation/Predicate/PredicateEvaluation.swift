@@ -297,7 +297,7 @@ internal func evaluatePredicateFunction(_ name: String, _ values: [Any?]) -> Any
     case "count:", "sum:", "average:", "min:", "max:", "median:", "mode:", "stddev:":
         guard let entries = predicateElements(values[0]) else { preconditionFailure("Expression requires a collection") }
         if name == "count:" { return NSNumber(value: entries.count) }
-        return predicateAggregate(name, entries.map { number($0).doubleValue })
+        return predicateAggregate(name, entries.map(number))
     case "add:to:": return arithmetic(&+, &+, +)
     case "from:subtract:": return arithmetic(&-, &-, -)
     case "multiply:by:": return arithmetic(&*, &*, *)
@@ -329,23 +329,31 @@ internal func evaluatePredicateFunction(_ name: String, _ values: [Any?]) -> Any
     }
 }
 
-private func predicateAggregate(_ name: String, _ numbers: [Double]) -> Any? {
-    if name == "sum:" { return NSNumber(value: numbers.reduce(0, +)) }
-    guard !numbers.isEmpty else { nashiUnimplemented("NSExpression.expressionValue(with:context:)") }
+private func predicateAggregate(_ name: String, _ numbers: [NSNumber]) -> Any? {
+    if name == "sum:", numbers.isEmpty { return NSNumber(value: Int64(0)) }
+    precondition(!numbers.isEmpty, "Expression aggregate requires a nonempty collection")
+    func less(_ left: NSNumber, _ right: NSNumber) -> Bool {
+        left.compare(right) == .orderedAscending
+    }
     switch name {
-    case "average:": return NSNumber(value: numbers.reduce(0, +) / Double(numbers.count))
-    case "min:": return numbers.min().map { NSNumber(value: $0) }
-    case "max:": return numbers.max().map { NSNumber(value: $0) }
+    case "sum:": return NSNumber(value: numbers.reduce(0.0) { $0 + $1.doubleValue })
+    case "average:": return NSNumber(value: numbers.reduce(0.0) { $0 + $1.doubleValue } / Double(numbers.count))
+    case "min:": return numbers.min(by: less)
+    case "max:": return numbers.max(by: less)
     case "median:":
-        let sorted = numbers.sorted(), mid = sorted.count / 2
-        return NSNumber(value: sorted.count.isMultiple(of: 2) ? (sorted[mid - 1] + sorted[mid]) / 2 : sorted[mid])
+        let sorted = numbers.sorted(by: less), mid = sorted.count / 2
+        if !sorted.count.isMultiple(of: 2) { return sorted[mid] }
+        return NSNumber(value: (sorted[mid - 1].doubleValue + sorted[mid].doubleValue) / 2)
     case "mode:":
-        let counts = Dictionary(grouping: numbers, by: { $0 }).mapValues(\.count)
+        let counts = Dictionary(grouping: numbers, by: \.doubleValue).mapValues(\.count)
         let maximum = counts.values.max()
         return counts.keys.filter { counts[$0] == maximum }.sorted().map { NSNumber(value: $0) }
     case "stddev:":
-        let mean = numbers.reduce(0, +) / Double(numbers.count)
-        let squares = numbers.reduce(0) { $0 + ($1 - mean) * ($1 - mean) }
+        let mean = numbers.reduce(0.0) { $0 + $1.doubleValue } / Double(numbers.count)
+        let squares = numbers.reduce(0.0) {
+            let difference = $1.doubleValue - mean
+            return $0 + difference * difference
+        }
         return NSNumber(value: sqrt(squares / Double(numbers.count)))
     default: preconditionFailure("Unknown predicate aggregate")
     }
