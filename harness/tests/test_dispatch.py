@@ -2948,6 +2948,27 @@ class CheckSignatureTest(unittest.TestCase):
         self.report.write_text(self.check([(command, normalized)]))
         self.assert_units(expected)
 
+    class DocumentedSelfTest(unittest.TestCase):
+        def test_failure(self):
+            """A description printed before the traceback."""
+            self.fail("The assertion belongs to the test case.")
+
+    def test_lint_self_test_description_contributes_only_the_case_id(self):
+        stream = io.StringIO()
+        case = self.DocumentedSelfTest("test_failure")
+        result = unittest.TextTestRunner(stream=stream).run(unittest.TestSuite([case]))
+        self.assertEqual(len(result.failures), 1)
+        self.assertIn("\nA description printed before the traceback.\n", stream.getvalue())
+        command = LINTS[0]
+        raw = stream.getvalue() + "lint-integrity: the self-test failed\n"
+        expected = [[command, str(case)]]
+        self.report.write_text(self.check([(command, raw)]))
+        self.assert_units(expected)
+        check = load_check()
+        rendered = check.failed_output(command, raw, check.HoldoutNames(self.root))
+        self.report.write_text(self.check([(command, rendered)]))
+        self.assert_units(expected)
+
     def test_cut_keeps_all_kinds_of_diagnostic_and_no_partial_units(self):
         check = load_check()
         held = check.HoldoutNames(self.root)

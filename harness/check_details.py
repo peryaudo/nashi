@@ -79,8 +79,8 @@ def without_unittest_chatter(lines):
     traceback = False
     for index, line in enumerate(lines):
         if line == UNITTEST_CASE_BAR:
-            following = lines[index + 1:index + 3]
-            if len(following) == 2 and UNITTEST.fullmatch(following[0]) and following[1] == UNITTEST_BAR:
+            following = lines[index + 1:index + 4]
+            if following and UNITTEST.fullmatch(following[0]) and UNITTEST_BAR in following[1:]:
                 traceback = True
                 named_case = True
                 diagnostics.append(following[0])
