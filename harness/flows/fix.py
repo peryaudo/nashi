@@ -3,7 +3,7 @@
 import re
 
 from flow_common import (ALREADY_ANSWERED, ALREADY_ANSWERED_CURRENT, AREA, AUTHOR_GOAL, HANDOFF_WORK, HoldoutAnswer,
-                         QUARANTINED, REPEAT, WORK, Finished, ItemStart, ProbeExchange, area_error,
+                         QUARANTINED, REPEAT, WORK, Finished, ItemStart, ProbeExchange, WithheldFinding, area_error,
                          author_error, canonical, check_owner, compact, digest, finding_number_task, repeat_error,
                          open_point_error, open_points, oracle_path, oracle_record_args, parse_json, parsed, quote, text, utf16_tail, valid_paths,
                          with_history, work_answer_text, work_error)
@@ -366,6 +366,11 @@ class Item(ItemStart):
         prompt = ("Answer these findings in the probes or the spec memo of the item (repair, add, or say why not), and commit. "
                                "Return every Module/Area needing an oracle request in areas.\n"
                                + compact(findings) + f"\nCurrent finding numbers in order: {compact(list(current))}." + warning)
+        withheld = {number: finding.identity for number, finding in current.items()
+                    if isinstance(finding, WithheldFinding)}
+        if withheld:
+            prompt += ("\nMatch these current finding numbers to the labels of the withheld implementer findings below.\n"
+                       + compact(withheld))
         coverage_error = None
         if holdouts:
             before = self.steps.branch_tip(self.wt)

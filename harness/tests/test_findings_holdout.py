@@ -442,19 +442,25 @@ class WorkflowsKeepHoldoutNamesFromTheImplementerTest(Scratch):
         self.assertTrue(any(notice in prompt for prompt in prompts(out, "nashi-implementer")))
         self.assertTrue(any(notice in prompt for prompt in prompts(out, "nashi-reviewer")))
         self.assertEqual(out["log"].count(notice), 2)
+        first_review, second_review = prompts(out, "nashi-reviewer")
+        self.assertIn(followup_point, first_review)
+        self.assertIn(followup_point, second_review)
+        self.assertIn(review_point, second_review)
         for surface in (out["log"], json.dumps(out["result"]),
                         json.dumps([e for e in out["events"] if e["type"] != "nashi-probe-author"])):
             self.assertNotIn(finding, surface)
             self.assertNotIn(review_answer, surface)
+        for surface in (out["log"], json.dumps(out["result"]), *prompts(out, "nashi-implementer")):
             self.assertNotIn(review_point, surface)
             self.assertNotIn(followup_point, surface)
         self.assert_no_leak(out)
         stored = Path(self.root, OPEN_POINTS_DIR, "Foundation_NSSet.json")
         entries = json.loads(stored.read_text())
-        self.assertEqual(len(entries), 3)
+        self.assertEqual(len(entries), 4)
         self.assertIn(finding, entries[0])
-        self.assertIn(followup_point, entries[1])
+        self.assertEqual(entries[1], f"probe-author:\n{followup_point}")
         self.assertIn(review_answer, entries[2])
+        self.assertEqual(entries[3], f"probe-author:\n{review_point}")
 
     def test_area_holdout_review_unmet_stops_with_area_notice(self):
         unmet = f"Cannot cover the input from {SECRET}."
@@ -524,6 +530,8 @@ class WorkflowsKeepHoldoutNamesFromTheImplementerTest(Scratch):
             self.assertNotIn(SECRET, surface)
 
     def test_distinct_withheld_findings_in_one_area_do_not_count_as_repeats(self):
+        from flow_common import digest
+
         findings = [f"Compare {SECRET} with {value} input." for value in ("empty", "single", "multiple")]
 
         class MultipleFindingsSteps(ReviewSteps):
@@ -540,8 +548,10 @@ class WorkflowsKeepHoldoutNamesFromTheImplementerTest(Scratch):
         self.assertEqual(out["result"]["status"], "landed")
         author_tasks = [task for task in prompts(out, "nashi-probe-author") if "Answer these findings" in task]
         self.assertEqual(len(author_tasks), len(findings))
-        for task, finding in zip(author_tasks, findings):
-            self.assertIn(finding, task)
+        for number, (task, finding) in enumerate(zip(author_tasks, findings), 1):
+            label = digest(finding)
+            self.assertIn(f"Implementer's probe finding {label}:\n{finding}", task)
+            self.assertIn(f'\n{{"{number}":"{label}"}}', task)
             self.assertNotIn("This failure repeated", task)
         self.assert_no_leak(out)
 
