@@ -9,6 +9,7 @@ from phase_resume import valid_work_result
 
 ITEM = "Foundation/fuzz-test"
 RUN = "fuzz/Foundation/run --seeds 0 19"
+RECORD_RUN = RUN + " --record-only"
 MINIMIZE = "fuzz/minimize/minimize --module Foundation --"
 JUDGE = "tools/conform --regressions --modules Foundation"
 
@@ -55,7 +56,7 @@ class FuzzSteps(Steps):
         return super().answer(role, prompt)
 
     def command(self, directory, command):
-        if command == RUN:
+        if command in (RUN, RECORD_RUN):
             return reply(self.summary, code=int(bool(self.diffs)))
         if command.startswith(MINIMIZE):
             prefix, path = command.rsplit(" ", 1)
@@ -69,8 +70,9 @@ class FuzzSteps(Steps):
             return dict(exit=code, tail="FAIL regression Foundation/s0" if code else "conform: regression cases PASS")
         return super().command(directory, command)
 
-    def run_fuzz(self):
-        return self.run(dict(id=ITEM, kind="fuzz", milestone=4, goal=f"Run `{RUN}`."))
+    def run_fuzz(self, *, record_only=False):
+        command = RECORD_RUN if record_only else RUN
+        return self.run(dict(id=ITEM, kind="fuzz", milestone=4, goal=f"Run `{command}`."))
 
 
 class FuzzFlowTests(unittest.TestCase):
@@ -125,6 +127,59 @@ class FuzzFlowTests(unittest.TestCase):
                                                  command=f"harness/item abandon {ITEM}"))
         self.assertEqual(steps.saved_work, run["result"]["forPlanner"])
         self.assertEqual(run["result"]["forPlanner"]["result"], reply(steps.summary)["tail"])
+
+    def assert_recorded_cleanup(self, run, *, resumed=False):
+        events = run["events"]
+        first = (next(i for i, event in enumerate(events) if event["command"] == RECORD_RUN)
+                 if not resumed else len(events) - 1)
+        commands = [] if resumed else [dict(type="nashi-runner", dir=".worktrees/Foundation_fuzz-test",
+                                            command=RECORD_RUN)]
+        self.assertEqual(events[first:], [*commands, dict(type="nashi-runner", dir=".",
+                                                         command=f"harness/item abandon {ITEM}")])
+        self.assertEqual(self.actions(run), [])
+
+    def test_recorded_diffs_finish_without_minimizing_committing_or_repairing(self):
+        for diffs in (3, 103):
+            with self.subTest(diffs=diffs):
+                seeds = range(1000, 1000 + diffs)
+                steps = FuzzSteps(diffs, summary=dict(module="Foundation", cases=200, diffs=diffs,
+                                                      record_only=True, seeds=[1000, 1199],
+                                                      diff_files=[diff_file(seed) for seed in seeds]))
+                run = steps.run_fuzz(record_only=True)
+                result = run["result"]
+                self.assertEqual(result["status"], "landed")
+                self.assertEqual(result["reason"], f"the fuzz run recorded {diffs} diffs")
+                self.assertEqual(result["forPlanner"]["exit"], 1)
+                self.assertEqual(result["forPlanner"]["fuzz"],
+                                 dict(module="Foundation", cases=200, diffs=diffs, minimized=0, passed=None,
+                                      record_only=True, seeds=[1000, 1199], diff_seeds=list(seeds[:100])))
+                self.assert_recorded_cleanup(run)
+                self.assertEqual(steps.saved_work, result["forPlanner"])
+
+                resumed = FuzzSteps(diffs, resume=steps.saved_work).run_fuzz(record_only=True)
+                self.assertEqual(resumed["result"], result)
+                self.assert_recorded_cleanup(resumed, resumed=True)
+
+    def test_record_only_without_diffs_finishes_like_a_clean_run(self):
+        steps = FuzzSteps(0, summary=dict(module="Foundation", cases=20, diffs=0, record_only=True,
+                                          seeds=[0, 19], diff_files=[]))
+        run = steps.run_fuzz(record_only=True)
+        self.assert_landed(run, 0, 0, None)
+        self.assertEqual(run["result"]["reason"], "the fuzz run found zero diffs")
+        self.assert_recorded_cleanup(run)
+        self.assertEqual(steps.saved_work, run["result"]["forPlanner"])
+
+    def test_record_only_refuses_invalid_seed_metadata(self):
+        for fields in (dict(seeds=[False, 19]), dict(seeds=[0, 20]), dict(record_only=1),
+                       dict(diff_files=[diff_file(20)]), dict(diff_files=["dir/s00.json"])):
+            with self.subTest(fields=fields):
+                summary = dict(module="Foundation", cases=20, diffs=1, record_only=True,
+                               seeds=[0, 19], diff_files=[diff_file(0)])
+                summary.update(fields)
+                run = FuzzSteps(1, summary=summary).run_fuzz(record_only=True)
+                self.assertEqual(run["result"]["status"], "stuck")
+                self.assertEqual(run["events"][-1]["command"], RECORD_RUN)
+                self.assertEqual(self.actions(run), [])
 
     def test_bound_counts_written_cases_and_leaves_later_diffs_unused(self):
         run = FuzzSteps(15, stale=(0, 4), verdicts=(0,)).run_fuzz()

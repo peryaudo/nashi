@@ -473,6 +473,20 @@ class FuzzRun(SidesCase):
         self.assertEqual((status, out), (4, ""))
         self.assertIn("the Linux run failed", err)
 
+    def test_record_only_marks_the_summary_and_keeps_the_batch_verdict(self):
+        self.git_tree()
+        for last, status, seeds in ((6, 0, []), (9, 1, [7, 8, 9])):
+            with self.subTest(last=last):
+                args = ["--seeds", "0", str(last)]
+                ordinary, out, _ = self.command(fuzzlib.main_run, "Model", args, self.root)
+                expected = json.loads(out)
+                self.assertNotIn("record_only", expected)
+                self.assertEqual(expected["diff_files"],
+                                 [f".build/fuzz/Model/seeds-0-{last}/diffs/s{seed}.json" for seed in seeds])
+                recorded, out, _ = self.command(fuzzlib.main_run, "Model", [*args, "--record-only"], self.root)
+                self.assertEqual((ordinary, recorded), (status, status))
+                self.assertEqual(json.loads(out), dict(expected, record_only=True))
+
     def test_the_run_command_refuses_seeds_it_cannot_use(self):
         for arguments in (["--seeds", "5", "4"], ["--seeds", "-1", "4"], ["--seeds", "a", "4"], ["--seeds", "1"], [], ["--seeds", "1", "2", "--batch", "0"],
                           ["--seeds", "1", "2", "--batch", "1001"]):

@@ -486,6 +486,7 @@ def main_run(module, argv, root=REPO):
     parser.add_argument("--seeds", nargs=2, type=seed, required=True, metavar=("FIRST", "LAST"), help="the first and the last seed, both run")
     parser.add_argument("--batch", type=batch_size, default=BATCH_SIZE, help="cases to a batch (default and most: %d)" % BATCH_SIZE)
     parser.add_argument("--work", help="where the batches' records and the diff files are kept (default: .build/fuzz/<Module>/seeds-<first>-<last>)")
+    parser.add_argument("--record-only", action="store_true", help="report diffs without starting repair in a fuzz item")
     args = parser.parse_args(argv)
     first, last = args.seeds
     if last < first:
@@ -496,6 +497,8 @@ def main_run(module, argv, root=REPO):
         os.makedirs(work, exist_ok=True)
         sides = Sides(root, module, work)
         summary = run_seeds(sides, first, last, args.batch, tree_signature(root, module), lambda line: sys.stderr.write("%s: %s\n" % (command, line)))
+        if args.record_only:
+            summary["record_only"] = True
         print(json.dumps(summary, indent=1, sort_keys=True))
         return EXIT_DIFFS if summary["diffs"] else EXIT_SAME
 

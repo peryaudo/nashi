@@ -8,6 +8,8 @@ from flow_common import (ALREADY_ANSWERED, ALREADY_ANSWERED_CURRENT, AREA, AUTHO
                          open_point_error, open_points, oracle_path, oracle_record_args, parse_json, parsed, quote, text, utf16_tail, valid_paths,
                          with_history, work_answer_text, work_error)
 
+from phase_resume import FUZZ_SEED_REPORT_LIMIT, valid_fuzz_range
+
 # Standalone fixes start at Work on any doubt. An area handoff uses the
 # area's selected phase. See harness/item-result.md. Land is always required.
 META = {
@@ -443,6 +445,9 @@ class Item(ItemStart):
             if self.start_worktree():
                 restored_areas = self.start_rebase()
             self.resume = self.resume_from()
+            fuzz = self.planner.get("fuzz", {})
+            if self.kind == "fuzz" and fuzz.get("record_only"):
+                self.finish_fuzz(f"the fuzz run recorded {fuzz['diffs']} diffs")
             if self.resume != "Work":
                 return
             if not self.run(self.wt, "make build"):
@@ -491,7 +496,9 @@ class Item(ItemStart):
         if report is None:
             self.defect("the fuzz command did not give a valid summary")
         module, cases, diffs, paths = (report.get(key) for key in ("module", "cases", "diffs", "diff_files"))
-        if (not isinstance(module, str) or not re.fullmatch(FUZZ_MODULE, module)
+        record_only = report.get("record_only", False)
+        if (type(record_only) is not bool
+                or not isinstance(module, str) or not re.fullmatch(FUZZ_MODULE, module)
                 or type(cases) is not int or type(diffs) is not int or not 0 <= diffs <= cases
                 or bool(diffs) != (ran["exit"] == 1)
                 or not isinstance(paths, list) or len(paths) != diffs or not all(map(diff_path, paths))
@@ -499,11 +506,25 @@ class Item(ItemStart):
             self.defect("the fuzz command gave an inconsistent summary")
         stats = self.planner["fuzz"] = dict(module=module, cases=cases, diffs=diffs, minimized=0, passed=None)
         if not diffs:
-            self.completed("Work")
-            abandoned = self.run(".", f"harness/item abandon {self.item}")
-            if not abandoned or abandoned["exit"] != 0:
-                self.defect("could not remove the clean fuzz item's worktree and branch")
-            self.finish("landed", "the fuzz run found zero diffs")
+            self.finish_fuzz("the fuzz run found zero diffs")
+        if record_only:
+            seeds = report.get("seeds")
+            if not valid_fuzz_range(seeds, cases):
+                self.defect("the recorded fuzz summary gave an invalid seed range")
+            first, last = seeds
+            diff_seeds = []
+            previous = first - 1
+            for path in paths:
+                match = re.fullmatch(r"s(0|[1-9][0-9]{0,18})\.json", path.rsplit("/", 1)[-1])
+                if not match or not previous < int(match[1]) <= last:
+                    self.defect("the recorded fuzz summary gave invalid or unordered diff seeds")
+                previous = int(match[1])
+                if len(diff_seeds) < FUZZ_SEED_REPORT_LIMIT:
+                    diff_seeds.append(previous)
+            stats.update(record_only=True, seeds=seeds, diff_seeds=diff_seeds)
+            reason = f"the fuzz run recorded {diffs} diffs"
+            self.planner["result"] = reason
+            self.finish_fuzz(reason)
         regressions = []
         for path in paths:
             minimized = self.minimize_fuzz_diff(module, path)
@@ -518,6 +539,14 @@ class Item(ItemStart):
         if regressions:
             self.commit_fuzz_regressions(regressions)
             return self.fuzz_repair_task(module, "Repair these committed cases:\n" + "\n".join(regressions))
+
+    def finish_fuzz(self, reason):
+        if self.resume == "Work":
+            self.completed("Work")
+        abandoned = self.run(".", f"harness/item abandon {self.item}")
+        if not abandoned or abandoned["exit"] != 0:
+            self.defect("could not remove the clean fuzz item's worktree and branch")
+        self.finish("landed", reason)
 
     def minimize_fuzz_diff(self, module, path):
         command = f"fuzz/minimize/minimize --module {module} -- {quote(path)}"

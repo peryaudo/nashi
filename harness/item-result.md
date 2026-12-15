@@ -45,8 +45,10 @@ identifies the step for the [dispatcher event journal](dispatch-journal.md).
 A fuzz item uses the run and minimizer reports in [the differential fuzzer
 contract](../fuzz/minimize/README.md). A successful run reporting zero diffs
 ends at Work. The flow removes the worktree and item branch and returns
-`landed` with the command result so the dispatcher closes the backlog line. For a run with
-diffs, Work reads the diff paths in report order
+`landed` with the command result so the dispatcher closes the backlog line. A run with
+diffs and `record_only: true` also ends at Work and removes the worktree and
+branch. It returns `landed` with reason `the fuzz run recorded <n> diffs` and
+starts no minimizer, commit or agent. For an ordinary run with diffs, Work reads the diff paths in report order
 and invokes the minimizer once per path, stopping after ten regression files
 are written or the list is exhausted. A case that no longer differs does not
 count toward the limit. The flow commits the reported regression paths before
@@ -58,7 +60,11 @@ A fuzz summary adds `forPlanner.fuzz` with `module`, `cases`, `diffs`,
 after a regression verdict and null before a verdict or for a run without
 diffs. `forPlanner.exit` remains the exit status of the original fuzz command,
 so 1 can accompany a landed fix. The Work checkpoint retains these fields
-along with the original command result for a resumed landing.
+along with the original command result for a resumed landing. A record-only
+run with diffs also includes `record_only: true`, the inclusive range `seeds`,
+and `diff_seeds` with up to the first 100 seeds with diffs, in ascending order. `diffs`
+gives the total and `passed` is null. `forPlanner.result` repeats the reason
+for this outcome.
 
 ## Flow startup (ADR-0168)
 

@@ -92,20 +92,27 @@ and the input goes to the generator's exclusion rules (§7.7); `unstable`.
 ## Commands
 
 ```
-fuzz/<Module>/run --seeds <first> <last> [--batch <cases>] [--work <dir>]
+fuzz/<Module>/run --seeds <first> <last> [--batch <cases>] [--work <dir>] [--record-only]
 ```
 
-Runs the seeds first to last, both included, in batches of 1000 cases (`--batch` for fewer):
-each batch is generated and run on Linux by `tools/conform --fuzz <Module> --seeds`, written to
+Runs the seeds first to last, both included. Seeds range from 0 to 2^62. The default batch
+size is 1000 cases (`--batch` for fewer).
+Each batch is generated and run on Linux by `tools/conform --fuzz <Module> --seeds`, written to
 `fuzz/<Module>/batches/<name>.json`, run in the simulator by `harness/oracle-request` with that
 path, and compared. It prints a summary:
 
 ```json
-{"module": "Combine", "seeds": [0, 9999], "cases": 10000, "same": 9990, "diffs": 3,
+{"module": "Combine", "seeds": [0, 9999], "cases": 10000, "same": 9998, "diffs": 1,
  "diff_files": [".build/fuzz/Combine/seeds-0-9999/diffs/s17.json"],
  "simulator_crashes": [{"id": "s4", "status": "crash", "case": {}, "detail": "..."}], "unstable": [],
  "oracle_reachable": true, "interpreter_sha256": "...", "oracle_env_sha256": "..."}
 ```
+
+Each diff path ends in `s<seed>.json`, in ascending seed order. `--record-only` adds
+`"record_only": true` to the completed summary and keeps the same batch verdict, files and
+exit status. A fuzz item with this option ends after recording the verdict. The flow removes
+its worktree and branch and reports the seed range and up to the first 100 diff seeds, with
+the total diff count, to the planner. See [the item result contract](../../harness/item-result.md).
 
 A diff file is `{"fuzz": 1, "module", "case", "mac", "linux", "differences", "interpreter_sha256",
 "oracle_env_sha256"}`. The work directory (default `.build/fuzz/<Module>/seeds-<first>-<last>`)

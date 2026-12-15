@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """The differential fuzz run of Combine (PROMPT.md §7.7):
 
-    fuzz/Combine/run --seeds <first> <last> [--batch <cases>] [--work <dir>]
+    fuzz/Combine/run --seeds <first> <last> [--batch <cases>] [--work <dir>] [--record-only]
 
 fuzz/minimize/README.md states the command, its output, and its exit statuses; fuzz/Combine/README.md
 the operations of a case. The work is done by fuzz/minimize/fuzzlib.py.
