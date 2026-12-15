@@ -201,3 +201,18 @@ golden confirms them.
 
 Nothing recorded yet. P12 and P19 may end the process. Their probes must run alone, and only
 the fact that the process ended, the precondition, and the bounding probes are to be recorded.
+
+## Probe coverage
+
+The public probes exercise P1–P21. The zero-demand call and demand on an invalidated session
+have dedicated probes so the oracle can attribute a process exit to the call. The boundary probes
+make positive demand on a live session and attach to an invalidated session without demand.
+P22 remains outside the suite because the cancellation window cannot be selected deterministically.
+
+The holdout varies inputs for successful delivery, chunk joining, HTTP status handling, URL
+errors, cancellation before demand, repeated demand, retry, request forwarding, and descriptions.
+Each of these behaviors also has public coverage with different inputs.
+
+The shared-session queue probe registers its fixture for a private scheme and unregisters it
+after the subscription. It observes the shared session's existing process state and cannot
+recreate that singleton or set its delegate queue.
