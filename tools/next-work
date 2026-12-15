@@ -13,8 +13,9 @@ BACKLOG.md holds only live work. A line is `- [ ] <kind> <id> [after=<id>,...] -
 with kind one of area, baseline, fix, fuzz, app; a stuck one is
 `- [!] <kind> <id> [after=...] -- <goal> -- stuck: <reason>` (the planner decides what follows).
 A finished item has no line, so an after= id is satisfied once its line is gone. A `[x]` line
-left by hand counts as gone. Every other line of the file is ignored here; tools/lint-integrity
-(check 9) fails for a `[x]` line and for an item line not of this form."""
+left by hand counts as gone. A valid planner pause (harness/next-work.md) holds the ordinary queue.
+tools/lint-integrity (check 9) fails for a `[x]` line and for an item line not of this form."""
+from datetime import datetime, timezone
 import json
 import os
 import re
@@ -25,6 +26,33 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BACKLOG = os.path.join(ROOT, "BACKLOG.md")
 STUCK = re.compile(r" -- stuck: .*$| \(stuck: .*\)$")
 LINE = re.compile(r"^- \[( |x|!)\] (area|baseline|fix|fuzz|app) (\S+)(?: after=(\S+))? -- (.*)$")
+REVIEW_TIME = re.compile(
+    r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:[.,]\d+)?)?"
+    r"(?:Z|[+-](?:[01]\d|2[0-3]):?[0-5]\d)?"
+)
+
+
+def planner_pause(lines):
+    entries = [(number, line.removeprefix("- pause:").strip())
+               for number, line in enumerate(lines, 1) if line.startswith("- pause:")]
+    if not entries:
+        return None
+    number, text = entries[0]
+    match = re.fullmatch(r"(.+?)\s+review=(\S+)", text)
+    try:
+        if len(entries) > 1:
+            raise ValueError("multiple planner pause lines")
+        if match is None or not match[1].strip():
+            raise ValueError("expected a reason and review time")
+        reason, review = match.groups()
+        if REVIEW_TIME.fullmatch(review) is None:
+            raise ValueError("expected an ISO-8601 review time")
+        instant = datetime.fromisoformat(review.replace("Z", "+00:00"))
+        if instant.tzinfo is None:
+            instant = instant.replace(tzinfo=timezone.utc)
+        return {"reason": reason.strip(), "review": review, "review_at": instant.timestamp()}
+    except (ValueError, OverflowError) as error:
+        return {"error": f"BACKLOG.md:{number}: {error}", "line": text}
 
 
 def milestone(lines):
@@ -100,6 +128,11 @@ def main():
                 if m.group(1) == " " and m.group(3).replace("/", "_") not in running
                 and not set(filter(None, (m.group(4) or "").split(","))) & live]
     work = {"milestone": milestone(lines), "runnable": runnable if snapshot else runnable[:limit], "running": sorted(running)}
+    pause = planner_pause(lines)
+    if pause is not None:
+        work["planner_pause"] = pause
+        if not snapshot and "error" not in pause:
+            work["runnable"] = []
     if snapshot:
         work["listed"] = sorted(live)
         work["item_lines"] = {match[3]: index for index, match in items}

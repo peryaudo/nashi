@@ -72,6 +72,32 @@ class NextWorkTest(unittest.TestCase):
             "item_lines": {item_id: len(HEADER.splitlines()) + offset for offset, item_id in
                            enumerate(["A/stuck", "A/blocked", "A/done"] + [item["id"] for item in ready])}})
 
+    def test_pause_is_reported_and_holds_only_the_default_runnable_list(self):
+        line = "- [ ] fix A/one -- First."
+        for review in ("1970-01-01T00:16:40Z", "1970-01-01T01:16:40+01:00", "1970-01-01T00:16:40"):
+            with self.subTest(review=review):
+                self.backlog(line, f"- pause: Wait for repair review={review}")
+                work = self.queue()
+                pause = {"reason": "Wait for repair", "review": review, "review_at": 1000}
+                self.assertEqual(work["planner_pause"], pause)
+                self.assertEqual(work["runnable"], [])
+                snapshot = subprocess.run(["tools/next-work", "--stdin"], cwd=self.dir, input=self.read(),
+                                          capture_output=True, text=True, check=True)
+                work = json.loads(snapshot.stdout)
+                self.assertEqual(work["planner_pause"], pause)
+                self.assertEqual([row["id"] for row in work["runnable"]], ["A/one"])
+
+    def test_malformed_pauses_are_diagnosed_without_holding_items(self):
+        valid = "- pause: Wait review=1970-01-01T00:16:40Z"
+        for lines in (("- pause: review=1970-01-01T00:16:40Z",), ("- pause: Wait",),
+                      ("- pause: Wait review=tomorrow",), ("- pause: Wait review=2026-02-29T00:00Z",),
+                      ("- pause: Wait review=2026-12-14T00:00+01:60",), (valid, valid)):
+            with self.subTest(lines=lines):
+                self.backlog("- [ ] fix A/one -- First.", *lines)
+                work = self.queue()
+                self.assertIn("error", work["planner_pause"])
+                self.assertEqual([row["id"] for row in work["runnable"]], ["A/one"])
+
     def test_done_deletes_the_line_and_commits(self):
         self.backlog("- [ ] fix A/one -- First.", "- [ ] fix A/two -- Second.")
         done = self.run_tool("--done", "A/one")

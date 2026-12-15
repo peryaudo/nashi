@@ -61,7 +61,12 @@ without consulting the queue, processes or load itself.
   the planner's inbox with holdout names redacted.
 - `planner_cancellations` contains up to 100 recent `item-cancelled` events
   caused by planner commits under ADR-0232. Each records the item, commit
-  and reason. Text status shows these under runs.
+  and reason. Text status shows these under runs until the item starts
+  or ends again.
+- The optional `planner_pause` follows [the queue snapshot](next-work.md)
+  and adds an `active` boolean for a valid line. The independent human
+  hold remains in `dispatcher.paused`. The queue in status lists candidates
+  even during a pause.
 
 The commit hook records the planner session as `Nashi-Role: planner`.
 Each new item run records the main commit used to read its starting queue.
@@ -104,6 +109,17 @@ A completed underfilled run that leaves the committed backlog unchanged
 restarts the wait at twice its previous duration. Any committed backlog
 change resets the wait to 30 minutes. The dispatcher persists the start and
 duration across restarts, and reports both in text and JSON status.
+
+A valid planner pause stops new items, nightly runs and varying confirmations.
+Recording, the watch, harness monitor and planner continue. At the deadline
+the planner starts with cause `pause-review`, ahead of ordinary planner
+causes and subject to the failed planner hold and an already-running planner.
+A successful review of the same line runs once. Moving the deadline schedules
+another review. `tools/dispatch resume --planner` disregards the pause until
+the next committed change to `BACKLOG.md`. It leaves the human hold in force.
+Transitions emit `planner-pause`, `planner-pause-invalid` or
+`planner-pause-cleared` with the corresponding pause details. The override
+command emits `planner-resumed` with the backlog revision.
 
 The harness monitor continues its session through `harness/agent-run`.
 Each new alarm makes a pass due on the next scheduling decision, even while

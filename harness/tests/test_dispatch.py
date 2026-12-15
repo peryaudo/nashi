@@ -176,7 +176,8 @@ if role == "implementer" and not how.get("noWrite"):
     if not how.get("uncommitted") and how.get("resolve") not in ("drop", "rebase"):
         subprocess.run(["git", "-C", wt, "add", "--", path], check=True)
         options = ["--allow-empty"] if how.get("allowEmpty") else []
-        subprocess.run(["git", "-C", wt, "commit", "-q", *options, "-m", "implement"], check=True)
+        subprocess.run(["git", "-C", wt, "commit", "-q", *options, "-m", "[M4][Demo] Implement fixture",
+                        "-m", "Write the fixture change for the flow test."], check=True)
     if how.get("failAfterWrite"):
         sys.exit(how["failAfterWrite"])
 if role == "spec-author" and (path := how.get("align")):
@@ -7549,6 +7550,107 @@ class CommittedBacklogTest(Scratch):
                 self.assertEqual((event["event"], event["error"]), ("next-work-failed", "next-work: BACKLOG.md:2: " + reason))
 
 
+class PlannerPauseTest(Scratch):
+    pause = "- pause: Wait for repair review=1970-01-01T00:16:40Z"
+
+    def setUp(self):
+        super().setUp()
+        self.dispatcher = self.load_script("tools/dispatch")
+        self.now = 999
+        write(Path(self.root, "tools/nightly"), "#!/bin/sh\necho due\n", 0o755)
+        git(self.root, "commit", "-qm", "Nightly is due", "--", "tools/nightly")
+        self.set_pause(self.pause)
+
+    def set_pause(self, pause, comment=""):
+        write(Path(self.root, "BACKLOG.md"), f"# Backlog\n\n{LINE}\n{pause}\n{comment}")
+        self.commit_backlog()
+
+    def tick(self, *flows):
+        loop = self.dispatcher.Loop()
+        with patch.object(self.dispatcher.time, "time", return_value=self.now), \
+                patch.object(self.dispatcher, "start", return_value=123) as start, \
+                patch.object(loop, "watch", wraps=loop.watch) as watch, \
+                patch.object(loop, "start_monitor", wraps=loop.start_monitor) as monitor:
+            loop.tick()
+        self.assertEqual([call.args[1]["flow"] for call in start.call_args_list], list(flows))
+        watch.assert_called_once()
+        monitor.assert_called_once()
+        return start.call_args_list
+
+    def status_json(self):
+        status = self.dispatch("status", "--json")
+        self.assertEqual(status.returncode, 0, status.stderr)
+        return json.loads(status.stdout)
+
+    def test_pause_preserves_live_runs_records_ends_and_holds_new_items_and_nightly(self):
+        other = Path(self.dispatcher.RUNS, "Other_Live")
+        write(other / "meta.json", json.dumps(dict(id="Other/Live", flow="fix", pid=os.getpid())))
+        ended = Path(self.dispatcher.RUNS, "nightly-previous")
+        write(ended / "meta.json", json.dumps(dict(id="nightly-previous", flow="nightly")))
+        write(ended / "result.json", '{"status":"clean"}')
+        self.tick()
+        self.assertTrue(other.is_dir())
+        self.assertFalse(ended.exists())
+        status = self.status_json()
+        self.assertEqual([(run["item"], run["alive"]) for run in status["runs"]], [("Other/Live", True)])
+        self.assertEqual(status["planner_pause"],
+                         dict(reason="Wait for repair", review="1970-01-01T00:16:40Z", review_at=1000, active=True))
+        self.assertEqual([row["reason"] for row in self.events() if row["event"] == "planner-pause"],
+                         ["Wait for repair"])
+
+    def test_review_is_due_at_deadline_and_runs_once_after_success(self):
+        self.tick()
+        self.now = 1000
+        started, = self.tick("_planner")
+        self.assertEqual(started.args[1]["cause"], "pause-review")
+        self.assertIn("Wait for repair", started.kwargs["stdin"])
+        directory = Path(self.dispatcher.RUNS, self.dispatcher.PLANNER)
+        write(directory / "meta.json", json.dumps(started.args[1]))
+        write(directory / "exit", "0")
+        write(directory / "out", "Keep the pause.\n")
+        self.tick()
+        self.tick()
+        self.assertEqual([row["cause"] for row in self.events() if row["event"] == "planner-started"],
+                         ["pause-review"])
+        self.set_pause(self.pause.replace("16:40", "16:41"))
+        self.tick()
+        self.now += 1
+        restarted, = self.tick("_planner")
+        self.assertEqual(restarted.args[1]["cause"], "pause-review")
+
+    def test_resume_until_backlog_changes_and_independent_human_hold(self):
+        self.assertEqual(self.dispatch("pause").returncode, 0)
+        self.tick()
+        status = self.status_json()
+        self.assertTrue(status["dispatcher"]["paused"])
+        self.assertTrue(status["planner_pause"]["active"])
+        self.assertEqual(self.dispatch("resume", "--planner").returncode, 0)
+        self.tick()
+        status = self.status_json()
+        self.assertTrue(status["dispatcher"]["paused"])
+        self.assertFalse(status["planner_pause"]["active"])
+        self.assertEqual(self.dispatch("resume").returncode, 0)
+        self.tick("fix", "nightly")
+        git(self.root, "commit", "--allow-empty", "-qm", "Unrelated main change")
+        self.tick("fix", "nightly")
+        self.set_pause(self.pause, "# An unrelated edit to the backlog\n")
+        self.tick()
+        self.assertTrue(self.status_json()["planner_pause"]["active"])
+        self.set_pause("")
+        self.tick("fix", "nightly")
+        self.assertNotIn("planner_pause", self.status_json())
+        cleared, = [row for row in self.events() if row["event"] == "planner-pause-cleared"]
+        self.assertEqual(cleared["review"], "1970-01-01T00:16:40Z")
+
+    def test_malformed_pause_reports_status_and_event_without_stopping_starts(self):
+        self.set_pause("- pause: Wait for repair review=tomorrow")
+        self.tick("fix", "nightly")
+        self.assertIn("ISO-8601", self.status_json()["planner_pause"]["error"])
+        self.assertIn("planner pause invalid:", self.dispatch("status").stdout)
+        invalid, = [row for row in self.events() if row["event"] == "planner-pause-invalid"]
+        self.assertEqual(invalid["line"], "Wait for repair review=tomorrow")
+
+
 class PlannerHoldTest(Scratch):
     def setUp(self):
         super().setUp()
@@ -8821,7 +8923,8 @@ echo '%s' > "$NASHI_RUN_DIR/result.json"
         self.assertEqual(json.loads(self.dispatch("status", "--json").stdout)["held"], {ITEM: "until released"})
 
     def start_slow_item(self):
-        write(Path(self.root, "Makefile"), "build:\n\tsleep 600\ncheck:\n\ttrue\n")
+        release = Path(self.root, ".git", "release-slow-build")
+        write(Path(self.root, "Makefile"), f'build:\n\ttest -f "{release}" || sleep 600\ncheck:\n\ttrue\n')
         git(self.root, "commit", "-q", "-am", "a slow build")
         shutil.copy2(Path(ROOT, "harness/git-hooks/commit-msg"), Path(self.root, ".git/hooks/commit-msg"))
         self.start()
@@ -8872,9 +8975,16 @@ echo '%s' > "$NASHI_RUN_DIR/result.json"
         self.assertEqual(status["runnable"], [ITEM])
         self.assertEqual(status["held"], {})
         self.assertIn(line, self.backlog().splitlines())
+        Path(self.root, ".git", "release-slow-build").touch()
         self.assertEqual(self.dispatch("resume").returncode, 0)
         restarted = self.wait_for(lambda e: e["event"] == "item-started" and e["pid"] != started["pid"])
         self.assertEqual(restarted["item"], ITEM)
+        ended = self.wait_for(lambda e: e["event"] == "item-ended" and e["item"] == ITEM)
+        self.assertEqual(ended["status"], "landed", ended)
+        status = self.dispatch("status", "--json")
+        self.assertEqual(status.returncode, 0, status.stderr)
+        self.assertEqual(json.loads(status.stdout)["planner_cancellations"], [])
+        self.assertNotIn(f"{ITEM} ended by planner", self.dispatch("status").stdout)
 
     def test_after_change_alarms_only_for_an_unlanded_prerequisite_and_keeps_the_run(self):
         started = self.start_slow_item()

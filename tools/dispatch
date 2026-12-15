@@ -11,6 +11,7 @@ If compilation fails it reports the edit once and keeps running until the next c
   tools/dispatch stop             stop the loop; items that are running go on and are recorded by
                                   the next loop that is started
   tools/dispatch status [--json]  the loop and its cgroup, what runs, what is held, the last events
+  tools/dispatch resume --planner  lift the planner pause until BACKLOG.md changes
   tools/dispatch pause | resume   start no new item | start items again; running ones are not touched
   tools/dispatch cancel <id>      stop the item's run, park its branch, and hold the item
   tools/dispatch release <id>     let a held item be started again
@@ -365,6 +366,25 @@ class Loop:
             self.memory["hold"][item] = FOREVER
             event("item-cancelled", item=item)
 
+    def clear_planner_cancellation(self, item):
+        if "planner_cancellations" in self.memory:
+            self.memory["planner_cancellations"] = [
+                row for row in self.memory["planner_cancellations"] if row["item"] != item]
+
+    def observe_planner_pause(self, pause):
+        previous = self.memory.get("planner_pause")
+        if pause == previous:
+            return
+        if pause is None:
+            self.memory.pop("planner_pause", None)
+            if previous:
+                event("planner-pause-cleared", **previous)
+        else:
+            self.memory["planner_pause"] = pause
+            event("planner-pause-invalid" if "error" in pause else "planner-pause", **pause)
+        if pause_identity(previous) != pause_identity(pause):
+            self.memory.pop("pause_reviewed", None)
+
     def apply_live_plan(self, found, tip):
         if self.plan_tip != tip:
             self.plan_tip = tip
@@ -623,6 +643,8 @@ class Loop:
                         state["since"] = time.time()
                 elif digest != state["backlog_hash"]:
                     self.memory["planner_underfilled"] = underfilled_state(digest)
+            if ok and meta.get("cause") == "pause-review":
+                self.memory["pause_reviewed"] = meta["pause_review"]
             if is_review:
                 review = self.memory.setdefault("planner_review", {})
                 review["started"] = meta["review_started"]
@@ -648,6 +670,7 @@ class Loop:
         if meta.get("flow") == NIGHTLY:
             self.record_nightly(item, result, meta.get("started"))
             return True
+        self.clear_planner_cancellation(item)
         if isinstance(result, dict) and result.get("item") != item:
             event("result-mismatch", item=item, result_item=result.get("item"))
             result = None
@@ -1136,7 +1159,7 @@ class Loop:
         elif state["since"] is None:
             state["since"] = now
 
-        if paused:
+        if paused and not pause_review_due(self.memory, work, now):
             return
         review = self.memory.setdefault("planner_review", {})
         review.setdefault("baseline", now)
@@ -1172,6 +1195,11 @@ class Loop:
                 "Stuck, blocked and failed results in harness/state/dispatch/events.jsonl.\n"
                 f"Commits from git log --since-as-filter={stamp} -- harness/ tools/ .claude/ PROMPT.md CLAUDE.md"
             )
+        if cause == "pause-review":
+            pause = work["planner_pause"]
+            parts.append(f"Review the planner pause under PROMPT.md §4.6. It was set for {pause['review']} "
+                         f"with reason: {pause['reason']}\nKeep, move or delete the pause line.")
+            meta["pause_review"] = pause_identity(pause)
         if cause == "underfilled":
             parts.append("The planner start cause is underfilled. Refill the backlog from the current milestone's "
                          "unmet completion conditions under PROMPT.md §9.1.")
@@ -1277,6 +1305,7 @@ class Loop:
         try:
             tip = main_commit()
             work = next_work(tip)
+            apply_planner_override(work, control, tip)
         except ValueError as error:
             self.once("next-work", "next-work-failed", error=str(error)[-300:])
             if "planner_underfilled" in self.memory:
@@ -1286,6 +1315,8 @@ class Loop:
             self.start_monitor(found, time.time())
             return
         self.said.discard("next-work")
+        pause = work.get("planner_pause")
+        self.observe_planner_pause(pause)
         self.prune_holds(work)
         usage = shutil.disk_usage(ROOT)
         short = usage.free < usage.total / 10
@@ -1294,7 +1325,7 @@ class Loop:
         else:
             self.said.discard("disk")
             self.start_main_recheck(found, tip)
-        enabled = not control.get("paused") and not short
+        enabled = not control.get("paused") and not planner_pause_active(pause) and not short
         self.watch(found, work, enabled)
         self.start_monitor(found, time.time())
         if enabled:
@@ -1310,6 +1341,7 @@ class Loop:
                 pid = start(slug, {"flow": FLOW_OF[item["kind"]], "id": item["id"],
                                    "kind": item["kind"], "run_id": run_id, "backlog_commit": tip},
                             [os.path.join(ROOT, "harness", "run-flow"), FLOW_OF[item["kind"]], json.dumps(args)])
+                self.clear_planner_cancellation(item["id"])
                 event("item-started", item=item["id"], kind=item["kind"], pid=pid, load=load)
                 live.add(slug)
                 break
@@ -1411,6 +1443,37 @@ def update_control(change):
         write_json(path("control.json"), control)
 
 
+def backlog_revision(tip):
+    result = subprocess.run(["git", "-C", ROOT, "log", "--first-parent", "-1", "--format=%H", tip, "--", "BACKLOG.md"],
+                            capture_output=True, text=True)
+    if result.returncode or not result.stdout.strip():
+        raise ValueError(result.stderr.strip() or "cannot determine the revision of BACKLOG.md")
+    return result.stdout.strip()
+
+
+def apply_planner_override(work, control, tip):
+    pause = work.get("planner_pause")
+    if pause and "error" not in pause:
+        override = control.get("planner_resume")
+        pause["active"] = override is None or override != backlog_revision(tip)
+
+
+def planner_pause_active(pause):
+    return bool(pause and pause.get("active"))
+
+
+def pause_identity(pause):
+    if planner_pause_active(pause):
+        return [pause["reason"], pause["review"]]
+    return None
+
+
+def pause_review_due(memory, work, now):
+    pause = work.get("planner_pause")
+    return (planner_pause_active(pause) and now >= pause["review_at"]
+            and memory.get("pause_reviewed") != pause_identity(pause))
+
+
 def work_starved(work, holds):
     return all(holds.get(item["id"], 0) >= FOREVER for item in work["runnable"])
 
@@ -1424,6 +1487,8 @@ def underfilled_state(digest):
 
 
 def planner_decision(memory, work, starved, runs_alive, requested, results, now, room):
+    if pause_review_due(memory, work, now):
+        return "pause-review"
     if requested:
         return "request"
     review_due = planner_review_due(memory)
@@ -1779,8 +1844,10 @@ def status(as_json, *, found=None, now=None):
                 snapshot.update(activity.figures(now))
         running.append(snapshot)
     try:
-        work = next_work()
-    except ValueError as error:
+        tip = main_commit()
+        work = next_work(tip)
+        apply_planner_override(work, control, tip)
+    except (ValueError, subprocess.CalledProcessError) as error:
         sys.exit("dispatch: %s" % error)
     try:
         with open(path("events.jsonl")) as f:
@@ -1818,7 +1885,7 @@ def status(as_json, *, found=None, now=None):
     if planner and planner["alive"]:
         decision = "running"
         cause = planner["meta"].get("cause")
-    elif d["paused"]:
+    elif d["paused"] and not pause_review_due(memory, work, now):
         decision = "paused"
     elif holds.get(PLANNER, 0) > now:
         decision = "held"
@@ -1829,6 +1896,7 @@ def status(as_json, *, found=None, now=None):
     monitor_run = found.get(MONITOR)
     monitor_running = bool(monitor_run and monitor_run["alive"])
     monitor_last = monitor_run["meta"]["monitor_start"] if monitor_run else monitor.get("last")
+    registered_items = {run["item"] for run in running if run["flow"] in ("fix", "area")}
     answer = {
         "dispatcher": d,
         "load": load,
@@ -1852,17 +1920,27 @@ def status(as_json, *, found=None, now=None):
                     "next": monitor_next(monitor, now, monitor_run["meta"] if monitor_running else None),
                     "running": monitor_running},
         "events": events,
-        "planner_cancellations": memory.get("planner_cancellations", []),
+        "planner_cancellations": [row for row in memory.get("planner_cancellations", [])
+                                  if row["item"] not in registered_items],
         "alarms": list(memory.get("alarms", {}).values()),
         "flaky_tests": flaky,
         "flaky_probes": probe_repairs,
     }
+    pause = work.get("planner_pause")
+    if pause:
+        answer["planner_pause"] = pause
     if as_json:
         print(json.dumps(answer))
         return 0
     print("dispatcher: %s%s" % ("running (pid %s)" % d["pid"] if d["pid"] else "NOT running (tools/dispatch start)", ", paused" if d["paused"] else ""))
     if d["pid"]:
         print("cgroup: " + d["cgroup"])
+    if pause:
+        if "error" in pause:
+            print(f"planner pause invalid: {pause['error']} ({pause['line']})")
+        else:
+            state = "active" if pause["active"] else "resumed"
+            print(f"planner pause {state}: {pause['reason']} review={pause['review']}")
     print("load: %s" % json.dumps(answer["load"]))
     print("runs:" + ("" if answer["runs"] else " none"))
     for run in answer["runs"]:
@@ -1936,6 +2014,17 @@ def main():
         return 0
     if verb == "status" and args[1:] in ([], ["--json"]):
         return status(bool(args[1:]))
+    if verb == "resume" and args[1:] == ["--planner"]:
+        try:
+            tip = main_commit()
+            committed_backlog(tip)
+            revision = backlog_revision(tip)
+        except (ValueError, subprocess.CalledProcessError) as error:
+            sys.exit(f"dispatch: {error}")
+        update_control(lambda c: c.update(planner_resume=revision))
+        event("planner-resumed", backlog_revision=revision)
+        print("dispatch: planner pause lifted until BACKLOG.md changes")
+        return 0
     if verb in ("pause", "resume") and len(args) == 1:
         update_control(lambda c: c.update(paused=verb == "pause"))
         event(verb + "d")

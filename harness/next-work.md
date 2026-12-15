@@ -20,3 +20,12 @@ The checkbox is followed by the kind (`area`, `baseline`, `fix`, `fuzz` or `app`
 the item ID, an optional `after=<id>,...` field, and ` -- ` plus the goal.
 Stuck lines written by the tool append ` -- stuck: <reason>`. The dispatcher
 watch uses this format when reading queue transitions from main's history.
+
+A planner pause is a single line `- pause: <reason> review=<ISO-8601 time>`.
+The reason must contain text. The review value must be an ISO-8601 date
+and time using `T`, with an optional UTC offset. A time without an offset
+is UTC. On a valid line the optional `planner_pause` object has `reason`
+and `review` strings and a Unix timestamp `review_at`. A malformed or
+duplicate line yields `error` and `line` strings in that object. The
+snapshot always includes the underlying runnable queue. The ordinary
+command returns an empty runnable list during a valid pause.
