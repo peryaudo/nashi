@@ -602,6 +602,18 @@ The first iOS oracle run ended the process for the public calls below. Each name
 probe that now stops before the failing call or uses a nearby input. The inputs listed here are
 from the crashing run. Recorder conversion errors are probe errors.
 
+- A CAST to NSNumber requires a value the conversion accepts. The iOS
+  oracle terminated during `NSExpression.expressionValue(with:context:)`
+  for `CAST(value, 'NSNumber')` with `["value": "invalid"]` and nil context.
+  `evaluate_cast_invalid_nsnumber` now records the expression before the
+  failing call. `evaluate_cast_nsnumber` evaluates a valid numeric string.
+- Array indexing requires a numeric index or a recognized symbolic index.
+  The iOS oracle terminated during `NSExpression.expressionValue(with:context:)`
+  for `a[%@]` with either the string `"0"` or an `NSNull` argument, against
+  `["a": [7]]` and nil context. The repaired probes record the format.
+  `evaluate_index_double_zero` evaluates boxed numeric zero on the same
+  array, and `evaluate_index_singleton_first` evaluates the symbolic `FIRST`.
+
 - Decoded predicates need evaluation enabled before evaluating.
   - `archive_before_allow` used `let original = NSPredicate(format: "a == 1")`, `let data = try NSKeyedArchiver.archivedData(withRootObject: original, requiringSecureCoding: true)`, `guard let decoded = try NSKeyedUnarchiver.unarchivedObject(ofClass: NSPredicate.self, from: data) else {`, `r.record("matches", decoded.evaluate(with: ["a": 1]))`.
 
@@ -705,16 +717,15 @@ from the crashing run. Recorder conversion errors are probe errors.
 
 ## Awaiting oracle results
 
-- CAST probes record the expression description before evaluation and
-  distinguish nil, string, and numeric results, including NSDecimalNumber.
-  They cover a numeric literal cast to NSString, an invalid string and a
-  numeric key-path value cast to NSNumber, and a numeric key-path value
-  cast to NSDecimalNumber.
-- Indexing probes distinguish nil, NSNull and an array element when the
-  index is a numeric string or NSNull.
+- The repaired CAST probe records the format for an invalid string input
+  before evaluation. The iOS oracle recorded goldens for the numeric
+  literal cast to NSString and the numeric key-path casts to NSNumber
+  and NSDecimalNumber.
+- The repaired indexing probes record the format for a numeric string
+  and NSNull. The singleton FIRST probe records the selected element.
 - The holdout covers casting a numeric literal to NSString, casting a
-  numeric key-path value to NSNumber, and indexing an array with a numeric
-  string, using different inputs from the public probes.
+  numeric key-path value to NSNumber, and formatting an array index
+  expression with a numeric string, using different inputs from the public probes.
 
 ## Not probed
 
