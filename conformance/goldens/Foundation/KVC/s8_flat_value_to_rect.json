@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/KVC/s8_flat_value_to_rect",
+  "records": [
+    {
+      "key": "x",
+      "kind": "value",
+      "value": 1.5
+    },
+    {
+      "key": "y",
+      "kind": "value",
+      "value": -2.5
+    },
+    {
+      "key": "width",
+      "kind": "value",
+      "value": 3.0
+    },
+    {
+      "key": "height",
+      "kind": "value",
+      "value": 4.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6053f0d9f93a9b5c9da5a19156764ecfc32d157e359972964efeb7df90459676"
+}
