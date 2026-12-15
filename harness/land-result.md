@@ -100,3 +100,13 @@ reports existing coverage or if a previously answered holdout failure
 returns, even when the second report has a different path. Otherwise the
 flow requests and commits goldens for the affected areas, hands the new
 public probes to the implementer and runs Review before landing again.
+
+For an area or baseline item, a `harness/holdout-names-check` diagnostic
+naming only the item's area goes to the probe author in a sealed step
+when the printed path belongs to its memo, public probe or golden tree,
+module API listing or module sources. The step receives the lint's
+sealed change report and the assigned diagnostics. Other owners receive
+only their assigned diagnostics through the usual routing. The probe
+author promotes the colliding probes and adds holdout replacements.
+The flow requests and commits goldens for the item and goes back to
+Land when no other repair is needed.

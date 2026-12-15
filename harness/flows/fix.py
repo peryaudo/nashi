@@ -740,6 +740,36 @@ class Item(ItemStart):
             task += "\nThese failures are not yours. Leave them alone.\n" + compact(dict(main=origin["main"], varying=origin["varying"]))
         return task
 
+    def owns_name_collision(self, unit):
+        if self.kind not in ("area", "baseline") or len(unit) != 2:
+            return False
+        command, detail = unit
+        path, separator, areas = detail.rpartition(": ")
+        if command != "harness/holdout-names-check" or not separator or areas != self.item:
+            return False
+        module, _ = self.item.split("/")
+        return path in (f"docs/spec/{self.item}.md", f"api-docs/{module}.json") or path.startswith((
+            f"conformance/probes/{self.item}/", f"conformance/goldens/{self.item}/", f"Sources/{module}/",
+        ))
+
+    def repair_name_collisions(self, output, units):
+        if any(tuple(unit) in self.answered_checks for unit in units):
+            self.stuck(f"holdout name collision returned after the probe author answered in {self.item}")
+        report = self.steps.landing_name_report(self.wt)
+        task = (f"The landing failed harness/holdout-names-check in {self.item}. Read the judge output "
+                f"at {output} and the sealed lint report at {report} in the item worktree. "
+                "Promote the colliding holdout probes for these diagnostics and commit their replacements "
+                "as required by your role. Describe the repair by area and return the item's area in areas.\n"
+                + compact(units))
+        self.author(task, sealed=True, coverage_error=lambda answer: (
+            None if answer.get("areas") == [self.item] else "Return the item's area for the oracle request."
+        ))
+        self.answered_checks.update(map(tuple, units))
+        self.completed("Spec and probes")
+        self.request_goldens([self.item])
+        self.require_goldens(self.check_goldens())
+        self.completed("Oracle")
+
     def repair_landing(self, output, origin, reports, *, replay=False):
         def prompt(units):
             return self.landing_repair_prompt(output, origin, units, replay=replay)
@@ -889,8 +919,15 @@ class Item(ItemStart):
                     union = {tuple(unit): unit for unit in (previous_varying or []) + varying}
                     self.planner.update(item=self.item, failures=dict(main=main, varying=list(union.values())))
                     self.finish("blocked", "check also failed on main" if main else "only varying failures on two consecutive landings")
+                failed_patch = self.steps.patch_id(self.wt)
+                collisions = [unit for unit in origin["item"] if self.owns_name_collision(unit)]
+                if collisions:
+                    self.repair_name_collisions(land["output"], collisions)
+                    origin = dict(origin, item=[unit for unit in origin["item"] if unit not in collisions])
+                    if not origin["item"]:
+                        continue
                 saved = self.steps.step_output(judge).with_suffix(".judge.out")
-                self.failed_landings[self.steps.patch_id(self.wt)] = (saved, origin, reports)
+                self.failed_landings[failed_patch] = (saved, origin, reports)
                 return self.repair_landing(land["output"], origin, reports)
             elif status == "judge-changed":
                 paths = land.get("paths")

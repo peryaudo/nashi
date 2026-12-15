@@ -580,6 +580,13 @@ class Driver:
                 text = line.rstrip("\r\n")
                 dst.write(held.safe(text) + line[len(text):])
 
+    def landing_name_report(self, directory):
+        relative = self.check_details.HOLDOUT_NAMES_CHANGE_REPORT
+        report = ROOT / directory / relative
+        if not regular(report) or any(parent.is_symlink() for parent in report.parents):
+            raise HarnessDefect("missing or invalid sealed holdout name lint report")
+        return relative
+
     def landing_holdouts(self, directory, judge):
         """Read the sealed reports without returning any probe identifiers."""
         reports = {}

@@ -5,6 +5,7 @@ import re
 CUT = "make check: ... earlier output omitted ..."
 AREA = r"[A-Za-z][A-Za-z0-9_]*/[A-Za-z][A-Za-z0-9_]*"
 HOLDOUT_REPORT_DIR = "conformance/holdout"
+HOLDOUT_NAMES_CHANGE_REPORT = f"{HOLDOUT_REPORT_DIR}/.holdout-names-change.txt"
 HOLDOUT_REPORT_PREFIX = ".holdout-names-landing-"
 HOLDOUT_REPORT_SUFFIX = ".txt"
 HOLDOUT_REPORT_PATH = (rf"{HOLDOUT_REPORT_DIR}/{re.escape(HOLDOUT_REPORT_PREFIX)}"

@@ -3419,7 +3419,8 @@ class FixConflictTest(Scratch):
         root = Path(self.root)
         self.line = LINE.replace(" fix ", f" {self.kind} ")
         (root / "BACKLOG.md").write_text("# Backlog\n\n" + self.line + "\n")
-        write(root / ".git/info/exclude", "/failed-check.out\n/conformance/holdout/.holdout-names-landing-*.txt\n")
+        write(root / ".git/info/exclude", "/failed-check.out\n/conformance/holdout/.holdout-names-landing-*.txt\n"
+              "/conformance/holdout/.holdout-names-change.txt\n")
         shutil.copy2(Path(HARNESS, "findings-holdout"), root / "harness")
         write(root / "harness/carrier-areas", f"""#!/bin/sh
 echo '{{"sources":true,"listed":["{ITEM}"]}}'
@@ -3461,6 +3462,8 @@ else:
                 else:
                     lines.append("RATCHET Foundation/Demo/" + name + " is listed in PASSING.txt and is now FAIL")
             lines.extend(["make check: FAILED (status 1): " + command, "make check: FAILED: " + command])
+            if collision_report := failure.pop("collisionReport", None):
+                (wt / "conformance/holdout/.holdout-names-change.txt").write_text(collision_report)
             if records:
                 lines = []
                 for check, diagnostics in records:
@@ -4508,6 +4511,56 @@ exit 2
 
 class AreaConflictTest(FixConflictTest):
     kind = "area"
+
+    def test_own_area_name_collision_goes_only_to_sealed_author_then_oracle(self):
+        command = "harness/holdout-names-check"
+        report = "conformance/holdout/.holdout-names-change.txt"
+        memo = f"docs/spec/{ITEM}.md"
+        name = Path(HELD).stem
+        own = f"{memo}: {ITEM}"
+        private = Path(HELD).parent.parent / ITEM / Path(HELD).name
+        write(Path(self.root, private), "// private fixture\n")
+        git(self.root, "add", "--", str(private))
+        git(self.root, "commit", "-qm", "set up private collision fixture", "--", str(private))
+        self.replay_fixture(command, [own])
+        self.arrange_holdout_author(dict(areas=[ITEM], summary=name), dict(areas=[ITEM]))
+        result = self.run_item([dict(self.check, records=[[command, [own]]],
+                                     collisionReport=f"{memo!r}:1: {name!r}\n")])
+        self.assertEqual(result["status"], "landed", result)
+        self.assert_route(self.clean + ["Spec and probes", "probe-author", "probe-author"]
+                          + self.oracle + self.land)
+        calls = self.calls()
+        repairs = calls[-2:]
+        for call in repairs:
+            self.assertIn(report, call["task"])
+            self.assertIn(own, call["task"])
+        self.assertIn("the probe author's answer names a holdout probe", repairs[1]["task"])
+        for call in calls[:-2]:
+            self.assertNotIn(report, call["task"])
+        self.assert_holdout_privacy(name, result)
+
+    def test_mixed_name_collisions_keep_the_original_owners_for_other_diagnostics(self):
+        command = "harness/holdout-names-check"
+        report = "conformance/holdout/.holdout-names-change.txt"
+        own = f"Sources/Foundation/Demo.swift: {ITEM}"
+        outside = f"Sources/Other/Demo.swift: {ITEM}"
+        other_area = "Sources/Foundation/Demo.swift: Foundation/Other"
+        name = Path(HELD).stem
+        self.replay_fixture(command, [own, outside, other_area])
+        self.arrange_holdout_author(dict(areas=[ITEM], addPublic="public_observation"))
+        result = self.run_item([dict(self.check, records=[[command, [own, outside, other_area]]],
+                                     collisionReport=f"'Sources/Foundation/Demo.swift':1: {name!r}\n")])
+        self.assertEqual(result["status"], "landed", result)
+        self.assert_route(self.clean + self.repair + self.clean)
+        author, worker = self.calls()[-3:-1]
+        self.assertIn(report, author["task"])
+        self.assertIn(own, author["task"])
+        self.assertEqual(json.loads(worker["task"].splitlines()[1]),
+                         [[command, other_area], [command, outside]])
+        for call in self.calls():
+            if call != author:
+                self.assertNotIn(report, call["task"])
+        self.assert_holdout_privacy(name, result)
 
     def test_area_handoff_uses_startup_code_after_main_changes(self):
         root = Path(self.root)
