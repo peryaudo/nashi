@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/NSPredicate/function_average_singleton",
+  "records": [
+    {
+      "key": "beforeEvaluation",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isNSNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": "7"
+    },
+    {
+      "key": "numberType",
+      "kind": "value",
+      "value": "d"
+    },
+    {
+      "key": "array",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "68fbe94987f0a2a9234a005c5b912ac3c6ba1a24234dd7d7b472564d2fa035ec"
+}

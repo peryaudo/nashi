@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSPredicate/function_max_empty",
+  "records": [
+    {
+      "key": "function",
+      "kind": "value",
+      "value": "max:"
+    },
+    {
+      "key": "argumentCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "elementCount",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6678d42cfa72648f0aa7f4d06b33e79e3e63a4df497bb6f819d49a7581cae717"
+}

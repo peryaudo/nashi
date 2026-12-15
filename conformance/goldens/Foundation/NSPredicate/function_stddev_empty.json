@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSPredicate/function_stddev_empty",
+  "records": [
+    {
+      "key": "function",
+      "kind": "value",
+      "value": "stddev:"
+    },
+    {
+      "key": "argumentCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "elementCount",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6c08175abb8bc59db7a22597e09cc09983e6ff25dbd015964e5f1ccbf5f225a4"
+}

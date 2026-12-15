@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSPredicate/function_min_empty",
+  "records": [
+    {
+      "key": "function",
+      "kind": "value",
+      "value": "min:"
+    },
+    {
+      "key": "argumentCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "elementCount",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "27f88d54d83adc3972588f0ab1116547224be0657f301c5108ef0e4f0d73cf86"
+}

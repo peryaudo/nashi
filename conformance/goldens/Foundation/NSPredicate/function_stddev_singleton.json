@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/NSPredicate/function_stddev_singleton",
+  "records": [
+    {
+      "key": "beforeEvaluation",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isNSNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "numberType",
+      "kind": "value",
+      "value": "d"
+    },
+    {
+      "key": "array",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5d46e2e6d16d2dd6b2fa8aa133eeae466f0e0f58f9f469a50f8280268a113726"
+}

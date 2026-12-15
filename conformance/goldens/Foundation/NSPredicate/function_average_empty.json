@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSPredicate/function_average_empty",
+  "records": [
+    {
+      "key": "function",
+      "kind": "value",
+      "value": "average:"
+    },
+    {
+      "key": "argumentCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "elementCount",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e12e999206f7dd7f12baea5d4868a48538164f1bff51f06866b85758eaf35a2c"
+}

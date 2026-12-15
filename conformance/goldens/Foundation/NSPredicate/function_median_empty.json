@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSPredicate/function_median_empty",
+  "records": [
+    {
+      "key": "function",
+      "kind": "value",
+      "value": "median:"
+    },
+    {
+      "key": "argumentCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "elementCount",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0eb65a6e7e08cc9491da5164dbd78efaa7b77bc4f0610a73cf151878b6424959"
+}

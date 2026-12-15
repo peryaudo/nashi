@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSPredicate/function_mode_empty",
+  "records": [
+    {
+      "key": "function",
+      "kind": "value",
+      "value": "mode:"
+    },
+    {
+      "key": "argumentCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "elementCount",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aae9fdfcecd242d0f8cbedd2f5774a145a1ca5db19fa1be10f630cc26929d9b8"
+}
