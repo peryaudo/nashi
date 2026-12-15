@@ -1,0 +1,38 @@
+// SPDX-License-Identifier: Apache-2.0
+// S8: both CGPoint components after assignment from NSNumber.
+import Foundation
+import ProbeKit
+
+private final class Holder: NSObject {
+    @objc var v = CGPoint(x: 7, y: 9)
+}
+
+private func recordComponent(_ value: Double, key: String, in r: Recorder) {
+    r.record(key + "_nonfinite", !value.isFinite)
+    if value.isFinite {
+        r.record(key, value)
+    } else if value.isNaN {
+        r.record(key, "nan")
+    } else {
+        r.record(key, value.sign == .minus ? "-infinity" : "+infinity")
+    }
+}
+
+func probe_Foundation_KVC_s8_number_matrix_to_point(_ r: Recorder) {
+    let inputs: [(String, Double)] = [
+        ("positive_fraction", 1.5),
+        ("negative_fraction", -2.5),
+        ("nan", .nan),
+        ("positive_infinity", .infinity),
+        ("negative_infinity", -.infinity),
+        ("greatest_finite", .greatestFiniteMagnitude),
+    ]
+
+    for (label, input) in inputs {
+        let o = Holder()
+        let boxed = NSNumber(value: input)
+        o.setValue(boxed, forKey: "v")
+        recordComponent(Double(o.v.x), key: label + "_x", in: r)
+        recordComponent(Double(o.v.y), key: label + "_y", in: r)
+    }
+}

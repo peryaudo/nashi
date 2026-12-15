@@ -769,14 +769,6 @@ handler.
   setter to settle signed text and overflow behavior. Nashi narrows its existing
   signed string conversion to 32 bits.
 
-- S8. A box of another struct assigned to an NSRange or CGRect setter. For CGRect, Nashi
-  requires an exact encoding match when the typed accessor is unavailable. For
-  NSRange, it uses the typed accessor.
-- S8. Assign `NSNumber` and scalar `NSValue` boxes holding NaN, ±infinity and
-  the greatest finite double to point and size setters. Record both components
-  for each input and record the full pair for 1.5 and −2.5 too. Nashi initializes
-  both components to zero when the box has no compatible encoding or typed
-  accessor.
 - U4. Follow a missing key with `.length` when the override returns a string. B3 predicts
   the string's length.
 - O13, O14, O23. Check distinct order with collisions and repeated runs. The array uses
@@ -786,6 +778,22 @@ handler.
 - O11. Check `@avg.self` on positive and negative inputs around the decimal division
   underflow boundary, with one member and with multiple members.
 - G12 with `superclass`; bulk accessors alone; identity of proxies across mutations.
+
+## S8 probes awaiting oracle results
+
+- The four `s8_number_matrix_to_*` and `s8_scalar_matrix_to_*` probes assign
+  1.5, −2.5, NaN, both infinities and the greatest finite double using NSNumber
+  and scalar NSValue boxes. Each assignment starts with a fresh holder at (7, 9).
+  The probes record both components and their finiteness individually. Strings
+  distinguish NaN and the two infinities.
+- `s8_foreign_words_to_range` and `s8_foreign_rect_to_rect` isolate assignments
+  of same-size NSValue boxes with foreign struct names. The boxes have different
+  fields from the initial properties, allowing the recorded fields to
+  distinguish copying, zeroing and preserving the initial values. The oracle
+  can report process termination for each assignment independently.
+- Target verification of the four matrix probes and the rectangle probe
+  requires the geometry areas to provide CGPoint, CGSize and CGRect through
+  `import Foundation` for Objective-C accessors. See [known gaps](../../known-gaps.md).
 
 ## Ended the process
 

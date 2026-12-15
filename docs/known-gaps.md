@@ -13,12 +13,15 @@ The following public probes require `CGPoint`, `CGSize` or `CGRect` through
 `import Foundation`, usable in Objective-C accessors. They fail to compile on
 the target until the geometry areas supply those types.
 
+- `s8_foreign_rect_to_rect`
 - `s8_ints_value_to_point`
 - `s8_ints_value_to_size`
 - `s8_named_pair_value_to_point`
 - `s8_named_pair_value_to_size`
 - `s8_named_point_value_to_point`
 - `s8_named_size_value_to_size`
+- `s8_number_matrix_to_point`
+- `s8_number_matrix_to_size`
 - `s8_number_value_to_point`
 - `s8_number_value_to_point_y`
 - `s8_number_value_to_size`
@@ -30,6 +33,8 @@ the target until the geometry areas supply those types.
 - `s8_responder_to_point`
 - `s8_responder_to_rect`
 - `s8_responder_to_size`
+- `s8_scalar_matrix_to_point`
+- `s8_scalar_matrix_to_size`
 - `s8_scalar_value_to_point`
 - `s8_scalar_value_to_point_y`
 - `s8_scalar_value_to_size`
