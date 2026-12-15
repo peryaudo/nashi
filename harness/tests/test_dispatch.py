@@ -381,6 +381,10 @@ class Scratch(ScratchDirectory):
         self.daemon = None
         self.addCleanup(self.stop)
 
+    def mark_replay_process(self):
+        origin = Path(self.root, "harness/failure-origin")
+        origin.write_text(origin.read_text().replace("import os\n", 'import os\nos.environ["FIXTURE_REPLAY"] = "1"\n', 1))
+
     def scenario(self, how):
         write(os.path.join(self.root, "scenario.json"), json.dumps(how))
 
@@ -2900,12 +2904,14 @@ if reports:
     queue.write_text(json.dumps(reports))
     sys.exit(1)
 """)
+        self.mark_replay_process()
         for command in (self.command, self.lint, self.build):
             program = command.split()[0]
             write(self.path / program, r"""#!/bin/sh
 # SPDX-License-Identifier: Apache-2.0
 set -eu
-if [ "$*" = "--goldens" ]; then exit 0; fi
+if [ "$*" = "--goldens" ] || [ "$*" = "--target-areas" ]; then exit 0; fi
+if [ "$0" = tools/claudemd-check ] && [ "${FIXTURE_REPLAY:-}" != 1 ]; then exit 0; fi
 [ "${PATH%%:*}" = "$PWD/test-bin" ] || exit 2
 head=$(git rev-parse HEAD)
 branch=$(git rev-parse --abbrev-ref HEAD)
@@ -2919,7 +2925,7 @@ for name in $names; do echo "FAIL Foundation/Demo/$name"; done
 if [ -n "$names" ]; then echo "conform: Foundation/Demo: summary; FAILED"; fi
 [ -z "$names" ]
 """, 0o755)
-        git(self.root, "add", "--", "Makefile", "check.py", "tools", "conformance")
+        git(self.root, "add", "--", "Makefile", "check.py", "tools", "conformance", "harness/failure-origin")
         git(self.root, "commit", "-qm", "stand-ins for the check and its commands")
         self.tip = git(self.root, "rev-parse", "main").strip()
 
@@ -3846,8 +3852,7 @@ fi
         tool = Path(self.root, program)
         tool.parent.mkdir(parents=True, exist_ok=True)
         # The synthetic landing emits the failure. Only its replay should reproduce it.
-        origin = Path(self.root, "harness/failure-origin")
-        origin.write_text(origin.read_text().replace("import os\n", 'import os\nos.environ["FIXTURE_REPLAY"] = "1"\n', 1))
+        self.mark_replay_process()
         write(tool, "#!/bin/sh\n"
               '[ "$FIXTURE_REPLAY" = 1 ] || exit 0\n'
               "git symbolic-ref -q HEAD >/dev/null\n"
