@@ -12,4 +12,3 @@ line is gone. A completed milestone is one line under "Completed milestones". Ot
 - M2 Toolchain and ObjC runtime: complete 2026-11-28, ADR-0037
 - M3 Combine: complete 2026-12-07, ADR-0066
 
-- [ ] fuzz Foundation/fuzz-seeds-900000 -- The Foundation fuzzer has run seeds 900000 to 999999 on main and its diffs, if any, are recorded for the planner and not repaired: `fuzz/Foundation/run --seeds 900000 999999 --record-only`.
