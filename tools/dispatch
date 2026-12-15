@@ -64,6 +64,7 @@ recorded.
 """
 import fcntl
 import hashlib
+import io
 import json
 import math
 import os
@@ -77,7 +78,7 @@ import tempfile
 import time
 import uuid
 from collections import defaultdict, deque
-from contextlib import contextmanager, nullcontext
+from contextlib import contextmanager, nullcontext, redirect_stdout
 from pathlib import Path
 
 sys.dont_write_bytecode = True
@@ -749,17 +750,18 @@ class Loop:
             for key, alarm in self.memory.get("alarms", {}).items():
                 kind = alarm["kind"]
                 if (not due_known and kind == "nightly-status-stale"
-                        or timings is None and (kind.startswith("slow-") or kind in dispatch_watch.REPETITION_ALARMS)
+                        or timings is None and kind in dispatch_watch.TIMING_ALARMS
                         or not have_work and kind in ("shared-reason", "reason-phrase", "starvation",
                                                      "live-run-prerequisite")):
                     alarms[key] = alarm
-            self.publish_alarms(alarms, events, now=now, starts=starts)
+            self.publish_alarms(alarms, events, now=now, starts=starts,
+                                live_slugs={slug for slug, run in found.items() if run["alive"]})
         except (OSError, ValueError, KeyError, TypeError, RecursionError, subprocess.CalledProcessError) as error:
             self.once("watch", "dispatcher-watch-failed", error=str(error))
         else:
             self.said.discard("watch")
 
-    def publish_alarms(self, alarms, events, *, now=None, starts=None):
+    def publish_alarms(self, alarms, events, *, now=None, starts=None, live_slugs=()):
         now = time.time() if now is None else now
         since = now - dispatch_watch.LOOKBACK
         old = self.memory.get("alarms", {})
@@ -768,7 +770,13 @@ class Loop:
         pending = self.memory.setdefault("alarm_requests", {})
         had_pending = bool(pending)
         previous = self.memory.get("alarm_delivered")
-        delivered = {key: at for key, at in (previous or {}).items() if at >= since}
+
+        def live_alarm(key):
+            kind, _, subject = key.partition(":")
+            return (kind in dispatch_watch.LIVE_RUN_ALARMS
+                    and subject.rsplit("@", 1)[0] in live_slugs)
+
+        delivered = {key: at for key, at in (previous or {}).items() if at >= since or live_alarm(key)}
         logged = {}
         stuck_times = {}
         landed = {}
@@ -831,7 +839,9 @@ class Loop:
                 continue
             standing[key] = alarm
             kind = alarm["kind"]
-            already_delivered = key in delivered and (kind.startswith("slow-") or at <= delivered[key])
+            already_delivered = key in delivered and (kind.startswith("slow-")
+                                                       or kind in dispatch_watch.LIVE_RUN_ALARMS
+                                                       or at <= delivered[key])
             if key in pending_keys or already_delivered:
                 continue
             if key in old and (kind != "repeated-stuck-item" or at <= latest_evidence(old[key])):
@@ -922,12 +932,20 @@ class Loop:
         alarms = self.monitor.get("alarms", {})
         completed = self.monitor.get("runs", [])
         since = self.monitor.get("last_success", self.monitor["baseline"])
+        snapshot = io.StringIO()
+        try:
+            with redirect_stdout(snapshot):
+                status(False, found=found, now=now)
+        except SystemExit as error:
+            self.monitor_start_failed(cause, error)
+            return
         task = (
             f"Review harness activity since {status_time(since)}. Start cause: {cause}. "
             "Read dispatcher events and the run records for activity since that time.\n"
             f"Latest harness landing: {json.dumps(self.monitor.get('landing'))}\n"
             f"Pending run completions: {json.dumps(completed)}\n"
             f"Pending dispatcher alarms with evidence: {json.dumps(list(alarms.values()))}\n"
+            f"Dispatcher status at start:\n{snapshot.getvalue()}"
             "ITEM: harness-monitor\n"
         )
         meta = {"flow": MONITOR, "id": "harness-monitor", "monitor_start": next_start,
@@ -937,13 +955,16 @@ class Loop:
         try:
             pid = start(MONITOR, meta, ["bash", "-c", command], stdin=task)
         except OSError as error:
-            self.monitor["retry_at"] = time.time() + MONITOR_RETRY_S
-            self.save()
-            self.once("monitor-start", "harness-monitor-start-failed", cause=cause, error=str(error))
+            self.monitor_start_failed(cause, error)
             return
         self.said.discard("monitor-start")
         self.remember_monitor_start(meta)
         event("harness-monitor-started", pid=pid, cause=cause, alarm_ids=meta["alarm_ids"])
+
+    def monitor_start_failed(self, cause, error):
+        self.monitor["retry_at"] = time.time() + MONITOR_RETRY_S
+        self.save()
+        self.once("monitor-start", "harness-monitor-start-failed", cause=cause, error=str(error))
 
     # -- 3. nightly
     def nightly_due(self, found):
@@ -1605,30 +1626,42 @@ def loop_cgroup(pid):
         sys.exit(f"dispatch: cannot read {file}: {error}")
 
 
-def status(as_json):
+def status(as_json, *, found=None, now=None):
     """The JSON snapshot is shared with tools/profiler (harness/dispatch-status.md, version 1)."""
     control = read_json(path("control.json"), {})
     memory = read_json(path("memory.json"), {})
-    now = time.time()
-    found = runs()
+    now = time.time() if now is None else now
+    found = runs() if found is None else found
     running = []
     for run in found.values():
         last = phase = ""
-        try:
-            with open(os.path.join(run["dir"], "log")) as f:
-                lines = f.read().splitlines()
-            last = lines[-1][:200] if lines else ""
-            events = [line.partition(" ")[2] for line in lines]
-            phases = [event[6:] for event in events if event.startswith("phase ")]
-            phase = phases[-1] if phases else ""
-        except OSError:
-            pass
         meta = run["meta"]
+        activity = dispatch_watch.RunActivity()
+        log = Path(run["dir"], "log")
+        try:
+            with dispatch_watch.record_file(log) as stream:
+                for raw in stream:
+                    if run["alive"] and not raw.endswith(b"\n"):
+                        break
+                    line = raw.decode("utf-8").rstrip("\n")
+                    last = line[:200]
+                    stamp, _, message = line.partition(" ")
+                    if message.startswith("phase "):
+                        phase = message.removeprefix("phase ")
+                    if run["alive"] and meta.get("flow") in ("area", "fix"):
+                        activity.observe(dispatch_watch.epoch(stamp), message)
+        except FileNotFoundError:
+            # A newly registered run may not have opened its log yet.
+            pass
+        except (OSError, ValueError) as error:
+            sys.exit(f"dispatch: {log}: {error}")
         snapshot = {"item": meta.get("id"), "flow": meta.get("flow"), "alive": run["alive"],
                     "minutes": round((now - meta.get("started", now)) / 60), "phase": phase, "last": last,
                     "ended_unrecorded": not run["alive"]}
         if isinstance(meta.get("start_phase"), str) and isinstance(meta.get("start_reason"), str):
             snapshot.update(start_phase=meta["start_phase"], start_reason=meta["start_reason"])
+        if run["alive"]:
+            snapshot.update(activity.figures(now))
         running.append(snapshot)
     try:
         work = next_work()
@@ -1721,6 +1754,10 @@ def status(as_json):
         print("  %-40s %-8s %4d min  %s%s" % (run["item"], run["flow"], run["minutes"], run["phase"], "" if run["alive"] else "  (ended, not yet recorded)"))
         if run.get("start_phase"):
             print("    began at %s (%s)" % (run["start_phase"], run["start_reason"]))
+        if run["alive"]:
+            print(f"    phase changes in last hour: {run['phase_changes_last_hour']}   "
+                  f"patch-id last changed: {status_time(run['patch_changed_at'])}   "
+                  f"agent starts: {run['agent_starts']}")
     for row in answer["planner_cancellations"]:
         print('  {item} ended by planner ({commit}) — {reason}'.format(**row))
     print("runnable: %s" % (", ".join(answer["runnable"]) or "none"))

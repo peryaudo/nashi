@@ -6027,6 +6027,65 @@ class DispatcherWatchTest(Scratch):
         return self.collect(timings=list(self.watch.timing_records(
             run.parent / "history", {"one": {"dir": run, "alive": live}}, self.now + len(messages), 0, {}, {})))
 
+    def test_live_run_alarms_distinguish_churn_progress_and_waiting(self):
+        run = Path(self.dispatcher.RUNS, "A_One")
+        history = Path(self.dispatcher.HISTORY)
+        first = self.now - 7400
+        found = {"A_One": {"dir": run, "alive": True}}
+        cache = {}
+
+        def write_log(path, records):
+            write(path / "log", "".join(
+                f"{datetime.fromtimestamp(at, timezone.utc).isoformat()} {message}\n"
+                for at, message in records))
+
+        for index in range(5):
+            at = first - 200 + index * 4
+            write_log(history / f"A_Peer.{index}", [
+                (at, 'run area {"kind":"area"}'), (at + 1, "agent implementer start"),
+                (at + 2, "agent reviewer start"), (at + 3, "result landed"),
+            ])
+
+        def replay(mode):
+            records = [(first, 'run area {"kind":"area"}')]
+            phases = ("Review", "Spec and probes", "Oracle", "Work")
+            for round_index in range(20):
+                patch_id = f"{round_index if mode == 'progress' else 0:040x}"
+                # Vary the tip even on the unchanged patch, as with oracle commits.
+                tip = f"{round_index + 1:040x}"
+                for step, phase in enumerate(phases):
+                    at = first + round_index * 370 + step * 80
+                    if mode == "single-step" and (round_index or step):
+                        break
+                    if mode == "oracle-wait" and round_index == 19 and step == 3:
+                        break
+                    records.extend([(at, f"entered phase {phase} patch-id {patch_id} tip {tip}"),
+                                    (at, f"phase {phase}")])
+                    if phase != "Oracle":
+                        records.append((at + 1, "agent implementer start"))
+            if mode == "work-oracle-request":
+                records.append((self.now - 1, "shell start [.] harness/oracle-request --area A/One"))
+            write_log(run, records)
+
+        def alarms(now):
+            timings = list(self.watch.timing_records(history, found, now, now - self.watch.LOOKBACK, cache, {}))
+            return self.collect(timings=timings)
+
+        for mode in ("progress", "single-step", "oracle-wait", "work-oracle-request"):
+            with self.subTest(mode=mode):
+                replay(mode)
+                self.assertEqual(alarms(self.now), {})
+        replay("churn")
+        report = alarms(self.now)
+        self.assertEqual(set(report), {
+            f"live-run-unchanged-patch:A_One@{first}", f"live-run-agent-starts:A_One@{first}"})
+        self.assertEqual(report[f"live-run-agent-starts:A_One@{first}"]["evidence"]["agent_starts_since_patch"], 60)
+        self.dispatcher.Loop().publish_alarms(report, [], now=self.now, live_slugs=found)
+        self.dispatcher.Loop().publish_alarms({}, [], now=self.now + 1, live_slugs=found)
+        self.dispatcher.Loop().publish_alarms(alarms(self.now + 20), [], now=self.now + 20, live_slugs=found)
+        delivered = [row["alarm"]["kind"] for row in self.events() if row["event"] == "dispatcher-alarm"]
+        self.assertCountEqual(delivered, ["live-run-unchanged-patch", "live-run-agent-starts"])
+
     def test_third_completion_of_the_same_phase_and_patch_alarms_for_live_runs(self):
         patch_id = "a" * 40
         completion = f"completed phase Work goal {'1' * 64} patch-id {patch_id}"
@@ -6591,6 +6650,38 @@ class MonitorScheduleTest(Scratch):
         self.tick(43399)
         self.tick(43400, "run-ended")
 
+    def test_monitor_task_includes_full_status_and_live_run_figures(self):
+        dispatch = self.dispatcher
+        alarm = dict(kind="reason-phrase", subject="incident", evidence={"item": ITEM})
+        dispatch.Loop().publish_alarms({"reason-phrase:incident": alarm}, [])
+        run = Path(dispatch.RUNS, "A_One")
+        write(run / "meta.json", json.dumps(dict(id="A/One", flow="fix", started=self.epoch - 5400,
+                                                 pid=os.getpid())))
+        patch_at = self.epoch - 5000
+        records = [(patch_at, f"entered phase Review patch-id {'a' * 40}"),
+                   (patch_at, "phase Review"), (patch_at + 1, "agent reviewer start"),
+                   (self.epoch - 100, "phase Work"), (self.epoch - 99, "agent implementer start")]
+        write(run / "log", "".join(f"{datetime.fromtimestamp(at, timezone.utc).isoformat()} {message}\n"
+                                   for at, message in records))
+        def start_with_status(*args, **kwargs):
+            with patch("sys.stdout", new_callable=io.StringIO) as output:
+                self.assertEqual(dispatch.status(False), 0)
+            snapshots.append(output.getvalue())
+            return 123
+
+        snapshots = []
+        with patch.object(dispatch.time, "time", return_value=self.epoch), \
+                patch.object(dispatch, "start", side_effect=start_with_status) as start:
+            dispatch.Loop().tick()
+        started, = start.call_args_list
+        expected, = snapshots
+        task = started.kwargs["stdin"]
+        snapshot = task.split("Dispatcher status at start:\n", 1)[1].removesuffix("ITEM: harness-monitor\n")
+        self.assertEqual(snapshot, expected)
+        self.assertRegex(snapshot, r"A/One +fix +90 min +Work")
+        self.assertIn(f"phase changes in last hour: 1   patch-id last changed: {dispatch.status_time(patch_at)}"
+                      "   agent starts: 2", snapshot)
+
     def test_pending_alarm_waits_for_live_session_then_starts(self):
         dispatch = self.dispatcher
         first = dict(kind="reason-phrase", subject="first", evidence={"item": "A/One"})
@@ -6776,7 +6867,7 @@ class CommittedBacklogTest(Scratch):
         reason = "Review completed on the same patch after an outside failure"
         write(run / "meta.json", json.dumps(dict(id=ITEM, flow="fix", pid=os.getpid(),
                                                  start_phase="Land", start_reason=reason)))
-        write(run / "log", "t phase Land\n")
+        write(run / "log", "2026-12-14T03:40:00+00:00 phase Land\n")
         status = self.dispatch("status")
         self.assertEqual(status.returncode, 0, status.stderr)
         self.assertIn(f"    began at Land ({reason})", status.stdout.splitlines())

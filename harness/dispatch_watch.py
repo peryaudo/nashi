@@ -28,12 +28,17 @@ LAND_END = re.compile(r"^shell end \S+s exit 1 \[\.\] harness/land \S+$")
 PATCH = r"([0-9a-f]{40}|[0-9a-f]{64}|\(empty\))"
 PHASE_COMPLETED = re.compile(r"completed phase (.+) goal [0-9a-f]{64} patch-id " + PATCH)
 PHASE_ENTERED = re.compile(r"entered phase (.+) patch-id " + PATCH + r"(?: tip ([0-9a-f]{40}|[0-9a-f]{64}))?")
+ORACLE_REQUEST = re.compile(r"shell (start|end \S+s exit -?\d+) \[.*\] (?:\S*/)?harness/oracle-request(?: .*)?")
+AGENT_START = re.compile(r"agent \S+ start")
 AGENT_END = re.compile(r"agent \S+ end ([0-9]+)s .+")
 GOLDENS_CHECK_END = re.compile(r"shell end [0-9]+s exit (-?[0-9]+) \[.*\] tools/conform --goldens")
 SHORT_AGENT_SECONDS = 10
 PHASE_ORDER = ("Start", "Spec and probes", "Oracle", "Work", "Review", "Land")
 REPETITION_ALARMS = {"repeated-landing-patch", "repeated-phase-completion", "repeated-phase-return"}
-TIMING_ALARMS = REPETITION_ALARMS | {"slow-" + name for name in FULL_OUTCOME}
+LIVE_RUN_ALARMS = {"live-run-unchanged-patch", "live-run-agent-starts"}
+PHASE_WINDOW = 3600
+UNCHANGED_PATCH_SECONDS = 2 * PHASE_WINDOW
+TIMING_ALARMS = REPETITION_ALARMS | LIVE_RUN_ALARMS | {"slow-" + name for name in FULL_OUTCOME}
 WORK_ALARMS = {"shared-reason", "reason-phrase", "starvation", "live-run-prerequisite"}
 JOURNAL_ALARMS = {"repeated-item", "repeated-stuck-item", "nightly-uncommitted",
                   "monitor-hook-rejection", "worker-hook-rejection", "worker-hook-rejection-burst"}
@@ -193,6 +198,68 @@ def git_records(root, tip, since):
     return list(backlog_changes(patch)), nightlies, recorded
 
 
+class RunActivity:
+    def __init__(self):
+        self.kind = None
+        self.patch = self.patch_at = self.phase = self.last_agent_start = None
+        self.phase_changes = []
+        self.patch_phases = set()
+        self.revisited_phase = self.waiting_for_oracle = False
+        self.agent_starts = self.patch_agent_starts = self.patch_phase_index = 0
+
+    def observe(self, at, message):
+        if message.startswith(("run fix ", "run area ")):
+            _, flow, args = message.split(" ", 2)
+            if self.kind is not None:
+                raise ValueError("duplicate run record")
+            record = json.loads(args, object_pairs_hook=unique)
+            if not isinstance(record, dict) or not isinstance(record.get("kind", flow), str):
+                raise ValueError("invalid run kind")
+            self.kind = record.get("kind", flow)
+        elif message.startswith("phase "):
+            phase = message.removeprefix("phase ")
+            if self.phase is not None and phase != self.phase:
+                self.phase_changes.append(at)
+                self.revisited_phase |= phase in self.patch_phases
+            self.patch_phases.add(phase)
+            self.phase = phase
+        elif match := PHASE_ENTERED.fullmatch(message) or PHASE_COMPLETED.fullmatch(message):
+            if match[2] != self.patch:
+                self.patch, self.patch_at = match[2], at
+                self.patch_agent_starts = self.agent_starts
+                self.patch_phase_index = len(self.phase_changes)
+                self.patch_phases.clear()
+                self.revisited_phase = False
+        elif message.startswith(("entered phase ", "completed phase ")):
+            raise ValueError("malformed phase record")
+        elif AGENT_START.fullmatch(message):
+            self.agent_starts += 1
+            self.last_agent_start = at
+        elif match := ORACLE_REQUEST.fullmatch(message):
+            self.waiting_for_oracle = match[1] == "start"
+
+    def figures(self, now):
+        return dict(phase_changes_last_hour=sum(now - PHASE_WINDOW < at <= now for at in self.phase_changes),
+                    patch_changed_at=self.patch_at, agent_starts=self.agent_starts)
+
+    def alarms(self, now, peers):
+        if self.patch_at is None or self.phase == "Oracle" or self.waiting_for_oracle:
+            return
+        recent = sum(now - PHASE_WINDOW < at <= now for at in self.phase_changes[self.patch_phase_index:])
+        if recent < 2:
+            return
+        evidence = dict(patch_id=self.patch, patch_changed_at=self.patch_at, recent_phase_changes=recent)
+        if now - self.patch_at >= UNCHANGED_PATCH_SECONDS:
+            yield dict(kind="live-run-unchanged-patch", at=self.patch_at + UNCHANGED_PATCH_SECONDS, **evidence)
+        if self.revisited_phase and len(peers) >= MIN_TIMING_SAMPLES:
+            typical = median(peers)
+            count = self.agent_starts - self.patch_agent_starts
+            if count > SLOW_RATIO * max(typical, 1):
+                yield dict(kind="live-run-agent-starts", at=max(self.last_agent_start, self.phase_changes[-1]),
+                           agent_starts_since_patch=count,
+                           typical_agent_starts=typical, sample_count=len(peers), **evidence)
+
+
 def read_timing(path, now, live, starts=None):
     """Use run-flow timestamps only. Never copy arbitrary log lines into an alarm."""
     starts = starts or {}
@@ -207,6 +274,7 @@ def read_timing(path, now, live, starts=None):
     patch = phase = tip = pending_return = None
     backwards = 0
     failed_goldens = False
+    activity = RunActivity()
     try:
         with record_file(path) as file:
             for raw in file:
@@ -215,7 +283,11 @@ def read_timing(path, now, live, starts=None):
                         break
                     raise ValueError(f"{path}: incomplete log record")
                 stamp, _, message = raw.decode("utf-8").rstrip("\n").partition(" ")
-                at = epoch(stamp)
+                try:
+                    at = epoch(stamp)
+                    activity.observe(at, message)
+                except ValueError as error:
+                    raise ValueError(f"{path}: {error}") from error
                 first = at if first is None else first
                 last = at
                 if message.startswith("phase "):
@@ -270,8 +342,6 @@ def read_timing(path, now, live, starts=None):
                     backwards, pending_return = 0, None
                 elif match := GOLDENS_CHECK_END.fullmatch(message):
                     failed_goldens = match[1] == "1"
-                elif message.startswith(("completed phase ", "entered phase ")):
-                    raise ValueError(f"{path}: malformed phase record")
                 elif (landing_patch is not None and at >= starts.get("repeated-landing-patch", -float("inf"))
                       and LAND_END.fullmatch(message)):
                     failed_patches.setdefault(landing_patch, at)
@@ -306,7 +376,7 @@ def read_timing(path, now, live, starts=None):
         for name, start in (("Land", land), ("failure-origin", origin)):
             if start is not None:
                 finished.append((name, start, now, None))
-    return first, now if live else last, finished, repetitions, cycle_alarms
+    return first, now if live else last, finished, repetitions, cycle_alarms, activity
 
 
 def recent_run_logs(history, runs, since):
@@ -374,6 +444,7 @@ def unrecorded_varying(root, history, runs, since):
 
 
 def timing_records(history, runs, now, since, cache, completed_peers, starts=None):
+    starts = starts or {}
     logs = recent_run_logs(history, runs, since)
     new_cache = {}
     spans = []
@@ -396,10 +467,21 @@ def timing_records(history, runs, now, since, cache, completed_peers, starts=Non
     for key, (end, _) in list(completed_peers.items()):
         if end < since:
             del completed_peers[key]
-    for path, _, _, intervals, repetitions, cycle_alarms in spans:
+    ended = defaultdict(list)
+    for path, _, end, *_, activity in spans:
+        if not logs[path] and activity.kind is not None and since <= end <= now:
+            ended[activity.kind].append((end, activity.agent_starts))
+    for path, first, _, intervals, repetitions, cycle_alarms, activity in spans:
         slug = path.parent.name
         if path.parent.parent == history:
             slug = slug.rsplit(".", 1)[0]
+        if logs[path]:
+            peers = [count for end, count in ended[activity.kind] if end <= first]
+            for alarm in activity.alarms(now, peers):
+                floor = starts.get(alarm["kind"], -float("inf"))
+                if now >= floor:
+                    alarm["at"] = max(alarm["at"], floor)
+                    yield dict(run=str(path.parent), attempt=f"{slug}@{first}", **alarm)
         for repeated in repetitions:
             if repeated["at"] >= since:
                 yield dict(kind="repeated-landing-patch", run=str(path.parent),
@@ -475,7 +557,7 @@ def evidence_times(alarm, stuck_times):
     elif kind.startswith("slow-"):
         # The condition begins when the interval crosses the comparison threshold.
         yield evidence["interval"]["start"] + evidence["ratio"] * evidence["typical_seconds"]
-    elif kind in REPETITION_ALARMS:
+    elif kind in REPETITION_ALARMS | LIVE_RUN_ALARMS:
         yield evidence["at"]
     elif kind == "live-run-prerequisite":
         yield from (row["at"] for row in evidence["prerequisites"].values())
@@ -736,7 +818,7 @@ def detect(now, events, changes, nightlies, status, timings, work, load, results
 
     intervals = []
     for row in timings:
-        if row["kind"] in REPETITION_ALARMS:
+        if row["kind"] in REPETITION_ALARMS | LIVE_RUN_ALARMS:
             alarm(row["kind"], row["attempt"], **{key: value for key, value in row.items()
                                                    if key not in ("kind", "attempt")})
         else:

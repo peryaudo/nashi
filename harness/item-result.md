@@ -408,3 +408,13 @@ immediately before the corresponding `phase <phase>` line for item phases
 after Start. The tip is read from the item branch ref. The watcher tracks
 branch changes using that tip. For older records without tips, it uses
 patch-ids from phase entries and completions.
+
+The live-run activity watch uses the patch-id in every phase entry and
+completion. It records the time of the first patch-id and of each change.
+Distinct successive `phase <phase>` lines count as phase changes. Each
+`agent <role> start` line counts as an agent start. The `run <flow> <args>`
+record supplies the backlog kind from the JSON arguments, falling back
+to the flow for older logs. The watcher also uses the shell start and end
+records for `harness/oracle-request` to recognize waits outside Oracle.
+The dispatcher uses these records for
+[status and live-run alarms](dispatch-status.md).

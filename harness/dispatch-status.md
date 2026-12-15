@@ -17,7 +17,10 @@ without consulting the queue, processes or load itself.
   last log line, truncated to 200 characters. Missing log text gives empty
   strings for `phase` and `last`. Once the item driver selects the first
   phase after Start, `start_phase` and `start_reason` give that phase and
-  the reason it began there. [Item flow result](item-result.md).
+  the reason it began there. Live entries include `phase_changes_last_hour`,
+  `patch_changed_at` (a Unix timestamp or null before the first observed
+  patch-id), and `agent_starts`. Counts come from the run log.
+  [Item flow result](item-result.md).
 - `runnable` gives item IDs in queue order. `held` maps IDs to display
   strings in dispatcher local time (`HH:MM`) or `until released`. An item
   can appear in both.
@@ -45,7 +48,8 @@ without consulting the queue, processes or load itself.
   or `retry`.
   `running` is true while the monitor process is alive. When the next pass is
   due during a live pass, `next` shows its eligibility and it waits for that
-  process to end. Text status shows the same information.
+  process to end. Text status shows the same information. Every monitor task
+  includes the full text status snapshot from its start.
 - `events` contains up to ten recent event records. An `item-ended` event
   with status `blocked` means the dispatcher parked the branch and
   held the item for one hour, as for `waiting-for-oracle`. The backlog
@@ -213,6 +217,16 @@ each source.
   Spec and probes does not count. The watch checks for progress through the
   destination phase before counting the return. Evidence includes the run,
   phases, patch-id, timestamp and branch tip when recorded.
+- `live-run-unchanged-patch` reports a live run whose patch-id has stayed
+  unchanged for at least two hours. `live-run-agent-starts` reports a live
+  run whose agent starts since the current patch-id first appeared exceed
+  three times the median total starts of at least five recent runs of the
+  same backlog kind that ended before the live run started. The comparison
+  uses one as the minimum median. Both require at least two phase changes
+  since the patch-id changed and within the last hour. The agent-start alarm
+  also requires a return to a phase visited on the same patch-id. Both stay
+  quiet in Oracle or during an oracle request and each is delivered once per
+  run.
 - `slow-Land` and `slow-failure-origin` compare completed or in-progress
   intervals with earlier completed intervals of the same kind and outcome. A Land with a
   complete check timing record is compared with other Lands that reached
