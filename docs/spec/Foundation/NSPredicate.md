@@ -679,6 +679,15 @@ from the crashing run. Recorder conversion errors are probe errors.
   record `a[inf]` and `a[18446744073709551615]` respectively. The original
   evaluation outcomes are recorded under “Ended the process”.
 
+## Pending CAST observations
+
+- P6 records the formatting of a string cast to NSDate. Separate public
+  evaluation probes use a key path to supply a number to NSString, a numeric
+  string to NSNumber, and a fractional number to NSDate. NSNull provides a
+  known class outside those three targets, and a separate probe uses an unknown
+  class name. Each probe records whether construction and evaluation finish,
+  followed by nil and the relevant returned value when evaluation returns.
+
 ## Not probed
 
 - The block format probe was discarded after three disagreeing oracle runs.
