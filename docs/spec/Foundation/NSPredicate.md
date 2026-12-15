@@ -704,6 +704,15 @@ from the crashing run. Recorder conversion errors are probe errors.
 
 ## CAST oracle observations
 
+The next oracle run will distinguish whether CAST to NSDecimalNumber preserves
+the full boxed unsigned value, how it represents a fractional Double, and
+whether NaN and either infinity produce a decimal result or end evaluation.
+Each nonfinite input has its own probe. CAST to NSNumber from an NSDecimalNumber
+records the result class, object identity, and numeric string. The literal
+CAST probes record expression type and description to distinguish a folded
+constant from a function expression. The holdout covers fractional Double
+conversion and the structure of a literal CAST with different inputs.
+
 - `format_expressions` records `nil` for a constant string cast to NSDate.
   With a key path as the source, `evaluate_cast_nsstring` records the string
   `"42"` from numeric 42, `evaluate_cast_nsnumber` records an NSNumber
