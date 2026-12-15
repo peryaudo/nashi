@@ -4,11 +4,13 @@
 thirdparty_similarity/ are Nashi's own; each test puts them in a repository of its own, below
 Sources/ or ThirdParty/. One test judges all of this tree,
 so that a limit main does not meet fails."""
+from collections import Counter
+from contextlib import redirect_stderr, redirect_stdout
 import importlib.machinery
 import importlib.util
 import os
 import re
-import resource
+from io import StringIO
 import shutil
 import subprocess
 import sys
@@ -296,6 +298,13 @@ class MeasureTest(unittest.TestCase):
         theirs = first + self.sequence(2000, 200) + second
         self.assertEqual(self.share(first + second, theirs, STEPS, 0.2)[0], 23 / 53)
 
+    def test_work_counts_postings_and_fingerprints(self):
+        short = tool.Sequence(self.sequence(0, 39), None)
+        work = Counter()
+        self.assertEqual(tool.largest_shares([short], [short], STEPS, STEPS.limit, work),
+                         [(32 / 53, 0, 0, 0)])
+        self.assertEqual(work, {"span postings": 32, "window fingerprints": 64})
+
     def test_files_shorter_than_a_stretch(self):
         for text in ("", "x", self.sequence(0, STEPS.run - 1)):
             self.assertIsNone(self.share(text, self.sequence(0, 300), STEPS))
@@ -345,15 +354,24 @@ class ReadingTest(unittest.TestCase):
 
 
 class TreeTest(unittest.TestCase):
-    def test_every_file_of_sources_passes_in_time(self):
-        """All of Sources/ is a change of more than 50 files; the seconds are the processor's, which other work does not add to."""
-        before = resource.getrusage(resource.RUSAGE_CHILDREN)
-        done = subprocess.run([sys.executable, "-B", TOOL, "--all"], cwd=ROOT, capture_output=True, text=True)
-        after = resource.getrusage(resource.RUSAGE_CHILDREN)
-        self.assertEqual((done.returncode, done.stderr), (0, ""), done.stdout)
-        files = int(re.fullmatch(r"thirdparty-similarity: ok \((\d+) files of Sources/, \d+ of ThirdParty/\)\n", done.stdout).group(1))
-        self.assertGreaterEqual(files, 50)
-        self.assertLess(after.ru_utime + after.ru_stime - before.ru_utime - before.ru_stime, 20)
+    def test_every_file_of_sources_passes_within_work_budget(self):
+        """Judge the full tree and bound the work independently of machine load."""
+        work = Counter()
+        stdout, stderr = StringIO(), StringIO()
+        with redirect_stdout(stdout), redirect_stderr(stderr):
+            status = tool.judge(ROOT, "all", work)
+        output = stdout.getvalue()
+        self.assertEqual((status, stderr.getvalue()), (0, ""), output)
+        summary = re.fullmatch(r"thirdparty-similarity: ok \((\d+) files of Sources/, \d+ of ThirdParty/\)\n", output)
+        self.assertIsNotNone(summary, output)
+        self.assertGreaterEqual(int(summary.group(1)), 50)
+        # Allow tree growth beyond the measured 27.4M characters, 31.0M postings
+        # and 145K window fingerprints while catching increases in comparison work.
+        for unit, limit in (("source characters", 36_000_000),
+                            ("span postings", 40_000_000),
+                            ("window fingerprints", 200_000)):
+            with self.subTest(unit=unit):
+                self.assertIn(work[unit], range(1, limit + 1))
 
     def test_make_check_always_runs_it(self):
         self.assertIn("tools/thirdparty-similarity", load(CHECK).LINT)

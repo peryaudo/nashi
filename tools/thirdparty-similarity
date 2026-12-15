@@ -190,11 +190,13 @@ def content(root, path):
         raise Failure("cannot read %s: %s" % (path, error.strerror))
 
 
-def sequences(root, paths, codes):
+def sequences(root, paths, codes, work=None):
     """For each reading, the sequence of each file."""
     out = {reading.name: [] for reading in READINGS}
     for path in paths:
         text = content(root, path)
+        if work is not None:
+            work["source characters"] += len(text)
         swift = path.lower().endswith(".swift")
         tokens = lex(text, swift)
         for reading in READINGS:
@@ -207,16 +209,21 @@ def fingerprints(sequence, reading):
     return [tokens[i:i + run] for i in range(len(tokens) - run + 1)]
 
 
-def closest_stretches(ours, theirs, size, least):
+def closest_stretches(ours, theirs, size, least, work=None):
     """(number in common, start, start) of the first pair of stretches of `size` fingerprints that have the most in common, if more than `least`."""
     shared = set(ours) & set(theirs)
     ours = [mark if mark in shared else None for mark in ours]
     theirs = [mark if mark in shared else None for mark in theirs]
     best = None
     for i in range(max(1, len(ours) - size + 1)):
-        wanted = set(ours[i:i + size]) - {None}
+        window = ours[i:i + size]
+        if work is not None:
+            work["window fingerprints"] += len(window)
+        wanted = set(window) - {None}
         if len(wanted) <= least:
             continue
+        if work is not None:
+            work["window fingerprints"] += len(theirs)
         inside, common = dict.fromkeys(wanted, 0), 0
         for j, mark in enumerate(theirs):
             if mark in inside:
@@ -231,7 +238,7 @@ def closest_stretches(ours, theirs, size, least):
     return best
 
 
-def largest_shares(ours, theirs, reading, floor):
+def largest_shares(ours, theirs, reading, floor, work=None):
     """For each sequence of `ours`, (share, index in `theirs`, start, start) of what is most like it, or None below the floor.
 
     Every stretch of a file lies in one of its spans, two blocks of a stretch's length that follow
@@ -259,7 +266,10 @@ def largest_shares(ours, theirs, reading, floor):
         for start in range(0, max(1, len(own) - size), size):
             common = collections.Counter()
             for mark in set(own[start:start + 2 * size]):
-                common.update(spans.get(mark, ()))
+                postings = spans.get(mark, ())
+                if work is not None:
+                    work["span postings"] += len(postings)
+                common.update(postings)
             pairs += [(-count, start, span) for span, count in common.items() if count > least]
         best, most = None, least
         for count, start, span in sorted(pairs):
@@ -268,7 +278,7 @@ def largest_shares(ours, theirs, reading, floor):
             other = bisect.bisect_right(first_span, span) - 1
             offset = (span - first_span[other]) * size
             their_marks = fingerprints(Sequence(theirs[other].tokens[offset:offset + 2 * size + reading.run - 1], None), reading)
-            found = closest_stretches(own[start:start + 2 * size], their_marks, size, most)
+            found = closest_stretches(own[start:start + 2 * size], their_marks, size, most, work)
             if found:
                 most = found[0]
                 best = (most / size, other, start + found[1], offset + found[2])
@@ -301,7 +311,8 @@ def lines(root, path, sequence, start, reading):
     return "%d-%d" % tuple(text.count("\n", 0, sequence.places[index]) + 1 for index in (start, last))
 
 
-def judge(root, mode):
+def judge(root, mode, work=None):
+    """Judge the files. An optional counter records input and comparison work."""
     ours = files_below(root, "Sources/")
     if mode == "changed":
         changed = changed_files(root)
@@ -311,13 +322,13 @@ def judge(root, mode):
     if not theirs:
         raise Failure("no file under ThirdParty/ to compare with")
     codes = {}
-    our_sequences = sequences(root, ours, codes)
-    their_sequences = sequences(root, theirs, codes) if ours else {}
+    our_sequences = sequences(root, ours, codes, work)
+    their_sequences = sequences(root, theirs, codes, work) if ours else {}
     found = []
     for reading in READINGS if ours else ():
         floor = LEAST_SHARE if mode == "shares" else reading.limit
         own, others = our_sequences[reading.name], their_sequences[reading.name]
-        for path, sequence, best in zip(ours, own, largest_shares(own, others, reading, floor)):
+        for path, sequence, best in zip(ours, own, largest_shares(own, others, reading, floor, work)):
             if best:
                 share, other, start, other_start = best
                 found.append((reading.name, -share, "thirdparty-similarity: %s:%s and %s:%s have %.0f%% of their %s in common (limit %.0f%%)" % (

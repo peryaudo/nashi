@@ -1,3 +1,2 @@
 # SPDX-License-Identifier: Apache-2.0
 # Command, test id, repair item id (tab-separated). See harness/check-signature.md.
-python3 harness/tests/test_thirdparty_similarity.py	test_every_file_of_sources_passes_in_time (__main__.TreeTest.test_every_file_of_sources_passes_in_time)	harness/flaky-test_thirdparty_similarity
