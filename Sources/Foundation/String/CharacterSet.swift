@@ -500,12 +500,15 @@ public struct CharacterSet: Sendable {
         let planeWidth = Self.planeBytes / 8
         let operandWords = operand.words
         let bmpWord: UInt64 = complement ? .max : 0
-        guard operandWords.prefix(planeWidth).allSatisfy({ $0 == bmpWord }),
-              operandWords.dropFirst(planeWidth).contains(where: { $0 != bmpWord }) else { return false }
         let bitmapOperand: Bool
         if case .bitmap = operand.representation { bitmapOperand = true } else { bitmapOperand = false }
+        guard bitmapOperand || operandWords.prefix(planeWidth).allSatisfy({ $0 == bmpWord }),
+              operandWords.dropFirst(planeWidth).contains(where: { $0 != bmpWord }) else { return false }
 
         var result = serializedWords
+        for word in 0..<planeWidth {
+            result[word] &= complement ? operandWords[word] : ~operandWords[word]
+        }
         for plane in UInt8(1)...16 {
             if hasMember(inPlane: plane) { storedPlanes |= UInt32(1) << plane }
             let start = Int(plane) * planeWidth
@@ -547,7 +550,28 @@ public struct CharacterSet: Sendable {
     private mutating func removeCrossPlaneRun(_ range: Range<Int>) -> Bool {
         guard !serializedDifferences.isEmpty, range.lowerBound > 0xFFFF,
               range.lowerBound >> 16 != (range.upperBound - 1) >> 16 else { return false }
-        for point in range where holds(UInt32(point)) { serializedDifferences.insert(point) }
+        var result = words
+        for plane in (range.lowerBound >> 16)...((range.upperBound - 1) >> 16) {
+            let base = plane << 16
+            let segment = max(range.lowerBound, base)..<min(range.upperBound, base + 0x10000)
+            if segment.count == 0x10000 {
+                let firstWord = base >> 6
+                let wordCount = Self.planeBytes / 8
+                result.replaceSubrange(firstWord..<(firstWord + wordCount),
+                                       with: repeatElement(0, count: wordCount))
+                serializedDifferences.subtract(segment)
+                storedPlanes |= UInt32(1) << plane
+            } else {
+                for point in segment {
+                    if holds(UInt32(point)) {
+                        serializedDifferences.insert(point)
+                    } else {
+                        serializedDifferences.remove(point)
+                    }
+                }
+            }
+        }
+        membership = .bitmap(result)
         bridgeCache = BridgeCache()
         return true
     }
