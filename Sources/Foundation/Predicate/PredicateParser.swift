@@ -420,7 +420,8 @@ internal final class PredicateParser {
             return NSExpression(body: .function(name, args[0], Array(args.dropFirst(2))))
         case "CAST":
             guard let args = expressionList(ending: ")"), args.count == 2 else { return nil }
-            if case let .constant(value) = args[0].body, case let .constant(name as String) = args[1].body {
+            if case let .constant(value as String) = args[0].body,
+               case let .constant(name as String) = args[1].body, name == "NSDate" {
                 return NSExpression(forConstantValue: predicateCast(value, to: name))
             }
             return NSExpression(body: .function("cast:to:", nil, args))

@@ -690,16 +690,25 @@ from the crashing run. Recorder conversion errors are probe errors.
 
 ## CAST oracle observations
 
-- P6 records the formatting of a string cast to NSDate. With a key path
-  as the source, the iOS oracle cast numeric 42 to the string `"42"`,
-  numeric string `"42.5"` to an NSNumber encoded as `d`, and numeric
-  42.5 to a date 42.5 seconds after the Foundation reference date.
-- CAST to NSNull and to an unknown class ended during evaluation as
-  recorded under “Ended the process”. The construction probes await
-  oracle records.
+- `format_expressions` records `nil` for a constant string cast to NSDate.
+  With a key path as the source, `evaluate_cast_nsstring` records the string
+  `"42"` from numeric 42, `evaluate_cast_nsnumber` records an NSNumber
+  encoded as `d` with string value `"42.5"` from that numeric string,
+  and `evaluate_cast_nsdate` records a date 42.5 seconds after the
+  Foundation reference date from numeric 42.5.
+- `evaluate_cast_nsnull` and `evaluate_cast_unknown_class` record both
+  operands in the constructed CAST expression. Evaluation ended in the
+  earlier oracle runs cited under “Ended the process”. The target traps
+  on evaluation for conversions outside the supported type pairs.
 
 ## Not probed
 
+- For CAST, record the format before evaluation and the result or
+  termination for constant `CAST(42, 'NSString')`, for key-path values
+  `"invalid"` and numeric 42 cast to NSNumber, and for numeric 42
+  cast to NSDecimalNumber.
+- For `NSExpression.expressionValue(with:context:)`, record the result
+  or termination of `a[%@]` on `["a": [7]]` with a string or NSNull index.
 - The block format probe was discarded after three disagreeing oracle runs.
   [CL] supplies the block format spelling used here.
 - The repaired inputs record valid calls, while the original process-ending inputs remain

@@ -299,7 +299,9 @@ open class NSExpression: NSObject, NSCopying, NSSecureCoding {
             case "LAST": return elements.last
             case "SIZE": return elements.count
             default:
-                guard let index, let number = evaluate(index) as? NSNumber else { return nil }
+                guard let index, let number = evaluate(index) as? NSNumber else {
+                    nashiUnimplemented("NSExpression.expressionValue(with:context:)")
+                }
                 let offset = Int(number.int64Value)
                 precondition(elements.indices.contains(offset), "Expression array index out of range")
                 return elements[offset]
@@ -352,6 +354,9 @@ open class NSExpression: NSObject, NSCopying, NSSecureCoding {
         case let .function(name, target, args):
             if let target {
                 return "FUNCTION(" + ([target.description, predicateConstantFormat(name)] + args.map(\.description)).joined(separator: ", ") + ")"
+            }
+            if name == "cast:to:" {
+                return "CAST(" + args.map(\.description).joined(separator: ", ") + ")"
             }
             if let (symbol, precedence) = predicateArithmetic[name], args.count == 2 {
                 let rightBinding = precedence + (symbol == "**" ? 0 : 1)

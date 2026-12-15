@@ -212,15 +212,18 @@ internal let predicateFunctions: [String: Int] = [
 ]
 
 internal func predicateCast(_ value: Any?, to name: String) -> Any? {
-    switch name {
-    case "NSDate":
-        guard let number = value as? NSNumber else { return nil }
+    switch (name, value) {
+    case ("NSDate", let number as NSNumber):
         return NSDate(timeIntervalSinceReferenceDate: number.doubleValue)
-    case "NSString": return value.map { String(describing: $0) }
-    case "NSNumber":
-        if let number = value as? NSNumber { return number }
-        return (value as? String).flatMap(Double.init).map { NSNumber(value: $0) }
-    default: return nil
+    case ("NSDate", is String):
+        return nil
+    case ("NSString", let number as NSNumber):
+        return number.stringValue
+    case ("NSNumber", let string as String):
+        if let number = Double(string) { return NSNumber(value: number) }
+        nashiUnimplemented("NSExpression.CAST")
+    default:
+        nashiUnimplemented("NSExpression.CAST")
     }
 }
 
