@@ -140,8 +140,9 @@ fails, it records `varying-hold-check-failed` once while the error persists.
 
 For a result blocked by failures also seen on main, the dispatcher
 replays the commands for those units in a detached main checkout. It
-tries a changed main tip on the next tick when no recheck is running
-and retries an unchanged tip after five minutes. A successful result
+tries a changed main tip when it has at least 10% free disk space,
+`tools/load` reports room, and no recheck is running. It retries an
+unchanged tip after five minutes under the same conditions. A successful result
 for the current tip releases the hold when every recorded unit clears
 the check. A missing or invalid replay result emits `main-recheck-failed`.
 The normal one-hour hold expiry still applies.

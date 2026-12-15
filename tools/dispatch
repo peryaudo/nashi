@@ -466,6 +466,14 @@ class Loop:
                     if hold["tip"] != tip or now >= hold["checked_at"] + MAIN_RECHECK_INTERVAL]
         if not eligible:
             return
+        try:
+            room = current_load()["room"]
+        except (OSError, ValueError) as error:
+            self.once("main-recheck-load", "main-recheck-load-failed", error=str(error)[-300:])
+            return
+        self.said.discard("main-recheck-load")
+        if not room:
+            return
         _, item = min(eligible)
         hold = holds[item]
         meta = dict(id=MAIN_RECHECK, flow=MAIN_RECHECK, item=item, hold_id=hold["id"], tip=tip)
@@ -1279,13 +1287,13 @@ class Loop:
             return
         self.said.discard("next-work")
         self.prune_holds(work)
-        self.start_main_recheck(found, tip)
         usage = shutil.disk_usage(ROOT)
         short = usage.free < usage.total / 10
         if short:
             self.once("disk", "disk-short", free_gib=round(usage.free / 2 ** 30, 1))
         else:
             self.said.discard("disk")
+            self.start_main_recheck(found, tip)
         enabled = not control.get("paused") and not short
         self.watch(found, work, enabled)
         self.start_monitor(found, time.time())

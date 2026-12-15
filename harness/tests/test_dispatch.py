@@ -3142,6 +3142,37 @@ if [ -n "$names" ]; then echo "conform: Foundation/Demo: summary; FAILED"; fi
         self.assertEqual(sorted(event.split(":", 1)[0] for event in starts),
                          ["start from Land", "start from Land", "start from Work"])
 
+    def test_main_recheck_waits_for_disk_space_and_load_room(self):
+        d = self.dispatcher
+        d.write_json(d.path("control.json"), {"paused": True})
+        loop = d.Loop()
+        now = time.time()
+        loop.memory["hold"][ITEM] = now + d.ORACLE_HOLD_S
+        hold = dict(id="held-item", units=[[self.command, f"{ITEM}/first"]],
+                    tip=self.tip, checked_at=now - d.MAIN_RECHECK_INTERVAL)
+        loop.memory["main_holds"][ITEM] = hold.copy()
+        with patch.object(d, "start") as start, patch.object(d, "current_load") as load, \
+                patch.object(d.shutil, "disk_usage") as disk_usage:
+            disk_usage.return_value = Mock(total=100, free=9)
+            loop.tick()
+            start.assert_not_called()
+            load.assert_not_called()
+            self.assertEqual(loop.memory["main_holds"][ITEM], hold)
+
+            disk_usage.return_value = Mock(total=100, free=10)
+            load.return_value = {"room": False}
+            loop.tick()
+            load.assert_called_once_with()
+            start.assert_not_called()
+            self.assertEqual(loop.memory["main_holds"][ITEM], hold)
+
+            load.return_value = {"room": True}
+            loop.tick()
+            start.assert_called_once()
+            slug, meta, _ = start.call_args.args
+            self.assertEqual((slug, meta["item"]), (d.MAIN_RECHECK, ITEM))
+            self.assertEqual(loop.memory["hold"][ITEM], now + d.ORACLE_HOLD_S)
+
     def test_main_hold_releases_only_after_all_its_units_pass(self):
         d = self.dispatcher
         result = self.run_reports([self.report(["first", "second"])], "first second", "first second")
