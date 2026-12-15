@@ -703,14 +703,21 @@ from the crashing run. Recorder conversion errors are probe errors.
   earlier oracle runs cited under “Ended the process”. The target traps
   on evaluation for conversions outside the supported type pairs.
 
+## Awaiting oracle results
+
+- CAST probes record the expression description before evaluation and
+  distinguish nil, string, and numeric results, including NSDecimalNumber.
+  They cover a numeric literal cast to NSString, an invalid string and a
+  numeric key-path value cast to NSNumber, and a numeric key-path value
+  cast to NSDecimalNumber.
+- Indexing probes distinguish nil, NSNull and an array element when the
+  index is a numeric string or NSNull.
+- The holdout covers casting a numeric literal to NSString, casting a
+  numeric key-path value to NSNumber, and indexing an array with a numeric
+  string, using different inputs from the public probes.
+
 ## Not probed
 
-- For CAST, record the format before evaluation and the result or
-  termination for constant `CAST(42, 'NSString')`, for key-path values
-  `"invalid"` and numeric 42 cast to NSNumber, and for numeric 42
-  cast to NSDecimalNumber.
-- For `NSExpression.expressionValue(with:context:)`, record the result
-  or termination of `a[%@]` on `["a": [7]]` with a string or NSNull index.
 - The block format probe was discarded after three disagreeing oracle runs.
   [CL] supplies the block format spelling used here.
 - The repaired inputs record valid calls, while the original process-ending inputs remain
