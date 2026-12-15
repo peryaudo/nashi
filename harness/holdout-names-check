@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""harness/holdout-names-check [--tree]: which files name a holdout probe (PROMPT.md §7.4).
+"""harness/holdout-names-check [--tree | --collision-counts]: which files name a holdout probe (PROMPT.md §7.4).
 
 A lint of `make check`: fails when a line the change adds to a file outside conformance/holdout/
 and conformance/goldens/_holdout/ names a holdout probe, by the definition of
@@ -20,7 +20,14 @@ ignored) outside the two directories, prints `<count of such lines> <path>: <are
 with such a line and then the number of files read (the count of every other one is 0), writes
 conformance/holdout/.holdout-names-tree.txt, and exits 0, or 2 as above.
 
-Each run removes the file an earlier run of its mode left, so one that is there is the last run's.
+--collision-counts prints one row per holdout area, '<Module>/<Area> <count>'. It counts distinct
+holdout-only names matched in the area's public memo, public probe contents or module source
+contents. Zero counts are included. It writes no report and exits 0 even with collisions.
+
+The commit-msg hook uses --check-new in a probe-author session to check added probe names
+against those same texts in the candidate git index. Existing names are grandfathered.
+
+Each report-writing run removes the file an earlier run of its mode left, so one that is there is the last run's.
 """
 import ast
 import os
@@ -29,7 +36,7 @@ import stat
 import subprocess
 import sys
 
-from holdout_names import HOLDOUT, HoldoutNames, fail
+from holdout_names import HOLDOUT, PUBLIC, HoldoutNames, ProbeNameMatcher, fail
 
 SEALED = [HOLDOUT, os.path.join("conformance", "goldens", "_holdout")]
 PATHSPECS = ["--", "."] + [":(top,exclude,literal)" + path for path in SEALED]
@@ -37,8 +44,8 @@ HUNK = re.compile(rb"@@ -\d+(?:,(\d+))? \+(\d+)(?:,(\d+))? @@")
 HEADERS = (b"diff --git ", b"index ", b"old mode ", b"new mode ", b"new file mode ", b"deleted file mode ", b"--- ")
 
 
-def git(top, command, *args):
-    ran = subprocess.run(["git", "-C", top, "-c", "core.quotePath=true", command, *args], stdin=subprocess.DEVNULL, capture_output=True)
+def git(top, command, *args, input_data=b''):
+    ran = subprocess.run(["git", "-C", top, "-c", "core.quotePath=true", command, *args], input=input_data, capture_output=True)
     if ran.returncode != 0:
         fail("git %s ended with status %d" % (command, ran.returncode))
     return ran.stdout
@@ -55,7 +62,7 @@ def shown(names, path):
     return path if path.isascii() and path.isprintable() else ascii(path)
 
 
-def lines_of(names, top, path):
+def lines_of(names, top, path, *, private=False):
     """[(number, line)] of a file of the working tree; none of a tracked file that was deleted."""
     full = os.path.join(top, path)
     try:
@@ -66,11 +73,12 @@ def lines_of(names, top, path):
             with open(full, "rb") as f:
                 data = f.read()
         else:
-            fail("neither a regular file nor a symbolic link: %s" % shown(names, path))
+            fail("neither a regular file nor a symbolic link: %s" %
+                 ("public collision text" if private else shown(names, path)))
     except (FileNotFoundError, NotADirectoryError):
         return []
     except OSError as error:
-        fail("cannot read %s: %s" % (shown(names, path), error.strerror))
+        fail("cannot read %s: %s" % ("public collision text" if private else shown(names, path), error.strerror))
     return list(enumerate(data.split(b"\n"), 1))
 
 
@@ -128,14 +136,100 @@ def holding(names, lines):
     return [(number, named) for number, named in read if named]
 
 
+def collision_paths(area):
+    module = area.split("/")[0]
+    return (f"docs/spec/{area}.md", f"{PUBLIC}/{area}/", f"Sources/{module}/")
+
+
+def collision_matches(matcher, texts):
+    return {name for data in texts for _, name in matcher.matches(data.decode("utf-8", "replace"))}
+
+
+def count_collisions(top, names):
+    candidates = {}
+    for name, areas in names.names.items():
+        for area in areas:
+            candidates.setdefault(area, set()).add(name)
+
+    matcher = ProbeNameMatcher(names.names)
+    cache, rows = {}, []
+    for area in sorted(names.areas.values()):
+        matched = set()
+        for pathspec in collision_paths(area):
+            if pathspec not in cache:
+                listed = git(top, "ls-files", "-z", "--cached", "--others", "--exclude-standard",
+                             "--", ":(top,literal)" + pathspec)
+                paths = sorted(set(listed.split(b"\0")) - {b""})
+                texts = (b"\n".join(line for _, line in lines_of(None, top, os.fsdecode(path), private=True))
+                         for path in paths)
+                cache[pathspec] = collision_matches(matcher, texts)
+            matched.update(cache[pathspec])
+        rows.append(f"{area} {len(matched & candidates.get(area, set()))}")
+    for row in rows:
+        print(row)
+    return 0
+
+
+def index_texts(top, specs):
+    entries = git(top, "ls-files", "--stage", "-z", "--", *(":(top,literal)" + path for path in specs))
+    objects = []
+    for entry in entries.split(b"\0")[:-1]:
+        mode, oid, stage = entry.split(b"\t", 1)[0].split()
+        if stage != b"0" or mode not in (b"100644", b"100755", b"120000"):
+            fail("public collision texts must be resolved regular files or symbolic links")
+        objects.append(oid)
+    if not objects:
+        return
+    data = git(top, "cat-file", "--batch", input_data=b"\n".join(objects) + b"\n")
+    offset = 0
+    for oid in objects:
+        end = data.find(b"\n", offset)
+        header = data[offset:end].split()
+        if len(header) != 3 or header[:2] != [oid, b"blob"] or not header[2].isdigit():
+            fail("git cat-file returned an invalid public collision text")
+        offset = end + 1
+        end = offset + int(header[2])
+        if data[end:end + 1] != b"\n":
+            fail("git cat-file returned a truncated public collision text")
+        yield data[offset:end]
+        offset = end + 1
+    if offset != len(data):
+        fail("git cat-file returned unexpected public collision texts")
+
+
+def check_new(top):
+    if os.environ.get("NASHI_AGENT_SESSION") != "1" or os.environ.get("NASHI_ROLE") != "probe-author":
+        fail("the new probe check is for the probe author's commit only")
+    added = git(top, "diff", "--cached", "--diff-filter=A", "--no-renames", "--name-only", "-z", "--", HOLDOUT)
+    candidates = {}
+    for path in added.split(b"\0")[:-1]:
+        parts = os.fsdecode(path).split("/")
+        if len(parts) == 5 and parts[-1].lower().endswith(".swift"):
+            area = "/".join(parts[2:4])
+            name = parts[-1][:-len(".swift")]
+            candidates.setdefault(area, {}).setdefault(name.lower(), set()).add(name)
+    refused = False
+    for area, names in sorted(candidates.items()):
+        for name in sorted(collision_matches(ProbeNameMatcher(names), index_texts(top, collision_paths(area)))):
+            for spelling in sorted(names[name]):
+                print(f"holdout-names-check: {area}: rename {ascii(spelling)}. Its name occurs in public text.",
+                      file=sys.stderr)
+            refused = True
+    return int(refused)
+
+
 def main(argv):
-    if argv not in ([], ["--tree"]):
-        fail("usage: harness/holdout-names-check [--tree]")
+    if argv not in ([], ["--tree"], ["--collision-counts"], ["--check-new"]):
+        fail("usage: harness/holdout-names-check [--tree | --collision-counts]")
     top = subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True)
     if top.returncode != 0:
         fail("not in a worktree")
     top = os.fsdecode(top.stdout.removesuffix(b"\n"))
+    if argv == ["--check-new"]:
+        return check_new(top)
     names = HoldoutNames(top)
+    if argv == ["--collision-counts"]:
+        return count_collisions(top, names)
     report = os.path.join(HOLDOUT, ".holdout-names-tree.txt" if argv else ".holdout-names-change.txt")
     if os.path.lexists(os.path.join(top, report)):
         os.remove(os.path.join(top, report))

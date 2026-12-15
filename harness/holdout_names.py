@@ -63,9 +63,7 @@ class HoldoutNames:
         holdout, public = probe_names(top, HOLDOUT), probe_names(top, PUBLIC)
         self.areas = {area.lower(): area for areas in holdout.values() for area in areas}
         self.names = {name: areas for name, areas in holdout.items() if name not in public}
-        # A name that is no identifier is not one token of a text, so it has a pattern of its own.
-        self.patterns = {name: re.compile(r"(?<![A-Za-z0-9_])%s(?![A-Za-z0-9_])" % re.escape(name), re.I)
-                         for name in self.names if not IDENTIFIER.fullmatch(name)}
+        self.matcher = ProbeNameMatcher(self.names)
 
     def safe(self, text):
         """The public representation of one field in check-signature.md, version 1."""
@@ -78,10 +76,24 @@ class HoldoutNames:
         for match in QUOTED_PATH.finditer(text):
             area = self.areas.get("/".join(match.group().split("/")[-3:-1]).lower())
             found[match.group()] = {area} if area else set()
+        found.update((word, self.names[name]) for word, name in self.matcher.matches(text))
+        return found
+
+
+class ProbeNameMatcher:
+    """The flow's case-insensitive matching of probe names in text."""
+
+    def __init__(self, names):
+        self.names = set(names)
+        # A name that is no identifier is not one token of a text, so it has a pattern of its own.
+        self.patterns = {name: re.compile(r"(?<![A-Za-z0-9_])%s(?![A-Za-z0-9_])" % re.escape(name), re.I)
+                         for name in self.names if not IDENTIFIER.fullmatch(name)}
+
+    def matches(self, text):
+        """Yield each matched spelling and its normalized probe name."""
         for token in set(IDENTIFIER.findall(text)):
             if token.lower() in self.names:
-                found[token] = self.names[token.lower()]
+                yield token, token.lower()
         for name, pattern in self.patterns.items():
             if pattern.search(text):
-                found[name] = self.names[name]
-        return found
+                yield name, name

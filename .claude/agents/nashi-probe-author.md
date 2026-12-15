@@ -33,6 +33,7 @@ Explain the known gap in your answer and the memo. When a setup module has a sub
 Your task is at the end of the first message, which ends with the line `ITEM: <id>`. The item's worktree is `.worktrees/<slug>` under the repository root (`<slug>` is the id with `/` replaced by `_`); `cd` into it first and read, write and commit only there. Commit your own files by explicit path before you end; never leave the worktree dirty.
 
 Rules:
+- Give each holdout probe a name of several words joined by underscores. The name must be distinct from every member name, keyword and word of the area’s API.
 - Name the function `probe_` + path with `/` replaced by `_` (R18).
 - One probe checks exactly one behavior and finishes within one second (R19).
 - No dependence on the current time, random numbers, the network, locale or time-zone defaults, or absolute paths; set locale and time zone explicitly (R20).

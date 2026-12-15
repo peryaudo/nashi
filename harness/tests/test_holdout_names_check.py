@@ -104,6 +104,100 @@ class Case(unittest.TestCase):
         self.assertIn(words, ran.stderr)
 
 
+class CollisionTest(Case):
+    def test_counts_only_distinct_private_names_in_each_areas_public_texts(self):
+        for path, content in (
+            ("docs/spec/Foundation/NSSet.md", f"{SECRET.upper()} and {TWIN}"),
+            (f"{PUBLIC}/Foundation/NSSet/example.swift", f"{SECRET} and {OTHER}"),
+            ("Sources/Foundation/Nested/File.swift", f"{SECRET} and prefix_{OTHER}"),
+            ("Sources/Elsewhere/File.swift", OTHER),
+        ):
+            self.write(path, content)
+            self.git("add", "--", path)
+            result = self.run_check("--collision-counts")
+            self.assertEqual((result.returncode, result.stdout, result.stderr),
+                             (0, "Foundation/NSArray 0\nFoundation/NSSet 1\n", ""))
+        self.assertFalse(self.there(CHANGE))
+        self.assertFalse(self.there(TREE))
+
+    def test_counts_names_in_each_kind_of_public_text(self):
+        for path in ("docs/spec/Foundation/NSSet.md", f"{PUBLIC}/Foundation/NSSet/example.swift",
+                     "Sources/Foundation/File.swift"):
+            with self.subTest(path=path):
+                self.write(path, SECRET.upper())
+                result = self.run_check("--collision-counts")
+                self.assertEqual((result.returncode, result.stdout, result.stderr),
+                                 (0, "Foundation/NSArray 0\nFoundation/NSSet 1\n", ""))
+                os.unlink(os.path.join(self.wt, path))
+
+    def test_count_checks_symlink_text_and_refuses_nonfiles_without_a_path(self):
+        path = "Sources/Foundation/Fixture.swift"
+        self.write(path, "")
+        self.git("add", "--", path)
+        full_path = os.path.join(self.wt, path)
+        os.unlink(full_path)
+        os.symlink(SECRET, full_path)
+        result = self.run_check("--collision-counts")
+        self.assertEqual((result.returncode, result.stdout, result.stderr),
+                         (0, "Foundation/NSArray 0\nFoundation/NSSet 1\n", ""))
+        os.unlink(full_path)
+        for make in (os.mkfifo, os.mkdir):
+            make(full_path)
+            self.assert_refused("neither a regular file nor a symbolic link: public collision text",
+                                "--collision-counts")
+            if os.path.isdir(full_path):
+                os.rmdir(full_path)
+            else:
+                os.unlink(full_path)
+
+    def test_probe_author_commit_refuses_a_new_collision_and_allows_existing_names(self):
+        for path in ("holdout-names-check", "holdout_names.py", "git-hooks/commit-msg"):
+            target = os.path.join(self.wt, "harness", path)
+            os.makedirs(os.path.dirname(target), exist_ok=True)
+            shutil.copy2(os.path.join(HARNESS, path), target)
+        memo = "docs/spec/Foundation/NSSet.md"
+        colliding, distinct = "scratch_added_match", "scratch_added_distinct"
+        self.write(memo, colliding.upper())
+        self.git("add", "--", memo)
+        self.git("commit", "-qm", "Add public text", "--", memo)
+        self.git("config", "core.hooksPath", "harness/git-hooks")
+        self.assert_refused("for the probe author's commit only", "--check-new")
+
+        def attempt(name):
+            path = quoted("Foundation", "NSSet", name + ".swift")
+            self.write(path, "// changed probe\n")
+            self.git("add", "--", path)
+            env = dict(os.environ, NASHI_AGENT_SESSION="1", NASHI_ROLE="probe-author")
+            return subprocess.run(
+                ["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid", "commit", "-qm",
+                 "[M4][Foundation] Exercise name checks\n\nCheck a scratch probe.", "--", path],
+                cwd=self.wt, env=env, capture_output=True, text=True, timeout=60)
+
+        # Editing a public file without committing it cannot hide the collision.
+        self.write(memo, "uncommitted edit")
+        before = self.git("rev-parse", "HEAD")
+        refused = attempt(colliding)
+        self.assertEqual((refused.returncode, refused.stdout, refused.stderr),
+                         (1, "", f"holdout-names-check: Foundation/NSSet: rename {colliding!r}. "
+                                 "Its name occurs in public text.\n"))
+        self.assertEqual(self.git("rev-parse", "HEAD"), before)
+        self.git("restore", "--staged", "--", quoted("Foundation", "NSSet", colliding + ".swift"))
+        result = attempt(distinct)
+        self.assertEqual((result.returncode, result.stdout, result.stderr), (0, "", ""))
+        self.write(memo, colliding.upper())
+        counts = self.run_check("--collision-counts")
+        self.assertEqual((counts.returncode, counts.stdout, counts.stderr),
+                         (0, "Foundation/NSArray 0\nFoundation/NSSet 1\n", ""))
+        for name in (colliding, distinct):
+            self.assertNotIn(name, (counts.stdout + counts.stderr).lower())
+
+        self.write(memo, f"{colliding.upper()} and {SECRET}")
+        self.git("add", "--", memo)
+        self.git("commit", "-qm", "[M4][Foundation] Edit public text\n\nExercise an existing name.", "--", memo)
+        result = attempt(SECRET)
+        self.assertEqual((result.returncode, result.stdout, result.stderr), (0, "", ""))
+
+
 class TheChangeTest(Case):
     def test_a_committed_an_uncommitted_and_an_untracked_line_are_read(self):
         self.assert_passes(0)
