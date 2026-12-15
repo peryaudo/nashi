@@ -91,9 +91,8 @@ contains the answer directly. Each step record has a one-based
 `session_step` for its role and session. A fresh session starts at 1.
 Continuations after a running command are part of the same step.
 
-The Claude planner and harness monitor keep their last successful session ids
-in the ignored `harness/state/planner-session` and
-`harness/state/harness-monitor-session` files, respectively. Each invocation uses `claude -p`
+The Claude planner keeps its last successful session ID in the ignored
+`harness/state/planner-session` file. Each invocation uses `claude -p`
 with the usual flags, adds `--resume <id>` when there is a saved id, and
 sends the new task on stdin. If Claude refuses the id, returns a result
 from a different session, or exhausts the session's context, even after
@@ -103,9 +102,9 @@ before the fresh attempt. An answer without a valid session id fails the
 step. An answer with a valid id saves it atomically.
 Usage limits, other API errors, the cap and signals leave the saved id
 in place. If the fresh attempt hits a usage limit, the runner waits and
-returns 75 so the caller can retry. Each role reads and writes only its own session file.
+returns 75 so the caller can retry.
 
-The planner and harness monitor records in `steps.jsonl` include `session_mode` with value
+The planner records in `steps.jsonl` include `session_mode` with value
 `resumed` or `fresh`. A fallback also records `fresh_reason`.
 `harness/agent-run --show planner` prints the initial command it would
 run, including any `--resume` argument, without launching Claude.

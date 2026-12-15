@@ -87,12 +87,6 @@ FABLE_PROGRAMS = {"make", "swiftc", "check-suites", "tools/build", "tools/confor
                   "harness/oracle-request", "harness/land", "harness/long-run"}
 LONG_RUN_ROLES = {"implementer", "probe-author"}
 MAX_TIMEOUT_MS = 240000
-HARNESS_MONITOR = "harness-monitor"
-MONITOR_NOTES = "NOTES_FOR_HUMAN.md"
-MONITOR_MESSAGE = ("the harness monitor may only read, submit a sourced planner request, "
-                   "and append and commit NOTES_FOR_HUMAN.md in the root checkout (ADR-0204).")
-# Quoted shell literals, including a double-quoted apostrophe between single-quoted fragments.
-MONITOR_LITERAL = r"""(?:'[^']*'|"[^"\x24\x60\\]*")+"""
 # Files the planner may write in the root checkout.
 PLANNER = "planner"
 PLANNER_WRITES = {"BACKLOG.md", "DECISIONS.md", "PROMPT.md", "CLAUDE.md"}
@@ -1325,93 +1319,6 @@ def check_read(event, role, path, recursive):
                  "so the holdout is not read (PROMPT.md §7.4).")
 
 
-# Only horizontal whitespace separates words. Unquoted shell syntax has no place in a word.
-MONITOR_WORD = r"(?:[a-zA-Z0-9_./:+,=@%-]|'[^']*'|\"[^\"\x24\x60\\]*\")+"
-MONITOR_READ = re.compile(r"(ls|grep|rg)(?:[ \t]+" + MONITOR_WORD + r")+")
-
-MONITOR_LS_FLAGS = ("-a", "-A", "-l", "-al", "-la", "-d", "-ld", "-1", "-h", "-lh", "-t", "-lt")
-MONITOR_SEARCH_FLAGS = {"grep": "FniwlcrE", "rg": "Fniwlc"}
-MONITOR_RG_LONG_FLAGS = ("--fixed-strings", "--line-number")
-
-
-def monitor_read_help(prog):
-    if prog == "ls":
-        return ("Use ls [options] [--] PATH... with literal paths and these options before the paths: "
-                + ", ".join(MONITOR_LS_FLAGS) + ".")
-    extra = (" rg also accepts -E ENCODING and " + ", ".join(MONITOR_RG_LONG_FLAGS) + "."
-             if prog == "rg" else "")
-    return (f"Use {prog} [options] PATTERN PATH... or {prog} [options] -e PATTERN PATH... "
-            f"with explicit literal paths. Combine short switches from {MONITOR_SEARCH_FLAGS[prog]}, "
-            "use -A, -B or -C with a joined or separate nonnegative decimal count, and repeat -e as needed. "
-            + ("With POSIXLY_CORRECT set, put grep options before operands."
-               if prog == "grep" and "POSIXLY_CORRECT" in os.environ
-               else "Options may follow operands before --.") + extra)
-
-
-def monitor_search_paths(prog, words, refusal):
-    operands = []
-    explicit_pattern = False
-    recursive = prog == "rg"
-    posix_order = prog == "grep" and "POSIXLY_CORRECT" in os.environ
-    words = iter(words)
-    for word in words:
-        if word == "--":
-            operands.extend(words)
-            break
-        if word.startswith("--"):
-            if prog != "rg" or word not in MONITOR_RG_LONG_FLAGS:
-                deny(refusal)
-        elif word.startswith("-") and word != "-":
-            for index, letter in enumerate(word[1:], start=2):
-                if letter in MONITOR_SEARCH_FLAGS[prog]:
-                    recursive |= letter == "r"
-                    continue
-                if letter not in ("ABCeE" if prog == "rg" else "ABCe"):
-                    deny(refusal)
-                # An option with a value consumes the rest of the cluster or the next word.
-                value = word[index:] or next(words, None)
-                if value is None or (letter in "ABC" and not re.fullmatch(r"[0-9]+", value)):
-                    deny(refusal)
-                explicit_pattern |= letter == "e"
-                break
-        else:
-            operands.append(word)
-            if posix_order:
-                operands.extend(words)
-                break
-    return (operands if explicit_pattern else operands[1:]), recursive
-
-
-def check_monitor_read(event, raw):
-    prog, *words = shlex.split(raw)
-    help_text = monitor_read_help(prog)
-    refusal = MONITOR_MESSAGE + " " + help_text
-    if prog == "ls":
-        options = iter(words)
-        for word in options:
-            if word == "--":
-                paths = list(options)
-                break
-            if not word.startswith("-"):
-                paths = [word, *options]
-                break
-            if word not in MONITOR_LS_FLAGS:
-                deny(refusal)
-        else:
-            paths = []
-        recursive = False
-    else:
-        paths, recursive = monitor_search_paths(prog, words, refusal)
-    if not paths or any(not path or path.startswith("-") for path in paths):
-        deny(refusal)
-    try:
-        for path in paths:
-            check_read(event, HARNESS_MONITOR, path, recursive)
-            check_read(event, HARNESS_MONITOR, os.path.realpath(os.path.join(ROOT, path)), recursive)
-    except Rejection as error:
-        deny(f"{error} {help_text}", journal_message=error.journal_message)
-
-
 def command_names_holdout(command, cwd):
     if HOLDOUT_WORD.search(command):
         return True
@@ -1509,8 +1416,7 @@ def record_rejection(event, role, message):
         inp = event.get("tool_input")
         command = inp.get("command") if tool == "Bash" and isinstance(inp, dict) else None
         # A command can name a probe without naming its path.
-        command_roles = {"implementer", HARNESS_MONITOR}
-        full_command = role in command_roles and os.environ.get("NASHI_ROLE") in command_roles
+        full_command = role == os.environ.get("NASHI_ROLE") == "implementer"
         if full_command and "§7.4" not in message and "holdout" not in message.casefold():
             cwd = event.get("cwd")
             cwd = cwd if isinstance(cwd, str) and cwd else ROOT
@@ -1519,41 +1425,9 @@ def record_rejection(event, role, message):
         if not full_command:
             fields["command_shape"] = command_shape(command, tool)
         state = os.environ.get("NASHI_STATE_DIR") or os.path.join(ROOT, "harness", "state")
-        name = "monitor-hook-rejection" if role == HARNESS_MONITOR else "worker-hook-rejection"
-        append_event(os.path.join(state, "dispatch"), name, **fields)
+        append_event(os.path.join(state, "dispatch"), "worker-hook-rejection", **fields)
     except Exception as error:
         sys.stderr.write(f"pretool: cannot record hook rejection ({type(error).__name__})\n")
-
-
-def check_monitor_bash(event):
-    inp = event.get("tool_input") or {}
-    raw = (inp.get("command") or "").strip()
-    program = re.match(r"(ls|grep|rg)(?=$|[\s;|&<>])", raw)
-    refusal = MONITOR_MESSAGE
-    if program:
-        refusal += " " + monitor_read_help(program[1])
-    timeout = inp.get("timeout")
-    if inp.get("run_in_background") or (isinstance(timeout, (int, float)) and timeout > MAX_TIMEOUT_MS):
-        deny(refusal)
-    if os.path.realpath(event.get("cwd") or ROOT) != ROOT or not os.path.isdir(os.path.join(ROOT, ".git")):
-        deny(refusal)
-    if raw in {"tools/dispatch status", "tools/dispatch status --json"}:
-        return
-    if re.fullmatch(r"tools/dispatch events(?: -n [0-9]+)?", raw):
-        return
-    if MONITOR_READ.fullmatch(raw):
-        check_monitor_read(event, raw)
-        return
-    if re.fullmatch(r"tools/dispatch plan --from harness-monitor " + MONITOR_LITERAL, raw):
-        return
-    if re.fullmatch(r"harness/commit-main --append-note " + MONITOR_LITERAL + r" -m " + MONITOR_LITERAL, raw):
-        try:
-            info = os.lstat(os.path.join(ROOT, MONITOR_NOTES))
-        except FileNotFoundError:
-            deny(MONITOR_MESSAGE)
-        if stat.S_ISREG(info.st_mode) and info.st_nlink == 1:
-            return
-    deny(refusal)
 
 
 def main():
@@ -1567,7 +1441,7 @@ def main():
         except ValueError:
             deny("hook input was not valid JSON; failing closed.")
         event = payload
-        caller = HARNESS_MONITOR if role == HARNESS_MONITOR else role_of(event)
+        caller = role_of(event)
         role = caller or role
         check_tool(event, caller)
     except Rejection as error:
@@ -1589,12 +1463,6 @@ def main():
 def check_tool(event, role):
     tool = event.get("tool_name") or ""
     inp = event.get("tool_input") or {}
-    if role == HARNESS_MONITOR:
-        if tool == "Bash":
-            check_monitor_bash(event)
-            sys.exit(0)
-        if tool not in {"Read", "Grep", "Glob", "StructuredOutput"}:
-            deny(MONITOR_MESSAGE)
     if "NASHI_REBASE_PATHS" in os.environ and tool not in {
         "Bash", "Read", "Edit", "Write", "MultiEdit", "NotebookEdit", "StructuredOutput",
     }:

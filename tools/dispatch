@@ -16,7 +16,6 @@ If compilation fails it reports the edit once and keeps running until the next c
   tools/dispatch cancel <id>      stop the item's run, park its branch, and hold the item
   tools/dispatch release <id>     let a held item be started again
   tools/dispatch plan <request>   hand the planner the human's request at the next tick
-  tools/dispatch plan --from harness-monitor <request>   hand the planner a sourced monitor request
   tools/dispatch events [-n N]    the last N events (default 20), one JSON line each
 
 A tick (every NASHI_DISPATCH_TICK_S seconds, default 20):
@@ -56,8 +55,6 @@ A tick (every NASHI_DISPATCH_TICK_S seconds, default 20):
     When starved with room for 30 minutes, ask the planner to refill from the milestone.
     Unchanged backlog after an underfilled run doubles the wait. Any backlog change resets it.
     The planner-started event records the cause, and status shows the planner schedules.
- 5. Run the harness monitor on new alarms, more often after harness landings, and otherwise
-    only when a run has ended. It continues its own session independently of the planner.
 
 State, under harness/state/ (not in git): dispatch/{pid, control.json, memory.json, inbox.jsonl,
 events.jsonl, daemon.log} and runs/<slug>/ of each run (harness/run-flow), moved to history/ once
@@ -65,7 +62,6 @@ recorded.
 """
 import fcntl
 import hashlib
-import io
 import json
 import math
 import os
@@ -79,7 +75,7 @@ import tempfile
 import time
 import uuid
 from collections import defaultdict, deque
-from contextlib import contextmanager, nullcontext, redirect_stdout
+from contextlib import contextmanager, nullcontext
 from pathlib import Path
 
 sys.dont_write_bytecode = True
@@ -116,7 +112,6 @@ except ValueError:
     sys.exit("dispatch: NASHI_DISPATCH_PLANNER_REVIEW_S must be a finite, positive number")
 HISTORY_KEPT = 100
 PLANNER = "_planner"
-MONITOR = "_harness_monitor"
 NIGHTLY = "nightly"
 CONFIRM = "varying-confirm"
 CONFIRM_INTERVAL_NS = 6 * 3600 * 10**9
@@ -125,43 +120,6 @@ NIGHTLY_HOLD_S, NIGHTLY_FAILURE_LIMIT = 3600, 3
 FOREVER = 1e18
 SLICE = "nashi.slice"  # Same aggregate ceiling as builds and tests (harness/limited).
 STOP_SIGNALS = (signal.SIGTERM, signal.SIGINT)
-
-
-def monitor_period(setting, default):
-    name = f"NASHI_DISPATCH_MONITOR_{setting}_S"
-    try:
-        seconds = float(os.environ.get(name, default))
-        if math.isfinite(seconds) and seconds > 0:
-            return seconds
-    except ValueError:
-        pass
-    sys.exit(f"dispatch: {name} must be a finite, positive number")
-
-
-MONITOR_DENSE_S = monitor_period("DENSE", 20 * 60)
-MONITOR_WINDOW_S = monitor_period("WINDOW", 3 * 3600)
-MONITOR_SPARSE_S = monitor_period("SPARSE", 4 * 3600)
-MONITOR_RETRY_S = 5 * 60
-
-
-def monitor_next(state, now, in_flight=None):
-    active = in_flight or {}
-    retry = state.get("retry_at", 0) if not active else 0
-    if state.get("alarms", {}).keys() - active.get("alarm_ids", []):
-        return {"at": max(now, retry), "cause": "alarm"}
-    if retry:
-        return {"at": max(now, retry), "cause": "retry"}
-    last = state.get("last", {}).get("at", state.get("baseline", now))
-    if landing := state.get("landing"):
-        end = landing["at"] + MONITOR_WINDOW_S
-        due = max(last, landing["window_started"]) + MONITOR_DENSE_S
-        if now < end and due < end:
-            return {"at": max(now, due), "cause": "harness-landing"}
-    else:
-        end = now
-    if len(state.get("runs", [])) > active.get("run_count", 0):
-        return {"at": max(now, end, last + MONITOR_SPARSE_S), "cause": "run-ended"}
-    return None
 
 
 def path(*parts):
@@ -312,7 +270,6 @@ class Loop:
         self.memory = read_json(path("memory.json"), {})
         for key in ("fails", "hold", "varying_holds", "main_holds", "confirm_started", "confirm_seen", "confirm_repairs"):
             self.memory.setdefault(key, {})
-        self.monitor = self.memory.setdefault("monitor", {"baseline": time.time()})
         self.said = set()
         self.watch_events = dispatch_watch.EventReader()
         self.watch_tip = None
@@ -352,8 +309,6 @@ class Loop:
         if parked.returncode:
             raise ValueError(f"harness/item park exited {parked.returncode}: {parked.stderr.strip()}")
         if run:
-            self.monitor.setdefault("runs", []).append(
-                {"at": time.time(), "item": item, "flow": run["meta"]["flow"], "status": "cancelled"})
             retire(run)
         if planner:
             self.release(item)
@@ -434,7 +389,6 @@ class Loop:
                     retry.add(slug)
                 else:
                     self.said.discard(("planner-cancel", slug))
-                    self.monitor.get("observed", {}).pop(slug, None)
                     self.save()
                     del found[slug]
         return retry
@@ -586,19 +540,6 @@ class Loop:
 
     def record(self, slug, run):
         meta, result = run["meta"], run["result"]
-        if slug == MONITOR:
-            error_text = None
-            try:
-                with regular_file(os.path.join(run["dir"], "exit"), "r") as report:
-                    code = json.load(report)
-                if type(code) is not int or not 0 <= code <= 255:
-                    raise ValueError("expected an integer monitor exit code from 0 through 255")
-            except (OSError, ValueError) as error:
-                code, error_text = None, str(error)
-            self.finish_monitor_pass(meta, code)
-            details = {"error": error_text} if error_text is not None else {}
-            event("harness-monitor-ended", ok=code == 0, exit_code=code, **details)
-            return True
         if meta.get("flow") == PLANNER:
             ok = meta.get("exit_file") and read_json(os.path.join(run["dir"], "exit"), 1) == 0
             with open(os.path.join(run["dir"], "out"), errors="replace") as f:
@@ -956,7 +897,6 @@ class Loop:
         for alarm_id, delivery in list(pending.items()):
             alarm = delivery["alarm"]
             if not current(alarm, latest_evidence(alarm)):
-                self.monitor.get("alarms", {}).pop(alarm_id, None)
                 del pending[alarm_id]
         pending_keys = {alarm_key(entry["alarm"]) for entry in pending.values()}
         candidates = defaultdict(list)
@@ -991,9 +931,6 @@ class Loop:
             if row is None:
                 row = event("dispatcher-alarm", alarm_id=alarm_id, alarm=delivery["alarm"])
             delivery["event"] = row
-            if not delivery.get("monitor_queued"):
-                self.monitor.setdefault("alarms", {})[alarm_id] = row
-                delivery["monitor_queued"] = True
             self.save()
             request = f"Investigate this dispatcher alarm: {json.dumps(row, sort_keys=True)}"
             add_inbox({"source": "dispatcher-alarm", "alarm_id": alarm_id,
@@ -1002,96 +939,6 @@ class Loop:
             delivered[alarm_key(delivery["alarm"])] = now
             del pending[alarm_id]
             self.save()
-
-    def observe_monitor_runs(self, found, now):
-        recorded = self.monitor.get("observed", {})
-        observed = {}
-        for slug, run in found.items():
-            if slug in (MONITOR, MAIN_RECHECK) or run["alive"]:
-                continue
-            meta, result = run["meta"], run["result"]
-            identity = [meta.get("pid"), meta.get("started")]
-            observed[slug] = identity
-            if recorded.get(slug) == identity:
-                continue
-            item = meta["id"]
-            status = result.get("status") if isinstance(result, dict) and result.get("item") == item else None
-            self.monitor.setdefault("runs", []).append(
-                {"at": now, "item": item, "flow": meta.get("flow"), "status": status})
-            if item.startswith("harness/") and status == "landed":
-                previous = self.monitor.get("landing")
-                window_started = now
-                if previous and now < previous["at"] + MONITOR_WINDOW_S:
-                    window_started = previous["window_started"]
-                self.monitor["landing"] = {"at": now, "item": item, "window_started": window_started}
-        self.monitor["observed"] = observed
-        if observed != recorded:
-            self.save()
-
-    def remember_monitor_start(self, meta):
-        last = meta["monitor_start"]
-        if self.monitor.get("last") != last:
-            self.monitor["last"] = last
-            self.save()
-
-    def finish_monitor_pass(self, meta, code):
-        attempt = meta.get("monitor_attempt")
-        if attempt is None or self.monitor.get("last_recorded_attempt") == attempt:
-            return
-        if code == 0:
-            alarms = self.monitor.get("alarms", {})
-            for alarm_id in meta["alarm_ids"]:
-                alarms.pop(alarm_id, None)
-            del self.monitor.get("runs", [])[:meta["run_count"]]
-            self.monitor["last_success"] = meta["monitor_start"]["at"]
-            self.monitor.pop("retry_at", None)
-        else:
-            self.monitor["retry_at"] = time.time() + MONITOR_RETRY_S
-        self.monitor["last_recorded_attempt"] = attempt
-        self.save()
-
-    def start_monitor(self, found, now):
-        if MONITOR in found:
-            return
-        next_start = monitor_next(self.monitor, now)
-        if next_start is None or next_start["at"] > now:
-            return
-        cause = next_start["cause"]
-        alarms = self.monitor.get("alarms", {})
-        completed = self.monitor.get("runs", [])
-        since = self.monitor.get("last_success", self.monitor["baseline"])
-        snapshot = io.StringIO()
-        try:
-            with redirect_stdout(snapshot):
-                status(False, found=found, now=now)
-        except SystemExit as error:
-            snapshot.write(f"Status unavailable. {error}\n")
-        task = (
-            f"Review harness activity since {status_time(since)}. Start cause: {cause}. "
-            "Read dispatcher events and the run records for activity since that time.\n"
-            f"Latest harness landing: {json.dumps(self.monitor.get('landing'))}\n"
-            f"Pending run completions: {json.dumps(completed)}\n"
-            f"Pending dispatcher alarms with evidence: {json.dumps(list(alarms.values()))}\n"
-            f"Dispatcher status at start:\n{snapshot.getvalue()}"
-            "ITEM: harness-monitor\n"
-        )
-        meta = {"flow": MONITOR, "id": "harness-monitor", "monitor_start": next_start,
-                "monitor_attempt": uuid.uuid4().hex, "alarm_ids": list(alarms), "run_count": len(completed)}
-        command = ('harness/agent-run harness-monitor; code=$?; '
-                   'printf "%s\\n" "$code" > "$NASHI_RUN_DIR/exit" && exit "$code"')
-        try:
-            pid = start(MONITOR, meta, ["bash", "-c", command], stdin=task)
-        except OSError as error:
-            self.monitor_start_failed(cause, error)
-            return
-        self.said.discard("monitor-start")
-        self.remember_monitor_start(meta)
-        event("harness-monitor-started", pid=pid, cause=cause, alarm_ids=meta["alarm_ids"])
-
-    def monitor_start_failed(self, cause, error):
-        self.monitor["retry_at"] = time.time() + MONITOR_RETRY_S
-        self.save()
-        self.once("monitor-start", "harness-monitor-start-failed", cause=cause, error=str(error))
 
     # -- 3. nightly
     def nightly_due(self, found):
@@ -1210,8 +1057,7 @@ class Loop:
             for line in requests:
                 source = line.get("source", line.get("from"))
                 groups.setdefault(source, []).append(line["request"])
-            for source, title in ((None, "The human asks"), ("dispatcher-alarm", "Dispatcher alarms"),
-                                  ("harness-monitor", "The harness-monitor asks")):
+            for source, title in ((None, "The human asks"), ("dispatcher-alarm", "Dispatcher alarms")):
                 group = groups.pop(source, [])
                 if group:
                     parts.append(title + ":\n" + "\n".join("- " + request for request in group))
@@ -1247,8 +1093,6 @@ class Loop:
         os.makedirs(RUNS, exist_ok=True)
         control = read_json(path("control.json"), {})
         found = runs()
-        if MONITOR in found:
-            self.remember_monitor_start(found[MONITOR]["meta"])
         # cancellations asked for by `tools/dispatch cancel`
         cancelled, retry = [], set()
         for item in control.get("cancel", []):
@@ -1275,16 +1119,14 @@ class Loop:
             self.once("live-plan", "live-plan-failed", error=str(error))
             return
         self.said.discard("live-plan")
-        self.observe_monitor_runs({slug: run for slug, run in found.items() if slug not in retry}, time.time())
         planning = PLANNER in found and found[PLANNER]["alive"]
         for slug, run in list(found.items()):
-            if slug in retry or run["alive"] or (planning and run["meta"].get("flow") not in (PLANNER, MONITOR, NIGHTLY, CONFIRM, MAIN_RECHECK)):
+            if slug in retry or run["alive"] or (planning and run["meta"].get("flow") not in (PLANNER, NIGHTLY, CONFIRM, MAIN_RECHECK)):
                 continue
             if self.record(slug, run):
                 retire(run)
                 del found[slug]
-                self.monitor["observed"].pop(slug, None)
-        live = {slug for slug, run in found.items() if slug != MONITOR and run["alive"]}
+        live = {slug for slug, run in found.items() if run["alive"]}
         self.save()
 
         observed = None
@@ -1794,12 +1636,12 @@ def loop_cgroup(pid):
         sys.exit(f"dispatch: cannot read {file}: {error}")
 
 
-def status(as_json, *, found=None, now=None):
+def status(as_json):
     """The JSON snapshot is shared with tools/profiler (harness/dispatch-status.md, version 1)."""
     control = read_json(path("control.json"), {})
     memory = read_json(path("memory.json"), {})
-    now = time.time() if now is None else now
-    found = runs() if found is None else found
+    now = time.time()
+    found = runs()
     running = []
     for run in found.values():
         last = phase = ""
@@ -1888,12 +1730,8 @@ def status(as_json, *, found=None, now=None):
     elif holds.get(PLANNER, 0) > now:
         decision = "held"
     else:
-        decision = planner_decision(memory, work, starved, any(run["alive"] and run["flow"] != MONITOR for run in running),
+        decision = planner_decision(memory, work, starved, any(run["alive"] for run in running),
                                     any("request" in line for line in inbox), results, now, load["room"])
-    monitor = memory.get("monitor", {})
-    monitor_run = found.get(MONITOR)
-    monitor_running = bool(monitor_run and monitor_run["alive"])
-    monitor_last = monitor_run["meta"]["monitor_start"] if monitor_run else monitor.get("last")
     registered_items = {run["item"] for run in running if run["flow"] in ("fix", "area")}
     answer = {
         "dispatcher": d,
@@ -1914,9 +1752,6 @@ def status(as_json, *, found=None, now=None):
         "planner_review_answer": review.get("answer"),
         "planner_underfilled_since": underfilled["since"],
         "planner_underfilled_wait": underfilled["wait"],
-        "monitor": {"last": monitor_last,
-                    "next": monitor_next(monitor, now, monitor_run["meta"] if monitor_running else None),
-                    "running": monitor_running},
         "events": events,
         "planner_cancellations": [row for row in memory.get("planner_cancellations", [])
                                   if row["item"] not in registered_items],
@@ -1967,9 +1802,6 @@ def status(as_json, *, found=None, now=None):
     print("planner review answer: " + (review.get("answer") or "none"))
     print("planner underfilled: since %s   wait %s seconds" %
           (status_time(underfilled["since"]), underfilled["wait"]))
-
-    def monitor_start_text(entry):
-        return f"{status_time(entry['at'])} ({entry['cause']})" if entry else "none"
 
     print("flaky unit tests:" + ("" if flaky else " none"))
     for row in flaky:
@@ -2033,13 +1865,8 @@ def main():
             update_control(lambda c: c.update(release=sorted(set(c.get("release", [])) | {args[1]})))
             print("dispatch: %s may be started again from the next tick" % args[1])
         return 0
-    if verb == "plan" and len(args) >= 2:
-        if args[1] == "--from":
-            if len(args) != 4 or args[2] != "harness-monitor":
-                sys.exit("dispatch: expected plan --from harness-monitor <request>")
-            entry = {"from": args[2], "request": args[3]}
-        else:
-            entry = {"request": " ".join(args[1:])}
+    if verb == "plan" and len(args) >= 2 and args[1] != "--from":
+        entry = {"request": " ".join(args[1:])}
         if not entry["request"].strip():
             sys.exit("dispatch: expected a nonblank planner request")
         try:

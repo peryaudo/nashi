@@ -45,14 +45,6 @@ without consulting the queue, processes or load itself.
 - `planner_underfilled_since` is the Unix timestamp when the current
   underfilled wait began, or null when no interval is in progress.
   `planner_underfilled_wait` is the required duration in seconds.
-- `monitor` contains `last` and `next`, each null or an object with a Unix
-  timestamp `at` and a `cause` of `alarm`, `harness-landing`, `run-ended`,
-  or `retry`.
-  `running` is true while the monitor process is alive. When the next pass is
-  due during a live pass, `next` shows its eligibility and it waits for that
-  process to end. Text status shows the same information. Every monitor task
-  includes the full text status snapshot from its start. If status fails,
-  the task includes its diagnostic and the monitor still starts.
 - `events` contains up to ten recent event records. An `item-ended` event
   with status `blocked` means the dispatcher parked the branch and
   held the item for one hour, as for `waiting-for-oracle`. The backlog
@@ -111,7 +103,7 @@ change resets the wait to 30 minutes. The dispatcher persists the start and
 duration across restarts, and reports both in text and JSON status.
 
 A valid planner pause stops new items, nightly runs and varying confirmations.
-Recording, the watch, harness monitor and planner continue. At the deadline
+Recording, the watch and planner continue. At the deadline
 the planner starts with cause `pause-review`, ahead of ordinary planner
 causes. The review waits while the human hold or failed planner hold is active
 or while a planner session is already running.
@@ -121,25 +113,6 @@ the next committed change to `BACKLOG.md`. It leaves the human hold in force.
 Transitions emit `planner-pause`, `planner-pause-invalid` or
 `planner-pause-cleared` with the corresponding pause details. The override
 command emits `planner-resumed` with the backlog revision.
-
-The harness monitor continues its session through `harness/agent-run`.
-Each new alarm makes a pass due on the next scheduling decision, even while
-the dispatcher is paused. Each landing under `harness/` extends the frequent
-schedule to three hours after that landing. The first frequent pass is due
-20 minutes after the window opens and subsequent passes are spaced by
-20 minutes from the last start. Outside the window a pass is due four hours
-after the last start (or the first tick), when at least one other run ended
-since the last successful pass began. The environment settings
-`NASHI_DISPATCH_MONITOR_DENSE_S`, `NASHI_DISPATCH_MONITOR_WINDOW_S`, and
-`NASHI_DISPATCH_MONITOR_SPARSE_S` override those three durations in seconds.
-The dispatcher keeps alarms with their evidence and run completions pending
-until a pass that received them exits successfully. After a failed pass, the
-dispatcher waits five minutes before retrying with all pending inputs,
-including arrivals during the failed pass and the wait. Pending inputs and
-the schedule survive dispatcher restarts. A `harness-monitor-started` event
-records the cause and delivered alarm IDs. A `harness-monitor-ended` event
-records whether the command succeeded and its exit code, or null if the
-process left no exit record.
 
 The profiler omits the cgroup, events and log lines and sends only the count of stuck
 items. Its timestamps record when each attempt finished.
@@ -221,7 +194,7 @@ each source.
   that ended stuck or blocked. The watch sends it once per run.
   `worker-hook-rejection-burst` reports five refusals with the same rule
   message in one minute and sends one alarm per session.
-  `monitor-hook-rejection` reports individual monitor refusals as they occur.
+  `monitor-hook-rejection` reports refusals from legacy journal records.
   These use the [dispatcher event journal](dispatch-journal.md).
 - `main-test-failure-burst` reports one alarm per blocked result when
   more than five failing units on main belong to the same Python test

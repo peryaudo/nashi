@@ -247,50 +247,6 @@ const setTimeout=()=>print(JSON.stringify(loops.innerHTML));
         self.assert_summary([], [])
 
 
-class HarnessMonitor(LiveServer):
-    def test_monitor_transcript_has_its_own_api_totals_and_colored_row(self):
-        start = int(time.time()) - 600
-        for session, role in (("watch-1", "nashi-harness-monitor"), ("watch-2", "nashi-harness-monitor"),
-                              ("plan", "nashi-planner"), ("console", "nashi-console")):
-            write(self.home / "projects data" / (session + ".jsonl"), [
-                {"type": "agent-setting", "agentSetting": role, "sessionId": session},
-                {"type": "user", "timestamp": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(start)),
-                 "message": {"role": "user", "content": "Read the latest dispatcher status."}},
-                {"type": "assistant", "timestamp": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(start + 7)),
-                 "message": {"id": session, "model": "claude-fable-5-2", "content": [],
-                             "usage": {"input_tokens": 1000, "output_tokens": 100,
-                                       "cache_read_input_tokens": 500, "cache_creation_input_tokens": 200}}},
-            ])
-        self.start_server()
-        raw = self.get("/api/data")
-        data = json.loads(raw)
-        self.assertEqual(data["loops"], [])
-        self.assertEqual(data["planner"]["by_role"], {"nashi-planner": 7})
-        self.assertEqual(data["console"]["by_role"], {"console": 7})
-        monitor = data["harness_monitor"]
-        self.assertEqual(monitor["by_role"], {"nashi-harness-monitor": 14})
-        self.assertEqual(monitor["models"], {"fable": {
-            "requests": 2, "expiries": 0, "input_tokens": 2000, "output_tokens": 200,
-            "cache_read_input_tokens": 1000, "cache_creation_input_tokens": 400,
-            "cache_creation_1h_tokens": 0,
-        }})
-        self.assertEqual(monitor["role_cost"], {"nashi-harness-monitor": {
-            "input": 0.016, "output": 0.008, "cache_read": 0.0002, "cache_write": 0.004, "unpriced": 0,
-        }})
-        browser = """
-const data=JSON.parse(ARGV[0]), total={};
-const document={addEventListener(){},getElementById(id){return id==="total"?total:{}}};
-const fetch=async path=>({json:async()=>path==="/api/data"?data:null});
-const setTimeout=()=>print(JSON.stringify(total.innerHTML));
-"""
-        [rendered] = self.run_page(self.get("/"), raw, browser)
-        html = json.loads(rendered)
-        rows = html.split('<div class="row">')[1:]
-        self.assertEqual(len(rows), 4)
-        self.assertIn('<span class="name">harness monitor (started by the dispatcher)</span>', rows[2])
-        self.assertIn('fill="#8f63b8"><title>harness-monitor: 14 s (100.0%)</title>', rows[2])
-
-
 class DispatcherStatus(LiveServer):
     # harness/dispatch-status.md, version 1
     answer = {
@@ -710,7 +666,7 @@ class Sources(unittest.TestCase):
         self.assertEqual(data["planner"], without_loops["planner"])
         self.assertEqual(data["console"], without_loops["console"])
         self.assertEqual(
-            set(data), {"version", "now", "total", "planner", "harness_monitor", "console", "loops", "machine"},
+            set(data), {"version", "now", "total", "planner", "console", "loops", "machine"},
         )
         self.assertEqual(data["total"]["by_role"], {"nashi-reviewer": 10})
         planner, console = data["planner"], data["console"]

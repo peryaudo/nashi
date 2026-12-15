@@ -356,7 +356,7 @@ def check_settings(errors):
     if not any(entry.get("matcher", "") in {"", "*"} and
                any(h.get("type") == "command" and h.get("command") == HOOK_COMMAND for h in entry.get("hooks", []))
                for entry in settings.get("hooks", {}).get("PreToolUse", [])):
-        errors.append(".claude/settings.json: the pre-tool-use hook must cover all tools for the harness monitor")
+        errors.append(".claude/settings.json: the pre-tool-use hook must cover all tools")
     if os.path.exists(os.path.join(ROOT, ".claude", "settings.local.json")):
         errors.append(".claude/settings.local.json must not exist; it could override the restrictions")
     if not os.access(os.path.join(ROOT, ".claude", "hooks", "pretool.py"), os.R_OK):

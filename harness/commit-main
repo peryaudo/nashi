@@ -2,25 +2,15 @@
 # SPDX-License-Identifier: Apache-2.0
 # Nightly invocation is documented in tools/comparator/README.md, "Nightly record".
 # --from-flaky <directory> <main-tip> installs the backlog and optional flaky test list under the lock.
-# --append-note <note> appends and commits NOTES_FOR_HUMAN.md under the same lock.
 # Takes the lock every write to main takes (harness/land's fast-forward too), requires the root
 # tree to be clean but for the paths given, and commits exactly those paths.
 set -euo pipefail
-caller="$(pwd -P)"
 root="$(cd "$(git rev-parse --git-common-dir)/.." && pwd)"
 cd "$root"
 nightly=
 regression=
 flaky=
-append_note=
-if [[ ${1:-} == --append-note ]]; then
-    if [[ $# != 4 || $3 != -m || -z ${2//[[:space:]]/} || -z ${4//[[:space:]]/} || $caller != "$root" ]]; then
-        echo "usage in the root checkout: harness/commit-main --append-note <note> -m <message>" >&2
-        exit 2
-    fi
-    append_note=$2
-    set -- NOTES_FOR_HUMAN.md -m "$4"
-elif [[ ${1:-} == --from-flaky ]]; then
+if [[ ${1:-} == --from-flaky ]]; then
     if ! { [[ $# == 7 && $4 == harness/flaky-tests.txt && $5 == BACKLOG.md ]] ||
            [[ $# == 6 && $4 == BACKLOG.md ]]; } || [[ -z $2 ]]; then
         echo "commit-main: expected the backlog and optional flaky test list" >&2; exit 2;
@@ -49,32 +39,6 @@ while [ $# -gt 0 ] && [ "$1" != -m ]; do paths+=("$1"); shift; done
 exec 9>"$root/.git/nashi-main.lock"
 flock 9
 [ "$(git symbolic-ref --short HEAD)" = main ] || { echo "commit-main: the root checkout is not on main" >&2; exit 1; }
-if [ -n "$append_note" ]; then
-    note=NOTES_FOR_HUMAN.md
-    dirty="$(GIT_OPTIONAL_LOCKS=0 git status --porcelain)"
-    [ -z "$dirty" ] || { echo "commit-main: the root tree is dirty before appending notes" >&2; exit 1; }
-    git ls-files --error-unmatch -- "$note" >/dev/null
-    single_link="$(find "$note" -type f -links 1 -print)"
-    [ "$single_link" = "$note" ] || { echo "commit-main: expected a regular notes file with one link" >&2; exit 2; }
-    note_tip="$(git rev-parse HEAD)"
-    rollback_note() {
-        local status=$?
-        if [ "$status" -ne 0 ]; then
-            local tip
-            tip="$(git rev-parse HEAD)" || exit 1
-            if [ "$tip" = "$note_tip" ]; then
-                git restore --source="$note_tip" --staged --worktree -- "$note" || {
-                    echo "commit-main: could not restore the notes file" >&2; exit 1;
-                }
-            fi
-        fi
-    }
-    trap rollback_note EXIT
-    trap 'exit 129' HUP
-    trap 'exit 130' INT
-    trap 'exit 143' TERM
-    printf '%s\n' "$append_note" >> "$note"
-fi
 if [ -n "$flaky" ]; then
     [ "$(git rev-parse HEAD)" = "$flaky_tip" ] || {
         echo "commit-main: main advanced during flaky sync" >&2; exit 1;

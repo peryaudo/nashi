@@ -47,8 +47,8 @@ with their results. The wait and continuations share the step's time cap.
 With NASHI_RUN_DIR set, one line per step is appended to its steps.jsonl: role, harness, model,
 session, seconds, cost. --session-file names a file under NASHI_RUN_DIR. With this option
 the output wraps the answer in {answer, session_mode, fresh_reason?}, and steps.jsonl
-records the same mode (continued or fresh) and fallback reason. The Claude planner
-and harness monitor each keep their own automatic session when the option is omitted.
+records the same mode (continued or fresh) and fallback reason. The Claude planner keeps
+an automatic session when the option is omitted.
 --show (also --print-command) prints the command line as JSON and runs nothing.
 """
 import argparse
@@ -267,8 +267,6 @@ def codex_task(role, body, task):
 def child_env(role):
     """The environment of the session: nothing of a Claude Code session this script may run under."""
     env = {k: v for k, v in os.environ.items() if not (k == "CLAUDECODE" or k.startswith("CLAUDE_CODE_") or k in ("CLAUDE_PID", "CLAUDE_EFFORT"))}
-    if role == "harness-monitor":
-        env.pop("RIPGREP_CONFIG_PATH", None)
     env.pop(SOCKET_ENV, None)
     env["NASHI_ROLE"] = role
     env["NASHI_AGENT_SESSION"] = "1"
@@ -302,7 +300,7 @@ class ClaudeRoleContextExhausted(ClaudeRoleSessionLost):
     pass
 
 
-PERSISTENT_CLAUDE_ROLES = {"planner", "harness-monitor"}
+PERSISTENT_CLAUDE_ROLES = {"planner"}
 
 
 def role_session_path(role):

@@ -62,7 +62,7 @@ role, task = sys.argv[1], sys.stdin.read()
 with open(os.path.join(root, "scenario.json")) as f:
     how = json.load(f).get(role, {})
 phase = None
-if role not in ("planner", "harness-monitor"):
+if role != "planner":
     with open(os.path.join(os.environ["NASHI_RUN_DIR"], "log")) as log:
         for line in log:
             event = line.rstrip().partition(" ")[2]
@@ -3617,8 +3617,7 @@ if {trigger} and not listing.exists():
         d.write_json(d.path("control.json"), {"paused": True})
         d.event("dispatcher-started")
         loop = d.Loop()
-        with patch.object(loop, "start_monitor"):
-            loop.tick()
+        loop.tick()
 
         report = CheckSignatureTest.check([(command, f"FAIL: {case}")])
         result = self.run_reports([report, report])
@@ -3632,16 +3631,15 @@ if {trigger} and not listing.exists():
                                     capture_output=True, text=True, check=True, timeout=10)
         self.assertNotIn(command, json.loads(quarantine.stdout))
 
-        with patch.object(loop, "start_monitor"):
-            loop.tick()
-            self.assertFalse(loop.memory["alarms"])
-            ledger.write_bytes(second_line)
-            loop.tick()
-            standing, = loop.memory["alarms"].values()
-            self.assertEqual(standing["kind"], "varying-unrecorded")
-            loop.tick()
-            ledger.write_bytes(first_line + second_line)
-            loop.tick()
+        loop.tick()
+        self.assertFalse(loop.memory["alarms"])
+        ledger.write_bytes(second_line)
+        loop.tick()
+        standing, = loop.memory["alarms"].values()
+        self.assertEqual(standing["kind"], "varying-unrecorded")
+        loop.tick()
+        ledger.write_bytes(first_line + second_line)
+        loop.tick()
         alarm, = [row["alarm"] for row in self.events() if row["event"] == "dispatcher-alarm"]
         self.assertEqual(alarm["kind"], "varying-unrecorded")
         self.assertEqual(alarm["evidence"]["observation"], first)
@@ -5846,35 +5844,6 @@ if [ ! -e .git/refused ]; then
 fi
 """, 0o755)
 
-    def test_monitor_note_commit_restores_notes_on_refusal_and_can_retry(self):
-        notes = Path(self.root, "NOTES_FOR_HUMAN.md")
-        write(notes, "existing notes\n")
-        git(self.root, "add", "--", notes.name)
-        git(self.root, "commit", "-m", "track notes", "--", notes.name)
-        self.refuse_once()
-        args = ("harness/commit-main", "--append-note", "evidence\non two lines", "-m", "Record evidence")
-
-        pending = Path(self.root, "pending")
-        write(pending, "unrelated\n")
-        refused = self.dispatcher.tool(*args)
-        self.assertNotEqual(refused.returncode, 0)
-        self.assertIn("commit-main: the root tree is dirty before appending notes", refused.stderr.splitlines())
-        self.assertEqual(notes.read_text(), "existing notes\n")
-        self.assertEqual(git(self.root, "status", "--porcelain"), "?? pending\n")
-        pending.unlink()
-
-        refused = self.dispatcher.tool(*args)
-        self.assertNotEqual(refused.returncode, 0)
-        self.assertIn("refused once", refused.stderr.splitlines())
-        self.assertEqual(notes.read_text(), "existing notes\n")
-        self.assertEqual(git(self.root, "status", "--porcelain"), "")
-
-        committed = self.dispatcher.tool(*args)
-        self.assertEqual(committed.returncode, 0, committed.stderr)
-        self.assertEqual(git(self.root, "diff-tree", "--no-commit-id", "--name-only", "-r", "HEAD"), notes.name + "\n")
-        self.assertEqual(git(self.root, "show", "HEAD:NOTES_FOR_HUMAN.md"), "existing notes\nevidence\non two lines\n")
-        self.assertEqual(git(self.root, "status", "--porcelain"), "")
-
     def assert_repeatable(self, args, expected):
         original = git(self.root, "show", "main:BACKLOG.md")
         self.refuse_once()
@@ -6825,22 +6794,14 @@ class DispatcherWatchTest(Scratch):
 
     def test_monitor_hook_rejection_raises_one_alarm_across_watch_restarts(self):
         command = "ls harness/state/runs | tee BACKLOG.md"
-        session = "monitor-session-under-test"
-        event = dict(cwd=self.root, session_id=session, tool_name="Bash",
-                     tool_input={"command": command})
-        env = dict(scratch_env(), NASHI_ROLE="harness-monitor", NASHI_AGENT_SESSION="1",
-                   CLAUDE_PROJECT_DIR=self.root)
-        hook = Path(self.root, ".claude/hooks/pretool.py")
+        session = "old-session"
         work = {"listed": [], "stuck": []}
         loop = self.dispatcher.Loop()
-        self.dispatcher.event("dispatcher-started")
+        started = self.dispatcher.event("dispatcher-started")
         loop.watch({}, work, False)
-        result = subprocess.run([sys.executable, hook], input=json.dumps(event),
-                                capture_output=True, text=True, env=env, timeout=5)
-        self.assertEqual(result.returncode, 2, result.stderr)
-        started, rejection = self.events()
-        self.assertEqual((rejection["event"], rejection["session"], rejection["command"]),
-                         ("monitor-hook-rejection", session, command))
+        rejection = self.dispatcher.event("monitor-hook-rejection", rejection_id="old-refusal",
+                                          session=session, tool="Bash",
+                                          command=command, role="retired", item=None, message="refused")
 
         loop.watch({}, work, False)
         loop.watch({}, work, False)
@@ -6853,7 +6814,7 @@ class DispatcherWatchTest(Scratch):
         self.assertEqual(notification["alarm"], {
             "kind": "monitor-hook-rejection", "subject": rejection["rejection_id"],
             "evidence": {"session": session, "tool": "Bash", "command": command, "t": rejection["t"],
-                         "role": "harness-monitor", "item": None, "message": rejection["message"]},
+                         "role": "retired", "item": None, "message": rejection["message"]},
         })
         request, = loop.inbox()
         self.assertEqual(request["alarm_id"], notification["alarm_id"])
@@ -7137,12 +7098,6 @@ class DispatcherWatchTest(Scratch):
         self.assertEqual(len(loop.inbox()), 1)
 
 
-def finish_monitor(dispatch, started, code=0):
-    directory = Path(dispatch.RUNS, dispatch.MONITOR)
-    write(directory / "meta.json", json.dumps(started.args[1]))
-    write(directory / "exit", f"{code}\n")
-
-
 class CommittedBacklogTest(Scratch):
     def starts(self):
         dispatch = self.load_script("tools/dispatch")
@@ -7181,7 +7136,10 @@ class CommittedBacklogTest(Scratch):
         # harness/dispatch-status.md, version 1
         state = Path(self.root, "harness/state")
         write(state / "dispatch/control.json", '{"paused": true}')
-        write(state / "dispatch/memory.json", json.dumps({"hold": {ITEM: 1e18}}))
+        write(state / "dispatch/memory.json", json.dumps({
+            "hold": {ITEM: 1e18},
+            "monitor": {"baseline": 1, "last": {"at": 2, "cause": "alarm"}, "alarms": {}, "runs": []},
+        }))
         write(state / "runs/demo/meta.json", '{"id": "A/Ended", "flow": "fix"}')
         write(state / "runs/demo/log", "t phase Review\nt done\n")
         load = {"cpu_busy": 14.5, "mem_available_gib": 32, "items": 0, "room": True}
@@ -7197,7 +7155,6 @@ class CommittedBacklogTest(Scratch):
             "planner_inbox": 0, "planner_results": 0, "planner_batch_due": None,
             "planner_review_started": None, "planner_review_due": None, "planner_review_answer": None,
             "planner_underfilled_since": None, "planner_underfilled_wait": 1800,
-            "monitor": {"last": None, "next": None, "running": False},
             "events": [], "planner_cancellations": [], "flaky_tests": [], "flaky_probes": [], "alarms": [],
         })
 
@@ -8056,9 +8013,6 @@ class NightlyHoldTest(Scratch):
                 patch.object(self.dispatcher, "start", return_value=123) as start:
             self.dispatcher.Loop().tick()
         self.assertEqual([call.args[1]["flow"] for call in start.call_args_list], expected)
-        for started in start.call_args_list:
-            if started.args[0] == self.dispatcher.MONITOR:
-                finish_monitor(self.dispatcher, started)
         return start
 
     def ended(self, status, reason="", date="2026-12-12"):
@@ -8780,27 +8734,6 @@ echo '%s' > "$NASHI_RUN_DIR/result.json"
         self.assertIn("The human asks:\n- queue the demo", self.calls()[0]["task"])
         self.assertEqual(json.loads(self.dispatch("status", "--json").stdout)["planner_inbox"], 0)
 
-    def test_monitor_request_keeps_its_source_in_the_inbox_and_planner_task(self):
-        self.dispatch("plan", "Human request")
-        request = "Repair the landing error in runs/demo/log:5"
-        for args in (("--from",), ("--from", "other", request),
-                     ("--from", "harness-monitor", ""), ("--from", "harness-monitor", request, "extra")):
-            with self.subTest(args=args):
-                rejected = self.dispatch("plan", *args)
-                self.assertNotEqual(rejected.returncode, 0)
-                self.assertIn("dispatch: expected", rejected.stderr)
-        queued = self.dispatch("plan", "--from", "harness-monitor", request)
-        self.assertEqual(queued.returncode, 0, queued.stderr)
-        inbox = Path(self.root, "harness/state/dispatch/inbox.jsonl")
-        human, monitor = [json.loads(line) for line in inbox.read_text().splitlines()]
-        self.assertNotIn("from", human)
-        self.assertEqual((monitor["from"], monitor["request"]), ("harness-monitor", request))
-        self.start()
-        self.wait_for(lambda e: e["event"] == "planner-ended")
-        call = self.calls()[0]
-        self.assertEqual(call["role"], "planner")
-        self.assertIn(f"The human asks:\n- Human request\n\nThe harness-monitor asks:\n- {request}\n", call["task"])
-
     def test_a_worktree_left_over_is_parked_or_removed_on_start(self):
         self.dispatch("pause")
         subprocess.run([os.path.join(self.root, "harness/item"), "start", "Foundation/Empty"], cwd=self.root, check=True, capture_output=True)
@@ -9337,26 +9270,6 @@ print(json.dumps({"session_id": session or task + "-session", "result": task}))
         self.assertEqual(first_step["session_mode"], "fresh")
         self.assertNotIn("fresh_reason", first_step)
         self.assertEqual(second_step["session_mode"], "resumed")
-
-    def test_monitor_continues_its_own_claude_session(self):
-        self.planner_session_fixture()
-        root = Path(self.root)
-        role = "harness-monitor"
-        write(root / ".claude/agents/nashi-harness-monitor.md",
-              "---\nmodel: claude-fable-5-2\n---\nMonitor.\n")
-        write(self.planner_state, "planner-session\n")
-        for task in ("inspect", "followup"):
-            ran = self.run_it(role, stdin=task, env=self.planner_env)
-            self.assertEqual((ran.returncode, json.loads(ran.stdout)), (0, task), ran.stderr)
-        first, second = self.planner_records("calls.jsonl")
-        self.assertEqual(first["args"][first["args"].index("--agent") + 1], "nashi-harness-monitor")
-        self.assertNotIn("--resume", first["args"])
-        self.assertEqual(second["args"], first["args"] + ["--resume", "inspect-session"])
-        self.assertEqual((root / "harness/state/harness-monitor-session").read_text(), "inspect-session\n")
-        self.assertEqual(self.planner_state.read_text(), "planner-session\n")
-        steps = self.planner_records("steps.jsonl")
-        self.assertEqual([(step["role"], step["session_mode"]) for step in steps],
-                         [(role, "fresh"), (role, "resumed")])
 
     def test_planner_replaces_an_unusable_session_once_with_the_same_task(self):
         self.planner_session_fixture()
