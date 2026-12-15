@@ -8,8 +8,6 @@ from flow_common import (ALREADY_ANSWERED, ALREADY_ANSWERED_CURRENT, AREA, AUTHO
                          open_point_error, open_points, oracle_path, oracle_record_args, parse_json, parsed, quote, text, utf16_tail, valid_paths,
                          with_history, work_answer_text, work_error)
 
-from phase_resume import FUZZ_SEED_REPORT_LIMIT, valid_fuzz_range
-
 # Standalone fixes start at Work on any doubt. An area handoff uses the
 # area's selected phase. See harness/item-result.md. Land is always required.
 META = {
@@ -46,6 +44,9 @@ AREA_OF_FILE = re.compile(
     r"(?:^|/)(?:conformance/(?:probes|holdout|goldens(?:/_holdout)?|regressions)/([A-Za-z0-9_][^/\s]*/[A-Za-z0-9_][^/\s]*)/"
     r"|docs/spec/([A-Za-z0-9_][^/\s]*/[A-Za-z0-9_][^/\s]*)\.md\Z)")
 FUZZ_LIMIT = 10
+# Seed range and planner result limits are in fuzz/minimize/README.md and harness/item-result.md.
+FUZZ_SEED_MAX = 2 ** 62
+FUZZ_SEED_REPORT_LIMIT = 100
 FUZZ_MODULE = r"[A-Za-z][A-Za-z0-9_]*"
 FUZZ_CASE = r"[A-Za-z0-9_][A-Za-z0-9_.-]{0,59}"
 
@@ -509,7 +510,10 @@ class Item(ItemStart):
             self.finish_fuzz("the fuzz run found zero diffs")
         if record_only:
             seeds = report.get("seeds")
-            if not valid_fuzz_range(seeds, cases):
+            if (not isinstance(seeds, list) or len(seeds) != 2
+                    or any(type(seed) is not int for seed in seeds)
+                    or not 0 <= seeds[0] <= seeds[1] <= FUZZ_SEED_MAX
+                    or seeds[1] - seeds[0] + 1 != cases):
                 self.defect("the recorded fuzz summary gave an invalid seed range")
             first, last = seeds
             diff_seeds = []
