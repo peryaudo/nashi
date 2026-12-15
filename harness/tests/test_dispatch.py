@@ -6708,6 +6708,24 @@ class MonitorScheduleTest(Scratch):
         self.assertRegex(snapshot, r"A/One +fix +90 min +Work\n    activity figures: unreadable run log\n")
         self.assertIn("standing alarms:", snapshot)
 
+    def test_monitor_starts_with_status_diagnostic_when_committed_backlog_is_malformed(self):
+        dispatch = self.dispatcher
+        alarm = dict(kind="reason-phrase", subject="incident", evidence={"item": ITEM})
+        dispatch.Loop().publish_alarms({"reason-phrase:incident": alarm}, [])
+        write(Path(self.root, "BACKLOG.md"), LINE + "\n- [ ] fix Foundation/Bad\n")
+        self.commit_backlog()
+
+        status = self.dispatch("status")
+        self.assertEqual((status.returncode, status.stdout, status.stderr),
+                         (1, "", "dispatch: next-work: BACKLOG.md:2: malformed item\n"))
+        started = self.tick(0, "alarm")
+        snapshot = started.kwargs["stdin"].split("Dispatcher status at start:\n", 1)[1]
+        self.assertEqual(snapshot, f"Status unavailable. {status.stderr}ITEM: harness-monitor\n")
+        self.assertEqual([row["event"] for row in self.events()
+                          if row["event"] in ("next-work-failed", "harness-monitor-started",
+                                              "harness-monitor-start-failed")],
+                         ["next-work-failed", "harness-monitor-started"])
+
     def test_pending_alarm_waits_for_live_session_then_starts(self):
         dispatch = self.dispatcher
         first = dict(kind="reason-phrase", subject="first", evidence={"item": "A/One"})

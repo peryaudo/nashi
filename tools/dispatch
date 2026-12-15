@@ -937,8 +937,7 @@ class Loop:
             with redirect_stdout(snapshot):
                 status(False, found=found, now=now)
         except SystemExit as error:
-            self.monitor_start_failed(cause, error)
-            return
+            snapshot.write(f"Status unavailable. {error}\n")
         task = (
             f"Review harness activity since {status_time(since)}. Start cause: {cause}. "
             "Read dispatcher events and the run records for activity since that time.\n"

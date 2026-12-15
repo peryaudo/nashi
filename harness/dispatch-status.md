@@ -51,7 +51,8 @@ without consulting the queue, processes or load itself.
   `running` is true while the monitor process is alive. When the next pass is
   due during a live pass, `next` shows its eligibility and it waits for that
   process to end. Text status shows the same information. Every monitor task
-  includes the full text status snapshot from its start.
+  includes the full text status snapshot from its start. If status fails,
+  the task includes its diagnostic and the monitor still starts.
 - `events` contains up to ten recent event records. An `item-ended` event
   with status `blocked` means the dispatcher parked the branch and
   held the item for one hour, as for `waiting-for-oracle`. The backlog
