@@ -242,7 +242,11 @@ whole answer. The probe author gets the current findings and its earlier
 numbered findings and answers. The reviewer starts a fresh session with
 its earlier findings and the following implementer step's `summary` and
 `probeFindings`, when there was such a step. Protected findings stay
-with the roles allowed to see them.
+with the roles allowed to see them. The flow stores an implementer's
+finding or repeat reason that names a holdout probe, and a probe author's
+answer that names a holdout probe in response to a holdout review finding,
+as described in `harness/withheld-open-points.md`. Shared records use a
+fixed sentence naming the affected areas.
 
 An implementer that still disagrees with a probe answer raises it once
 by number in `raisedAgain` and gives one sentence per number, in order,

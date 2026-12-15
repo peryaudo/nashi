@@ -401,6 +401,122 @@ class WorkflowsKeepHoldoutNamesFromTheImplementerTest(Scratch):
                         self.assertTrue(any("Covered in Foundation/NSSet." in prompt
                                             for prompt in prompts(out, "nashi-implementer")))
 
+    def test_area_withholds_implementer_finding_and_probe_author_review_answer(self):
+        finding = f"Check public coverage for {SECRET.upper()}."
+        review_answer = f"Added coverage for {SECRET}."
+        review_point = f"Confirm the public observation covers {SECRET}."
+        notice = "Withheld worker text for Foundation/NSSet."
+
+        class WithholdingSteps(ReviewSteps):
+            work_calls = 0
+
+            def answer(self, role, prompt):
+                if role == "nashi-implementer":
+                    self.work_calls += 1
+                    if self.work_calls == 1:
+                        return dict(summary="Committed", probeFindings=[finding])
+                    if self.work_calls == 3:
+                        return dict(summary="Committed", probeFindings=["Record empty input too."])
+                if role == "nashi-probe-author" and "Answer these findings" in prompt:
+                    if "fails the holdout probe" in prompt.splitlines()[1]:
+                        return dict(summary=review_answer, areas=["Foundation/NSSet"], open=[review_point])
+                    return dict(summary="Added public observations.", areas=["Foundation/NSSet"])
+                return super().answer(role, prompt)
+
+        steps = WithholdingSteps(os.path.join(WORKFLOWS, "area.py"),
+                                 dict(root=self.root, findings=FINDINGS[:2], unwritten=False))
+        out = self.run_with_holdout_check(steps, AREA_ARGS)
+        self.assertEqual(out["result"]["status"], "landed")
+        self.assertEqual(steps.reviews, 2)
+        author_tasks = prompts(out, "nashi-probe-author")
+        self.assertTrue(any("Answer these findings" in prompt and finding in prompt for prompt in author_tasks))
+        followup, = [prompt for prompt in author_tasks if "Record empty input too." in prompt]
+        self.assertIn(review_answer, followup)
+        self.assertIn(review_point, followup)
+        self.assertTrue(any(notice in prompt for prompt in prompts(out, "nashi-implementer")))
+        self.assertTrue(any(notice in prompt for prompt in prompts(out, "nashi-reviewer")))
+        self.assertEqual(out["log"].count(notice), 2)
+        for surface in (out["log"], json.dumps(out["result"]),
+                        json.dumps([e for e in out["events"] if e["type"] != "nashi-probe-author"])):
+            self.assertNotIn(finding, surface)
+            self.assertNotIn(review_answer, surface)
+            self.assertNotIn(review_point, surface)
+        self.assert_no_leak(out)
+        stored = Path(self.root, OPEN_POINTS_DIR, "Foundation_NSSet.json")
+        entries = json.loads(stored.read_text())
+        self.assertEqual(len(entries), 2)
+        self.assertIn(finding, entries[0])
+        self.assertIn(review_answer, entries[1])
+
+    def test_area_withholds_repeat_reason_before_recording_dispute(self):
+        explanation = f"The observations still omit the result shown by {SECRET}."
+        notice = "Withheld worker text for Foundation/NSSet."
+
+        class RepeatSteps(ReviewSteps):
+            work_calls = 0
+
+            def answer(self, role, prompt):
+                if role == "nashi-implementer":
+                    self.work_calls += 1
+                    if self.work_calls == 1:
+                        return dict(summary="Committed", probeFindings=["Record the result for empty input."])
+                    return dict(summary="Committed", raisedAgain=[1], raisedAgainReasons=[explanation])
+                return super().answer(role, prompt)
+
+        steps = RepeatSteps(os.path.join(WORKFLOWS, "area.py"),
+                            dict(root=self.root, findings=[], unwritten=False))
+        out = self.run_with_holdout_check(steps, AREA_ARGS)
+        self.assertEqual(out["result"]["status"], "stuck")
+        self.assertIn("answered probe finding raised again:", out["result"]["reason"])
+        self.assertIn(notice, out["result"]["reason"])
+        author, = [task for task in prompts(out, "nashi-probe-author") if explanation in task]
+        self.assertIn("reason for raising finding 1 again", author)
+        for surface in (out["log"], json.dumps(out["result"]),
+                        json.dumps([e for e in out["events"] if e["type"] != "nashi-probe-author"])):
+            self.assertNotIn(SECRET, surface)
+
+    def test_distinct_withheld_findings_in_one_area_do_not_count_as_repeats(self):
+        findings = [f"Compare {SECRET} with {value} input." for value in ("empty", "single", "multiple")]
+
+        class MultipleFindingsSteps(ReviewSteps):
+            remaining = iter(findings)
+
+            def answer(self, role, prompt):
+                if role == "nashi-implementer" and (finding := next(self.remaining, None)):
+                    return dict(summary="Committed", probeFindings=[finding])
+                return super().answer(role, prompt)
+
+        steps = MultipleFindingsSteps(os.path.join(WORKFLOWS, "area.py"),
+                                      dict(root=self.root, findings=[], unwritten=False))
+        out = self.run_with_holdout_check(steps, AREA_ARGS)
+        self.assertEqual(out["result"]["status"], "landed")
+        author_tasks = [task for task in prompts(out, "nashi-probe-author") if "Answer these findings" in task]
+        self.assertEqual(len(author_tasks), len(findings))
+        for task, finding in zip(author_tasks, findings):
+            self.assertIn(finding, task)
+            self.assertNotIn("This failure repeated", task)
+        self.assert_no_leak(out)
+
+    def test_area_stops_on_implementer_unmet_or_failed_withheld_storage(self):
+        class BlockedSteps(ReviewSteps):
+            def answer(self, role, prompt):
+                if role == "nashi-implementer":
+                    if self.scenario["unmet"]:
+                        return dict(summary="Blocked", unmet=f"Blocked by {SECRET}.")
+                    return dict(summary="Committed", probeFindings=[f"Check {SECRET}."])
+                return super().answer(role, prompt)
+
+        for unmet, reason in ((True, "the implementer's unmet names a holdout probe"),
+                              (False, "could not store withheld implementer findings")):
+            with self.subTest(unmet=unmet):
+                steps = BlockedSteps(os.path.join(WORKFLOWS, "area.py"),
+                                     dict(root=self.root, findings=[], unwritten=False, unmet=unmet))
+                with patch("tempfile.NamedTemporaryFile", side_effect=PermissionError):
+                    out = self.run_with_holdout_check(steps, AREA_ARGS)
+                self.assertEqual((out["result"]["status"], out["result"]["reason"]), ("stuck", reason))
+                self.assertEqual(len(prompts(out, "nashi-probe-author")), 1)
+                self.assertNotIn(SECRET, json.dumps(out))
+
     def test_open_point_naming_a_holdout_probe_is_refused(self):
         class OpenPointSteps(ReviewSteps):
             def __init__(self, path, scenario, worker, stops):

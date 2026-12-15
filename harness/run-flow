@@ -338,8 +338,13 @@ class Driver:
         role = agent_type.removeprefix("nashi-")
         if not re.fullmatch("[a-z][a-z-]*", role):
             raise Stuck(f"a flow step names no role: {agent_type}")
+        private_task = False
         if role in ("probe-author", "reviewer") and owned is None:
             points = self.withheld_open_points()
+            private_task = role == "probe-author" and any(
+                point.startswith(self.author_only_prefix) for point in points)
+            if role == "reviewer":
+                points = [point for point in points if not point.startswith(self.author_only_prefix)]
             task = self.with_held_open_points(task, points)
             if fresh_task is not None:
                 fresh_task = self.with_held_open_points(fresh_task, points)
@@ -372,19 +377,8 @@ class Driver:
                 raise Stuck(f"no worker session for {role}")
             argv.extend(["--session-file", f"{role}.session", "--task-pair"])
 
-        if sealed:
-            directory = ".worktrees/" + self.slug
-            held = self.read_holdout_names(directory)
-            public_validate = validate
-
-            def validate(answer):
-                reason = public_validate(answer)
-                if reason:
-                    return reason
-                text = self.common.compact(answer)
-                if held.named(text) or self.names_holdout(directory, text):
-                    return "the probe author's answer names a holdout probe"
-
+        directory = ".worktrees/" + self.slug
+        held = self.read_holdout_names(directory) if sealed or private_task else None
         first_failure = None
         holdout_refused = False
         hook_message = None
@@ -395,11 +389,13 @@ class Driver:
             self.log(f"agent {role} start")
             payload = self.common.compact([task, fresh_task]) if fresh_task is not None else task
             code, out, err = self.session(argv, payload, env)
+            if before is not None:
+                self.check_protected(before)
             refusal = None
             if code == os.EX_TEMPFAIL:
                 outcome = "waited on a limit"
             elif code:
-                why = "" if owned is not None or sealed else err.decode(errors="replace").strip().split("\n")[-1]
+                why = "" if owned is not None or sealed or private_task else err.decode(errors="replace").strip().split("\n")[-1]
                 if why and fresh_task is not None and self.names_holdout(f".worktrees/{self.slug}", why):
                     why = "the worker diagnostic named a holdout probe"
                 why = why[-300:]
@@ -411,14 +407,30 @@ class Driver:
                 if isinstance(reason, self.common.HoldoutAnswer):
                     refusal = reason
                     reason = refusal.instruction
-                    if (holdout_refused and role in ("spec-author", "probe-author")
-                            and isinstance(refusal, self.common.HoldoutOpenPoints)):
-                        answer = self.withhold_open_points(role, answer, refusal.indexes)
-                        refusal = reason = None
+                    if isinstance(refusal, self.common.HoldoutOpenPoints):
+                        if sealed == "review":
+                            # The review answer, including its matching open points, is author-only.
+                            refusal = reason = None
+                        elif holdout_refused and role in ("spec-author", "probe-author"):
+                            answer = self.withhold_open_points(role, answer, refusal.indexes)
+                            refusal = reason = None
+                if guarded and isinstance(answer, dict) and (
+                        not reason or isinstance(refusal, self.common.HoldoutOpenPoints)) and any(
+                            answer.get(key) for key in ("unmet", "probeFindings", self.common.RAISED_AGAIN_REASONS)):
+                    detector = self.read_holdout_names(directory)
+                    if detector.named(answer.get("unmet", "")):
+                        raise Stuck("the implementer's unmet names a holdout probe")
+                    if not reason:
+                        answer = self.withhold_implementer_findings(answer, detector)
+                if held is not None and not reason:
+                    if sealed == "review":
+                        answer = self.withhold_review_answer(answer, held, self.read_holdout_names(directory))
+                    else:
+                        answer_text = self.common.compact(answer)
+                        if held.named(answer_text) or self.names_holdout(directory, answer_text):
+                            reason = "the probe author's answer names a holdout probe"
                 outcome = "no answer: " + reason if reason else "ok"
             self.log(f"agent {role} end {elapsed(start)}s {outcome}")
-            if before is not None:
-                self.check_protected(before)
             if code == os.EX_TEMPFAIL:
                 continue
             if not reason:
@@ -666,10 +678,11 @@ class Driver:
         except (OSError, ValueError, RecursionError):
             raise Stuck("could not read withheld open goal points") from None
 
-    def withhold_open_points(self, role, answer, indexes):
+    author_only_prefix = "Probe author only: "
+
+    def store_withheld_text(self, withheld, failure):
         path = self.withheld_open_path()
         points = self.withheld_open_points()
-        withheld = [f"{role}:\n{answer['open'][i]}" for i in indexes]
         entries = list(dict.fromkeys([*points, *withheld]))
         try:
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -682,7 +695,11 @@ class Driver:
                 finally:
                     tmp.unlink(missing_ok=True)
         except OSError:
-            raise Stuck("could not store withheld open goal points") from None
+            raise Stuck(failure) from None
+
+    def withhold_open_points(self, role, answer, indexes):
+        withheld = [f"{role}:\n{answer['open'][i]}" for i in indexes]
+        self.store_withheld_text(withheld, "could not store withheld open goal points")
         try:
             names = self.holdout_names(ROOT / ".worktrees" / self.slug)
             areas = {area for i in indexes for matches in names.named(answer["open"][i]).values()
@@ -694,14 +711,75 @@ class Driver:
         excluded = set(indexes)
         return dict(answer, open=[point for i, point in enumerate(answer["open"]) if i not in excluded])
 
+    def withheld_sentence(self, matches):
+        areas = sorted({area for match in matches for area in match} or {self.item})
+        return f"Withheld worker text for {', '.join(areas)}."
+
+    def withhold_implementer_findings(self, answer, detector):
+        entries, notices = [], []
+        answer = dict(answer)
+        for key in ("probeFindings", self.common.RAISED_AGAIN_REASONS):
+            values = list(answer.get(key, []))
+            for i, value in enumerate(values):
+                matches = detector.named(value)
+                if not matches:
+                    continue
+                notice = self.withheld_sentence(matches.values())
+                label = (f"Implementer's probe finding {i + 1} in this answer"
+                         if key == "probeFindings"
+                         else f"Implementer's reason for raising finding {answer['raisedAgain'][i]} again")
+                entries.append(f"{self.author_only_prefix}{label}:\n{value}")
+                notices.append(notice)
+                values[i] = self.common.WithheldFinding(notice, value)
+            if key in answer:
+                answer[key] = values
+        if entries:
+            if matches := detector.named(answer.get("summary", "")):
+                entries.append(f"{self.author_only_prefix}Implementer's summary:\n{answer['summary']}")
+                answer["summary"] = self.withheld_sentence(matches.values())
+                notices.append(answer["summary"])
+            self.store_withheld_text(entries, "could not store withheld implementer findings")
+            for notice in dict.fromkeys(notices):
+                self.log(notice)
+        return answer
+
+    def withhold_review_answer(self, answer, before, after):
+        raw = self.common.work_answer_text(answer)
+        encoded = self.common.compact(answer)
+        matches = [areas for detector in (before, after)
+                   for source in (raw, encoded) for areas in detector.named(source).values()]
+        if not matches:
+            return answer
+        notice = self.withheld_sentence(matches)
+        self.store_withheld_text(
+            [f"{self.author_only_prefix}Answer to holdout review findings:\n{raw}"],
+            "could not store withheld probe-author review answer")
+        public = dict(answer, summary=notice)
+        if "probeFindings" in public:
+            public["probeFindings"] = []
+        if any(detector.named(public.get("unmet", "")) for detector in (before, after)):
+            public["unmet"] = ""
+        if "open" in public:
+            public["open"] = [point for point in public["open"]
+                              if not before.named(point) and not after.named(point)]
+        if before.named(self.common.compact(public)) or after.named(self.common.compact(public)):
+            raise Stuck("could not represent the withheld probe-author review answer")
+        self.log(notice)
+        return public
+
     def with_held_open_points(self, task, points):
         if not points:
             return task
         body, newline, last = task.rpartition("\n")
-        heading = "Withheld open goal points reported by authors:"
+        ordinary = [point for point in points if not point.startswith(self.author_only_prefix)]
+        private = [point for point in points if point.startswith(self.author_only_prefix)]
+        def add(text):
+            text = self.common.with_history(text, "Withheld open goal points reported by authors:", ordinary)
+            return self.common.with_history(text, "Withheld worker text for the probe author:", private)
+
         if last.startswith("ITEM: "):
-            return self.common.with_history(body, heading, points) + newline + last
-        return self.common.with_history(task, heading, points)
+            return add(body) + newline + last
+        return add(task)
 
     def keep_signature(self, judge, signature):
         """Pair the validated check-signature.md v1 answer with the report that produced it."""

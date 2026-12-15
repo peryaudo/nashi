@@ -118,7 +118,7 @@ class Item(ItemStart):
             if reason:
                 return reason
             finding_answer = {key: value for key, value in answer.items() if key != "open"}
-            if (shared_answer or review_holdouts) and self.steps.names_holdout(self.wt, work_answer_text(finding_answer)):
+            if shared_answer and self.steps.names_holdout(self.wt, work_answer_text(finding_answer)):
                 return HoldoutAnswer("the probe author's answer names a holdout probe")
             return (repeat_error(answer, ALREADY_ANSWERED, available, current or ())
                     or open_point_error(self.steps, self.wt, answer)
@@ -130,7 +130,7 @@ class Item(ItemStart):
         answer = self.steps.agent("nashi-probe-author", task, self.phase, f"probe-author: {self.item}",
                                   HOLDOUT_AUTHOR_WORK if sealed else HANDOFF_WORK, validate=validate,
                                   fresh_task=self.worker_handoff(handoff_task, exchanges, AUTHOR_GOAL),
-                                  sealed=sealed or review_holdouts)
+                                  sealed="review" if review_holdouts else sealed)
         if unmet := answer.get("unmet"):
             if current is not None:
                 return answer
@@ -384,7 +384,7 @@ class Item(ItemStart):
         prior_tip = self.steps.branch_tip(self.wt) if given else None
         before_review = self.steps.review_state(self.wt) if review_holdouts else None
         if review_holdouts:
-            prompt += "\nKeep holdout probe identifiers, paths, source, and values out of your answer."
+            prompt += "\nDescribe your answer by area. The flow withholds any answer that names a holdout probe."
         authored = self.author(with_history(prompt, "Earlier landing repairs:", earlier),
                                shared_answer=given is not None, sealed=bool(holdouts),
                                coverage_error=coverage_error, current=current, review_holdouts=bool(review_holdouts))
@@ -932,7 +932,7 @@ class Item(ItemStart):
                     findings.extend(more_findings)
                 if not findings:
                     break
-                state = reported.record((finding,) for finding in findings)
+                state = reported.record((getattr(finding, "identity", None), finding) for finding in findings)
                 if state == "stuck":
                     self.stuck("implementer probe findings repeated three times in a row")
                 task = self.probes(findings, warn=state == "warn", given=given)

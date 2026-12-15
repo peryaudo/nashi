@@ -52,6 +52,15 @@ class HoldoutAnswer:
         self.stop_reason = stop_reason
 
 
+class WithheldFinding(str):
+    """The public sentence plus a private identity for checking whether a finding repeated."""
+
+    def __new__(cls, sentence, original):
+        finding = super().__new__(cls, sentence)
+        finding.identity = digest(original)
+        return finding
+
+
 class HoldoutOpenPoints(HoldoutAnswer):
     stop_reason = "an open goal point names a holdout probe"
 
@@ -455,6 +464,10 @@ class ItemStart:
         self.disputes[number] = reason.encode("utf-8", "backslashreplace").decode("utf-8")
 
     def collect_implementer_disputes(self, answer, before):
+        if any(isinstance(reason, WithheldFinding) for reason in answer.get(RAISED_AGAIN_REASONS, [])):
+            self.author("Read the withheld reasons for raising answered probe findings again. "
+                        "Acknowledge them by area in summary. The flow records the disputes separately.",
+                        sealed=True)
         for number, explanation in zip(answer.get(RAISED_AGAIN, []),
                                        answer.get(RAISED_AGAIN_REASONS, [])):
             self.record_dispute(number, self.probe_answers[number].finding, explanation)
@@ -467,13 +480,8 @@ class ItemStart:
         given = frozenset(self.work_probe_numbers - self.disputes.keys())
 
         def validate(answer):
-            error = (work_error(answer) or open_point_error(self.steps, self.wt, answer)
-                     or repeat_error(answer, RAISED_AGAIN, given))
-            if error:
-                return error
-            findings = answer.get("probeFindings", []) + answer.get(RAISED_AGAIN_REASONS, [])
-            if findings and self.steps.names_holdout(self.wt, "\n".join(findings)):
-                return HoldoutAnswer("the implementer's probe finding names a holdout probe")
+            return (work_error(answer) or open_point_error(self.steps, self.wt, answer)
+                    or repeat_error(answer, RAISED_AGAIN, given))
 
         exchanges = {number: f"Probe finding {number}:\n{exchange}"
                      for number, exchange in self.probe_answers.items() if number in given}
