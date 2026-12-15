@@ -9,7 +9,7 @@
 import ObjectiveC
 import FoundationEssentials
 
-// The public constant's value was recorded by the simulator (memo Q19).
+// The simulator recorded this constant in docs/spec/Foundation/CharacterSet.md Q19.
 public var NSOpenStepUnicodeReservedBase: Int { 0xF400 }
 
 @objc(NSCharacterSet)
@@ -18,6 +18,12 @@ open class NSCharacterSet: NSObject, NSCopying, NSMutableCopying, NSSecureCoding
 
     var value: CharacterSet {
         willSet { bridgeOwner?.forget(self) }
+    }
+
+    var valueSnapshot: CharacterSet {
+        var snapshot = value
+        snapshot.bridgesAsMutable = self is NSMutableCharacterSet
+        return snapshot
     }
 
     public override init() {
@@ -60,6 +66,7 @@ open class NSCharacterSet: NSObject, NSCopying, NSMutableCopying, NSSecureCoding
         self.init(value: value)
     }
 
+    // The keyed-archive probes in docs/spec/Foundation/CharacterSet.md Q17 return true.
     open class var supportsSecureCoding: Bool { true }
 
     open func encode(with coder: NSCoder) {

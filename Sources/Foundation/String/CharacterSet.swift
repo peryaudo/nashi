@@ -361,7 +361,7 @@ public struct CharacterSet: Sendable {
         isInverted.toggle()
     }
 
-    public var isEmpty: Bool {
+    private var hasNoMembers: Bool {
         guard storedPlanes == 0 else { return false }
         switch membership {
         case .points(let points): return points.isEmpty
@@ -709,6 +709,8 @@ public struct CharacterSet: Sendable {
     }
 
     public static func == (lhs: CharacterSet, rhs: CharacterSet) -> Bool {
+        if case .empty = lhs.representation, !lhs.isInverted { return rhs.hasNoMembers }
+        if case .empty = rhs.representation, !rhs.isInverted { return lhs.hasNoMembers }
         if case .points(let left) = lhs.membership, case .points(let right) = rhs.membership {
             return left == right
         }

@@ -165,20 +165,15 @@ extension CharacterSet: ReferenceConvertible {
     }
 
     public static func _forceBridgeFromObjectiveC(_ input: NSCharacterSet, result: inout CharacterSet?) {
-        var snapshot = input.value
-        snapshot.bridgesAsMutable = input is NSMutableCharacterSet
-        result = snapshot
+        result = input.valueSnapshot
     }
 
     public static func _conditionallyBridgeFromObjectiveC(_ input: NSCharacterSet, result: inout CharacterSet?) -> Bool {
-        _forceBridgeFromObjectiveC(input, result: &result)
+        result = input.valueSnapshot
         return true
     }
 
     public static func _unconditionallyBridgeFromObjectiveC(_ source: NSCharacterSet?) -> CharacterSet {
-        guard let source else { return CharacterSet() }
-        var result: CharacterSet?
-        _forceBridgeFromObjectiveC(source, result: &result)
-        return result!
+        source?.valueSnapshot ?? CharacterSet()
     }
 }
