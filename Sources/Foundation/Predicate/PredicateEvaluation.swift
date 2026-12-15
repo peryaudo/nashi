@@ -331,7 +331,7 @@ internal func evaluatePredicateFunction(_ name: String, _ values: [Any?]) -> Any
 
 private func predicateAggregate(_ name: String, _ numbers: [Double]) -> Any? {
     if name == "sum:" { return NSNumber(value: numbers.reduce(0, +)) }
-    guard !numbers.isEmpty else { return name == "mode:" ? [] as [NSNumber] : nil }
+    guard !numbers.isEmpty else { nashiUnimplemented("NSExpression.expressionValue(with:context:)") }
     switch name {
     case "average:": return NSNumber(value: numbers.reduce(0, +) / Double(numbers.count))
     case "min:": return numbers.min().map { NSNumber(value: $0) }

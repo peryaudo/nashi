@@ -750,6 +750,14 @@ from the crashing run. Recorder conversion errors are probe errors.
 
 ## Not probed
 
+- For `NSExpression.expressionValue(with:context:)`, evaluate the predefined
+  functions `average:`, `min:`, `max:`, `median:`, `stddev:`, `mode:`, and
+  `sum:` separately with `NSExpression(forConstantValue: [Int]())` as the
+  sole argument and nil object and context. Record the result type and
+  value or the termination diagnostic for each call. The target reports
+  the first six empty-input cases as unimplemented. The `evaluate_sum`
+  golden records that `sum(SELF) == 3` returns false on an empty array.
+  The target uses the additive identity for the empty sum.
 - The block format probe was discarded after three disagreeing oracle runs.
   [CL] supplies the block format spelling used here.
 - The repaired inputs record valid calls, while the original process-ending inputs remain
