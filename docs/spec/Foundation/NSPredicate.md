@@ -714,18 +714,15 @@ from the crashing run. Recorder conversion errors are probe errors.
   operands in the constructed CAST expression. Evaluation ended in the
   earlier oracle runs cited under “Ended the process”. The target traps
   on evaluation for conversions outside the supported type pairs.
-
-## Awaiting oracle results
-
-- The repaired CAST probe records the format for an invalid string input
-  before evaluation. The iOS oracle recorded goldens for the numeric
-  literal cast to NSString and the numeric key-path casts to NSNumber
-  and NSDecimalNumber.
-- The repaired indexing probes record the format for a numeric string
-  and NSNull. The singleton FIRST probe records the selected element.
-- The holdout covers casting a numeric literal to NSString, casting a
-  numeric key-path value to NSNumber, and formatting an array index
-  expression with a numeric string, using different inputs from the public probes.
+- `evaluate_cast_constant_nsstring` records a quoted string in the format
+  and the string value `"42"` on evaluation of a numeric literal cast to
+  NSString. For a numeric key-path value, `evaluate_cast_numeric_nsnumber`
+  records `"42"` with encoding `q`, and `evaluate_cast_nsdecimalnumber`
+  records an NSDecimalNumber with string value `"42"` and encoding `d`.
+- `evaluate_cast_invalid_nsnumber` records the CAST format before evaluation.
+  `evaluate_index_numeric_string` and `evaluate_index_null` record
+  `a["0"]` and `a[<null>]` before evaluation.
+  `evaluate_index_singleton_first` records the selected element of `[7]`.
 
 ## Not probed
 
@@ -739,5 +736,12 @@ from the crashing run. Recorder conversion errors are probe errors.
   predicate class, including nested classes and absent bindings.
 - For custom Swift subclasses, record copy and substitution identity and whether overriding
   `evaluate(with:)` changes compound evaluation.
+- For numeric CASTs to NSDecimalNumber, the target converts through
+  `NSNumber.decimalValue`. Probe boxed UInt64.max, a fractional Double,
+  NaN and both infinities to settle precision and nonfinite results.
+- For numeric CASTs to NSNumber, the target returns the boxed number.
+  Probe an NSDecimalNumber input and record result class, identity and
+  numeric value. Probe constant numeric casts to NSNumber and
+  NSDecimalNumber to settle whether their formats fold at construction.
 
 Other points under "Unspecified" remain open wherever the named inputs do not have records.

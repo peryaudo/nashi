@@ -699,7 +699,7 @@ Left open under PROMPT.md §4.4 (a process item is queued only when a judge is w
   area supplies it. The public probes that evaluate such a pair stay failing,
   unskipped and unedited: `parser_uti_conforms` and
   `evaluate_uti_conformance_direction`.
-  The focused target judge reported `public 563/565 PASS (2 TRAP)`, with both traps
+  The focused target judge reported `public 570/572 PASS (2 TRAP)`, with both traps
   reporting `NSPredicate.UTI-CONFORMS-TO`.
   `format_block` was discarded after three oracle runs disagreed.
   The raw-value types preserve unrecognized words with frozen Swift structs.

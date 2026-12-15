@@ -219,6 +219,10 @@ internal func predicateCast(_ value: Any?, to name: String) -> Any? {
         return nil
     case ("NSString", let number as NSNumber):
         return number.stringValue
+    case ("NSNumber", let number as NSNumber):
+        return number
+    case ("NSDecimalNumber", let number as NSNumber):
+        return NSDecimalNumber(decimal: number.decimalValue)
     case ("NSNumber", let string as String):
         if let number = Double(string) { return NSNumber(value: number) }
         nashiUnimplemented("NSExpression.CAST")
