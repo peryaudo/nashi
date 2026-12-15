@@ -72,10 +72,12 @@ class Failure(Exception):
     """The check itself could not run."""
 
 
-def lex(text, swift):
+def lex(text, swift, work=None):
     """(kind, spelling, start, end) of each token that is no comment and no preprocessor line; the body of a macro is read."""
     tokens = []
     for match in (SWIFT if swift else C).finditer(text):
+        if work is not None:
+            work["regex matches"] += 1
         kind = match.lastgroup
         if kind in ("raw", "pounds"):
             kind = "string"
@@ -84,20 +86,28 @@ def lex(text, swift):
     return tokens
 
 
-def read_text(tokens, text, swift, codes):
+def read_text(tokens, text, swift, codes, work=None):
     """Each token as it is written; `codes` gives a spelling its character."""
     kept = [spelling if kind == "operator" or kind == "word" and spelling in KEPT else OPERAND for kind, spelling, _, _ in tokens]
+    if work is not None:
+        work["text token visits"] += len(tokens)
     for spelling in kept:
+        if work is not None:
+            work["text token visits"] += 1
         if spelling not in codes:
             codes[spelling] = chr(0x100 + len(codes))
+    if work is not None:
+        work["text token visits"] += len(kept) + len(tokens)
     return Sequence("".join([codes[spelling] for spelling in kept]), [token[2] for token in tokens])
 
 
-def after_loop_header(tokens, index, swift):
+def after_loop_header(tokens, index, swift, work=None):
     """The index after the header of the `for` at `index`: its parentheses, in Swift what is before the body."""
     depth = 0
     index += 1
     while index < len(tokens):
+        if work is not None:
+            work["step token visits"] += 1
         spelling = tokens[index][1]
         if spelling == "{" and swift and depth == 0:
             return index
@@ -111,7 +121,7 @@ def after_loop_header(tokens, index, swift):
     return index
 
 
-def read_steps(tokens, text, swift, codes):
+def read_steps(tokens, text, swift, codes, work=None):
     """What the languages have in common."""
     out, places = [], []
 
@@ -122,6 +132,8 @@ def read_steps(tokens, text, swift, codes):
 
     index, in_guard, previous, previous_kind = 0, False, "", ""
     while index < len(tokens):
+        if work is not None:
+            work["step token visits"] += 1
         kind, spelling, start, end = tokens[index]
         following = tokens[index + 1][1] if index + 1 < len(tokens) else ""
         operand_before = previous_kind not in ("", "operator") or previous in (")", "]")
@@ -142,7 +154,7 @@ def read_steps(tokens, text, swift, codes):
                 put(step, start)
                 in_guard = in_guard or spelling == "guard"
                 if spelling == "for" and (swift or after == "("):
-                    index = after_loop_header(tokens, index - 1, swift)
+                    index = after_loop_header(tokens, index - 1, swift, work)
                     previous, previous_kind = "", ""
             continue
         space_before, space_after = start == 0 or text[start - 1].isspace(), end == len(text) or text[end].isspace() or text[end] == "~"
@@ -198,15 +210,18 @@ def sequences(root, paths, codes, work=None):
         if work is not None:
             work["source characters"] += len(text)
         swift = path.lower().endswith(".swift")
-        tokens = lex(text, swift)
+        tokens = lex(text, swift, work)
         for reading in READINGS:
-            out[reading.name].append(READERS[reading.name](tokens, text, swift, codes))
+            out[reading.name].append(READERS[reading.name](tokens, text, swift, codes, work))
     return out
 
 
-def fingerprints(sequence, reading):
+def fingerprints(sequence, reading, work=None):
     tokens, run = sequence.tokens, reading.run
-    return [tokens[i:i + run] for i in range(len(tokens) - run + 1)]
+    marks = [tokens[i:i + run] for i in range(len(tokens) - run + 1)]
+    if work is not None:
+        work["fingerprints built"] += len(marks)
+    return marks
 
 
 def closest_stretches(ours, theirs, size, least, work=None):
@@ -246,19 +261,23 @@ def largest_shares(ours, theirs, reading, floor, work=None):
     common are compared stretch by stretch."""
     size = reading.stretch - reading.run + 1
     least = math.ceil(round(floor * size, 6)) - 1
-    marks = [fingerprints(sequence, reading) for sequence in ours]
+    marks = [fingerprints(sequence, reading, work) for sequence in ours]
     wanted = set().union(*marks)
     spans, first_span, total = collections.defaultdict(list), [], 0
     for sequence in theirs:
         first_span.append(total)
-        for position, mark in enumerate(fingerprints(sequence, reading)):
+        for position, mark in enumerate(fingerprints(sequence, reading, work)):
             if mark in wanted:
                 last = total + position // size
                 known = spans[mark]
                 if not known or known[-1] != last:
                     if position >= size and (not known or known[-1] != last - 1):
                         known.append(last - 1)
+                        if work is not None:
+                            work["index entries"] += 1
                     known.append(last)
+                    if work is not None:
+                        work["index entries"] += 1
         total += max(1, len(sequence.tokens) // size + 1)
     out = []
     for own in marks:
@@ -271,13 +290,15 @@ def largest_shares(ours, theirs, reading, floor, work=None):
                     work["span postings"] += len(postings)
                 common.update(postings)
             pairs += [(-count, start, span) for span, count in common.items() if count > least]
+        if work is not None:
+            work["candidate pairs"] += len(pairs)
         best, most = None, least
         for count, start, span in sorted(pairs):
             if -count <= most:
                 break
             other = bisect.bisect_right(first_span, span) - 1
             offset = (span - first_span[other]) * size
-            their_marks = fingerprints(Sequence(theirs[other].tokens[offset:offset + 2 * size + reading.run - 1], None), reading)
+            their_marks = fingerprints(Sequence(theirs[other].tokens[offset:offset + 2 * size + reading.run - 1], None), reading, work)
             found = closest_stretches(own[start:start + 2 * size], their_marks, size, most, work)
             if found:
                 most = found[0]

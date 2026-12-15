@@ -303,7 +303,8 @@ class MeasureTest(unittest.TestCase):
         work = Counter()
         self.assertEqual(tool.largest_shares([short], [short], STEPS, STEPS.limit, work),
                          [(32 / 53, 0, 0, 0)])
-        self.assertEqual(work, {"span postings": 32, "window fingerprints": 64})
+        self.assertEqual(work, {"fingerprints built": 96, "index entries": 32, "span postings": 32,
+                                "candidate pairs": 1, "window fingerprints": 64})
 
     def test_files_shorter_than_a_stretch(self):
         for text in ("", "x", self.sequence(0, STEPS.run - 1)):
@@ -314,6 +315,14 @@ class MeasureTest(unittest.TestCase):
 
 
 class ReadingTest(unittest.TestCase):
+    def test_work_counts_matches_and_reader_visits(self):
+        text = "for i in xs { f(i) } // end"
+        work = Counter()
+        tokens = tool.lex(text, True, work)
+        tool.read_steps(tokens, text, True, {}, work)
+        tool.read_text(tokens, text, True, {}, work)
+        self.assertEqual(work, {"regex matches": 11, "step token visits": 11, "text token visits": 40})
+
     def test_the_languages_have_their_steps_in_common(self):
         for c, swift, expected in (
                 ("int total = a->count;", "let total: Int = a.count", "x=x"),
@@ -365,10 +374,15 @@ class TreeTest(unittest.TestCase):
         summary = re.fullmatch(r"thirdparty-similarity: ok \((\d+) files of Sources/, \d+ of ThirdParty/\)\n", output)
         self.assertIsNotNone(summary, output)
         self.assertGreaterEqual(int(summary.group(1)), 50)
-        # Allow tree growth beyond the measured 27.4M characters, 31.0M postings
-        # and 145K window fingerprints while catching increases in comparison work.
+        # Leave room for tree growth from the measured full-tree workload.
         for unit, limit in (("source characters", 36_000_000),
+                            ("regex matches", 5_200_000),
+                            ("step token visits", 5_100_000),
+                            ("text token visits", 20_000_000),
+                            ("fingerprints built", 5_500_000),
+                            ("index entries", 450_000),
                             ("span postings", 40_000_000),
+                            ("candidate pairs", 100),
                             ("window fingerprints", 200_000)):
             with self.subTest(unit=unit):
                 self.assertIn(work[unit], range(1, limit + 1))
