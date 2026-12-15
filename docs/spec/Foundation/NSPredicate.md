@@ -720,7 +720,8 @@ from the crashing run. Recorder conversion errors are probe errors.
   `UInt64.max`, Double `0.1`, and negative infinity, respectively.
   The NaN and positive-infinity probes record the function expression
   before evaluation. The evaluation outcomes are under “Ended the process”.
-- `evaluate_cast_decimal_to_number` records that CAST to NSNumber returns
+- `evaluate_cast_decimal_to_number` constructs its input with
+  `NSDecimalNumber(string:)` and records that CAST to NSNumber returns
   the original NSDecimalNumber object with string value
   `"0.1234567890123456789"`.
 - `expression_cast_literal_number` and `expression_cast_literal_decimal`
