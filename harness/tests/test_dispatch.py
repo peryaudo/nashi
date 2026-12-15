@@ -9825,7 +9825,7 @@ class CodexHookTest(unittest.TestCase):
     WT = os.path.join(ROOT, ".worktrees", "Foundation_Demo")
 
     def hook(self, event, role="implementer"):
-        env = {k: v for k, v in os.environ.items() if k != "NASHI_ROLE"}
+        env = scratch_env()
         if role is not None:
             env["NASHI_ROLE"] = role
         text = event if isinstance(event, str) else json.dumps(event)
@@ -9842,7 +9842,7 @@ class CodexHookTest(unittest.TestCase):
         owned = "conformance/probes/Demo/Zed/assigned.swift"
         neighbor = "conformance/probes/Demo/Zed/neighbor.swift"
         snapshot = os.path.join(ROOT, "harness", "state", "snapshot-test")
-        env = dict(os.environ, NASHI_ROLE="implementer", CLAUDE_PROJECT_DIR=ROOT,
+        env = dict(scratch_env(), NASHI_ROLE="implementer", CLAUDE_PROJECT_DIR=ROOT,
                    NASHI_ITEM=ITEM, NASHI_REBASE_PATHS=json.dumps([owned]),
                    NASHI_REBASE_INPUTS=json.dumps([snapshot]))
         for hook in ("pretool.py", "codex.py"):
