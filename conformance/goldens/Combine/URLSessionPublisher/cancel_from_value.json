@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/URLSessionPublisher/cancel_from_value",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value", "cancelReturned", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "24ee3b5db36d73c24f0c501f0fe27938ed6fe36923245429fb9970f3d3840a33"
+}
