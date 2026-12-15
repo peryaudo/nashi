@@ -252,9 +252,10 @@ static void writeValue(id object, NSString *key, id value, Method method, Ivar i
 #define STRUCTURE(T, accessor) do { \
     T item; \
     if ([value respondsToSelector:@selector(accessor)] || \
-        ![value isKindOfClass:[NSValue class]] || \
-        !unboxGeometry(value, type, &item, sizeof item)) { \
+        ![value isKindOfClass:[NSValue class]]) { \
         item = [value accessor]; \
+    } else if (!unboxGeometry(value, type, &item, sizeof item)) { \
+        NASHI_UNIMPLEMENTED("NSObject.setValue(_:forKey:)"); \
     } \
     WRITE(T, item); \
 } while (0)

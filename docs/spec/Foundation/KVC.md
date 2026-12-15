@@ -782,6 +782,12 @@ Every listed KVC probe passed.
 
 ## Not probed
 
+- S8. Assign NSValue boxes encoded as `{CGPoint=dd}`, flat `{X=dddd}` or
+  two nested double pairs with named fields to a CGRect setter. Record all
+  four destination components if the assignment returns, or the process
+  diagnostic if it terminates. If a box has no typed accessor and its layout
+  is unsupported, Nashi reaches `nashiUnimplemented("NSObject.setValue(_:forKey:)")`.
+
 - T4. Assign NSString values "-1", "4294967296" and "18446744073709551616" to a UInt32
   setter to settle signed text and overflow behavior. Nashi narrows its existing
   signed string conversion to 32 bits.
@@ -882,9 +888,9 @@ the U and M probes), and operators on collections that support them.
 - S8. `setValue(_:forKey:)` with an NSString on an NSObject subclass whose `@objc` property
   at the key is an NSRange, CGPoint, CGSize or CGRect ended the process: unrecognized
   selector `rangeValue`, `pointValue`, `sizeValue` or `rectValue` sent to the string.
-  Precondition (general): the value given to a struct setter does not answer the selector
-  that unwraps that struct and is not handled by the geometry box path. Nashi
-  sends the typed conversion message if that box path does not supply a value. Probes `s8_string_to_range`, `s8_string_to_point`,
+  The selector is sent to a non-boxed value that does not answer it. On Nashi
+  this message reaches the unrecognized-selector handler. Probes
+  `s8_string_to_range`, `s8_string_to_point`,
   `s8_string_to_size` and `s8_string_to_rect` were discarded and have no golden. One step
   short: the `s8_responder_to_*` probes (`s8_responder_to_range` for NSRange); nearest inputs:
   the `s8_value_to_*` probes (`s8_value_to_rect` gives a CGRect setter an NSValue) and
