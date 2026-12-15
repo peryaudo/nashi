@@ -423,7 +423,8 @@ internal final class PredicateParser {
             if case let .constant(value) = args[0].body,
                case let .constant(name as String) = args[1].body {
                 switch (name, value) {
-                case ("NSDate", is String), ("NSString", is NSNumber):
+                case ("NSDate", is String), ("NSString", is NSNumber),
+                     ("NSNumber", is NSNumber), ("NSDecimalNumber", is NSNumber):
                     return NSExpression(forConstantValue: predicateCast(value, to: name))
                 default:
                     break

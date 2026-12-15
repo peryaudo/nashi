@@ -222,6 +222,9 @@ internal func predicateCast(_ value: Any?, to name: String) -> Any? {
     case ("NSNumber", let number as NSNumber):
         return number
     case ("NSDecimalNumber", let number as NSNumber):
+        let floatingValue = number.doubleValue
+        precondition(!floatingValue.isNaN && floatingValue != .infinity, "Unsupported CAST to NSDecimalNumber")
+        if floatingValue == -.infinity { return NSDecimalNumber(decimal: .zero) }
         return NSDecimalNumber(decimal: number.decimalValue)
     case ("NSNumber", let string as String):
         if let number = Double(string) { return NSNumber(value: number) }

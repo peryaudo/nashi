@@ -578,9 +578,10 @@ record the `NSExpression.init(block:arguments:)` initializer
   the iOS oracle terminated with an unsupported conversion exception from
   `NSExpression.expressionValue(with:context:)` on
   `CAST(value, 'NSDecimalNumber')`, with the boxed number under `value` in
-  the input dictionary and nil context. The repaired probes stop before
-  evaluation. The existing fractional and negative-infinity probes evaluate
-  the same expression with accepted Double inputs.
+  the input dictionary and nil context. The repaired probes
+  `evaluate_cast_decimal_nan` and `evaluate_cast_decimal_positive_infinity`
+  stop before evaluation. The fractional and negative-infinity probes
+  evaluate the same expression with accepted Double inputs.
 
 - Evaluate a numeric array index only when it is in the array's bounds.
   The iOS oracle process ended with an array-index-out-of-range diagnostic when
@@ -713,17 +714,18 @@ from the crashing run. Recorder conversion errors are probe errors.
 
 ## CAST oracle observations
 
-The holdout covers fractional Double conversion and the structure of a literal
-CAST with different inputs.
-
-- The iOS oracle returned NSDecimalNumber for boxed `UInt64.max`, boxed
-  Double `0.1`, and boxed negative infinity. The result strings were
-  `"18446744073709551615"`, `"0.1"`, and `"0"`, respectively. The NaN
-  and positive-infinity outcomes are under “Ended the process”.
-- CAST to NSNumber returned the original NSDecimalNumber object and retained
-  its class and string value `"0.1234567890123456789"`.
-- Construction folded the integer literal CASTs to NSNumber and
-  NSDecimalNumber into constant expressions with description `"42"`.
+- `evaluate_cast_decimal_uint64_max`, `evaluate_cast_decimal_fraction`, and
+  `evaluate_cast_decimal_negative_infinity` record NSDecimalNumber results
+  with string values `"18446744073709551615"`, `"0.1"`, and `"0"` for boxed
+  `UInt64.max`, Double `0.1`, and negative infinity, respectively.
+  The NaN and positive-infinity probes record the function expression
+  before evaluation. The evaluation outcomes are under “Ended the process”.
+- `evaluate_cast_decimal_to_number` records that CAST to NSNumber returns
+  the original NSDecimalNumber object with string value
+  `"0.1234567890123456789"`.
+- `expression_cast_literal_number` and `expression_cast_literal_decimal`
+  record constant expressions with description `"42"` for integer literal
+  CASTs to NSNumber and NSDecimalNumber.
 
 - `format_expressions` records `nil` for a constant string cast to NSDate.
   With a key path as the source, `evaluate_cast_nsstring` records the string
