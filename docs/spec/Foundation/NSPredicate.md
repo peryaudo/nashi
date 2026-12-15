@@ -676,10 +676,15 @@ from the crashing run. Recorder conversion errors are probe errors.
   record `a[inf]` and `a[18446744073709551615]` respectively. The original
   evaluation outcomes are recorded under “Ended the process”.
 
+## Pending oracle observation
+
+- E10. `function_divide_uint64_negative` checks whether `divide:by:` returns
+  for boxed `UInt64.max` divided by boxed `Int64(-2)`. Its NSNumber string
+  value and Objective-C type encoding distinguish unsigned conversion from
+  signed or floating-point promotion.
+
 ## Not probed
 
-- E10. Division of `UInt64.max` by signed −2 would distinguish unsigned
-  conversion of a negative operand from signed or floating-point promotion.
 - The block format probe was discarded after three disagreeing oracle runs.
   [CL] supplies the block format spelling used here.
 - The repaired inputs record valid calls, while the original process-ending inputs remain
