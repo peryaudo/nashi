@@ -2922,6 +2922,32 @@ class CheckSignatureTest(unittest.TestCase):
         self.report.write_text(self.check([(LINTS[1], body), (LINTS[2], "")]))
         self.assert_units(expected)
 
+    def test_passing_self_test_chatter_is_ignored_for_line_split_lints(self):
+        for command, prefix in ((LINTS[0], "lint-integrity"), (LINTS[1], "license-check")):
+            with self.subTest(command=command):
+                diagnostic = f"{prefix}: invalid source"
+                body = f"...\n{'-' * 70}\nRan 3 tests in 0.013s\n\nOK\n{diagnostic}"
+                self.report.write_text(self.check([(command, body)]))
+                self.assert_units([[command, diagnostic]])
+
+    def test_lint_self_test_failures_contribute_only_named_cases(self):
+        command = LINTS[0]
+        failure = "test_first (__main__.SelfTest.test_first)"
+        error = "test_second (__main__.SelfTest.test_second)"
+        bar, case_bar = "-" * 70, "=" * 70
+        body = (f".FE\n{case_bar}\nFAIL: {failure} (input=1)\n{bar}\n"
+                f"Traceback (most recent call last):\nAssertionError: expected a diagnostic\n"
+                f"{case_bar}\nERROR: {error}\n{bar}\nValueError: bad input\n"
+                f"\n{bar}\nRan 3 tests in 0.006s\n\nFAILED (failures=1, errors=1)\n"
+                "lint-integrity: the self-test failed")
+        expected = [[command, failure], [command, error]]
+        self.report.write_text(self.check([(command, body)]))
+        self.assert_units(expected)
+        check = load_check()
+        normalized = check.failed_output(command, body, check.HoldoutNames(self.root))
+        self.report.write_text(self.check([(command, normalized)]))
+        self.assert_units(expected)
+
     def test_cut_keeps_all_kinds_of_diagnostic_and_no_partial_units(self):
         check = load_check()
         held = check.HoldoutNames(self.root)
@@ -4236,6 +4262,21 @@ fi
         self.assertIn(summary, probe_worker["task"])
         self.assertIn(summary, work["task"])
         self.assertIn("Added the Demo initializer compile probe.", work["task"])
+
+    def test_lint_replay_ignores_passing_self_test_output(self):
+        command = LINTS[0]
+        diagnostic = "lint-integrity: Sources/demo.txt: invalid source"
+        def output(duration):
+            return ["...", "-" * 70, f"Ran 3 tests in {duration}s", "", "OK", diagnostic]
+
+        self.replay_fixture(command, output("0.021"))
+        result = self.run_item([dict(self.check, command=command, probes=[], diagnostics=output("0.013"))])
+        self.assertEqual(result["status"], "landed", result)
+        _, repair = self.assert_rounds(2)
+        self.assertEqual(json.loads(repair.splitlines()[1]), [[command, diagnostic]])
+        self.assertNotIn("unobservedVarying", result.get("forPlanner", {}))
+        signature, = self.run_dir.glob("*.judge.units.json")
+        self.assertEqual(json.loads(signature.read_text()), {"units": [[command, diagnostic]]})
 
     def test_unit_test_failure_goes_only_to_implementer(self):
         command = self.load_script("tools/check").SUITES

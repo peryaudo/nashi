@@ -64,9 +64,46 @@ def public_output(command, text, held, preland=False):
     return "\n".join(lines)
 
 
+UNITTEST_BAR = "-" * 70
+UNITTEST_CASE_BAR = "=" * 70
+UNITTEST_PROGRESS = re.compile(r"[.FEsxu]+")  # verbosity 1 result characters
+UNITTEST_TOTAL = re.compile(r"Ran \d+ tests? in \d+(?:\.\d+)?s")
+UNITTEST_RESULT = re.compile(r"(?:OK|FAILED)(?: \(.*\))?")
+SELF_TEST_FAILED = {"lint-integrity: the self-test failed", "license-check: the self-test failed"}
+
+
+def without_unittest_chatter(lines):
+    """Keep case headers but omit the unittest report around them."""
+    named_case = False
+    diagnostics = []
+    traceback = False
+    for index, line in enumerate(lines):
+        if line == UNITTEST_CASE_BAR:
+            following = lines[index + 1:index + 3]
+            if len(following) == 2 and UNITTEST.fullmatch(following[0]) and following[1] == UNITTEST_BAR:
+                traceback = True
+                named_case = True
+                diagnostics.append(following[0])
+                continue
+        if line == UNITTEST_BAR:
+            if index + 1 < len(lines) and UNITTEST_TOTAL.fullmatch(lines[index + 1]):
+                traceback = False
+            continue
+        if traceback:
+            continue
+        if (UNITTEST_PROGRESS.fullmatch(line) or UNITTEST_TOTAL.fullmatch(line)
+                or UNITTEST_RESULT.fullmatch(line)):
+            continue
+        diagnostics.append(line)
+    if named_case:
+        diagnostics = [line for line in diagnostics if line not in SELF_TEST_FAILED]
+    return diagnostics
+
+
 def details(command, lines, preland):
     if lint_lines(command, preland):
-        return {line.strip() for line in lines if line.strip()
+        return {(case[1] if (case := UNITTEST.fullmatch(line)) else line.strip())
+                for line in without_unittest_chatter(lines) if line.strip()
                 and not (command == "tools/api-docs-check --check"
                          and line.startswith("api-docs-check: main: "))
                 and not line.startswith(("thirdparty-similarity: code of another project belongs in ",
@@ -98,6 +135,9 @@ def details(command, lines, preland):
 
 def failed_output(command, text, held):
     """Keep complete failure lines before the tail (harness/check-signature.md, version 1)."""
+    if lint_lines(command, False):
+        # Normalize the transcript before redaction or truncation splits it.
+        text = "\n".join(without_unittest_chatter(text.split("\n")))
     text = public_output(command, text, held).rstrip("\n")
     cut = len(text) - 20000
     if cut <= 0:
