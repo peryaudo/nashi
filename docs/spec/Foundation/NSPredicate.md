@@ -664,7 +664,10 @@ from the crashing run. Recorder conversion errors are probe errors.
   and `function_subtract_uint64_signed` records `UInt64.max - 1` with
   encoding `Q`. `function_multiply_uint64_signed` and
   `function_divide_uint64_signed` both record `UInt64.max` with encoding
-  `Q`. `function_leftshift_negative` and `function_rightshift_negative`
+  `Q`. `function_divide_uint64_negative` records 1 with encoding `q` for
+  boxed `UInt64.max` divided by boxed `Int64(-2)`, consistent with unsigned
+  division after converting the signed operand to its unsigned bit pattern.
+  `function_leftshift_negative` and `function_rightshift_negative`
   record `Int64.min` and 0 respectively for shifts of 3 by −1, both
   encoded as `q`.
 - S8. `evaluate_index_fractional` and `evaluate_index_nan` return 7 for
@@ -675,13 +678,6 @@ from the crashing run. Recorder conversion errors are probe errors.
   `evaluate_index_positive_infinity` and `evaluate_index_uint64_max`
   record `a[inf]` and `a[18446744073709551615]` respectively. The original
   evaluation outcomes are recorded under “Ended the process”.
-
-## Pending oracle observation
-
-- E10. `function_divide_uint64_negative` checks whether `divide:by:` returns
-  for boxed `UInt64.max` divided by boxed `Int64(-2)`. Its NSNumber string
-  value and Objective-C type encoding distinguish unsigned conversion from
-  signed or floating-point promotion.
 
 ## Not probed
 
