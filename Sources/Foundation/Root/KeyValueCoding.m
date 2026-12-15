@@ -177,8 +177,10 @@ static void unboxGeometry(NSValue *value, const char *type, void *bytes, NSUInte
     BOOL compatible = strcmp(source, type) == 0;
     if (!compatible) {
         if (strcmp(type, "{CGRect={CGPoint=dd}{CGSize=dd}}") == 0) {
-            const char *end = afterDoublePair(afterDoublePair(structFields(source)));
-            compatible = end && strcmp(end, "}") == 0;
+            const char *fields = structFields(source);
+            const char *end = afterDoublePair(afterDoublePair(fields));
+            compatible = (fields && strcmp(fields, "dddd}") == 0) ||
+                         (end && strcmp(end, "}") == 0);
         } else {
             const char *end = afterDoublePair(source);
             compatible = end && !*end;

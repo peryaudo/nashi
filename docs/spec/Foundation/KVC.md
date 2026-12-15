@@ -410,6 +410,10 @@ Probe names below are relative to `Foundation/KVC`.
   `s8_foreign_rect_to_rect` records (1.5, −2.5, 3, 4) from
   `{Quad={Pair=dd}{Pair=dd}}`. The rectangle fallback accepts the layout
   of two nested, unnamed-field double pairs irrespective of the struct names.
+- S8. `s8_flat_value_to_rect` records (1.5, −2.5, 3, 4) from a flat
+  NSValue struct of encoding `{X=dddd}`. Nashi copies four unnamed
+  double fields in declaration order, both for a flat struct and for
+  two nested double pairs.
 - S8. `s8_point_value_to_rect`, `s8_size_value_to_rect`,
   `s8_range_value_to_rect` and `s8_scalar_value_to_rect` each record four
   zeros when assigning a smaller NSValue box to a CGRect setter.
@@ -791,12 +795,11 @@ After the five additional CGRect goldens, the same command reported
 258 of 296 public probes and 10 of 10 regression cases passing. All 38
 failures are geometry compile errors, and every listed KVC probe passed.
 
-## Not probed
+With the flat-layout golden, the judge reported 258 of 297 public probes
+and 10 of 10 regression cases passing. The flat-layout probe is one of the
+39 geometry compile failures, and every listed KVC probe passed.
 
-- S8. Assign an NSValue box with a flat four-double struct encoding
-  `{X=dddd}` to a CGRect setter. Record all four destination components
-  or the process diagnostic. Nashi's layout check classifies it as
-  incompatible and zeros the destination.
+## Not probed
 
 - T4. Assign NSString values "-1", "4294967296" and "18446744073709551616" to a UInt32
   setter to settle signed text and overflow behavior. Nashi narrows its existing
@@ -811,15 +814,6 @@ failures are geometry compile errors, and every listed KVC probe passed.
 - O11. Check `@avg.self` on positive and negative inputs around the decimal division
   underflow boundary, with one member and with multiple members.
 - G12 with `superclass`; bulk accessors alone; identity of proxies across mutations.
-
-## S8 flat CGRect box awaiting oracle results
-
-`s8_flat_value_to_rect` assigns an NSValue encoded as `{X=dddd}` to a CGRect
-setter. The four doubles (1.5, −2.5, 3, 4) match the nested unnamed foreign box
-in `s8_foreign_rect_to_rect`. All four recorded destination fields distinguish
-copying the flat layout from zeroing or preserving the initial value. Target
-verification requires CGRect through `import Foundation` in an Objective-C
-accessor. See [known gaps](../../known-gaps.md#foundationkvc).
 
 ## Ended the process
 
