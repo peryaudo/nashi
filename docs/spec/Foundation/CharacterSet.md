@@ -537,17 +537,24 @@ entries, not as members.
   and serialization in planes 1 and 2. Direct partial range and string removal
   near a later edge can also change membership and serialization independently.
 
-  In `cross_plane_bmp_start_offsets`, both algebra operations use the BMP
-  start offset in the intermediate supplementary block. The last block
-  contains the ending prefix and the suffix of the byte at the start offset
-  when those bytes occur in reverse order. The result is intersected with
-  the receiver's serialized bits. In `cross_plane_mutable_removal_edges`,
+  For the four sampled ranges in `cross_plane_bmp_start_offsets`, both
+  algebra operations use the BMP start offset in the intermediate block.
+  In each sample the last block's end offset precedes its start offset in
+  a different byte. Its recorded bytes fit an ending prefix and the suffix
+  of the start byte, intersected with the receiver's serialized bits.
+  In `cross_plane_mutable_removal_edges`,
   removing a pair or longer contiguous run across the later edge clears the
   input members in the first plane. In the continuation plane, the range
   preserves sampled membership while its bitmap clears the prefix and the
   copied tail offsets. Gapped string removal omits those copied exclusions, while removal
   by the covering range includes them. Both routes restore the leading bit
   of the prior continuation plane in the sampled later-edge cases.
+
+- The BMP-start range boundary probes add same-byte endpoints, ends at
+  or above the start offset, aligned starts, U+FFFF, and ends in planes
+  1 through 4. Value subtraction and value and mutable intersection record
+  membership around each offset and its byte boundaries together with every
+  serialized supplementary block.
 
 ## Probe coverage
 
