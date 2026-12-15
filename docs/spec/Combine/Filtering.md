@@ -77,8 +77,6 @@ operators on `docs/spec/Combine/Sequence.md`.
 
 ### Decisions taken from the pages
 
-To be lifted into `DECISIONS.md` by the supervisor; a unit does not edit that file.
-
 - `Publishers.TryRemoveDuplicates` has no page for `Output` or `Failure` (404), yet its initializer
   and its property are declared in terms of `Publishers.TryRemoveDuplicates<Upstream>.Output`, and
   [tryRd] says the publisher ends with the error thrown. The declaration therefore has `Output =

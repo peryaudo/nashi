@@ -35,7 +35,7 @@ goldens of those lists. The oracle answered them in cycle 54; the answers are un
 
 The revision after the third sendback of the unit changes no statement of behavior
 either. (The revision above that this memo calls "of cycle 54" was written and run in the
-supervisor's cycle 53; this one is written in its cycle 54 and is called "the whole-field
+project's cycle 53; this one is written in cycle 54 and is called "the whole-field
 revision" wherever the memo names it.) It does two things. P11 gains the list (h): the lists
 (e) to (g) read a sample of each field of a Mach code (eighteen of the 4096 subsystems, 257 of
 the 16384 numbers), and what the sample left between its points had to be answered by a rule

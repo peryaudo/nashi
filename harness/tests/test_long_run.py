@@ -111,7 +111,7 @@ def status(name="worker"):
 
 
 def await_wrapper(name, release=None):
-    # In sandbox mode the supervisor reaps the sandbox process, which waits for the worker.
+    # In sandbox mode the broker reaps the sandbox process, which waits for the worker.
     child = (Path(repo, "sandbox-started-worker") if mode == "on"
              else Path(repo, ".harness/long-run", name, "pid"))
     pidfd = os.pidfd_open(int(child.read_text()))
@@ -146,7 +146,7 @@ if case == "command-shapes":
     refused = subprocess.run([sys.executable, client, "boundary", line + "x"], cwd=repo,
                              capture_output=True, text=True, timeout=120)
     assert (refused.returncode, refused.stdout, refused.stderr) == (
-        1, "", f"long-run: supervisor request failed: start request exceeds the {limit}-byte JSON packet limit\\n")
+        1, "", f"long-run: broker request failed: start request exceeds the {limit}-byte JSON packet limit\\n")
     answer = "command shapes verified"
 elif "resume" in args:
     assert case == "early", case
@@ -194,7 +194,7 @@ if Path(sys.argv[0]).name == "agent-run":
             (repo / "reaper-saw-live-worker").touch()
             if os.environ["TEST_CASE"] == "deadline":
                 # The session has exited and the worker is still blocked on the FIFO.
-                # Advance only the supervisor's clock past its step deadline.
+                # Advance only the broker's clock past its step deadline.
                 monotonic = time.monotonic
                 cap = int(os.environ["NASHI_AGENT_STEP_CAP_S"])
                 time.monotonic = lambda: monotonic() + cap
@@ -217,7 +217,7 @@ class LongRunTest(unittest.TestCase):
         return subprocess.run([LONG_RUN, *argv], cwd=self.repo, capture_output=True, text=True,
                               timeout=60, env=env)
 
-    def test_command_shapes_without_supervisor(self):
+    def test_command_shapes_without_broker(self):
         env = dict(os.environ)
         env.pop("NASHI_LONG_RUN_SOCKET", None)
         env.pop("NASHI_LONG_RUN_SUPERVISED", None)
@@ -321,7 +321,7 @@ class LongRunTest(unittest.TestCase):
         self.assertNotEqual(child_session, parent_session)
         self.assertFalse(Path(f"/proc/{child}").exists(), "escaped child survived the limit")
 
-    def test_supervisor_run_ignores_worker_limit(self):
+    def test_broker_run_ignores_worker_limit(self):
         env = dict(os.environ, NASHI_LONG_RUN_LIMIT_S="1")
         env.pop("NASHI_AGENT_SESSION", None)
         started = self.run_it("start", "unbounded", "sleep 2; echo finished; exit 6", env=env)
@@ -356,7 +356,7 @@ class LongRunTest(unittest.TestCase):
             if os.path.basename(path) == "nashi-runner.md":
                 self.assertIn("harness/long-run start", text)
                 self.assertIn("harness/long-run wait", text)
-            if os.path.basename(path) != "nashi-supervisor.md":
+            if os.path.basename(path) != "nashi-console.md":
                 self.assertIn("four minutes", text, path)
         with open(os.path.join(HARNESS, "long-run")) as f:
             script = f.read()
@@ -923,7 +923,7 @@ class CodexSessionCheckTest(unittest.TestCase):
     def test_sandbox_preflight_requires_the_detached_run_to_survive(self):
         for case, code, detail in (
                 ("works", 0, ""),
-                ("wrapper-status", 1, "supervisor worker wrapper exit 8"),
+                ("wrapper-status", 1, "broker worker wrapper exit 8"),
                 ("preflight-killed", 1, "state=exited\nexit=killed"),
                 ("undetermined", 0, "warning: Codex long-run check undetermined")):
             with self.subTest(case=case):

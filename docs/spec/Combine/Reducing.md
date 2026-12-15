@@ -95,8 +95,6 @@ overloads of these operators on `docs/spec/Combine/Sequence.md`.
 
 ### Decisions taken from the pages
 
-To be lifted into `DECISIONS.md` by the supervisor; a unit does not edit that file.
-
 - `Publishers.Reduce` and `Publishers.TryReduce` have no page for `Output` (404): it is their second
   generic parameter. `api-docs` has no alias entry for it, and `compile_conformances_Reduce` and
   `compile_conformances_TryReduce` check the type on the Mac.

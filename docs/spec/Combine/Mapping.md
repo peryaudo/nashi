@@ -73,8 +73,6 @@ overloads of these operators on `docs/spec/Combine/Sequence.md`.
 
 ### Decisions taken from the pages
 
-To be lifted into `DECISIONS.md` by the supervisor; a unit does not edit that file.
-
 - `MapKeyPath`, `MapKeyPath2`, and `MapKeyPath3` get no public initializer: [MapKP] lists none.
   They can be made only with the three key-path forms of `map`.
 - `receive(subscriber:)` of each type is declared with the constraints `Publisher` requires for

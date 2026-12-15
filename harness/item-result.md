@@ -310,7 +310,7 @@ or `.claude/hooks/codex.py`. The commit sent to `harness/land` must have a
 pre-landing lints.
 
 The long-run check starts one Codex implementer session in a scratch Git directory
-under `.harness/`, using the checkout's hook, long-run scripts and supervisor,
+under `.harness/`, using the checkout's hook, long-run scripts and broker,
 the implementer's model and the active sandbox setting. The fixed task starts a
 roughly twenty-second command that prints a token and exits 7, then waits in
 later tool calls. The check uses direct shell tools so the judge can read each

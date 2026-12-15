@@ -251,7 +251,7 @@ class HarnessMonitor(LiveServer):
     def test_monitor_transcript_has_its_own_api_totals_and_colored_row(self):
         start = int(time.time()) - 600
         for session, role in (("watch-1", "nashi-harness-monitor"), ("watch-2", "nashi-harness-monitor"),
-                              ("plan", "nashi-planner"), ("console", "nashi-supervisor")):
+                              ("plan", "nashi-planner"), ("console", "nashi-console")):
             write(self.home / "projects data" / (session + ".jsonl"), [
                 {"type": "agent-setting", "agentSetting": role, "sessionId": session},
                 {"type": "user", "timestamp": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(start)),
@@ -266,7 +266,7 @@ class HarnessMonitor(LiveServer):
         data = json.loads(raw)
         self.assertEqual(data["loops"], [])
         self.assertEqual(data["planner"]["by_role"], {"nashi-planner": 7})
-        self.assertEqual(data["console"]["by_role"], {"supervisor": 7})
+        self.assertEqual(data["console"]["by_role"], {"console": 7})
         monitor = data["harness_monitor"]
         self.assertEqual(monitor["by_role"], {"nashi-harness-monitor": 14})
         self.assertEqual(monitor["models"], {"fable": {
@@ -653,7 +653,7 @@ class Sources(unittest.TestCase):
                                                                          "usage": {"input_tokens": 10, "output_tokens": 5}}},
         ])
         write(os.path.join(self.projects, "s-console.jsonl"), [
-            {"type": "agent-setting", "agentSetting": "nashi-supervisor", "sessionId": "c"},
+            {"type": "agent-setting", "agentSetting": "nashi-console", "sessionId": "c"},
             {"type": "user", "timestamp": stamp(0), "message": {"role": "user", "content": "Start."}},
             {"type": "assistant", "timestamp": stamp(5), "message": {"id": "m0", "model": "claude-opus-5-5", "content": [], "usage": {"input_tokens": 1, "output_tokens": 1}}},
         ])
@@ -666,7 +666,7 @@ class Sources(unittest.TestCase):
             self.assertEqual(row["times"]["llm"], 30)
             self.assertEqual(row["wall"], 140)
         self.assertEqual(sorted(loop["models"]), ["astra", "opus"])
-        self.assertEqual(data["console"]["by_role"], {"supervisor": 5})
+        self.assertEqual(data["console"]["by_role"], {"console": 5})
         self.assertEqual(data["planner"]["by_role"], {})
 
     def test_top_level_claude_worker_without_an_item_counts_in_console(self):
@@ -698,7 +698,7 @@ class Sources(unittest.TestCase):
             ])
 
         claude("plan", "nashi-planner", 10, 16)
-        claude("console", "nashi-supervisor", 5, 15)
+        claude("console", "nashi-console", 5, 15)
         claude("console/subagents/agent-plan", "nashi-planner", 0, 13)
         claude("console/subagents/agent-run", "nashi-runner", 17, 21)
         now = self.module.epoch(stamp(10)) + 86400
@@ -709,14 +709,14 @@ class Sources(unittest.TestCase):
         self.assertEqual([loop["name"] for loop in data["loops"]], [ITEM])
         self.assertEqual(data["planner"], without_loops["planner"])
         self.assertEqual(data["console"], without_loops["console"])
-        self.assertNotIn("supervisor", data)
+        self.assertNotIn("nashi-console", data)
         self.assertNotIn("dispatcher", data)
         self.assertEqual(data["total"]["by_role"], {"nashi-reviewer": 10})
         planner, console = data["planner"], data["console"]
         self.assertEqual(planner["name"], "planner (started by the dispatcher)")
-        self.assertEqual(console["name"], "console (supervisor session)")
+        self.assertEqual(console["name"], "console session")
         self.assertEqual(planner["by_role"], {"nashi-planner": 9})
-        self.assertEqual(console["by_role"], {"supervisor": 5, "nashi-runner": 4})
+        self.assertEqual(console["by_role"], {"console": 5, "nashi-runner": 4})
         for row in (planner, console):
             self.assertEqual(row["start"], self.module.epoch(stamp(10)))
             self.assertEqual(row["models"]["opus"]["requests"], 1)

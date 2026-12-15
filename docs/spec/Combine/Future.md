@@ -92,8 +92,6 @@ alias of either name.
 
 ### Decisions taken from the pages
 
-To be lifted into `DECISIONS.md` by the supervisor; a unit does not edit that file.
-
 - `receive(subscriber:)` of the two publishers has no page; the entries cite the requirement of
   `Publisher`, with a `where` clause written from the generic parameters (`Future`) and from the
   two type aliases (`Deferred`). In the final class `Future` it is entered as `final func`, as the

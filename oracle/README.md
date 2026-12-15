@@ -133,7 +133,7 @@ directories beneath `oracle/cache/rejected`. Rejected holdout entries stay
 beneath the existing private cache directory. The daemon logs what it moved
 and why. If an entry still cannot be read when a discard runs, the daemon
 refuses before removing any entry. Codex probe authors request cache removal
-through the supervisor protocol in [agent-step.md](../harness/agent-step.md).
+through the broker protocol in [agent-step.md](../harness/agent-step.md).
 
 ## Result
 

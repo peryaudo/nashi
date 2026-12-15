@@ -137,8 +137,6 @@ What follows from the types alone, and a compile probe can show:
 
 ### Decisions taken from the pages
 
-To be lifted into `DECISIONS.md` by the supervisor; a unit does not edit that file.
-
 - `api-docs` records the name of the first operator as `Publisher.catch(_:)` and its declaration
   with the backticks the page shows.
 - `Just.retry(_:)` is an entry and a declaration of this area: [JustOps] lists it under "Handling

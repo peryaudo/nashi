@@ -12,7 +12,7 @@ judges each run as a plain run that writes nothing and reports two kinds of prob
 - UNSTEADY: the two pinned runs disagree, so the probe changes for another cause than the seed
   (ADR-0056 (d)) and is not reported under the seed.
 
-It decides nothing for a merge and is no part of `make check`: the supervisor queues each probe it
+It decides nothing for a merge and is no part of `make check`: the planner queues each probe it
 reports as a burndown on Sources/. Because the last run is pinned, the result documents it leaves
 in the runners' results directories are those of a pinned run, never of a random seed.
 

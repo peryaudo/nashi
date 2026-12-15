@@ -16,6 +16,7 @@ import importlib.util
 import io
 import json
 import os
+import re
 import shutil
 import shlex
 import signal
@@ -481,6 +482,31 @@ class Scratch(ScratchDirectory):
 
 
 ARGS = {"id": ITEM, "kind": "fix", "goal": "make the demo true", "milestone": 4}
+
+
+class ConsoleNameTests(unittest.TestCase):
+    def test_retired_name_appears_only_in_adr_0236(self):
+        # Keep the historical name out of the test's own tracked text.
+        retired = "super" + "visor"
+        result = subprocess.run(
+            ["git", "grep", "-i", "-w", "-l", "-e", retired, "--"],
+            cwd=ROOT, capture_output=True, text=True,
+        )
+        self.assertFalse(result.stderr, "git grep reported a diagnostic")
+        self.assertEqual(result.returncode, 0)
+        self.assertTrue(result.stdout.splitlines() == ["DECISIONS.md"],
+                        "the retired name occurs outside DECISIONS.md or its history is missing")
+
+        pattern = re.compile(rf"\b{retired}\b", re.IGNORECASE)
+        adr = None
+        matches = []
+        for line in Path(ROOT, "DECISIONS.md").read_text(encoding="utf-8").splitlines():
+            if line.startswith("## "):
+                adr = re.match(r"## ADR-(\d+)\b", line)
+            if pattern.search(line):
+                matches.append(adr[1] if adr else None)
+        self.assertTrue(matches)
+        self.assertEqual(set(matches), {"0236"})
 
 
 class ClaudemdCheckTest(ScratchDirectory):
@@ -9763,7 +9789,7 @@ class CodexHookTest(unittest.TestCase):
     def test_the_hook_fails_closed(self):
         cases = [
             ("not json", "implementer"), (json.dumps([1]), "implementer"),
-            (self.bash("ls"), None), (self.bash("ls"), ""), (self.bash("ls"), "supervisor"), (self.bash("ls"), "runner"),
+            (self.bash("ls"), None), (self.bash("ls"), ""), (self.bash("ls"), "console"), (self.bash("ls"), "runner"),
             ({"tool_name": "Bash", "tool_input": {}, "cwd": ROOT}, "implementer"),
             ({"tool_name": "Bash", "tool_input": {"command": ""}, "cwd": ROOT}, "implementer"),
             ({"tool_name": "apply_patch", "tool_input": {"command": "*** Begin Patch\n*** End Patch"}, "cwd": ROOT}, "implementer"),
@@ -9840,7 +9866,7 @@ class CodexHookTest(unittest.TestCase):
             (("apply_patch", "Write", "Edit"),
              self.patch("Add File: Sources/Demo.swift"),
              self.patch("Add File: Sources/Demo.swift", "Update File: CLAUDE.md"),
-             "only the supervisor edits PROMPT.md and CLAUDE.md (PROMPT.md §2.4)."),
+             "only the planner and console edit PROMPT.md and CLAUDE.md (PROMPT.md §2.4)."),
         ):
             for name in names:
                 with self.subTest(name=name):

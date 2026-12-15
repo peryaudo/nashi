@@ -81,8 +81,6 @@ about `Publisher`, `Subscriber`, `Subscription`, and demand rest on
 
 ### Decisions taken from the pages
 
-To be lifted into `DECISIONS.md` by the supervisor; a unit does not edit that file.
-
 - The conditions of the coding conformances. [Rec] and [Recg] list `Encodable` and `Decodable`
   without a condition, which cannot hold for an output that cannot be coded. The page of
   `encode(into:)` states its conditions: output and failure are each `Decodable` and

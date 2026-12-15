@@ -696,8 +696,8 @@ These seven probes are stand-ins, not observations of the six names: they own no
 values they record. A later item that implements `ProgressManager`, `ProgressReporter`,
 `Subprogress`, `NSArchiver`, `NSUnarchiver` or `NSRealMemoryAvailable()` takes nothing from them.
 `tools/conform --discard` refused all seven because goldens exist under their ids, and a probe
-with a golden is not deleted by hand (§2.3.3); they stay until the oracle or the supervisor
-retires them. The six names stay unprobed, `compileProbe` null.
+with a golden is not deleted by hand (§2.3.3); they stay unless §7.2 applies. The six names
+stay unprobed, `compileProbe` null.
 
 ## Printed type names
 

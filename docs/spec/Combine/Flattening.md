@@ -98,8 +98,6 @@ that leave only that overload, and must state the type of the result.
 
 ### Decisions taken from the pages
 
-To be lifted into `DECISIONS.md` by the supervisor; a unit does not edit that file.
-
 - The overloads are one page each. `api-docs` has an entry per page. The pages of [fmUpNever],
   [fmBothNever], and the four `switchToLatest` give constraints on the receiver in a line of
   their own, outside the declaration (available when the failure is `Never`, and so on); `api-docs`

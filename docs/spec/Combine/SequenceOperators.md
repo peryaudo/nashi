@@ -109,8 +109,6 @@ cite the page of the requirement of `Publisher`. Statements about `Publisher`, `
 
 ### Decisions taken from the pages
 
-To be lifted into `DECISIONS.md` by the supervisor; a unit does not edit that file.
-
 - The three `append(_:)` and the three `prepend(_:)` are six pages with one name each; `api-docs`
   has an entry per page, all named `Publisher.append(_:)` or `Publisher.prepend(_:)`, as the
   overloads of `Publishers.Sequence` are recorded in `Combine/Sequence`.

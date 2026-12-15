@@ -171,8 +171,6 @@ What follows from the types alone, and a compile probe can show:
 
 ### Decisions taken from the pages
 
-To be lifted into `DECISIONS.md` by the supervisor; a unit does not edit that file.
-
 - The five `schedule` methods the page data does not mark as required are declared in an
   extension of `Scheduler` and recorded under the protocol's name with the URL of their own page.
 - The eight members of the stride that the listed conformances require and that have no page

@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # The one way to start the loop. Run by the human, in their own terminal, at the repository root:
 # checks the setup, starts the profiler and the dispatcher (tools/dispatch, the loop without a
-# model) in the background, and runs Claude Code in the foreground as the supervisor, the human's
+# model) in the background, and runs Claude Code in the foreground as the human's
 # console. New instructions can be typed into its prompt at any time. The dispatcher outlives the
 # console: `tools/dispatch stop` ends it, and running ./dev again attaches a new console to it.
 set -uo pipefail
@@ -20,7 +20,7 @@ echo "profiler: http://$(hostname):$port/   (listening on 0.0.0.0:$port)"
 # own scope in nashi.slice alongside builds and tests. If that fails it warns and inherits the
 # caller's cgroup. A failed role preflight still stops startup.
 tools/dispatch start || exit 1
-session=(claude --agent nashi-supervisor --model claude-opus-5-5 --permission-mode auto "Start.")
+session=(claude --agent nashi-console --model claude-opus-5-5 --permission-mode auto "Start.")
 # Limit only the console and its children when a user scope is available.
 if systemd-run --user --scope -q -p MemoryMax=1G -p OOMPolicy=continue true 2>/dev/null; then
   systemd-run --user --scope -q -p MemoryMax="$(( $(awk '/MemTotal/ {print $2}' /proc/meminfo) / 8 ))K" -p MemorySwapMax=0 -p OOMPolicy=continue -- "${session[@]}"

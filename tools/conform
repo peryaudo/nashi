@@ -527,7 +527,7 @@ def judge_modules(root, modules, holdout, results, write, target_areas=frozenset
 
 DISCARD_FAILED = 5
 FORGET_TIMEOUT = 600
-# Only these fixed refusals from the daemon or supervisor are safe to relay.
+# Only these fixed refusals from the daemon or broker are safe to relay.
 FORGET_REFUSALS = {
     "an oracle request for the probe or its area is outstanding",
     "the outstanding oracle requests cannot be checked",
@@ -557,7 +557,7 @@ def oracle_daemon():
 
 
 def supervised_forget(path, probe_id):
-    step = "connect to the agent-run supervisor"
+    step = "connect to the agent-run broker"
     try:
         with socket.socket(socket.AF_UNIX, socket.SOCK_SEQPACKET) as connection:
             connection.settimeout(25)
@@ -576,16 +576,16 @@ def supervised_forget(path, probe_id):
     return subprocess.CompletedProcess([], status, stdout.encode(), stderr.encode())
 
 
-def forgetter(daemon, supervisor=None):
+def forgetter(daemon, broker=None):
     """What judge.discard calls to have the owner of the oracle cache remove a probe's entries."""
-    operation = "agent-run supervised cache discard" if supervisor else "harness/oracle-daemon --forget"
+    operation = "agent-run supervised cache discard" if broker else "harness/oracle-daemon --forget"
 
     def forget(probe_id, digest):
         command = [sys.executable, "-B", daemon, "--forget", probe_id]
         if digest is not None:
             command.extend(["--if-ended", digest])
         try:
-            done = (supervised_forget(supervisor, probe_id) if supervisor else
+            done = (supervised_forget(broker, probe_id) if broker else
                     subprocess.run(command, stdin=subprocess.DEVNULL, capture_output=True, timeout=FORGET_TIMEOUT))
         except subprocess.TimeoutExpired:
             raise judge.DiscardFailed("harness/oracle-daemon --forget did not end within %d seconds; nothing of the tree was changed" % FORGET_TIMEOUT)
@@ -594,7 +594,7 @@ def forgetter(daemon, supervisor=None):
                                       % (getattr(error, "strerror", None) or error))
         reason = done.stderr.decode("utf-8", "replace").strip().removeprefix("oracle-daemon: ")
         reason = reason.replace(probe_id, "<probe>")
-        if (digest is not None or supervisor) and done.returncode == 2:
+        if (digest is not None or broker) and done.returncode == 2:
             if reason not in FORGET_REFUSALS and not reason.startswith("the oracle cache cannot be read: "):
                 raise judge.ConformError("the probe is not discarded: unrecognized refusal from the oracle daemon")
             raise judge.ConformError("the probe is not discarded: %s" % reason)
@@ -616,13 +616,13 @@ def discard(args):
     """The --discard command. Returns its exit code."""
     if args.root is not None and args.oracle_daemon is None:
         raise judge.ConformError("--discard with --root needs --oracle-daemon: which oracle cache serves another tree cannot be told")
-    supervisor = os.environ.get("NASHI_LONG_RUN_SOCKET")
-    if supervisor or os.environ.get("NASHI_AGENT_SESSION"):
+    broker = os.environ.get("NASHI_LONG_RUN_SOCKET")
+    if broker or os.environ.get("NASHI_AGENT_SESSION"):
         if args.root is not None:
             print("conform: agent-run supervised cache discard requires the session's item worktree", file=sys.stderr)
             return DISCARD_FAILED
-        if not supervisor:
-            print("conform: cannot connect to the agent-run supervisor: NASHI_LONG_RUN_SOCKET is missing; "
+        if not broker:
+            print("conform: cannot connect to the agent-run broker: NASHI_LONG_RUN_SOCKET is missing; "
                   "nothing of the tree was changed", file=sys.stderr)
             return DISCARD_FAILED
     daemon = os.path.abspath(args.oracle_daemon) if args.oracle_daemon is not None else oracle_daemon()
@@ -634,7 +634,7 @@ def discard(args):
     lock = os.open(oracle, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
     try:
         fcntl.flock(lock, fcntl.LOCK_EX)
-        done = judge.discard(root, args.discard, forgetter(daemon, supervisor))
+        done = judge.discard(root, args.discard, forgetter(daemon, broker))
     except judge.DiscardFailed as error:
         print("conform: %s" % one_line(error), file=sys.stderr)
         return DISCARD_FAILED

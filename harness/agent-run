@@ -24,7 +24,7 @@ other place names a role's model. The session starts in the root checkout, as ev
 
   harness/agent-run --check-long-run   runs one Codex implementer session in a scratch Git
                                       directory under .harness/, using this checkout's hook,
-                                      long-run scripts and supervisor and the active sandbox
+                                      long-run scripts and broker and the active sandbox
                                       setting. It judges direct shell output from start and later wait calls and
                                       the run's files, and prints one JSON line {status, reason}.
                                       Exit 0 for works, 1 for fails, 75 when an external cause
@@ -424,7 +424,7 @@ def start_long_run(request, role, deadline, sandboxed, scratch=None, diagnostics
                            cwd=cwd, env=env, capture_output=True, text=True,
                            timeout=max(0.001, deadline - time.monotonic()))
     if check.returncode:
-        return 1, "", check.stderr or "long-run: supervisor hook rejected the start\n"
+        return 1, "", check.stderr or "long-run: broker hook rejected the start\n"
 
     command = [script, "start", name, *args]
     launch_cwd = cwd
@@ -517,7 +517,7 @@ def serve_long_run(listener, role, deadline, sandboxed, scratch=None, diagnostic
             result = (1, "", f"long-run: {error}\n")
         if diagnostics is not None:
             status, stdout, stderr = result
-            diagnostics.requests.append(f"supervisor start reply (exit {status}): {(stderr or stdout).strip()}")
+            diagnostics.requests.append(f"broker start reply (exit {status}): {(stderr or stdout).strip()}")
         try:
             connection.sendall(json.dumps(result).encode())
         except (BrokenPipeError, ConnectionResetError):
@@ -669,7 +669,7 @@ def run_claude(role, front, schema, task, cleanup, deadline, saved_session=None,
     for turn in range(MAX_CONTINUATIONS + 1):
         command = claude_command(role, front, schema, session)
         with ExitStack() as resources:
-            listener = resources.enter_context(supervisor_socket())[1] if role == "probe-author" else None
+            listener = resources.enter_context(broker_socket())[1] if role == "probe-author" else None
             done, results, waited = run_session(command, prompt, role, cleanup, deadline, listener,
                                                 allow_start=False)
         answer, reason, record = claude_answer(done, schema)
@@ -806,7 +806,7 @@ def codex_answer(done, answer_file, schema):
 
 
 @contextmanager
-def supervisor_socket():
+def broker_socket():
     with (tempfile.TemporaryDirectory(prefix="nashi-agent-") as tmp,
           socket.socket(socket.AF_UNIX, socket.SOCK_SEQPACKET) as listener):
         listener.bind(os.path.join(tmp, "long-run.sock"))
@@ -817,7 +817,7 @@ def supervisor_socket():
 
 @contextmanager
 def codex_files(schema):
-    with supervisor_socket() as (tmp, listener):
+    with broker_socket() as (tmp, listener):
         schema_file = None
         if schema is not None:
             schema_file = os.path.join(tmp, "schema.json")
@@ -1000,12 +1000,12 @@ class LongRunDiagnostics(ExitStack):
 
     def describe(self):
         if not self.launches:
-            return "\n".join([*self.requests, "supervisor recorded no worker launch"])
+            return "\n".join([*self.requests, "broker recorded no worker launch"])
         lines = list(self.requests)
         for child, log in self.launches:
             code = child.returncode
             outcome = f"signal {-code}" if code is not None and code < 0 else f"exit {code}"
-            lines.append(f"supervisor worker wrapper {outcome}")
+            lines.append(f"broker worker wrapper {outcome}")
             tail = log_tail(log)
             if tail:
                 lines.append(tail)
@@ -1022,7 +1022,7 @@ def run_long_run_check(scratch):
     wait = shlex.join([str(script), "wait", CHECK_NAME, "5"])
     task = codex_task(role, "Your only assignment is the fixed check below. It has no item branch or commit.",
                       f"Use the direct shell tool in separate calls, each with working directory {scratch}.\n"
-                      "Use the default tool permissions. The supervisor handles the detached run.\n"
+                      "Use the default tool permissions. The broker handles the detached run.\n"
                       f"First run exactly this command:\n{start}\n"
                       f"Then run exactly this command in a later tool call:\n{wait}\n"
                       "Repeat the wait in later calls while it prints state=running. "

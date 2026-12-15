@@ -78,7 +78,7 @@ and the URL of the source that describes them:
   paths of the property and of its storage [PWT]. Without it the unavailable `wrappedValue`
   would leave the wrapper unusable everywhere.
 
-Decision (to be lifted into `DECISIONS.md` by the supervisor; a unit does not edit that file):
+Decision:
 the two members are declared although R6 and PROMPT.md §3 say an API without a documentation
 page is not implemented. They are not an API an app calls; they are what the official compiler
 requires of any wrapper that behaves as [Pub] documents (usable on a property of a class,

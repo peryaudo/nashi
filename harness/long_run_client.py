@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Send a long-run start to the supervisor of a Codex session."""
+"""Send a long-run start to the broker of a Codex session."""
 
 import json
 import os
@@ -33,4 +33,4 @@ if __name__ == "__main__":
     try:
         sys.exit(main())
     except (OSError, ValueError) as error:
-        sys.exit(f"long-run: supervisor request failed: {error}")
+        sys.exit(f"long-run: broker request failed: {error}")

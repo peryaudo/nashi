@@ -50,7 +50,7 @@ def judged(path):
 
 def protected_reason(path, item):
     if re.search(r"(^|/)(CLAUDE\.md|PROMPT\.md)$", path):
-        return "only the supervisor may edit it"
+        return "only the planner and console may edit it"
     if path == "BACKLOG.md":
         return "reserved for backlog management"
     if not item.startswith("harness/") and HARNESS_PATH.search(path):

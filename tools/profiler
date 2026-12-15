@@ -12,11 +12,11 @@ in the background and shares the latest result and its time across pages. When t
 checks that the edit compiles before restarting in place. Open pages reload on their next poll.
 
 Transcripts (DIR, by default ~/.claude/projects/<repo path with "/" and "." replaced by "-">):
-  <session>.jsonl                                       a session: the supervisor, or a worker that
+  <session>.jsonl                                       a session: the console, or a worker that
                                                         harness/agent-run started (its first line names
                                                         its agent; the sessions of one item are one loop)
   <session>/subagents/workflows/wf_<run>/agent-<id>.jsonl   an agent of one workflow run
-  <session>/subagents/agent-<id>.jsonl                  a direct subagent of the supervisor, outside a workflow
+  <session>/subagents/agent-<id>.jsonl                  a direct subagent of the console, outside a workflow
   agent-<id>.meta.json beside each gives "agentType".
 
 Codex sessions (--codex-dir, by default $CODEX_HOME/sessions or ~/.codex/sessions):
@@ -39,7 +39,7 @@ from harness/land's final JSON line on a `land ` line to split that command into
 
 The dispatcher starts the planner and harness monitor through harness/agent-run. Each has a
 separate row that counts all sessions of its role, including sessions without an item.
-The console row counts supervisor sessions, their other direct subagents and top-level Claude
+The console row counts console sessions, their other direct subagents and top-level Claude
 workers without an item, excluding planners and harness monitors.
 
 The page and /api/data list whole loops that are running or ended in the last 24 hours.
@@ -70,8 +70,8 @@ then build, test, simulator/oracle, other commands):
           An agent of type nashi-runner runs one command, and all its time outside LLM generation
           and usage-limit waits takes that command's category; harness/land is split into build
           and test by the "phases" seconds of its final JSON line.
-Time between a session's turns is not counted, so an idle supervisor costs nothing here; for the
-same reason a limit wait of the supervisor that leaves no marker cannot be told from idling.
+Time between a session's turns is not counted, so an idle console costs nothing here; for the
+same reason a limit wait of the console that leaves no marker cannot be told from idling.
 
 A cache-expiry event is two consecutive requests of one agent context more than 300 s apart.
 """
@@ -173,7 +173,7 @@ class Agent:
             with open(path[:-len(".jsonl")] + ".meta.json") as f:
                 self.role = json.load(f).get("agentType") or "unknown-subagent"
         except (OSError, ValueError):
-            self.role = "unknown-subagent" if "/subagents/" in path else "supervisor"
+            self.role = "unknown-subagent" if "/subagents/" in path else "console"
         self.item = None
         self.first = self.last = self.prev = None
         self.messages = {}      # key -> [start, end, model, usage]
@@ -209,7 +209,7 @@ class Agent:
         message = line.get("message") if isinstance(line.get("message"), dict) else {}
         content = message.get("content")
         blocks = [b for b in content if isinstance(b, dict)] if isinstance(content, list) else []
-        if kind == "agent-setting" and self.role == "supervisor" and line.get("agentSetting") not in (None, "nashi-supervisor"):
+        if kind == "agent-setting" and self.role == "console" and line.get("agentSetting") not in (None, "nashi-console"):
             self.role = str(line["agentSetting"])  # a worker session of its own, started by harness/agent-run
         if ts is None or kind not in ("assistant", "user", "system", "attachment", "api-request"):
             return
@@ -606,7 +606,7 @@ class Profiler:
                     planners.append(a)
                 elif a.role == "nashi-harness-monitor":
                     monitors.append(a)
-                elif a.role in ("supervisor", "nashi-supervisor"):
+                elif a.role in ("console", "nashi-console"):
                     console.append(a)
                 elif isinstance(a, (CodexAgent, FlowLog)) or (len(rel) == 1 and a.item):
                     if a.item and a.role != "unknown-codex":
@@ -641,7 +641,7 @@ class Profiler:
             return {"version": VERSION, "now": now, "total": total,
                     "planner": self.summary("planner (started by the dispatcher)", planners, now, since),
                     "harness_monitor": self.summary("harness monitor (started by the dispatcher)", monitors, now, since),
-                    "console": self.summary("console (supervisor session)", console, now, since),
+                    "console": self.summary("console session", console, now, since),
                     "loops": loops, "machine": self.machine.series()}
 
 
@@ -663,7 +663,7 @@ svg{display:block;width:100%}
 <h1>Nashi profiler</h1>
 <div class="dim">Time by role shows each role's share of agent time, counting parallel agents separately.
 Time by category also includes commands run directly by the flow. The black tick marks wall-clock time.
-A usage-limit wait of the supervisor that leaves no marker in its transcript cannot be told from idle time and is not counted.</div>
+A usage-limit wait of the console that leaves no marker in its transcript cannot be told from idle time and is not counted.</div>
 <h2>Machine utilization (last 24 h; <span style="color:#1f77b4">CPU busy %</span>, <span style="color:#e6862a">memory used %</span>; grey lines: loop starts and ends)</h2>
 <div class="row"><svg id="strip" viewBox="0 0 1000 90" preserveAspectRatio="none" height="90"></svg></div>
 <h2>Dispatcher status</h2>
@@ -680,7 +680,7 @@ const CATS={llm:["LLM generation","#4c78a8"],wait:["Usage-limit wait","#d62728"]
   test:["Test","#59a14f"],oracle:["Simulator/oracle","#9467bd"],other:["Other commands","#8c8c8c"]};
 const KEYS={input_tokens:["input","#4c78a8"],output_tokens:["output","#e15759"],
   cache_read_input_tokens:["cache read","#76b7b2"],cache_creation_input_tokens:["cache creation","#edc948"]};
-const ROLES={supervisor:"#4c78a8",planner:"#f58518","harness-monitor":"#8f63b8","spec-author":"#54a24b","probe-author":"#b279a2",
+const ROLES={console:"#4c78a8",planner:"#f58518","harness-monitor":"#8f63b8","spec-author":"#54a24b","probe-author":"#b279a2",
   implementer:"#e45756",reviewer:"#72b7b2",runner:"#eeca3b"};
 const SPARE=["#ff9da6","#9d755d","#bab0ac","#17becf","#bcbd22"];
 const roleColor=role=>{if(ROLES[role])return ROLES[role];let h=0;for(const c of role)h=(h*31+c.charCodeAt(0))>>>0;return SPARE[h%SPARE.length]};

@@ -226,20 +226,20 @@ runpy.run_path(conform, run_name='__main__')
                                     codex_answer=answer, codex_task=lambda *args: "discard a probe"):
                         result, _, _ = runner["run_codex"](role, {}, "", None, "", {}, deadline)
                 return result
-            with runner["supervisor_socket"]() as (_, listener):
+            with runner["broker_socket"]() as (_, listener):
                 done, _, _ = runner["run_session"](command, "", role, {}, deadline, listener if connected else None)
             return done.returncode, done.stdout, done.stderr
 
-    def test_worker_without_supervisor_cannot_discard_directly(self):
+    def test_worker_without_broker_cannot_discard_directly(self):
         self.quarantined("M/A/p")
         self.cached("M/A/p")
         before = files(self.tree.root), files(self.cache)
         self.assertEqual(self.supervised_discard("probe-author", connected=False), (
-            5, "", "conform: cannot connect to the agent-run supervisor: NASHI_LONG_RUN_SOCKET is missing; "
+            5, "", "conform: cannot connect to the agent-run broker: NASHI_LONG_RUN_SOCKET is missing; "
             "nothing of the tree was changed\n"))
         self.assertEqual((files(self.tree.root), files(self.cache)), before)
 
-    def test_supervisor_rejects_an_ineligible_oracle_answer(self):
+    def test_broker_rejects_an_ineligible_oracle_answer(self):
         probe = "M/A/p"
         self.tree.probe(probe, golden=None, actual=1)
         with open(self.tree.source(probe)) as source:

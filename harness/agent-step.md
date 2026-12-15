@@ -152,11 +152,11 @@ session and archive directories for roles without holdout access. They cover
 the default directories and those under `CLAUDE_CONFIG_DIR` and `CODEX_HOME`.
 Restricted Claude roles cannot launch Monitor. The runner configures the same
 path exclusions for Codex's permission profile, including commands the Codex
-supervisor launches through long-run. When the human disables the Codex sandbox,
+broker launches through long-run. When the human disables the Codex sandbox,
 the hook still applies.
 The runner and profiler read session records outside the worker tool boundary.
 
-## Session supervisor protocol, version 1
+## Session broker protocol, version 1
 
 The runner gives a Codex session a private Unix sequenced-packet socket in
 `NASHI_LONG_RUN_SOCKET`. A `long-run start` sends one UTF-8 JSON packet of
@@ -176,7 +176,7 @@ diagnostic.
 
 For `tools/conform --discard`, the socket accepts
 `["discard-cache", "<Module>/<Area>/<name>"]` from the probe author of an item.
-The reply has the same shape as a start reply. The supervisor runs the root
+The reply has the same shape as a start reply. The broker runs the root
 checkout's oracle daemon with the session's assigned worktree while the
 calling comparator holds the oracle and conformance locks. The daemon
 revalidates discard eligibility there and handles only the cache. The

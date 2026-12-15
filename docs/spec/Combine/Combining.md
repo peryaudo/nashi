@@ -94,8 +94,6 @@ answered 404. Statements about `Publisher`, `Subscriber`, `Subscription`, and de
 
 ### Decisions taken from the pages
 
-To be lifted into `DECISIONS.md` by the supervisor; a unit does not edit that file.
-
 - The overloads are one page each. `api-docs` has an entry per page; `combineLatest(_:_:)`,
   `combineLatest(_:_:_:)`, `zip(_:_:)`, `zip(_:_:_:)`, and `merge(with:)` each name two entries
   that differ in declaration and `url`, as the overloads of `append(_:)` are recorded in

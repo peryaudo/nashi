@@ -129,8 +129,6 @@ The four methods of `Publisher`:
 
 ### Decisions taken from the pages
 
-To be lifted into `DECISIONS.md` by the supervisor; a unit does not edit that file.
-
 - `receive(subscriber:)` of the three structures has no page; the entries cite the requirement of
   `Publisher`, with a `where` clause written from the two type aliases.
 - The initializer of `HandleEvents` is entered and declared as [HEinit] shows it, with no default

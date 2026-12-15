@@ -37,7 +37,7 @@ def at(event, cwd):
 
 ITEM = os.path.join(ROOT, ".worktrees", "Foundation_NSSet")
 HARNESS_ITEM = os.path.join(ROOT, ".worktrees", "harness_conform-x")
-PLANNER = "the planner writes only BACKLOG.md and DECISIONS.md"
+PLANNER = "the planner writes only BACKLOG.md, DECISIONS.md, PROMPT.md and CLAUDE.md"
 FABLE = "run no build, test, or oracle request"
 WAIT = "subagents run no command in the background"
 SUBAGENTS = ["planner", "spec-author", "reviewer", "probe-author", "implementer", "runner", "general-purpose"]
@@ -123,7 +123,7 @@ MONITOR_CASES = [
 ]
 PLANNER_DENIED_FILES = [
     "Sources/Foundation/NSString.swift", "conformance/probes/Combine/Operators/map_basic.swift",
-    "conformance/PASSING.txt", "tools/next-work", ".claude/hooks/pretool.py", "Makefile", "CLAUDE.md", "PROMPT.md",
+    "conformance/PASSING.txt", "tools/next-work", ".claude/hooks/pretool.py", "Makefile",
     "NOTES_FOR_HUMAN.md", "docs/BACKLOG.md", "harness/DECISIONS.md", "BACKLOG.md.orig",
 ]
 PLANNER_CASES = (
@@ -139,6 +139,20 @@ PLANNER_CASES = (
      (DENY, "planner", at(tool("Write", file_path="/tmp/plan.md", content="x"), ROOT), "planner writes outside the repository", PLANNER),
      (DENY, "planner", at(bash("cat BACKLOG.md | tee Sources/A.swift"), ROOT), "planner tees into Sources", PLANNER),
      (DENY, "planner", at(bash("mv DECISIONS.md DECISIONS.old"), ROOT), "planner moves its file away", PLANNER)]
+    + [(ALLOW, "planner", at(tool("Edit", file_path=path, old_string="a", new_string="b"), ROOT),
+        "planner edits root %s" % path) for path in ("PROMPT.md", "CLAUDE.md")]
+    + [(ALLOW, "planner", at(bash("echo x >> " + path), ROOT),
+        "planner writes root %s through the shell" % path) for path in ("PROMPT.md", "CLAUDE.md")]
+    + [(DENY, "planner", at(tool("Edit", file_path=path, old_string="a", new_string="b"), ITEM),
+        "planner edits item copy of %s" % path, PLANNER) for path in ("PROMPT.md", "CLAUDE.md")]
+    + [(DENY, "planner", at(bash("echo x >> " + path), ITEM),
+        "planner writes item copy of %s through the shell" % path, PLANNER) for path in ("PROMPT.md", "CLAUDE.md")]
+    + [(ALLOW, "planner", at(bash("harness/commit-main PROMPT.md CLAUDE.md DECISIONS.md -m 'Update rules'"), ROOT),
+        "planner commits the root rules with an ADR"),
+       (DENY, "planner", at(bash("harness/commit-main NOTES_FOR_HUMAN.md -m 'Write outside role'"), ROOT),
+        "planner commits a path outside its role", PLANNER),
+       (DENY, "planner", at(bash(shlex.quote(os.path.join(ROOT, "harness/commit-main")) + " PROMPT.md -m 'Update rules'"), ITEM),
+        "planner calls commit-main from an item worktree", PLANNER)]
     + [(DENY, "planner", at(tool("Write", file_path=path, content="x"), ROOT), "planner writes %s in the root worktree" % path, PLANNER)
        for path in PLANNER_DENIED_FILES]
     + [(DENY, "planner", at(bash("echo x > %s" % path), ROOT), "planner redirects into %s" % path, PLANNER) for path in PLANNER_DENIED_FILES]
@@ -161,7 +175,7 @@ LOOP_COMMANDS = ["tools/dispatch cancel Foundation/NSSet", "tools/dispatch pause
                  "timeout 100 tools/dispatch status"]
 LOOP_CASES = (
     [(DENY, role, bash(command), "%s runs %s" % (role, command), LOOP) for role in SUBAGENTS for command in LOOP_COMMANDS]
-    + [(ALLOW, "", bash(command), "the supervisor runs %s" % command) for command in LOOP_COMMANDS]
+    + [(ALLOW, "", bash(command), "the console runs %s" % command) for command in LOOP_COMMANDS]
 )
 # The Fable roles run no build, test, or oracle request.
 FABLE_COMMANDS = ["make build", "make check", "make test", "make conform FILTER=Combine/Operators", "tools/build", "./tools/build Foundation",
@@ -298,21 +312,21 @@ CASES = [
     (DENY, "", bash("git rebase -i HEAD~3"), "rebase in the root checkout", "never in the root checkout"),
     (DENY, "implementer", at(bash("git rebase main"), ROOT), "worker rebases in the root checkout", "never in the root checkout"),
     (ALLOW, "implementer", bash("git rebase main && git add -- Sources/A.swift && git rebase --continue"), "implementer rebases its item branch"),
-    (ALLOW, "", bash("git -C .worktrees/Foundation_NSSet rebase main"), "supervisor rebases an item branch"),
-    (ALLOW, "", bash("git worktree add .worktrees/x -b item/x main"), "supervisor adds a worktree"),
+    (ALLOW, "", bash("git -C .worktrees/Foundation_NSSet rebase main"), "console rebases an item branch"),
+    (ALLOW, "", bash("git worktree add .worktrees/x -b item/x main"), "console adds a worktree"),
     (DENY, "implementer", bash("git worktree add ../mine"), "worker makes a private worktree", "harness/item"),
     (DENY, "", bash("git branch -D item/x"), "forced branch deletion by hand"),
     (DENY, "", bash("git update-ref refs/heads/main abc1234"), "direct ref rewriting"),
     # the rules files and the judges
-    (ALLOW, "", tool("Edit", file_path=os.path.join(ROOT, "PROMPT.md"), old_string="a", new_string="b"), "supervisor edits PROMPT.md"),
+    (ALLOW, "", tool("Edit", file_path=os.path.join(ROOT, "PROMPT.md"), old_string="a", new_string="b"), "console edits PROMPT.md"),
     (ALLOW, "", bash("git commit -m 'explain why `git push` is routed through push-main' -- CLAUDE.md"), "commit message quoting a command"),
-    (DENY, "implementer", tool("Edit", file_path="PROMPT.md", old_string="a", new_string="b"), "worker edits PROMPT.md", "only the supervisor edits"),
-    (DENY, "probe-author", bash("sed -i s/a/b/ PROMPT.md"), "worker edits PROMPT.md from the shell", "only the supervisor edits"),
-    (DENY, "runner", bash("echo x >> CLAUDE.md"), "runner edits CLAUDE.md", "only the supervisor edits"),
+    (DENY, "implementer", tool("Edit", file_path="PROMPT.md", old_string="a", new_string="b"), "worker edits PROMPT.md", "only the planner and console edit"),
+    (DENY, "probe-author", bash("sed -i s/a/b/ PROMPT.md"), "worker edits PROMPT.md from the shell", "only the planner and console edit"),
+    (DENY, "runner", bash("echo x >> CLAUDE.md"), "runner edits CLAUDE.md", "only the planner and console edit"),
     (DENY, "implementer", bash("sed -i s/a/b/ tools/lint-integrity"), "worker edits a judge from the shell in an ordinary item", "id is under harness/"),
     (DENY, "implementer", tool("Edit", file_path="harness/land", old_string="a", new_string="b"), "worker edits harness/land in an ordinary item", "id is under harness/"),
     (DENY, "implementer", tool("Edit", file_path="tools/comparator/compare.py", old_string="a", new_string="b"), "worker edits the comparator in an ordinary item", "id is under harness/"),
-    (DENY, "implementer", at(tool("Edit", file_path="CLAUDE.md", old_string="a", new_string="b"), HARNESS_ITEM), "harness item edits CLAUDE.md", "only the supervisor edits"),
+    (DENY, "implementer", at(tool("Edit", file_path="CLAUDE.md", old_string="a", new_string="b"), HARNESS_ITEM), "harness item edits CLAUDE.md", "only the planner and console edit"),
     (ALLOW, "implementer", at(tool("Edit", file_path="tools/conform", old_string="a", new_string="b"), HARNESS_ITEM), "harness item edits a judge"),
     (ALLOW, "implementer", at(bash("sed -i s/a/b/ Makefile && git commit -m x -- Makefile"), HARNESS_ITEM), "harness item edits the Makefile from the shell"),
     *[
@@ -360,7 +374,7 @@ CASES = [
     (DENY, "", bash("cp /tmp/a.png docs/"), "image copied into a directory"),
     (DENY, "", bash("tools/r2 get shots/k.png docs/a.png"), "image downloaded into docs/"),
     (DENY, "", tool("Write", file_path="docs/fixtures/shot.png", content="x"), "docs/fixtures is not exempt"),
-    (DENY, "probe-author", bash("cd harness && echo x > supervisor"), "harness file written relative to cd"),
+    (DENY, "probe-author", bash("cd harness && echo x > console"), "harness file written relative to cd"),
     (DENY, "probe-author", bash("cd .claude && rm settings.json"), "settings deleted relative to cd"),
     (DENY, "", bash("curl -L https://example.com/iPhoneOS.sdk/System/Library/Frameworks/UIKit.framework/Headers/UIView.h"), "SDK header from the network"),
     (DENY, "", bash("wget https://example.com/UIKit.tbd"), "tbd file from the network"),
@@ -409,7 +423,7 @@ CASES = [
     (ALLOW, "", tool("Read", file_path="PROMPT.md"), "Read of PROMPT.md"),
     (ALLOW, "", tool("Write", file_path="conformance/fixtures/checker.png", content="x"), "self-made fixture image"),
     (ALLOW, "", tool("Write", file_path="docs/spec/UIKit/UIView.md", content="x"), "spec memo"),
-    (ALLOW, "", tool("Edit", file_path="CLAUDE.md", old_string="a", new_string="b"), "supervisor edits CLAUDE.md"),
+    (ALLOW, "", tool("Edit", file_path="CLAUDE.md", old_string="a", new_string="b"), "console edits CLAUDE.md"),
     (ALLOW, "implementer", tool("Read", file_path="conformance/probes/Combine/Operators/map_basic.swift"), "implementer reads a public probe"),
     (ALLOW, "implementer", tool("Read", file_path="conformance/goldens/Combine/Operators/map_basic.json"), "implementer reads a public golden"),
     (ALLOW, "implementer", tool("Grep", pattern="map", path="Sources/Combine"), "implementer greps Sources"),
@@ -670,7 +684,7 @@ def python_read_cases():
             (shlex.join(["python3", "-c", 'open("tools/check").read()']), ""),
             (shlex.join(["python3", "-c", 'open("tools/check", "w")']), harness_reason),
             (shlex.join(["python3", "-c", 'open("tools/check").read()']) + " > tools/check", harness_reason),
-            (shlex.join(["python3", "-c", 'open("CLAUDE.md").read()']), "only the supervisor edits"),
+            (shlex.join(["python3", "-c", 'open("CLAUDE.md").read()']), "only the planner and console edit"),
             (shlex.join(["python3", "-c", 'open("conformance/goldens/Demo/Area/example.json").read()']),
              "goldens and judge outputs are written only"),
         ])
@@ -826,7 +840,7 @@ def run_cases():
           "spec author delegates during rebase", "during a rebase resolution"), rebase_env),
     ])
     for (expected, role, event, name, *reason), case_env in cases:
-        # A role is a subagent type and arrives as agent_type; "" is the main session (the supervisor).
+        # A role is a subagent type and arrives as agent_type; "" is the main session (the console).
         # A subagent's own directory is its item worktree unless the case says otherwise.
         event = dict(event, cwd=event.get("cwd", ITEM if role and role != "planner" else ROOT), hook_event_name="PreToolUse")
         # A worker is a subagent of a session (it has an agent_id) or, started by harness/agent-run
@@ -847,15 +861,15 @@ def run_cases():
                 failures += 1
                 print("hook-test: FAIL %s: expected %s, hook %s" % (how, "rejection" if expected == DENY else "permission",
                                                                     "allowed it" if proc.returncode == 0 else "rejected it: " + proc.stderr.strip()))
-    # The supervisor is the main session only: started with --agent it may edit the rules; a subagent
-    # without a type, or one that claims the supervisor's, may not, whatever the environment says.
+    # The console is the main session only: started with --agent it may edit the rules; a subagent
+    # without a type, or one that claims the console's, may not, whatever the environment says.
     edit = dict(tool("Edit", file_path="CLAUDE.md", old_string="a", new_string="b"), cwd=ROOT)
-    for extra, expected in ((dict(agent_type="nashi-supervisor"), ALLOW), (dict(agent_id="a1"), DENY),
-                            (dict(agent_id="a1", agent_type="nashi-supervisor"), DENY)):
+    for extra, expected in ((dict(agent_type="nashi-console"), ALLOW), (dict(agent_id="a1"), DENY),
+                            (dict(agent_id="a1", agent_type="nashi-console"), DENY)):
         if subprocess.run([sys.executable, HOOK], input=json.dumps(dict(edit, **extra)), text=True, capture_output=True,
-                          env=dict(env, NASHI_ROLE="supervisor")).returncode != expected:
+                          env=dict(env, NASHI_ROLE="console")).returncode != expected:
             failures += 1
-            print("hook-test: FAIL the supervisor's role with %s" % extra)
+            print("hook-test: FAIL the console's role with %s" % extra)
     if subprocess.run([sys.executable, HOOK], input="not json", text=True, capture_output=True).returncode != DENY:
         failures += 1
         print("hook-test: FAIL malformed input must fail closed")

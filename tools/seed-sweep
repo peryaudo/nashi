@@ -22,7 +22,7 @@ Usage:
       session of the caller's.
 
 It decides nothing for a merge: neither `make check` nor harness/merge-request runs it, and it
-writes no list of passing probes, no STATUS.json, no golden. The supervisor queues each probe it
+writes no list of passing probes, no STATUS.json, no golden. The planner queues each probe it
 reports as a burndown on Sources/.
 
 Exit codes: 0 no probe is reported, or the list names no area; 1 at least one probe is

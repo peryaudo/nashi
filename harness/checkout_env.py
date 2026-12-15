@@ -6,7 +6,7 @@ import sys
 
 def may_read_transcripts(role):
     # The reviewer can see holdout source in the item diff.
-    return role in {"", "supervisor", "probe-author", "reviewer"}
+    return role in {"", "console", "probe-author", "reviewer"}
 
 
 def transcript_roots():

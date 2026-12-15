@@ -125,8 +125,6 @@ Neither property is `async`; `await` appears only at the loop or at `next()`.
 
 ### Decisions taken from the pages
 
-To be lifted into `DECISIONS.md` by the supervisor; a unit does not edit that file.
-
 - The two properties share the name `Publisher.values` in `api-docs`; the entries differ in
   `declaration`, `url`, and the `where` clause of the first (`Failure == Never`), as the two
   entries of `Future.value` do. The first is declared in an extension of `Publisher` constrained

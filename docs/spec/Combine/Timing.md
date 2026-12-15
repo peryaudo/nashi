@@ -120,8 +120,6 @@ What follows from the types alone, and a compile probe can show:
 
 ### Decisions taken from the pages
 
-To be lifted into `DECISIONS.md` by the supervisor; a unit does not edit that file.
-
 - `receive(subscriber:)` of the five publishers has no page; the entries cite the requirement of
   `Publisher`, with a `where` clause written from the two type aliases (for
   `Publishers.MeasureInterval` the subscriber's `Input` is the stride, not the upstream's

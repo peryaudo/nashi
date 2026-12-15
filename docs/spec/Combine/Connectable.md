@@ -122,8 +122,6 @@ What follows from the types alone, and a compile probe can show:
 
 ### Decisions taken from the pages
 
-To be lifted into `DECISIONS.md` by the supervisor; a unit does not edit that file.
-
 - `receive(subscriber:)` of the four publishers and `connect()` of `Publishers.MakeConnectable`
   and `Publishers.Multicast` have no page; their entries cite the requirement of `Publisher` and
   of `ConnectablePublisher`, with a `where` clause for `receive(subscriber:)` written from the two

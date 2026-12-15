@@ -45,11 +45,11 @@ RG_SHORT_SWITCHES = frozenset(".0abcFhHiIlLnoNpqPsSuUvVwxz")
 GREP_SHORT_SWITCHES = frozenset("abchHiIlLnOoqrsRuvVwxzZEFGPyU")
 GOLDEN_PATH = re.compile(r"(^|/)conformance/(goldens/|(?:PASSING|VARYING)\.txt$|STATUS\.json$|quarantine\.txt$)")
 PROBE_PATH = re.compile(r"(^|/)conformance/(probes|holdout|regressions)/")
-# What only the supervisor edits, and what a worker edits only in the worktree of an item whose id
+# Rules reserved for the planner and console, and what a worker edits only in an item worktree whose id
 # is under harness/ (slug harness_*), the items harness/land lets change a judge.
 RULES_PROTECTED = re.compile(r"(^|/)(CLAUDE\.md|PROMPT\.md)$")
 HARNESS_PROTECTED = re.compile(r"(^|/)(\.claude/|harness/|tools/|Makefile$|Package\.swift$)")
-RULES_MESSAGE = "only the supervisor edits PROMPT.md and CLAUDE.md (PROMPT.md §2.4)."
+RULES_MESSAGE = "only the planner and console edit PROMPT.md and CLAUDE.md (PROMPT.md §2.4)."
 HARNESS_MESSAGE = "workers edit .claude/, harness/, tools/, Makefile, or Package.swift only in the worktree of a fix item whose id is under harness/ (PROMPT.md §8.3)."
 # Locations of Apple's SDK, Xcode, and simulator runtimes, and API-description files inside them.
 # Start the Xcode.app match at the last Xcode in the component to bound scanning.
@@ -80,7 +80,7 @@ MODIFY_ALL_ARGS = {"tee", "truncate", "touch", "chmod", "chown", "mv", "patch"} 
 MODIFY_LAST_ARG = {"cp", "install", "ln", "rsync"}
 IMAGE_READERS = {"ls", "file", "stat", "cat", "du", "test", "[", "echo", "git", "head", "wc", "sha256sum", "find", "identify", "xxd", "cmp", "diff", "printf"} | DELETE_CMDS
 SEARCHERS = {"grep", "egrep", "fgrep", "rg", "ag", "find", "ls", "tree", "tar", "cp", "cat", "head", "tail", "less", "more", "awk", "sed", "wc", "du", "zip", "bat", "xxd"}
-PRIVILEGED_ROLES = {"", "supervisor"}
+PRIVILEGED_ROLES = {"", "console"}
 # The Fable roles run no build, test, or oracle request: their contexts are large and must not wait.
 FABLE_ROLES = {"planner", "spec-author", "reviewer"}
 FABLE_PROGRAMS = {"make", "swiftc", "check-suites", "tools/build", "tools/conform", "toolchain/build",
@@ -93,14 +93,13 @@ MONITOR_MESSAGE = ("the harness monitor may only read, submit a sourced planner 
                    "and append and commit NOTES_FOR_HUMAN.md in the root checkout (ADR-0204).")
 # Quoted shell literals, including a double-quoted apostrophe between single-quoted fragments.
 MONITOR_LITERAL = r"""(?:'[^']*'|"[^"\x24\x60\\]*")+"""
-# The planner writes these two files in the root worktree and nothing else anywhere.
+# Files the planner may write in the root checkout.
 PLANNER = "planner"
-PLANNER_WRITES = {"BACKLOG.md", "DECISIONS.md"}
+PLANNER_WRITES = {"BACKLOG.md", "DECISIONS.md", "PROMPT.md", "CLAUDE.md"}
 BACKLOG_PATH = re.compile(r"^BACKLOG\.md(?:/|$)")
 BACKLOG_MESSAGE = "BACKLOG.md is the planner's file. Workers may not change or commit it."
 PLANNER_DISCARD = {"/dev/null"}
-# The loop is the dispatcher's and the supervisor's: a worker starts no flow, agent session or item run
-# and steers none.
+# The dispatcher runs the loop. Workers start and steer no item, flow or agent session.
 LOOP_PROGRAMS = {"tools/dispatch", "harness/run-flow", "harness/agent-run"}
 LOOP_MESSAGE = "a worker starts and steers no item, flow or agent session; the dispatcher does (PROMPT.md §4)."
 FABLE_MESSAGE = "the planner, the spec author, and the reviewer run no build, test, or oracle request; the flow does (PROMPT.md §4)."
@@ -111,7 +110,7 @@ FABLE_MESSAGE = "the planner, the spec author, and the reviewer run no build, te
 REVIEWER = "reviewer"
 REVIEW_FINDINGS = re.compile(r"\A\.worktrees/[^/]+/conformance/holdout/\.review-findings\.json\Z")
 REVIEWER_MESSAGE = "the reviewer edits nothing; its Write tool writes only .worktrees/<slug>/conformance/holdout/.review-findings.json of an existing item worktree (harness/review-findings.md)."
-PLANNER_MESSAGE = "the planner writes only BACKLOG.md and DECISIONS.md, and nothing else anywhere (PROMPT.md §4)."
+PLANNER_MESSAGE = "the planner writes only BACKLOG.md, DECISIONS.md, PROMPT.md and CLAUDE.md in the root checkout (PROMPT.md §4)."
 
 
 class Rejection(Exception):
@@ -126,7 +125,7 @@ def deny(reason, *, journal_message=None):
 
 def role_of(event):
     """Role of the caller: its agent type without "nashi-". The main session is "" or, started with
-    --agent, "supervisor"; a subagent (it has an agent_id) is never either, whatever type it claims."""
+    --agent, "console"; a subagent (it has an agent_id) is never either, whatever type it claims."""
     role = (event.get("agent_type") or "").strip().lower()
     role = role[len("nashi-"):] if role.startswith("nashi-") else role
     return "subagent" if event.get("agent_id") and role in PRIVILEGED_ROLES else role
@@ -1037,8 +1036,11 @@ def paths_written(words, start, cwd, deleting_counts, harness_rule=False):
 
 
 def planner_may_write(path):
-    """True if the planner may write path (absolute): one of its two files in the root worktree."""
-    return rel(path, ROOT) in PLANNER_WRITES and in_root_worktree(os.path.dirname(os.path.normpath(path)))
+    """Check the resolved path and reject worktree copies of planner files."""
+    return (os.path.realpath(os.path.dirname(path)) == ROOT
+            and os.path.basename(path) in PLANNER_WRITES
+            and os.path.dirname(os.path.realpath(path)) == ROOT
+            and rel(path, ROOT) in PLANNER_WRITES)
 
 
 def check_bash_writes(words, start, cwd, role, write_rules):
@@ -1057,6 +1059,8 @@ def check_bash_writes(words, start, cwd, role, write_rules):
             subject = r + suffix
             if pattern is BACKLOG_PATH and is_backlog(path, cwd):
                 deny(message)
+            if pattern is RULES_PROTECTED and role == PLANNER and planner_may_write(path):
+                continue
             if not os.path.isabs(r) and pattern.search(subject) and not (pattern is HARNESS_PROTECTED and slug_of(path, cwd).startswith("harness_")):
                 deny(message)
 
@@ -1156,6 +1160,11 @@ def check_bash(event, role):
         # -- prohibited programs, wherever they stand in the command (after find -exec, wrappers, ...)
         if prog == "git":
             check_git(args, role, cwd)
+        if role == PLANNER and os.path.realpath(os.path.join(cwd, words[start])) == os.path.join(ROOT, "harness", "commit-main"):
+            paths = args[:-2]
+            if (os.path.realpath(cwd) != ROOT or args[-2:-1] != ["-m"] or not paths
+                    or any(not planner_may_write(os.path.join(ROOT, path)) for path in paths)):
+                deny(PLANNER_MESSAGE)
         scan = [] if prog == "git" or prog in INERT or (prog == "command" and "-v" in words) else range(start, len(words))
         for i in scan:
             base = os.path.basename(words[i])
@@ -1263,7 +1272,6 @@ def check_write(event, role, path):
         check_owned_path(path, base)
         return
     if role == PLANNER:
-        # Its two files in the root worktree; never a worktree's copy or a file outside the repository.
         if not path or not planner_may_write(os.path.join(base, path)):
             deny(PLANNER_MESSAGE)
         return
@@ -1600,7 +1608,7 @@ def check_tool(event, role):
     elif tool == "NotebookEdit":
         check_write(event, role, inp.get("notebook_path") or "")
     elif role == PLANNER and tool in {"Task", "Agent"}:
-        deny("the planner launches no agent; the supervisor launches what the planner queues (PROMPT.md §4).")
+        deny("the planner launches no agent; the dispatcher starts queued items (PROMPT.md §4).")
     elif tool == "Read":
         check_read(event, role, inp.get("file_path") or "", False)
     elif tool in {"Grep", "Glob"}:
