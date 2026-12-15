@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSPredicate/evaluate_cast_decimal_nan",
+  "records": [
+    {
+      "key": "inputIsNaN",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "expressionType",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "CAST(value, \"NSDecimalNumber\")"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "493fe2e69e39087ba8f6eb6e449d409e3611ea145b13f45bf10fbc8827f71a91"
+}

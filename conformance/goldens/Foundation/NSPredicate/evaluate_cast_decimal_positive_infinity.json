@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSPredicate/evaluate_cast_decimal_positive_infinity",
+  "records": [
+    {
+      "key": "inputIsPositiveInfinity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "expressionType",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "CAST(value, \"NSDecimalNumber\")"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f97bf8c0fb3e4a9feab4800a2d6418e7e4761dc1cf11dfb7af1c515c016857f3"
+}
