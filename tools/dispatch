@@ -52,8 +52,9 @@ A tick (every NASHI_DISPATCH_TICK_S seconds, default 20):
     Otherwise batch results with the stuck lines when the oldest result has waited three
     hours (NASHI_DISPATCH_PLANNER_BATCH_S). A runnable item waiting
     to retry still counts as work, a cancelled item does not. The failed planner hold still applies.
-    The planner-started event records the cause (review for the daily review). Status shows the
-    starvation state, planner decision, result count, batch due time and daily review details.
+    When starved with room for 30 minutes, ask the planner to refill from the milestone.
+    Unchanged backlog after an underfilled run doubles the wait. Any backlog change resets it.
+    The planner-started event records the cause, and status shows the planner schedules.
  5. Run the harness monitor on new alarms, more often after harness landings, and otherwise
     only when a run has ended. It continues its own session independently of the planner.
 
@@ -95,6 +96,7 @@ DISPATCH, RUNS, HISTORY = os.path.join(STATE, "dispatch"), os.path.join(STATE, "
 TICK_S = float(os.environ.get("NASHI_DISPATCH_TICK_S", "20"))
 FLOW_OF = {"area": "area", "baseline": "area", "fix": "fix", "fuzz": "fix", "app": "fix"}
 ORACLE_HOLD_S, PLANNER_HOLD_S, RUNS_WITHOUT_RESULT = 3600, 600, 3
+PLANNER_UNDERFILLED_S = 30 * 60
 RETRY_HOLD_S = float(os.environ.get("NASHI_DISPATCH_RETRY_HOLD_S", "300"))
 try:
     PLANNER_BATCH_S = float(os.environ.get("NASHI_DISPATCH_PLANNER_BATCH_S", "10800"))
@@ -518,8 +520,11 @@ class Loop:
                 except ValueError as error:
                     ok = False
                     answer_line = f"invalid planner review answer: {error}"
+            requests_only = planner_requests_only(meta)
+            is_underfilled = meta.get("cause") == "underfilled"
+            if is_underfilled or (ok and not requests_only):
+                digest = backlog_hash(committed_backlog())
             if ok:
-                requests_only = planner_requests_only(meta)
                 try:
                     with control_lock():
                         lines = self.inbox()
@@ -531,11 +536,19 @@ class Loop:
                 except OSError as error:
                     self.once("inbox-write", "inbox-write-failed", error=str(error))
                 if not requests_only:
-                    self.memory["planned_at"] = backlog_hash(committed_backlog())
+                    self.memory["planned_at"] = digest
                     if "stuck" in meta:
                         self.memory["planned_stuck"] = meta["stuck"]
             else:
                 self.memory["hold"][PLANNER] = time.time() + PLANNER_HOLD_S
+            if is_underfilled:
+                state = self.memory["planner_underfilled"]
+                if digest == meta["underfilled_backlog"] == state["backlog_hash"]:
+                    state["wait"] = 2 * meta["underfilled_wait"]
+                    if state["since"] is not None:
+                        state["since"] = time.time()
+                elif digest != state["backlog_hash"]:
+                    self.memory["planner_underfilled"] = underfilled_state(digest)
             if is_review:
                 review = self.memory.setdefault("planner_review", {})
                 review["started"] = meta["review_started"]
@@ -978,19 +991,37 @@ class Loop:
         return answer == "due"
 
     # -- 4. the planner
-    def plan(self, live, work):
+    def plan(self, live, work, paused=False):
         now = time.time()
+        holds = self.memory["hold"]
+        starved = work_starved(work, holds)
+        room = False
+        if starved and not paused:
+            try:
+                room = current_load()["room"]
+            except (OSError, ValueError) as error:
+                self.once("planner-load", "planner-load-failed", error=str(error)[-300:])
+            else:
+                self.said.discard("planner-load")
+        state = self.memory.get("planner_underfilled")
+        if state is None or state["backlog_hash"] != work["backlog_hash"]:
+            state = self.memory["planner_underfilled"] = underfilled_state(work["backlog_hash"])
+        if not room:
+            state["since"] = None
+        elif state["since"] is None:
+            state["since"] = now
+
+        if paused:
+            return
         review = self.memory.setdefault("planner_review", {})
         review.setdefault("baseline", now)
-        holds = self.memory["hold"]
         if PLANNER in live or PLANNER in holds:
             return
         with control_lock():
             inbox = self.inbox() or []
-        starved = work_starved(work, holds)
         requests = [line for line in inbox if "request" in line]
         results = [line for line in inbox if "forPlanner" in line]
-        cause = planner_decision(self.memory, work, starved, bool(live), bool(requests), results, now)
+        cause = planner_decision(self.memory, work, starved, bool(live), bool(requests), results, now, room)
         if cause in ("waiting-for-batch", "nothing-new"):
             return
         meta = {"flow": PLANNER, "id": "backlog", "exit_file": True, "cause": cause}
@@ -1016,6 +1047,11 @@ class Loop:
                 "Stuck, blocked and failed results in harness/state/dispatch/events.jsonl.\n"
                 f"Commits from git log --since-as-filter={stamp} -- harness/ tools/ .claude/ PROMPT.md CLAUDE.md"
             )
+        if cause == "underfilled":
+            parts.append("The planner start cause is underfilled. Refill the backlog from the current milestone's "
+                         "unmet completion conditions under PROMPT.md §9.1.")
+            meta.update(underfilled_backlog=state["backlog_hash"], underfilled_wait=state["wait"])
+            self.save()
         if requests:
             groups = {}
             for line in requests:
@@ -1118,6 +1154,9 @@ class Loop:
             work = next_work(tip)
         except ValueError as error:
             self.once("next-work", "next-work-failed", error=str(error)[-300:])
+            if "planner_underfilled" in self.memory:
+                self.memory["planner_underfilled"]["since"] = None
+                self.save()
             self.watch(found, None, False)
             self.start_monitor(found, time.time())
             return
@@ -1157,8 +1196,7 @@ class Loop:
                             [os.path.join(ROOT, "harness", "run-flow"), NIGHTLY, json.dumps({"date": date})])
                 event("nightly-started", date=date, pid=pid)
                 live.add("nightly-" + date)
-        if not control.get("paused"):
-            self.plan(live, work)
+        self.plan(live, work, paused=bool(control.get("paused")))
         self.save()
 
     def adopt(self):
@@ -1255,7 +1293,11 @@ def planner_requests_only(meta):
     return meta.get("cause") == "request" and not meta.get("includes_results")
 
 
-def planner_decision(memory, work, starved, runs_alive, requested, results, now):
+def underfilled_state(digest):
+    return {"backlog_hash": digest, "wait": PLANNER_UNDERFILLED_S, "since": None}
+
+
+def planner_decision(memory, work, starved, runs_alive, requested, results, now, room):
     if requested:
         return "request"
     review_due = planner_review_due(memory)
@@ -1267,9 +1309,14 @@ def planner_decision(memory, work, starved, runs_alive, requested, results, now)
         if results or new_stuck or idle_backlog_changed:
             return "starved"
     due = planner_batch_due(results)
-    if due is not None:
-        return "batch" if now >= due else "waiting-for-batch"
-    return "nothing-new"
+    if due is not None and now >= due:
+        return "batch"
+    state = memory.get("planner_underfilled", {})
+    since = state.get("since")
+    if (starved and room and state.get("backlog_hash") == work["backlog_hash"]
+            and since is not None and now - since >= state["wait"]):
+        return "underfilled"
+    return "waiting-for-batch" if due is not None else "nothing-new"
 
 
 def planner_batch_due(results):
@@ -1611,6 +1658,13 @@ def status(as_json):
     review_due = planner_review_due(memory)
     holds = memory.get("hold", {})
     starved = work_starved(work, holds)
+    try:
+        load = current_load()
+    except (OSError, ValueError) as error:
+        sys.exit("dispatch: %s" % error)
+    underfilled = memory.get("planner_underfilled", {})
+    if underfilled.get("backlog_hash") != work["backlog_hash"]:
+        underfilled = underfilled_state(work["backlog_hash"])
     planner = found.get(PLANNER)
     cause = None
     if planner and planner["alive"]:
@@ -1622,14 +1676,14 @@ def status(as_json):
         decision = "held"
     else:
         decision = planner_decision(memory, work, starved, any(run["alive"] and run["flow"] != MONITOR for run in running),
-                                    any("request" in line for line in inbox), results, now)
+                                    any("request" in line for line in inbox), results, now, load["room"])
     monitor = memory.get("monitor", {})
     monitor_run = found.get(MONITOR)
     monitor_running = bool(monitor_run and monitor_run["alive"])
     monitor_last = monitor_run["meta"]["monitor_start"] if monitor_run else monitor.get("last")
     answer = {
         "dispatcher": d,
-        "load": read_json_text(tool("tools/load").stdout),
+        "load": load,
         "runs": running,
         "runnable": [item["id"] for item in work.get("runnable", [])],
         "held": {item: ("until released" if until >= FOREVER else time.strftime("%H:%M", time.localtime(until)))
@@ -1644,6 +1698,8 @@ def status(as_json):
         "planner_review_started": review.get("started"),
         "planner_review_due": review_due,
         "planner_review_answer": review.get("answer"),
+        "planner_underfilled_since": underfilled["since"],
+        "planner_underfilled_wait": underfilled["wait"],
         "monitor": {"last": monitor_last,
                     "next": monitor_next(monitor, now, monitor_run["meta"] if monitor_running else None),
                     "running": monitor_running},
@@ -1679,6 +1735,9 @@ def status(as_json):
           (status_time(review.get("started")),
            "now" if review_due is not None and review_due <= now else status_time(review_due)))
     print("planner review answer: " + (review.get("answer") or "none"))
+    print("planner underfilled: since %s   wait %s seconds" %
+          (status_time(underfilled["since"]), underfilled["wait"]))
+
     def monitor_start_text(entry):
         return f"{status_time(entry['at'])} ({entry['cause']})" if entry else "none"
 

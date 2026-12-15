@@ -37,6 +37,9 @@ without consulting the queue, processes or load itself.
   tick. A failed review's deadline is the end of the planner hold (zero
   if the hold has been cleared). `planner_review_answer` is the last line
   of the latest successful review's answer, or null before one has succeeded.
+- `planner_underfilled_since` is the Unix timestamp when the current
+  underfilled wait began, or null when no interval is in progress.
+  `planner_underfilled_wait` is the required duration in seconds.
 - `monitor` contains `last` and `next`, each null or an object with a Unix
   timestamp `at` and a `cause` of `alarm`, `harness-landing`, `run-ended`,
   or `retry`.
@@ -83,10 +86,17 @@ after the last review started, or 24 hours after the first planning tick if
 there has been no review. The times survive dispatcher restarts.
 `NASHI_DISPATCH_PLANNER_REVIEW_S` overrides the interval in seconds. A failed
 review retries the same period when the planner hold ends. The `planner-started`
-event records `cause` as `request`, `review`, `starved` or `batch`, along with
+event records `cause` as `request`, `review`, `starved`, `batch` or `underfilled`, along with
 the `starved` flag. Text status shows the starvation state, planner decision,
 waiting result count, batch due time, last review start, next review due time
 and last review answer line.
+
+Under ADR-0235, the `underfilled` cause is due after 30 continuous minutes
+of starvation while `tools/load` reports room, with or without live runs.
+A completed underfilled run that leaves the committed backlog unchanged
+restarts the wait at twice its previous duration. Any committed backlog
+change resets the wait to 30 minutes. The dispatcher persists the start and
+duration across restarts, and reports both in text and JSON status.
 
 The harness monitor continues its session through `harness/agent-run`.
 Each new alarm makes a pass due on the next scheduling decision, even while

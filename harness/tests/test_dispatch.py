@@ -6681,6 +6681,7 @@ class CommittedBacklogTest(Scratch):
             "starved": True, "planner_decision": "paused", "planner_cause": None,
             "planner_inbox": 0, "planner_results": 0, "planner_batch_due": None,
             "planner_review_started": None, "planner_review_due": None, "planner_review_answer": None,
+            "planner_underfilled_since": None, "planner_underfilled_wait": 1800,
             "monitor": {"last": None, "next": None, "running": False},
             "events": [], "planner_cancellations": [], "flaky_tests": [], "flaky_probes": [], "alarms": [],
         })
@@ -6716,6 +6717,7 @@ class CommittedBacklogTest(Scratch):
                 self.assertEqual(status.stderr, "")
                 tail = [f"stuck: {stuck}   planner inbox: {inbox}", "planner results: 0   batch due: none",
                         "planner review: last started none   next due none", "planner review answer: none",
+                        "planner underfilled: since none   wait 1800 seconds",
                         "harness monitor: last start none   next due none",
                         "flaky unit tests: none", "varying probes: none", "quarantined probes: none", "standing alarms: none", "last events:"]
                 tail.extend("  " + line for line in events)
@@ -6879,6 +6881,83 @@ class PlannerBatchTest(Scratch):
         write(planner / "out", json.dumps("answer introduction\ndone") + "\n" if output is None else output)
         with patch.object(self.dispatcher.time, "time", return_value=self.now):
             self.assertTrue(self.loop.record(self.dispatcher.PLANNER, {"dir": planner, "meta": meta, "result": None}))
+
+    def test_underfilled_starts_at_thirty_minutes_with_or_without_a_worker(self):
+        for worker_running in (True, False):
+            with self.subTest(worker_running=worker_running):
+                self.loop.memory.pop("planner_underfilled", None)
+                self.plan(idle=True, worker_running=worker_running).assert_not_called()
+                self.now += 1799
+                self.plan(idle=True, worker_running=worker_running).assert_not_called()
+                self.now += 1
+                start = self.plan(idle=True, worker_running=worker_running)
+                self.assert_plan(start, "underfilled")
+                self.assertIn("The planner start cause is underfilled.", start.call_args.kwargs["stdin"])
+
+    def test_underfilled_needs_continuous_room_and_no_runnable_work(self):
+        d = self.dispatcher
+        self.plan(idle=True).assert_not_called()
+        self.now += 1800
+        with patch.object(d, "current_load", return_value={"room": False}):
+            self.plan(idle=True).assert_not_called()
+            self.now += 1800
+            self.plan(idle=True).assert_not_called()
+        self.plan(idle=True).assert_not_called()
+        self.now += 1800
+        self.plan().assert_not_called()
+        self.plan(idle=True).assert_not_called()
+        self.now += 1800
+        self.assert_plan(self.plan(idle=True), "underfilled")
+
+    def test_underfilled_backoff_doubles_and_resets_on_a_backlog_edit(self):
+        self.plan(idle=True).assert_not_called()
+        self.now += 1800
+        for wait in (3600, 7200):
+            meta = self.assert_plan(self.plan(idle=True), "underfilled")
+            self.now += 10
+            self.finish(meta, 0)
+            self.now += wait - 1
+            self.plan(idle=True).assert_not_called()
+            self.now += 1
+        meta = self.assert_plan(self.plan(idle=True), "underfilled")
+        Path(self.root, "BACKLOG.md").write_text(self.backlog() + "\n# Edited backlog\n")
+        self.commit_backlog()
+        self.finish(meta, 0)
+        self.work = self.dispatcher.next_work()
+        self.plan(idle=True).assert_not_called()
+        self.now += 1799
+        self.plan(idle=True).assert_not_called()
+        self.now += 1
+        self.assert_plan(self.plan(idle=True), "underfilled")
+
+    def test_underfilled_wait_survives_loop_restart_and_appears_in_status(self):
+        d = self.dispatcher
+        Path(self.root, "BACKLOG.md").write_text(self.stuck + "\n")
+        self.commit_backlog()
+        self.work = d.next_work()
+        self.loop.memory["planned_at"] = self.work["backlog_hash"]
+        self.now = time.time()
+        with patch.object(d.time, "time", return_value=self.now), patch.object(d, "start") as start:
+            self.loop.tick()
+        self.assertNotIn(d.PLANNER, [call.args[0] for call in start.call_args_list])
+        self.loop = d.Loop()
+        self.now += 1799
+        self.plan(idle=True).assert_not_called()
+        self.now += 1
+        meta = self.assert_plan(self.plan(idle=True), "underfilled")
+        self.finish(meta, 0)
+
+        status = self.dispatch("status", "--json")
+        self.assertEqual(status.returncode, 0, status.stderr)
+        snapshot = json.loads(status.stdout)
+        self.assertEqual(snapshot["planner_underfilled_since"], self.now)
+        self.assertEqual(snapshot["planner_underfilled_wait"], 3600)
+        self.assertEqual(snapshot["planner_decision"], "nothing-new")
+        self.loop = d.Loop()
+        self.now += 3599
+        self.plan(idle=True).assert_not_called()
+        self.now += 1
+        self.assert_plan(self.plan(idle=True), "underfilled")
 
     def test_request_alone_leaves_results_and_stuck_line_waiting(self):
         before = self.queue({"from": "stuck", "forPlanner": {"status": "stuck"}})
