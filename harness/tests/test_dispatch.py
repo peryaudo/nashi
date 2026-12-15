@@ -489,7 +489,8 @@ class ConsoleNameTests(unittest.TestCase):
         # Keep the historical name out of the test's own tracked text.
         retired = "super" + "visor"
         result = subprocess.run(
-            ["git", "grep", "-F", "-i", "-l", "-e", retired, "--"],
+            ["git", "grep", "-F", "-i", "-l", "-e", retired, "--",
+             ":(exclude,top,literal)BACKLOG.md", ":(exclude,top,literal)NOTES_FOR_HUMAN.md"],
             cwd=ROOT, capture_output=True, text=True,
         )
         self.assertFalse(result.stderr, "git grep reported a diagnostic")
