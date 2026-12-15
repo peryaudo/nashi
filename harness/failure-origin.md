@@ -110,22 +110,24 @@ repair line.
 
 ## Checking varying units
 
-`harness/flaky resolve <units-json> [<branch-commit>]` runs in the root
+`harness/flaky resolve <units-json> <revision> [--new-listings]` runs in the root
 checkout. The input is a nonempty array of distinct units in the
 [check signature](check-signature.md) format. It returns an object with
 one boolean field, `resolved`.
 
-Without a branch commit, the field is true when every unit is on main's
-applicable list or has a landed repair. Unit tests match by command and
-case. A prior listing removed from main records a landed test repair.
+In the default mode, the revision is the main base of the landing where
+the units last varied. The field is true when every unit is on main's
+applicable list or has a repair that landed after that base. Unit tests
+match by command and case. A listing removed from main after that base
+records a landed test repair.
 Probes match their exact public ID or redacted holdout digest. A probe
 repair landing covers its area and the probes on its scoped varying list.
 An area-only failure cannot identify a specific listing. An unidentified
 failure cannot release a hold.
 
-With a branch commit, the field is true if any named unit is currently
-listed on main and was absent from the list at the branch's merge base
-with main. This comparison uses listings alone.
+With `--new-listings`, the revision is the item branch commit. The field
+is true if any named unit is currently listed on main and was absent from
+the list at the branch's merge base with main.
 
 ## Probe observations, version 1
 

@@ -25,8 +25,11 @@ identifies the step for the [dispatcher event journal](dispatch-journal.md).
   [failure origin](failure-origin.md). On a retry, varying units from
   both landings appear once each. If the result names only varying failures,
   the dispatcher checks the hold each tick after flaky-list sync, including
-  the tick that records the result. The hold ends early when every unit is
-  listed or its repair has landed. Other planner fields are preserved.
+  the tick that records the result. Each entry in the top-level
+  `varyingBases` array gives the main merge base of the landing where the
+  corresponding unit in `forPlanner.failures.varying` last varied. The
+  hold ends early when every unit is listed or its repair landed after
+  that unit's recorded base. Other planner fields are preserved.
   A rebase error during Start or from either landing command also ends `blocked` for
   `git-lock`, `rebase-in-progress` or `merge-driver`, as defined in
   [landing results](land-result.md). The planner receives the command's

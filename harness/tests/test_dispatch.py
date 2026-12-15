@@ -3301,6 +3301,41 @@ if {trigger} and not listing.exists():
         self.assertIn(ITEM, self.tick_with_starts(1100))
         self.assertNotIn(ITEM, self.dispatcher.Loop().memory["hold"])
 
+    def test_stale_test_repair_keeps_the_hold(self):
+        command = "python3 harness/tests/test_long_run.py"
+        case = "test_example (__main__.Runner)"
+        listing = "harness/flaky-tests.txt"
+        write(self.path / listing, f"{command}\t{case}\tharness/flaky-test_long_run\n")
+        git(self.root, "commit", "-qm", "list varying test", "--", listing)
+        write(self.path / listing, "")
+        git(self.root, "commit", "-qm", "land earlier test repair", "--", listing)
+        base = git(self.root, "rev-parse", "HEAD").strip()
+        # No second eligible observation has confirmed the recurrence.
+        result = dict(status="blocked", item=ITEM, varyingBases=[base],
+                      forPlanner=dict(item=ITEM, failures=dict(main=[], varying=[[command, case]])))
+        write(self.run_dir / "meta.json", json.dumps({"id": ITEM, "flow": "fix"}))
+        write(self.run_dir / "result.json", json.dumps(result))
+        self.assertNotIn(ITEM, self.tick_with_starts(1000))
+        self.assertEqual(self.dispatcher.Loop().memory["hold"][ITEM], 4600)
+
+    def test_stale_probe_repair_keeps_the_hold(self):
+        listing = "conformance/VARYING.txt"
+        write(self.path / listing, f"{ITEM}/flaky 2026-12-14 1 1\n")
+        git(self.root, "add", "--", listing)
+        git(self.root, "commit", "-qm", "list varying probe")
+        scope = git(self.root, "rev-parse", "HEAD").strip()
+        record = dict(landed=ITEM + "Varying", commit=scope, scope=scope)
+        git(self.root, "commit", "--allow-empty", "-qm", "record earlier probe repair",
+            "-m", "Probe-Repair-Record: " + json.dumps(record))
+        write(self.path / listing, "")
+        git(self.root, "commit", "-qm", "clear the earlier listing", "--", listing)
+        base = git(self.root, "rev-parse", "HEAD").strip()
+        result = self.run_reports([self.report(["flaky"])] * 2)
+        self.assertEqual(result["status"], "blocked", result)
+        self.assertEqual(result["varyingBases"], [base])
+        self.assertNotIn(ITEM, self.tick_with_starts(1000))
+        self.assertEqual(self.dispatcher.Loop().memory["hold"][ITEM], 4600)
+
     def test_new_listing_after_second_preland_lints_rebases_before_calling_land(self):
         # The first failure has been consumed when the retry runs its quick lints.
         self.install_listing("harness/preland-lints",

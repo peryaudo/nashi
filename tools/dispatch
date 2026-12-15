@@ -426,22 +426,27 @@ class Loop:
                                if until > now and (item in (PLANNER, NIGHTLY) or item in listed)}
 
         varying = self.memory["varying_holds"]
-        for item, units in list(varying.items()):
+        for item, groups in list(varying.items()):
             if item not in self.memory["hold"]:
                 del varying[item]
                 continue
             try:
-                result = tool("harness/flaky", "resolve", json.dumps(units))
-                if result.returncode:
-                    raise ValueError(result.stderr.strip() or f"harness/flaky exited {result.returncode}")
-                answer = json.loads(result.stdout)
-                if not isinstance(answer, dict) or type(answer.get("resolved")) is not bool:
-                    raise ValueError("harness/flaky resolve returned an invalid result")
+                if not isinstance(groups, dict) or not groups:
+                    raise ValueError("missing failed landing bases")
+                resolved = True
+                for base, units in groups.items():
+                    result = tool("harness/flaky", "resolve", json.dumps(units), base)
+                    if result.returncode:
+                        raise ValueError(result.stderr.strip() or f"harness/flaky exited {result.returncode}")
+                    answer = json.loads(result.stdout)
+                    if not isinstance(answer, dict) or type(answer.get("resolved")) is not bool:
+                        raise ValueError("harness/flaky resolve returned an invalid result")
+                    resolved &= answer["resolved"]
             except (OSError, ValueError) as error:
                 self.once(("varying-hold", item), "varying-hold-check-failed", item=item, error=str(error)[-300:])
                 continue
             self.said.discard(("varying-hold", item))
-            if answer["resolved"]:
+            if resolved:
                 del varying[item]
                 del self.memory["hold"][item]
                 event("item-released", item=item, reason="varying failures dealt with")
@@ -633,10 +638,17 @@ class Loop:
                 self.memory["hold"][item] = time.time() + ORACLE_HOLD_S
                 planner = result.get("forPlanner")
                 failures = planner.get("failures") if isinstance(planner, dict) else None
+                bases = result.get("varyingBases")
                 if (status == "blocked" and isinstance(failures, dict)
                         and failures.get("main") == [] and isinstance(failures.get("varying"), list)
-                        and failures["varying"]):
-                    self.memory["varying_holds"][item] = failures["varying"]
+                        and failures["varying"] and isinstance(bases, list)
+                        and len(bases) == len(failures["varying"])
+                        and all(isinstance(base, str) and re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", base)
+                                for base in bases)):
+                    groups = defaultdict(list)
+                    for unit, base in zip(failures["varying"], bases):
+                        groups[base].append(unit)
+                    self.memory["varying_holds"][item] = dict(groups)
             elif retry:
                 self.memory["hold"][item] = time.time() + RETRY_HOLD_S
                 if status != "conflict-limit":

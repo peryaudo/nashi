@@ -846,6 +846,7 @@ class Item(ItemStart):
             self.stuck("")
         # Retry a varying-only failure without another review.
         previous_varying = None
+        previous_base = None
         while True:
             reviewed_patch = None
             if self.failed_landings:
@@ -882,7 +883,7 @@ class Item(ItemStart):
                         return repair
                 if previous_varying:
                     branch = self.steps.branch_tip(self.wt)
-                    query = self.run(".", f"harness/flaky resolve {quote(compact(previous_varying))} {quote(branch)}", True)
+                    query = self.run(".", f"harness/flaky resolve {quote(compact(previous_varying))} {quote(branch)} --new-listings", True)
                     answer = parsed(query)
                     if query is None or query["exit"] != 0 or answer is None or type(answer.get("resolved")) is not bool:
                         detail = utf16_tail(query["tail"]) if query else "no answer"
@@ -934,12 +935,17 @@ class Item(ItemStart):
                     self.defect("harness/failure-origin gave no valid result for the failed landing")
                 main, varying = origin["main"], origin["varying"]
                 if not origin["item"]:
-                    if not main and not previous_varying:
-                        previous_varying = varying
-                        continue
-                    union = {tuple(unit): unit for unit in (previous_varying or []) + varying}
-                    self.planner.update(item=self.item, failures=dict(main=main, varying=list(union.values())))
-                    self.finish("blocked", "check also failed on main" if main else "only varying failures on two consecutive landings")
+                    base = None
+                    if not main:
+                        base = self.steps.start_git(self.wt, "merge-base", "refs/heads/main", "HEAD").stdout.strip()
+                        if not previous_varying:
+                            previous_varying, previous_base = varying, base
+                            continue
+                    bases = {tuple(unit): previous_base for unit in previous_varying or []}
+                    bases.update((tuple(unit), base) for unit in varying)
+                    self.planner.update(item=self.item, failures=dict(main=main, varying=[list(unit) for unit in bases]))
+                    reason = "check also failed on main" if main else "only varying failures on two consecutive landings"
+                    self.finish("blocked", reason, varying_bases=None if main else list(bases.values()))
                 failed_patch = self.steps.patch_id(self.wt)
                 collisions = [unit for unit in origin["item"] if self.owns_name_collision(unit)]
                 if collisions:

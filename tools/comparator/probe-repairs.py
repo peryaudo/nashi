@@ -301,7 +301,7 @@ def probe_goals(tip, status=False):
     return goals
 
 
-def resolved_units(tip, units, branch=None):
+def resolved_units(tip, units, base, new_listings=False):
     if not isinstance(units, list) or any(not isinstance(unit, str) for unit in units):
         raise ValueError("expected probe units from a check signature")
 
@@ -312,13 +312,13 @@ def resolved_units(tip, units, branch=None):
                    if kind == "Varying" for probe in probes})
 
     current = listed(tip)
-    if branch:
-        added = current - listed(branch)
+    if new_listings:
+        added = current - listed(base)
         return sum(unit in added for unit in units)
     pending = set(units) - current
     repaired = set()
     if pending:
-        for _, row in records(tip):
+        for _, row in records(f"{base}..{tip}"):
             repair = row.get("landed", "")
             if not repair.endswith("Varying"):
                 continue
@@ -340,9 +340,9 @@ if __name__ == "__main__":
             oracle_record(Path(root), area, measured, path)
         else:
             tip, *options = sys.argv[1:]
-            if (COMMIT.fullmatch(tip) and len(options) in (2, 3) and options[0] == "--resolve"
-                    and (len(options) == 2 or COMMIT.fullmatch(options[2]))):
-                print(json.dumps(resolved_units(tip, json.loads(options[1]), *options[2:])))
+            if (COMMIT.fullmatch(tip) and len(options) in (3, 4) and options[0] == "--resolve"
+                    and COMMIT.fullmatch(options[2]) and options[3:] in ([], ["--new-listings"])):
+                print(json.dumps(resolved_units(tip, json.loads(options[1]), options[2], len(options) == 4)))
                 sys.exit(0)
             if not COMMIT.fullmatch(tip) or options not in ([], ["--status"]):
                 raise ValueError("expected a commit ID and optional --status")

@@ -198,7 +198,7 @@ def probe_goals(tip, *, status=False):
     return rows
 
 
-def resolve(raw, branch=None):
+def resolve(raw, revision, new_listings=False):
     """Check every unit for dispatch, or any newly listed unit for a landing retry."""
     units = json.loads(raw)
     if (not isinstance(units, list) or not units
@@ -209,8 +209,10 @@ def resolve(raw, branch=None):
             or len({tuple(unit) for unit in units}) != len(units)):
         raise ValueError("expected distinct varying units from a check signature")
     tip = git("rev-parse", "refs/heads/main").decode().strip()
-    if branch:
-        branch = git("merge-base", tip, branch).decode().strip()
+    if new_listings:
+        revision = git("merge-base", tip, revision).decode().strip()
+    elif not ancestor(revision, tip):
+        raise ValueError("failed landing base is outside main history")
     tests, probes = [], []
     for unit in units:
         command = unit[0]
@@ -229,8 +231,8 @@ def resolve(raw, branch=None):
     if tests:
         commands = eligible(ROOT)
         active = listed(tip, commands)
-        if branch:
-            added = active - listed(branch, commands)
+        if new_listings:
+            added = active - listed(revision, commands)
             if any(unit in added for unit in tests):
                 return True
         else:
@@ -238,29 +240,30 @@ def resolve(raw, branch=None):
                 # Only the repair item may remove a test's line from main.
                 definition = re.sub(r"[][\\.^$*+?{}()|]", r"\\\g<0>", f"{command}\t{case}\t")
                 if (command, case) in active or git("log", "--first-parent", "-1", "--format=%H",
-                                                    "-G", "^" + definition, tip, "--", LIST):
+                                                    "-G", "^" + definition, f"{revision}..{tip}", "--", LIST):
                     resolved += 1
     if probes:
         args = [sys.executable, str(ROOT / "tools/comparator/probe-repairs.py"), tip,
-                "--resolve", json.dumps(probes)]
-        if branch:
-            args.append(branch)
+                "--resolve", json.dumps(probes), revision]
+        if new_listings:
+            args.append("--new-listings")
         count = json.loads(subprocess.check_output(args, cwd=ROOT))
         if type(count) is not int or not 0 <= count <= len(probes):
             raise ValueError("probe-repairs: invalid resolved unit count")
-        if branch:
+        if new_listings:
             return count > 0
         resolved += count
-    return not branch and resolved == len(units)
+    return not new_listings and resolved == len(units)
 
 
 def main():
     mode, *deferred = sys.argv[1:]
     if mode == "resolve":
-        if (Path.cwd() != ROOT or not (ROOT / ".git").is_dir() or len(deferred) not in (1, 2)
-                or len(deferred) == 2 and not re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", deferred[1])):
-            raise ValueError("expected resolve <units-json> [<branch-commit>] in the root checkout")
-        print(json.dumps(dict(resolved=resolve(*deferred))))
+        if (Path.cwd() != ROOT or not (ROOT / ".git").is_dir() or len(deferred) not in (2, 3)
+                or not re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", deferred[1])
+                or deferred[2:] not in ([], ["--new-listings"])):
+            raise ValueError("expected resolve <units-json> <revision> [--new-listings] in the root checkout")
+        print(json.dumps(dict(resolved=resolve(*deferred[:2], new_listings=len(deferred) == 3))))
         return
     seen = {}
     if mode == "sync" and deferred[:1] == ["--seen"]:

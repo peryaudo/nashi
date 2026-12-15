@@ -377,8 +377,10 @@ class ItemStart:
         if self.codex_checks is None:
             self.codex_checks = {"long-run": CodexCheck(LONG_RUN_PATHS), "resume": CodexCheck(RESUME_PATHS)}
 
-    def finish(self, status, reason, *, kind=None, failure=None):
+    def finish(self, status, reason, *, kind=None, failure=None, varying_bases=None):
         result = dict(status=status, item=self.item, branch=f"item/{self.slug}", reason=reason)
+        if varying_bases:
+            result["varyingBases"] = varying_bases
         if kind:
             result["_end_kind"] = kind
         if failure:
