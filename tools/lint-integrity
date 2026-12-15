@@ -94,7 +94,7 @@ SOL = "gpt-6.2-sol"  # run by Codex, not Claude Code: no part of the settings' l
 # The models of PROMPT.md §4, which the human chose. Each role's is written in one place, the
 # model: field of its agent definition, and is this.
 REQUIRED_MODELS = {
-    "nashi-planner": FABLE, "nashi-harness-monitor": FABLE, "nashi-spec-author": OPUS, "nashi-reviewer": OPUS,
+    "nashi-planner": FABLE, "nashi-spec-author": OPUS, "nashi-reviewer": OPUS,
     "nashi-probe-author": SOL, "nashi-implementer": SOL, "nashi-console": OPUS,
 }
 # The harness of each role that does not run in Claude Code (`harness:` of its definition, read by

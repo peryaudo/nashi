@@ -6812,20 +6812,14 @@ class DispatcherWatchTest(Scratch):
         self.dispatcher.event("item-ended", item="A/One", status="stuck", reason="agent gave no answer")
         with patch.object(self.dispatcher, "start", return_value=123) as start:
             self.dispatcher.Loop().tick()
-            monitor, = start.call_args_list
-            self.assertEqual(monitor.args[0], self.dispatcher.MONITOR)
-            finish_monitor(self.dispatcher, monitor)
+            start.assert_not_called()
             write(state / "control.json", '{"paused": false}')
             self.dispatcher.Loop().tick()
-            monitor, planner = start.call_args_list
+            planner, = start.call_args_list
             self.assertEqual(planner.args[0], self.dispatcher.PLANNER)
         request, = self.dispatcher.Loop().inbox()
         self.assertEqual(request["source"], "dispatcher-alarm")
         self.assertEqual([row["event"] for row in self.events()].count("dispatcher-alarm"), 1)
-        evidence = json.loads(request["request"].split(": ", 1)[1])
-        alarm_line, = [line for line in monitor.kwargs["stdin"].splitlines()
-                       if line.startswith("Pending dispatcher alarms with evidence: ")]
-        self.assertEqual(json.loads(alarm_line.split(": ", 1)[1]), [evidence])
         self.assertIn("Dispatcher alarms:\n- " + request["request"], planner.kwargs["stdin"])
         self.assertNotIn("The human asks:", planner.kwargs["stdin"])
 
@@ -7149,265 +7143,6 @@ def finish_monitor(dispatch, started, code=0):
     write(directory / "exit", f"{code}\n")
 
 
-class MonitorScheduleTest(Scratch):
-    def setUp(self):
-        super().setUp()
-        self.dispatcher = self.load_script("tools/dispatch")
-        write(Path(self.dispatcher.path("control.json")), '{"paused": true}')
-        self.epoch = time.time()
-
-    def tick(self, offset, cause=None):
-        dispatch = self.dispatcher
-        with patch.object(dispatch.time, "time", return_value=self.epoch + offset), \
-                patch.object(dispatch, "start", return_value=123) as start:
-            dispatch.Loop().tick()
-        if cause is None:
-            start.assert_not_called()
-            return None
-        started, = start.call_args_list
-        self.assertEqual(started.args[0], dispatch.MONITOR)
-        self.assertEqual(started.args[1]["monitor_start"], {"at": self.epoch + offset, "cause": cause})
-        self.assertIn("harness/agent-run harness-monitor;", started.args[2][-1])
-        return started
-
-    def landed(self, item):
-        backlog = Path(self.root, "BACKLOG.md")
-        backlog.write_text(backlog.read_text() + f"\n- [ ] fix {item} -- repair\n")
-        self.commit_backlog()
-        folder = Path(self.dispatcher.RUNS, item.replace("/", "_"))
-        write(folder / "meta.json", json.dumps({"id": item, "flow": "fix"}))
-        write(folder / "result.json", json.dumps({"item": item, "status": "landed"}))
-
-    def test_harness_landing_repeats_and_renews_the_window(self):
-        self.landed("harness/first")
-        self.tick(0)
-        self.tick(1199)
-        finish_monitor(self.dispatcher, self.tick(1200, "harness-landing"))
-        finish_monitor(self.dispatcher, self.tick(2400, "harness-landing"))
-        self.landed("harness/second")
-        finish_monitor(self.dispatcher, self.tick(10000, "harness-landing"))
-        finish_monitor(self.dispatcher, self.tick(11200, "harness-landing"))
-        finish_monitor(self.dispatcher, self.tick(20000, "harness-landing"))
-        self.tick(20800)
-        self.tick(21200)
-        self.tick(34400)
-        status = self.dispatch("status", "--json")
-        self.assertEqual(status.returncode, 0, status.stderr)
-        self.assertEqual(json.loads(status.stdout)["monitor"],
-                         {"last": {"at": self.epoch + 20000, "cause": "harness-landing"},
-                          "next": None, "running": False})
-
-    def test_sparse_start_requires_a_new_run_end(self):
-        self.tick(0)
-        self.tick(14400)
-        self.landed("Foundation/Other")
-        finish_monitor(self.dispatcher, self.tick(14500, "run-ended"))
-        self.tick(28900)
-        self.landed("Foundation/Another")
-        finish_monitor(self.dispatcher, self.tick(29000, "run-ended"))
-        self.landed("Foundation/Third")
-        self.tick(29100)
-        self.tick(43399)
-        self.tick(43400, "run-ended")
-
-    def test_monitor_task_includes_full_status_and_live_run_figures(self):
-        dispatch = self.dispatcher
-        alarm = dict(kind="reason-phrase", subject="incident", evidence={"item": ITEM})
-        dispatch.Loop().publish_alarms({"reason-phrase:incident": alarm}, [])
-        run = Path(dispatch.RUNS, "A_One")
-        write(run / "meta.json", json.dumps(dict(id="A/One", flow="fix", started=self.epoch - 5400,
-                                                 pid=os.getpid())))
-        patch_at = self.epoch - 5000
-        records = [(patch_at, f"entered phase Review patch-id {'a' * 40}"),
-                   (patch_at, "phase Review"), (patch_at + 1, "agent reviewer start"),
-                   (self.epoch - 100, "phase Work"), (self.epoch - 99, "agent implementer start")]
-        write(run / "log", "".join(f"{datetime.fromtimestamp(at, timezone.utc).isoformat()} {message}\n"
-                                   for at, message in records))
-        def start_with_status(*args, **kwargs):
-            with patch("sys.stdout", new_callable=io.StringIO) as output:
-                self.assertEqual(dispatch.status(False), 0)
-            snapshots.append(output.getvalue())
-            return 123
-
-        snapshots = []
-        with patch.object(dispatch.time, "time", return_value=self.epoch), \
-                patch.object(dispatch, "start", side_effect=start_with_status) as start:
-            dispatch.Loop().tick()
-        started, = start.call_args_list
-        expected, = snapshots
-        task = started.kwargs["stdin"]
-        snapshot = task.split("Dispatcher status at start:\n", 1)[1].removesuffix("ITEM: harness-monitor\n")
-        self.assertEqual(snapshot, expected)
-        self.assertRegex(snapshot, r"A/One +fix +90 min +Work")
-        self.assertIn(f"phase changes in last hour: 1   patch-id last changed: {dispatch.status_time(patch_at)}"
-                      "   agent starts: 2", snapshot)
-
-    def test_malformed_live_log_keeps_status_and_monitor_available(self):
-        dispatch = self.dispatcher
-        alarm = dict(kind="reason-phrase", subject="incident", evidence={"item": ITEM})
-        dispatch.Loop().publish_alarms({"reason-phrase:incident": alarm}, [])
-        run = Path(dispatch.RUNS, "A_One")
-        write(run / "meta.json", json.dumps(dict(id="A/One", flow="fix", pid=os.getpid(),
-                                                 started=self.epoch - 5400)))
-        stamp = datetime.fromtimestamp(self.epoch - 1, timezone.utc).isoformat()
-        start = f'{stamp} run fix {{"kind":"fix"}}\n'
-        later_phase = f"{stamp} phase Work\n"
-        for invalid in ("t phase Land", f"{stamp} entered phase Review patch-id bad",
-                        f"{stamp} run fix {{", start.rstrip()):
-            with self.subTest(invalid=invalid):
-                write(run / "log", f"{start}{invalid}\n{later_phase}")
-                status = self.dispatch("status", "--json")
-                self.assertEqual(status.returncode, 0, status.stderr)
-                row, = json.loads(status.stdout)["runs"]
-                self.assertEqual((row["phase"], row["alive"], row["minutes"]), ("Work", True, 90))
-                self.assertEqual((row["phase_changes_last_hour"], row["patch_changed_at"], row["agent_starts"]),
-                                 (None, None, None))
-
-        started = self.tick(0, "alarm")
-        snapshot = started.kwargs["stdin"].split("Dispatcher status at start:\n", 1)[1]
-        self.assertRegex(snapshot, r"A/One +fix +90 min +Work\n    activity figures: unreadable run log\n")
-        self.assertIn("standing alarms:", snapshot)
-
-    def test_monitor_starts_with_status_diagnostic_when_committed_backlog_is_malformed(self):
-        dispatch = self.dispatcher
-        alarm = dict(kind="reason-phrase", subject="incident", evidence={"item": ITEM})
-        dispatch.Loop().publish_alarms({"reason-phrase:incident": alarm}, [])
-        write(Path(self.root, "BACKLOG.md"), LINE + "\n- [ ] fix Foundation/Bad\n")
-        self.commit_backlog()
-
-        status = self.dispatch("status")
-        self.assertEqual((status.returncode, status.stdout, status.stderr),
-                         (1, "", "dispatch: next-work: BACKLOG.md:2: malformed item\n"))
-        started = self.tick(0, "alarm")
-        snapshot = started.kwargs["stdin"].split("Dispatcher status at start:\n", 1)[1]
-        self.assertEqual(snapshot, f"Status unavailable. {status.stderr}ITEM: harness-monitor\n")
-        self.assertEqual([row["event"] for row in self.events()
-                          if row["event"] in ("next-work-failed", "harness-monitor-started",
-                                              "harness-monitor-start-failed")],
-                         ["next-work-failed", "harness-monitor-started"])
-
-    def test_pending_alarm_waits_for_live_session_then_starts(self):
-        dispatch = self.dispatcher
-        first = dict(kind="reason-phrase", subject="first", evidence={"item": "A/One"})
-        second = dict(kind="reason-phrase", subject="second",
-                      evidence={"items": [{"item": "A/Two", "at": self.epoch + 1}]})
-        dispatch.Loop().publish_alarms({"reason-phrase:first": first}, [])
-        started = self.tick(0, "alarm")
-        directory = Path(dispatch.RUNS, dispatch.MONITOR)
-        write(directory / "meta.json", json.dumps(dict(started.args[1], pid=os.getpid())))
-        dispatch.Loop().publish_alarms({"reason-phrase:second": second}, [])
-        self.landed("Foundation/WhileMonitorRuns")
-        self.tick(20)
-        status = self.dispatch("status", "--json")
-        self.assertEqual(status.returncode, 0, status.stderr)
-        monitor_status = json.loads(status.stdout)["monitor"]
-        self.assertTrue(monitor_status["running"])
-        self.assertEqual(monitor_status["next"]["cause"], "alarm")
-        finish_monitor(dispatch, started)
-        started = self.tick(40, "alarm")
-        alarm_line, = [line for line in started.kwargs["stdin"].splitlines()
-                       if line.startswith("Pending dispatcher alarms with evidence: ")]
-        row, = json.loads(alarm_line.split(": ", 1)[1])
-        self.assertEqual(row["alarm"], second)
-        run_line, = [line for line in started.kwargs["stdin"].splitlines()
-                     if line.startswith("Pending run completions: ")]
-        self.assertEqual(json.loads(run_line.split(": ", 1)[1]),
-                         [{"at": self.epoch + 20, "flow": "fix",
-                           "item": "Foundation/WhileMonitorRuns", "status": "landed"}])
-        ended, = [event for event in self.events() if event["event"] == "harness-monitor-ended"]
-        self.assertEqual((ended["ok"], ended["exit_code"]), (True, 0))
-        finish_monitor(dispatch, started)
-        self.tick(60)
-
-    def test_failed_pass_retries_pending_evidence_and_completions(self):
-        dispatch = self.dispatcher
-        first = dict(kind="reason-phrase", subject="first", evidence={"item": "A/One"})
-        second = dict(kind="reason-phrase", subject="second",
-                      evidence={"items": [{"item": "A/Two", "at": self.epoch + 1}]})
-        dispatch.Loop().publish_alarms({"reason-phrase:first": first}, [])
-        self.landed("Foundation/BeforeFailure")
-        started = self.tick(0, "alarm")
-        finish_monitor(dispatch, started, 75)
-        self.tick(20)
-        self.assertEqual(dispatch.monitor_next(dispatch.Loop().monitor, self.epoch + 20),
-                         {"at": self.epoch + 320, "cause": "alarm"})
-        dispatch.Loop().publish_alarms({"reason-phrase:second": second}, [])
-        self.landed("Foundation/DuringHold")
-        self.tick(319)
-        state = dispatch.Loop().monitor
-        self.assertEqual(dispatch.monitor_next(state, self.epoch + 319),
-                         {"at": self.epoch + 320, "cause": "alarm"})
-        retried = self.tick(320, "alarm")
-        self.assertEqual(retried.args[1]["alarm_ids"][:1], started.args[1]["alarm_ids"])
-        lines = dict(line.split(": ", 1) for line in retried.kwargs["stdin"].splitlines() if ": " in line)
-        self.assertEqual([row["alarm"] for row in json.loads(lines["Pending dispatcher alarms with evidence"])],
-                         [first, second])
-        self.assertEqual([row["item"] for row in json.loads(lines["Pending run completions"])],
-                         ["Foundation/BeforeFailure", "Foundation/DuringHold"])
-        finish_monitor(dispatch, retried)
-        self.tick(321)
-        state = dispatch.Loop().monitor
-        self.assertEqual((state["alarms"], state["runs"]), ({}, []))
-        self.assertNotIn("retry_at", state)
-        ended = [row for row in self.events() if row["event"] == "harness-monitor-ended"]
-        self.assertEqual([(row["ok"], row["exit_code"]) for row in ended], [(False, 75), (True, 0)])
-
-    def test_monitor_launch_passes_the_alarm_to_agent_run(self):
-        alarm = dict(kind="reason-phrase", subject="incident", evidence={"item": ITEM})
-        self.dispatcher.Loop().publish_alarms({"reason-phrase:incident": alarm}, [])
-        self.start()
-        ended = self.wait_for(lambda row: row["event"] == "harness-monitor-ended", seconds=10)
-        self.assertEqual((ended["ok"], ended["exit_code"]), (True, 0))
-        agent, = self.calls()
-        self.assertEqual(agent["argv"], ["harness-monitor"])
-        alarm_line, = [line for line in agent["task"].splitlines()
-                       if line.startswith("Pending dispatcher alarms with evidence: ")]
-        row, = json.loads(alarm_line.split(": ", 1)[1])
-        self.assertEqual(row["alarm"], alarm)
-
-    def test_monitor_periods_require_finite_positive_numbers(self):
-        for value in ("nan", "inf", "-inf", "0", "-1", "invalid"):
-            with self.subTest(value=value), patch.dict(os.environ, NASHI_DISPATCH_MONITOR_DENSE_S=value):
-                with self.assertRaisesRegex(SystemExit, "NASHI_DISPATCH_MONITOR_DENSE_S"):
-                    self.dispatcher.monitor_period("DENSE", 1200)
-        with patch.dict(os.environ, NASHI_DISPATCH_MONITOR_DENSE_S="0.5"):
-            self.assertEqual(self.dispatcher.monitor_period("DENSE", 1200), 0.5)
-
-    def test_monitor_exit_record_requires_an_exact_regular_file_with_a_valid_code(self):
-        dispatch = self.dispatcher
-        directory = Path(dispatch.RUNS, dispatch.MONITOR)
-        write(directory / "Exit", "0\n")
-        write(directory / ".exit", "0\n")
-        report = directory / "exit"
-        run = dict(meta={}, result=None, dir=str(directory))
-        loop = dispatch.Loop()
-        self.assertTrue(loop.record(dispatch.MONITOR, run))
-        report.symlink_to("Exit")
-        self.assertTrue(loop.record(dispatch.MONITOR, run))
-        report.unlink()
-        os.mkfifo(report)
-        self.assertTrue(loop.record(dispatch.MONITOR, run))
-        report.unlink()
-        report.mkdir()
-        self.assertTrue(loop.record(dispatch.MONITOR, run))
-        report.rmdir()
-        invalid = ("0\n0\n", "NaN", "Infinity", "true", "0.0", "-1", "256")
-        for value in invalid:
-            report.write_text(value)
-            self.assertTrue(loop.record(dispatch.MONITOR, run))
-        rows = self.events()
-        self.assertEqual(len(rows), 4 + len(invalid))
-        for row in rows:
-            self.assertEqual((row["event"], row["ok"], row["exit_code"]),
-                             ("harness-monitor-ended", False, None))
-            self.assertTrue(row["error"])
-        report.write_text("7\n")
-        self.assertTrue(loop.record(dispatch.MONITOR, run))
-        last = self.events()[-1]
-        self.assertEqual((last["ok"], last["exit_code"]), (False, 7))
-        self.assertNotIn("error", last)
-
-
 class CommittedBacklogTest(Scratch):
     def starts(self):
         dispatch = self.load_script("tools/dispatch")
@@ -7498,7 +7233,6 @@ class CommittedBacklogTest(Scratch):
                 tail = [f"stuck: {stuck}   planner inbox: {inbox}", "planner results: 0   batch due: none",
                         "planner review: last started none   next due none", "planner review answer: none",
                         "planner underfilled: since none   wait 1800 seconds",
-                        "harness monitor: last start none   next due none",
                         "flaky unit tests: none", "varying probes: none", "quarantined probes: none", "standing alarms: none", "last events:"]
                 tail.extend("  " + line for line in events)
                 self.assertEqual(status.stdout.splitlines()[-len(tail):], tail)
@@ -7569,12 +7303,10 @@ class PlannerPauseTest(Scratch):
         loop = self.dispatcher.Loop()
         with patch.object(self.dispatcher.time, "time", return_value=self.now), \
                 patch.object(self.dispatcher, "start", return_value=123) as start, \
-                patch.object(loop, "watch", wraps=loop.watch) as watch, \
-                patch.object(loop, "start_monitor", wraps=loop.start_monitor) as monitor:
+                patch.object(loop, "watch", wraps=loop.watch) as watch:
             loop.tick()
         self.assertEqual([call.args[1]["flow"] for call in start.call_args_list], list(flows))
         watch.assert_called_once()
-        monitor.assert_called_once()
         return start.call_args_list
 
     def status_json(self):
@@ -8367,8 +8099,8 @@ class NightlyHoldTest(Scratch):
         for day in (12, 13, 14):
             self.ended("failed", f"failure {day}", f"2026-12-{day}")
             if day == 14:
-                start = self.tick([self.dispatcher.MONITOR, "_planner"])
-                self.assertEqual(start.call_args_list[0].args[1]["monitor_start"]["cause"], "alarm")
+                self.tick(["_planner"])
+                self.assertIn("dispatcher-alarm", [row["event"] for row in self.events()])
             else:
                 self.tick(["_planner"])
             self.tick(["_planner"] if day == 14 else ["nightly", "_planner"], 3600)
@@ -8387,8 +8119,7 @@ class NightlyHoldTest(Scratch):
         self.assertEqual(self.dispatch("release", "nightly").returncode, 0)
         self.tick(["nightly", "_planner"])
         self.ended("failed", "again")
-        start = self.tick([self.dispatcher.MONITOR, "_planner"])
-        self.assertEqual(start.call_args_list[0].args[1]["monitor_start"]["cause"], "run-ended")
+        self.tick(["_planner"])
         self.tick(["nightly", "_planner"], 3600)
 
     def assert_resets_count(self, verdict):

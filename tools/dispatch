@@ -1312,7 +1312,6 @@ class Loop:
                 self.memory["planner_underfilled"]["since"] = None
                 self.save()
             self.watch(found, None, False)
-            self.start_monitor(found, time.time())
             return
         self.said.discard("next-work")
         pause = work.get("planner_pause")
@@ -1327,7 +1326,6 @@ class Loop:
             self.start_main_recheck(found, tip)
         enabled = not control.get("paused") and not planner_pause_active(pause) and not short
         self.watch(found, work, enabled)
-        self.start_monitor(found, time.time())
         if enabled:
             for item in work["runnable"]:
                 slug = item["id"].replace("/", "_")
@@ -1973,9 +1971,6 @@ def status(as_json, *, found=None, now=None):
     def monitor_start_text(entry):
         return f"{status_time(entry['at'])} ({entry['cause']})" if entry else "none"
 
-    print("harness monitor: last start %s   next due %s%s" %
-          (monitor_start_text(monitor_last), monitor_start_text(answer["monitor"]["next"]),
-           "   (running)" if monitor_running else ""))
     print("flaky unit tests:" + ("" if flaky else " none"))
     for row in flaky:
         print("  {case} ({command}) → {repair}".format(**row))

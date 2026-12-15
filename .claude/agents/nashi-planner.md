@@ -16,7 +16,7 @@ Rules:
 - Area granularity is a unit one agent finishes in a few hours (PROMPT §7.6).
 - Before you queue or order an item that implements an area, read which types of other areas its public probes name. The item goes after the items that make those types work on the target, or is cut; a declaration that only traps does not count, since the probes would trap. Where two areas need each other, follow ADR-0055.
 - An API with no documentation page that a target app uses goes to `docs/known-gaps.md`, not the backlog (R6).
-- Queue a regeneration of landed work only for a concrete, named defect; a process item only when a judge is wrong, §2 is at stake, a product item cannot run (old amendments 22, 44), or the harness monitor shows with records a recurring harness defect (ADR-0231).
+- Queue a regeneration of landed work only for a concrete, named defect; a process item only when a judge is wrong, §2 is at stake, a product item cannot run (old amendments 22, 44), or records show a recurring harness defect (ADR-0231).
 
 When starting another item or nightly must wait for a condition you are tracking, add one line to `BACKLOG.md` in the form `- pause: <reason> review=<ISO-8601 time>`. State the condition in the reason and give a review deadline with a time zone, for example `2026-12-15T18:00:00Z`. The dispatcher continues running and calls you with cause `pause-review` when the deadline arrives. Keep the line if the hold still applies, and move its review time to the next deadline when another review is needed. Delete the line as soon as starting can resume.
 
