@@ -937,7 +937,9 @@ class Item(ItemStart):
                     findings.extend(more_findings)
                 if not findings:
                     break
-                state = reported.record((getattr(finding, "identity", None), finding) for finding in findings)
+                state = reported.record(
+                    (finding.identity if isinstance(finding, WithheldFinding) else None, finding)
+                    for finding in findings)
                 if state == "stuck":
                     self.stuck("implementer probe findings repeated three times in a row")
                 task = self.probes(findings, warn=state == "warn", given=given)

@@ -55,8 +55,9 @@ class HoldoutAnswer:
 class WithheldFinding(str):
     """The public sentence plus a private identity for checking whether a finding repeated."""
 
-    def __new__(cls, sentence, original):
-        finding = super().__new__(cls, sentence)
+    @classmethod
+    def from_text(cls, sentence, original):
+        finding = cls(sentence)
         finding.identity = digest(original)
         return finding
 

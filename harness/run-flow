@@ -725,7 +725,7 @@ class Driver:
                 if not matches:
                     continue
                 notice = self.withheld_sentence(matches.values())
-                replacement = self.common.WithheldFinding(notice, value)
+                replacement = self.common.WithheldFinding.from_text(notice, value)
                 label = (f"Implementer's probe finding {replacement.identity}"
                          if key == "probeFindings"
                          else f"Implementer's reason for raising finding {answer['raisedAgain'][i]} again")
