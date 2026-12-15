@@ -7450,8 +7450,16 @@ class NightlyHoldTest(Scratch):
         entry, = self.dispatcher.Loop().inbox()
         self.assertEqual(entry["forPlanner"]["reason"], "record refused")
         self.assertIn(json.dumps(entry), start.call_args.kwargs["stdin"].splitlines())
-        self.dispatcher.Loop().write_inbox([])
-        self.tick(["_planner"], 3599)
+        def finish_planner(started):
+            planner = Path(self.dispatcher.RUNS, self.dispatcher.PLANNER)
+            write(planner / "meta.json", json.dumps(started.call_args.args[1]))
+            write(planner / "exit", "0")
+            write(planner / "out", "No changes.\n")
+
+        finish_planner(start)
+        refill = self.tick(["_planner"], 3599)
+        self.assertEqual(refill.call_args.args[1]["cause"], "underfilled")
+        finish_planner(refill)
         self.tick(["nightly"], 1)
 
     def test_missing_result_also_holds_and_reports_a_reason(self):
