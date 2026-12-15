@@ -193,21 +193,28 @@ Domains: none of the outputs is one datum per point of an open domain. Error cod
 
 ## Not probed
 
-No golden exists for this area yet. Every P-item above is open until the oracle answers it. The
-inputs that would settle each one are named in that item. O1–O8 stay OSS readings until a cited
-golden confirms them.
+The first oracle request recorded goldens for the surviving probes. The two calls below
+ended the host and were discarded without goldens. The new boundary probes still need goldens.
+P22 remains outside the suite because the cancellation window cannot be selected deterministically.
 
 ## Ended the process
 
-Nothing recorded yet. P12 and P19 may end the process. Their probes must run alone, and only
-the fact that the process ended, the precondition, and the bounding probes are to be recorded.
+Source for both observations: oracle request 001797294775437-124bb57d.
+
+- P12: `Subscription.request(.none)` on the subscription received directly from a live
+  `URLSession.DataTaskPublisher`, with no prior demand, ended the host. The observed
+  precondition is that demand on that live subscription must be positive. Public boundary
+  probes attach with no request and exercise `.max(1)` and `.unlimited` on a live subscription.
+- P19: `Subscription.request(.max(1))` on a new `URLSession.DataTaskPublisher` subscription
+  after its ephemeral session reported invalidation ended the host. The simulator reported
+  that a task was created in an invalidated session. The session must still allow task creation
+  when demand would start a task. Public boundary probes attach without demand immediately
+  before and after invalidation, and exercise positive demand on a live session.
 
 ## Probe coverage
 
-The public probes exercise P1–P21. The zero-demand call and demand on an invalidated session
-have dedicated probes so the oracle can attribute a process exit to the call. The boundary probes
-make positive demand on a live session and attach to an invalidated session without demand.
-P22 remains outside the suite because the cancellation window cannot be selected deterministically.
+The public suite exercises P1–P21, with the boundary probes above covering the conditions
+adjacent to the two process-ending calls.
 
 The holdout varies inputs for successful delivery, chunk joining, HTTP status handling, URL
 errors, cancellation before demand, repeated demand, retry, request forwarding, and descriptions.

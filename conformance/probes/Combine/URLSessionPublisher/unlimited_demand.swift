@@ -3,7 +3,7 @@ import Combine
 import Foundation
 import ProbeKit
 
-// Spec memo P12.
+// Spec memo P12 boundary.
 
 private final class FixtureState: @unchecked Sendable {
     private let lock = NSLock()
@@ -31,7 +31,7 @@ private final class FixtureState: @unchecked Sendable {
 
 private final class FixtureProtocol: URLProtocol, @unchecked Sendable {
     static let state = FixtureState()
-    static let scheme = "nashi-publisher-zero-demand"
+    static let scheme = "nashi-publisher-unlimited-demand"
 
     override class func canInit(with request: URLRequest) -> Bool {
         request.url?.scheme == scheme
@@ -41,6 +41,12 @@ private final class FixtureProtocol: URLProtocol, @unchecked Sendable {
 
     override func startLoading() {
         Self.state.start(request)
+        guard let url = request.url, let client else { return }
+        let response = HTTPURLResponse(url: url, statusCode: 200, httpVersion: "HTTP/1.1",
+                                       headerFields: ["X-Fixture": "publisher"])!
+        client.urlProtocol(self, didReceive: response, cacheStoragePolicy: .notAllowed)
+        client.urlProtocol(self, didLoad: Data([2, 4, 6]))
+        client.urlProtocolDidFinishLoading(self)
     }
 
     override func stopLoading() {
@@ -108,7 +114,7 @@ private final class ManualSubscriber: Subscriber {
     }
 }
 
-func probe_Combine_URLSessionPublisher_zero_demand(_ r: Recorder) {
+func probe_Combine_URLSessionPublisher_unlimited_demand(_ r: Recorder) {
     let session = URLSession(configuration: fixtureConfiguration())
     defer { session.invalidateAndCancel() }
     let publisher = session.dataTaskPublisher(for: fixtureURL())
@@ -116,8 +122,8 @@ func probe_Combine_URLSessionPublisher_zero_demand(_ r: Recorder) {
     publisher.receive(subscriber: subscriber)
     defer { subscriber.subscription?.cancel() }
 
-    subscriber.subscription?.request(.none)
-    ProbeRunLoop.run(for: 0.08)
+    subscriber.subscription?.request(.unlimited)
+    ProbeRunLoop.run(until: { subscriber.log.snapshot().ended }, timeout: 0.55)
     r.record("starts", FixtureProtocol.state.snapshot().requests.count)
     r.record("events", subscriber.log.snapshot().events)
 }

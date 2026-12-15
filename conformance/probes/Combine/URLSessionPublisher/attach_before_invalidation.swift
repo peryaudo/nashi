@@ -3,7 +3,7 @@ import Combine
 import Foundation
 import ProbeKit
 
-// Spec memo P19.
+// Spec memo P19 boundary.
 
 private final class FixtureState: @unchecked Sendable {
     private let lock = NSLock()
@@ -31,7 +31,7 @@ private final class FixtureState: @unchecked Sendable {
 
 private final class FixtureProtocol: URLProtocol, @unchecked Sendable {
     static let state = FixtureState()
-    static let scheme = "nashi-publisher-after-invalidation"
+    static let scheme = "nashi-publisher-attach-before-invalidation"
 
     override class func canInit(with request: URLRequest) -> Bool {
         request.url?.scheme == scheme
@@ -122,17 +122,17 @@ private final class InvalidationDelegate: NSObject, URLSessionDelegate, Sendable
     }
 }
 
-func probe_Combine_URLSessionPublisher_after_invalidation(_ r: Recorder) {
+func probe_Combine_URLSessionPublisher_attach_before_invalidation(_ r: Recorder) {
     let delegate = InvalidationDelegate()
     let session = URLSession(configuration: fixtureConfiguration(), delegate: delegate, delegateQueue: nil)
+    let subscriber = ManualSubscriber()
+    session.dataTaskPublisher(for: fixtureURL()).receive(subscriber: subscriber)
+    defer { subscriber.subscription?.cancel() }
     session.finishTasksAndInvalidate()
     let invalidated = ProbeRunLoop.run(until: { delegate.log.snapshot().ended }, timeout: 0.22)
     r.record("didInvalidate", invalidated)
     guard invalidated else { return }
-    let subscriber = ManualSubscriber()
-    session.dataTaskPublisher(for: fixtureURL()).receive(subscriber: subscriber)
-    defer { subscriber.subscription?.cancel() }
-    subscriber.subscription?.request(.max(1))
-    ProbeRunLoop.run(until: { subscriber.log.snapshot().ended }, timeout: 0.45)
+    ProbeRunLoop.run(for: 0.08)
+    r.record("starts", FixtureProtocol.state.snapshot().requests.count)
     r.record("events", subscriber.log.snapshot().events)
 }
