@@ -1,0 +1,200 @@
+{
+  "probe": "Foundation/CharacterSet/cross_plane_mutable_removal_edges",
+  "records": [
+    {
+      "key": "before.membership",
+      "kind": "value",
+      "value": [false, true, true, true, true, true, true, true, true, true, true, true, true, true]
+    },
+    {
+      "key": "before.plane2ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 254],
+        [1, 255],
+        [8191, 127]
+      ]
+    },
+    {
+      "key": "before.plane3ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 255]
+      ]
+    },
+    {
+      "key": "singleton.range.membership",
+      "kind": "value",
+      "value": [false, true, true, true, true, true, false, true, true, true, true, true, true, true]
+    },
+    {
+      "key": "singleton.range.plane2ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 255],
+        [8191, 127]
+      ]
+    },
+    {
+      "key": "singleton.range.plane3ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 255]
+      ]
+    },
+    {
+      "key": "singleton.string.membership",
+      "kind": "value",
+      "value": [false, true, true, true, true, true, false, true, true, true, true, true, true, true]
+    },
+    {
+      "key": "singleton.string.plane2ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 255],
+        [8191, 127]
+      ]
+    },
+    {
+      "key": "singleton.string.plane3ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 255]
+      ]
+    },
+    {
+      "key": "adjacent.range.membership",
+      "kind": "value",
+      "value": [false, true, true, true, true, true, false, true, true, true, true, true, true, true]
+    },
+    {
+      "key": "adjacent.range.plane2ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 255],
+        [8191, 127]
+      ]
+    },
+    {
+      "key": "adjacent.range.plane3ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 254],
+        [1, 255],
+        [8191, 127]
+      ]
+    },
+    {
+      "key": "adjacent.string.membership",
+      "kind": "value",
+      "value": [false, true, true, true, true, true, false, true, true, true, true, true, true, true]
+    },
+    {
+      "key": "adjacent.string.plane2ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 255],
+        [8191, 127]
+      ]
+    },
+    {
+      "key": "adjacent.string.plane3ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 254],
+        [1, 255],
+        [8191, 127]
+      ]
+    },
+    {
+      "key": "gappedString.range.membership",
+      "kind": "value",
+      "value": [false, true, true, true, true, true, false, true, true, true, true, true, true, true]
+    },
+    {
+      "key": "gappedString.range.plane2ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 255],
+        [8191, 127]
+      ]
+    },
+    {
+      "key": "gappedString.range.plane3ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 252],
+        [1, 255],
+        [8191, 127]
+      ]
+    },
+    {
+      "key": "gappedString.string.membership",
+      "kind": "value",
+      "value": [false, true, true, true, true, true, false, true, false, true, true, true, true, true]
+    },
+    {
+      "key": "gappedString.string.plane2ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 255],
+        [8191, 127]
+      ]
+    },
+    {
+      "key": "gappedString.string.plane3ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 253],
+        [1, 255]
+      ]
+    },
+    {
+      "key": "longer.range.membership",
+      "kind": "value",
+      "value": [false, true, true, true, true, false, false, true, true, true, true, true, true, true]
+    },
+    {
+      "key": "longer.range.plane2ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 255],
+        [8191, 63]
+      ]
+    },
+    {
+      "key": "longer.range.plane3ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 254],
+        [1, 255],
+        [8191, 63]
+      ]
+    },
+    {
+      "key": "longer.string.membership",
+      "kind": "value",
+      "value": [false, true, true, true, true, false, false, true, true, true, true, true, true, true]
+    },
+    {
+      "key": "longer.string.plane2ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 255],
+        [8191, 63]
+      ]
+    },
+    {
+      "key": "longer.string.plane3ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 254],
+        [1, 255],
+        [8191, 63]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2978525ab1dbf06631ecd2402908e4010a9b1f20aab8a75c82c3709f6d731125"
+}

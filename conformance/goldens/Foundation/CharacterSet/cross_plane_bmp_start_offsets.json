@@ -1,0 +1,226 @@
+{
+  "probe": "Foundation/CharacterSet/cross_plane_bmp_start_offsets",
+  "records": [
+    {
+      "key": "before.membership",
+      "kind": "value",
+      "value": [true, true, true, true, true, true, true, true, true, true, true, true, false, true, true, true, true, true, true, true, true, true, true, true, true, true]
+    },
+    {
+      "key": "before.plane1ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 255],
+        [8191, 127]
+      ]
+    },
+    {
+      "key": "before.plane2ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 254],
+        [1, 255],
+        [8191, 127]
+      ]
+    },
+    {
+      "key": "99.131072.subtract.membership",
+      "kind": "value",
+      "value": [false, false, false, false, false, false, true, true, true, true, true, true, false, false, false, false, false, false, false, true, true, false, false, false, false, false]
+    },
+    {
+      "key": "99.131072.subtract.plane1ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0],
+        [12, 248],
+        [13, 255],
+        [8191, 127]
+      ]
+    },
+    {
+      "key": "99.131072.subtract.plane2ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0],
+        [12, 248],
+        [13, 0]
+      ]
+    },
+    {
+      "key": "99.131072.intersection.membership",
+      "kind": "value",
+      "value": [false, false, false, false, false, false, true, true, true, true, true, true, false, false, false, false, false, false, false, true, true, false, false, false, false, false]
+    },
+    {
+      "key": "99.131072.intersection.plane1ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0],
+        [12, 248],
+        [13, 255],
+        [8191, 127]
+      ]
+    },
+    {
+      "key": "99.131072.intersection.plane2ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0],
+        [12, 248],
+        [13, 0]
+      ]
+    },
+    {
+      "key": "99.131080.subtract.membership",
+      "kind": "value",
+      "value": [false, false, false, false, false, false, true, true, true, true, true, true, false, false, false, false, true, false, false, true, true, false, false, false, false, false]
+    },
+    {
+      "key": "99.131080.subtract.plane1ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0],
+        [12, 248],
+        [13, 255],
+        [8191, 127]
+      ]
+    },
+    {
+      "key": "99.131080.subtract.plane2ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0],
+        [1, 1],
+        [2, 0],
+        [12, 248],
+        [13, 0]
+      ]
+    },
+    {
+      "key": "99.131080.intersection.membership",
+      "kind": "value",
+      "value": [false, false, false, false, false, false, true, true, true, true, true, true, false, false, false, false, true, false, false, true, true, false, false, false, false, false]
+    },
+    {
+      "key": "99.131080.intersection.plane1ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0],
+        [12, 248],
+        [13, 255],
+        [8191, 127]
+      ]
+    },
+    {
+      "key": "99.131080.intersection.plane2ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0],
+        [1, 1],
+        [2, 0],
+        [12, 248],
+        [13, 0]
+      ]
+    },
+    {
+      "key": "256.131072.subtract.membership",
+      "kind": "value",
+      "value": [false, false, false, false, false, false, false, false, false, true, true, true, false, false, false, false, false, false, false, false, false, false, true, true, false, false]
+    },
+    {
+      "key": "256.131072.subtract.plane1ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0],
+        [32, 255],
+        [8191, 127]
+      ]
+    },
+    {
+      "key": "256.131072.subtract.plane2ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0],
+        [32, 255],
+        [33, 0]
+      ]
+    },
+    {
+      "key": "256.131072.intersection.membership",
+      "kind": "value",
+      "value": [false, false, false, false, false, false, false, false, false, true, true, true, false, false, false, false, false, false, false, false, false, false, true, true, false, false]
+    },
+    {
+      "key": "256.131072.intersection.plane1ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0],
+        [32, 255],
+        [8191, 127]
+      ]
+    },
+    {
+      "key": "256.131072.intersection.plane2ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0],
+        [32, 255],
+        [33, 0]
+      ]
+    },
+    {
+      "key": "256.131080.subtract.membership",
+      "kind": "value",
+      "value": [false, false, false, false, false, false, false, false, false, true, true, true, false, false, false, false, true, false, false, false, false, false, true, true, false, false]
+    },
+    {
+      "key": "256.131080.subtract.plane1ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0],
+        [32, 255],
+        [8191, 127]
+      ]
+    },
+    {
+      "key": "256.131080.subtract.plane2ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0],
+        [1, 1],
+        [2, 0],
+        [32, 255],
+        [33, 0]
+      ]
+    },
+    {
+      "key": "256.131080.intersection.membership",
+      "kind": "value",
+      "value": [false, false, false, false, false, false, false, false, false, true, true, true, false, false, false, false, true, false, false, false, false, false, true, true, false, false]
+    },
+    {
+      "key": "256.131080.intersection.plane1ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0],
+        [32, 255],
+        [8191, 127]
+      ]
+    },
+    {
+      "key": "256.131080.intersection.plane2ByteRuns",
+      "kind": "value",
+      "value": [
+        [0, 0],
+        [1, 1],
+        [2, 0],
+        [32, 255],
+        [33, 0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "33bbca67bbb88b69aa9ca0387834751a08b3006fa26a51fca95d7ff6db499996"
+}
