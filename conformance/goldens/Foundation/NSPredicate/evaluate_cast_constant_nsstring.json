@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/NSPredicate/evaluate_cast_constant_nsstring",
+  "records": [
+    {
+      "key": "beforeConstruction",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "\"42\""
+    },
+    {
+      "key": "beforeEvaluation",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isNSNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "42"
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "objCType",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "isDecimalNumber",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c703e892839755f3310bac734e5829d89973320a01fe6d73821733e37b40004b"
+}
