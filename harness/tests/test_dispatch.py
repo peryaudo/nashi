@@ -489,7 +489,7 @@ class ConsoleNameTests(unittest.TestCase):
         # Keep the historical name out of the test's own tracked text.
         retired = "super" + "visor"
         result = subprocess.run(
-            ["git", "grep", "-i", "-w", "-l", "-e", retired, "--"],
+            ["git", "grep", "-F", "-i", "-l", "-e", retired, "--"],
             cwd=ROOT, capture_output=True, text=True,
         )
         self.assertFalse(result.stderr, "git grep reported a diagnostic")
@@ -497,13 +497,12 @@ class ConsoleNameTests(unittest.TestCase):
         self.assertTrue(result.stdout.splitlines() == ["DECISIONS.md"],
                         "the retired name occurs outside DECISIONS.md or its history is missing")
 
-        pattern = re.compile(rf"\b{retired}\b", re.IGNORECASE)
         adr = None
         matches = []
         for line in Path(ROOT, "DECISIONS.md").read_text(encoding="utf-8").splitlines():
             if line.startswith("## "):
                 adr = re.match(r"## ADR-(\d+)\b", line)
-            if pattern.search(line):
+            if retired in line.casefold():
                 matches.append(adr[1] if adr else None)
         self.assertTrue(matches)
         self.assertEqual(set(matches), {"0236"})
