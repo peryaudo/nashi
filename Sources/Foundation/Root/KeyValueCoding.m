@@ -172,26 +172,21 @@ static const char *afterDoublePair(const char *type) {
     return fields && strncmp(fields, "dd}", 3) == 0 ? fields + 3 : NULL;
 }
 
-static BOOL unboxGeometry(NSValue *value, const char *type, void *bytes, NSUInteger size) {
-    const char *source = [value objCType];
-    if (strcmp(source, type) == 0) {
-        [value getValue:bytes size:size];
-        return YES;
-    }
-    source = typeOf(source);
-    if (strcmp(type, "{CGRect={CGPoint=dd}{CGSize=dd}}") == 0) {
-        const char *end = afterDoublePair(afterDoublePair(structFields(source)));
-        if (!end || strcmp(end, "}") != 0) return NO;
-    } else {
-        // S8. Point and size copy plain double pairs and zero incompatible boxes.
-        const char *end = afterDoublePair(source);
-        if (!end || *end) {
-            *(Pair *)bytes = (Pair){0, 0};
-            return YES;
+static void unboxGeometry(NSValue *value, const char *type, void *bytes, NSUInteger size) {
+    const char *source = typeOf([value objCType]);
+    BOOL compatible = strcmp(source, type) == 0;
+    if (!compatible) {
+        if (strcmp(type, "{CGRect={CGPoint=dd}{CGSize=dd}}") == 0) {
+            const char *end = afterDoublePair(afterDoublePair(structFields(source)));
+            compatible = end && strcmp(end, "}") == 0;
+        } else {
+            const char *end = afterDoublePair(source);
+            compatible = end && !*end;
         }
     }
-    [value getValue:bytes size:size];
-    return YES;
+    // S8. Incompatible boxes produce zero in every component.
+    if (compatible) [value getValue:bytes size:size];
+    else memset(bytes, 0, size);
 }
 
 static BOOL isPointerEncoding(const char *type) {
@@ -254,8 +249,8 @@ static void writeValue(id object, NSString *key, id value, Method method, Ivar i
     if ([value respondsToSelector:@selector(accessor)] || \
         ![value isKindOfClass:[NSValue class]]) { \
         item = [value accessor]; \
-    } else if (!unboxGeometry(value, type, &item, sizeof item)) { \
-        NASHI_UNIMPLEMENTED("NSObject.setValue(_:forKey:)"); \
+    } else { \
+        unboxGeometry(value, type, &item, sizeof item); \
     } \
     WRITE(T, item); \
 } while (0)

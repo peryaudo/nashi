@@ -410,6 +410,13 @@ Probe names below are relative to `Foundation/KVC`.
   `s8_foreign_rect_to_rect` records (1.5, −2.5, 3, 4) from
   `{Quad={Pair=dd}{Pair=dd}}`. The rectangle fallback accepts the layout
   of two nested, unnamed-field double pairs irrespective of the struct names.
+- S8. `s8_point_value_to_rect`, `s8_size_value_to_rect`,
+  `s8_range_value_to_rect` and `s8_scalar_value_to_rect` each record four
+  zeros when assigning a smaller NSValue box to a CGRect setter.
+  `s8_named_fields_to_rect` also records four zeros when the nested
+  foreign rectangle encoding includes field names. Nashi zeros each
+  component when a box has no typed accessor and its encoding does not
+  match the destination layout.
 - S8. `s8_named_pair_value_to_point` and `s8_named_pair_value_to_size` box 1.5 and -2 as
   `{Pair="first"d"second"d}` and record two zeros. `s8_named_point_value_to_point` and
   `s8_named_size_value_to_size` also record two zeros with named fields and the destination's
@@ -780,13 +787,16 @@ The foreign range probe passed. The 33 failures are the existing geometry
 compile gaps plus the four scalar matrices and the foreign rectangle probe.
 Every listed KVC probe passed.
 
+After the five additional CGRect goldens, the same command reported
+258 of 296 public probes and 10 of 10 regression cases passing. All 38
+failures are geometry compile errors, and every listed KVC probe passed.
+
 ## Not probed
 
-- S8. Assign NSValue boxes encoded as `{CGPoint=dd}`, flat `{X=dddd}` or
-  two nested double pairs with named fields to a CGRect setter. Record all
-  four destination components if the assignment returns, or the process
-  diagnostic if it terminates. If a box has no typed accessor and its layout
-  is unsupported, Nashi reaches `nashiUnimplemented("NSObject.setValue(_:forKey:)")`.
+- S8. Assign an NSValue box with a flat four-double struct encoding
+  `{X=dddd}` to a CGRect setter. Record all four destination components
+  or the process diagnostic. Nashi's layout check classifies it as
+  incompatible and zeros the destination.
 
 - T4. Assign NSString values "-1", "4294967296" and "18446744073709551616" to a UInt32
   setter to settle signed text and overflow behavior. Nashi narrows its existing
@@ -801,17 +811,6 @@ Every listed KVC probe passed.
 - O11. Check `@avg.self` on positive and negative inputs around the decimal division
   underflow boundary, with one member and with multiple members.
 - G12 with `superclass`; bulk accessors alone; identity of proxies across mutations.
-
-## S8 CGRect probes awaiting oracle results
-
-`s8_point_value_to_rect`, `s8_size_value_to_rect`, `s8_range_value_to_rect`
-and `s8_scalar_value_to_rect` each give a CGRect setter a smaller NSValue
-with a different encoding. `s8_named_fields_to_rect` uses the same nested
-foreign struct layout and inputs as `s8_foreign_rect_to_rect`, with field
-names added to the encoding. Each setter starts at (7, 9, 11, 13), and each
-probe independently records all four fields if the call returns. Target
-verification requires geometry types usable in Objective-C accessors
-through `import Foundation`. See [known gaps](../../known-gaps.md#foundationkvc).
 
 ## Ended the process
 
