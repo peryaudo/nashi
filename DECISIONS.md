@@ -1255,6 +1255,7 @@ M0 was recorded complete on 2026-11-23 (cycle 1): `make build` and `make check` 
 
 ## ADR-0212 — Use libffi for object selector evaluation in NSExpression
 
+- Purpose: Evaluate NSExpression object selectors with more arguments than NSObject’s built-in perform methods accept on Linux x86_64 and arm64.
 - The `expression_object_selector_four_arguments` oracle record shows that
   NSExpression can invoke an object-returning selector with four object arguments.
   The initializer accepts a list of expressions. Use system libffi for calls beyond
