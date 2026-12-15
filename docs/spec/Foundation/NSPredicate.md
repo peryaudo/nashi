@@ -573,6 +573,17 @@ record the `NSExpression.init(block:arguments:)` initializer
 
 ## Ended the process
 
+- Pass a nonempty collection to `average:`, `min:`, `max:`, `median:`,
+  `stddev:`, and `mode:`. The iOS oracle terminated when
+  `NSExpression.expressionValue(with:context:)` evaluated each predefined
+  function with an empty constant array as its sole argument, nil object,
+  and nil context. `average:`, `stddev:`, and `mode:` raised
+  `NSInvalidArgumentException` for the collection argument. `min:` and
+  `max:` raised the same exception for the empty collection. `median:`
+  raised `NSRangeException` for an out-of-bounds array index. The repaired
+  probes record construction, and separate singleton probes exercise the
+  nearest nonempty input.
+
 - Evaluate CAST to NSDecimalNumber only for inputs accepted by the conversion.
   Boxed Double NaN and positive infinity are outside that domain. For each,
   the iOS oracle terminated with an unsupported conversion exception from
@@ -748,17 +759,12 @@ from the crashing run. Recorder conversion errors are probe errors.
   `a["0"]` and `a[<null>]` before evaluation.
   `evaluate_index_singleton_first` records the selected element of `[7]`.
 
-## Empty aggregate inputs awaiting oracle results
+## Empty aggregate inputs
 
-Seven probes evaluate `average:`, `min:`, `max:`, `median:`, `stddev:`,
-`mode:`, and `sum:` separately with an empty constant array as the sole
-argument and nil object and context. Each probe distinguishes nil, NSNull,
-a boxed number with its encoding and value, and an array of numbers.
-Separate probes let the oracle attribute a termination to the affected call.
-Another probe evaluates `sum(SELF)` directly on an empty array with nil
-context. The existing `evaluate_sum` golden records only that comparing
-this result to 3 returns false. The target uses the additive identity
-for the empty sum and reports the other six cases as unimplemented.
+The iOS oracle recorded a boxed number with string value `"0"` and encoding
+`q` for both `sum:` with an empty constant array and `sum(SELF)` evaluated
+directly on an empty array. The other six empty-input calls terminated as
+described under “Ended the process”.
 
 ## Not probed
 
