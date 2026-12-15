@@ -409,9 +409,9 @@ class Driver:
                         if sealed == "review":
                             # The review answer, including its matching open points, is author-only.
                             refusal = reason = None
-                        elif (holdout_refused and not private_task
-                              and role in ("spec-author", "probe-author")):
-                            answer = self.withhold_open_points(role, answer, refusal.indexes)
+                        elif holdout_refused and role in ("spec-author", "probe-author"):
+                            answer = self.withhold_open_points(role, answer, refusal.indexes,
+                                                               author_only=private_task)
                             refusal = reason = None
                 if held is not None and not reason:
                     if sealed == "review":
@@ -698,8 +698,9 @@ class Driver:
         except OSError:
             raise Stuck(failure) from None
 
-    def withhold_open_points(self, role, answer, indexes):
-        withheld = [f"{role}:\n{answer['open'][i]}" for i in indexes]
+    def withhold_open_points(self, role, answer, indexes, *, author_only=False):
+        label = f"{self.author_only_prefix}{role} open point" if author_only else role
+        withheld = [f"{label}:\n{answer['open'][i]}" for i in indexes]
         self.store_withheld_text(withheld, "could not store withheld open goal points")
         try:
             names = self.holdout_names(ROOT / ".worktrees" / self.slug)
@@ -759,7 +760,7 @@ class Driver:
         if "probeFindings" in public:
             public["probeFindings"] = []
         if any(detector.named(public.get("unmet", "")) for detector in (before, after)):
-            public["unmet"] = ""
+            public["unmet"] = notice
         if "open" in public:
             public["open"] = [point for point in public["open"]
                               if not before.named(point) and not after.named(point)]

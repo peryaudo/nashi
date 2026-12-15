@@ -121,8 +121,8 @@ class Item(ItemStart):
             if shared_answer and self.steps.names_holdout(self.wt, work_answer_text(finding_answer)):
                 return HoldoutAnswer("the probe author's answer names a holdout probe")
             return (repeat_error(answer, ALREADY_ANSWERED, available, current or ())
-                    or open_point_error(self.steps, self.wt, answer)
-                    or (coverage_error(answer) if coverage_error and not answer.get("unmet") else None))
+                    or (coverage_error(answer) if coverage_error and not answer.get("unmet") else None)
+                    or open_point_error(self.steps, self.wt, answer))
 
         exchanges = (f"Probe finding {number}:\n{exchange}" for number, exchange in self.probe_answers.items()
                      if number not in self.disputes)

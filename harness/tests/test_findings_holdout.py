@@ -29,7 +29,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 from flow_steps import Steps
 
@@ -405,6 +405,7 @@ class WorkflowsKeepHoldoutNamesFromTheImplementerTest(Scratch):
         finding = f"Check public coverage for {SECRET.upper()}."
         review_answer = f"Added coverage for {SECRET}."
         review_point = f"Confirm the public observation covers {SECRET}."
+        followup_point = f"Check the observation against {SECRET.upper()}."
         notice = "Withheld worker text for Foundation/NSSet."
 
         class WithholdingSteps(ReviewSteps):
@@ -420,7 +421,10 @@ class WorkflowsKeepHoldoutNamesFromTheImplementerTest(Scratch):
                 if role == "nashi-probe-author" and "Answer these findings" in prompt:
                     if "fails the holdout probe" in prompt.splitlines()[1]:
                         return dict(summary=review_answer, areas=["Foundation/NSSet"], open=[review_point])
-                    return dict(summary="Added public observations.", areas=["Foundation/NSSet"])
+                    opened = [followup_point] if "Record empty input too." not in prompt else []
+                    return dict(summary="Added public observations.", areas=["Foundation/NSSet"], open=opened)
+                if role == "nashi-probe-author" and "Say the same by area only" in prompt:
+                    return dict(summary="Added public observations.", areas=["Foundation/NSSet"], open=[followup_point])
                 return super().answer(role, prompt)
 
         steps = WithholdingSteps(os.path.join(WORKFLOWS, "area.py"),
@@ -433,6 +437,8 @@ class WorkflowsKeepHoldoutNamesFromTheImplementerTest(Scratch):
         followup, = [prompt for prompt in author_tasks if "Record empty input too." in prompt]
         self.assertIn(review_answer, followup)
         self.assertIn(review_point, followup)
+        self.assertIn(followup_point, followup)
+        self.assertIn("withheld an open goal point for Foundation/NSSet", out["log"])
         self.assertTrue(any(notice in prompt for prompt in prompts(out, "nashi-implementer")))
         self.assertTrue(any(notice in prompt for prompt in prompts(out, "nashi-reviewer")))
         self.assertEqual(out["log"].count(notice), 2)
@@ -441,12 +447,54 @@ class WorkflowsKeepHoldoutNamesFromTheImplementerTest(Scratch):
             self.assertNotIn(finding, surface)
             self.assertNotIn(review_answer, surface)
             self.assertNotIn(review_point, surface)
+            self.assertNotIn(followup_point, surface)
         self.assert_no_leak(out)
         stored = Path(self.root, OPEN_POINTS_DIR, "Foundation_NSSet.json")
         entries = json.loads(stored.read_text())
-        self.assertEqual(len(entries), 2)
+        self.assertEqual(len(entries), 3)
         self.assertIn(finding, entries[0])
-        self.assertIn(review_answer, entries[1])
+        self.assertIn(followup_point, entries[1])
+        self.assertIn(review_answer, entries[2])
+
+    def test_area_holdout_review_unmet_stops_with_area_notice(self):
+        unmet = f"Cannot cover the input from {SECRET}."
+
+        class BlockedReviewSteps(ReviewSteps):
+            def answer(self, role, prompt):
+                if role == "nashi-probe-author" and "Answer these findings" in prompt:
+                    return dict(summary="Blocked", unmet=unmet)
+                return super().answer(role, prompt)
+
+        steps = BlockedReviewSteps(os.path.join(WORKFLOWS, "area.py"),
+                                   dict(root=self.root, findings=FINDINGS[:1], unwritten=False))
+        out = self.run_with_holdout_check(steps, AREA_ARGS)
+        self.assertEqual(out["result"]["status"], "stuck")
+        self.assertEqual(out["result"]["reason"], "Withheld worker text for Foundation/NSSet.")
+        self.assertEqual(steps.reviews, 1)
+        self.assertNotIn(unmet, json.dumps(out))
+        stored = Path(self.root, OPEN_POINTS_DIR, "Foundation_NSSet.json")
+        self.assertIn(unmet, json.loads(stored.read_text())[0])
+
+    def test_review_author_validates_coverage_before_withholding_open_points(self):
+        from flow_common import HoldoutOpenPoints
+
+        steps = Mock(disputes={})
+        steps.names_holdout.side_effect = lambda directory, text: SECRET in text
+        invalid = dict(summary="Committed", open=[FINDINGS[0]["problem"]])
+        diagnostic = "A public probe is required."
+        coverage_error = Mock(side_effect=[diagnostic, None])
+
+        def agent(*args, validate, **kwargs):
+            self.assertEqual(kwargs["sealed"], "review")
+            self.assertEqual(validate(invalid), diagnostic)
+            self.assertIsInstance(validate(invalid), HoldoutOpenPoints)
+            return dict(summary="Committed")
+
+        steps.agent.side_effect = agent
+        item_type = runpy.run_path(os.path.join(WORKFLOWS, "fix.py"))["Item"]
+        item_type(FIX_ARGS, steps).author("Repair review findings.", coverage_error=coverage_error,
+                                        review_holdouts=True)
+        self.assertEqual([call.args for call in coverage_error.call_args_list], [(invalid,), (invalid,)])
 
     def test_area_withholds_repeat_reason_before_recording_dispute(self):
         explanation = f"The observations still omit the result shown by {SECRET}."
