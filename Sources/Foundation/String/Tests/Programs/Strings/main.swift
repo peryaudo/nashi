@@ -620,8 +620,14 @@ for (content, lengths) in sequences {
     check(pair(text.rangeOfComposedCharacterSequences(for: NSRange(location: content.count, length: 0))) == [content.count, 0], "the empty range at the end of \(content)")
 }
 
-// Character sets: the members of the four sets by the categories of the standard library, and
-// searching, splitting and trimming by a set.
+// Character set membership, searching, splitting and trimming.
+// The domain_letters and domain_alphanumerics goldens agree on these members
+// within this window (docs/spec/Foundation/CharacterSet.md Q1).
+let tangutWindow: ClosedRange<UInt32> = 0x16FF1...0x1AFF0
+func isTangutWindowMember(_ value: UInt32) -> Bool {
+    value == 0x16FF1 || (0x18800...0x18CD5).contains(value) || value == 0x18CFF || value == 0x1AFF0
+}
+
 var members = true
 for value in UInt32(0)...0x2FFFF {
     guard let scalar = Unicode.Scalar(value) else {
@@ -635,8 +641,9 @@ for value in UInt32(0)...0x2FFFF {
     let space = category == .spaceSeparator || value == 9 || value == 0x200B
     let line = (0xA...0xD).contains(value) || value == 0x85 || value == 0x2028 || value == 0x2029
     // The Todhri letters of 16.0, U+105C0 to U+105F3, are in no set on the target (A38, O-Y).
-    let letter = [.uppercaseLetter, .lowercaseLetter, .titlecaseLetter, .modifierLetter, .otherLetter, .nonspacingMark, .spacingMark, .enclosingMark].contains(category)
+    let categoryIsLetter = [.uppercaseLetter, .lowercaseLetter, .titlecaseLetter, .modifierLetter, .otherLetter, .nonspacingMark, .spacingMark, .enclosingMark].contains(category)
         && !(0x105C0...0x105F3).contains(value)
+    let letter = tangutWindow.contains(value) ? isTangutWindowMember(value) : categoryIsLetter
     for (set, expected) in [(CharacterSet.whitespaces, space), (.whitespacesAndNewlines, space || line), (.decimalDigits, category == .decimalNumber), (.letters, letter),
                             (CharacterSet(charactersIn: "-"), value == 0x2D), (CharacterSet(charactersIn: String(scalar)), true), (CharacterSet(), false)] {
         let found = text.rangeOfCharacter(from: set, options: .backwards)
@@ -653,21 +660,22 @@ check(zeroWidthSpace.components(separatedBy: .whitespaces) == ["a", "b"],
 let whitespaceStart = zeroWidthSpace.index(after: zeroWidthSpace.startIndex)
 check(zeroWidthSpace.rangeOfCharacter(from: .whitespaces) == whitespaceStart..<zeroWidthSpace.index(after: whitespaceStart),
       "Swift character search finds zero-width whitespace")
-// Check alphanumerics across the same scalar range as the letter categories.
 let alphanumerics = CharacterSet.alphanumerics
-let alphanumericCategories: Set<Unicode.GeneralCategory> = [
-    .uppercaseLetter, .lowercaseLetter, .titlecaseLetter, .modifierLetter, .otherLetter,
-    .nonspacingMark, .spacingMark, .enclosingMark, .decimalNumber, .letterNumber, .otherNumber,
-]
-check((0x16FF1...0x1AFF0).allSatisfy { value in
-    let scalar = Unicode.Scalar(value)!
-    return alphanumerics.contains(scalar) == alphanumericCategories.contains(scalar.properties.generalCategory)
-}, "alphanumeric categories across the Tangut blocks")
+check(tangutWindow.allSatisfy { value in
+    alphanumerics.contains(Unicode.Scalar(value)!) == isTangutWindowMember(value)
+}, "oracle alphanumeric membership across the Tangut blocks")
 let spaced = ns(" \t a b\u{3000}\u{1F600} c \n")
 check(spaced.trimmingCharacters(in: .whitespaces) == "a b\u{3000}\u{1F600} c \n" && spaced.trimmingCharacters(in: .whitespacesAndNewlines) == "a b\u{3000}\u{1F600} c", "trimming")
 check(spaced.trimmingCharacters(in: CharacterSet()) == spaced as String && ns("  ").trimmingCharacters(in: .whitespaces) == "" && ns("").trimmingCharacters(in: .letters) == "", "trimming nothing and everything")
-check(spaced.components(separatedBy: CharacterSet(charactersIn: " \u{1F600}")) == ["", "\t", "a", "b\u{3000}", "", "c", "\n"], "components by a set")
-check(pair(spaced.rangeOfCharacter(from: CharacterSet(charactersIn: "\u{1F600}c"), options: [], range: NSRange(location: 4, length: 5))) == [7, 2], "a set in a range")
+// Short mixed sets project supplementary scalars onto the BMP (CharacterSet.md Q3).
+let mixedSeparators = CharacterSet(charactersIn: " \u{1F600}")
+check(spaced.components(separatedBy: mixedSeparators) == ["", "\t", "a", "b\u{3000}\u{1F600}", "c", "\n"]
+      && ns("a\u{1F600}\u{F600}b").components(separatedBy: mixedSeparators) == ["a\u{1F600}", "b"],
+      "components by a set with a projected supplementary separator")
+let mixedSearch = CharacterSet(charactersIn: "\u{1F600}c")
+check(pair(spaced.rangeOfCharacter(from: mixedSearch, options: [], range: NSRange(location: 4, length: 5))) == [NSNotFound, 0]
+      && pair(spaced.rangeOfCharacter(from: mixedSearch, options: [], range: NSRange(location: 4, length: 7))) == [10, 1],
+      "bounded search by a set with a projected supplementary member")
 check(pair(spaced.rangeOfCharacter(from: .letters, options: [.anchored, .backwards], range: NSRange(location: 0, length: 4))) == [3, 1], "a set at the end of a range")
 check(spaced.rangeOfCharacter(from: .letters, options: .anchored).location == NSNotFound, "a set at the start")
 check(pair(spaced.rangeOfCharacter(from: CharacterSet(charactersIn: "\u{1F600}"), options: [], range: NSRange(location: 8, length: 3))) == [NSNotFound, 0], "half a pair is not its character")

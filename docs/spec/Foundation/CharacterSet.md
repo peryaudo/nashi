@@ -582,9 +582,9 @@ equality, bridging, descriptions, coding, and string interactions with other inp
 
 The earlier Foundation/String plane goldens agree with the new domain ranges for
 letters (plane 1), alphanumerics (planes 1–16), and punctuation (planes 1–16).
-The String unit program derives letter and alphanumeric membership from general
-categories across the Tangut blocks and uses scalar membership for mixed strings.
-Those expectations differ from the oracle's domain ranges and mixed-string records.
+The String unit program uses the recorded domain ranges for letters and
+alphanumerics across the Tangut window. Its mixed-set splitting and bounded
+search checks use the short-string BMP projection observed in Q3.
 
 The simulator compiler diagnosed `NSCharacterSet.init(charactersInString:)` as obsoleted
 in Swift 3 and directed callers to `init(charactersIn:)` (Q16). The simulator compiler
