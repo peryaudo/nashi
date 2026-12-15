@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/URLSessionPublisher/other_status",
+  "records": [
+    {
+      "key": "value0.bytes",
+      "kind": "value",
+      "value": [162]
+    },
+    {
+      "key": "value0.status",
+      "kind": "value",
+      "value": 418
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["value", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0daad9dd231d8bf32633be6f1422c4430b760cb045f57d7a6567562d357bb1f4"
+}

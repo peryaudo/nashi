@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/URLSessionPublisher/cancel_before_demand",
+  "records": [
+    {
+      "key": "starts",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "87e08075363450c0b6f9a2487211419ac9464634ee5d94a84f4cb1edbbba6ebe"
+}

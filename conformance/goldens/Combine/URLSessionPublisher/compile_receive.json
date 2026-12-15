@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/URLSessionPublisher/compile_receive",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "74669dccf30f1031ddd0f2183f84bd3dd15c5ecda7c65a3ef82e9c521f804d87"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/URLSessionPublisher/shared_subscription",
+  "records": [
+    {
+      "key": "starts",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": ["value", "finished"]
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": ["value", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1c5742247f733b7d67749769847463d7b9ec77f310a448239a39f755c1f441b9"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/URLSessionPublisher/task_state",
+  "records": [
+    {
+      "key": "runningCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "runningState",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "originalURL",
+      "kind": "value",
+      "value": "nashi-publisher-task-state://fixture.invalid/payload"
+    },
+    {
+      "key": "afterCount",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "43ed58ce7ac8d91af2331a8596f21472275be71bbc3d28abb32527c1904aeae0"
+}

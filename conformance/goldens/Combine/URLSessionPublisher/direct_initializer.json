@@ -1,0 +1,38 @@
+{
+  "probe": "Combine/URLSessionPublisher/direct_initializer",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["value", "finished"]
+    },
+    {
+      "key": "sameRequest",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameSession",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "method",
+      "kind": "value",
+      "value": "PUT"
+    },
+    {
+      "key": "header",
+      "kind": "value",
+      "value": "probe"
+    },
+    {
+      "key": "body",
+      "kind": "value",
+      "value": [5, 6]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "39dd9aa1e5dbbf817a226c2bf52fa5a45f6774cf2cc0d95a6ea2878c21d1689e"
+}

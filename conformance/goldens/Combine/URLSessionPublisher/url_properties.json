@@ -1,0 +1,43 @@
+{
+  "probe": "Combine/URLSessionPublisher/url_properties",
+  "records": [
+    {
+      "key": "url",
+      "kind": "value",
+      "value": "nashi-publisher-url-properties://fixture.invalid/defaults"
+    },
+    {
+      "key": "method",
+      "kind": "value",
+      "value": "GET"
+    },
+    {
+      "key": "cachePolicy",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "timeout",
+      "kind": "value",
+      "value": 60.0
+    },
+    {
+      "key": "headers",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "matchesDefault",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameSession",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fea8431f69c6b40cb10fbe95ff67ea7ed275f942fe34000edf4ab874cf9b6c15"
+}

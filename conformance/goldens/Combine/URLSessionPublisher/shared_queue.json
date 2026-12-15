@@ -1,0 +1,33 @@
+{
+  "probe": "Combine/URLSessionPublisher/shared_queue",
+  "records": [
+    {
+      "key": "value0.valueOnSessionQueue",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value0.valueOnMainThread",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "completionOnSessionQueue",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "completionOnMainThread",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["value", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8c4247b334187bd8734b61da3937d2504cef9f68de5dddbd44ba54fdb2399e2f"
+}

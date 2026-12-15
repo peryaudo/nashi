@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/URLSessionPublisher/error_offline",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["failure:-1009"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3de5d76e061f934092354939b01c43a68610634cce9614ab2f1596b50ba44ef2"
+}

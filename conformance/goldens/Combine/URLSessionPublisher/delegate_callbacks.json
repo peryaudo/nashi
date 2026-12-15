@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/URLSessionPublisher/delegate_callbacks",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["value", "finished"]
+    },
+    {
+      "key": "delegateAndSubscriberEvents",
+      "kind": "value",
+      "value": ["value", "completion"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "66f85e99efc53d43363d2fb24f3fca3083a2ed6bba6aa8adde769dbd613b8107"
+}

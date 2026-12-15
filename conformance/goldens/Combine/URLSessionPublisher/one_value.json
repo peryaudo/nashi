@@ -1,0 +1,38 @@
+{
+  "probe": "Combine/URLSessionPublisher/one_value",
+  "records": [
+    {
+      "key": "value0.bytes",
+      "kind": "value",
+      "value": [2, 4, 6]
+    },
+    {
+      "key": "value0.isHTTP",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value0.status",
+      "kind": "value",
+      "value": 200
+    },
+    {
+      "key": "value0.url",
+      "kind": "value",
+      "value": "nashi-publisher-one-value://fixture.invalid/payload"
+    },
+    {
+      "key": "value0.header",
+      "kind": "value",
+      "value": "publisher"
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["value", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3fcbd5c7915eb315ea580a8ae7ca1108c8e84b468c78353d20f5c4b06b95ad23"
+}

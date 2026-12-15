@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/URLSessionPublisher/no_demand",
+  "records": [
+    {
+      "key": "starts",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tasks",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ddf04ccaaa36b74e016d61d7cb6387de4859d50046706be676e3e29025694cb1"
+}

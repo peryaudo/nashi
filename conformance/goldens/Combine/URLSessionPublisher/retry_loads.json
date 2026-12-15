@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/URLSessionPublisher/retry_loads",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["failure:-1001"]
+    },
+    {
+      "key": "starts",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "95fc662d8c7f231105a947413b329f4cf44037554712833c9b3d1ce6e41232d8"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/URLSessionPublisher/error_timeout",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["failure:-1001"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c348aab39d71ee177b1864577da1e6b298ad3406d676c3034f27a7ad968599bc"
+}

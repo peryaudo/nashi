@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/URLSessionPublisher/other_error_domain",
+  "records": [
+    {
+      "key": "userInfoKeys",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["failure:-1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cd8a1eca10e05ff2cf73e0db07d43025925d12aba7847d9a083f2c7a0d4e6d62"
+}

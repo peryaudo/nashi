@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/URLSessionPublisher/subscription_description",
+  "records": [
+    {
+      "key": "publisherPrefix",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "publisherMentionsRequest",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subscription",
+      "kind": "value",
+      "value": "DataTaskPublisher"
+    },
+    {
+      "key": "childLabels",
+      "kind": "value",
+      "value": ["task", "downstream", "parent", "demand"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d78f9ae8326f6a9e7c13ef15b28f83a56a01d24960f7451356c19862652f8639"
+}

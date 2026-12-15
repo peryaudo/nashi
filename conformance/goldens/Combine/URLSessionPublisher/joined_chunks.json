@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/URLSessionPublisher/joined_chunks",
+  "records": [
+    {
+      "key": "value0.bytes",
+      "kind": "value",
+      "value": [7, 8, 0, 9, 10]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["value", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b13ccb79de3c7a25ed7f9b7b2511dbda0ab210086bcb1a00f738bb434b88f427"
+}

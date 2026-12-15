@@ -1,0 +1,38 @@
+{
+  "probe": "Combine/URLSessionPublisher/other_request",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["value", "finished"]
+    },
+    {
+      "key": "sameRequest",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameSession",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "method",
+      "kind": "value",
+      "value": "PATCH"
+    },
+    {
+      "key": "header",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "body",
+      "kind": "value",
+      "value": [8, 0, 9]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "14330e6d7d6c83419dd7edc924082237162d1e56acbc292d65356b1d0bd1ab57"
+}

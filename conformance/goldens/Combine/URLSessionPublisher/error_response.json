@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/URLSessionPublisher/error_response",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["failure:-1011"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d714a58f4f544dd20221378bf74128132dbce0e96595b48f92c117d3c3036404"
+}

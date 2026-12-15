@@ -1,0 +1,38 @@
+{
+  "probe": "Combine/URLSessionPublisher/different_bytes",
+  "records": [
+    {
+      "key": "value0.bytes",
+      "kind": "value",
+      "value": [0, 128, 255]
+    },
+    {
+      "key": "value0.isHTTP",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value0.status",
+      "kind": "value",
+      "value": 200
+    },
+    {
+      "key": "value0.url",
+      "kind": "value",
+      "value": "nashi-publisher-different-bytes://fixture.invalid/payload"
+    },
+    {
+      "key": "value0.header",
+      "kind": "value",
+      "value": "publisher"
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["value", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "98d019709b8b65e51ccfca7774c23bab272d56616cbf9441a755cda3c2df0fca"
+}

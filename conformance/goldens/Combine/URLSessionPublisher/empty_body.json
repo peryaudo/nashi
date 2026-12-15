@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/URLSessionPublisher/empty_body",
+  "records": [
+    {
+      "key": "value0.length",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["value", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "30d1434e16b22319bbf396338166310413dc1711945fd16aec2bda0f4a10f4e4"
+}

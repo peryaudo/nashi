@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/URLSessionPublisher/redirect_url",
+  "records": [
+    {
+      "key": "value0.responseURL",
+      "kind": "value",
+      "value": "nashi-publisher-redirect-url://fixture.invalid/second"
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["value", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6efa5ed0fefec1b3a744cfa15d28cf6fc8e822be4b99fd7a46f74f500d74ea08"
+}

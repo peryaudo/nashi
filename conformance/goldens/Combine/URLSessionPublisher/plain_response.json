@@ -1,0 +1,38 @@
+{
+  "probe": "Combine/URLSessionPublisher/plain_response",
+  "records": [
+    {
+      "key": "value0.isHTTP",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value0.mimeType",
+      "kind": "value",
+      "value": "text/plain"
+    },
+    {
+      "key": "value0.expectedLength",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "value0.encoding",
+      "kind": "value",
+      "value": "utf-8"
+    },
+    {
+      "key": "value0.url",
+      "kind": "value",
+      "value": "nashi-publisher-plain-response://fixture.invalid/payload"
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["value", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "79b03d1ad5eb6bdcfded1ff8af67482b1ea388600ada1fc95121b6668d2b1747"
+}

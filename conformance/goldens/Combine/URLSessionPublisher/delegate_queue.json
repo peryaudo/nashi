@@ -1,0 +1,33 @@
+{
+  "probe": "Combine/URLSessionPublisher/delegate_queue",
+  "records": [
+    {
+      "key": "value0.valueOnSessionQueue",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value0.valueOnMainThread",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "completionOnSessionQueue",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "completionOnMainThread",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["value", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "24ad36d653828990733b1d16fb116c0b7260a3f12f59caf0155bba8f2f305daf"
+}

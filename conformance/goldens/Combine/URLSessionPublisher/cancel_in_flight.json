@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/URLSessionPublisher/cancel_in_flight",
+  "records": [
+    {
+      "key": "starts",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "stops",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e7cb1fb2f4319282503718347df9857806d67cfd7c48fd3e0aba498d76d5b5a3"
+}

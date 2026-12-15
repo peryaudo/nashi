@@ -1,0 +1,38 @@
+{
+  "probe": "Combine/URLSessionPublisher/request_overload",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["value", "finished"]
+    },
+    {
+      "key": "sameRequest",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameSession",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "method",
+      "kind": "value",
+      "value": "POST"
+    },
+    {
+      "key": "header",
+      "kind": "value",
+      "value": "probe"
+    },
+    {
+      "key": "body",
+      "kind": "value",
+      "value": [8, 0, 9]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eaf7ae8198449140a6d0aa2413dbaed00ee71b814e7c4d1c226739f317159cef"
+}
