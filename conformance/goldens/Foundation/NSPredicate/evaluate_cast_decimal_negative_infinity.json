@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSPredicate/evaluate_cast_decimal_negative_infinity",
+  "records": [
+    {
+      "key": "beforeEvaluation",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "class",
+      "kind": "value",
+      "value": "NSDecimalNumber"
+    },
+    {
+      "key": "decimalValue",
+      "kind": "value",
+      "value": "0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dcff925d5277f28642ac188c09ef22810713c5113b0845a6646c1f950f59d583"
+}

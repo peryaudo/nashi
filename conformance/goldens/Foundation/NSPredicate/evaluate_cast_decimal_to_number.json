@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSPredicate/evaluate_cast_decimal_to_number",
+  "records": [
+    {
+      "key": "beforeEvaluation",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "class",
+      "kind": "value",
+      "value": "NSDecimalNumber"
+    },
+    {
+      "key": "sameObject",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "0.1234567890123456789"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "99af6203cacfa27dadeaad02d2169b681272b08178b952cf287b74790fe4cea9"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSPredicate/evaluate_cast_decimal_fraction",
+  "records": [
+    {
+      "key": "beforeEvaluation",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "class",
+      "kind": "value",
+      "value": "NSDecimalNumber"
+    },
+    {
+      "key": "decimalValue",
+      "kind": "value",
+      "value": "0.1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8180e06c794b2043bc4d59fb7c6279bf91f0715499c7274ab98b5c9bbc7cd567"
+}

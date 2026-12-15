@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSPredicate/expression_cast_literal_number",
+  "records": [
+    {
+      "key": "beforeConstruction",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "expressionType",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "42"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e3f8f033b432de8096b1a76d867e37303916df2985e0cc180e37a50a0388879e"
+}

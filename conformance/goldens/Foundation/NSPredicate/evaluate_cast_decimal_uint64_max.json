@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSPredicate/evaluate_cast_decimal_uint64_max",
+  "records": [
+    {
+      "key": "beforeEvaluation",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "class",
+      "kind": "value",
+      "value": "NSDecimalNumber"
+    },
+    {
+      "key": "decimalValue",
+      "kind": "value",
+      "value": "18446744073709551615"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "851f34206badc4c2cdac038fe51d3c463df275919a19466de7570b0da68129c4"
+}
