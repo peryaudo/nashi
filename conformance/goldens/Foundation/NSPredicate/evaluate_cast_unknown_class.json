@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/evaluate_cast_unknown_class",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "CAST(value, \"NashiPredicateProbeUnknownCastTarget\")"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5dc850294d5a8a78c2de36f9120a5922aa2d6c653f1f3bd00a4c1bdd2911478d"
+}

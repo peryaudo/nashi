@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/evaluate_cast_nsnull",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "CAST(value, \"NSNull\")"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "37ebddfff8445f7d381f8093d93255a5297734f49b8bf5e9d0545b46c0ddac03"
+}
