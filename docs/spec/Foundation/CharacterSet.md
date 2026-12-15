@@ -523,6 +523,12 @@ entries, not as members.
   removal of the contiguous cross-plane input clears its serialized bits
   while preserving the sampled membership.
 
+- Additional operands place bitmap blocks in planes 1 and 4, alone
+  and in combination, and combine BMP and supplementary membership.
+  Mutable removal also samples cross-plane ranges outside the inserted
+  run and gapped strings spanning planes. The probes record scalar
+  membership, plane headers, and complete serialized blocks as byte runs.
+
 ## Probe coverage
 
 `make conform FILTER=Foundation/CharacterSet` reported 565/565 public probes
