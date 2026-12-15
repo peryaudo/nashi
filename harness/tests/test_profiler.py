@@ -709,8 +709,9 @@ class Sources(unittest.TestCase):
         self.assertEqual([loop["name"] for loop in data["loops"]], [ITEM])
         self.assertEqual(data["planner"], without_loops["planner"])
         self.assertEqual(data["console"], without_loops["console"])
-        self.assertNotIn("nashi-console", data)
-        self.assertNotIn("dispatcher", data)
+        self.assertEqual(
+            set(data), {"version", "now", "total", "planner", "harness_monitor", "console", "loops", "machine"},
+        )
         self.assertEqual(data["total"]["by_role"], {"nashi-reviewer": 10})
         planner, console = data["planner"], data["console"]
         self.assertEqual(planner["name"], "planner (started by the dispatcher)")
