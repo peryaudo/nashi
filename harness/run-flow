@@ -411,7 +411,8 @@ class Driver:
                         if sealed == "review":
                             # The review answer, including its matching open points, is author-only.
                             refusal = reason = None
-                        elif holdout_refused and role in ("spec-author", "probe-author"):
+                        elif (holdout_refused and not private_task
+                              and role in ("spec-author", "probe-author")):
                             answer = self.withhold_open_points(role, answer, refusal.indexes)
                             refusal = reason = None
                 if guarded and isinstance(answer, dict) and (
