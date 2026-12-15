@@ -1159,7 +1159,7 @@ class Loop:
         elif state["since"] is None:
             state["since"] = now
 
-        if paused and not pause_review_due(self.memory, work, now):
+        if paused:
             return
         review = self.memory.setdefault("planner_review", {})
         review.setdefault("baseline", now)
@@ -1885,7 +1885,7 @@ def status(as_json, *, found=None, now=None):
     if planner and planner["alive"]:
         decision = "running"
         cause = planner["meta"].get("cause")
-    elif d["paused"] and not pause_review_due(memory, work, now):
+    elif d["paused"]:
         decision = "paused"
     elif holds.get(PLANNER, 0) > now:
         decision = "held"

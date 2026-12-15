@@ -113,7 +113,8 @@ duration across restarts, and reports both in text and JSON status.
 A valid planner pause stops new items, nightly runs and varying confirmations.
 Recording, the watch, harness monitor and planner continue. At the deadline
 the planner starts with cause `pause-review`, ahead of ordinary planner
-causes and subject to the failed planner hold and an already-running planner.
+causes. The review waits while the human hold or failed planner hold is active
+or while a planner session is already running.
 A successful review of the same line runs once. Moving the deadline schedules
 another review. `tools/dispatch resume --planner` disregards the pause until
 the next committed change to `BACKLOG.md`. It leaves the human hold in force.

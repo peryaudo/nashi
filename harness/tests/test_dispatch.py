@@ -7618,6 +7618,18 @@ class PlannerPauseTest(Scratch):
         restarted, = self.tick("_planner")
         self.assertEqual(restarted.args[1]["cause"], "pause-review")
 
+    def test_due_pause_review_waits_for_human_resume(self):
+        self.assertEqual(self.dispatch("pause").returncode, 0)
+        self.now = 1001
+        self.tick()
+        status = self.status_json()
+        self.assertTrue(status["dispatcher"]["paused"])
+        self.assertTrue(status["planner_pause"]["active"])
+        self.assertEqual(status["planner_decision"], "paused")
+        self.assertEqual(self.dispatch("resume").returncode, 0)
+        started, = self.tick("_planner")
+        self.assertEqual(started.args[1]["cause"], "pause-review")
+
     def test_resume_until_backlog_changes_and_independent_human_hold(self):
         self.assertEqual(self.dispatch("pause").returncode, 0)
         self.tick()
