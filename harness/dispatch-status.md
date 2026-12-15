@@ -133,6 +133,10 @@ with their repair items. Before reading the work queue each tick, the
 dispatcher calls `harness/flaky sync` and emits `flaky-listed` with
 `tests` and `repair` for each new listing group. It reports a persistent
 sync failure once as `flaky-sync-failed` and continues the tick.
+After sync, a hold from a varying-only blocked result ends early if all
+of its units have listings or landed repairs. The dispatcher records
+`item-released` and can start the item that tick. If the resolution check
+fails, it records `varying-hold-check-failed` once while the error persists.
 
 The dispatcher loop owns these repair lines. The planner may reword
 goals and reorder the lines among process items. Every line stays after

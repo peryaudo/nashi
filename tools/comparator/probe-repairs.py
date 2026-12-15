@@ -301,6 +301,38 @@ def probe_goals(tip, status=False):
     return goals
 
 
+def resolved_units(tip, units, branch=None):
+    if not isinstance(units, list) or any(not isinstance(unit, str) for unit in units):
+        raise ValueError("expected probe units from a check signature")
+
+    def listed(ref):
+        public, holdout = probe_lists(ref)
+        return ({probe for (_, kind), probes in public.items() if kind == "Varying" for probe in probes}
+                | {"sha256:" + fingerprint(probe) for (_, kind), probes in holdout.items()
+                   if kind == "Varying" for probe in probes})
+
+    current = listed(tip)
+    if branch:
+        added = current - listed(branch)
+        return sum(unit in added for unit in units)
+    pending = set(units) - current
+    repaired = set()
+    if pending:
+        for _, row in records(tip):
+            repair = row.get("landed", "")
+            if not repair.endswith("Varying"):
+                continue
+            area = repair.removesuffix("Varying")
+            public, holdout = probe_lists(row["scope"])
+            covered = {area, *public.get((area, "Varying"), ())}
+            covered.update("sha256:" + fingerprint(probe) for probe in holdout.get((area, "Varying"), ()))
+            repaired.update(pending & covered)
+            pending -= covered
+            if not pending:
+                break
+    return sum(unit in current or unit in repaired for unit in units)
+
+
 if __name__ == "__main__":
     try:
         if sys.argv[1:2] == ["--oracle"]:
@@ -308,6 +340,10 @@ if __name__ == "__main__":
             oracle_record(Path(root), area, measured, path)
         else:
             tip, *options = sys.argv[1:]
+            if (COMMIT.fullmatch(tip) and len(options) in (2, 3) and options[0] == "--resolve"
+                    and (len(options) == 2 or COMMIT.fullmatch(options[2]))):
+                print(json.dumps(resolved_units(tip, json.loads(options[1]), *options[2:])))
+                sys.exit(0)
             if not COMMIT.fullmatch(tip) or options not in ([], ["--status"]):
                 raise ValueError("expected a commit ID and optional --status")
             print(json.dumps(probe_goals(tip, status=bool(options))))

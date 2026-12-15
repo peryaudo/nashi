@@ -16,7 +16,7 @@ sys.dont_write_bytecode = True
 from check_details import AREA
 from check_worker import unique_fields
 from flaky_observations import eligible, history
-from flaky_tests import LIST, parse
+from flaky_tests import CASE_ID, LIST, parse
 
 ROOT = Path(__file__).resolve().parent.parent
 BACKLOG = "BACKLOG.md"
@@ -198,8 +198,70 @@ def probe_goals(tip, *, status=False):
     return rows
 
 
+def resolve(raw, branch=None):
+    """Check every unit for dispatch, or any newly listed unit for a landing retry."""
+    units = json.loads(raw)
+    if (not isinstance(units, list) or not units
+            or any(not isinstance(unit, list) or not 1 <= len(unit) <= 2
+                   or any(not isinstance(field, str) or not field.strip()
+                          or any(char in field for char in "\r\n\0") for field in unit)
+                   for unit in units)
+            or len({tuple(unit) for unit in units}) != len(units)):
+        raise ValueError("expected distinct varying units from a check signature")
+    tip = git("rev-parse", "refs/heads/main").decode().strip()
+    if branch:
+        branch = git("merge-base", tip, branch).decode().strip()
+    tests, probes = [], []
+    for unit in units:
+        command = unit[0]
+        if len(unit) == 1:
+            continue
+        case = unit[1]
+        if CASE_ID.fullmatch(case):
+            tests.append((command, case))
+        elif command.split()[0] == "tools/conform":
+            probes.append(case)
+
+    def listed(revision, commands):
+        return {(command, case) for command, case, _ in parse(blob(revision, LIST), commands)}
+
+    resolved = 0
+    if tests:
+        commands = eligible(ROOT)
+        active = listed(tip, commands)
+        if branch:
+            added = active - listed(branch, commands)
+            if any(unit in added for unit in tests):
+                return True
+        else:
+            for command, case in tests:
+                # Only the repair item may remove a test's line from main.
+                definition = re.sub(r"[][\\.^$*+?{}()|]", r"\\\g<0>", f"{command}\t{case}\t")
+                if (command, case) in active or git("log", "--first-parent", "-1", "--format=%H",
+                                                    "-G", "^" + definition, tip, "--", LIST):
+                    resolved += 1
+    if probes:
+        args = [sys.executable, str(ROOT / "tools/comparator/probe-repairs.py"), tip,
+                "--resolve", json.dumps(probes)]
+        if branch:
+            args.append(branch)
+        count = json.loads(subprocess.check_output(args, cwd=ROOT))
+        if type(count) is not int or not 0 <= count <= len(probes):
+            raise ValueError("probe-repairs: invalid resolved unit count")
+        if branch:
+            return count > 0
+        resolved += count
+    return not branch and resolved == len(units)
+
+
 def main():
     mode, *deferred = sys.argv[1:]
+    if mode == "resolve":
+        if (Path.cwd() != ROOT or not (ROOT / ".git").is_dir() or len(deferred) not in (1, 2)
+                or len(deferred) == 2 and not re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", deferred[1])):
+            raise ValueError("expected resolve <units-json> [<branch-commit>] in the root checkout")
+        print(json.dumps(dict(resolved=resolve(*deferred))))
+        return
     seen = {}
     if mode == "sync" and deferred[:1] == ["--seen"]:
         if len(deferred) < 2:

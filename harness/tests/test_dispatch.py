@@ -3216,6 +3216,105 @@ sys.exit(1)
         self.assertEqual([c["role"] for c in self.calls()], ["implementer", "reviewer"])
         self.assertIn(" start from Land:", (self.run_dir / "log").read_text())
 
+    def tick_with_starts(self, now):
+        d = self.dispatcher
+        with patch.object(d.time, "time", return_value=now), patch.object(d, "start", return_value=123) as start:
+            d.Loop().tick()
+        return [call.args[1]["id"] for call in start.call_args_list if call.args[1]["flow"] == "fix"]
+
+    def install_listing(self, script, trigger):
+        listing = self.path / "conformance/VARYING.txt"
+        script = self.path / script
+        entry = f"{ITEM}/flaky 2026-12-14 1 1\n"
+        addition = f"""
+import subprocess
+listing = Path({str(listing)!r})
+if {trigger} and not listing.exists():
+    listing.write_text({entry!r})
+    for args in (["add", "--", "conformance/VARYING.txt"],
+                 ["commit", "-qm", "record varying probe", "--", "conformance/VARYING.txt"]):
+        subprocess.run(["git", "-C", str(listing.parent.parent), *args], check=True)
+"""
+        source = script.read_text()
+        if script.name == "check.py":
+            source = source.replace("if reports:", addition + "\nif reports:", 1)
+        else:
+            source = source.replace("        sys.exit(main(args[0], mode))",
+                                    "        code = main(args[0], mode)\n"
+                                    + "".join("        " + line + "\n" for line in addition.splitlines() if line)
+                                    + "        sys.exit(code)", 1)
+        script.write_text(source)
+        git(self.root, "add", "--", str(script))
+        git(self.root, "commit", "-qm", "install listing fixture")
+
+    def test_probe_listed_during_second_landing_releases_hold_at_next_tick(self):
+        self.install_listing("check.py", "len(reports) == 1")
+        result = self.run_reports([self.report(["flaky"])] * 2)
+        self.assertEqual(result["status"], "blocked", result)
+        self.assertEqual(result["forPlanner"]["failures"], {"main": [], "varying": [[self.command, ITEM + "/flaky"]]})
+        self.assertIn(ITEM, self.tick_with_starts(1000))
+        self.assertNotIn(ITEM, self.dispatcher.Loop().memory["hold"])
+
+    def test_landed_test_repair_releases_existing_hold_only_after_all_units_are_resolved(self):
+        script = "harness/tests/test_long_run.py"
+        command = f"python3 {script}"
+        case = "test_example (__main__.Runner)"
+        repair = "harness/flaky-test_long_run"
+        write(self.path / script, "pass\n")
+        git(self.root, "add", "--", script)
+        git(self.root, "commit", "-qm", "add passing test replay")
+        report = CheckSignatureTest.check([(command, f"FAIL: {case}")])
+        result = self.run_reports([self.report(["flaky"]), report])
+        self.assertEqual(result["status"], "blocked", result)
+        listing = "conformance/VARYING.txt"
+        write(self.path / listing, f"{ITEM}/flaky 2026-12-14 1 1\n")
+        git(self.root, "add", "--", listing)
+        git(self.root, "commit", "-qm", "list only the varying probe")
+        self.assertNotIn(ITEM, self.tick_with_starts(1000))
+        self.assertEqual(self.dispatcher.Loop().memory["hold"][ITEM], 4600)
+
+        paths = ["harness/flaky-tests.txt", "BACKLOG.md"]
+        write(self.path / paths[0], f"{command}\t{case}\t{repair}\n")
+        write(self.path / paths[1], self.backlog() + f"- [ ] fix {repair} -- repair the varying test\n")
+        git(self.root, "add", "--", *paths)
+        git(self.root, "commit", "-qm", "list varying units")
+        write(self.path / paths[0], "")
+        git(self.root, "commit", "-qm", "land test repair", "--", paths[0])
+        self.assertIn(ITEM, self.tick_with_starts(1100))
+        self.assertNotIn(ITEM, self.dispatcher.Loop().memory["hold"])
+
+    def test_landed_probe_repair_releases_hold_after_confirmation_clears_listing(self):
+        result = self.run_reports([self.report(["flaky"])] * 2)
+        self.assertEqual(result["status"], "blocked", result)
+        self.assertNotIn(ITEM, self.tick_with_starts(1000))
+
+        listing = "conformance/VARYING.txt"
+        write(self.path / listing, f"{ITEM}/flaky 2026-12-14 1 1\n")
+        git(self.root, "add", "--", listing)
+        git(self.root, "commit", "-qm", "list varying probe")
+        scope = git(self.root, "rev-parse", "HEAD").strip()
+        record = dict(landed=ITEM + "Varying", commit=scope, scope=scope)
+        git(self.root, "commit", "--allow-empty", "-qm", "record probe repair landing",
+            "-m", "Probe-Repair-Record: " + json.dumps(record))
+        write(self.path / listing, "")
+        git(self.root, "commit", "-qm", "clear the repaired probe's listing", "--", listing)
+        self.assertIn(ITEM, self.tick_with_starts(1100))
+        self.assertNotIn(ITEM, self.dispatcher.Loop().memory["hold"])
+
+    def test_new_listing_after_second_preland_lints_rebases_before_calling_land(self):
+        # The first failure has been consumed when the retry runs its quick lints.
+        self.install_listing("harness/preland-lints",
+                             'code == 0 and json.loads(Path(os.environ["REPORTS"]).read_text()) == []')
+        result = self.run_reports([self.report(["flaky"])])
+        self.assertEqual(result["status"], "landed", result)
+        log = (self.run_dir / "log").read_text()
+        steps = [line.split("] ", 1)[1] for line in log.splitlines()
+                 if "shell start [.] harness/preland-lints " in line
+                 or "shell start [.] harness/land " in line]
+        self.assertEqual(steps, [f"{command} {ITEM}" for command in
+                                ("harness/preland-lints", "harness/land", "harness/preland-lints",
+                                 "harness/preland-lints", "harness/land")])
+
     def test_mixed_command_only_assigns_the_item_unit_and_replays_on_detached_tip(self):
         result = self.run_reports([self.report(["mine", "shared", "changed"])], "mine shared", "shared")
         self.assertEqual(result["status"], "landed", result)

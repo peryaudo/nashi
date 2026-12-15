@@ -307,7 +307,7 @@ def stop_run(run):
 class Loop:
     def __init__(self):
         self.memory = read_json(path("memory.json"), {})
-        for key in ("fails", "hold", "confirm_started", "confirm_seen", "confirm_repairs"):
+        for key in ("fails", "hold", "varying_holds", "confirm_started", "confirm_seen", "confirm_repairs"):
             self.memory.setdefault(key, {})
         self.monitor = self.memory.setdefault("monitor", {"baseline": time.time()})
         self.said = set()
@@ -331,6 +331,7 @@ class Loop:
 
     def release(self, item):
         self.memory["hold"].pop(item, None)
+        self.memory["varying_holds"].pop(item, None)
         self.memory["fails"].pop(item, None)
         if item == NIGHTLY:
             self.memory.pop("nightly_block", None)
@@ -356,6 +357,7 @@ class Loop:
             recent = self.memory.get("planner_cancellations", [])
             self.memory["planner_cancellations"] = [*recent, row][-HISTORY_KEPT:]
         else:
+            self.memory["varying_holds"].pop(item, None)
             self.memory["hold"][item] = FOREVER
             event("item-cancelled", item=item)
 
@@ -422,6 +424,27 @@ class Loop:
         listed = set(work["listed"])
         self.memory["hold"] = {item: until for item, until in self.memory["hold"].items()
                                if until > now and (item in (PLANNER, NIGHTLY) or item in listed)}
+
+        varying = self.memory["varying_holds"]
+        for item, units in list(varying.items()):
+            if item not in self.memory["hold"]:
+                del varying[item]
+                continue
+            try:
+                result = tool("harness/flaky", "resolve", json.dumps(units))
+                if result.returncode:
+                    raise ValueError(result.stderr.strip() or f"harness/flaky exited {result.returncode}")
+                answer = json.loads(result.stdout)
+                if not isinstance(answer, dict) or type(answer.get("resolved")) is not bool:
+                    raise ValueError("harness/flaky resolve returned an invalid result")
+            except (OSError, ValueError) as error:
+                self.once(("varying-hold", item), "varying-hold-check-failed", item=item, error=str(error)[-300:])
+                continue
+            self.said.discard(("varying-hold", item))
+            if answer["resolved"]:
+                del varying[item]
+                del self.memory["hold"][item]
+                event("item-released", item=item, reason="varying failures dealt with")
 
     # -- 1. record
     def record_nightly(self, item, result, started=None):
@@ -577,6 +600,7 @@ class Loop:
             result = None
         status = result.get("status") if isinstance(result, dict) else None
         reason = str(result.get("reason") or "") if isinstance(result, dict) else "the run ended without a result"
+        self.memory["varying_holds"].pop(item, None)
         if status == "landed":
             area = item.removesuffix("Varying")
             varying_repair = area != item and PROBE_AREA.fullmatch(area)
@@ -607,6 +631,12 @@ class Loop:
             retry = not held and (status != "stuck" or reason.startswith("root-dirty"))
             if held:
                 self.memory["hold"][item] = time.time() + ORACLE_HOLD_S
+                planner = result.get("forPlanner")
+                failures = planner.get("failures") if isinstance(planner, dict) else None
+                if (status == "blocked" and isinstance(failures, dict)
+                        and failures.get("main") == [] and isinstance(failures.get("varying"), list)
+                        and failures["varying"]):
+                    self.memory["varying_holds"][item] = failures["varying"]
             elif retry:
                 self.memory["hold"][item] = time.time() + RETRY_HOLD_S
                 if status != "conflict-limit":

@@ -108,6 +108,25 @@ stays after the product items and deletion belongs to the loop's repair
 workflow. While a test remains listed, sync restores a missing or closed
 repair line.
 
+## Checking varying units
+
+`harness/flaky resolve <units-json> [<branch-commit>]` runs in the root
+checkout. The input is a nonempty array of distinct units in the
+[check signature](check-signature.md) format. It returns an object with
+one boolean field, `resolved`.
+
+Without a branch commit, the field is true when every unit is on main's
+applicable list or has a landed repair. Unit tests match by command and
+case. A prior listing removed from main records a landed test repair.
+Probes match their exact public ID or redacted holdout digest. A probe
+repair landing covers its area and the probes on its scoped varying list.
+An area-only failure cannot identify a specific listing. An unidentified
+failure cannot release a hold.
+
+With a branch commit, the field is true if any named unit is currently
+listed on main and was absent from the list at the branch's merge base
+with main. This comparison uses listings alone.
+
 ## Probe observations, version 1
 
 The same ledger and lock also carry probe records with integer `time_ns`

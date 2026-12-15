@@ -23,7 +23,10 @@ identifies the step for the [dispatcher event journal](dispatch-journal.md).
   the missing-result count unchanged. For landing check failures the planner
   receives `forPlanner.failures` with the redacted `main` and `varying` arrays from
   [failure origin](failure-origin.md). On a retry, varying units from
-  both landings appear once each. Other planner fields are preserved.
+  both landings appear once each. If the result names only varying failures,
+  the dispatcher checks the hold each tick after flaky-list sync, including
+  the tick that records the result. The hold ends early when every unit is
+  listed or its repair has landed. Other planner fields are preserved.
   A rebase error during Start or from either landing command also ends `blocked` for
   `git-lock`, `rebase-in-progress` or `merge-driver`, as defined in
   [landing results](land-result.md). The planner receives the command's
@@ -180,7 +183,11 @@ a new streak. Goal findings have the separate stopping rule below.
 - A landing with no `item` failure consumes no attempt and leaves the
   history unchanged. Any `main` failure then ends the run `blocked`.
   For `varying` failures alone the flow retries landing once, including
-  pre-landing lints, without another worker. A second consecutive
+  pre-landing lints, without another worker. After the retry's quick lints,
+  the flow compares the first landing's units to the lists on main and at
+  the branch's merge base. If main has newly listed any of those units, the
+  flow repeats pre-landing rebase and lints before calling landing again.
+  A second consecutive
   landing with only `varying` failures ends the run `blocked`.
 - If the implementer returns `unmet` in Work after a hook refusal
   recorded for that step, the flow asks once with the recorded rule

@@ -844,7 +844,7 @@ class Item(ItemStart):
     def land(self):
         if self.disputes:
             self.stuck("")
-        # Only a varying failure retries the same tree without another review.
+        # Retry a varying-only failure without another review.
         previous_varying = None
         while True:
             reviewed_patch = None
@@ -880,6 +880,16 @@ class Item(ItemStart):
                 if reviewed_patch is not None and (patch := self.steps.patch_id(self.wt)) != reviewed_patch:
                     if repair := self.landing_repair(patch):
                         return repair
+                if previous_varying:
+                    branch = self.steps.branch_tip(self.wt)
+                    query = self.run(".", f"harness/flaky resolve {quote(compact(previous_varying))} {quote(branch)}", True)
+                    answer = parsed(query)
+                    if query is None or query["exit"] != 0 or answer is None or type(answer.get("resolved")) is not bool:
+                        detail = utf16_tail(query["tail"]) if query else "no answer"
+                        self.defect(f"harness/flaky resolve gave no valid result: {detail}")
+                    if answer["resolved"]:
+                        # Main gained a listing while pre-landing lints were running.
+                        continue
                 ran = self.run(".", f"harness/land {self.item}")
                 land = parsed(ran)
                 if land is None:
