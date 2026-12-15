@@ -12,6 +12,15 @@ import sys
 
 
 def main():
+    role = os.environ.get("NASHI_ROLE")
+    session = os.environ.get("NASHI_AGENT_SESSION") == "1"
+    if session and role in {"spec-author", "probe-author", "implementer"}:
+        # Git supplies the proposed index, including for commits with explicit paths.
+        changed = subprocess.check_output(["git", "diff", "--cached", "--name-only", "-z",
+                                           "--", ":(top,literal)BACKLOG.md"])
+        if changed:
+            sys.stderr.write("commit-msg: BACKLOG.md is the planner's file. Workers may not commit it.\n")
+            return 1
     with open(sys.argv[1], "rb") as f:
         lines = [line.decode("utf-8", "replace") for line in f.read().split(b"\n") if not line.startswith(b"#")]
     while lines and not lines[-1].strip():
@@ -36,8 +45,7 @@ def main():
     if any(line.partition(b":")[0].lower() == b"nashi-role" for line in trailers.splitlines()):
         sys.stderr.write("commit-msg: Nashi-Role is reserved for the session's role\n")
         return 1
-    role = os.environ.get("NASHI_ROLE")
-    if os.environ.get("NASHI_AGENT_SESSION") == "1" and role in {"spec-author", "probe-author", "implementer", "planner"}:
+    if session and role in {"spec-author", "probe-author", "implementer", "planner"}:
         if role == "probe-author":
             checked = subprocess.run(["harness/holdout-names-check", "--check-new"])
             if checked.returncode:

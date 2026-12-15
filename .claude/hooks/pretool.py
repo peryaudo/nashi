@@ -96,6 +96,8 @@ MONITOR_LITERAL = r"""(?:'[^']*'|"[^"\x24\x60\\]*")+"""
 # The planner writes these two files in the root worktree and nothing else anywhere.
 PLANNER = "planner"
 PLANNER_WRITES = {"BACKLOG.md", "DECISIONS.md"}
+BACKLOG_PATH = re.compile(r"^BACKLOG\.md(?:/|$)")
+BACKLOG_MESSAGE = "BACKLOG.md is the planner's file. Workers may not change or commit it."
 PLANNER_DISCARD = {"/dev/null"}
 # The loop is the dispatcher's and the supervisor's: a worker starts no flow, agent session or item run
 # and steers none.
@@ -163,6 +165,14 @@ def rel(path, base):
 def in_root_worktree(directory):
     real = os.path.realpath(directory)
     return (real == ROOT or real.startswith(ROOT + os.sep)) and not (os.path.relpath(real, ROOT) + os.sep).startswith(".worktrees" + os.sep)
+
+
+def is_backlog(path, base):
+    # Check the directory entry as well as the target of any symlink.
+    absolute = os.path.abspath(os.path.join(base, path))
+    lexical = os.path.relpath(absolute, ROOT)
+    lexical = re.sub(r"^\.worktrees/[^/]+/", "", lexical)
+    return BACKLOG_PATH.match(lexical) or BACKLOG_PATH.match(rel(path, base))
 
 
 def exposes_holdout(r):
@@ -675,6 +685,18 @@ def check_git(args, role, cwd):
             deny("workers do not merge; changes reach main only through harness/land (PROMPT.md §4).")
         if sub in {"commit", "add", "rm", "mv", "revert"} and in_root_worktree(directory):
             deny("workers write and commit only inside their item worktree (.worktrees/<slug>/), never in the root checkout (PROMPT.md §4).")
+        if sub == "commit" and slug_of(".", directory):
+            paths = rest[len(before_dashes) + 1:] if "--" in rest else []
+            if any(is_backlog(p, directory) for p in (paths or rest)):
+                deny(BACKLOG_MESSAGE)
+            if (not paths or has("--pathspec-from-file") or has("--interactive") or has("--patch")
+                    or any(re.fullmatch(r"-[a-zA-Z]*[ip][a-zA-Z]*", f) for f in flags)
+                    or any(p.startswith(":") or SHELL_PATTERN.search(p)
+                           or rel(p, directory) == "." for p in paths)):
+                deny("workers commit only literal files by explicit path after `--`. " + BACKLOG_MESSAGE)
+        if sub in {"rm", "mv", "restore", "checkout", "update-index"} and any(
+                is_backlog(p, directory) for p in rest):
+            deny(BACKLOG_MESSAGE)
     if is_implementer(role):
         patch_view = sub in {"show", "diff", "grep"} or (sub == "log" and any(f in {"-p", "-u"} or long_opt(f, "--patch") or f.startswith("-S") or f.startswith("-G") for f in flags))
         if patch_view:
@@ -1029,10 +1051,12 @@ def check_bash_writes(words, start, cwd, role, write_rules):
         if pattern is None:
             continue
         paths, directories = paths_written(words, start, cwd, deleting_counts,
-                                           harness_rule=pattern is HARNESS_PROTECTED)
+                                           harness_rule=pattern in (HARNESS_PROTECTED, BACKLOG_PATH))
         for path, suffix in [(p, "") for p in paths] + [(p, "/") for p in directories]:
             r = rel(path, cwd)
             subject = r + suffix
+            if pattern is BACKLOG_PATH and is_backlog(path, cwd):
+                deny(message)
             if not os.path.isabs(r) and pattern.search(subject) and not (pattern is HARNESS_PROTECTED and slug_of(path, cwd).startswith("harness_")):
                 deny(message)
 
@@ -1093,6 +1117,7 @@ def check_bash(event, role):
         (True, PROBE_PATH if is_implementer(role) else None, "implementers must not change probes; fix the implementation (PROMPT.md §2.3 item 3)."),
         (True, None if role in PRIVILEGED_ROLES else RULES_PROTECTED, RULES_MESSAGE),
         (True, None if role in PRIVILEGED_ROLES else HARNESS_PROTECTED, HARNESS_MESSAGE),
+        (True, None if role in PRIVILEGED_ROLES else BACKLOG_PATH, BACKLOG_MESSAGE),
     ]
     scope_cwds = {(): cwd}
     for words, scope, executable, piped in commands:
@@ -1232,6 +1257,8 @@ def check_write(event, role, path):
     if path and transcripts_restricted(role):
         check_transcript_path(path, base, transcript_roots())
     r = rel(path, base)
+    if role not in PRIVILEGED_ROLES and role != PLANNER and is_backlog(path, base):
+        deny(BACKLOG_MESSAGE)
     if "NASHI_REBASE_PATHS" in os.environ:
         check_owned_path(path, base)
         return

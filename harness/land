@@ -18,6 +18,7 @@ import os
 from pathlib import Path
 import re
 import runpy
+import shlex
 import subprocess
 import sys
 import tempfile
@@ -143,6 +144,64 @@ def restore_head(wt, head, tip):
     return None
 
 
+def strip_replayed_backlog(wt):
+    onto_path = git(wt, "rev-parse", "--git-path", "rebase-merge/onto").stdout.rstrip("\n")
+    onto = (Path(wt) / onto_path).read_text(encoding="ascii").strip()
+    if not re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", onto):
+        sys.exit("land: invalid rebase target while restoring BACKLOG.md")
+    if git(wt, "rev-parse", "HEAD").stdout.strip() == onto:
+        return
+    if not git(wt, "diff-tree", "--name-only", "-r", "HEAD^", "HEAD", "--", "BACKLOG.md").stdout:
+        return
+    git(wt, "restore", "--source=HEAD^", "--staged", "--worktree", "--", "BACKLOG.md")
+    if git(wt, "diff", "--cached", "--name-only", "-z", "HEAD^", "--", binary=True).stdout:
+        git(wt, "commit", "--amend", "--no-edit")
+    else:
+        git(wt, "checkout", "--detach", "HEAD^")
+
+
+def replay(wt, command, options, trace, owned):
+    env = dict(os.environ, LC_ALL="C", GIT_TRACE2_EVENT=trace, GIT_EDITOR="true",
+               NASHI_REBASE_DRIVER_REPAIR="1" if owned else "0")
+    while True:
+        argv = ["git", "-C", wt, "-c", "rerere.enabled=false", "rebase", *options, command]
+        Path(trace).unlink(missing_ok=True)
+        done = subprocess.run(argv, capture_output=True, env=env)
+        if not done.returncode:
+            return command, done, [], False, None, None
+        # Git progress ends with a carriage return, including just before driver messages.
+        stderr = re.split(r"[\r\n]", os.fsdecode(done.stderr))
+        already_running = any(line.startswith("fatal: It seems that there is already a rebase-")
+                              for line in stderr)
+        unmerged = None if already_running else git(
+            wt, "diff", "--no-renames", "--name-only", "-z", "--diff-filter=U", check=False, binary=True)
+        paths = unmerged.stdout.split(b"\0")[:-1] if unmerged and not unmerged.returncode else []
+        failure = None
+        if (paths and rebase_in_progress(wt) and "error: failed to execute internal merge" not in stderr
+                and not any(LOCKED.fullmatch(line) for line in stderr)):
+            backlog = git(wt, "diff", "--cached", "--name-only", "-z", "--", "BACKLOG.md",
+                          check=False, binary=True)
+            if backlog.returncode:
+                failure = ("inspect BACKLOG.md", backlog)
+            elif backlog.stdout:
+                # Every preceding replayed commit has main's version, so HEAD is our source.
+                restored = git(wt, "restore", "--source=HEAD", "--staged", "--worktree", "--", "BACKLOG.md",
+                               check=False, binary=True)
+                if restored.returncode:
+                    failure = ("restore BACKLOG.md", restored)
+                elif paths == [b"BACKLOG.md"]:
+                    staged = git(wt, "diff", "--cached", "--name-only", "-z", check=False, binary=True)
+                    if staged.returncode:
+                        failure = ("inspect staged changes", staged)
+                    else:
+                        command, options = ("--continue" if staged.stdout else "--skip"), []
+                        continue
+                else:
+                    unmerged = git(wt, "diff", "--no-renames", "--name-only", "-z", "--diff-filter=U",
+                                   check=False, binary=True)
+        return command, done, stderr, already_running, unmerged, failure
+
+
 def rebase(root, wt, item, *, continuing=False):
     # An operation already present belongs to its caller.
     if not continuing and rebase_in_progress(wt):
@@ -153,28 +212,21 @@ def rebase(root, wt, item, *, continuing=False):
     tip = git(wt, "rev-parse", "HEAD", binary=True).stdout.strip()
     command = "--continue" if continuing else "main"
     options = [] if continuing else ["--merge"]
-    argv = ["git", "-C", wt, "-c", "rerere.enabled=false", "rebase", *options, command]
+    if not continuing and git(wt, "log", "--full-history", "-1", "--format=%H",
+                              "main..HEAD", "--", "BACKLOG.md").stdout:
+        # Even a cleanly applied backlog change must be removed before replaying the next commit.
+        helper = shlex.quote(str(Path(root) / "harness/land"))
+        options += ["--force-rebase", "--exec", f"{helper} --strip-replayed-backlog"]
     with tempfile.TemporaryDirectory(prefix="nashi-rebase-") as temp:
         trace = os.path.join(temp, "trace")
         owned = os.environ.get("NASHI_REBASE_OWNERS") == "1"
-        done = subprocess.run(argv, capture_output=True,
-                              env=dict(os.environ, LC_ALL="C", GIT_TRACE2_EVENT=trace, GIT_EDITOR="true",
-                                       NASHI_REBASE_DRIVER_REPAIR="1" if owned else "0"))
+        command, done, stderr, already_running, unmerged, failure = replay(wt, command, options, trace, owned)
         if not done.returncode:
             return None
 
-        # Git progress ends with a carriage return, including just before the first driver
-        # message. Split those records without splitting Unicode inside a diagnostic.
-        stderr = re.split(r"[\r\n]", os.fsdecode(done.stderr))
-        already_running = any(line.startswith("fatal: It seems that there is already a rebase-")
-                              for line in stderr)
         abort = None
         restoration = None
-        unmerged = None
-        if not already_running:
-            unmerged = git(wt, "diff", "--no-renames", "--name-only", "-z", "--diff-filter=U",
-                           check=False, binary=True)
-        if (owned and unmerged
+        if (owned and not failure and unmerged
                 and unmerged.returncode == 0 and unmerged.stdout and rebase_in_progress(wt)
                 and "error: failed to execute internal merge" not in stderr
                 and not any(LOCKED.fullmatch(line) for line in stderr)):
@@ -205,7 +257,7 @@ def rebase(root, wt, item, *, continuing=False):
             abort = git(wt, "rebase", "--abort", check=False, binary=True)
             if not abort.returncode and head.returncode == 0:
                 restoration = restore_head(wt, head.stdout, tip)
-        if unmerged and unmerged.returncode == 0 and unmerged.stdout and abort and not abort.returncode and not restoration:
+        if not failure and unmerged and unmerged.returncode == 0 and unmerged.stdout and abort and not abort.returncode and not restoration:
             paths = os.fsdecode(unmerged.stdout).split("\0")[:-1]
             protected = any(PROTECTED.match(path) for path in paths)
             safe, _ = dirty_paths(root, item, b"".join(b"UU " + os.fsencode(p) + b"\0" for p in paths))
@@ -217,7 +269,8 @@ def rebase(root, wt, item, *, continuing=False):
             reason += "\n" + problem
         else:
             recovery = None
-        for label, result in (("rebase", done), ("diff", unmerged), ("abort", abort), ("restore HEAD", recovery)):
+        for label, result in (("rebase", done), ("diff", unmerged), ("abort", abort),
+                              ("restore HEAD", recovery), failure or ("", None)):
             if result is None or not result.returncode:
                 continue
             if label != "rebase":
@@ -226,7 +279,7 @@ def rebase(root, wt, item, *, continuing=False):
                 if tail := diagnostic(getattr(result, channel)):
                     reason += f"\n{label} {channel}:\n{tail}"
         fields = dict(reason=reason)
-        if restoration or (unmerged and unmerged.returncode) or (abort and abort.returncode):
+        if failure or restoration or (unmerged and unmerged.returncode) or (abort and abort.returncode):
             return "error", fields
         if already_running:
             fields["cause"] = "rebase-in-progress"
@@ -355,4 +408,7 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    if sys.argv[1:] == ["--strip-replayed-backlog"]:
+        strip_replayed_backlog(os.getcwd())
+    else:
+        sys.exit(main())

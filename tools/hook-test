@@ -315,6 +315,16 @@ CASES = [
     (DENY, "implementer", at(tool("Edit", file_path="CLAUDE.md", old_string="a", new_string="b"), HARNESS_ITEM), "harness item edits CLAUDE.md", "only the supervisor edits"),
     (ALLOW, "implementer", at(tool("Edit", file_path="tools/conform", old_string="a", new_string="b"), HARNESS_ITEM), "harness item edits a judge"),
     (ALLOW, "implementer", at(bash("sed -i s/a/b/ Makefile && git commit -m x -- Makefile"), HARNESS_ITEM), "harness item edits the Makefile from the shell"),
+    *[
+        (DENY, "implementer", at(event, worktree), label, "BACKLOG.md is the planner's file")
+        for worktree in (ITEM, HARNESS_ITEM)
+        for event, label in (
+            (tool("Edit", file_path="BACKLOG.md", old_string="a", new_string="b"), "worker edits backlog"),
+            (bash("printf x > ./BACKLOG.md"), "worker redirects into backlog"),
+            (bash("git commit -m x -- Sources/A.swift BACKLOG.md"), "worker commits backlog with another file"),
+            (bash("git commit -m x"), "worker cannot commit a staged backlog implicitly"),
+        )
+    ],
     (DENY, "implementer", at(tool("Edit", file_path=os.path.join(ROOT, "tools/conform"), old_string="a", new_string="b"), HARNESS_ITEM), "harness item edits the root's judge"),
     # an item worktree root leads to the holdout like the repository root
     (DENY, "implementer", at(bash("grep -rn map ."), ITEM), "implementer grep -r . at an item worktree root", SCOPE),

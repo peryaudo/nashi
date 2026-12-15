@@ -88,7 +88,12 @@ An aborted rebase keeps the original tip.
 ## Resolve rebase conflicts by path and owner
 
 Start, pre-landing lints and landing use the same rebase procedure. A
-pending conflict leaves Git paused. The flow reads the unmerged paths from
+replayed commit keeps the rebase target's `BACKLOG.md` entry. The rebase
+removes the item's backlog change before continuing or routing any other
+conflicts, even when Git applies the backlog change cleanly. A commit
+emptied by this removal is dropped.
+
+A pending conflict leaves Git paused. The flow reads the unmerged paths from
 Git's index. It restores conflicted goldens and `conformance/PASSING.txt`,
 `conformance/VARYING.txt` and `conformance/STATUS.json` from the rebase
 target tree, including when the target has deleted the path. It asks the
@@ -106,7 +111,7 @@ remaining owners in this order, skipping empty groups.
    including paths assigned to the spec author in a fix flow.
 
 The append merge driver handles `docs/known-gaps.md` before owner routing.
-A protected path such as `BACKLOG.md`, `PROMPT.md`,
+A protected path such as `PROMPT.md`,
 `conformance/quarantine.txt` or a tool in a product item ends the run with
 the path and the applicable restriction.
 

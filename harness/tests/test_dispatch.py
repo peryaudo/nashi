@@ -1992,6 +1992,93 @@ class StartRebaseTest(Scratch):
     def test_commit_role_overrides_finished_work_at_landing(self):
         self.owner_paths_case(["Sources/second.txt"], "spec-author", landing=True, trailer="spec-author")
 
+    def backlog_replay(self, *, landing, conflict, other_conflict=False, advance=True):
+        root = Path(self.root)
+        backlog = self.backlog()
+        expected = backlog
+        if advance:
+            expected = (backlog.replace("# Backlog", "# Planner edit") if conflict
+                        else backlog + "\n# Planner addition\n")
+        subprocess.run(["harness/item", "start", ITEM], cwd=root, check=True, capture_output=True)
+        write(self.wt / "BACKLOG.md", backlog.replace("# Backlog", "# Worker edit"))
+        self.commit(self.wt, "backlog only", "BACKLOG.md")
+        write(self.wt / "BACKLOG.md", backlog.replace("# Backlog", "# Another worker edit"))
+        write(self.wt / "kept-file", "kept\n")
+        paths = ["BACKLOG.md", "kept-file"]
+        if other_conflict:
+            write(self.wt / self.source, "item source\n")
+            paths.append(self.source)
+        self.commit(self.wt, "mixed work", *paths)
+        if advance:
+            write(root / "main-file", "from main\n")
+            write(root / "BACKLOG.md", expected)
+            if other_conflict:
+                write(root / self.source, "planner source\n")
+            main = self.commit(root, "advance main", "main-file", "BACKLOG.md",
+                               *([self.source] if other_conflict else []))
+        if other_conflict:
+            self.scenario({"implementer": {"turns": [
+                {"resolve": "owned", "resolution": "resolved source\n"}, {"write": "Sources/work.txt"},
+            ]}})
+        if landing:
+            ran = subprocess.run(["harness/land", ITEM], cwd=root,
+                                 env=dict(scratch_env(), NASHI_REBASE_OWNERS="1"),
+                                 check=True, capture_output=True, text=True)
+            self.assertEqual(json.loads(ran.stdout)["status"], "merged")
+            self.assertEqual(self.calls(), [])
+        else:
+            result = self.run_kind("fix")
+            self.assertEqual(result["status"], "landed", result)
+            first_build = self.assert_build(main)
+            self.assertEqual(git(root, "show", f"{first_build}:BACKLOG.md"), expected)
+        self.assertEqual(git(root, "show", "main:BACKLOG.md"), expected)
+        self.assertEqual(git(root, "show", "main:kept-file"), "kept\n")
+        self.assertEqual(git(root, "log", "--format=%s", "--", "kept-file"), "mixed work\n")
+        self.assertNotIn("backlog only", git(root, "log", "--format=%s"))
+        calls = [c for c in self.calls() if c["task"].startswith("Resolve this rebase stop")]
+        self.assertEqual([c["role"] for c in calls], ["implementer"] if other_conflict else [])
+        if other_conflict:
+            self.assertIn('Your paths are ["Sources/demo.txt"]', calls[0]["task"])
+            self.assertEqual(git(root, "show", "main:Sources/demo.txt"), "resolved source\n")
+
+    def test_start_discards_conflicting_backlog_edits_without_an_owner(self):
+        self.backlog_replay(landing=False, conflict=True)
+
+    def test_landing_discards_conflicting_backlog_edits_without_an_owner(self):
+        self.backlog_replay(landing=True, conflict=True)
+
+    def test_landing_discards_backlog_edits_when_main_is_already_an_ancestor(self):
+        self.backlog_replay(landing=True, conflict=False, advance=False)
+
+    def test_worker_commit_hook_checks_the_proposed_backlog_entry(self):
+        root = Path(self.root)
+        hook = root / "harness/git-hooks/commit-msg"
+        hook.parent.mkdir()
+        shutil.copy2(Path(HARNESS, "git-hooks/commit-msg"), hook)
+        self.commit(root, "install fixture commit hook", "harness/git-hooks/commit-msg")
+        git(root, "config", "core.hooksPath", "harness/git-hooks")
+        subprocess.run(["harness/item", "start", ITEM], cwd=root, check=True, capture_output=True)
+        write(self.wt / "BACKLOG.md", "# Worker edit\n")
+        write(self.wt / "kept-file", "kept\n")
+        git(self.wt, "add", "--", "BACKLOG.md", "kept-file")
+        message = "[M4][harness] Exercise commit hook\n\nCheck worker paths."
+        env = dict(scratch_env(), NASHI_AGENT_SESSION="1", NASHI_ROLE="implementer")
+        for paths in ([], ["--", "BACKLOG.md", "kept-file"]):
+            refused = subprocess.run(["git", "commit", "-qm", message, *paths], cwd=self.wt,
+                                     env=env, capture_output=True, text=True)
+            self.assertEqual(refused.returncode, 1)
+            self.assertEqual(refused.stderr.strip(),
+                             "commit-msg: BACKLOG.md is the planner's file. Workers may not commit it.")
+        subprocess.run(["git", "commit", "-qm", message, "--", "kept-file"], cwd=self.wt,
+                       env=env, check=True, capture_output=True)
+        self.assertEqual(git(self.wt, "show", "HEAD:BACKLOG.md"), self.backlog())
+
+    def test_start_discards_clean_backlog_edits_without_an_owner(self):
+        self.backlog_replay(landing=False, conflict=False)
+
+    def test_start_routes_another_path_after_discarding_the_backlog_conflict(self):
+        self.backlog_replay(landing=False, conflict=True, other_conflict=True)
+
     def test_land_spec_file_uses_spec_author(self):
         self.owner_paths_case([self.protected], "spec-author", landing=True)
 
