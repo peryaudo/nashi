@@ -537,24 +537,22 @@ entries, not as members.
   and serialization in planes 1 and 2. Direct partial range and string removal
   near a later edge can also change membership and serialization independently.
 
-## Not probed
-
-- For subtraction and intersection with the complement after the cross-plane
-  insertion in Q29, compare ranges beginning at U+0063 and U+0100 and ending
-  at U+20000 or U+20008. Record membership across the corresponding low offsets
-  in planes 1 and 2 and their complete blocks to determine how the BMP start
-  offset affects the supplementary bitmap.
-- On the same receiver, compare direct range and string removal of U+2FFFF
-  alone, U+2FFFF followed by U+30000 or U+30001, and U+2FFFE followed by
-  U+2FFFF and U+30000. Record membership at the start and end of planes 2 and
-  3 and both complete blocks to determine how the later edge affects the
-  retained discrepancies.
+  In `cross_plane_bmp_start_offsets`, both algebra operations use the BMP
+  start offset in the intermediate supplementary block. The last block
+  contains the ending prefix and the suffix of the byte at the start offset
+  when those bytes occur in reverse order. The result is intersected with
+  the receiver's serialized bits. In `cross_plane_mutable_removal_edges`,
+  removing a pair or longer contiguous run across the later edge clears the
+  input members in the first plane. In the continuation plane, the range
+  preserves sampled membership while its bitmap clears the prefix and the
+  copied tail offsets. Gapped string removal omits those copied exclusions, while removal
+  by the covering range includes them. Both routes restore the leading bit
+  of the prior continuation plane in the sampled later-edge cases.
 
 ## Probe coverage
 
-`make conform FILTER=Foundation/CharacterSet` reported 565/570 public probes
-passing on the Nashi target. The five operand-shape probes still fail in the
-partial cross-plane cases in Q32. The related runs reported 2071/2071 for
+`make conform FILTER=Foundation/CharacterSet` reported 572/572 public probes
+passing on the Nashi target. The related runs reported 2071/2071 for
 Foundation/NSString, 464/464 for Foundation/Locale, and 1010/1132 for Foundation/String.
 None of the String failures appear in the recorded passing list.
 
