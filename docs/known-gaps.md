@@ -14,6 +14,7 @@ The following public probes require `CGPoint`, `CGSize` or `CGRect` through
 the target until the geometry areas supply those types. The latest KVC judge
 reported 38 such failures and 258 passing public probes.
 
+- `s8_flat_value_to_rect`
 - `s8_foreign_rect_to_rect`
 - `s8_ints_value_to_point`
 - `s8_ints_value_to_size`

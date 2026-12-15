@@ -812,6 +812,15 @@ failures are geometry compile errors, and every listed KVC probe passed.
   underflow boundary, with one member and with multiple members.
 - G12 with `superclass`; bulk accessors alone; identity of proxies across mutations.
 
+## S8 flat CGRect box awaiting oracle results
+
+`s8_flat_value_to_rect` assigns an NSValue encoded as `{X=dddd}` to a CGRect
+setter. The four doubles (1.5, −2.5, 3, 4) match the nested unnamed foreign box
+in `s8_foreign_rect_to_rect`. All four recorded destination fields distinguish
+copying the flat layout from zeroing or preserving the initial value. Target
+verification requires CGRect through `import Foundation` in an Objective-C
+accessor. See [known gaps](../../known-gaps.md#foundationkvc).
+
 ## Ended the process
 
 G13, P4, U6, S4, M4, M6, O15, O17, O18, O20, O21 and O22. These calls ended the oracle process on an NSObject
