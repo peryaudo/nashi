@@ -3,6 +3,8 @@
 import re
 
 CUT = "make check: ... earlier output omitted ..."
+PRELAND_REPORT = "preland-lints: report version 2"
+PRELAND_COMPLETE = "preland-lints: complete"
 AREA = r"[A-Za-z][A-Za-z0-9_]*/[A-Za-z][A-Za-z0-9_]*"
 HOLDOUT_NAMES_LINT = "harness/holdout-names-check"
 HOLDOUT_REPORT_DIR = "conformance/holdout"
@@ -92,3 +94,20 @@ def details(command, lines, preland):
     # A summary of a failed area adds nothing to the probes it already named.
     covered.update("/".join(name.split("/")[:2]) for name in names)
     return names | (areas - covered)
+
+
+def failed_output(command, text, held):
+    """Keep complete failure lines before the tail (harness/check-signature.md, version 1)."""
+    text = public_output(command, text, held).rstrip("\n")
+    cut = len(text) - 20000
+    if cut <= 0:
+        return text
+
+    start = text.rfind("\n", 0, cut) + 1
+    prefix = "".join(line + "\n" for line in text[:start].split("\n") if details(command, [line], False))
+    # Never split a failure or let a fragment look like a new diagnostic.
+    end = text.find("\n", cut)
+    boundary = text[start:end if end >= 0 else None]
+    if start == cut or details(command, [boundary], False):
+        return prefix + CUT + "\n" + text[start:]
+    return prefix + CUT + " " + text[cut:]

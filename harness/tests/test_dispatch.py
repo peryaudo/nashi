@@ -38,13 +38,15 @@ ROOT = os.path.dirname(HARNESS)
 COPIED = ["tools/dispatch", "harness/dispatch_watch.py", "harness/dispatch_journal.py", "harness/dispatch-alarm-phrases.txt", "tools/next-work", "tools/check", "harness/run-flow", "harness/flow_common.py",
           "harness/checkout_env.py", "harness/check_worker.py", "harness/phase_resume.py",
           "harness/item", "harness/land", "harness/commit-main", "harness/commit-goldens",
-          "harness/check-signature", "harness/check_details.py",
+          "harness/check-signature", "harness/check_details.py", "harness/adr-purpose",
           "harness/flaky_tests.py", "harness/flaky_observations.py", "harness/flaky", "harness/flaky-tests.txt",
           "tools/comparator/judge.py", "tools/comparator/compare.py", "tools/comparator/probe-repairs.py",
           "harness/failure-origin", "harness/holdout-names-check", "harness/holdout_names.py", "harness/long_run_client.py",
           "harness/preland-lints", "harness/rebase_owners.py", "harness/flows/area.py", "harness/flows/fix.py", "harness/flows/nightly.py", ".claude/hooks/pretool.py", ".claude/hooks/codex.py"]
 LINTS = ("tools/lint-integrity", "tools/license-check", "tools/thirdparty-similarity")
 NAME_LINT = "harness/holdout-names-check"
+REPAIR_LINT = "tools/claudemd-check"
+TRACE_LINTS = (REPAIR_LINT, "tools/readme-check", LINTS[2])
 ITEM = "Foundation/Demo"
 # The path of a file in the holdout that does not exist, put together here so that this file names none.
 HELD = "/".join(["conformance", "holdout", "Demo", "Zed", "zz_none.swift"])
@@ -359,12 +361,15 @@ class Scratch(ScratchDirectory):
         write(os.path.join(self.root, "harness/agent-run"), AGENT_RUN, 0o755)
         write(os.path.join(self.root, "harness/push-main"), "#!/bin/sh\nexit 0\n", 0o755)
         write(Path(self.root, "harness/env.sh"), 'PATH="$PWD/test-bin:$PATH"\n')
-        write(Path(self.root, "harness/limited"), '#!/bin/sh\necho "limited $*"\nexec "$@"\n', 0o755)
-        for name in LINTS:
+        write(Path(self.root, "harness/limited"), '#!/bin/sh\nif [ "$*" != "bash -c harness/holdout-names-check" ]; then echo "limited $*"; fi\nexec "$@"\n', 0o755)
+        for name in ("tools/gen-registry", "tools/api-docs-check", "tools/clone-apps"):
+            write(Path(self.root, name), "#!/bin/sh\nexit 0\n", 0o755)
+        write(Path(self.root, "DECISIONS.md"), "## ADR-0001 Fixture\n- Purpose: Exercise the ADR lint.\n")
+        for name in dict.fromkeys((*LINTS, *TRACE_LINTS)):
             write(Path(self.root, name), '#!/bin/sh\ngit rev-parse HEAD\n', 0o755)
         write(os.path.join(self.root, "tools/load"), "#!/bin/sh\necho '{\"room\": true}'\n", 0o755)
         write(os.path.join(self.root, "tools/nightly"), "#!/bin/sh\necho 'not due'\n", 0o755)
-        write(os.path.join(self.root, "tools/conform"), '#!/bin/sh\n[ "$*" = "--goldens" ]\n', 0o755)
+        write(os.path.join(self.root, "tools/conform"), '#!/bin/sh\n[ "$*" = "--goldens" ] || [ "$*" = "--target-areas" ]\n', 0o755)
         write(os.path.join(self.root, "Makefile"), "build:\n\ttrue\ncheck:\n\ttrue\n")
         write(os.path.join(self.root, "conformance/probes/Foundation/Demo/p.swift"), "// probe\n")
         write(Path(self.root, "conformance/holdout/.keep"), "")
@@ -1429,6 +1434,7 @@ echo '{"summary":"ok","extra":NaN}'
         report = "\n".join("missing golden %d" % i for i in range(25))
         reply = {"id": "job", "probes": [{"status": "crash"}] * 10}
         write(os.path.join(self.root, "tools/conform"), f"""#!/bin/sh
+[ "$*" = "--target-areas" ] && exit 0
 [ "$*" = "--goldens" ] || exit 2
 [ -f "$NASHI_RUN_DIR/answered" ] && exit 0
 echo '{report}'
@@ -2820,6 +2826,20 @@ class CheckSignatureTest(unittest.TestCase):
         self.assertEqual((ran.returncode, ran.stdout, ran.stderr),
                          (2, "", "check-signature: failure summary disagrees with command results\n"))
 
+    def test_quick_lint_report_uses_landing_failure_units_and_requires_completion(self):
+        command = "tools/conform --target-areas"
+        diagnostic = "conform: conformance/TARGET_AREAS.txt no longer lists Demo/Lost, which it held in commit abc"
+        expected = [[command, "Demo/Lost"]]
+        self.report.write_text(self.check([(command, diagnostic + "\nDemo/Current")]))
+        self.assert_units(expected)
+        report = f"preland-lints: report version 2\n$ {command} (exit 1)\n{diagnostic}\nDemo/Current\n"
+        self.report.write_text(report + "preland-lints: complete (1 commands)\n")
+        self.assert_units(expected)
+        for ending in ("", "preland-lints: complete (2 commands)\n"):
+            with self.subTest(ending=ending):
+                self.report.write_text(report + ending)
+                self.assert_invalid(self.report)
+
     def test_malformed_incomplete_and_duplicate_results_have_no_signature(self):
         valid = self.check([("cmd", "")])
         lint = "".join(f"$ {command} (exit 0)\n\n" for command in LINTS)
@@ -3825,16 +3845,17 @@ fi
         write(build, "#!/bin/sh\nexit 0\n", 0o755)
         tool = Path(self.root, program)
         tool.parent.mkdir(parents=True, exist_ok=True)
-        # Replay sources harness/env.sh. The quick lint runs before any
-        # scripted landing failure and should pass in these replay fixtures.
-        replay_only = 'case "$PATH" in "$PWD/test-bin:"*) ;; *) exit 0;; esac\n' if program == NAME_LINT else ""
-        write(tool, "#!/bin/sh\n" + replay_only +
+        # The synthetic landing emits the failure. Only its replay should reproduce it.
+        origin = Path(self.root, "harness/failure-origin")
+        origin.write_text(origin.read_text().replace("import os\n", 'import os\nos.environ["FIXTURE_REPLAY"] = "1"\n', 1))
+        write(tool, "#!/bin/sh\n"
+              '[ "$FIXTURE_REPLAY" = 1 ] || exit 0\n'
               "git symbolic-ref -q HEAD >/dev/null\n"
               "case $? in 0) ;; 1) exit 0;; *) exit 2;; esac\n"
               + "".join(f"printf '%s\\n' {shlex.quote(line)}\n" for line in diagnostics)
               + "exit 1\n", 0o755)
-        git(self.root, "add", "--", "tools/build", program)
-        git(self.root, "commit", "-qm", "replay item-only check failures", "--", "tools/build", program)
+        git(self.root, "add", "--", "tools/build", program, "harness/failure-origin")
+        git(self.root, "commit", "-qm", "replay item-only check failures", "--", "tools/build", program, "harness/failure-origin")
 
     def test_api_docs_landing_repairs_spec_then_compile_probe_then_requests_goldens(self):
         command = "tools/api-docs-check --check"
@@ -3958,7 +3979,7 @@ import json, subprocess, sys
 from pathlib import Path
 
 args = sys.argv[1:]
-if args == ["--goldens"]:
+if args in (["--goldens"], ["--target-areas"]):
     sys.exit(0)
 if len(args) != 4 or args[:3] != ["--no-write", "--json", "--filter"]:
     sys.exit(2)
@@ -4150,13 +4171,13 @@ sys.exit(0 if result == "PASS" else 1)
     # harness/preland-lints.md, version 1. Exercise the real command, runner and
     # review loop. Each implementer appends one line in its own commit.
     def lint_rounds(self, failures, landings):
-        write(Path(self.root, "tools/license-check"), f"""#!/bin/sh
+        write(Path(self.root, REPAIR_LINT), f"""#!/bin/sh
 git rev-parse HEAD || exit 2
 lines=$(wc -l < Sources/demo.txt) || exit 2
-echo "license round $lines" >&2
+echo "claudemd round $lines" >&2
 if [ "$lines" -le {failures} ]; then exit 1; fi
 """, 0o755)
-        git(self.root, "commit", "-qm", "script lint failures", "--", "tools/license-check")
+        git(self.root, "commit", "-qm", "script lint failures", "--", REPAIR_LINT)
         self.scenario({"reviewer": {"recordHead": True}})
         result = self.run_item(landings)
         review = ["agent implementer start", "agent reviewer start", f"shell start [.] harness/preland-lints {ITEM}"]
@@ -4180,15 +4201,15 @@ if [ "$lines" -le {failures} ]; then exit 1; fi
             answer = json.loads(line)
             self.assertEqual(answer["status"], "failed" if i < failures else "passed")
             lines = report.read_text().splitlines()
-            self.assertEqual(lines.count(head), len(LINTS))
-            for name in LINTS:
+            self.assertEqual(lines.count(head), len(TRACE_LINTS))
+            for name in TRACE_LINTS:
                 self.assertEqual(lines.count("limited bash -c " + name), 1)
-            self.assertIn(f"license round {i + 1}", lines)
+            self.assertIn(f"claudemd round {i + 1}", lines)
             record = report.with_suffix(".units.json")
             if i < failures:
                 self.assertIn(answer["output"], tasks[i + 1].splitlines())
-                expected = sorted([[LINTS[1], detail] for detail in
-                                   [head, "limited bash -c " + LINTS[1], f"license round {i + 1}"]])
+                expected = sorted([[REPAIR_LINT, detail] for detail in
+                                   [head, "limited bash -c " + REPAIR_LINT, f"claudemd round {i + 1}"]])
                 self.assertEqual(record.read_text(), json.dumps({"units": expected}) + "\n")
             else:
                 self.assertFalse(record.exists())
@@ -4200,9 +4221,9 @@ if [ "$lines" -le {failures} ]; then exit 1; fi
         self.assertIn("Its output is failed-check.out;", tasks[2])
 
     def test_same_lint_three_times_stops_before_landing(self):
-        write(Path(self.root, LINTS[1]), "#!/bin/sh\necho 'license-check: missing notice'\n"
+        write(Path(self.root, REPAIR_LINT), "#!/bin/sh\necho 'claudemd-check: missing fixture'\n"
               "echo \"$SYNTHETIC_PATH\"\nexit 1\n", 0o755)
-        git(self.root, "commit", "-qm", "repeat lint", "--", LINTS[1])
+        git(self.root, "commit", "-qm", "repeat lint", "--", REPAIR_LINT)
         with patch.dict(os.environ, SYNTHETIC_PATH=HELD):
             result = self.run_item([])
         _, first, second = self.assert_rounds(3, preland_stops=range(3))
@@ -4217,8 +4238,8 @@ if [ "$lines" -le {failures} ]; then exit 1; fi
         self.assertEqual((result["status"], result["reason"]),
                          ("stuck", "pre-landing lints repeated three times in a row: " + outputs[2]))
         digest = "sha256:" + hashlib.sha256(HELD.encode()).hexdigest()
-        expected = {"units": [[LINTS[1], s] for s in
-                              ("license-check: missing notice", "limited bash -c " + LINTS[1], digest)]}
+        expected = {"units": [[REPAIR_LINT, s] for s in
+                              ("claudemd-check: missing fixture", "limited bash -c " + REPAIR_LINT, digest)]}
         for output, report in zip(outputs, reports, strict=True):
             self.assertNotIn(HELD, Path(output).read_text())
             self.assertEqual(Path(output).read_bytes(), report.read_bytes())
@@ -4248,9 +4269,9 @@ if [ "$lines" -le {failures} ]; then exit 1; fi
         return result["reason"]
 
     def test_lint_exit_two_stops_even_when_another_lint_found_a_problem(self):
-        write(Path(self.root, LINTS[0]), "#!/bin/sh\nexit 1\n", 0o755)
+        write(Path(self.root, TRACE_LINTS[1]), "#!/bin/sh\nexit 1\n", 0o755)
         write(Path(self.root, LINTS[2]), "#!/bin/sh\necho unavailable >&2\nexit 2\n", 0o755)
-        git(self.root, "commit", "-qm", "broken lint", "--", LINTS[0], LINTS[2])
+        git(self.root, "commit", "-qm", "broken lint", "--", TRACE_LINTS[1], LINTS[2])
         reason = self.assert_lint_stopped()
         report, = self.run_dir.glob("*.judge.out")
         answer = json.loads(report.with_name(report.name.replace(".judge.out", ".out")).read_text())
@@ -4409,8 +4430,8 @@ echo '{"units":[["command"],["command","detail"]]}'
         self.assert_rounds(1)
 
     def test_signature_exit_failure_stops_even_with_units_after_a_lint_failure(self):
-        write(Path(self.root, LINTS[0]), "#!/bin/sh\nexit 1\n", 0o755)
-        git(self.root, "commit", "-qm", "fail lint", "--", LINTS[0])
+        write(Path(self.root, TRACE_LINTS[1]), "#!/bin/sh\nexit 1\n", 0o755)
+        git(self.root, "commit", "-qm", "fail lint", "--", TRACE_LINTS[1])
         write(Path(self.root, "harness/check-signature"), """#!/bin/sh
 echo '{"units":[["command"]]}'
 exit 2
@@ -4565,6 +4586,30 @@ class AreaConflictTest(FixConflictTest):
         self.assertEqual(json.loads(spec["task"].splitlines()[2]),
                          [[NAME_LINT, f"{memo}: Demo/Zed"]])
         self.assert_holdout_privacy(name, result)
+
+    def test_preland_api_docs_failure_goes_to_the_spec_author_before_landing(self):
+        memo = f"docs/spec/{ITEM}.md"
+        diagnostic = f"api-docs-check: {ITEM}: Demo type entry has membersTranscribed false"
+        program = "tools/api-docs-check"
+        write(Path(self.root, memo), "complete fixture\n")
+        write(Path(self.root, program), f"""#!/bin/sh
+if ! grep -qx "complete fixture" {memo}; then
+    echo '{diagnostic}' >&2
+    exit 1
+fi
+""", 0o755)
+        git(self.root, "add", "--", memo)
+        git(self.root, "commit", "-qm", "script API docs lint", "--", program, memo)
+        self.scenario({"implementer": {"turns": [dict(write=memo, contents="needs transcription\n"), {}]},
+                       "spec-author": {"turns": [{}, dict(align=memo)]},
+                       "probe-author": {"areas": [ITEM]}})
+        result = self.run_item([])
+        self.assertEqual(result["status"], "landed", result)
+        self.assert_route(self.clean[:-1] + ["Spec and probes", "spec-author", "probe-author"]
+                          + self.oracle + self.clean)
+        spec = self.calls()[-4]
+        self.assertEqual(spec["role"], "spec-author")
+        self.assertIn([program + " --check", diagnostic], json.loads(spec["task"].splitlines()[2]))
 
     def test_own_area_name_collision_goes_only_to_sealed_author_then_oracle(self):
         command = "harness/holdout-names-check"
@@ -4780,13 +4825,13 @@ echo '{{"id":"job"}}'
         finding = dict(file=memo, problem="wrong count", where="code", mustFix=True)
         self.scenario({"reviewer": {"turns": [{"findings": [finding]}]},
                        "implementer": {"write": memo, "turns": [{"write": memo}, {"write": "docs/known-gaps.md"}]}})
-        write(Path(self.root, LINTS[1]), """#!/bin/sh
+        write(Path(self.root, REPAIR_LINT), """#!/bin/sh
 if [ ! -f docs/known-gaps.md ]; then
-    echo 'license-check: missing notice'
+    echo 'claudemd-check: missing fixture'
     exit 1
 fi
 """, 0o755)
-        git(self.root, "commit", "-qm", "require notice", "--", LINTS[1])
+        git(self.root, "commit", "-qm", "require notice", "--", REPAIR_LINT)
         path = Path(self.root, ".git/land-failures")
         conflict = f"docs/spec/{ITEM}-owner.md"
         failures = [self.check, {"moveMain": [conflict]}]
@@ -4947,10 +4992,10 @@ exit 129
         self.assertEqual(result["status"], "failed")
         output = Path(result["output"]).read_text()
         report = "conformance/holdout/.holdout-names-change.txt"
-        self.assertEqual(output.split(f"$ {NAME_LINT} (exit 1)\n")[1].splitlines(), [
+        self.assertEqual(output.split(f"$ {NAME_LINT} (exit 1)\n")[1].split("\n$ ", 1)[0].splitlines(), [
             f"{source}: {ITEM}",
             "holdout-names-check: 1 of the 1 files the change adds lines to name a holdout probe; "
-            f"which, and where: {report}", "",
+            f"which, and where: {report}",
         ])
         self.assertNotIn(Path(HELD).stem, output)
         self.assertTrue((wt / report).is_file())
@@ -4966,18 +5011,18 @@ exit 129
         first = self.preland(0)
         earlier = Path(first["output"]).read_text()
         check = Path(self.root, "tools/check")
-        check.write_text(check.read_text().replace('"tools/license-check"', '"tools/license-check --updated"'))
+        check.write_text(check.read_text().replace('"tools/claudemd-check"', '"tools/claudemd-check --updated"'))
         git(self.root, "commit", "-qm", "change lint invocation", "--", "tools/check")
         second = self.preland(0)
         self.assertEqual((first["status"], second["status"]), ("passed", "passed"))
         self.assertNotEqual(first["output"], second["output"])
         self.assertEqual(Path(first["output"]).read_text(), earlier)
-        self.assertIn("limited bash -c tools/license-check", earlier.splitlines())
+        self.assertIn("limited bash -c tools/claudemd-check", earlier.splitlines())
         lines = Path(second["output"]).read_text().splitlines()
-        self.assertIn("limited bash -c tools/license-check --updated", lines)
+        self.assertIn("limited bash -c tools/claudemd-check --updated", lines)
         wt = Path(self.root, ".worktrees/Foundation_Demo")
         self.assertEqual(git(wt, "rev-parse", "HEAD^"), git(self.root, "rev-parse", "main"))
-        self.assertEqual(lines.count(git(wt, "rev-parse", "HEAD").strip()), len(LINTS))
+        self.assertEqual(lines.count(git(wt, "rev-parse", "HEAD").strip()), len(TRACE_LINTS))
 
     def change_check(self, before_imports, extra_files=()):
         wt = Path(self.root, ".worktrees", ITEM.replace("/", "_"))
@@ -4992,13 +5037,48 @@ exit 129
         git(wt, "commit", "-qm", "change item check", "--", *names)
         return wt
 
+    def test_preland_fails_when_only_the_adr_purpose_lint_fails(self):
+        self.assertEqual(self.preland(0)["status"], "passed")
+        wt = Path(self.root, ".worktrees", ITEM.replace("/", "_"))
+        write(wt / "DECISIONS.md", "## ADR-0001 Fixture\n")
+        git(wt, "commit", "-qm", "remove purpose", "--", "DECISIONS.md")
+        answer = self.preland(1)
+        self.assertEqual(answer["status"], "failed")
+        lines = Path(answer["output"]).read_text().splitlines()
+        self.assertEqual([line for line in lines if line.startswith("$ ") and line.endswith("(exit 1)")],
+                         ["$ harness/adr-purpose (exit 1)"])
+        self.assertIn("adr-purpose: DECISIONS.md: expected exactly one nonempty Purpose line in ADR-0001", lines)
+
+    def test_preland_runs_new_lint_unless_marked_landing_only(self):
+        program = "tools/fixture-lint"
+        wt = self.change_check(
+            "", [(program, "#!/bin/sh\necho 'fixture lint executed'\nexit 1\n")])
+        (wt / program).chmod(0o755)
+        check = wt / "tools/check"
+        original = check.read_text()
+        check.write_text(original.replace("LINT = [", f"LINT = [{program!r}, "))
+        git(wt, "commit", "-qm", "add lint", "--", "tools/check", program)
+        failed = self.preland(1)
+        self.assertEqual(failed["status"], "failed")
+        self.assertIn(f"$ {program} (exit 1)\nlimited bash -c {program}\nfixture lint executed\n",
+                      Path(failed["output"]).read_text())
+        check.write_text(check.read_text().replace("LAND_ONLY_LINTS = (", f"LAND_ONLY_LINTS = ({program!r},"))
+        git(wt, "commit", "-qm", "defer lint", "--", "tools/check")
+        passed = self.preland(0)
+        self.assertEqual(passed["status"], "passed")
+        report = Path(passed["output"]).read_text()
+        self.assertNotIn(program, report)
+        self.assertNotIn("fixture lint executed", report)
+
     def test_preland_imports_new_modules_from_the_item(self):
         self.change_check("from preland_item_module import EXPECTED\nassert EXPECTED == 42",
                           [("harness/preland_item_module.py", "EXPECTED = 42\n")])
         answer = self.preland(0)
         self.assertEqual(answer["status"], "passed")
+        check = load_check()
+        expected = [f"$ {command} (exit 0)" for command in check.LINT if command not in check.LAND_ONLY_LINTS]
         self.assertEqual([line for line in Path(answer["output"]).read_text().splitlines()
-                          if line.startswith("$ ")], [f"$ {command} (exit 0)" for command in (*LINTS, NAME_LINT)])
+                          if line.startswith("$ ")], expected)
 
     def test_preland_imports_new_names_from_existing_item_modules(self):
         wt = Path(self.root, ".worktrees", ITEM.replace("/", "_"))
@@ -5031,7 +5111,7 @@ exit 129
         results = [[command, 0, ""] for command in LINTS]
         answers = [
             {"version": True, "status": "results", "results": results},
-            {"version": 1, "status": "results", "results": results[:2]},
+            {"version": 1, "status": "results", "results": []},
             {"version": 1, "status": "results", "results": [results[0]] * 3},
         ]
         for code in (True, 0.0, float("nan"), float("inf"), float("-inf"), -256, 256):

@@ -797,9 +797,7 @@ class Item(ItemStart):
 
         owned = {role: [] for role in ("spec-author", "probe-author", "implementer")}
         for unit in ordinary:
-            owner = "implementer"
-            if preland_task is None or unit[0] == HOLDOUT_NAMES_LINT:
-                owner = check_owner(*unit) or "implementer"
+            owner = check_owner(*unit) or "implementer"
             owned[owner].append(unit)
         spec, probes, code = owned.values()
         code.extend(public_repairs)
@@ -872,11 +870,8 @@ class Item(ItemStart):
                         f"{output}\n{REPEAT if state == 'warn' else ''}")
                 if state == "stuck":
                     self.stuck(f"pre-landing lints repeated three times in a row: {output}", failure=task)
-                if any(unit[0] == HOLDOUT_NAMES_LINT for unit in signature):
-                    origin = dict(item=sorted(signature), main=[], varying=[])
-                    return self.repair_landing(output, origin, {}, preland_task=task.rstrip())
-                self.last_judge = task
-                return task, []
+                origin = dict(item=sorted(signature), main=[], varying=[])
+                return self.repair_landing(output, origin, {}, preland_task=task.rstrip())
             if land["status"] == "passed":
                 # Pre-landing lints may have rebased the branch.
                 if repair := self.check_codex_sessions():

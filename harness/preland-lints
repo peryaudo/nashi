@@ -11,7 +11,7 @@ import sys
 import tempfile
 
 sys.dont_write_bytecode = True
-from check_details import HOLDOUT_NAMES_LINT, public_output
+from check_details import PRELAND_COMPLETE, PRELAND_REPORT, failed_output, public_output
 from check_worker import Unavailable, regular, worker
 from holdout_names import HoldoutNames
 
@@ -60,26 +60,22 @@ def main(item, mode):
     if build.is_symlink() or not build.is_dir():
         raise ValueError(f"invalid build directory: {build}")
     regular("tools/check")
-    status, results = worker(wt, "preland")
+    status, results = worker(wt, "preland-quick")
     held = HoldoutNames(wt)
     if status == "error":
         return report(2, "error", reason=public_output("tools/check", results, held, preland=True).strip()
                       or "invalid pre-landing lint configuration")
     if status == "load-error":
         results = [("tools/check", 1, results)]
-    else:
-        # Keep the checkout worker's three-command protocol compatible with
-        # flows already running when the root checkout changes.
-        if any(command.split()[0] == HOLDOUT_NAMES_LINT for command, _, _ in results):
-            raise ValueError("duplicate holdout name lint in tools/check")
-        checked = subprocess.run([regular(HOLDOUT_NAMES_LINT)], stdin=subprocess.DEVNULL,
-                                 stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, errors="replace",
-                                 env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1"))
-        results.append((HOLDOUT_NAMES_LINT, checked.returncode, checked.stdout))
     with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=build, prefix="preland-",
                                      suffix=".out", delete=False) as out:
+        print(PRELAND_REPORT, file=out)
         for command, code, text in results:
-            print(f"$ {held.safe(command)} (exit {code})\n{public_output(command, text, held, preland=True)}", file=out)
+            body = failed_output(command, text, held) if code else public_output(command, text, held)
+            body = "\n".join(" " + line if line.startswith(PRELAND_COMPLETE) else line
+                             for line in body.split("\n"))
+            print(f"$ {held.safe(command)} (exit {code})\n{body}", file=out)
+        print(f"{PRELAND_COMPLETE} ({len(results)} commands)", file=out)
     errors = [f"{held.safe(command)} (exit {code})" for command, code, _ in results if code not in (0, 1)]
     if errors:
         return report(2, "error", output=out.name, reason="could not run " + ", ".join(errors))

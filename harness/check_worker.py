@@ -35,15 +35,29 @@ def regular(name):
     return str(path)
 
 
-def preland(check):
-    commands = check.get("PRELAND_LINTS", ())
-    if len(commands) != 3 or any(check.get("LINT", ()).count(c) != 1 for c in commands):
-        raise ValueError("missing or duplicate pre-landing lint in tools/check")
-    programs = [shlex.split(command) for command in commands]
-    if any(not args or not re.fullmatch(r"(?:tools|harness)/[\w.+-]+", args[0]) for args in programs):
-        raise ValueError("invalid lint program in tools/check")
-    if len({regular(args[0]) for args in programs}) != 3:
-        raise ValueError("invalid or duplicate lint program in tools/check")
+def preland(check, quick):
+    commands = check["LINT"]
+    selected = check["LAND_ONLY_LINTS"] if quick else check["PRELAND_LINTS"]
+    for entries in (commands, selected):
+        if not isinstance(entries, (list, tuple)) or any(
+                not isinstance(command, str) or not command.strip()
+                or command != command.strip() or len(command.splitlines()) != 1 or "\0" in command
+                for command in entries) or len(entries) != len(set(entries)):
+            raise ValueError("invalid or duplicate lint command in tools/check")
+    if not set(selected).issubset(commands):
+        raise ValueError("lint selection contains a command absent from LINT")
+    commands = [command for command in commands if command not in selected] if quick else selected
+    if not commands or (not quick and len(commands) != 3):
+        raise ValueError("invalid number of pre-landing lint commands")
+    for command in commands:
+        args = shlex.split(command)
+        if not args:
+            raise ValueError("missing lint program in tools/check")
+        local_script = re.fullmatch(r"(?:tools|harness)/[\w.+-]+", args[0])
+        if local_script:
+            regular(args[0])
+        elif not quick:
+            raise ValueError("invalid legacy lint program in tools/check")
     regular("harness/limited")
     results = check["phase"]("lint", commands, {})
     if [command for command, _, _ in results] != list(commands):
@@ -129,7 +143,7 @@ def read_answer(answer, mode, commands):
         raise ValueError("invalid answer version")
     if set(answer) == {"version", "status", "reason"}:
         status, reason = answer["status"], answer["reason"]
-        valid = ("error", "load-error") if mode == "preland" else ("error", "load-error", "unknown-command")
+        valid = ("error", "load-error") if mode in ("preland", "preland-quick") else ("error", "load-error", "unknown-command")
         if status in valid and isinstance(reason, str) and reason.strip() and "\0" not in reason:
             return status, reason
     elif set(answer) == {"version", "status", "results"} and answer["status"] == "results":
@@ -141,8 +155,13 @@ def read_answer(answer, mode, commands):
                 and type(row[1]) is int and -255 <= row[1] <= 255
                 and isinstance(row[2], str) and "\0" not in row[2] for row in results):
             names = [row[0] for row in results]
-            if len(names) == len(set(names)) and (
-                    len(names) == 3 if mode == "preland" else names == list(commands)):
+            if mode == "preland":
+                matching = len(names) == 3
+            elif mode == "preland-quick":
+                matching = bool(names)
+            else:
+                matching = names == list(commands)
+            if matching and len(names) == len(set(names)):
                 return "results", results
     raise ValueError("invalid answer fields")
 
@@ -154,8 +173,13 @@ def worker(tree, mode, commands=None):
     env = checkout_env(tree)
     env.pop("PYTHONPATH", None)
     env.pop("PYTHONHOME", None)
+    argv = [sys.executable, "-I", "-S", "-B", script, mode]
+    if mode == "preland-quick":
+        env["PYTHONDONTWRITEBYTECODE"] = "1"
+        argv = ["bash", "-c", '. "$1" && shift && exec "$@"', "preland-quick",
+                regular(tree / "harness/env.sh"), *argv]
     try:
-        done = subprocess.run([sys.executable, "-I", "-S", "-B", script, mode], cwd=tree, env=env,
+        done = subprocess.run(argv, cwd=tree, env=env,
                               input=json.dumps(commands), capture_output=True, text=True, encoding="utf-8")
     except UnicodeError as error:
         raise Unavailable("non-UTF-8 check worker output") from error
@@ -182,10 +206,10 @@ def run(mode, commands):
             check = runpy.run_path(path)
         except (Exception, SystemExit):
             return {"status": "load-error", "reason": load_output.getvalue() + traceback.format_exc()}
-    if mode == "preland":
+    if mode in ("preland", "preland-quick"):
         if commands is not None:
             raise ValueError("invalid pre-landing lint request")
-        return {"status": "results", "results": preland(check)}
+        return {"status": "results", "results": preland(check, quick=mode == "preland-quick")}
     if (not isinstance(commands, dict) or not commands
             or any(not name or not isinstance(lines, list) or any(not isinstance(line, str) for line in lines)
                    for name, lines in commands.items())):
@@ -197,7 +221,7 @@ def run(mode, commands):
 if __name__ == "__main__":
     try:
         mode, = sys.argv[1:]
-        if mode not in ("preland", "item", "main"):
+        if mode not in ("preland", "preland-quick", "item", "main"):
             raise ValueError("invalid check worker mode")
         answer = run(mode, json.load(sys.stdin, object_pairs_hook=unique_fields))
     except UnknownCommand as error:

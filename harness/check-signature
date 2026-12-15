@@ -10,7 +10,7 @@ import sys
 
 # The flow runs the root checkout's script from a separate item worktree.
 sys.dont_write_bytecode = True
-from check_details import CUT, HOLDOUT_NAMES_LINT, details
+from check_details import CUT, HOLDOUT_NAMES_LINT, PRELAND_COMPLETE, PRELAND_REPORT, details
 from holdout_names import HoldoutNames, fail
 
 
@@ -35,7 +35,11 @@ def failures(lines):
     failed = {}
     seen = set()
     command = None
-    lint = lines[0].startswith("$ ") and " (exit " in lines[0]
+    quick_report = lines[0] == PRELAND_REPORT
+    if quick_report:
+        lines = lines[1:]
+    lint = quick_report or (lines[0].startswith("$ ") and " (exit " in lines[0])
+    complete = False
     for index, line in enumerate(lines):
         if line.startswith("$ "):
             if lint:
@@ -69,14 +73,18 @@ def failures(lines):
                 fail("invalid failed command record")
             failed[command] = body
             command = None
-        elif not lint and line.startswith(CUT):
+        elif quick_report and line.startswith(PRELAND_COMPLETE):
+            if line != f"{PRELAND_COMPLETE} ({len(seen)} commands)" or any(lines[index + 1:]):
+                fail("invalid lint report completion")
+            complete = True
+        elif (quick_report or not lint) and line.startswith(CUT):
             continue
         elif command:
             body.append(line)
     else:
         load_error = seen == {"tools/check"} and "tools/check" in failed
         quick_lints = seen - {HOLDOUT_NAMES_LINT}
-        if not lint or (len(quick_lints) != 3 and not load_error):
+        if not lint or (quick_report and not complete) or (not quick_report and len(quick_lints) != 3 and not load_error):
             fail("incomplete judge report")
     if not failed:
         fail("no failed commands")
@@ -98,8 +106,10 @@ def failure_units(records, preland, held):
 
 
 def signature(path):
-    records, preland = failures(read_output(path))
-    return sorted(failure_units(records, preland, HoldoutNames(os.getcwd())))
+    lines = read_output(path)
+    records, preland = failures(lines)
+    legacy_preland = preland and lines[0] != PRELAND_REPORT
+    return sorted(failure_units(records, legacy_preland, HoldoutNames(os.getcwd())))
 
 
 if __name__ == "__main__":

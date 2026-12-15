@@ -5,8 +5,9 @@ Before each landing, `harness/flows/fix.py` runs `harness/preland-lints <id>`
 from the root checkout. The command requires a clean worktree before it
 rebases the item branch onto main. The rebased worktree runs its own
 `tools/check` command list and lint runner in a separate Python process.
-The driver also runs the rebased worktree's `harness/holdout-names-check`
-against that worktree and appends its result to the lint report.
+The worker runs every command in `LINT` except the commands explicitly
+listed in `LAND_ONLY_LINTS`. It uses the checkout environment sourced by
+`make check`. The full check still runs all of `LINT`.
 
 Start uses `harness/preland-lints --rebase-only <id>` from the root checkout for
 kept branches that lack main's tip, and for retries after repair. This mode
@@ -38,6 +39,9 @@ reason and, when available, the output path.
 
 `output` is the absolute path of a fresh file under the item's `.build/`.
 It records each command, exit status and combined standard output and error.
+The report starts with `preland-lints: report version 2` and ends with
+`preland-lints: complete (N commands)`, where N matches the number of rows.
+Failed rows use the same diagnostic formatting and redaction as `make check`.
 If loading the item’s `tools/check` raises an exception or calls `sys.exit`,
 the report instead contains one `$ tools/check (exit 1)` block with the
 load diagnostic. The root judge redacts holdout names in both kinds of report.
@@ -45,8 +49,8 @@ The runner keeps a copy with the step. An absent or invalid result stops the
 item as stuck. The two item flows exercise this contract in
 `harness/tests/test_dispatch.py`.
 
-For `failed`, send holdout-name collisions through the
-[same owner rules as landing](land-result.md).
+For `failed`, use the [same owner rules as landing](land-result.md)
+for every lint diagnostic.
 An own-area collision goes to the probe author with the sealed report,
 followed by Oracle. Other collision diagnostics go to the file's owner.
 When an own-area repair resolves the only diagnostic, the flow retries
@@ -70,9 +74,10 @@ initialization or bytecode writes. Its checkout search path contains only its
 own `harness/` and `tools/`, in that order, plus Python’s standard library.
 The worker and its subprocesses do not inherit `PYTHONPATH` or `PYTHONHOME`.
 
-The worker takes one mode argument. For `preland` it reads JSON `null`
-on stdin. For `item` and `main` replay it reads a JSON object mapping each
-command in report order to its diagnostic lines. The worker validates replay
+The worker takes one mode argument. For `preland-quick` it reads JSON
+`null` on stdin. In-flight root drivers may still request `preland` with
+the same input for the original three commands. For `item` and `main` replay
+it reads a JSON object mapping each command in report order to its diagnostic lines. The worker validates replay
 commands before executing any of them. It writes one UTF-8 JSON object on
 one stdout line and exits 0 with empty stderr for each defined answer.
 Replay uses the target checkout's [flaky test list](check-signature.md#flaky-test-list).
@@ -80,7 +85,7 @@ A quarantined replay returns a successful row with empty output for that command
 
 | `status` | Fields besides integer `version: 1` and `status` |
 | --- | --- |
-| `results` | `results` is an array of `[command, exit status, combined output]` rows. Pre-landing returns exactly the three distinct commands in `PRELAND_LINTS`, in order. Replay returns exactly the requested commands in order. |
+| `results` | `results` is an array of `[command, exit status, combined output]` rows. `preland-quick` returns the distinct quick commands in `LINT` order. Legacy `preland` returns the three distinct commands in `PRELAND_LINTS`, in order. Replay returns exactly the requested commands in order. |
 | `load-error` | `reason` is the diagnostic from loading `tools/check`. No lint or replay command was run. |
 | `error` | `reason` describes a configuration or execution error in the worker. |
 | `unknown-command` | Replay only. `reason` identifies a rejected command report. |

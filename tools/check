@@ -28,7 +28,7 @@ import time
 WT = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.join(WT, "harness"))
-from check_details import CUT, details, public_output
+from check_details import failed_output
 from holdout_names import HoldoutNames
 import flaky_tests
 
@@ -40,11 +40,20 @@ SUITES = "conformance/ProbeKit/check-suites " + " ".join(TEST_SUITES)
 API_USAGE = "tools/api-usage/run --check docs/api-usage.md"
 PYTHON_CHECK = """python3 -B -c 'import sys; compile(open(sys.argv[1]).read(), sys.argv[1], "exec")' """
 BASH_CHECK = "bash -n "
-# The checkout-local worker uses these commands and phase() for harness/preland-lints.
+# Keep the original selection for root checkouts using the legacy preland worker mode.
 INTEGRITY, LICENSE, SIMILARITY = PRELAND_LINTS = ("tools/lint-integrity", "tools/license-check", "tools/thirdparty-similarity")
 LINT = ["harness/adr-purpose", "tools/claudemd-check", INTEGRITY, LICENSE, "tools/hook-test", "tools/gen-registry --check",
         "tools/conform --target-areas", "tools/api-docs-check --check", "tools/conform --goldens", "tools/clone-apps --check", "tools/readme-check",
         "harness/holdout-names-check", SIMILARITY]
+# Preland runs all of LINT except these entries. Wall seconds measured one at a
+# time through phase(): adr-purpose 0.1, claudemd-check <0.1,
+# gen-registry 3.9, target-areas 0.6, api-docs-check 0.1, goldens 4.7,
+# clone-apps 0.1, readme-check 0.1, holdout-names-check 0.3, similarity 0.2.
+LAND_ONLY_LINTS = (
+    INTEGRITY,          # 9.3 s with a warm build; builds swift-decls before scanning.
+    LICENSE,            # 29.7 s to scan tracked files.
+    "tools/hook-test",  # 129.4 s to run the hook subprocess cases.
+)
 # The self-tests of the tools and judges, run when a path of TOOL_PATHS changed.
 TOOL_PATHS = re.compile(r"(tools/|harness/|\.claude/|Makefile|conformance/ProbeKit/|oracle/|fuzz/)")
 # What the unit tests of the package (Package.swift) build or read: its targets, the sources the
@@ -130,23 +139,6 @@ def phase(name, commands, phases):
     phases[name + "_s"] = round(time.monotonic() - began, 1)
     phases[name + "_cpu"] = round(100.0 * (1 - (idle2 - idle) / max(1, total2 - total)), 1)
     return results
-
-
-def failed_output(command, text, held):
-    """Keep complete failure lines before the tail (harness/check-signature.md, version 1)."""
-    text = public_output(command, text, held).rstrip("\n")
-    cut = len(text) - 20000
-    if cut <= 0:
-        return text
-
-    start = text.rfind("\n", 0, cut) + 1
-    prefix = "".join(line + "\n" for line in text[:start].split("\n") if details(command, [line], False))
-    # Never split a failure or let a fragment look like a new diagnostic.
-    end = text.find("\n", cut)
-    boundary = text[start:end if end >= 0 else None]
-    if start == cut or details(command, [boundary], False):
-        return prefix + CUT + "\n" + text[start:]
-    return prefix + CUT + " " + text[cut:]
 
 
 def main():
