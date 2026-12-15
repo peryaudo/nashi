@@ -1117,7 +1117,7 @@ def check_bash(event, role):
         (True, PROBE_PATH if is_implementer(role) else None, "implementers must not change probes; fix the implementation (PROMPT.md §2.3 item 3)."),
         (True, None if role in PRIVILEGED_ROLES else RULES_PROTECTED, RULES_MESSAGE),
         (True, None if role in PRIVILEGED_ROLES else HARNESS_PROTECTED, HARNESS_MESSAGE),
-        (True, None if role in PRIVILEGED_ROLES else BACKLOG_PATH, BACKLOG_MESSAGE),
+        (True, None if role in PRIVILEGED_ROLES or role == PLANNER else BACKLOG_PATH, BACKLOG_MESSAGE),
     ]
     scope_cwds = {(): cwd}
     for words, scope, executable, piped in commands:
