@@ -17,6 +17,8 @@ META = {
     'phases': [{ 'title': 'Start' }, { 'title': 'Spec and probes' }, { 'title': 'Oracle' }, { 'title': 'Work' }, { 'title': 'Review' }, { 'title': 'Land' }],
 }
 
+HOLDOUT_NAMES_LINT = "harness/holdout-names-check"
+
 HOLDOUT_AUTHOR_WORK = {
     **HANDOFF_WORK,
     "properties": {
@@ -745,7 +747,7 @@ class Item(ItemStart):
             return False
         command, detail = unit
         path, separator, areas = detail.rpartition(": ")
-        if command != "harness/holdout-names-check" or not separator or areas != self.item:
+        if command != HOLDOUT_NAMES_LINT or not separator or areas != self.item:
             return False
         module, _ = self.item.split("/")
         return path in (f"docs/spec/{self.item}.md", f"api-docs/{module}.json") or path.startswith((
@@ -756,7 +758,7 @@ class Item(ItemStart):
         if any(tuple(unit) in self.answered_checks for unit in units):
             self.stuck(f"holdout name collision returned after the probe author answered in {self.item}")
         report = self.steps.landing_name_report(self.wt)
-        task = (f"The landing failed harness/holdout-names-check in {self.item}. Read the judge output "
+        task = (f"The lint {HOLDOUT_NAMES_LINT} failed in {self.item}. Read the judge output "
                 f"at {output} and the sealed lint report at {report} in the item worktree. "
                 "Promote the colliding holdout probes for these diagnostics and commit their replacements "
                 "as required by your role. Describe the repair by area and return the item's area in areas.\n"
@@ -770,8 +772,10 @@ class Item(ItemStart):
         self.require_goldens(self.check_goldens())
         self.completed("Oracle")
 
-    def repair_landing(self, output, origin, reports, *, replay=False):
+    def repair_landing(self, output, origin, reports, *, replay=False, preland_task=None):
         def prompt(units):
+            if preland_task is not None:
+                return preland_task + "\n" + compact(units)
             return self.landing_repair_prompt(output, origin, units, replay=replay)
 
         holdouts = {}
@@ -787,13 +791,15 @@ class Item(ItemStart):
             else:
                 ordinary.append(unit)
         repeated = [unit for unit in ordinary if tuple(unit) in self.answered_checks]
-        if repeated and not replay:
+        if repeated and not replay and preland_task is None:
             self.stuck("check-failed: item failure returned after its owner answered",
                        failure=prompt(repeated))
 
         owned = {role: [] for role in ("spec-author", "probe-author", "implementer")}
         for unit in ordinary:
-            owner = check_owner(*unit) or "implementer"
+            owner = "implementer"
+            if preland_task is None or unit[0] == HOLDOUT_NAMES_LINT:
+                owner = check_owner(*unit) or "implementer"
             owned[owner].append(unit)
         spec, probes, code = owned.values()
         code.extend(public_repairs)
@@ -831,7 +837,8 @@ class Item(ItemStart):
             task = self.probes(probe_tasks + findings, task, given=given, landing=True,
                                earlier=earlier, refresh=[self.item] if area_flow and spec else (),
                                holdouts=holdouts)
-        self.answered_checks.update(map(tuple, ordinary))
+        if preland_task is None:
+            self.answered_checks.update(map(tuple, ordinary))
         for _, probes in holdouts.values():
             self.answered_holdouts.update(probes)
         return task, []
@@ -854,11 +861,20 @@ class Item(ItemStart):
                 signature = self.judge_failure(output)
                 if not signature:
                     self.defect(f"harness/check-signature gave no valid result for {output}")
+                collisions = [unit for unit in sorted(signature) if self.owns_name_collision(unit)]
+                if collisions:
+                    self.repair_name_collisions(output, collisions)
+                    signature.difference_update(map(tuple, collisions))
+                    if not signature:
+                        continue
                 state = self.lints.record(signature)
                 task = ("Lints failed before landing. Read the output below, fix the cause in the item worktree and commit.\n"
                         f"{output}\n{REPEAT if state == 'warn' else ''}")
                 if state == "stuck":
                     self.stuck(f"pre-landing lints repeated three times in a row: {output}", failure=task)
+                if any(unit[0] == HOLDOUT_NAMES_LINT for unit in signature):
+                    origin = dict(item=sorted(signature), main=[], varying=[])
+                    return self.repair_landing(output, origin, {}, preland_task=task.rstrip())
                 self.last_judge = task
                 return task, []
             if land["status"] == "passed":

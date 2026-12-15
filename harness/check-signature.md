@@ -26,9 +26,11 @@ before naming units in a repair prompt or planner result.
   Its final `make check: FAILED: ` list must match those commands in
   order, separated by `; `. Successful output outside these blocks
   contributes no units.
-- `harness/preland-lints` prints three `$ <command> (exit <code>)`
-  headers, each followed by that command's output. Only exit 1
-  contributes units. All other commands must have exited 0. When loading
+- `harness/preland-lints` prints `$ <command> (exit <code>)` headers
+  for the three checkout-worker lints and `harness/holdout-names-check`.
+  Each header precedes that command's output. Earlier reports contain
+  only the three checkout-worker commands. Only exit 1 contributes
+  units. All other commands must have exited 0. When loading
   the item’s check fails, the report has a single `$ tools/check (exit 1)`
   header followed by the load diagnostic instead.
 

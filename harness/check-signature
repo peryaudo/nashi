@@ -10,7 +10,7 @@ import sys
 
 # The flow runs the root checkout's script from a separate item worktree.
 sys.dont_write_bytecode = True
-from check_details import CUT, details
+from check_details import CUT, HOLDOUT_NAMES_LINT, details
 from holdout_names import HoldoutNames, fail
 
 
@@ -75,7 +75,8 @@ def failures(lines):
             body.append(line)
     else:
         load_error = seen == {"tools/check"} and "tools/check" in failed
-        if not lint or (len(seen) != 3 and not load_error):
+        quick_lints = seen - {HOLDOUT_NAMES_LINT}
+        if not lint or (len(quick_lints) != 3 and not load_error):
             fail("incomplete judge report")
     if not failed:
         fail("no failed commands")

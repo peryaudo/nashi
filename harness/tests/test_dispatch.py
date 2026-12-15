@@ -41,9 +41,10 @@ COPIED = ["tools/dispatch", "harness/dispatch_watch.py", "harness/dispatch_journ
           "harness/check-signature", "harness/check_details.py",
           "harness/flaky_tests.py", "harness/flaky_observations.py", "harness/flaky", "harness/flaky-tests.txt",
           "tools/comparator/judge.py", "tools/comparator/compare.py", "tools/comparator/probe-repairs.py",
-          "harness/failure-origin", "harness/holdout_names.py", "harness/long_run_client.py",
+          "harness/failure-origin", "harness/holdout-names-check", "harness/holdout_names.py", "harness/long_run_client.py",
           "harness/preland-lints", "harness/rebase_owners.py", "harness/flows/area.py", "harness/flows/fix.py", "harness/flows/nightly.py", ".claude/hooks/pretool.py", ".claude/hooks/codex.py"]
 LINTS = ("tools/lint-integrity", "tools/license-check", "tools/thirdparty-similarity")
+NAME_LINT = "harness/holdout-names-check"
 ITEM = "Foundation/Demo"
 # The path of a file in the holdout that does not exist, put together here so that this file names none.
 HELD = "/".join(["conformance", "holdout", "Demo", "Zed", "zz_none.swift"])
@@ -368,7 +369,7 @@ class Scratch(ScratchDirectory):
         write(os.path.join(self.root, "conformance/probes/Foundation/Demo/p.swift"), "// probe\n")
         write(Path(self.root, "conformance/holdout/.keep"), "")
         write(os.path.join(self.root, "BACKLOG.md"), "# Backlog\n\n%s\n" % LINE)
-        write(os.path.join(self.root, ".gitignore"), ".build/\nharness/state/\n.worktrees/\nscenario.json\n")
+        write(os.path.join(self.root, ".gitignore"), ".build/\nharness/state/\n.worktrees/\nscenario.json\n/conformance/holdout/.holdout-names-*.txt\n")
         git(self.root, "add", "-A")
         git(self.root, "commit", "-q", "-m", "first")
         self.scenario({})
@@ -3824,7 +3825,10 @@ fi
         write(build, "#!/bin/sh\nexit 0\n", 0o755)
         tool = Path(self.root, program)
         tool.parent.mkdir(parents=True, exist_ok=True)
-        write(tool, "#!/bin/sh\n"
+        # Replay sources harness/env.sh. The quick lint runs before any
+        # scripted landing failure and should pass in these replay fixtures.
+        replay_only = 'case "$PATH" in "$PWD/test-bin:"*) ;; *) exit 0;; esac\n' if program == NAME_LINT else ""
+        write(tool, "#!/bin/sh\n" + replay_only +
               "git symbolic-ref -q HEAD >/dev/null\n"
               "case $? in 0) ;; 1) exit 0;; *) exit 2;; esac\n"
               + "".join(f"printf '%s\\n' {shlex.quote(line)}\n" for line in diagnostics)
@@ -4512,6 +4516,56 @@ exit 2
 class AreaConflictTest(FixConflictTest):
     kind = "area"
 
+    def test_preland_own_collision_goes_to_sealed_author_before_landing(self):
+        private = Path("conformance/holdout", ITEM, Path(HELD).name)
+        name = Path(HELD).stem
+        source = "Sources/Foundation/Demo.swift"
+        write(Path(self.root, private), "// private fixture\n")
+        git(self.root, "add", "--", str(private))
+        git(self.root, "commit", "-qm", "set up private collision fixture", "--", str(private))
+        self.scenario({
+            "implementer": {"write": source, "contents": "// " + name + "\n"},
+            "probe-author": {"turns": [dict(areas=[ITEM]), dict(areas=[ITEM], summary=name),
+                                       dict(areas=[ITEM], addPublic=name)]},
+        })
+
+        result = self.run_item([])
+        self.assertEqual(result["status"], "landed", result)
+        self.assert_route(self.clean[:-1] + ["Spec and probes", "probe-author", "probe-author"]
+                          + self.oracle + self.land)
+        report = "conformance/holdout/.holdout-names-change.txt"
+        *earlier, first, second = self.calls()
+        for call in (first, second):
+            self.assertIn(report, call["task"])
+            self.assertIn(f"{source}: {ITEM}", call["task"])
+        self.assertIn("the probe author's answer names a holdout probe", second["task"])
+        for call in earlier:
+            self.assertNotIn(report, call["task"])
+        self.assert_holdout_privacy(name, result)
+
+    def test_preland_other_area_collision_goes_to_the_memos_owner(self):
+        name = Path(HELD).stem
+        memo = f"docs/spec/{ITEM}.md"
+        write(Path(self.root, HELD), "// private fixture\n")
+        write(Path(self.root, memo), "original memo\n")
+        git(self.root, "add", "--", HELD, memo)
+        git(self.root, "commit", "-qm", "set up other area collision fixture", "--", HELD, memo)
+        self.scenario({
+            "implementer": {"turns": [dict(write=memo, contents=name + "\n"), {}]},
+            "spec-author": {"turns": [{}, dict(align=memo)]},
+            "probe-author": {"areas": [ITEM]},
+        })
+
+        result = self.run_item([])
+        self.assertEqual(result["status"], "landed", result)
+        self.assert_route(self.clean[:-1] + ["Spec and probes", "spec-author", "probe-author"]
+                          + self.oracle + self.clean)
+        spec = self.calls()[-4]
+        self.assertEqual(spec["role"], "spec-author")
+        self.assertEqual(json.loads(spec["task"].splitlines()[2]),
+                         [[NAME_LINT, f"{memo}: Demo/Zed"]])
+        self.assert_holdout_privacy(name, result)
+
     def test_own_area_name_collision_goes_only_to_sealed_author_then_oracle(self):
         command = "harness/holdout-names-check"
         report = "conformance/holdout/.holdout-names-change.txt"
@@ -4879,6 +4933,35 @@ exit 129
                 self.assertEqual(git(wt, "rev-parse", "HEAD"), before)
         git(wt, "rebase", "--abort")
 
+    def test_preland_holdout_name_lint_reports_only_the_area_and_clears_old_report(self):
+        wt = Path(self.root, ".worktrees", ITEM.replace("/", "_"))
+        private = Path("conformance/holdout", ITEM, Path(HELD).name)
+        write(wt / private, "// private fixture\n")
+        git(wt, "add", "--", str(private))
+        git(wt, "commit", "-qm", "add private fixture", "--", str(private))
+        source = "Sources/demo.txt"
+        write(wt / source, Path(HELD).stem + "\n")
+        git(wt, "commit", "-qm", "add collision fixture", "--", source)
+
+        result = self.preland(1)
+        self.assertEqual(result["status"], "failed")
+        output = Path(result["output"]).read_text()
+        report = "conformance/holdout/.holdout-names-change.txt"
+        self.assertEqual(output.split(f"$ {NAME_LINT} (exit 1)\n")[1].splitlines(), [
+            f"{source}: {ITEM}",
+            "holdout-names-check: 1 of the 1 files the change adds lines to name a holdout probe; "
+            f"which, and where: {report}", "",
+        ])
+        self.assertNotIn(Path(HELD).stem, output)
+        self.assertTrue((wt / report).is_file())
+
+        write(wt / source, "implemented\n")
+        git(wt, "commit", "-qm", "remove collision fixture", "--", source)
+        result = self.preland(0)
+        self.assertEqual(result["status"], "passed")
+        self.assertIn(f"$ {NAME_LINT} (exit 0)", Path(result["output"]).read_text().splitlines())
+        self.assertFalse((wt / report).exists())
+
     def test_preland_runs_the_rebased_check_commands_and_preserves_previous_output(self):
         first = self.preland(0)
         earlier = Path(first["output"]).read_text()
@@ -4915,7 +4998,7 @@ exit 129
         answer = self.preland(0)
         self.assertEqual(answer["status"], "passed")
         self.assertEqual([line for line in Path(answer["output"]).read_text().splitlines()
-                          if line.startswith("$ ")], [f"$ {command} (exit 0)" for command in LINTS])
+                          if line.startswith("$ ")], [f"$ {command} (exit 0)" for command in (*LINTS, NAME_LINT)])
 
     def test_preland_imports_new_names_from_existing_item_modules(self):
         wt = Path(self.root, ".worktrees", ITEM.replace("/", "_"))

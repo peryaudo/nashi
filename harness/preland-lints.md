@@ -5,6 +5,8 @@ Before each landing, `harness/flows/fix.py` runs `harness/preland-lints <id>`
 from the root checkout. The command requires a clean worktree before it
 rebases the item branch onto main. The rebased worktree runs its own
 `tools/check` command list and lint runner in a separate Python process.
+The driver also runs the rebased worktree's `harness/holdout-names-check`
+against that worktree and appends its result to the lint report.
 
 Start uses `harness/preland-lints --rebase-only <id>` from the root checkout for
 kept branches that lack main's tip, and for retries after repair. This mode
@@ -23,7 +25,7 @@ one JSON object on one line. The exit code and `status` must agree.
 | --- | --- | --- |
 | 0 | `clean` | Rebase-only or continuation mode completed. The flow can proceed. |
 | 0 | `passed` | `output` identifies the successful run. Proceed to `harness/land`. |
-| 1 | `failed` | At least one lint exited 1 and the rest exited 0 or 1, or the item’s `tools/check` failed to load. Apply the repeat rule below before sending `output` to a fresh implementer and reviewing the repair. |
+| 1 | `failed` | At least one lint exited 1 and the rest exited 0 or 1, or the item’s `tools/check` failed to load. Apply the routing and repeat rules below before retrying. |
 | 1 | `conflict` | The flow receives `item` and `pending: true` with Git paused and any driver diagnostics from the [landing result](land-result.md). Standalone calls abort and report `item`, `paths` and `protected`. |
 | 1 | `dirty` | Tracked changes or untracked files stopped the command before rebase and linting. Handle `item`, `paths` and `protected` as in [landing result version 1](land-result.md). |
 | 2 | `error` | Report `reason` and, when available, `output`. A lint exit outside 0 and 1 takes precedence over any lint findings. |
@@ -43,7 +45,14 @@ The runner keeps a copy with the step. An absent or invalid result stops the
 item as stuck. The two item flows exercise this contract in
 `harness/tests/test_dispatch.py`.
 
-For `failed`, compare the [failure units](check-signature.md) with
+For `failed`, send holdout-name collisions through the
+[same owner rules as landing](land-result.md).
+An own-area collision goes to the probe author with the sealed report,
+followed by Oracle. Other collision diagnostics go to the file's owner.
+When an own-area repair resolves the only diagnostic, the flow retries
+Land after Oracle.
+
+For remaining failures, compare the [failure units](check-signature.md) with
 earlier lint failures in this run (ADR-0122). A report repeats if every
 unit of the preceding lint failure remains or the set matches any
 earlier lint failure. On the first repeat, tell the implementer

@@ -11,7 +11,7 @@ import sys
 import tempfile
 
 sys.dont_write_bytecode = True
-from check_details import public_output
+from check_details import HOLDOUT_NAMES_LINT, public_output
 from check_worker import Unavailable, regular, worker
 from holdout_names import HoldoutNames
 
@@ -67,6 +67,15 @@ def main(item, mode):
                       or "invalid pre-landing lint configuration")
     if status == "load-error":
         results = [("tools/check", 1, results)]
+    else:
+        # Keep the checkout worker's three-command protocol compatible with
+        # flows already running when the root checkout changes.
+        if any(command.split()[0] == HOLDOUT_NAMES_LINT for command, _, _ in results):
+            raise ValueError("duplicate holdout name lint in tools/check")
+        checked = subprocess.run([regular(HOLDOUT_NAMES_LINT)], stdin=subprocess.DEVNULL,
+                                 stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, errors="replace",
+                                 env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1"))
+        results.append((HOLDOUT_NAMES_LINT, checked.returncode, checked.stdout))
     with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=build, prefix="preland-",
                                      suffix=".out", delete=False) as out:
         for command, code, text in results:
