@@ -357,13 +357,21 @@ bit-encoding probe sources.
   `CoreGraphics/GeometryCTypes` (ADR-0248). The temporary Swift struct retains
   the raw values but cannot supply enum exhaustiveness or default enum reflection.
 
-### Additional observations awaiting oracle answers
+### Intersection beyond the infinite rectangle's numerical bounds
 
 - U16: `rect_intersection_infinite_outside_bounds` and
   `rect_intersection_outside_bounds_infinite` record all result component bits for
   intersection in both receiver orders with the finite rectangle x = 1.6e308,
-  y = 0, width = 1e307 and height = 1. Its x interval is entirely beyond the
-  sentinel's numerical bounds, distinguishing clipping by those bounds from
-  treating infinite as an identity for intersection.
+  y = 0, width = 1e307 and height = 1. Both return canonical null. The
+  simulator uses the sentinel's numerical bounds in this intersection,
+  despite the documentation's description of infinite as without bounds.
+  The existing numerical-edge intersection calculation gives this result.
+
+### Not probed
+
+- U16 and U18: `intersects` and rectangle `contains` with the same finite rectangle
+  beyond the infinite sentinel's numerical bounds, in both receiver orders. The
+  intersection result alone does not decide these predicates. The implementation
+  retains its infinite shortcut for `intersects` and compares edges for `contains`.
 - Holdout coverage in this area also samples the binary operations with alternate infinite and
   NaN-width receiver pairs, non-finite inset distance, edge text and edge mirror structure.
