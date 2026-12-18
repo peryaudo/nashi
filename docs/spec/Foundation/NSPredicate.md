@@ -693,6 +693,9 @@ from the crashing run. Recorder conversion errors are probe errors.
 
 ## Additional oracle results for arithmetic and indexing
 
+- `evaluate_add_mixed_numeric_dictionary` evaluates `quantity + 4 == 11`
+  on dictionary values 6 (Int), 7.0 (Double), and −5 (Int). The results
+  are false, true, and false, respectively.
 - E10. `function_subtract_int64_underflow` records `Int64.max` for
   `Int64.min - 1` and `function_multiply_int64_overflow` records −2 for
   `Int64.max * 2`, both encoded as `q`. With `UInt64.max` and signed 1
