@@ -57031,7 +57031,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/morphology",
-      "area": "Foundation/TypeIndex",
+      "area": "Foundation/Morphology",
       "compileProbe": "Foundation/TypeIndex/compile_Morphology",
       "membersTranscribed": false
     },
@@ -57088,7 +57088,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/morphology/pronoun",
-      "area": "Foundation/TypeIndex",
+      "area": "Foundation/Morphology",
       "compileProbe": "Foundation/TypeIndex/compile_Morphology_Pronoun",
       "membersTranscribed": false
     },

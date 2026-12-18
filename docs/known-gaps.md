@@ -876,3 +876,8 @@ Left open under PROMPT.md §4.4 (a process item is queued only when a judge is w
   `NSRealMemoryAvailable()` are still unestablished because the original oracle compiler
   diagnostics are unavailable. The full Progress member inventory and remaining behavior
   belong to `Foundation/Progress`, as recorded in the TypeIndex memo.
+- `ProgressManager`, `ProgressReporter` and `Subprogress` require iOS 27, above the oracle SDK.
+  Their similarly named TypeIndex probes exercise the older `Progress` class and do not establish
+  declarations for the new types. They retain null compile-probe references until an oracle
+  with the required SDK can compile those names. `tools/api-docs-check --check` still reports
+  these three missing compile-probe references.

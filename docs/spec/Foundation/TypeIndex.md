@@ -8,8 +8,12 @@ class, structure, enumeration, protocol, type alias and global function that the
 pages list and that `api-docs` did not hold before this item. With those entries, any Foundation
 name an app writes can be attributed to an entry. Members are generally not transcribed: each entry of a
 class, structure, enumeration or protocol carries `"membersTranscribed": false`. Seven
-`Progress` members used by this area’s behavior probes are the limited exception. The later item
-that implements a name moves its entry to its own area and transcribes the members there.
+`Progress` members used by this area’s behavior probes are the limited exception. The
+`Morphology` and `Progress` families, including the sampled members, now have their own
+API inventory areas, `Foundation/Morphology` and `Foundation/Progress`. Their public
+TypeIndex probes keep their original paths. The full inventories remain untranscribed,
+so their type entries retain `membersTranscribed: false` until their own areas transcribe
+the complete members.
 
 Its claim about Apple is that each name below is declared, with the kind, declaration,
 availability and deprecation that the name's reference page gives (a compile probe per name tests
@@ -714,7 +718,7 @@ an oracle request of the original compile uses. The existing sources and their g
 ## Progress behavior sampled by this area
 
 The four historical behavior probes named for the iOS 27 types exercise the already indexed
-`Progress` class. These seven documented members are entered in `api-docs` for that class;
+`Progress` class. These seven documented members are entered in `api-docs` under `Foundation/Progress`;
 the class's full member inventory and remaining behavior belong to `Foundation/Progress`.
 Apple's member references, read 2026-12-18, give the following declarations and rules:
 
