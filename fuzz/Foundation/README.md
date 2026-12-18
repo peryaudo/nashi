@@ -12,23 +12,22 @@ discovers the self-check through `check.py`.
 
 | Scope area | Generated operations or reason for omission |
 |---|---|
-| Root class and protocols (`NSObject`, copying, equality, hashing) | The model and observers are `NSObject` subclasses. KVC/KVO dispatch exercises the root class indirectly. There are no direct root-class or protocol operations. |
+| Root class and protocols (`NSObject`, copying, equality, hashing) | The model and observers are `NSObject` subclasses, exercised indirectly by `kvcSet`, `kvcGet`, `observe`, and `unobserve`. Direct root-class and protocol tests are outside the collection, string, and KVC/KVO operation sequences specified by §7.7. |
 | Strings | `stringSet`, `stringAppend`, `stringFind`, `stringUnit` exercise mutable strings, UTF-16 indexing and search. |
-| Collections | `arrayAdd`, `arrayRemove`, `arrayFind`, `arrayGet`, `dictSet`, `dictRemove`, `dictGet` exercise mutable arrays and dictionaries. Other collection types are outside the current operation set. |
-| Numbers | No direct number creation, conversion or arithmetic operations. Counts, indices and observation flags are recorded as numbers. |
-| `NSCoding` and archivers | No encoding, decoding or archive round-trip operations yet. |
+| Collections | `arrayAdd`, `arrayRemove`, `arrayFind`, `arrayGet`, `dictSet`, `dictRemove`, `dictGet` exercise mutable arrays and dictionaries. Other collection types would require extending the case state, which currently holds only a mutable array and dictionary. |
+| Numbers | Direct numeric operations are outside the §7.7 Foundation input scope. The numeric fields in these cases serve as indices, counts and observation flags. |
+| `NSCoding` and archivers | Archive round trips are outside the §7.7 collection, string, and KVC/KVO input scope and would need a separate archive and decoding operation sequence. |
 | KVC/KVO | `kvcSet`, `kvcGet`, `observe`, `unobserve` exercise string-valued properties and synchronous change delivery, including observer order. |
-| Notifications | KVO change delivery is covered by `observe`, `kvcSet`, `unobserve`. There are no `NotificationCenter` registration or posting operations yet. |
+| Notifications | `NotificationCenter` registration and posting are outside the §7.7 Foundation input scope. Coverage would require notification-center state and posting operations. |
 | RunLoop and timers | Omitted because real run-loop scheduling and timer firing depend on timing. No virtual-time operations yet. |
-| Errors | No `NSError` construction, propagation or user-info operations yet. |
-| `NSPredicate` and `NSSortDescriptor` | No predicate evaluation or descriptor-based sorting operations yet. |
-| Bridging | The collection operations bridge Swift strings to `NSString`, and collection and KVC lookups bridge results back. Other bridging types have no dedicated operations. |
-| Value-type Foundation (§6.1) | The existing M1 conformance probes cover types such as `Date`, `URL` and `Data`. There are no dedicated value-type operations in this ObjC-layer fuzzer. |
+| Errors | Error construction and propagation are outside the §7.7 Foundation input scope. The current operations produce collection and string results or KVO changes. |
+| `NSPredicate` and `NSSortDescriptor` | The current collection operations use direct lookup and mutation. Predicate evaluation and descriptor-based sorting would require inputs for predicates, descriptors and their evaluation subjects. |
+| Bridging | The collection operations bridge Swift strings to `NSString`, and collection and KVC lookups bridge results back. Other bridging types would require extending the string-valued case inputs and state. |
+| Value-type Foundation (§6.1) | The existing M1 conformance probes cover types such as `Date`, `URL` and `Data`. Dedicated value-type testing is outside the ObjC-layer operation sequences specified by §7.7. |
 
 Threads and their scheduling, run loops and timer firing, the network, and the current time
 are excluded from generated cases because their real execution is not deterministic. The current
-fuzzer operates synchronously with fresh objects for each case. Deterministic scope areas without
-operations in the table are coverage gaps for future extensions.
+fuzzer operates synchronously with fresh objects for each case. The table identifies deterministic scope areas that would require extending the current fuzzer inputs beyond the §7.7 minimum.
 
 ## Case operations
 
