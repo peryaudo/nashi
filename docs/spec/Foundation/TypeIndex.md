@@ -700,8 +700,31 @@ letters and digits becomes `_`, with none at the ends. Examples:
   `compile_ProgressReporter_previous` records the fraction of a finished `Progress`. Their goldens
   were written by the oracle.
 
-The six names stay without a compile probe (`compileProbe: null`). The original public
-compile sources in commit `7cac2a1999` tried `NSArchiver.self` and `NSUnarchiver.self`
+The six names stay without a compile probe (`compileProbe: null`). For the three iOS 27
+names, the documented declarations in the inventory are `@dynamicMemberLookup final class
+ProgressManager`, `@dynamicMemberLookup final class ProgressReporter`, and `struct Subprogress`.
+The reference pages are <https://developer.apple.com/documentation/foundation/progressmanager>,
+<https://developer.apple.com/documentation/foundation/progressreporter>, and
+<https://developer.apple.com/documentation/foundation/subprogress>. The original public compile
+sources in commit `7cac2a1999` wrote the two class metatypes as `AnyObject.Type` and the struct
+metatype as `Any.Type`. Those uses did not build against the oracle SDK. `oracle/ORACLE_ENV.json`
+pins Xcode 26.3, Swift 6.2.4, and iOS 26.2. These declarations require a released SDK with iOS
+27 support before an oracle can actually compile those uses, with an appropriate availability
+guard for the runtime. A runtime availability guard alone cannot resolve a declaration absent
+from the SDK. A source that conditionally excludes the type reference on the pinned compiler
+would provide no compile observation of the declaration.
+
+`tools/api-docs-check --check` therefore reports three missing compile-probe references.
+Its current-entry predicate in `tools/api-coverage` accepts every nondeprecated entry with a
+non-null iOS availability, including 27.0. The documented availability and null references
+remain accurate. Pointing the entries at the older `Progress` behavior sources would claim
+compile coverage that their goldens do not establish. The landing requires either an oracle SDK
+that can build the actual declarations or a planner-owned decision on future-SDK inventory
+coverage in the check; a repair of TypeIndex's probe sources cannot establish these declarations
+with the pinned SDK.
+
+For the three obsolete names, the original public compile sources in commit `7cac2a1999`
+tried `NSArchiver.self` and `NSUnarchiver.self`
 as `AnyObject.Type`, and inferred a function reference with `let ref = NSRealMemoryAvailable`.
 The documented declaration forms in the inventory are `class NSArchiver`, `class NSUnarchiver`
 and `func NSRealMemoryAvailable() -> Int`, respectively. Their reference pages are
