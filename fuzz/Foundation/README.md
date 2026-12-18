@@ -118,7 +118,8 @@ small finite values, with divisors 0.5, 2, -4 or 8. Exponents, nonfinite values
 and large decimal magnitudes are excluded. The arithmetic calls use
 NSDecimalNumber's own methods. The oracle observations in
 [NumberFormatter](../../docs/spec/Foundation/NumberFormatter.md#decimal-number-arithmetic-extension)
-establish the exclusions for NaN, zero divisors and extreme exponent overflow.
+establish the exclusions for NaN, zero divisors, extreme exponent overflow
+and division underflow.
 The fixed self-check also exercises division with precision loss. The simulator
 trial checks the generated input domain in the oracle.
 

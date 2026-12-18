@@ -1610,11 +1610,12 @@ their operands.
 The probes leave the default arithmetic behavior untouched. The fuzzer
 currently restricts decimal input to bounded base-ten literals and excludes
 a zero divisor. NaN and the extreme exponent cases are outside that input
-domain. The observed precision-loss case returns normally. The underflow
-case also returns, but its magnitude makes it unsuitable for the bounded
-generator. The holdout repeats signed fractional arithmetic,
-same-object arithmetic, and inexact division with other inputs, all covered
-in public probes.
+domain. The observed precision-loss case returns normally. The
+multiplication exponent-underflow case wraps and returns, while division
+can stop on an underflow error. Both kinds of extreme-exponent inputs
+are outside the bounded generator domain. The holdout repeats signed
+fractional arithmetic, same-object arithmetic, and inexact division with
+other inputs, all covered in public probes.
 
 ### Implementation
 
@@ -1628,6 +1629,18 @@ holding the resulting Decimal, preserving its full precision. Loss of precision
 returns the computed result. Overflow and division by zero stop the process as
 observed above. The NaN preparation probe establishes "NaN" as the string and
 decimal representation of notANumber.
+
+The vendored Swift Foundation `Decimal+Math.swift` division routine checks
+the intermediate exponent before compacting the quotient and reports
+underflow below the signed-byte minimum. Nashi stops on this status, matching
+the direct division observations in "Ended the process". Its normalization
+routine reduces the finer-scale mantissa by integer division when the
+coarser-scale mantissa cannot be expanded sufficiently. This discards the
+fractional increment in the four halfway addition cases regardless of the
+rounding-mode argument. Nashi passes plain rounding to the shared routines,
+as the vendored Decimal operators do. The halfway probes agree with that
+normalization rule without establishing the rounding mode in other stages
+of the calculation.
 
 ### Rounding and division boundary observations
 
@@ -1651,7 +1664,14 @@ Source: oracle request 001797637672458-8a9d2e09.
   or discarded fractions.
 - Dividing 1e-90 by 1 returns 1e-90 in both representations and preserves
   both operands. The two smaller receiver cases ended the process, as
-  recorded above. The preparation and rescaled-division probes await
-  oracle results.
+  recorded above. The public goldens
+  `decimalnumber_dividing_exponent_minus_100_prepared` and
+  `decimalnumber_dividing_exponent_minus_91_prepared` confirm the exact
+  receivers 1e-100 and 1e-91 and the argument 1 in both representations.
+  `decimalnumber_dividing_exponent_minus_100_rescaled` (argument 1e-10)
+  and `decimalnumber_dividing_exponent_minus_91_rescaled` (argument 0.1)
+  each return 1e-90 in both representations and preserve both operands.
+  The underflow boundary thus depends on the calculation with both
+  operands, rather than on the receiver exponent alone.
 
 These cases are outside the fuzzer's generated operand domain.
