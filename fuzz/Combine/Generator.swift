@@ -21,7 +21,8 @@
 //   X5  no count of retry below zero: such a retry never runs out (ErrorHandling.md), and a
 //       subject that has failed fails every new subscriber, so the case would not end.
 //   X6  no request of zero that reaches a subscription which does not take one
-//       (fuzz/Combine/README.md, "A demand of zero": the fuzz run of the seeds 0 to 999).
+//       (fuzz/Combine/README.md, "A demand of zero": the fuzz run of the seeds 0 to 999;
+//       Just and Future: docs/spec/Combine/Sink.md and Future.md, "Ended the process").
 //   X7  no collect with a count of zero that is asked for a number of arrays, unless the
 //       operators before it take a request of zero (README.md, the same section).
 //   X8  no flatMap with a count of zero, unless the operators before it take a request of zero
@@ -165,7 +166,9 @@ private enum CombineFuzzGenerator {
         var random = CombineFuzzRandom(seed: seed)
         var ops = validCase(&random)
         let boundary = isBoundary(seed: seed)
-        if boundary {
+        if !ops.contains(where: { kind($0) == "operator" }) {
+            ops = sourceCase(ops, boundary: boundary, &random)
+        } else if boundary {
             // The first mutation always applies; a second one sometimes joins it.
             mutate(&ops, &random)
             if random.chance(40) {
@@ -288,6 +291,48 @@ private enum CombineFuzzGenerator {
         return ops + events
     }
 
+    /// Exercise standalone sources and simple projections without changing the random draws
+    /// for the existing operator chains. Requests of zero are excluded from this family:
+    /// Just and Future terminate on them (Sink.md and Future.md, "Ended the process").
+    static func sourceCase(_ original: [Op], boundary: Bool, _ random: inout CombineFuzzRandom) -> [Op] {
+        let sourceKind = random.pick(["passthrough", "current", "published", "assignPublished", "future",
+                                      "deferred", "just", "empty", "fail", "record", "sequence"])
+        var source: Op = ["op": "source", "kind": sourceKind]
+        switch sourceKind {
+        case "current", "published", "assignPublished", "just":
+            source["value"] = random.between(-3, 9)
+        case "future":
+            switch random.below(3) {
+            case 0: source["value"] = random.between(-3, 9)
+            case 1: source["code"] = random.between(1, 3)
+            default: break
+            }
+        case "record", "sequence", "deferred":
+            source["values"] = values(&random)
+            if sourceKind == "record" && random.chance(50) { source["code"] = random.between(1, 3) }
+        case "empty": source["completeImmediately"] = random.chance(50)
+        case "fail": source["code"] = random.between(1, 3)
+        default: break
+        }
+        let subscriber = random.pick(["recording", "sink", "assign"])
+        var ops = [source, ["op": "subscriber", "kind": subscriber]]
+        if subscriber == "recording", let demand = original.first(where: { kind($0) == "demand" }) {
+            ops.append(demand)
+        }
+        if random.chance(50) {
+            ops.append(["op": "operator", "name": "map", "k": random.between(-3, 5)])
+        }
+        ops += original.filter { isEvent($0) }
+        if boundary {
+            if source["values"] != nil && random.chance(50) {
+                ops[0]["values"] = [Int]()
+            } else {
+                ops.insert(["op": "subscribe"], at: random.between(firstEvent(ops), ops.count))
+            }
+        }
+        return ops
+    }
+
     static func place(_ random: inout CombineFuzzRandom, in events: [Op]) -> Int {
         random.chance(50) ? events.count : random.between(0, events.count)
     }
@@ -303,7 +348,7 @@ private enum CombineFuzzGenerator {
     }
 
     static func isEvent(_ op: Op) -> Bool {
-        !["source", "demand", "operator"].contains(kind(op))
+        !["source", "demand", "subscriber", "operator"].contains(kind(op))
     }
 
     /// Where the events of a case begin: the setup and the operators come first.

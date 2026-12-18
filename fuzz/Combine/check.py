@@ -20,7 +20,9 @@ OPERATORS = (
     "zip", "combineLatest",
 )
 EVENTS = ("subscribe", "send", "finish", "fail", "request", "cancel")
-SETUP = ("source", "demand")
+SETUP = ("source", "demand", "subscriber")
+SOURCES = ("passthrough", "current", "published", "assignPublished", "future", "deferred", "just", "empty", "fail", "record", "sequence")
+SUBSCRIBERS = ("recording", "sink", "assign")
 # The most a count may be in a valid case, and the least, by operator.
 VALID_COUNTS = {"prefix": (1, 3), "dropFirst": (1, 3), "outputAt": (0, 3), "collect": (1, 3), "flatMap": (1, 2), "buffer": (1, 3), "retry": (0, 2)}
 
@@ -103,6 +105,42 @@ FIXED = [
      ["subscription", "> send", "> send", "> send", "> request", "value 1", "value 2"]),
 ]
 
+# Source traces use the public observations in Published.md, Future.md, Sink.md and Sequence.md.
+FIXED += [
+    ("published", [event("source", kind="published", value=1), send(2), CANCEL, send(3)],
+     ["subscription", "value 1", "> send", "willChange 1", "value 2", "property 2", "> cancel", "> send", "willChange 2", "property 3"]),
+    ("assign_published", [event("source", kind="assignPublished", value=1), send(2)],
+     ["subscription", "value 1", "> send", "willChange 1", "value 2", "property 2"]),
+    ("future_pending", [event("source", kind="future"), send(3), send(4)],
+     ["subscription", "> send", "value 3", "finished", "> send"]),
+    ("future_failure", [event("source", kind="future"), event("fail", code=4)],
+     ["subscription", "> fail", "failure 4"]),
+    ("future_resolved", [event("source", kind="future", value=3), SUBSCRIBE],
+     ["> subscribe", "subscription", "value 3", "finished"]),
+    ("deferred", [event("source", kind="deferred", values=[2, 3]), SUBSCRIBE],
+     ["> subscribe", "factory", "subscription", "value 2", "value 3", "finished", "factory calls 1"]),
+    ("deferred_not_attached_until_event", [event("source", kind="deferred", values=[2]), send(4), SUBSCRIBE],
+     ["> send", "> subscribe", "factory", "subscription", "value 2", "finished", "factory calls 1"]),
+    ("just", [event("source", kind="just", value=4), event("demand", initial=0), request(1)],
+     ["subscription", "> request", "value 4", "finished"]),
+    ("empty", [event("source", kind="empty")], ["subscription", "finished"]),
+    ("empty_pending", [event("source", kind="empty", completeImmediately=False), request(1)],
+     ["subscription", "> request"]),
+    ("fail_source", [event("source", kind="fail", code=3)], ["subscription", "failure 3"]),
+    ("record_source", [event("source", kind="record", values=[1, 2], code=3)],
+     ["subscription", "value 1", "value 2", "failure 3"]),
+    ("sequence_source", [event("source", kind="sequence", values=[1, 2]), op("map", k=2)],
+     ["subscription", "value 3", "value 4", "finished"]),
+    ("sink", [event("subscriber", kind="sink"), send(2), FINISH],
+     ["> send", "value 2", "> finish", "finished"]),
+    ("sink_cancel", [event("subscriber", kind="sink"), send(2), CANCEL, send(3), FINISH],
+     ["> send", "value 2", "> cancel", "> send", "> finish"]),
+    ("assign_failure", [event("subscriber", kind="assign"), send(2), event("fail", code=3)],
+     ["> send", "assigned 2", "> fail", "assigned 0"]),
+    ("assign", [event("subscriber", kind="assign"), send(2), CANCEL, send(3)],
+     ["> send", "assigned 2", "> cancel", "> send"]),
+]
+
 # Batches the interpreter must refuse: (what is unknown in it, operations).
 REFUSED = [
     ("operator", [op("noSuchOperator")]),
@@ -111,6 +149,7 @@ REFUSED = [
     ("whenFull", [op("buffer", count=2, prefetch="keepFull", whenFull="noSuchWhenFull")]),
     ("predicate", [op("filter", pred="noSuchPredicate")]),
     ("source", [event("source", kind="noSuchSource")]),
+    ("subscriber", [event("subscriber", kind="noSuchSubscriber")]),
 ]
 
 # What the simulator did with a demand of zero (README.md, "A demand of zero"): the cases of the
@@ -661,12 +700,28 @@ def verify(answers):
     # Count only the fixed range, and distinguish operator names from top-level operations.
     seen_ops = {item["op"] for ops in generated for item in ops}
     seen_operators = {item["name"] for ops in generated for item in ops if item["op"] == "operator"}
-    for expected, seen, label in ((set(SETUP + EVENTS + ("operator",)), seen_ops, "operation"),
+    seen_sources = {item["kind"] for ops in generated for item in ops if item["op"] == "source"}
+    seen_subscribers = {item["kind"] for ops in generated for item in ops if item["op"] == "subscriber"}
+    for expected, seen, label in ((set(SOURCES), seen_sources, "source"),
+                                  (set(SUBSCRIBERS), seen_subscribers, "subscriber"),
+                                  (set(SETUP + EVENTS + ("operator",)), seen_ops, "operation"),
                                   (set(OPERATORS), seen_operators, "operator")):
         for name in sorted(expected - seen):
             problems.append("no case of %d seeds holds %s %s" % (SEEDS, label, name))
         for name in sorted(seen - expected):
             problems.append("the generator made %s %s, which README.md does not list" % (label, name))
+    source_variants = {
+        "pending future": lambda item: item["kind"] == "future" and "value" not in item and "code" not in item,
+        "successful future": lambda item: item["kind"] == "future" and "value" in item,
+        "failed future": lambda item: item["kind"] == "future" and "code" in item,
+        "completing empty": lambda item: item["kind"] == "empty" and item.get("completeImmediately") is True,
+        "pending empty": lambda item: item["kind"] == "empty" and item.get("completeImmediately") is False,
+        "finished record": lambda item: item["kind"] == "record" and "code" not in item,
+        "failed record": lambda item: item["kind"] == "record" and "code" in item,
+    }
+    for description, matches in source_variants.items():
+        if not any(matches(item) for ops in generated for item in ops if item["op"] == "source"):
+            problems.append("no generated source is a " + description)
     if set(outcomes) != set(by_id):
         problems.append("the interpreter gave no outcome for %d generated cases" % len(set(by_id) - set(outcomes)))
 

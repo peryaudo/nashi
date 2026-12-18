@@ -22,7 +22,15 @@ Setup operations, each read once (the first of its kind), wherever they stand:
 
 | `op` | Members | Meaning |
 |---|---|---|
-| `source` | `kind`: `passthrough` or `current`; `value` | the upstream: a `PassthroughSubject`, or a `CurrentValueSubject` with that value. Without it: `passthrough` |
+| `source` | `kind`: `passthrough`, `current`; `value` | a `PassthroughSubject` or a `CurrentValueSubject` with that value. Without it: `passthrough` |
+| `source` | `kind`: `published`, `assignPublished`; `value` | an observable object's `@Published` property, initialized with that value; `send` sets it directly or through a subject bound with `assign(to:)` respectively |
+| `source` | `kind`: `future`; `value`, `code` | a `Future` resolved immediately with the value or failure code, or pending if both are absent; `send` and `fail` resolve its promise |
+| `source` | `kind`: `deferred`, `sequence`; `values` | a sequence publisher, constructed in a `Deferred` factory for `deferred` |
+| `source` | `kind`: `just`; `value` | a `Just` of that value |
+| `source` | `kind`: `empty`; `completeImmediately` (absent: true) | an `Empty` |
+| `source` | `kind`: `fail`; `code` | a `Fail` with the failure code |
+| `source` | `kind`: `record`; `values`, `code` | a `Record` with those outputs and a failure if a code is present, otherwise finished |
+| `subscriber` | `kind`: `recording`, `sink`, `assign` | the demand-controlled subscriber (default), a completion-and-value `sink`, or `assign(to:on:)` to a recording writable property after replacing errors with 0 |
 | `demand` | `initial`, `each` | what the subscriber requests when it gets its subscription (absent: unlimited; 0: nothing) and what it returns from each element (absent: 0) |
 
 Operators, applied in the order they stand in, each `{"op": "operator", "name": ...}`:
@@ -58,7 +66,7 @@ Events, played in order:
 | `cancel` | | calls `cancel()` on it, if it got one |
 
 The interpreter refuses, as `fuzz/minimize/README.md` ("Input") says of an operation it does not
-know, an `op`, an operator `name`, a `pred`, a source `kind`, a `prefetch`, and a `whenFull` that
+know, an `op`, an operator `name`, a `pred`, a source or subscriber `kind`, a `prefetch`, and a `whenFull` that
 is none of those above. One thing is no such refusal: an event whose `to` names a side subject
 that no operator of the chain has is logged and does nothing else. The minimizer leaves operations
 out one by one, the operator that made a side subject among them, and what is left must still be
@@ -66,7 +74,16 @@ a case the interpreter runs.
 
 The record of a case is its log, an array of strings: `> <op>` before each event, and between
 those lines what the subscriber received: `subscription`, `value <element>`, `finished`,
-`failure <code>`.
+`failure <code>`. Sink and assign have no subscription callback in the log; assign logs
+`assigned <element>`. Explicit demand and requests have no effect on sink or assign, and cancel
+cancels the retained cancellable. For published sources, `willChange <old value>` records the
+object's notification and `property <new value>` records the stored value after a send, allowing
+comparison of notification order with the property publisher's delivery. The object observer
+remains attached across the main subscriber's cancellation. Deferred logs `factory` when its closure runs and `factory calls <count>`
+at the end. Main-source sends and completions have no effect on synchronous standalone sources;
+`finish` completes the binding subject for `assignPublished` and has no effect on a pending Future
+or a directly set published property. The minimizer may remove setup fields, so absent values
+mean 0 and absent arrays mean empty.
 
 ## API coverage
 
@@ -74,23 +91,23 @@ The inventory below follows `api-docs/Combine.json` (by area). Type names in the
 are in the `Publishers` namespace unless qualified otherwise. Coverage means the interpreter
 constructs or uses that API in a generated case; it does not imply every overload, initializer,
 property, or conformance is tested. Operators run on `AnyPublisher<Int, CombineFuzzFailure>`;
-only the subscriber's log is compared. The table includes incidental publisher construction
+the subscriber and source observations in the case log are compared. The table includes incidental publisher construction
 inside an operation as well as the operations selectable by the generator.
 
 | Area | Publisher, subject, subscriber or operator | Operations or missing coverage |
 |---|---|---|
 | Protocols | `Publisher`, `Subscriber` | Every case subscribes and receives through the protocols; `demand`, `request`, `cancel`, `subscribe`, `send`, `finish`, `fail` exercise the subscription and callbacks. |
 | Protocols | `AnySubscriber` | The interpreter uses its own recording subscriber without subscriber erasure. |
-| Sink | `Subscribers.Sink`, `sink(receiveCompletion:receiveValue:)`, `sink(receiveValue:)` | The recording subscriber controls demand instead of using a sink. |
-| Sink | `Subscribers.Assign`, `assign(to:on:)` | No object or writable key path in the case format. |
-| Sink | `Just` | `catch` creates a single recovery value. Its specialized `retry` is not called. |
-| Sink | `Empty`, `Fail` | No standalone empty or failing publisher source; finishing or failing a subject tests the subject path. |
+| Sink | `Subscribers.Sink`, `sink(receiveCompletion:receiveValue:)`, `sink(receiveValue:)` | `subscriber: sink` uses the completion-and-value overload; the value-only overload observes `objectWillChange`. |
+| Sink | `Subscribers.Assign`, `assign(to:on:)` | `subscriber: assign` assigns to a writable property and records each assignment. |
+| Sink | `Just` | `source: just` and `catch` create single values. Its specialized `retry` is not called. |
+| Sink | `Empty`, `Fail` | `source: empty` (both completion modes) and `source: fail`. |
 | Subjects | `Subject`, `PassthroughSubject`, `CurrentValueSubject` | `source` (default passthrough or explicit current), `send`, `finish`, `fail`; the combining operators create passthrough side subjects. `send(subscription:)` and the Void `send()` overload are outside the Int event format. |
 | Subjects | `AnyPublisher`, `eraseToAnyPublisher()` | Every source and operator result is erased. `Publisher.subscribe(_:)` with a subscriber is used; its subject overload is not. |
-| Published | `Published.Publisher`, `ObservableObjectPublisher`, `assign(to:)` | No published property or observable object in a case. |
-| Sequence | `Publishers.Sequence`, `Sequence.publisher` | `append`, `prepend` use sequences, `flatMap` constructs a shifted array publisher. No sequence source or specialized sequence operator overloads, except `setFailureType(to:)` in `flatMap`. |
+| Published | `Published.Publisher`, `ObservableObjectPublisher`, `assign(to:)` | `source: published`, `source: assignPublished`; logs notification and property delivery order. |
+| Sequence | `Publishers.Sequence`, `Sequence.publisher` | `append`, `prepend` use sequences, `flatMap` constructs a shifted array publisher. `source: sequence`; no specialized sequence operator overloads, except `setFailureType(to:)` in `flatMap`. |
 | Sequence | `Optional.Publisher`, `Optional.publisher`, `Result.Publisher`, `Result.publisher` | No optional or result source, so their specialized operators are also absent. |
-| Sequence | `Record` | Events are sent live; no recorded publisher source. |
+| Sequence | `Record` | `source: record` with finished or failed recording. |
 | Mapping | `Map`, `map(_:)` (closure) | `map`, `scale`; also array, Boolean and tuple projection in `collect`, `allSatisfy`, `contains`, `zip`, `combineLatest`. |
 | Mapping | `TryMap`, `MapError`, `tryMap(_:)`, `mapError(_:)` | `tryMap` throws a coded error and maps it back to the common failure type. |
 | Mapping | `Scan`, `scan(_:_:)` | `scan`. |
@@ -114,7 +131,7 @@ inside an operation as well as the operations selectable by the generator.
 | Schedulers | `ReceiveOn`, `SubscribeOn` | No scheduler or execution-context operations for `receive(on:options:)` or `subscribe(on:options:)`. |
 | Timing | `Debounce`, `Throttle`, `Delay`, `Timeout`, `MeasureInterval` | No clock, time advance, or scheduler in the case format. |
 | Connectable | `ConnectablePublisher`, `MakeConnectable`, `Multicast`, `Share`, `Autoconnect` | No connect/disconnect event or multiple subscribers; `makeConnectable`, `multicast`, `share`, `autoconnect` are absent. |
-| Future | `Future`, `Deferred` | No promise resolution or deferred publisher factory operation. |
+| Future | `Future`, `Deferred` | `source: future` (pending or resolved, success or failure), `source: deferred` (factory calls logged). |
 | Debugging | `HandleEvents`, `Print`, `Breakpoint` | No `handleEvents`, `print`, `breakpoint`, `breakpointOnError`; upstream requests, diagnostics and debugger effects are outside the recorded log. |
 | Buffering | `Buffer`, `buffer(size:prefetch:whenFull:)` | `buffer` with both prefetch strategies and both drop strategies; no `customError` overflow strategy. |
 | Buffering | `Encode`, `Decode` | No coder or encoded output in the Int pipeline. |
@@ -141,7 +158,14 @@ last of the events made before it half of the time, so sends, requests, a cancel
 the upstream follow them: about a third of the valid cases hold an event after the end of the
 upstream and about a tenth one after a cancel.
 
-A boundary case is a valid one with one or two of these put in: a count of zero; a huge value
+Cases whose original chain has no operators select among the standalone sources and subscriber
+kinds, with an optional map projection. They use the original event sequence, and only the
+recording subscriber gets a demand setup. Their boundary cases use an empty source array or an
+explicit subscribe. These cases generate no requests of zero: `Just` and `Future` terminate on
+that demand (Sink.md and Future.md, "Ended the process"). Other source/chain combinations are
+left to later expansion.
+
+For other chains, a boundary case is a valid one with one or two of these put in: a count of zero; a huge value
 (the greatest and the least `Int`, 2^62, 2^53) sent or as an operand; a huge count; an empty
 array; no initial demand; a second end of the upstream or a second cancel after the first; one
 `subscribe` or two, so that events come before the subscriber is attached and an attachment is
@@ -405,7 +429,7 @@ before the `flatMap` that hands every element on, with the rest as in s83169.
 `check.py` has the generator make the seeds 0 to 999 twice and a range that overlaps them, and
 requires: the same cases both times, a case that depends on its seed alone, exactly one boundary
 case in five, every valid case within the bounds above and every boundary case beyond them, no
-case that breaks an exclusion rule, and every setup operation, operator name and event of the
+case that breaks an exclusion rule, and every setup operation, source and subscriber kind, operator name and event of the
 case-format tables in some case of seeds 0 to 999. It requires what the bounds leave open to be there: a least share of the valid cases with
 an event after a cancel, with one after the end of the upstream (and a send, a request, and the
 other of the two among them), with either as the last event, and with neither; and some case
@@ -420,7 +444,7 @@ the generator make each seed of `FUZZ_RUNS` again and requires that a case a rul
 longer what the seed gives, and that a case which ran to its end and which no rule keeps out
 still is. It has the interpreter
 run the generated cases and a set of fixed cases whose logs are written out, and requires those
-logs; and it requires the interpreter to refuse each of the six things it does not know.
+logs; and it requires the interpreter to refuse each of the seven things it does not know.
 
 ## Not here yet
 

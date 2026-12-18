@@ -38,6 +38,7 @@ private struct CombineFuzzOp: Decodable {
     var to: Int?
     var prefetch: String?
     var whenFull: String?
+    var completeImmediately: Bool?
 }
 
 private struct CombineFuzzCase: Decodable {
@@ -84,6 +85,19 @@ private final class CombineFuzzSubscriber: Subscriber {
         case .failure(let failure): log.append("failure \(failure.code)")
         }
     }
+}
+
+private final class CombineFuzzObject: ObservableObject {
+    @Published var value: Int
+
+    init(_ value: Int) { self.value = value }
+}
+
+private final class CombineFuzzTarget {
+    let record: (Int) -> Void
+    var value = 0 { didSet { record(value) } }
+
+    init(record: @escaping (Int) -> Void) { self.record = record }
 }
 
 private enum CombineFuzzInterpreter {
@@ -262,20 +276,6 @@ private enum CombineFuzzInterpreter {
     static func run(_ item: CombineFuzzCase) -> [String] {
         let source = item.ops.first { $0.op == "source" }
         let demands = item.ops.first { $0.op == "demand" }
-        let passthrough = PassthroughSubject<Int, CombineFuzzFailure>()
-        let current = CurrentValueSubject<Int, CombineFuzzFailure>(source?.value ?? 0)
-        let isCurrent: Bool
-        switch source?.kind ?? "passthrough" {
-        case "passthrough": isCurrent = false
-        case "current": isCurrent = true
-        default: unusable("the source \(source?.kind ?? "")")
-        }
-        var stream: Stream = isCurrent ? current.eraseToAnyPublisher() : passthrough.eraseToAnyPublisher()
-        var sides: [Int: Side] = [:]
-        for op in item.ops where op.op == "operator" {
-            stream = apply(op, to: stream, sides: &sides)
-        }
-
         // An initial demand of 0 requests nothing; an absent one requests everything.
         let initial: Subscribers.Demand?
         if let demands, let count = demands.initial {
@@ -284,11 +284,72 @@ private enum CombineFuzzInterpreter {
             initial = .unlimited
         }
         let subscriber = CombineFuzzSubscriber(initial: initial, each: .max(demands?.each ?? 0))
+        let passthrough = PassthroughSubject<Int, CombineFuzzFailure>()
+        let current = CurrentValueSubject<Int, CombineFuzzFailure>(source?.value ?? 0)
+        let kind = source?.kind ?? "passthrough"
+        let object = CombineFuzzObject(source?.value ?? 0)
+        let assigned = PassthroughSubject<Int, Never>()
+        var promise: Future<Int, CombineFuzzFailure>.Promise?
+        var factoryCalls = 0
+        let streamSource: Stream
+        switch kind {
+        case "passthrough": streamSource = passthrough.eraseToAnyPublisher()
+        case "current": streamSource = current.eraseToAnyPublisher()
+        case "published", "assignPublished":
+            streamSource = object.$value.setFailureType(to: CombineFuzzFailure.self).eraseToAnyPublisher()
+            if kind == "assignPublished" { assigned.assign(to: &object.$value) }
+        case "future":
+            streamSource = Future<Int, CombineFuzzFailure> { resolve in
+                promise = resolve
+                if let value = source?.value { resolve(.success(value)) }
+                else if let code = source?.code { resolve(.failure(CombineFuzzFailure(code: code))) }
+            }.eraseToAnyPublisher()
+        case "deferred":
+            streamSource = Deferred {
+                factoryCalls += 1
+                subscriber.log.append("factory")
+                return (source?.values ?? []).publisher.setFailureType(to: CombineFuzzFailure.self)
+            }.eraseToAnyPublisher()
+        case "just": streamSource = recovered(source?.value ?? 0)
+        case "empty":
+            streamSource = Empty<Int, CombineFuzzFailure>(completeImmediately: source?.completeImmediately ?? true).eraseToAnyPublisher()
+        case "fail":
+            streamSource = Fail<Int, CombineFuzzFailure>(error: CombineFuzzFailure(code: source?.code ?? 0)).eraseToAnyPublisher()
+        case "record":
+            let completion: Subscribers.Completion<CombineFuzzFailure> = source?.code.map { .failure(CombineFuzzFailure(code: $0)) } ?? .finished
+            streamSource = Record(output: source?.values ?? [], completion: completion).eraseToAnyPublisher()
+        case "sequence": streamSource = shifted(source?.values ?? [], by: 0)
+        default: unusable("the source \(kind)")
+        }
+        var stream = streamSource
+        var sides: [Int: Side] = [:]
+        for op in item.ops where op.op == "operator" {
+            stream = apply(op, to: stream, sides: &sides)
+        }
+
+        let subscriberKind = item.ops.first { $0.op == "subscriber" }?.kind ?? "recording"
+        guard ["recording", "sink", "assign"].contains(subscriberKind) else {
+            unusable("the subscriber \(subscriberKind)")
+        }
+        var cancellable: AnyCancellable?
+        let target = CombineFuzzTarget { subscriber.log.append("assigned \($0)") }
+        let willChange: AnyCancellable? = ["published", "assignPublished"].contains(kind)
+            ? object.objectWillChange.sink { [weak object] in
+                if let object { subscriber.log.append("willChange \(object.value)") }
+            } : nil
         var attached = false
         func attach() {
             if !attached {
                 attached = true
-                stream.subscribe(subscriber)
+                switch subscriberKind {
+                case "recording": stream.subscribe(subscriber)
+                case "sink":
+                    cancellable = stream.sink(receiveCompletion: subscriber.receive(completion:), receiveValue: {
+                        _ = subscriber.receive($0)
+                    })
+                default:
+                    cancellable = stream.replaceError(with: 0).assign(to: \.value, on: target)
+                }
             }
         }
         // Without a `subscribe` among the events the subscriber is attached before the first.
@@ -297,7 +358,7 @@ private enum CombineFuzzInterpreter {
         }
         for op in item.ops {
             switch op.op {
-            case "source", "demand", "operator":
+            case "source", "demand", "subscriber", "operator":
                 continue
             case "subscribe", "send", "finish", "fail", "request", "cancel":
                 subscriber.log.append("> " + op.op)
@@ -316,27 +377,44 @@ private enum CombineFuzzInterpreter {
                 let value = op.value ?? 0
                 if let side {
                     side.send(value)
-                } else if isCurrent {
-                    current.send(value)
                 } else {
-                    passthrough.send(value)
+                    switch kind {
+                    case "current": current.send(value)
+                    case "passthrough": passthrough.send(value)
+                    case "published": object.value = value
+                    case "assignPublished": assigned.send(value)
+                    case "future": promise?(.success(value))
+                    default: break
+                    }
+                    if kind == "published" || kind == "assignPublished" {
+                        subscriber.log.append("property \(object.value)")
+                    }
                 }
             case "finish", "fail":
                 let completion: Subscribers.Completion<CombineFuzzFailure> =
                     op.op == "finish" ? .finished : .failure(CombineFuzzFailure(code: op.code ?? 0))
                 if let side {
                     side.send(completion: completion)
-                } else if isCurrent {
-                    current.send(completion: completion)
                 } else {
-                    passthrough.send(completion: completion)
+                    switch kind {
+                    case "current": current.send(completion: completion)
+                    case "passthrough": passthrough.send(completion: completion)
+                    case "assignPublished":
+                        if op.op == "finish" { assigned.send(completion: .finished) }
+                    case "future":
+                        if op.op == "fail" { promise?(.failure(CombineFuzzFailure(code: op.code ?? 0))) }
+                    default: break
+                    }
                 }
             case "request":
                 subscriber.subscription?.request(demand(op.count))
             default:
                 subscriber.subscription?.cancel()
+                cancellable?.cancel()
             }
         }
+        if kind == "deferred" { subscriber.log.append("factory calls \(factoryCalls)") }
+        withExtendedLifetime((willChange, cancellable, object)) {}
         return subscriber.log
     }
 }
