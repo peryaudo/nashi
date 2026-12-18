@@ -777,3 +777,12 @@ and kind while assigning .file twice, then nil twice.
 
 The final target run reported 310/310 public Progress probes passing and
 10/10 regression cases passing. No public Progress probe remains failing.
+
+The oracle golden for the repeated-kind probe reports prior and subsequent kind
+notifications for the nil-to-file and file-to-nil transitions, and empty logs for
+assigning either current value again. A separate probe now asks whether the two
+localized descriptions notify during any of those four assignments. It uses
+file operation and file count entries to distinguish the computed descriptions,
+and records a separate notification log for each observed property and each
+assignment, including its prior flag, old/new values and all three current
+property values. The dependent-description result awaits the oracle.
