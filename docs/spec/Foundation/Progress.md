@@ -349,6 +349,11 @@ progress has a fraction of 1.0 (`compile_ProgressReporter_previous`).
   the signed 64-bit limit, recording fraction bit patterns. The current
   implementation uses that representation's limit as the transition, and
   retains the approximation when combining derived weighted ratios.
+  In particular, compare parent totals Int64.max / 2 and Int64.max / 2 + 2
+  with pending count 2305843009213693951 and a child at 1 of 2.
+  Also combine two children with totals 3037000501 and 3037000503,
+  each approximately half completed and each assigned one of a parent's
+  two units, recording the parent's fraction bit pattern after each update.
 - Count overflow when a finished child is attached to a parent with
   Int64.max completed units. Pending unit credit on resign wraps; child
   completion uses the same addition.
@@ -573,3 +578,6 @@ are build errors in the decimal-negative range probes: their setup calls
 API index entry. The declared `NSDecimalNumber.init(mantissa:exponent:isNegative:)`
 can construct the same decimal without that initializer. The probe author
 needs to confirm this setup on the oracle.
+ The follow-up NSItemProvider judge again reported 234/236 public probes
+passing, with only the two documented payload traps and all 10 regression
+cases passing.
