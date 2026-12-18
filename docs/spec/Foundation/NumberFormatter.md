@@ -1491,8 +1491,8 @@ entries and compile probes use these public method names:
 [subtracting(_:)](https://developer.apple.com/documentation/foundation/nsdecimalnumber/subtracting(_:)),
 [multiplying(by:)](https://developer.apple.com/documentation/foundation/nsdecimalnumber/multiplying(by:)),
 and [dividing(by:)](https://developer.apple.com/documentation/foundation/nsdecimalnumber/dividing(by:)).
-Their declarations await confirmation by the oracle compiler. The earlier
-currency probes already exercise multiplication as input preparation.
+Oracle request 001797636646892-7db36dda compiled all four declarations.
+The earlier currency probes already exercise multiplication as input preparation.
 
 ### Unspecified: confirm with a probe
 
@@ -1507,18 +1507,63 @@ currency probes already exercise multiplication as input preparation.
   argument. Zero as the argument is covered for addition, subtraction and
   multiplication. Division of 1 by 3 tests whether precision loss returns a
   rounded result or ends the process.
-- Each method separately receives notANumber as receiver and as argument.
-  Division by zero, multiplication of 1e127 by itself, and multiplication
-  of 1e-128 by 0.1 each have a separate probe because a default arithmetic
-  error may end the process. Nearby finite cases use the same receiver with
-  an argument of one, recording the same values. These observations are
-  pending oracle confirmation, including which errors, if any, return a
-  decimal result under the process's standing default behavior.
+- Each method was tried separately with notANumber as receiver and as
+  argument. Division by zero and multiplication of 1e127 by itself were
+  also tried separately. See "Ended the process" below.
+
+### Oracle observations
+
+Source: oracle request 001797636646892-7db36dda and the public goldens of
+this extension.
+
+- All 16 generated pairs for each method returned, preserving both
+  operands' stringValue and decimalValue.description.
+- Division of one by three returns
+  `0.33333333333333333333333333333333333333` in both result representations
+  without changing either operand (`decimalnumber_dividing_thirds`).
+- Multiplication of 1e-128 by 0.1 returns 1e127 in both representations,
+  preserving the inputs (`decimalnumber_product_underflow`).
+  Multiplication by one instead returns 1e-128
+  (`decimalnumber_product_small_neighbor`).
+
+### Ended the process
+
+Source: the same oracle request. The default arithmetic behavior was
+left at the process's standing settings throughout.
+
+- Each of adding(_:), subtracting(_:), multiplying(by:) and dividing(by:)
+  on an NSDecimalNumber receiver of notANumber with argument 2, and on
+  an NSDecimalNumber receiver of 2 with argument notANumber, ended the
+  process with NSDecimalNumberOverflowException. Precondition for these
+  calls under the default behavior: both operands must be finite numbers.
+  The eight `decimalnumber_*_nan_receiver` and
+  `decimalnumber_*_nan_argument` probes were discarded. The replacement
+  `decimalnumber_nan_operands_prepared` records both sets of operands one
+  step before the call; `decimalnumber_*_finite_nan_neighbor` calls each
+  method with 1 and 2 in both directions.
+- dividing(by:) on an NSDecimalNumber receiver of 1 with a zero argument
+  ended the process with NSDecimalNumberDivideByZeroException.
+  Precondition: the divisor must be nonzero. The discarded
+  `decimalnumber_division_by_zero` is bounded by
+  `decimalnumber_zero_divisor_prepared` and
+  `decimalnumber_division_nonzero_neighbor` (divisor 1).
+- multiplying(by:) on an NSDecimalNumber receiver constructed from
+  mantissa 1 and exponent 127 with an identically constructed argument
+  ended the process with NSDecimalNumberOverflowException. Precondition:
+  the product's magnitude must lie within the representable upper bound.
+  The discarded `decimalnumber_product_overflow` is bounded by
+  `decimalnumber_overflow_operands_prepared`, the existing
+  `decimalnumber_product_large_neighbor` (argument 1), and
+  `decimalnumber_product_largest_power_neighbor` (argument 1e38, the
+  boundary power of ten inferred from the Decimal constants golden).
+
+The new preparation and neighbor probes await oracle results.
 
 The probes leave the default arithmetic behavior untouched. The fuzzer
 currently restricts decimal input to bounded base-ten literals and excludes
 a zero divisor. NaN and the extreme exponent cases are outside that input
-domain. The oracle will establish whether the precision-loss case also
-requires a restriction. The holdout repeats signed fractional arithmetic,
+domain. The observed precision-loss case returns normally. The underflow
+case also returns, but its magnitude makes it unsuitable for the bounded
+generator. The holdout repeats signed fractional arithmetic,
 same-object arithmetic, and inexact division with other inputs, all covered
 in public probes.
