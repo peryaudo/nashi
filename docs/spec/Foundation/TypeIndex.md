@@ -806,12 +806,11 @@ units again, and the fraction reflects the child's current weighted work regardl
 many times its units have been credited. The implementation records cumulative credited units
 separately from the child's current completion state.
 
-`compile_Progress_finishedChildSameCount` awaits the oracle for assignment of the same completed
-count to an already finished child. Parent total 10, completed 1, and pending 4; child total 4.
-The probe assigns child completed count 4 twice with no intervening change and records the
-parent's completed count and fraction after each assignment. This distinguishes credit on
-assignment from credit requiring a transition to completion, as the implementation currently
-requires.
+`compile_Progress_finishedChildSameCount` establishes that assigning the same completed
+count twice to an already finished child leaves the parent unchanged. With parent total 10,
+completed 1, pending 4, and child total 4, both assignments of child completed count 4
+produce parent completed count 5 and fraction 0.5. Together with the second-completion
+observation, this confirms the transition-based credit rule for the sampled assignments.
 
 Not probed: negative pending units, addition overflowing the Int64 count domain, and the precision of
 weighted fraction comparisons immediately below one at the Int64 limits remain for the full

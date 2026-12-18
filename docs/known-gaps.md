@@ -858,7 +858,7 @@ Left open under PROMPT.md §4.4 (a process item is queued only when a judge is w
 
 ## Foundation/TypeIndex
 
-- The target run of `make conform FILTER=Foundation/TypeIndex` reports 318/339 PASS (21 FAIL), with no ratchet failures.
+- The target run of `make conform FILTER=Foundation/TypeIndex` reports 319/340 PASS (21 FAIL), with no ratchet failures.
   `compile_CFBridgingRetain` waits for CoreFoundation's `CFTypeRef`, which has no target
   declaration. Its documented signature is `CFBridgingRetain(_:) -> CFTypeRef?`.
 - The reflected Objective-C class names differ from the target's Swift type names in
@@ -871,7 +871,7 @@ Left open under PROMPT.md §4.4 (a process item is queued only when a judge is w
   `compile_UnitEnergy_name`, `compile_UnitLength_name`, `compile_UnitSpeed_name` and
   `compile_UserDefaults_name`. The target prints the Swift names, including the generic
   arguments of `NSCache`, even for classes that carry an Objective-C runtime name.
-- The obsolete runtime-presence probes and all twenty-two `Progress` behavior probes now pass.
+- The obsolete runtime-presence probes and all twenty-three `Progress` behavior probes now pass.
   The supported Swift declaration forms of `NSArchiver`, `NSUnarchiver` and
   `NSRealMemoryAvailable()` are still unestablished because the original oracle compiler
   diagnostics are unavailable. The full Progress member inventory and remaining behavior
