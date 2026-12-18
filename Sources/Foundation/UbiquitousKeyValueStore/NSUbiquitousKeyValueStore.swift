@@ -95,6 +95,17 @@ open class NSUbiquitousKeyValueStore: NSObject {
 
     open func longLong(forKey aKey: String) -> Int64 {
         let value = object(forKey: aKey)
+        if let number = value as? NSDecimalNumber {
+            var decimal = number.decimalValue
+            if decimal.isNaN {
+                return NSNumber(value: number.doubleValue.rounded(.down)).int64Value
+            }
+            if decimal >= Decimal(Int64.max) { return .max }
+            if decimal <= Decimal(Int64.min) { return .min }
+            var rounded = Decimal()
+            NSDecimalRound(&rounded, &decimal, 0, .down)
+            return NSDecimalNumber(decimal: rounded).int64Value
+        }
         if let number = value as? NSNumber {
             switch number.contents {
             case .integer(let integer): return integer
@@ -155,11 +166,13 @@ open class NSUbiquitousKeyValueStore: NSObject {
 
     open func removeObject(forKey aKey: String) {
         guard content.entitled else { return }
-        content.state.withLock { state in
-            if let removed = state.entries.removeValue(forKey: aKey) {
-                state.size -= removed.size
-            }
+        let removed = content.state.withLock { state in
+            let removed = state.entries.removeValue(forKey: aKey)
+            state.size -= removed?.size ?? 0
+            return removed
         }
+        // Releasing a caller's object can reenter the store.
+        withExtendedLifetime(removed) {}
     }
 
     open func synchronize() -> Bool { content.entitled }
@@ -177,15 +190,18 @@ open class NSUbiquitousKeyValueStore: NSObject {
         var remaining = quota
         var sizes: [ObjectIdentifier: (object: AnyObject, size: Int)] = [:]
         let fits = Self.measure(copied as AnyObject, remaining: &remaining, sizes: &sizes)
-        let accepted = fits && content.state.withLock { state in
+        let (accepted, displaced) = content.state.withLock { state -> (Bool, UbiquitousStoreContent.Entry?) in
+            guard fits else { return (false, nil) }
             let old = state.entries[key]
             let size = quota - remaining
             let newTotal = state.size - (old?.size ?? 0) + size
-            guard (old != nil || state.entries.count < 1024), newTotal <= quota else { return false }
+            guard (old != nil || state.entries.count < 1024), newTotal <= quota else { return (false, nil) }
             state.entries[key] = .init(value: copied, size: size)
             state.size = newTotal
-            return true
+            return (true, old)
         }
+        // The old value's deinitializer must see the updated content with the lock released.
+        withExtendedLifetime(displaced) {}
         if !accepted {
             NotificationCenter.default.post(name: Self.didChangeExternallyNotification, object: self,
                 userInfo: [NSUbiquitousKeyValueStoreChangeReasonKey: NSNumber(value: NSUbiquitousKeyValueStoreQuotaViolationChange)])

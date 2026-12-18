@@ -1,6 +1,19 @@
 // SPDX-License-Identifier: Apache-2.0
 import Foundation
 
+final class ReentrantDate: NSDate, @unchecked Sendable {
+    private let onRelease: () -> Void
+
+    init(onRelease: @escaping () -> Void) {
+        self.onRelease = onRelease
+        super.init()
+    }
+
+    required init?(coder: NSCoder) { fatalError("not decoded") }
+
+    deinit { onRelease() }
+}
+
 let store = NSUbiquitousKeyValueStore.default
 let other = NSUbiquitousKeyValueStore()
 if CommandLine.arguments[1] == "unentitled" {
@@ -23,6 +36,21 @@ if CommandLine.arguments[1] == "unentitled" {
     precondition(store.longLong(forKey: "integer") == .max)
     store.set(NSNumber(value: UInt64.max) as Any, forKey: "unsigned")
     precondition(store.longLong(forKey: "unsigned") == .max && store.bool(forKey: "unsigned"))
+    for (text, expected) in [("9007199254740993", Int64(9_007_199_254_740_993)),
+                             ("9007199254740993.9", 9_007_199_254_740_993),
+                             ("-9007199254740993.1", -9_007_199_254_740_994),
+                             ("2.67", 2), ("-2.67", -3),
+                             ("9223372036854775806", .max - 1),
+                             ("-9223372036854775807", .min + 1),
+                             ("9223372036854775808", .max),
+                             ("-9223372036854775809", .min), ("NaN", 0)] {
+        store.set(NSDecimalNumber(string: text) as Any, forKey: "decimal-number")
+        precondition(store.longLong(forKey: "decimal-number") == expected, text)
+    }
+    for (value, expected) in [(Double.nan, Int64(0)), (.infinity, .max), (-.infinity, .min)] {
+        store.set(NSDecimalNumber(value: value) as Any, forKey: "decimal-number")
+        precondition(store.longLong(forKey: "decimal-number") == expected)
+    }
     store.set(-2.67, forKey: "fraction")
     precondition(store.longLong(forKey: "fraction") == -3)
     for (number, expected) in [(Double.nan, Int64(0)), (.infinity, .max), (-.infinity, .min),
@@ -75,6 +103,26 @@ if CommandLine.arguments[1] == "unentitled" {
     let date = Date(timeIntervalSinceReferenceDate: 123.5)
     store.set(date as Any, forKey: "date")
     precondition(store.object(forKey: "date") as? Date == date && store.string(forKey: "date") == nil)
+    autoreleasepool {
+        store.set(ReentrantDate {
+            let current = NSUbiquitousKeyValueStore.default
+            precondition(current.longLong(forKey: "replaced-date") == 5)
+            current.set(true, forKey: "replacement-released")
+        } as Any, forKey: "replaced-date")
+    }
+    precondition(!store.bool(forKey: "replacement-released"))
+    store.set(Int64(5), forKey: "replaced-date")
+    precondition(store.bool(forKey: "replacement-released"))
+    autoreleasepool {
+        store.set(ReentrantDate {
+            let current = NSUbiquitousKeyValueStore.default
+            precondition(current.object(forKey: "removed-date") == nil)
+            current.set(true, forKey: "removal-released")
+        } as Any, forKey: "removed-date")
+    }
+    precondition(!store.bool(forKey: "removal-released"))
+    store.removeObject(forKey: "removed-date")
+    precondition(store.bool(forKey: "removal-released"))
     let snapshot = store.dictionaryRepresentation
     for key in snapshot.keys { store.removeObject(forKey: key) }
     precondition(store.dictionaryRepresentation.isEmpty && snapshot["flag"] != nil)

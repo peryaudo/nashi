@@ -185,7 +185,10 @@ not a statement about Apple's behavior. The matching question is under "Unspecif
 - T7. The stored value is an immutable deep copy; a mutable object changed after the write does not
   change the store (choice). The getters and `dictionaryRepresentation` hand out immutable values,
   and a dictionary already returned does not follow later writes. Numbers keep their `NSNumber`
-  kind, so `object(forKey:)` after `set(true, ...)` is a Boolean number (D5).
+  kind, so `object(forKey:)` after `set(true, ...)` is a Boolean number (D5). The store retains
+  immutable date and number objects; when an entry is replaced or removed, its old value
+  is released after updating the content and leaving the lock so its deinitializer can
+  reenter safely.
 - T8. Limits of D14, judged on the content as it would be after the write, so that replacing a value
   frees the old one's size and needs no new key. At most 1024 keys. At most 1,048,576 bytes for all
   values together, which also bounds each value. Exactly the limit is accepted: [K] speaks of one
@@ -217,7 +220,9 @@ choices specified below.
 - T14. `longLong`: a fraction is rounded down, so 2.67 gives 2 and -2.67 gives -3, as the page
   says. (`UserDefaults` was observed to truncate against the same sentence on its own page; that is
   no observation of this class.) A whole number gives itself. Beyond the range of `Int64` the
-  nearest end is given, and NaN gives 0. A string is read as a whole signed decimal integer after
+  nearest end is given, and NaN gives 0. An `NSDecimalNumber` is rounded and clamped in its
+  original decimal precision, including whole integers beyond the exact range of binary64.
+  A string is read as a whole signed decimal integer after
   optional leading whitespace and within the Int64 range; trailing whitespace or any other
   string gives 0.
 - T15. `double`: a string is read by its longest decimal prefix after optional leading space, with
