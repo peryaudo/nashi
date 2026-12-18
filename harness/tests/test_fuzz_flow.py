@@ -19,8 +19,9 @@ def diff_file(index):
     return f".build/fuzz/Foundation/diffs/s{index}.json"
 
 
-def regression(index):
-    return f"conformance/regressions/Foundation/s{index}.json"
+def regression(index, ordinal=1):
+    suffix = "" if ordinal == 1 else f".{ordinal}"
+    return f"conformance/regressions/Foundation/s{index}{suffix}.json"
 
 
 def reply(report, *, code=0):
@@ -43,6 +44,7 @@ class FuzzSteps(Steps):
         self.ran = False
         self.kept = kept
         self.changes = changes
+        self.minimized = {}
 
     def kept_branch(self, slug):
         return self.kept
@@ -87,7 +89,9 @@ class FuzzSteps(Steps):
             if prefix != MINIMIZE:
                 raise AssertionError(command)
             index = next(i for i in range(20) if diff_file(i) == shlex.split(path)[0])
-            return reply(dict(module="Foundation", regressions=[] if index in self.stale else [regression(index)],
+            ordinal = self.minimized.get(index, 0) + 1
+            self.minimized[index] = ordinal
+            return reply(dict(module="Foundation", regressions=[] if index in self.stale else [regression(index, ordinal)],
                               not_differing=[f"s{index}"] if index in self.stale else []))
         if command == JUDGE:
             code = next(self.verdicts)
@@ -156,6 +160,20 @@ class FuzzFlowTests(unittest.TestCase):
                                                  command=f"harness/item abandon {ITEM}"))
         self.assertEqual(steps.saved_work, run["result"]["forPlanner"])
         self.assertEqual(run["result"]["forPlanner"]["result"], reply(steps.summary)["tail"])
+
+    def test_different_assertions_from_the_same_seed_are_committed_and_repaired(self):
+        run = FuzzSteps(1, verdicts=(0, 0), reruns=((0,), ())).run_fuzz()
+        self.assert_landed(run, 0, 0, None)
+        actions = self.actions(run)
+        first_commit, second_commit = [action for action in actions if action.startswith("git add -- ")]
+        self.assertEqual(actions, [RUN, f"{MINIMIZE} '{diff_file(0)}'", first_commit,
+                                   "nashi-implementer", JUDGE, RERUN, f"{MINIMIZE} '{diff_file(0)}'", second_commit,
+                                   "nashi-implementer", JUDGE, RERUN, "nashi-reviewer", f"harness/land {ITEM}"])
+        self.assertTrue(first_commit.startswith(f"git add -- '{regression(0)}' && "))
+        self.assertTrue(second_commit.startswith(f"git add -- '{regression(0, 2)}' && "))
+        prompts = [event["prompt"] for event in run["events"] if event["type"] == "nashi-implementer"]
+        self.assertIn(regression(0), prompts[0])
+        self.assertIn(regression(0, 2), prompts[1])
 
     def test_clean_run_on_kept_repair_branch_is_landed(self):
         run = FuzzSteps(0, kept=True, changes=True).run_fuzz()

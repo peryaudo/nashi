@@ -130,8 +130,12 @@ Runs the cases of the diff files again as they are, then minimizes those that st
 delta debugging of the operation sequence (ddmin: the sequence in parts, then without each part,
 with smaller parts whenever none of those still differs, until no single operation can be left
 out), all cases together, one batch on both sides for each round. Writes
-`conformance/regressions/<Module>/<case id>.json` for each, in place of what an earlier run wrote
-there, and prints `{"module", "regressions": [paths], "not_differing": [case ids]}`. A candidate
+`conformance/regressions/<Module>/<case id>.json` for each. If that name is already occupied by
+a different assertion, it tries the original id followed by `.2`, `.3`, and so on, keeping every
+previous case. The same origin, operations and expected record under an existing candidate name reuse
+that file without changing it. Suffixed ids use the regression filename and `case.id`, while
+`origin.id` retains the original id. Regression ids may be up to 80 characters (origin ids up to
+60). It prints `{"module", "regressions": [paths], "not_differing": [case ids]}`. A candidate
 that ends the simulator's host does not count as differing. In the work directory (default
 `.build/fuzz/<Module>/minimize`) it writes `input-round-<n>.json` and `linux-round-<n>.json`,
 removes those an earlier run left, and touches nothing else, so the directory may be the one of

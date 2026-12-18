@@ -43,6 +43,7 @@ args = sys.argv[1:]
 with open(os.path.join(state, "conform.jsonl"), "a") as f:
     f.write(json.dumps(args) + "\n")
 mode = open(os.path.join(state, "conform.mode")).read().strip() if os.path.exists(os.path.join(state, "conform.mode")) else ""
+bug_values = (2, 8) if mode == "second-bug" else (3, 7)
 if mode == "fail":
     sys.stderr.write("conform: tools/build did not answer\n")
     sys.exit(3)
@@ -63,7 +64,7 @@ for case in cases:
     elif "linux-trap" in values:
         outcomes[case["id"]] = {"status": "trap", "trap": "Fake.api()", "detail": "nashi: unimplemented API reached"}
     else:
-        outcomes[case["id"]] = {"status": "ok", "record": {"kind": "value", "value": values + (["bug"] if mode != "fixed" and 3 in values and 7 in values else [])}}
+        outcomes[case["id"]] = {"status": "ok", "record": {"kind": "value", "value": values + (["bug"] if mode != "fixed" and all(value in values for value in bug_values) else [])}}
 if mode == "drop-outcome":
     outcomes.pop(cases[0]["id"])
 with open(output, "w") as f:
@@ -566,6 +567,88 @@ class FuzzRun(SidesCase):
         # What the minimizer wrote is a regression case as the Linux side reads it.
         self.assertEqual(set(fuzzlinux.regression_modules(self.root)["Model"]), {"s77"})
 
+    def test_two_differences_from_one_seed_keep_both_regression_cases(self):
+        name = "s" * 60
+        differing = self.diff_file(name, sends(*range(10)))
+        self.git_tree()
+        args = ["--module", "Model", "--work", self.work, differing]
+        directory = os.path.join(self.root, "conformance", "regressions", "Model")
+        first = os.path.join(directory, name + ".json")
+        second = os.path.join(directory, name + ".2.json")
+        status, out, err = self.command(fuzzlib.main_minimize, args, self.root)
+        self.assertEqual(status, 0, err)
+        self.assertEqual(json.loads(out)["regressions"], [os.path.relpath(first, self.root)])
+        old_bytes = fuzzlib.read_regular(first, first)
+        old_case = json.loads(old_bytes)["case"]
+        self.assertEqual(old_case["ops"], sends(3, 7))
+
+        self.mode("conform", "second-bug")
+        self.assertEqual(self.sides.both("old", cases=[old_case])[0]["result"], "same")
+        status, out, err = self.command(fuzzlib.main_minimize, args, self.root)
+        self.assertEqual(status, 0, err)
+        self.assertEqual(json.loads(out)["regressions"], [os.path.relpath(second, self.root)])
+        self.assertEqual(fuzzlib.read_regular(first, first), old_bytes)
+        new_bytes = fuzzlib.read_regular(second, second)
+        new_case = json.loads(new_bytes)
+        self.assertEqual(new_case["case"], {"id": name + ".2", "ops": sends(2, 8)})
+        self.assertEqual(new_case["origin"]["id"], name)
+        self.assertEqual(new_case["expected"], {"kind": "value", "value": [2, 8]})
+        self.assertEqual(set(fuzzlinux.regression_modules(self.root)["Model"]), {name, name + ".2"})
+
+        # Retrying the same minimization reuses the second assertion without modifying either file.
+        status, out, err = self.command(fuzzlib.main_minimize, args, self.root)
+        self.assertEqual(status, 0, err)
+        self.assertEqual(json.loads(out)["regressions"], [os.path.relpath(second, self.root)])
+        self.assertEqual(fuzzlib.read_regular(first, first), old_bytes)
+        self.assertEqual(fuzzlib.read_regular(second, second), new_bytes)
+        self.assertEqual(sorted(os.listdir(directory)), sorted([name + ".json", name + ".2.json"]))
+
+    def test_regression_name_collision_preserves_case_and_hidden_entries(self):
+        def document(name):
+            return {"regression": 1, "module": "Model", "case": {"id": name, "ops": sends(3, 7)},
+                    "expected": {"kind": "value", "value": [3, 7]}, "origin": {"id": name}}
+
+        first = fuzzlib.save_regression(self.root, document("S1"))
+        directory = os.path.dirname(first)
+        hidden = os.path.join(directory, ".kept")
+        fuzzlib.write_file(hidden, b"keep")
+        first_bytes = fuzzlib.read_regular(first, first)
+        second = fuzzlib.save_regression(self.root, document("s1"))
+        self.assertEqual(os.path.basename(second), "s1.2.json")
+        self.assertEqual(fuzzlib.read_regular(first, first), first_bytes)
+        self.assertEqual(fuzzlib.read_regular(hidden, hidden), b"keep")
+        self.assertEqual(set(fuzzlinux.regression_modules(self.root)["Model"]), {"S1", "s1.2"})
+        # A separate origin can itself have a name that resembles a suffixed regression id.
+        third = fuzzlib.save_regression(self.root, document("s1.2"))
+        self.assertEqual(os.path.basename(third), "s1.2.2.json")
+        self.assertEqual(set(fuzzlinux.regression_modules(self.root)["Model"]), {"S1", "s1.2", "s1.2.2"})
+
+    def test_regression_collision_refuses_invalid_existing_entries(self):
+        directory = os.path.join(self.root, "conformance", "regressions", "Model")
+        os.makedirs(directory)
+        document = {"regression": 1, "module": "Model", "case": {"id": "s1", "ops": sends(3, 7)},
+                    "expected": {"kind": "value", "value": [3, 7]}, "origin": {"id": "s1"}}
+        path = os.path.join(directory, "s1.json")
+        target = os.path.join(self.root, "target")
+        fuzzlib.write_file(target, b"keep")
+        for kind, create in (("malformed", lambda: fuzzlib.write_file(path, b"{")),
+                             ("directory", lambda: os.mkdir(path)),
+                             ("symlink", lambda: os.symlink(target, path)),
+                             ("fifo", lambda: os.mkfifo(path))):
+            with self.subTest(kind=kind):
+                create()
+                before = os.lstat(path)
+                with self.assertRaises(fuzzlib.Unusable):
+                    fuzzlib.save_regression(self.root, document)
+                after = os.lstat(path)
+                self.assertEqual((after.st_mode, after.st_ino), (before.st_mode, before.st_ino))
+                self.assertEqual(os.listdir(directory), ["s1.json"])
+                self.assertEqual(fuzzlib.read_regular(target, target), b"keep")
+                if kind == "directory":
+                    os.rmdir(path)
+                else:
+                    os.unlink(path)
+
     def test_the_minimizer_keeps_what_its_work_directory_holds_but_the_files_of_its_rounds(self):
         self.git_tree()
         status, out, _ = self.command(fuzzlib.main_run, "Model", ["--seeds", "5", "8", "--work", self.work], self.root)
@@ -827,6 +910,13 @@ class Regressions(LinuxCase):
         self.assertTrue(entries[1]["details"])
         self.assertIn("ended the host (crash)", entries[2]["details"][0])
         self.assertEqual(len(self.tree.gateway_calls()), 1)
+
+    def test_suffixed_case_is_judged_alongside_original(self):
+        self.regression("s1", sends(3, 7), [3, 7, "old regression"])
+        self.regression("s1.2", sends(2, 8), [2, 8], case={"id": "s1.2", "ops": sends(2, 8)})
+        entries = fuzzlinux.judge_regressions(self.tree.root, **self.options)
+        self.assertEqual([(entry["id"], entry["result"]) for entry in entries],
+                         [("Model/s1", "FAIL"), ("Model/s1.2", "PASS")])
 
     def test_a_filter_takes_the_cases_of_its_module_only(self):
         self.regression("s1", sends(1), [1])

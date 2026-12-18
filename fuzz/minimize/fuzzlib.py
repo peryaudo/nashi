@@ -16,6 +16,7 @@ import re
 import stat
 import subprocess
 import sys
+import tempfile
 
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -598,6 +599,56 @@ def regression(module, origin, finding, sides):
             "interpreter_sha256": sides.interpreter, "oracle_env_sha256": sides.environment}
 
 
+def save_regression(root, document):
+    """Keep saved assertions immutable, including when another difference has the same seed."""
+    module = document["module"]
+    top = os.path.join(root, "conformance", "regressions")
+    directory = os.path.join(top, module)
+    for folder in (top, directory):
+        if os.path.lexists(folder) and (os.path.islink(folder) or not os.path.isdir(folder)):
+            raise Unusable("%s is not a regression directory" % folder)
+        os.makedirs(folder, exist_ok=True)
+    origin = document["origin"]["id"]
+    assertion = encode([document["case"]["ops"], document["expected"]])
+    ordinal = 1
+    while True:
+        identifier = origin if ordinal == 1 else "%s.%d" % (origin, ordinal)
+        if not CASE_ID.fullmatch(identifier):
+            raise Failed("no regression id remains for %s" % origin)
+        name = identifier + ".json"
+        path = os.path.join(directory, name)
+        names = [entry for entry in os.listdir(directory) if entry.casefold() == name.casefold()]
+        if names:
+            if len(names) != 1:
+                raise Unusable("%s differs from another regression case only in letter case" % path)
+            existing_path = os.path.join(directory, names[0])
+            existing = loads(read_regular(existing_path, existing_path), existing_path)
+            if (not isinstance(existing, dict) or existing.get("regression") != REGRESSION_FORMAT
+                    or existing.get("module") != module or not isinstance(existing.get("expected"), dict)
+                    or set(existing["expected"]) != {"kind", "value"}):
+                raise Unusable("%s is not a regression case for %s" % (existing_path, module))
+            case = check_case(existing.get("case"), "the case of %s" % existing_path)
+            existing_origin = existing.get("origin")
+            if (names[0] == name and isinstance(existing_origin, dict) and existing_origin.get("id") == origin
+                    and encode([case["ops"], existing["expected"]]) == assertion):
+                return path
+            ordinal += 1
+            continue
+        document["case"]["id"] = identifier
+        # Publish complete bytes without replacing a case another invocation saved first.
+        with tempfile.NamedTemporaryFile(dir=directory, prefix=".regression-", delete=False) as temporary:
+            try:
+                temporary.write(encode(document))
+                temporary.flush()
+                try:
+                    os.link(temporary.name, path)
+                except FileExistsError:
+                    continue
+                return path
+            finally:
+                os.unlink(temporary.name)
+
+
 ROUND_FILE = re.compile(r"(input|linux)-round-[0-9]+\.json\Z")
 
 
@@ -657,8 +708,7 @@ def main_minimize(argv, root=REPO):
         best = minimize(differing, test)
         written = []
         for identifier, finding in sorted(best.items()):
-            path = os.path.join(root, "conformance", "regressions", module, identifier + ".json")
-            write_file(path, encode(regression(module, origins[identifier], finding, sides)))
+            path = save_regression(root, regression(module, origins[identifier], finding, sides))
             written.append(os.path.relpath(path, root))
         print(json.dumps({"module": module, "regressions": written,
                           "not_differing": sorted(finding["id"] for finding in first if finding["result"] != "diff")}, indent=1, sort_keys=True))

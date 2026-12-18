@@ -47,6 +47,7 @@ FUZZ_LIMIT = 10
 # Seed range and planner result limits are in fuzz/minimize/README.md and harness/item-result.md.
 FUZZ_MODULE = r"[A-Za-z][A-Za-z0-9_]*"
 FUZZ_CASE = r"[A-Za-z0-9_][A-Za-z0-9_.-]{0,59}"
+FUZZ_REGRESSION_CASE = r"[A-Za-z0-9_][A-Za-z0-9_.-]{0,79}"
 
 
 def fuzz_report(ran):
@@ -544,7 +545,7 @@ class Item(ItemStart):
         written, stale = report.get("regressions"), report.get("not_differing")
         if report.get("module") == module and isinstance(written, list) and isinstance(stale, list):
             if len(written) == 1 and not stale and isinstance(written[0], str) and re.fullmatch(
-                    rf"conformance/regressions/{module}/{FUZZ_CASE}\.json", written[0]):
+                    rf"conformance/regressions/{module}/{FUZZ_REGRESSION_CASE}\.json", written[0]):
                 return written[0]
             if not written and len(stale) == 1 and isinstance(stale[0], str) and re.fullmatch(FUZZ_CASE, stale[0]):
                 return None
