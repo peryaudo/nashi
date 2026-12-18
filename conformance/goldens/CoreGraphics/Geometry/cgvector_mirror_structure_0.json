@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/Geometry/cgvector_mirror_structure_0",
+  "records": [
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["dx", "dy"]
+    },
+    {
+      "key": "style",
+      "kind": "value",
+      "value": "Optional(Swift.Mirror.DisplayStyle.struct)"
+    },
+    {
+      "key": "subjectMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "componentTypesMatch",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bffb6a624c2da72896e98cac9152f0ba177ea0d1ead46e3562b138d881fc23ad"
+}

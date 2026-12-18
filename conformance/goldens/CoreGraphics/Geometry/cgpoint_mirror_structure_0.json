@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/Geometry/cgpoint_mirror_structure_0",
+  "records": [
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["x", "y"]
+    },
+    {
+      "key": "style",
+      "kind": "value",
+      "value": "Optional(Swift.Mirror.DisplayStyle.struct)"
+    },
+    {
+      "key": "subjectMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "componentTypesMatch",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "69b380a03b071cc52e4e9ddf156b9e3ba607d0398ace280861a9fcf8ed5279c7"
+}

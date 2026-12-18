@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/cgrectedge_memory_layout",
+  "records": [
+    {
+      "key": "layout",
+      "kind": "value",
+      "value": [4, 4, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6a62f87382a8f991ce53e4d55fdd9f414fade6f33318b46f14fd7ce74a27adc7"
+}

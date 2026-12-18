@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/Geometry/pasture_yarrow_hammock",
+  "records": [
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["origin", "size"]
+    },
+    {
+      "key": "style",
+      "kind": "value",
+      "value": "Optional(Swift.Mirror.DisplayStyle.struct)"
+    },
+    {
+      "key": "subjectMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pointChildren",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "sizeChildren",
+      "kind": "value",
+      "value": [false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7286061d51ddb3f7cf01d1a1dc199483b40ca9a6a52d78addfec9a7912bda3ee"
+}

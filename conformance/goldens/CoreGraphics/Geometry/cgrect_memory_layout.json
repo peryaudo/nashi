@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/cgrect_memory_layout",
+  "records": [
+    {
+      "key": "layout",
+      "kind": "value",
+      "value": [32, 32, 8]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "582b1fba0fbc6d3f3dc8f35a80a6a59e44dac294f0f1fe7c40a38e9b4e614acc"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/cgsize_memory_layout",
+  "records": [
+    {
+      "key": "layout",
+      "kind": "value",
+      "value": [16, 16, 8]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6396684722049f2409f13b6e449bbf82e1ff7a8fc1bfa44b486a7fe2c31b3384"
+}

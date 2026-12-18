@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/Geometry/cgsize_mirror_structure_1",
+  "records": [
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["width", "height"]
+    },
+    {
+      "key": "style",
+      "kind": "value",
+      "value": "Optional(Swift.Mirror.DisplayStyle.struct)"
+    },
+    {
+      "key": "subjectMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "componentTypesMatch",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dcd18aa145161ed9c157af1e62198b640cdf58fe3048c8e37aedc0e6eb93c4f3"
+}

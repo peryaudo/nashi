@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/cgpoint_memory_layout",
+  "records": [
+    {
+      "key": "layout",
+      "kind": "value",
+      "value": [16, 16, 8]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "429efb478627d055e08169e11514566e518cedd76c979cd9f731ddd528525249"
+}

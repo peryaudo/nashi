@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/Geometry/pasture_clover_hammock",
+  "records": [
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["x", "y"]
+    },
+    {
+      "key": "style",
+      "kind": "value",
+      "value": "Optional(Swift.Mirror.DisplayStyle.struct)"
+    },
+    {
+      "key": "subjectMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "componentTypesMatch",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "02a0a77338c9d8ee788097a170d6eacb706220aa2ce5e6674141beef097b421e"
+}

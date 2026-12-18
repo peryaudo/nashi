@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/Geometry/pasture_dandelion_hammock",
+  "records": [
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["dx", "dy"]
+    },
+    {
+      "key": "style",
+      "kind": "value",
+      "value": "Optional(Swift.Mirror.DisplayStyle.struct)"
+    },
+    {
+      "key": "subjectMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "componentTypesMatch",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4ae19ef13072dd5ff3c7fbdaf63256815524fc088cbbaa6b4b528aa6c4b74f54"
+}

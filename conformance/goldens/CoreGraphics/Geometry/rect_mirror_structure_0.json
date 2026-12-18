@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_mirror_structure_0",
+  "records": [
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["origin", "size"]
+    },
+    {
+      "key": "style",
+      "kind": "value",
+      "value": "Optional(Swift.Mirror.DisplayStyle.struct)"
+    },
+    {
+      "key": "subjectMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pointChildren",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "sizeChildren",
+      "kind": "value",
+      "value": [false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a4255aea3e615db310344d651f02821c2507e21193630959708a8a4319ae087c"
+}
