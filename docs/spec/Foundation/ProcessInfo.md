@@ -82,7 +82,8 @@ type.
 The class entry carries the area `Foundation/ProcessInfo` along with its 102 member and
 related entries and names the compile probe `Foundation/ProcessInfo/compile_class_ProcessInfo`,
 whose oracle golden records `compiled: true`. The current documented members have entries
-and compile probes (ADR-0186), including the compile probes awaiting oracle results below.
+and compile probes (ADR-0186), including the ten compile probes described below whose oracle
+goldens all record `compiled: true`.
 
 Seven members are macOS only; their entries say iOS lacks them (`availability.iOS` null):
 `userName`, `fullUserName`, `disableSuddenTermination()`, `enableSuddenTermination()`,
@@ -104,9 +105,10 @@ The target re-exports the vendored ProcessInfo and OperatingSystemVersion. The f
 inherits from NSObject, retains a shared process agent, and exposes the live environment and
 original command-line arguments. The latter has mutable version components as documented.
 The Foundation extension supplies the iOS flags, thermal and power properties, notifications
-and activity APIs, including the deprecated operating system queries (O5).
+and activity APIs, including the deprecated operating system queries (O5). It also declares the
+two payload-free message structures with public initializers and Sendable conformances.
 
-### Compile probes awaiting oracle results and target declarations
+### Compile probes and target dependencies
 
 The documented signatures of `isDeviceCertified(for:)` and `hasPerformanceProfile(_:)`
 take `NSDeviceCertification` and `NSProcessPerformanceProfile`, respectively, and both return
@@ -119,9 +121,11 @@ Both nested message structures have a documented `init()` and conform to
 check the type, initializer, Sendable conformances, and AsyncMessage conformance with `ProcessInfo`
 as its subject for each structure. The AsyncMessage probes wait for the protocol in the
 NotificationCenter area, which lacks the typed message API. The structures, their initializers
-and the Sendable conformances can be declared in this area; the conformance to the missing
-protocol waits for its owning area. These compile probes invoke no process-state query or
-notification operation.
+and the Sendable conformances are declared in this area; the conformance to the missing
+protocol waits for its owning area. The oracle goldens for `compile_type_*`, `compile_*_init`,
+`compile_sendable_*` and `compile_async_*` for the two message types, and for the two device
+and performance query probes, record compilation success. These compile probes invoke no
+process-state query or notification operation.
 
 The operating system constants that `operatingSystem()` answers with
 (https://developer.apple.com/documentation/foundation/1552984-anonymous) are outside this class.

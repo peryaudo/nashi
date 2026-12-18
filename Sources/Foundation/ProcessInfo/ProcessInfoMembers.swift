@@ -99,6 +99,16 @@ extension ProcessInfo {
     }
 
     public typealias ThermalState = __NSProcessInfoThermalState
+
+    @available(iOS 26.0, *)
+    public struct PowerStateDidChangeMessage: Sendable {
+        public init() {}
+    }
+
+    @available(iOS 26.0, *)
+    public struct ThermalStateDidChangeMessage: Sendable {
+        public init() {}
+    }
 }
 
 private final class _NSActivityAssertion: NSObject {

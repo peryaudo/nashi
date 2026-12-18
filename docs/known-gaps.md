@@ -429,8 +429,10 @@ Public probes whose golden the toolchain's Foundation does not match on Linux (F
   `Foundation/ProcessInfo/compile_async_ThermalStateDidChangeMessage` wait for
   `NotificationCenter.AsyncMessage` from `Foundation/NotificationCenter`. The message types and
   their other documented members and conformances belong to `Foundation/ProcessInfo`. These
-  four public compile probes await their oracle results and remain unskipped under ADR-0203 (2).
-  See the [ProcessInfo memo](spec/Foundation/ProcessInfo.md#compile-probes-awaiting-oracle-results-and-target-declarations).
+  four public compile probes record compilation success on the oracle and fail to compile on
+  the target under the missing-module and missing-type rules. The six other added compile
+  probes pass on the target.
+  See the [ProcessInfo memo](spec/Foundation/ProcessInfo.md#compile-probes-and-target-dependencies).
 
 `Foundation/ProcessInfo/a5_expiring_entry_order` varies because it compares the
 caller's return from `performExpiringActivity` with entry into its block, which
