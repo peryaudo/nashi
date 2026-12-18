@@ -46,8 +46,9 @@ failure replay applies the same rules to raw command output.
 
 For `tools/api-docs-check --check`, lines starting with
 `api-docs-check: main: ` report merge-base findings outside the item's
-ownership and contribute no failure units. The checker and
-`harness/check_details.py` share this prefix.
+ownership. Lines starting with `api-docs-check: later than oracle: ` list
+entries excluded by the pinned iOS version. Neither contributes failure units. The checker and
+`harness/check_details.py` share these prefixes.
 
 `conformance/ProbeKit/check-suites` reads the full build log even when
 the tests exit unsuccessfully. It reports each distinct failed XCTest

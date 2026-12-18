@@ -26,8 +26,9 @@ class APIDocsCheckTests(unittest.TestCase):
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
         self.root = Path(temporary.name)
-        for directory in ("api-docs", "conformance"):
+        for directory in ("api-docs", "conformance", "oracle"):
             (self.root / directory).mkdir()
+        (self.root / "oracle/ORACLE_ENV.json").write_text(json.dumps({"runtime": {"version": "26.2"}}))
         self.docs = self.root / "api-docs/Example.json"
         self.owner = symbol("Widget", "struct", INDEX)
         self.member = symbol("Widget.value", "property", AREA)
@@ -43,7 +44,7 @@ class APIDocsCheckTests(unittest.TestCase):
         return subprocess.run(["git", *args], cwd=self.root, check=True, capture_output=True)
 
     def commit(self, message):
-        self.git("add", "--", "api-docs", "conformance")
+        self.git("add", "--", "api-docs", "conformance", "oracle")
         self.git("commit", "-qm", message)
 
     def targets(self, *areas):
@@ -53,13 +54,14 @@ class APIDocsCheckTests(unittest.TestCase):
     def write_symbols(self, *entries):
         self.docs.write_text(json.dumps({"module": "Example", "symbols": entries}), encoding="utf-8")
 
-    def judge(self, status, *diagnostics, inherited=(), mode="--check"):
+    def judge(self, status, *diagnostics, inherited=(), later=(), mode="--check"):
         result = subprocess.run([CHECK, mode], cwd=self.root, capture_output=True,
                                 text=True, timeout=10)
         self.assertEqual(result.returncode, status, result.stderr)
         self.assertEqual(result.stderr.splitlines(), list(diagnostics))
         self.assertEqual(result.stdout.splitlines(),
-                         [f"api-docs-check: main: {line}" for line in inherited])
+                         [f"api-docs-check: main: {line}" for line in inherited]
+                         + [f"api-docs-check: later than oracle: {line}" for line in later])
 
     def already_listed(self, *entries):
         self.git("switch", "-q", "main")
@@ -163,6 +165,18 @@ class APIDocsCheckTests(unittest.TestCase):
         )
         self.judge(1, f"api-docs-check: {AREA}: Widget type entry has membersTranscribed false",
                    f"api-docs-check: {AREA}: Widget.value has no compile probe")
+
+    def test_pinned_ios_version_excludes_later_entries_but_requires_current_probe(self):
+        self.targets(AREA)
+        current = symbol("Current", "struct", AREA, availability={"iOS": "26.2.0"}, compileProbe=None)
+        future = symbol("Later", "struct", AREA, availability={"iOS": "26.10"}, compileProbe=None)
+        self.write_symbols(current, future)
+        later = [f"{AREA}: Later [struct]: iOS 26.10 > 26.2"]
+        for mode in ("--check", "--all"):
+            self.judge(1, f"api-docs-check: {AREA}: Current has no compile probe", later=later, mode=mode)
+        self.write_symbols(dict(current, compileProbe=f"{AREA}/compile_current"), future)
+        for mode in ("--check", "--all"):
+            self.judge(0, later=later, mode=mode)
 
     def test_reordering_entries_leaves_existing_area_unjudged(self):
         self.already_listed()

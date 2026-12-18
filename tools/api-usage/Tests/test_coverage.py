@@ -38,6 +38,7 @@ class UsageCoverage(unittest.TestCase):
         self.put("conformance/probes/" + PROBE + ".swift", "public probe fixture\n")
         self.put("conformance/PASSING.txt", PROBE + "\n")
         self.put(TARGETS, "# Areas\nKit/Main\n")
+        self.put("oracle/ORACLE_ENV.json", json.dumps({"runtime": {"version": "26.2"}}))
         self.docs(symbol("Value", "struct"))
         (self.root / "Sources").mkdir()
 
@@ -152,6 +153,28 @@ class UsageCoverage(unittest.TestCase):
                 self.assertEqual(other.read_text(), "keep\n")
         self.assertEqual(self.report_cli(), "")
         self.assertIn("| Kit | 1 | 1 | 1 | 100.0% | 1/1 | 100.0% |", output.read_text())
+
+    def test_pinned_ios_version_excludes_later_rows_and_overloads(self):
+        self.docs(symbol("Value", "struct", availability={"iOS": "26.2.0"}),
+                  symbol("Value.new", "property", availability={"iOS": "26.10"}, compileProbe=None),
+                  symbol("Value.make()", "method", availability={"iOS": "26.2"}),
+                  symbol("Value.make()", "method", availability={"iOS": "27.0"}, compileProbe=None,
+                         declaration="func make() -> Other"),
+                  symbol("Later", "struct", availability={"iOS": "27.0"}, compileProbe=None))
+        self.usage({"Value": 5, "Later": 100}, {"Value.new": 80, "Value.make()": 5, "Later.init()": 60})
+        result = self.cli("--complete")
+        self.assertEqual(result["total"], 10)
+        self.assertEqual(result["top95"], [
+            dict(name="Value", count=5, kind="types"),
+            dict(name="Value.make()", count=5, kind="members")])
+        self.assertEqual(result["rowClasses"]["laterThanOracle"], dict(total=240, rows=[
+            dict(name="Later", count=100, kind="types"),
+            dict(name="Value.new", count=80, kind="members"),
+            dict(name="Later.init()", count=60, kind="members")]))
+        self.assertEqual(result["unimplemented"], [])
+        self.assertIn("Introduced after the pinned iOS version (excluded): 3 rows, 240 references",
+                      self.cli(as_json=False).splitlines())
+        self.assertIn("  80  Value.new (members)", self.cli(as_json=False).splitlines())
 
     def test_population_includes_all_owner_kinds_and_missing_names(self):
         self.docs(symbol("Reference", "class"), symbol("Value", "struct", membersTranscribed=False),

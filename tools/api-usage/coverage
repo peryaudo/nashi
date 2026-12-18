@@ -18,6 +18,7 @@ TYPE_KINDS = {"class", "struct", "enum", "protocol", "typealias"}
 OWNER_KINDS = TYPE_KINDS | {"function"}
 ROW_CLASSES = {
     "unavailable": "Unavailable on iOS (excluded)",
+    "laterThanOracle": "Introduced after the pinned iOS version (excluded)",
     "foreignAliasMembers": "Members of aliases to foreign types (excluded)",
     "deprecatedOnly": "Judged by deprecated entries",
     "typeFallback": "Judged by their type entries",
@@ -115,13 +116,13 @@ def match_member_call(name, functions, member_calls):
     return matches
 
 
-def relevant_entries(entries):
-    available = [entry for entry in entries if entry["availability"].get("iOS", "") is not None]
+def relevant_entries(entries, oracle_version):
+    available = [entry for entry in entries if coverage.is_available(entry, oracle_version)]
     return [entry for entry in available if not entry["deprecated"]] or available
 
 
-def foreign_aliases(types, module):
-    aliases = {name: [entry.get("declaration") for entry in relevant_entries(entries)]
+def foreign_aliases(types, module, oracle_version):
+    aliases = {name: [entry.get("declaration") for entry in relevant_entries(entries, oracle_version)]
                for name, entries in types.items()
                if all(entry["kind"] == "typealias" for entry in entries)}
     declarations = sorted({declaration for group in aliases.values()
@@ -186,6 +187,7 @@ def gaps_for(entries, targets, public, why_not_passing, trapped):
 def report(root, module, tally, verdicts_path):
     counts, unattributed = load_tally(tally)
     symbols = coverage.load_symbols(root, module)
+    oracle_version = coverage.load_oracle_version(root)
     data = coverage.read(root, judge.TARGET_AREAS_FILE, judge.TARGET_AREAS)
     if data is None:
         raise coverage.Unusable(f"{judge.TARGET_AREAS} is missing")
@@ -202,18 +204,24 @@ def report(root, module, tally, verdicts_path):
     types = {name: [entry for entry in group if entry["kind"] in TYPE_KINDS]
              for name, group in entries.items()}
     types = {name: group for name, group in types.items() if group}
-    foreign = foreign_aliases(types, module)
+    foreign = foreign_aliases(types, module, oracle_version)
     classes = {key: [] for key in ROW_CLASSES}
     population = []
+
+    def exclude_unavailable(row, candidates):
+        key = "laterThanOracle" if any(coverage.later_than_oracle(entry, oracle_version)
+                                       for entry in candidates) else "unavailable"
+        classes[key].append(row)
+
     for name, kind, count in ranked:
         row = {"name": name, "count": count, "kind": kind}
         matches = entries.get(name, [])
         receiver = call_parts(name)[0].rpartition(".")[0] if kind == "members" else ""
         if receiver and not matches:
             matches = match_member_call(name, functions, member_calls)
-        selected = relevant_entries(matches)
+        selected = relevant_entries(matches, oracle_version)
         if matches and not selected:
-            classes["unavailable"].append(row)
+            exclude_unavailable(row, matches)
             continue
         if receiver in foreign:
             classes["foreignAliasMembers"].append(row)
@@ -222,9 +230,9 @@ def report(root, module, tally, verdicts_path):
             classes["deprecatedOnly"].append(row)
         if receiver and not matches:
             receiver_types = types.get(receiver, [])
-            receiver_entries = relevant_entries(receiver_types)
+            receiver_entries = relevant_entries(receiver_types, oracle_version)
             if receiver_types and not receiver_entries:
-                classes["unavailable"].append(row)
+                exclude_unavailable(row, receiver_types)
                 continue
             if receiver_entries and all(entry["area"] in targets and entry.get("membersTranscribed") is not False
                                         for entry in receiver_entries):

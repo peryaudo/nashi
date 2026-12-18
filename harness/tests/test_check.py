@@ -26,7 +26,8 @@ class CheckOwners(unittest.TestCase):
 
         inherited = "api-docs-check: main: Foundation/Demo: Widget type entry has membersTranscribed false"
         failure = "api-docs-check: Foundation/Demo: Demo.init() has no compile probe"
-        self.assertEqual(details("tools/api-docs-check --check", [inherited, failure], False), {failure})
+        later = "api-docs-check: later than oracle: Foundation/Demo: Later [struct]: iOS 27.0 > 26.2"
+        self.assertEqual(details("tools/api-docs-check --check", [inherited, later, failure], False), {failure})
 
     def test_every_command_run_by_full_check_has_an_owner(self):
         main = CHECK["main"]

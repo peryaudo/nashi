@@ -105,7 +105,7 @@ def details(command, lines, preland):
         return {(case[1] if (case := UNITTEST.fullmatch(line)) else line.strip())
                 for line in without_unittest_chatter(lines) if line.strip()
                 and not (command == "tools/api-docs-check --check"
-                         and line.startswith("api-docs-check: main: "))
+                         and line.startswith(("api-docs-check: main: ", "api-docs-check: later than oracle: ")))
                 and not line.startswith(("thirdparty-similarity: code of another project belongs in ",
                                          "harness/limited: "))
                 and not re.match(r"(?:hook-test: \d+ cases, \d+ failures$|holdout-names-check: \d+ of the \d+ files )", line)}

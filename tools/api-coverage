@@ -6,11 +6,16 @@ Usage:
   tools/api-coverage <Module> [--root <tree>] [--verdicts <file>] [--json] [--complete]
 
 Reads api-docs/<Module>.json, the public probes, the record of the probes that pass on Linux, and
-Sources/. It builds and runs nothing, writes nothing, and never opens the holdout.
+Sources/, and oracle/ORACLE_ENV.json. It builds and runs nothing, writes nothing, and never
+opens the holdout.
 
 A symbol is *current* when it is not deprecated and api-docs does not say that iOS lacks it
-(`availability.iOS` is null). An entry whose availability does not name iOS at all is counted as
-current, and named, so that a gap in api-docs cannot shrink the denominator.
+(`availability.iOS` is null) and its introduction is no later than `runtime.version` in
+`oracle/ORACLE_ENV.json`. Versions are compared component by component numerically, with
+missing trailing components equal to zero. Later entries are listed separately with their
+introduction and pinned versions. An entry whose availability does not name iOS at all is
+counted as current, and named, so that a gap in api-docs cannot shrink the denominator. The pin
+must be a version string in a readable, valid JSON document.
 
 A current symbol is *covered* (§7.5 item 4) when all hold:
 - its area is not `<Module>/TypeIndex`, which indexes declarations only, regardless of whether
@@ -45,7 +50,7 @@ Printed, each list by area and for current symbols only:
 
 --json prints the same as one document (`version` 1): `module`, `verdicts`, `symbols`, `current`,
 `covered`, `coverage` (tenths of a percent rounded down, as a string, or null without a current
-symbol), `availabilityNotStated`, `noCompileProbe`, `traps`, `otherTraps`, `mentions`,
+symbol), `availabilityNotStated`, `laterThanOracle`, `noCompileProbe`, `traps`, `otherTraps`, `mentions`,
 `fewProbes`, `notCounted`, `areas`, `complete`.
 
 Exit status: 0 the report was printed; 1 with --complete, the report was printed and the module
@@ -186,8 +191,38 @@ def parse_symbols(data, module, what):
     return document["symbols"]
 
 
-def is_current(entry):
-    return not entry["deprecated"] and not ("iOS" in entry["availability"] and entry["availability"]["iOS"] is None)
+def version_key(version):
+    """Compare numeric components without converting unbounded integers."""
+    components = [part.lstrip("0") for part in version.split(".")]
+    while components and not components[-1]:
+        components.pop()
+    return tuple((len(part), part) for part in components)
+
+
+def load_oracle_version(root):
+    label = "oracle/ORACLE_ENV.json"
+    data = read(root, ("oracle", "ORACLE_ENV.json"), label)
+    if data is None:
+        raise Unusable(f"{label} does not exist")
+    document = parsed(data, label)
+    runtime = document.get("runtime") if type(document) is dict else None
+    version = runtime.get("version") if type(runtime) is dict else None
+    if type(version) is not str or not IOS_VERSION.fullmatch(version):
+        raise Unusable(f"{label}: runtime.version must be an iOS version")
+    return version
+
+
+def later_than_oracle(entry, oracle_version):
+    ios = entry["availability"].get("iOS")
+    return ios is not None and version_key(ios) > version_key(oracle_version)
+
+
+def is_available(entry, oracle_version):
+    return entry["availability"].get("iOS", "") is not None and not later_than_oracle(entry, oracle_version)
+
+
+def is_current(entry, oracle_version):
+    return not entry["deprecated"] and is_available(entry, oracle_version)
 
 
 def load_verdicts(root, path):
@@ -407,6 +442,7 @@ def audit(root, module, verdicts_path):
     if not stat.S_ISDIR(mode):
         raise Unusable("conformance is %s; the conformance tree is made of real directories" % judge.kind_of(mode))
     symbols = load_symbols(root, module)
+    oracle_version = load_oracle_version(root)
     why_not_passing, verdicts = load_verdicts(root, verdicts_path)
     calls, mentions = find_traps(root)
     compile_probes = {entry["compileProbe"] for entry in symbols if entry.get("compileProbe") is not None}
@@ -441,13 +477,16 @@ def audit(root, module, verdicts_path):
 
     report = {
         "version": VERSION, "module": module, "verdicts": verdicts, "symbols": len(symbols), "current": 0, "covered": 0, "coverage": None,
-        "availabilityNotStated": [], "noCompileProbe": [], "traps": [], "otherTraps": other_traps,
+        "availabilityNotStated": [], "laterThanOracle": [], "noCompileProbe": [], "traps": [], "otherTraps": other_traps,
         "mentions": [{"file": path, "line": line} for path, line in mentions if path.startswith(own)],
         "fewProbes": [], "notCounted": {key: 0 for key, _ in REASONS}, "areas": {},
     }
     shared = {name for name, entries in names.items() if len(entries) > 1}
     for entry in symbols:
-        if not is_current(entry):
+        if later_than_oracle(entry, oracle_version):
+            report["laterThanOracle"].append(dict(identity(entry), shown=shown(entry, shared),
+                                                  introduced=entry["availability"]["iOS"], oracleVersion=oracle_version))
+        if not is_current(entry, oracle_version):
             continue
         area = report["areas"].setdefault(entry["area"], {"current": 0, "covered": 0, "noCompileProbe": 0, "traps": 0, "fewProbes": 0})
         report["current"] += 1
@@ -504,6 +543,11 @@ def render(report):
         lines.append("Availability that does not name iOS, counted as current (%d):" % len(report["availabilityNotStated"]))
         for area, items in by_area(report["availabilityNotStated"]):
             lines.extend("  %s: %s" % (area, item["shown"]) for item in items)
+    if report["laterThanOracle"]:
+        lines.append("")
+        lines.append("Introduced after the pinned iOS version, excluded (%d):" % len(report["laterThanOracle"]))
+        for area, items in by_area(report["laterThanOracle"]):
+            lines.extend("  %s: %s: iOS %s > %s" % (area, item["shown"], item["introduced"], item["oracleVersion"]) for item in items)
     lines.append("")
     lines.append("No qualifying compile probe passing on Linux (%d):" % len(report["noCompileProbe"]))
     for area, items in by_area(report["noCompileProbe"]):

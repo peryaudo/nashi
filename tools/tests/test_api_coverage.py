@@ -35,6 +35,7 @@ class Tree(unittest.TestCase):
         self.root = os.path.realpath(self.tmp.name)
         for parts in (("conformance", "probes"), ("conformance", "holdout"), ("Sources", "Kit")):
             os.makedirs(os.path.join(self.root, *parts))
+        self.put("oracle/ORACLE_ENV.json", json.dumps({"runtime": {"version": "26.2"}}))
         self.probe("Kit/Area/compile_x")
         self.passing("Kit/Area/compile_x")
 
@@ -136,6 +137,51 @@ class CoverageTest(Tree):
         self.assertEqual(report["noCompileProbe"], [])
         self.assertEqual(report["fewProbes"][0]["name"], "T.a()")
         self.assertEqual(len(report["fewProbes"]), 1)
+
+    def test_pinned_ios_version_excludes_later_symbols(self):
+        self.docs(symbol("T.exact()", availability={"iOS": "26.2.0"}, probe=None),
+                  symbol("T.earlier()", availability={"iOS": "26.1"}),
+                  symbol("T.later()", availability={"iOS": "26.10"}, probe=None),
+                  symbol("T.new()", availability={"iOS": "27.0"}, probe=None))
+        report = self.report("--complete", status=1)
+        self.assertEqual((report["symbols"], report["current"], report["covered"]), (4, 2, 1))
+        self.assertEqual(self.names(report["noCompileProbe"]), ["T.exact()"])
+        self.assertEqual(self.names(report["laterThanOracle"]), ["T.later()", "T.new()"])
+        self.assertEqual([(item["introduced"], item["oracleVersion"]) for item in report["laterThanOracle"]],
+                         [("26.10", "26.2"), ("27.0", "26.2")])
+        self.assertIn("  Kit/Area: T.new() [method]: iOS 27.0 > 26.2", self.tool().stdout.splitlines())
+
+    def test_oracle_version_input_must_be_usable(self):
+        self.docs(symbol("T.a()"))
+        path = os.path.join(self.root, "oracle/ORACLE_ENV.json")
+        os.unlink(path)
+        self.unusable(says="oracle/ORACLE_ENV.json does not exist")
+        for version in (None, True, 26.2, "NaN", "26..2", "26.2\n", ""):
+            with self.subTest(version=version):
+                self.put("oracle/ORACLE_ENV.json", json.dumps({"runtime": {"version": version}}))
+                self.unusable(says="runtime.version must be an iOS version")
+        self.put("oracle/ORACLE_ENV.json", '{"runtime":{"version":"26.2","version":"27.0"}}')
+        self.unusable(says="oracle/ORACLE_ENV.json is not a JSON document")
+        os.unlink(path)
+        for kind in ("symlink", "fifo", "directory", "case", "hidden"):
+            with self.subTest(kind=kind):
+                if kind == "symlink":
+                    os.symlink("not-there", path)
+                elif kind == "fifo":
+                    os.mkfifo(path)
+                elif kind == "directory":
+                    os.mkdir(path)
+                else:
+                    alternative = os.path.join(self.root, "oracle", "oracle_env.json" if kind == "case" else ".ORACLE_ENV.json")
+                    with open(alternative, "w") as out:
+                        out.write('{"runtime":{"version":"26.2"}}')
+                self.unusable(says="oracle/ORACLE_ENV.json")
+                if kind == "directory":
+                    os.rmdir(path)
+                elif kind in ("case", "hidden"):
+                    os.unlink(alternative)
+                else:
+                    os.unlink(path)
 
     def test_an_availability_that_does_not_name_ios_is_current_and_named(self):
         self.docs(symbol("T.a()"), symbol("T.unknown()", availability={}, probe=None))
@@ -648,7 +694,7 @@ class CommandLineTest(Tree):
     def test_the_json_document_has_the_keys_the_docstring_names(self):
         self.docs(symbol("T.a()"))
         report = self.report()
-        self.assertEqual(sorted(report), sorted(["version", "module", "verdicts", "symbols", "current", "covered", "coverage", "availabilityNotStated",
+        self.assertEqual(sorted(report), sorted(["version", "module", "verdicts", "symbols", "current", "covered", "coverage", "availabilityNotStated", "laterThanOracle",
                                                  "noCompileProbe", "traps", "otherTraps", "mentions", "fewProbes", "notCounted", "areas", "complete"]))
         self.assertEqual((report["version"], report["module"], report["verdicts"]), (1, "Kit", "conformance/PASSING.txt"))
         with open(TOOL) as f:

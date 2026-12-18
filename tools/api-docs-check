@@ -5,7 +5,9 @@
 Compare the worktree with its merge base with main, as tools/check does. An area
 is selected by a new target listing or an entry added, changed, moved or removed.
 The check examines all current entries of a selected area for missing compile
-probe references, and all its member entries for type metadata left incomplete.
+probe references, and its member entries for type metadata left incomplete.
+Entries introduced after the pinned iOS version are listed separately within
+the selected areas, following the version rule of tools/api-coverage.
 Outside the areas and types the item owns, report findings already present at
 the merge base without failing the check.
 """
@@ -63,16 +65,16 @@ def documentation_page(entry):
             and page.path.startswith("/documentation/"))
 
 
-def findings(module, entries, areas):
+def findings(module, entries, areas, oracle_version):
     types = defaultdict(list)
     names = Counter((entry["area"], entry["name"]) for entry in entries)
     for entry in entries:
-        if entry["kind"] in TYPE_KINDS:
+        if entry["kind"] in TYPE_KINDS and not coverage.later_than_oracle(entry, oracle_version):
             types[entry["name"]].append(entry)
     problems = {}
     for entry in entries:
         area, name = entry["area"], entry["name"]
-        if area not in areas:
+        if area not in areas or coverage.later_than_oracle(entry, oracle_version):
             continue
         owner = name.partition("(")[0].rpartition(".")[0]
         for parent in types.get(owner, ()):
@@ -82,7 +84,7 @@ def findings(module, entries, areas):
             if parent.get("membersTranscribed") is False:
                 problems[area, "transcription", owner] = (
                     owner, f"{area}: {owner} type entry has membersTranscribed false")
-        if coverage.is_current(entry) and documentation_page(entry) and not entry.get("compileProbe"):
+        if coverage.is_current(entry, oracle_version) and documentation_page(entry) and not entry.get("compileProbe"):
             identity = (name, entry["kind"], entry.get("declaration"), entry.get("where"))
             type_name = name if entry["kind"] in TYPE_KINDS else owner
             if entry["kind"] == "conformance":
@@ -105,12 +107,24 @@ def by_module(areas):
     return modules
 
 
-def check_all(root, targets):
-    return {message for module, areas in sorted(by_module(targets).items())
-            for _, message in findings(module, coverage.load_symbols(root, module), areas).values()}
+def later_entries(entries, areas, oracle_version):
+    names = Counter(entry["name"] for entry in entries)
+    for entry in entries:
+        if entry["area"] in areas and coverage.later_than_oracle(entry, oracle_version):
+            label = coverage.shown(entry, {entry["name"]} if names[entry["name"]] > 1 else set())
+            yield f'{entry["area"]}: {label}: iOS {entry["availability"]["iOS"]} > {oracle_version}'
 
 
-def check(root, targets):
+def check_all(root, targets, oracle_version):
+    failures, later = set(), []
+    for module, areas in sorted(by_module(targets).items()):
+        entries = coverage.load_symbols(root, module)
+        failures.update(message for _, message in findings(module, entries, areas, oracle_version).values())
+        later.extend(later_entries(entries, areas, oracle_version))
+    return failures, set(), later
+
+
+def check(root, targets, oracle_version):
     base = git("merge-base", "main", "HEAD").decode("ascii").strip()
     old_targets = listed(git("show", f"{base}:{judge.TARGET_AREAS}"), f"{base}:{judge.TARGET_AREAS}")
     added = targets - old_targets
@@ -123,6 +137,7 @@ def check(root, targets):
             old_modes[path] = metadata.split()[0]
     failures = set()
     inherited = set()
+    later = []
     for module, areas in sorted(by_module(targets).items()):
         path = f"api-docs/{module}.json"
         key = path.encode()
@@ -146,13 +161,14 @@ def check(root, targets):
             owned = {entry["name"] for entry in entries
                      if entry["kind"] in TYPE_KINDS and entry["area"] in selected
                      and (entry["area"] in added or json_value(entry) not in old.get(entry["area"], ()))}
-            prior = findings(module, before, selected & old_targets)
-        for key, (type_name, message) in findings(module, entries, selected).items():
+            prior = findings(module, before, selected & old_targets, oracle_version)
+        later.extend(later_entries(entries, selected, oracle_version))
+        for key, (type_name, message) in findings(module, entries, selected, oracle_version).items():
             if key[0] in added or type_name in owned or key not in prior:
                 failures.add(message)
             else:
                 inherited.add(message)
-    return failures, inherited
+    return failures, inherited, later
 
 
 def main():
@@ -164,7 +180,9 @@ def main():
     try:
         root = git("rev-parse", "--show-toplevel").decode("utf-8").rstrip("\n")
         targets = target_areas(root)
-        failures, inherited = (check_all(root, targets), set()) if args.all else check(root, targets)
+        oracle_version = coverage.load_oracle_version(root)
+        failures, inherited, later = (check_all(root, targets, oracle_version) if args.all
+                                      else check(root, targets, oracle_version))
     except (coverage.Unusable, judge.ConformError, OSError, ValueError, RecursionError) as error:
         print(f"api-docs-check: {error}", file=sys.stderr)
         return 2
@@ -173,6 +191,8 @@ def main():
     # Informational lines use the prefix reserved in harness/check-signature.md.
     for message in sorted(inherited):
         print(f"api-docs-check: main: {message}")
+    for message in sorted(later):
+        print(f"api-docs-check: later than oracle: {message}")
     return int(bool(failures))
 
 

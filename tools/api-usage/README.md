@@ -109,10 +109,12 @@ written argument label in order. This accommodates omitted default arguments and
 closures. The tally does not resolve overloads or establish which parameters can be omitted, so
 coverage checks every candidate. Other names are checked as written.
 
-Rows with only explicitly unavailable iOS entries, member rows without a matching entry whose
-receiver type has only explicitly unavailable iOS entries, and member rows of aliases to types
+Rows with only explicitly unavailable iOS entries or entries introduced after the pinned iOS
+version in `oracle/ORACLE_ENV.json`, member rows without a matching entry whose receiver type
+has only such entries, and member rows of aliases to types
 outside the module are excluded before the prefix is computed. The API-docs type index resolves alias
 targets. The tool uses the SwiftSyntax-backed tally executable to parse type alias declarations.
+The version comparison and pin validation follow the docstring of `tools/api-coverage`.
 Missing iOS availability is treated as unspecified. When every iOS-available entry is deprecated,
 the row is judged by those entries. A member without a matching entry follows the verdict of its
 receiver type when the type's applicable entries are in listed areas and none has
@@ -131,7 +133,8 @@ The version 1 JSON report has `module`, `verdicts` (the verdict source), `total`
 `unattributed`, `top95` (ordered `{name, count, kind}` rows, where `kind` is `types` or `members`), `top95Count` (their summed count),
 `unimplemented` (rows with a `gaps` array of `{area, reason}` objects), and `complete`
 (whether there are zero unimplemented rows in the prefix). A gap with no known area uses null.
-`rowClasses` reports `unavailable`, `foreignAliasMembers`, `deprecatedOnly`, `typeFallback`, and
+`rowClasses` reports `unavailable`, `laterThanOracle` (excluded rows with at least one
+later candidate and no candidate available at the pin), `foreignAliasMembers`, `deprecatedOnly`, `typeFallback`, and
 `noMemberEntry` across the whole tally for the module. Each class has ordered `rows` and a `total`
 of their reference counts. The text report lists each populated class with its rows and total.
 
