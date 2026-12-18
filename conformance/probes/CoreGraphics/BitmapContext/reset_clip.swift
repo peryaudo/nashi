@@ -4,6 +4,9 @@ import ProbeKit
 
 func probe_CoreGraphics_BitmapContext_reset_clip(_ r: Recorder) {
     let c = CGContext(data: nil, width: 64, height: 64, bitsPerComponent: 8, bytesPerRow: 0, space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+    func clipComponents(_ rect: CGRect) -> [Double] {
+        [Double(rect.origin.x), Double(rect.origin.y), Double(rect.size.width), Double(rect.size.height)]
+    }
     func pixels(_ points: [(Int, Int)]) -> [[Double]] {
         let bytes = c.data!.assumingMemoryBound(to: UInt8.self)
         return points.map { x, row in
@@ -16,10 +19,10 @@ func probe_CoreGraphics_BitmapContext_reset_clip(_ r: Recorder) {
     c.saveGState()
     c.clip(to: CGRect(x: 3, y: 3, width: 16, height: 20))
     c.resetClip()
-    r.record("reset", c.boundingBoxOfClipPath)
+    r.record("reset", clipComponents(c.boundingBoxOfClipPath))
     c.fill(CGRect(x: 0, y: 0, width: 64, height: 64))
     c.restoreGState()
-    r.record("restored", c.boundingBoxOfClipPath)
+    r.record("restored", clipComponents(c.boundingBoxOfClipPath))
     c.setFillColor(red: 0, green: 0.25, blue: 1, alpha: 0.5)
     c.fill(CGRect(x: 0, y: 0, width: 64, height: 64))
     r.record("pixels", pixels([(8, 8), (8, 55), (32, 32), (55, 8), (55, 55)]), as: .sample)

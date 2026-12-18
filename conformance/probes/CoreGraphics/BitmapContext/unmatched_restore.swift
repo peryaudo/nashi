@@ -4,6 +4,9 @@ import ProbeKit
 
 func probe_CoreGraphics_BitmapContext_unmatched_restore(_ r: Recorder) {
     let c = CGContext(data: nil, width: 64, height: 64, bitsPerComponent: 8, bytesPerRow: 0, space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+    func clipComponents(_ rect: CGRect) -> [Double] {
+        [Double(rect.origin.x), Double(rect.origin.y), Double(rect.size.width), Double(rect.size.height)]
+    }
     func pixels(_ points: [(Int, Int)]) -> [[Double]] {
         let bytes = c.data!.assumingMemoryBound(to: UInt8.self)
         return points.map { x, row in
@@ -16,8 +19,8 @@ func probe_CoreGraphics_BitmapContext_unmatched_restore(_ r: Recorder) {
     c.clip(to: CGRect(x: 0, y: 0, width: 24, height: 24))
     c.restoreGState()
     c.fill(CGRect(x: 0, y: 0, width: 64, height: 64))
-    r.record("ctm", [c.ctm.a, c.ctm.b, c.ctm.c, c.ctm.d, c.ctm.tx, c.ctm.ty])
-    r.record("clip", c.boundingBoxOfClipPath)
+    r.record("ctm", [Double(c.ctm.a), Double(c.ctm.b), Double(c.ctm.c), Double(c.ctm.d), Double(c.ctm.tx), Double(c.ctm.ty)])
+    r.record("clip", clipComponents(c.boundingBoxOfClipPath))
     r.record("pixels", pixels([(8, 8), (8, 55), (32, 32), (55, 8), (55, 55)]), as: .sample)
     withExtendedLifetime(c) {}
 }

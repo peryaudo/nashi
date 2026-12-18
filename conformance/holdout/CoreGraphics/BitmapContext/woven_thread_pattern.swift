@@ -15,7 +15,7 @@ func probe_CoreGraphics_BitmapContext_woven_thread_pattern(_ r: Recorder) {
     c.translateBy(x: 20, y: 20)
     c.concatenate(CGAffineTransform(scaleX: 2, y: 2))
     c.fill(CGRect(x: 2, y: 2, width: 10, height: 10))
-    r.record("ctm", [c.ctm.a, c.ctm.b, c.ctm.c, c.ctm.d, c.ctm.tx, c.ctm.ty])
+    r.record("ctm", [Double(c.ctm.a), Double(c.ctm.b), Double(c.ctm.c), Double(c.ctm.d), Double(c.ctm.tx), Double(c.ctm.ty)])
     r.record("pixels", pixels([(9, 9), (9, 54), (31, 31), (54, 9), (54, 54)]), as: .sample)
     withExtendedLifetime(c) {}
 }
