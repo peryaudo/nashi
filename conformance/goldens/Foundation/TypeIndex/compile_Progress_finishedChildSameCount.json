@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/TypeIndex/compile_Progress_finishedChildSameCount",
+  "records": [
+    {
+      "key": "firstCompletion_completed",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "firstCompletion_fraction",
+      "kind": "value",
+      "value": 0.5
+    },
+    {
+      "key": "sameAssignment_completed",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "sameAssignment_fraction",
+      "kind": "value",
+      "value": 0.5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "81a6641eeac2e245e556878331664df6f574ef98a652375ae686ebfe05f7bca0"
+}
