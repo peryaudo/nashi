@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/NSUbiquitousKeyValueStore/bool_padded_text",
+  "records": [
+    {
+      "key": "0",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "2",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "3",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "4",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "5",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "6",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "7",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4819ca85ef25362f1e3532ae03f5d7f3f222b7346c0617836897a21505918486"
+}

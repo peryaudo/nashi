@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSUbiquitousKeyValueStore/key_canonical_equivalence",
+  "records": [
+    {
+      "key": "decomposedAfterFirst",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "composedAfterSecond",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "decomposedAfterSecond",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "entries",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c54f8ca30549a96662459e2f6e12367e1fccb1f225087412a60b74c05710a8ad"
+}
