@@ -46,6 +46,9 @@ let package = Package(
         // top of that build. tools/build then builds NashiHost and the nashi command.
         // The package holds the framework import tests.
         .testTarget(name: "UIKitTests", path: "Sources/UIKit/Tests"),
+        .systemLibrary(name: "CNashiPNG", path: "Sources/NashiHost/PNG", pkgConfig: "libpng",
+                       providers: [.apt(["libpng-dev", "zlib1g-dev"])]),
+        .testTarget(name: "PNGTests", dependencies: ["CNashiPNG"]),
         .target(name: "ProbeKit", path: "conformance/ProbeKit/Sources"),
         .testTarget(name: "ProbeKitTests", dependencies: ["ProbeKit"], path: "conformance/ProbeKit/Tests"),
         .target(name: "OracleHostCore", dependencies: ["ProbeKit"], path: "oracle/OracleHost/Sources/Core"),

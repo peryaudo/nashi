@@ -47,6 +47,8 @@ inside it, where they show as a diff against the release placed there unmodified
 | icu | ICU-76142.2 | Unicode-3.0 | vendored-apple-oss | https://github.com/apple-oss-distributions/ICU | Unmodified unit, rule-based number formatting and general locale bundles from `icu/icu4c/source/data/unit/`, `icu/icu4c/source/data/rbnf/` and `icu/icu4c/source/data/locales/`, under `ThirdParty/icu/LocaleData/` and embedded in Foundation (ADR-0197) |
 | icu-devtools | system (tested with ICU 74.2) | Unicode-3.0 | toolchain | https://github.com/unicode-org/icu | Host `genrb` and `pkgdata` compile and package the pinned Apple ICU locale resources at build time (ADR-0199) |
 | libpsl | 0.21.5 | MIT | vendored | https://github.com/rockdaboot/libpsl/releases/tag/0.21.5 | The C public-suffix lookup for Foundation (ADR-0180); its compiled-in Public Suffix List is snapshot `2026-12-13_18-26-49_UTC` from https://publicsuffix.org/list/public_suffix_list.dat (MPL-2.0). Source pins and regeneration instructions are in `ThirdParty/libpsl/README.md` |
+| libpng | system (tested with 1.6.43) | libpng-2.0 | system | https://www.libpng.org/pub/png/libpng.html | PNG encoding and decoding for NashiHost, discovered through pkg-config (ADR-0251) |
+| zlib | system (tested with 1.3) | Zlib | system | https://zlib.net/ | Compression for libpng, discovered through pkg-config (ADR-0251) |
 | GJS | system (tested with 1.80.2) | MIT OR LGPL-2.0-or-later | test-only | https://download.gnome.org/sources/gjs/ | Executes the profiler browser page in its tests (ADR-0127) |
 | BIZ-UDGothic | 1.05 | OFL-1.1 | test-only | Ubuntu package fonts-morisawa-bizud-gothic 1.05-2 (upstream https://github.com/googlefonts/morisawa-biz-ud-gothic) | Test fonts (Regular/Bold) in `conformance/fonts/` |
 

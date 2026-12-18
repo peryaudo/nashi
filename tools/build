@@ -37,6 +37,7 @@ import fcntl
 import json
 import os
 import re
+import shlex
 import shutil
 import stat
 import subprocess
@@ -180,6 +181,17 @@ def up_to_date(output, *inputs):
     return True
 
 
+def pkg_config_flags(option, *packages):
+    command = ["pkg-config", option, *packages]
+    try:
+        result = subprocess.run(command, env=ENV, text=True, capture_output=True, check=True)
+        return shlex.split(result.stdout)
+    except subprocess.CalledProcessError as error:
+        raise Failed("%s ended with status %d: %s" % (" ".join(command), error.returncode, error.stderr.strip()))
+    except (OSError, ValueError) as error:
+        raise Failed("%s: %s" % (" ".join(command), error))
+
+
 def target_modules(log_path, threads):
     """Step 2: every module of Sources/ for the Nashi target, unless what it made is newer than every source."""
     sources = os.path.join(WT, "Sources")
@@ -195,7 +207,8 @@ def target_modules(log_path, threads):
     unbuilt = sorted(set(os.listdir(sources)) - set(TARGET_TOOLS) - set(TARGET_SWIFT_MODULES) - set(TARGET_EXECUTABLES))
     if unbuilt:
         raise Failed("nothing builds Sources/%s for the Nashi target; name it in tools/build" % ", Sources/".join(unbuilt))
-    files = {module: swift_sources(os.path.join(sources, module)) for module in TARGET_SWIFT_MODULES}
+    files = {module: swift_sources(os.path.join(sources, module, "Swift") if module == "NashiHost"
+                                   else os.path.join(sources, module)) for module in TARGET_SWIFT_MODULES}
     frameworks, quartz, uikit = (os.path.join(TARGET_OUT, name) for name in ("frameworks", "QuartzCore", "UIKit"))
     for command in ([os.path.join(sources, "ObjCRuntime", "build-frameworks"), "--out", frameworks],
                     [os.path.join(sources, "UIKit", "build-module"), "--frameworks", frameworks, "--out", quartz, "--module", "QuartzCore"],
@@ -220,6 +233,12 @@ def target_modules(log_path, threads):
             raise Failed("%s ended with status 0 but wrote output:\n%s" % (tool, "\n".join(lines[-10:])))
     flags = read_flags(os.path.join(uikit, "flags.json"))
     for module in TARGET_SWIFT_MODULES:
+        if module == "NashiHost":
+            png_cflags = pkg_config_flags("--cflags", "libpng", "zlib")
+            flags["swiftc_flags"] += ["-I", os.path.join(sources, "NashiHost", "PNG")]
+            flags["swiftc_flags"] += [argument for flag in png_cflags for argument in ("-Xcc", flag)]
+            flags["clang_flags"] += png_cflags
+            flags["link_flags"] += pkg_config_flags("--libs", "libpng", "zlib")
         swift_module(module, files[module], os.path.join(TARGET_OUT, module), flags, threads, log_path)
     for executable in TARGET_EXECUTABLES:
         output = os.path.join(TARGET_OUT, "bin", executable)

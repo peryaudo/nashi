@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 import runpy
+import shlex
 import shutil
 import subprocess
 import tempfile
@@ -27,6 +28,7 @@ class BuildToolsSilentTests(unittest.TestCase):
         (self.tree / "ThirdParty").mkdir()
         for module in ("Combine", "QuartzCore", "NashiHost", "nashi"):
             (self.tree / "Sources" / module).mkdir(parents=True)
+        (self.tree / "Sources/NashiHost/Swift").mkdir()
         self.script("fake-swiftc", 'for arg in "$@"; do if [ "${output:-}" = yes ]; then touch "$arg"; exit 0; fi; if [ "$arg" = -o ]; then output=yes; fi; done; exit 1\n')
         self.script("harness/limited", 'printf "limiter notice\\n" >&2\n'
                     'if [ "$1" = swift ]; then exit 0; fi\nexec "$@"\n')
@@ -45,9 +47,9 @@ class BuildToolsSilentTests(unittest.TestCase):
         path.write_text("#!/bin/sh\nset -eu\n" + body)
         path.chmod(0o755)
 
-    def build(self, status):
+    def build(self, status, env=None):
         done = subprocess.run(["python3", "tools/build", "--json", "--cpus", "1"],
-                              cwd=self.tree, capture_output=True, text=True, timeout=10)
+                              cwd=self.tree, capture_output=True, text=True, timeout=10, env=env)
         self.assertEqual(done.returncode, status, done.stdout + done.stderr)
         report = json.loads(done.stdout)
         self.assertEqual(report["ok"], status == 0)
@@ -68,6 +70,25 @@ class BuildToolsSilentTests(unittest.TestCase):
         _, log = self.build(0)
         self.assertNotIn(FRAMEWORKS.encode(), log)
         self.assertNotIn(UIKIT.encode(), log)
+
+    def test_png_flags_reach_nashi_host(self):
+        _, log = self.build(0)
+        command = next(line.decode().split() for line in log.splitlines() if b"-module-name NashiHost" in line)
+        pairs = list(zip(command, command[1:]))
+        cflags = shlex.split(subprocess.check_output(["pkg-config", "--cflags", "libpng", "zlib"], text=True))
+        libraries = shlex.split(subprocess.check_output(["pkg-config", "--libs", "libpng", "zlib"], text=True))
+        self.assertTrue(libraries)
+        for flag in cflags:
+            self.assertIn(("-Xcc", flag), pairs)
+        for library in libraries:
+            self.assertIn(library, command)
+        self.assertIn(("-I", str(self.tree / "Sources/NashiHost/PNG")), pairs)
+
+    def test_missing_png_dependency_fails_the_build(self):
+        env = dict(os.environ, PKG_CONFIG_LIBDIR=str(self.tree / "absent"), PKG_CONFIG_PATH="")
+        report, log = self.build(3, env=env)
+        self.assertIn("pkg-config --cflags libpng zlib ended with status", report["tail"])
+        self.assertNotIn(b"-module-name NashiHost", log)
 
     def test_either_tool_fails_on_output_to_either_stream(self):
         for tool in (FRAMEWORKS, UIKIT):
