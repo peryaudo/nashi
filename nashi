@@ -88,15 +88,38 @@ def publish_bundle(staged, bundle):
         os.close(directory_fd)
 
 
+def swift_language_mode(manifest):
+    # Language modes accepted by Nashi's Swift 6 compiler, in increasing order.
+    supported = ("4", "4.2", "5", "6")
+    declared = manifest["swiftLanguageVersions"]
+    if declared is not None:
+        if not declared or any(mode not in supported for mode in declared):
+            raise ValueError(f"unsupported Swift language modes: {declared}")
+        return max(declared, key=supported.index)
+    major, minor, *_ = map(int, manifest["toolsVersion"]["_version"].split("."))
+    if major == 4:
+        return "4.2" if minor >= 2 else "4"
+    if str(major) in supported:
+        return str(major)
+    raise ValueError(f"unsupported Swift tools version: {manifest['toolsVersion']['_version']}")
+
+
 def build_app(args):
     package = args.path.resolve(strict=True)
     regular_file(package / "Package.swift")
     # SwiftPM evaluates the manifest and chooses the target's source files.
     manifest_cache = package / ".build" / "nashi" / "manifest"
-    described = subprocess.run(["swift", "package", "--cache-path", str(manifest_cache / "cache"),
-                                "--config-path", str(manifest_cache / "config"),
-                                "--security-path", str(manifest_cache / "security"),
-                                "describe", "--type", "json"],
+    swiftpm = ["swift", "package", "--cache-path", str(manifest_cache / "cache"),
+               "--config-path", str(manifest_cache / "config"),
+               "--security-path", str(manifest_cache / "security")]
+    dumped = subprocess.run([*swiftpm, "dump-package"], cwd=package, stdout=subprocess.PIPE)
+    if dumped.returncode:
+        return dumped.returncode
+    manifest = json.loads(dumped.stdout)
+    if manifest["dependencies"]:
+        raise ValueError("the app package must have no package dependencies")
+    language_mode = swift_language_mode(manifest)
+    described = subprocess.run([*swiftpm, "describe", "--type", "json"],
                                cwd=package, stdout=subprocess.PIPE)
     if described.returncode:
         return described.returncode
@@ -109,6 +132,16 @@ def build_app(args):
     if target.get("module_type") != "SwiftTarget" or target.get("target_dependencies") or target.get("product_dependencies"):
         raise ValueError("the app target must contain Swift sources and have no package dependencies")
     name = target["name"]
+    declarations = [declaration for declaration in manifest["targets"] if declaration["name"] == name]
+    if len(declarations) != 1:
+        raise ValueError(f"expected one manifest declaration for {name}")
+    declaration = declarations[0]
+    if declaration["settings"]:
+        raise ValueError(f"app target {name} has unsupported build settings")
+    if declaration["resources"] or target.get("resources"):
+        raise ValueError(f"app target {name} has unsupported resources")
+    if declaration["dependencies"] or declaration.get("pluginUsages"):
+        raise ValueError(f"app target {name} has unsupported dependencies or plugins")
     if not name or name in (".", "..") or Path(name).name != name:
         raise ValueError("the app target name must be a file name")
     source_dir = package / target["path"]
@@ -141,6 +174,7 @@ def build_app(args):
         staged = Path(scratch) / bundle.name
         staged.mkdir()
         command = [flags["swiftc"], "-target", flags["triple"], "-module-name", target["c99name"],
+                   "-swift-version", language_mode,
                    "-O" if args.configuration == "release" else "-Onone",
                    *flags["swiftc_flags"]]
         if not any(source.name == "main.swift" for source in sources):

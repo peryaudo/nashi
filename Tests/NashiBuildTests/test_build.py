@@ -22,10 +22,10 @@ let package = Package(
 
 
 class BuildTests(unittest.TestCase):
-    def make_package(self, scratch):
+    def make_package(self, scratch, manifest=MANIFEST):
         package = Path(scratch) / "Minimal App"
         shutil.copytree(HERE / "MinimalApp", package)
-        (package / "Package.swift").write_text(MANIFEST)
+        (package / "Package.swift").write_text(manifest)
         return package
 
     def test_build_and_compiler_diagnostics(self):
@@ -57,7 +57,7 @@ class BuildTests(unittest.TestCase):
             flags = json.loads((REPOSITORY / ".build/nashi-target/flags.json").read_bytes())
             direct = subprocess.run(
                 [flags["swiftc"], "-target", flags["triple"], "-module-name", "MinimalApp",
-                 "-Onone", *flags["swiftc_flags"], str(source), *flags["link_flags"],
+                 "-swift-version", "6", "-Onone", *flags["swiftc_flags"], str(source), *flags["link_flags"],
                  "-o", str(Path(scratch) / "direct")],
                 cwd=package, capture_output=True, text=True)
             self.assertNotEqual(direct.returncode, 0)
@@ -67,6 +67,59 @@ class BuildTests(unittest.TestCase):
             run = subprocess.run([executable], capture_output=True, text=True)
             self.assertEqual(run.returncode, 0, run.stderr)
             self.assertEqual(run.stdout, "MinimalApp\n")
+
+    def test_manifest_swift_language_mode(self):
+        cases = (
+            (MANIFEST, "6"),
+            (MANIFEST.replace("swift-tools-version: 6.0", "swift-tools-version: 5.9")
+             .replace(".v18", ".v17"), "5"),
+            (MANIFEST.replace('targets: [.executableTarget(name: "MinimalApp")]',
+                              'targets: [.executableTarget(name: "MinimalApp")], swiftLanguageModes: [.v5]'), "5"),
+            (MANIFEST.replace('targets: [.executableTarget(name: "MinimalApp")]',
+                              'targets: [.executableTarget(name: "MinimalApp")], swiftLanguageModes: [.v6, .v5]'), "6"),
+        )
+        for manifest, expected in cases:
+            with self.subTest(manifest=manifest), tempfile.TemporaryDirectory(prefix="nashi-app-") as scratch:
+                package = self.make_package(scratch, manifest)
+                source = package / "Sources/MinimalApp/main.swift"
+                source.write_text('''import UIKit
+#if swift(>=6.0)
+print("6")
+#else
+print("5")
+#endif
+''')
+                built = subprocess.run([REPOSITORY / "nashi", "build", package, "--json"],
+                                       capture_output=True, text=True)
+                self.assertEqual(built.returncode, 0, built.stderr)
+                executable = json.loads(built.stdout)["executable"]
+                run = subprocess.run([executable], capture_output=True, text=True)
+                self.assertEqual(run.returncode, 0, run.stderr)
+                self.assertEqual(run.stdout, expected + "\n")
+
+    def test_rejects_unsupported_settings_and_resources(self):
+        cases = (
+            ('swiftSettings: [.define("FEATURE")]', "build settings"),
+            ('swiftSettings: [.unsafeFlags(["-D", "FEATURE"])]', "build settings"),
+            ('swiftSettings: [.enableUpcomingFeature("ExistentialAny")]', "build settings"),
+            ('swiftSettings: [.enableExperimentalFeature("StrictConcurrency")]', "build settings"),
+            ('swiftSettings: [.swiftLanguageMode(.v5)]', "build settings"),
+            ('linkerSettings: [.linkedLibrary("m")]', "build settings"),
+            ('resources: [.copy("Data.txt")]', "resources"),
+            ('resources: [.process("Data.txt")]', "resources"),
+        )
+        for setting, reason in cases:
+            with self.subTest(setting=setting), tempfile.TemporaryDirectory(prefix="nashi-app-") as scratch:
+                manifest = MANIFEST.replace('name: "MinimalApp")]', f'name: "MinimalApp", {setting})]')
+                package = self.make_package(scratch, manifest)
+                if reason == "resources":
+                    (package / "Sources/MinimalApp/Data.txt").write_text("resource")
+                built = subprocess.run([REPOSITORY / "nashi", "build", package],
+                                       capture_output=True, text=True)
+                self.assertEqual(built.returncode, 1, built.stderr)
+                self.assertEqual(built.stdout, "")
+                self.assertIn(f"nashi: app target MinimalApp has unsupported {reason}",
+                              built.stderr.splitlines())
 
     def test_plist_requires_exactly_one_regular_file(self):
         with tempfile.TemporaryDirectory(prefix="nashi-app-") as scratch:
