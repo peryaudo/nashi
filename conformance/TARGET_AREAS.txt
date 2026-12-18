@@ -88,3 +88,4 @@ Foundation/NSPredicate
 Foundation/ByteOrder
 Foundation/NSUbiquitousKeyValueStore
 Foundation/Progress
+Foundation/TypeIndex

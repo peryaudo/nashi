@@ -855,3 +855,28 @@ Left open under PROMPT.md §4.4 (a process item is queued only when a judge is w
       `rect_initializer_absolute_winding`, `ellipse_initializer_absolute_winding`,
       `rounded_initializer_absolute_winding`, `mutable_rounded_absolute_winding` require the
       missing path construction and nonzero winding fill APIs.
+
+## Foundation/TypeIndex
+
+- The target run of `make conform FILTER=Foundation/TypeIndex` reports 293/321 PASS.
+  `compile_CFBridgingRetain` waits for CoreFoundation's `CFTypeRef`, which has no target
+  declaration. Its documented signature is `CFBridgingRetain(_:) -> CFTypeRef?`.
+- The reflected Objective-C class names differ from the target's Swift type names in
+  `compile_Bundle_name`, `compile_ByteCountFormatter_name`,
+  `compile_DateComponentsFormatter_name`, `compile_FileManager_name`,
+  `compile_FileWrapper_name`, `compile_HTTPCookieStorage_name`, `compile_NSCache_name`,
+  `compile_OutputStream_name`, `compile_Pipe_name`, `compile_ProcessInfo_name`,
+  `compile_Progress_name`, `compile_Scanner_name`, `compile_URLCache_name`,
+  `compile_URLSession_name`, `compile_UndoManager_name`, `compile_UnitAngle_name`,
+  `compile_UnitEnergy_name`, `compile_UnitLength_name`, `compile_UnitSpeed_name` and
+  `compile_UserDefaults_name`. The target prints the Swift names, including the generic
+  arguments of `NSCache`, even for classes that carry an Objective-C runtime name.
+- As recorded in the TypeIndex memo's "Not probed" section, `compile_NSArchiver`,
+  `compile_NSUnarchiver` and `compile_NSRealMemoryAvailable` observe runtime presence
+  instead of compiling those names. The target lacks those runtime entries; the oracle's
+  compiler did not accept their names and no golden gives the compiler diagnostic.
+- `compile_ProgressManager`, `compile_ProgressReporter`,
+  `compile_ProgressReporter_previous` and `compile_Subprogress` instead exercise
+  `Progress` members that are absent from the target and the TypeIndex API inventory.
+  All four are on the passing list. Their goldens do not establish behavior of the names
+  in their filenames. The memo expressly assigns no `Progress` behavior to this area.

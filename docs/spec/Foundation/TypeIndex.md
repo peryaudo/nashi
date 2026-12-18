@@ -1,8 +1,9 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # Foundation/TypeIndex
 
-Spec memo of the type index of Foundation (ADR-0131, Decision 1). This is a baseline area, so
-nothing goes under `Sources/`. It gives `api-docs/Foundation.json` one entry for each
+Spec memo of the type index of Foundation (ADR-0131, Decision 1). The original inventory
+was a baseline area. The target declaration pass adds the types whose members have not yet been
+transcribed in `Sources/Foundation/TypeIndex/Declarations.swift`. It gives `api-docs/Foundation.json` one entry for each
 class, structure, enumeration, protocol, type alias and global function that the Foundation topic
 pages list and that `api-docs` did not hold before this item. With those entries, any Foundation
 name an app writes can be attributed to an entry. Members are not transcribed: each entry of a
