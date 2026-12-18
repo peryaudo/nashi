@@ -378,18 +378,20 @@ bit-encoding probe sources.
 - Holdout coverage in this area also samples the binary operations with alternate infinite and
   NaN-width receiver pairs, non-finite inset distance, edge text and edge mirror structure.
 
-### NaN-width receiver observations awaiting oracle answers
+### NaN-width receiver oracle answers
 
 - U17: `rect_point_contains_nan_width` tests a point inside the ordinary y bounds,
   on the minimum x edge, left of that edge, far to the right, and outside or on
-  the maximum y edge of a NaN-width receiver. These points distinguish rejection
-  of the NaN bound from treating it as open-ended.
+  the maximum y edge of a NaN-width receiver. All seven return false.
 - U11, U13 and U14: `rect_integral_nan_width`, `rect_offsetBy_nan_width` and
   `rect_insetBy_nan_width` record result component bits for a NaN-width receiver.
-  The integral input has fractional origin and height to expose rounding on the
-  finite axis.
+  All three preserve NaN width. The integral input rounds to (2, 3, NaN, 7),
+  the offset produces (4, 0, NaN, 6), and the inset produces (3, 5, NaN, 2).
 - U19: `rect_divide_nan_width_minXEdge` and `rect_divide_nan_width_maxXEdge`
   record all slice and remainder component bits at negative, ordinary and NaN
-  distances, distinguishing clamping from propagation of the NaN width.
+  distances. The slice widths are respectively zero, 2.25 and NaN for both
+  edges; the remainder width stays NaN. At the minimum edge the slice keeps
+  its original x and the remainder x advances by the slice width. At the
+  maximum edge the slice x is NaN and the remainder retains its original x.
 - Holdout coverage also samples point containment and maximum-x division with
   alternate NaN-width receiver inputs.
