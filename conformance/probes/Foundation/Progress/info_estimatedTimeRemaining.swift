@@ -7,7 +7,7 @@ func probe_Foundation_Progress_info_estimatedTimeRemaining(_ r: Recorder) {
     p.estimatedTimeRemaining = 1.5
     r.record("setter", p.estimatedTimeRemaining)
     r.record("entryValue", (p.userInfo[.estimatedTimeRemainingKey] as? NSNumber)?.stringValue)
-    r.record("entryType", p.userInfo[.estimatedTimeRemainingKey].map { String(describing: type(of: $0)) })
+    r.record("entryType", p.userInfo[.estimatedTimeRemainingKey].map { $0 is NSNumber })
     p.setUserInfoObject(2.25, forKey: .estimatedTimeRemainingKey)
     r.record("dictSetter", p.estimatedTimeRemaining)
     p.setUserInfoObject(nil, forKey: .estimatedTimeRemainingKey)

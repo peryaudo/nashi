@@ -7,7 +7,7 @@ func probe_Foundation_Progress_info_throughput(_ r: Recorder) {
     p.throughput = 15
     r.record("setter", p.throughput)
     r.record("entryValue", (p.userInfo[.throughputKey] as? NSNumber)?.stringValue)
-    r.record("entryType", p.userInfo[.throughputKey].map { String(describing: type(of: $0)) })
+    r.record("entryType", p.userInfo[.throughputKey].map { $0 is NSNumber })
     p.setUserInfoObject(25, forKey: .throughputKey)
     r.record("dictSetter", p.throughput)
     p.setUserInfoObject(nil, forKey: .throughputKey)

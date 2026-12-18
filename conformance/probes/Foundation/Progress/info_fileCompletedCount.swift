@@ -7,7 +7,7 @@ func probe_Foundation_Progress_info_fileCompletedCount(_ r: Recorder) {
     p.fileCompletedCount = 2
     r.record("setter", p.fileCompletedCount)
     r.record("entryValue", (p.userInfo[.fileCompletedCountKey] as? NSNumber)?.stringValue)
-    r.record("entryType", p.userInfo[.fileCompletedCountKey].map { String(describing: type(of: $0)) })
+    r.record("entryType", p.userInfo[.fileCompletedCountKey].map { $0 is NSNumber })
     p.setUserInfoObject(4, forKey: .fileCompletedCountKey)
     r.record("dictSetter", p.fileCompletedCount)
     p.setUserInfoObject(nil, forKey: .fileCompletedCountKey)

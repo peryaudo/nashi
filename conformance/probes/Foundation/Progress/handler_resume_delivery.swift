@@ -27,9 +27,12 @@ func probe_Foundation_Progress_handler_resume_delivery(_ r: Recorder) {
     p.pause()
     p.resumingHandler = { log.call() }
     p.resume()
-    r.record("deliveredAtReturn", !log.values().isEmpty)
-    r.record("received", log.wait())
-    r.record("sameCaller", log.values())
+    let received = log.wait()
+    r.record("received", received)
+    if received { _ = log.wait() }
+    let calls = log.values()
+    r.record("sameCaller", calls)
+    r.record("invocationCount", calls.count)
     r.record("flags", [p.isCancelled, p.isPaused])
     r.record("handlerPresent", p.resumingHandler != nil)
 }

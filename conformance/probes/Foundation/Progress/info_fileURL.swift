@@ -7,7 +7,7 @@ func probe_Foundation_Progress_info_fileURL(_ r: Recorder) {
     p.fileURL = URL(string: "file:///example/a.txt")!
     r.record("setter", p.fileURL.map { $0.absoluteString })
     r.record("entryValue", (p.userInfo[.fileURLKey] as? URL)?.absoluteString)
-    r.record("entryType", p.userInfo[.fileURLKey].map { String(describing: type(of: $0)) })
+    r.record("entryType", p.userInfo[.fileURLKey].map { $0 is NSURL })
     p.setUserInfoObject(URL(string: "file:///example/b.txt")!, forKey: .fileURLKey)
     r.record("dictSetter", p.fileURL.map { $0.absoluteString })
     p.setUserInfoObject(nil, forKey: .fileURLKey)

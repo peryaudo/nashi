@@ -7,7 +7,7 @@ func probe_Foundation_Progress_info_fileOperationKind(_ r: Recorder) {
     p.fileOperationKind = Progress.FileOperationKind.copying
     r.record("setter", p.fileOperationKind?.rawValue)
     r.record("entryValue", (p.userInfo[.fileOperationKindKey] as? String))
-    r.record("entryType", p.userInfo[.fileOperationKindKey].map { String(describing: type(of: $0)) })
+    r.record("entryType", p.userInfo[.fileOperationKindKey].map { $0 is NSString })
     p.setUserInfoObject(Progress.FileOperationKind.receiving, forKey: .fileOperationKindKey)
     r.record("dictSetter", p.fileOperationKind?.rawValue)
     p.setUserInfoObject(nil, forKey: .fileOperationKindKey)

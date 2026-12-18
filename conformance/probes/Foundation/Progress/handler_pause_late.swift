@@ -23,14 +23,17 @@ private final class Signal: @unchecked Sendable {
 
 func probe_Foundation_Progress_handler_pause_late(_ r: Recorder) {
     let p = Progress.discreteProgress(totalUnitCount: 10)
-      let log = Signal()
+    let log = Signal()
 
 
-      p.pause()
+    p.pause()
     p.pausingHandler = { log.call() }
-      r.record("deliveredAtReturn", !log.values().isEmpty)
-      r.record("received", log.wait())
-      r.record("sameCaller", log.values())
-      r.record("flags", [p.isCancelled, p.isPaused])
-      r.record("handlerPresent", p.pausingHandler != nil)
+    let received = log.wait()
+    r.record("received", received)
+    if received { _ = log.wait() }
+    let calls = log.values()
+    r.record("sameCaller", calls)
+    r.record("invocationCount", calls.count)
+    r.record("flags", [p.isCancelled, p.isPaused])
+    r.record("handlerPresent", p.pausingHandler != nil)
 }

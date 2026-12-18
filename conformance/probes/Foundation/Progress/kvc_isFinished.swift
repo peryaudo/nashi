@@ -13,7 +13,7 @@ func probe_Foundation_Progress_kvc_isFinished(_ r: Recorder) {
     p.fileOperationKind = .copying
     p.fileURL = URL(string: "file:///example/a.txt")
     let value = p.value(forKey: "isFinished")
-    r.record("type", value.map { String(describing: type(of: $0)) })
+    r.record("type", value.map { $0 is NSNumber })
     if let v = value as? NSNumber { r.record("number", v.stringValue) }
     else if let v = value as? String { r.record("string", v) }
     else if let v = value as? URL { r.record("url", v.absoluteString) }

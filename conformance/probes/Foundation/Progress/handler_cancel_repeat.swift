@@ -23,15 +23,18 @@ private final class Signal: @unchecked Sendable {
 
 func probe_Foundation_Progress_handler_cancel_repeat(_ r: Recorder) {
     let p = Progress.discreteProgress(totalUnitCount: 10)
-      let log = Signal()
+    let log = Signal()
 
-      p.cancellationHandler = { log.call() }
-      p.cancel()
+    p.cancellationHandler = { log.call() }
+    p.cancel()
     _ = log.wait()
     p.cancel()
-      r.record("deliveredAtReturn", !log.values().isEmpty)
-      r.record("received", log.wait())
-      r.record("sameCaller", log.values())
-      r.record("flags", [p.isCancelled, p.isPaused])
-      r.record("handlerPresent", p.cancellationHandler != nil)
+    let received = log.wait()
+    r.record("received", received)
+    if received { _ = log.wait() }
+    let calls = log.values()
+    r.record("sameCaller", calls)
+    r.record("invocationCount", calls.count)
+    r.record("flags", [p.isCancelled, p.isPaused])
+    r.record("handlerPresent", p.cancellationHandler != nil)
 }

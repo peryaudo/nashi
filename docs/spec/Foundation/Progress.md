@@ -251,8 +251,8 @@ The tree:
 
 Cancelling, pausing, resuming:
 
-- Q13. The thread and time of each handler: whether it has run when `cancel()`, `pause()` or
-  `resume()` returns, and whether it runs on the calling thread. Wait with a bound, never by a
+- Q13. The eventual delivery and invocation count of each handler after `cancel()`, `pause()` or
+  `resume()`, and whether it runs on the calling thread. Wait with a bound, never by a
   fixed delay alone.
 - Q14. Repeated calls: how often the handler runs for two `cancel()` calls, two `pause()` calls,
   `resume()` without a `pause()`, and `pause()` after `cancel()`; the flags after each.
@@ -489,3 +489,31 @@ other records matched. The separate `Foundation/NSItemProvider` target run
 judged 234/236 public probes passing and 10/10 regression cases passing, with
 its two previously recorded payload traps (`activity_protocol_round_trip`
 and `attributed_protocol_round_trip`).
+
+## Follow-up probe questions
+
+- The KVC and user-info value probes check membership in publicly named Foundation
+  types and retain the value records. The simulator produces private class-cluster
+  representations, whose concrete names are outside this area's public contract.
+- Handler delivery is tested with a bounded wait, a per-handler invocation log
+  and a comparison of its delivery thread with the calling thread. The immediate
+  post-call check varied between runs and is removed; the public documentation
+  permits asynchronous delivery.
+- Self and ancestor attachment returned on the first oracle run. Separate probes
+  now ask for counts and fractions before attachment, immediately afterward,
+  and following one increment of each object. The original return-only checks
+  remain available if propagation through a cycle ends the process.
+- The fraction precision probes record the hexadecimal Double bit pattern as
+  a string, including intermediate weighted sums and ratios near Int64.max.
+  A separate replay of a finished child tests completion, half completion and
+  completion again.
+- Nonfinite remaining time is tested for each of NaN, positive infinity and
+  negative infinity. The getter has separate probes so its observations survive
+  if formatting the value ends the process. Integer user-info conversion is
+  queried above Int.max and below Int.min, and a completed Int64.max progress
+  receives an additional pending unit. These inputs require oracle verification.
+- Each file user-info key has its own description-observation probe. Prior and
+  subsequent notifications from the two descriptions have separate logs with
+  old/new values and values read from the object, on both insertion and removal.
+- Holdout coverage includes alternate inputs for exact ratio precision,
+  completion replay, integer conversion and description notifications.
