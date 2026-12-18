@@ -8005,11 +8005,18 @@ class NightlyHoldTest(Scratch):
         git(self.root, "commit", "-qm", "nightly due, no items", "--", "BACKLOG.md", "tools/nightly")
         self.dispatcher = self.load_script("tools/dispatch")
         self.now = 1000
+        self.today = "2026-12-11"
 
     def tick(self, expected, advance=0):
         # Reopen memory on every tick, as if the dispatcher restarted between runs.
         self.now += advance
+        strftime = time.strftime
+
+        def dated(form, *when):
+            return self.today if form == "%Y-%m-%d" and not when else strftime(form, *when)
+
         with patch.object(self.dispatcher.time, "time", return_value=self.now), \
+                patch.object(self.dispatcher.time, "strftime", side_effect=dated), \
                 patch.object(self.dispatcher, "start", return_value=123) as start:
             self.dispatcher.Loop().tick()
         self.assertEqual([call.args[1]["flow"] for call in start.call_args_list], expected)
@@ -8057,6 +8064,7 @@ class NightlyHoldTest(Scratch):
                 self.assertIn("dispatcher-alarm", [row["event"] for row in self.events()])
             else:
                 self.tick(["_planner"])
+            self.today = f"2026-12-{day + 1}"
             self.tick(["_planner"] if day == 14 else ["nightly", "_planner"], 3600)
         self.tick(["_planner"], 86400)
         inbox = self.dispatcher.Loop().inbox()
