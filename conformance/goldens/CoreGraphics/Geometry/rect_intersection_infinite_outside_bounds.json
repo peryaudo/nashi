@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_intersection_infinite_outside_bounds",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": ["7ff0000000000000", "7ff0000000000000", "0", "0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7256c48bc7584fc89b13a1c32bb5eba5e5058fb4559c1e87880e4227a8f2b485"
+}
