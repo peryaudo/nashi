@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/compile_CGRect_divided",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dc14705f45d68b5b765097607240115215ca4e118663e4f075633cc978b5bfc4"
+}

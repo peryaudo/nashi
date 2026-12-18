@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/compile_type_CGVector",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d6829e5be20a5482e4693615cbf280433de0ef9e948967737764225473bf2eef"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/compile_CGRect_maxX",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "896096c4fef29018fb53a7787cdc59b289ce9837a0e017d8dbea6ea2061b5be0"
+}

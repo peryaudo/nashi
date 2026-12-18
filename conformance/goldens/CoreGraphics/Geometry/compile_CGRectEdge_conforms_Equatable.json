@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/compile_CGRectEdge_conforms_Equatable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ee024b44b7cd6b30dfe9a2e3a100d3964df0bc4ec7afa896b23efd21374b0be0"
+}

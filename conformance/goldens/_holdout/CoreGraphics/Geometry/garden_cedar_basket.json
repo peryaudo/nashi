@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/garden_cedar_basket",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": ["401e000000000000", "4011000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "200d74c6cff23fd5560a0b31de0b1b1cbccb0ff1718c5acff861b46aa66eb721"
+}

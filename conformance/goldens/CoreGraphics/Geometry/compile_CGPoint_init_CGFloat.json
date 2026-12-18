@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/compile_CGPoint_init_CGFloat",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "04aa9caa2197cc5a2a3b5b9db926cf25e47b57134ba5e2892903cbdb6f9e8ed4"
+}

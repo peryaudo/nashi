@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/Geometry/garden_elm_basket",
+  "records": [
+    {
+      "key": "debug",
+      "kind": "value",
+      "value": "(2.34567891, -1.2345e-05)"
+    },
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "(2.34567891, -1.2345e-05)"
+    },
+    {
+      "key": "interpolation",
+      "kind": "value",
+      "value": "(2.34567891, -1.2345e-05)"
+    },
+    {
+      "key": "printed",
+      "kind": "value",
+      "value": "(2.34567891, -1.2345e-05)\n"
+    },
+    {
+      "key": "dumped",
+      "kind": "value",
+      "value": "▿ (2.34567891, -1.2345e-05)\n  - x: 2.34567891\n  - y: -1.2345e-05\n"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d5c65f549e4800d24f38595db62a15ad5e5cd45d9b729d5530d438359ea1ecae"
+}

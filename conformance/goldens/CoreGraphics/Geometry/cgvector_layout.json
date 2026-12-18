@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/Geometry/cgvector_layout",
+  "records": [
+    {
+      "key": "layout",
+      "kind": "value",
+      "value": [16, 16, 8]
+    },
+    {
+      "key": "names",
+      "kind": "value",
+      "value": ["__C.CGVector", "Swift.Array<__C.CGVector>"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "637e1e5528c968811334a3e263661eef676118d6594b763ed74ba2809c1fd15f"
+}

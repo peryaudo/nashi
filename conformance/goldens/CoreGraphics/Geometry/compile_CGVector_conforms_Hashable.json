@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/compile_CGVector_conforms_Hashable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a04dfc7d6f376db01f92eddd46a87a6fe4b6e20359705c14aa7b5626d51eaab5"
+}

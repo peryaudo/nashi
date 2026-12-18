@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/Geometry/cgpoint_coding_shapes",
+  "records": [
+    {
+      "key": "valueNotFound_0",
+      "kind": "value",
+      "value": ["Index 0"]
+    },
+    {
+      "key": "valueNotFound_1",
+      "kind": "value",
+      "value": ["Index 1"]
+    },
+    {
+      "key": "decoded_2",
+      "kind": "value",
+      "value": [1.0, 2.0]
+    },
+    {
+      "key": "typeMismatch_3",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "valueNotFound_4",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b95fc303f97b9b888b2c68250f50c058480c86c16bb51d77dc5998d866fca5ce"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/Geometry/garden_spruce_shelter",
+  "records": [
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["origin", "size"]
+    },
+    {
+      "key": "types",
+      "kind": "value",
+      "value": ["__C.CGPoint", "__C.CGSize"]
+    },
+    {
+      "key": "style",
+      "kind": "value",
+      "value": "Optional(Swift.Mirror.DisplayStyle.struct)"
+    },
+    {
+      "key": "subject",
+      "kind": "value",
+      "value": "__C.CGRect"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4c4e3a53eea8f48bafbc5e4ab4f78a35db0ebfbc1adc09907ba431c4ba1aea81"
+}

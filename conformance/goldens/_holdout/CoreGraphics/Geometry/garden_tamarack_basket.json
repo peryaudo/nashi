@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/Geometry/garden_tamarack_basket",
+  "records": [
+    {
+      "key": "debug",
+      "kind": "value",
+      "value": "(2.34567891, -1.2345e-05)"
+    },
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "(2.34567891, -1.2345e-05)"
+    },
+    {
+      "key": "interpolation",
+      "kind": "value",
+      "value": "(2.34567891, -1.2345e-05)"
+    },
+    {
+      "key": "printed",
+      "kind": "value",
+      "value": "(2.34567891, -1.2345e-05)\n"
+    },
+    {
+      "key": "dumped",
+      "kind": "value",
+      "value": "▿ (2.34567891, -1.2345e-05)\n  - dx: 2.34567891\n  - dy: -1.2345e-05\n"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1667dc9a33496d155ccf8b328759408e4b5f994d85a77ccf20de22a066369de5"
+}

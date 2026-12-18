@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/cgsize_init_double_1",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": ["8000000000000000", "0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5018067ce93c6c85ec44ee4dc072243a1c08c7396903386ecb51843da204a539"
+}

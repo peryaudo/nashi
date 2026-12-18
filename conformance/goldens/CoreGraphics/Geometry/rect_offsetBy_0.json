@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_offsetBy_0",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": ["4010000000000000", "0", "4020000000000000", "4018000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3f482c319c873ede6a7a987bbd5aa72e62442f59093039b94a616dc6a7e57bb6"
+}

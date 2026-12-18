@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/Geometry/cgsize_text_1",
+  "records": [
+    {
+      "key": "debug",
+      "kind": "value",
+      "value": "(1.23456789, -1.2345e-05)"
+    },
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "(1.23456789, -1.2345e-05)"
+    },
+    {
+      "key": "interpolation",
+      "kind": "value",
+      "value": "(1.23456789, -1.2345e-05)"
+    },
+    {
+      "key": "printed",
+      "kind": "value",
+      "value": "(1.23456789, -1.2345e-05)\n"
+    },
+    {
+      "key": "dumped",
+      "kind": "value",
+      "value": "▿ (1.23456789, -1.2345e-05)\n  - width: 1.23456789\n  - height: -1.2345e-05\n"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "58e3fa7078a9a3cf8a2e7c279730ec11ce26fefa3ce6cd70fdbf0f9b18e4db25"
+}

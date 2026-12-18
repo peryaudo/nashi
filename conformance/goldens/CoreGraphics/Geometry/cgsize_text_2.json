@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/Geometry/cgsize_text_2",
+  "records": [
+    {
+      "key": "debug",
+      "kind": "value",
+      "value": "(inf, nan)"
+    },
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "(inf, nan)"
+    },
+    {
+      "key": "interpolation",
+      "kind": "value",
+      "value": "(inf, nan)"
+    },
+    {
+      "key": "printed",
+      "kind": "value",
+      "value": "(inf, nan)\n"
+    },
+    {
+      "key": "dumped",
+      "kind": "value",
+      "value": "▿ (inf, nan)\n  - width: inf\n  - height: nan\n"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "305d3402ccc3f1e2f68cf5019c8e4d34abfe52610753d8c9637c4a559a844892"
+}

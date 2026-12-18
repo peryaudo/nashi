@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/compile_CGPoint_conforms_Hashable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9ae2a2eeb25c19101e3b9b80b9ec655a09c37d5730eccbff7c46e3789c5af6ba"
+}

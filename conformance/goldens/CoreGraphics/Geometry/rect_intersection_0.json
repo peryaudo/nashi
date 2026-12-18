@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_intersection_0",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": ["401c000000000000", "401c000000000000", "4008000000000000", "4000000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "be3e6a2b6c73ace2aa036276704991eb11324e4f14b554dc48f61e1c2dde0686"
+}

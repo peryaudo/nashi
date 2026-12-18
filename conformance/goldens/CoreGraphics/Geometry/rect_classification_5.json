@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_classification_5",
+  "records": [
+    {
+      "key": "classification",
+      "kind": "value",
+      "value": [false, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "75b79595fa548d79dcb6bee8bbb01eb1b075dabb954004344021b36ee4418bfc"
+}

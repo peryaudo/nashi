@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/Geometry/garden_willow_basket",
+  "records": [
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["dx", "dy"]
+    },
+    {
+      "key": "types",
+      "kind": "value",
+      "value": ["CoreGraphics.CGFloat", "CoreGraphics.CGFloat"]
+    },
+    {
+      "key": "style",
+      "kind": "value",
+      "value": "Optional(Swift.Mirror.DisplayStyle.struct)"
+    },
+    {
+      "key": "subject",
+      "kind": "value",
+      "value": "__C.CGVector"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d69a186c3e02739efd5859db0737756e9f6cf1ae1704dfc6fefd2535a7bfbddc"
+}

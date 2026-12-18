@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/orchard_branch_lantern",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": ["c02a800000000000", "4021000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "38c48a3720c6a3b7937deb47d958649c55a8338b60b8d364dedb56e9c3bda168"
+}

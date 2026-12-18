@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_insetBy_6",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": ["ffdfffffffffffff", "ffdfffffffffffff", "7fefffffffffffff", "7fefffffffffffff"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d43fcb93406a6b76cd94d778d3c50ec924e78f2113b92aeac7f0069b727c4394"
+}

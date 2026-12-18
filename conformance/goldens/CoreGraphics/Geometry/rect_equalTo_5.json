@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_equalTo_5",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "matchingHashes",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "34c6da189c2f46b0d8e4adfcb43d93ecc6641463f0e3c3b9292b789099da1cdc"
+}

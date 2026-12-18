@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_intersects_8",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e9e1c154d0ece7cffa7d4232ec00274846960ca6d1fda3bf3780ff298d8b41cb"
+}

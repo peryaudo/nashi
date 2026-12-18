@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/compile_CGRect_init_CGFloat",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1cacb4d6fc2cf4e0792cae4ab8640e8f8c2a306342c758c1ffc1c7db3a8831a3"
+}

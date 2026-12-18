@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/meadow_branch_pebble",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": ["0", "8000000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "636cba9495985700d778287b68a39c23e2c9723bf2ad0fc0869ad8ba045bf244"
+}

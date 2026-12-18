@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/compile_CGRect_equalTo",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "385bebaf3ad8e6a31293d3160eefaf7cecb9198e9fc0d4a44bc664c2b5c968cd"
+}

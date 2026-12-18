@@ -1,0 +1,78 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_divide_3_maxYEdge",
+  "records": [
+    {
+      "key": "slice_0",
+      "kind": "value",
+      "value": ["7ff0000000000000", "7ff0000000000000", "0", "0"]
+    },
+    {
+      "key": "remainder_0",
+      "kind": "value",
+      "value": ["7ff0000000000000", "7ff0000000000000", "0", "0"]
+    },
+    {
+      "key": "slice_1",
+      "kind": "value",
+      "value": ["7ff0000000000000", "7ff0000000000000", "0", "0"]
+    },
+    {
+      "key": "remainder_1",
+      "kind": "value",
+      "value": ["7ff0000000000000", "7ff0000000000000", "0", "0"]
+    },
+    {
+      "key": "slice_2",
+      "kind": "value",
+      "value": ["7ff0000000000000", "7ff0000000000000", "0", "0"]
+    },
+    {
+      "key": "remainder_2",
+      "kind": "value",
+      "value": ["7ff0000000000000", "7ff0000000000000", "0", "0"]
+    },
+    {
+      "key": "slice_3",
+      "kind": "value",
+      "value": ["7ff0000000000000", "7ff0000000000000", "0", "0"]
+    },
+    {
+      "key": "remainder_3",
+      "kind": "value",
+      "value": ["7ff0000000000000", "7ff0000000000000", "0", "0"]
+    },
+    {
+      "key": "slice_4",
+      "kind": "value",
+      "value": ["7ff0000000000000", "7ff0000000000000", "0", "0"]
+    },
+    {
+      "key": "remainder_4",
+      "kind": "value",
+      "value": ["7ff0000000000000", "7ff0000000000000", "0", "0"]
+    },
+    {
+      "key": "slice_5",
+      "kind": "value",
+      "value": ["7ff0000000000000", "7ff0000000000000", "0", "0"]
+    },
+    {
+      "key": "remainder_5",
+      "kind": "value",
+      "value": ["7ff0000000000000", "7ff0000000000000", "0", "0"]
+    },
+    {
+      "key": "slice_6",
+      "kind": "value",
+      "value": ["7ff0000000000000", "7ff0000000000000", "0", "0"]
+    },
+    {
+      "key": "remainder_6",
+      "kind": "value",
+      "value": ["7ff0000000000000", "7ff0000000000000", "0", "0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cc80fdc238ab2952a8a09ccba8fec50a8ab3f02100eace6aac6115a88559b359"
+}

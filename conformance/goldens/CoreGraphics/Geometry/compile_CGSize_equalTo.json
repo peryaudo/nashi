@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/compile_CGSize_equalTo",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8eb50d6769aee6361aa54c49a2c1da7d0e27e3643f7c96d7d1eaabb877d9365c"
+}

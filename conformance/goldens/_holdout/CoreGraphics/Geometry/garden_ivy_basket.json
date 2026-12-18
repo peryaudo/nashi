@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/garden_ivy_basket",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": ["4009000000000000", "c004000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e9b7bddf26f75c30c874238f2371619803c8ef9308c82b9fea0a9f6e445bfc75"
+}

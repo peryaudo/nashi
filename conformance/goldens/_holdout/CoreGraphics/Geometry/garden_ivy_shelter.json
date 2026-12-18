@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/garden_ivy_shelter",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "113aa6c26bdd940dd4d19925a9aeef53580a37ab25d80143f8cd098d39ad2b61"
+}

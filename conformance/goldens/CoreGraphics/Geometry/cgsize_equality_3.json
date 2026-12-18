@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/Geometry/cgsize_equality_3",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalTo",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "matchingHashes",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "componentHash",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ed627cbec3bf0b518d4a432b0b3e47f95661d8ad344db432a5092ac110728423"
+}

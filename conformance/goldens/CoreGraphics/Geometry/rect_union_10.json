@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_union_10",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": ["4000000000000000", "4008000000000000", "4020000000000000", "4018000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "39678c75111fb467726d6647cde1eabfb0819864bb15db2ca8565eee216b5516"
+}

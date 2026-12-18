@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/compile_CGSize_conforms_CustomReflectable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6a5d063294981de4c27d8f6f4d5f685e889fa3edf1a8556ba39da0abe3e2cf61"
+}

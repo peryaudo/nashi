@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/cgpoint_init_double_1",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": ["8000000000000000", "0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "113ecf34614051737057a969a52b599630892564e582f97d11d70da516dbdfe9"
+}

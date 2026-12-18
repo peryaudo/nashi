@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/Geometry/cgpoint_coding_2",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[1e+20,-1e-20]"
+    },
+    {
+      "key": "roundTrip",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4efced060069abb9cb3551df82dd0cffc26456665f8bdf970726e2c6b6c152a0"
+}

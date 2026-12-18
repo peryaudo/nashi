@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/Geometry/cgsize_zero",
+  "records": [
+    {
+      "key": "components_0",
+      "kind": "value",
+      "value": ["0", "0"]
+    },
+    {
+      "key": "components_1",
+      "kind": "value",
+      "value": ["0", "0"]
+    },
+    {
+      "key": "components_2",
+      "kind": "value",
+      "value": ["0", "0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f403791d5ce5d9b5de685ba88d4ca1a2307f050cc447a9d56d1d98e146b78478"
+}

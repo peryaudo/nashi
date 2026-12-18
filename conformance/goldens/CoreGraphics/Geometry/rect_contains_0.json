@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_contains_0",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "df8e410fd62597b7d011a245c47c266bf57e1e84d0efab2970b5ba632d395572"
+}

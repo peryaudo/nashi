@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/Geometry/garden_fir_basket",
+  "records": [
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["x", "y"]
+    },
+    {
+      "key": "types",
+      "kind": "value",
+      "value": ["CoreGraphics.CGFloat", "CoreGraphics.CGFloat"]
+    },
+    {
+      "key": "style",
+      "kind": "value",
+      "value": "Optional(Swift.Mirror.DisplayStyle.struct)"
+    },
+    {
+      "key": "subject",
+      "kind": "value",
+      "value": "__C.CGPoint"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "19d2084b45ec6a4b66d209bca7c190165dcab24917cdc9abd0c00ea73b5f5c07"
+}

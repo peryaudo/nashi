@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/Geometry/garden_oak_shelter",
+  "records": [
+    {
+      "key": "debug",
+      "kind": "value",
+      "value": "(3.0, -4.0, 4.0, 5.0)"
+    },
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "(3.0, -4.0, 4.0, 5.0)"
+    },
+    {
+      "key": "interpolation",
+      "kind": "value",
+      "value": "(3.0, -4.0, 4.0, 5.0)"
+    },
+    {
+      "key": "printed",
+      "kind": "value",
+      "value": "(3.0, -4.0, 4.0, 5.0)\n"
+    },
+    {
+      "key": "dumped",
+      "kind": "value",
+      "value": "▿ (3.0, -4.0, 4.0, 5.0)\n  ▿ origin: (3.0, -4.0)\n    - x: 3.0\n    - y: -4.0\n  ▿ size: (4.0, 5.0)\n    - width: 4.0\n    - height: 5.0\n"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0c284093f7c98b139ac989a27e7a4c96a286cde2e10a2871d85dae9e8780d58c"
+}

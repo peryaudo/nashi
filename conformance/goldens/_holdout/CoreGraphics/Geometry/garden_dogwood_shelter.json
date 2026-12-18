@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/garden_dogwood_shelter",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4360af921227652f80182405b160c33562827e62f46370ba07c12c5d5673102f"
+}

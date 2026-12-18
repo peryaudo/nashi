@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/Geometry/garden_nettle_basket",
+  "records": [
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["width", "height"]
+    },
+    {
+      "key": "types",
+      "kind": "value",
+      "value": ["CoreGraphics.CGFloat", "CoreGraphics.CGFloat"]
+    },
+    {
+      "key": "style",
+      "kind": "value",
+      "value": "Optional(Swift.Mirror.DisplayStyle.struct)"
+    },
+    {
+      "key": "subject",
+      "kind": "value",
+      "value": "__C.CGSize"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9b93f686ed0df61b296ffaffe71d051d21a8542a9da7bb21bbcf6653cfbaeba9"
+}

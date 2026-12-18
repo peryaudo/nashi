@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/garden_ginkgo_shelter",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5cdfc69abfa95e77ae005849cc3bc14d6cf9d645f4927df84765096eaa6836eb"
+}

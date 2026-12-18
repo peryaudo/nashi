@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_text_1",
+  "records": [
+    {
+      "key": "debug",
+      "kind": "value",
+      "value": "(1.23456789, -0.000123456, -3.5, 1e+30)"
+    },
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "(1.23456789, -0.000123456, -3.5, 1e+30)"
+    },
+    {
+      "key": "interpolation",
+      "kind": "value",
+      "value": "(1.23456789, -0.000123456, -3.5, 1e+30)"
+    },
+    {
+      "key": "printed",
+      "kind": "value",
+      "value": "(1.23456789, -0.000123456, -3.5, 1e+30)\n"
+    },
+    {
+      "key": "dumped",
+      "kind": "value",
+      "value": "▿ (1.23456789, -0.000123456, -3.5, 1e+30)\n  ▿ origin: (1.23456789, -0.000123456)\n    - x: 1.23456789\n    - y: -0.000123456\n  ▿ size: (-3.5, 1e+30)\n    - width: -3.5\n    - height: 1e+30\n"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "af3ca335482322acab6e0d5ad0ce267f48b31f30960946fc0e663b6f1ebc253e"
+}

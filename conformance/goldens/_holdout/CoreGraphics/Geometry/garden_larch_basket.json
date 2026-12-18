@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/Geometry/garden_larch_basket",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalTo",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "matchingHashes",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "componentHash",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4c54e4d6785e265cb4ba408595783ca46cca0f32791be6d831288f7f77183f26"
+}

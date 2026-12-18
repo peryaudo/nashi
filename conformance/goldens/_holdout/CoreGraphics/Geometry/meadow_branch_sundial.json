@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/meadow_branch_sundial",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": ["0", "8000000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5a969eb8754e15b97f9845b001ce3b16aff394f2fe0a027c06fb7b7cddb9056c"
+}

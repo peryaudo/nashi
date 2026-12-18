@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_text_3",
+  "records": [
+    {
+      "key": "debug",
+      "kind": "value",
+      "value": "(inf, inf, 0.0, 0.0)"
+    },
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "(inf, inf, 0.0, 0.0)"
+    },
+    {
+      "key": "interpolation",
+      "kind": "value",
+      "value": "(inf, inf, 0.0, 0.0)"
+    },
+    {
+      "key": "printed",
+      "kind": "value",
+      "value": "(inf, inf, 0.0, 0.0)\n"
+    },
+    {
+      "key": "dumped",
+      "kind": "value",
+      "value": "▿ (inf, inf, 0.0, 0.0)\n  ▿ origin: (inf, inf)\n    - x: inf\n    - y: inf\n  ▿ size: (0.0, 0.0)\n    - width: 0.0\n    - height: 0.0\n"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c993c44f3d56ce7e9403d5ba81423cffeb5fc7c8142ef07bc029f6eef6423dbb"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/Geometry/garden_spruce_basket",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "matchingHashes",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "componentHash",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d3d68d149481dbe1ddbcab7fe87ca9a813a752fdf723a0debca2dd8c4819bb38"
+}

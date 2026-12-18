@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_constant_3",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": ["7ff0000000000000", "7ff0000000000000", "0", "0"]
+    },
+    {
+      "key": "classification",
+      "kind": "value",
+      "value": [true, false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "708647468e63c2075a3725e4798493d61a8d2f3ab0b3c8f6afa9ab1f338bcf6b"
+}

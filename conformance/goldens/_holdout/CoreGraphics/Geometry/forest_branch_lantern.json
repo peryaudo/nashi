@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/forest_branch_lantern",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": ["7ff0000000000000", "fff0000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6ddc2603b4a35030bc542653472051ad1d40ab43c515ad1030f8ab8f073e5306"
+}

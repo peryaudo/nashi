@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/Geometry/cgvector_mutation_1",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": ["8000000000000000", "0"]
+    },
+    {
+      "key": "componentTypes",
+      "kind": "value",
+      "value": ["CoreGraphics.CGFloat", "CoreGraphics.CGFloat"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "860e3d2ca13076640c33d9958a3b55c6824631d98f49e3774ad1c850c733943f"
+}

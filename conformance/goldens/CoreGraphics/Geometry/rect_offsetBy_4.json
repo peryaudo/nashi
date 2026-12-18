@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_offsetBy_4",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": ["ffdfffffffffffff", "ffdfffffffffffff", "7fefffffffffffff", "7fefffffffffffff"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "84e35949a966315b6e058f8d54c37afb6d0996f8774b2a43bed7f85200a245a2"
+}

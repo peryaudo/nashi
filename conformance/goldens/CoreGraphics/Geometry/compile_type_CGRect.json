@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/compile_type_CGRect",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "524978c82730f3ab037f7684deb6f8f3c7601185358dd1d56cb484c4bad78abe"
+}

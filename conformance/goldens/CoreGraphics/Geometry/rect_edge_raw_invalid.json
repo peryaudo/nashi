@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_edge_raw_invalid",
+  "records": [
+    {
+      "key": "answers",
+      "kind": "value",
+      "value": ["4", "5", "4294967295"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "de08f28776131be198c9cce2b590f1267bcbe299840afbd501a48a4fdbe70295"
+}

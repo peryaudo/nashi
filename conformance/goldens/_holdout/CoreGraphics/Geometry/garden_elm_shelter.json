@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/garden_elm_shelter",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "599c648ce1f92e45c067cfd48e0ffecb577cf58626da149eeeb4479464728b29"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/Geometry/cgrectedge_layout",
+  "records": [
+    {
+      "key": "layout",
+      "kind": "value",
+      "value": [4, 4, 4]
+    },
+    {
+      "key": "names",
+      "kind": "value",
+      "value": ["__C.CGRectEdge", "Swift.Array<__C.CGRectEdge>"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c98496147cee1a598c93147c91d813e9d3b90cb507562b43a0f844c7ce179660"
+}

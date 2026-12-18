@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/garden_pine_basket",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": ["4022000000000000", "c010000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e4690482d6f42f8c7fdd56ce98d7333d4628bf8ced0e21c9bbc7d2d4d8836948"
+}

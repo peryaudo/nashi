@@ -1,0 +1,38 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_coding_shapes",
+  "records": [
+    {
+      "key": "valueNotFound_0",
+      "kind": "value",
+      "value": ["Index 0"]
+    },
+    {
+      "key": "valueNotFound_1",
+      "kind": "value",
+      "value": ["Index 1"]
+    },
+    {
+      "key": "decoded_2",
+      "kind": "value",
+      "value": [1.0, 2.0, 3.0, 4.0]
+    },
+    {
+      "key": "typeMismatch_3",
+      "kind": "value",
+      "value": ["Index 0"]
+    },
+    {
+      "key": "typeMismatch_4",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "valueNotFound_5",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ae38978485e0f21110407215a1d0418dcd3390ae730d285a01ba0f67f605d6ba"
+}

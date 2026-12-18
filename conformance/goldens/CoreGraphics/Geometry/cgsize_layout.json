@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/Geometry/cgsize_layout",
+  "records": [
+    {
+      "key": "layout",
+      "kind": "value",
+      "value": [16, 16, 8]
+    },
+    {
+      "key": "names",
+      "kind": "value",
+      "value": ["__C.CGSize", "Swift.Array<__C.CGSize>"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7e73c49bbb5327b5ac5044b4fce66e1428597c20d61af4a44e126c581cb013eb"
+}

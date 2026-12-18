@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/compile_CGRectEdge_maxYEdge",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "75dc95c5673bdb7bc50a40afcc71ce6a8c927c061c06896eacea8aa68983e3e0"
+}

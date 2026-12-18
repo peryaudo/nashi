@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/Geometry/cgpoint_mirror_2",
+  "records": [
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["x", "y"]
+    },
+    {
+      "key": "types",
+      "kind": "value",
+      "value": ["CoreGraphics.CGFloat", "CoreGraphics.CGFloat"]
+    },
+    {
+      "key": "style",
+      "kind": "value",
+      "value": "Optional(Swift.Mirror.DisplayStyle.struct)"
+    },
+    {
+      "key": "subject",
+      "kind": "value",
+      "value": "__C.CGPoint"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b82c0a39b97d686ec044f42308e284792d4b64d22127107b83da2f23afee2097"
+}

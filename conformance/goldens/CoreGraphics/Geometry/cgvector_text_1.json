@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/Geometry/cgvector_text_1",
+  "records": [
+    {
+      "key": "debug",
+      "kind": "value",
+      "value": "(1.23456789, -1.2345e-05)"
+    },
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "(1.23456789, -1.2345e-05)"
+    },
+    {
+      "key": "interpolation",
+      "kind": "value",
+      "value": "(1.23456789, -1.2345e-05)"
+    },
+    {
+      "key": "printed",
+      "kind": "value",
+      "value": "(1.23456789, -1.2345e-05)\n"
+    },
+    {
+      "key": "dumped",
+      "kind": "value",
+      "value": "▿ (1.23456789, -1.2345e-05)\n  - dx: 1.23456789\n  - dy: -1.2345e-05\n"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "63b63d8589d04fa3747ea889e7423f29029fc00468cfd03e89543feed84e806c"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/orchard_branch_sundial",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": ["c02a800000000000", "4021000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "933d12523c39901cd7d2a56e52975131543ffb41f82287b603657bd57fd6d3b7"
+}

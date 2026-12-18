@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/Geometry/cgvector_text_0",
+  "records": [
+    {
+      "key": "debug",
+      "kind": "value",
+      "value": "(2.0, -3.0)"
+    },
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "(2.0, -3.0)"
+    },
+    {
+      "key": "interpolation",
+      "kind": "value",
+      "value": "(2.0, -3.0)"
+    },
+    {
+      "key": "printed",
+      "kind": "value",
+      "value": "(2.0, -3.0)\n"
+    },
+    {
+      "key": "dumped",
+      "kind": "value",
+      "value": "▿ (2.0, -3.0)\n  - dx: 2.0\n  - dy: -3.0\n"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b50e263d2326de622629933ca7d7daf883cbbef17768b8c326d42b25a4de848e"
+}

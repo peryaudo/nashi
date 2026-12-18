@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/garden_quince_basket",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": ["4009000000000000", "c004000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b5d16f8ffb216966638144ef74087559c7ab6ef0e5709b63b03043110486e0de"
+}

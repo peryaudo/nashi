@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/Geometry/cgsize_mirror_1",
+  "records": [
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["width", "height"]
+    },
+    {
+      "key": "types",
+      "kind": "value",
+      "value": ["CoreGraphics.CGFloat", "CoreGraphics.CGFloat"]
+    },
+    {
+      "key": "style",
+      "kind": "value",
+      "value": "Optional(Swift.Mirror.DisplayStyle.struct)"
+    },
+    {
+      "key": "subject",
+      "kind": "value",
+      "value": "__C.CGSize"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7a4dd84f5d6c7ae7916abbd2e0f87287f92b8eb50ce81f3efe6858a8436a2187"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/Geometry/garden_alder_lantern",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[2.75,-4.125]"
+    },
+    {
+      "key": "roundTrip",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a2f4f7a4c202c3fc3a81cd63bcc17a158d84437319a0504472ea4a2577e345c4"
+}

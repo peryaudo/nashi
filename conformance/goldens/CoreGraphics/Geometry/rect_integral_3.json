@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_integral_3",
+  "records": [
+    {
+      "key": "integral",
+      "kind": "value",
+      "value": ["7ff0000000000000", "7ff0000000000000", "0", "0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dc3dcb8d4436892514c942ebd82c470491d52adc787b3cb7ae25253240eb13b8"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/Geometry/cgvector_zero",
+  "records": [
+    {
+      "key": "components_0",
+      "kind": "value",
+      "value": ["0", "0"]
+    },
+    {
+      "key": "components_1",
+      "kind": "value",
+      "value": ["0", "0"]
+    },
+    {
+      "key": "components_2",
+      "kind": "value",
+      "value": ["0", "0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "01dbfa829eb2722e7341a30fd7001772612c063e8349348410e11b4714d8f99d"
+}

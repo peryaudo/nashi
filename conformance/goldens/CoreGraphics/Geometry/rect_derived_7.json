@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_derived_7",
+  "records": [
+    {
+      "key": "dimensions",
+      "kind": "value",
+      "value": ["8000000000000000", "3ff0000000000000"]
+    },
+    {
+      "key": "coordinates",
+      "kind": "value",
+      "value": ["8000000000000000", "8000000000000000", "8000000000000000", "bff0000000000000", "bfe0000000000000", "0"]
+    },
+    {
+      "key": "standardized",
+      "kind": "value",
+      "value": ["8000000000000000", "bff0000000000000", "8000000000000000", "3ff0000000000000"]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "902a4aae17cdae42ed5c61a0839dad2c9efca913b55fbff93bb56f371afdde01"
+}

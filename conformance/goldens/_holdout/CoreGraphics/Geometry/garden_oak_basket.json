@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/Geometry/garden_oak_basket",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[2.75,-4.125]"
+    },
+    {
+      "key": "roundTrip",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "035087a3aefd29ced3c2d5c2dcbbb25014c303443888d43feea723fc69b827da"
+}

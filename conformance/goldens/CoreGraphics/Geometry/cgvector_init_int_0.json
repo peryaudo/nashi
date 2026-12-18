@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/cgvector_init_int_0",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": ["4008000000000000", "c01c000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f37c1f0e8ae4fe6c19102b8de9eaed18eec787dd3a4e515d0301a883d6432f38"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_coding_0",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[[-2.5,3],[-4.25,5]]"
+    },
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": ["c004000000000000", "4008000000000000", "c011000000000000", "4014000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d7c268f08caba661fea54b7099051ddab38cfd6a400fb17a20cc07e12c612895"
+}

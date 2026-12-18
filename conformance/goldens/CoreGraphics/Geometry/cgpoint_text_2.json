@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/Geometry/cgpoint_text_2",
+  "records": [
+    {
+      "key": "debug",
+      "kind": "value",
+      "value": "(inf, nan)"
+    },
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "(inf, nan)"
+    },
+    {
+      "key": "interpolation",
+      "kind": "value",
+      "value": "(inf, nan)"
+    },
+    {
+      "key": "printed",
+      "kind": "value",
+      "value": "(inf, nan)\n"
+    },
+    {
+      "key": "dumped",
+      "kind": "value",
+      "value": "▿ (inf, nan)\n  - x: inf\n  - y: nan\n"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "99539418e019f005cbddb371b9e59f2973408c6a965ccd22e119c40a0db33c76"
+}

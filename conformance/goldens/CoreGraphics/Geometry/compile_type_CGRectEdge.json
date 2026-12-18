@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/compile_type_CGRectEdge",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "64458981c64da7433b27fff8c6a83483348f9e6bfe4ec68d29d074c8d48ce6c2"
+}

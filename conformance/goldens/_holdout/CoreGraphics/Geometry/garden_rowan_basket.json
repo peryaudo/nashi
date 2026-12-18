@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/garden_rowan_basket",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": ["401e000000000000", "4011000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f2bf713781612875bad5a0893e1b5f23609e5646b25a9747a235ba3a119dc2e9"
+}

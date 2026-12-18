@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/garden_maple_shelter",
+  "records": [
+    {
+      "key": "contained",
+      "kind": "value",
+      "value": [true, false, false, false, true, false, true, false, true, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5538de44d90b8d02c957139bd2d0320b1119bdf6b856700ccb162f86ff851cfc"
+}

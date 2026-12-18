@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/Geometry/cgvector_mirror_2",
+  "records": [
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["dx", "dy"]
+    },
+    {
+      "key": "types",
+      "kind": "value",
+      "value": ["CoreGraphics.CGFloat", "CoreGraphics.CGFloat"]
+    },
+    {
+      "key": "style",
+      "kind": "value",
+      "value": "Optional(Swift.Mirror.DisplayStyle.struct)"
+    },
+    {
+      "key": "subject",
+      "kind": "value",
+      "value": "__C.CGVector"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8fe5146f7c98fa69388393869ccb740f92706d88e1dd89ff8a5ae1f241d12f94"
+}

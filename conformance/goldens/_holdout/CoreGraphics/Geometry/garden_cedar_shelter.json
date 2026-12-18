@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/garden_cedar_shelter",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2391467fbcc3864dca5e62afa3968b289fc9f301479f8a5b29d49245c6a539d2"
+}

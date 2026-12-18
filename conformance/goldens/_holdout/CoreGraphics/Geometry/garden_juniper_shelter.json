@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/Geometry/garden_juniper_shelter",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "matchingHashes",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fa486f59d2a184a7272da0070671047409b5066194fc757c9de6a349dab6b4f2"
+}

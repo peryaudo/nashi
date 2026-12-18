@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/compile_type_CGPoint",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4fcea6e42da42cd2342516e3f67d696eea1bba927ecd5f7669bb969d4c204b78"
+}

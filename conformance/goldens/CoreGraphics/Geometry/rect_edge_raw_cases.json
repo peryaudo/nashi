@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_edge_raw_cases",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": [0, 1, 2, 3]
+    },
+    {
+      "key": "roundTrip",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "distinct",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "598159fd667149ede3418139eb34ed690b0c6598311d6fbdac3b014b4688a8f3"
+}

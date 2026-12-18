@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/Geometry/cgpoint_equality_1",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalTo",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "matchingHashes",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "componentHash",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "36e44bf8da29057724c11334b46ecc5765908b56afb23ddfb5ac37564bd1318b"
+}

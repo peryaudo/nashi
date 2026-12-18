@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/orchard_branch_pebble",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": ["c02a800000000000", "4021000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "00edc137c51a85844d83a26693c793894270300cee367f19fc3a91430c6e4325"
+}

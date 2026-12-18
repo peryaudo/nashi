@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_text_0",
+  "records": [
+    {
+      "key": "debug",
+      "kind": "value",
+      "value": "(2.0, -3.0, 4.0, 5.0)"
+    },
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "(2.0, -3.0, 4.0, 5.0)"
+    },
+    {
+      "key": "interpolation",
+      "kind": "value",
+      "value": "(2.0, -3.0, 4.0, 5.0)"
+    },
+    {
+      "key": "printed",
+      "kind": "value",
+      "value": "(2.0, -3.0, 4.0, 5.0)\n"
+    },
+    {
+      "key": "dumped",
+      "kind": "value",
+      "value": "▿ (2.0, -3.0, 4.0, 5.0)\n  ▿ origin: (2.0, -3.0)\n    - x: 2.0\n    - y: -3.0\n  ▿ size: (4.0, 5.0)\n    - width: 4.0\n    - height: 5.0\n"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c8e83ee87d2bc57537666c1620f242bae62241dc22ad56bea651e70819337d81"
+}

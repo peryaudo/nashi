@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/Geometry/cgvector_equality_1",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "matchingHashes",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "componentHash",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aeec6860fcdf0e6053a6cb6e6d48790b7f646d3422a95457ed33995b24ed67d5"
+}

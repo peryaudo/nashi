@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/forest_branch_sundial",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": ["7ff0000000000000", "fff0000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "04e65a1558130908a49900ec255bfaa328a9ed82508d8435b46c21f86e3350b9"
+}

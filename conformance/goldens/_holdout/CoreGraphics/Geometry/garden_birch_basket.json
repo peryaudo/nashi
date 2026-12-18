@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/garden_birch_basket",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": ["4009000000000000", "c004000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ead89ef7c3710fc94488388d486551d85afca2c7a71422d8fae35ca297bf5786"
+}

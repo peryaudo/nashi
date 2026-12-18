@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/Geometry/cgsize_mutation_1",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": ["8000000000000000", "0"]
+    },
+    {
+      "key": "componentTypes",
+      "kind": "value",
+      "value": ["CoreGraphics.CGFloat", "CoreGraphics.CGFloat"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b6ab7589cc10a4f09a5f263843940d37aa12035432cbd920105f6a0ecacee3d3"
+}

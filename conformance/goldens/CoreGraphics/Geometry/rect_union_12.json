@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_union_12",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": ["0", "0", "3ff0000000000000", "3ff0000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "acc1576eeac442635bd3bc2d0b5e65b4e01cf5ba37dfced3505fe770d3f09587"
+}

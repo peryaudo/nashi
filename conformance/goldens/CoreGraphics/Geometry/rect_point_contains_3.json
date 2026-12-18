@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_point_contains_3",
+  "records": [
+    {
+      "key": "contained",
+      "kind": "value",
+      "value": [true, true, true, true, true, true, true, true, true, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2806c9b8e070bb66a649cc8b16b4c2b188cb2409cdae0f13b3661463149d31a6"
+}

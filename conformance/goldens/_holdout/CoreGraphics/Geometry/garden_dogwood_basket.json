@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/Geometry/garden_dogwood_basket",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalTo",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "matchingHashes",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "componentHash",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8675f1ed5991e479577445c3392ed9309df1253381cf0d5b1cfac095e25a62c3"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/Geometry/cgsize_coding_shapes",
+  "records": [
+    {
+      "key": "valueNotFound_0",
+      "kind": "value",
+      "value": ["Index 0"]
+    },
+    {
+      "key": "valueNotFound_1",
+      "kind": "value",
+      "value": ["Index 1"]
+    },
+    {
+      "key": "decoded_2",
+      "kind": "value",
+      "value": [1.0, 2.0]
+    },
+    {
+      "key": "typeMismatch_3",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "valueNotFound_4",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "13ac40b1c437cb366d29b8709f140ea83acdd915a8b38027a65bfccf1c7992d5"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/cgsize_init_int_0",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": ["4008000000000000", "c01c000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "23d7343b0ac742e169a548d9444815ae7b2b85e59e7cf6faafcbc26279e7e866"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/garden_alder_basket",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": ["4022000000000000", "c010000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d7711bd531c07829c0e64ebf7c99f0207f50c1f57885f07703a7ae6e1e42271c"
+}

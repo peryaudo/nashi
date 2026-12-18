@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/garden_fir_shelter",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b80ab0c995c3256916b9c56f72deeada606988d6250854c8af4ef08ed1b9af13"
+}

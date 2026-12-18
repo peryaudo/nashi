@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/garden_juniper_basket",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": ["401e000000000000", "4011000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "98049eddee094b2f9b2cacc5e85ef83a65b91f2875b2737800769e9c771551ab"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/garden_nettle_shelter",
+  "records": [
+    {
+      "key": "contained",
+      "kind": "value",
+      "value": [true, false, false, false, true, false, true, false, true, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a0dfb29e351f9d2b3771e5b027c325ba03b31785d3715c008f30ca14f4f04759"
+}

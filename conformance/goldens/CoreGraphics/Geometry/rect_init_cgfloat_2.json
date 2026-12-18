@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_init_cgfloat_2",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": ["c008000000000000", "4010000000000000", "c014000000000000", "c018000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cd4a9ad229a4e20fa0a51c81e76855194506299406257bf7af0fe9d6d7354565"
+}

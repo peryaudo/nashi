@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/Geometry/cgpoint_mutation_1",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": ["8000000000000000", "0"]
+    },
+    {
+      "key": "componentTypes",
+      "kind": "value",
+      "value": ["CoreGraphics.CGFloat", "CoreGraphics.CGFloat"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "34ce3f59093502a69c6ca91c52fdcdc68bf590da75f2e8d8e9cf6e8f3992efe7"
+}

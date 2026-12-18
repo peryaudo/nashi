@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/forest_branch_pebble",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": ["7ff0000000000000", "fff0000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1518063ce31ffe3af5386c3068e6cf1cc1248959114e3b80f420aa620af2f90d"
+}

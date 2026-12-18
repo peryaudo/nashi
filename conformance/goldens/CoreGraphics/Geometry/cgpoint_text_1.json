@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/Geometry/cgpoint_text_1",
+  "records": [
+    {
+      "key": "debug",
+      "kind": "value",
+      "value": "(1.23456789, -1.2345e-05)"
+    },
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "(1.23456789, -1.2345e-05)"
+    },
+    {
+      "key": "interpolation",
+      "kind": "value",
+      "value": "(1.23456789, -1.2345e-05)"
+    },
+    {
+      "key": "printed",
+      "kind": "value",
+      "value": "(1.23456789, -1.2345e-05)\n"
+    },
+    {
+      "key": "dumped",
+      "kind": "value",
+      "value": "▿ (1.23456789, -1.2345e-05)\n  - x: 1.23456789\n  - y: -1.2345e-05\n"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "03ba6add18361e307c816ae6700f8c525e982cc455e3b9f392655d1cd2d34362"
+}

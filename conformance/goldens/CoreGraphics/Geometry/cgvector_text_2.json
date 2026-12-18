@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/Geometry/cgvector_text_2",
+  "records": [
+    {
+      "key": "debug",
+      "kind": "value",
+      "value": "(inf, nan)"
+    },
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "(inf, nan)"
+    },
+    {
+      "key": "interpolation",
+      "kind": "value",
+      "value": "(inf, nan)"
+    },
+    {
+      "key": "printed",
+      "kind": "value",
+      "value": "(inf, nan)\n"
+    },
+    {
+      "key": "dumped",
+      "kind": "value",
+      "value": "▿ (inf, nan)\n  - dx: inf\n  - dy: nan\n"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "29963da120c7ce15d4725b3bfba0eaff9ac8c1970db66a5cdf3ecee1ca91ef2e"
+}

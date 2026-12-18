@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/Geometry/garden_larch_shelter",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "matchingHashes",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9641848e9c956bb69b153b571de369fff7d6d741098e44c6654051d6ab584a8b"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/meadow_branch_lantern",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": ["0", "8000000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4258167f9a3126f07583aac4883d4786da01aa086a464624c4f8ae641c205ea1"
+}

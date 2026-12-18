@@ -1,0 +1,78 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_divide_4_maxYEdge",
+  "records": [
+    {
+      "key": "slice_0",
+      "kind": "value",
+      "value": ["ffdfffffffffffff", "7fdfffffffffffff", "7fefffffffffffff", "0"]
+    },
+    {
+      "key": "remainder_0",
+      "kind": "value",
+      "value": ["ffdfffffffffffff", "ffdfffffffffffff", "7fefffffffffffff", "7fefffffffffffff"]
+    },
+    {
+      "key": "slice_1",
+      "kind": "value",
+      "value": ["ffdfffffffffffff", "7fdfffffffffffff", "7fefffffffffffff", "4002000000000000"]
+    },
+    {
+      "key": "remainder_1",
+      "kind": "value",
+      "value": ["ffdfffffffffffff", "ffdfffffffffffff", "7fefffffffffffff", "7fefffffffffffff"]
+    },
+    {
+      "key": "slice_2",
+      "kind": "value",
+      "value": ["ffdfffffffffffff", "7fdfffffffffffff", "7fefffffffffffff", "4018000000000000"]
+    },
+    {
+      "key": "remainder_2",
+      "kind": "value",
+      "value": ["ffdfffffffffffff", "ffdfffffffffffff", "7fefffffffffffff", "7fefffffffffffff"]
+    },
+    {
+      "key": "slice_3",
+      "kind": "value",
+      "value": ["ffdfffffffffffff", "7fdfffffffffffff", "7fefffffffffffff", "4020000000000000"]
+    },
+    {
+      "key": "remainder_3",
+      "kind": "value",
+      "value": ["ffdfffffffffffff", "ffdfffffffffffff", "7fefffffffffffff", "7fefffffffffffff"]
+    },
+    {
+      "key": "slice_4",
+      "kind": "value",
+      "value": ["ffdfffffffffffff", "7fdfffffffffffff", "7fefffffffffffff", "4034000000000000"]
+    },
+    {
+      "key": "remainder_4",
+      "kind": "value",
+      "value": ["ffdfffffffffffff", "ffdfffffffffffff", "7fefffffffffffff", "7fefffffffffffff"]
+    },
+    {
+      "key": "slice_5",
+      "kind": "value",
+      "value": ["ffdfffffffffffff", "7fdfffffffffffff", "7fefffffffffffff", "0"]
+    },
+    {
+      "key": "remainder_5",
+      "kind": "value",
+      "value": ["ffdfffffffffffff", "ffdfffffffffffff", "7fefffffffffffff", "7fefffffffffffff"]
+    },
+    {
+      "key": "slice_6",
+      "kind": "value",
+      "value": ["ffdfffffffffffff", "7ff8000000000000", "7fefffffffffffff", "7ff8000000000000"]
+    },
+    {
+      "key": "remainder_6",
+      "kind": "value",
+      "value": ["ffdfffffffffffff", "ffdfffffffffffff", "7fefffffffffffff", "7ff8000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c8d67e43cd2dc07bd648129f674e807370bfa791d8d96df95878e3b6a35f8657"
+}

@@ -1,0 +1,53 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_equality_special",
+  "records": [
+    {
+      "key": "equal_0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalTo_0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "matchingHashes_0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal_1",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalTo_1",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "matchingHashes_1",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal_2",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalTo_2",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "matchingHashes_2",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "495c451104536177dc0e62bd7e4e9e84e8c899f944cbf70d0997fcff3126d50d"
+}

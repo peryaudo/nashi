@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/Geometry/cgsize_coding_1",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[0,0]"
+    },
+    {
+      "key": "roundTrip",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bc5cab44d051213a436929a1cfb26d5853d410eee3fe537b88dde80871b57c6d"
+}

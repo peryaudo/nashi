@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/Geometry/cgpoint_layout",
+  "records": [
+    {
+      "key": "layout",
+      "kind": "value",
+      "value": [16, 16, 8]
+    },
+    {
+      "key": "names",
+      "kind": "value",
+      "value": ["__C.CGPoint", "Swift.Array<__C.CGPoint>"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "01b034c65acda1074a9250861042fb1ae9b43f14a3d24c9ca3f3240aafbd53cb"
+}

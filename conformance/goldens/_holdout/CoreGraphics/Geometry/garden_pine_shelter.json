@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/Geometry/garden_pine_shelter",
+  "records": [
+    {
+      "key": "debug",
+      "kind": "value",
+      "value": "(2.23456789, -1.000123456, -3.5, 1e+30)"
+    },
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "(2.23456789, -1.000123456, -3.5, 1e+30)"
+    },
+    {
+      "key": "interpolation",
+      "kind": "value",
+      "value": "(2.23456789, -1.000123456, -3.5, 1e+30)"
+    },
+    {
+      "key": "printed",
+      "kind": "value",
+      "value": "(2.23456789, -1.000123456, -3.5, 1e+30)\n"
+    },
+    {
+      "key": "dumped",
+      "kind": "value",
+      "value": "▿ (2.23456789, -1.000123456, -3.5, 1e+30)\n  ▿ origin: (2.23456789, -1.000123456)\n    - x: 2.23456789\n    - y: -1.000123456\n  ▿ size: (-3.5, 1e+30)\n    - width: -3.5\n    - height: 1e+30\n"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f7909e151139da28a4e945bc922e1c310e8e222e7b48a7db1cab11db8656be76"
+}

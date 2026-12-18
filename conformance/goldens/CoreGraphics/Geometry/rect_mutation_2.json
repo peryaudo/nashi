@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_mutation_2",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": ["4000000000000000", "c008000000000000", "0", "c014000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "62e5e00ff2f47dde1e2c194e97255bf9f3ec028b90a3d42172842cdb2a8d95ab"
+}

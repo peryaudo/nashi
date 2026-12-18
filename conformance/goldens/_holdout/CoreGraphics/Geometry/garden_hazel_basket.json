@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/garden_hazel_basket",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": ["4022000000000000", "c010000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0db2fc184d026112d4fd294e80337fa25f33ff0c60718e62f78a6cecec3bfde2"
+}

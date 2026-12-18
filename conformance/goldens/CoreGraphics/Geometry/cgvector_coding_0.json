@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/Geometry/cgvector_coding_0",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[1.5,-2.25]"
+    },
+    {
+      "key": "roundTrip",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0283cc418d590f83f66c45efaeae35509bc633447c75da68a804a88edde4305e"
+}

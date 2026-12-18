@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_init_int_2",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": ["c008000000000000", "4010000000000000", "c014000000000000", "c018000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5d17bd4e9469dfafe5ae59339d8b09e4a40cb7ef57cc4a7e6815bdfe1813ad45"
+}

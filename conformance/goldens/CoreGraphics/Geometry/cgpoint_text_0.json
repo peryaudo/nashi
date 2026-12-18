@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/Geometry/cgpoint_text_0",
+  "records": [
+    {
+      "key": "debug",
+      "kind": "value",
+      "value": "(2.0, -3.0)"
+    },
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "(2.0, -3.0)"
+    },
+    {
+      "key": "interpolation",
+      "kind": "value",
+      "value": "(2.0, -3.0)"
+    },
+    {
+      "key": "printed",
+      "kind": "value",
+      "value": "(2.0, -3.0)\n"
+    },
+    {
+      "key": "dumped",
+      "kind": "value",
+      "value": "▿ (2.0, -3.0)\n  - x: 2.0\n  - y: -3.0\n"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ba48c40e9650a0d2f1956925567f7072c3dc3d68cc069e4bfa232de666cad7b6"
+}

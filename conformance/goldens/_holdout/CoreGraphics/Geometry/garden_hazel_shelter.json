@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/garden_hazel_shelter",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "90a5d0281360409268e04e82d9cc33f82481f87e12bd2e309bdb644812f336cf"
+}
