@@ -1797,6 +1797,42 @@
       "url": "https://developer.apple.com/documentation/swift/double/init(_:)-7ag2w",
       "area": "CoreGraphics/CGFloat",
       "compileProbe": "Foundation/CGFloat/compile_Double_init_CGFloat"
+    },
+    {
+      "name": "CGContext.setShouldAntialias(_:)",
+      "kind": "method",
+      "declaration": "func setShouldAntialias(_ shouldAntialias: Bool)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "tvOS": null,
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/setshouldantialias(_:)",
+      "area": "CoreGraphics/EdgeCoverage",
+      "compileProbe": "CoreGraphics/EdgeCoverage/compile_CGContext_setShouldAntialias"
+    },
+    {
+      "name": "CGContext.setAllowsAntialiasing(_:)",
+      "kind": "method",
+      "declaration": "func setAllowsAntialiasing(_ allowsAntialiasing: Bool)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": null,
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/setallowsantialiasing(_:)",
+      "area": "CoreGraphics/EdgeCoverage",
+      "compileProbe": "CoreGraphics/EdgeCoverage/compile_CGContext_setAllowsAntialiasing"
     }
   ]
 }
