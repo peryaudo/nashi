@@ -1,0 +1,166 @@
+// SPDX-License-Identifier: Apache-2.0
+
+import Foundation
+import Dispatch
+
+private final class Observer: NSObject {
+    let action: (Progress, Bool) -> Void
+
+    init(_ action: @escaping (Progress, Bool) -> Void) {
+        self.action = action
+        super.init()
+    }
+
+    override func observeValue(forKeyPath keyPath: String?, of object: Any?,
+                               change: [NSKeyValueChangeKey: Any]?, context: UnsafeMutableRawPointer?) {
+        let prior = change?[.notificationIsPriorKey] as? Bool ?? false
+        action(object as! Progress, prior)
+    }
+}
+
+private func observing(_ progress: Progress, _ key: String, options: NSKeyValueObservingOptions = [.prior, .new],
+                       action: @escaping (Progress, Bool) -> Void, work: () -> Void) {
+    let observer = Observer(action)
+    progress.addObserver(observer, forKeyPath: key, options: options, context: nil)
+    defer { progress.removeObserver(observer, forKeyPath: key) }
+    work()
+}
+
+// Reading from another thread must complete even while the mutating thread
+// waits inside a prior or subsequent observation callback.
+private func readDuringCallback(_ progress: Progress) {
+    let read = DispatchSemaphore(value: 0)
+    DispatchQueue.global().async {
+        _ = progress.completedUnitCount
+        _ = progress.fractionCompleted
+        read.signal()
+    }
+    precondition(read.wait(timeout: .now() + 2) == .success, "observer held the Progress tree lock")
+}
+
+nonisolated(unsafe) private var checks = 0
+
+private func check(_ condition: Bool, _ message: String) {
+    precondition(condition, message)
+    checks += 1
+}
+
+do {
+    let parent = Progress.discreteProgress(totalUnitCount: 10)
+    let child = Progress(totalUnitCount: 10, parent: parent, pendingUnitCount: 4)
+    var nested = false
+    observing(child, "completedUnitCount", options: [.new], action: { progress, _ in
+        if progress.completedUnitCount == 5 {
+            precondition(parent.completedUnitCount == 0 && parent.fractionCompleted == 0.2)
+            nested = true
+            progress.completedUnitCount = 10
+        }
+    }) {
+        child.completedUnitCount = 5
+    }
+    check(nested && child.completedUnitCount == 10 && parent.completedUnitCount == 4
+          && parent.fractionCompleted == 0.4, "post-change observer credited the child once")
+}
+
+do {
+    let parent = Progress.discreteProgress(totalUnitCount: 10)
+    let child = Progress(totalUnitCount: 10, parent: parent, pendingUnitCount: 4)
+    var nested = false
+    observing(child, "completedUnitCount", action: { progress, prior in
+        if prior && !nested {
+            nested = true
+            progress.totalUnitCount = 20
+        }
+    }) {
+        child.completedUnitCount = 5
+    }
+    check(nested && child.totalUnitCount == 20 && child.completedUnitCount == 5
+          && parent.completedUnitCount == 0 && parent.fractionCompleted == 0.1,
+          "prior observer's total survived the completed-count assignment")
+}
+
+do {
+    let parent = Progress.discreteProgress(totalUnitCount: 10)
+    let child = Progress(totalUnitCount: 10, parent: parent, pendingUnitCount: 4)
+    var nested = false
+    observing(parent, "fractionCompleted", action: { _, prior in
+        if prior && !nested {
+            nested = true
+            child.completedUnitCount = 10
+        }
+    }) {
+        child.completedUnitCount = 5
+    }
+    check(nested && child.completedUnitCount == 10 && parent.completedUnitCount == 4
+          && parent.fractionCompleted == 0.4, "parent prior observer credited the child once")
+}
+
+do {
+    let parent = Progress.discreteProgress(totalUnitCount: 10)
+    let child = Progress(totalUnitCount: 10, parent: parent, pendingUnitCount: 4)
+    var nested = false
+    observing(parent, "fractionCompleted", action: { _, prior in
+        if prior && !nested {
+            nested = true
+            child.completedUnitCount = 5
+        }
+    }) {
+        child.completedUnitCount = 10
+    }
+    check(nested && child.completedUnitCount == 5 && parent.completedUnitCount == 4
+          && parent.fractionCompleted == 0.2, "rewinding in a prior callback preserved the completion credit")
+}
+
+do {
+    let parent = Progress.discreteProgress(totalUnitCount: 10)
+    let child = Progress.discreteProgress(totalUnitCount: 1)
+    child.completedUnitCount = 1
+    var callbacks = 0
+    observing(parent, "completedUnitCount", action: { progress, _ in
+        readDuringCallback(progress)
+        callbacks += 1
+    }) {
+        parent.becomeCurrent(withPendingUnitCount: 3)
+        parent.resignCurrent()
+        parent.addChild(child, withPendingUnitCount: 4)
+    }
+    check(callbacks == 4 && parent.completedUnitCount == 7,
+          "resigning and explicit attachment notify without the tree lock")
+}
+
+do {
+    let progress = Progress.discreteProgress(totalUnitCount: 10)
+    var callbacks = 0
+    observing(progress, "cancelled", action: { progress, _ in
+        readDuringCallback(progress)
+        callbacks += 1
+    }) {
+        observing(progress, "paused", action: { progress, _ in
+            readDuringCallback(progress)
+            callbacks += 1
+        }) {
+            progress.cancel()
+            progress.pause()
+            progress.resume()
+        }
+    }
+    check(callbacks == 6 && progress.isCancelled && !progress.isPaused,
+          "state handlers notify without the tree lock")
+}
+
+do {
+    let progress = Progress.discreteProgress(totalUnitCount: 10)
+    progress.kind = .file
+    var callbacks = 0
+    observing(progress, "localizedDescription", action: { progress, _ in
+        readDuringCallback(progress)
+        callbacks += 1
+    }) {
+        progress.setUserInfoObject(Progress.FileOperationKind.copying, forKey: .fileOperationKindKey)
+        progress.setUserInfoObject(nil, forKey: .fileOperationKindKey)
+    }
+    check(callbacks == 4 && progress.fileOperationKind == nil,
+          "user-info notifications release the tree lock")
+}
+
+print("checks: \(checks)")

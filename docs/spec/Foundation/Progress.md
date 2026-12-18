@@ -624,3 +624,40 @@ The locale and bundle language are recorded under the standing process state.
 For Q15, explicit attachment to an already cancelled or paused progress is
 tested with both handlers installed on the standalone child. The probes record
 the child's flags and whether each handler delivers within a bounded wait.
+
+
+### Additional description and attachment oracle answers
+
+- `percentage_decimal_boundaries` records the binary fraction and the
+  truncated percentages 28, 56 and 57 for counts 29, 57 and 58 out of 100.
+- `extra_file_indeterminate_rates` records the byte-count formatter's
+  nonnumeric zero wording ("Zero KB/s"), ordinary byte-rate units for
+  positive rates, and unsigned decimal text without a byte unit for the
+  two negative rates (-1 and -2000).
+- `extra_negative_time_components` records a minus sign on the first
+  nonzero duration component only. `extra_time_above_int64` records
+  "About 0 minutes remaining" for the finite interval immediately above
+  the signed count range.
+- `file_count_description_boundaries` records the singular label when
+  the file total is one, and ordinary ungrouped decimal counts.
+  `file_total_description_boundaries` records -1 with the singular file
+  label and ungrouped positive totals, for every listed operation.
+- `attach_child_to_cancelled_parent` and
+  `attach_child_to_paused_parent` record the inherited flag and delivery
+  of the corresponding installed handler on explicit attachment.
+
+### Reentrant notification implementation
+
+The review requires count and parent-link accounting to be consistent before
+subsequent observation callbacks. Counts and the pending completion credits
+are committed under the tree lock. The parent applies each credit exactly
+once, even if a prior observer finishes or rewinds the child during the
+notification. A count assignment changes only its selected field, with the
+other counts and link state read again after prior notifications. Every
+willChangeValue and didChangeValue callback runs without the tree lock.
+Parent accounting happens before the child's subsequent notification so a
+reentrant setter sees the updated tree. These are implementation invariants
+under R69. The exact oracle notification ordering between an observed child
+and its parent during a nested change has no public golden. The new
+ProgressTests regression program exercises both prior and subsequent
+reentrancy and bounded cross-thread reads from callbacks.

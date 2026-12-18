@@ -149,9 +149,23 @@ open class Progress: NSObject, @unchecked Sendable {
     private var total: Int64 = 0
     private var completed: Int64 = 0
     private var partial = ProgressRatio.zero
-    private weak var parent: Progress?
-    private var hasParent = false
-    private var portion: Int64 = 0
+    // The gross contribution is retained after completion, since a rewind
+    // subtracts from it without undoing the completed-unit credit.
+    private final class ParentLink {
+        weak var parent: Progress?
+        let portion: Int64
+        var accounted = ProgressRatio.zero
+        var pendingUnits: Int64 = 0
+        var pendingContribution = ProgressRatio.zero
+        var pendingFinish = false
+
+        init(parent: Progress, portion: Int64) {
+            self.parent = parent
+            self.portion = portion
+        }
+    }
+
+    private var parentLink: ParentLink?
     private var children: [Progress] = []
     private var info: [ProgressUserInfoKey: Any] = [:]
     private var descriptionOverride: String?
@@ -213,22 +227,25 @@ open class Progress: NSObject, @unchecked Sendable {
         }
         Self.frame = frame.previous
         if !frame.claimed {
-            Self.treeLock.held { completedUnitCount &+= frame.pending }
+            changeCounts { $0.completed &+= frame.pending }
         }
     }
 
     @objc(addChild:withPendingUnitCount:)
     open func addChild(_ child: Progress, withPendingUnitCount inUnitCount: Int64) {
-        Self.treeLock.lock()
-        defer { Self.treeLock.unlock() }
-        precondition(!child.hasParent)
-        child.hasParent = true
-        child.parent = self
-        child.portion = inUnitCount
-        children.append(child)
-        childChanged(child, previous: .zero, wasFinished: false)
-        if isCancelled { child.cancel() }
-        if isPaused { child.pause() }
+        Self.treeLock.held {
+            precondition(child.parentLink == nil)
+            child.parentLink = ParentLink(parent: self, portion: inUnitCount)
+            children.append(child)
+            let state = child.countState
+            if state.finished {
+                child.recordCompletion(state)
+            }
+        }
+        childChanged(child)
+        let (cancelled, paused) = Self.treeLock.held { (self.cancelled, self.paused) }
+        if cancelled { child.cancel() }
+        if paused { child.pause() }
     }
 
     public func performAsCurrent<ReturnType>(withPendingUnitCount unitCount: Int64, using work: () throws -> ReturnType) rethrows -> ReturnType {
@@ -237,34 +254,105 @@ open class Progress: NSObject, @unchecked Sendable {
         return try work()
     }
 
-    private func notify(_ keys: [String], _ change: () -> Void) {
+    // The callbacks can read or mutate any Progress, including on another
+    // thread. Only the state mutation between the two notifications is locked.
+    @discardableResult
+    private func notify<Result>(_ keys: [String], _ change: () -> Result) -> Result {
         for key in keys { willChangeValue(forKey: key) }
-        change()
+        let result = Self.treeLock.held(change)
         for key in keys.reversed() { didChangeValue(forKey: key) }
+        return result
     }
 
     private static let descriptionKeys = ["localizedDescription", "localizedAdditionalDescription"]
 
-    private func updateCounts(total newTotal: Int64, completed newCompleted: Int64, partial newPartial: ProgressRatio) {
-        let oldRatio = Self.fraction(total: total, completed: completed, partial: partial)
-        let oldFinished = isFinished
-        let oldIndeterminate = isIndeterminate
-        let newIndeterminate = newTotal < 0 || newCompleted < 0 || (newTotal == 0 && newCompleted == 0)
-        let newRatio = Self.fraction(total: newTotal, completed: newCompleted, partial: newPartial)
-        let newFinished = !newIndeterminate && newCompleted >= newTotal
-        var keys: [String] = []
-        if oldRatio.value != newRatio.value { keys += ["fractionCompleted"] + Self.descriptionKeys }
-        if total != newTotal { keys += ["totalUnitCount"] + Self.descriptionKeys }
-        if completed != newCompleted { keys += ["completedUnitCount"] + Self.descriptionKeys }
-        if oldFinished != newFinished { keys.append("finished") }
-        if oldIndeterminate != newIndeterminate { keys.append("indeterminate") }
-        notify(keys) {
-            total = newTotal
-            completed = newCompleted
-            partial = newPartial
+    private struct Counts {
+        var total: Int64
+        var completed: Int64
+        var partial: ProgressRatio
+
+        var ratio: ProgressRatio {
+            Progress.fraction(total: total, completed: completed, partial: partial)
         }
-        if oldRatio.value != newRatio.value || oldFinished != newFinished {
-            parent?.childChanged(self, previous: oldRatio, wasFinished: oldFinished)
+
+        var indeterminate: Bool {
+            total < 0 || completed < 0 || (total == 0 && completed == 0)
+        }
+
+        var finished: Bool { !indeterminate && completed >= total }
+    }
+
+    private var countState: Counts {
+        get { Counts(total: total, completed: completed, partial: partial) }
+        set {
+            total = newValue.total
+            completed = newValue.completed
+            partial = newValue.partial
+        }
+    }
+
+    private struct CountUpdate {
+        let state: Counts
+        var account: (() -> Void)? = nil
+    }
+
+    private static func changedKeys(from old: Counts, to new: Counts) -> [String] {
+        var keys: [String] = []
+        if old.ratio.value != new.ratio.value { keys += ["fractionCompleted"] + descriptionKeys }
+        if old.total != new.total { keys += ["totalUnitCount"] + descriptionKeys }
+        if old.completed != new.completed { keys += ["completedUnitCount"] + descriptionKeys }
+        if old.finished != new.finished { keys.append("finished") }
+        if old.indeterminate != new.indeterminate { keys.append("indeterminate") }
+        return keys
+    }
+
+    // A prior observer may mutate either the counts or a child link. Replan
+    // against the current state before committing, announcing any new keys.
+    // The finite set of keys (including repeated description notifications)
+    // bounds the number of planning passes.
+    private func updateCounts(_ proposed: () -> CountUpdate) {
+        var announced: [String] = []
+        var parentToUpdate: Progress?
+        while true {
+            Self.treeLock.lock()
+            let old = countState
+            let update = proposed()
+            let new = update.state
+            var remaining = announced
+            let missing = Self.changedKeys(from: old, to: new).filter { key in
+                guard let index = remaining.firstIndex(of: key) else { return true }
+                remaining.remove(at: index)
+                return false
+            }
+            if !missing.isEmpty {
+                Self.treeLock.unlock()
+                for key in missing {
+                    announced.append(key)
+                    willChangeValue(forKey: key)
+                }
+                continue
+            }
+            countState = new
+            update.account?()
+            if new.finished && !old.finished {
+                recordCompletion(new)
+            }
+            if old.ratio.value != new.ratio.value || old.finished != new.finished {
+                parentToUpdate = parentLink?.parent
+            }
+            Self.treeLock.unlock()
+            break
+        }
+        // Account for the new state before delivering post-change callbacks.
+        parentToUpdate?.childChanged(self)
+        for key in announced.reversed() { didChangeValue(forKey: key) }
+    }
+
+    private func changeCounts(_ change: (inout Counts) -> Void) {
+        updateCounts {
+            var state = countState
+            change(&state)
+            return CountUpdate(state: state)
         }
     }
 
@@ -276,40 +364,54 @@ open class Progress: NSObject, @unchecked Sendable {
         return normalized.multiplied(by: ProgressRatio(Int128(total)))
     }
 
-    private func childChanged(_ child: Progress, previous: ProgressRatio, wasFinished: Bool) {
-        let oldContribution = contribution(previous, portion: child.portion)
-        let current = Self.fraction(total: child.total, completed: child.completed, partial: child.partial)
-        let newContribution = contribution(current, portion: child.portion)
-        let finishes = child.isFinished && !wasFinished
-        if oldContribution.value == newContribution.value && !finishes { return }
-        var nextPartial = partial + newContribution - oldContribution
-        var nextCompleted = completed
-        if finishes {
-            nextCompleted &+= child.portion
-            nextPartial = nextPartial - newContribution
-            children.removeAll { $0 === child }
+    // Called under treeLock at the instant a child becomes finished. Even if
+    // it is rewound by a prior observer before the parent is updated, that
+    // completion is still a credit the parent must consume exactly once.
+    private func recordCompletion(_ state: Counts) {
+        guard let link = parentLink, let parent = link.parent else { return }
+        link.pendingUnits &+= link.portion
+        link.pendingContribution = link.pendingContribution + parent.contribution(state.ratio, portion: link.portion)
+        link.pendingFinish = true
+    }
+
+    private func childChanged(_ child: Progress) {
+        updateCounts {
+            var state = countState
+            guard let link = child.parentLink, link.parent === self else {
+                return CountUpdate(state: state)
+            }
+            let gross = contribution(child.countState.ratio, portion: link.portion)
+            guard gross.value != link.accounted.value || link.pendingFinish else {
+                return CountUpdate(state: state)
+            }
+            state.partial = state.partial + gross - link.accounted - link.pendingContribution
+            state.completed &+= link.pendingUnits
+            return CountUpdate(state: state, account: {
+                link.accounted = gross
+                if link.pendingFinish { self.children.removeAll { $0 === child } }
+                link.pendingUnits = 0
+                link.pendingContribution = .zero
+                link.pendingFinish = false
+            })
         }
-        updateCounts(total: total, completed: nextCompleted, partial: nextPartial)
     }
 
     @objc(totalUnitCount)
     open var totalUnitCount: Int64 {
         get { Self.treeLock.held { total } }
-        set { Self.treeLock.held { updateCounts(total: newValue, completed: completed, partial: partial) } }
+        set { changeCounts { $0.total = newValue } }
     }
 
     @objc(completedUnitCount)
     open var completedUnitCount: Int64 {
         get { Self.treeLock.held { completed } }
-        set { Self.treeLock.held { updateCounts(total: total, completed: newValue, partial: partial) } }
+        set { changeCounts { $0.completed = newValue } }
     }
 
     @objc(localizedDescription)
     open var localizedDescription: String! {
         get {
-            Self.treeLock.lock()
-            defer { Self.treeLock.unlock() }
-            if let descriptionOverride { return descriptionOverride }
+            if let overrideText = Self.treeLock.held({ descriptionOverride }) { return overrideText }
             if kind == .file {
                 let verb: String
                 switch fileOperationKind {
@@ -320,14 +422,15 @@ open class Progress: NSObject, @unchecked Sendable {
                 case .decompressingAfterDownloading: verb = "Decompressing"
                 default: verb = "Processing"
                 }
-                let count = max(fileTotalCount ?? 0, fileURL == nil ? 0 : 1)
-                let files = count == 1 ? "1 file" : count > 1 ? "\(Self.grouped(Int64(count))) files" : "files"
+                let explicitCount = fileTotalCount ?? 0
+                let count = explicitCount != 0 ? explicitCount : fileURL == nil ? 0 : 1
+                let files = count == 0 ? "files" : "\(count) \(count.magnitude == 1 ? "file" : "files")"
                 return "\(verb) \(files)…"
             }
             guard !isIndeterminate else { return "" }
             return "\(Self.groupedPercent(fractionCompleted))% completed"
         }
-        set { Self.treeLock.held { notify(["localizedDescription"]) { descriptionOverride = newValue } } }
+        set { notify(["localizedDescription"]) { descriptionOverride = newValue } }
     }
 
     private static func grouped(_ number: Int64) -> String {
@@ -351,16 +454,24 @@ open class Progress: NSObject, @unchecked Sendable {
         return formatter.string(fromByteCount: count)
     }
 
+    private static func rateDescription(_ rate: Int) -> String {
+        if rate < 0 {
+            return String(UInt(bitPattern: rate)) + "/s"
+        }
+        return ByteCountFormatter.string(fromByteCount: Int64(rate), countStyle: .file) + "/s"
+    }
+
     private static func remaining(_ time: Double) -> String? {
         precondition(time.isFinite, "Progress remaining time must be finite")
-        guard let seconds = Int64(exactly: time.rounded(.towardZero)) else { return nil }
-        var rest = seconds
+        guard let seconds = Int64(exactly: time.rounded(.towardZero)) else { return "About 0 minutes remaining" }
+        var rest = seconds.magnitude
         var parts: [String] = []
-        for (unit, size) in [("day", Int64(86400)), ("hour", 3600), ("minute", 60), ("second", 1)] {
+        for (unit, size) in [("day", UInt64(86400)), ("hour", 3600), ("minute", 60), ("second", 1)] {
             let count = rest / size
             rest %= size
             if count != 0 || (unit == "second" && parts.isEmpty) {
-                parts.append("\(count) \(unit)\(count == 1 || count == -1 ? "" : "s")")
+                let sign = seconds < 0 && parts.isEmpty ? "-" : ""
+                parts.append("\(sign)\(count) \(unit)\(count == 1 ? "" : "s")")
             }
         }
         return "About " + parts.joined(separator: ", ") + " remaining"
@@ -369,24 +480,23 @@ open class Progress: NSObject, @unchecked Sendable {
     @objc(localizedAdditionalDescription)
     open var localizedAdditionalDescription: String! {
         get {
-            Self.treeLock.lock()
-            defer { Self.treeLock.unlock() }
-            if let additionalOverride { return additionalOverride }
+            let (overrideText, state) = Self.treeLock.held { (additionalOverride, countState) }
+            if let overrideText { return overrideText }
             var base = ""
             if !isIndeterminate {
-                base = kind == .file ? "\(Self.bytes(completed)) of \(Self.bytes(total))" : "\(Self.grouped(completed)) of \(Self.grouped(total))"
+                base = kind == .file ? "\(Self.bytes(state.completed)) of \(Self.bytes(state.total))" : "\(Self.grouped(state.completed)) of \(Self.grouped(state.total))"
             } else if kind == .file, let done = fileCompletedCount, let all = fileTotalCount {
-                base = "\(done) of \(all) files"
+                base = "\(done) of \(all) \(all.magnitude == 1 ? "file" : "files")"
             }
             let time = estimatedTimeRemaining.flatMap(Self.remaining)
-            let rate = kind == .file && base.isEmpty ? throughput.map { Self.bytes(Int64($0)) + "/s" } : nil
+            let rate = kind == .file && base.isEmpty ? throughput.map(Self.rateDescription) : nil
             if let time {
                 let text = rate.map { time + " (" + $0 + ")" } ?? time
                 return base.isEmpty ? text : base + " — " + text
             }
             return base.isEmpty ? rate ?? "" : base
         }
-        set { Self.treeLock.held { notify(["localizedAdditionalDescription"]) { additionalOverride = newValue } } }
+        set { notify(["localizedAdditionalDescription"]) { additionalOverride = newValue } }
     }
 
     private var cancellable = true
@@ -395,13 +505,13 @@ open class Progress: NSObject, @unchecked Sendable {
     @objc(cancellable)
     open var isCancellable: Bool {
         @objc(isCancellable) get { Self.treeLock.held { cancellable } }
-        set { Self.treeLock.held { notify(["cancellable"]) { cancellable = newValue } } }
+        set { notify(["cancellable"]) { cancellable = newValue } }
     }
 
     @objc(pausable)
     open var isPausable: Bool {
         @objc(isPausable) get { Self.treeLock.held { pausable } }
-        set { Self.treeLock.held { notify(["pausable"]) { pausable = newValue } } }
+        set { notify(["pausable"]) { pausable = newValue } }
     }
 
     private var cancelled = false
@@ -474,13 +584,14 @@ open class Progress: NSObject, @unchecked Sendable {
 
     @objc(finished)
     open var isFinished: Bool {
-        @objc(isFinished) get { Self.treeLock.held { !isIndeterminate && completed >= total } }
+        @objc(isFinished) get { Self.treeLock.held { countState.finished } }
     }
 
     @objc(cancel)
     open func cancel() {
-        let (handler, descendants) = Self.treeLock.held {
-            if !cancelled { notify(["cancelled"]) { cancelled = true } }
+        let keys = Self.treeLock.held { cancelled ? [] : ["cancelled"] }
+        let (handler, descendants) = notify(keys) {
+            cancelled = true
             return (onCancel, children)
         }
         for child in descendants { child.cancel() }
@@ -489,8 +600,9 @@ open class Progress: NSObject, @unchecked Sendable {
 
     @objc(pause)
     open func pause() {
-        let (handler, descendants) = Self.treeLock.held {
-            if !paused { notify(["paused"]) { paused = true } }
+        let keys = Self.treeLock.held { paused ? [] : ["paused"] }
+        let (handler, descendants) = notify(keys) {
+            paused = true
             return (onPause, children)
         }
         for child in descendants { child.pause() }
@@ -499,8 +611,9 @@ open class Progress: NSObject, @unchecked Sendable {
 
     @objc(resume)
     open func resume() {
-        let (handler, descendants) = Self.treeLock.held {
-            if paused { notify(["paused"]) { paused = false } }
+        let keys = Self.treeLock.held { paused ? ["paused"] : [] }
+        let (handler, descendants) = notify(keys) {
+            paused = false
             return (onResume, children)
         }
         for child in descendants { child.resume() }
@@ -523,11 +636,14 @@ open class Progress: NSObject, @unchecked Sendable {
         default:
             keys = []
         }
-        Self.treeLock.held {
-            notify(keys) {
-                info[key] = objectOrNil.map(Self.bridgedInfoValue)
+        let value = objectOrNil.map(Self.bridgedInfoValue)
+        let replaced = notify(keys) {
+            if let value {
+                return info.updateValue(value, forKey: key)
             }
+            return info.removeValue(forKey: key)
         }
+        withExtendedLifetime(replaced) {}
     }
 
     private static func bridgedInfoValue(_ object: Any) -> Any {
@@ -544,7 +660,7 @@ open class Progress: NSObject, @unchecked Sendable {
     @objc(kind)
     open var kind: ProgressKind? {
         get { Self.treeLock.held { storedKind } }
-        set { Self.treeLock.held { notify(["kind"] + Self.descriptionKeys) { storedKind = newValue } } }
+        set { notify(["kind"] + Self.descriptionKeys) { storedKind = newValue } }
     }
 
     @objc(fileOperationKind)
@@ -605,15 +721,18 @@ open class Progress: NSObject, @unchecked Sendable {
     open override class func automaticallyNotifiesObservers(forKey key: String) -> Bool { false }
 
     open override var description: String {
-        Self.treeLock.held { describeTree(depth: 0) }
+        describeTree(depth: 0)
     }
 
     private func describeTree(depth: Int) -> String {
         let indent = String(repeating: "  ", count: depth)
-        let parentAddress = parent.map { UInt(bitPattern: Unmanaged.passUnretained($0).toOpaque()) } ?? 0
+        let (parentAddress, portion, state, descendants) = Self.treeLock.held {
+            let address = parentLink?.parent.map { UInt(bitPattern: Unmanaged.passUnretained($0).toOpaque()) } ?? 0
+            return (address, parentLink?.portion ?? 0, countState, children)
+        }
         let fraction = String(format: "%.4f", fractionCompleted)
-        let line = "\(indent)\(super.description) : Parent: 0x\(String(parentAddress, radix: 16)) (portion: \(portion)) / Fraction completed: \(fraction) / Completed: \(completed) of \(total)  "
-        return ([line] + children.map { $0.describeTree(depth: depth + 1) }).joined(separator: "\n")
+        let line = "\(indent)\(super.description) : Parent: 0x\(String(parentAddress, radix: 16)) (portion: \(portion)) / Fraction completed: \(fraction) / Completed: \(state.completed) of \(state.total)  "
+        return ([line] + descendants.map { $0.describeTree(depth: depth + 1) }).joined(separator: "\n")
     }
 
 }
