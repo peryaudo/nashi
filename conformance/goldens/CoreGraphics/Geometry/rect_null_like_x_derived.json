@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_null_like_x_derived",
+  "records": [
+    {
+      "key": "dimensions",
+      "kind": "value",
+      "value": ["4000000000000000", "4008000000000000"]
+    },
+    {
+      "key": "coordinates",
+      "kind": "value",
+      "value": ["7ff0000000000000", "7ff0000000000000", "7ff0000000000000", "3ff0000000000000", "4004000000000000", "4010000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bf89e540af96db381855e45cddbb924d0974355ac1f8da07472aafa160ba6b3d"
+}

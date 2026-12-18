@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/Geometry/cgsize_custom_decode",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [1.25, -2.5]
+    },
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": ["unkeyed", "element.generic CGFloat", "single", "single.primitive Double", "element.generic CGFloat", "single", "single.primitive Double"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f36daf23dda91457ebdf470b69a62d4c178a05747239858ea055e34833fe5b23"
+}

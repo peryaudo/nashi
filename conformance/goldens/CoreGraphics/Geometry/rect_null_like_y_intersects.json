@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_null_like_y_intersects",
+  "records": [
+    {
+      "key": "answers",
+      "kind": "value",
+      "value": [false, false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bac84d7b30d9fd76c50405dad51da0f59ccdab1192faeeac07ee5e63a20a7b3b"
+}

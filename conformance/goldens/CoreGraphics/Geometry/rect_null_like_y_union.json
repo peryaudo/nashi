@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_null_like_y_union",
+  "records": [
+    {
+      "key": "left",
+      "kind": "value",
+      "value": ["4000000000000000", "4008000000000000", "4010000000000000", "4014000000000000"]
+    },
+    {
+      "key": "right",
+      "kind": "value",
+      "value": ["4000000000000000", "4008000000000000", "4010000000000000", "4014000000000000"]
+    },
+    {
+      "key": "canonicalNull",
+      "kind": "value",
+      "value": ["7ff0000000000000", "7ff0000000000000", "0", "0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f37cd967872ea2941f9ba5210b7665dbd90f1f7e5d7cd0b41536f3f621865d08"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_null_like_y_integral",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": ["3ff0000000000000", "7ff0000000000000", "4000000000000000", "4008000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "44b31c9acf915010002c311a49c54e992211dbf7418ac869aca396890ee7b36e"
+}

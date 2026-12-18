@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_null_like_x_intersects",
+  "records": [
+    {
+      "key": "answers",
+      "kind": "value",
+      "value": [false, false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "51c0b2110d787e4cb96b0712d3e2f3e00430dbbfdcf9b7e610104ad954aad2e7"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_null_like_x_standardized",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": ["7ff0000000000000", "7ff0000000000000", "0", "0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c361f6f76d74e2467af4d686ba8bd39b19a73d2fc6200b739d31268ce6de4976"
+}

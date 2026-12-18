@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_null_like_y_inset",
+  "records": [
+    {
+      "key": "smaller",
+      "kind": "value",
+      "value": ["3ff0000000000000", "7ff0000000000000", "4000000000000000", "4008000000000000"]
+    },
+    {
+      "key": "larger",
+      "kind": "value",
+      "value": ["3ff0000000000000", "7ff0000000000000", "4000000000000000", "4008000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f7df3f40b74511c15eb1c3e14115542047b4b7527f3468e662a00959cf44e71a"
+}

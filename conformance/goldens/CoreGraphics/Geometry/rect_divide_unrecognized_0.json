@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_divide_unrecognized_0",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "slice",
+      "kind": "value",
+      "value": ["4000000000000000", "401c000000000000", "4020000000000000", "4000000000000000"]
+    },
+    {
+      "key": "remainder",
+      "kind": "value",
+      "value": ["4000000000000000", "4008000000000000", "4020000000000000", "4010000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b76b7b8551eb896ba34b3f5d3501db2528892dc06dc0e2c64400e3d149c9aee5"
+}

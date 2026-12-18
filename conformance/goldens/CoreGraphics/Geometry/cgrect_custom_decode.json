@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/Geometry/cgrect_custom_decode",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [1.25, -2.5, 3.75, -4.5]
+    },
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": ["unkeyed", "element.generic CGPoint", "unkeyed", "element.generic CGFloat", "single", "single.primitive Double", "element.generic CGFloat", "single", "single.primitive Double", "element.generic CGSize", "unkeyed", "element.generic CGFloat", "single", "single.primitive Double", "element.generic CGFloat", "single", "single.primitive Double"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2e283104e0deb5ededbb9c398138d3066774470b6525649748da1db4eeecd7b6"
+}

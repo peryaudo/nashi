@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_null_like_y_offset",
+  "records": [
+    {
+      "key": "translated",
+      "kind": "value",
+      "value": ["3ff0000000000000", "7ff0000000000000", "4000000000000000", "4008000000000000"]
+    },
+    {
+      "key": "zero",
+      "kind": "value",
+      "value": ["3ff0000000000000", "7ff0000000000000", "4000000000000000", "4008000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d07d2c1f0a266a12bb23145b1cfb588e821cbc8cc616d606a3123385a985ca14"
+}

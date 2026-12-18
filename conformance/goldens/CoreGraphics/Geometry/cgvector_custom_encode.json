@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/Geometry/cgvector_custom_encode",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": ["unkeyed", "element.generic CGFloat", "single", "single.primitive Double 1.25", "element.generic CGFloat", "single", "single.primitive Double -2.5"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "91353c3baa17e79361cb5a089db98057555d6f06e4b12e07dbad82ebcb8d86bf"
+}

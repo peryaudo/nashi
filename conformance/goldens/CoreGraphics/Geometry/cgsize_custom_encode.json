@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/Geometry/cgsize_custom_encode",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": ["unkeyed", "element.generic CGFloat", "single", "single.primitive Double 1.25", "element.generic CGFloat", "single", "single.primitive Double -2.5"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "92d71c3eaf9912c2905a6d4e17c4a4d79ca3703e96d3235252a3a5010268ae15"
+}

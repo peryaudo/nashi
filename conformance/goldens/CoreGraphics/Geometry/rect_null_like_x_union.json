@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_null_like_x_union",
+  "records": [
+    {
+      "key": "left",
+      "kind": "value",
+      "value": ["4000000000000000", "4008000000000000", "4010000000000000", "4014000000000000"]
+    },
+    {
+      "key": "right",
+      "kind": "value",
+      "value": ["4000000000000000", "4008000000000000", "4010000000000000", "4014000000000000"]
+    },
+    {
+      "key": "canonicalNull",
+      "kind": "value",
+      "value": ["7ff0000000000000", "7ff0000000000000", "0", "0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2ef5d883807f16a8ffe52b51a56763fd9c4a355cb449feaf23edc033b208edb5"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_null_like_x_contains_point",
+  "records": [
+    {
+      "key": "answers",
+      "kind": "value",
+      "value": [false, false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "961a3ebd2eba08d8964e6c883ac60c1432b752c6c082df60cf81d8de4ed5bb7d"
+}

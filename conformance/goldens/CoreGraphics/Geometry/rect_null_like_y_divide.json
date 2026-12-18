@@ -1,0 +1,48 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_null_like_y_divide",
+  "records": [
+    {
+      "key": "slice_0",
+      "kind": "value",
+      "value": ["7ff0000000000000", "7ff0000000000000", "0", "0"]
+    },
+    {
+      "key": "remainder_0",
+      "kind": "value",
+      "value": ["7ff0000000000000", "7ff0000000000000", "0", "0"]
+    },
+    {
+      "key": "slice_1",
+      "kind": "value",
+      "value": ["7ff0000000000000", "7ff0000000000000", "0", "0"]
+    },
+    {
+      "key": "remainder_1",
+      "kind": "value",
+      "value": ["7ff0000000000000", "7ff0000000000000", "0", "0"]
+    },
+    {
+      "key": "slice_2",
+      "kind": "value",
+      "value": ["7ff0000000000000", "7ff0000000000000", "0", "0"]
+    },
+    {
+      "key": "remainder_2",
+      "kind": "value",
+      "value": ["7ff0000000000000", "7ff0000000000000", "0", "0"]
+    },
+    {
+      "key": "slice_3",
+      "kind": "value",
+      "value": ["7ff0000000000000", "7ff0000000000000", "0", "0"]
+    },
+    {
+      "key": "remainder_3",
+      "kind": "value",
+      "value": ["7ff0000000000000", "7ff0000000000000", "0", "0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3cc2feedcb04c77add89ed4ba4055cdfd00bfd709db4dd87e3910de135ca37fd"
+}

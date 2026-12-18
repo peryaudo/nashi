@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_null_like_y_intersection",
+  "records": [
+    {
+      "key": "left",
+      "kind": "value",
+      "value": ["7ff0000000000000", "7ff0000000000000", "0", "0"]
+    },
+    {
+      "key": "right",
+      "kind": "value",
+      "value": ["7ff0000000000000", "7ff0000000000000", "0", "0"]
+    },
+    {
+      "key": "canonicalNull",
+      "kind": "value",
+      "value": ["7ff0000000000000", "7ff0000000000000", "0", "0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1b83213030287ddc63a730dcbffddf85a3d884bb52606435bf6449324cfc1ac5"
+}

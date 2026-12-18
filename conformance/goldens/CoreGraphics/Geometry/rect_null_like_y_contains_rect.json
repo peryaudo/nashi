@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_null_like_y_contains_rect",
+  "records": [
+    {
+      "key": "answers",
+      "kind": "value",
+      "value": [false, true, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ea12a05983cd79b8fecdfa81c6c2f0e9fc83ef7b86000087eaa4c70098cc0a2c"
+}
