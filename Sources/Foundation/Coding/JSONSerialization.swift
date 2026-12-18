@@ -94,7 +94,11 @@ open class JSONSerialization: NSObject {
                 ])
             }
             guard count <= buffer.count else {
-                nashiUnimplemented("JSONSerialization.jsonObject(with:options:)")
+                var userInfo: [String: Any] = [:]
+                if let cause = stream.streamError {
+                    userInfo[NSUnderlyingErrorKey] = cause as NSError
+                }
+                throw NSError(domain: NSCocoaErrorDomain, code: 3840, userInfo: userInfo)
             }
             if count == 0 { return try jsonObject(with: data, options: opt) }
             data.append(contentsOf: buffer.prefix(count))

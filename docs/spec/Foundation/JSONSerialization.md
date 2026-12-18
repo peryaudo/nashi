@@ -279,6 +279,13 @@ The names below refer to public goldens in this area.
 
 - D2 thread safety has no probe because a single deterministic record
   cannot decide a race.
+- The stream overload has no recorded oracle result for an open input
+  stream whose read returns more than the requested length. Nashi treats
+  this as a failed read (Cocoa error 3840, with an underlying error when
+  supplied by the stream). To settle the behavior, a custom stream could
+  write only within the requested buffer and return its length plus one,
+  with and without a non-nil `streamError`, recording the result or the
+  thrown error's domain, code and user info if the simulator survives.
 
 ## Ended the process
 
