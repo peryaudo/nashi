@@ -1,0 +1,18 @@
+// SPDX-License-Identifier: Apache-2.0
+import CoreGraphics
+import Foundation
+import ProbeKit
+
+func probe_CoreGraphics_Geometry_rect_null_like_y_union(_ r: Recorder) {
+    func bits(_ values: [CGFloat]) -> [String] {
+        values.map { String(Double($0).bitPattern, radix: 16) }
+    }
+    func components(_ value: CGRect) -> [String] {
+        bits([value.origin.x, value.origin.y, value.size.width, value.size.height])
+    }
+    let value = CGRect(x: 1, y: CGFloat.infinity, width: 2, height: 3)
+    let other = CGRect(x: 2, y: 3, width: 4, height: 5)
+    r.record("left", components(value.union(other)))
+    r.record("right", components(other.union(value)))
+    r.record("canonicalNull", components(value.union(.null)))
+}

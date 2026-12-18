@@ -271,10 +271,21 @@ bit-encoding probe sources.
   for rectangles, extra elements ignored, and typeMismatch for keyed objects.
   Missing elements and null give valueNotFound.
 
-## Not probed
+## Follow-up probes awaiting oracle answers
 
-- Custom Encoder and Decoder call sequences for the four geometry types, including
-  whether CGFloat or Double is passed to a generic container.
-- Derived values and operations on a null-like rectangle with only one infinite
-  origin component and nonzero size.
-- Division using an unrecognized CGRectEdge raw value.
+- U25: separate custom Encoder and Decoder probes for CGPoint, CGSize, CGVector and CGRect
+  record container selection, generic type names, primitive overloads and nested coding calls.
+  The decoder supplies distinct fractional values in order and records the returned components.
+  This distinguishes a generic CGFloat argument from a primitive Double argument or a recursive
+  single-value container call, and records the order of the rectangle's nested values.
+- U7, U9 and U11–U19: public probes use one positive-infinite origin coordinate at a time and
+  nonzero stored sizes. They record derived dimensions and coordinates, standardized and integral
+  results, offset, inset, union and intersection in both operand orders, intersection and
+  containment predicates, and division from each edge. Rectangle components are recorded by bits
+  so preservation of the original noncanonical null representation is observable.
+- U19: the public raw-value initializer admits 4, 5 and UInt32.max according to the existing
+  `rect_edge_raw_invalid` golden. New public probes separately divide a finite rectangle using
+  each of these values and record both returned rectangles when the initializer succeeds.
+
+These follow-up probes were type-checked against the target declarations. The next oracle run
+must establish their observed behavior.
