@@ -143,9 +143,9 @@ Transformations [ctm] [Qaff]
 Clipping [clip]
 - `clip(to:)` and `clip(using:)` intersect the clip with a rectangle, with the union of an array
   of rectangles, or with the interior of the current path (open subpaths taken as closed). All
-  three then empty the current path. Empty arrays and paths are exceptions to the intersection
-  rule on the oracle (U22). [reset] carries a declaration and no text; the oracle shows that
-  it enlarges the clip to the entire bitmap (U22).
+  three then empty the current path. An empty array or path leaves the clip as it was on the
+  oracle instead of emptying it (U22). [reset] carries a declaration and no text; the oracle
+  shows that it enlarges the clip to the entire bitmap (U22).
 - `boundingBoxOfClipPath` is the smallest rectangle that holds the clip path, control points
   included.
 
@@ -156,10 +156,11 @@ Paths [path] [P] [M] [rule]
   closed subpath. A segment added after it starts a new subpath at that same point.
 - The documentation describes `addRect` as counterclockwise from the bottom-left corner and
   ellipses (Bézier approximations inscribed in their rectangle) and rounded rectangles as clockwise.
-  The relative directions described there do not hold for `CGMutablePath.addRect` with
-  `addEllipse` on the oracle (U25). Their nested interiors have nonzero winding.
+  On the oracle the direction of `CGMutablePath.addRect` is the documented one and that of
+  `CGMutablePath.addEllipse` is the opposite of the documented one (U25).
 - A rounded rectangle's corners are quarters of an ellipse with axes `cornerWidth` and
-  `cornerHeight` [P] [M]. The word leaves open whether those are the radii or the diameters (U23).
+  `cornerHeight` [P] [M]. The word leaves open whether those are the radii or the diameters (U23),
+  and no page says what becomes of a corner larger than half the side, or of a negative one (U24).
 - A `transform` argument is applied to the shape before it joins the path; the `CGPath`
   initializers take an optional pointer, the `CGMutablePath` methods a value, by default the identity.
 - Nonzero winding: the interior is where signed crossings do not sum to 0. Even-odd: where the
@@ -172,10 +173,10 @@ Paths [path] [P] [M] [rule]
   it with the kind `.sample` (tolerance 2/255 per component, PROMPT.md §7.3). The values are the
   stored, premultiplied ones; they are not divided by alpha.
 - The context is RGBA, 8 bits per component, device RGB, `premultipliedLast`, from 20 to 64 pixels
-  on a side (128 for the unequal-corner probe, to separate the curves by enough pixels),
-  and is kept alive while `data` is read.
-- Sample points keep at least 2 pixels from every edge, and each probe takes some inside and some
-  outside. Corner points of rounded shapes need the same distance from the curve.
+  on a side (128 for the unequal-corner probe, to separate the curves by enough pixels), except
+  where the probe is about the size or the format; it is kept alive while `data` is read.
+- The center of a sampled pixel keeps at least 1.5 points from every edge, and each probe
+  takes some inside and some outside. Corner points of rounded shapes need the same distance from the curve.
 - Counts, booleans, `ctm` and `boundingBoxOfClipPath` are recorded as values.
 - Inputs are chosen so that the candidate answers differ by more than the tolerance: unequal red,
   green and blue, and shapes that are not symmetric about the middle of the bitmap.
@@ -222,12 +223,13 @@ Color and alpha
 Filling, clearing, blending
 - U13. The tested negative rectangles behave as standardized rectangles for fill, clear,
   clip and ellipse fill (`negative_rect`, `clear_negative_rect`, `clip_negative_rect`, `ellipse_negative`).
-- U14. Empty rectangles, `.null` and an empty rectangle array paint nothing (`empty_rect`,
-  `null_rect`, `empty_rect_array`). `.infinite` paints the entire sampled bitmap (`infinite_rect`).
+- U14. A rectangle of width 0 and height 24, `.null` and an empty rectangle array paint
+  nothing (`empty_rect`, `null_rect`, `empty_rect_array`). `.infinite` paints the entire sampled bitmap (`infinite_rect`).
 - U15. The overlapping rectangles are painted once: both overlap and single-rectangle pixels
   have alpha 0.501961 (`overlapping_rects`).
 - U16. Clear respects the clip and CTM, clears fully even at global alpha 0.25 in `.copy` mode,
-  and discards the current path (`clear_state`, `pathEmpty: true`).
+  and discards the current path (`clear_state`, `pathEmpty: true`). It also clears fully at global
+  alpha 0.25 in `.normal` mode (`clear_normal_alpha`): the global alpha does not weaken it.
 - U17. Normal blends match the documented formula within tolerance. The samples over opaque,
   translucent and transparent destinations have alpha 1, 0.752941 and 0.501961 respectively
   (`normal_blend`). Copy replaces the opaque destination with the translucent source
@@ -242,8 +244,11 @@ State, transformation, clip
   [0.188235, 0.439216, 0.811765, 1] and unchanged background (`nested_state`).
 - U21. A zero scale on one axis prevents painting, and restoring recovers drawing (`singular_scale`).
 - U22. Disjoint rectangles clip to their union, leaving the gap unpainted even though the
-  bounds are [0, 0, 64, 64] (`clip_rect_union`). Empty array and empty path clips both leave
-  the whole bitmap paintable with the same bounds (`clip_empty_array`, `clip_empty_path`).
+  bounds are [0, 0, 64, 64] (`clip_rect_union`). Clipping to an empty array or an empty path
+  changes nothing. On a new context the whole bitmap stays paintable with bounds [0, 0, 64, 64]
+  (`clip_empty_array`, `clip_empty_path`); after a clip to [20, 20, 24, 24] the bounds stay
+  [20, 20, 24, 24], the center is painted and the corners are not
+  (`clip_empty_array_restricted`, `clip_empty_path_restricted`).
   Bounds are in user space: initial [0, 0, 64, 64], scaled [0, 0, 32, 32], rotated
   [0, -32, 32, 32] (`clip_bounds_transformed`). Reset enlarges the clip to the whole bitmap
   despite a saved smaller clip, and restore brings back [20, 20, 24, 24] (`reset_clip`).
@@ -251,27 +256,62 @@ State, transformation, clip
 Paths
 - U23. Corner dimensions are radii: the corner sample five points in from both sides of a
   60-point square with radius 24 is outside (`rounded_radii`).
-- U24. Half-side radii yield the sampled circle (`rounded_half`); zero gives square corners
-  (`rounded_zero`). Unequal radii 60 by 24 give an unpainted sample at (27, 6) and a painted
-  one at (6, 27) (`rounded_unequal`). Radii 48 in a 60-point square return normally, with
-  (13, 13) outside, consistent with retaining the requested radius instead of clamping to 30
-  (`rounded_above_half`). Negative radii -24 return normally with the sampled square corners
-  painted (`rounded_negative`).
+- U24. Half-side radii give samples consistent with the inscribed circle (`rounded_half`); zero
+  gives square corners (`rounded_zero`). Unequal radii 60 by 24 give an unpainted sample at
+  (27, 6) and a painted one at (6, 27) (`rounded_unequal`), so `cornerWidth` is the horizontal
+  radius. Negative radii -24 return normally with the sampled square corners painted
+  (`rounded_negative`).
+  Radii that exceed half the side are clamped to half the side: with 48 in a 60-point square the
+  call returns normally, (7, 7) and (7, 56) are unpainted and (13, 13) is painted
+  [1, 0.25098, 0, 1] (`rounded_above_half`). The center of (13, 13) lies 11.5 points in from both
+  sides. An arc of the requested radius 48 would leave it outside (51.6 points from the arc's
+  center); the arc of radius 30 holds it (26.2 points). By themselves the three samples bound a
+  circular corner's radius to between about 18.8 and 39.3 points; half the side, 30, is the
+  clamp in that range.
+  `CGMutablePath.addRoundedRect` with radius 24 gives the same samples as the `CGPath`
+  initializer (`rounded_mutable`, `rounded_radii`).
 - U25. Both nested rectangles and a rectangle with an inner ellipse have a hole only under
-  even-odd. In `nested_ellipse_winding` the center (32, 32) is painted
-  [1, 0.25098, 0, 1], whereas in `nested_ellipse_evenOdd` it is transparent.
-  This contradicts the relative opposite directions documented for `CGMutablePath.addRect`
-  and `addEllipse`. `nested_rect_winding` and `nested_rect_evenOdd` show the same respective
-  center results. These samples establish relative winding, without determining absolute direction.
+  even-odd: the center (32, 32) is painted [1, 0.25098, 0, 1] in `nested_rect_winding` and
+  `nested_ellipse_winding`, and transparent in `nested_rect_evenOdd` and `nested_ellipse_evenOdd`.
+  Inside a polygon whose points are given counterclockwise (y up), the center of a
+  `CGMutablePath.addRect` and that of a `CGMutablePath.addEllipse` are both painted under nonzero
+  winding (`mutable_rect_absolute_winding`, `mutable_ellipse_absolute_winding`); a clockwise shape
+  would have left a hole. Both shapes are therefore counterclockwise, which agrees with the
+  documentation for the rectangle and contradicts it for the ellipse.
 - U26. Path transform precedes the context CTM (the translation is scaled too), as the painted
   sample at (36, 27) and unpainted sample at (20, 43) show (`path_transform_order`).
 - U27. Three `addLine(to:)` calls without an initial current point return normally and the
   subsequent fill paints nothing at the sampled triangle points (`line_without_point`).
 
+## Documented behavior the goldens confirm
+
+- Color and alpha: `rgb_fill`; `alpha_clamp` (global alpha -0.5 paints nothing, 1.5 paints opaque).
+- Filling and clearing: `fill_ellipse`, `clear_rect`; `fill_discards_path` and
+  `ellipse_discards_path` (`pathEmpty: true`, and the earlier rectangle stays unpainted).
+- Transformations: `translate`, `scale`, `mirror`; `rotate` (positive is counterclockwise);
+  `concatenate` (translation 20, 20 and then scale 2 give the CTM [2, 0, 0, 2, 20, 20]).
+- Clipping: `clip_rect`, `clip_path`, `clip_even_odd`; `clip_intersection` (bounds
+  [20, 20, 24, 24]); `clip_discards_path`, and `clip_path` too (`pathEmpty: true`).
+- Paths: `begin_path`, `ellipse_path`, `rect_path_init`, `rect_path_transform`;
+  `open_triangle` and `closed_triangle` (equal samples); `path_fixed_at_add` (a later translation
+  does not move the path); `path_survives_state` (the path is kept by a restore, and emptied by
+  the fill).
+
 ## Not probed
 
-- The rounding of a component to a byte (0.5 as 127 or 128, and the same for a blended value): the
-  tolerance of 2/255 hides it. Exact bytes over a range of alphas would settle it.
+Each is "Unspecified: confirm with a probe"; the inputs named would settle it.
+
+- Corners of which only one dimension exceeds half its side, or both by different factors, as 48 by
+  12 in a 60-point square or 60 by 40 in an 80 by 40 rectangle: samples that tell a clamp of each
+  dimension on its own from a common scaling of both. Equal radii above half of only the shorter
+  side of an oblong rectangle, which tell a clamp of each dimension from one to the shorter side.
+- The direction of `CGContext.addRect` and `addEllipse`, of the `CGPath` initializers and of
+  rounded rectangles: each inside an explicit counterclockwise polygon, as in U25.
+- A rectangle of height 0 with a width, and an ellipse or a clip of an empty rectangle.
+- The rule that rounds a component to a byte. The goldens hold single values: 0.25, 0.5 and 0.75
+  are stored as 64, 128 and 191 (`gray_fill`), and a half-opaque 0 over an opaque 1 as 127
+  (`normal_blend`, red). The tolerance of 2/255 does not hold an implementation to them. Exact
+  bytes over a range of components and alphas would settle the rule.
 - `NaN` and infinite coordinates, sizes or angles.
 - A bitmap too large to allocate.
 - Drawing from more than one thread.
@@ -290,17 +330,20 @@ address the items above (names relative to the public area):
 - U13–U15: `negative_rect`, `clear_negative_rect`, `clip_negative_rect`,
   `ellipse_negative`, `empty_rect`, `null_rect`, `infinite_rect`,
   `empty_rect_array`, and `overlapping_rects`.
-- U16–U18: `clear_state`, `normal_blend`, `copy_blend`, and `empty_fill_path`.
+- U16–U18: `clear_state`, `clear_normal_alpha`, `normal_blend`, `copy_blend`, and `empty_fill_path`.
 - U19–U21: `unmatched_restore`, `nested_state`, and `singular_scale`.
 - U22: `clip_rect_union`, `clip_empty_array`, `clip_empty_path`,
-  `clip_bounds_transformed`, and `reset_clip`.
+  `clip_empty_array_restricted`, `clip_empty_path_restricted`, `clip_bounds_transformed`,
+  and `reset_clip`. The restricted pair starts from a central clip, to distinguish keeping the
+  existing clip from emptying it and from resetting it.
 - U23–U24: `rounded_radii`, `rounded_half`, `rounded_zero`, `rounded_unequal`,
-  `rounded_above_half`, and `rounded_negative`. The unequal-corner probe uses a 120-point
-  square with corners 60 by 24 and transposed off-diagonal samples to distinguish the axes.
+  `rounded_above_half`, `rounded_negative`, and `rounded_mutable`. The unequal-corner
+  probe uses a 120-point square with corners 60 by 24 and transposed off-diagonal samples to distinguish the axes.
   The negative case uses -24 to distinguish square corners from the absolute radius.
   The above-half case uses 48 with an intermediate corner sample to distinguish a clamp
   at 30 from the requested radius.
 - U25–U27: the four nested rectangle/ellipse winding and even-odd probes,
+  `mutable_rect_absolute_winding`, `mutable_ellipse_absolute_winding`,
   `path_transform_order`, and `line_without_point`.
 
 The holdout covers RGB filling, combined alpha, normal and copy blend modes, rectangle clearing,
@@ -308,15 +351,3 @@ translation, scaling, mirroring, rotation, concatenation, rectangle and ellipse-
 rounded rectangle and ellipse paths, even-odd nested rectangles, the CTM at path addition,
 open triangular paths, and nested graphics state. It uses different component values or sample
 positions from the corresponding public observations.
-
-### Additional observations awaiting the oracle
-
-- U25: `mutable_rect_absolute_winding` and `mutable_ellipse_absolute_winding` fill each mutable
-  path shape together with an explicitly counterclockwise enclosing polygon in context user
-  coordinates. The center sample distinguishes same from opposite winding, with samples outside
-  the inner shape and outside the polygon as controls.
-- U22: `clip_empty_array_restricted` and `clip_empty_path_restricted` start with a central
-  rectangular clip and record its bounds before and after clipping with an empty array or path.
-  The center and corner pixels distinguish keeping the existing clip, emptying it, and resetting it.
-- U16: `clear_normal_alpha` clears a central rectangle over an opaque fill with global alpha
-  0.25 and normal blending, sampling inside and outside the cleared rectangle.
