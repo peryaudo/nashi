@@ -1,0 +1,163 @@
+{
+  "probe": "Foundation/Progress/description_repeated_typed_time",
+  "records": [
+    {
+      "key": "locale",
+      "kind": "value",
+      "value": "en_US_POSIX"
+    },
+    {
+      "key": "languages",
+      "kind": "value",
+      "value": ["en"]
+    },
+    {
+      "key": "initialDescriptions",
+      "kind": "value",
+      "value": ["Processing files…", ""]
+    },
+    {
+      "key": "first_main",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "first_additional",
+      "kind": "value",
+      "value": [
+        {
+          "additionalDescription": "",
+          "description": "Processing files…",
+          "new": "<absent>",
+          "old": "",
+          "prior": "true"
+        },
+        {
+          "additionalDescription": "About 1 minute, 1 second remaining",
+          "description": "Processing files…",
+          "new": "About 1 minute, 1 second remaining",
+          "old": "",
+          "prior": "false"
+        }
+      ]
+    },
+    {
+      "key": "first_descriptions",
+      "kind": "value",
+      "value": ["Processing files…", "About 1 minute, 1 second remaining"]
+    },
+    {
+      "key": "first_value",
+      "kind": "value",
+      "value": 61.0
+    },
+    {
+      "key": "same_main",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "same_additional",
+      "kind": "value",
+      "value": [
+        {
+          "additionalDescription": "About 1 minute, 1 second remaining",
+          "description": "Processing files…",
+          "new": "<absent>",
+          "old": "About 1 minute, 1 second remaining",
+          "prior": "true"
+        },
+        {
+          "additionalDescription": "About 1 minute, 1 second remaining",
+          "description": "Processing files…",
+          "new": "About 1 minute, 1 second remaining",
+          "old": "About 1 minute, 1 second remaining",
+          "prior": "false"
+        }
+      ]
+    },
+    {
+      "key": "same_descriptions",
+      "kind": "value",
+      "value": ["Processing files…", "About 1 minute, 1 second remaining"]
+    },
+    {
+      "key": "same_value",
+      "kind": "value",
+      "value": 61.0
+    },
+    {
+      "key": "removed_main",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "removed_additional",
+      "kind": "value",
+      "value": [
+        {
+          "additionalDescription": "About 1 minute, 1 second remaining",
+          "description": "Processing files…",
+          "new": "<absent>",
+          "old": "About 1 minute, 1 second remaining",
+          "prior": "true"
+        },
+        {
+          "additionalDescription": "",
+          "description": "Processing files…",
+          "new": "",
+          "old": "About 1 minute, 1 second remaining",
+          "prior": "false"
+        }
+      ]
+    },
+    {
+      "key": "removed_descriptions",
+      "kind": "value",
+      "value": ["Processing files…", ""]
+    },
+    {
+      "key": "removed_value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "sameNil_main",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "sameNil_additional",
+      "kind": "value",
+      "value": [
+        {
+          "additionalDescription": "",
+          "description": "Processing files…",
+          "new": "<absent>",
+          "old": "",
+          "prior": "true"
+        },
+        {
+          "additionalDescription": "",
+          "description": "Processing files…",
+          "new": "",
+          "old": "",
+          "prior": "false"
+        }
+      ]
+    },
+    {
+      "key": "sameNil_descriptions",
+      "kind": "value",
+      "value": ["Processing files…", ""]
+    },
+    {
+      "key": "sameNil_value",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "65b70019a9a2eb878d3de10060d4f293915aecf22a873981db2a95bb041f9343"
+}

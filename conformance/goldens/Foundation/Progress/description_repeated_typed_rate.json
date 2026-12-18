@@ -1,0 +1,163 @@
+{
+  "probe": "Foundation/Progress/description_repeated_typed_rate",
+  "records": [
+    {
+      "key": "locale",
+      "kind": "value",
+      "value": "en_US_POSIX"
+    },
+    {
+      "key": "languages",
+      "kind": "value",
+      "value": ["en"]
+    },
+    {
+      "key": "initialDescriptions",
+      "kind": "value",
+      "value": ["Processing files…", ""]
+    },
+    {
+      "key": "first_main",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "first_additional",
+      "kind": "value",
+      "value": [
+        {
+          "additionalDescription": "",
+          "description": "Processing files…",
+          "new": "<absent>",
+          "old": "",
+          "prior": "true"
+        },
+        {
+          "additionalDescription": "2 KB/s",
+          "description": "Processing files…",
+          "new": "2 KB/s",
+          "old": "",
+          "prior": "false"
+        }
+      ]
+    },
+    {
+      "key": "first_descriptions",
+      "kind": "value",
+      "value": ["Processing files…", "2 KB/s"]
+    },
+    {
+      "key": "first_value",
+      "kind": "value",
+      "value": 2000
+    },
+    {
+      "key": "same_main",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "same_additional",
+      "kind": "value",
+      "value": [
+        {
+          "additionalDescription": "2 KB/s",
+          "description": "Processing files…",
+          "new": "<absent>",
+          "old": "2 KB/s",
+          "prior": "true"
+        },
+        {
+          "additionalDescription": "2 KB/s",
+          "description": "Processing files…",
+          "new": "2 KB/s",
+          "old": "2 KB/s",
+          "prior": "false"
+        }
+      ]
+    },
+    {
+      "key": "same_descriptions",
+      "kind": "value",
+      "value": ["Processing files…", "2 KB/s"]
+    },
+    {
+      "key": "same_value",
+      "kind": "value",
+      "value": 2000
+    },
+    {
+      "key": "removed_main",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "removed_additional",
+      "kind": "value",
+      "value": [
+        {
+          "additionalDescription": "2 KB/s",
+          "description": "Processing files…",
+          "new": "<absent>",
+          "old": "2 KB/s",
+          "prior": "true"
+        },
+        {
+          "additionalDescription": "",
+          "description": "Processing files…",
+          "new": "",
+          "old": "2 KB/s",
+          "prior": "false"
+        }
+      ]
+    },
+    {
+      "key": "removed_descriptions",
+      "kind": "value",
+      "value": ["Processing files…", ""]
+    },
+    {
+      "key": "removed_value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "sameNil_main",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "sameNil_additional",
+      "kind": "value",
+      "value": [
+        {
+          "additionalDescription": "",
+          "description": "Processing files…",
+          "new": "<absent>",
+          "old": "",
+          "prior": "true"
+        },
+        {
+          "additionalDescription": "",
+          "description": "Processing files…",
+          "new": "",
+          "old": "",
+          "prior": "false"
+        }
+      ]
+    },
+    {
+      "key": "sameNil_descriptions",
+      "kind": "value",
+      "value": ["Processing files…", ""]
+    },
+    {
+      "key": "sameNil_value",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "843a4a141e7c353cf97f419f5bfe2119af2df5e6166d8d58f19ba188379bd318"
+}

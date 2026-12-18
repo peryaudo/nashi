@@ -1,0 +1,163 @@
+{
+  "probe": "Foundation/Progress/description_repeated_user_info_url",
+  "records": [
+    {
+      "key": "locale",
+      "kind": "value",
+      "value": "en_US_POSIX"
+    },
+    {
+      "key": "languages",
+      "kind": "value",
+      "value": ["en"]
+    },
+    {
+      "key": "initialDescriptions",
+      "kind": "value",
+      "value": ["Processing files…", "25 bytes of 100 bytes"]
+    },
+    {
+      "key": "first_main",
+      "kind": "value",
+      "value": [
+        {
+          "additionalDescription": "25 bytes of 100 bytes",
+          "description": "Processing files…",
+          "new": "<absent>",
+          "old": "Processing files…",
+          "prior": "true"
+        },
+        {
+          "additionalDescription": "25 bytes of 100 bytes",
+          "description": "Processing 1 file…",
+          "new": "Processing 1 file…",
+          "old": "Processing files…",
+          "prior": "false"
+        }
+      ]
+    },
+    {
+      "key": "first_additional",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "first_descriptions",
+      "kind": "value",
+      "value": ["Processing 1 file…", "25 bytes of 100 bytes"]
+    },
+    {
+      "key": "first_value",
+      "kind": "value",
+      "value": "file:///example/report.txt"
+    },
+    {
+      "key": "same_main",
+      "kind": "value",
+      "value": [
+        {
+          "additionalDescription": "25 bytes of 100 bytes",
+          "description": "Processing 1 file…",
+          "new": "<absent>",
+          "old": "Processing 1 file…",
+          "prior": "true"
+        },
+        {
+          "additionalDescription": "25 bytes of 100 bytes",
+          "description": "Processing 1 file…",
+          "new": "Processing 1 file…",
+          "old": "Processing 1 file…",
+          "prior": "false"
+        }
+      ]
+    },
+    {
+      "key": "same_additional",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "same_descriptions",
+      "kind": "value",
+      "value": ["Processing 1 file…", "25 bytes of 100 bytes"]
+    },
+    {
+      "key": "same_value",
+      "kind": "value",
+      "value": "file:///example/report.txt"
+    },
+    {
+      "key": "removed_main",
+      "kind": "value",
+      "value": [
+        {
+          "additionalDescription": "25 bytes of 100 bytes",
+          "description": "Processing 1 file…",
+          "new": "<absent>",
+          "old": "Processing 1 file…",
+          "prior": "true"
+        },
+        {
+          "additionalDescription": "25 bytes of 100 bytes",
+          "description": "Processing files…",
+          "new": "Processing files…",
+          "old": "Processing 1 file…",
+          "prior": "false"
+        }
+      ]
+    },
+    {
+      "key": "removed_additional",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "removed_descriptions",
+      "kind": "value",
+      "value": ["Processing files…", "25 bytes of 100 bytes"]
+    },
+    {
+      "key": "removed_value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "sameNil_main",
+      "kind": "value",
+      "value": [
+        {
+          "additionalDescription": "25 bytes of 100 bytes",
+          "description": "Processing files…",
+          "new": "<absent>",
+          "old": "Processing files…",
+          "prior": "true"
+        },
+        {
+          "additionalDescription": "25 bytes of 100 bytes",
+          "description": "Processing files…",
+          "new": "Processing files…",
+          "old": "Processing files…",
+          "prior": "false"
+        }
+      ]
+    },
+    {
+      "key": "sameNil_additional",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "sameNil_descriptions",
+      "kind": "value",
+      "value": ["Processing files…", "25 bytes of 100 bytes"]
+    },
+    {
+      "key": "sameNil_value",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "242efddd6762779f52fa59ac5cd4bbadc50159abd9749a80ebbf87caf5d792b4"
+}

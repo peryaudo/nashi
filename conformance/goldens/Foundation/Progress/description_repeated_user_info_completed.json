@@ -1,0 +1,223 @@
+{
+  "probe": "Foundation/Progress/description_repeated_user_info_completed",
+  "records": [
+    {
+      "key": "locale",
+      "kind": "value",
+      "value": "en_US_POSIX"
+    },
+    {
+      "key": "languages",
+      "kind": "value",
+      "value": ["en"]
+    },
+    {
+      "key": "initialDescriptions",
+      "kind": "value",
+      "value": ["Processing 3 files…", "25 bytes of 100 bytes"]
+    },
+    {
+      "key": "first_main",
+      "kind": "value",
+      "value": [
+        {
+          "additionalDescription": "25 bytes of 100 bytes",
+          "description": "Processing 3 files…",
+          "new": "<absent>",
+          "old": "Processing 3 files…",
+          "prior": "true"
+        },
+        {
+          "additionalDescription": "25 bytes of 100 bytes",
+          "description": "Processing 3 files…",
+          "new": "Processing 3 files…",
+          "old": "Processing 3 files…",
+          "prior": "false"
+        }
+      ]
+    },
+    {
+      "key": "first_additional",
+      "kind": "value",
+      "value": [
+        {
+          "additionalDescription": "25 bytes of 100 bytes",
+          "description": "Processing 3 files…",
+          "new": "<absent>",
+          "old": "25 bytes of 100 bytes",
+          "prior": "true"
+        },
+        {
+          "additionalDescription": "25 bytes of 100 bytes",
+          "description": "Processing 3 files…",
+          "new": "25 bytes of 100 bytes",
+          "old": "25 bytes of 100 bytes",
+          "prior": "false"
+        }
+      ]
+    },
+    {
+      "key": "first_descriptions",
+      "kind": "value",
+      "value": ["Processing 3 files…", "25 bytes of 100 bytes"]
+    },
+    {
+      "key": "first_value",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "same_main",
+      "kind": "value",
+      "value": [
+        {
+          "additionalDescription": "25 bytes of 100 bytes",
+          "description": "Processing 3 files…",
+          "new": "<absent>",
+          "old": "Processing 3 files…",
+          "prior": "true"
+        },
+        {
+          "additionalDescription": "25 bytes of 100 bytes",
+          "description": "Processing 3 files…",
+          "new": "Processing 3 files…",
+          "old": "Processing 3 files…",
+          "prior": "false"
+        }
+      ]
+    },
+    {
+      "key": "same_additional",
+      "kind": "value",
+      "value": [
+        {
+          "additionalDescription": "25 bytes of 100 bytes",
+          "description": "Processing 3 files…",
+          "new": "<absent>",
+          "old": "25 bytes of 100 bytes",
+          "prior": "true"
+        },
+        {
+          "additionalDescription": "25 bytes of 100 bytes",
+          "description": "Processing 3 files…",
+          "new": "25 bytes of 100 bytes",
+          "old": "25 bytes of 100 bytes",
+          "prior": "false"
+        }
+      ]
+    },
+    {
+      "key": "same_descriptions",
+      "kind": "value",
+      "value": ["Processing 3 files…", "25 bytes of 100 bytes"]
+    },
+    {
+      "key": "same_value",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "removed_main",
+      "kind": "value",
+      "value": [
+        {
+          "additionalDescription": "25 bytes of 100 bytes",
+          "description": "Processing 3 files…",
+          "new": "<absent>",
+          "old": "Processing 3 files…",
+          "prior": "true"
+        },
+        {
+          "additionalDescription": "25 bytes of 100 bytes",
+          "description": "Processing 3 files…",
+          "new": "Processing 3 files…",
+          "old": "Processing 3 files…",
+          "prior": "false"
+        }
+      ]
+    },
+    {
+      "key": "removed_additional",
+      "kind": "value",
+      "value": [
+        {
+          "additionalDescription": "25 bytes of 100 bytes",
+          "description": "Processing 3 files…",
+          "new": "<absent>",
+          "old": "25 bytes of 100 bytes",
+          "prior": "true"
+        },
+        {
+          "additionalDescription": "25 bytes of 100 bytes",
+          "description": "Processing 3 files…",
+          "new": "25 bytes of 100 bytes",
+          "old": "25 bytes of 100 bytes",
+          "prior": "false"
+        }
+      ]
+    },
+    {
+      "key": "removed_descriptions",
+      "kind": "value",
+      "value": ["Processing 3 files…", "25 bytes of 100 bytes"]
+    },
+    {
+      "key": "removed_value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "sameNil_main",
+      "kind": "value",
+      "value": [
+        {
+          "additionalDescription": "25 bytes of 100 bytes",
+          "description": "Processing 3 files…",
+          "new": "<absent>",
+          "old": "Processing 3 files…",
+          "prior": "true"
+        },
+        {
+          "additionalDescription": "25 bytes of 100 bytes",
+          "description": "Processing 3 files…",
+          "new": "Processing 3 files…",
+          "old": "Processing 3 files…",
+          "prior": "false"
+        }
+      ]
+    },
+    {
+      "key": "sameNil_additional",
+      "kind": "value",
+      "value": [
+        {
+          "additionalDescription": "25 bytes of 100 bytes",
+          "description": "Processing 3 files…",
+          "new": "<absent>",
+          "old": "25 bytes of 100 bytes",
+          "prior": "true"
+        },
+        {
+          "additionalDescription": "25 bytes of 100 bytes",
+          "description": "Processing 3 files…",
+          "new": "25 bytes of 100 bytes",
+          "old": "25 bytes of 100 bytes",
+          "prior": "false"
+        }
+      ]
+    },
+    {
+      "key": "sameNil_descriptions",
+      "kind": "value",
+      "value": ["Processing 3 files…", "25 bytes of 100 bytes"]
+    },
+    {
+      "key": "sameNil_value",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3a21c139832941c467776676669e51e5f96fc2fe04e263bd89f8c5d8aef9110f"
+}
