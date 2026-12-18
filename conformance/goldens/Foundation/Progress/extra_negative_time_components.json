@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/Progress/extra_negative_time_components",
+  "records": [
+    {
+      "key": "locale",
+      "kind": "value",
+      "value": "en_US_POSIX"
+    },
+    {
+      "key": "languages",
+      "kind": "value",
+      "value": ["en"]
+    },
+    {
+      "key": "text_0_100_-61.0",
+      "kind": "value",
+      "value": "25 of 100 — About -1 minute, 1 second remaining"
+    },
+    {
+      "key": "text_0_100_-3661.0",
+      "kind": "value",
+      "value": "25 of 100 — About -1 hour, 1 minute, 1 second remaining"
+    },
+    {
+      "key": "text_0_-1_-61.0",
+      "kind": "value",
+      "value": "About -1 minute, 1 second remaining"
+    },
+    {
+      "key": "text_0_-1_-3661.0",
+      "kind": "value",
+      "value": "About -1 hour, 1 minute, 1 second remaining"
+    },
+    {
+      "key": "text_1_100_-61.0",
+      "kind": "value",
+      "value": "25 bytes of 100 bytes — About -1 minute, 1 second remaining"
+    },
+    {
+      "key": "text_1_100_-3661.0",
+      "kind": "value",
+      "value": "25 bytes of 100 bytes — About -1 hour, 1 minute, 1 second remaining"
+    },
+    {
+      "key": "text_1_-1_-61.0",
+      "kind": "value",
+      "value": "About -1 minute, 1 second remaining"
+    },
+    {
+      "key": "text_1_-1_-3661.0",
+      "kind": "value",
+      "value": "About -1 hour, 1 minute, 1 second remaining"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f01c6b5334bdbfe883a90b0e7e3e46e8f477cdfd10c94fd35533995d8b1bd04c"
+}

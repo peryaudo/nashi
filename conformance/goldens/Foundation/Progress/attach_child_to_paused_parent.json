@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Progress/attach_child_to_paused_parent",
+  "records": [
+    {
+      "key": "cancelled",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "paused",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cancellationDelivered",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pausingDelivered",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "21a4ac05b84b690fe9c4bf53394ecd1e1495bd883837e8c54d31b1d17f04147c"
+}

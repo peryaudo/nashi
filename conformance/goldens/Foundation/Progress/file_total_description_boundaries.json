@@ -1,0 +1,138 @@
+{
+  "probe": "Foundation/Progress/file_total_description_boundaries",
+  "records": [
+    {
+      "key": "locale",
+      "kind": "value",
+      "value": "en_US_POSIX"
+    },
+    {
+      "key": "languages",
+      "kind": "value",
+      "value": ["en"]
+    },
+    {
+      "key": "text_0_-1",
+      "kind": "value",
+      "value": "Processing -1 file…"
+    },
+    {
+      "key": "text_0_1000",
+      "kind": "value",
+      "value": "Processing 1000 files…"
+    },
+    {
+      "key": "text_0_12345",
+      "kind": "value",
+      "value": "Processing 12345 files…"
+    },
+    {
+      "key": "text_0_123456",
+      "kind": "value",
+      "value": "Processing 123456 files…"
+    },
+    {
+      "key": "text_1_-1",
+      "kind": "value",
+      "value": "Copying -1 file…"
+    },
+    {
+      "key": "text_1_1000",
+      "kind": "value",
+      "value": "Copying 1000 files…"
+    },
+    {
+      "key": "text_1_12345",
+      "kind": "value",
+      "value": "Copying 12345 files…"
+    },
+    {
+      "key": "text_1_123456",
+      "kind": "value",
+      "value": "Copying 123456 files…"
+    },
+    {
+      "key": "text_2_-1",
+      "kind": "value",
+      "value": "Downloading -1 file…"
+    },
+    {
+      "key": "text_2_1000",
+      "kind": "value",
+      "value": "Downloading 1000 files…"
+    },
+    {
+      "key": "text_2_12345",
+      "kind": "value",
+      "value": "Downloading 12345 files…"
+    },
+    {
+      "key": "text_2_123456",
+      "kind": "value",
+      "value": "Downloading 123456 files…"
+    },
+    {
+      "key": "text_3_-1",
+      "kind": "value",
+      "value": "Uploading -1 file…"
+    },
+    {
+      "key": "text_3_1000",
+      "kind": "value",
+      "value": "Uploading 1000 files…"
+    },
+    {
+      "key": "text_3_12345",
+      "kind": "value",
+      "value": "Uploading 12345 files…"
+    },
+    {
+      "key": "text_3_123456",
+      "kind": "value",
+      "value": "Uploading 123456 files…"
+    },
+    {
+      "key": "text_4_-1",
+      "kind": "value",
+      "value": "Receiving -1 file…"
+    },
+    {
+      "key": "text_4_1000",
+      "kind": "value",
+      "value": "Receiving 1000 files…"
+    },
+    {
+      "key": "text_4_12345",
+      "kind": "value",
+      "value": "Receiving 12345 files…"
+    },
+    {
+      "key": "text_4_123456",
+      "kind": "value",
+      "value": "Receiving 123456 files…"
+    },
+    {
+      "key": "text_5_-1",
+      "kind": "value",
+      "value": "Decompressing -1 file…"
+    },
+    {
+      "key": "text_5_1000",
+      "kind": "value",
+      "value": "Decompressing 1000 files…"
+    },
+    {
+      "key": "text_5_12345",
+      "kind": "value",
+      "value": "Decompressing 12345 files…"
+    },
+    {
+      "key": "text_5_123456",
+      "kind": "value",
+      "value": "Decompressing 123456 files…"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c14abe76d83c544ebccae075148b8e5954545838725a18f1c8a56a538d903890"
+}

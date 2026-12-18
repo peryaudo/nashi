@@ -1,0 +1,78 @@
+{
+  "probe": "Foundation/Progress/extra_file_indeterminate_rates",
+  "records": [
+    {
+      "key": "locale",
+      "kind": "value",
+      "value": "en_US_POSIX"
+    },
+    {
+      "key": "languages",
+      "kind": "value",
+      "value": ["en"]
+    },
+    {
+      "key": "rate0",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "text0",
+      "kind": "value",
+      "value": "Zero KB/s"
+    },
+    {
+      "key": "rate1",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "text1",
+      "kind": "value",
+      "value": "1 byte/s"
+    },
+    {
+      "key": "rate2",
+      "kind": "value",
+      "value": 2000
+    },
+    {
+      "key": "text2",
+      "kind": "value",
+      "value": "2 KB/s"
+    },
+    {
+      "key": "rate3",
+      "kind": "value",
+      "value": 3300000
+    },
+    {
+      "key": "text3",
+      "kind": "value",
+      "value": "3.3 MB/s"
+    },
+    {
+      "key": "rate4",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "text4",
+      "kind": "value",
+      "value": "18446744073709551615/s"
+    },
+    {
+      "key": "rate5",
+      "kind": "value",
+      "value": -2000
+    },
+    {
+      "key": "text5",
+      "kind": "value",
+      "value": "18446744073709549616/s"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f61cf552f3257c4b640d73303c2d26b70fb36397c310ff19978311f24db585db"
+}

@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/Progress/percentage_decimal_boundaries",
+  "records": [
+    {
+      "key": "locale",
+      "kind": "value",
+      "value": "en_US_POSIX"
+    },
+    {
+      "key": "languages",
+      "kind": "value",
+      "value": ["en"]
+    },
+    {
+      "key": "fraction_29",
+      "kind": "value",
+      "value": "3fd28f5c28f5c28f"
+    },
+    {
+      "key": "text_29",
+      "kind": "value",
+      "value": "28% completed"
+    },
+    {
+      "key": "fraction_57",
+      "kind": "value",
+      "value": "3fe23d70a3d70a3d"
+    },
+    {
+      "key": "text_57",
+      "kind": "value",
+      "value": "56% completed"
+    },
+    {
+      "key": "fraction_58",
+      "kind": "value",
+      "value": "3fe28f5c28f5c28f"
+    },
+    {
+      "key": "text_58",
+      "kind": "value",
+      "value": "57% completed"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "db5d14f84a1277d40aefbb2cb37c5a79db7fd6646acb901057e0e802f108917e"
+}

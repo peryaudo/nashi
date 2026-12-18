@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Progress/extra_time_above_int64",
+  "records": [
+    {
+      "key": "locale",
+      "kind": "value",
+      "value": "en_US_POSIX"
+    },
+    {
+      "key": "languages",
+      "kind": "value",
+      "value": ["en"]
+    },
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": "43e0000000000001"
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "25 bytes of 100 bytes — About 0 minutes remaining"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "454f7ae4cfe14af55915c2d811bb695fd7cc707f913f91347d46d1436a9b01ed"
+}
