@@ -1,0 +1,29 @@
+{
+  "probe": "CoreGraphics/BitmapContext/clip_empty_path_restricted",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": [20.0, 20.0, 24.0, 24.0]
+    },
+    {
+      "key": "clip",
+      "kind": "value",
+      "value": [20.0, 20.0, 24.0, 24.0]
+    },
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [1.0, 0.25098, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "852835b179a1132623b1ff52243f77e108ae0200329db5de527ce49163e64d24"
+}
