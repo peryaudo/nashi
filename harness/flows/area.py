@@ -82,7 +82,7 @@ def run_area(startup):
     oracle = run("oracle", wt, f"harness/oracle-request --area {item}", "Oracle")
     if not oracle:
         startup.defect("the oracle run gave no answer")
-    if oracle["exit"] == 2:
+    if oracle["exit"] in (2, 4):
         return steps.workflow("fix", dict(follow, refused=oracle))
     if oracle["exit"] == 6:
         return result("waiting-for-oracle", "the Mac is unreachable")

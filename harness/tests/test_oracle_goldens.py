@@ -20,6 +20,7 @@ import unittest
 from pathlib import Path
 
 from flow_steps import Steps
+from flow_common import oracle_probe_errors
 
 HARNESS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(HARNESS)
@@ -147,6 +148,8 @@ class OracleSteps(Steps):
             result = dict(id=job, probes=[])
             if not scenario.get("publicOnly"):
                 result["holdout_result"] = f"oracle/results/conformance/holdout/{job}.json"
+            elif "probeErrors" in scenario:
+                result["probes"] = scenario["probeErrors"][self.requests - 1]
             output = json.dumps(scenario.get("oracleReply", result), indent=1)
             exits = scenario.get("exits", [])
             code = exits[self.requests - 1] if self.requests <= len(exits) else scenario["oracleExit"]
@@ -162,6 +165,16 @@ class OracleSteps(Steps):
         if command == "../../harness/carrier-areas":
             return dict(exit=0, json='{"sources":false,"listed":[]}')
         return super().command(directory, command)
+
+    def oracle_refusals(self, directory, ran):
+        def load_sealed(path):
+            job = f"job-{self.requests}"
+            if path != f"oracle/results/conformance/holdout/{job}.json":
+                raise AssertionError("unexpected sealed result path")
+            reports = self.scenario.get("probeErrors")
+            return dict(id=job, exit=ran["exit"], probes=reports[self.requests - 1] if reports else [])
+
+        return oracle_probe_errors(ran, load_sealed, lambda detail: "sealedExample" in detail)
 
     def answer(self, role, prompt):
         scenario = self.scenario
@@ -291,6 +304,59 @@ class MissingGoldensTest(unittest.TestCase):
                 self.assertEqual((result["status"], result["reason"]), ("stuck", diagnostic))
                 self.assertIn("If a cache failure blocks a discard, include the full diagnostic from tools/conform in unmet.",
                               prompts[0])
+
+    def test_probe_errors_return_to_author_until_the_same_probe_is_refused(self):
+        first = dict(id=self.area + "/example", holdout=False, status="error", detail="invalid recorded value")
+        other = dict(first, id=self.area + "/another", detail="missing value")
+        again = dict(first, detail="still invalid after repair")
+        for kind in ("area", "fix"):
+            with self.subTest(kind=kind):
+                result, steps, prompts = self.run_item(kind, [], publicOnly=True, exits=[4, 4, 4],
+                    probeErrors=[[first], [other], [again]], repairs=["probes", "probes"])
+                self.assertEqual(steps, [self.author, ORACLE + self.area] * 3)
+                self.assertIn(first["id"] + ": " + first["detail"], prompts[1])
+                self.assertIn(other["id"] + ": " + other["detail"], prompts[2])
+                self.assertEqual(result["status"], "stuck")
+                self.assertIn(again["id"] + ": " + again["detail"], result["reason"])
+
+    def test_mixed_probe_errors_expose_only_the_sealed_result_path_for_holdout(self):
+        public = dict(id=self.area + "/example", holdout=False, status="error", detail="invalid recorded value")
+        held = dict(id=self.area + "/sealedExample", holdout=True, status="error", detail="private diagnostic")
+        another = dict(held, id=self.area + "/sealedOther")
+        for kind in ("area", "fix"):
+            with self.subTest(kind=kind):
+                result, steps, prompts = self.run_item(kind, [], exits=[4, 4, 4],
+                    probeErrors=[[public, held], [another], [held]])
+                self.assertEqual(steps, [self.author, ORACLE + self.area] * 3)
+                self.assertIn(public["id"] + ": " + public["detail"], prompts[1])
+                self.assertIn("oracle/results/conformance/holdout/job-1.json", prompts[1].splitlines())
+                self.assertIn("oracle/results/conformance/holdout/job-2.json", prompts[2].splitlines())
+                self.assertEqual(result["status"], "stuck")
+                self.assertIn("oracle/results/conformance/holdout/job-3.json", result["reason"])
+                for output in (prompts[1], prompts[2], result["reason"]):
+                    self.assertNotIn(held["id"], output)
+                    self.assertNotIn(another["id"], output)
+                    self.assertNotIn(held["detail"], output)
+
+    def test_probe_error_repair_can_land_after_the_next_request_succeeds(self):
+        for kind in ("area", "fix"):
+            for held in (False, True):
+                with self.subTest(kind=kind, held=held):
+                    probe = dict(id=self.area + "/example", holdout=held, status="error", detail="invalid value")
+                    result, steps, _ = self.run_item(kind, [False], publicOnly=not held, exits=[4, 0],
+                        probeErrors=[[probe], []])
+                    self.assertEqual(steps, [self.author, ORACLE + self.area, self.author] + self.request + self.finish)
+                    self.assertEqual(result["status"], "landed")
+
+    def test_oracle_failure_without_probe_errors_keeps_its_diagnostic(self):
+        for kind in ("area", "fix"):
+            with self.subTest(kind=kind):
+                result, steps, _ = self.run_item(kind, [], publicOnly=True, exits=[4],
+                    oracleReply=dict(id="job", probes=[], error="the run itself failed"))
+                self.assertEqual(steps, [self.author, ORACLE + self.area])
+                self.assertEqual(result["status"], "stuck")
+                self.assertIn("oracle-refused (exit 4)", result["reason"])
+                self.assertIn("the run itself failed", result["reason"])
 
     def run_item(self, kind, missing, **options):
         scenario = dict(oracleExit=1, commitExit=0, areas=[self.area], follow=True,

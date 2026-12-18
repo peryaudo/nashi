@@ -693,6 +693,19 @@ class Driver:
     def names_holdout(self, directory, text):
         return bool(self.read_holdout_names(directory).named(text))
 
+    def oracle_refusals(self, directory, ran):
+        def load_sealed(relative):
+            path = ROOT / relative
+            if not regular(path) or any(parent.is_symlink() for parent in path.parents):
+                raise ValueError("missing or invalid sealed oracle result")
+            return self.common.parse_json(path.read_text(encoding="utf-8"))
+
+        try:
+            return self.common.oracle_probe_errors(ran, load_sealed,
+                                                   lambda detail: self.names_holdout(directory, detail))
+        except (OSError, ValueError, RecursionError):
+            raise HarnessDefect("could not read valid oracle probe refusals") from None
+
     def withheld_open_path(self):
         return ROOT / "conformance/goldens/_holdout/.open-points" / (self.slug + ".json")
 

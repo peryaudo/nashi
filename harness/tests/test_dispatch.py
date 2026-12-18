@@ -4244,6 +4244,31 @@ fi
         before = self.work + ["Spec and probes", "probe-author"] if self.kind == "fix" else []
         self.assert_route(before + ["Oracle", "oracle-request"] + self.repair + self.clean, refused=True)
 
+    def test_sealed_oracle_errors_are_routed_without_disclosing_details(self):
+        root = Path(self.root)
+        job = "oracle-refusal-fixture"
+        path = f"oracle/results/conformance/holdout/{job}.json"
+        public = dict(id=ITEM + "/visibleFixture", holdout=False, status="error", detail="invalid observation")
+        held = dict(id=ITEM + "/sealedFixture", holdout=True, status="error", detail="private observation")
+        reply = dict(id=job, exit=4, probes=[], holdout_result=path)
+        write(root / path, json.dumps(dict(id=job, exit=4, probes=[public, held])))
+        write(root / "harness/oracle-request", f"#!/bin/sh\nprintf '%s\\n' {shlex.quote(json.dumps(reply))}\nexit 4\n", 0o755)
+        git(self.root, "commit", "-qm", "refuse probe errors", "--", "harness/oracle-request")
+        if self.kind == "fix":
+            self.scenario({"implementer": {"turns": [{"probeFindings": ["coverage"]}]},
+                           "probe-author": {"areas": [ITEM]}})
+        result = self.run_item([])
+        self.assertEqual(result["status"], "stuck")
+        task = self.calls()[-1]["task"]
+        for output in (task, result["reason"]):
+            self.assertIn(public["id"] + ": " + public["detail"], output)
+            self.assertIn(path, output)
+            self.assertNotIn(held["id"], output)
+            self.assertNotIn(held["detail"], output)
+        before = self.work + ["Spec and probes", "probe-author"] if self.kind == "fix" else []
+        self.assert_route(before + ["Oracle", "oracle-request", "Spec and probes", "probe-author",
+                                   "Oracle", "oracle-request"], refused=True)
+
     def replay_fixture(self, program, diagnostics):
         build = Path(self.root, "tools/build")
         write(build, "#!/bin/sh\nexit 0\n", 0o755)

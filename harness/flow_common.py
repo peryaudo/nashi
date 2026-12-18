@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 """Shared flow decisions and helpers for the review findings check."""
+import hashlib
 import json
 import re
 
@@ -167,6 +168,51 @@ def oracle_path(ran):
             return path if text(path) else None
         if isinstance(reply.get("id"), str) and re.fullmatch("[a-zA-Z0-9_-]+", reply["id"]):
             return f"oracle/results/{reply['id']}.json"
+
+
+def oracle_probe_errors(ran, load_sealed, names_holdout):
+    """Result v1 (oracle/README.md). Keep sealed identities only as comparison keys."""
+    try:
+        reply = parse_json(ran.get("output") or ran.get("json") or ran.get("tail"))
+    except (TypeError, ValueError):
+        return {}
+    if not isinstance(reply, dict) or "probes" not in reply:
+        return {}
+    path = oracle_path(ran)
+    if not path:
+        raise ValueError("missing oracle result path")
+    sealed = "holdout_result" in reply
+    if sealed:
+        identifier = reply.get("id")
+        if (not isinstance(identifier, str) or not re.fullmatch(r"[a-zA-Z0-9_-]+", identifier)
+                or path != f"oracle/results/conformance/holdout/{identifier}.json"):
+            raise ValueError("invalid sealed oracle result path")
+        reply = load_sealed(path)
+        if not isinstance(reply, dict) or reply.get("id") != identifier or reply.get("exit") != ran["exit"]:
+            raise ValueError("invalid sealed oracle result")
+    probes = reply.get("probes")
+    if not isinstance(probes, list):
+        raise ValueError("invalid oracle probe list")
+    errors, seen = {}, set()
+    for probe in probes:
+        if (not isinstance(probe, dict) or not isinstance(probe.get("id"), str)
+                or not re.fullmatch(rf"{AREA}/[A-Za-z0-9_]+", probe["id"])
+                or type(probe.get("holdout")) is not bool or not isinstance(probe.get("status"), str)
+                or not isinstance(probe.get("detail"), str) or probe["id"] in seen):
+            raise ValueError("invalid or duplicate oracle probe entry")
+        seen.add(probe["id"])
+        if probe["status"] != "error":
+            continue
+        identifier = probe["id"]
+        if probe["holdout"]:
+            if not sealed:
+                raise ValueError("unsealed oracle probe entry")
+            key = "sealed:" + hashlib.sha256(identifier.encode()).hexdigest()
+            errors[key] = path
+        else:
+            detail = f"{identifier}: {probe['detail']}"
+            errors[identifier] = (f"{identifier}: see {path}" if names_holdout(detail) else detail)
+    return errors
 
 
 def quote(path):

@@ -195,15 +195,33 @@ class Item(ItemStart):
             self.stuck(f"tools/conform --goldens failed (exit {check['exit']}):\n{check['tail']}")
 
     def request_area(self, area, oracle):
-        """Send an exit 2 with a result path to a fresh probe author and retry the area.
+        """Return probe errors and exit 2 tree refusals to the author and retry.
 
-        If refusal persists through two consecutive repairs that leave both committed
-        probe trees of that area unchanged, stop. The second author receives a warning.
+        A repeated probe error stops with its latest diagnostic. For exit 2, stop
+        after two consecutive repairs leave both committed probe trees unchanged.
         """
         previous, warned = None, False
+        seen_errors = set()
         while True:
             if oracle is None:
                 oracle = self.run(self.wt, f"harness/oracle-request --area {area}", True)
+            if oracle and oracle.get("exit") == 4:
+                errors = self.steps.oracle_refusals(self.wt, oracle)
+                if not errors:
+                    return oracle
+                repeated = errors.keys() & seen_errors
+                if repeated:
+                    self.stuck("The oracle refused a probe again:\n" + "\n".join(
+                        dict.fromkeys(errors[key] for key in sorted(repeated))))
+                seen_errors.update(errors)
+                self.author(
+                    f"The oracle refused {area}. Repair the probes marked error:\n"
+                    + "\n".join(dict.fromkeys(errors.values()))
+                    + f"\nCommit the repairs. The flow will request {area} again.",
+                    oracle_repair=True, shared_answer=True)
+                self.enter("Oracle")
+                oracle = None
+                continue
             path = oracle and oracle.get("exit") == 2 and oracle_path(oracle)
             if not path:
                 return oracle
