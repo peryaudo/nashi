@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Progress/remaining_nan",
+  "records": [
+    {
+      "key": "nan",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "infinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "reset",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "40 bytes of 100 bytes"
+    },
+    {
+      "key": "locale",
+      "kind": "value",
+      "value": "en_US_POSIX"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bf5725cecf472c2e3d3c0b832655b2964695d64eb9be9b2b75be012310a4561b"
+}

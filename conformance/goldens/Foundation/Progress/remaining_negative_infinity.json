@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/Progress/remaining_negative_infinity",
+  "records": [
+    {
+      "key": "nan",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "infinite",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "negative",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "reset",
+      "kind": "value",
+      "value": -1.0
+    },
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "40 bytes of 100 bytes — About -1 second remaining"
+    },
+    {
+      "key": "locale",
+      "kind": "value",
+      "value": "en_US_POSIX"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "828962f7f959eeab2051422babb755571eddc8f1e525823acc33b1fefff8703b"
+}

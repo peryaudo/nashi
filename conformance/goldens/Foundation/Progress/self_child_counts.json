@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Progress/self_child_counts",
+  "records": [
+    {
+      "key": "beforeCounts",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "beforeFractions",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "attachedCounts",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "attachedTotals",
+      "kind": "value",
+      "value": [10, 10]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "866d9ca7270c1c9dcb84cfc2cc600d208a56662694efcd9aa8fa4a956825174f"
+}

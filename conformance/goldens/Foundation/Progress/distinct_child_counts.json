@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/Progress/distinct_child_counts",
+  "records": [
+    {
+      "key": "beforeCounts",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "beforeFractions",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "attachedCounts",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "attachedFractions",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "childAdvancedCounts",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "childAdvancedFractions",
+      "kind": "value",
+      "value": [0.02, 0.1]
+    },
+    {
+      "key": "parentAdvancedCounts",
+      "kind": "value",
+      "value": [2, 1]
+    },
+    {
+      "key": "parentAdvancedFractions",
+      "kind": "value",
+      "value": [0.22, 0.1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "241ac64746445064099749785740451bc1b57b5eaeac3f996735d2f32f0ccc17"
+}
