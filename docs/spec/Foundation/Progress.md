@@ -809,4 +809,18 @@ the descriptions read at delivery. Rate and remaining-time inputs use
 indeterminate file counts to expose the corresponding text. File count
 probes supply the complementary count. The question for each route and key
 is whether an equal assignment or removal of an absent entry emits a
-notification. These new observations await an oracle run.
+notification.
+
+The twelve `description_repeated_typed_*` and
+`description_repeated_user_info_*` goldens agree for the typed and
+dictionary setters. All four assignments emit the same prior and
+subsequent notification pairs for the affected descriptions, including
+assignment of an equal value and removal of an entry already absent.
+File operation, total count and completed count notify both descriptions;
+file URL notifies the main description; rate and remaining time notify
+the additional description. The unaffected description's log stays empty.
+The dependent notification rule therefore differs from the changed-value
+guard on kind, and the existing user-info setter already implements it.
+
+The target judge reported 323/323 public Progress probes passing and
+10/10 regression cases passing. No public Progress probe remains failing.
