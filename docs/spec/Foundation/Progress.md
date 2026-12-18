@@ -769,11 +769,9 @@ to the same value again.
   false for automatic notification, the normal manual pair on the changed
   count when the override calls super, and no pair on a repeated assignment.
 
-The repeated-kind oracle probe observes the kind key itself. The
-implementation suppresses dependent-description notifications together with
-an unchanged kind assignment. The dependent-description result on repeated
-kind assignments has not been separately probed: observe both descriptions
-and kind while assigning .file twice, then nil twice.
+The repeated-kind oracle probe observes the kind key itself.
+The follow-up three-property probe below also establishes suppression
+of dependent-description notifications for unchanged assignments.
 
 The final target run reported 310/310 public Progress probes passing and
 10/10 regression cases passing. No public Progress probe remains failing.
@@ -785,4 +783,14 @@ localized descriptions notify during any of those four assignments. It uses
 file operation and file count entries to distinguish the computed descriptions,
 and records a separate notification log for each observed property and each
 assignment, including its prior flag, old/new values and all three current
-property values. The dependent-description result awaits the oracle.
+property values.
+
+The oracle answer in `kvo_repeated_kind_descriptions` records one prior and
+one subsequent notification for each of kind, localizedDescription and
+localizedAdditionalDescription when changing from nil to .file or from
+.file to nil. Both repeated assignments produce empty logs for all three
+properties. The implementation's unchanged-kind guard agrees with this
+observation and requires no further change.
+
+The target judge reported 311/311 public Progress probes passing and
+10/10 regression cases passing after these goldens were recorded.
