@@ -280,17 +280,23 @@ The names below refer to public goldens in this area.
 - D2 thread safety has no probe because a single deterministic record
   cannot decide a race.
 
-## Awaiting oracle observation
+## Oracle timeouts
 
-- `read_stream_overreported_with_error` and `read_stream_overreported_without_error`
-  exercise an open custom input stream whose first positive-length read fills
-  the requested buffer with `[1]` followed by spaces and returns the requested
-  length plus one. The stream writes within the requested buffer and returns
-  zero on subsequent reads. The probes differ in whether `streamError` is
-  present and record a returned value or the thrown error's domain, code,
-  debug description and underlying error, together with the read count.
-  The oracle has yet to determine whether the parser rejects the reported
-  count, consumes the bytes, or ends the process.
+Oracle result `001797619361709-2fca04bb` reports a timeout beyond ten seconds
+for both calls to `JSONSerialization.jsonObject(with:options:)` with empty
+options and an open custom input stream. Its first positive-length read was
+configured to fill the requested buffer with `[1]` followed by spaces and
+return the requested length plus one. Subsequent reads were configured to
+return zero. One stream
+provided `NSError(domain: "ProbeInputStream", code: 42)` as its
+`streamError` and the other provided nil. Neither call yielded a value or a
+thrown error. A stream used by the parser should report no more bytes than
+its requested length. The two timed-out probes were discarded. The existing
+`read_stream_open` and `read_stream_negative_with_error` probes observe an
+ordinary successful read and a failed read with an underlying error.
+For an over-reported read, Nashi uses the stream-read failure path rather
+than trapping, attaching a supplied underlying error. The simulator has
+not provided a result for the invalid count.
 
 ## Ended the process
 
