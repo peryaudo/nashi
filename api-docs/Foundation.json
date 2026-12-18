@@ -133550,7 +133550,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/progresskind",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_ProgressKind"
     },
     {
       "name": "ProgressUserInfoKey",
@@ -133568,7 +133568,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/progressuserinfokey",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_ProgressUserInfoKey"
     },
     {
       "name": "Progress.FileOperationKind",
@@ -133586,7 +133586,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/progress/fileoperationkind-swift.struct",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_Progress_FileOperationKind"
     },
     {
       "name": "Progress.init()",
@@ -133604,7 +133604,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_Progress_init"
     },
     {
       "name": "Progress.init(parent:userInfo:)",
@@ -133622,7 +133622,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/progress/init(parent:userinfo:)",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_Progress_init_parent_userInfo"
     },
     {
       "name": "Progress.discreteProgress(totalUnitCount:)",
@@ -133640,7 +133640,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/progress/discreteprogress(totalunitcount:)",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_Progress_discreteProgress_totalUnitCount"
     },
     {
       "name": "Progress.init(totalUnitCount:)",
@@ -133658,7 +133658,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/progress/init(totalunitcount:)",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_Progress_init_totalUnitCount"
     },
     {
       "name": "Progress.init(totalUnitCount:parent:pendingUnitCount:)",
@@ -133676,7 +133676,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/progress/init(totalunitcount:parent:pendingunitcount:)",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_Progress_init_totalUnitCount_parent_pendingUnitCount"
     },
     {
       "name": "Progress.current()",
@@ -133694,7 +133694,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/progress/current()",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_Progress_current"
     },
     {
       "name": "Progress.becomeCurrent(withPendingUnitCount:)",
@@ -133712,7 +133712,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/progress/becomecurrent(withpendingunitcount:)",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_Progress_becomeCurrent_withPendingUnitCount"
     },
     {
       "name": "Progress.addChild(_:withPendingUnitCount:)",
@@ -133730,7 +133730,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/progress/addchild(_:withpendingunitcount:)-9yrs3",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_Progress_addChild_withPendingUnitCount"
     },
     {
       "name": "Progress.performAsCurrent(withPendingUnitCount:using:)",
@@ -133748,7 +133748,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/progress/performascurrent(withpendingunitcount:using:)",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_Progress_performAsCurrent_withPendingUnitCount_using"
     },
     {
       "name": "Progress.resignCurrent()",
@@ -133766,7 +133766,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/progress/resigncurrent()",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_Progress_resignCurrent"
     },
     {
       "name": "Progress.totalUnitCount",
@@ -133784,7 +133784,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/progress/totalunitcount",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_Progress_totalUnitCount"
     },
     {
       "name": "Progress.completedUnitCount",
@@ -133802,7 +133802,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/progress/completedunitcount",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_Progress_completedUnitCount"
     },
     {
       "name": "Progress.localizedDescription",
@@ -133820,7 +133820,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/progress/localizeddescription",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_Progress_localizedDescription"
     },
     {
       "name": "Progress.localizedAdditionalDescription",
@@ -133838,7 +133838,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/progress/localizedadditionaldescription",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_Progress_localizedAdditionalDescription"
     },
     {
       "name": "Progress.isCancellable",
@@ -133856,7 +133856,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/progress/iscancellable",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_Progress_isCancellable"
     },
     {
       "name": "Progress.isCancelled",
@@ -133874,7 +133874,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/progress/iscancelled",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_Progress_isCancelled"
     },
     {
       "name": "Progress.cancellationHandler",
@@ -133892,7 +133892,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/progress/cancellationhandler",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_Progress_cancellationHandler"
     },
     {
       "name": "Progress.isPausable",
@@ -133910,7 +133910,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/progress/ispausable",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_Progress_isPausable"
     },
     {
       "name": "Progress.isPaused",
@@ -133928,7 +133928,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/progress/ispaused",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_Progress_isPaused"
     },
     {
       "name": "Progress.pausingHandler",
@@ -133946,7 +133946,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/progress/pausinghandler",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_Progress_pausingHandler"
     },
     {
       "name": "Progress.isIndeterminate",
@@ -133964,7 +133964,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/progress/isindeterminate",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_Progress_isIndeterminate"
     },
     {
       "name": "Progress.fractionCompleted",
@@ -133982,7 +133982,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/progress/fractioncompleted",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_Progress_fractionCompleted"
     },
     {
       "name": "Progress.isFinished",
@@ -134000,7 +134000,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/progress/isfinished",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_Progress_isFinished"
     },
     {
       "name": "Progress.cancel()",
@@ -134018,7 +134018,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/progress/cancel()",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_Progress_cancel"
     },
     {
       "name": "Progress.pause()",
@@ -134036,7 +134036,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/progress/pause()",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_Progress_pause"
     },
     {
       "name": "Progress.resume()",
@@ -134054,7 +134054,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/progress/resume()",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_Progress_resume"
     },
     {
       "name": "Progress.resumingHandler",
@@ -134072,7 +134072,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/progress/resuminghandler",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_Progress_resumingHandler"
     },
     {
       "name": "Progress.kind",
@@ -134090,7 +134090,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/progress/kind",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_Progress_kind"
     },
     {
       "name": "Progress.estimatedTimeRemaining",
@@ -134108,7 +134108,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/progress/estimatedtimeremaining",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_Progress_estimatedTimeRemaining"
     },
     {
       "name": "Progress.throughput",
@@ -134126,7 +134126,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/progress/throughput",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_Progress_throughput"
     },
     {
       "name": "Progress.setUserInfoObject(_:forKey:)",
@@ -134144,7 +134144,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/progress/setuserinfoobject(_:forkey:)",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_Progress_setUserInfoObject_forKey"
     },
     {
       "name": "Progress.userInfo",
@@ -134162,7 +134162,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/progress/userinfo",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_Progress_userInfo"
     },
     {
       "name": "Progress.fileOperationKind",
@@ -134180,7 +134180,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/progress/fileoperationkind-swift.property",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_Progress_fileOperationKind"
     },
     {
       "name": "Progress.fileURL",
@@ -134198,7 +134198,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/progress/fileurl",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_Progress_fileURL"
     },
     {
       "name": "Progress.fileTotalCount",
@@ -134216,7 +134216,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/progress/filetotalcount",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_Progress_fileTotalCount"
     },
     {
       "name": "Progress.fileCompletedCount",
@@ -134234,7 +134234,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/progress/filecompletedcount",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_Progress_fileCompletedCount"
     },
     {
       "name": "Progress.publish()",
@@ -134342,7 +134342,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/progress/publishinghandler",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_Progress_PublishingHandler"
     },
     {
       "name": "Progress.UnpublishingHandler",
@@ -134360,7 +134360,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/progress/unpublishinghandler",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_Progress_UnpublishingHandler"
     },
     {
       "name": "ProgressReporting.progress",
@@ -134378,7 +134378,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/progressreporting/progress",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_ProgressReporting_progress"
     },
     {
       "name": "ProgressKind.init(_:)",
@@ -134396,7 +134396,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/progresskind/init(_:)",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_ProgressKind_init"
     },
     {
       "name": "ProgressKind.init(rawValue:)",
@@ -134414,7 +134414,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/progresskind/init(rawvalue:)",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_ProgressKind_init_rawValue"
     },
     {
       "name": "ProgressKind.file",
@@ -134432,7 +134432,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/progresskind/file",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_ProgressKind_file"
     },
     {
       "name": "ProgressUserInfoKey.init(_:)",
@@ -134450,7 +134450,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/progressuserinfokey/init(_:)",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_ProgressUserInfoKey_init"
     },
     {
       "name": "ProgressUserInfoKey.init(rawValue:)",
@@ -134468,7 +134468,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/progressuserinfokey/init(rawvalue:)",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_ProgressUserInfoKey_init_rawValue"
     },
     {
       "name": "ProgressUserInfoKey.estimatedTimeRemainingKey",
@@ -134486,7 +134486,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/progressuserinfokey/estimatedtimeremainingkey",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_ProgressUserInfoKey_estimatedTimeRemainingKey"
     },
     {
       "name": "ProgressUserInfoKey.throughputKey",
@@ -134504,7 +134504,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/progressuserinfokey/throughputkey",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_ProgressUserInfoKey_throughputKey"
     },
     {
       "name": "ProgressUserInfoKey.fileAnimationImageKey",
@@ -134558,7 +134558,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/progressuserinfokey/filecompletedcountkey",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_ProgressUserInfoKey_fileCompletedCountKey"
     },
     {
       "name": "ProgressUserInfoKey.fileIconKey",
@@ -134594,7 +134594,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/progressuserinfokey/fileoperationkindkey",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_ProgressUserInfoKey_fileOperationKindKey"
     },
     {
       "name": "ProgressUserInfoKey.fileTotalCountKey",
@@ -134612,7 +134612,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/progressuserinfokey/filetotalcountkey",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_ProgressUserInfoKey_fileTotalCountKey"
     },
     {
       "name": "ProgressUserInfoKey.fileURLKey",
@@ -134630,7 +134630,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/progressuserinfokey/fileurlkey",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_ProgressUserInfoKey_fileURLKey"
     },
     {
       "name": "Progress.FileOperationKind.init(_:)",
@@ -134648,7 +134648,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/progress/fileoperationkind-swift.struct/init(_:)",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_Progress_FileOperationKind_init"
     },
     {
       "name": "Progress.FileOperationKind.init(rawValue:)",
@@ -134666,7 +134666,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/progress/fileoperationkind-swift.struct/init(rawvalue:)",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_Progress_FileOperationKind_init_rawValue"
     },
     {
       "name": "Progress.FileOperationKind.copying",
@@ -134684,7 +134684,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/progress/fileoperationkind-swift.struct/copying",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_Progress_FileOperationKind_copying"
     },
     {
       "name": "Progress.FileOperationKind.decompressingAfterDownloading",
@@ -134702,7 +134702,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/progress/fileoperationkind-swift.struct/decompressingafterdownloading",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_Progress_FileOperationKind_decompressingAfterDownloading"
     },
     {
       "name": "Progress.FileOperationKind.downloading",
@@ -134720,7 +134720,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/progress/fileoperationkind-swift.struct/downloading",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_Progress_FileOperationKind_downloading"
     },
     {
       "name": "Progress.FileOperationKind.uploading",
@@ -134738,7 +134738,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/progress/fileoperationkind-swift.struct/uploading",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_Progress_FileOperationKind_uploading"
     },
     {
       "name": "Progress.FileOperationKind.receiving",
@@ -134756,7 +134756,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/progress/fileoperationkind-swift.struct/receiving",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_Progress_FileOperationKind_receiving"
     },
     {
       "name": "ProgressKind.rawValue",
@@ -134775,7 +134775,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_ProgressKind_rawValue"
     },
     {
       "name": "ProgressUserInfoKey.rawValue",
@@ -134794,7 +134794,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_ProgressUserInfoKey_rawValue"
     },
     {
       "name": "Progress.FileOperationKind.rawValue",
@@ -134813,7 +134813,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_Progress_FileOperationKind_rawValue"
     },
     {
       "name": "Progress:CVarArg",
@@ -134831,7 +134831,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/progress",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_Progress_CVarArg"
     },
     {
       "name": "Progress:CustomDebugStringConvertible",
@@ -134849,7 +134849,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/progress",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_Progress_CustomDebugStringConvertible"
     },
     {
       "name": "Progress:CustomStringConvertible",
@@ -134867,7 +134867,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/progress",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_Progress_CustomStringConvertible"
     },
     {
       "name": "Progress:Equatable",
@@ -134885,7 +134885,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/progress",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_Progress_Equatable"
     },
     {
       "name": "Progress:Hashable",
@@ -134903,7 +134903,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/progress",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_Progress_Hashable"
     },
     {
       "name": "Progress:NSObjectProtocol",
@@ -134921,7 +134921,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/progress",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_Progress_NSObjectProtocol"
     },
     {
       "name": "Progress:Sendable",
@@ -134939,7 +134939,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/progress",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_Progress_Sendable"
     },
     {
       "name": "Progress:SendableMetatype",
@@ -134957,7 +134957,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/progress",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_Progress_SendableMetatype"
     },
     {
       "name": "ProgressKind:Equatable",
@@ -134975,7 +134975,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/progresskind",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_ProgressKind_Equatable"
     },
     {
       "name": "ProgressKind:Hashable",
@@ -134993,7 +134993,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/progresskind",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_ProgressKind_Hashable"
     },
     {
       "name": "ProgressKind:RawRepresentable",
@@ -135011,7 +135011,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/progresskind",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_ProgressKind_RawRepresentable"
     },
     {
       "name": "ProgressKind:Sendable",
@@ -135029,7 +135029,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/progresskind",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_ProgressKind_Sendable"
     },
     {
       "name": "ProgressKind:SendableMetatype",
@@ -135047,7 +135047,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/progresskind",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_ProgressKind_SendableMetatype"
     },
     {
       "name": "ProgressUserInfoKey:Equatable",
@@ -135065,7 +135065,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/progressuserinfokey",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_ProgressUserInfoKey_Equatable"
     },
     {
       "name": "ProgressUserInfoKey:Hashable",
@@ -135083,7 +135083,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/progressuserinfokey",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_ProgressUserInfoKey_Hashable"
     },
     {
       "name": "ProgressUserInfoKey:RawRepresentable",
@@ -135101,7 +135101,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/progressuserinfokey",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_ProgressUserInfoKey_RawRepresentable"
     },
     {
       "name": "ProgressUserInfoKey:Sendable",
@@ -135119,7 +135119,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/progressuserinfokey",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_ProgressUserInfoKey_Sendable"
     },
     {
       "name": "ProgressUserInfoKey:SendableMetatype",
@@ -135137,7 +135137,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/progressuserinfokey",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_ProgressUserInfoKey_SendableMetatype"
     },
     {
       "name": "Progress.FileOperationKind:Equatable",
@@ -135155,7 +135155,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/progress/fileoperationkind-swift.struct",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_Progress_FileOperationKind_Equatable"
     },
     {
       "name": "Progress.FileOperationKind:Hashable",
@@ -135173,7 +135173,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/progress/fileoperationkind-swift.struct",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_Progress_FileOperationKind_Hashable"
     },
     {
       "name": "Progress.FileOperationKind:RawRepresentable",
@@ -135191,7 +135191,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/progress/fileoperationkind-swift.struct",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_Progress_FileOperationKind_RawRepresentable"
     },
     {
       "name": "Progress.FileOperationKind:Sendable",
@@ -135209,7 +135209,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/progress/fileoperationkind-swift.struct",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_Progress_FileOperationKind_Sendable"
     },
     {
       "name": "Progress.FileOperationKind:SendableMetatype",
@@ -135227,7 +135227,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/progress/fileoperationkind-swift.struct",
       "area": "Foundation/Progress",
-      "compileProbe": null
+      "compileProbe": "Foundation/Progress/compile_Progress_FileOperationKind_SendableMetatype"
     }
   ]
 }

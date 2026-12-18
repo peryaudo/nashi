@@ -344,3 +344,20 @@ progress has a fraction of 1.0 (`compile_ProgressReporter_previous`).
 - Texts of the descriptions in languages other than the simulator's. Inputs that would settle
   them: Q22 to Q24 with the app's language set to each one.
 - Behavior of the macOS-only members.
+
+## Probe coverage
+
+The public set records count and fraction grids, changes to attached children and their
+parents, nested current progress, initializer distinctions, child lifetime, cancellation
+and pause state and handler delivery, the user info constants and property conversions,
+description inputs, and key-value coding and observing. Compile probes link the iOS
+declarations to the API index. The async and precondition probes ask the oracle for its
+compiler or process result.
+
+The holdout set samples the same count, tree, lifetime, state, handler, user-info,
+description, reporting and parent-observation behaviors with different inputs. Its source
+and detailed coverage are under the protected conformance/holdout/ tree.
+
+Description probes record the locale and bundle's preferred localizations under the
+oracle process's standing language and locale. These values are fixed by the process
+configuration; the probes do not modify user defaults or the argument domain.
