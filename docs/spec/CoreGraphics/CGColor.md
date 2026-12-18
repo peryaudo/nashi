@@ -297,3 +297,19 @@ generic spaces. The RGB-to-gray conversion needs additional mixed colors and
 near-neutral values to distinguish the transfer function, luminance coefficients
 and arithmetic precision. Independent NaN colors and conversion of nonfinite
 components also need observations.
+
+The current candidate RGB-to-gray transform uses the sRGB transfer function and
+luminance coefficients inferred by decoding the three primary outputs in
+`convert_srgb_to_gamma_gray` (U18). The exact intermediate operations are still
+open. The generic-gray candidate uses a gamma 1.8 curve and Float arithmetic,
+consistent with the nonzero observation in U23. The generic RGB candidate
+currently shares that transfer function, pending measurements of its matrix.
+
+The target judge after freezing the two raw-value structs reported 182/215
+public probes passing. The compiler had asserted that the resilient structs
+were nontrivial despite their BitwiseCopyable conformance; `@frozen` resolves
+that compiler assertion. The remaining conversion differences are mostly
+one or a few Float ULPs, with a larger difference for the generic RGB profile.
+The generic gray white endpoint and the sRGB-to-device-RGB precision rule
+were subsequently corrected from that run. Named-space construction still
+needs a representation able to return an existing object from an initializer.

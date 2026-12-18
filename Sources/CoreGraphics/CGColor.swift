@@ -80,16 +80,21 @@ public final class CGColor: @unchecked Sendable, Hashable {
         let sourceGray = space.model == .monochrome
         let destinationGray = destination.model == .monochrome
         if space == CGColorSpace.genericGray || space == CGColorSpace.genericRGB {
-            components = components.map { CGFloat(Self.encoded(pow(Double($0), 1.8))) }
+            components = components.map {
+                let linear = powf(Float($0), 1.8)
+                let encoded: Float = linear <= 0.0031308
+                    ? 12.92 * linear
+                    : 1.055 * powf(linear, 1 / 2.4) - 0.055
+                return linear >= 1 ? 1 : CGFloat(encoded)
+            }
         }
         if sourceGray && !destinationGray {
             components = Array(repeating: components[0], count: 3)
         } else if !sourceGray && destinationGray {
             let linear = components.map { Self.linear(Double($0)) }
-            components = [CGFloat(Self.encoded(0.2225 * linear[0] + 0.7169 * linear[1] + 0.0606 * linear[2]))]
+            components = [CGFloat(Self.encoded(0.222495217 * linear[0] + 0.716895125 * linear[1] + 0.060609758 * linear[2]))]
         }
         if sourceGray != destinationGray || space.extended != destination.extended ||
-            (requested == CGColorSpace.deviceRGB && space != CGColorSpace.deviceRGB) ||
             space == CGColorSpace.genericRGB || space == CGColorSpace.genericGray {
             components = components.map { CGFloat(Float($0)) }
         }
@@ -156,6 +161,7 @@ public final class CGColorSpace: @unchecked Sendable, Hashable {
 public func CGColorSpaceCreateDeviceRGB() -> CGColorSpace { CGColorSpace.deviceRGB }
 public func CGColorSpaceCreateDeviceGray() -> CGColorSpace { CGColorSpace.deviceGray }
 
+@frozen
 public struct CGColorSpaceModel: RawRepresentable, Equatable, Hashable, Sendable, BitwiseCopyable {
     public let rawValue: Int32
     public init?(rawValue: Int32) { self.rawValue = rawValue }
@@ -171,6 +177,7 @@ public struct CGColorSpaceModel: RawRepresentable, Equatable, Hashable, Sendable
     public static let XYZ = Self(rawValue: 7)!
 }
 
+@frozen
 public struct CGColorRenderingIntent: RawRepresentable, Equatable, Hashable, Sendable, BitwiseCopyable {
     public let rawValue: Int32
     public init?(rawValue: Int32) { self.rawValue = rawValue }
