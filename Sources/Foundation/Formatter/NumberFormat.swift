@@ -227,13 +227,10 @@ final class NumberFormat {
         }
         guard product.isFinite else { return nil }
         switch settings.style {
-        case .currency, .currencyISOCode, .currencyAccounting, .currencyPlural:
+        case .currency, .currencyISOCode, .currencyAccounting, .currencyPlural, .decimal, .percent:
+            // ICU applies the formatter's fraction and significant-digit precision
+            // to decimal text without first losing digits to a Double conversion.
             return product
-        case .decimal, .percent:
-            // Use fixed point when Decimal can resolve the requested places.
-            // See NumberFormatter.md, "Not probed on the target".
-            let places = swift_unum_getAttribute(handle, UNUM_MAX_FRACTION_DIGITS)
-            return product.ulp.exponent <= -Int(places) ? product : nil
         default:
             return nil
         }

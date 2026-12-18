@@ -1079,6 +1079,23 @@ The names below use the abbreviations in the public probe index above.
   the long fraction. The maximum fraction digit setting thus changes
   whether the large amount retains its exact decimal digits. The shorter
   limit on the long fraction is consistent with either arithmetic path.
+- `decimalNumber_large_fraction_percent_max15` writes
+  "1,234,567,890,123,456,712.3456%" while
+  `decimalNumber_large_fraction_percent_max16` writes
+  "1,234,567,890,123,460,000%" for the same large amount. With a maximum
+  of six fraction digits the 36-digit input 123456789012345678901234567890123456
+  retains every digit in `decimalNumber_huge_integer_decimal` as
+  "123,456,789,012,345,678,901,234,567,890,123,456" and in
+  `decimalNumber_huge_integer_percent` as
+  "12,345,678,901,234,567,890,123,456,789,012,345,600%".
+  Apple's [swift-foundation-icu](https://github.com/swiftlang/swift-foundation-icu/tree/swift-6.4.3-RELEASE)
+  precision adjustment identified in review (`number_mapper.cpp`,
+  `adjustDoublePrecision`, and `number_fluent.cpp`,
+  `LocalizedNumberFormatter::formatImpl`) accounts for these observations:
+  when the maximum fraction digits exceed fifteen and no explicit
+  significant-digit limits apply, ICU rounds the quantity to fifteen
+  significant digits, even for decimal text. The target passes finite
+  decimal products directly to ICU for decimal, percent and currency styles.
 - With six fraction digits allowed in en_US,
   `decimalNumber_large_fraction_decimal_style` writes
   "12,345,678,901,234,567.123456" for 12345678901234567.123456.
@@ -1374,30 +1391,7 @@ formatted text and a parse of that text.
   same formatter, recording each amount's `stringValue` before formatting.
   The target's Formatters unit program checks the direct string
   construction for each style.
-- What separates the exact digits in `decimalNumber_large_fraction_decimal_style`
-  from the rounded result in `string_from_decimal_number`? Cross the two
-  amounts with both maxima (6 and 30) in decimal style. The target uses
-  decimal arithmetic for currencies, and for decimal and percent styles
-  when the product can resolve the requested fraction places, using
-  [Decimal.ulp](https://github.com/swiftlang/swift-foundation/blob/5fa10afe2b806f979c8a888e8bdeef0b321bf33c/Sources/FoundationEssentials/Decimal/Decimal+Conformances.swift).
-  Otherwise it uses the floating conversion. The five percent precision
-  observations above are consistent with this rule but do not establish
-  where it changes the resulting text. Four additional public probes
-  await oracle observations in en_US. Both
-  `decimalNumber_huge_integer_percent` and
-  `decimalNumber_huge_integer_decimal` format the 36-digit amount
-  123456789012345678901234567890123456 with a maximum of six fraction
-  digits. The amount fills enough of Decimal's precision that its
-  product cannot resolve six fractional places, even though six is a
-  short limit. Its integer digits distinguish exact formatting from
-  conversion to Double. The percent probes
-  `decimalNumber_large_fraction_percent_max15` and
-  `decimalNumber_large_fraction_percent_max16` format
-  12345678901234567.123456 at the adjacent limits of fifteen and sixteen
-  fraction digits. Compare their text to the six- and thirty-place
-  observations above to distinguish a change in arithmetic precision
-  from a change in formatting precision at those limits.
-  Try an ISO currency multiplier of 0.5 and a product outside Decimal's
+- Try an ISO currency multiplier of 0.5 and a product outside Decimal's
   range, such as 1e100 times 1e100.
 - To test the scope of pattern precedence, set grouping size, significant
   digits and a minimum integer count before a positive pattern, then
