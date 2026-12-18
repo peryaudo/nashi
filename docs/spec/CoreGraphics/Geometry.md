@@ -174,7 +174,8 @@ Operations
 - U16. `intersection` and `intersects` of rectangles that share an edge, or a corner only; of an
   empty rectangle inside another; with `infinite`; with NaN. Whether the size is the source's own
   or the difference of the edges: `x` 0.1, width 0.2 inside a larger one, with bits.
-- U17. `contains(_: CGPoint)` at each edge and corner, with negative sizes, with NaN, in `infinite`.
+- U17. `contains(_: CGPoint)` at each edge and corner, with negative sizes, with a NaN point
+  coordinate, with a NaN-width receiver, and in `infinite`.
 - U18. `contains(_: CGRect)` of itself, of null, of null in null, of an empty rectangle inside and
   outside, of negative sizes for the same area, and where the union's width rounds.
 - U19. `divided` from each edge at a distance inside, zero, the extent, beyond the extent and
@@ -272,7 +273,8 @@ bit-encoding probe sources.
   `rect_intersection_12` establish zero-width and corner intersections, ordinary empty
   rectangles inside, and computation by subtracting edges.
 - U17 and U18: `rect_point_contains_0` through `rect_point_contains_4` establish the
-  half-open point bounds, reversed sizes, null, infinite and NaN width cases.
+  half-open point bounds, reversed sizes, null, infinite, zero-width receivers and points
+  with a NaN x coordinate.
   `rect_contains_4` through `rect_contains_13` establish containment of an inside
   empty rectangle, of null by a non-null rectangle, of null by null, of the same
   standardized area, and rejection of the tested NaN-width argument.
@@ -375,3 +377,19 @@ bit-encoding probe sources.
   even for the infinite sentinel, consistent with the null intersection in this case.
 - Holdout coverage in this area also samples the binary operations with alternate infinite and
   NaN-width receiver pairs, non-finite inset distance, edge text and edge mirror structure.
+
+### NaN-width receiver observations awaiting oracle answers
+
+- U17: `rect_point_contains_nan_width` tests a point inside the ordinary y bounds,
+  on the minimum x edge, left of that edge, far to the right, and outside or on
+  the maximum y edge of a NaN-width receiver. These points distinguish rejection
+  of the NaN bound from treating it as open-ended.
+- U11, U13 and U14: `rect_integral_nan_width`, `rect_offsetBy_nan_width` and
+  `rect_insetBy_nan_width` record result component bits for a NaN-width receiver.
+  The integral input has fractional origin and height to expose rounding on the
+  finite axis.
+- U19: `rect_divide_nan_width_minXEdge` and `rect_divide_nan_width_maxXEdge`
+  record all slice and remainder component bits at negative, ordinary and NaN
+  distances, distinguishing clamping from propagation of the NaN width.
+- Holdout coverage also samples point containment and maximum-x division with
+  alternate NaN-width receiver inputs.
