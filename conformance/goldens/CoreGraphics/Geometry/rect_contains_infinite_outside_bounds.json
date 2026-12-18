@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_contains_infinite_outside_bounds",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8d267e67444b3b84bb02d55cf7bed6a0fb0f43f2e4bf95728f3e502b3b3ba83b"
+}
