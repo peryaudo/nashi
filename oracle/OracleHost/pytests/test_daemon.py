@@ -94,7 +94,7 @@ class DaemonCase(test_run.OracleRunCase):
     def setUp(self):
         super().setUp()
         self.main = self.root
-        for relative in ("harness/oracle-daemon", "harness/oracle-request", "harness/env.sh", "oracle/run.sh", "oracle/OracleHost/run.py"):
+        for relative in ("harness/oracle-daemon", "harness/oracle-request", "harness/env.sh", "harness/target_modules.py", "oracle/run.sh", "oracle/OracleHost/run.py"):
             os.makedirs(os.path.dirname(os.path.join(self.main, relative)), exist_ok=True)
             shutil.copy(os.path.join(REPO, relative), os.path.join(self.main, relative))
         shutil.copytree(os.path.join(REPO, "oracle", "OracleHost", "Sources"), os.path.join(self.main, "oracle", "OracleHost", "Sources"))

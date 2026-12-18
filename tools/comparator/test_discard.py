@@ -869,6 +869,7 @@ class Again(Case):
         os.makedirs(target)
         for name in ("judge.py", "compare.py"):
             shutil.copy(os.path.join(HERE, name), target)
+        shutil.copy(os.path.join(REPO, "harness", "target_modules.py"), os.path.join(self.main, "harness"))
         probe = "M/A/p"
         entry = os.path.join(self.cache, self.cached(probe))
         self.quarantined(probe)
