@@ -806,9 +806,14 @@ units again, and the fraction reflects the child's current weighted work regardl
 many times its units have been credited. The implementation records cumulative credited units
 separately from the child's current completion state.
 
-Not probed: assigning an already finished child the same completed count a second time
-without an intervening regression (the implementation requires a transition to completion),
-negative pending units, addition overflowing the Int64 count domain, and the precision of
+`compile_Progress_finishedChildSameCount` awaits the oracle for assignment of the same completed
+count to an already finished child. Parent total 10, completed 1, and pending 4; child total 4.
+The probe assigns child completed count 4 twice with no intervening change and records the
+parent's completed count and fraction after each assignment. This distinguishes credit on
+assignment from credit requiring a transition to completion, as the implementation currently
+requires.
+
+Not probed: negative pending units, addition overflowing the Int64 count domain, and the precision of
 weighted fraction comparisons immediately below one at the Int64 limits remain for the full
 Progress area. All observed current scopes are balanced. An unmatched or wrong-receiver `resignCurrent()`
 remains a trap. Cancellation and other members belong to the full Progress area.
@@ -863,8 +868,8 @@ the rest of the domain is not recorded, and the memo states no rule for it beyon
 
 ## Probe files
 
-- Public: 339 files `conformance/probes/Foundation/TypeIndex/compile_<name>.swift`. Most record
+- Public: 340 files `conformance/probes/Foundation/TypeIndex/compile_<name>.swift`. Most record
   `compiled` = true, one per entry with an iOS version; 52 record a printed type name, 3 record
-  runtime presence, 22 record Progress behavior. The current count includes three redundant declaration
+  runtime presence, 23 record Progress behavior. The current count includes three redundant declaration
   probes for the stream classes indexed in Foundation/PropertyList.
 - Holdout: files under the protected holdout path.
