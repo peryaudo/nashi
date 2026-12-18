@@ -29,6 +29,24 @@ package enum AppleICULocaleData {
         resourceString(locale: locale, path: path, kind: .locales)
     }
 
+    // Inherited language-level resources can miss regional grouping conventions.
+    // Let the toolchain supply the regional pattern or symbol in that case.
+    static func regionalNumberString(locale: String, path: String) -> String? {
+        guard let resource = appleICUResource(locale, path, ResourceKind.locales.rawValue) else { return nil }
+        defer { swift_ures_close(resource) }
+        var status = U_ZERO_ERROR
+        guard let actual = swift_ures_getLocaleByType(resource, ULOC_ACTUAL_LOCALE, &status),
+              status.rawValue <= 0 else { return nil }
+        let base = locale.prefix(while: { $0 != "@" })
+        let region = base.split(separator: "_").dropFirst().first { $0.count == 2 || $0.count == 3 }
+        if let region, !String(cString: actual).split(separator: "_").contains(region) {
+            return nil
+        }
+        var length: Int32 = 0
+        let text = swift_ures_getString(resource, &length, &status)
+        return decode(text, length, status)
+    }
+
     private enum ResourceKind: Int32 {
         case unit = 0
         case rbnf = 1

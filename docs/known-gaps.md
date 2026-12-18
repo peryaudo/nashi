@@ -586,171 +586,119 @@ Left open under PROMPT.md §4.4 (a process item is queued only when a judge is w
 - 2026-12-12 `Foundation/NSSet` (judged against the toolchain's Foundation; found while landing `Foundation/PropertyListSources`, which does not touch it): five public probes with `NSNull` members change between PASS and FAIL from run to run of one tree under the pinned hash seed. Of six runs of `make conform FILTER=Foundation/NSSet` (230 to 234 FAIL), `c4_two_null` and `r6_set_with_null` failed in three, `l3_null_null`, `m1_add_null` and `w1_adding_null` in four. `c4_two_null`, `l3_null_null` and `m1_add_null` are listed in `conformance/PASSING.txt` since the nightly record of f0d4fc6a0, a pass by chance, so any landing that runs the area can fail on them (`RATCHET Foundation/NSSet/c4_two_null`, 2026-12-12) until the lines leave the list by a nightly record or by `tools/conform --retract-chance-passes` in an item that changes nothing under `Sources/` (ADR-0056 (b)). The goldens stand; no probe is to be changed for this.
 - 2026-12-13 `Foundation/UUID` (spec): `UUID.random(using:)` (iOS 26.4) is not declared by the SDK of the iOS 26.2 oracle, so neither its signature nor its behavior is observed; its compile probe `compile_random_using_guarded` names it on Darwin only when built by Swift 6.3 or later (Xcode 26.4), so the golden of Xcode 26.3 attests nothing about the signature; only an oracle pinned to the iOS 26.4 SDK or later can (`docs/spec/Foundation/UUID.md`, "Not probed").
 - 2026-12-13 `Foundation/KVO` (spec): the observer overrides of the collections (`NSArray.addObserver(_:toObjectsAt:forKeyPath:options:context:)` and its removal and plain-observer members, and the corresponding members of `NSOrderedSet` and `NSSet`) are not in `api-docs` or declared; they belong to the collection areas. The methods `willChange(_:valuesAt:forKey:)`/`didChange(_:valuesAt:forKey:)` cannot be overridden while `IndexSet` has no Objective-C bridge.
-- 2026-12-14 `Foundation/DateComponentsFormatter`: The target run of
-  `make conform FILTER=Foundation/DateComponentsFormatter` reported 706/858 public
-  probes passing and 152 failing with the vendored Apple ICU locale data
-  and the toolchain's ICU. The remaining differences include brief spacing,
-  abbreviated unit labels, spell-out fallback, list separators, and number grouping.
+- 2026-12-18 `Foundation/DateComponentsFormatter`: `make conform
+  FILTER=Foundation/DateComponentsFormatter` reported 760/858 public probes
+  passing and 98 failing, with all 10 regression cases passing and no ratchet
+  failures. The Apple locale resources now supply list patterns, decimal patterns,
+  default numbering systems and regional grouping symbols. The earlier failures in
+  abbreviated, short, full and positional style are resolved. Brief still applies
+  a compact-spacing heuristic to the short unit labels. It removes spaces too
+  eagerly in some plural forms and retains them in others (for example, Irish
+  month and Arabic year). Spell-out still selects a rule set that can inherit
+  across scripts where the simulator returns English words or decimal digits
+  (for example, Urdu in Arabic script and Fulah in Adlam script). These are the
+  remaining public failures.
 
-  | Public probe | Style | Locale identifiers with differences |
-  | --- | --- | --- |
-  | `language_list_he_IL_abbreviated_pairs` | `abbreviated` | `he_IL` |
-  | `language_list_he_IL_abbreviated_word_forms` | `abbreviated` | `he_IL` |
-  | `language_list_he_IL_long_abbreviated` | `abbreviated` | `he_IL` |
-  | `lists_locale_inventory_abbreviated_01` | `abbreviated` | `hch` |
-  | `lists_locale_inventory_abbreviated_02` | `abbreviated` | `he` |
-  | `lists_locale_inventory_abbreviated_03` | `abbreviated` | `he_IL`, `isc` |
-  | `lists_locale_inventory_abbreviated_04` | `abbreviated` | `nez` |
-  | `lists_locale_inventory_abbreviated_15` | `abbreviated` | `ht` |
-  | `lists_locale_inventory_abbreviated_20` | `abbreviated` | `sr_Cyrl_ME` |
-  | `lists_locale_inventory_abbreviated_23` | `abbreviated` | `shp` |
-  | `lists_locale_inventory_abbreviated_28` | `abbreviated` | `cst` |
-  | `language_list_he_IL_brief_pairs` | `brief` | `he_IL` |
-  | `language_list_he_IL_long_brief` | `brief` | `he_IL` |
-  | `lists_locale_inventory_00` | `brief` | `ps_AF` |
-  | `lists_locale_inventory_01` | `brief` | `cy`, `hch`, `ps_PK` |
-  | `lists_locale_inventory_02` | `brief` | `ar_SA`, `cy_GB`, `he` |
-  | `lists_locale_inventory_03` | `brief` | `ga`, `he_IL`, `isc` |
-  | `lists_locale_inventory_04` | `brief` | `ga_GB`, `nez` |
-  | `lists_locale_inventory_05` | `brief` | `ga_IE` |
-  | `lists_locale_inventory_10` | `brief` | `or` |
-  | `lists_locale_inventory_11` | `brief` | `ceb`, `fil`, `or_IN` |
-  | `lists_locale_inventory_12` | `brief` | `ceb_PH`, `fil_PH` |
-  | `lists_locale_inventory_14` | `brief` | `zu` |
-  | `lists_locale_inventory_15` | `brief` | `ht`, `zu_ZA` |
-  | `lists_locale_inventory_20` | `brief` | `sr_Cyrl_ME` |
-  | `lists_locale_inventory_21` | `brief` | `kn` |
-  | `lists_locale_inventory_22` | `brief` | `kn_IN` |
-  | `lists_locale_inventory_23` | `brief` | `shp` |
-  | `lists_locale_inventory_27` | `brief` | `ha` |
-  | `lists_locale_inventory_28` | `brief` | `cst`, `ha_GH` |
-  | `lists_locale_inventory_29` | `brief` | `ha_NE` |
-  | `lists_locale_inventory_30` | `brief` | `ha_NG` |
-  | `lists_locale_inventory_31` | `brief` | `ps` |
-  | `lists_locale_inventory_brief_01` | `brief` | `cy`, `hch` |
-  | `lists_locale_inventory_brief_02` | `brief` | `ar_SA`, `cy_GB`, `he` |
-  | `lists_locale_inventory_brief_03` | `brief` | `ga`, `he_IL`, `isc` |
-  | `lists_locale_inventory_brief_04` | `brief` | `ga_GB`, `nez` |
-  | `lists_locale_inventory_brief_05` | `brief` | `ga_IE` |
-  | `lists_locale_inventory_brief_11` | `brief` | `ceb`, `fil` |
-  | `lists_locale_inventory_brief_12` | `brief` | `ceb_PH`, `fil_PH` |
-  | `lists_locale_inventory_brief_15` | `brief` | `ht` |
-  | `lists_locale_inventory_brief_20` | `brief` | `sr_Cyrl_ME` |
-  | `lists_locale_inventory_brief_21` | `brief` | `kn` |
-  | `lists_locale_inventory_brief_22` | `brief` | `kn_IN` |
-  | `lists_locale_inventory_brief_23` | `brief` | `shp` |
-  | `lists_locale_inventory_brief_27` | `brief` | `ha` |
-  | `lists_locale_inventory_brief_28` | `brief` | `cst`, `ha_GH` |
-  | `lists_locale_inventory_brief_29` | `brief` | `ha_NE` |
-  | `lists_locale_inventory_brief_30` | `brief` | `ha_NG` |
-  | `names_brief_languages_1` | `brief` | `ar`, `cy` |
-  | `names_brief_languages_2` | `brief` | `fil`, `ga`, `ha`, `he` |
-  | `names_brief_languages_3` | `brief` | `kn` |
-  | `names_brief_languages_4` | `brief` | `or`, `ps` |
-  | `names_brief_languages_5` | `brief` | `ti` |
-  | `names_brief_languages_6` | `brief` | `zu` |
-  | `names_brief_locale_inventory_00` | `brief` | `ar_PS`, `ff_Latn_GM`, `ps_AF` |
-  | `names_brief_locale_inventory_01` | `brief` | `ar_QA`, `cy`, `hch`, `ps_PK`, `ti` |
-  | `names_brief_locale_inventory_02` | `brief` | `ar_SA`, `cy_GB`, `ti_ER` |
-  | `names_brief_locale_inventory_03` | `brief` | `ar_SD`, `ff_Latn_LR`, `ga`, `isc`, `ti_ET` |
-  | `names_brief_locale_inventory_04` | `brief` | `ar_SO`, `ga_GB`, `nez` |
-  | `names_brief_locale_inventory_05` | `brief` | `ar_SS`, `ff_Latn_NE`, `ga_IE` |
-  | `names_brief_locale_inventory_06` | `brief` | `ar_SY`, `ff_Latn_NG` |
-  | `names_brief_locale_inventory_07` | `brief` | `ar_TD`, `ff_Latn_SL` |
-  | `names_brief_locale_inventory_08` | `brief` | `ar_TN` |
-  | `names_brief_locale_inventory_09` | `brief` | `ar_YE` |
-  | `names_brief_locale_inventory_10` | `brief` | `or` |
-  | `names_brief_locale_inventory_11` | `brief` | `ceb`, `fil`, `or_IN` |
-  | `names_brief_locale_inventory_12` | `brief` | `ceb_PH`, `fil_PH` |
-  | `names_brief_locale_inventory_13` | `brief` | `ar` |
-  | `names_brief_locale_inventory_14` | `brief` | `ar_001`, `zu` |
-  | `names_brief_locale_inventory_15` | `brief` | `ar_AE`, `ff_Adlm`, `ht`, `zu_ZA` |
-  | `names_brief_locale_inventory_16` | `brief` | `ar_BH`, `ff_Adlm_BF` |
-  | `names_brief_locale_inventory_17` | `brief` | `ar_DJ`, `ff_Adlm_CM` |
-  | `names_brief_locale_inventory_18` | `brief` | `ar_DZ`, `ff_Adlm_GH` |
-  | `names_brief_locale_inventory_19` | `brief` | `ar_EG`, `ff_Adlm_GM` |
-  | `names_brief_locale_inventory_20` | `brief` | `ar_EH`, `ff_Adlm_GN` |
-  | `names_brief_locale_inventory_21` | `brief` | `ar_ER`, `ff_Adlm_GW`, `kn` |
-  | `names_brief_locale_inventory_22` | `brief` | `ar_IL`, `ff_Adlm_LR`, `kn_IN` |
-  | `names_brief_locale_inventory_23` | `brief` | `ar_IQ`, `ff_Adlm_MR`, `shp` |
-  | `names_brief_locale_inventory_24` | `brief` | `ar_JO`, `ff_Adlm_NE` |
-  | `names_brief_locale_inventory_25` | `brief` | `ar_KM`, `ff_Adlm_NG` |
-  | `names_brief_locale_inventory_26` | `brief` | `ar_KW`, `ff_Adlm_SL`, `fr_CH` |
-  | `names_brief_locale_inventory_27` | `brief` | `ar_LB`, `ff_Adlm_SN`, `ha` |
-  | `names_brief_locale_inventory_28` | `brief` | `ar_LY`, `cst`, `ha_GH` |
-  | `names_brief_locale_inventory_29` | `brief` | `ar_MA`, `ff_Latn_BF`, `ha_NE`, `kok_Deva_IN` |
-  | `names_brief_locale_inventory_30` | `brief` | `ar_MR`, `ha_NG` |
-  | `names_brief_locale_inventory_31` | `brief` | `ar_OM`, `ff_Latn_GH`, `ps` |
-  | `names_brief_spacing_arabic` | `brief` | `ar` |
-  | `names_brief_spacing_filipino` | `brief` | `fil` |
-  | `names_brief_spacing_hausa` | `brief` | `ha` |
-  | `names_brief_spacing_irish` | `brief` | `ga` |
-  | `names_brief_spacing_kannada` | `brief` | `kn` |
-  | `names_brief_spacing_tigrinya` | `brief` | `ti` |
-  | `names_brief_spacing_welsh` | `brief` | `cy` |
-  | `names_brief_spacing_zulu` | `brief` | `zu` |
-  | `language_list_he_IL_full_pairs` | `full` | `he_IL` |
-  | `language_list_he_IL_full_word_forms` | `full` | `he_IL` |
-  | `lists_locale_inventory_full_02` | `full` | `he` |
-  | `lists_locale_inventory_full_03` | `full` | `he_IL` |
-  | `lists_locale_inventory_full_15` | `full` | `ht` |
-  | `lists_locale_inventory_full_20` | `full` | `sr_Cyrl_ME` |
-  | `phrases_flags_he_IL` | `full` | `he_IL` |
-  | `language_list_he_IL_long_positional` | `positional` | `he_IL` |
-  | `lists_locale_inventory_positional_01` | `positional` | `hch` |
-  | `lists_locale_inventory_positional_02` | `positional` | `he` |
-  | `lists_locale_inventory_positional_03` | `positional` | `he_IL`, `isc` |
-  | `lists_locale_inventory_positional_04` | `positional` | `nez` |
-  | `lists_locale_inventory_positional_15` | `positional` | `ht` |
-  | `lists_locale_inventory_positional_20` | `positional` | `sr_Cyrl_ME` |
-  | `lists_locale_inventory_positional_23` | `positional` | `shp` |
-  | `lists_locale_inventory_positional_28` | `positional` | `cst` |
-  | `names_en_US_POSIX_positional` | `positional` | `en_US_POSIX` |
-  | `language_list_he_IL_long_short` | `short` | `he_IL` |
-  | `language_list_he_IL_short_pairs` | `short` | `he_IL` |
-  | `lists_locale_inventory_02` | `short` | `he` |
-  | `lists_locale_inventory_03` | `short` | `he_IL` |
-  | `lists_locale_inventory_15` | `short` | `ht` |
-  | `lists_locale_inventory_20` | `short` | `sr_Cyrl_ME` |
-  | `lists_locale_inventory_short_02` | `short` | `he` |
-  | `lists_locale_inventory_short_03` | `short` | `he_IL` |
-  | `lists_locale_inventory_short_15` | `short` | `ht` |
-  | `lists_locale_inventory_short_20` | `short` | `sr_Cyrl_ME` |
-  | `names_brief_languages_2` | `short` | `he` |
-  | `names_short_locale_inventory_00` | `short` | `ff_Latn_GM` |
-  | `names_short_locale_inventory_01` | `short` | `hch` |
-  | `names_short_locale_inventory_03` | `short` | `ff_Latn_LR`, `isc` |
-  | `names_short_locale_inventory_04` | `short` | `nez` |
-  | `names_short_locale_inventory_05` | `short` | `ff_Latn_NE` |
-  | `names_short_locale_inventory_06` | `short` | `ff_Latn_NG` |
-  | `names_short_locale_inventory_07` | `short` | `ff_Latn_SL` |
-  | `names_short_locale_inventory_15` | `short` | `ht` |
-  | `names_short_locale_inventory_23` | `short` | `shp` |
-  | `names_short_locale_inventory_26` | `short` | `fr_CH` |
-  | `names_short_locale_inventory_28` | `short` | `cst` |
-  | `names_short_locale_inventory_29` | `short` | `ff_Latn_BF`, `kok_Deva_IN` |
-  | `names_short_locale_inventory_31` | `short` | `ff_Latn_GH` |
-  | `lists_locale_inventory_spellOut_01` | `spellOut` | `ur_Arab` |
-  | `lists_locale_inventory_spellOut_02` | `spellOut` | `ur_Arab_IN` |
-  | `lists_locale_inventory_spellOut_03` | `spellOut` | `ur_Arab_PK` |
-  | `lists_locale_inventory_spellOut_04` | `spellOut` | `ms_Arab` |
-  | `lists_locale_inventory_spellOut_05` | `spellOut` | `ms_Arab_BN` |
-  | `lists_locale_inventory_spellOut_06` | `spellOut` | `hi_Latn`, `ms_Arab_MY` |
-  | `lists_locale_inventory_spellOut_07` | `spellOut` | `hi_Latn_IN` |
-  | `lists_locale_inventory_spellOut_15` | `spellOut` | `ff_Adlm`, `ht` |
-  | `lists_locale_inventory_spellOut_16` | `spellOut` | `ff_Adlm_BF` |
-  | `lists_locale_inventory_spellOut_17` | `spellOut` | `ff_Adlm_CM` |
-  | `lists_locale_inventory_spellOut_18` | `spellOut` | `ff_Adlm_GH`, `pa_Arab` |
-  | `lists_locale_inventory_spellOut_19` | `spellOut` | `az_Cyrl`, `ff_Adlm_GM`, `pa_Arab_PK`, `shi_Latn` |
-  | `lists_locale_inventory_spellOut_20` | `spellOut` | `az_Cyrl_AZ`, `ff_Adlm_GN`, `pa_Aran_PK`, `shi_Latn_MA`, `sr_Cyrl_ME` |
-  | `lists_locale_inventory_spellOut_21` | `spellOut` | `ff_Adlm_GW` |
-  | `lists_locale_inventory_spellOut_22` | `spellOut` | `ff_Adlm_LR` |
-  | `lists_locale_inventory_spellOut_23` | `spellOut` | `ff_Adlm_MR` |
-  | `lists_locale_inventory_spellOut_24` | `spellOut` | `ff_Adlm_NE` |
-  | `lists_locale_inventory_spellOut_25` | `spellOut` | `ff_Adlm_NG` |
-  | `lists_locale_inventory_spellOut_26` | `spellOut` | `ff_Adlm_SL` |
-  | `lists_locale_inventory_spellOut_27` | `spellOut` | `bs_Cyrl`, `ff_Adlm_SN` |
-  | `lists_locale_inventory_spellOut_28` | `spellOut` | `bs_Cyrl_BA` |
+  | Public probe | Cause |
+  | --- | --- |
+  | `lists_locale_inventory_00` | Brief unit-label spacing. |
+  | `lists_locale_inventory_01` | Brief unit-label spacing. |
+  | `lists_locale_inventory_02` | Brief unit-label spacing. |
+  | `lists_locale_inventory_03` | Brief unit-label spacing. |
+  | `lists_locale_inventory_04` | Brief unit-label spacing. |
+  | `lists_locale_inventory_05` | Brief unit-label spacing. |
+  | `lists_locale_inventory_10` | Brief unit-label spacing. |
+  | `lists_locale_inventory_11` | Brief unit-label spacing. |
+  | `lists_locale_inventory_12` | Brief unit-label spacing. |
+  | `lists_locale_inventory_14` | Brief unit-label spacing. |
+  | `lists_locale_inventory_15` | Brief unit-label spacing. |
+  | `lists_locale_inventory_21` | Brief unit-label spacing. |
+  | `lists_locale_inventory_22` | Brief unit-label spacing. |
+  | `lists_locale_inventory_27` | Brief unit-label spacing. |
+  | `lists_locale_inventory_28` | Brief unit-label spacing. |
+  | `lists_locale_inventory_29` | Brief unit-label spacing. |
+  | `lists_locale_inventory_30` | Brief unit-label spacing. |
+  | `lists_locale_inventory_31` | Brief unit-label spacing. |
+  | `lists_locale_inventory_brief_01` | Brief unit-label spacing. |
+  | `lists_locale_inventory_brief_02` | Brief unit-label spacing. |
+  | `lists_locale_inventory_brief_03` | Brief unit-label spacing. |
+  | `lists_locale_inventory_brief_04` | Brief unit-label spacing. |
+  | `lists_locale_inventory_brief_05` | Brief unit-label spacing. |
+  | `lists_locale_inventory_brief_11` | Brief unit-label spacing. |
+  | `lists_locale_inventory_brief_12` | Brief unit-label spacing. |
+  | `lists_locale_inventory_brief_21` | Brief unit-label spacing. |
+  | `lists_locale_inventory_brief_22` | Brief unit-label spacing. |
+  | `lists_locale_inventory_brief_27` | Brief unit-label spacing. |
+  | `lists_locale_inventory_brief_28` | Brief unit-label spacing. |
+  | `lists_locale_inventory_brief_29` | Brief unit-label spacing. |
+  | `lists_locale_inventory_brief_30` | Brief unit-label spacing. |
+  | `lists_locale_inventory_spellOut_01` | Spell-out rule selection and script fallback. |
+  | `lists_locale_inventory_spellOut_02` | Spell-out rule selection and script fallback. |
+  | `lists_locale_inventory_spellOut_03` | Spell-out rule selection and script fallback. |
+  | `lists_locale_inventory_spellOut_04` | Spell-out rule selection and script fallback. |
+  | `lists_locale_inventory_spellOut_05` | Spell-out rule selection and script fallback. |
+  | `lists_locale_inventory_spellOut_06` | Spell-out rule selection and script fallback. |
+  | `lists_locale_inventory_spellOut_07` | Spell-out rule selection and script fallback. |
+  | `lists_locale_inventory_spellOut_15` | Spell-out rule selection and script fallback. |
+  | `lists_locale_inventory_spellOut_16` | Spell-out rule selection and script fallback. |
+  | `lists_locale_inventory_spellOut_17` | Spell-out rule selection and script fallback. |
+  | `lists_locale_inventory_spellOut_18` | Spell-out rule selection and script fallback. |
+  | `lists_locale_inventory_spellOut_19` | Spell-out rule selection and script fallback. |
+  | `lists_locale_inventory_spellOut_20` | Spell-out rule selection and script fallback. |
+  | `lists_locale_inventory_spellOut_21` | Spell-out rule selection and script fallback. |
+  | `lists_locale_inventory_spellOut_22` | Spell-out rule selection and script fallback. |
+  | `lists_locale_inventory_spellOut_23` | Spell-out rule selection and script fallback. |
+  | `lists_locale_inventory_spellOut_24` | Spell-out rule selection and script fallback. |
+  | `lists_locale_inventory_spellOut_25` | Spell-out rule selection and script fallback. |
+  | `lists_locale_inventory_spellOut_26` | Spell-out rule selection and script fallback. |
+  | `lists_locale_inventory_spellOut_27` | Spell-out rule selection and script fallback. |
+  | `lists_locale_inventory_spellOut_28` | Spell-out rule selection and script fallback. |
+  | `names_brief_languages_1` | Brief unit-label spacing. |
+  | `names_brief_languages_2` | Brief unit-label spacing. |
+  | `names_brief_languages_3` | Brief unit-label spacing. |
+  | `names_brief_languages_4` | Brief unit-label spacing. |
+  | `names_brief_languages_5` | Brief unit-label spacing. |
+  | `names_brief_languages_6` | Brief unit-label spacing. |
+  | `names_brief_locale_inventory_00` | Brief unit-label spacing. |
+  | `names_brief_locale_inventory_01` | Brief unit-label spacing. |
+  | `names_brief_locale_inventory_02` | Brief unit-label spacing. |
+  | `names_brief_locale_inventory_03` | Brief unit-label spacing. |
+  | `names_brief_locale_inventory_04` | Brief unit-label spacing. |
+  | `names_brief_locale_inventory_05` | Brief unit-label spacing. |
+  | `names_brief_locale_inventory_06` | Brief unit-label spacing. |
+  | `names_brief_locale_inventory_07` | Brief unit-label spacing. |
+  | `names_brief_locale_inventory_08` | Brief unit-label spacing. |
+  | `names_brief_locale_inventory_09` | Brief unit-label spacing. |
+  | `names_brief_locale_inventory_10` | Brief unit-label spacing. |
+  | `names_brief_locale_inventory_11` | Brief unit-label spacing. |
+  | `names_brief_locale_inventory_12` | Brief unit-label spacing. |
+  | `names_brief_locale_inventory_13` | Brief unit-label spacing. |
+  | `names_brief_locale_inventory_14` | Brief unit-label spacing. |
+  | `names_brief_locale_inventory_15` | Brief unit-label spacing. |
+  | `names_brief_locale_inventory_16` | Brief unit-label spacing. |
+  | `names_brief_locale_inventory_17` | Brief unit-label spacing. |
+  | `names_brief_locale_inventory_18` | Brief unit-label spacing. |
+  | `names_brief_locale_inventory_19` | Brief unit-label spacing. |
+  | `names_brief_locale_inventory_20` | Brief unit-label spacing. |
+  | `names_brief_locale_inventory_21` | Brief unit-label spacing. |
+  | `names_brief_locale_inventory_22` | Brief unit-label spacing. |
+  | `names_brief_locale_inventory_23` | Brief unit-label spacing. |
+  | `names_brief_locale_inventory_24` | Brief unit-label spacing. |
+  | `names_brief_locale_inventory_25` | Brief unit-label spacing. |
+  | `names_brief_locale_inventory_26` | Brief unit-label spacing. |
+  | `names_brief_locale_inventory_27` | Brief unit-label spacing. |
+  | `names_brief_locale_inventory_28` | Brief unit-label spacing. |
+  | `names_brief_locale_inventory_29` | Brief unit-label spacing. |
+  | `names_brief_locale_inventory_30` | Brief unit-label spacing. |
+  | `names_brief_locale_inventory_31` | Brief unit-label spacing. |
+  | `names_brief_spacing_arabic` | Brief unit-label spacing. |
+  | `names_brief_spacing_filipino` | Brief unit-label spacing. |
+  | `names_brief_spacing_hausa` | Brief unit-label spacing. |
+  | `names_brief_spacing_irish` | Brief unit-label spacing. |
+  | `names_brief_spacing_kannada` | Brief unit-label spacing. |
+  | `names_brief_spacing_tigrinya` | Brief unit-label spacing. |
+  | `names_brief_spacing_welsh` | Brief unit-label spacing. |
+  | `names_brief_spacing_zulu` | Brief unit-label spacing. |
 - 2026-12-14 `Foundation/URLProtocol`: `canonical_accept_language_fresh_ja_pair`, `canonical_accept_language_fresh_ja_single`, `canonical_accept_language_ja_single`, `canonical_accept_language_long`, `canonical_accept_language_short_ja` and `canonical_accept_language_switch_fr_to_ja` fail on the target. Their goldens depend on probe order in the oracle's shared process (ADR-0227). The target computes the header from the effective preferred languages at each call. See U3 of [the memo](spec/Foundation/URLProtocol.md).
 
 - 2026-12-14 `Foundation/AttributedString` (spec): the nine Markdown initializers of `AttributedString` and the initializers and properties of `AttributedString.MarkdownParsingOptions` are declared with `nashiUnimplemented` bodies; the vendored swift-foundation has no Markdown parser and leaves the presentation-intent, source-position and list-delimiter attributes it would produce out of its build (`docs/spec/Foundation/AttributedString.md`, "Markdown").

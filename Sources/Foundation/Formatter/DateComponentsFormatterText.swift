@@ -144,7 +144,7 @@ internal struct DurationText {
     private func number(_ value: Int, minimumDigits: Int) -> String? {
         let padding = minimumDigits > 1
             ? " integer-width/+\(String(repeating: "0", count: minimumDigits)) group-off" : ""
-        return formatInteger(value, skeleton: "precision-integer" + padding)
+        return formatInteger(value, skeleton: "precision-integer" + (padding.isEmpty ? " group-on-aligned" : padding))
     }
 
     private func spellOutNumbers(in parts: inout [String], amounts: [DurationAmount]) {
@@ -209,10 +209,43 @@ internal struct DurationText {
             defer { swift_uplrules_close(rules) }
             guard status.rawValue <= 0,
                   let plural = read({ swift_uplrules_selectFormatted(rules, result, $0, $1, &$2) }),
-                  let digits = read({ swift_unumf_resultToString(result, $0, $1, &$2) })
+                  let digits = localeInteger(value)
             else { return nil }
             return (digits, plural)
         }
+    }
+
+    // The decimal pattern and symbols come from the same Apple locale data
+    // as the labels. ICU supplies the digits for the selected numbering system.
+    private func localeInteger(_ value: Int) -> String? {
+        let explicit = locale.identifier.split(separator: "@").dropFirst().first?
+            .split(separator: ";").first(where: { $0.hasPrefix("numbers=") })?
+            .dropFirst("numbers=".count)
+        let system = explicit.map(String.init)
+            ?? AppleICULocaleData.localeString(locale: locale.identifier, path: "NumberElements/default")
+            ?? "latn"
+        let base = "NumberElements/\(system)"
+        func resource(_ path: String) -> String? {
+            AppleICULocaleData.regionalNumberString(locale: locale.identifier, path: "\(base)/\(path)")
+        }
+        let pattern = resource("patterns/decimalFormat")
+            ?? AppleICULocaleData.regionalNumberString(locale: locale.identifier, path: "NumberElements/latn/patterns/decimalFormat")
+        let units = Array((pattern ?? "").utf16)
+        var status = U_ZERO_ERROR
+        guard let formatter = swift_unum_open(pattern == nil ? UNUM_DECIMAL : UNUM_PATTERN_DECIMAL, units, Int32(units.count),
+                                              "\(localeBase)@numbers=\(system)", nil, &status) else { return nil }
+        defer { swift_unum_close(formatter) }
+        guard status.rawValue <= 0 else { return nil }
+        if let group = resource("symbols/group") {
+            let symbols = Array(group.utf16)
+            swift_unum_setSymbol(formatter, UNUM_GROUPING_SEPARATOR_SYMBOL, symbols, Int32(symbols.count), &status)
+        }
+        if let minimum = AppleICULocaleData.localeString(locale: locale.identifier, path: "NumberElements/minimumGroupingDigits"),
+           let count = Int32(minimum) {
+            swift_unum_setAttribute(formatter, UNUM_MINIMUM_GROUPING_DIGITS, count)
+        }
+        swift_unum_setAttribute(formatter, UNUM_MAX_FRACTION_DIGITS, 0)
+        return read { swift_unum_formatInt64(formatter, Int64(value), $0, $1, nil, &$2) }
     }
 
     private func formatInteger(_ value: Int, skeleton: String) -> String? {
@@ -265,53 +298,29 @@ internal struct DurationText {
 
     private func join(_ parts: [String], style: DateComponentsFormatter.UnitsStyle,
                       beforeClock: Bool = false) -> String? {
-        // A pair before a clock uses the multi-item list's final separator.
-        let usesFinalSeparator = beforeClock && parts.count == 2
-        let fields = usesFinalSeparator ? ["\u{FFFC}"] + parts : parts
-        let width: UListFormatterWidth
+        let width: String
         switch style {
-        case .abbreviated, .brief: width = ULISTFMT_WIDTH_NARROW
-        case .short: width = ULISTFMT_WIDTH_SHORT
-        default: width = ULISTFMT_WIDTH_WIDE
+        case .abbreviated, .brief: width = "unit-narrow"
+        case .short: width = "unit-short"
+        default: width = "unit"
         }
-        var status = U_ZERO_ERROR
-        guard let formatter = swift_ulistfmt_openForType(locale.identifier, ULISTFMT_TYPE_UNITS, width, &status)
-        else { return nil }
-        defer { swift_ulistfmt_close(formatter) }
-
-        let lengths = fields.map { Int32($0.utf16.count) }
-        var offset = 0
-        let storage = fields.flatMap { $0.utf16 }
-        return storage.withUnsafeBufferPointer { buffer in
-            let pointers: [UnsafePointer<UInt16>?] = lengths.map { length in
-                defer { offset += Int(length) }
-                return buffer.baseAddress?.advanced(by: offset)
-            }
-            if usesFinalSeparator {
-                return formatListSuffix(formatter, pointers: pointers, lengths: lengths)
-            }
-            return read { swift_ulistfmt_format(formatter, pointers, lengths, Int32(fields.count), $0, $1, &$2) }
+        func combine(_ left: String, _ right: String, key: String) -> String? {
+            guard let pattern = AppleICULocaleData.localeString(locale: locale.identifier,
+                path: "listPattern/\(width)/\(key)") else { return nil }
+            return pattern.replacingOccurrences(of: "{0}", with: left)
+                .replacingOccurrences(of: "{1}", with: right)
         }
-    }
-
-    private func formatListSuffix(_ formatter: OpaquePointer, pointers: [UnsafePointer<UInt16>?],
-                                  lengths: [Int32]) -> String? {
-        var status = U_ZERO_ERROR
-        guard let result = swift_ulistfmt_openResult(&status) else { return nil }
-        defer { swift_ulistfmt_closeResult(result) }
-        swift_ulistfmt_formatStringsToResult(formatter, pointers, lengths, Int32(pointers.count), result, &status)
-        guard let value = swift_ulistfmt_resultAsValue(result, &status),
-              let position = swift_ucfpos_open(&status) else { return nil }
-        defer { swift_ucfpos_close(position) }
-        swift_ucfpos_constrainField(position, Int32(UFIELD_CATEGORY_LIST_SPAN.rawValue), 1, &status)
-        guard swift_ufmtval_nextPosition(value, position, &status) != 0 else { return nil }
-        var start: Int32 = 0
-        var limit: Int32 = 0
-        swift_ucfpos_getIndexes(position, &start, &limit, &status)
-        var length: Int32 = 0
-        guard let units = swift_ufmtval_getString(value, &length, &status),
-              status.rawValue <= 0, start >= 0, start <= limit, limit <= length else { return nil }
-        return String(decoding: UnsafeBufferPointer(start: units + Int(start), count: Int(length - start)), as: UTF16.self)
+        guard let first = parts.first else { return "" }
+        if parts.count == 1 { return first }
+        if parts.count == 2 {
+            return combine(first, parts[1], key: beforeClock ? "end" : "2")
+        }
+        guard var result = combine(first, parts[1], key: "start") else { return nil }
+        for index in 2..<parts.count {
+            guard let combined = combine(result, parts[index], key: index == parts.count - 1 ? "end" : "middle") else { return nil }
+            result = combined
+        }
+        return result
     }
 
     private func read(_ fill: (UnsafeMutablePointer<UInt16>?, Int32, inout UErrorCode) -> Int32) -> String? {

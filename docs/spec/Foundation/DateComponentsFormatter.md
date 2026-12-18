@@ -712,6 +712,17 @@ other zero), `components_opposing_moderate` (opposite signs, small magnitudes).
 
 `Sources/Foundation/Formatter/DateComponentsFormatter.swift` applies settings and calendar
 arithmetic. `DateComponentsFormatterText.swift` renders the resulting fields using Apple's
-vendored `unit/` and `rbnf/` data, the toolchain's ICU elsewhere, and the duration formats
-described above. The class has Objective-C name
+vendored `unit/`, `rbnf/` and `locales/` data and the duration formats
+described above. The unit-list pair, start, middle and end patterns come from
+`locales/`, as do the default numbering system and decimal formatting resources.
+The toolchain ICU supplies the number-system digits, plural rules and decimal
+formatting machinery. Regional grouping uses the toolchain when the vendored
+pattern or symbol is inherited without a regional override: the Fulah regional
+`names_short_locale_inventory_*` goldens distinguish this from the inherited
+Fulah nonbreaking space, and `names_short_locale_inventory_29` distinguishes
+the Indian grouping of Konkani from the inherited three-digit pattern. The
+`names_en_US_POSIX_positional` golden records an ungrouped calendar label and
+a grouped clock field for 1234. The `language_list_he_IL_*` goldens record
+the width-specific pair and end patterns, including the hyphen in the full
+three-item list. These patterns are in Apple’s vendored locale data. The class has Objective-C name
 `NSDateComponentsFormatter` as recorded by the TypeIndex probe.
