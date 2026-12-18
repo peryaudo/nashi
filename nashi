@@ -114,7 +114,7 @@ def build_app(args):
                "--security-path", str(manifest_cache / "security")]
     dumped = subprocess.run([*swiftpm, "dump-package"], cwd=package, stdout=subprocess.PIPE)
     if dumped.returncode:
-        return dumped.returncode
+        return 3
     manifest = json.loads(dumped.stdout)
     if manifest["dependencies"]:
         raise ValueError("the app package must have no package dependencies")
@@ -122,7 +122,7 @@ def build_app(args):
     described = subprocess.run([*swiftpm, "describe", "--type", "json"],
                                cwd=package, stdout=subprocess.PIPE)
     if described.returncode:
-        return described.returncode
+        return 3
     description = json.loads(described.stdout)
     targets = description["targets"]
     apps = [target for target in targets if target["type"] == "executable"]
@@ -176,13 +176,22 @@ def build_app(args):
         command = [flags["swiftc"], "-target", flags["triple"], "-module-name", target["c99name"],
                    "-swift-version", language_mode,
                    "-O" if args.configuration == "release" else "-Onone",
-                   *flags["swiftc_flags"]]
+                   "-DSWIFT_PACKAGE", *flags["swiftc_flags"]]
+        if args.configuration == "debug":
+            command.append("-DDEBUG")
+        tools_version = tuple(map(int, manifest["toolsVersion"]["_version"].split(".")))
+        if tools_version >= (5, 9) and declaration.get("packageAccess", True):
+            # SwiftPM uses the root package identity as a C99 identifier.
+            identity = re.sub(r"\W", "_", package.name.lower())
+            if identity[:1].isdigit():
+                identity = "_" + identity
+            command += ["-package-name", identity]
         if not any(source.name == "main.swift" for source in sources):
             command.append("-parse-as-library")
         command += [*map(str, sources), *flags["link_flags"], "-o", str(staged / name)]
         compiled = subprocess.run(command, cwd=package)
         if compiled.returncode:
-            return compiled.returncode
+            return 3
         regular_file(staged / name)
         if not os.access(staged / name, os.X_OK):
             raise ValueError("the compiler did not produce an executable")

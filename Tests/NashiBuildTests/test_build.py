@@ -57,16 +57,63 @@ class BuildTests(unittest.TestCase):
             flags = json.loads((REPOSITORY / ".build/nashi-target/flags.json").read_bytes())
             direct = subprocess.run(
                 [flags["swiftc"], "-target", flags["triple"], "-module-name", "MinimalApp",
-                 "-swift-version", "6", "-Onone", *flags["swiftc_flags"], str(source), *flags["link_flags"],
+                 "-swift-version", "6", "-Onone", "-DSWIFT_PACKAGE", "-DDEBUG",
+                 "-package-name", "minimal_app", *flags["swiftc_flags"], str(source), *flags["link_flags"],
                  "-o", str(Path(scratch) / "direct")],
                 cwd=package, capture_output=True, text=True)
             self.assertNotEqual(direct.returncode, 0)
-            self.assertEqual(failed.returncode, direct.returncode)
+            self.assertEqual(failed.returncode, 3)
             self.assertEqual(failed.stderr, direct.stderr)
             self.assertEqual(failed.stdout, "")
             run = subprocess.run([executable], capture_output=True, text=True)
             self.assertEqual(run.returncode, 0, run.stderr)
             self.assertEqual(run.stdout, "MinimalApp\n")
+
+    def test_manifest_compiler_failure_has_build_status(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-app-") as scratch:
+            package = self.make_package(scratch, MANIFEST + '\n#error("broken manifest")\n')
+            failed = subprocess.run([REPOSITORY / "nashi", "build", package],
+                                    capture_output=True, text=True)
+            self.assertEqual(failed.returncode, 3, failed.stderr)
+            self.assertEqual(failed.stdout, "")
+            self.assertRegex(failed.stderr, r"Package\.swift:\d+:\d+: error: broken manifest")
+
+    def test_swiftpm_compilation_conditions_and_package_access(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-app-") as scratch:
+            package = self.make_package(scratch)
+            source = package / "Sources/MinimalApp/main.swift"
+            source.write_text('''import UIKit
+package func configuration() -> String {
+    #if DEBUG
+    return "debug"
+    #else
+    return "release"
+    #endif
+}
+#if SWIFT_PACKAGE
+print("SwiftPM " + configuration())
+#else
+print("missing SWIFT_PACKAGE")
+#endif
+''')
+            for configuration in ("debug", "release"):
+                with self.subTest(configuration=configuration):
+                    built = subprocess.run([REPOSITORY / "nashi", "build", package,
+                                            "--configuration", configuration, "--json"],
+                                           capture_output=True, text=True)
+                    self.assertEqual(built.returncode, 0, built.stderr)
+                    executable = json.loads(built.stdout)["executable"]
+                    run = subprocess.run([executable], capture_output=True, text=True)
+                    self.assertEqual(run.returncode, 0, run.stderr)
+                    self.assertEqual(run.stdout, f"SwiftPM {configuration}\n")
+
+            (package / "Package.swift").write_text(
+                MANIFEST.replace('name: "MinimalApp")]', 'name: "MinimalApp", packageAccess: false)]'))
+            failed = subprocess.run([REPOSITORY / "nashi", "build", package],
+                                    capture_output=True, text=True)
+            self.assertEqual(failed.returncode, 3, failed.stderr)
+            self.assertEqual(failed.stdout, "")
+            self.assertRegex(failed.stderr, r"main\.swift:\d+:\d+: error: .*package name")
 
     def test_manifest_swift_language_mode(self):
         cases = (
