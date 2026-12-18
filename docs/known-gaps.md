@@ -421,6 +421,17 @@ Public probes whose golden the toolchain's Foundation does not match on Linux (F
 
 ## Foundation/ProcessInfo
 
+- `Foundation/ProcessInfo/compile_isDeviceCertified` and
+  `Foundation/ProcessInfo/compile_hasPerformanceProfile` wait for Metal's
+  `NSDeviceCertification` and `NSProcessPerformanceProfile`, respectively. The method signatures
+  require these types from Metal, a module absent from the target. The methods remain undeclared
+  until it supplies them. `Foundation/ProcessInfo/compile_async_PowerStateDidChangeMessage` and
+  `Foundation/ProcessInfo/compile_async_ThermalStateDidChangeMessage` wait for
+  `NotificationCenter.AsyncMessage` from `Foundation/NotificationCenter`. The message types and
+  their other documented members and conformances belong to `Foundation/ProcessInfo`. These
+  four public compile probes await their oracle results and remain unskipped under ADR-0203 (2).
+  See the [ProcessInfo memo](spec/Foundation/ProcessInfo.md#compile-probes-awaiting-oracle-results-and-target-declarations).
+
 `Foundation/ProcessInfo/a5_expiring_entry_order` varies because it compares the
 caller's return from `performExpiringActivity` with entry into its block, which
 runs asynchronously on iOS. There is no synchronization that orders those two

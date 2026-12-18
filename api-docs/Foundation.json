@@ -59463,7 +59463,7 @@
       "url": "https://developer.apple.com/documentation/foundation/processinfo",
       "area": "Foundation/ProcessInfo",
       "compileProbe": "Foundation/ProcessInfo/compile_class_ProcessInfo",
-      "membersTranscribed": false
+      "membersTranscribed": true
     },
     {
       "name": "NSBackgroundActivityScheduler",
@@ -134251,6 +134251,224 @@
       "url": "https://developer.apple.com/documentation/foundation/nsmutableorderedset/filter(using:)",
       "area": "Foundation/NSPredicate",
       "compileProbe": "Foundation/NSPredicate/compile_NSMutableOrderedSet_filter"
+    },
+    {
+      "name": "ProcessInfo.isDeviceCertified(for:)",
+      "kind": "method",
+      "declaration": "func isDeviceCertified(for performanceTier: NSDeviceCertification) -> Bool",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/isdevicecertified(for:)",
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_isDeviceCertified"
+    },
+    {
+      "name": "ProcessInfo.hasPerformanceProfile(_:)",
+      "kind": "method",
+      "declaration": "func hasPerformanceProfile(_ performanceProfile: NSProcessPerformanceProfile) -> Bool",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/hasperformanceprofile(_:)",
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_hasPerformanceProfile"
+    },
+    {
+      "name": "ProcessInfo.PowerStateDidChangeMessage",
+      "kind": "struct",
+      "declaration": "struct PowerStateDidChangeMessage",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/powerstatedidchangemessage",
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_type_PowerStateDidChangeMessage",
+      "membersTranscribed": true
+    },
+    {
+      "name": "ProcessInfo.PowerStateDidChangeMessage.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/powerstatedidchangemessage/init()",
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_PowerStateDidChangeMessage_init"
+    },
+    {
+      "name": "ProcessInfo.PowerStateDidChangeMessage:NotificationCenter.AsyncMessage",
+      "kind": "conformance",
+      "declaration": "extension ProcessInfo.PowerStateDidChangeMessage : NotificationCenter.AsyncMessage",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/powerstatedidchangemessage",
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_async_PowerStateDidChangeMessage"
+    },
+    {
+      "name": "ProcessInfo.PowerStateDidChangeMessage:Sendable",
+      "kind": "conformance",
+      "declaration": "extension ProcessInfo.PowerStateDidChangeMessage : Sendable",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/powerstatedidchangemessage",
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_sendable_PowerStateDidChangeMessage"
+    },
+    {
+      "name": "ProcessInfo.PowerStateDidChangeMessage:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension ProcessInfo.PowerStateDidChangeMessage : SendableMetatype",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/powerstatedidchangemessage",
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_sendable_PowerStateDidChangeMessage"
+    },
+    {
+      "name": "ProcessInfo.ThermalStateDidChangeMessage",
+      "kind": "struct",
+      "declaration": "struct ThermalStateDidChangeMessage",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/thermalstatedidchangemessage",
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_type_ThermalStateDidChangeMessage",
+      "membersTranscribed": true
+    },
+    {
+      "name": "ProcessInfo.ThermalStateDidChangeMessage.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/thermalstatedidchangemessage/init()",
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_ThermalStateDidChangeMessage_init"
+    },
+    {
+      "name": "ProcessInfo.ThermalStateDidChangeMessage:NotificationCenter.AsyncMessage",
+      "kind": "conformance",
+      "declaration": "extension ProcessInfo.ThermalStateDidChangeMessage : NotificationCenter.AsyncMessage",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/thermalstatedidchangemessage",
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_async_ThermalStateDidChangeMessage"
+    },
+    {
+      "name": "ProcessInfo.ThermalStateDidChangeMessage:Sendable",
+      "kind": "conformance",
+      "declaration": "extension ProcessInfo.ThermalStateDidChangeMessage : Sendable",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/thermalstatedidchangemessage",
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_sendable_ThermalStateDidChangeMessage"
+    },
+    {
+      "name": "ProcessInfo.ThermalStateDidChangeMessage:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension ProcessInfo.ThermalStateDidChangeMessage : SendableMetatype",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/thermalstatedidchangemessage",
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_sendable_ThermalStateDidChangeMessage"
     }
   ]
 }
