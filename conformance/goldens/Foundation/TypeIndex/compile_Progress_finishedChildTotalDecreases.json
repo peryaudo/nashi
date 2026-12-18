@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/TypeIndex/compile_Progress_finishedChildTotalDecreases",
+  "records": [
+    {
+      "key": "before_total",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "before_completed",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "before_fraction",
+      "kind": "value",
+      "value": 0.5
+    },
+    {
+      "key": "before_isIndeterminate",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "after_total",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "after_completed",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "after_fraction",
+      "kind": "value",
+      "value": 0.5
+    },
+    {
+      "key": "after_isIndeterminate",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "child_total",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "child_completed",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "child_fraction",
+      "kind": "value",
+      "value": 1.333333
+    },
+    {
+      "key": "child_isIndeterminate",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e0a1ec0eaf60602ffdd219c5d83351837fcebe29ca67faa4186cdec02895831b"
+}

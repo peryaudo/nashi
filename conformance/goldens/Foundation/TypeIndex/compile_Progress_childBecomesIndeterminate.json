@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/TypeIndex/compile_Progress_childBecomesIndeterminate",
+  "records": [
+    {
+      "key": "before_total",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "before_completed",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "before_fraction",
+      "kind": "value",
+      "value": 0.3
+    },
+    {
+      "key": "before_isIndeterminate",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "after_total",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "after_completed",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "after_fraction",
+      "kind": "value",
+      "value": 0.1
+    },
+    {
+      "key": "after_isIndeterminate",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "child_total",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "child_completed",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "child_fraction",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "child_isIndeterminate",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "70fbd95283617827e6ea868840a808e41d12d6ee87942aafec7f223755088af0"
+}

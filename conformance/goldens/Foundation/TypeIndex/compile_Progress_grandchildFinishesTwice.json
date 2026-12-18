@@ -1,0 +1,188 @@
+{
+  "probe": "Foundation/TypeIndex/compile_Progress_grandchildFinishesTwice",
+  "records": [
+    {
+      "key": "first_parent_total",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "first_parent_completed",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "first_parent_fraction",
+      "kind": "value",
+      "value": 0.5
+    },
+    {
+      "key": "first_parent_isIndeterminate",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "first_middle_total",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "first_middle_completed",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "first_middle_fraction",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "first_middle_isIndeterminate",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "first_grandchild_total",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "first_grandchild_completed",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "first_grandchild_fraction",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "first_grandchild_isIndeterminate",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "reduced_parent_total",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "reduced_parent_completed",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "reduced_parent_fraction",
+      "kind": "value",
+      "value": 0.3
+    },
+    {
+      "key": "reduced_parent_isIndeterminate",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "reduced_middle_total",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "reduced_middle_completed",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "reduced_middle_fraction",
+      "kind": "value",
+      "value": 0.5
+    },
+    {
+      "key": "reduced_middle_isIndeterminate",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "reduced_grandchild_total",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "reduced_grandchild_completed",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "reduced_grandchild_fraction",
+      "kind": "value",
+      "value": 0.5
+    },
+    {
+      "key": "reduced_grandchild_isIndeterminate",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "second_parent_total",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "second_parent_completed",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "second_parent_fraction",
+      "kind": "value",
+      "value": 0.5
+    },
+    {
+      "key": "second_parent_isIndeterminate",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "second_middle_total",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "second_middle_completed",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "second_middle_fraction",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "second_middle_isIndeterminate",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "second_grandchild_total",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "second_grandchild_completed",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "second_grandchild_fraction",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "second_grandchild_isIndeterminate",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7ec5fe5ebd306bb6b7748f9bc4e4b50da09f35fe167b60b3eb39d5a3a1b33467"
+}

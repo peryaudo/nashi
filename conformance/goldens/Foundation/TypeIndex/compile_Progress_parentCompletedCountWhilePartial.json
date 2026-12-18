@@ -1,0 +1,88 @@
+{
+  "probe": "Foundation/TypeIndex/compile_Progress_parentCompletedCountWhilePartial",
+  "records": [
+    {
+      "key": "before_total",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "before_completed",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "before_fraction",
+      "kind": "value",
+      "value": 0.3
+    },
+    {
+      "key": "before_isIndeterminate",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "after_total",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "after_completed",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "after_fraction",
+      "kind": "value",
+      "value": 0.4
+    },
+    {
+      "key": "after_isIndeterminate",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "child_total",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "child_completed",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "child_fraction",
+      "kind": "value",
+      "value": 0.5
+    },
+    {
+      "key": "child_isIndeterminate",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "afterChildChange_total",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "afterChildChange_completed",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "afterChildChange_fraction",
+      "kind": "value",
+      "value": 0.6
+    },
+    {
+      "key": "afterChildChange_isIndeterminate",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e76bfaae03de704c7ffa674b9970531baa95144cb810f9d0b2694987eb9de769"
+}

@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/TypeIndex/surplus_credit_revisited",
+  "records": [
+    {
+      "key": "before_total",
+      "kind": "value",
+      "value": 20
+    },
+    {
+      "key": "before_completed",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "before_fraction",
+      "kind": "value",
+      "value": 0.4
+    },
+    {
+      "key": "before_isIndeterminate",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "after_total",
+      "kind": "value",
+      "value": 20
+    },
+    {
+      "key": "after_completed",
+      "kind": "value",
+      "value": 14
+    },
+    {
+      "key": "after_fraction",
+      "kind": "value",
+      "value": 0.4
+    },
+    {
+      "key": "after_isIndeterminate",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "child_total",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "child_completed",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "child_fraction",
+      "kind": "value",
+      "value": 1.4
+    },
+    {
+      "key": "child_isIndeterminate",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1b7d4c05dd324b524d6802b0a549011f0876a7b6c38013000e6ac59eee78f37b"
+}

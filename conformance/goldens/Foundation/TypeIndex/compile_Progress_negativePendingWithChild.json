@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/TypeIndex/compile_Progress_negativePendingWithChild",
+  "records": [
+    {
+      "key": "partial_total",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "partial_completed",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "partial_fraction",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "partial_isIndeterminate",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "finished_total",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "finished_completed",
+      "kind": "value",
+      "value": -3
+    },
+    {
+      "key": "finished_fraction",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "finished_isIndeterminate",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "child_total",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "child_completed",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "child_fraction",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "child_isIndeterminate",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d7464f8c80fce88a29a65156971a8fc8d65e5f9406286da7099650f616afed41"
+}

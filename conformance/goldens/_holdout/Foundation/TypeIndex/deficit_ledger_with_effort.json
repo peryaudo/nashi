@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/TypeIndex/deficit_ledger_with_effort",
+  "records": [
+    {
+      "key": "parent_total",
+      "kind": "value",
+      "value": 20
+    },
+    {
+      "key": "parent_completed",
+      "kind": "value",
+      "value": -3
+    },
+    {
+      "key": "parent_fraction",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "parent_isIndeterminate",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "child_total",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "child_completed",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "child_fraction",
+      "kind": "value",
+      "value": 0.25
+    },
+    {
+      "key": "child_isIndeterminate",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "53e4b7820051151c7856e0570a8f22bab81069bd27806047f4ddda780d008623"
+}

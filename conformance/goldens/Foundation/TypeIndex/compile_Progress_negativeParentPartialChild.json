@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/TypeIndex/compile_Progress_negativeParentPartialChild",
+  "records": [
+    {
+      "key": "parent_total",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "parent_completed",
+      "kind": "value",
+      "value": -2
+    },
+    {
+      "key": "parent_fraction",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "parent_isIndeterminate",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "child_total",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "child_completed",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "child_fraction",
+      "kind": "value",
+      "value": 0.5
+    },
+    {
+      "key": "child_isIndeterminate",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "764994c3e803fef41fecb61e43255b4930e2daf61782f16279d87a3b106eb5f3"
+}

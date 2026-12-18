@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/TypeIndex/compile_Progress_negativePendingWithoutChild",
+  "records": [
+    {
+      "key": "parent_total",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "parent_completed",
+      "kind": "value",
+      "value": -3
+    },
+    {
+      "key": "parent_fraction",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "parent_isIndeterminate",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a092f767b6c9f1bfb7aeab3ed1901554fec15338a22e1ab0472d994490be2e24"
+}

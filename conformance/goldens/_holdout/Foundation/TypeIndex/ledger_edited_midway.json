@@ -1,0 +1,88 @@
+{
+  "probe": "Foundation/TypeIndex/ledger_edited_midway",
+  "records": [
+    {
+      "key": "before_total",
+      "kind": "value",
+      "value": 24
+    },
+    {
+      "key": "before_completed",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "before_fraction",
+      "kind": "value",
+      "value": 0.25
+    },
+    {
+      "key": "before_isIndeterminate",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "after_total",
+      "kind": "value",
+      "value": 24
+    },
+    {
+      "key": "after_completed",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "after_fraction",
+      "kind": "value",
+      "value": 0.375
+    },
+    {
+      "key": "after_isIndeterminate",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "child_total",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "child_completed",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "child_fraction",
+      "kind": "value",
+      "value": 0.5
+    },
+    {
+      "key": "child_isIndeterminate",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "afterChildChange_total",
+      "kind": "value",
+      "value": 24
+    },
+    {
+      "key": "afterChildChange_completed",
+      "kind": "value",
+      "value": 13
+    },
+    {
+      "key": "afterChildChange_fraction",
+      "kind": "value",
+      "value": 0.541667
+    },
+    {
+      "key": "afterChildChange_isIndeterminate",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aadfd3132799f31c5afe8d8c226a9bbafd1365401998bc85e4227b7c561f45ef"
+}
