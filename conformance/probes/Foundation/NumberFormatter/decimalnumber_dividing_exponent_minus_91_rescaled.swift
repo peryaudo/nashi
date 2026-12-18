@@ -2,9 +2,9 @@
 import Foundation
 import ProbeKit
 
-func probe_Foundation_NumberFormatter_decimalnumber_dividing_tiny_exponent_minus_91(_ r: Recorder) {
+func probe_Foundation_NumberFormatter_decimalnumber_dividing_exponent_minus_91_rescaled(_ r: Recorder) {
     let lhs = NSDecimalNumber(mantissa: 1, exponent: -91, isNegative: false)
-    let rhs = NSDecimalNumber(mantissa: 1, exponent: 0, isNegative: false)
+    let rhs = NSDecimalNumber(mantissa: 1, exponent: -1, isNegative: false)
     let before = [lhs.stringValue, lhs.decimalValue.description, rhs.stringValue, rhs.decimalValue.description]
     let result = lhs.dividing(by: rhs)
     r.record("resultString", result.stringValue)

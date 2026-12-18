@@ -1583,6 +1583,22 @@ left at the process's standing settings throughout.
   operands, stopping before the call),
   `decimalnumber_product_exponent_sum_127` (1e126 times 10), and
   `decimalnumber_product_exponent_127_double` (1e127 times 2).
+- Oracle request 001797637672458-8a9d2e09 ended the process with
+  NSDecimalNumberUnderflowException for dividing(by:) on NSDecimalNumber
+  receivers of mantissa 1 and exponents -100 and -91, with an
+  NSDecimalNumber argument of 1. Division of 1e-90 by 1 returned
+  normally. For powers of ten divided by one, the observed boundary is
+  between exponents -91 and -90. Keeping operands in the fuzzer's
+  ordinary bounded literal domain avoids these cases. No general
+  underflow precondition for arbitrary operands is established.
+  The discarded `decimalnumber_dividing_tiny_exponent_minus_100` and
+  `decimalnumber_dividing_tiny_exponent_minus_91` are bounded by the
+  returning `decimalnumber_dividing_tiny_exponent_minus_90`,
+  `decimalnumber_dividing_exponent_minus_100_prepared` and
+  `decimalnumber_dividing_exponent_minus_91_prepared` (record the exact
+  operands before the calls), and the corresponding `_rescaled`
+  probes which retain each receiver but use divisors 1e-10 and 0.1
+  respectively, giving a mathematical quotient of 1e-90.
 
 The three exponent boundary goldens now record the prepared operands
 (1e127 and 1e38) in `decimalnumber_product_exponent_sum_prepared`,
@@ -1613,7 +1629,9 @@ returns the computed result. Overflow and division by zero stop the process as
 observed above. The NaN preparation probe establishes "NaN" as the string and
 decimal representation of notANumber.
 
-### Rounding and division boundary observations pending oracle
+### Rounding and division boundary observations
+
+Source: oracle request 001797637672458-8a9d2e09.
 
 - The rounding mode used by the default reference-type arithmetic when
   discarded digits distinguish modes. The four
@@ -1624,13 +1642,16 @@ decimal representation of notANumber.
   signs distinguish directed rounding. Each records the two result
   representations and operand preservation under the standing default
   arithmetic behavior. The 38-digit coefficients are parsed as Decimal
-  with the POSIX locale and bridged to NSDecimalNumber.
-- A direct dividing(by:) call that produces a Decimal underflow status.
-  Nashi stops the process on that status, consistent with the
-  NSDecimalNumberUnderflowException observed in KVC.md for the small-decimal
-  average. The three `decimalnumber_dividing_tiny_exponent_minus_*` probes
-  divide 1e-100, 1e-91 and 1e-90 by 1, each isolated, to distinguish the
-  reference-method exponent boundary. They record the same representations
-  and operand preservation when the call returns.
+  with the POSIX locale and bridged to NSDecimalNumber. In all four
+  goldens, the result in both representations equals the original
+  receiver, preserving both operands. The halfway increment is lost
+  even for the odd coefficient and for both signs. These cases establish
+  the treatment of the increment at these magnitudes; they do not by
+  themselves establish the general rounding mode for other coefficients
+  or discarded fractions.
+- Dividing 1e-90 by 1 returns 1e-90 in both representations and preserves
+  both operands. The two smaller receiver cases ended the process, as
+  recorded above. The preparation and rescaled-division probes await
+  oracle results.
 
-All seven cases are outside the fuzzer's generated operand domain.
+These cases are outside the fuzzer's generated operand domain.
