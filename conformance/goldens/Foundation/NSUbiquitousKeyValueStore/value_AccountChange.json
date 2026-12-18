@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUbiquitousKeyValueStore/value_AccountChange",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f8f2cfae6af8e750cbb2ab8318a55ddaf1cb9d5d7b83e27714a972fb16462ac1"
+}

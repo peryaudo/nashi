@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSUbiquitousKeyValueStore/notification_payload_ServerChange",
+  "records": [
+    {
+      "key": "reason",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["first", "second"]
+    },
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "NSUbiquitousKeyValueStoreDidChangeExternallyNotification"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7a5cf495951b866d4eeba0dfd063a8a5ffe733afeaaead645a6d224341914f20"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSUbiquitousKeyValueStore/valid_string",
+  "records": [
+    {
+      "key": "present",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "previous",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "replacement",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "364845454c19509a6ac0be9d41201277124c67488bb583ef41e7776f7c4b483b"
+}

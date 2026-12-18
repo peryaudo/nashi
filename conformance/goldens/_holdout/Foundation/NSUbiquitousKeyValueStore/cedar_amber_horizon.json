@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSUbiquitousKeyValueStore/cedar_amber_horizon",
+  "records": [
+    {
+      "key": "immediate",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "synchronized",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "later",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fc87989e6b7c5a0b92e8538fec1ac6e5f69f8695c91c202d25b790631e58f177"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSUbiquitousKeyValueStore/orchard_moonlit_trail",
+  "records": [
+    {
+      "key": "immediate",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "synchronized",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "later",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4d3156ab639ba0e3bd27d830e725155eb5bde1a87f50786a4e6aff693fee2be4"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSUbiquitousKeyValueStore/double_round_trip",
+  "records": [
+    {
+      "key": "immediate",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "synchronized",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "later",
+      "kind": "value",
+      "value": "0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d382d40497ea8934d4cfccfd85dff72ec2602418713d4948ff0d5ec32bc8c011"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUbiquitousKeyValueStore/sandy_coastal_rook",
+  "records": [
+    {
+      "key": "remaining",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0e697f743edfd840550fb9ac01aaaa54b954ddf661556e4476bc268e9e7f464c"
+}

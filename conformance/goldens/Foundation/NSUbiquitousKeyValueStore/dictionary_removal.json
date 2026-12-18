@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUbiquitousKeyValueStore/dictionary_removal",
+  "records": [
+    {
+      "key": "removed",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0c4d78a34563ab481898fc9b1e1765a441e2b01b4ab5968cc21566edd4087694"
+}

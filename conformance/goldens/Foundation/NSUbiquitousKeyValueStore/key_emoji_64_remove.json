@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUbiquitousKeyValueStore/key_emoji_64_remove",
+  "records": [
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eae3e9ee1acff0f59e1cb3381255f2b01b6eee2df8021fd33f54e8799b15c003"
+}

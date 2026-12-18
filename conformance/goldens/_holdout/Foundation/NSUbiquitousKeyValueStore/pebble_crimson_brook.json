@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSUbiquitousKeyValueStore/pebble_crimson_brook",
+  "records": [
+    {
+      "key": "immediate",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "synchronized",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "later",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3b6c6b27b5be11d705e947737126a8dcb0e7605ed4c78c67686226c13beaefaa"
+}

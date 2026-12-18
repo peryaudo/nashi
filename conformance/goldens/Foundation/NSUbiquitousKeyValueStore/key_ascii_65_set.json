@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUbiquitousKeyValueStore/key_ascii_65_set",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aecfcf8764d2477a1eaa42c30eaf32f21462880269b78ed3514bda2da75c2e80"
+}

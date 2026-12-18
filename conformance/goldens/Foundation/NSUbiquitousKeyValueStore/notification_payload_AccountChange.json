@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSUbiquitousKeyValueStore/notification_payload_AccountChange",
+  "records": [
+    {
+      "key": "reason",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["first", "second"]
+    },
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "NSUbiquitousKeyValueStoreDidChangeExternallyNotification"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f9628d4665c5ddb451daafb9c9868155b6666638daed3b2cd7df96792cee6a59"
+}

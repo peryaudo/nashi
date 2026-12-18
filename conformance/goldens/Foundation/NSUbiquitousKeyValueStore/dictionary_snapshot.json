@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSUbiquitousKeyValueStore/dictionary_snapshot",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "removed",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d2883258c36c617f7252855f2f880a6fa1948587decde49df9a535b49f5f2c0b"
+}

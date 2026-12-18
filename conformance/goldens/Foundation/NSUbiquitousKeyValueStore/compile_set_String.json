@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUbiquitousKeyValueStore/compile_set_String",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d2bfbca0fd7de30d6d3e7686c3878cf2ae0ceb9d1e3f960d99e089d1acd249cd"
+}

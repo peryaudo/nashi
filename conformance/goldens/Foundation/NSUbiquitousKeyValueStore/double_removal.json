@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUbiquitousKeyValueStore/double_removal",
+  "records": [
+    {
+      "key": "removed",
+      "kind": "value",
+      "value": "0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c6635033543e215128a2efd82959f1bcb7a97856c73e4d3eaeb9718eee40b0ac"
+}

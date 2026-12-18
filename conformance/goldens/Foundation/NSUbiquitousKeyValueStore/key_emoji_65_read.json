@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUbiquitousKeyValueStore/key_emoji_65_read",
+  "records": [
+    {
+      "key": "present",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8e572d506d7e4c20228347d9cd2ee2df8b732b1a5aa2b070ff06fa9f40c87384"
+}

@@ -1,0 +1,98 @@
+{
+  "probe": "Foundation/NSUbiquitousKeyValueStore/object_number_types",
+  "records": [
+    {
+      "key": "object0",
+      "kind": "value",
+      "value": {
+        "boolean": "nil",
+        "encoding": "nil",
+        "value": "nil"
+      }
+    },
+    {
+      "key": "dictionary0",
+      "kind": "value",
+      "value": {
+        "boolean": "nil",
+        "encoding": "nil",
+        "value": "nil"
+      }
+    },
+    {
+      "key": "object1",
+      "kind": "value",
+      "value": {
+        "boolean": "nil",
+        "encoding": "nil",
+        "value": "nil"
+      }
+    },
+    {
+      "key": "dictionary1",
+      "kind": "value",
+      "value": {
+        "boolean": "nil",
+        "encoding": "nil",
+        "value": "nil"
+      }
+    },
+    {
+      "key": "object2",
+      "kind": "value",
+      "value": {
+        "boolean": "nil",
+        "encoding": "nil",
+        "value": "nil"
+      }
+    },
+    {
+      "key": "dictionary2",
+      "kind": "value",
+      "value": {
+        "boolean": "nil",
+        "encoding": "nil",
+        "value": "nil"
+      }
+    },
+    {
+      "key": "object3",
+      "kind": "value",
+      "value": {
+        "boolean": "nil",
+        "encoding": "nil",
+        "value": "nil"
+      }
+    },
+    {
+      "key": "dictionary3",
+      "kind": "value",
+      "value": {
+        "boolean": "nil",
+        "encoding": "nil",
+        "value": "nil"
+      }
+    },
+    {
+      "key": "object4",
+      "kind": "value",
+      "value": {
+        "boolean": "nil",
+        "encoding": "nil",
+        "value": "nil"
+      }
+    },
+    {
+      "key": "dictionary4",
+      "kind": "value",
+      "value": {
+        "boolean": "nil",
+        "encoding": "nil",
+        "value": "nil"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fb33664d92f79a5118f802cdf7ba6617827b3c54ac8b03592ed2725924e2cb4d"
+}

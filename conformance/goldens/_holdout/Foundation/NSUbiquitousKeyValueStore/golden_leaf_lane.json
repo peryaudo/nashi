@@ -1,0 +1,73 @@
+{
+  "probe": "Foundation/NSUbiquitousKeyValueStore/golden_leaf_lane",
+  "records": [
+    {
+      "key": "0",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "2",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "3",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "4",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "5",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "6",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "7",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "8",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "9",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "10",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "11",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "12",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f73ad34c5af110c8edad9cd047e7abfb3d2d9ec064def3d675e4bb94ceccadb3"
+}

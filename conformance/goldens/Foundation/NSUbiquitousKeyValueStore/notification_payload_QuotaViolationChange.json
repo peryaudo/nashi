@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSUbiquitousKeyValueStore/notification_payload_QuotaViolationChange",
+  "records": [
+    {
+      "key": "reason",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["first", "second"]
+    },
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "NSUbiquitousKeyValueStoreDidChangeExternallyNotification"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f04ec561dc4ec61d2df4f85faaadf5b57da376191b1ac8859cce47694d3db33b"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSUbiquitousKeyValueStore/blossom_summer_isle",
+  "records": [
+    {
+      "key": "object",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "dictionary",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a2c6fcfc8cbd658718b598f3702fb2c30755220b544b600d3c32b92757e2591a"
+}

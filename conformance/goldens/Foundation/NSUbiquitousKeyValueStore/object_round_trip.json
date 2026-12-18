@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSUbiquitousKeyValueStore/object_round_trip",
+  "records": [
+    {
+      "key": "immediate",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "synchronized",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "later",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "09bcac60a5bb32fe829721fe436e32bf0148e286d14d8fa2a96b0ec699c59af0"
+}

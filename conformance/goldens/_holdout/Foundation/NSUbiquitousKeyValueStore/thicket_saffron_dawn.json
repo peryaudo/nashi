@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSUbiquitousKeyValueStore/thicket_saffron_dawn",
+  "records": [
+    {
+      "key": "immediate",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "synchronized",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "later",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0fd899abea3ef3f639d2314d0265b71334e8e9a5d07ca26c9b93d99a5619c620"
+}

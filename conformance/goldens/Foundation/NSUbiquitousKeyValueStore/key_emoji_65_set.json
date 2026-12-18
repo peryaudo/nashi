@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUbiquitousKeyValueStore/key_emoji_65_set",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4cc3697c21ef11fed81e2f47a51ccf09f84493bfee095308d9565db78ec5cc91"
+}

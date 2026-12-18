@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUbiquitousKeyValueStore/cobalt_wheat_plain",
+  "records": [
+    {
+      "key": "posts",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2314ce10ff846e8f190c6b32b4f7f04d6bfa7e69d49729b64ff97bc614dc9c40"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUbiquitousKeyValueStore/gentle_rain_slope",
+  "records": [
+    {
+      "key": "contents",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6f214523f273f5b9da42d9857707e31b43282e281e31acdd6646ea0e1d3af80c"
+}

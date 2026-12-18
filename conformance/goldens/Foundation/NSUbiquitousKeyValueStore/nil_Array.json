@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUbiquitousKeyValueStore/nil_Array",
+  "records": [
+    {
+      "key": "remaining",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "96adcb95472b29d4f85391e84bd17e3eafeb3303a9388f3654279ced099500cd"
+}

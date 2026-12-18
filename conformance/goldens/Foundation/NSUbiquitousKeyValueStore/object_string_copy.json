@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUbiquitousKeyValueStore/object_string_copy",
+  "records": [
+    {
+      "key": "contents",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "72de14daa43fe83ec8ce5b1ea0908996e4546b0affbcd7e9cb0fe0180378778a"
+}

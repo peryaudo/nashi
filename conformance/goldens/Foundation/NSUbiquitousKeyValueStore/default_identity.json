@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSUbiquitousKeyValueStore/default_identity",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "class",
+      "kind": "value",
+      "value": "NSUbiquitousKeyValueStore"
+    },
+    {
+      "key": "shared",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f823328c1c0c9d6cb03a8b24bce0e2171cd912a5d3fb43169214f5c172d76a0b"
+}

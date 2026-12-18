@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSUbiquitousKeyValueStore/marble_spring_lake",
+  "records": [
+    {
+      "key": "throughDefaults",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "throughStore",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "26b80e98722e8acc02426797b048aeb83285fb57a58b3e06ba1e071b441f622f"
+}

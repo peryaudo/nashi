@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUbiquitousKeyValueStore/key_ascii_65_read",
+  "records": [
+    {
+      "key": "present",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "75faeda9cc0ea658cde9c86812ba4b7901e2812b85dd6567afae76e37eac3529"
+}

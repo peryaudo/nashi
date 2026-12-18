@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUbiquitousKeyValueStore/key_accent_64_remove",
+  "records": [
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dca3f54d4769d3c55cfdc4862dc4ca909f69e3e5a7a6b1d1be14d73379b63a5b"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSUbiquitousKeyValueStore/harbor_silver_orbit",
+  "records": [
+    {
+      "key": "immediate",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "synchronized",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "later",
+      "kind": "value",
+      "value": "0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dfddc29049adff56352253d673c03c4c82b6fad0a4f2ae838714c268a62f5916"
+}

@@ -1,0 +1,83 @@
+{
+  "probe": "Foundation/NSUbiquitousKeyValueStore/double_conversion",
+  "records": [
+    {
+      "key": "0",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "2",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "3",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "4",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "5",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "6",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "7",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "8",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "9",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "10",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "11",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "12",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "13",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "14",
+      "kind": "value",
+      "value": "0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1371b299f31ee19705a2f6360e832251747d7916b87da84c06eeab01ed258dce"
+}

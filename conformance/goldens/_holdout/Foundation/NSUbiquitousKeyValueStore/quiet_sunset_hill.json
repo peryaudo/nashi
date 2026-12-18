@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUbiquitousKeyValueStore/quiet_sunset_hill",
+  "records": [
+    {
+      "key": "remaining",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2e05d95c6b81952d6dc535502f0b27f94bf84ace8b4481588e4327439d1d7c97"
+}

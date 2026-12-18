@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUbiquitousKeyValueStore/notification_name",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "NSUbiquitousKeyValueStoreDidChangeExternallyNotification"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2ab992236080f774f68d9a7ce66b720366029d75684f1c752dbaa289e45ef411"
+}

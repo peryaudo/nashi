@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSUbiquitousKeyValueStore/quota_combined",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "sync",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "laterFirst",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "laterSecond",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "posts",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3342a32251b87d4a51b95a4d351d2ff800d7d82bac6ec359df7996562c6ec0c5"
+}

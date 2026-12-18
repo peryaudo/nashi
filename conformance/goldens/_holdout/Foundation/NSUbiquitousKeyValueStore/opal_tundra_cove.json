@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSUbiquitousKeyValueStore/opal_tundra_cove",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "sync",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "laterFirst",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "laterSecond",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "posts",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "169041d39c5e45fa13bc476da75bef5a055092f244550926e90fea597ba8fad2"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSUbiquitousKeyValueStore/object_date_precision",
+  "records": [
+    {
+      "key": "object",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "dictionary",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1252003a4f86675bc938b1de1993547d6639af81a6c9bd2aa61f990328e5bc30"
+}

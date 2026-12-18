@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUbiquitousKeyValueStore/value_QuotaViolationChange",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "01f15f0ab60afcef7c1c12da90b19a472fae1bd3ba2f1b7086673f7253bb072d"
+}

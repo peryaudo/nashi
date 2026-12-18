@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUbiquitousKeyValueStore/key_ascii_64_remove",
+  "records": [
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "86028e9ff480e679fe6fae7a8b2f18d5f089d9ef84b65bfea3923bd05e8a4997"
+}

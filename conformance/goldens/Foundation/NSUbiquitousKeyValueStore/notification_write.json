@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUbiquitousKeyValueStore/notification_write",
+  "records": [
+    {
+      "key": "posts",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9440bfecf4856a2031ad3d6e7729b009018c8e0a7dcb053f0b81bd3ebbe3ed41"
+}

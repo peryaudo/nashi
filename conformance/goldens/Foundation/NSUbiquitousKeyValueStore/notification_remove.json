@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUbiquitousKeyValueStore/notification_remove",
+  "records": [
+    {
+      "key": "posts",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "56135b9f1f46bf3348e8385b2bf73891055add010f49c41505ea66bc49c2a3bc"
+}

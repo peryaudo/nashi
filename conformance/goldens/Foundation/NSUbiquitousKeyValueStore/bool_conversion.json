@@ -1,0 +1,123 @@
+{
+  "probe": "Foundation/NSUbiquitousKeyValueStore/bool_conversion",
+  "records": [
+    {
+      "key": "0",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "2",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "3",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "4",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "5",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "6",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "7",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "8",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "9",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "10",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "11",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "12",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "13",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "14",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "15",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "16",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "17",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "18",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "19",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "20",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "21",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "22",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "899530710716ec52eff30b1f7824ab74ffee8078f150a093aea4066ea2b207f5"
+}

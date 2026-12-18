@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUbiquitousKeyValueStore/bool_removal",
+  "records": [
+    {
+      "key": "removed",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "49133266abb0b497a72fd20226910f850b523d82bf081a1842dda70132088e7c"
+}

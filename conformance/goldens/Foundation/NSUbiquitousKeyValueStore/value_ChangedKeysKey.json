@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUbiquitousKeyValueStore/value_ChangedKeysKey",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "NSUbiquitousKeyValueStoreChangedKeysKey"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a1f05d81d814ac95961bf7691b140e1ddf6b28188d5b48442974fb60126828c7"
+}

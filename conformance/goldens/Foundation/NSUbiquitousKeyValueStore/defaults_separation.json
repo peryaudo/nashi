@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSUbiquitousKeyValueStore/defaults_separation",
+  "records": [
+    {
+      "key": "throughDefaults",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "throughStore",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7c7aaa8bd78adaa6c92117dddc740e4ed91a7b24698afe808300a5fe3ffa83bb"
+}

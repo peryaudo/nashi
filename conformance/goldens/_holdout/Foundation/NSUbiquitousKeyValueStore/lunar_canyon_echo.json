@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSUbiquitousKeyValueStore/lunar_canyon_echo",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "alpha",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "beta",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "removed",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "14e5382fb646719ebd297422d61bc411aebad51daad93a79ecfc20fd8e1e0d00"
+}

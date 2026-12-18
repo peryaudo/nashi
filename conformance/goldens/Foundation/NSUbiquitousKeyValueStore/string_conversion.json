@@ -1,0 +1,73 @@
+{
+  "probe": "Foundation/NSUbiquitousKeyValueStore/string_conversion",
+  "records": [
+    {
+      "key": "0",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "2",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "3",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "4",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "5",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "6",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "7",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "8",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "9",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "10",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "11",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "12",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "37a8f4bf22637693853a65414df086c4681082f7aae1c14fe215e609d93e5997"
+}

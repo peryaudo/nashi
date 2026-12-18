@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSUbiquitousKeyValueStore/longLong_round_trip",
+  "records": [
+    {
+      "key": "immediate",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "synchronized",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "later",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "53865aa1fa5652ad5cfa169a3b6f9a4b1bf5a20ee004725fd3279e1ac13a9483"
+}

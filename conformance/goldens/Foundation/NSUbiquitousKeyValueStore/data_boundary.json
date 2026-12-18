@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUbiquitousKeyValueStore/data_boundary",
+  "records": [
+    {
+      "key": "boundary",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2284209f53e86ff2b333df40dccaaef518da58713e9d82ebd2eeeee1242c187f"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSUbiquitousKeyValueStore/object_nested",
+  "records": [
+    {
+      "key": "object",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "dictionary",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1533264e8a147fe0e067d254d8a8f049139da5d616cc4c4fb1093cea59aee42a"
+}

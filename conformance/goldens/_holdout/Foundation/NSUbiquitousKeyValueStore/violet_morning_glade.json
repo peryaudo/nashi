@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUbiquitousKeyValueStore/violet_morning_glade",
+  "records": [
+    {
+      "key": "remaining",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "083fcba2427ec88cdf8f352e013d9af8ad9e91f4d249f7f7c182f6eceb7718cc"
+}

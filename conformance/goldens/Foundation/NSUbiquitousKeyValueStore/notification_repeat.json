@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUbiquitousKeyValueStore/notification_repeat",
+  "records": [
+    {
+      "key": "posts",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9fb6f3c4ac02698436dd6842059bb3473ba1508719ae6c87c4b7b80ae3e62579"
+}

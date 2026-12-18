@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUbiquitousKeyValueStore/bool_missing",
+  "records": [
+    {
+      "key": "missing",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "55248fe3c4c871e02b09231d615bacd75cf0793f65eb236211627e312c90b202"
+}

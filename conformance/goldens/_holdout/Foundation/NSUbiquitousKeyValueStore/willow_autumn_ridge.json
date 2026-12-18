@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSUbiquitousKeyValueStore/willow_autumn_ridge",
+  "records": [
+    {
+      "key": "immediate",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "synchronized",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "later",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "514f5581f6c7bcb83842a2b2243382f80649b94a9987fbdae4de6b0d00b405cf"
+}

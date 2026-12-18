@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUbiquitousKeyValueStore/key_accent_65_set",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e068d5f46e1fd91f579ef74e55a7d5cea7d9aa9d2b19d17568191963dc21b8b5"
+}

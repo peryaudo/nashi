@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUbiquitousKeyValueStore/dictionary_wrong_kind",
+  "records": [
+    {
+      "key": "converted",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "10cf700649327a7529c3d9d38a3f2b77c76a95849badc3f7f17c64c0cee3a7dd"
+}

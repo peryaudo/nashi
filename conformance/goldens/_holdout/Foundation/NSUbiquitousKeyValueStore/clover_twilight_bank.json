@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSUbiquitousKeyValueStore/clover_twilight_bank",
+  "records": [
+    {
+      "key": "clean",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "written",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "repeated",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "removed",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "13319da3e9ddd3404f8a57f79fee0bf4eec0dd87267fdaf39083e99a246e4f85"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSUbiquitousKeyValueStore/synchronize_states",
+  "records": [
+    {
+      "key": "clean",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "written",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "repeated",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "removed",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9074907b6008e74923653b3aea3cf5452105a1960e55af13457e7deef4896487"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUbiquitousKeyValueStore/longLong_removal",
+  "records": [
+    {
+      "key": "removed",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e746241ee68da3ab2c0684f7616e7d5472d7fe41ced8035b02574f4472f733f0"
+}

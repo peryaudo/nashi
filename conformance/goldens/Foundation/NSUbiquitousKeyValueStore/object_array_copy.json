@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSUbiquitousKeyValueStore/object_array_copy",
+  "records": [
+    {
+      "key": "contents",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "mutable",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2ca60d345851adf645fd4b2871bcc1f9ce1e2784b285bc258169a80269e34aab"
+}

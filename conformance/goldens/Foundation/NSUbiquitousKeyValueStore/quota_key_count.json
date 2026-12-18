@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSUbiquitousKeyValueStore/quota_key_count",
+  "records": [
+    {
+      "key": "first1024",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "last",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sync",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "laterLast",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "posts",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "167d5e5ed8b0b2997809c31f0235403abb004e03b090fce4bdab51ca80f014d6"
+}

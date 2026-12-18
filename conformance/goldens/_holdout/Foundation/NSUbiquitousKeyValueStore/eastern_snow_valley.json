@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSUbiquitousKeyValueStore/eastern_snow_valley",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fromDefault",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "fromOther",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "adf1d1bce2797314211be90aba09915381e68d06273a4b2dbe21df34dac8dc77"
+}

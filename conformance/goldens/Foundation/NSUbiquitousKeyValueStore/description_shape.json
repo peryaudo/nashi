@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUbiquitousKeyValueStore/description_shape",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "<NSUbiquitousKeyValueStore: <address>>"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a1494d599c668cd170d40a2c8de65772f2b82a2bf16079dcdc330de02b3e6edb"
+}

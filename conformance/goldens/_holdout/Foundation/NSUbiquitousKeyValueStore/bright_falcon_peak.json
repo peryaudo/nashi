@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSUbiquitousKeyValueStore/bright_falcon_peak",
+  "records": [
+    {
+      "key": "contents",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "mutable",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "59e764ef966b857c7c586517d1fa6e36a0626c16a130b72626396f0a6416949b"
+}

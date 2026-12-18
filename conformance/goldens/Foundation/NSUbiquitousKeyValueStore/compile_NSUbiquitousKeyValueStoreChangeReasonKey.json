@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUbiquitousKeyValueStore/compile_NSUbiquitousKeyValueStoreChangeReasonKey",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "394d139c7e9eb8cd4cfc1fc90d33bf464072c788127d2e9f654be2417702b86c"
+}

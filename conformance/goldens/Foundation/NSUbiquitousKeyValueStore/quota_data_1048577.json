@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSUbiquitousKeyValueStore/quota_data_1048577",
+  "records": [
+    {
+      "key": "immediate",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "sync",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "later",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "posts",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "81fd5b834bd411d08d2c017ce1a71fa08f4db3958309e0d6bcbf225e1d25e2bb"
+}

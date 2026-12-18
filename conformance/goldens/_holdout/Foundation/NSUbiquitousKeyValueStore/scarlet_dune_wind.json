@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSUbiquitousKeyValueStore/scarlet_dune_wind",
+  "records": [
+    {
+      "key": "object",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "dictionary",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4189372df9aae2a1f886f397705b71668928c431ea4688d1be77dfdf83cc542f"
+}

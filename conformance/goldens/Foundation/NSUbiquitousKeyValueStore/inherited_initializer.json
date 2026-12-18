@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSUbiquitousKeyValueStore/inherited_initializer",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fromDefault",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "fromOther",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3f126ad19db5ebcfce81dcca90a7efc4bc3400c236a0de4d23f1e3d5017f9e1c"
+}

@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/NSUbiquitousKeyValueStore/midnight_fern_grove",
+  "records": [
+    {
+      "key": "0",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "2",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "3",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "4",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "5",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "6",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3f0958c95551ebf7a4fd2d3a023efe775bff64a8e08e75b3eb09ea414289b1f3"
+}

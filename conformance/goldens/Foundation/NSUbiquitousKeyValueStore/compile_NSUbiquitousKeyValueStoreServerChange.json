@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUbiquitousKeyValueStore/compile_NSUbiquitousKeyValueStoreServerChange",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8f9140fa1720ebb2a381bf711bb9a2a37546fd356487b16d1032c8126fb6c0d3"
+}

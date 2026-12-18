@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSUbiquitousKeyValueStore/lantern_copper_meadow",
+  "records": [
+    {
+      "key": "immediate",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "synchronized",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "later",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7b7e0c00febe33b1f9fcb86e7d402068a109b6a9d569ecc266f628243d10d893"
+}

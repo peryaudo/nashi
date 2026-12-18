@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUbiquitousKeyValueStore/double_boundary",
+  "records": [
+    {
+      "key": "boundary",
+      "kind": "value",
+      "value": "0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b0028d3ba56cd276bdf8e604c424bfad6a577a3d60615357f1f63b00260d0767"
+}

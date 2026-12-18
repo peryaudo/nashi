@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSUbiquitousKeyValueStore/object_empty_data",
+  "records": [
+    {
+      "key": "object",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "dictionary",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9883f51b3ccd9c847ea6d002347f3aa16c16670f837d79ab4d130581238ffb11"
+}
