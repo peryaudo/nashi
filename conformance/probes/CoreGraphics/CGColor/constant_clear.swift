@@ -1,11 +1,12 @@
 // SPDX-License-Identifier: Apache-2.0
+// The iOS compiler rejects CGColor.clear; use explicit gray and alpha values.
 import CoreGraphics
 import Foundation
 import ProbeKit
 
 func probe_CoreGraphics_CGColor_constant_clear(_ r: Recorder) {
-    let color: CGColor? = CGColor.clear
-    let other = CGColor.clear
+    let color: CGColor? = CGColor(gray: 0, alpha: 0)
+    let other = CGColor(gray: 0, alpha: 0)
     r.record("identical", color === other)
     r.record("genericEqual", color == CGColor(gray: 0, alpha: 0))
     r.record("gammaEqual", color == CGColor(genericGrayGamma2_2Gray: 0, alpha: 0))

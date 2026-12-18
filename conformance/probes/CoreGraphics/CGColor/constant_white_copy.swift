@@ -1,10 +1,11 @@
 // SPDX-License-Identifier: Apache-2.0
+// The iOS compiler rejects CGColor.white; use explicit gray and alpha values.
 import CoreGraphics
 import Foundation
 import ProbeKit
 
 func probe_CoreGraphics_CGColor_constant_white_copy(_ r: Recorder) {
-    let original = CGColor.white
+    let original = CGColor(gray: 1, alpha: 1)
     let copied = original.copy(alpha: 0.4)
     r.record("spaceEqual", copied?.colorSpace == original.colorSpace)
     r.record("components", copied?.components?.map { Double($0) })

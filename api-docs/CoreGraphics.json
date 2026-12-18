@@ -3604,8 +3604,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgcolor/black",
-      "area": "CoreGraphics/CGColor",
-      "compileProbe": "CoreGraphics/CGColor/compile_CGColor_black"
+      "area": "CoreGraphics/CGColor"
     },
     {
       "name": "CGColor.white",
@@ -3622,8 +3621,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgcolor/white",
-      "area": "CoreGraphics/CGColor",
-      "compileProbe": "CoreGraphics/CGColor/compile_CGColor_white"
+      "area": "CoreGraphics/CGColor"
     },
     {
       "name": "CGColor.clear",
@@ -3640,8 +3638,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgcolor/clear",
-      "area": "CoreGraphics/CGColor",
-      "compileProbe": "CoreGraphics/CGColor/compile_CGColor_clear"
+      "area": "CoreGraphics/CGColor"
     },
     {
       "name": "CGColorSpace",

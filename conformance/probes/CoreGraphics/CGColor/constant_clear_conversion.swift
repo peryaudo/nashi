@@ -1,10 +1,11 @@
 // SPDX-License-Identifier: Apache-2.0
+// The iOS compiler rejects CGColor.clear; use explicit gray and alpha values.
 import CoreGraphics
 import Foundation
 import ProbeKit
 
 func probe_CoreGraphics_CGColor_constant_clear_conversion(_ r: Recorder) {
-    let original = CGColor.clear
+    let original = CGColor(gray: 0, alpha: 0)
     let destination = CGColorSpace(name: CGColorSpace.sRGB)!
     let converted = original.converted(to: destination, intent: .defaultIntent, options: nil)
     r.record("present", converted != nil)

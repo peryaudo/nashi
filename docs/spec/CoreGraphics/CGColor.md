@@ -2,8 +2,9 @@
 # CoreGraphics/CGColor
 
 Spec memo for `CGColor` and `CGColorSpace` as far as solid colors need them (PROMPT.md §7.6 step 2).
-Statements are own-words summaries of the cited page. The oracle has not run for this area: what
-the pages leave open is listed under "Unspecified" and nothing below is an oracle answer.
+Statements in the documented behavior section are own-words summaries of the cited pages.
+What the pages leave open is listed under "Unspecified". See "Oracle status" for compiler
+observations and repairs.
 
 ## Sources
 
@@ -48,8 +49,9 @@ How the entries were transcribed:
 - Pages that name platforms without a version give an empty `availability`, which
   `tools/api-coverage` counts as current.
 - `black`, `white` and `clear` carry the versions of their Swift pages, which name macOS 10.9 and no
-  other platform [Const], so iOS is `null`. They still name compile probes, because the Objective-C
-  pages of the same constants say iOS 14.0 [ConstC] (U1).
+  other platform [Const], so iOS is `null`. The Objective-C pages of the same constants say iOS 14.0 [ConstC].
+  The oracle compiler rejected all three Swift members (U1), so their entries have
+  no compile-probe links and the target must omit the three declarations.
 - `==`, `hash(into:)`, `hashValue` and `rawValue` have no member page; they carry `requirementOf` and
   cite the protocol's page. The raw type `Int32` is that of the documented `init(rawValue:)` [M], [I].
 - The pages write the name constants as `class let`, which Swift source cannot spell in a class;
@@ -201,16 +203,26 @@ the end of the caller's memory [CSC], so its result means nothing.
 
 ## Oracle status
 
-No golden of this area exists yet.
+The first oracle request rejected the public references to `CGColor.black`,
+`CGColor.white` and `CGColor.clear` with `type 'CGColor' has no member` diagnostics.
+This answers U1: those three Swift properties are unavailable on iOS. U24 cannot
+observe them on iOS. The API list retains the macOS-only entries without compile
+probe links. The twelve rejected sources have been repaired in place to record
+explicit black, white and transparent values through the documented component
+initializers, including equality, copy and conversion. The three former constant
+compile probes now observe the corresponding device RGB component values. These
+observations do not establish any behavior of the unavailable properties. The
+repaired sources still need an oracle run.
 
-## Probe coverage awaiting oracle
+## Probe coverage
 
-The 76 compile probes reference the declarations and conformances in the API list.
+The 73 linked compile probes reference the iOS declarations and conformances in the API list.
 The behavioral probes cover the following groups, with component and alpha bits
 written as hexadecimal strings alongside their numerical values:
 
-- U1–U5: isolated constant references, separate reflected type names, Sendable
-  captures, all enumerated raw values and round trips, and invalid raw values.
+- U1–U5: the first oracle run rejected the isolated constant references; the
+  separate reflected type names, Sendable captures, enumerated raw values and
+  round trips, and invalid raw values have goldens.
 - U6–U11: all six space descriptors, name constants and string bridges, candidate
   literal names, invalid and device-reported names, initializer space comparisons,
   same-name and cross-space equality, identity and equal-hash checks.
@@ -224,12 +236,12 @@ written as hexadecimal strings alongside their numerical values:
   near-zero samples of the transfer curves, the five intents at varying alpha
   on representative RGB and gray conversions, and both generic initializers
   converted to sRGB.
-- U24: each constant's values, repeated access, equality, alpha copy and conversion
-  in separate public probes, conditional on the declarations compiling on iOS.
+- U24: the unavailable properties cannot be probed on iOS. Repaired public
+  probes observe explicitly constructed black, white and transparent values,
+  equality, alpha copy and conversion.
 
 The holdout repeats public behaviors with other inputs for component creation,
 range handling, copies and alpha changes, color and space equality, invalid name
 and raw-value lookup, conversion between spaces, extended-range round trips,
 rounding, rendering intent and conversion from the generic initializers. The
-compile probes and reflected-name checks are public. No oracle observation has
-been made yet.
+compile probes and reflected-name checks are public.
