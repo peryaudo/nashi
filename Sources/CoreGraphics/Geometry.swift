@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 
 // The geometry types of Core Graphics (docs/spec/CoreGraphics/Geometry.md).
-import NashiRuntime
 
 @frozen
 public struct CGPoint: Sendable, BitwiseCopyable {
@@ -370,12 +369,10 @@ public struct CGRect: Sendable, BitwiseCopyable {
             slice.size.height = distance
             remainder.origin.y += distance
             remainder.size.height -= distance
-        case .maxYEdge:
+        default:
             slice.origin.y = maxY - distance
             slice.size.height = distance
             remainder.size.height -= distance
-        default:
-            nashiUnimplemented("CGRect.divided(atDistance:from:)")
         }
         return (slice, remainder)
     }

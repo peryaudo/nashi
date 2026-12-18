@@ -271,21 +271,26 @@ bit-encoding probe sources.
   for rectangles, extra elements ignored, and typeMismatch for keyed objects.
   Missing elements and null give valueNotFound.
 
-## Follow-up probes awaiting oracle answers
+## Follow-up oracle answers
 
-- U25: separate custom Encoder and Decoder probes for CGPoint, CGSize, CGVector and CGRect
-  record container selection, generic type names, primitive overloads and nested coding calls.
-  The decoder supplies distinct fractional values in order and records the returned components.
-  This distinguishes a generic CGFloat argument from a primitive Double argument or a recursive
-  single-value container call, and records the order of the rectangle's nested values.
-- U7, U9 and U11–U19: public probes use one positive-infinite origin coordinate at a time and
-  nonzero stored sizes. They record derived dimensions and coordinates, standardized and integral
-  results, offset, inset, union and intersection in both operand orders, intersection and
-  containment predicates, and division from each edge. Rectangle components are recorded by bits
-  so preservation of the original noncanonical null representation is observable.
-- U19: the public raw-value initializer admits 4, 5 and UInt32.max according to the existing
-  `rect_edge_raw_invalid` golden. New public probes separately divide a finite rectangle using
-  each of these values and record both returned rectangles when the initializer succeeds.
-
-These follow-up probes were type-checked against the target declarations. The next oracle run
-must establish their observed behavior.
+- U25: `cgpoint_custom_encode`, `cgpoint_custom_decode`, `cgsize_custom_encode`,
+  `cgsize_custom_decode`, `cgvector_custom_encode` and `cgvector_custom_decode`
+  confirm that each component is passed as a generic CGFloat to the unkeyed container.
+  CGFloat in turn uses a single-value container with a primitive Double. The rectangle
+  probes `cgrect_custom_encode` and `cgrect_custom_decode` confirm generic CGPoint
+  followed by CGSize, with the same nested component calls. The existing coding
+  implementation follows these sequences.
+- U7, U9 and U11–U19: the `rect_null_like_x_derived` and
+  `rect_null_like_y_derived` probes retain the nonzero dimensions and compute
+  coordinates from the stored origin and sizes. The corresponding standardized,
+  intersection and divide probes return canonical null. The integral, offset and
+  inset probes preserve the original noncanonical null components. The union probes
+  return the ordinary rectangle unchanged in either operand order; union with
+  canonical null on the right returns canonical null. The containment probes
+  reject points and ordinary rectangles in the null-like receiver, and accept
+  null-like arguments in the tested rectangles; the intersects probes return
+  false for the tested pairs.
+- U19: `rect_divide_unrecognized_0`, `rect_divide_unrecognized_1` and
+  `rect_divide_unrecognized_2` record division using raw edge values 4, 5 and
+  UInt32.max. Each produces the same maximum-y slice and remainder as division
+  from the maximum-y edge at the tested distance.
