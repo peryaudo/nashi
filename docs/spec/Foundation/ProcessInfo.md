@@ -58,8 +58,8 @@ notification names), or by the inputs of the probe.
 - Device and performance queries: .../processinfo/isdevicecertified(for:),
   .../processinfo/hasperformanceprofile(_:)
 - Typed notifications: .../processinfo/powerstatedidchangemessage,
-  .../processinfo/powerstatedidchangemessage/init(), .../processinfo/thermalstatedidchangemessage,
-  .../processinfo/thermalstatedidchangemessage/init(), .../notificationcenter/asyncmessage
+  .../processinfo/thermalstatedidchangemessage, .../notificationcenter/asyncmessage.
+  The initializer pages are linked from the corresponding entries in `api-docs/Foundation.json`.
 
 (`...` stands for `https://developer.apple.com/documentation/foundation`.) The pinned target is
 iOS 26.2; availability below is what the pages state.
@@ -79,11 +79,9 @@ its `majorVersion`, `minorVersion` and `patchVersion`, as the Objective-C varian
 structure's pages declares them. Their compile probes are those of the Swift spelling, the same
 type.
 
-The class entry carries the area `Foundation/ProcessInfo` along with its 102 member and
-related entries and names the compile probe `Foundation/ProcessInfo/compile_class_ProcessInfo`,
-whose oracle golden records `compiled: true`. The current documented members have entries
-and compile probes (ADR-0186), including the ten compile probes described below whose oracle
-goldens all record `compiled: true`.
+All 103 entries belong to `Foundation/ProcessInfo`. The class cites
+`Foundation/ProcessInfo/compile_class_ProcessInfo` (oracle: `compiled: true`), and its
+documented members have been transcribed with compile probes as required by ADR-0186.
 
 Seven members are macOS only; their entries say iOS lacks them (`availability.iOS` null):
 `userName`, `fullUserName`, `disableSuddenTermination()`, `enableSuddenTermination()`,
@@ -97,7 +95,8 @@ reverse: every platform but macOS.
 activities and their options from 7.0 (`userInteractive`, `trackingEnabled` and
 `animationTrackingEnabled` from 16.0), `performExpiringActivity` from 8.2, `isLowPowerModeEnabled`
 and its notification from 9.0, the thermal state, its enumeration and notification from 11.0.
-The device and performance queries are from iOS 18.0 and the typed messages from 26.0.
+The device certification and performance profile APIs require iOS 18.0; the message APIs
+require iOS 26.0.
 
 ### What Nashi declares
 
@@ -105,27 +104,25 @@ The target re-exports the vendored ProcessInfo and OperatingSystemVersion. The f
 inherits from NSObject, retains a shared process agent, and exposes the live environment and
 original command-line arguments. The latter has mutable version components as documented.
 The Foundation extension supplies the iOS flags, thermal and power properties, notifications
-and activity APIs, including the deprecated operating system queries (O5). It also declares the
-two payload-free message structures with public initializers and Sendable conformances.
+and activity APIs, including the deprecated operating system queries (O5). The two message
+structures expose public constructors and conform to `Sendable`.
 
 ### Compile probes and target dependencies
 
-The documented signatures of `isDeviceCertified(for:)` and `hasPerformanceProfile(_:)`
-take `NSDeviceCertification` and `NSProcessPerformanceProfile`, respectively, and both return
-`Bool`. `compile_isDeviceCertified` and `compile_hasPerformanceProfile` type-check these methods
-with their full argument labels and function types. The parameter types belong to Metal, a
-module absent from the target, so these compile probes wait for that module (see the known gaps).
+`isDeviceCertified(for:)` accepts `NSDeviceCertification`; `hasPerformanceProfile(_:)` accepts
+`NSProcessPerformanceProfile`. Each returns `Bool`. Their arguments require Metal, which the
+target lacks. See the known gaps.
 
-Both nested message structures have a documented `init()` and conform to
-`NotificationCenter.AsyncMessage`, `Sendable` and `SendableMetatype`. Separate compile probes
-check the type, initializer, Sendable conformances, and AsyncMessage conformance with `ProcessInfo`
-as its subject for each structure. The AsyncMessage probes wait for the protocol in the
-NotificationCenter area, which lacks the typed message API. The structures, their initializers
-and the Sendable conformances are declared in this area; the conformance to the missing
-protocol waits for its owning area. The oracle goldens for `compile_type_*`, `compile_*_init`,
-`compile_sendable_*` and `compile_async_*` for the two message types, and for the two device
-and performance query probes, record compilation success. These compile probes invoke no
-process-state query or notification operation.
+Each message structure has a public no-argument constructor and conforms to
+`NotificationCenter.AsyncMessage`, `Sendable` and `SendableMetatype`. Both AsyncMessage
+conformances require the protocol declaration from the NotificationCenter area. The remaining
+declarations are present. The following oracle goldens record `compiled: true`:
+`compile_type_PowerStateDidChangeMessage`, `compile_PowerStateDidChangeMessage_init`,
+`compile_sendable_PowerStateDidChangeMessage`, `compile_async_PowerStateDidChangeMessage`,
+`compile_type_ThermalStateDidChangeMessage`, `compile_ThermalStateDidChangeMessage_init`,
+`compile_sendable_ThermalStateDidChangeMessage`, `compile_async_ThermalStateDidChangeMessage`,
+`compile_isDeviceCertified` and `compile_hasPerformanceProfile`. The probes verify signatures
+and protocol requirements without calling the APIs.
 
 The operating system constants that `operatingSystem()` answers with
 (https://developer.apple.com/documentation/foundation/1552984-anonymous) are outside this class.
@@ -185,9 +182,9 @@ The operating system constants that `operatingSystem()` answers with
 - `systemUptime` is the time the system has been awake since it last restarted. Its page asks an
   app to declare a reason for its use in a privacy manifest; this changes nothing at run time
   that a probe could see.
-- `isDeviceCertified(for:)` reports whether the device qualifies for the requested performance
-  tier. `hasPerformanceProfile(_:)` reports whether the system is using the requested profile.
-  A workload may cause throttling when the sustained profile is inactive.
+- `isDeviceCertified(for:)` checks the device against a performance certification.
+  `hasPerformanceProfile(_:)` checks for an active performance profile. Work may be throttled
+  without the sustained performance profile.
 
 ### Thermal state and Low Power Mode
 
@@ -197,11 +194,11 @@ The operating system constants that `operatingSystem()` answers with
   object; an observer receives it only after it has read `thermalState` once.
 - `isLowPowerModeEnabled` tells whether Low Power Mode is on; `NSProcessInfoPowerStateDidChange`
   is posted when it changes, with the agent as its object.
-- `PowerStateDidChangeMessage` and `ThermalStateDidChangeMessage` are typed asynchronous messages
-  with the process agent as subject. Each bridges its corresponding untyped notification in both
-  directions. The power message prompts the observer to read `isLowPowerModeEnabled` for the
-  current state; observing the thermal message requires reading `thermalState` first.
-  Their message identifiers are members of `NotificationCenter.MessageIdentifier`.
+- `PowerStateDidChangeMessage` and `ThermalStateDidChangeMessage` are asynchronous messages for
+  the process agent. Conversion works from each corresponding notification to the message and
+  vice versa. Recipients read `isLowPowerModeEnabled` for the current power state, and must read
+  `thermalState` before observing thermal changes. `NotificationCenter.MessageIdentifier` supplies
+  their identifiers.
 
 ### Activities
 
