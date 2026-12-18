@@ -39,7 +39,8 @@ other place names a role's model. The session starts in the root checkout, as ev
                                     works for branches changing agent-run or the Codex hook.
 
 Prints one line: the answer as JSON (the object the schema asks for, or a JSON string). Exit 0 with
-an answer, 1 without one (the reason on stderr), 2 for a bad command line, 75 after a batch of
+an answer, 1 without one (the reason on stderr), 2 for a bad command line, 65 for an oversized
+task, 75 after a batch of
 limit waits (harness/agent-step.md, version 1). A step stopped by a usage
 limit or an overloaded service waits and is tried again with the same model, never another one.
 If a session answers while its commands are still running, the step waits and resumes that session
@@ -102,6 +103,10 @@ try:
 except ValueError:
     sys.exit("agent-run: NASHI_AGENT_STEP_CAP_S must be an integer from 1 to 21600")
 MAX_CONTINUATIONS = 3
+# Budget for each task before harness instructions are added (agent-step.md v1).
+TASK_LIMIT_BYTES = 64 * 1024
+
+
 def codex_writable_roots():
     # In a linked checkout .git is a pointer file. Codex's writable roots must be directories.
     git_dir = worktree_git(Path(ROOT), time.monotonic() + 10,
@@ -1242,6 +1247,18 @@ def main():
             task, fresh_task = pair
         except (ValueError, RecursionError):
             parser.error("--task-pair expects two nonblank JSON strings on stdin")
+    # Check both possible prompts before starting even a resumed worker. A lost
+    # session can require the fresh task in this same invocation.
+    for prompt in (task, fresh_task):
+        try:
+            length = len(prompt.encode("utf-8"))
+        except UnicodeEncodeError:
+            parser.error("task must be valid UTF-8")
+        if length > TASK_LIMIT_BYTES:
+            item = os.environ.get("NASHI_ITEM", "(none)")
+            print(f"agent-run: {role} item {item} task length {length} bytes exceeds limit "
+                  f"{TASK_LIMIT_BYTES} bytes", file=sys.stderr)
+            return os.EX_DATAERR
     reason = "not run"
     session_mode = {}
     if worker:

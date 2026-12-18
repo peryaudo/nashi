@@ -421,7 +421,15 @@ class Driver:
             payload = self.common.compact([task, fresh_task]) if fresh_task is not None else task
             code, out, err = self.session(argv, payload, env)
             refusal = None
-            if code == os.EX_TEMPFAIL:
+            if code == os.EX_DATAERR:
+                # agent-step.md v1: this refusal contains only metadata, even
+                # when the task contains protected findings.
+                reason = err.decode(errors="replace").strip()
+                prefix = f"agent-run: {role} item {self.item} task length "
+                if not re.fullmatch(re.escape(prefix) + r"[0-9]+ bytes exceeds limit [0-9]+ bytes", reason):
+                    reason = f"agent-run: invalid task length refusal for {role} item {self.item}"
+                outcome = "no answer: " + reason
+            elif code == os.EX_TEMPFAIL:
                 outcome = "waited on a limit"
             elif code:
                 why = "" if owned is not None or sealed or private_task else err.decode(errors="replace").strip().split("\n")[-1]
@@ -454,6 +462,8 @@ class Driver:
             self.log(f"agent {role} end {elapsed(start)}s {outcome}")
             if before is not None:
                 self.check_protected(before)
+            if code == os.EX_DATAERR:
+                raise HarnessDefect(reason)
             if code == os.EX_TEMPFAIL:
                 continue
             if guarded and not code and isinstance(answer, dict) and (

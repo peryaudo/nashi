@@ -87,6 +87,9 @@ with open(os.path.join(root, ".git", "agent-calls.jsonl"), "a+") as f:
     f.write(json.dumps({"role": role, "phase": phase, "task": task, "argv": sys.argv[1:], "nashi_item": os.environ.get("NASHI_ITEM"), "mode": mode, "handoff": handoff, "delta": delta}) + "\n")
 if turn < len(how.get("turns", [])):
     how = how["turns"][turn]
+if "oversized" in how:
+    print(f"agent-run: {role} item {os.environ['NASHI_ITEM']} task length {how['oversized']} bytes exceeds limit 65536 bytes", file=sys.stderr)
+    sys.exit(os.EX_DATAERR)
 if how.get("fail"):
     sys.stderr.write("stand-in: %s fails\n" % role)
     sys.exit(how["fail"])
@@ -1045,6 +1048,13 @@ class RunFlowTest(Scratch):
         self.assertEqual(json.loads(calls[2]["task"].splitlines()[1]), ["repair needed"])
         self.assert_retry(*calls[3:5], "exit 4: stand-in: implementer fails")
         self.assert_retry(*calls[5:], "findings[0].file must be a string")
+
+    def test_oversized_task_ends_the_step_without_retry(self):
+        self.scenario({"implementer": {"oversized": 65537}})
+        result = self.flow("fix", ARGS)
+        self.assertEqual((result["status"], result["reason"]),
+                         ("stuck", f"agent-run: implementer item {ITEM} task length 65537 bytes exceeds limit 65536 bytes"))
+        self.assertEqual([call["role"] for call in self.calls()], ["implementer"])
 
     def test_two_missing_answers_after_probe_repair_stop_before_review(self):
         self.scenario({"implementer": {"turns": [{"probeFindings": ["repair needed"]},
@@ -9146,6 +9156,55 @@ else:
                 self.assertIn("--task-pair expects two nonblank JSON strings", result.stderr)
                 self.assertFalse(Path(self.root, "worker").exists())
                 self.assertFalse(Path(self.root, "steps.jsonl").exists())
+
+    def test_task_length_boundary_for_both_worker_harnesses(self):
+        root = Path(self.root)
+        git(self.root, "commit", "--allow-empty", "-qm", "initial")
+        git(self.root, "worktree", "add", "--detach", ".worktrees/Foundation_Demo")
+        fake = """#!/usr/bin/env python3
+import json, sys
+from pathlib import Path
+Path("started").touch()
+sys.stdin.read()
+if "-o" in sys.argv:
+    Path(sys.argv[sys.argv.index("-o") + 1]).write_text("done")
+else:
+    print(json.dumps({"result": "done"}))
+"""
+        env = {"PATH": self.root + os.pathsep + os.environ["PATH"],
+               "NASHI_ITEM": ITEM, "NASHI_CODEX_SANDBOX": "off"}
+        for program, role in (("claude", "reviewer"), ("codex", "implementer")):
+            write(root / program, fake, 0o755)
+            for length in (65535, 65536, 65537):
+                with self.subTest(program=program, length=length):
+                    marker = root / "started"
+                    marker.unlink(missing_ok=True)
+                    # Include a multibyte character to check the byte budget.
+                    task = "é" + "x" * (length - 2)
+                    result = self.run_it(role, stdin=task, env=env)
+                    if length <= 65536:
+                        self.assertEqual(result.returncode, 0, result.stderr)
+                        self.assertEqual(json.loads(result.stdout), "done")
+                        self.assertTrue(marker.exists())
+                    else:
+                        self.assertEqual((result.returncode, result.stdout, result.stderr),
+                                         (os.EX_DATAERR, "", f"agent-run: {role} item {ITEM} task length {length} bytes exceeds limit 65536 bytes\n"))
+                        self.assertFalse(marker.exists())
+
+    def test_task_pair_checks_both_decoded_tasks_before_start(self):
+        root = Path(self.root)
+        write(root / "codex", "#!/bin/sh\ntouch started\nexit 1\n", 0o755)
+        env = {"PATH": self.root + os.pathsep + os.environ["PATH"], "NASHI_ITEM": ITEM}
+        (root / "worker").write_text("saved-session\n")
+        for pair in (("x" * 65537, "fresh"), ("next", "x" * 65537)):
+            with self.subTest(oversized=pair.index("x" * 65537)):
+                result = self.run_it("implementer", "--session-file", "worker", "--task-pair",
+                                     stdin=json.dumps(pair), env=env)
+                self.assertEqual((result.returncode, result.stdout, result.stderr),
+                                 (os.EX_DATAERR, "", f"agent-run: implementer item {ITEM} task length 65537 bytes exceeds limit 65536 bytes\n"))
+                self.assertFalse((root / "started").exists())
+                self.assertFalse((root / "steps.jsonl").exists())
+                self.assertEqual((root / "worker").read_text(), "saved-session\n")
 
     def test_worker_session_file_requires_a_regular_file_inside_the_run(self):
         root = Path(self.root)

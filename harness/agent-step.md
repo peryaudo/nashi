@@ -58,6 +58,14 @@ bad arguments. Exit 143 reports a stopped session. Exit 75 means every session i
 a usage limit or service overload and the runner has already waited.
 The driver repeats the same invocation and task on 75.
 
+Each task is limited to 65,536 UTF-8 bytes before adding the harness's
+instructions, leaving context space for instructions, tools and answers in
+both Claude and Codex. With a task pair, the limit applies independently
+to both decoded strings, including the possible fallback task. A longer
+task is refused before launching a session. Exit 65 (`EX_DATAERR`) carries
+one stderr line `agent-run: <role> item <item> task length <length> bytes exceeds limit <limit> bytes`.
+The driver ends the step with that reason without retrying the task.
+
 For a missing or invalid answer the driver retries that step,
 adding a sentence identifying the failure just before the
 final `ITEM:` line.
