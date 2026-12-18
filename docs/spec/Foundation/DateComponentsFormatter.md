@@ -632,6 +632,20 @@ The overrides leave the unit labels unchanged. For positional clock output the
 leading field uses the same grouping as the positional single field, and the
 remaining fields are padded to two digits in the selected system.
 
+### Minimum grouping digits
+
+The `minimum_grouping_abbreviated_single`, `minimum_grouping_abbreviated_clock`,
+`minimum_grouping_positional_single` and `minimum_grouping_positional_clock`
+probes compare `es_ES`, `pl_PL`, `pt_PT`, `it_IT`, `hu_HU` and `bg_BG` at
+999, 1000, 1234, 9999, 10000 and 12345 hours. The single-field probes allow
+only hours, and the clock probes allow hours, minutes and seconds with the
+last two fields fixed at 5 and 6. The four-digit values distinguish a minimum
+grouping size of one from two, while the five-digit values establish whether
+grouping occurs at the next threshold. Comparing the complete strings across
+both styles and field arrangements tests whether labelled and positional
+numbers follow different grouping rules. Oracle answers are pending, so the
+grouping threshold in these configurations is still unsettled.
+
 ## Not probed
 
 - Arbitrary locale keywords and unit combinations outside the inventory
