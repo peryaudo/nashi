@@ -1064,6 +1064,15 @@ The names below use the abbreviations in the public probe index above.
   a maximum of twelve fraction digits gives "12,345678901234 %" for
   the decimal input 0.123456789012345. Both decimal arithmetic and a Double
   conversion followed by decimal rounding can produce this text.
+- In en_US percent style with six fraction digits allowed,
+  `decimalNumber_large_fraction_percent` and
+  `decimalNumber_large_fraction_percent_negative` write
+  "1,234,567,890,123,456,712.3456%" and
+  "-1,234,567,890,123,456,712.3456%" for the directly constructed
+  amounts ±12345678901234567.123456. With thirty fraction digits allowed,
+  `decimalNumber_long_fraction_percent` writes "12.3456789012346%"
+  for 0.1234567890123456789012345, rounding away digits of the exact
+  decimal product.
 - With six fraction digits allowed in en_US,
   `decimalNumber_large_fraction_decimal_style` writes
   "12,345,678,901,234,567.123456" for 12345678901234567.123456.
@@ -1359,25 +1368,17 @@ formatted text and a parse of that text.
   same formatter, recording each amount's `stringValue` before formatting.
   The target's Formatters unit program checks the direct string
   construction for each style.
-- Does percent style preserve NSDecimalNumber digits past Double precision?
-  Three public probes await oracle observations. In en_US percent style,
-  `decimalNumber_large_fraction_percent` and
-  `decimalNumber_large_fraction_percent_negative` format the directly
-  constructed amounts 12345678901234567.123456 and -12345678901234567.123456
-  with a maximum of six fraction digits. Exact multiplication by 100 would
-  retain the fractional digits .3456 and the full integer ending in 712.
-  `decimalNumber_long_fraction_percent` formats 0.1234567890123456789012345
-  with a maximum of thirty fraction digits. The exact product would be
-  12.34567890123456789012345. The recorded strings distinguish these
-  predictions from a conversion to Double before scaling. Record the
-  observed precision when the oracle answers.
 - What separates the exact digits in `decimalNumber_large_fraction_decimal_style`
   from the rounded result in `string_from_decimal_number`? Cross the two
   amounts with both maxima (6 and 30) in decimal style. The target uses
-  decimal arithmetic for currencies and percent, and for decimal style
+  decimal arithmetic for currencies, and for decimal and percent styles
   when the product can resolve the requested fraction places, using
   [Decimal.ulp](https://github.com/swiftlang/swift-foundation/blob/5fa10afe2b806f979c8a888e8bdeef0b321bf33c/Sources/FoundationEssentials/Decimal/Decimal+Conformances.swift).
-  Otherwise it uses the floating conversion. Try an ISO currency multiplier
+  Otherwise it uses the floating conversion. The three percent precision
+  probes above agree with this implementation. Cross the large percent
+  amount and the long fractional percent amount with both maxima (6 and
+  30) to distinguish the effect of magnitude from the requested precision.
+  Try an ISO currency multiplier
   of 0.5 and a product outside Decimal's range, such as 1e100 times 1e100.
 - To test the scope of pattern precedence, set grouping size, significant
   digits and a minimum integer count before a positive pattern, then
