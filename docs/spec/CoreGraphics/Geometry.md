@@ -403,21 +403,23 @@ bit-encoding probe sources.
 - Holdout coverage also samples point containment and maximum-x division with
   alternate NaN-width receiver inputs.
 
-### Awaiting oracle answers: arithmetic on the infinite receiver
-
-The 13 public probes of this section are committed and have no golden yet, so nothing here states an answer.
-They are the last probes of non-finite operands in this area. Once their goldens exist, each answer is
-recorded here; a probe that then fails on the target is named in `docs/known-gaps.md`.
+### Arithmetic on the infinite receiver
 
 - U15: `rect_union_infinite_outside_bounds` and `rect_union_outside_bounds_infinite`
-  record both operand orders with the same finite rectangle beyond the sentinel's
-  bounds used in the earlier intersection and predicate probes. Returning the
-  sentinel and computing the numerical union give distinct width bits here.
-- U13 and U14: `rect_offsetBy_infinite_*` and `rect_insetBy_infinite_*` use positive
-  and negative distances of magnitude 1e307 on the x axis, both signs of infinity,
-  and NaN. The inset also tests 1e308, beyond half the sentinel width. These inputs
-  distinguish unchanged sentinel components from translated origins, modified
-  extents, null, or non-finite results. Earlier small distances are lost in rounding
-  at the sentinel's magnitude and cannot settle this distinction.
+  both record the sentinel origin, positive-infinite width and the unchanged sentinel
+  height. The numerical union overflows the width in both operand orders, consistent
+  with the numerical-edge intersection and predicate results.
+- U13: `rect_offsetBy_infinite_large_positive` and `rect_offsetBy_infinite_large_negative`
+  record translated x origins for distances of ±1e307, with both extents and y unchanged.
+  `rect_offsetBy_infinite_positive_infinity`, `rect_offsetBy_infinite_negative_infinity`
+  and `rect_offsetBy_infinite_nan` record the corresponding signed infinity or NaN as x,
+  also with unchanged extents and y.
+- U14: `rect_insetBy_infinite_large_positive` records a translated x and decreased width;
+  `rect_insetBy_infinite_large_negative` records a translated x and positive-infinite width.
+  `rect_insetBy_infinite_negative_infinity` records negative-infinite x and positive-infinite
+  width, and `rect_insetBy_infinite_nan` records NaN for both. All four retain y and height.
+  `rect_insetBy_infinite_excess_extent` (1e308) and `rect_insetBy_infinite_positive_infinity`
+  both record canonical null. Ordinary arithmetic gives these observations on the infinite
+  sentinel, whose unchanged components for earlier small distances result from rounding.
 - Holdout coverage includes alternate outside-bound union inputs and large-distance
   inset and offset inputs on the y axis.

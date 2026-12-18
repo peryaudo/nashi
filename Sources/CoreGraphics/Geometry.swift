@@ -312,21 +312,20 @@ public struct CGRect: Sendable, BitwiseCopyable {
     }
 
     public func insetBy(dx: CGFloat, dy: CGFloat) -> CGRect {
-        if isNull || isInfinite { return self }
+        if isNull { return self }
         let w = width - 2 * dx, h = height - 2 * dy
         if w < 0 || h < 0 { return .null }
         return CGRect(x: minX + dx, y: minY + dy, width: w, height: h)
     }
 
     public func offsetBy(dx: CGFloat, dy: CGFloat) -> CGRect {
-        if isNull || isInfinite { return self }
+        if isNull { return self }
         return CGRect(x: minX + dx, y: minY + dy, width: width, height: height)
     }
 
     public func union(_ r2: CGRect) -> CGRect {
         if isNull { return r2 }
         if r2.isNull { return self }
-        if isInfinite || r2.isInfinite { return .infinite }
         let x = CGFloat.minimum(minX, r2.minX), y = CGFloat.minimum(minY, r2.minY)
         return CGRect(x: x, y: y, width: CGFloat.maximum(maxX, r2.maxX) - x,
                       height: CGFloat.maximum(maxY, r2.maxY) - y)
