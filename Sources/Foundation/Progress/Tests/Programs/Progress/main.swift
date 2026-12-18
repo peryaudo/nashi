@@ -35,7 +35,27 @@ private func readDuringCallback(_ progress: Progress) {
         _ = progress.fractionCompleted
         read.signal()
     }
-    precondition(read.wait(timeout: .now() + 2) == .success, "observer held the Progress tree lock")
+    precondition(read.wait(timeout: .now() + 2) == .success, "callback held the Progress tree lock")
+}
+
+private final class HandlerCapture: Sendable {
+    let progress: Progress
+    let released: DispatchSemaphore
+
+    init(progress: Progress, released: DispatchSemaphore) {
+        self.progress = progress
+        self.released = released
+    }
+
+    deinit {
+        readDuringCallback(progress)
+        released.signal()
+    }
+}
+
+private func capturingHandler(progress: Progress, released: DispatchSemaphore) -> @Sendable () -> Void {
+    let capture = HandlerCapture(progress: progress, released: released)
+    return { withExtendedLifetime(capture) {} }
 }
 
 nonisolated(unsafe) private var checks = 0
@@ -162,6 +182,21 @@ do {
     }
     check(callbacks == 4 && progress.fileOperationKind == nil,
           "user-info notifications release the tree lock")
+}
+
+do {
+    let progress = Progress.discreteProgress(totalUnitCount: 10)
+    let other = Progress.discreteProgress(totalUnitCount: 10)
+    let handlers: [ReferenceWritableKeyPath<Progress, (@Sendable () -> Void)?>] = [
+        \.cancellationHandler, \.pausingHandler, \.resumingHandler
+    ]
+    for handler in handlers {
+        let released = DispatchSemaphore(value: 0)
+        progress[keyPath: handler] = capturingHandler(progress: other, released: released)
+        progress[keyPath: handler] = {}
+        check(released.wait(timeout: .now() + 2) == .success,
+              "replaced handler released its capture without the tree lock")
+    }
 }
 
 do {

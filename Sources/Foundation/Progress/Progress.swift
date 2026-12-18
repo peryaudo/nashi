@@ -586,10 +586,12 @@ open class Progress: NSObject, @unchecked Sendable {
     open var cancellationHandler: (@Sendable () -> Void)? {
         get { Self.treeLock.held { onCancel } }
         set {
-            let deliverNow = Self.treeLock.held {
+            let (replaced, deliverNow) = Self.treeLock.held {
+                let replaced = onCancel
                 onCancel = newValue
-                return cancelled
+                return (replaced, cancelled)
             }
+            withExtendedLifetime(replaced) {}
             if deliverNow { Self.deliver(newValue) }
         }
     }
@@ -598,10 +600,12 @@ open class Progress: NSObject, @unchecked Sendable {
     open var pausingHandler: (@Sendable () -> Void)? {
         get { Self.treeLock.held { onPause } }
         set {
-            let deliverNow = Self.treeLock.held {
+            let (replaced, deliverNow) = Self.treeLock.held {
+                let replaced = onPause
                 onPause = newValue
-                return paused
+                return (replaced, paused)
             }
+            withExtendedLifetime(replaced) {}
             if deliverNow { Self.deliver(newValue) }
         }
     }
@@ -609,7 +613,14 @@ open class Progress: NSObject, @unchecked Sendable {
     @objc(resumingHandler)
     open var resumingHandler: (@Sendable () -> Void)? {
         get { Self.treeLock.held { onResume } }
-        set { Self.treeLock.held { onResume = newValue } }
+        set {
+            let replaced = Self.treeLock.held {
+                let replaced = onResume
+                onResume = newValue
+                return replaced
+            }
+            withExtendedLifetime(replaced) {}
+        }
     }
 
     private static func deliver(_ handler: (@Sendable () -> Void)?) {

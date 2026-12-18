@@ -10,7 +10,7 @@ final class ProgressTests: XCTestCase {
         let ended = try execute([program.path], seconds: 20)
         XCTAssertEqual(ended.status, 0, ended.everything)
         XCTAssertFalse(ended.signalled, ended.everything)
-        XCTAssertEqual(ended.output, "checks: 9\n")
+        XCTAssertEqual(ended.output, "checks: 12\n")
         XCTAssertEqual(ended.errors, "")
     }
 }
