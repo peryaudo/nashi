@@ -90,3 +90,4 @@ Foundation/NSUbiquitousKeyValueStore
 Foundation/Progress
 Foundation/TypeIndex
 CoreGraphics/CGColor
+CoreGraphics/Geometry
