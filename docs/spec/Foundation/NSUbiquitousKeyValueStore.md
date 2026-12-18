@@ -360,3 +360,11 @@ a number for serialization.
 Direct Double setter probes isolate NaN, positive and negative infinity, and
 both signs of the greatest finite magnitude. Each records that the setter
 returned, object presence, and the exact getter bit pattern as a string.
+
+Additional public probes ask for the decimal-megabyte boundary just above
+1,000,000 bytes, UTF-8 string size, aggregate array and dictionary value size
+(including nested dictionary keys), and replacement when 1024 keys have been
+attempted. The holdout also samples nested dictionary quota accounting. These
+probes are awaiting oracle results. They can establish whether the attempted
+writes remain ineffective without the entitlement. With the entitlement they
+would distinguish the quota accounting and replacement choices in T8.
