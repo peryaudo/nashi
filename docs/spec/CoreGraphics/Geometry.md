@@ -49,8 +49,9 @@ How the entries were transcribed:
   `CGFloat`. The entries give `CGFloat` to the stored components and the undated initializer.
   The compile probes decide it (U1).
 - The type pages and several member pages name their platforms without a version. Those entries
-  have an empty `availability`, which `tools/api-coverage` counts as current. Only
-  `formattedDescription` is newer than the deployment range of the rest: iOS 18.0.
+  have an empty `availability`, which `tools/api-coverage` counts as current. The
+  three `formattedDescription` entries are marked unavailable following the oracle compile
+  diagnostics (see U23).
 - Conformance requirements without a member page (`==`, `hash(into:)`, `init(from:)`,
   `encode(to:)`, `debugDescription`, `customMirror`, `rawValue`) carry `requirementOf` and cite the
   protocol's page.
@@ -185,11 +186,11 @@ Equality, hashing, text and coding
   hash against that of its components fed to a `Hasher`. Record only comparisons, never a hash.
 - U22. `debugDescription`, `String(describing:)`, interpolation, `print` and `dump` of each type,
   with whole, fractional, exponent-size and non-finite components, and of `null` and `infinite`.
-- U23. `formattedDescription` of the point, the size and the rectangle: no source describes it. Ask
-  with whole numbers, many decimals, large and tiny magnitudes, negatives, non-finite values,
-  `null` and `infinite`, and whether the current locale changes it (the text in a process with a
-  comma-decimal locale, if the probe can have one). It is generated text: choose enough inputs to
-  fix the rule of rounding and separators.
+- U23. The documentation lists `formattedDescription` for the point, size and rectangle. Both
+  oracle builds reject the member as absent, including with `CoreFoundation` explicitly imported.
+  The three inventory entries retain the documentation URLs with unavailable platform values and
+  no compile probe association. Its implementation and behavior await an SDK that declares it.
+  The repaired probes observe `String(reflecting:)` of the original input values instead.
 - U24. The mirrors: child labels, child types, display style, subject type; for `CGVector` the
   default mirror.
 - U25. JSON text of each type; the calls a probe's own encoder and decoder see; and decoding an
@@ -207,16 +208,15 @@ Equality, hashing, text and coding
 
 ## Probe coverage
 
-The public compile probes bind the declarations listed in the API inventory. Value probes cover
+The public compile probes bind the available declarations listed in the API inventory. Value probes cover
 component construction and mutation, layout and reflected names, equality and hash comparisons,
 text and mirrors, JSON coding and malformed input, edge raw values, and the rectangle operations
 with ordinary, reversed, empty, null, infinite and non-finite inputs. Component bits are recorded
-as hexadecimal strings where the numerical representation matters. Formatting probes observe the
-process's standing locale, without changing shared settings. Holdout coverage for this area samples
+as hexadecimal strings where the numerical representation matters. Text probes observe the process's standing locale, without changing shared settings. Holdout coverage for this area samples
 construction, mutation, equality, text, mirrors, coding and rectangle operations with alternate
 inputs. Oracle answers remain pending.
 
-The first oracle compile reported that `formattedDescription` was absent on all three types with
-`CoreGraphics` and `Foundation` imported. Its documented declaration is on the CoreFoundation
-pages cited above. The repaired probes import `CoreFoundation` explicitly to test whether that
-is the missing module. U23 remains open until the repaired sources compile on the oracle.
+The first and second oracle compile results establish that `formattedDescription` is unavailable
+in the tested geometry API imports. The existing text probes cover the available debug and
+reflective string conversions. The second oracle run confirmed the corrected initializer and
+bit-encoding probe sources.

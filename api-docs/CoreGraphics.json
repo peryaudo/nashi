@@ -4467,18 +4467,17 @@
       "kind": "property",
       "declaration": "var formattedDescription: String { get }",
       "availability": {
-        "iOS": "18.0",
-        "iPadOS": "18.0",
-        "macCatalyst": "18.0",
-        "macOS": "15.0",
-        "tvOS": "18.0",
-        "visionOS": "2.0",
-        "watchOS": "27.0"
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
+        "macOS": null,
+        "tvOS": null,
+        "visionOS": null,
+        "watchOS": null
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/corefoundation/cgpoint/formatteddescription",
-      "area": "CoreGraphics/Geometry",
-      "compileProbe": "CoreGraphics/Geometry/compile_CGPoint_formattedDescription"
+      "area": "CoreGraphics/Geometry"
     },
     {
       "name": "CGPoint.==(_:_:)",
@@ -4745,18 +4744,17 @@
       "kind": "property",
       "declaration": "var formattedDescription: String { get }",
       "availability": {
-        "iOS": "18.0",
-        "iPadOS": "18.0",
-        "macCatalyst": "18.0",
-        "macOS": "15.0",
-        "tvOS": "18.0",
-        "visionOS": "2.0",
-        "watchOS": "27.0"
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
+        "macOS": null,
+        "tvOS": null,
+        "visionOS": null,
+        "watchOS": null
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/corefoundation/cgsize/formatteddescription",
-      "area": "CoreGraphics/Geometry",
-      "compileProbe": "CoreGraphics/Geometry/compile_CGSize_formattedDescription"
+      "area": "CoreGraphics/Geometry"
     },
     {
       "name": "CGSize.==(_:_:)",
@@ -5530,18 +5528,17 @@
       "kind": "property",
       "declaration": "var formattedDescription: String { get }",
       "availability": {
-        "iOS": "18.0",
-        "iPadOS": "18.0",
-        "macCatalyst": "18.0",
-        "macOS": "15.0",
-        "tvOS": "18.0",
-        "visionOS": "2.0",
-        "watchOS": "27.0"
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
+        "macOS": null,
+        "tvOS": null,
+        "visionOS": null,
+        "watchOS": null
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/corefoundation/cgrect/formatteddescription",
-      "area": "CoreGraphics/Geometry",
-      "compileProbe": "CoreGraphics/Geometry/compile_CGRect_formattedDescription"
+      "area": "CoreGraphics/Geometry"
     },
     {
       "name": "CGRect.contains(_:)",
