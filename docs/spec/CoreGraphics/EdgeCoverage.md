@@ -11,8 +11,9 @@ table "Bitmaps" with two candidate libraries and compares every pixel with them 
 purpose, against the advice of PROMPT.md §7.1 for other drawing probes. Drawing away from edges
 belongs to `CoreGraphics/BitmapContext`.
 
-State of this memo (2026-12-18): all 29 public probes have oracle goldens, including the two
-compile probes. The oracle answers below cite the public goldens by their table IDs.
+State of this memo (2026-12-18): the original 29 public probes have oracle goldens, including
+the two compile probes. The oracle answers below cite those public goldens by their table IDs.
+The follow-up probes described under "Additional measurements" await oracle answers.
 
 ## Sources
 
@@ -262,24 +263,58 @@ Compile probes, which reference the members with their types:
 Alternate dimensions, positions, and angles cover fractional rectangles, rotated rectangles,
 rounded rectangles, circles, the shared edge of a rounded clip and a rectangle, and translucent
 ellipses over rectangles. Other inputs cover the interaction of the two antialiasing settings and
-the persistence of the context-wide setting across graphics-state restoration.
+the persistence of the context-wide setting across graphics-state restoration. Follow-up coverage
+includes alternate fractional offsets and slanted-edge translations, unequal corner radii,
+fractional color channels and alpha, unequal shared-edge coverages, repeated translucent fills,
+and a clip created with antialiasing off and filled with antialiasing on.
+
+## Additional measurements
+
+The following public follow-up probes use the same bitmap format, colors and memory order
+as the original probes. They record every RGBA pixel unless noted otherwise. Their results
+are pending; the distinctions below are arithmetic on the inputs and possible rules.
+
+| Questions | Public probes | Steps and inputs |
+|---|---|---|
+| U4–U5 | `u4_rect_direct_minus_2`, `u4_rect_direct_minus_1`, `u4_rect_direct_plus_1`, `u4_rect_direct_plus_2` | B3 with x = 2.1 plus −2, −1, 1, 2 times 1/1024, respectively. |
+| U4–U5 | `u4_rect_path_minus_2`, `u4_rect_path_minus_1`, `u4_rect_path_plus_1`, `u4_rect_path_plus_2` | B4 at the identical offsets. |
+| U6 | `u6_rotated_translation_1` through `u6_rotated_translation_4` | B5 with translation x = 7.75 + n/64 for n = 1, 2, 3, 4. |
+| U7 | `u7_rounded_radii_2_4`, `u7_rounded_radii_4_2` | B7 with corner width and height (2, 4) and (4, 2), respectively. |
+| U8 | `u8_circle_explicit_path` | B9 using `CGPath(ellipseIn:transform:)` with nil transform, `addPath`, and `fillPath`. |
+| U9–U10 | `u9_color_quarter`, `u9_color_three_tenths`, `u9_color_three_quarters`, `u10_color_opaque_reference` | B1 with RGB (0.3, 0.6, 0.9), at alpha 0.25, 0.3, 0.75 and 1 respectively. |
+| U12 | `u12_shared_edge_wide_clip`, `u12_shared_edge_wide_shape` | B13 with (clip x, fill x) = (2.25, 2.625) or (2.625, 2.25). Other coordinates and dimensions unchanged. |
+| U13–U14 | `u13_circle_over_opaque_three_tenths`, `u13_circle_over_opaque_three_quarters` | B15 with the second fill alpha 0.3 or 0.75. |
+| U13–U14 | `u14_repeated_translucent_three_tenths`, `u14_repeated_translucent_three_quarters` | B15 with both fill alphas 0.3 or both 0.75. |
+| U17 | `u17_clip_false_fill_true`, `u17_clip_true_fill_false` | A10 with the initial setting false or true, and the opposite setting applied after `clip()` and before `fill`. Records the A10 alpha map. |
+
+- U4–U6: B3 and B4 supply the zero-offset references. Small offset changes can reveal
+  plateaus and transitions in a quantized coordinate or coverage grid. Comparing each direct
+  fill with its path counterpart tests whether they share a quantization rule. B5 supplies the
+  zero-translation reference for the successive slanted-edge maps, which can expose steps
+  associated with a sample grid.
+- U7–U8: swapping the two radii changes the horizontal and vertical extents of the corners.
+  Comparing both outlines to B7 tests how each radius affects coverage. Comparing the explicit
+  ellipse path pixel by pixel with B9 tests whether the two public entry points rasterize its
+  curve the same way.
+- U9–U10: the fractional RGB channels avoid red equalling alpha and blue always being zero.
+  Compare the full-coverage pixels with the source color times alpha and the partially covered
+  pixels with the opaque reference scaled by alpha. Alpha 0.3 is not a binary fraction, so
+  rounding alpha to a byte before multiplication can differ from rounding only the final result.
+- U12: at the shared left edge of column 2, the clip and fill cover 0.75 and 0.375 of a pixel,
+  or vice versa. Their product is 0.28125, while the geometric intersection is 0.375. Swapping
+  the inputs also tests whether the clip and fill quantization steps are interchangeable.
+- U13–U14: the two colors and alphas test different channel rounding combinations over both
+  full and partial destination coverage. For repeated translucent fills with equal alpha a and
+  geometric coverage c, unquantized source-over alpha is 1 − (1 − ac)². For the opaque-first
+  cases it is 1 − (1 − c)(1 − ac). Each intermediate byte can instead be quantized before the
+  next operation, giving potentially different final bytes.
+- U17: compare the new maps with A1 and A10. If the clip edge is fixed at clip creation, only
+  the initial setting should matter for this full-bitmap fill. If the edge follows the fill-time
+  setting, the opposite maps should result.
 
 ## Not probed
 
-- Edge quantization (U2–U4): direct and path rectangle fills with left edges displaced
-  in steps of 1/1024 around x = 2.1, recording all four channels.
-- Slanted edges (U6): B5 translated by 1/64 pixel increments along x, recording all pixels.
-- Curve approximation (U7–U8): B7 with unequal corner radii 2 and 4, and B9 drawn as
-  an explicit ellipse path, recording all pixels for comparison.
-- Alpha and color rounding (U9–U10): B1 at fill alpha 0.25, 0.3 and 0.75 with RGB
-  (0.3, 0.6, 0.9), recording all four channels.
-- Mask multiplication (U12): a B13 variant with left edge x = 2.25 for the clip
-  and x = 2.625 for the shape, recording the shared edge and the full bitmap.
-- Compositing rounding (U13–U14): B15 at fill alpha 0.3 and 0.75 over the same opaque
-  circle and its edge, recording RGBA for each pixel.
 - Whether a curve's approximation depends on the flatness [FL]: would need B9 at several values.
-- A clip made with antialiasing on and filled with it off, and the reverse: A10 with the setting
-  changed between `clip()` and `fill`.
 - Two clips whose edges share a pixel: B13 with a second clip in place of the filled rectangle.
 - Shapes thinner than a pixel, and shapes reaching beyond the bitmap.
 - Whether other sizes of bitmap, or other devices than the pinned simulator, rasterize alike.
