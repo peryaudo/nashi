@@ -721,3 +721,23 @@ warnings. The public Progress judge reported 293/293 passing, with
 10/10 regression cases passing. The focused `ProgressTests` run also
 passed `testReentrantObservationAndUnlockedCallbacks`, including its
 intermediate parent-state assertions and all seven target checks.
+
+### Direct setters, repeated transitions and subclass observation
+
+Q27 has separate public probes for observing each of the following keys while
+the corresponding property is set to a new value, then the same value, then
+nil when the setter accepts it: cancellable, pausable, localizedDescription,
+localizedAdditionalDescription, fileURL, fileOperationKind, estimatedTimeRemaining,
+fileTotalCount, fileCompletedCount and throughput. Each stage records the property's
+value and its own prior and subsequent notifications with old and new values.
+Separate probes observe cancelled and paused during repeated cancel and pause
+calls, paused during resume without a preceding pause and a normal pause/resume
+pair, and kind during repeated assignments of the same nonnil and nil value.
+
+Q34. Does Progress automatically notify observers for completedUnitCount,
+fractionCompleted, cancellable, throughput and an unknown key? What notifications
+does a subclass receive for an independently declared Objective-C dynamic
+property and for an overridden completedUnitCount setter that calls super?
+Separate public probes ask for the class-method answers and for the prior and
+subsequent notification logs when each subclass property changes and is set
+to the same value again. The oracle has yet to answer these new probes.
