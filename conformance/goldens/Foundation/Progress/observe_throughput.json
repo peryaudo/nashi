@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Progress/observe_throughput",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "246a0e6543f0ca6b18253d2eebb9f010adc444600f69306169b7391987040819"
+}

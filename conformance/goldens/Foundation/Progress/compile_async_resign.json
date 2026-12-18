@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Progress/compile_async_resign",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3e829730a0e6b6f0d802e3958d3e97e9669cfbb5778fc038af2721e8df29b72e"
+}

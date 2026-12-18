@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Progress/kvo_localizedAdditionalDescription",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["0 of 10|missing|true", "0 of 10|missing|true", "0 of 10|5 of 10|false", "0 of 10|5 of 10|false", "5 of 10|missing|true", "5 of 10|missing|true", "5 of 10|5 of 5|false", "5 of 10|5 of 5|false", "5 of 5|missing|true", "5 of 5|5 bytes of 5 bytes|false"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "67bf9bd3bd903b6fa028c75db1b94e83e4ae0e51c051bf70baf5efd278ea1417"
+}

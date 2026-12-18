@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Progress/kvo_fileTotalCount",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "12330cefc0b880807a9c389fb5bc714c24910e4e53e56eef6a6b58201c433942"
+}

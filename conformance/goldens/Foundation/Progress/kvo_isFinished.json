@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Progress/kvo_isFinished",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dd44f0444654b865eb29e5c7367cc7160a5ffe0102d76be6d38ec033c0326274"
+}

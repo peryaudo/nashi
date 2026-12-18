@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Progress/compile_async_become",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "64bd0291ef4f353df0fc3195cb303f8a6d66459ffa516a0193e9adca1e95dd02"
+}

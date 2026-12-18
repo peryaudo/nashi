@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Progress/kvo_completedUnitCount",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["0|missing|true", "0|5|false"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0cad3d0358ed1512a000250e100a9dd91be874f2c4892f1fd4f9d439495a8862"
+}

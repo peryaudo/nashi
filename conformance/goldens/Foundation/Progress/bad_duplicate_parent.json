@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Progress/bad_duplicate_parent",
+  "records": [
+    {
+      "key": "completed",
+      "kind": "value",
+      "value": [2, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "382d0027d0a1ecce4d40f3349aeef3af41c46e7f6e67e978aee9044a98913696"
+}

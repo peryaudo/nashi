@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Progress/kvo_cancellable",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7df84d2754e587c00d745352a698bfbc9667ed06aaa2ff68e50f6ce497516a3e"
+}

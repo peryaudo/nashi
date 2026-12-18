@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Progress/info_wrong_fileURL",
+  "records": [
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": "wrong"
+    },
+    {
+      "key": "valid",
+      "kind": "value",
+      "value": "file:///example/nearest.txt"
+    },
+    {
+      "key": "cleared",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9eb4b217e2907a262bcbb8a02260f368f12d8b0f7d2d296932006111f3041267"
+}

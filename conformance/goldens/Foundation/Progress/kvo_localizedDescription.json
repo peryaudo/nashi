@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Progress/kvo_localizedDescription",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["0% completed|missing|true", "0% completed|missing|true", "0% completed|50% completed|false", "0% completed|50% completed|false", "50% completed|missing|true", "50% completed|missing|true", "50% completed|100% completed|false", "50% completed|100% completed|false", "100% completed|missing|true", "100% completed|Processing files…|false"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5ddffc8c07396e5dcea6ad9c3c45581672df4f7c6a6b2febfafd5129f7098c17"
+}

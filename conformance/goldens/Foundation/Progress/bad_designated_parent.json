@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Progress/bad_designated_parent",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "parentCompleted",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8fc02e5f84712015423979dfb2b12765206f24ff90b91415d072d14d05172464"
+}

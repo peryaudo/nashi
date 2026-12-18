@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Progress/current_again_after_resign",
+  "records": [
+    {
+      "key": "firstCurrent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "secondCurrent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "total",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "59dec49d52f59eeb4714cc31d52ef0ba8008c30dd9f1ffde846b33fd1f4582f6"
+}

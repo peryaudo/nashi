@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Progress/kvo_fileOperationKind",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "005c7f327fdac5e4476dc6a0b4a818367cd6176dde5f59a9e6f7940dfd5d3fc4"
+}

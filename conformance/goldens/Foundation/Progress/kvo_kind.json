@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Progress/kvo_kind",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["null|missing|true", "null|NSProgressKindFile|false"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c677e23213ae46fad4865bb9d70e0b138a1e00b2d80905a86ce8f01e75436db8"
+}

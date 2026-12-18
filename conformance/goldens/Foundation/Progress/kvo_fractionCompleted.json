@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Progress/kvo_fractionCompleted",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["0|missing|true", "0|0.5|false", "0.5|missing|true", "0.5|1|false"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "df828900ba1f26b028e77bc77f0d0267dac371b6a7294cf082643625e7bd1d6d"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Progress/kvo_estimatedTimeRemaining",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7b296a8ece93ba74023d62f0c912559423c1cb84bb53a4775d5b1d991a1346c5"
+}

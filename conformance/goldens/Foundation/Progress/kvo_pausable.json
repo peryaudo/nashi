@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Progress/kvo_pausable",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "65151f70fe721273aec97c33d783ffc31004a7808151a151b0f33397674ab73e"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Progress/bad_resign_other",
+  "records": [
+    {
+      "key": "inner",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "outer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3603e7d19ba810ed54225e994b7d04a7f4c1737f71ba612d8d6dc37604394ca4"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Progress/bad_resign_empty",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "current",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "405db398e4bc0aa350ef8c7eb5d23d55903b48985b78e8207f7e8faf013499df"
+}
