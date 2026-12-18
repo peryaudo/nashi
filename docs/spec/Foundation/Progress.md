@@ -1079,3 +1079,50 @@ this area adds no further probe for it; the item
 `docs/known-gaps.md` names the probes, both values and the rules tried.
 An implementation must not test for a finish order, a child count or
 these totals to reproduce it.
+
+### Weighted-fraction fix investigation
+
+The public oracle comparisons in `weighted_completion_4_children_forward`,
+`weighted_completion_4_children_reverse`, `weighted_many_children_finish_forward`
+and `weighted_many_children_finish_reverse` distinguish a persistent zero
+from a nonzero result for the same number of children. In an independent
+integer calculation of the existing remove/add/remove model, the last
+removal has these unreduced terms (these are model values):
+
+| Case | Numerator | Denominator |
+| --- | ---: | ---: |
+| Four forward | -1266786133133 | 4295036015747318939648 |
+| Four reverse | -1262481048829 | 4295001655802792509440 |
+| Seven forward | -14093227298111 | 30065612891452646359040 |
+| Seven reverse | -14049996195451 | 30065011590619547566080 |
+
+All four denominators exceed the unsigned 64-bit range and have gcd one
+with their numerators. The intermediate cross products also exceed the
+signed 64-bit range. Treating such an overflow as invalid would invalidate
+both traversals. Wrapping the common denominator to signed 64 bits yields
+a negative denominator in all four cases, so the negative-denominator
+zero behavior of [CL] would also invalidate both orders. Wrapping the
+unreduced product of the two denominators before taking their common
+divisor does distinguish the seven-child orders in sign, but gives
+positive signed denominators for both four-child orders. It therefore
+cannot explain the observations as a general rule either.
+
+Independent truncation of the two operands to the 2^-32 grid just before
+subtraction gives a difference of -2 grid units in all four cases.
+Independent rounding to nearest gives -1 grid unit in both four-child
+orders and -3 in both seven-child orders. Neither operation can explain
+why only some of these differences become permanently invalid.
+
+These arithmetic comparisons use the current implementation's retained
+terms and the inputs of the four cited probes. The oracle observations
+are the probes' public fractions; the oracle does not expose the terms
+of its accumulator. [CL] supplies an example of overflow handling, but
+neither it nor [P.fractionCompleted] establishes a rule that separates
+the observed orders. The distinguishing arithmetic condition remains
+unresolved, and an invalid-state marker based on these candidate rules
+would regress passing reverse-order probes. The implementation retains
+its existing arithmetic pending an established rule.
+
+The fix item's `make conform FILTER=Foundation/Progress` reported
+336/360 public probes passing (24 failures) and 10/10 regression cases
+passing. The unresolved results remain listed in `docs/known-gaps.md`.

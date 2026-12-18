@@ -827,3 +827,16 @@ Left open under PROMPT.md §4.4 (a process item is queued only when a judge is w
     the finish orders that fail from those that do not.
   - Observations, sources and what they leave open: `docs/spec/Foundation/Progress.md`, from
     "Many-child oracle answers and remaining precision question" on.
+  - Fix investigation: the independent integer calculation described under
+    "Weighted-fraction fix investigation" in the memo tested whether signed or unsigned
+    64-bit overflow at the last removal, wrapping the common denominator, wrapping
+    the unreduced denominator product, or quantizing operands separately could
+    identify the invalid state. The four-child forward and reverse completion probes
+    overflow in both orders and give wrapped denominators of the same sign; the
+    seven-child forward and reverse cases also overflow in both orders. The
+    independent grid truncation and rounding candidates give the same differences
+    within each pair, despite the oracle recording persistent zero in forward order
+    and nonzero fractions in reverse order. None holds across these public probes.
+    No supported condition for making the accumulator permanently invalid was found.
+    The fix item's public judge reported 336/360 PASS (24 FAIL) and 10/10 regression
+    cases PASS, with the 24 persistent-zero failures named above.
