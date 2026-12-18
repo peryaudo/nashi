@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_equalTo_nan_infinite",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "30ec3c0938e60d71d4cb7b41c68e3364643a00f54c8afe095521a7a14bbf8d72"
+}

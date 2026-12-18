@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/grove_acacia_satchel",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": ["c014000000000000", "c01c000000000000", "4008000000000000", "4022000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "99b7f950ac2537a272630abefec7c25bfd48e2793b588c293c4b3130aa8c3b6f"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/grove_beech_thimble",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "179c4a28e4ecff11a2f1da240619cc79cc97d3b9e3c0d97b6b43f6c4084be08b"
+}

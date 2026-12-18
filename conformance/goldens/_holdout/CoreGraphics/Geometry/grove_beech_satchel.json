@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/grove_beech_satchel",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2a57598595fec2fb15cd9f2c63cce27e40780e6d5f51be75294e406288e613d6"
+}

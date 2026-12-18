@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_equalTo_infinite_pair",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "498af5d225c7076d37c21a0f8dfe5c0d69517aa1cfb5429910d6fbe2af0a4df8"
+}

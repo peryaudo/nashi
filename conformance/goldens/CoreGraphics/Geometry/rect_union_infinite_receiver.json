@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_union_infinite_receiver",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": ["ffdfffffffffffff", "ffdfffffffffffff", "7fefffffffffffff", "7fefffffffffffff"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a32e14feaa4bccb6c0e9ccc3ed7ae0c66c16b1610a177f2ba19061baab9bbaf9"
+}

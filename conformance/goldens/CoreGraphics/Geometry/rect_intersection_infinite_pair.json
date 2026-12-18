@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_intersection_infinite_pair",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": ["ffdfffffffffffff", "ffdfffffffffffff", "7fefffffffffffff", "7fefffffffffffff"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2adb204b0d9a6c0c7d0a19bfeb867bef018d8771b595248225e35a9434657bc0"
+}

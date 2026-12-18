@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/grove_acacia_thimble",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": ["ffdfffffffffffff", "ffdfffffffffffff", "7fefffffffffffff", "7fefffffffffffff"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "59dba7fbc5f82b6629dd556882145b6cd6c4d95a38d7f6d3f5fc29d318b556bb"
+}

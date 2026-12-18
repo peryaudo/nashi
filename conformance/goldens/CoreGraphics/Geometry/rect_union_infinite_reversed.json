@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_union_infinite_reversed",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": ["ffdfffffffffffff", "ffdfffffffffffff", "7fefffffffffffff", "7fefffffffffffff"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dfc492e4a23a3fb0805b0f47e40467ea19ac7ac2ceeeded7b340e02e0aff21b4"
+}

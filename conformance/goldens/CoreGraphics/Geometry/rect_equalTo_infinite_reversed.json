@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_equalTo_infinite_reversed",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2b50271013b319bfa63eb5ba1afd68e16dd0c267f6edbb254cc887b10705c5fa"
+}

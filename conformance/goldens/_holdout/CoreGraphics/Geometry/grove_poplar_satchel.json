@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/Geometry/grove_poplar_satchel",
+  "records": [
+    {
+      "key": "style",
+      "kind": "value",
+      "value": "Optional(Swift.Mirror.DisplayStyle.enum)"
+    },
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "children",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "subjectMatches",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4f0a51a290d37668b9420186dde2cf4b83f5fbe3c9d6fa33e87834c6c7e3a35a"
+}

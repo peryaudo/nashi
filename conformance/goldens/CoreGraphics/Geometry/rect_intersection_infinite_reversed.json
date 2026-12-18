@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_intersection_infinite_reversed",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": ["4000000000000000", "4008000000000000", "4020000000000000", "4018000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ec30f13f9b5424c3b561327532a572a30aea9c9478ccf51b8c56f9d0bbd77de3"
+}

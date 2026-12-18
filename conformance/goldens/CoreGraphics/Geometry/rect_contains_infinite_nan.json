@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_contains_infinite_nan",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a41193b23e5e409e3ddef4b22db33343f90a0e68eb32a64a69b115bcdd17b7ff"
+}

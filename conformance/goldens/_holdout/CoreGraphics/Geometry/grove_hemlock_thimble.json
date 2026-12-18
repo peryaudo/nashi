@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/Geometry/grove_hemlock_thimble",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2a088fe7ec04db188a0111e7f472d6fd181737d3f5a6c043aa9ff9b6d97ea48c"
+}

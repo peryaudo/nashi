@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_equalTo_infinite_empty",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8118e5b09fc5f619367f2cb1dd942f721e8285f04b58844e033a30c85084b41f"
+}

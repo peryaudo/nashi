@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_edge_mirror_5",
+  "records": [
+    {
+      "key": "style",
+      "kind": "value",
+      "value": "Optional(Swift.Mirror.DisplayStyle.enum)"
+    },
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "children",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "subjectMatches",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "09489298101ff992b47a0f7b7c838d40e116082228347a0890e04dfa80b90443"
+}

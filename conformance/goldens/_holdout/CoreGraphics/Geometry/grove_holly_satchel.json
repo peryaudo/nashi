@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/Geometry/grove_holly_satchel",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "CGRectEdge(rawValue: 3)"
+    },
+    {
+      "key": "reflection",
+      "kind": "value",
+      "value": "__C.CGRectEdge(rawValue: 3)"
+    },
+    {
+      "key": "interpolation",
+      "kind": "value",
+      "value": "CGRectEdge(rawValue: 3)"
+    },
+    {
+      "key": "dumped",
+      "kind": "value",
+      "value": "- __C.CGRectEdge\n"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fee3cd6f9942544a74102bbb80d106e99b44a9fa4a64fc6f6ebbea255345b7f8"
+}

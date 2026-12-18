@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/grove_aspen_thimble",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": ["c014000000000000", "c01c000000000000", "4008000000000000", "4022000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7eb4fd399c73aa7979e6ecc761797dfd1c15ce287e2762ec9d7eb0eb2864eb95"
+}

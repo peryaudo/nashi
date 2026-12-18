@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_equalTo_nan_pair",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fb55a4ba84637179af213da52186f226bca4f042d263eb600101b22e86ca64de"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_edge_text_4",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "CGRectEdge(rawValue: 4)"
+    },
+    {
+      "key": "reflection",
+      "kind": "value",
+      "value": "__C.CGRectEdge(rawValue: 4)"
+    },
+    {
+      "key": "interpolation",
+      "kind": "value",
+      "value": "CGRectEdge(rawValue: 4)"
+    },
+    {
+      "key": "dumped",
+      "kind": "value",
+      "value": "- __C.CGRectEdge\n"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e80a037354195b1e1b1af7ab68babb1e40e732859ba126628b85adf4f94c08b6"
+}

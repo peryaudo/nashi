@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_intersects_nan_receiver",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "37da67b5e2dcce68a4523833f2d4c0e8bd66574ccfd1fc3fb6c2db420a312c69"
+}

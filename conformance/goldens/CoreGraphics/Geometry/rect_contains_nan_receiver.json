@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_contains_nan_receiver",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e0c04b9a8ffb454980fb9ecc0c1bd180bc29599bb5bd6837ce46a141a6d0820b"
+}

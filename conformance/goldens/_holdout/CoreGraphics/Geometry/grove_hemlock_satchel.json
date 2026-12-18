@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/Geometry/grove_hemlock_satchel",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c96062a2228ab4e133dc6f7e2b44866303cf76e50b0f6bfe1b97a7041798e9a9"
+}

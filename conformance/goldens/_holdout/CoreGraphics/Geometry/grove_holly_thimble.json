@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/grove_holly_thimble",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": ["fff0000000000000", "c014000000000000", "7ff0000000000000", "4014000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "72d254daf32e3bc0e8d0b6c852bd979806bbe37c4d5bd3534591ff66e1bc9fb2"
+}

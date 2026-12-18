@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_contains_infinite_reversed",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "311750f69fc346dad8e0981d0dcc257d1ddc2c86ba5e30486bf64086d75ddf50"
+}

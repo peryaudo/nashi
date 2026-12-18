@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_insetBy_nan_y",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": ["4008000000000000", "7ff8000000000000", "4018000000000000", "7ff8000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "df23e2f3b5cda930f2f4e4ffc2ff1e87aecd262c6916307cbb1ba12c64220107"
+}

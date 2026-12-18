@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_insetBy_negative_infinity_y",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": ["4008000000000000", "fff0000000000000", "4018000000000000", "7ff0000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7de5a1f39b1d2b168289400d0535c8501c96381bcfccdd02de9abaa726e3b0a4"
+}

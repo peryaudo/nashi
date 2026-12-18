@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/grove_cypress_satchel",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f1406b4c7a237d0099ae1af6a038ed2f09001ccb339756ba709922a54de46bc5"
+}
