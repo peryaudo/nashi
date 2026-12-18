@@ -1072,7 +1072,13 @@ The names below use the abbreviations in the public probe index above.
   amounts ±12345678901234567.123456. With thirty fraction digits allowed,
   `decimalNumber_long_fraction_percent` writes "12.3456789012346%"
   for 0.1234567890123456789012345, rounding away digits of the exact
-  decimal product.
+  decimal product. Swapping the fraction digit maxima,
+  `decimalNumber_large_fraction_percent_max30` writes
+  "1,234,567,890,123,460,000%" for the large positive amount and
+  `decimalNumber_long_fraction_percent_max6` writes "12.345679%" for
+  the long fraction. The maximum fraction digit setting thus changes
+  whether the large amount retains its exact decimal digits. The shorter
+  limit on the long fraction is consistent with either arithmetic path.
 - With six fraction digits allowed in en_US,
   `decimalNumber_large_fraction_decimal_style` writes
   "12,345,678,901,234,567.123456" for 12345678901234567.123456.
@@ -1374,18 +1380,10 @@ formatted text and a parse of that text.
   decimal arithmetic for currencies, and for decimal and percent styles
   when the product can resolve the requested fraction places, using
   [Decimal.ulp](https://github.com/swiftlang/swift-foundation/blob/5fa10afe2b806f979c8a888e8bdeef0b321bf33c/Sources/FoundationEssentials/Decimal/Decimal+Conformances.swift).
-  Otherwise it uses the floating conversion. The three percent precision
-  probes above agree with this implementation. The complementary public
-  probes `decimalNumber_large_fraction_percent_max30` and
-  `decimalNumber_long_fraction_percent_max6` await oracle observations.
-  They use the same positive amounts as the percent probes above with
-  swapped fraction digit maxima (30 and 6, respectively), so each amount
-  is tested at both settings. The large amount at maximum 30 can reveal
-  whether the digit limit changes the preservation of its exact product.
-  The long fraction at maximum 6 tests the rounded result at the shorter
-  limit, where both arithmetic models can yield 12.345679%.
-  Try an ISO currency multiplier
-  of 0.5 and a product outside Decimal's range, such as 1e100 times 1e100.
+  Otherwise it uses the floating conversion. The five percent precision
+  probes above agree with this implementation, including the two maxima
+  for each positive amount. Try an ISO currency multiplier of 0.5 and a
+  product outside Decimal's range, such as 1e100 times 1e100.
 - To test the scope of pattern precedence, set grouping size, significant
   digits and a minimum integer count before a positive pattern, then
   repeat in reverse order and after clearing the pattern. The target
