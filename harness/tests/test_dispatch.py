@@ -550,6 +550,17 @@ class ConsoleNameTests(unittest.TestCase):
         self.assertEqual(set(matches), {"0236"})
 
 
+class CommitFormTest(unittest.TestCase):
+    def test_worker_definitions_state_the_accepted_commit_form(self):
+        guidance = ("The one accepted form is `git commit -m <message> -- <each file written out>`. "
+                    "The hook refuses a wildcard, a directory, or a commit of the index alone after "
+                    "`git add`: workers commit only literal files by explicit path after `--`.")
+        for role in ("probe-author", "implementer", "spec-author"):
+            with self.subTest(role=role):
+                definition = Path(ROOT, ".claude", "agents", f"nashi-{role}.md")
+                self.assertEqual(definition.read_text(encoding="utf-8").splitlines().count(guidance), 1)
+
+
 class ClaudemdCheckTest(ScratchDirectory):
     def setUp(self):
         super().setUp()
