@@ -858,7 +858,7 @@ Left open under PROMPT.md §4.4 (a process item is queued only when a judge is w
 
 ## Foundation/TypeIndex
 
-- The target run of `make conform FILTER=Foundation/TypeIndex` reports 293/321 PASS.
+- The target run of `make conform FILTER=Foundation/TypeIndex` reports 304/325 PASS (21 FAIL), with no ratchet failures.
   `compile_CFBridgingRetain` waits for CoreFoundation's `CFTypeRef`, which has no target
   declaration. Its documented signature is `CFBridgingRetain(_:) -> CFTypeRef?`.
 - The reflected Objective-C class names differ from the target's Swift type names in
@@ -871,15 +871,8 @@ Left open under PROMPT.md §4.4 (a process item is queued only when a judge is w
   `compile_UnitEnergy_name`, `compile_UnitLength_name`, `compile_UnitSpeed_name` and
   `compile_UserDefaults_name`. The target prints the Swift names, including the generic
   arguments of `NSCache`, even for classes that carry an Objective-C runtime name.
-- As recorded in the TypeIndex memo's "Not probed" section, `compile_NSArchiver`,
-  `compile_NSUnarchiver` and `compile_NSRealMemoryAvailable` observe runtime presence
-  instead of compiling those names. The target lacks those runtime entries; the oracle's
-  compiler did not accept the original compile uses and no committed result gives the diagnostic.
-  The memo records the original uses and the documented declarations. No supported
-  alternative Swift form is established.
-- `compile_ProgressManager`, `compile_ProgressReporter`,
-  `compile_ProgressReporter_previous` and `compile_Subprogress` instead exercise
-  `Progress` members now entered in the TypeIndex API inventory. All four are on the passing
-  list. Their goldens establish the limited Progress behavior recorded in the TypeIndex memo.
-  New public probes of counts, partial child completion and determinate state await the oracle.
-  The full member inventory and remaining Progress behavior are assigned to `Foundation/Progress`.
+- The obsolete runtime-presence probes and all eight `Progress` behavior probes now pass.
+  The supported Swift declaration forms of `NSArchiver`, `NSUnarchiver` and
+  `NSRealMemoryAvailable()` are still unestablished because the original oracle compiler
+  diagnostics are unavailable. The full Progress member inventory and remaining behavior
+  belong to `Foundation/Progress`, as recorded in the TypeIndex memo.

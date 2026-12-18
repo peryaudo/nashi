@@ -741,14 +741,27 @@ Oracle observations from the existing public goldens:
   completion of both child units gives parent fraction 0.4. The current progress is restored
   immediately after construction of the child.
 
-Additional public probes awaiting the oracle distinguish the initial completed count and stored
-total (`compile_Progress_init_totalUnitCount`), whether changing the total preserves the completed
-count and recalculates the fraction (`compile_Progress_unitCounts`), whether a partially completed
-child contributes proportionally before it finishes (`compile_Progress_weightedPartial`), and
-whether a positive total is determinate (`compile_Progress_isIndeterminate`). These observations
-are limited to the finite inputs in the probes. Zero totals, negative completed counts, counts
-exceeding the total, cancellation and other members remain for the full Progress area.
-The protected set samples the count-mutation behavior with different inputs.
+Additional public oracle observations:
+
+- `compile_Progress_init_totalUnitCount`: a total of 12 is stored, with completed count 0.
+- `compile_Progress_unitCounts`: changing total 12 to 6 after completing 3 preserves the
+  completed count and gives fraction 0.5.
+- `compile_Progress_weightedPartial`: with parent total 20 and 8 pending units assigned
+  to a child of total 4, completing 1 child unit gives parent fraction 0.1.
+- `compile_Progress_isIndeterminate`: total 5 gives false.
+
+For positive totals and nonnegative counts the implementation divides the completed work,
+including each child's fraction multiplied by its pending units, by the total. Current
+progress is per thread and the pending units are consumed by the next child. The observations
+cover only the finite inputs above. Not probed: zero total and negative completed count
+(the implementation treats either as indeterminate with zero fraction), counts exceeding
+positive totals (the ratio is not clamped), a current scope without a child, repeated or unbalanced `resignCurrent()` calls
+(the implementation requires the receiver to be current), and the parent's completed
+count when a child finishes. These cases, cancellation and other members remain
+for the full Progress area. The original name-lookup probes establish only the presence of
+the three obsolete runtime entries; the target exports their runtime names with trapping unimplemented entry points. The
+archiver declarations are local to Objective-C implementation source and the function is
+unavailable to Swift while the supported Swift forms remain unresolved.
 
 ## Printed type names
 

@@ -371,3 +371,13 @@ public protocol PredicateCodableKeyPathProviding {}
 extension URL {
     public struct FormatStyle {}
 }
+
+// This obsolete name is documented in the TypeIndex inventory, and its runtime
+// observation establishes its presence. The original Swift compile use failed.
+// Keep the exported runtime declaration unavailable to Swift until a public Swift form
+// is established (docs/spec/Foundation/TypeIndex.md, "Not probed").
+@available(*, unavailable)
+@_cdecl("NSRealMemoryAvailable")
+public func NSRealMemoryAvailable() -> Int {
+    nashiUnimplemented("NSRealMemoryAvailable")
+}
