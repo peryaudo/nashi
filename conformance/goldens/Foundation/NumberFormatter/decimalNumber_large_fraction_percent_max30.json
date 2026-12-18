@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/decimalNumber_large_fraction_percent_max30",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "1,234,567,890,123,460,000%"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "126f6d20df1416ebd9b150fb0c46a04111289f58588f33a0728a2794c0a68060"
+}
