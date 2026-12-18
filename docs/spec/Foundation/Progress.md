@@ -608,3 +608,19 @@ The final transition build completed with zero errors and zero warnings.
 `make conform FILTER=Foundation/Progress` reported 283/283 public probes
 passing and 10/10 regression cases passing. No public Progress probe remains
 failing.
+
+### Additional description and attachment inputs
+
+The Q22 and Q24 description probes include percentages 29, 57 and 58 out of
+100, throughput 0, 1, 2000, 3300000 and negative rates with indeterminate file
+counts, and file counts covering zero, singular, four-digit and larger numbers.
+The primary file description is also queried for large and negative file totals
+with the documented operation kinds. The remaining-time probes include -61
+and -3661 seconds for both kinds and count states, and a finite Double above
+Int64.max. These inputs distinguish binary floating-point percentage truncation,
+grouping, singular forms, negative time components and numeric range behavior.
+The locale and bundle language are recorded under the standing process state.
+
+For Q15, explicit attachment to an already cancelled or paused progress is
+tested with both handlers installed on the standalone child. The probes record
+the child's flags and whether each handler delivers within a bounded wait.
