@@ -272,12 +272,6 @@ Paths
 
 - The rounding of a component to a byte (0.5 as 127 or 128, and the same for a blended value): the
   tolerance of 2/255 hides it. Exact bytes over a range of alphas would settle it.
-- Absolute direction of `CGMutablePath.addRect` and `addEllipse`. One shape's winding relative
-  to an explicitly directed polygon would distinguish the directions; the nested-shape samples
-  in U25 establish only their relative winding.
-- Empty-array and empty-path clipping with an already restricted clip. The U22 probes start
-  with the whole bitmap paintable, so they cannot distinguish preserving that clip from resetting it.
-- `clear(_:)` with a non-default global alpha in `.normal` mode. U16 tests `.copy` only.
 - `NaN` and infinite coordinates, sizes or angles.
 - A bitmap too large to allocate.
 - Drawing from more than one thread.
@@ -314,3 +308,15 @@ translation, scaling, mirroring, rotation, concatenation, rectangle and ellipse-
 rounded rectangle and ellipse paths, even-odd nested rectangles, the CTM at path addition,
 open triangular paths, and nested graphics state. It uses different component values or sample
 positions from the corresponding public observations.
+
+### Additional observations awaiting the oracle
+
+- U25: `mutable_rect_absolute_winding` and `mutable_ellipse_absolute_winding` fill each mutable
+  path shape together with an explicitly counterclockwise enclosing polygon in context user
+  coordinates. The center sample distinguishes same from opposite winding, with samples outside
+  the inner shape and outside the polygon as controls.
+- U22: `clip_empty_array_restricted` and `clip_empty_path_restricted` start with a central
+  rectangular clip and record its bounds before and after clipping with an empty array or path.
+  The center and corner pixels distinguish keeping the existing clip, emptying it, and resetting it.
+- U16: `clear_normal_alpha` clears a central rectangle over an opaque fill with global alpha
+  0.25 and normal blending, sampling inside and outside the cleared rectangle.
