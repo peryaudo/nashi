@@ -797,8 +797,11 @@ Increasing the child's total to 8 leaves parent completed 5 but reduces its frac
 The completed count retains the credited units, while the fraction continues to reflect the
 child's current weighted fraction. The implementation retains the child relation and subtracts
 already credited work from the fraction calculation before including the child's current work.
-Whether the same child finishing again credits the completed count a second time is unprobed;
-the implementation credits its assigned units once.
+Whether the same child finishing again credits the completed count a second time awaits the
+oracle for `compile_Progress_childFinishesTwice`: parent total 10, completed 1, pending 4,
+child total 4. The child completed count changes from 4 to 2 and back to 4. The parent's
+completed count and fraction at all three stages distinguish a single credit from a repeated
+credit when the child finishes again. The implementation currently credits its assigned units once.
 
 Not probed: negative pending units, addition overflowing the Int64 count domain, and the precision of weighted
 fraction comparisons immediately below one at the Int64 limits remain for the full Progress
@@ -855,8 +858,8 @@ the rest of the domain is not recorded, and the memo states no rule for it beyon
 
 ## Probe files
 
-- Public: 338 files `conformance/probes/Foundation/TypeIndex/compile_<name>.swift`. Most record
+- Public: 339 files `conformance/probes/Foundation/TypeIndex/compile_<name>.swift`. Most record
   `compiled` = true, one per entry with an iOS version; 52 record a printed type name, 3 record
-  runtime presence, 21 record Progress behavior. The current count includes three redundant declaration
+  runtime presence, 22 record Progress behavior. The current count includes three redundant declaration
   probes for the stream classes indexed in Foundation/PropertyList.
 - Holdout: files under the protected holdout path.
