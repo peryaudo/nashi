@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/TypeIndex/compile_Progress_childFinishesTwice",
+  "records": [
+    {
+      "key": "firstCompletion_completed",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "firstCompletion_fraction",
+      "kind": "value",
+      "value": 0.5
+    },
+    {
+      "key": "incomplete_completed",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "incomplete_fraction",
+      "kind": "value",
+      "value": 0.3
+    },
+    {
+      "key": "secondCompletion_completed",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "secondCompletion_fraction",
+      "kind": "value",
+      "value": 0.5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ee0319117b3c759308d01a463dcf1c4cb5473aa37a8f839c49a60555f9c557bf"
+}
