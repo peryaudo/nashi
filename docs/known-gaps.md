@@ -37,19 +37,6 @@ Things Nashi does not do, with the reason. Entries are added by the decision rul
     `u7_rounded_radii_2_4`, `u7_rounded_radii_4_2`, `u8_circle_explicit_path`,
     `u9_color_quarter`, `u9_color_three_quarters`, `u9_color_three_tenths`.
 
-## Foundation/NumberFormatter
-
-The currency probes below require `NSDecimalNumber.multiplying(by:)` to
-construct the negative operand. The target does not declare that member
-and `api-docs/Foundation.json` has no entry for it. They await the
-NSDecimalNumber arithmetic API. The formatter accepts exact positive and
-negative decimal amounts constructed directly from strings.
-
-- `decimalNumber_large_fraction_currency`
-- `decimalNumber_large_fraction_currencyAccounting`
-- `decimalNumber_large_fraction_currencyISOCode`
-- `decimalNumber_large_fraction_currencyPlural`
-
 ## Foundation/KVC
 
 The following public probes require `CGPoint`, `CGSize` or `CGRect` through
