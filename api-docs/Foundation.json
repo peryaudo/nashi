@@ -59461,9 +59461,9 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/processinfo",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_ProcessInfo",
-      "membersTranscribed": false
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_class_ProcessInfo",
+      "membersTranscribed": true
     },
     {
       "name": "NSBackgroundActivityScheduler",

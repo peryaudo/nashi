@@ -73,9 +73,9 @@ its `majorVersion`, `minorVersion` and `patchVersion`, as the Objective-C varian
 structure's pages declares them. Their compile probes are those of the Swift spelling, the same
 type.
 
-The entry of the class itself is the one main holds (ADR-0137): its `area` is `Foundation/TypeIndex`
-and it names the compile probe `Foundation/TypeIndex/compile_ProcessInfo`; the other 90 entries
-carry the area `Foundation/ProcessInfo`.
+The class entry carries the area `Foundation/ProcessInfo` along with its 90 member and
+related entries, marks its members transcribed, and names the compile probe
+`Foundation/ProcessInfo/compile_class_ProcessInfo`, whose oracle golden records `compiled: true`.
 
 Seven members are macOS only; their entries say iOS lacks them (`availability.iOS` null):
 `userName`, `fullUserName`, `disableSuddenTermination()`, `enableSuddenTermination()`,
