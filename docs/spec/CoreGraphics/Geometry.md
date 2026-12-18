@@ -199,12 +199,13 @@ Equality, hashing, text and coding
 
 ## For the implementer
 
-- `Sources/CoreGraphics/Geometry.swift` imports `NashiRuntime` for the traps only. The build
-  step of the module in `Sources/ObjCRuntime/build-frameworks` names no prerequisite, so a build of the
-  trapping state relies on NashiRuntime being built first by order. Drop the import once no trap is left.
-- `Foundation/KVCGeometryValues`, the item after this one, needs the point, the size and the
-  rectangle in Objective-C accessors. This memo declares Swift structures and does not decide how
-  that is reached.
+- The four structures and `CGRectEdge` are Swift declarations of the module `CoreGraphics` in this
+  area, so their qualified names begin with that module and not with `__C` (U3, U24). The 19 public
+  probes that record those names stay unchanged and failing; `docs/known-gaps.md` names each with
+  both names. Do not rename or wrap a type to print `__C`.
+- `CoreGraphics/GeometryCTypes` later declares the types in a C header of the module, which also lets
+  them pass by value through Objective-C methods. `Foundation/KVCGeometryValues` waits for that item
+  (ADR-0248).
 
 ## Probe coverage
 
@@ -266,7 +267,8 @@ bit-encoding probe sources.
   rectangle components when the sizes are negative.
 - U22: the text probes record [OV]'s component descriptions and dump output.
 - U24: the mirror probes record [OV]'s child labels and struct display style, with
-  the imported subject names.
+  the imported subject names. The children of the point, size and vector have the type
+  `CoreGraphics.CGFloat`; those of the rectangle are `__C.CGPoint` and `__C.CGSize`.
 - U25: the coding and coding-shapes probes record unkeyed arrays, nested arrays
   for rectangles, extra elements ignored, and typeMismatch for keyed objects.
   Missing elements and null give valueNotFound.

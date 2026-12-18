@@ -1000,9 +1000,17 @@ failures above and the 90 probes named below, which are of these kinds:
 - 2026-12-18 The C-style geometry functions and constants (`CGRectMake`, `CGRectUnion`, `CGRectZero` and the like) are not declared, though they have documentation pages; the structures' members cover what they do.
 - 2026-12-18 The three documented `formattedDescription` properties are absent in the oracle SDK, including when CoreFoundation is imported. They await an SDK with these declarations.
 - 2026-12-18 `CGRectEdge` preserves unknown UInt32 raw values as a frozen Swift struct. Switches over the edge constants require a default branch.
-- 2026-12-18 The target judge recorded 410 passing and 19 failing public geometry probes after the follow-up oracle run. All 19 remaining failures are reflected type names: the simulator reports the importer module `__C`, while the fixed-layout Swift structs in CoreGraphics reflect their defining module. Layout sizes, mirror child labels and display styles agree. Matching the imported type identity requires a representation change that also preserves the existing Swift CGFloat API. The affected probes are:
-  - `cgpoint_layout`, `cgsize_layout`, `cgvector_layout`, `cgrect_layout`, `cgrectedge_layout`
-  - `cgpoint_mirror_0`, `cgpoint_mirror_1`, `cgpoint_mirror_2`
-  - `cgsize_mirror_0`, `cgsize_mirror_1`, `cgsize_mirror_2`
-  - `cgvector_mirror_0`, `cgvector_mirror_1`, `cgvector_mirror_2`
-  - `rect_mirror_0`, `rect_mirror_1`, `rect_mirror_2`, `rect_mirror_3`, `rect_mirror_4`
+- 2026-12-18 The target judge recorded 410 passing and 19 failing public geometry probes after the follow-up oracle run. All 19 remaining failures are reflected type names: the simulator reports the importer module `__C`, while the fixed-layout Swift structs in CoreGraphics reflect their defining module. Layout sizes, mirror child labels and display styles agree. Matching the imported type identity requires a representation change that also preserves the existing Swift CGFloat API. `fix CoreGraphics/GeometryCTypes` makes that change (ADR-0248); until then the probes stay unchanged and failing. The oracle names are those of the goldens. The target names are the module and type of the declarations in `Sources/CoreGraphics/Geometry.swift`; no judge output that prints them is kept in the repository. The affected probes are:
+
+  | Probes | Record | Oracle | Target |
+  |---|---|---|---|
+  | `cgpoint_layout` | `names` | `__C.CGPoint`, `Swift.Array<__C.CGPoint>` | `CoreGraphics.CGPoint`, `Swift.Array<CoreGraphics.CGPoint>` |
+  | `cgsize_layout` | `names` | `__C.CGSize`, `Swift.Array<__C.CGSize>` | `CoreGraphics.CGSize`, `Swift.Array<CoreGraphics.CGSize>` |
+  | `cgvector_layout` | `names` | `__C.CGVector`, `Swift.Array<__C.CGVector>` | `CoreGraphics.CGVector`, `Swift.Array<CoreGraphics.CGVector>` |
+  | `cgrect_layout` | `names` | `__C.CGRect`, `Swift.Array<__C.CGRect>` | `CoreGraphics.CGRect`, `Swift.Array<CoreGraphics.CGRect>` |
+  | `cgrectedge_layout` | `names` | `__C.CGRectEdge`, `Swift.Array<__C.CGRectEdge>` | `CoreGraphics.CGRectEdge`, `Swift.Array<CoreGraphics.CGRectEdge>` |
+  | `cgpoint_mirror_0`, `cgpoint_mirror_1`, `cgpoint_mirror_2` | `subject` | `__C.CGPoint` | `CoreGraphics.CGPoint` |
+  | `cgsize_mirror_0`, `cgsize_mirror_1`, `cgsize_mirror_2` | `subject` | `__C.CGSize` | `CoreGraphics.CGSize` |
+  | `cgvector_mirror_0`, `cgvector_mirror_1`, `cgvector_mirror_2` | `subject` | `__C.CGVector` | `CoreGraphics.CGVector` |
+  | `rect_mirror_0`, `rect_mirror_1`, `rect_mirror_2`, `rect_mirror_3`, `rect_mirror_4` | `subject` | `__C.CGRect` | `CoreGraphics.CGRect` |
+  | the same five | `types` (the children `origin` and `size`) | `__C.CGPoint`, `__C.CGSize` | `CoreGraphics.CGPoint`, `CoreGraphics.CGSize` |
