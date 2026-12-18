@@ -15,7 +15,7 @@ discovers the self-check through `check.py`.
 | Root class and protocols (`NSObject`, copying, equality, hashing) | The model and observers are `NSObject` subclasses. Collection copy operations exercise NSCopying, NSMutableCopying, NSObject equality and the equal-object hash invariant. |
 | Strings | `stringSet`, `stringAppend`, `stringFind`, `stringUnit`, `stringRange`, `stringReplace`, `stringCompare`, `stringCase`, `stringComponents`, `stringEnumerate` cover mutable and immutable strings, UTF-16 indexing, search, ranges, replacement, comparison options, case mapping, components and composed-character enumeration. |
 | Collections | The legacy mutable array and dictionary operations plus the array, dictionary, set, ordered set and index set experiments below exercise mixed graphs, range selection and mutation, enumeration, sorting where ordered output exists, copying, mutable copying, equality and equal-object hash consistency. |
-| Numbers | `numberConvert`, `numberCompare`, `decimalConvert`, `decimalCompare`, `decimalArithmetic` exercise NSNumber creation, conversion, comparison, and NSDecimalNumber creation from decimal strings, conversion, comparison and arithmetic through its decimalValue and the NSDecimal functions. |
+| Numbers | `numberConvert`, `numberCompare`, `decimalConvert`, `decimalCompare`, `decimalArithmetic` exercise NSNumber creation, conversion, comparison, and NSDecimalNumber creation from decimal strings, conversion, comparison and arithmetic using adding, subtracting, multiplying(by:) and dividing(by:). |
 | `NSCoding` and archivers | Archive round trips are outside the §7.7 collection, string, and KVC/KVO input scope and would need a separate archive and decoding operation sequence. |
 | KVC/KVO | `kvcSet`, `kvcGet`, `observe`, `unobserve` exercise string-valued properties and synchronous change delivery, including observer order. |
 | Notifications | `NotificationCenter` registration and posting are outside the §7.7 Foundation input scope. Coverage would require notification-center state and posting operations. |
@@ -95,7 +95,7 @@ positions as `k0`, `k1`, and so on.
 | `numberCompare` | numeric `items` | Comparison, equality and equal-object hash invariant for first two numbers |
 | `decimalConvert` | `text` decimal literal | Signed integer string, double and stringValue |
 | `decimalCompare` | `text`, `operand` decimal literals | Comparison result |
-| `decimalArithmetic` | same | Sum, difference, product, quotient strings and calculation error codes |
+| `decimalArithmetic` | same | Sum, difference, product and quotient as stringValue and decimalValue descriptions, plus operand representations before and after |
 
 Mixed collection result values use type-tagged tokens with recursive arrays and
 sorted dictionary entries. Comparator sorting uses the UTF-8 bytes of these
@@ -115,10 +115,12 @@ nested collections and null. Index ranges are bounded to small nonnegative
 integers. Decimal arithmetic takes bounded base-10 literals with at most 14
 characters excluding the sign and a nonzero divisor. Generated operands are
 small finite values, with divisors 0.5, 2, -4 or 8. Exponents, nonfinite values
-and large decimal magnitudes are excluded. The arithmetic calls use the
-public NSDecimal functions on NSDecimalNumber.decimalValue because the target
-currently declares those functions but lacks the NSDecimalNumber arithmetic
-methods. The simulator trial checks the generated input domain in the oracle.
+and large decimal magnitudes are excluded. The arithmetic calls use
+NSDecimalNumber's own methods. The oracle observations in
+[NumberFormatter](../../docs/spec/Foundation/NumberFormatter.md#decimal-number-arithmetic-extension)
+establish the exclusions for NaN, zero divisors and extreme exponent overflow.
+The fixed self-check also exercises division with precision loss. The simulator
+trial checks the generated input domain in the oracle.
 
 The corresponding API descriptions are in
 [NSSet](../../docs/spec/Foundation/NSSet.md),

@@ -118,7 +118,13 @@ EXTENDED = [
     (op("numberCompare", items=[2, 3.5]), {"order": -1, "equal": False, "equalHash": True}),
     (op("decimalConvert", text="3.5"), {"integer": "3", "double": 3.5, "text": "3.5"}),
     (op("decimalCompare", text="3.5", operand="3.25"), 1),
-    (op("decimalArithmetic", text="3.5", operand="2"), {"values": ["5.5", "1.5", "7", "1.75"], "errors": [0, 0, 0, 0]}),
+    (op("decimalArithmetic", text="3.5", operand="2"),
+     {"values": ["5.5", "1.5", "7", "1.75"], "decimals": ["5.5", "1.5", "7", "1.75"],
+      "operandsBefore": ["3.5", "3.5", "2", "2"], "operandsAfter": ["3.5", "3.5", "2", "2"]}),
+    (op("decimalArithmetic", text="1", operand="3"),
+     {"values": ["4", "-2", "3", "0.33333333333333333333333333333333333333"],
+      "decimals": ["4", "-2", "3", "0.33333333333333333333333333333333333333"],
+      "operandsBefore": ["1", "1", "3", "3"], "operandsAfter": ["1", "1", "3", "3"]}),
 ]
 FIXED["cases"].append(check_case("extended", *(step for step, _ in EXTENDED)))
 AFTER_OPS["extended"] = [[value(expected)] for _, expected in EXTENDED]

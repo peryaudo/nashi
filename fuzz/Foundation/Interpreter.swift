@@ -423,14 +423,15 @@ private func interpretExtended(_ step: FoundationFuzzOperation) -> Any {
         }
         let second = NSDecimalNumber(string: step.operand!)
         if step.op == .decimalCompare { return first.compare(second).rawValue }
-        var lhs = first.decimalValue, rhs = second.decimalValue
-        var sum = Decimal(), difference = Decimal(), product = Decimal(), quotient = Decimal()
-        let errors = [NSDecimalAdd(&sum, &lhs, &rhs, .plain),
-                      NSDecimalSubtract(&difference, &lhs, &rhs, .plain),
-                      NSDecimalMultiply(&product, &lhs, &rhs, .plain),
-                      NSDecimalDivide(&quotient, &lhs, &rhs, .plain)]
-        return ["values": [sum, difference, product, quotient].map { NSDecimalNumber(string: $0.description).stringValue },
-                "errors": errors.map { $0.rawValue }]
+        let before = [first.stringValue, first.decimalValue.description,
+                      second.stringValue, second.decimalValue.description]
+        let results = [first.adding(second), first.subtracting(second),
+                       first.multiplying(by: second), first.dividing(by: second)]
+        return ["values": results.map(\.stringValue),
+                "decimals": results.map { $0.decimalValue.description },
+                "operandsBefore": before,
+                "operandsAfter": [first.stringValue, first.decimalValue.description,
+                                  second.stringValue, second.decimalValue.description]]
     default:
         FoundationFuzzInput.refuse("unhandled extended operation")
     }

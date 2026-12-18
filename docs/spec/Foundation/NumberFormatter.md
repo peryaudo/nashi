@@ -1501,15 +1501,27 @@ The earlier currency probes already exercise multiplication as input preparation
   distinguishes sign, scale and rounding behavior. Record result stringValue
   and decimalValue.description and both operands' values before and after
   the call. Construct exact operands using the mantissa initializer to avoid
-  locale-dependent parsing. The four `decimalnumber_*_generated_operands`
-  probes cover these pairs.
+  locale-dependent parsing. Answer: each of the 16 pairs returned both
+  exact result representations and preserved both operands. The four public
+  probes `decimalnumber_adding_generated_operands`,
+  `decimalnumber_subtracting_generated_operands`,
+  `decimalnumber_multiplying_generated_operands`, and
+  `decimalnumber_dividing_generated_operands` record the results.
 - The `decimalnumber_*_same_operand` probes pass the receiver itself as the
   argument. Zero as the argument is covered for addition, subtraction and
   multiplication. Division of 1 by 3 tests whether precision loss returns a
-  rounded result or ends the process.
+  rounded result or ends the process. Answer: 1.25 operated on itself returns
+  2.5, 0, 1.5625 and 1 respectively, as recorded in the four
+  `decimalnumber_*_same_operand` probes. For the zero argument the three
+  `decimalnumber_*_zero_operand` probes record 1, 1 and 0 respectively.
+  `decimalnumber_dividing_thirds` returns 38 fractional digits of 3.
+  These calls preserve their operands.
 - Each method was tried separately with notANumber as receiver and as
   argument. Division by zero and multiplication of 1e127 by itself were
-  also tried separately. See "Ended the process" below.
+  also tried separately. Answer: NaN, zero divisor and overflowing
+  multiplication end the process, as detailed under "Ended the process".
+  The exponent-underflow multiplication instead wraps, as recorded by
+  `decimalnumber_product_underflow`.
 
 ### Oracle observations
 
@@ -1572,7 +1584,12 @@ left at the process's standing settings throughout.
   `decimalnumber_product_exponent_sum_127` (1e126 times 10), and
   `decimalnumber_product_exponent_127_double` (1e127 times 2).
 
-The three exponent boundary probes await oracle results.
+The three exponent boundary goldens now record the prepared operands
+(1e127 and 1e38) in `decimalnumber_product_exponent_sum_prepared`,
+a result of 1e127 for 1e126 times 10 in
+`decimalnumber_product_exponent_sum_127`, and 2e127 for 1e127 times 2 in
+`decimalnumber_product_exponent_127_double`. Both returning calls preserve
+their operands.
 
 The probes leave the default arithmetic behavior untouched. The fuzzer
 currently restricts decimal input to bounded base-ten literals and excludes
@@ -1582,3 +1599,29 @@ case also returns, but its magnitude makes it unsuitable for the bounded
 generator. The holdout repeats signed fractional arithmetic,
 same-object arithmetic, and inexact division with other inputs, all covered
 in public probes.
+
+### Implementation
+
+Nashi uses the NSDecimal routines backed by Apple's official Swift Foundation
+Decimal arithmetic, identified in [Decimal](Decimal.md). Its multiplication
+checks the fitted exponent against the upper signed-byte limit and truncates
+the lower exponent to a signed byte. This rule agrees with the public exponent
+boundary and underflow observations above. Decimal arithmetic errors are handled
+at the reference-type boundary. The returned value is a new NSDecimalNumber
+holding the resulting Decimal, preserving its full precision. Loss of precision
+returns the computed result. Overflow and division by zero stop the process as
+observed above. The NaN preparation probe establishes "NaN" as the string and
+decimal representation of notANumber.
+
+### Not probed
+
+- The rounding mode used by the default reference-type arithmetic when
+  discarded digits distinguish modes. Nashi uses plain rounding, as in the
+  vendored Decimal arithmetic for operators. Inputs that settle it include
+  adding 0.5 to 99999999999999999999999999999999999999 and adding -0.5
+  to its negative, recording both result representations.
+- A direct dividing(by:) call that produces a Decimal underflow status.
+  Nashi stops the process on that status, consistent with the
+  NSDecimalNumberUnderflowException observed in KVC.md for the small-decimal
+  average. Direct divisions of 1e-100, 1e-91 and 1e-90 by 1, each
+  isolated, would distinguish the reference-method exponent boundary.
