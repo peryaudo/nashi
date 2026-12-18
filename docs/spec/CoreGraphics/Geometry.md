@@ -321,18 +321,43 @@ bit-encoding probe sources.
   metatype CGPoint.self and its second has metatype CGSize.self.
   All these independent layout and mirror structure probes pass on the target.
 
-## Additional observations awaiting oracle answers
+## Special rectangle operands and edge oracle answers
 
-- U15–U18 and U20: the five binary rectangle operations (`union`, `intersection`, `intersects`,
-  `contains`, `equalTo`) have public probes for an infinite receiver with ordinary, reversed,
-  empty, infinite and NaN-width arguments, and a NaN-width receiver with ordinary, NaN-width
-  and infinite arguments. The ordinary and NaN-width inputs use the same components as the
-  earlier opposite-order probes. Rectangle results are recorded component by component in bits;
-  equality records both `equalTo` and `==`.
-- U14: the new `rect_insetBy_*` distance probes isolate NaN, positive infinity and negative
-  infinity on each axis of an ordinary rectangle.
-- U4, U22 and U24: `compile_CGRectEdge_exhaustive_switch` asks whether the compiler accepts a
-  switch over the four documented cases alone. The `rect_edge_text_*` and `rect_edge_mirror_*`
-  probes ask how both documented and unknown raw values describe themselves and reflect.
+- U14: `rect_insetBy_nan_x` and `rect_insetBy_nan_y` record a NaN origin and extent on
+  the inset axis. The other axis follows the ordinary inset calculation. The four
+  `rect_insetBy_*infinity*` probes record canonical null for positive infinity and
+  negative-infinite origin with positive-infinite extent for negative infinity.
+- U15: the `rect_union_infinite_*` and `rect_union_nan_infinite` probes confirm
+  that infinite dominates even a NaN-width operand. `rect_union_nan_receiver` and
+  `rect_union_nan_pair` show that a numeric far edge wins over a NaN far edge,
+  while two NaN far edges produce a NaN width.
+- U16: `rect_intersection_infinite_nan` and `rect_intersection_nan_infinite`
+  record a finite width derived from the infinite rectangle's far edge. The
+  `rect_intersection_nan_receiver` and `rect_intersection_nan_pair` probes show
+  that the numerical far edge wins over NaN and two NaN far edges produce NaN
+  width. All eight `rect_intersects_infinite_*` and `rect_intersects_nan_*`
+  probes record true, including the empty argument with infinite receiver.
+- U18 and U20: the `rect_contains_infinite_*` and `rect_contains_nan_*`
+  probes record containment of ordinary, reversed, empty and infinite arguments by
+  infinite, and false in the tested pairs involving a NaN width. The corresponding
+  `rect_equalTo_infinite_*` and `rect_equalTo_nan_*` probes record true for both
+  equality operations only for two infinite rectangles.
+- U4, U22 and U24: `compile_CGRectEdge_exhaustive_switch` confirms that the four
+  documented cases suffice for an exhaustive switch in the oracle. The six
+  `rect_edge_mirror_*` probes record enum display style, no children and matching
+  subject metatype for raw values 0 through 4 and UInt32.max. The six
+  `rect_edge_text_*` probes record `CGRectEdge(rawValue: n)` for description and
+  interpolation, `__C.CGRectEdge(rawValue: n)` for reflection, and a single
+  `- __C.CGRectEdge` dump line. The displayed number for UInt32.max is -1.
+  These are observations of the C enum import, which is scheduled for
+  `CoreGraphics/GeometryCTypes` (ADR-0248). The temporary Swift struct retains
+  the raw values but cannot supply enum exhaustiveness or default enum reflection.
+
+### Not probed
+
+- U16: intersection with `infinite` and an ordinary finite rectangle entirely
+  beyond the sentinel's numerical bounds, for example x = 1.6e308, y = 0,
+  width = 1e307 and height = 1. Record both receiver orders. The implementation
+  uses the numerical edges, as in the NaN-width intersection probes.
 - Holdout coverage in this area also samples the binary operations with alternate infinite and
   NaN-width receiver pairs, non-finite inset distance, edge text and edge mirror structure.

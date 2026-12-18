@@ -314,7 +314,7 @@ public struct CGRect: Sendable, BitwiseCopyable {
     public func insetBy(dx: CGFloat, dy: CGFloat) -> CGRect {
         if isNull || isInfinite { return self }
         let w = width - 2 * dx, h = height - 2 * dy
-        guard w >= 0, h >= 0 else { return .null }
+        if w < 0 || h < 0 { return .null }
         return CGRect(x: minX + dx, y: minY + dy, width: w, height: h)
     }
 
@@ -327,17 +327,16 @@ public struct CGRect: Sendable, BitwiseCopyable {
         if isNull { return r2 }
         if r2.isNull { return self }
         if isInfinite || r2.isInfinite { return .infinite }
-        let x = min(minX, r2.minX), y = min(minY, r2.minY)
-        return CGRect(x: x, y: y, width: max(maxX, r2.maxX) - x, height: max(maxY, r2.maxY) - y)
+        let x = CGFloat.minimum(minX, r2.minX), y = CGFloat.minimum(minY, r2.minY)
+        return CGRect(x: x, y: y, width: CGFloat.maximum(maxX, r2.maxX) - x,
+                      height: CGFloat.maximum(maxY, r2.maxY) - y)
     }
 
     public func intersection(_ r2: CGRect) -> CGRect {
         if isNull || r2.isNull { return .null }
-        if isInfinite { return r2.standardized }
-        if r2.isInfinite { return standardized }
-        let x = max(minX, r2.minX), y = max(minY, r2.minY)
-        let w = min(maxX, r2.maxX) - x, h = min(maxY, r2.maxY) - y
-        guard w >= 0, h >= 0 else { return .null }
+        let x = CGFloat.maximum(minX, r2.minX), y = CGFloat.maximum(minY, r2.minY)
+        let w = CGFloat.minimum(maxX, r2.maxX) - x, h = CGFloat.minimum(maxY, r2.maxY) - y
+        if w < 0 || h < 0 { return .null }
         return CGRect(x: x, y: y, width: w, height: h)
     }
 
