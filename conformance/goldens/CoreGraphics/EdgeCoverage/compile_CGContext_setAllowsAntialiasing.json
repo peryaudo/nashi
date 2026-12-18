@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/EdgeCoverage/compile_CGContext_setAllowsAntialiasing",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0e94187510104e8327832fcc2096adafaac937a3d34e5997a25b831dfdc9a6de"
+}
