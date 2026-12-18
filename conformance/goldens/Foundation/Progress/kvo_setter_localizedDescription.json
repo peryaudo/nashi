@@ -1,0 +1,92 @@
+{
+  "probe": "Foundation/Progress/kvo_setter_localizedDescription",
+  "records": [
+    {
+      "key": "locale",
+      "kind": "value",
+      "value": "en_US_POSIX"
+    },
+    {
+      "key": "languages",
+      "kind": "value",
+      "value": ["en"]
+    },
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": "20% completed"
+    },
+    {
+      "key": "new",
+      "kind": "value",
+      "value": [
+        {
+          "key": "localizedDescription",
+          "new": "<absent>",
+          "old": "20% completed",
+          "prior": "true"
+        },
+        {
+          "key": "localizedDescription",
+          "new": "custom label",
+          "old": "20% completed",
+          "prior": "false"
+        }
+      ]
+    },
+    {
+      "key": "newValue",
+      "kind": "value",
+      "value": "custom label"
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": [
+        {
+          "key": "localizedDescription",
+          "new": "<absent>",
+          "old": "custom label",
+          "prior": "true"
+        },
+        {
+          "key": "localizedDescription",
+          "new": "custom label",
+          "old": "custom label",
+          "prior": "false"
+        }
+      ]
+    },
+    {
+      "key": "sameValue",
+      "kind": "value",
+      "value": "custom label"
+    },
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": [
+        {
+          "key": "localizedDescription",
+          "new": "<absent>",
+          "old": "custom label",
+          "prior": "true"
+        },
+        {
+          "key": "localizedDescription",
+          "new": "20% completed",
+          "old": "custom label",
+          "prior": "false"
+        }
+      ]
+    },
+    {
+      "key": "nilValue",
+      "kind": "value",
+      "value": "20% completed"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4f7f6ac1e1d9b041354523256555e1671ccb03c47cb3944de9cc8efd0cf7136b"
+}

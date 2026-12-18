@@ -1,0 +1,46 @@
+{
+  "probe": "Foundation/Progress/kvo_setter_cancellable",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "new",
+      "kind": "value",
+      "value": [
+        {
+          "key": "cancellable",
+          "new": "<absent>",
+          "old": "1",
+          "prior": "true"
+        },
+        {
+          "key": "cancellable",
+          "new": "0",
+          "old": "1",
+          "prior": "false"
+        }
+      ]
+    },
+    {
+      "key": "newValue",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "sameValue",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "30760777655593a32ae448ba1d4c32e6e18d9f1bcd13f2ce4f124abfc3918b7e"
+}

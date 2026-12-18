@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/Progress/kvo_setter_estimatedTimeRemaining",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "new",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "newValue",
+      "kind": "value",
+      "value": 61.5
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "sameValue",
+      "kind": "value",
+      "value": 61.5
+    },
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "nilValue",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "73b4ab13a2319ffd3b17cc263f6f7f4df436314d9b26be52c18ffdacc8291f1c"
+}

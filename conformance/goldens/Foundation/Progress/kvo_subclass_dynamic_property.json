@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Progress/kvo_subclass_dynamic_property",
+  "records": [
+    {
+      "key": "automatic",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "new",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7e2a465c389de869b6e57d63f714dffd7162bc9d8ac4158f22fe12e46decb695"
+}

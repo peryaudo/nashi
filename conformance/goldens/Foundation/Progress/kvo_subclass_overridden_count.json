@@ -1,0 +1,46 @@
+{
+  "probe": "Foundation/Progress/kvo_subclass_overridden_count",
+  "records": [
+    {
+      "key": "automatic",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "new",
+      "kind": "value",
+      "value": [
+        {
+          "key": "completedUnitCount",
+          "new": "<absent>",
+          "old": "0",
+          "prior": "true"
+        },
+        {
+          "key": "completedUnitCount",
+          "new": "5",
+          "old": "0",
+          "prior": "false"
+        }
+      ]
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "fraction",
+      "kind": "value",
+      "value": 0.5
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b86b6d31d89cd0f2f4a139289d1f7ebddfa3af4d8c31d55f288b847a8184bead"
+}

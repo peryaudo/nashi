@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Progress/kvo_automatic_notification_keys",
+  "records": [
+    {
+      "key": "completedUnitCount",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fractionCompleted",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "cancellable",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "throughput",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "customUnknownKey",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cf97123c88bf27f8d6e1370a85f618d4bd7c21c2588c78d5b03e1b3c7fb6d8a3"
+}

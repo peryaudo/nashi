@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/Progress/kvo_setter_throughput",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "new",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "newValue",
+      "kind": "value",
+      "value": 2000
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "sameValue",
+      "kind": "value",
+      "value": 2000
+    },
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "nilValue",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f4bd1fc4ed978600f333d675cba8c0c31ce4d2b3c4baa911b16c518bc6979820"
+}

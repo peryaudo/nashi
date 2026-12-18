@@ -1,0 +1,74 @@
+{
+  "probe": "Foundation/Progress/kvo_repeated_kind",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": [
+        {
+          "key": "kind",
+          "new": "<absent>",
+          "old": "<null>",
+          "prior": "true"
+        },
+        {
+          "key": "kind",
+          "new": "NSProgressKindFile",
+          "old": "<null>",
+          "prior": "false"
+        }
+      ]
+    },
+    {
+      "key": "firstValue",
+      "kind": "value",
+      "value": "NSProgressKindFile"
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "sameValue",
+      "kind": "value",
+      "value": "NSProgressKindFile"
+    },
+    {
+      "key": "removed",
+      "kind": "value",
+      "value": [
+        {
+          "key": "kind",
+          "new": "<absent>",
+          "old": "NSProgressKindFile",
+          "prior": "true"
+        },
+        {
+          "key": "kind",
+          "new": "<null>",
+          "old": "NSProgressKindFile",
+          "prior": "false"
+        }
+      ]
+    },
+    {
+      "key": "removedValue",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "sameNil",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "sameNilValue",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0ba99f5a78385eaf6fb3b7efe7786b0644f9aec1bcba3b269b892d88ce36126d"
+}

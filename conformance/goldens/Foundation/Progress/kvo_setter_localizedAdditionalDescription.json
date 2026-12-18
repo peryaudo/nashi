@@ -1,0 +1,92 @@
+{
+  "probe": "Foundation/Progress/kvo_setter_localizedAdditionalDescription",
+  "records": [
+    {
+      "key": "locale",
+      "kind": "value",
+      "value": "en_US_POSIX"
+    },
+    {
+      "key": "languages",
+      "kind": "value",
+      "value": ["en"]
+    },
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": "2 of 10"
+    },
+    {
+      "key": "new",
+      "kind": "value",
+      "value": [
+        {
+          "key": "localizedAdditionalDescription",
+          "new": "<absent>",
+          "old": "2 of 10",
+          "prior": "true"
+        },
+        {
+          "key": "localizedAdditionalDescription",
+          "new": "custom detail",
+          "old": "2 of 10",
+          "prior": "false"
+        }
+      ]
+    },
+    {
+      "key": "newValue",
+      "kind": "value",
+      "value": "custom detail"
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": [
+        {
+          "key": "localizedAdditionalDescription",
+          "new": "<absent>",
+          "old": "custom detail",
+          "prior": "true"
+        },
+        {
+          "key": "localizedAdditionalDescription",
+          "new": "custom detail",
+          "old": "custom detail",
+          "prior": "false"
+        }
+      ]
+    },
+    {
+      "key": "sameValue",
+      "kind": "value",
+      "value": "custom detail"
+    },
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": [
+        {
+          "key": "localizedAdditionalDescription",
+          "new": "<absent>",
+          "old": "custom detail",
+          "prior": "true"
+        },
+        {
+          "key": "localizedAdditionalDescription",
+          "new": "2 of 10",
+          "old": "custom detail",
+          "prior": "false"
+        }
+      ]
+    },
+    {
+      "key": "nilValue",
+      "kind": "value",
+      "value": "2 of 10"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b056f01a0b7809f15c4d16ecdc93fbce15f0f8b1d72ba3194b9908647776999"
+}

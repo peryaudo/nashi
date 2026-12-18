@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/Progress/kvo_setter_fileURL",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "new",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "newValue",
+      "kind": "value",
+      "value": "file:///example/report.txt"
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "sameValue",
+      "kind": "value",
+      "value": "file:///example/report.txt"
+    },
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "nilValue",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1200e5e9ed21cbec4d6f813ac379ab8e425c60acb0d283f4c11f6b667523c171"
+}

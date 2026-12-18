@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/Progress/kvo_setter_fileOperationKind",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "new",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "newValue",
+      "kind": "value",
+      "value": "NSProgressFileOperationKindDownloading"
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "sameValue",
+      "kind": "value",
+      "value": "NSProgressFileOperationKindDownloading"
+    },
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "nilValue",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b8bc299dfd1ce0229278f1cac2401339264ed7f8f37821f88ef554fc598a3b03"
+}

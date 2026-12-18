@@ -1,0 +1,41 @@
+{
+  "probe": "Foundation/Progress/kvo_repeated_paused",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": [
+        {
+          "key": "paused",
+          "new": "<absent>",
+          "old": "0",
+          "prior": "true"
+        },
+        {
+          "key": "paused",
+          "new": "1",
+          "old": "0",
+          "prior": "false"
+        }
+      ]
+    },
+    {
+      "key": "firstValue",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "secondValue",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "33047b2652000b533c97cdf3e6f8c785d277a2376589adb977f307b537b5d3ce"
+}

@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/Progress/kvo_setter_fileCompletedCount",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "new",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "newValue",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "sameValue",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "nilValue",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "791d0db7de5224a215a7234af326b72cf0460261ade9b42850de859ae2b3186c"
+}

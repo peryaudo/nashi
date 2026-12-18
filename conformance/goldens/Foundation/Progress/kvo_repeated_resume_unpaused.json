@@ -1,0 +1,74 @@
+{
+  "probe": "Foundation/Progress/kvo_repeated_resume_unpaused",
+  "records": [
+    {
+      "key": "initialResume",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "initialResumeValue",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pause",
+      "kind": "value",
+      "value": [
+        {
+          "key": "paused",
+          "new": "<absent>",
+          "old": "0",
+          "prior": "true"
+        },
+        {
+          "key": "paused",
+          "new": "1",
+          "old": "0",
+          "prior": "false"
+        }
+      ]
+    },
+    {
+      "key": "pauseValue",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "resume",
+      "kind": "value",
+      "value": [
+        {
+          "key": "paused",
+          "new": "<absent>",
+          "old": "1",
+          "prior": "true"
+        },
+        {
+          "key": "paused",
+          "new": "0",
+          "old": "1",
+          "prior": "false"
+        }
+      ]
+    },
+    {
+      "key": "resumeValue",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "secondResume",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "secondResumeValue",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "076ba799d04f3d648dbaa21713623fc06ece917ac99f016932659cb05975ce88"
+}

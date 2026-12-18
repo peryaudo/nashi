@@ -1,0 +1,41 @@
+{
+  "probe": "Foundation/Progress/kvo_repeated_cancelled",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": [
+        {
+          "key": "cancelled",
+          "new": "<absent>",
+          "old": "0",
+          "prior": "true"
+        },
+        {
+          "key": "cancelled",
+          "new": "1",
+          "old": "0",
+          "prior": "false"
+        }
+      ]
+    },
+    {
+      "key": "firstValue",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "secondValue",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cb82e5922f67b3695a56ee51bb578e9d86e12fa4ac361ab1f3d7df045581386b"
+}

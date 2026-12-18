@@ -1,0 +1,46 @@
+{
+  "probe": "Foundation/Progress/kvo_setter_pausable",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "new",
+      "kind": "value",
+      "value": [
+        {
+          "key": "pausable",
+          "new": "<absent>",
+          "old": "0",
+          "prior": "true"
+        },
+        {
+          "key": "pausable",
+          "new": "1",
+          "old": "0",
+          "prior": "false"
+        }
+      ]
+    },
+    {
+      "key": "newValue",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "sameValue",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8c399c6568f34cfc4a9338a7236a583397de1c9189b1fc4689600738f56ac418"
+}
