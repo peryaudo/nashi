@@ -31,7 +31,9 @@ private final class Observer: NSObject {
     }
 
     private func value(_ raw: Any?, for key: String) -> Any {
-        guard let number = raw as? NSNumber else { return NSNull() }
+        guard let raw else { return "<absent>" }
+        if raw is NSNull { return "<null>" }
+        guard let number = raw as? NSNumber else { return "<non-numeric>" }
         if key == "fractionCompleted" { return number.doubleValue }
         return number.int64Value
     }
