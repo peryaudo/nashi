@@ -949,12 +949,22 @@ parent overrides and rewind/refinish all match. The forward intermediate
 checkpoints match as well. The target records 3fefffffffc00001 at the
 last forward finish, while the oracle records zero.
 
-Not probed: the condition that produces the persistent zero fraction.
-With the same seven children initialized and advanced to half in the
-original order, finish children in orders [0,1,2,3,4,6,5],
-[6,5,4,3,2,0,1], [1,2,3,4,5,6,0], and [0,6,1,5,2,4,3]
-(indices are insertion order). Record each parent's fraction bits,
-completed count and flags after each finish and after overriding the
-final completed count to zero and seven, restoring it, and rewinding
-and re-finishing the last child. This would help identify which
-intermediate arithmetic condition causes the persistent zero.
+### Completion order and the smallest persistent-zero case
+
+The completed-count overrides distinguish the persistent-zero forward
+result from the reverse result, but the arithmetic condition separating
+the two orders remains unspecified. Four additional public probes use
+the original seven children initialized and advanced to half in insertion
+order, then finish them in orders [0,1,2,3,4,6,5], [6,5,4,3,2,0,1],
+[1,2,3,4,5,6,0] and [0,6,1,5,2,4,3] (indices are insertion order).
+Eight more public probes use the first three, four, five or six of
+those child totals with a parent total equal to the number of children,
+in each case assigning one pending unit to each child and finishing
+in forward or reverse order. All twelve record the parent fraction bit
+pattern, completed count and finished and indeterminate flags at half
+completion and after each finish. At the end they record those values
+with the direct completed count set to zero and to the parent total,
+after restoring the original count, and after rewinding and refinishing
+the last child. These observations will establish which finish orders
+produce persistent zero, and the smallest tested child count for which
+it occurs. The results await the oracle.
