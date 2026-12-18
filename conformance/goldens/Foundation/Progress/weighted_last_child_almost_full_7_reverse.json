@@ -1,0 +1,493 @@
+{
+  "probe": "Foundation/Progress/weighted_last_child_almost_full_7_reverse",
+  "records": [
+    {
+      "key": "finishOrder",
+      "kind": "value",
+      "value": [6, 5, 4, 3, 2, 1, 0]
+    },
+    {
+      "key": "half_bits",
+      "kind": "value",
+      "value": "3fdffffde72071aa"
+    },
+    {
+      "key": "half_total",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "half_completed",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "half_finished",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "half_indeterminate",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "half_lastCompleted",
+      "kind": "value",
+      "value": 500001
+    },
+    {
+      "key": "finished_6_bits",
+      "kind": "value",
+      "value": "3fe24923ac324924"
+    },
+    {
+      "key": "finished_6_total",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "finished_6_completed",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "finished_6_finished",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "finished_6_indeterminate",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "finished_6_lastCompleted",
+      "kind": "value",
+      "value": 500001
+    },
+    {
+      "key": "finished_5_bits",
+      "kind": "value",
+      "value": "3fe4924864d45e7b"
+    },
+    {
+      "key": "finished_5_total",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "finished_5_completed",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "finished_5_finished",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "finished_5_indeterminate",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "finished_5_lastCompleted",
+      "kind": "value",
+      "value": 500001
+    },
+    {
+      "key": "finished_4_bits",
+      "kind": "value",
+      "value": "3fe6db6d1d56db6d"
+    },
+    {
+      "key": "finished_4_total",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "finished_4_completed",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "finished_4_finished",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "finished_4_indeterminate",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "finished_4_lastCompleted",
+      "kind": "value",
+      "value": 500001
+    },
+    {
+      "key": "finished_3_bits",
+      "kind": "value",
+      "value": "3fe92491d5f8fad1"
+    },
+    {
+      "key": "finished_3_total",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "finished_3_completed",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "finished_3_finished",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "finished_3_indeterminate",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "finished_3_lastCompleted",
+      "kind": "value",
+      "value": 500001
+    },
+    {
+      "key": "finished_2_bits",
+      "kind": "value",
+      "value": "3feb6db68e7b6db7"
+    },
+    {
+      "key": "finished_2_total",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "finished_2_completed",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "finished_2_finished",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "finished_2_indeterminate",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "finished_2_lastCompleted",
+      "kind": "value",
+      "value": 500001
+    },
+    {
+      "key": "finished_1_bits",
+      "kind": "value",
+      "value": "3fedb6db471d9728"
+    },
+    {
+      "key": "finished_1_total",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "finished_1_completed",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "finished_1_finished",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "finished_1_indeterminate",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "finished_1_lastCompleted",
+      "kind": "value",
+      "value": 500001
+    },
+    {
+      "key": "beforeLastTransition_bits",
+      "kind": "value",
+      "value": "3fedb6db471d9728"
+    },
+    {
+      "key": "beforeLastTransition_total",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "beforeLastTransition_completed",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "beforeLastTransition_finished",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "beforeLastTransition_indeterminate",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "beforeLastTransition_lastCompleted",
+      "kind": "value",
+      "value": 500001
+    },
+    {
+      "key": "intermediate_bits",
+      "kind": "value",
+      "value": "3fefffffb30dec36"
+    },
+    {
+      "key": "intermediate_total",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "intermediate_completed",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "intermediate_finished",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "intermediate_indeterminate",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "intermediate_lastCompleted",
+      "kind": "value",
+      "value": 1000002
+    },
+    {
+      "key": "intermediate_countZero_bits",
+      "kind": "value",
+      "value": "3fc249235e80d568"
+    },
+    {
+      "key": "intermediate_countZero_total",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "intermediate_countZero_completed",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "intermediate_countZero_finished",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "intermediate_countZero_indeterminate",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "intermediate_countZero_lastCompleted",
+      "kind": "value",
+      "value": 1000002
+    },
+    {
+      "key": "intermediate_countTotal_bits",
+      "kind": "value",
+      "value": "3ff249246bd01aad"
+    },
+    {
+      "key": "intermediate_countTotal_total",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "intermediate_countTotal_completed",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "intermediate_countTotal_finished",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "intermediate_countTotal_indeterminate",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "intermediate_countTotal_lastCompleted",
+      "kind": "value",
+      "value": 1000002
+    },
+    {
+      "key": "intermediate_countRestored_bits",
+      "kind": "value",
+      "value": "3fefffffb30dec36"
+    },
+    {
+      "key": "intermediate_countRestored_total",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "intermediate_countRestored_completed",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "intermediate_countRestored_finished",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "intermediate_countRestored_indeterminate",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "intermediate_countRestored_lastCompleted",
+      "kind": "value",
+      "value": 1000002
+    },
+    {
+      "key": "full_bits",
+      "kind": "value",
+      "value": "3fefffffffc00001"
+    },
+    {
+      "key": "full_total",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "full_completed",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "full_finished",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "full_indeterminate",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "full_lastCompleted",
+      "kind": "value",
+      "value": 1000003
+    },
+    {
+      "key": "full_countZero_bits",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "full_countZero_total",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "full_countZero_completed",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "full_countZero_finished",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "full_countZero_indeterminate",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "full_countZero_lastCompleted",
+      "kind": "value",
+      "value": 1000003
+    },
+    {
+      "key": "full_countTotal_bits",
+      "kind": "value",
+      "value": "3fefffffffc00001"
+    },
+    {
+      "key": "full_countTotal_total",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "full_countTotal_completed",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "full_countTotal_finished",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "full_countTotal_indeterminate",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "full_countTotal_lastCompleted",
+      "kind": "value",
+      "value": 1000003
+    },
+    {
+      "key": "full_countRestored_bits",
+      "kind": "value",
+      "value": "3fefffffffc00001"
+    },
+    {
+      "key": "full_countRestored_total",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "full_countRestored_completed",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "full_countRestored_finished",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "full_countRestored_indeterminate",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "full_countRestored_lastCompleted",
+      "kind": "value",
+      "value": 1000003
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "372b9fd1955cf126c20e3b3e8e4ed43bd971477a10b17c1b5b2c47e31683fe8c"
+}
