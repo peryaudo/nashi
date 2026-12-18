@@ -898,3 +898,12 @@ Left open under PROMPT.md §4.4 (a process item is queued only when a judge is w
   target declarations for the current oracle. `tools/api-docs-check --check` passes and lists
   the three entries as later than the oracle (iOS 27.0 > 26.2). The TypeIndex memo records
   the original failed compile uses and the documented declaration forms.
+
+## CoreGraphics/CGColor
+
+Members with a documentation page that the area of solid colors does not declare (`docs/spec/CoreGraphics/CGColor.md`, "Scope"); none has an `api-docs` entry:
+
+- 2026-12-18 `CGColor`: `init(genericCMYKCyan:magenta:yellow:black:alpha:)`, `init(patternSpace:pattern:components:)`, `init(headroom:colorSpace:red:green:blue:alpha:)`, `pattern`, `contentHeadroom`, `conversionTRCSize`, `conversionBlackPointCompensation`, `typeID`.
+- 2026-12-18 `CGColorSpace`: every initializer but `init(name:)`, every name constant but `sRGB`, `extendedSRGB`, `genericGrayGamma2_2` and `extendedGray`, `baseColorSpace`, `colorTable`, `copyICCData()`, `iccData`, `copyPropertyList()`, `supportsOutput`, `isWideGamutRGB`, `isHDR()`, `typeID`; and the function `CGColorSpaceCreateDeviceCMYK()`.
+- 2026-12-18 The `Encodable` and `Decodable` conformances the pages of both classes list, and `CVAttachmentValueRepresentable` of `CGColorSpace` (CoreVideo).
+- 2026-12-18 `CFDictionary` is a name without members or conformances; the functions of `CFString` and `CFDictionary` belong to a module `CoreFoundation`, which the target lacks.
