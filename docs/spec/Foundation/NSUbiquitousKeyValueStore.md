@@ -221,3 +221,14 @@ dictionary observation is under the process's standing store state, since probes
 one process and the harness does not establish a fresh installation for that individual
 probe. The independent exact-length keys necessarily omit the ordinary probe prefix
 when the prefix would change the tested length.
+
+The number-object probes record the Objective-C encoding and numeric string, plus
+identity with the two live Boolean singleton objects. The public NSNumber oracle
+goldens `t5_bool_true_same_object` and `t5_bool_false_same_object` establish
+that each Boolean initializer returns the same object on the simulator. These
+identity observations are separate from the number encoding and do not classify
+a number for serialization.
+
+Direct Double setter probes isolate NaN, positive and negative infinity, and
+both signs of the greatest finite magnitude. Each records that the setter
+returned, object presence, and the exact getter bit pattern as a string.
