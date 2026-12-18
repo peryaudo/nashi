@@ -1,0 +1,188 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/minimum_grouping_abbreviated_clock",
+  "records": [
+    {
+      "key": "es_ES_999",
+      "kind": "value",
+      "value": "999 h 5 min 6 s"
+    },
+    {
+      "key": "es_ES_1000",
+      "kind": "value",
+      "value": "1000 h 5 min 6 s"
+    },
+    {
+      "key": "es_ES_1234",
+      "kind": "value",
+      "value": "1234 h 5 min 6 s"
+    },
+    {
+      "key": "es_ES_9999",
+      "kind": "value",
+      "value": "9999 h 5 min 6 s"
+    },
+    {
+      "key": "es_ES_10000",
+      "kind": "value",
+      "value": "10.000 h 5 min 6 s"
+    },
+    {
+      "key": "es_ES_12345",
+      "kind": "value",
+      "value": "12.345 h 5 min 6 s"
+    },
+    {
+      "key": "pl_PL_999",
+      "kind": "value",
+      "value": "999h 5min 6s"
+    },
+    {
+      "key": "pl_PL_1000",
+      "kind": "value",
+      "value": "1000h 5min 6s"
+    },
+    {
+      "key": "pl_PL_1234",
+      "kind": "value",
+      "value": "1234h 5min 6s"
+    },
+    {
+      "key": "pl_PL_9999",
+      "kind": "value",
+      "value": "9999h 5min 6s"
+    },
+    {
+      "key": "pl_PL_10000",
+      "kind": "value",
+      "value": "10 000h 5min 6s"
+    },
+    {
+      "key": "pl_PL_12345",
+      "kind": "value",
+      "value": "12 345h 5min 6s"
+    },
+    {
+      "key": "pt_PT_999",
+      "kind": "value",
+      "value": "999h 5min 6s"
+    },
+    {
+      "key": "pt_PT_1000",
+      "kind": "value",
+      "value": "1000h 5min 6s"
+    },
+    {
+      "key": "pt_PT_1234",
+      "kind": "value",
+      "value": "1234h 5min 6s"
+    },
+    {
+      "key": "pt_PT_9999",
+      "kind": "value",
+      "value": "9999h 5min 6s"
+    },
+    {
+      "key": "pt_PT_10000",
+      "kind": "value",
+      "value": "10 000h 5min 6s"
+    },
+    {
+      "key": "pt_PT_12345",
+      "kind": "value",
+      "value": "12 345h 5min 6s"
+    },
+    {
+      "key": "it_IT_999",
+      "kind": "value",
+      "value": "999 h 5 min 6 s"
+    },
+    {
+      "key": "it_IT_1000",
+      "kind": "value",
+      "value": "1000 h 5 min 6 s"
+    },
+    {
+      "key": "it_IT_1234",
+      "kind": "value",
+      "value": "1234 h 5 min 6 s"
+    },
+    {
+      "key": "it_IT_9999",
+      "kind": "value",
+      "value": "9999 h 5 min 6 s"
+    },
+    {
+      "key": "it_IT_10000",
+      "kind": "value",
+      "value": "10.000 h 5 min 6 s"
+    },
+    {
+      "key": "it_IT_12345",
+      "kind": "value",
+      "value": "12.345 h 5 min 6 s"
+    },
+    {
+      "key": "hu_HU_999",
+      "kind": "value",
+      "value": "999 ó 5 p 6 mp"
+    },
+    {
+      "key": "hu_HU_1000",
+      "kind": "value",
+      "value": "1000 ó 5 p 6 mp"
+    },
+    {
+      "key": "hu_HU_1234",
+      "kind": "value",
+      "value": "1234 ó 5 p 6 mp"
+    },
+    {
+      "key": "hu_HU_9999",
+      "kind": "value",
+      "value": "9999 ó 5 p 6 mp"
+    },
+    {
+      "key": "hu_HU_10000",
+      "kind": "value",
+      "value": "10 000 ó 5 p 6 mp"
+    },
+    {
+      "key": "hu_HU_12345",
+      "kind": "value",
+      "value": "12 345 ó 5 p 6 mp"
+    },
+    {
+      "key": "bg_BG_999",
+      "kind": "value",
+      "value": "999 ч, 5 мин, 6 с"
+    },
+    {
+      "key": "bg_BG_1000",
+      "kind": "value",
+      "value": "1000 ч, 5 мин, 6 с"
+    },
+    {
+      "key": "bg_BG_1234",
+      "kind": "value",
+      "value": "1234 ч, 5 мин, 6 с"
+    },
+    {
+      "key": "bg_BG_9999",
+      "kind": "value",
+      "value": "9999 ч, 5 мин, 6 с"
+    },
+    {
+      "key": "bg_BG_10000",
+      "kind": "value",
+      "value": "10 000 ч, 5 мин, 6 с"
+    },
+    {
+      "key": "bg_BG_12345",
+      "kind": "value",
+      "value": "12 345 ч, 5 мин, 6 с"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5ff31b9ad2a80eacef281c5d2c6cc792646a635bdadccd342c9144bb1b9a40aa"
+}

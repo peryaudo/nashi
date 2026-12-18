@@ -1,0 +1,188 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/minimum_grouping_abbreviated_single",
+  "records": [
+    {
+      "key": "es_ES_999",
+      "kind": "value",
+      "value": "999 h"
+    },
+    {
+      "key": "es_ES_1000",
+      "kind": "value",
+      "value": "1000 h"
+    },
+    {
+      "key": "es_ES_1234",
+      "kind": "value",
+      "value": "1234 h"
+    },
+    {
+      "key": "es_ES_9999",
+      "kind": "value",
+      "value": "9999 h"
+    },
+    {
+      "key": "es_ES_10000",
+      "kind": "value",
+      "value": "10.000 h"
+    },
+    {
+      "key": "es_ES_12345",
+      "kind": "value",
+      "value": "12.345 h"
+    },
+    {
+      "key": "pl_PL_999",
+      "kind": "value",
+      "value": "999h"
+    },
+    {
+      "key": "pl_PL_1000",
+      "kind": "value",
+      "value": "1000h"
+    },
+    {
+      "key": "pl_PL_1234",
+      "kind": "value",
+      "value": "1234h"
+    },
+    {
+      "key": "pl_PL_9999",
+      "kind": "value",
+      "value": "9999h"
+    },
+    {
+      "key": "pl_PL_10000",
+      "kind": "value",
+      "value": "10 000h"
+    },
+    {
+      "key": "pl_PL_12345",
+      "kind": "value",
+      "value": "12 345h"
+    },
+    {
+      "key": "pt_PT_999",
+      "kind": "value",
+      "value": "999h"
+    },
+    {
+      "key": "pt_PT_1000",
+      "kind": "value",
+      "value": "1000h"
+    },
+    {
+      "key": "pt_PT_1234",
+      "kind": "value",
+      "value": "1234h"
+    },
+    {
+      "key": "pt_PT_9999",
+      "kind": "value",
+      "value": "9999h"
+    },
+    {
+      "key": "pt_PT_10000",
+      "kind": "value",
+      "value": "10 000h"
+    },
+    {
+      "key": "pt_PT_12345",
+      "kind": "value",
+      "value": "12 345h"
+    },
+    {
+      "key": "it_IT_999",
+      "kind": "value",
+      "value": "999 h"
+    },
+    {
+      "key": "it_IT_1000",
+      "kind": "value",
+      "value": "1000 h"
+    },
+    {
+      "key": "it_IT_1234",
+      "kind": "value",
+      "value": "1234 h"
+    },
+    {
+      "key": "it_IT_9999",
+      "kind": "value",
+      "value": "9999 h"
+    },
+    {
+      "key": "it_IT_10000",
+      "kind": "value",
+      "value": "10.000 h"
+    },
+    {
+      "key": "it_IT_12345",
+      "kind": "value",
+      "value": "12.345 h"
+    },
+    {
+      "key": "hu_HU_999",
+      "kind": "value",
+      "value": "999 ó"
+    },
+    {
+      "key": "hu_HU_1000",
+      "kind": "value",
+      "value": "1000 ó"
+    },
+    {
+      "key": "hu_HU_1234",
+      "kind": "value",
+      "value": "1234 ó"
+    },
+    {
+      "key": "hu_HU_9999",
+      "kind": "value",
+      "value": "9999 ó"
+    },
+    {
+      "key": "hu_HU_10000",
+      "kind": "value",
+      "value": "10 000 ó"
+    },
+    {
+      "key": "hu_HU_12345",
+      "kind": "value",
+      "value": "12 345 ó"
+    },
+    {
+      "key": "bg_BG_999",
+      "kind": "value",
+      "value": "999 ч"
+    },
+    {
+      "key": "bg_BG_1000",
+      "kind": "value",
+      "value": "1000 ч"
+    },
+    {
+      "key": "bg_BG_1234",
+      "kind": "value",
+      "value": "1234 ч"
+    },
+    {
+      "key": "bg_BG_9999",
+      "kind": "value",
+      "value": "9999 ч"
+    },
+    {
+      "key": "bg_BG_10000",
+      "kind": "value",
+      "value": "10 000 ч"
+    },
+    {
+      "key": "bg_BG_12345",
+      "kind": "value",
+      "value": "12 345 ч"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "413be1e4fdfccf05309b1a8e876b8432c5d23f9c1d934c288941ba281feb8413"
+}
