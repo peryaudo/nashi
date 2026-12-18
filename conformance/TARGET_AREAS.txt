@@ -85,3 +85,4 @@ Foundation/URLSession
 Combine/URLSessionPublisher
 Foundation/CharacterSet
 Foundation/NSPredicate
+Foundation/ByteOrder

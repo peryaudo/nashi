@@ -3,186 +3,158 @@
 // https://developer.apple.com/documentation/foundation/byte-order-utilities
 // https://developer.apple.com/documentation/foundation/byte-order-constants
 
-internal import NashiRuntime
-
 public var NS_UnknownByteOrder: Int {
-    nashiUnimplemented("NS_UnknownByteOrder")
+    0
 }
 
 public var NS_LittleEndian: Int {
-    nashiUnimplemented("NS_LittleEndian")
+    1
 }
 
 public var NS_BigEndian: Int {
-    nashiUnimplemented("NS_BigEndian")
-}
-
-public struct NSSwappedFloat: Sendable, BitwiseCopyable {
-    public init() {
-        nashiUnimplemented("NSSwappedFloat.init()")
-    }
-
-    public init(v: UInt32) {
-        nashiUnimplemented("NSSwappedFloat.init(v:)")
-    }
-
-    public var v: UInt32 {
-        get { nashiUnimplemented("NSSwappedFloat.v") }
-        set { nashiUnimplemented("NSSwappedFloat.v") }
-    }
-}
-
-public struct NSSwappedDouble: Sendable, BitwiseCopyable {
-    public init() {
-        nashiUnimplemented("NSSwappedDouble.init()")
-    }
-
-    public init(v: UInt64) {
-        nashiUnimplemented("NSSwappedDouble.init(v:)")
-    }
-
-    public var v: UInt64 {
-        get { nashiUnimplemented("NSSwappedDouble.v") }
-        set { nashiUnimplemented("NSSwappedDouble.v") }
-    }
+    2
 }
 
 public func NSHostByteOrder() -> Int {
-    nashiUnimplemented("NSHostByteOrder()")
+    #if _endian(little)
+    return NS_LittleEndian
+    #else
+    return NS_BigEndian
+    #endif
 }
 
 public func NSSwapDouble(_ x: NSSwappedDouble) -> NSSwappedDouble {
-    nashiUnimplemented("NSSwapDouble(_:)")
+    NSSwappedDouble(v: x.v.byteSwapped)
 }
 
 public func NSSwapFloat(_ x: NSSwappedFloat) -> NSSwappedFloat {
-    nashiUnimplemented("NSSwapFloat(_:)")
+    NSSwappedFloat(v: x.v.byteSwapped)
 }
 
 public func NSSwapInt(_ inv: UInt32) -> UInt32 {
-    nashiUnimplemented("NSSwapInt(_:)")
+    inv.byteSwapped
 }
 
 public func NSSwapLong(_ inv: UInt) -> UInt {
-    nashiUnimplemented("NSSwapLong(_:)")
+    inv.byteSwapped
 }
 
 public func NSSwapLongLong(_ inv: UInt64) -> UInt64 {
-    nashiUnimplemented("NSSwapLongLong(_:)")
+    inv.byteSwapped
 }
 
 public func NSSwapShort(_ inv: UInt16) -> UInt16 {
-    nashiUnimplemented("NSSwapShort(_:)")
+    inv.byteSwapped
 }
 
 public func NSConvertHostDoubleToSwapped(_ x: Double) -> NSSwappedDouble {
-    nashiUnimplemented("NSConvertHostDoubleToSwapped(_:)")
+    NSSwappedDouble(v: x.bitPattern)
 }
 
 public func NSConvertHostFloatToSwapped(_ x: Float) -> NSSwappedFloat {
-    nashiUnimplemented("NSConvertHostFloatToSwapped(_:)")
+    NSSwappedFloat(v: x.bitPattern)
 }
 
 public func NSConvertSwappedDoubleToHost(_ x: NSSwappedDouble) -> Double {
-    nashiUnimplemented("NSConvertSwappedDoubleToHost(_:)")
+    Double(bitPattern: x.v)
 }
 
 public func NSConvertSwappedFloatToHost(_ x: NSSwappedFloat) -> Float {
-    nashiUnimplemented("NSConvertSwappedFloatToHost(_:)")
+    Float(bitPattern: x.v)
 }
 
 public func NSSwapHostDoubleToBig(_ x: Double) -> NSSwappedDouble {
-    nashiUnimplemented("NSSwapHostDoubleToBig(_:)")
+    NSSwappedDouble(v: x.bitPattern.bigEndian)
 }
 
 public func NSSwapHostDoubleToLittle(_ x: Double) -> NSSwappedDouble {
-    nashiUnimplemented("NSSwapHostDoubleToLittle(_:)")
+    NSSwappedDouble(v: x.bitPattern.littleEndian)
 }
 
 public func NSSwapHostFloatToBig(_ x: Float) -> NSSwappedFloat {
-    nashiUnimplemented("NSSwapHostFloatToBig(_:)")
+    NSSwappedFloat(v: x.bitPattern.bigEndian)
 }
 
 public func NSSwapHostFloatToLittle(_ x: Float) -> NSSwappedFloat {
-    nashiUnimplemented("NSSwapHostFloatToLittle(_:)")
+    NSSwappedFloat(v: x.bitPattern.littleEndian)
 }
 
 public func NSSwapHostIntToBig(_ x: UInt32) -> UInt32 {
-    nashiUnimplemented("NSSwapHostIntToBig(_:)")
+    x.bigEndian
 }
 
 public func NSSwapHostIntToLittle(_ x: UInt32) -> UInt32 {
-    nashiUnimplemented("NSSwapHostIntToLittle(_:)")
+    x.littleEndian
 }
 
 public func NSSwapHostLongLongToBig(_ x: UInt64) -> UInt64 {
-    nashiUnimplemented("NSSwapHostLongLongToBig(_:)")
+    x.bigEndian
 }
 
 public func NSSwapHostLongLongToLittle(_ x: UInt64) -> UInt64 {
-    nashiUnimplemented("NSSwapHostLongLongToLittle(_:)")
+    x.littleEndian
 }
 
 public func NSSwapHostLongToBig(_ x: UInt) -> UInt {
-    nashiUnimplemented("NSSwapHostLongToBig(_:)")
+    x.bigEndian
 }
 
 public func NSSwapHostLongToLittle(_ x: UInt) -> UInt {
-    nashiUnimplemented("NSSwapHostLongToLittle(_:)")
+    x.littleEndian
 }
 
 public func NSSwapHostShortToBig(_ x: UInt16) -> UInt16 {
-    nashiUnimplemented("NSSwapHostShortToBig(_:)")
+    x.bigEndian
 }
 
 public func NSSwapHostShortToLittle(_ x: UInt16) -> UInt16 {
-    nashiUnimplemented("NSSwapHostShortToLittle(_:)")
+    x.littleEndian
 }
 
 public func NSSwapBigDoubleToHost(_ x: NSSwappedDouble) -> Double {
-    nashiUnimplemented("NSSwapBigDoubleToHost(_:)")
+    Double(bitPattern: UInt64(bigEndian: x.v))
 }
 
 public func NSSwapBigFloatToHost(_ x: NSSwappedFloat) -> Float {
-    nashiUnimplemented("NSSwapBigFloatToHost(_:)")
+    Float(bitPattern: UInt32(bigEndian: x.v))
 }
 
 public func NSSwapBigIntToHost(_ x: UInt32) -> UInt32 {
-    nashiUnimplemented("NSSwapBigIntToHost(_:)")
+    UInt32(bigEndian: x)
 }
 
 public func NSSwapBigLongLongToHost(_ x: UInt64) -> UInt64 {
-    nashiUnimplemented("NSSwapBigLongLongToHost(_:)")
+    UInt64(bigEndian: x)
 }
 
 public func NSSwapBigLongToHost(_ x: UInt) -> UInt {
-    nashiUnimplemented("NSSwapBigLongToHost(_:)")
+    UInt(bigEndian: x)
 }
 
 public func NSSwapBigShortToHost(_ x: UInt16) -> UInt16 {
-    nashiUnimplemented("NSSwapBigShortToHost(_:)")
+    UInt16(bigEndian: x)
 }
 
 public func NSSwapLittleDoubleToHost(_ x: NSSwappedDouble) -> Double {
-    nashiUnimplemented("NSSwapLittleDoubleToHost(_:)")
+    Double(bitPattern: UInt64(littleEndian: x.v))
 }
 
 public func NSSwapLittleFloatToHost(_ x: NSSwappedFloat) -> Float {
-    nashiUnimplemented("NSSwapLittleFloatToHost(_:)")
+    Float(bitPattern: UInt32(littleEndian: x.v))
 }
 
 public func NSSwapLittleIntToHost(_ x: UInt32) -> UInt32 {
-    nashiUnimplemented("NSSwapLittleIntToHost(_:)")
+    UInt32(littleEndian: x)
 }
 
 public func NSSwapLittleLongLongToHost(_ x: UInt64) -> UInt64 {
-    nashiUnimplemented("NSSwapLittleLongLongToHost(_:)")
+    UInt64(littleEndian: x)
 }
 
 public func NSSwapLittleLongToHost(_ x: UInt) -> UInt {
-    nashiUnimplemented("NSSwapLittleLongToHost(_:)")
+    UInt(littleEndian: x)
 }
 
 public func NSSwapLittleShortToHost(_ x: UInt16) -> UInt16 {
-    nashiUnimplemented("NSSwapLittleShortToHost(_:)")
+    UInt16(littleEndian: x)
 }

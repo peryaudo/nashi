@@ -2,10 +2,9 @@
 # Foundation/ByteOrder
 
 Spec memo of Foundation's byte-order functions, constants and swapped-value structures
-(PROMPT.md §7.6 step 2; queued by ADR-0241). Every statement is an own-words summary of the cited
-page. "Unspecified: confirm with a probe" marks what the pages leave open; each item is numbered
-(U1, U2, ...) and names the inputs and the answers a probe must tell apart. "Oracle results"
-records only what a cited golden holds.
+(PROMPT.md §7.6 step 2; queued by ADR-0241). Documentation summaries use own words. "Questions for the oracle" marks what the pages
+leave open; each item is numbered (U1, U2, ...) and names the inputs and the answers a probe
+must tell apart. "Oracle results" records only what a cited golden holds.
 
 ## Sources
 
@@ -70,8 +69,8 @@ and watchOS 2.0, and none is deprecated.
   always reverse the order of the bytes: first with last, second with last but one, and so on.
   The float and double forms do this to the bytes of the structure.
 - [Fn] The page of `NSSwapLong` explains the reversal with four numbered bytes, the size of a
-  32-bit `long`. Its Swift type is `UInt`, which is eight bytes on a 64-bit machine, so the page
-  does not settle the width there (U2).
+  32-bit `long`. Its Swift type is `UInt`, which is eight bytes on a 64-bit machine. The simulator
+  reverses all eight bytes (U2).
 - [Fn] The `Host...ToBig`, `Host...ToLittle`, `Big...ToHost` and `Little...ToHost` functions
   convert between the order of the machine and the named order. They reverse the bytes, through
   the `NSSwap` function of the same kind, only when the two orders differ. On a little-endian
@@ -80,7 +79,8 @@ and watchOS 2.0, and none is deprecated.
   structure are the same, and nothing is reversed. The pages add that an app has no need to call
   them itself.
 - [SF], [SD] Each structure holds a floating-point number in a form that does not depend on byte
-  order. The pages call its fields private, yet they list `v` and `init(v:)` as members.
+  order. The pages call its fields private, yet they list `v` and `init(v:)` as members. The
+  simulator permits reading and writing `v` directly (U7).
 
 ## What official OSS says of the relatives
 
@@ -92,7 +92,7 @@ separate.
 - `CFConvertFloatHostToSwapped` and its relatives do reverse the bytes on a little-endian
   machine, which is the opposite of what [Fn] says of `NSConvertHostFloatToSwapped` (U4).
 
-## Unspecified: confirm with a probe
+## Questions for the oracle (resolved below)
 
 Let `bits` be `bitPattern` of a `Float` or `Double`. Record integers as hexadecimal text, and
 floating-point results as the hexadecimal text of their bits, since NaN does not compare equal and
@@ -141,6 +141,40 @@ floating-point results as the hexadecimal text of their bits, since NaN does not
   the 35 functions (as a function reference) and both structures (as a type): the goldens
   `Foundation/TypeIndex/compile_<name>` each record `compiled` = true. They record no value.
 
+The following answers cite public golden names in `Foundation/ByteOrder`.
+
+- U1. `byte_order_constants` gives unknown 0, little 1, big 2. `host_order` gives 1 and
+  confirms it equals the little-endian constant.
+- U2. `NSSwapLong_pattern` and `NSSwapHostLongToBig_pattern` and
+  `NSSwapBigLongToHost_pattern` reverse all eight bytes, giving `0x0807060504030201`
+  for `0x0102030405060708`. `NSSwapHostLongToLittle_pattern` and
+  `NSSwapLittleLongToHost_pattern` preserve the input.
+- U3. `NSSwapShort_pattern`, `NSSwapInt_pattern`, `NSSwapLong_pattern` and
+  `NSSwapLongLong_pattern` show full-width reversal. `Short_swap_round_trip`,
+  `Int_swap_round_trip`, `Long_swap_round_trip` and `LongLong_swap_round_trip`
+  recover the input of both swaps. The integer conversions use the documented byte order.
+- U4. `NSConvertHostFloatToSwapped_normal` and `NSConvertHostDoubleToSwapped_normal`
+  give `0x3fc00000` and `0x3ff8000000000000` respectively for 1.5. The corresponding
+  `NSConvertSwappedFloatToHost_normal` and `NSConvertSwappedDoubleToHost_normal`
+  preserve the bits of both plain and reversed inputs.
+- U5. `NSSwapFloat_pattern` and `NSSwapDouble_pattern` reverse the entire field.
+  `NSSwapHostFloatToBig_limits` reverses the bits of negative zero, infinity, the
+  greatest finite value and the least nonzero magnitude. `NSSwapHostFloatToLittle_limits`
+  keeps them unchanged. The double conversions follow the same byte-order rule.
+- U6. `NSConvertHostFloatToSwapped_nan` and `NSConvertSwappedFloatToHost_nan` preserve
+  the recorded quiet, negative and signaling NaN bits. `NSSwapHostDoubleToBig_nan`
+  reverses all bytes of those three double NaN patterns and `NSSwapBigDoubleToHost_nan`
+  reverses them back without setting the quiet bit or changing the payload.
+- U7. `NSSwappedFloat_default` and `NSSwappedDouble_default` record zero. The two
+  `_init_value` goldens preserve the supplied field, including its maximum value, and
+  the two `_mutating_copy` goldens show independent copies. The `_layout` goldens give
+  size, stride and alignment of 4, 4, 4 for float and 8, 8, 8 for double.
+- U8. The two `_description` goldens record `NSSwappedFloat(v: 1)` and
+  `NSSwappedDouble(v: 1)` with `__C.` prefixed for reflection. The two `_type_description`
+  goldens record the bare type name and its `__C.`-qualified name. Both `_mirror`
+  goldens record a single child labeled `v` with value `1`. The structures therefore
+  use imported C value types to preserve the observed layout and reflected names.
+
 ## Probe coverage
 
 - Compile probes follow the 52 `api-docs` entries, including the typed function references,
@@ -157,6 +191,5 @@ floating-point results as the hexadecimal text of their bits, since NaN does not
 
 ## Not probed
 
-- U1 to U8: the probes are written, and their oracle goldens are pending.
 - A big-endian machine. Neither the simulator nor a Nashi target is one, so what the functions do
   there stays with the pages.
