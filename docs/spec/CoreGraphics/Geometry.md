@@ -206,8 +206,9 @@ Equality, hashing, text and coding
 ## For the implementer
 
 - The four structures and `CGRectEdge` are Swift declarations of the module `CoreGraphics` in this
-  area, so their qualified names begin with that module and not with `__C` (U3, U24). The 19 public
-  probes that record those names stay unchanged and failing; `docs/known-gaps.md` names each with
+  area, so their qualified names begin with that module and not with `__C` (U3, U24). The public
+  probes that record those names stay unchanged and failing: 19 on the structures' and the edge's
+  layout and mirrors, and the edge text probes listed below. `docs/known-gaps.md` names each with
   both names. Do not rename or wrap a type to print `__C`.
   Separate `*_memory_layout` and `*_mirror_structure_*` probes record their other observations:
   size, stride, alignment, mirror child labels, display style, and subject and child type identity
@@ -220,6 +221,12 @@ Equality, hashing, text and coding
   through `_5` and `rect_edge_text_0` through `_5`. The oracle observations below and the
   corresponding known-gap entries establish the C enum import behavior, including formatting
   UInt32.max as -1. These probes stay unchanged for the representation change to satisfy.
+
+- Non-finite operands (an infinity or NaN in a coordinate, size or distance, and operations beyond
+  the numerical bounds of `infinite`) are bounded by ADR-0248 as amended. A probe of them that does
+  not pass stays unchanged and failing, and `docs/known-gaps.md` names it with the oracle's value
+  and the target's. No further probe is added for such operands in this area; what stays open goes
+  to `CoreGraphics/GeometryNonFinite`.
 
 ## Probe coverage
 
@@ -396,7 +403,11 @@ bit-encoding probe sources.
 - Holdout coverage also samples point containment and maximum-x division with
   alternate NaN-width receiver inputs.
 
-### Infinite receiver arithmetic observations awaiting oracle answers
+### Not probed: arithmetic on the infinite receiver
+
+The 13 public probes of this section have no golden yet, so nothing here states an answer. They are
+the last probes of non-finite operands in this area. Once their goldens exist, each answer is
+recorded here; a probe that then fails on the target is named in `docs/known-gaps.md`.
 
 - U15: `rect_union_infinite_outside_bounds` and `rect_union_outside_bounds_infinite`
   record both operand orders with the same finite rectangle beyond the sentinel's
