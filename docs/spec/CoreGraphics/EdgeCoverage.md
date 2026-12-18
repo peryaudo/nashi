@@ -11,9 +11,11 @@ table "Bitmaps" with two candidate libraries and compares every pixel with them 
 purpose, against the advice of PROMPT.md §7.1 for other drawing probes. Drawing away from edges
 belongs to `CoreGraphics/BitmapContext`.
 
-State of this memo (2026-12-18): the original 29 public probes have oracle goldens, including
-the two compile probes. The oracle answers below cite those public goldens by their table IDs.
-The follow-up probes described under "Additional measurements" await oracle answers.
+State of this memo (2026-12-18): all 56 public probes have oracle goldens: the 17 bitmaps B1 to
+B17, the 10 controls A1 to A10, the 27 follow-up probes `u4_*` to `u17_*` and the 2 compile
+probes. The oracle answers below cite public goldens only. "Probe by probe" tells for each one
+what its golden records and what it leaves open. The area is closed to further probes; what stays
+open is listed under "Not probed" with the inputs that would settle it.
 
 ## Sources
 
@@ -52,7 +54,8 @@ areas; this memo cites their pages only for what the bitmaps rest on.
 This is a baseline area: nothing is declared under `Sources/` by this item.
 On 2026-12-18, `make conform FILTER=CoreGraphics/EdgeCoverage` reported
 `public 0/29 PASS (29 FAIL)`, with build errors because the CoreGraphics module
-is absent on the target. The probes await `CGContext` and, where used, `CGPath`
+is absent on the target. That run was before the 27 follow-up probes were added; they import the
+same module. All probes await `CGContext` and, where used, `CGPath`
 from the later bitmap drawing implementation. See `docs/known-gaps.md`.
 
 Out of scope: strokes, line caps and joins, text, images, gradients, shadows, blend modes other
@@ -170,49 +173,71 @@ expectations.
 
 ### Oracle observations (U1–U14)
 
-All coordinates below are zero-based memory row and column indices, and values are recovered
-bytes from the indicated public golden.
+Coordinates are zero-based memory rows and columns; values are bytes recovered from the named
+public golden. "Reproduces" means that the arithmetic given yields every byte of the named
+goldens, checked by computation on 2026-12-18. It is a rule that fits these inputs, not a
+statement of how CoreGraphics computes; another rule with the same bytes is not excluded.
+⌊v⌋ is truncation, ⌊v⌉ rounding to the nearest integer with ties up.
 
-- U1 (B1). The rectangle touches rows 4 through 9, establishing top-first memory order.
-- U2 (B1). The left, right, bottom and top edge alpha bytes are 191, 31, 127 and 95,
-  respectively, consistent with truncation of exact coverage times 255 for these offsets.
-- U3 (B1). The bottom-left, top-left, bottom-right and top-right alpha bytes are 95, 71, 15
-  and 11, consistent with truncating the exact products times 255.
-- U4 (B3). Left, right, bottom and top alpha bytes are 229, 222, 178 and 86.
-  The right byte exceeds truncation of exact coverage times 255 by one. The coordinate
-  quantization grid and general edge rounding rule remain open.
-- U5 (B3, B4). Direct and path rectangle fills differ: left edge 229 versus 230, top
-  86 versus 87, bottom 178 versus 179. The right edge is 222 in both.
-- U6 (B5). The slanted outline has many intermediate alpha values, including 1, 3, 17,
-  145, 245 and 254. The sampling or area algorithm remains open.
-- U7 (B7). Each horizontal outer row has exactly four fully covered pixels, columns 6
-  through 9, consistent with radius 4. The curve approximation remains open.
-- U8 (B9). The top nonempty row records 36, 131, 179, 179, 131, 36 in columns 5
-  through 10. Left and right need not be byte-identical: row 6, columns 2 and 13 have
-  alpha 14 and 13. The curve subdivision or approximation rule remains open.
-- U9 (B1/B2, B5/B6, B7/B8, B9/B10, B11/B12). In all five pairs every half-opaque alpha
-  equals the corresponding opaque alpha divided by two and rounded up at ties. Full
-  coverage stores 128. Internal multiplication and quantization steps giving the same
-  bytes are not distinguished by these pairs.
-- U10 (B2, B6, B8, B10, B12). Red equals alpha in every half-opaque pixel. B2 records
-  [128, 51, 0, 128] at full coverage and [6, 2, 0, 6] at the top-right corner.
-  B6 records [1, 0, 0, 1] at row 6, column 13. Green's ratio to alpha is approximate
-  after quantization. The general color rounding sequence remains open.
-- U11 (B11, B17). Every RGBA pixel agrees between filling the clipped bitmap and
-  directly filling the rounded path.
-- U12 (B13). Column 2, rows 6 through 9 have alpha 63, consistent with the product
-  of the two half-pixel coverages. Other overlapping fractions and their rounding remain open.
-- U13 (B14, B16). B14 records [110, 58, 72, 182] at row 5, column 5 over the
-  partly covered rectangle, [125, 76, 130, 255] at row 6, column 5 over the opaque
-  rectangle, and [128, 51, 0, 128] at row 5, column 11 over empty memory.
-  B16 keeps alpha 255 everywhere, recording [18, 54, 237, 255] at row 3, column 5
-  and [128, 76, 127, 255] at row 5, column 5. These support source-over compositing
-  with intermediate edge coverage. The exact integer rounding sequence remains open.
-- U14 (B9, B10, B15). At row 3, column 5, the single opaque and half-opaque circle
-  alphas are 36 and 18, and the repeated outline alpha is 51. At row 3, column 7
-  the respective values are 179, 90 and 206. The increased alpha agrees with drawing
-  each fill in turn rather than treating the repeated outline as one coverage. The
-  exact integer rounding sequence remains open.
+- U1 (B1). The rectangle touches rows 4 through 9, so the first row in memory is the top one.
+- U2 (B1). The left, right, bottom and top edge alpha bytes are 191, 31, 127 and 95:
+  ⌊255 × coverage⌋ for these offsets, which are multiples of 1/8.
+- U3 (B1, B3, B4 and the eight `u4_*`). A corner's alpha is ⌊a × b / 255⌋ of the alpha bytes a and
+  b of its two edges. B1 has 95 (bottom left), 71 (top left), 15 (bottom right) and 11 (top right).
+- U4 (B1, B3, A1, `u4_rect_direct_*`). For `fill(_:)`, moving each edge to the nearest multiple
+  of 1/256, taking ⌊255 × coverage⌋ per axis and joining the axes as in U3 reproduces all seven
+  goldens. Left and right bytes are 230 and 221 at offsets −2/1024 and −1/1024, and 229 and
+  222 at 0, +1/1024 and +2/1024; the step falls where 256 × 2.1 passes a half. Which way an edge
+  exactly halfway between two multiples goes is open.
+- U5 (B4, `u4_rect_path_*`). Filling the rectangle as a path follows another rule. Left and right
+  are 230 and 222 from −2/1024 to +1/1024, and 229 and 223 at +2/1024; top and bottom are 87 and
+  179 in all five. With n = ⌊256 × fractional part of the edge⌋, an edge on the low side (left,
+  bottom) gives 255 − n and one on the high side (right, top) gives n; joined as in U3 this
+  reproduces the five goldens. Path edges that lie exactly on a multiple of 1/256 were not filled.
+- U6 (B5, `u6_rotated_translation_*`). In all five bitmaps every alpha byte is less than 1 away
+  from 255 times the exact area of the pixel inside the rotated rectangle. Some bytes are above
+  it and some below (from −0.97 to +0.99), so it is not that area truncated. Each step of 1/64 to
+  the right changes a byte by at most 4, as the exact area would. The fine values exclude a count
+  over a small grid of sample points. How the last unit comes about is open.
+- U7 (B7, `u7_rounded_radii_*`). The corner width and height are the two radii. B7 has four fully
+  covered pixels in its outer rows, columns 6 through 9. With (2, 4) the curve touches two columns
+  and four rows at each corner, with (4, 2) four columns and two rows; along the longer radius the
+  bytes at the top left are 19, 139, 213, 243 and 19, 139, 212, 243. Bytes that mirror each other
+  can differ by 1: row 4 of (2, 4) has 139 at column 2 and 138 at column 13. The sums of alpha over
+  255 are 105.99, 112.87 and 112.87 pixels, where true quarter ellipses give 106.27, 113.13 and
+  113.13. The Bézier control points and their subdivision are open.
+- U8 (B9, `u8_circle_explicit_path`). `fillEllipse(in:)` and filling `CGPath(ellipseIn:)` agree in
+  every pixel. The top nonempty row is 36, 131, 179, 179, 131, 36 in columns 5 through 10. Mirrored
+  bytes can differ by 1 (row 6, columns 2 and 13: 14 and 13). The sum of alpha is 94.45 pixels, a
+  true circle's 95.03. The control points and their subdivision are open.
+- U9, U10. One rule reproduces the single fills whose coverage byte k is known from an opaque
+  twin: B2, B6, B8, B10, B12 and `u9_*`. First the premultiplied color becomes bytes,
+  S = ⌊255 × component × alpha⌉ and ⌊255 × alpha⌉ for alpha. Then each byte of the pixel is
+  ⌊S × k / 255⌉. Leaving S unrounded fails in all three `u9_*`. H gives S = [128, 51, 0, 128]; the
+  color of `u9_*` gives [19, 38, 57, 64], [23, 46, 69, 77] and [57, 115, 172, 191] at alpha 0.25,
+  0.3 and 0.75, which are the fully covered pixels.
+- U10, opaque colors. Their pixels truncate instead: ⌊S × k / 255⌋ with k the pixel's own alpha
+  reproduces the color bytes of B1, B3, B4, B5, B7, B9, B11, B13, B17, `u6_*`, `u7_*`, `u8_*`,
+  `u12_*` and `u10_color_opaque_reference`. At alpha 127 the last has
+  [38, 76, 114, 127], and its full pixel is [77, 153, 230, 255]. Whether an alpha below 1 whose
+  byte is 255 counts as opaque is open.
+- U11 (B11, B17). Filling the whole bitmap through the rounded clip and filling the rounded path
+  agree in every pixel.
+- U12 (B13, `u12_*`). On the straight part of the shared left edge (column 2, rows 6 through 9)
+  alpha is 63 in B13 and 71 in both `u12_*`. These are ⌊clip byte × fill byte / 255⌋ with bytes
+  127 and 127, and 191 and 95 in either order: the product of the coverages, not their
+  intersection (0.375 would give 95). In the pixels where the clip is curved and the fill has an
+  edge too (column 2, rows 4, 5, 10 and 11) the clip's own bytes were not recorded, so the rule is
+  not checked there.
+- U13, U14. A translucent fill with the bytes t of U9 over a stored pixel d gives, per component,
+  t + ⌊d × (255 − t's alpha) / 255⌉. With d from the first fill by the rules above this reproduces
+  every byte of B15, B16, `u13_*` and `u14_*`. Blending only once after the full-strength
+  color is composed (a mix of old and new by k) does not. A repeated outline thus gets more opaque:
+  at row 3, column 7 the single fills O and H have alpha 179 and 90, and B15 has 206.
+- U13 (B14). The fill over a partly covered pixel is [110, 58, 72, 182] at row 5, column 5, over an
+  opaque one [125, 76, 130, 255] at row 6, column 5, and over an empty one [128, 51, 0, 128] at
+  row 5, column 11. For every pixel some coverage byte makes the rule above give the recorded
+  bytes. That circle has no opaque twin, so its coverage is not known independently.
 
 ## Controls of antialiasing
 
@@ -249,8 +274,11 @@ edges lie on both sides of a half.
   every pixel touched by the tested rectangle. All other pixels are zero.
 - U16 (A9). The tie rectangle paints rows 2 through 5 and columns 1 through 5,
   including pixels with centers on any of its edges. Every painted byte is 255.
-- U17 (A10). The clip made with antialiasing off yields exactly the A3 mask, with
-  no intermediate byte. Changing the setting between clipping and filling remains open.
+- U17 (A10, `u17_*`). The setting at the moment of `clip()` decides the clip's edge. Made with
+  antialiasing off, the clip gives exactly the A3 mask, also when it is on again for the fill.
+  Made with it on and filled with it off, the map equals A1 in every pixel. The right edge, 0.25 of
+  a pixel, then has 63 as `fill(_:)` gives it (U4), where the rule of U5 for a filled path would
+  give 64. Only a rectangular clip was tried here.
 - A1, A2, A4 and A7 agree at every pixel, supporting D1 and D2. A3, A5, A6 and A8
   agree at every pixel, supporting D3 and D4.
 
@@ -268,11 +296,10 @@ includes alternate fractional offsets and slanted-edge translations, unequal cor
 fractional color channels and alpha, unequal shared-edge coverages, repeated translucent fills,
 and a clip created with antialiasing off and filled with antialiasing on.
 
-## Additional measurements
+## Follow-up probes
 
-The following public follow-up probes use the same bitmap format, colors and memory order
-as the original probes. They record every RGBA pixel unless noted otherwise. Their results
-are pending; the distinctions below are arithmetic on the inputs and possible rules.
+They use the bitmap format, colors and memory order of the first set. Each records every RGBA
+pixel under `pixels`, except the two `u17_*`, which record `alpha` as the controls do.
 
 | Questions | Public probes | Steps and inputs |
 |---|---|---|
@@ -285,36 +312,93 @@ are pending; the distinctions below are arithmetic on the inputs and possible ru
 | U12 | `u12_shared_edge_wide_clip`, `u12_shared_edge_wide_shape` | B13 with (clip x, fill x) = (2.25, 2.625) or (2.625, 2.25). Other coordinates and dimensions unchanged. |
 | U13–U14 | `u13_circle_over_opaque_three_tenths`, `u13_circle_over_opaque_three_quarters` | B15 with the second fill alpha 0.3 or 0.75. |
 | U13–U14 | `u14_repeated_translucent_three_tenths`, `u14_repeated_translucent_three_quarters` | B15 with both fill alphas 0.3 or both 0.75. |
-| U17 | `u17_clip_false_fill_true`, `u17_clip_true_fill_false` | A10 with the initial setting false or true, and the opposite setting applied after `clip()` and before `fill`. Records the A10 alpha map. |
+| U17 | `u17_clip_false_fill_true`, `u17_clip_true_fill_false` | A10 with the initial setting false or true, and the opposite setting applied after `clip()` and before `fill`. |
 
-- U4–U6: B3 and B4 supply the zero-offset references. Small offset changes can reveal
-  plateaus and transitions in a quantized coordinate or coverage grid. Comparing each direct
-  fill with its path counterpart tests whether they share a quantization rule. B5 supplies the
-  zero-translation reference for the successive slanted-edge maps, which can expose steps
-  associated with a sample grid.
-- U7–U8: swapping the two radii changes the horizontal and vertical extents of the corners.
-  Comparing both outlines to B7 tests how each radius affects coverage. Comparing the explicit
-  ellipse path pixel by pixel with B9 tests whether the two public entry points rasterize its
-  curve the same way.
-- U9–U10: the fractional RGB channels avoid red equalling alpha and blue always being zero.
-  Compare the full-coverage pixels with the source color times alpha and the partially covered
-  pixels with the opaque reference scaled by alpha. Alpha 0.3 is not a binary fraction, so
-  rounding alpha to a byte before multiplication can differ from rounding only the final result.
-- U12: at the shared left edge of column 2, the clip and fill cover 0.75 and 0.375 of a pixel,
-  or vice versa. Their product is 0.28125, while the geometric intersection is 0.375. Swapping
-  the inputs also tests whether the clip and fill quantization steps are interchangeable.
-- U13–U14: the two colors and alphas test different channel rounding combinations over both
-  full and partial destination coverage. For repeated translucent fills with equal alpha a and
-  geometric coverage c, unquantized source-over alpha is 1 − (1 − ac)². For the opaque-first
-  cases it is 1 − (1 − c)(1 − ac). Each intermediate byte can instead be quantized before the
-  next operation, giving potentially different final bytes.
-- U17: compare the new maps with A1 and A10. If the clip edge is fixed at clip creation, only
-  the initial setting should matter for this full-bitmap fill. If the edge follows the fill-time
-  setting, the opposite maps should result.
+## Probe by probe
+
+What each public golden records, and the question it leaves open. Bytes are alpha unless four are
+given. "None" means that the golden answers what it was made for; the bounds of the answer are in
+the observation named by the question. Every open point here recurs under "Not probed", with the
+inputs that would settle it, except where the cell says that another golden answers it.
+
+| Probe | The golden records | Leaves open |
+|---|---|---|
+| `b1_rect_quarters_opaque` | Edges 191 left, 31 right, 127 bottom, 95 top; rows 4 to 9 touched | U4: offsets off the 1/256 grid (answered by B3 and `u4_*`) and halfway on it |
+| `b2_rect_quarters_half` | B1's alpha halved, ties up: 96, 16, 64, 48; full pixel [128, 51, 0, 128] | U9: alphas other than a half (answered by `u9_*`) |
+| `b3_rect_tenths_opaque` | Edges 229, 222, 178, 86 | U4: where the steps lie (answered by `u4_rect_direct_*`) |
+| `b4_rect_tenths_path` | Edges 230, 222, 179, 87, not B3's | U5: path edges on multiples of 1/256 |
+| `b5_rotated_rect_opaque` | Slanted edges with 40 distinct bytes, each less than 1 from the exact area | U6: what decides the last unit |
+| `b6_rotated_rect_half` | B5's alpha halved, ties up; a pixel of alpha 1 is [1, 0, 0, 1] | U6, as B5; nothing further on color |
+| `b7_rounded_rect_opaque` | Top row 38, 174, 242, four of 255, 242, 174, 38 | U7: control points and subdivision |
+| `b8_rounded_rect_half` | B7 halved, ties up: 19, 87, 121, four of 128 | U7, as B7; nothing further on color |
+| `b9_circle_opaque` | Top row 36, 131, 179, 179, 131, 36; a mirrored pair 14 and 13 | U8: control points and subdivision; flatness |
+| `b10_circle_half` | B9 halved, ties up: 18, 66, 90, 90, 66, 18 | U8, as B9; nothing further on color |
+| `b11_rounded_clip_opaque` | The same bytes as B17 | U11 for clips other than this rounded path |
+| `b12_rounded_clip_half` | B11 halved, ties up | U11, as B11; nothing further on color |
+| `b13_rounded_clip_shared_edge` | 63 where both edges cover half; 17 and 56 where the clip curves | U12: the rule in the curved pixels |
+| `b14_half_circle_over_rect` | One translucent edge over empty, partly covered and opaque pixels | U13: the circle's own coverage bytes, not recorded apart |
+| `b15_half_over_same_circle` | 51 and 206 where O alone has 36 and 179; full pixel [128, 76, 127, 255] | U14: second alphas other than a half (answered by `u13_*`) |
+| `b16_half_circle_over_full` | Alpha 255 everywhere; [18, 54, 237, 255] at row 3, column 5 | None (U13) |
+| `b17_rounded_clip_reference` | The rounded path filled directly, the reference for B11 | U7, for radius 5 |
+| `a1_default` | Edges 191 left, 63 right, 159 bottom, 63 top | None (D1) |
+| `a2_should_true` | A1's map | None (D1) |
+| `a3_should_false` | 255 in rows 1 to 5, columns 1 to 5; nothing between 0 and 255 | U15 for slanted or curved edges |
+| `a4_allows_true` | A1's map | None (D4) |
+| `a5_allows_false` | A3's map | U15, as A3 |
+| `a6_allows_false_should_true` | A3's map | None (D4) |
+| `a7_should_restored` | A1's map | None (D2) |
+| `a8_allows_not_restored` | A3's map | None (D3) |
+| `a9_should_false_tie` | 255 in rows 2 to 5, columns 1 to 5 | U16: edges exactly on pixel borders |
+| `a10_should_false_clip` | A3's map | U17: a change before the fill (answered by `u17_*`); clips that are not rectangles |
+| `u4_rect_direct_minus_2` | Edges 230, 221, 178, 86 | U4: an edge exactly halfway between multiples of 1/256 |
+| `u4_rect_direct_minus_1` | The same bytes as at −2 | U4, the same |
+| `u4_rect_direct_plus_1` | B3's bytes: 229, 222, 178, 86 | U4, the same |
+| `u4_rect_direct_plus_2` | B3's bytes | U4, the same |
+| `u4_rect_path_minus_2` | B4's bytes: 230, 222, 179, 87 | U5: edges on multiples of 1/256 |
+| `u4_rect_path_minus_1` | B4's bytes | U5, the same |
+| `u4_rect_path_plus_1` | B4's bytes | U5, the same |
+| `u4_rect_path_plus_2` | Edges 229, 223, 179, 87 | U5, the same |
+| `u6_rotated_translation_1` | Row 7, column 2: 168 (B5: 171); row 3, column 11: 31 (B5: 28) | U6: what decides the last unit |
+| `u6_rotated_translation_2` | The same two pixels: 165 and 33 | U6, the same |
+| `u6_rotated_translation_3` | The same two pixels: 161 and 36 | U6, the same |
+| `u6_rotated_translation_4` | The same two pixels: 158 and 39 | U6, the same |
+| `u7_rounded_radii_2_4` | Column 2 from the top: 19, 139, 213, 243, then 255 | U7: control points and subdivision |
+| `u7_rounded_radii_4_2` | Row 3 from the left: 19, 139, 212, 243, then 255 | U7, the same |
+| `u8_circle_explicit_path` | B9's bitmap, pixel for pixel | U8: control points and subdivision |
+| `u9_color_quarter` | Full pixel [19, 38, 57, 64]; left edge [14, 28, 43, 48] | None (U9, U10) |
+| `u9_color_three_tenths` | Full pixel [23, 46, 69, 77]; left edge [17, 34, 52, 58] | None (U9, U10) |
+| `u9_color_three_quarters` | Full pixel [57, 115, 172, 191]; left edge [43, 86, 129, 143] | None (U9, U10) |
+| `u10_color_opaque_reference` | Full pixel [77, 153, 230, 255]; left edge [57, 114, 172, 191] | U10: alphas just below 1 |
+| `u12_shared_edge_wide_clip` | Shared edge 71; 30 and 66 where the clip curves | U12: the rule in the curved pixels |
+| `u12_shared_edge_wide_shape` | Shared edge 71; 11 and 61 where the clip curves | U12, the same |
+| `u13_circle_over_opaque_three_tenths` | Full pixel [77, 67, 178, 255]; [11, 11, 34, 45] at row 3, column 5 | None (U13) |
+| `u13_circle_over_opaque_three_quarters` | Full pixel [191, 90, 64, 255]; [27, 17, 32, 59] at row 3, column 5 | None (U13) |
+| `u14_repeated_translucent_three_tenths` | Full pixel [77, 41, 54, 131]; [11, 6, 11, 22] at row 3, column 5 | None (U14) |
+| `u14_repeated_translucent_three_quarters` | Full pixel [191, 87, 48, 239]; [27, 15, 24, 51] at row 3, column 5 | None (U14) |
+| `u17_clip_false_fill_true` | A3's map | U17: clips that are not rectangles |
+| `u17_clip_true_fill_false` | A1's map | U17, the same |
+| `compile_CGContext_setShouldAntialias` | `compiles: true` | None |
+| `compile_CGContext_setAllowsAntialiasing` | `compiles: true` | None |
 
 ## Not probed
 
+- The control points and the subdivision of circles and rounded corners (U7, U8): would need the
+  same shapes as explicit Bézier paths with candidate control points, compared with B7 and B9.
 - Whether a curve's approximation depends on the flatness [FL]: would need B9 at several values.
+- What decides the last unit on slanted and curved edges (U6): would need single triangles whose
+  area in a pixel is known and steps by less than 1/255.
+- `fill(_:)` with an edge exactly halfway between two multiples of 1/256, and `fillPath()` with
+  edges on multiples of 1/256 (U4, U5): would need B1 as a path, and B1 moved by 1/512.
+- A fill alpha between 254.5/255 and 1 (U10): would need B1 at alpha 0.999.
+- A curved clip edge and a fill edge in one pixel (U12): would need B13 and the two `u12_*` with
+  the whole bitmap filled, to give the clip's own bytes.
+- Antialiasing changed between `clip()` and the fill for a clip that is not a rectangle (U17):
+  would need the two `u17_*` with the rounded path of B11.
+- A clip made of another path, compared with filling that path (U11): would need B11 and B17 with
+  the ellipse of B9 and with the rotated rectangle of B5.
+- The circle of B14 alone in O (U13): would give the coverage bytes its blending rests on.
+- Slanted and curved edges without antialiasing (U15), and edges exactly on pixel borders (U16):
+  would need A3 with the shapes of B5 and B9, and with the rectangle (1, 2, 4, 3).
 - Two clips whose edges share a pixel: B13 with a second clip in place of the filled rectangle.
 - Shapes thinner than a pixel, and shapes reaching beyond the bitmap.
 - Whether other sizes of bitmap, or other devices than the pinned simulator, rasterize alike.
