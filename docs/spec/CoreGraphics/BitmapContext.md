@@ -2,9 +2,9 @@
 # CoreGraphics/BitmapContext
 
 Spec memo for drawing solid shapes into a bitmap `CGContext` (PROMPT.md §7.6 step 2, a baseline
-area: nothing under `Sources/`). Every statement is an own-words summary of the cited page. No
-oracle run has answered anything here yet; the open points are listed as "Unspecified: confirm with
-a probe". Public probes live under `conformance/probes/CoreGraphics/BitmapContext/`.
+area: nothing under `Sources/`). Documentation summaries are supplemented by the oracle answers
+below. Public probes live under `conformance/probes/CoreGraphics/BitmapContext/`; each oracle
+citation names the corresponding JSON golden under `conformance/goldens/CoreGraphics/BitmapContext/`.
 
 ## Sources
 
@@ -71,8 +71,11 @@ declare it. Only [old] has an entry, and every probe calls it, passing
 **Compile probes.** Each entry names its probe in `compileProbe`. The conformances to
 `CaseIterable`, `CustomDebugStringConvertible` and `CustomReflectable` have a probe each, apart from
 the grouped `compile_conformances_<Type>`, because the pages do not say since when they hold and the
-pinned SDK may lack them. If one does not build on the oracle, the compiler's diagnostic decides:
-its entry goes and `docs/known-gaps.md` says so.
+pinned SDK might have lacked them. The oracle recorded `compiles: true` for all four separate
+probes: `compile_conforms_CGImageAlphaInfo_CaseIterable`,
+`compile_conforms_CGImageAlphaInfo_CustomDebugStringConvertible`,
+`compile_conforms_CGBitmapInfo_CustomDebugStringConvertible` and
+`compile_conforms_CGBitmapInfo_CustomReflectable`.
 
 Availability is what each page states. A platform for which a page gives no version is left out of
 the entry; [C], [P], [M], [bm], [ai] and [reset] give none at all.
@@ -140,8 +143,9 @@ Transformations [ctm] [Qaff]
 Clipping [clip]
 - `clip(to:)` and `clip(using:)` intersect the clip with a rectangle, with the union of an array
   of rectangles, or with the interior of the current path (open subpaths taken as closed). All
-  three then empty the current path. There is no documented way to enlarge the clip but restoring
-  a saved state; [reset] carries a declaration and no text.
+  three then empty the current path. Empty arrays and paths are exceptions to the intersection
+  rule on the oracle (U22). [reset] carries a declaration and no text; the oracle shows that
+  it enlarges the clip to the entire bitmap (U22).
 - `boundingBoxOfClipPath` is the smallest rectangle that holds the clip path, control points
   included.
 
@@ -150,8 +154,10 @@ Paths [path] [P] [M] [rule]
   are added, `addPath(_:)` included, so a later change of the CTM does not move them.
 - `closePath()` adds a line to the start of the subpath, and does nothing on an empty path or a
   closed subpath. A segment added after it starts a new subpath at that same point.
-- `addRect` runs counterclockwise from the bottom-left corner. Ellipses (Bézier approximations
-  inscribed in their rectangle) and rounded rectangles run clockwise.
+- The documentation describes `addRect` as counterclockwise from the bottom-left corner and
+  ellipses (Bézier approximations inscribed in their rectangle) and rounded rectangles as clockwise.
+  The relative directions described there do not hold for `CGMutablePath.addRect` with
+  `addEllipse` on the oracle (U25). Their nested interiors have nonzero winding.
 - A rounded rectangle's corners are quarters of an ellipse with axes `cornerWidth` and
   `cornerHeight` [P] [M]. The word leaves open whether those are the radii or the diameters (U23).
 - A `transform` argument is applied to the shape before it joins the path; the `CGPath`
@@ -174,81 +180,104 @@ Paths [path] [P] [M] [rule]
 - Inputs are chosen so that the candidate answers differ by more than the tolerance: unequal red,
   green and blue, and shapes that are not symmetric about the middle of the bitmap.
 
-## Unspecified: confirm with a probe
+## Oracle answers to unspecified behavior
 
 Creation and memory
-- U1. Row order: whether the first row in memory is the top of the picture (the highest y) or the
-  bottom. Fill a rectangle near y = 0 only and sample the first and the last rows.
-- U2. The initial content of memory the context allocates: all zero bytes or not.
-- U3. Memory passed by the caller: whether its content survives creation, and is blended over.
-- U4. `bytesPerRow` when 0 was passed, at widths 1, 10, 16, 17 and 100: `width * 4`, or rounded up, and to
-  which multiple. `bitsPerPixel`, `bitsPerComponent`, `alphaInfo` and `bitmapInfo.rawValue` of the
-  same context.
-- U5. Which requests give `nil`: width 0, height 0, a negative width, a `bytesPerRow` below
-  `width * 4`, one that is above it but no multiple of 4, `last` in place of `premultipliedLast`,
-  5 bits per component with a 32-bit layout, and a gray color space with `premultipliedLast`.
-- U6. Raw values of the four listed `CGImageAlphaInfo` cases, of `byteOrder32Big`, of `normal` and
-  `copy`, and of the two fill rules; `CGImageAlphaInfo(rawValue:)` with a number no case has.
-- U7. With `noneSkipLast`, the fourth byte after an opaque and after a translucent fill, and where
-  nothing was drawn. With `premultipliedFirst`, and with `byteOrder32Big` added to
-  `premultipliedLast`, the byte order in memory.
+- U1. The first row in memory is the top (highest user-space y), as `row_order` shows.
+- U2. All sampled pixels in newly allocated memory are zero (`initial_memory`).
+- U3. Caller memory retains its contents and pointer, and fill blends over it. The supplied
+  stride is 96 and the original pixel is [0.12549, 0.25098, 0.376471, 1]; after blending it is
+  [0.564706, 0.12549, 0.188235, 1] inside the fill (`caller_memory`).
+- U4. Automatic strides at widths 1, 10, 16, 17 and 100 are 32, 64, 64, 96 and 416 bytes,
+  consistent with rounding up to a multiple of 32. Each has 32 bits per pixel, 8 per
+  component, `alphaInfo.rawValue` and `bitmapInfo.rawValue` both 1, non-nil data and a
+  color space equal to DeviceRGB (`automatic_stride`).
+- U5. The gray space with `premultipliedLast` succeeds (`create_gray_space`). The other
+  seven requests return nil (`create_zero_width`, `create_zero_height`, `create_negative_width`,
+  `create_short_stride`, `create_odd_stride`, `create_straight_alpha`, `create_five_bits`).
+- U6. Raw alpha values for `premultipliedLast`, `premultipliedFirst`, `noneSkipLast` and `last`
+  are 1, 2, 5 and 3. `CGImageAlphaInfo(rawValue: UInt32.max)` is non-nil. `byteOrder32Big`
+  is 16384, `normal` and `copy` are 0 and 17, and `winding` and `evenOdd` are 0 and 1
+  (`enum_values`).
+- U7. `noneSkipLast` stores fourth bytes 255, 128 and 0 for the opaque fill, translucent fill
+  and untouched pixel, respectively (`format_skip_last`). The translucent sample is
+  [0.501961, 0.12549, 0.25098, 0.501961], as in `format_big_endian` (RGBA with
+  `premultipliedLast` and `byteOrder32Big`). `format_first` stores ARGB, with the same
+  translucent sample reordered to [0.501961, 0.501961, 0.12549, 0.25098].
 
 Color and alpha
-- U8. The fill color of a new context before any setter: opaque black, or transparent.
-- U9. Red, green or blue outside 0...1 in the RGB setter: clamped or not (-0.5 and 1.5, each with
-  alpha 1, and 1.5 with alpha 0.5, where an unclamped value would show).
-- U10. `setFillColor(gray:alpha:)` in an RGB bitmap: whether 0.25, 0.5 and 0.75 arrive as equal
-  components of the same value or are changed by color matching.
-- U11. A `CGColor` in sRGB, and one in generic gray, in a device RGB bitmap; a device RGB color in an
-  sRGB bitmap: unchanged, or color matched.
-- U12. Whether a second `setAlpha(_:)` replaces the first or multiplies it (0.5 twice: alpha 0.5 or
-  0.25).
+- U8. Default fill is opaque black (`default_fill`).
+- U9. RGB components -0.5 and 1.5 clamp to 0 and 1 before premultiplication, including with
+  alpha 0.5 (`rgb_clamp`).
+- U10. Gray values 0.25, 0.5 and 0.75 arrive as equal RGB components quantized to
+  0.25098, 0.501961 and 0.74902 (`gray_fill`). `gray_alpha_clamp` also confirms
+  clamping of the tested gray and alpha inputs.
+- U11. The tested sRGB and generic gray colors arrive unchanged apart from quantization in
+  DeviceRGB (`color_spaces`): [0.2, 0.501961, 0.8, 1] and [0.501961, 0.501961, 0.501961, 1].
+  The tested DeviceRGB color in sRGB is likewise consistent with premultiplication and
+  quantization alone ([0.141176, 0.34902, 0.560784, 0.701961], `color_device_to_srgb`).
+- U12. A second global alpha replaces the first (0.5 twice produces 0.501961 stored alpha,
+  `alpha_replacement`). Color alpha and global alpha multiply (`alpha_product`, stored alpha 0.25098).
 
 Filling, clearing, blending
-- U13. Rectangles with a negative width or height: taken as the standardized rectangle, or painting
-  nothing; also for `clear(_:)`, `clip(to:)` and the ellipse.
-- U14. An empty rectangle, `.null` and `.infinite` in `fill(_:)`: what is painted. Likewise an empty
-  array of rectangles.
-- U15. `fill(_:)` with two overlapping rectangles and a translucent color: whether the overlap is
-  painted once (one shape) or twice.
-- U16. Whether `clear(_:)` obeys the clip, the CTM, the global alpha and the blend mode, and whether
-  it discards the current path (its page is silent; that of `fill(_:)` is not).
-- U17. Translucent over opaque, over translucent and over transparent: whether the stored result
-  agrees with the documented formula within the tolerance, the alpha channel included. `copy` with a
-  translucent color over an opaque one.
-- U18. Whether `fillPath` on an empty path paints nothing and returns.
+- U13. The tested negative rectangles behave as standardized rectangles for fill, clear,
+  clip and ellipse fill (`negative_rect`, `clear_negative_rect`, `clip_negative_rect`, `ellipse_negative`).
+- U14. Empty rectangles, `.null` and an empty rectangle array paint nothing (`empty_rect`,
+  `null_rect`, `empty_rect_array`). `.infinite` paints the entire sampled bitmap (`infinite_rect`).
+- U15. The overlapping rectangles are painted once: both overlap and single-rectangle pixels
+  have alpha 0.501961 (`overlapping_rects`).
+- U16. Clear respects the clip and CTM, clears fully even at global alpha 0.25 in `.copy` mode,
+  and discards the current path (`clear_state`, `pathEmpty: true`).
+- U17. Normal blends match the documented formula within tolerance. The samples over opaque,
+  translucent and transparent destinations have alpha 1, 0.752941 and 0.501961 respectively
+  (`normal_blend`). Copy replaces the opaque destination with the translucent source
+  ([0, 0.12549, 0.501961, 0.501961], `copy_blend`).
+- U18. Empty `fillPath` returns, keeps the path empty and paints nothing (`empty_fill_path`).
 
 State, transformation, clip
-- U19. `restoreGState()` without a matching save: whether the process goes on, and if so whether the
-  CTM, fill color and clip stay or return to their initial values. One call per probe.
-- U20. Whether the global alpha set inside a saved state is undone by the restore together with fill
-  color, CTM, clip and blend mode, at two and more levels of nesting.
-- U21. A scale of 0 on one axis: whether a following fill paints nothing, and whether a later
-  restore recovers.
-- U22. `clip(to:)` with disjoint rectangles, with an empty array, and `clip(using:)` with an empty
-  path: whether everything or nothing can be painted afterwards; `boundingBoxOfClipPath` in each
-  case, in a new context, and after a scale and a rotation (it is expected in user space, which
-  its page does not say). `resetClip()`: whether it returns to the whole bitmap, also past the clip of
-  a saved state, and whether the next restore brings that clip back.
+- U19. Unmatched restore returns and keeps the CTM (translation 20, 20), clip ([0, 0, 24, 24])
+  and fill color (`unmatched_restore`).
+- U20. Two nested saves restore the alpha, fill color, CTM, clip and blend mode, as shown by
+  the distinct blended regions [0.811765, 0.313725, 0.188235, 1] and
+  [0.188235, 0.439216, 0.811765, 1] and unchanged background (`nested_state`).
+- U21. A zero scale on one axis prevents painting, and restoring recovers drawing (`singular_scale`).
+- U22. Disjoint rectangles clip to their union, leaving the gap unpainted even though the
+  bounds are [0, 0, 64, 64] (`clip_rect_union`). Empty array and empty path clips both leave
+  the whole bitmap paintable with the same bounds (`clip_empty_array`, `clip_empty_path`).
+  Bounds are in user space: initial [0, 0, 64, 64], scaled [0, 0, 32, 32], rotated
+  [0, -32, 32, 32] (`clip_bounds_transformed`). Reset enlarges the clip to the whole bitmap
+  despite a saved smaller clip, and restore brings back [20, 20, 24, 24] (`reset_clip`).
 
 Paths
-- U23. `cornerWidth` and `cornerHeight`: radii or diameters. In a square of side 60 with corner 24,
-  the point 5 in from both sides of a corner is outside the shape for radii (26.9 from the center
-  of the corner's arc, of radius 24) and inside for diameters (9.9 from the center, of radius 12).
-- U24. Corners of exactly half the side, of 0, and of unequal width and height. Corners above half
-  the side, and negative ones, may end the process: one probe for each input, run alone.
-- U25. A rectangle with an ellipse inside it, both added to one path, under each rule: the documented
-  opposite directions leave a hole under both rules; two nested `addRect` leave one only under
-  even-odd.
-- U26. Order of a `transform` argument and the CTM: a translated path in a scaled context (the
-  documented order scales the translation too).
-- U27. `addLine(to:)` without a current point: whether the process goes on, and whether a following
-  triangle is painted.
+- U23. Corner dimensions are radii: the corner sample five points in from both sides of a
+  60-point square with radius 24 is outside (`rounded_radii`).
+- U24. Half-side radii yield the sampled circle (`rounded_half`); zero gives square corners
+  (`rounded_zero`). Unequal radii 60 by 24 give an unpainted sample at (27, 6) and a painted
+  one at (6, 27) (`rounded_unequal`). Radii 48 in a 60-point square return normally, with
+  (13, 13) outside, consistent with retaining the requested radius instead of clamping to 30
+  (`rounded_above_half`). Negative radii -24 return normally with the sampled square corners
+  painted (`rounded_negative`).
+- U25. Both nested rectangles and a rectangle with an inner ellipse have a hole only under
+  even-odd. In `nested_ellipse_winding` the center (32, 32) is painted
+  [1, 0.25098, 0, 1], whereas in `nested_ellipse_evenOdd` it is transparent.
+  This contradicts the relative opposite directions documented for `CGMutablePath.addRect`
+  and `addEllipse`. `nested_rect_winding` and `nested_rect_evenOdd` show the same respective
+  center results. These samples establish relative winding, without determining absolute direction.
+- U26. Path transform precedes the context CTM (the translation is scaled too), as the painted
+  sample at (36, 27) and unpainted sample at (20, 43) show (`path_transform_order`).
+- U27. Three `addLine(to:)` calls without an initial current point return normally and the
+  subsequent fill paints nothing at the sampled triangle points (`line_without_point`).
 
 ## Not probed
 
 - The rounding of a component to a byte (0.5 as 127 or 128, and the same for a blended value): the
   tolerance of 2/255 hides it. Exact bytes over a range of alphas would settle it.
+- Absolute direction of `CGMutablePath.addRect` and `addEllipse`. One shape's winding relative
+  to an explicitly directed polygon would distinguish the directions; the nested-shape samples
+  in U25 establish only their relative winding.
+- Empty-array and empty-path clipping with an already restricted clip. The U22 probes start
+  with the whole bitmap paintable, so they cannot distinguish preserving that clip from resetting it.
+- `clear(_:)` with a non-default global alpha in `.normal` mode. U16 tests `.copy` only.
 - `NaN` and infinite coordinates, sizes or angles.
 - A bitmap too large to allocate.
 - Drawing from more than one thread.
@@ -256,7 +285,7 @@ Paths
 ## Probe coverage
 
 The compile probes cover the declarations listed by the memo. The public observations below
-address the open items (names relative to the public area):
+address the items above (names relative to the public area):
 
 - U1–U4: `row_order`, `initial_memory`, `caller_memory`, `automatic_stride`.
   The row samples are near the first and last rows, at interior positions.

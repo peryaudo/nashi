@@ -823,3 +823,37 @@ Left open under PROMPT.md §4.4 (a process item is queued only when a judge is w
 ## CoreGraphics/BitmapContext
 
 - 2026-12-18 (spec): `CGContext.init(data:width:height:bitsPerComponent:bytesPerRow:space:bitmapInfo:)` with a `CGBitmapInfo` (https://developer.apple.com/documentation/coregraphics/cgcontext/init(data:width:height:bitspercomponent:bytesperrow:space:bitmapinfo:)-10b3i) has no entry: it replaces the `UInt32` form, deprecated from iOS 27.3, and the pinned Xcode 26.3 is not expected to declare it, so no compile probe of it could get a golden. Whether it is absent there has not been tried.
+
+- 2026-12-18 (baseline): `make conform FILTER=CoreGraphics/BitmapContext` reported public
+  0/160 PASS (160 FAIL, zero TRAP). The Linux diagnostics report `build_error`, including
+  `no such module 'CoreGraphics'`. All 78 compile probes and all 82 behavior probes are owed
+  by the later BitmapContext implementation item. They are grouped below by the missing
+  types and drawing machinery (probe names relative to `CoreGraphics/BitmapContext`):
+  - API declarations: all `compile_*` probes for `CGContext`, `CGPath`, `CGMutablePath`,
+    `CGPathFillRule`, `CGBlendMode`, `CGImageAlphaInfo` and `CGBitmapInfo`, including their
+    type and conformance probes. The corresponding declarations are absent on Linux.
+  - Bitmap initialization, memory and formats: `automatic_stride`, `caller_memory`,
+    `initial_memory`, `row_order`, `enum_values`, `format_big_endian`, `format_first`,
+    `format_skip_last`, `create_five_bits`, `create_gray_space`, `create_negative_width`,
+    `create_odd_stride`, `create_short_stride`, `create_straight_alpha`, `create_zero_height`,
+    `create_zero_width` require the missing context and format APIs.
+  - Color, alpha and blending: `alpha_clamp`, `alpha_product`, `alpha_replacement`,
+    `color_device_to_srgb`, `color_spaces`, `copy_blend`, `default_fill`, `gray_alpha_clamp`,
+    `gray_fill`, `normal_blend`, `rgb_clamp`, `rgb_fill` require context fill and blend state.
+  - Rectangle and ellipse drawing: `clear_negative_rect`, `clear_rect`, `clear_state`,
+    `ellipse_discards_path`, `ellipse_negative`, `empty_rect`, `empty_rect_array`,
+    `fill_discards_path`, `fill_ellipse`, `infinite_rect`, `negative_rect`, `null_rect`,
+    `overlapping_rects` require context rasterization.
+  - Graphics state and transforms: `concatenate`, `mirror`, `nested_state`, `rotate`,
+    `scale`, `singular_scale`, `translate`, `unmatched_restore` require the context state stack
+    and CTM operations.
+  - Clipping: `clip_bounds_transformed`, `clip_discards_path`, `clip_empty_array`,
+    `clip_empty_path`, `clip_even_odd`, `clip_intersection`, `clip_negative_rect`, `clip_path`,
+    `clip_rect`, `clip_rect_union`, `reset_clip` require context clipping.
+  - Paths: `begin_path`, `closed_triangle`, `ellipse_path`, `empty_fill_path`,
+    `line_without_point`, `nested_ellipse_evenOdd`, `nested_ellipse_winding`,
+    `nested_rect_evenOdd`, `nested_rect_winding`, `open_triangle`, `path_fixed_at_add`,
+    `path_survives_state`, `path_transform_order`, `rect_path_init`, `rect_path_transform`,
+    `rounded_above_half`, `rounded_half`, `rounded_mutable`, `rounded_negative`,
+    `rounded_radii`, `rounded_unequal`, `rounded_zero` require the missing path construction and
+    fill APIs.
