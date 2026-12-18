@@ -331,12 +331,24 @@ of local storage without an active account. T2 of "Target model" is this configu
 - Numeric and string conversion, copying, key length and quotas in a writable store: the public
   probes of U6–U14 ask for them, and an app with a working entitlement would have to run them.
 - Concurrent use from several threads. No page calls the class thread-safe.
-- Canonically equivalent keys in a writable store, such as `é` and `e\u{301}`: write both,
-  then read each and count the keys. The target uses Swift string equality (T5).
-- Conversion of text with trailing whitespace or an overflowing decimal integer: write `"7 "`,
-  `"9223372036854775808"`, and `" YES "`, then read with `longLong` and `bool`. The target
-  requires the whole integer after leading whitespace, returns zero for an overflowing text
-  integer, and uses only the case-insensitive Boolean spellings of T13.
+- Canonically equivalent keys in a writable store, such as `é` and `e\u{301}`.
+  The public `key_canonical_equivalence` probe reads both spellings after writing distinct
+  integers and counts matching entries in the dictionary representation. A shared entry
+  gives 42 for both reads and one entry; independent entries give 17 and 42. The target
+  uses Swift string equality (T5).
+- Conversion of decimal text at and beyond both Int64 limits, and with leading or trailing
+  whitespace, is asked by `longLong_decimal_text_boundaries`. The open answers include
+  zero, saturation at an endpoint, and acceptance of an integer followed by whitespace.
+  `bool_padded_text` compares unpadded true spellings with the same spellings surrounded by
+  whitespace. The target requires the whole integer after leading whitespace, returns zero
+  for an overflowing text integer, and uses only the case-insensitive Boolean spellings of T13.
+
+These three public probes await oracle results. Their inputs distinguish the open answers
+only when writes are accepted. With the current unentitled oracle app they can establish
+the missing-key results, but cannot settle the writable-store choices. Establishing those
+choices requires a separate oracle configuration with the entitlement from [E] in the
+app's code signature. A property list of the form T3 describes is a target fixture and does
+not grant that entitlement on the simulator.
 
 ## Probe coverage
 
