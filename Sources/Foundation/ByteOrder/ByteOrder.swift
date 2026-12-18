@@ -3,17 +3,11 @@
 // https://developer.apple.com/documentation/foundation/byte-order-utilities
 // https://developer.apple.com/documentation/foundation/byte-order-constants
 
-public var NS_UnknownByteOrder: Int {
-    0
-}
+public let NS_UnknownByteOrder: Int = 0
 
-public var NS_LittleEndian: Int {
-    1
-}
+public let NS_LittleEndian: Int = 1
 
-public var NS_BigEndian: Int {
-    2
-}
+public let NS_BigEndian: Int = 2
 
 public func NSHostByteOrder() -> Int {
     #if _endian(little)
