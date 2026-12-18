@@ -164,4 +164,28 @@ do {
           "user-info notifications release the tree lock")
 }
 
+do {
+    let parent = Progress.discreteProgress(totalUnitCount: 7)
+    let totals: [Int64] = [1000003, 1000005, 1000007, 1000009, 1000011, 1000013, 1000015]
+    let children = totals.map { Progress(totalUnitCount: $0, parent: parent, pendingUnitCount: 1) }
+    for (child, total) in zip(children, totals) {
+        child.completedUnitCount = total / 2
+    }
+    check(parent.fractionCompleted.bitPattern == 0x3fdffffde72071aa,
+          "weighted accumulation returned to an exact ratio after fixed-point truncation")
+}
+
+do {
+    let parent = Progress.discreteProgress(totalUnitCount: 2)
+    let first = Progress(totalUnitCount: 3037000501, parent: parent, pendingUnitCount: 1)
+    let second = Progress(totalUnitCount: 3037000503, parent: parent, pendingUnitCount: 1)
+    first.completedUnitCount = first.totalUnitCount / 2
+    second.completedUnitCount = second.totalUnitCount / 2
+    first.completedUnitCount = first.totalUnitCount
+    second.completedUnitCount = second.totalUnitCount
+    check(parent.completedUnitCount == 2 && parent.isFinished && parent.fractionCompleted == 1
+          && parent.localizedDescription == "100% completed",
+          "two-child completion recovered from denominator-product overflow")
+}
+
 print("checks: \(checks)")

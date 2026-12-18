@@ -837,7 +837,55 @@ in the other. A third public probe extends the two-child denominator
 product case with totals 3037000501 and 3037000503 through completion
 of both children. Each step records the parent's fraction bit pattern,
 completed count, finished flag and localized description, including the
-initial state and each attachment. The recorded bit patterns will
-distinguish the sum representations at intermediate counts and establish
-whether the final fraction is exactly 1.0 in each order. The three probes
-await the oracle.
+initial state and each attachment. The recorded bit patterns distinguish the sum representations at
+intermediate counts and establish whether the final fraction is exactly
+1.0 in each order.
+
+### Many-child oracle answers and remaining precision question
+
+`weighted_many_children_finish_forward` and
+`weighted_many_children_finish_reverse` record identical half-completion
+fractions. The first three are reduced rational sums; the fourth is
+truncated onto the 2^-32 grid, the fifth uses the grid value plus the
+next exact contribution, the sixth is on the grid again, and the seventh
+is again an exact rational sum. Thus a conversion to the grid does not
+make the accumulator permanently inexact.
+
+`weighted_two_children_finish` records 2147483647 / 4294967296 at both
+half-completions, 3221225471 / 4294967296 after the first finish, and
+exactly 1.0 after the second. The implementation now bounds partial
+accumulation in the normalized parent-fraction domain on each update,
+uses the signed count range for negative deltas, and allows a return to
+exact rational addition after a grid conversion. A wide intermediate
+overflow is converted to a grid ratio whenever that ratio is
+representable, rather than retaining a binary64 sum indefinitely.
+The signed cutoff is an implementation choice consistent with the
+two-child completion observations.
+
+The seven-child oracle results contradict the proposed invariant that
+every finished parent reaches an exact fraction of one. Both orders
+have completedUnitCount seven and isFinished true at the end, but the
+forward order records fraction zero and "0% completed"; the reverse
+order records bit pattern 3fefffffffc00001 and "99% completed". The
+target's bounded rational accumulator agrees at every half-completion
+and with all of the two-child probe. It still differs by one bit at
+the first and third finishes in each seven-child order and gives
+3fefffffffc00000 at the end of both orders. The oracle's exact
+subtraction/rounding behavior has not yet been established.
+
+To isolate the remaining rule, repeat both seven-child completion
+orders, and after the first, third and final finishes temporarily set
+the parent's completedUnitCount to zero, one, six and seven, recording
+its fraction bit pattern, description and finished flag after each
+assignment; then restore the actual completed count before continuing.
+A separate run can rewind the last finished child to its half-total and
+finish it again, recording the same parent state. These observations
+would distinguish the retained partial value from conversion of that
+value together with the parent's completed units.
+
+The target judge reported 324/326 public Progress probes passing and
+10/10 regression cases passing. Both seven-child probes are still
+failing at the records described above; neither has an earlier passing
+entry. The focused ProgressTests run passed all nine target checks,
+including recovery of the exact seventh half-completion ratio and
+the two-child overflow case finishing at exactly 1.0.

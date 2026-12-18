@@ -778,3 +778,15 @@ Left open under PROMPT.md §4.4 (a process item is queued only when a judge is w
 
 - 2026-12-18 (spec): `OperationQueue.progress` (https://developer.apple.com/documentation/foundation/operationqueue/progress), `URLSessionTask.progress` (https://developer.apple.com/documentation/foundation/urlsessiontask/progress) and the conformances of `OperationQueue`, the `URLSession` tasks and `NSBundleResourceRequest` to `ProgressReporting` are not declared; they are members of those classes, and `Progress` itself no longer blocks them.
 - 2026-12-18 (spec): `Progress.addChild(_:withPendingUnitCount:)` with a `ProgressReporter` and `Progress.subprogress(assigningCount:)` (both iOS 27.0, above the oracle's iOS version) have no entry and no declaration; they name `ProgressReporter` and `Subprogress`, which no area declares.
+
+- 2026-12-18 (implementation, unresolved oracle arithmetic):
+  `weighted_many_children_finish_forward` and
+  `weighted_many_children_finish_reverse` remain failing. The target
+  matches every half-completion record, but differs by one bit at the
+  first and third finishes and gives a final fraction bit pattern of
+  3fefffffffc00000 in both orders. The oracle records zero forward and
+  3fefffffffc00001 in reverse, with completedUnitCount seven and
+  isFinished true in both cases. They await the partial-accumulator and
+  completed-count conversion observations described in
+  `docs/spec/Foundation/Progress.md`. The two-child completion probe
+  passes, including an exact final fraction of one.

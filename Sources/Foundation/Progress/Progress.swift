@@ -19,21 +19,31 @@ internal import NashiRuntime
 private struct ProgressRatio: Sendable {
     private let terms: (numerator: Int128, denominator: Int128)?
     let value: Double
-    private let fixedPoint: Bool
-
-    init(_ numerator: Int128, _ denominator: Int128 = 1, fixedPoint: Bool = false) {
+    init(_ numerator: Int128, _ denominator: Int128 = 1) {
         let divisor = Self.gcd(numerator, denominator)
         let n = numerator / divisor
         let d = denominator / divisor
         terms = (n, d)
         value = Double(n) / Double(d)
-        self.fixedPoint = fixedPoint
     }
 
     private init(approximate: Double) {
         terms = nil
         value = approximate
-        fixedPoint = true
+    }
+
+    private static let gridDenominator = Int128(1) << 32
+
+    private static func quantized(_ value: Double) -> Self {
+        let scaled = (value * Double(gridDenominator)).rounded(.towardZero)
+        if let numerator = Int128(exactly: scaled) {
+            return Self(numerator, gridDenominator)
+        }
+        // Above this magnitude binary64 has no fractional precision left.
+        if let integer = Int128(exactly: value.rounded(.towardZero)) {
+            return Self(integer)
+        }
+        return Self(approximate: value)
     }
 
     private static func gcd(_ numerator: Int128, _ denominator: Int128) -> Int128 {
@@ -50,7 +60,7 @@ private struct ProgressRatio: Sendable {
 
     static func + (lhs: Self, rhs: Self) -> Self {
         guard let l = lhs.terms, let r = rhs.terms else {
-            return Self(approximate: lhs.value + rhs.value)
+            return Self.quantized(lhs.value + rhs.value)
         }
         let divisor = gcd(l.denominator, r.denominator)
         let lScale = r.denominator / divisor
@@ -60,9 +70,9 @@ private struct ProgressRatio: Sendable {
         let (numerator, sumOverflow) = left.addingReportingOverflow(right)
         let (denominator, denominatorOverflow) = l.denominator.multipliedReportingOverflow(by: lScale)
         if leftOverflow || rightOverflow || sumOverflow || denominatorOverflow {
-            return Self(approximate: lhs.value + rhs.value)
+            return Self.quantized(lhs.value + rhs.value)
         }
-        return Self(numerator, denominator, fixedPoint: lhs.fixedPoint || rhs.fixedPoint)
+        return Self(numerator, denominator)
     }
 
     static func - (lhs: Self, rhs: Self) -> Self {
@@ -71,16 +81,16 @@ private struct ProgressRatio: Sendable {
 
     func multiplied(by other: Self) -> Self {
         guard let l = terms, let r = other.terms else {
-            return Self(approximate: value * other.value)
+            return Self.quantized(value * other.value)
         }
         let leftDivisor = Self.gcd(l.numerator, r.denominator)
         let rightDivisor = Self.gcd(r.numerator, l.denominator)
         let (n, nOverflow) = (l.numerator / leftDivisor).multipliedReportingOverflow(by: r.numerator / rightDivisor)
         let (d, dOverflow) = (l.denominator / rightDivisor).multipliedReportingOverflow(by: r.denominator / leftDivisor)
         if nOverflow || dOverflow {
-            return Self(approximate: value * other.value)
+            return Self.quantized(value * other.value)
         }
-        return Self(n, d, fixedPoint: fixedPoint || other.fixedPoint)
+        return Self(n, d)
     }
 
     var clampedToUnit: Self {
@@ -93,27 +103,24 @@ private struct ProgressRatio: Sendable {
         return value >= 1 ? .one : self
     }
 
-    func fittingCountRange() -> Self {
-        if !fixedPoint, let terms,
-           UInt64(exactly: terms.numerator) != nil,
-           UInt64(exactly: terms.denominator) != nil {
+    func fittingCountRange(signed: Bool = false) -> Self {
+        let limit = signed ? UInt128(Int64.max) : UInt128(UInt64.max)
+        if let terms,
+           terms.numerator.magnitude <= limit,
+           UInt128(terms.denominator) <= limit {
             return self
         }
-        let denominator = Int128(1) << 32
-        if let terms, terms.numerator >= 0 {
-            let numerator = UInt128(terms.numerator).multipliedFullWidth(by: UInt128(denominator))
+        if let terms {
+            let numerator = terms.numerator.magnitude.multipliedFullWidth(by: UInt128(Self.gridDenominator))
             let divisor = UInt128(terms.denominator)
             if numerator.high < divisor,
                let truncated = Int128(exactly: divisor.dividingFullWidth(numerator).quotient) {
-                return Self(truncated, denominator, fixedPoint: true)
+                return Self(terms.numerator < 0 ? -truncated : truncated, Self.gridDenominator)
             }
         }
-        let scaled = (value * Double(denominator)).rounded(.towardZero)
-        if let numerator = Int128(exactly: scaled) {
-            return Self(numerator, denominator, fixedPoint: true)
-        }
-        return Self(approximate: scaled / Double(denominator))
+        return Self.quantized(value)
     }
+
 }
 
 @objc(NSProgress)
@@ -388,7 +395,18 @@ open class Progress: NSObject, @unchecked Sendable {
     private func childChanged(_ update: ParentUpdate) {
         updateCounts {
             var state = countState
-            state.partial = state.partial + update.partialDelta
+            if state.total > 0 {
+                // The oracle truncates the normalized running partial sum at
+                // representation overflow, then permits exact ratios on later
+                // additions. Keep that boundary in the parent fraction domain.
+                let inverse = ProgressRatio(1, Int128(state.total))
+                let previous = state.partial.multiplied(by: inverse)
+                let delta = update.partialDelta.multiplied(by: inverse)
+                let sum = (previous + delta).fittingCountRange(signed: delta.value < 0)
+                state.partial = sum.multiplied(by: ProgressRatio(Int128(state.total)))
+            } else {
+                state.partial = state.partial + update.partialDelta
+            }
             state.completed &+= update.completedDelta
             return CountUpdate(state: state, account: {
                 if update.finishes { self.children.removeAll { $0 === update.child } }
