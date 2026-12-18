@@ -1381,9 +1381,24 @@ formatted text and a parse of that text.
   when the product can resolve the requested fraction places, using
   [Decimal.ulp](https://github.com/swiftlang/swift-foundation/blob/5fa10afe2b806f979c8a888e8bdeef0b321bf33c/Sources/FoundationEssentials/Decimal/Decimal+Conformances.swift).
   Otherwise it uses the floating conversion. The five percent precision
-  probes above agree with this implementation, including the two maxima
-  for each positive amount. Try an ISO currency multiplier of 0.5 and a
-  product outside Decimal's range, such as 1e100 times 1e100.
+  observations above are consistent with this rule but do not establish
+  where it changes the resulting text. Four additional public probes
+  await oracle observations in en_US. Both
+  `decimalNumber_huge_integer_percent` and
+  `decimalNumber_huge_integer_decimal` format the 36-digit amount
+  123456789012345678901234567890123456 with a maximum of six fraction
+  digits. The amount fills enough of Decimal's precision that its
+  product cannot resolve six fractional places, even though six is a
+  short limit. Its integer digits distinguish exact formatting from
+  conversion to Double. The percent probes
+  `decimalNumber_large_fraction_percent_max15` and
+  `decimalNumber_large_fraction_percent_max16` format
+  12345678901234567.123456 at the adjacent limits of fifteen and sixteen
+  fraction digits. Compare their text to the six- and thirty-place
+  observations above to distinguish a change in arithmetic precision
+  from a change in formatting precision at those limits.
+  Try an ISO currency multiplier of 0.5 and a product outside Decimal's
+  range, such as 1e100 times 1e100.
 - To test the scope of pattern precedence, set grouping size, significant
   digits and a minimum integer count before a positive pattern, then
   repeat in reverse order and after clearing the pattern. The target
