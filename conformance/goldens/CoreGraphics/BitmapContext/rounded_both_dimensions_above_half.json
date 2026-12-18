@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/BitmapContext/rounded_both_dimensions_above_half",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [1.0, 0.25098, 0.0, 1.0],
+        [1.0, 0.25098, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7c1d9ac1e5bc9365f953a5d3dbe6a058bd0f9387b488b03503c68a312d1a8e5e"
+}

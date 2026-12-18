@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/BitmapContext/silver_orchard_noon",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [1.0, 0.25098, 0.0, 1.0],
+        [1.0, 0.25098, 0.0, 1.0],
+        [1.0, 0.25098, 0.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8f2e1a8a4df47c9664b8fbf2ca8217c75fd2ddc9226da72dcb392250fd2d3771"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/BitmapContext/empty_rect_height",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "113b16046a0d7f023179e3c4fa1a89729502b128a5b3276bc80e7e0d90116dc4"
+}

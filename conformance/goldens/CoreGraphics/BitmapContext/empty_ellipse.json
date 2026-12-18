@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/BitmapContext/empty_ellipse",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "151fde9c1fad368b95b1dfa37b220638d0321017b0a15caa8c0ec7aa82afd627"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/BitmapContext/rounded_equal_radii_oblong",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [1.0, 0.25098, 0.0, 1.0],
+        [1.0, 0.25098, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a0f128a13e4ce26a98537ea22766ca8acb69fe81104cbd81f19a929b1f9af1ab"
+}

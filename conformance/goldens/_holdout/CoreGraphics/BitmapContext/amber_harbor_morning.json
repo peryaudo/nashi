@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/BitmapContext/amber_harbor_morning",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [1.0, 0.25098, 0.0, 1.0],
+        [1.0, 0.25098, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9b79f83cba1992024d783c1da1ec4c2242be4068f01e3aff0fe6b35ce4b678fa"
+}

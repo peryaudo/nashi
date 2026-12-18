@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/BitmapContext/cedar_meadow_twilight",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b8a01c1b00135362550b5709e0b4e3b1d4ef00e2066365637dfed4a0b3d49787"
+}

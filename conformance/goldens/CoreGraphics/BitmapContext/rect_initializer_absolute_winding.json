@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/BitmapContext/rect_initializer_absolute_winding",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [1.0, 0.25098, 0.0, 1.0],
+        [1.0, 0.25098, 0.0, 1.0],
+        [1.0, 0.25098, 0.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d3d1f523580f644549c48661f5ca7f073d8093002da83d2cb5dabc3a362246ae"
+}

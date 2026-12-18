@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/BitmapContext/ellipse_initializer_absolute_winding",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [1.0, 0.25098, 0.0, 1.0],
+        [1.0, 0.25098, 0.0, 1.0],
+        [1.0, 0.25098, 0.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2f90079b53b4dbff5ccc494d9956034abdb5147a50204148b6adf5e089c974e8"
+}
