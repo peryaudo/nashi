@@ -339,16 +339,18 @@ final class ValueTypesTests: XCTestCase {
             XCTAssertTrue(ended.errors.contains(said), ended.errors, line: line)
             XCTAssertFalse(FileManager.default.fileExists(atPath: stand.out.path), line: line)
         }
-        for name in ["Foundation/Table.c", "Foundation/Table.h", "FoundationInternationalization/Table.m", "Elsewhere/Table.m", "Elsewhere/Table.swift", "Table.swift", "Foundation.swift"] {
+        for name in ["CoreGraphics/Table.m", "CoreGraphics/Table.h", "Foundation/Table.c", "Foundation/Table.h",
+                     "FoundationInternationalization/Table.m", "Elsewhere/Table.m", "Elsewhere/Table.swift",
+                     "Table.swift", "Foundation.swift"] {
             let file = sources.appendingPathComponent(name)
             try FileManager.default.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
             try "\n".write(to: file, atomically: true, encoding: .utf8)
-            try refused("\(file.path) has an unsupported source extension for its module (Foundation, FoundationEssentials, FoundationInternationalization)")
+            try refused("\(file.path) has an unsupported source extension for its module (CoreGraphics, Foundation, FoundationEssentials, FoundationInternationalization)")
             try FileManager.default.removeItem(at: file)
         }
         let header = stand.swiftFoundation.deletingLastPathComponent().appendingPathComponent("Table.h")
         try "\n".write(to: header, atomically: true, encoding: .utf8)
-        try refused("\(header.path) has an unsupported source extension for its module (Foundation, FoundationEssentials, FoundationInternationalization)")
+        try refused("\(header.path) has an unsupported source extension for its module (CoreGraphics, Foundation, FoundationEssentials, FoundationInternationalization)")
         try FileManager.default.removeItem(at: header)
         let linked = sources.appendingPathComponent("Foundation/Linked.swift")
         try FileManager.default.createSymbolicLink(at: linked, withDestinationURL: stand.derivedFoundation)
