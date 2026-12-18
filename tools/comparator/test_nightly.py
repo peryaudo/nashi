@@ -104,6 +104,18 @@ class Record(Case):
         self.assertEqual(self.tree.listed(HOLDOUT), ["M/A/" + SECRET + "PPP"])
         self.assertEqual(self.tree.status()["modules"]["T"]["areas"]["B"]["build"], "target")
 
+    def test_nightly_transfers_only_an_unchanged_move_with_all_observations_passing(self):
+        stable = "M/A/" + SECRET + "stable"
+        mixed = "M/A/" + SECRET + "mixed"
+        for name, pattern in ((stable, "PPP"), (mixed, "PFP")):
+            self.tree.probe(name, HOLDOUT)
+            os.remove(self.tree.source(name, HOLDOUT))
+            self.probe(name, pattern)
+        self.tree.listing(HOLDOUT, [stable, mixed])
+        self.assertEqual(self.decision(0), {"version": 1, "regressed": ["M/A"], "varying": []})
+        self.assertEqual(self.tree.listed(), sorted([stable, "T/B/fine"]))
+        self.assertEqual(self.tree.listed(HOLDOUT), [mixed])
+
     def test_listed_mixed_results_in_either_order_vary_and_a_steady_failure_still_regresses(self):
         self.probe("M/A/early", "PFF", True)
         self.probe("M/A/late", "FFP", True)

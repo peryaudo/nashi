@@ -1387,6 +1387,10 @@ class Holdout(Case):
         self.assertEqual(code, 1)
         self.assertIn("RATCHET a holdout probe of M/A", out)
         self.assertNotIn(SECRET, out)
+        code, out = self.tree.conform("--record", "--holdout")
+        self.assertEqual(code, 1, out)
+        self.assertNotIn(SECRET, out)
+        self.assertEqual(self.tree.listed(HOLDOUT), ["M/A/" + SECRET])
 
     def test_holdout_goldens_and_results_are_kept_apart(self):
         self.assertIn(os.path.join("goldens", "_holdout"), self.tree.golden_path("M/A/x", HOLDOUT))
@@ -1598,6 +1602,76 @@ class Ratchet(Case):
         code, out = self.tree.conform("--ratchet")
         self.assertEqual(code, 0, out)
         self.assertIn("ratchet ok (3 probes listed)", out)
+
+    def moved_probe(self, changed=False, golden=1, actual=1):
+        probe = "M/A/" + SECRET
+        self.tree.probe(probe, HOLDOUT)
+        self.tree.listing(HOLDOUT, ["M/A/h", probe])
+
+        def git(*args):
+            subprocess.run(["git", "-C", self.tree.root, *args], check=True, capture_output=True)
+
+        git("init")
+        git("add", self.tree.source(probe, HOLDOUT))
+        git("-c", "user.name=Test", "-c", "user.email=test@example.test", "commit", "-m", "Original source")
+        os.remove(self.tree.source(probe, HOLDOUT))
+        os.remove(self.tree.golden_path(probe, HOLDOUT))
+        self.tree.probe(probe, golden=golden, actual=actual)
+        if changed:
+            self.tree.write(self.tree.source(probe), "// different source\n")
+            self.tree.document(self.tree.golden_path(probe), probe, records=records(1))
+            self.tree.document(self.tree.result_path(probe), probe, status="ok", records=records(1))
+        git("add", "--", self.tree.source(probe, HOLDOUT), self.tree.source(probe))
+        git("-c", "user.name=Test", "-c", "user.email=test@example.test", "commit", "-m", "Moved source")
+        return probe
+
+    def test_unchanged_move_passes_the_ratchet_and_record_transfers_the_line(self):
+        probe = self.moved_probe()
+        for args in (("--ratchet",), ("--holdout", "--no-write", "--json")):
+            code, out = self.tree.conform(*args)
+            self.assertEqual(code, 0, out)
+            self.assertNotIn(SECRET, out)
+            self.assertIn(probe, self.tree.listed(HOLDOUT))
+            self.assertNotIn(probe, self.tree.listed())
+        code, out = self.tree.conform("--record", "--holdout", "--verbose")
+        self.assertEqual(code, 0, out)
+        self.assertNotIn(SECRET, out)
+        self.assertEqual(self.tree.listed(HOLDOUT), ["M/A/h"])
+        self.assertEqual(self.tree.listed(), sorted(["M/A/p", "M/A/q", probe]))
+        self.assertEqual(self.tree.conform("--ratchet")[0], 0)
+
+    def test_changed_move_fails_even_with_a_new_passing_oracle_golden(self):
+        probe = self.moved_probe(changed=True)
+        for args in (("--ratchet", "--json"), ("--record", "--holdout", "--verbose")):
+            code, out = self.tree.conform(*args)
+            self.assertEqual(code, 1, out)
+            self.assertNotIn(SECRET, out)
+            self.assertIn(probe, self.tree.listed(HOLDOUT))
+            self.assertNotIn(probe, self.tree.listed())
+
+    def test_move_without_a_passing_public_comparison_fails(self):
+        probe = self.moved_probe(actual=2)
+        code, out = self.tree.conform("--record", "--holdout", "--json")
+        self.assertEqual(code, 1, out)
+        self.assertNotIn(SECRET, out)
+        self.assertIn(probe, self.tree.listed(HOLDOUT))
+        self.assertNotIn(probe, self.tree.listed())
+
+    def test_move_without_a_public_golden_fails(self):
+        probe = self.moved_probe(golden=None)
+        code, out = self.tree.conform("--record", "--holdout", "--json")
+        self.assertEqual(code, 1, out)
+        self.assertNotIn(SECRET, out)
+        self.assertIn(probe, self.tree.listed(HOLDOUT))
+        self.assertNotIn(probe, self.tree.listed())
+
+    def test_public_only_record_transfers_verified_move(self):
+        probe = self.moved_probe()
+        code, out = self.tree.conform("--record", "--filter", "M/A")
+        self.assertEqual(code, 0, out)
+        self.assertNotIn(SECRET, out)
+        self.assertEqual(self.tree.listed(HOLDOUT), ["M/A/h"])
+        self.assertEqual(self.tree.listed(), sorted(["M/A/p", "M/A/q", probe]))
 
     def test_every_way_of_not_passing_violates_it(self):
         for change in (dict(actual=2), dict(golden=None), dict(status="trap"), dict(actual=None), dict(status="crash"), dict(source_sha256="0" * 64)):

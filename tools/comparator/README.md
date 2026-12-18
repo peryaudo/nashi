@@ -292,6 +292,13 @@ exit 1. Any other outcome leaves the claimed coverage unverified.
   baseline gate is not made to pass by it: a plain run records it in `STATUS.json` as `fail` or
   `trap` and leaves it out of the lists of passing probes, and the ratchet holds the ones listed.
 
+- A listed holdout probe whose source has moved to the public tree satisfies the ratchet only
+  if its public source matches the last committed holdout source byte for byte and the public
+  comparison passes with a golden of that source. A standalone tree without git history needs
+  the original holdout golden's source hash as evidence. A record adds the verified id to the
+  public passing list before removing it from the holdout list. Read-only runs change neither
+  list. Until the transfer is recorded, diagnostics of the transition name only the area.
+
 - **`--goldens`**: exits 0 only if every probe of both sets that neither quarantine list holds has a
   golden it can be judged by: it is not `NO_GOLDEN`, and not a `FAIL` that stands for a golden or a
   source that is unreadable or malformed ("Results"). `make check` runs it whatever the change

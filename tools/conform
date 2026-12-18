@@ -395,7 +395,7 @@ def summary(counts):
 
 
 def as_json(report, mode):
-    public_only = lambda items: [i for i in items if i["set"] == judge.PUBLIC]
+    public_only = lambda items: [i for i in items if i["set"] == judge.PUBLIC and i["id"] not in report.pending_moves]
     return {
         "ok": report.ok(),
         "mode": mode,
@@ -416,7 +416,7 @@ def as_json(report, mode):
 
 def print_report(report, mode, verbose, holdout_report=None):
     for entry in report.entries:
-        if entry["set"] != judge.PUBLIC or (entry["result"] == judge.PASS and not verbose):
+        if entry["set"] != judge.PUBLIC or entry["id"] in report.pending_moves or (entry["result"] == judge.PASS and not verbose):
             continue
         print("%s %s" % (entry["result"], entry["id"]))
         for line in entry["details"][:None if verbose else 5]:
@@ -426,7 +426,7 @@ def print_report(report, mode, verbose, holdout_report=None):
     if getattr(report, "target_areas", ()):
         print("conform: judged against the build for the Nashi target: %s" % ", ".join(sorted(report.target_areas)))
     for violation in report.ratchet:
-        if violation["set"] == judge.PUBLIC:
+        if violation["set"] == judge.PUBLIC and violation["id"] not in report.pending_moves:
             print("RATCHET %s is listed in PASSING.txt and is now %s" % (violation["id"], violation["result"]))
             for line in violation["details"][:5]:
                 print("    " + line)
@@ -519,6 +519,8 @@ def judge_modules(root, modules, holdout, results, write, target_areas=frozenset
         merged.entries += report.entries
         merged.areas.update(report.areas)
         merged.ratchet += report.ratchet
+        merged.pending_moves.update(report.pending_moves)
+        merged.moves.update(report.moves)
         merged.overfit += report.overfit
         merged.problems += report.problems
         merged.listed += report.listed

@@ -709,11 +709,54 @@ class Report:
         self.listed = 0              # size of the lists the ratchet was checked against
         self.problems = []           # anything else that makes the run fail
         self.baseline = False        # the gate of a baseline area (PROMPT.md §7.6)
+        self.moves = set()
+        self.pending_moves = set()
 
     def ok(self):
         # A baseline gate lets FAIL and TRAP through; what it does not let through is in `gate`.
         not_passing = [] if self.baseline else [e for e in self.entries if e["result"] not in (PASS, QUARANTINED)]
         return not (not_passing or self.ratchet or self.overfit or self.gate or self.problems)
+
+
+def unchanged_holdout_source(root, probe_id):
+    """Compare against the last committed holdout source, even after the oracle removed its golden."""
+    path = "/".join(PROBE_DIRS[HOLDOUT] + document_of(probe_id, SUFFIX))
+    source = read_bytes(root, PROBE_DIRS[PUBLIC] + document_of(probe_id, SUFFIX))
+    if source is None:
+        return False
+    if not os.path.lexists(os.path.join(root, ".git")):
+        golden, error = load_document(root, GOLDEN_DIRS[HOLDOUT], document_of(probe_id), "golden", secret=True)
+        if error is not None or check_document(golden, probe_id, hashlib.sha256(source).hexdigest(), "golden") is not None:
+            return False
+        if golden.get("status", "ok") != "ok":
+            return False
+        try:
+            compare.golden_records(golden)
+        except compare.Malformed:
+            return False
+        return True
+
+    def git(*args):
+        try:
+            result = subprocess.run(["git", "--no-replace-objects", "-C", root, *args],
+                                    env={k: v for k, v in os.environ.items() if not k.startswith("GIT_")},
+                                    stdin=subprocess.DEVNULL, capture_output=True, timeout=120)
+        except (OSError, subprocess.TimeoutExpired):
+            raise ConformError("the history of a moved holdout probe cannot be read")
+        if result.returncode or result.stderr:
+            raise ConformError("the history of a moved holdout probe cannot be read")
+        return result.stdout
+
+    if git("rev-parse", "--show-prefix", "--is-shallow-repository") != b"\nfalse\n":
+        raise ConformError("the history of a moved holdout probe cannot be read")
+    commit = git("log", "-1", "--full-history", "--diff-filter=AM", "--format=%H", "HEAD", "--", path).strip().decode("ascii")
+    if not commit:
+        return False
+    entry = git("ls-tree", commit, "--", path)
+    if not entry.startswith((b"100644 blob ", b"100755 blob ")):
+        return False
+    reference = commit + ":" + path
+    return int(git("cat-file", "-s", reference)) == len(source) and git("cat-file", "blob", reference) == source
 
 
 def run(root, prefix=None, holdout=False, results_dir=None, mode="plain", write=True, baseline=False, target_areas=(),
@@ -756,13 +799,19 @@ def run(root, prefix=None, holdout=False, results_dir=None, mode="plain", write=
     sets = [PUBLIC, HOLDOUT] if holdout or mode == "ratchet" else [PUBLIC]
     report = Report()
     report.baseline = baseline
+    report.pending_moves = listed[HOLDOUT] & set(probes[PUBLIC])
     report.listed = sum(len(listed[kind]) for kind in sets)
     verdicts = {}
     check = observed_probe if require_observed else judge_probe
 
     def verdict(kind, probe_id):
         if (kind, probe_id) not in verdicts:
-            verdicts[(kind, probe_id)] = check(root, kind, probe_id, quarantine, results_dir)
+            try:
+                verdicts[(kind, probe_id)] = check(root, kind, probe_id, quarantine, results_dir)
+            except ConformError:
+                if probe_id in report.pending_moves:
+                    raise ConformError("no usable observation for a moved holdout probe of " + area_of(probe_id)) from None
+                raise
         return verdicts[(kind, probe_id)]
 
     if mode != "ratchet":
@@ -785,12 +834,21 @@ def run(root, prefix=None, holdout=False, results_dir=None, mode="plain", write=
 
     # The ratchet (§2.3.4): a listed probe must still exist and pass, unless it is quarantined.
     everywhere = mode in ("ratchet", "gate")
+    for probe_id in sorted(report.pending_moves):
+        if not (everywhere or in_scope(probe_id, prefix)):
+            continue
+        if verdict(PUBLIC, probe_id)[0] == PASS and unchanged_holdout_source(root, probe_id):
+            report.moves.add(probe_id)
+        elif HOLDOUT not in sets:
+            report.ratchet.append({"id": probe_id, "set": HOLDOUT, "result": "MISSING", "details": ["the move was not verified"]})
     for kind in sets:
         existing = set(probes[kind])
         for probe_id in sorted(listed[kind]):
             if probe_id in quarantine or not (everywhere or in_scope(probe_id, prefix)):
                 continue
             if probe_id not in existing:
+                if kind == HOLDOUT and probe_id in report.moves:
+                    continue
                 report.ratchet.append({"id": probe_id, "set": kind, "result": "MISSING", "details": ["the probe is listed as passing but its source is gone"]})
                 continue
             result, details = verdict(kind, probe_id)
@@ -899,6 +957,8 @@ def rebaseline(root, listed, launch, requested=()):
         report.entries.extend(judged.entries)
         report.areas.update(judged.areas)
         report.ratchet.extend(judged.ratchet)
+        report.moves.update(judged.moves)
+        report.pending_moves.update(judged.pending_moves)
         report.overfit.extend(judged.overfit)
         report.problems.extend(judged.problems)
         report.listed = judged.listed
@@ -910,7 +970,12 @@ def rebaseline(root, listed, launch, requested=()):
         for kind in sets:
             for probe_id in probes[kind]:
                 if area_of(probe_id) in areas:
-                    result, _ = observed_probe(root, kind, probe_id, quarantine, results)
+                    try:
+                        result, _ = observed_probe(root, kind, probe_id, quarantine, results)
+                    except ConformError:
+                        if probe_id in report.pending_moves:
+                            raise ConformError("no usable observation for a moved holdout probe of " + area_of(probe_id)) from None
+                        raise
                     observe(kind, probe_id, result)
 
     if requested:
@@ -953,6 +1018,14 @@ def rebaseline(root, listed, launch, requested=()):
     varied = set()
     stamp = datetime.now(timezone.utc).date().isoformat()
     for (kind, probe_id), results in outcomes.items():
+        if kind == PUBLIC and probe_id in report.pending_moves:
+            if probe_id in report.moves and all(result == PASS for result in results):
+                passing[PUBLIC].add(probe_id)
+                passing[HOLDOUT].discard(probe_id)
+                varying[PUBLIC].pop(probe_id, None)
+            else:
+                report.moves.discard(probe_id)
+            continue
         passes = results.count(PASS)
         fails = results.count(FAIL) + results.count(TRAP)
         if passes and fails and (probe_id in before[kind] or probe_id in previous[kind]):
@@ -964,6 +1037,7 @@ def rebaseline(root, listed, launch, requested=()):
             varying[kind].pop(probe_id, None)
     regressed = {area_of(v["id"]) for v in report.ratchet
                  if PASS not in outcomes.get((v["set"], v["id"]), ())}
+    regressed.update(area_of(i) for i in report.pending_moves - report.moves if (PUBLIC, i) in outcomes)
     report.target_areas = target
     record(root, report, None, sets, quarantine, probes, target,
            rebaseline=(before, previous, passing, varying), scope=requested)
@@ -994,10 +1068,21 @@ def record(root, report, prefix, sets, quarantine, probes, target_areas=frozense
                 raise ConformError("the lists of passing probes changed during the nightly run")
             if current_varying != previous:
                 raise ConformError("the lists of varying probes changed during the nightly run")
-        for kind in sets:
+        current = passing_lists(root, areas)
+        moves = report.moves & current[HOLDOUT]
+        if rebaseline is None:
+            moves -= current_varying[PUBLIC].keys()
+        for kind in (PUBLIC, HOLDOUT):
+            if kind not in sets and not (kind == HOLDOUT and moves):
+                continue
             if rebaseline is None:
-                before = read_id_list(root, PASSING_FILES[kind], secret=kind == HOLDOUT) or set()
-                after = (before | {e["id"] for e in report.entries if e["set"] == kind and e["result"] == PASS}) - quarantine - current_varying[kind].keys()
+                before = current[kind]
+                earned = {e["id"] for e in report.entries if e["set"] == kind and e["result"] == PASS}
+                if kind == PUBLIC:
+                    earned -= report.pending_moves - moves
+                after = (before | earned) - quarantine - current_varying[kind].keys()
+                if kind == HOLDOUT:
+                    after -= moves
             else:
                 after = passing[kind]
                 write_atomically(os.path.join(root, *VARYING_FILES[kind]), "".join(varying[kind][i] + "\n" for i in sorted(varying[kind])))
