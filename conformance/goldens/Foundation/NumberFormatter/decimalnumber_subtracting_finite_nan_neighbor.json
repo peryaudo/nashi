@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/decimalnumber_subtracting_finite_nan_neighbor",
+  "records": [
+    {
+      "key": "forward",
+      "kind": "value",
+      "value": ["-1", "-1"]
+    },
+    {
+      "key": "reverse",
+      "kind": "value",
+      "value": ["1", "1"]
+    },
+    {
+      "key": "operands",
+      "kind": "value",
+      "value": ["1", "1", "2", "2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7c2832ec6d715ac6ee6952a4ed1ab6add4199d0a1b4ad188127c863b478c975c"
+}

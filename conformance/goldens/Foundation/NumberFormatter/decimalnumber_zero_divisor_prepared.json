@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/decimalnumber_zero_divisor_prepared",
+  "records": [
+    {
+      "key": "operands",
+      "kind": "value",
+      "value": ["1", "1", "0", "0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6c9dbaceca662195341508bc939ffd8e522f6d9a2d5516a43f4ac8d5c178cb47"
+}

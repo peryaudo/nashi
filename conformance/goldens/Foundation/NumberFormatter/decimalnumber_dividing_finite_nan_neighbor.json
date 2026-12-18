@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/decimalnumber_dividing_finite_nan_neighbor",
+  "records": [
+    {
+      "key": "forward",
+      "kind": "value",
+      "value": ["0.5", "0.5"]
+    },
+    {
+      "key": "reverse",
+      "kind": "value",
+      "value": ["2", "2"]
+    },
+    {
+      "key": "operands",
+      "kind": "value",
+      "value": ["1", "1", "2", "2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "24cb35cc5a2317361813a0820205ecb349469d843cbc526a0aa961338dc19e92"
+}

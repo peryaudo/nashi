@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/decimalnumber_adding_finite_nan_neighbor",
+  "records": [
+    {
+      "key": "forward",
+      "kind": "value",
+      "value": ["3", "3"]
+    },
+    {
+      "key": "reverse",
+      "kind": "value",
+      "value": ["3", "3"]
+    },
+    {
+      "key": "operands",
+      "kind": "value",
+      "value": ["1", "1", "2", "2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b4b4829d44bef402e17754e8206010602a7d68cae9727e16081739d0d037625"
+}

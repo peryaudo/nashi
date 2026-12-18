@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/decimalnumber_multiplying_finite_nan_neighbor",
+  "records": [
+    {
+      "key": "forward",
+      "kind": "value",
+      "value": ["2", "2"]
+    },
+    {
+      "key": "reverse",
+      "kind": "value",
+      "value": ["2", "2"]
+    },
+    {
+      "key": "operands",
+      "kind": "value",
+      "value": ["1", "1", "2", "2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ffe3dd37d44cc3ece5057f651739f7624f524d0145a5696337d28aac0348f7a4"
+}

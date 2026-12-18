@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/decimalnumber_nan_operands_prepared",
+  "records": [
+    {
+      "key": "nanReceiver",
+      "kind": "value",
+      "value": ["NaN", "NaN", "2", "2"]
+    },
+    {
+      "key": "nanArgument",
+      "kind": "value",
+      "value": ["2", "2", "NaN", "NaN"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2c31e4d99622ddca2dc37a649caf091502de870e39b9c33adbadbeab1df94b07"
+}
