@@ -1,0 +1,206 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+# CoreGraphics/Geometry
+
+Spec memo for `CGPoint`, `CGSize`, `CGVector`, `CGRect` and `CGRectEdge`. Statements are own-words
+summaries of the cited page or source. No oracle run has been made for this area yet, so nothing
+below is an oracle answer. Probe inputs are suggestions; the probe author names the probes.
+
+## Sources
+
+Read 2026-12-18, one page at a time. `CF` is https://developer.apple.com/documentation/corefoundation
+and `CGD` is https://developer.apple.com/documentation/coregraphics.
+
+| Tag | Page |
+|---|---|
+| [P] | CF/cgpoint and its member pages |
+| [S] | CF/cgsize and its member pages |
+| [V] | CF/cgvector and its member pages |
+| [R] | CF/cgrect and its member pages |
+| [E] | CF/cgrectedge and its member pages |
+| [Null], [Inf], [Zero] | CGD/cgrectnull, CGD/cgrectinfinite, CGD/cgrectzero |
+| [Std], [Int] | CGD/cgrectstandardize(_:), CGD/cgrectintegral(_:) |
+| [Ins], [Off] | CGD/cgrectinset(_:_:_:), CGD/cgrectoffset(_:_:_:) |
+| [Uni], [Sec], [Secs] | CGD/cgrectunion(_:_:), CGD/cgrectintersection(_:_:), CGD/cgrectintersectsrect(_:_:) |
+| [CPt], [CRe] | CGD/cgrectcontainspoint(_:_:), CGD/cgrectcontainsrect(_:_:) |
+| [Div] | CGD/cgrectdivide |
+| [Eq] | CGD/cgrectequaltorect(_:_:), CGD/cgpointequaltopoint(_:_:), CGD/cgsizeequaltosize(_:_:) |
+| [Emp], [IsN], [IsI] | CGD/cgrectisempty(_:), CGD/cgrectisnull(_:), CGD/cgrectisinfinite(_:) |
+| [Get] | CGD/cgrectgetwidth(_:), cgrectgetheight(_:), cgrectgetminx(_:), cgrectgetmidx(_:), cgrectgetmaxx(_:), and the y forms |
+| [OV] | Apple's Swift overlay, https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/CoreGraphics/CoreGraphics.swift |
+| [CL] | https://github.com/swiftlang/swift-corelibs-foundation/blob/swift-6.4.3-RELEASE/Sources/Foundation/NSGeometry.swift |
+
+The pages of the members of `CGRect`, `CGPoint` and `CGRectEdge` carry a declaration and no
+description. The meaning of each `CGRect` operation is therefore taken from the page of the C
+function it corresponds to. [OV] is an old release of the code Apple shipped for these types, and
+[CL] is Apple's own version for Linux; both predict an answer and neither is proof of what the
+simulator does.
+
+## Scope
+
+In this area: the 128 `api-docs/CoreGraphics.json` entries of `CoreGraphics/Geometry`, declared in
+`Sources/CoreGraphics/Geometry.swift`.
+
+How the entries were transcribed:
+
+- The pages write `Double` for the stored components of the point, the size and the vector, and
+  list two initializers each with the same `Double` signature, which one type cannot hold. One of
+  each pair has no version, like the stored components; the other is dated iOS 7.0. `CGRect`'s
+  pages write `CGFloat`, [P]'s C functions take `CGFloat`, and [OV] and [CL] both have the undated one as
+  `CGFloat`. The entries give `CGFloat` to the stored components and the undated initializer.
+  The compile probes decide it (U1).
+- The type pages and several member pages name their platforms without a version. Those entries
+  have an empty `availability`, which `tools/api-coverage` counts as current. Only
+  `formattedDescription` is newer than the deployment range of the rest: iOS 18.0.
+- Conformance requirements without a member page (`==`, `hash(into:)`, `init(from:)`,
+  `encode(to:)`, `debugDescription`, `customMirror`, `rawValue`) carry `requirementOf` and cite the
+  protocol's page.
+- [V] lists neither `CustomReflectable`, `equalTo(_:)` nor `formattedDescription` for `CGVector`.
+
+Not in this area:
+
+- `dictionaryRepresentation` and `init(dictionaryRepresentation:)` of the point, the size and the
+  rectangle [P], [S], [R]: their type is `CFDictionary`, which no module of Nashi declares.
+- `applying(_:)`: it takes a `CGAffineTransform` (or SwiftUI's `ProjectionTransform`), which is the
+  area of the transforms.
+- `customPlaygroundQuickLook`: deprecated.
+- `CGSize.init(_: CVImageSize)`, the `Animatable` and `CVAttachmentValueRepresentable`
+  conformances, `CGRect.inset(by: UIEdgeInsets)`: CoreVideo's, SwiftUI's and UIKit's areas.
+- `CGRect.clip()`, `fill(using:)`, `frame(withWidth:using:)` and `CGRectEdge.init(rectEdge:)`:
+  AppKit's; the page of the last names macOS only.
+- The C-style functions and constants (`CGRectMake`, `CGRectUnion`, `CGRectZero`, ...). Their pages
+  show Swift declarations, but the goal names the types' members, and the probe apps' usage tally
+  (`docs/api-usage.md`) has no row for them.
+
+## Documented behavior
+
+Values
+- `init()` of a size gives zero width and height [S]; of a vector, zero components [V]. `zero` is
+  the origin with zero extent [Zero]. Components may be negative [S].
+- `CGRectEdge` has the cases `minXEdge`, `minYEdge`, `maxXEdge`, `maxYEdge`, raw type `UInt32` [E].
+  [CL] numbers them 0 to 3 in that order.
+
+Derived values of a rectangle
+- `width` and `height` are those of the standardized rectangle and are never negative [Get]. The
+  stored `size` keeps its sign.
+- `minX`, `maxX`, `midX` and the y forms are the smallest and largest coordinate and the center [Get].
+- `standardized` is the same area with non-negative width and height; null stays null [Std].
+- `integral` rounds the origin down and the far edges up to whole numbers, so that the result
+  contains the source; null stays null [Int].
+
+Classification
+- `isEmpty`: null, or zero width or height [Emp].
+- `isNull`: equal to the null rectangle, which stands for the empty set and is not `zero` [IsN], [Null].
+- `isInfinite`: the rectangle without bounds [IsI], [Inf].
+
+Operations
+- `insetBy(dx:dy:)` standardizes, moves the origin by `(dx, dy)` and takes `2*dx`, `2*dy` off the
+  size. Negative arguments enlarge. A negative resulting width or height gives null [Ins].
+- `offsetBy(dx:dy:)` moves the origin and keeps the size; null stays null [Off].
+- `union(_:)` standardizes both and gives the smallest rectangle that contains them; if one is
+  null, the other comes back [Uni], [Null].
+- `intersection(_:)` standardizes both; disjoint rectangles give null [Sec].
+- `intersects(_:)` is true when the intersection is not null [Secs].
+- `contains(_: CGPoint)` is false for a null or empty rectangle; the minimum edges are inside [CPt].
+  The page names only those edges as inside, so the maximum edges are outside.
+- `contains(_: CGRect)` is true when the union with the argument equals the receiver [CRe].
+- `divided(atDistance:from:)` cuts along a line parallel to the edge at that distance from it. The
+  slice holds the edge, the remainder is the rest. Null gives two nulls [Div].
+
+Equality
+- `equalTo(_:)` of two rectangles: equal origins and sizes, or both null [Eq]. The C functions'
+  pages send the reader to `==` instead [Eq]. In [OV], `==` of rectangles calls `equalTo`, and `==`
+  of points, sizes and vectors compares the components.
+
+## What Apple's open source says
+
+- [OV]: `debugDescription` is `(a, b)` for the point, size and vector and `(x, y, width, height)`
+  for the rectangle, each number written as `CGFloat` writes it.
+- [OV]: `customMirror` has the display style `struct` and the children `x`, `y`; `width`, `height`;
+  `origin`, `size`. `CGVector` has none of its own.
+- [OV], [CL]: coding uses an unkeyed container: two `CGFloat` values, or for a rectangle a `CGPoint`
+  and then a `CGSize`, so a rectangle is an array of two arrays.
+- [CL]: hashing feeds the components in order, and a rectangle its origin and then its size, as
+  stored. Its `==` of rectangles compares standardized values, so under it two equal rectangles
+  could hash differently.
+- [CL]: null is `(inf, inf, 0, 0)`; infinite has the origin `-greatestFiniteMagnitude / 2` and the
+  size `greatestFiniteMagnitude`.
+- [CL]: `offsetBy` standardizes; `isNull` looks for an infinite `x` or `y` only; `divided` limits
+  the distance to the rectangle's extent; touching rectangles intersect in one of zero width.
+
+## Unspecified: confirm with a probe
+
+Record every component with its bits where a signed zero, a rounding or a non-finite value matters.
+
+Declarations
+- U1. The component type, `CGFloat` or `Double`: bind `\CGPoint.x` to
+  `WritableKeyPath<CGPoint, CGFloat>`, and the same for the size and the vector; also record
+  `String(reflecting: type(of: point.x))`. Bind each of the three initializers to its function type.
+- U2. Whether `Hashable` is usable without an availability condition. The pages give no version for
+  a conformance, and [OV] does not have it: a generic function constrained to `Hashable`, per type.
+- U3. The module in the qualified names (`CoreGraphics.CGPoint`, `CoreFoundation.CGPoint` or
+  `__C.CGPoint`): `String(reflecting:)` of each type, of `CGRectEdge`, and of an array of one.
+- U4. Raw values of the four edges, and `CGRectEdge(rawValue:)` for 4 and `UInt32.max`: nil, or a
+  value outside the cases.
+- U5. Memory size, stride and alignment of each structure.
+
+Constants
+- U6. The components of `null` and `infinite`, with bits.
+- U7. What counts as null: an origin with only `x` infinite, only `y` infinite, `-inf`, NaN, and
+  `(inf, inf)` with a nonzero size.
+- U8. What counts as infinite: `infinite` built again from its components, one component one step
+  smaller, the same area with negative sizes, and a rectangle from `-inf` with width `inf`.
+
+Derived values, each with positive, negative and mixed-sign sizes
+- U9. `standardized`, `minX` to `maxY` of null, `infinite`, and sizes of NaN; the sign of a zero
+  size of `-0.0`.
+- U10. How the center is computed: `(min + max) / 2` overflows where `min + size / 2` does not
+  (origin 1.6e308, width 1e307), and the two round differently for some small values.
+- U11. `integral` with fractional, already whole, negative, zero-size, null and `infinite`
+  rectangles; with values above 2^53; with `x` 0.1 and width 0.9, where the far edge rounds in the
+  sum; and whether a tiny excess (1e-10) still rounds up.
+- U12. `isEmpty` for a negative size, for NaN sizes, and for one zero side with one negative.
+
+Operations
+- U13. `offsetBy` of a rectangle with negative size: whether the result is standardized. Also by
+  zero, by an infinite distance, and of `infinite`.
+- U14. `insetBy` down to exactly zero width (empty at the center, or null), one side negative and
+  one not, negative source sizes, null with negative distances, `infinite`.
+- U15. `union` with an empty rectangle that is not null, such as `zero`: whether it still extends
+  the result. With `infinite`, with both null, with null as either operand and a negative-size other
+  one: whether that comes back standardized.
+- U16. `intersection` and `intersects` of rectangles that share an edge, or a corner only; of an
+  empty rectangle inside another; with `infinite`; with NaN. Whether the size is the source's own
+  or the difference of the edges: `x` 0.1, width 0.2 inside a larger one, with bits.
+- U17. `contains(_: CGPoint)` at each edge and corner, with negative sizes, with NaN, in `infinite`.
+- U18. `contains(_: CGRect)` of itself, of null, of null in null, of an empty rectangle inside and
+  outside, of negative sizes for the same area, and where the union's width rounds.
+- U19. `divided` from each edge at a distance inside, zero, the extent, beyond the extent and
+  negative; of negative sizes, of an empty rectangle, of `infinite`, at NaN. For the maximum
+  edges, the order of the pair and the bits of the cut position.
+
+Equality, hashing, text and coding
+- U20. `==` and `equalTo` for rectangles of one area with different signs of size; null against a
+  null-like one of U7; NaN components; `0.0` against `-0.0`; `infinite` against itself.
+- U21. Whether two rectangles that U20 finds equal hash alike within one process, and one value's
+  hash against that of its components fed to a `Hasher`. Record only comparisons, never a hash.
+- U22. `debugDescription`, `String(describing:)`, interpolation, `print` and `dump` of each type,
+  with whole, fractional, exponent-size and non-finite components, and of `null` and `infinite`.
+- U23. `formattedDescription` of the point, the size and the rectangle: no source describes it. Ask
+  with whole numbers, many decimals, large and tiny magnitudes, negatives, non-finite values,
+  `null` and `infinite`, and whether the current locale changes it (the text in a process with a
+  comma-decimal locale, if the probe can have one). It is generated text: choose enough inputs to
+  fix the rule of rounding and separators.
+- U24. The mirrors: child labels, child types, display style, subject type; for `CGVector` the
+  default mirror.
+- U25. JSON text of each type; the calls a probe's own encoder and decoder see; and decoding an
+  array that is too short, too long, a flat array of four for a rectangle, a keyed object, and
+  `null`: the error case, its coding path, or the value.
+
+## For the implementer
+
+- `Sources/CoreGraphics/Geometry.swift` imports `NashiRuntime` for the traps only. The build
+  step of the module in `Sources/ObjCRuntime/build-frameworks` names no prerequisite, so a build of the
+  trapping state relies on NashiRuntime being built first by order. Drop the import once no trap is left.
+- `Foundation/KVCGeometryValues`, the item after this one, needs the point, the size and the
+  rectangle in Objective-C accessors. This memo declares Swift structures and does not decide how
+  that is reached.

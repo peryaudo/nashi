@@ -4267,6 +4267,1630 @@
       "url": "https://developer.apple.com/documentation/corefoundation/cfdictionary",
       "area": "CoreGraphics/CGColor",
       "compileProbe": "CoreGraphics/CGColor/compile_type_CFDictionary"
+    },
+    {
+      "name": "CGPoint",
+      "kind": "struct",
+      "declaration": "struct CGPoint",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgpoint",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_type_CGPoint"
+    },
+    {
+      "name": "CGPoint:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension CGPoint : BitwiseCopyable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgpoint",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGPoint_conforms_BitwiseCopyable"
+    },
+    {
+      "name": "CGPoint:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension CGPoint : CustomDebugStringConvertible",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgpoint",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGPoint_conforms_CustomDebugStringConvertible"
+    },
+    {
+      "name": "CGPoint:CustomReflectable",
+      "kind": "conformance",
+      "declaration": "extension CGPoint : CustomReflectable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgpoint",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGPoint_conforms_CustomReflectable"
+    },
+    {
+      "name": "CGPoint:Decodable",
+      "kind": "conformance",
+      "declaration": "extension CGPoint : Decodable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgpoint",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGPoint_conforms_Decodable"
+    },
+    {
+      "name": "CGPoint:Encodable",
+      "kind": "conformance",
+      "declaration": "extension CGPoint : Encodable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgpoint",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGPoint_conforms_Encodable"
+    },
+    {
+      "name": "CGPoint:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CGPoint : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgpoint",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGPoint_conforms_Equatable"
+    },
+    {
+      "name": "CGPoint:Hashable",
+      "kind": "conformance",
+      "declaration": "extension CGPoint : Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgpoint",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGPoint_conforms_Hashable"
+    },
+    {
+      "name": "CGPoint:Sendable",
+      "kind": "conformance",
+      "declaration": "extension CGPoint : Sendable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgpoint",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGPoint_conforms_Sendable"
+    },
+    {
+      "name": "CGPoint.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgpoint/init()",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGPoint_init"
+    },
+    {
+      "name": "CGPoint.init(x:y:)",
+      "kind": "init",
+      "declaration": "init(x: Int, y: Int)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgpoint/init(x:y:)-72awk",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGPoint_init_Int"
+    },
+    {
+      "name": "CGPoint.init(x:y:)",
+      "kind": "init",
+      "declaration": "init(x: Double, y: Double)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgpoint/init(x:y:)-4tunm",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGPoint_init_Double"
+    },
+    {
+      "name": "CGPoint.init(x:y:)",
+      "kind": "init",
+      "declaration": "init(x: CGFloat, y: CGFloat)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgpoint/init(x:y:)-4lkgz",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGPoint_init_CGFloat"
+    },
+    {
+      "name": "CGPoint.x",
+      "kind": "property",
+      "declaration": "var x: CGFloat",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgpoint/x",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGPoint_x"
+    },
+    {
+      "name": "CGPoint.y",
+      "kind": "property",
+      "declaration": "var y: CGFloat",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgpoint/y",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGPoint_y"
+    },
+    {
+      "name": "CGPoint.zero",
+      "kind": "property",
+      "declaration": "static var zero: CGPoint { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgpoint/zero",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGPoint_zero"
+    },
+    {
+      "name": "CGPoint.equalTo(_:)",
+      "kind": "method",
+      "declaration": "func equalTo(_ point2: CGPoint) -> Bool",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgpoint/equalto(_:)",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGPoint_equalTo"
+    },
+    {
+      "name": "CGPoint.formattedDescription",
+      "kind": "property",
+      "declaration": "var formattedDescription: String { get }",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "27.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgpoint/formatteddescription",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGPoint_formattedDescription"
+    },
+    {
+      "name": "CGPoint.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: CGPoint, rhs: CGPoint) -> Bool",
+      "requirementOf": "Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/equatable",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGPoint_operator_equal"
+    },
+    {
+      "name": "CGPoint.hash(into:)",
+      "kind": "method",
+      "declaration": "func hash(into hasher: inout Hasher)",
+      "requirementOf": "Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGPoint_hash_into"
+    },
+    {
+      "name": "CGPoint.init(from:)",
+      "kind": "init",
+      "declaration": "init(from decoder: any Decoder) throws",
+      "requirementOf": "Decodable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/decodable",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGPoint_init_from"
+    },
+    {
+      "name": "CGPoint.encode(to:)",
+      "kind": "method",
+      "declaration": "func encode(to encoder: any Encoder) throws",
+      "requirementOf": "Encodable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/encodable",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGPoint_encode_to"
+    },
+    {
+      "name": "CGPoint.debugDescription",
+      "kind": "property",
+      "declaration": "var debugDescription: String { get }",
+      "requirementOf": "CustomDebugStringConvertible",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/customdebugstringconvertible",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGPoint_debugDescription"
+    },
+    {
+      "name": "CGPoint.customMirror",
+      "kind": "property",
+      "declaration": "var customMirror: Mirror { get }",
+      "requirementOf": "CustomReflectable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/customreflectable",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGPoint_customMirror"
+    },
+    {
+      "name": "CGSize",
+      "kind": "struct",
+      "declaration": "struct CGSize",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgsize",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_type_CGSize"
+    },
+    {
+      "name": "CGSize:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension CGSize : BitwiseCopyable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgsize",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGSize_conforms_BitwiseCopyable"
+    },
+    {
+      "name": "CGSize:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension CGSize : CustomDebugStringConvertible",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgsize",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGSize_conforms_CustomDebugStringConvertible"
+    },
+    {
+      "name": "CGSize:CustomReflectable",
+      "kind": "conformance",
+      "declaration": "extension CGSize : CustomReflectable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgsize",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGSize_conforms_CustomReflectable"
+    },
+    {
+      "name": "CGSize:Decodable",
+      "kind": "conformance",
+      "declaration": "extension CGSize : Decodable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgsize",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGSize_conforms_Decodable"
+    },
+    {
+      "name": "CGSize:Encodable",
+      "kind": "conformance",
+      "declaration": "extension CGSize : Encodable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgsize",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGSize_conforms_Encodable"
+    },
+    {
+      "name": "CGSize:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CGSize : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgsize",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGSize_conforms_Equatable"
+    },
+    {
+      "name": "CGSize:Hashable",
+      "kind": "conformance",
+      "declaration": "extension CGSize : Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgsize",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGSize_conforms_Hashable"
+    },
+    {
+      "name": "CGSize:Sendable",
+      "kind": "conformance",
+      "declaration": "extension CGSize : Sendable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgsize",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGSize_conforms_Sendable"
+    },
+    {
+      "name": "CGSize.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgsize/init()",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGSize_init"
+    },
+    {
+      "name": "CGSize.init(width:height:)",
+      "kind": "init",
+      "declaration": "init(width: Int, height: Int)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgsize/init(width:height:)-83b96",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGSize_init_Int"
+    },
+    {
+      "name": "CGSize.init(width:height:)",
+      "kind": "init",
+      "declaration": "init(width: Double, height: Double)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgsize/init(width:height:)-2du3k",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGSize_init_Double"
+    },
+    {
+      "name": "CGSize.init(width:height:)",
+      "kind": "init",
+      "declaration": "init(width: CGFloat, height: CGFloat)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgsize/init(width:height:)-63ffm",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGSize_init_CGFloat"
+    },
+    {
+      "name": "CGSize.width",
+      "kind": "property",
+      "declaration": "var width: CGFloat",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgsize/width",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGSize_width"
+    },
+    {
+      "name": "CGSize.height",
+      "kind": "property",
+      "declaration": "var height: CGFloat",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgsize/height",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGSize_height"
+    },
+    {
+      "name": "CGSize.zero",
+      "kind": "property",
+      "declaration": "static var zero: CGSize { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgsize/zero",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGSize_zero"
+    },
+    {
+      "name": "CGSize.equalTo(_:)",
+      "kind": "method",
+      "declaration": "func equalTo(_ size2: CGSize) -> Bool",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgsize/equalto(_:)",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGSize_equalTo"
+    },
+    {
+      "name": "CGSize.formattedDescription",
+      "kind": "property",
+      "declaration": "var formattedDescription: String { get }",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "27.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgsize/formatteddescription",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGSize_formattedDescription"
+    },
+    {
+      "name": "CGSize.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: CGSize, rhs: CGSize) -> Bool",
+      "requirementOf": "Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/equatable",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGSize_operator_equal"
+    },
+    {
+      "name": "CGSize.hash(into:)",
+      "kind": "method",
+      "declaration": "func hash(into hasher: inout Hasher)",
+      "requirementOf": "Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGSize_hash_into"
+    },
+    {
+      "name": "CGSize.init(from:)",
+      "kind": "init",
+      "declaration": "init(from decoder: any Decoder) throws",
+      "requirementOf": "Decodable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/decodable",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGSize_init_from"
+    },
+    {
+      "name": "CGSize.encode(to:)",
+      "kind": "method",
+      "declaration": "func encode(to encoder: any Encoder) throws",
+      "requirementOf": "Encodable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/encodable",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGSize_encode_to"
+    },
+    {
+      "name": "CGSize.debugDescription",
+      "kind": "property",
+      "declaration": "var debugDescription: String { get }",
+      "requirementOf": "CustomDebugStringConvertible",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/customdebugstringconvertible",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGSize_debugDescription"
+    },
+    {
+      "name": "CGSize.customMirror",
+      "kind": "property",
+      "declaration": "var customMirror: Mirror { get }",
+      "requirementOf": "CustomReflectable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/customreflectable",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGSize_customMirror"
+    },
+    {
+      "name": "CGVector",
+      "kind": "struct",
+      "declaration": "struct CGVector",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgvector",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_type_CGVector"
+    },
+    {
+      "name": "CGVector:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension CGVector : BitwiseCopyable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgvector",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGVector_conforms_BitwiseCopyable"
+    },
+    {
+      "name": "CGVector:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension CGVector : CustomDebugStringConvertible",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgvector",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGVector_conforms_CustomDebugStringConvertible"
+    },
+    {
+      "name": "CGVector:Decodable",
+      "kind": "conformance",
+      "declaration": "extension CGVector : Decodable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgvector",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGVector_conforms_Decodable"
+    },
+    {
+      "name": "CGVector:Encodable",
+      "kind": "conformance",
+      "declaration": "extension CGVector : Encodable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgvector",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGVector_conforms_Encodable"
+    },
+    {
+      "name": "CGVector:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CGVector : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgvector",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGVector_conforms_Equatable"
+    },
+    {
+      "name": "CGVector:Hashable",
+      "kind": "conformance",
+      "declaration": "extension CGVector : Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgvector",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGVector_conforms_Hashable"
+    },
+    {
+      "name": "CGVector:Sendable",
+      "kind": "conformance",
+      "declaration": "extension CGVector : Sendable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgvector",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGVector_conforms_Sendable"
+    },
+    {
+      "name": "CGVector.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgvector/init()",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGVector_init"
+    },
+    {
+      "name": "CGVector.init(dx:dy:)",
+      "kind": "init",
+      "declaration": "init(dx: Int, dy: Int)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgvector/init(dx:dy:)-5dw92",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGVector_init_Int"
+    },
+    {
+      "name": "CGVector.init(dx:dy:)",
+      "kind": "init",
+      "declaration": "init(dx: Double, dy: Double)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgvector/init(dx:dy:)-57w7m",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGVector_init_Double"
+    },
+    {
+      "name": "CGVector.init(dx:dy:)",
+      "kind": "init",
+      "declaration": "init(dx: CGFloat, dy: CGFloat)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgvector/init(dx:dy:)-1cr8k",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGVector_init_CGFloat"
+    },
+    {
+      "name": "CGVector.dx",
+      "kind": "property",
+      "declaration": "var dx: CGFloat",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgvector/dx",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGVector_dx"
+    },
+    {
+      "name": "CGVector.dy",
+      "kind": "property",
+      "declaration": "var dy: CGFloat",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgvector/dy",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGVector_dy"
+    },
+    {
+      "name": "CGVector.zero",
+      "kind": "property",
+      "declaration": "static var zero: CGVector { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgvector/zero",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGVector_zero"
+    },
+    {
+      "name": "CGVector.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: CGVector, rhs: CGVector) -> Bool",
+      "requirementOf": "Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/equatable",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGVector_operator_equal"
+    },
+    {
+      "name": "CGVector.hash(into:)",
+      "kind": "method",
+      "declaration": "func hash(into hasher: inout Hasher)",
+      "requirementOf": "Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGVector_hash_into"
+    },
+    {
+      "name": "CGVector.init(from:)",
+      "kind": "init",
+      "declaration": "init(from decoder: any Decoder) throws",
+      "requirementOf": "Decodable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/decodable",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGVector_init_from"
+    },
+    {
+      "name": "CGVector.encode(to:)",
+      "kind": "method",
+      "declaration": "func encode(to encoder: any Encoder) throws",
+      "requirementOf": "Encodable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/encodable",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGVector_encode_to"
+    },
+    {
+      "name": "CGVector.debugDescription",
+      "kind": "property",
+      "declaration": "var debugDescription: String { get }",
+      "requirementOf": "CustomDebugStringConvertible",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/customdebugstringconvertible",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGVector_debugDescription"
+    },
+    {
+      "name": "CGRect",
+      "kind": "struct",
+      "declaration": "struct CGRect",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgrect",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_type_CGRect"
+    },
+    {
+      "name": "CGRect:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension CGRect : BitwiseCopyable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgrect",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGRect_conforms_BitwiseCopyable"
+    },
+    {
+      "name": "CGRect:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension CGRect : CustomDebugStringConvertible",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgrect",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGRect_conforms_CustomDebugStringConvertible"
+    },
+    {
+      "name": "CGRect:CustomReflectable",
+      "kind": "conformance",
+      "declaration": "extension CGRect : CustomReflectable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgrect",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGRect_conforms_CustomReflectable"
+    },
+    {
+      "name": "CGRect:Decodable",
+      "kind": "conformance",
+      "declaration": "extension CGRect : Decodable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgrect",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGRect_conforms_Decodable"
+    },
+    {
+      "name": "CGRect:Encodable",
+      "kind": "conformance",
+      "declaration": "extension CGRect : Encodable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgrect",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGRect_conforms_Encodable"
+    },
+    {
+      "name": "CGRect:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CGRect : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgrect",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGRect_conforms_Equatable"
+    },
+    {
+      "name": "CGRect:Hashable",
+      "kind": "conformance",
+      "declaration": "extension CGRect : Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgrect",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGRect_conforms_Hashable"
+    },
+    {
+      "name": "CGRect:Sendable",
+      "kind": "conformance",
+      "declaration": "extension CGRect : Sendable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgrect",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGRect_conforms_Sendable"
+    },
+    {
+      "name": "CGRect.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgrect/init()",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGRect_init"
+    },
+    {
+      "name": "CGRect.init(origin:size:)",
+      "kind": "init",
+      "declaration": "init(origin: CGPoint, size: CGSize)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgrect/init(origin:size:)",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGRect_init_origin_size"
+    },
+    {
+      "name": "CGRect.init(x:y:width:height:)",
+      "kind": "init",
+      "declaration": "init(x: Int, y: Int, width: Int, height: Int)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgrect/init(x:y:width:height:)-3kjh6",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGRect_init_Int"
+    },
+    {
+      "name": "CGRect.init(x:y:width:height:)",
+      "kind": "init",
+      "declaration": "init(x: Double, y: Double, width: Double, height: Double)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgrect/init(x:y:width:height:)-27bxn",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGRect_init_Double"
+    },
+    {
+      "name": "CGRect.init(x:y:width:height:)",
+      "kind": "init",
+      "declaration": "init(x: CGFloat, y: CGFloat, width: CGFloat, height: CGFloat)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgrect/init(x:y:width:height:)-3xq19",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGRect_init_CGFloat"
+    },
+    {
+      "name": "CGRect.origin",
+      "kind": "property",
+      "declaration": "var origin: CGPoint",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgrect/origin",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGRect_origin"
+    },
+    {
+      "name": "CGRect.size",
+      "kind": "property",
+      "declaration": "var size: CGSize",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgrect/size",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGRect_size"
+    },
+    {
+      "name": "CGRect.width",
+      "kind": "property",
+      "declaration": "var width: CGFloat { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgrect/width",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGRect_width"
+    },
+    {
+      "name": "CGRect.height",
+      "kind": "property",
+      "declaration": "var height: CGFloat { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgrect/height",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGRect_height"
+    },
+    {
+      "name": "CGRect.minX",
+      "kind": "property",
+      "declaration": "var minX: CGFloat { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgrect/minx",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGRect_minX"
+    },
+    {
+      "name": "CGRect.midX",
+      "kind": "property",
+      "declaration": "var midX: CGFloat { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgrect/midx",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGRect_midX"
+    },
+    {
+      "name": "CGRect.maxX",
+      "kind": "property",
+      "declaration": "var maxX: CGFloat { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgrect/maxx",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGRect_maxX"
+    },
+    {
+      "name": "CGRect.minY",
+      "kind": "property",
+      "declaration": "var minY: CGFloat { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgrect/miny",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGRect_minY"
+    },
+    {
+      "name": "CGRect.midY",
+      "kind": "property",
+      "declaration": "var midY: CGFloat { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgrect/midy",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGRect_midY"
+    },
+    {
+      "name": "CGRect.maxY",
+      "kind": "property",
+      "declaration": "var maxY: CGFloat { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgrect/maxy",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGRect_maxY"
+    },
+    {
+      "name": "CGRect.isEmpty",
+      "kind": "property",
+      "declaration": "var isEmpty: Bool { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgrect/isempty",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGRect_isEmpty"
+    },
+    {
+      "name": "CGRect.isInfinite",
+      "kind": "property",
+      "declaration": "var isInfinite: Bool { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgrect/isinfinite",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGRect_isInfinite"
+    },
+    {
+      "name": "CGRect.isNull",
+      "kind": "property",
+      "declaration": "var isNull: Bool { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgrect/isnull",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGRect_isNull"
+    },
+    {
+      "name": "CGRect.standardized",
+      "kind": "property",
+      "declaration": "var standardized: CGRect { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgrect/standardized",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGRect_standardized"
+    },
+    {
+      "name": "CGRect.integral",
+      "kind": "property",
+      "declaration": "var integral: CGRect { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgrect/integral",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGRect_integral"
+    },
+    {
+      "name": "CGRect.zero",
+      "kind": "property",
+      "declaration": "static var zero: CGRect { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgrect/zero",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGRect_zero"
+    },
+    {
+      "name": "CGRect.null",
+      "kind": "property",
+      "declaration": "static var null: CGRect { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgrect/null",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGRect_null"
+    },
+    {
+      "name": "CGRect.infinite",
+      "kind": "property",
+      "declaration": "static var infinite: CGRect { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgrect/infinite",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGRect_infinite"
+    },
+    {
+      "name": "CGRect.formattedDescription",
+      "kind": "property",
+      "declaration": "var formattedDescription: String { get }",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "27.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgrect/formatteddescription",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGRect_formattedDescription"
+    },
+    {
+      "name": "CGRect.contains(_:)",
+      "kind": "method",
+      "declaration": "func contains(_ point: CGPoint) -> Bool",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgrect/contains(_:)-6n2uh",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGRect_contains_point"
+    },
+    {
+      "name": "CGRect.contains(_:)",
+      "kind": "method",
+      "declaration": "func contains(_ rect2: CGRect) -> Bool",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgrect/contains(_:)-8fdse",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGRect_contains_rect"
+    },
+    {
+      "name": "CGRect.divided(atDistance:from:)",
+      "kind": "method",
+      "declaration": "func divided(atDistance: CGFloat, from fromEdge: CGRectEdge) -> (slice: CGRect, remainder: CGRect)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgrect/divided(atdistance:from:)",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGRect_divided"
+    },
+    {
+      "name": "CGRect.equalTo(_:)",
+      "kind": "method",
+      "declaration": "func equalTo(_ rect2: CGRect) -> Bool",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgrect/equalto(_:)",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGRect_equalTo"
+    },
+    {
+      "name": "CGRect.insetBy(dx:dy:)",
+      "kind": "method",
+      "declaration": "func insetBy(dx: CGFloat, dy: CGFloat) -> CGRect",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgrect/insetby(dx:dy:)",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGRect_insetBy"
+    },
+    {
+      "name": "CGRect.intersection(_:)",
+      "kind": "method",
+      "declaration": "func intersection(_ r2: CGRect) -> CGRect",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgrect/intersection(_:)",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGRect_intersection"
+    },
+    {
+      "name": "CGRect.intersects(_:)",
+      "kind": "method",
+      "declaration": "func intersects(_ rect2: CGRect) -> Bool",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgrect/intersects(_:)",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGRect_intersects"
+    },
+    {
+      "name": "CGRect.offsetBy(dx:dy:)",
+      "kind": "method",
+      "declaration": "func offsetBy(dx: CGFloat, dy: CGFloat) -> CGRect",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgrect/offsetby(dx:dy:)",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGRect_offsetBy"
+    },
+    {
+      "name": "CGRect.union(_:)",
+      "kind": "method",
+      "declaration": "func union(_ r2: CGRect) -> CGRect",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgrect/union(_:)",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGRect_union"
+    },
+    {
+      "name": "CGRect.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: CGRect, rhs: CGRect) -> Bool",
+      "requirementOf": "Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/equatable",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGRect_operator_equal"
+    },
+    {
+      "name": "CGRect.hash(into:)",
+      "kind": "method",
+      "declaration": "func hash(into hasher: inout Hasher)",
+      "requirementOf": "Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGRect_hash_into"
+    },
+    {
+      "name": "CGRect.init(from:)",
+      "kind": "init",
+      "declaration": "init(from decoder: any Decoder) throws",
+      "requirementOf": "Decodable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/decodable",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGRect_init_from"
+    },
+    {
+      "name": "CGRect.encode(to:)",
+      "kind": "method",
+      "declaration": "func encode(to encoder: any Encoder) throws",
+      "requirementOf": "Encodable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/encodable",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGRect_encode_to"
+    },
+    {
+      "name": "CGRect.debugDescription",
+      "kind": "property",
+      "declaration": "var debugDescription: String { get }",
+      "requirementOf": "CustomDebugStringConvertible",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/customdebugstringconvertible",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGRect_debugDescription"
+    },
+    {
+      "name": "CGRect.customMirror",
+      "kind": "property",
+      "declaration": "var customMirror: Mirror { get }",
+      "requirementOf": "CustomReflectable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/customreflectable",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGRect_customMirror"
+    },
+    {
+      "name": "CGRectEdge",
+      "kind": "enum",
+      "declaration": "@frozen enum CGRectEdge",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgrectedge",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_type_CGRectEdge"
+    },
+    {
+      "name": "CGRectEdge:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension CGRectEdge : BitwiseCopyable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgrectedge",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGRectEdge_conforms_BitwiseCopyable"
+    },
+    {
+      "name": "CGRectEdge:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CGRectEdge : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgrectedge",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGRectEdge_conforms_Equatable"
+    },
+    {
+      "name": "CGRectEdge:Hashable",
+      "kind": "conformance",
+      "declaration": "extension CGRectEdge : Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgrectedge",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGRectEdge_conforms_Hashable"
+    },
+    {
+      "name": "CGRectEdge:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension CGRectEdge : RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgrectedge",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGRectEdge_conforms_RawRepresentable"
+    },
+    {
+      "name": "CGRectEdge:Sendable",
+      "kind": "conformance",
+      "declaration": "extension CGRectEdge : Sendable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgrectedge",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGRectEdge_conforms_Sendable"
+    },
+    {
+      "name": "CGRectEdge.minXEdge",
+      "kind": "case",
+      "declaration": "case minXEdge",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgrectedge/minxedge",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGRectEdge_minXEdge"
+    },
+    {
+      "name": "CGRectEdge.minYEdge",
+      "kind": "case",
+      "declaration": "case minYEdge",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgrectedge/minyedge",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGRectEdge_minYEdge"
+    },
+    {
+      "name": "CGRectEdge.maxXEdge",
+      "kind": "case",
+      "declaration": "case maxXEdge",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgrectedge/maxxedge",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGRectEdge_maxXEdge"
+    },
+    {
+      "name": "CGRectEdge.maxYEdge",
+      "kind": "case",
+      "declaration": "case maxYEdge",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgrectedge/maxyedge",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGRectEdge_maxYEdge"
+    },
+    {
+      "name": "CGRectEdge.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: UInt32)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgrectedge/init(rawvalue:)",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGRectEdge_init_rawValue"
+    },
+    {
+      "name": "CGRectEdge.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: UInt32 { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable",
+      "area": "CoreGraphics/Geometry",
+      "compileProbe": "CoreGraphics/Geometry/compile_CGRectEdge_rawValue"
     }
   ]
 }

@@ -992,3 +992,9 @@ failures above and the 90 probes named below, which are of these kinds:
   agree on all classifications, including the six NaNs at the overflow boundary and the
   signed finite saturation of larger values and infinities. Eight finite components in
   each probe (four magnitudes and their negatives) remain one Float step below the oracle.
+
+## CoreGraphics/Geometry
+
+- 2026-12-18 `dictionaryRepresentation` and `init(dictionaryRepresentation:)` of `CGPoint`, `CGSize` and `CGRect` are not declared and have no `api-docs` entry: their type is `CFDictionary`, which no module of Nashi declares (`docs/spec/CoreGraphics/Geometry.md`, "Scope").
+- 2026-12-18 `applying(_:)` of `CGPoint`, `CGSize` and `CGRect` is not declared and has no `api-docs` entry: it takes a `CGAffineTransform`, which belongs to the area of the transforms.
+- 2026-12-18 The C-style geometry functions and constants (`CGRectMake`, `CGRectUnion`, `CGRectZero` and the like) are not declared, though they have documentation pages; the structures' members cover what they do.
