@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/TypeIndex/compile_Progress_completedChildMutation",
+  "records": [
+    {
+      "key": "afterCompletion_completed",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "afterCompletion_fraction",
+      "kind": "value",
+      "value": 0.5
+    },
+    {
+      "key": "afterReduction_completed",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "afterReduction_fraction",
+      "kind": "value",
+      "value": 0.3
+    },
+    {
+      "key": "afterTotalIncrease_completed",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "afterTotalIncrease_fraction",
+      "kind": "value",
+      "value": 0.2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "62dd55d209a8b753cb293c55b083eabd328d644dedf0709e7826f7316be0a6d9"
+}
