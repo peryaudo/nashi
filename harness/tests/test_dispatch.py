@@ -4204,10 +4204,10 @@ else:
         self.assertEqual(first_review["task"].splitlines()[-2], "Goal of the item: " + backlog_goal)
         self.assertEqual(json.loads(repair["task"].splitlines()[1]), [finding])
 
-    def test_second_consecutive_goal_finding_stops_before_more_work_or_landing(self):
+    def test_repeated_goal_finding_stops_even_after_branch_changes(self):
         first = dict(file="Sources/demo.txt", problem="Goal unmet: the tests only run against a stand-in.",
                      where="other", mustFix=True)
-        second = dict(first, problem="Goal unmet: the new test still never starts a real session.")
+        second = dict(first, line=20)
         self.scenario({"reviewer": {"turns": [{"findings": [first]}, {"findings": [second]}]}})
         main = git(self.root, "rev-parse", "main")
         result = self.run_item([])
@@ -4221,6 +4221,58 @@ else:
         next_work = next(call for call in self.calls()[count:] if call["role"] == "implementer")
         self.assertTrue(next_work["task"].endswith(
             f"\nPrevious run's failure:\n{second['problem']}\nITEM: {ITEM}"))
+
+    def test_new_goal_finding_stops_when_first_answer_leaves_branch_unchanged(self):
+        first = dict(file="Sources/demo.txt", problem="Goal unmet: missing observation.",
+                     where="other", mustFix=True)
+        second = dict(first, problem="Goal unmet: missing implementation.")
+        self.scenario({"reviewer": {"turns": [{"findings": [first]}, {"findings": [second]}]},
+                       "implementer": {"turns": [{}, {"noWrite": True, "summary": "No change."}]}})
+        main = git(self.root, "rev-parse", "main")
+        result = self.run_item([])
+        self.assertEqual(result["status"], "stuck", result)
+        self.assertEqual(result["reason"].split("\n\n")[0],
+                         "Review returned must-fix findings again on the unchanged tree.")
+        for value in (first["problem"], second["problem"], "No change."):
+            self.assertIn(value, result["reason"])
+        self.assert_route((self.work + self.review + ["findings-holdout"]) * 2)
+        self.assertEqual(git(self.root, "rev-parse", "main"), main)
+
+    def test_new_goal_finding_returns_to_work_after_new_probes_and_goldens(self):
+        first = dict(file="Sources/demo.txt", problem="Goal unmet: missing observation.",
+                     where="other", mustFix=True)
+        second = dict(first, problem="Goal unmet: the observed behavior is not implemented.")
+        probe = f"conformance/probes/{ITEM}/public_goal.swift"
+        golden = f"conformance/goldens/{ITEM}/public_goal.json"
+        root = Path(self.root)
+        write(root / "harness/oracle-request", f"""#!/bin/sh
+if [ -f {probe} ]; then
+    mkdir -p conformance/goldens/{ITEM} || exit $?
+    echo '{{"value":1}}' > {golden} || exit $?
+fi
+echo '{{"id":"job"}}'
+""", 0o755)
+        write(root / "harness/commit-goldens", f"""#!/bin/sh
+if [ -f {golden} ]; then
+    git add -- {golden} && git commit -qm 'record observation' -- {golden} || exit $?
+fi
+""", 0o755)
+        git(self.root, "commit", "-qm", "script new observation", "--",
+            "harness/oracle-request", "harness/commit-goldens")
+        initial = [{}] if self.kind == "area" else []
+        self.scenario({"reviewer": {"turns": [{"findings": [first]}, {"findings": [second]}]},
+                       "implementer": {"turns": [{}, {"noWrite": True, "probeFindings": ["Missing observation."]},
+                                                  {"noWrite": True}, {}]},
+                       "probe-author": {"turns": initial + [{"areas": [ITEM], "addPublic": "public_goal"}]}})
+        result = self.run_item([])
+        self.assertEqual(result["status"], "landed", result)
+        self.assert_route(self.work + self.review + ["findings-holdout"] + self.work +
+                          self.repair + self.work + self.review + ["findings-holdout"] + self.clean)
+        workers = [call for call in self.calls() if call["role"] == "implementer"]
+        self.assertEqual(json.loads(workers[1]["task"].splitlines()[1]), [first])
+        self.assertEqual(json.loads(workers[3]["task"].splitlines()[1]), [second])
+        self.assertEqual(git(self.root, "show", f"main:{probe}"), "// new public observation\n")
+        self.assertEqual(json.loads(git(self.root, "show", f"main:{golden}")), {"value": 1})
 
     def test_other_must_fix_finding_breaks_the_goal_finding_streak(self):
         goal = dict(file="Sources/demo.txt", problem="Goal unmet: the tests only run against a stand-in.",

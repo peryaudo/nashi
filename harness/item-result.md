@@ -273,9 +273,13 @@ the landing judges remains, the reviewer defers the point to landing.
 The landing judges run after review.
 A must-fix finding with `where` set to `other` and problem text starting
 with `Goal unmet: ` goes to the implementer after the holdout-name check.
-If two consecutive reviews have such a finding, the flow ends `stuck`
-with the latest finding's problem text as the reason and keeps the branch.
-A review without a goal finding clears the streak.
+If a goal finding repeats the exact problem text of any goal finding
+in the preceding review, the flow ends `stuck` with that problem text
+as the reason and keeps the branch. The reviewer reuses the problem text
+for a point that remains unmet. The unchanged-tree check also stops a
+second must-fix review when the owners left the branch unchanged.
+With a changed branch, a new goal point returns to its owner within
+the usual round limits. A review without a goal finding clears the streak.
 
 ## Role handoffs (ADR-0153 and ADR-0154)
 

@@ -676,6 +676,8 @@ class Item(ItemStart):
         task = with_history(task, "Earlier landing repairs:", self.landing_summaries)
         task = with_history(task, "Earlier reviews and owner answers:",
                             ("\n".join(exchange) for exchange in self.review_history))
+        task += ("\nWhen a Goal unmet: finding from the preceding review still applies, reuse its exact "
+                 "problem text so the flow can recognize the repeated goal point.")
         if self.open_points:
             task = self.with_open_points(task)
             task += ("\nDefer an open point whose only remaining requirement is verification by the landing judges. "
@@ -690,18 +692,19 @@ class Item(ItemStart):
         held = self.naming_holdout(findings) if findings else ()
         self.record_review(state, findings, held, must)
         if not must:
-            self.previous_goal_finding = False
+            self.previous_goal_findings = set()
             self.last_review = compact([])
             return None, []
         # Keep indexes in the complete review, including findings that need no repair.
         probes = [(i, f) for i, f in must if f.get("where") == "probe" or i in held]
         code = [f for i, f in must if f.get("where") != "probe" and i not in held]
         self.last_review = compact(code)
-        goal_finding = next((f["problem"] for f in code
-                             if f["where"] == "other" and f["problem"].startswith("Goal unmet: ")), None)
-        if goal_finding and self.previous_goal_finding:
-            self.stuck(goal_finding)
-        self.previous_goal_finding = goal_finding is not None
+        goal_findings = [f["problem"] for f in code
+                         if f["where"] == "other" and f["problem"].startswith("Goal unmet: ")]
+        for problem in goal_findings:
+            if problem in self.previous_goal_findings:
+                self.stuck(problem)
+        self.previous_goal_findings = set(goal_findings)
         if self.kind == "fix" and any(f.get("where") == "probe" for _, f in probes):
             probes = self.carrier_findings(probes, held)
         self.review_holdouts = tuple(i for i, _ in probes if i in held)
@@ -1020,7 +1023,7 @@ class Item(ItemStart):
 
     def cycle(self):
         self.reviews = 0
-        self.previous_goal_finding = False
+        self.previous_goal_findings = set()
         self.lints = History()
         self.answered_checks = set()
         self.answered_holdouts = set()
