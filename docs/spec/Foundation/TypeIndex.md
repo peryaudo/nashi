@@ -797,15 +797,20 @@ Increasing the child's total to 8 leaves parent completed 5 but reduces its frac
 The completed count retains the credited units, while the fraction continues to reflect the
 child's current weighted fraction. The implementation retains the child relation and subtracts
 already credited work from the fraction calculation before including the child's current work.
-Whether the same child finishing again credits the completed count a second time awaits the
-oracle for `compile_Progress_childFinishesTwice`: parent total 10, completed 1, pending 4,
-child total 4. The child completed count changes from 4 to 2 and back to 4. The parent's
-completed count and fraction at all three stages distinguish a single credit from a repeated
-credit when the child finishes again. The implementation currently credits its assigned units once.
+`compile_Progress_childFinishesTwice` starts with parent total 10, completed 1, pending 4,
+and child total 4. On the first completion the parent's completed count is 5 and fraction 0.5.
+Reducing the child's completed count to 2 leaves parent completed 5 and fraction 0.3.
+Completing all four child units again increases the parent's completed count to 9 but restores
+its fraction only to 0.5. Thus a renewed transition to completion credits the assigned
+units again, and the fraction reflects the child's current weighted work regardless of how
+many times its units have been credited. The implementation records cumulative credited units
+separately from the child's current completion state.
 
-Not probed: negative pending units, addition overflowing the Int64 count domain, and the precision of weighted
-fraction comparisons immediately below one at the Int64 limits remain for the full Progress
-area. All observed current scopes are balanced. An unmatched or wrong-receiver `resignCurrent()`
+Not probed: assigning an already finished child the same completed count a second time
+without an intervening regression (the implementation requires a transition to completion),
+negative pending units, addition overflowing the Int64 count domain, and the precision of
+weighted fraction comparisons immediately below one at the Int64 limits remain for the full
+Progress area. All observed current scopes are balanced. An unmatched or wrong-receiver `resignCurrent()`
 remains a trap. Cancellation and other members belong to the full Progress area.
 
 The original name-lookup probes establish only the presence of
