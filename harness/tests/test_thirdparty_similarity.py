@@ -16,6 +16,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 sys.dont_write_bytecode = True
 TESTS = os.path.dirname(os.path.abspath(__file__))
@@ -376,31 +377,146 @@ class ReadingTest(unittest.TestCase):
         self.assertEqual(steps("for a in b", True), "w")
 
 
-class TreeTest(unittest.TestCase):
+# ADR-0247: the original work limits were set for the tree at d62cf3480f.
+REFERENCE_CHARACTERS = 27_467_979
+REFERENCE_LIMITS = {
+    "lexer characters": 8 * REFERENCE_CHARACTERS,
+    "lexer matches": 5_200_000,
+    "step token visits": 5_100_000,
+    "text token visits": 20_000_000,
+    "fingerprints built": 5_500_000,
+    "index entries": 450_000,
+    "span postings": 40_000_000,
+    "candidate pairs": 100,
+    "window fingerprints": 200_000,
+}
+
+
+def expected_input(root):
+    """Inventory the two trees independently of the judge's file selection."""
+    paths = subprocess.run(["git", "-C", root, "ls-files", "-z", "--cached",
+                            "--others", "--exclude-standard", "--", "Sources/", "ThirdParty/"],
+                           check=True, stdout=subprocess.PIPE).stdout
+    sizes = {}
+    for path in set(os.fsdecode(paths).split("\0")) - {""}:
+        full = os.path.join(root, path)
+        if not os.path.lexists(full):
+            continue  # A deleted tracked file is no longer input.
+        if not os.path.isfile(full):
+            raise ValueError(f"{path} is not a file")
+        with open(full, encoding="utf-8", errors="replace") as file:
+            sizes[path] = len(file.read())
+    return sizes
+
+
+class BudgetAssertions:
+    def assert_input_read_once(self, sizes, reads, work):
+        self.assertEqual(reads, Counter(sizes.keys()))
+        self.assertEqual(work["source characters"], sum(sizes.values()))
+
+    def assert_relative_budget(self, work):
+        characters = work["source characters"]
+        for unit, reference_limit in REFERENCE_LIMITS.items():
+            # Integer arithmetic preserves the exact ratio, including for small counters.
+            limit = reference_limit * characters // REFERENCE_CHARACTERS
+            self.assertGreaterEqual(work[unit], 1, unit)
+            self.assertLessEqual(work[unit], limit, unit)
+
+
+class InventoryTest(Repository):
+    def test_inventory_counts_tracked_and_untracked_files_in_both_trees(self):
+        self.branch()
+        removed = "ThirdParty/intervals/interval-list.mm"
+        os.remove(os.path.join(self.root, removed))
+        self.put("ThirdParty/.Hidden", "é\n")
+        self.put("ThirdParty/.hidden", "")
+        self.put("Sources/data.swift/child", "x")
+        os.symlink("../ThirdParty/.Hidden", os.path.join(self.root, "Sources/Link"))
+        with open(os.path.join(self.root, "ThirdParty/bytes"), "wb") as file:
+            file.write(b"\xff\r\n")
+        self.assertEqual(expected_input(self.root), {
+            "Sources/Own/Kept.swift": len(fixture("OwnWay.swift")),
+            "Sources/data.swift/child": 1,
+            "Sources/Link": 2,
+            "ThirdParty/wrap/Sources/LineWrapper.swift": len(fixture("LineWrapper.swift")),
+            "ThirdParty/.Hidden": 2,
+            "ThirdParty/.hidden": 0,
+            "ThirdParty/bytes": 2,
+        })
+
+    def test_inventory_rejects_non_files(self):
+        self.branch()
+        path = os.path.join(self.root, "ThirdParty/intervals/interval-list.mm")
+        os.remove(path)
+        for create in (os.mkfifo, lambda path: os.symlink("missing", path)):
+            with self.subTest(create=create):
+                create(path)
+                try:
+                    with self.assertRaisesRegex(ValueError, "interval-list.mm is not a file"):
+                        expected_input(self.root)
+                finally:
+                    os.remove(path)
+
+
+class BudgetTest(BudgetAssertions, unittest.TestCase):
+    def test_growing_the_vendored_input_preserves_the_budget(self):
+        # Doubling the input and its work at the original limits must still pass,
+        # even beyond the old 36-million-character source ceiling.
+        for scale in (1, 2):
+            work = Counter({unit: limit * scale for unit, limit in REFERENCE_LIMITS.items()})
+            work["source characters"] = REFERENCE_CHARACTERS * scale
+            self.assert_relative_budget(work)
+
+    def test_extra_work_per_character_or_token_exceeds_the_budget(self):
+        characters = REFERENCE_CHARACTERS * 2 + 1
+        work = Counter({unit: limit * characters // REFERENCE_CHARACTERS
+                        for unit, limit in REFERENCE_LIMITS.items()})
+        work["source characters"] = characters
+        self.assert_relative_budget(work)
+        for unit in REFERENCE_LIMITS:
+            with self.subTest(unit=unit):
+                excessive = work.copy()
+                excessive[unit] += 1
+                with self.assertRaisesRegex(AssertionError, re.escape(unit)):
+                    self.assert_relative_budget(excessive)
+
+    def test_reading_a_file_twice_or_omitting_one_fails_even_with_equal_characters(self):
+        sizes = {"Sources/a.swift": 12, "ThirdParty/b.txt": 12, "ThirdParty/empty": 0}
+        reads = Counter(sizes.keys())
+        work = Counter({"source characters": 24})
+        self.assert_input_read_once(sizes, reads, work)
+        for incorrect in (reads + Counter({"Sources/a.swift": 1}),
+                          reads + Counter({"ThirdParty/empty": 1}),
+                          reads - Counter({"ThirdParty/empty": 1}),
+                          reads + Counter({"Sources/a.swift": 1}) - Counter({"ThirdParty/b.txt": 1})):
+            with self.subTest(reads=incorrect), self.assertRaises(AssertionError):
+                self.assert_input_read_once(sizes, incorrect, work)
+        with self.assertRaises(AssertionError):
+            self.assert_input_read_once(sizes, reads, Counter({"source characters": 25}))
+
+
+class TreeTest(BudgetAssertions, unittest.TestCase):
     def test_every_file_of_sources_passes_within_work_budget(self):
         """Judge the full tree and bound the work independently of machine load."""
-        work = Counter()
+        sizes = expected_input(ROOT)
+        work, reads = Counter(), Counter()
+        content = tool.content
+
+        def read(root, path):
+            reads[path] += 1
+            return content(root, path)
+
         stdout, stderr = StringIO(), StringIO()
-        with redirect_stdout(stdout), redirect_stderr(stderr):
+        with patch.object(tool, "content", side_effect=read), redirect_stdout(stdout), redirect_stderr(stderr):
             status = tool.judge(ROOT, "all", work)
         output = stdout.getvalue()
         self.assertEqual((status, stderr.getvalue()), (0, ""), output)
-        summary = re.fullmatch(r"thirdparty-similarity: ok \((\d+) files of Sources/, \d+ of ThirdParty/\)\n", output)
-        self.assertIsNotNone(summary, output)
-        self.assertGreaterEqual(int(summary.group(1)), 50)
-        self.assertIn(work["lexer characters"], range(1, 8 * work["source characters"] + 1))
-        # Leave room for tree growth from the measured full-tree workload.
-        for unit, limit in (("source characters", 36_000_000),
-                            ("lexer matches", 5_200_000),
-                            ("step token visits", 5_100_000),
-                            ("text token visits", 20_000_000),
-                            ("fingerprints built", 5_500_000),
-                            ("index entries", 450_000),
-                            ("span postings", 40_000_000),
-                            ("candidate pairs", 100),
-                            ("window fingerprints", 200_000)):
-            with self.subTest(unit=unit):
-                self.assertIn(work[unit], range(1, limit + 1))
+        sources = sum(path.startswith("Sources/") for path in sizes)
+        self.assertGreaterEqual(sources, 50)
+        self.assertEqual(output, "thirdparty-similarity: ok (%d files of Sources/, %d of ThirdParty/)\n"
+                         % (sources, len(sizes) - sources))
+        self.assert_input_read_once(sizes, reads, work)
+        self.assert_relative_budget(work)
 
     def test_make_check_always_runs_it(self):
         self.assertIn("tools/thirdparty-similarity", load(CHECK).LINT)

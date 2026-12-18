@@ -52,6 +52,16 @@ class CheckOwners(unittest.TestCase):
             self.assertEqual(main(), 0)
         self.assertEqual(executed.count("tools/lint-integrity"), 1)
 
+    def test_similarity_work_budget_runs_for_changes_to_either_tree_or_tools(self):
+        command = "python3 harness/tests/test_thirdparty_similarity.py"
+        select = CHECK["tool_tests"]
+        for paths in (["Sources/Foundation/demo.swift"], ["ThirdParty/vendor/data.txt"],
+                      ["tools/thirdparty-similarity"], ["Sources/demo.swift", "tools/check"]):
+            with self.subTest(paths=paths):
+                self.assertEqual(select(paths, False).count(command), 1)
+        self.assertEqual(select(["docs/README.md"], False).count(command), 0)
+        self.assertEqual(select([], True).count(command), 1)
+
     def test_coregraphics_change_checks_foundation_clients(self):
         modules = CHECK["affected_modules"]
         available = {"Combine", "CoreGraphics", "Foundation"}

@@ -6,7 +6,8 @@ The lint jobs start at once and run beside everything else; the build comes firs
 --build-tests), then the unit tests and the probes run at once. The probes are those of the
 modules the change affects, public and holdout (tools/conform --changed), with the smoke list
 conformance/SMOKE.txt when a foundational path changed. The self-tests of a tool run when the
-change touches the tools (TOOL_PATHS) and with FULL=1; the unit tests run when the change touches
+change touches the tools (TOOL_PATHS) and with FULL=1; the similarity work-budget test also
+runs when Sources/ or ThirdParty/ changes; the unit tests run when the change touches
 what the package's tests build or read (UNIT_PATHS) and with FULL=1. Fuzz self-checks run after
 the build for changes under fuzz/ or to tools/conform, and with FULL=1. Any number of
 runs may execute at once, one in each worktree. Prints the seconds and the machine's CPU
@@ -60,9 +61,10 @@ TOOL_PATHS = re.compile(r"(tools/|harness/|\.claude/|Makefile|conformance/ProbeK
 # Nashi target is built from and the tools that build it.
 UNIT_PATHS = re.compile(r"(Sources/|ThirdParty/|toolchain/|conformance/ProbeKit/|oracle/OracleHost/|tools/api-usage/"
                         r"|tools/swift-decls/|tools/build$|tools/check$|harness/env\.sh$|Package\.(swift|resolved)$)")
+SIMILARITY_TEST = "python3 harness/tests/test_thirdparty_similarity.py"
 TOOL_TESTS = ["python3 -B tools/api-usage/Tests/test_coverage.py", "python3 -B harness/tests/test_api_docs_check.py",
               "tools/gen-registry --self-test", "tools/clone-apps --self-test", "conformance/ProbeKit/check-suites --self-test",
-              "python3 harness/tests/test_api_docs_merge.py", "python3 harness/tests/test_lines_merge.py", "python3 harness/tests/test_appends_merge.py", "python3 harness/tests/test_adr_number.py", "python3 harness/tests/test_adr_purpose.py", "python3 harness/tests/test_long_run.py", "python3 harness/tests/test_next_work.py", "python3 harness/tests/test_oracle_goldens.py", "python3 harness/tests/test_findings_holdout.py", "python3 harness/tests/test_holdout_names_check.py", "python3 harness/tests/test_r2_exists.py", "python3 harness/tests/test_quarantined_probe_repair.py", "python3 harness/tests/test_thirdparty_similarity.py", "python3 harness/tests/test_dispatch.py", "python3 harness/tests/test_profiler.py",
+              "python3 harness/tests/test_api_docs_merge.py", "python3 harness/tests/test_lines_merge.py", "python3 harness/tests/test_appends_merge.py", "python3 harness/tests/test_adr_number.py", "python3 harness/tests/test_adr_purpose.py", "python3 harness/tests/test_long_run.py", "python3 harness/tests/test_next_work.py", "python3 harness/tests/test_oracle_goldens.py", "python3 harness/tests/test_findings_holdout.py", "python3 harness/tests/test_holdout_names_check.py", "python3 harness/tests/test_r2_exists.py", "python3 harness/tests/test_quarantined_probe_repair.py", SIMILARITY_TEST, "python3 harness/tests/test_dispatch.py", "python3 harness/tests/test_profiler.py",
               "python3 harness/tests/test_role_handoffs.py", "python3 harness/tests/test_flaky_tests.py", "python3 harness/tests/test_flaky_loop.py",
               "python3 -B harness/tests/test_module_cache.py",
               "python3 -B harness/tests/test_check.py", "python3 -B harness/tests/test_fuzz_flow.py",
@@ -102,6 +104,14 @@ def affected_modules(changed, with_probes):
     if "CoreGraphics" in modules or any(path.startswith("ThirdParty/swift-corelibs-foundation/Sources/CoreGraphics/") for path in changed):
         modules.update(("CoreGraphics", "Foundation"))
     return sorted(modules & with_probes)
+
+
+def tool_tests(changed, full):
+    if full or any(TOOL_PATHS.match(path) for path in changed):
+        return TOOL_TESTS
+    if any(path.startswith(("Sources/", "ThirdParty/")) for path in changed):
+        return [SIMILARITY_TEST]
+    return []
 
 
 def fuzz_checks(root, changed, full):
@@ -184,7 +194,7 @@ def main():
     with_probes = {name for name in os.listdir(os.path.join(WT, "conformance", "probes"))}
     modules = affected_modules(changed, with_probes)
     smoke = full or any(FOUNDATIONAL.match(path) for path in changed)
-    lint = LINT + (TOOL_TESTS if full or any(TOOL_PATHS.match(path) for path in changed) else []) \
+    lint = LINT + tool_tests(changed, full) \
         + (TOOLCHAIN_TESTS if full or any(path.startswith("toolchain/") for path in changed) else [])
     after_build = [SUITES] if full or any(UNIT_PATHS.match(path) for path in changed) else []
     if full or any(path.startswith(("tools/api-usage/", "apps/", "docs/api-usage.md")) for path in changed):
