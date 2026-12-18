@@ -1,0 +1,162 @@
+{
+  "probe": "Foundation/Progress/kvo_reentrant_prior_total",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": [
+        {
+          "childCompleted": 0,
+          "childFraction": 0.0,
+          "childTotal": 10,
+          "event": "outerSetterBegin",
+          "parentCompleted": 0,
+          "parentFraction": 0.0,
+          "parentTotal": 10
+        },
+        {
+          "childCompleted": 0,
+          "childFraction": 0.0,
+          "childTotal": 10,
+          "event": "notification",
+          "key": "fractionCompleted",
+          "new": "<absent>",
+          "object": "child",
+          "old": 0.0,
+          "parentCompleted": 0,
+          "parentFraction": 0.0,
+          "parentTotal": 10,
+          "prior": true
+        },
+        {
+          "childCompleted": 0,
+          "childFraction": 0.0,
+          "childTotal": 10,
+          "event": "notification",
+          "key": "completedUnitCount",
+          "new": "<absent>",
+          "object": "child",
+          "old": 0,
+          "parentCompleted": 0,
+          "parentFraction": 0.0,
+          "parentTotal": 10,
+          "prior": true
+        },
+        {
+          "childCompleted": 0,
+          "childFraction": 0.0,
+          "childTotal": 10,
+          "event": "nestedSetterBegin",
+          "parentCompleted": 0,
+          "parentFraction": 0.0,
+          "parentTotal": 10
+        },
+        {
+          "childCompleted": 0,
+          "childFraction": 0.0,
+          "childTotal": 10,
+          "event": "notification",
+          "key": "totalUnitCount",
+          "new": "<absent>",
+          "object": "child",
+          "old": 10,
+          "parentCompleted": 0,
+          "parentFraction": 0.0,
+          "parentTotal": 10,
+          "prior": true
+        },
+        {
+          "childCompleted": 0,
+          "childFraction": 0.0,
+          "childTotal": 20,
+          "event": "notification",
+          "key": "totalUnitCount",
+          "new": 20,
+          "object": "child",
+          "old": 10,
+          "parentCompleted": 0,
+          "parentFraction": 0.0,
+          "parentTotal": 10,
+          "prior": false
+        },
+        {
+          "childCompleted": 0,
+          "childFraction": 0.0,
+          "childTotal": 20,
+          "event": "nestedSetterReturn",
+          "parentCompleted": 0,
+          "parentFraction": 0.0,
+          "parentTotal": 10
+        },
+        {
+          "childCompleted": 5,
+          "childFraction": 0.25,
+          "childTotal": 20,
+          "event": "notification",
+          "key": "completedUnitCount",
+          "new": 5,
+          "object": "child",
+          "old": 0,
+          "parentCompleted": 0,
+          "parentFraction": 0.0,
+          "parentTotal": 10,
+          "prior": false
+        },
+        {
+          "childCompleted": 5,
+          "childFraction": 0.25,
+          "childTotal": 20,
+          "event": "notification",
+          "key": "fractionCompleted",
+          "new": 0.25,
+          "object": "child",
+          "old": 0.0,
+          "parentCompleted": 0,
+          "parentFraction": 0.0,
+          "parentTotal": 10,
+          "prior": false
+        },
+        {
+          "childCompleted": 5,
+          "childFraction": 0.25,
+          "childTotal": 20,
+          "event": "notification",
+          "key": "fractionCompleted",
+          "new": "<absent>",
+          "object": "parent",
+          "old": 0.0,
+          "parentCompleted": 0,
+          "parentFraction": 0.0,
+          "parentTotal": 10,
+          "prior": true
+        },
+        {
+          "childCompleted": 5,
+          "childFraction": 0.25,
+          "childTotal": 20,
+          "event": "notification",
+          "key": "fractionCompleted",
+          "new": 0.1,
+          "object": "parent",
+          "old": 0.0,
+          "parentCompleted": 0,
+          "parentFraction": 0.1,
+          "parentTotal": 10,
+          "prior": false
+        },
+        {
+          "childCompleted": 5,
+          "childFraction": 0.25,
+          "childTotal": 20,
+          "event": "outerSetterReturn",
+          "parentCompleted": 0,
+          "parentFraction": 0.1,
+          "parentTotal": 10
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c464a19d0de023b7f1befe2fc45987217f797447778255629e715542c89047c4"
+}
