@@ -31,7 +31,10 @@ class CheckOwners(unittest.TestCase):
     def test_every_command_run_by_full_check_has_an_owner(self):
         main = CHECK["main"]
 
+        executed = []
+
         def step(command):
+            executed.append(command)
             self.assertIsNotNone(check_owner(command), f"No landing owner for {command}")
             return command, 0, ""
 
@@ -47,6 +50,7 @@ class CheckOwners(unittest.TestCase):
         with patch.dict(main.__globals__, step=step, git=git, flaky_entries=lambda: {}, open=check_open), \
                 patch.dict(os.environ, FULL="1"), redirect_stdout(io.StringIO()), patch("os.makedirs"):
             self.assertEqual(main(), 0)
+        self.assertEqual(executed.count("tools/lint-integrity"), 1)
 
     def test_mode_check_requires_its_diagnostic(self):
         command = "tools/some-new-check"

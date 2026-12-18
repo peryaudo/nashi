@@ -48,9 +48,9 @@ LINT = ["harness/adr-purpose", "tools/claudemd-check", INTEGRITY, LICENSE, "tool
 # Preland runs all of LINT except these entries. Wall seconds measured one at a
 # time through phase(): adr-purpose 0.1, claudemd-check <0.1,
 # gen-registry 3.9, target-areas 0.6, api-docs-check 0.1, goldens 4.7,
-# clone-apps 0.1, readme-check 0.1, holdout-names-check 0.3, similarity 0.2.
+# clone-apps 0.1, readme-check 0.1, holdout-names-check 0.3, similarity 0.2,
+# integrity 9.3 with a warm build (builds swift-decls before scanning).
 LAND_ONLY_LINTS = (
-    INTEGRITY,          # 9.3 s with a warm build; builds swift-decls before scanning.
     LICENSE,            # 29.7 s to scan tracked files.
     "tools/hook-test",  # 129.4 s to run the hook subprocess cases.
 )

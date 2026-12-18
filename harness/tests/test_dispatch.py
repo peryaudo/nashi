@@ -47,7 +47,7 @@ COPIED = ["tools/dispatch", "harness/dispatch_watch.py", "harness/dispatch_journ
 LINTS = ("tools/lint-integrity", "tools/license-check", "tools/thirdparty-similarity")
 NAME_LINT = "harness/holdout-names-check"
 REPAIR_LINT = "tools/claudemd-check"
-TRACE_LINTS = (REPAIR_LINT, "tools/readme-check", LINTS[2])
+TRACE_LINTS = (REPAIR_LINT, "tools/readme-check", LINTS[0], LINTS[2])
 ITEM = "Foundation/Demo"
 # The path of a file in the holdout that does not exist, put together here so that this file names none.
 HELD = "/".join(["conformance", "holdout", "Demo", "Zed", "zz_none.swift"])
@@ -4632,6 +4632,30 @@ if [ "$lines" -le {failures} ]; then exit 1; fi
             else:
                 self.assertFalse(record.exists())
         return result, tasks
+
+    def test_silent_stub_integrity_finding_returns_to_work_before_landing(self):
+        command = LINTS[0]
+        diagnostic = ("lint-integrity: Sources/Foundation/Demo.swift:3: Demo.run() is a silent stub (empty body); "
+                      "an unimplemented API calls nashiUnimplemented (§2.3.2)")
+        write(Path(self.root, command), f"""#!/bin/sh
+lines=$(wc -l < Sources/demo.txt) || exit 2
+if [ "$lines" -eq 1 ]; then
+    printf '%s\\n' {shlex.quote(diagnostic)}
+    exit 1
+fi
+""", 0o755)
+        git(self.root, "commit", "-qm", "report a silent stub on the first attempt", "--", command)
+        result = self.run_item([])
+        self.assertEqual(result["status"], "landed", result)
+        _, repair = self.assert_rounds(2, preland_stops=(0,))
+        self.assertIn("Lints failed before landing.", repair)
+        reports = sorted(self.run_dir.glob("*.judge.out"), key=lambda p: int(p.name.split("-")[-1].split(".")[0]))
+        first, second = reports
+        self.assertIn(f"$ {command} (exit 1)", first.read_text().splitlines())
+        self.assertIn(diagnostic, first.read_text().splitlines())
+        self.assertIn(f"$ {command} (exit 0)", second.read_text().splitlines())
+        answer = json.loads(first.with_name(first.name.replace(".judge.out", ".out")).read_text())
+        self.assertIn(answer["output"], repair.splitlines())
 
     def test_a_failed_lint_precedes_two_failed_landings(self):
         result, tasks = self.lint_rounds(1, [self.check] * 2)
