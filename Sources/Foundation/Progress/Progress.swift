@@ -15,7 +15,7 @@ internal import NashiRuntime
 
 // Exact reduced ratios preserve the rounding of the count and weighted-fraction
 // observations. The large weighted ratios use a 32-bit fractional grid when
-// their reduced numerator or denominator exceeds the signed count representation.
+// their reduced numerator or denominator exceeds the unsigned 64-bit representation.
 private struct ProgressRatio: Sendable {
     private let terms: (numerator: Int128, denominator: Int128)?
     let value: Double
@@ -95,8 +95,8 @@ private struct ProgressRatio: Sendable {
 
     func fittingCountRange() -> Self {
         if !fixedPoint, let terms,
-           Int64(exactly: terms.numerator) != nil,
-           Int64(exactly: terms.denominator) != nil {
+           UInt64(exactly: terms.numerator) != nil,
+           UInt64(exactly: terms.denominator) != nil {
             return self
         }
         let denominator = Int128(1) << 32
@@ -464,7 +464,7 @@ open class Progress: NSObject, @unchecked Sendable {
         guard total >= 0, completed >= 0 else { return .zero }
         if total == 0 { return completed > 0 ? .one : .zero }
         let result = (ProgressRatio(Int128(completed)) + partial).multiplied(by: ProgressRatio(1, Int128(total)))
-        return result.value > 0 ? result : .zero
+        return result.value > 0 ? result.fittingCountRange() : .zero
     }
 
     @objc(fractionCompleted)

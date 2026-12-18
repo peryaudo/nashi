@@ -344,16 +344,6 @@ progress has a fraction of 1.0 (`compile_ProgressReporter_previous`).
 - Texts of the descriptions in languages other than the simulator's. Inputs that would settle
   them: Q22 to Q24 with the app's language set to each one.
 - Behavior of the macOS-only members.
-- Exact transition between reduced rational arithmetic and the fixed-point
-  representation: vary the reduced weighted numerator and denominator around
-  the signed 64-bit limit, recording fraction bit patterns. The current
-  implementation uses that representation's limit as the transition, and
-  retains the approximation when combining derived weighted ratios.
-  In particular, compare parent totals Int64.max / 2 and Int64.max / 2 + 2
-  with pending count 2305843009213693951 and a child at 1 of 2.
-  Also combine two children with totals 3037000501 and 3037000503,
-  each approximately half completed and each assigned one of a parent's
-  two units, recording the parent's fraction bit pattern after each update.
 - Count overflow when a finished child is attached to a parent with
   Int64.max completed units. Pending unit credit on resign wraps; child
   completion uses the same addition.
@@ -542,7 +532,14 @@ and `attributed_protocol_round_trip`).
   of reduced rational sums (4/33, 58/231 and 86/231). In
   `large_weighted_ratio_bit_patterns` the four recorded fractions equal the
   sums of individually truncated weighted contributions on a grid of
-  2^-32. The exact transition to that representation is unspecified.
+  2^-32. The subsequent `weighted_ratio_transition_bits` probe records
+  0.25 for both tested parent totals, including the reduced denominator
+  above Int64.max. `weighted_ratio_denominator_product_bits` records an
+  exact first contribution and a combined value of 2147483647 / 4294967296
+  after the reduced denominator exceeds UInt64.max. These observations
+  support an unsigned 64-bit range for the reduced ratio, with truncation
+  of the aggregate as well as individual weighted contributions when the
+  representation is exceeded. The implementation uses that range.
 - Q4: `finished_child_rewind_refinish` records completed count 4 and
   fraction 0.4 at the first finish, count 4 and fraction 0.2 on rewind,
   then count 8 and fraction 0.4 on re-finishing. Completion credits each
@@ -589,3 +586,19 @@ with pending 2305843009213693951 and a half-completed child. The second combines
 1518500250 of 3037000501 and 1518500251 of 3037000503, each assigned one unit of
 a two-unit parent. The intermediate and combined fraction bit patterns are
 recorded as hexadecimal strings.
+
+
+### Rational transition oracle answers
+
+The corrected `range_fileCompletedCount_decimal_negative`,
+`range_fileTotalCount_decimal_negative` and
+`range_throughput_decimal_negative` goldens retain the value -9223372036854775809
+and record Int64.max from the typed property, as before. The target's baseline
+run passed all three with the mantissa initializer.
+
+The transition probe records hexadecimal bit pattern 3fd0000000000000 for
+both ratios. The denominator-product probe records 3fcfffffffd2bec3 for the
+first contribution and 3fdfffffffc00000 for the combined fraction, the latter
+on the fixed-point grid. The pre-change target judge passed 281/283 public
+probes, with the two new precision probes failing and all 10 regression cases
+passing.
