@@ -121,6 +121,7 @@ added with `addPath(_:)`. The steps of a row are done in order.
 | B14 | `b14_half_circle_over_rect` | 16×16 | B; `fill` (2.5, 2.5, 8, 8); H; `fillEllipse` (5, 5, 9, 9) |
 | B15 | `b15_half_over_same_circle` | 16×16 | B; `fillEllipse` (2.5, 1.75, 11, 11); H; the same ellipse |
 | B16 | `b16_half_circle_over_full` | 16×16 | B; `fill` (0, 0, 16, 16); H; `fillEllipse` (2.5, 1.75, 11, 11) |
+| B17 | `b17_rounded_clip_reference` | 16×16 | O; rounded 5 of (2, 2, 12, 12); `fillPath()` |
 
 ## Unspecified: confirm with a probe
 
@@ -152,7 +153,7 @@ expectations.
 - U10. How the red and green bytes of a translucent pixel are premultiplied and rounded, and
   whether green stays in the ratio 0.4 to alpha at low coverage. The same pairs.
 - U11. Whether a clip's edge gives the same bytes as filling the clip's path. B11 is made so that
-  the clip alone has edges.
+  the clip alone has edges, and B17 fills the identical rounded path for a direct comparison.
 - U12. How a clip edge and a shape edge in the same pixel combine. Along the straight part of the
   left edge of B13 (y from 6 to 10) both cover the right half of the pixel: the product of the
   coverages gives 0.25, their minimum or the true intersection 0.5.
@@ -195,6 +196,13 @@ edges lie on both sides of a half.
 Compile probes, which reference the members with their types:
 `compile_CGContext_setShouldAntialias` and `compile_CGContext_setAllowsAntialiasing`, each a
 `(CGContext) -> (Bool) -> Void`.
+
+## Holdout coverage
+
+Alternate dimensions, positions, and angles cover fractional rectangles, rotated rectangles,
+rounded rectangles, circles, the shared edge of a rounded clip and a rectangle, and translucent
+ellipses over rectangles. Other inputs cover the interaction of the two antialiasing settings and
+the persistence of the context-wide setting across graphics-state restoration.
 
 ## Not probed
 
