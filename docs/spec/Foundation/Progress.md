@@ -602,3 +602,9 @@ first contribution and 3fdfffffffc00000 for the combined fraction, the latter
 on the fixed-point grid. The pre-change target judge passed 281/283 public
 probes, with the two new precision probes failing and all 10 regression cases
 passing.
+
+
+The final transition build completed with zero errors and zero warnings.
+`make conform FILTER=Foundation/Progress` reported 283/283 public probes
+passing and 10/10 regression cases passing. No public Progress probe remains
+failing.
