@@ -1,0 +1,107 @@
+# SPDX-License-Identifier: Apache-2.0
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+import unittest
+
+
+HERE = Path(__file__).resolve().parent
+REPOSITORY = HERE.parent.parent
+MANIFEST = """// swift-tools-version: 6.0
+// SPDX-License-Identifier: Apache-2.0
+import PackageDescription
+let package = Package(
+    name: "MinimalApp",
+    platforms: [.iOS(.v18)],
+    targets: [.executableTarget(name: "MinimalApp")]
+)
+"""
+
+
+class BuildTests(unittest.TestCase):
+    def make_package(self, scratch):
+        package = Path(scratch) / "Minimal App"
+        shutil.copytree(HERE / "MinimalApp", package)
+        (package / "Package.swift").write_text(MANIFEST)
+        return package
+
+    def test_build_and_compiler_diagnostics(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-app-") as scratch:
+            package = self.make_package(scratch)
+            command = [REPOSITORY / "nashi", "build", package, "--json"]
+            built = subprocess.run(command, capture_output=True, text=True)
+            self.assertEqual(built.returncode, 0, built.stderr)
+            paths = json.loads(built.stdout)
+            executable = Path(paths["executable"])
+            bundle = Path(paths["bundle"])
+            self.assertEqual(executable, bundle / "MinimalApp")
+            self.assertEqual((bundle / "Info.plist").read_bytes(),
+                             (package / "Info.plist").read_bytes())
+            linked = subprocess.run(["ldd", executable], capture_output=True, text=True)
+            self.assertEqual(linked.returncode, 0, linked.stderr)
+            libraries = dict(line.strip().split(" => ", 1) for line in linked.stdout.splitlines()
+                             if " => " in line)
+            self.assertIn("libUIKit.so", libraries)
+            self.assertEqual(Path(libraries["libUIKit.so"].split(" (", 1)[0]).resolve(),
+                             (REPOSITORY / ".build/nashi-target/UIKit/lib/libUIKit.so").resolve())
+            run = subprocess.run([executable], capture_output=True, text=True)
+            self.assertEqual(run.returncode, 0, run.stderr)
+            self.assertEqual(run.stdout, "MinimalApp\n")
+
+            source = package / "Sources/MinimalApp/main.swift"
+            source.write_text("import UIKit\nlet count: Int = \"wrong\"\n")
+            failed = subprocess.run(command, capture_output=True, text=True)
+            flags = json.loads((REPOSITORY / ".build/nashi-target/flags.json").read_bytes())
+            direct = subprocess.run(
+                [flags["swiftc"], "-target", flags["triple"], "-module-name", "MinimalApp",
+                 "-Onone", *flags["swiftc_flags"], str(source), *flags["link_flags"],
+                 "-o", str(Path(scratch) / "direct")],
+                cwd=package, capture_output=True, text=True)
+            self.assertNotEqual(direct.returncode, 0)
+            self.assertEqual(failed.returncode, direct.returncode)
+            self.assertEqual(failed.stderr, direct.stderr)
+            self.assertEqual(failed.stdout, "")
+            run = subprocess.run([executable], capture_output=True, text=True)
+            self.assertEqual(run.returncode, 0, run.stderr)
+            self.assertEqual(run.stdout, "MinimalApp\n")
+
+    def test_plist_requires_exactly_one_regular_file(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-app-") as scratch:
+            package = self.make_package(scratch)
+            plist = package / "Info.plist"
+            original = plist.read_bytes()
+            command = [REPOSITORY / "nashi", "build", package]
+
+            def rejected(message):
+                result = subprocess.run(command, capture_output=True, text=True)
+                self.assertEqual(result.returncode, 1, result.stderr)
+                self.assertEqual(result.stdout, "")
+                self.assertIn(message, result.stderr.splitlines())
+
+            plist.unlink()
+            for name in (".Info.plist", "info.plist"):
+                (package / name).write_bytes(original)
+            rejected("nashi: expected one Info.plist at the package root or in the app target")
+            for kind in ("symlink", "directory", "fifo"):
+                with self.subTest(kind=kind):
+                    if kind == "symlink":
+                        plist.symlink_to(package / "info.plist")
+                    elif kind == "directory":
+                        plist.mkdir()
+                    else:
+                        os.mkfifo(plist)
+                    rejected(f"nashi: {plist} must be a regular file")
+                    if kind == "directory":
+                        plist.rmdir()
+                    else:
+                        plist.unlink()
+            plist.write_bytes(original)
+            target_plist = package / "Sources/MinimalApp/Info.plist"
+            target_plist.write_bytes(original)
+            rejected("nashi: expected one Info.plist at the package root or in the app target")
+
+if __name__ == "__main__":
+    unittest.main()

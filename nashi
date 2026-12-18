@@ -2,13 +2,17 @@
 # SPDX-License-Identifier: Apache-2.0
 
 import argparse
+import fcntl
 import json
 import os
 from pathlib import Path
+import plistlib
 import re
+import shutil
 import stat
 import subprocess
 import sys
+import tempfile
 import uuid
 
 
@@ -58,6 +62,108 @@ def output(args, key, value):
     print(json.dumps({key: str(value)}) if args.json or os.environ.get("NASHI_OUTPUT") == "json" else value)
 
 
+def regular_file(path):
+    if not stat.S_ISREG(path.lstat().st_mode):
+        raise ValueError(f"{path} must be a regular file")
+    return path
+
+
+def publish_bundle(staged, bundle):
+    # Serialize publication by concurrent builds of the same configuration.
+    directory_fd = os.open(bundle.parent, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        fcntl.flock(directory_fd, fcntl.LOCK_EX)
+        previous = staged.parent / "previous"
+        if os.path.lexists(bundle):
+            if not stat.S_ISDIR(bundle.lstat().st_mode):
+                raise ValueError(f"{bundle} must be a directory")
+            bundle.rename(previous)
+        try:
+            staged.rename(bundle)
+        except OSError:
+            if previous.exists():
+                previous.rename(bundle)
+            raise
+    finally:
+        os.close(directory_fd)
+
+
+def build_app(args):
+    package = args.path.resolve(strict=True)
+    regular_file(package / "Package.swift")
+    # SwiftPM evaluates the manifest and chooses the target's source files.
+    manifest_cache = package / ".build" / "nashi" / "manifest"
+    described = subprocess.run(["swift", "package", "--cache-path", str(manifest_cache / "cache"),
+                                "--config-path", str(manifest_cache / "config"),
+                                "--security-path", str(manifest_cache / "security"),
+                                "describe", "--type", "json"],
+                               cwd=package, stdout=subprocess.PIPE)
+    if described.returncode:
+        return described.returncode
+    description = json.loads(described.stdout)
+    targets = description["targets"]
+    apps = [target for target in targets if target["type"] == "executable"]
+    if len(apps) != 1 or not any(p["name"] == "ios" for p in description.get("platforms", [])):
+        raise ValueError("expected a SwiftPM package declaring iOS and one executable target")
+    target = apps[0]
+    if target.get("module_type") != "SwiftTarget" or target.get("target_dependencies") or target.get("product_dependencies"):
+        raise ValueError("the app target must contain Swift sources and have no package dependencies")
+    name = target["name"]
+    if not name or name in (".", "..") or Path(name).name != name:
+        raise ValueError("the app target name must be a file name")
+    source_dir = package / target["path"]
+    sources = [regular_file(source_dir / source) for source in target["sources"]]
+    if not sources or len(set(sources)) != len(sources):
+        raise ValueError("expected distinct Swift source files for the app target")
+    plists = [path for path in (package / "Info.plist", source_dir / "Info.plist")
+              if os.path.lexists(path)]
+    plists = list(dict.fromkeys(plists))
+    if len(plists) != 1:
+        raise ValueError("expected one Info.plist at the package root or in the app target")
+    plist = regular_file(plists[0])
+    info = plistlib.loads(plist.read_bytes())
+    if not isinstance(info, dict) or info.get("CFBundleExecutable", name) != name:
+        raise ValueError(f"{plist} must describe the executable {name}")
+
+    flags_path = Path(__file__).resolve().parent / ".build/nashi-target/flags.json"
+    flags = json.loads(regular_file(flags_path).read_bytes())
+    if (not isinstance(flags, dict) or type(flags.get("version")) is not int or flags["version"] != 1
+            or any(not isinstance(flags.get(key), str) for key in ("swiftc", "triple"))
+            or any(not isinstance(flags.get(key), list) or
+                   any(not isinstance(value, str) for value in flags[key])
+                   for key in ("swiftc_flags", "link_flags"))):
+        raise ValueError(f"{flags_path} is not a supported target flags file")
+    directory = package / ".build" / "nashi" / args.configuration
+    directory.mkdir(parents=True, exist_ok=True)
+    bundle = directory / (name + ".app")
+    # Publish only a complete build. A failed compiler leaves an earlier successful build intact.
+    with tempfile.TemporaryDirectory(prefix=name + "-", dir=directory) as scratch:
+        staged = Path(scratch) / bundle.name
+        staged.mkdir()
+        command = [flags["swiftc"], "-target", flags["triple"], "-module-name", target["c99name"],
+                   "-O" if args.configuration == "release" else "-Onone",
+                   *flags["swiftc_flags"]]
+        if not any(source.name == "main.swift" for source in sources):
+            command.append("-parse-as-library")
+        command += [*map(str, sources), *flags["link_flags"], "-o", str(staged / name)]
+        compiled = subprocess.run(command, cwd=package)
+        if compiled.returncode:
+            return compiled.returncode
+        regular_file(staged / name)
+        if not os.access(staged / name, os.X_OK):
+            raise ValueError("the compiler did not produce an executable")
+        shutil.copyfile(plist, staged / "Info.plist")
+        publish_bundle(staged, bundle)
+
+    paths = {"executable": str(bundle / name), "bundle": str(bundle)}
+    if args.json or os.environ.get("NASHI_OUTPUT") == "json":
+        print(json.dumps(paths))
+    else:
+        for key, value in paths.items():
+            print(f"{key}: {value}")
+    return 0
+
+
 def app_for_session(root, session):
     try:
         sessions = private_directory(private_directory(root) / "sessions")
@@ -91,8 +197,11 @@ def launch(root, args):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Install and launch prebuilt Nashi apps.")
+    parser = argparse.ArgumentParser(description="Build, install and launch Nashi apps.")
     commands = parser.add_subparsers(dest="command", required=True)
+    build = commands.add_parser("build", help="build a SwiftPM app against Nashi frameworks")
+    build.add_argument("path", type=Path, nargs="?", default=Path("."))
+    build.add_argument("--configuration", choices=("debug", "release"), default="debug")
     install = commands.add_parser("install", help="register a prebuilt executable under an app ID")
     install.add_argument("app", type=app_id)
     install.add_argument("executable", type=Path)
@@ -106,13 +215,15 @@ def main():
     selection = path.add_mutually_exclusive_group()
     selection.add_argument("--session", type=session_id)
     selection.add_argument("--app", type=app_id)
-    for command in (install, run, path):
+    for command in (build, install, run, path):
         command.add_argument("--json", action="store_true")
     args = parser.parse_args()
 
     try:
         root = Path.cwd() / ".nashi"
-        if args.command == "fs":
+        if args.command == "build":
+            return build_app(args)
+        elif args.command == "fs":
             name = args.app or app_for_session(root, args.session)
             _, container = installed_app(private_directory(root), name)
             output(args, "path", container)
