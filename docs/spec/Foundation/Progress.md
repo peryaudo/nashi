@@ -648,27 +648,18 @@ the child's flags and whether each handler delivers within a bounded wait.
 
 ### Reentrant notification implementation
 
-The review requires count and parent-link accounting to be consistent before
-subsequent observation callbacks. Counts and the pending completion credits
-are committed under the tree lock. The parent applies each credit exactly
-once, even if a prior observer finishes or rewinds the child during the
-notification. A count assignment changes only its selected field, with the
-other counts and link state read again after prior notifications. Every
-willChangeValue and didChangeValue callback runs without the tree lock.
-Parent accounting happens before the child's subsequent notification so a
-reentrant setter sees the updated tree. These are implementation invariants
-under R69. The exact oracle notification ordering between an observed child
-and its parent during a nested change has no public golden. Inputs that
-would establish it: parent total 10, child total 10 with a share of 4,
-observe the child's completedUnitCount and the parent's completedUnitCount
-and fractionCompleted with prior, old and new options. Set the child to 5
-and have its subsequent observer set it to 10 once. In a separate run,
-have the child's prior observer set totalUnitCount to 20 once. Record
-ordered notification keys, prior flags, old/new values and both objects'
-counts and fractions at each callback and after the setter returns.
-The new ProgressTests regression program exercises state consistency for
-both prior and subsequent reentrancy and bounded cross-thread reads from
-callbacks.
+The review requires count and parent-link accounting to be consistent during
+reentrant observation. Counts and the gross contribution reserved for the
+parent are committed under the tree lock. Each transition captures an
+immutable parent delta and its completion credit. The delta is applied
+exactly once after the child's subsequent notifications, as the follow-up
+oracle observations below require. Thus a nested setter uses the previously
+reserved gross contribution even if the parent has yet to receive it.
+A count assignment changes only its selected field, with the other counts
+and link state read again after prior notifications. Every willChangeValue
+and didChangeValue callback runs without the tree lock.
+The ProgressTests regression program exercises state consistency for prior
+and subsequent reentrancy and bounded cross-thread reads from callbacks.
 
 
 ### Review target checks
@@ -699,3 +690,28 @@ receiver, key, prior flag, old and new values, both objects' total and completed
 counts and fractions, and the entry and return of both setters. The single
 observer makes the notification sequence independent of delivery order among
 different observers.
+
+
+### Reentrant observation oracle answers
+
+- `kvo_reentrant_prior_total` records the child's fraction and completed
+  prior notifications, then the nested total setter's prior and subsequent
+  notifications, then the outer child's completed and fraction subsequent
+  notifications. The parent fraction remains zero through the child
+  notifications. The parent fraction prior and subsequent notifications
+  follow, leaving the child at 5 of 20 and the parent fraction at 0.1.
+- `kvo_reentrant_subsequent_completed` records the outer child's completed
+  subsequent notification at 5 of 10, with its parent still at zero. The
+  nested setter advances the child to 10, delivers the child's notifications,
+  and then delivers the parent's fraction and completed prior and subsequent
+  notifications. At nested setter return the parent count is 4 and its
+  fraction is 0.2. The outer child's fraction subsequent notification then
+  records 1.0, followed by a parent fraction transition from 0.2 to 0.4.
+  The parent's completed count remains 4.
+
+The nested setter's delta is therefore independent of the preceding
+setter's as-yet-unapplied delta. The implementation reserves these deltas
+before subsequent callbacks and applies them after the callbacks, retaining
+the lock-free observation and reentrant count planning from the review.
+The focused regression test now also asserts the two intermediate parent
+states from the oracle.

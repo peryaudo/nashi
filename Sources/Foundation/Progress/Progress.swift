@@ -149,19 +149,29 @@ open class Progress: NSObject, @unchecked Sendable {
     private var total: Int64 = 0
     private var completed: Int64 = 0
     private var partial = ProgressRatio.zero
-    // The gross contribution is retained after completion, since a rewind
-    // subtracts from it without undoing the completed-unit credit.
+    // A count change reserves its gross contribution before subsequent observers run.
+    // The scheduled value remains after completion so a later rewind subtracts
+    // its share without undoing the completed-unit credit.
     private final class ParentLink {
         weak var parent: Progress?
         let portion: Int64
-        var accounted = ProgressRatio.zero
-        var pendingUnits: Int64 = 0
-        var pendingContribution = ProgressRatio.zero
-        var pendingFinish = false
+        var scheduled = ProgressRatio.zero
 
         init(parent: Progress, portion: Int64) {
             self.parent = parent
             self.portion = portion
+        }
+    }
+
+    private struct ParentUpdate {
+        let parent: Progress
+        let child: Progress
+        let partialDelta: ProgressRatio
+        let completedDelta: Int64
+        let finishes: Bool
+
+        func apply() {
+            parent.childChanged(self)
         }
     }
 
@@ -233,16 +243,14 @@ open class Progress: NSObject, @unchecked Sendable {
 
     @objc(addChild:withPendingUnitCount:)
     open func addChild(_ child: Progress, withPendingUnitCount inUnitCount: Int64) {
-        Self.treeLock.held {
+        let update = Self.treeLock.held {
             precondition(child.parentLink == nil)
             child.parentLink = ParentLink(parent: self, portion: inUnitCount)
             children.append(child)
             let state = child.countState
-            if state.finished {
-                child.recordCompletion(state)
-            }
+            return child.scheduleParentUpdate(state, finishes: state.finished)
         }
-        childChanged(child)
+        update?.apply()
         let (cancelled, paused) = Self.treeLock.held { (self.cancelled, self.paused) }
         if cancelled { child.cancel() }
         if paused { child.pause() }
@@ -312,7 +320,7 @@ open class Progress: NSObject, @unchecked Sendable {
     // bounds the number of planning passes.
     private func updateCounts(_ proposed: () -> CountUpdate) {
         var announced: [String] = []
-        var parentToUpdate: Progress?
+        var parentUpdate: ParentUpdate?
         while true {
             Self.treeLock.lock()
             let old = countState
@@ -334,18 +342,16 @@ open class Progress: NSObject, @unchecked Sendable {
             }
             countState = new
             update.account?()
-            if new.finished && !old.finished {
-                recordCompletion(new)
-            }
             if old.ratio.value != new.ratio.value || old.finished != new.finished {
-                parentToUpdate = parentLink?.parent
+                parentUpdate = scheduleParentUpdate(new, finishes: new.finished && !old.finished)
             }
             Self.treeLock.unlock()
             break
         }
-        // Account for the new state before delivering post-change callbacks.
-        parentToUpdate?.childChanged(self)
+        // The oracle delivers the child's subsequent notifications before
+        // propagating that setter's reserved contribution to its parent.
         for key in announced.reversed() { didChangeValue(forKey: key) }
+        parentUpdate?.apply()
     }
 
     private func changeCounts(_ change: (inout Counts) -> Void) {
@@ -364,34 +370,28 @@ open class Progress: NSObject, @unchecked Sendable {
         return normalized.multiplied(by: ProgressRatio(Int128(total)))
     }
 
-    // Called under treeLock at the instant a child becomes finished. Even if
-    // it is rewound by a prior observer before the parent is updated, that
-    // completion is still a credit the parent must consume exactly once.
-    private func recordCompletion(_ state: Counts) {
-        guard let link = parentLink, let parent = link.parent else { return }
-        link.pendingUnits &+= link.portion
-        link.pendingContribution = link.pendingContribution + parent.contribution(state.ratio, portion: link.portion)
-        link.pendingFinish = true
+    // Reserve an immutable delta for this transition under treeLock. A
+    // reentrant setter starts from the scheduled gross contribution, even
+    // though the preceding delta has yet to reach the parent.
+    private func scheduleParentUpdate(_ state: Counts, finishes: Bool) -> ParentUpdate? {
+        guard let link = parentLink, let parent = link.parent else { return nil }
+        let gross = parent.contribution(state.ratio, portion: link.portion)
+        guard gross.value != link.scheduled.value || finishes else { return nil }
+        let delta = gross - link.scheduled
+        link.scheduled = gross
+        return ParentUpdate(parent: parent, child: self,
+                            partialDelta: finishes ? delta - gross : delta,
+                            completedDelta: finishes ? link.portion : 0,
+                            finishes: finishes)
     }
 
-    private func childChanged(_ child: Progress) {
+    private func childChanged(_ update: ParentUpdate) {
         updateCounts {
             var state = countState
-            guard let link = child.parentLink, link.parent === self else {
-                return CountUpdate(state: state)
-            }
-            let gross = contribution(child.countState.ratio, portion: link.portion)
-            guard gross.value != link.accounted.value || link.pendingFinish else {
-                return CountUpdate(state: state)
-            }
-            state.partial = state.partial + gross - link.accounted - link.pendingContribution
-            state.completed &+= link.pendingUnits
+            state.partial = state.partial + update.partialDelta
+            state.completed &+= update.completedDelta
             return CountUpdate(state: state, account: {
-                link.accounted = gross
-                if link.pendingFinish { self.children.removeAll { $0 === child } }
-                link.pendingUnits = 0
-                link.pendingContribution = .zero
-                link.pendingFinish = false
+                if update.finishes { self.children.removeAll { $0 === update.child } }
             })
         }
     }

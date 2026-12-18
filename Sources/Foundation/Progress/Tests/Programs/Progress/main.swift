@@ -51,9 +51,10 @@ do {
     var nested = false
     observing(child, "completedUnitCount", options: [.new], action: { progress, _ in
         if progress.completedUnitCount == 5 {
-            precondition(parent.completedUnitCount == 0 && parent.fractionCompleted == 0.2)
+            precondition(parent.completedUnitCount == 0 && parent.fractionCompleted == 0)
             nested = true
             progress.completedUnitCount = 10
+            precondition(parent.completedUnitCount == 4 && parent.fractionCompleted == 0.2)
         }
     }) {
         child.completedUnitCount = 5
