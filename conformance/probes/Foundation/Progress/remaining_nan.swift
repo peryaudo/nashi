@@ -13,6 +13,8 @@ func probe_Foundation_Progress_remaining_nan(_ r: Recorder) {
         if !value.isNaN { r.record("negative", value.sign == .minus) }
     }
     r.record("present", p.estimatedTimeRemaining != nil)
+    p.estimatedTimeRemaining = nil
+    r.record("reset", p.estimatedTimeRemaining)
     r.record("description", p.localizedAdditionalDescription)
     r.record("locale", Locale.current.identifier)
 }

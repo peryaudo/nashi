@@ -517,3 +517,24 @@ and `attributed_protocol_round_trip`).
   old/new values and values read from the object, on both insertion and removal.
 - Holdout coverage includes alternate inputs for exact ratio precision,
   completion replay, integer conversion and description notifications.
+
+### Follow-up oracle: ended the process
+
+- For a Progress with total 100, completed 40 and kind .file, setting
+  estimatedTimeRemaining to NaN, positive infinity or negative infinity
+  succeeds, and the separate getter probes report the nonfinite values.
+  Reading localizedAdditionalDescription in each of these three states
+  ends the process with an internal inconsistency exception. The time
+  interval used to generate that description must be finite. The repaired
+  probes read the nonfinite getter, then remove the value or replace it
+  with a finite negative or positive value before reading the description.
+- The self-child propagation probe ended the process with no exception
+  detail. Its receiver was a Progress with total 10, completed 0, and
+  an existing child with total 10 and pending 2. It added itself with
+  pending 1, read counts and fractions and attempted to advance the
+  existing child to 1 and itself to 2. The oracle did not identify which
+  of these operations ended the process, so no more specific precondition
+  is established. The return-only probe succeeded previously. The repaired
+  probe reads counts and totals immediately after attachment, before any
+  post-attachment fraction read or increment. A separate probe attaches a
+  distinct child with pending 1 and records the full sequence.

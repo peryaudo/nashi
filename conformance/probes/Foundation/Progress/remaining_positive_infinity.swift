@@ -13,6 +13,8 @@ func probe_Foundation_Progress_remaining_positive_infinity(_ r: Recorder) {
         if !value.isNaN { r.record("negative", value.sign == .minus) }
     }
     r.record("present", p.estimatedTimeRemaining != nil)
+    p.estimatedTimeRemaining = 100000
+    r.record("reset", p.estimatedTimeRemaining)
     r.record("description", p.localizedAdditionalDescription)
     r.record("locale", Locale.current.identifier)
 }

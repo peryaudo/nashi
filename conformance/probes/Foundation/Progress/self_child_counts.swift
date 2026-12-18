@@ -11,9 +11,6 @@ func probe_Foundation_Progress_self_child_counts(_ r: Recorder) {
     }
     record("before")
     p.addChild(p, withPendingUnitCount: 1)
-    record("attached")
-    c.completedUnitCount = 1
-    record("childAdvanced")
-    p.completedUnitCount = 2
-    record("parentAdvanced")
+    r.record("attachedCounts", [p.completedUnitCount, c.completedUnitCount])
+    r.record("attachedTotals", [p.totalUnitCount, c.totalUnitCount])
 }
