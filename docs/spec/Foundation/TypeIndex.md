@@ -813,60 +813,68 @@ produce parent completed count 5 and fraction 0.5. This establishes no extra cre
 unchanged fraction. It does not distinguish a credit on every changed finished fraction from
 credit requiring an incomplete-to-complete transition.
 
-### Unspecified parent-child interactions
+### Parent-child interactions
 
-The following new public probes await oracle answers. Each records the parent's total,
-completed count, fraction, and indeterminate flag; the probes with children also record
-child state. The same member references above document the counts, weighted fraction and
-current scope. Apple's official OSS `Progress.swift` (`_updateFractionCompleted`, `_updateChild`)
-provides another possible rule for finished fractions: a changed child fraction propagates to
-its parent, and the pending units are credited when the new fraction is finished. The simulator
-observations above establish continued propagation after completion, but do not settle the
-finished-to-finished case.
+The new public oracle observations settle the remaining sampled parent-child interactions.
 
-- `compile_Progress_finishedChildCountIncreases` and
-  `compile_Progress_finishedChildTotalDecreases`: parent total 10, completed 1, pending 4,
-  child total 4 and completed 4. In the first probe increase child completed count to 5;
-  in the second reduce child total to 3. Observe whether the parent's completed count rises
-  again when the child remains finished at a different fraction.
-- `compile_Progress_grandchildFinishesTwice`: parent total 10, completed 1, pending 4, middle
-  total 4 with pending 4, grandchild total 4. Complete the grandchild, reduce its completed
-  count to 2, and complete it again. Record all three objects at each stage to distinguish
-  recursive credit and fraction propagation from propagation terminating at the middle object.
-- `compile_Progress_parentCompletedCountAfterCredit` and
-  `compile_Progress_parentTotalCountAfterCredit`: parent total 10, completed 1, pending 4,
-  child total 4 and completed 4. Assign parent completed count 2 or total 20 respectively,
-  then reduce child completed count to 2. Determine whether the assignment replaces existing
-  credit accounting or changes only the assigned count, and how later child work contributes.
-- `compile_Progress_parentCompletedCountWhilePartial` and
-  `compile_Progress_parentTotalCountWhilePartial`: the same setup with child completed count 2
-  instead of 4. Assign parent completed count 2 or total 20, then finish the child. Determine
-  whether the partially completed child retains its contribution and whether finishing credits
-  the parent based on the new counts.
-- `compile_Progress_negativeParentPartialChild`, `compile_Progress_zeroTotalParentPartialChild`,
-  and `compile_Progress_zeroTotalPositiveParentPartialChild`: parent (total, completed) of
-  (10, -2), (0, 0), and (0, 1), respectively, with pending 4 and child total 4, completed 2.
-  Determine whether the parent's own indeterminate counts suppress the child's fraction or
-  whether the accumulated child fraction influences the parent's fraction and flag; also
-  distinguish behavior at zero total with zero and positive completed counts.
-- `compile_Progress_childBecomesIndeterminate`: parent total 10, completed 1, pending 4,
-  child total 4. Reduce child completed count from 2 to -1. Determine whether the previous
-  weighted partial contribution remains, vanishes, or makes the parent's fraction indeterminate.
-- `compile_Progress_zeroPendingWithChild`, `compile_Progress_negativePendingWithChild`,
-  `compile_Progress_zeroPendingWithoutChild`, and `compile_Progress_negativePendingWithoutChild`:
-  parent total 10, completed 1, pending 0 or -4. In the child cases create a child of total 4
-  and complete 2 then 4 units. In the no-child cases resign the current scope without creating
-  a child. Determine whether zero and negative pending amounts are accepted and how they affect
-  partial fraction, completion credit, and credit on resignation.
+- `compile_Progress_finishedChildCountIncreases`: with parent total 10, completed 5 and
+  fraction 0.5 after the first completion, changing child completed 4 to 5 at total 4
+  gives child fraction 1.25 and parent completed 9, fraction 0.5.
+- `compile_Progress_finishedChildTotalDecreases`: reducing the finished child's total
+  from 4 to 3 gives child fraction 1.333333 and parent completed 9, fraction 0.5.
+  Both parents and children remain determinate. With `compile_Progress_finishedChildSameCount`,
+  these observations support credit on a changed finished fraction. The child's own fraction
+  may exceed one, but its weighted contribution to its parent is capped at one.
+- `compile_Progress_grandchildFinishesTwice`: at first grandchild completion, middle
+  completed 4, fraction 1 and outer parent completed 5, fraction 0.5. Reducing grandchild
+  completed 4 to 2 leaves the middle and parent completed counts unchanged and reduces their
+  fractions to 0.5 and 0.3. Completing the grandchild again gives middle completed 8,
+  fraction 1 and parent completed 9, fraction 0.5. The grandchild and both ancestors remain
+  determinate throughout. Credit and fraction changes propagate through the ancestry.
+- `compile_Progress_parentCompletedCountAfterCredit`: assigning parent completed count 2
+  after initial child credit gives fraction 0.2. Reducing the child's completed count to 2
+  leaves parent completed 2 with fraction 0 and determinate state.
+- `compile_Progress_parentTotalCountAfterCredit`: assigning parent total 20 leaves completed
+  5 and fraction 0.25; reducing the child's completed count to 2 gives fraction 0.15 with
+  completed 5. The parent and child remain determinate in both of these assignment probes.
+- `compile_Progress_parentCompletedCountWhilePartial`: assigning parent completed 2 with
+  a half-completed child gives fraction 0.4, then completing the child gives completed 6
+  and fraction 0.6. `compile_Progress_parentTotalCountWhilePartial`: assigning parent's total
+  20 gives completed 1 and fraction 0.15, then finishing the child gives completed 5 and
+  fraction 0.25. Both assignments retain the existing child accounting and determinate state.
+- `compile_Progress_negativeParentPartialChild`: parent total 10 and completed -2 is
+  indeterminate with fraction 0 despite the child's fraction 0.5.
+  `compile_Progress_zeroTotalParentPartialChild`: parent total 0 and completed 0 likewise
+  remains indeterminate with fraction 0. `compile_Progress_zeroTotalPositiveParentPartialChild`:
+  parent total 0 and completed 1 remains determinate with fraction 1. These three child
+  objects are determinate at total 4 and completed 2.
+- `compile_Progress_childBecomesIndeterminate`: reducing child completed count 2 to -1
+  at total 4 changes its fraction from 0.5 to 0 and makes it indeterminate. The parent
+  keeps completed 1 and determinate state, with fraction changing from 0.3 to 0.1.
+- `compile_Progress_zeroPendingWithChild` and `compile_Progress_zeroPendingWithoutChild`:
+  parent total 10 and completed 1 retains completed 1 and fraction 0.1, whether the child
+  is partially or fully complete or the scope ends without a child.
+- `compile_Progress_negativePendingWithChild`: with pending -4, partially completing the
+  child yields parent completed 1, fraction 0, determinate; finishing the child yields
+  completed -3, fraction 0, indeterminate. The child remains determinate and finishes at
+  fraction 1. `compile_Progress_negativePendingWithoutChild`: resigning the empty scope
+  credits -4, yielding parent completed -3, fraction 0, indeterminate.
 
-The protected set additionally samples changed finished fractions, parent assignment while a
-child is partly done, and a negative parent count with a partly done child. The new oracle
-goldens are needed before the memo can state observed rules for these interactions.
+The observations support keeping prior credits separate from the weighted child sum, capping
+child fractions at one and clamping a negative aggregate fraction to zero without changing the
+count-based indeterminate flag. The count properties remain independent of the fraction and
+child associations. Changed finished fractions credit assigned units even when the previous
+fraction was also finished, in agreement with the finished-fraction rule of Apple's official
+OSS `Progress.swift` (`_updateFractionCompleted`, `_updateChild`).
 
 Not probed: addition overflowing the Int64 count domain and the precision of weighted fraction
 comparisons immediately below one at the Int64 limits remain for the full Progress area.
-All observed current scopes are balanced. An unmatched or wrong-receiver `resignCurrent()`
-remains a trap. Cancellation and other members belong to the full Progress area.
+All observed current scopes are balanced. Calling `becomeCurrent(withPendingUnitCount:)`
+when its receiver is already the thread's current progress is a precondition failure, following
+Apple's official OSS [Progress.swift](https://github.com/swiftlang/swift-corelibs-foundation/blob/main/Sources/Foundation/Progress.swift)
+(`becomeCurrent`). The simulator has no public golden for this misuse or for unmatched or
+wrong-receiver `resignCurrent()`; the implementation traps in each case. Cancellation and
+other members belong to the full Progress area.
 
 The original name-lookup probes establish only the presence of
 the three obsolete runtime entries; the target exports their runtime names with trapping unimplemented entry points. The
