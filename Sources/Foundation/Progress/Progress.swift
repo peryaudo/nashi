@@ -505,13 +505,19 @@ open class Progress: NSObject, @unchecked Sendable {
     @objc(cancellable)
     open var isCancellable: Bool {
         @objc(isCancellable) get { Self.treeLock.held { cancellable } }
-        set { notify(["cancellable"]) { cancellable = newValue } }
+        set {
+            guard Self.treeLock.held({ cancellable != newValue }) else { return }
+            notify(["cancellable"]) { cancellable = newValue }
+        }
     }
 
     @objc(pausable)
     open var isPausable: Bool {
         @objc(isPausable) get { Self.treeLock.held { pausable } }
-        set { notify(["pausable"]) { pausable = newValue } }
+        set {
+            guard Self.treeLock.held({ pausable != newValue }) else { return }
+            notify(["pausable"]) { pausable = newValue }
+        }
     }
 
     private var cancelled = false
@@ -660,7 +666,10 @@ open class Progress: NSObject, @unchecked Sendable {
     @objc(kind)
     open var kind: ProgressKind? {
         get { Self.treeLock.held { storedKind } }
-        set { notify(["kind"] + Self.descriptionKeys) { storedKind = newValue } }
+        set {
+            guard Self.treeLock.held({ storedKind != newValue }) else { return }
+            notify(["kind"] + Self.descriptionKeys) { storedKind = newValue }
+        }
     }
 
     @objc(fileOperationKind)

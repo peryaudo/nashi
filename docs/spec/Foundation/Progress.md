@@ -740,4 +740,31 @@ does a subclass receive for an independently declared Objective-C dynamic
 property and for an overridden completedUnitCount setter that calls super?
 Separate public probes ask for the class-method answers and for the prior and
 subsequent notification logs when each subclass property changes and is set
-to the same value again. The oracle has yet to answer these new probes.
+to the same value again.
+
+### Direct setters, repeated transitions and subclass oracle answers
+
+- `kvo_setter_cancellable` and `kvo_setter_pausable` record a prior and
+  subsequent pair when the flag changes, and no pair when the same value
+  is assigned. `kvo_repeated_kind` records a pair for nil to file and
+  file to nil, with no notification for either repeated assignment.
+- `kvo_repeated_cancelled`, `kvo_repeated_paused` and
+  `kvo_repeated_resume_unpaused` record only actual flag transitions. This
+  is separate from repeated handler delivery already established by the
+  handler probes.
+- `kvo_setter_localizedDescription` and
+  `kvo_setter_localizedAdditionalDescription` record a pair on each
+  explicit assignment, even when the override string is unchanged, and
+  when nil resets the override to the computed description.
+- `kvo_setter_fileURL`, `kvo_setter_fileOperationKind`,
+  `kvo_setter_estimatedTimeRemaining`, `kvo_setter_fileTotalCount`,
+  `kvo_setter_fileCompletedCount` and `kvo_setter_throughput` record the
+  changed property values without notifications for the property itself.
+  The dependent-description notifications are covered separately by the
+  user-info observation probes.
+- Q34: `kvo_automatic_notification_keys` records false for each queried key,
+  including the unknown key. `kvo_subclass_dynamic_property` records false
+  for the independently declared dynamic property and no automatic
+  notifications for changes to it. `kvo_subclass_overridden_count` records
+  false for automatic notification, the normal manual pair on the changed
+  count when the override calls super, and no pair on a repeated assignment.
