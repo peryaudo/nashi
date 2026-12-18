@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Progress/weighted_ratio_transition_bits",
+  "records": [
+    {
+      "key": "fractionBits0",
+      "kind": "value",
+      "value": "3fd0000000000000"
+    },
+    {
+      "key": "fractionBits1",
+      "kind": "value",
+      "value": "3fd0000000000000"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9494ad316515a925fa5900468705b1a2ce681cc935de738807fb6a43c37bbdd6"
+}

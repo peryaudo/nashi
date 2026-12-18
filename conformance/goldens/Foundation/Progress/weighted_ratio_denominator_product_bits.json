@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Progress/weighted_ratio_denominator_product_bits",
+  "records": [
+    {
+      "key": "firstBits",
+      "kind": "value",
+      "value": "3fcfffffffd2bec3"
+    },
+    {
+      "key": "combinedBits",
+      "kind": "value",
+      "value": "3fdfffffffc00000"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "657537549f04a4f5b39ea22890619384aa30154704d355c4ef1413de43547d3e"
+}
