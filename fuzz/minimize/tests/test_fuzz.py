@@ -473,19 +473,24 @@ class FuzzRun(SidesCase):
         self.assertEqual((status, out), (4, ""))
         self.assertIn("the Linux run failed", err)
 
-    def test_record_only_marks_the_summary_and_keeps_the_batch_verdict(self):
+    def test_run_refuses_record_only(self):
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err), self.assertRaises(SystemExit) as caught:
+            fuzzlib.main_run("Model", ["--seeds", "0", "9", "--record-only"], self.root)
+        self.assertEqual(caught.exception.code, 2)
+        self.assertIn("unrecognized arguments: --record-only", err.getvalue())
+        self.assertEqual(self.lines("conform"), [])
+
+    def test_run_reports_diff_paths_in_seed_order(self):
         self.git_tree()
         for last, status, seeds in ((6, 0, []), (9, 1, [7, 8, 9])):
             with self.subTest(last=last):
-                args = ["--seeds", "0", str(last)]
-                ordinary, out, _ = self.command(fuzzlib.main_run, "Model", args, self.root)
-                expected = json.loads(out)
-                self.assertNotIn("record_only", expected)
-                self.assertEqual(expected["diff_files"],
+                status_found, out, _ = self.command(fuzzlib.main_run, "Model", ["--seeds", "0", str(last)], self.root)
+                self.assertEqual(status_found, status)
+                report = json.loads(out)
+                self.assertNotIn("record_only", report)
+                self.assertEqual(report["diff_files"],
                                  [f".build/fuzz/Model/seeds-0-{last}/diffs/s{seed}.json" for seed in seeds])
-                recorded, out, _ = self.command(fuzzlib.main_run, "Model", [*args, "--record-only"], self.root)
-                self.assertEqual((ordinary, recorded), (status, status))
-                self.assertEqual(json.loads(out), dict(expected, record_only=True))
 
     def test_the_run_command_refuses_seeds_it_cannot_use(self):
         for arguments in (["--seeds", "5", "4"], ["--seeds", "-1", "4"], ["--seeds", "a", "4"], ["--seeds", "1"], [], ["--seeds", "1", "2", "--batch", "0"],

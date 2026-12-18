@@ -29,7 +29,7 @@ def reply(report, *, code=0):
 
 
 class FuzzSteps(Steps):
-    def __init__(self, diffs, stale=(), verdicts=(), *, summary=None, resume=None):
+    def __init__(self, diffs, stale=(), verdicts=(), *, summary=None, resume=None, reruns=((),), kept=False):
         super().__init__(Path(__file__).resolve().parents[1] / "flows/fix.py")
         self.diffs = diffs
         self.stale = stale
@@ -38,6 +38,15 @@ class FuzzSteps(Steps):
             module="Foundation", cases=20, diffs=diffs, diff_files=[diff_file(i) for i in range(diffs)])
         self.saved_work = None
         self.resume = resume
+        self.reruns = iter(reruns)
+        self.ran = False
+        self.kept = kept
+
+    def kept_branch(self, slug):
+        return self.kept
+
+    def behind_main(self, directory):
+        return False
 
     def resume_from(self, directory, kept):
         if self.resume is not None:
@@ -57,12 +66,18 @@ class FuzzSteps(Steps):
 
     def command(self, directory, command):
         if command in (RUN, RECORD_RUN):
+            if self.ran:
+                indexes = next(self.reruns)
+                self.diffs = len(indexes)
+                self.summary = dict(module="Foundation", cases=20, diffs=self.diffs,
+                                    diff_files=[diff_file(i) for i in indexes])
+            self.ran = True
             return reply(self.summary, code=int(bool(self.diffs)))
         if command.startswith(MINIMIZE):
             prefix, path = command.rsplit(" ", 1)
             if prefix != MINIMIZE:
                 raise AssertionError(command)
-            index = next(i for i in range(self.diffs) if diff_file(i) == shlex.split(path)[0])
+            index = next(i for i in range(20) if diff_file(i) == shlex.split(path)[0])
             return reply(dict(module="Foundation", regressions=[] if index in self.stale else [regression(index)],
                               not_differing=[f"s{index}"] if index in self.stale else []))
         if command == JUDGE:
@@ -97,25 +112,28 @@ class FuzzFlowTests(unittest.TestCase):
         return actions
 
     def test_diffs_are_committed_repaired_checked_reviewed_and_landed(self):
-        steps = FuzzSteps(3, stale=(1,), verdicts=(1, 0))
+        steps = FuzzSteps(3, stale=(1,), verdicts=(1, 0, 0), reruns=((4,), ()))
         run = steps.run_fuzz()
-        self.assert_landed(run, 3, 2, True)
+        self.assert_landed(run, 0, 0, None)
         actions = self.actions(run)
         commit = actions[4]
         self.assertEqual(actions, [RUN, *(f"{MINIMIZE} '{diff_file(i)}'" for i in range(3)), commit,
                                    "nashi-implementer", JUDGE, "nashi-implementer", JUDGE,
-                                   "nashi-reviewer", f"harness/land {ITEM}"])
+                                   RUN, f"{MINIMIZE} '{diff_file(4)}'", actions[11],
+                                   "nashi-implementer", JUDGE, RUN, "nashi-reviewer", f"harness/land {ITEM}"])
         self.assertTrue(commit.startswith(f"git add -- '{regression(0)}' '{regression(2)}' && "), commit)
         self.assertIn(f" -- '{regression(0)}' '{regression(2)}';", commit)
         self.assertNotIn(regression(1), commit)
-        first, second = [event["prompt"] for event in run["events"] if event["type"] == "nashi-implementer"]
+        self.assertIn(regression(4), actions[11])
+        first, second, third = [event["prompt"] for event in run["events"] if event["type"] == "nashi-implementer"]
         for phrase in ("under Sources/", regression(0), regression(2), JUDGE):
             self.assertIn(phrase, first)
         self.assertIn("FAIL regression Foundation/s0", second)
+        self.assertIn(regression(4), third)
         self.assertEqual(steps.saved_work, run["result"]["forPlanner"])
 
         resumed = FuzzSteps(3, resume=steps.saved_work).run_fuzz()
-        self.assert_landed(resumed, 3, 2, True)
+        self.assert_landed(resumed, 0, 0, None)
         self.assertEqual(self.actions(resumed), [f"harness/land {ITEM}"])
 
     def test_without_diffs_finishes_after_one_run(self):
@@ -128,62 +146,31 @@ class FuzzFlowTests(unittest.TestCase):
         self.assertEqual(steps.saved_work, run["result"]["forPlanner"])
         self.assertEqual(run["result"]["forPlanner"]["result"], reply(steps.summary)["tail"])
 
-    def assert_recorded_cleanup(self, run, *, resumed=False):
-        events = run["events"]
-        first = (next(i for i, event in enumerate(events) if event["command"] == RECORD_RUN)
-                 if not resumed else len(events) - 1)
-        commands = [] if resumed else [dict(type="nashi-runner", dir=".worktrees/Foundation_fuzz-test",
-                                            command=RECORD_RUN)]
-        self.assertEqual(events[first:], [*commands, dict(type="nashi-runner", dir=".",
-                                                         command=f"harness/item abandon {ITEM}")])
-        self.assertEqual(self.actions(run), [])
-
-    def test_recorded_diffs_finish_without_minimizing_committing_or_repairing(self):
-        for diffs in (3, 103):
-            with self.subTest(diffs=diffs):
-                seeds = range(1000, 1000 + diffs)
-                steps = FuzzSteps(diffs, summary=dict(module="Foundation", cases=200, diffs=diffs,
-                                                      record_only=True, seeds=[1000, 1199],
-                                                      diff_files=[diff_file(seed) for seed in seeds]))
-                run = steps.run_fuzz(record_only=True)
-                result = run["result"]
-                self.assertEqual(result["status"], "landed")
-                self.assertEqual(result["reason"], f"the fuzz run recorded {diffs} diffs")
-                self.assertEqual(result["forPlanner"]["exit"], 1)
-                self.assertEqual(result["forPlanner"]["fuzz"],
-                                 dict(module="Foundation", cases=200, diffs=diffs, minimized=0, passed=None,
-                                      record_only=True, seeds=[1000, 1199], diff_seeds=list(seeds[:100])))
-                self.assert_recorded_cleanup(run)
-                self.assertEqual(steps.saved_work, result["forPlanner"])
-
-                resumed = FuzzSteps(diffs, resume=steps.saved_work).run_fuzz(record_only=True)
-                self.assertEqual(resumed["result"], result)
-                self.assert_recorded_cleanup(resumed, resumed=True)
-
-    def test_record_only_without_diffs_finishes_like_a_clean_run(self):
-        steps = FuzzSteps(0, summary=dict(module="Foundation", cases=20, diffs=0, record_only=True,
-                                          seeds=[0, 19], diff_files=[]))
-        run = steps.run_fuzz(record_only=True)
+    def test_clean_run_on_kept_repair_branch_is_landed(self):
+        run = FuzzSteps(0, kept=True).run_fuzz()
         self.assert_landed(run, 0, 0, None)
-        self.assertEqual(run["result"]["reason"], "the fuzz run found zero diffs")
-        self.assert_recorded_cleanup(run)
-        self.assertEqual(steps.saved_work, run["result"]["forPlanner"])
+        self.assertEqual(self.actions(run), [RUN, RUN, "nashi-reviewer", f"harness/land {ITEM}"])
 
-    def test_record_only_refuses_invalid_seed_metadata(self):
-        for fields in (dict(seeds=[False, 19]), dict(seeds=[0, 20]), dict(record_only=1),
-                       dict(diff_files=[diff_file(20)]), dict(diff_files=["dir/s00.json"])):
-            with self.subTest(fields=fields):
-                summary = dict(module="Foundation", cases=20, diffs=1, record_only=True,
-                               seeds=[0, 19], diff_files=[diff_file(0)])
-                summary.update(fields)
-                run = FuzzSteps(1, summary=summary).run_fuzz(record_only=True)
+    def test_record_only_command_is_refused(self):
+        for diffs in (0, 3):
+            with self.subTest(diffs=diffs):
+                steps = FuzzSteps(diffs)
+                run = steps.run_fuzz(record_only=True)
                 self.assertEqual(run["result"]["status"], "stuck")
-                self.assertEqual(run["events"][-1]["command"], RECORD_RUN)
-                self.assertEqual(self.actions(run), [])
+                self.assertIn("--record-only is no longer supported", run["result"]["reason"])
+                self.assertFalse(steps.ran)
+                self.assertIsNone(steps.saved_work)
+
+    def test_nonclean_checkpoint_is_refused(self):
+        stats = dict(module="Foundation", cases=20, diffs=1, minimized=1, passed=True)
+        result = dict(item=ITEM, exit=1, result="diffs", fuzz=stats)
+        self.assertFalse(valid_work_result(result, ITEM, "fix"))
+        stats.update(minimized=0, passed=None, record_only=True, seeds=[0, 19], diff_seeds=[0])
+        self.assertFalse(valid_work_result(result, ITEM, "fix"))
 
     def test_bound_counts_written_cases_and_leaves_later_diffs_unused(self):
         run = FuzzSteps(15, stale=(0, 4), verdicts=(0,)).run_fuzz()
-        self.assert_landed(run, 15, 10, True)
+        self.assert_landed(run, 0, 0, None)
         actions = self.actions(run)
         self.assertEqual([action for action in actions if action.startswith(MINIMIZE)],
                          [f"{MINIMIZE} '{diff_file(i)}'" for i in range(12)])
@@ -193,9 +180,17 @@ class FuzzFlowTests(unittest.TestCase):
 
     def test_all_stale_diffs_leave_no_files_to_commit_or_repair(self):
         run = FuzzSteps(2, stale=(0, 1), verdicts=(0,)).run_fuzz()
-        self.assert_landed(run, 2, 0, True)
+        self.assert_landed(run, 0, 0, None)
         self.assertEqual(self.actions(run), [RUN, *(f"{MINIMIZE} '{diff_file(i)}'" for i in range(2)),
-                                             JUDGE, "nashi-reviewer", f"harness/land {ITEM}"])
+                                             JUDGE, RUN, "nashi-reviewer", f"harness/land {ITEM}"])
+
+    def test_repeated_stale_diffs_cannot_land(self):
+        run = FuzzSteps(1, stale=(0,), verdicts=(0, 0), reruns=((0,), (0,))).run_fuzz()
+        self.assertEqual(run["result"]["status"], "stuck")
+        self.assertIn("keeps reporting diffs", run["result"]["reason"])
+        self.assertEqual(self.actions(run), [RUN, f"{MINIMIZE} '{diff_file(0)}'", JUDGE,
+                                             RUN, f"{MINIMIZE} '{diff_file(0)}'", JUDGE,
+                                             RUN, f"{MINIMIZE} '{diff_file(0)}'"])
 
     def test_invalid_manifest_stops_before_minimizing(self):
         for paths in ([diff_file(0)], [diff_file(0)] * 2, ["../other.json", diff_file(0)]):

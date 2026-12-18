@@ -45,8 +45,6 @@ AREA_OF_FILE = re.compile(
     r"|docs/spec/([A-Za-z0-9_][^/\s]*/[A-Za-z0-9_][^/\s]*)\.md\Z)")
 FUZZ_LIMIT = 10
 # Seed range and planner result limits are in fuzz/minimize/README.md and harness/item-result.md.
-FUZZ_SEED_MAX = 2 ** 62
-FUZZ_SEED_REPORT_LIMIT = 100
 FUZZ_MODULE = r"[A-Za-z][A-Za-z0-9_]*"
 FUZZ_CASE = r"[A-Za-z0-9_][A-Za-z0-9_.-]{0,59}"
 
@@ -440,15 +438,15 @@ class Item(ItemStart):
         return with_history(task, "Earlier landing repairs:", self.landing_summaries) if landing else task
 
     def start(self):
+        match = re.search(r"`([^`]+)`", self.goal)
+        if self.kind == "fuzz" and match and re.search(r"(?<![\w-])--record-only(?![\w-])", match[1]):
+            self.stuck("--record-only is no longer supported by fuzz items")
         self.resume = self.args.get("resume", "Oracle")
         restored_areas = self.args.get("restored_areas", [])
         if not self.args.get("started"):
             if self.start_worktree():
                 restored_areas = self.start_rebase()
             self.resume = self.resume_from()
-            fuzz = self.planner.get("fuzz", {})
-            if self.kind == "fuzz" and fuzz.get("record_only"):
-                self.finish_fuzz(f"the fuzz run recorded {fuzz['diffs']} diffs")
             if self.resume != "Work":
                 return
             if not self.run(self.wt, "make build"):
@@ -468,7 +466,6 @@ class Item(ItemStart):
 
         if self.kind in ("fuzz", "app"):
             self.enter("Work")
-            match = re.search(r"`([^`]+)`", self.goal)
             if not match:
                 self.stuck("the goal of a fuzz or app item must name its command between backquotes")
             ran = self.run(self.wt, match[1], capture=self.kind == "fuzz")
@@ -491,44 +488,27 @@ class Item(ItemStart):
     def fuzz_work(self, ran):
         self.fuzz_status(ran, "the fuzz command", (0, 1), oracle=True)
         report = fuzz_report(ran)
-        if report is None and ran["exit"] == 0 and not any(
+        if report is None and "fuzz" not in self.planner and ran["exit"] == 0 and not any(
                 line.startswith("{") for line in ran.get("output", "").splitlines()):
             return  # A command with no fuzz report keeps the ordinary command result.
         if report is None:
             self.defect("the fuzz command did not give a valid summary")
         module, cases, diffs, paths = (report.get(key) for key in ("module", "cases", "diffs", "diff_files"))
-        record_only = report.get("record_only", False)
-        if (type(record_only) is not bool
+        if ("record_only" in report
                 or not isinstance(module, str) or not re.fullmatch(FUZZ_MODULE, module)
                 or type(cases) is not int or type(diffs) is not int or not 0 <= diffs <= cases
                 or bool(diffs) != (ran["exit"] == 1)
                 or not isinstance(paths, list) or len(paths) != diffs or not all(map(diff_path, paths))
                 or len(set(paths)) != diffs):
             self.defect("the fuzz command gave an inconsistent summary")
+        previous = self.planner.get("fuzz")
+        if previous and (module, cases) != (previous["module"], previous["cases"]):
+            self.defect("the repeated fuzz command changed its module or case count")
         stats = self.planner["fuzz"] = dict(module=module, cases=cases, diffs=diffs, minimized=0, passed=None)
         if not diffs:
-            self.finish_fuzz("the fuzz run found zero diffs")
-        if record_only:
-            seeds = report.get("seeds")
-            if (not isinstance(seeds, list) or len(seeds) != 2
-                    or any(type(seed) is not int for seed in seeds)
-                    or not 0 <= seeds[0] <= seeds[1] <= FUZZ_SEED_MAX
-                    or seeds[1] - seeds[0] + 1 != cases):
-                self.defect("the recorded fuzz summary gave an invalid seed range")
-            first, last = seeds
-            diff_seeds = []
-            previous = first - 1
-            for path in paths:
-                match = re.fullmatch(r"s(0|[1-9][0-9]{0,18})\.json", path.rsplit("/", 1)[-1])
-                if not match or not previous < int(match[1]) <= last:
-                    self.defect("the recorded fuzz summary gave invalid or unordered diff seeds")
-                previous = int(match[1])
-                if len(diff_seeds) < FUZZ_SEED_REPORT_LIMIT:
-                    diff_seeds.append(previous)
-            stats.update(record_only=True, seeds=seeds, diff_seeds=diff_seeds)
-            reason = f"the fuzz run recorded {diffs} diffs"
-            self.planner["result"] = reason
-            self.finish_fuzz(reason)
+            if previous is None and not getattr(self, "kept", False):
+                self.finish_fuzz("the fuzz run found zero diffs")
+            return None
         regressions = []
         for path in paths:
             minimized = self.minimize_fuzz_diff(module, path)
@@ -542,7 +522,11 @@ class Item(ItemStart):
                 break
         if regressions:
             self.commit_fuzz_regressions(regressions)
+            self.regression_failures = History()
+            self.stale_fuzz_runs = History()
             return self.fuzz_repair_task(module, "Repair these committed cases:\n" + "\n".join(regressions))
+        if self.stale_fuzz_runs.record([(path,) for path in paths]) == "stuck":
+            self.stuck("the fuzz command keeps reporting diffs that no longer differ in the minimizer")
 
     def finish_fuzz(self, reason):
         if self.resume == "Work":
@@ -587,8 +571,23 @@ class Item(ItemStart):
 
     def check_fuzz_regressions(self):
         stats = self.planner.get("fuzz")
-        if not stats or not stats["diffs"]:
+        if not stats:
             return None
+        while True:
+            if stats["diffs"]:
+                if task := self.judge_fuzz_regressions(stats):
+                    return task
+            command = re.search(r"`([^`]+)`", self.goal)[1]
+            ran = self.run(self.wt, command, capture=True)
+            self.fuzz_status(ran, "the fuzz command", (0, 1), oracle=True)
+            self.planner.update(exit=ran["exit"], result=ran.get("json") or utf16_tail(ran["tail"], 1500))
+            if task := self.fuzz_work(ran):
+                return task
+            stats = self.planner["fuzz"]
+            if not stats["diffs"]:
+                return None
+
+    def judge_fuzz_regressions(self, stats):
         module = stats["module"]
         command = f"tools/conform --regressions --modules {module}"
         ran = self.run(self.wt, command)
@@ -1015,6 +1014,8 @@ class Item(ItemStart):
         initial = self.args.get("initial")
         self.oracle_paths = [oracle_path(initial["oracle"])] if initial else []
         self.requested_areas = {self.item} if initial else set()
+        self.regression_failures = History()
+        self.stale_fuzz_runs = History()
         task = self.start()
         work = self.resume not in ("Review", "Land") and not self.args.get("baseline")
         if self.start_findings:
@@ -1023,7 +1024,6 @@ class Item(ItemStart):
         if self.resume == "Land":
             task, probes = self.land()
         reported = History()
-        self.regression_failures = History()
         while True:
             if probes:
                 task = self.probes(probes, task, review_holdouts=self.review_holdouts)

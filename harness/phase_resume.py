@@ -112,37 +112,14 @@ def valid_work_result(result, item, flow):
 
 
 # The command and planner contracts are in fuzz/minimize/README.md and item-result.md.
-FUZZ_SEED_MAX = 2 ** 62
-FUZZ_SEED_REPORT_LIMIT = 100
-
-
-def valid_fuzz_range(seeds, cases):
-    return (isinstance(seeds, list) and len(seeds) == 2
-            and all(type(seed) is int for seed in seeds)
-            and 0 <= seeds[0] <= seeds[1] <= FUZZ_SEED_MAX
-            and seeds[1] - seeds[0] + 1 == cases)
-
-
 def valid_fuzz_stats(stats, exit_code):
     fields = {"module", "cases", "diffs", "minimized", "passed"}
-    if (not isinstance(stats, dict) or not fields <= stats.keys()
+    if (not isinstance(stats, dict) or stats.keys() != fields
             or not isinstance(stats["module"], str) or not re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*", stats["module"])
             or any(type(stats[key]) is not int for key in ("cases", "diffs", "minimized"))
             or not 0 <= stats["minimized"] <= stats["diffs"] <= stats["cases"]):
         return False
-    if stats.keys() == fields:
-        return ((exit_code == 0 and stats["diffs"] == 0 and stats["passed"] is None)
-                or (exit_code == 1 and stats["diffs"] > 0 and stats["passed"] is True))
-    if (stats.keys() != fields | {"record_only", "seeds", "diff_seeds"}
-            or stats["record_only"] is not True or exit_code != 1 or not stats["diffs"]
-            or stats["minimized"] or stats["passed"] is not None
-            or not valid_fuzz_range(stats["seeds"], stats["cases"])):
-        return False
-    seeds = stats["diff_seeds"]
-    first, last = stats["seeds"]
-    return (isinstance(seeds, list) and len(seeds) == min(stats["diffs"], FUZZ_SEED_REPORT_LIMIT)
-            and all(type(seed) is int and first <= seed <= last for seed in seeds)
-            and all(a < b for a, b in zip(seeds, seeds[1:])))
+    return exit_code == 0 and stats["diffs"] == 0 and stats["passed"] is None
 
 
 def read_record(path, item):
