@@ -99,7 +99,8 @@ Operations
 - `union(_:)` standardizes both and gives the smallest rectangle that contains them; if one is
   null, the other comes back [Uni], [Null].
 - `intersection(_:)` standardizes both; disjoint rectangles give null [Sec].
-- `intersects(_:)` is true when the intersection is not null [Secs].
+- [Secs] describes intersection as non-null, but the simulator returns false for rectangles
+  touching only at an edge or corner (`rect_intersects_1`, `rect_intersects_2`).
 - `contains(_: CGPoint)` is false for a null or empty rectangle; the minimum edges are inside [CPt].
   The page names only those edges as inside, so the maximum edges are outside.
 - `contains(_: CGRect)` is true when the union with the argument equals the receiver [CRe].
