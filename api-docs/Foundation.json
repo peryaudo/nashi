@@ -57889,9 +57889,9 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/indexpath",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_IndexPath",
-      "membersTranscribed": false
+      "area": "Foundation/IndexPath",
+      "compileProbe": "Foundation/IndexPath/compile_type_IndexPath",
+      "membersTranscribed": true
     },
     {
       "name": "NSCache",

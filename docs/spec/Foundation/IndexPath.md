@@ -32,9 +32,8 @@ second apart. The exact URL of every symbol is in `api-docs/Foundation.json` und
   `NSCopying`, `NSCoding` and `NSSecureCoding` require; the bridge between the two (the
   conformance of `IndexPath` to `ReferenceConvertible` and `_ObjectiveCBridgeable`, and the
   custom `AnyHashable` form of `NSIndexPath`), which only [OSS] describes. `api-docs` lists them
-  in 88 entries. The `struct IndexPath` entry retains main's area `Foundation/TypeIndex`
-  and compile probe `Foundation/TypeIndex/compile_IndexPath` (ADR-0137). The other 87
-  entries are under `Foundation/IndexPath`.
+  in 88 entries under `Foundation/IndexPath`. The `struct IndexPath` entry marks its
+  members as transcribed and uses the oracle-backed compile probe `compile_type_IndexPath`.
 - The bridge's members and the two protocols with a leading underscore are not public, so no
   probe names them (PROMPT.md §2.3a) and their eight `api-docs` entries name no compile probe.
   The bridge is observed through public syntax alone: `as`, `as?`, `as!` and `AnyHashable`.
