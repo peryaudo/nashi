@@ -25,7 +25,7 @@ func probe_Foundation_Progress_handler_resume_late(_ r: Recorder) {
     let p = Progress.discreteProgress(totalUnitCount: 10)
       let log = Signal()
       p.pause()
-    
+
       p.resume()
     p.resumingHandler = { log.call() }
       r.record("deliveredAtReturn", !log.values().isEmpty)

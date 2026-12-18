@@ -24,7 +24,7 @@ private final class Signal: @unchecked Sendable {
 func probe_Foundation_Progress_handler_pause_delivery(_ r: Recorder) {
     let p = Progress.discreteProgress(totalUnitCount: 10)
     let log = Signal()
-    
+
     p.pausingHandler = { log.call() }
     p.pause()
     r.record("deliveredAtReturn", !log.values().isEmpty)

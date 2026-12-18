@@ -7,7 +7,7 @@ func probe_Foundation_Progress_released_incomplete_stage(_ r: Recorder) {
     var c: Progress? = Progress(totalUnitCount: 10, parent: p, pendingUnitCount: 7)
     weak var weakChild = c
     c?.completedUnitCount = 3
-    
+
     c = nil
     r.record("retained", weakChild != nil)
     r.record("fraction", p.fractionCompleted)

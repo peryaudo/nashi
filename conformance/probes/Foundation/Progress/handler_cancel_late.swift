@@ -24,8 +24,8 @@ private final class Signal: @unchecked Sendable {
 func probe_Foundation_Progress_handler_cancel_late(_ r: Recorder) {
     let p = Progress.discreteProgress(totalUnitCount: 10)
       let log = Signal()
-    
-    
+
+
       p.cancel()
     p.cancellationHandler = { log.call() }
       r.record("deliveredAtReturn", !log.values().isEmpty)

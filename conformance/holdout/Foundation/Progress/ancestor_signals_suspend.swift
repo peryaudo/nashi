@@ -25,7 +25,7 @@ func probe_Foundation_Progress_ancestor_signals_suspend(_ r: Recorder) {
     let p = Progress.discreteProgress(totalUnitCount: 12)
     let c = Progress(totalUnitCount: 10, parent: p, pendingUnitCount: 6)
     let g = Progress(totalUnitCount: 10, parent: c, pendingUnitCount: 6)
-    
+
     let parent = Signal()
     let child = Signal()
     let grandchild = Signal()

@@ -5,7 +5,7 @@ import ProbeKit
 func probe_Foundation_Progress_state_defaults(_ r: Recorder) {
     let p = Progress.discreteProgress(totalUnitCount: 10)
     r.record("defaults", [p.isCancellable, p.isPausable])
-    
+
     p.cancel()
     r.record("cancelled", p.isCancelled)
     p.pause()
