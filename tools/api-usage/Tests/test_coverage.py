@@ -84,23 +84,30 @@ class UsageCoverage(unittest.TestCase):
         self.put("conformance/probes/" + probe + ".swift", "public probe fixture\n")
         self.put("conformance/PASSING.txt", PROBE + "\n" + probe + "\n")
         self.docs(symbol("Value", "struct"),
-                  symbol("Indexed", "struct", area="Kit/TypeIndex", compileProbe=probe))
-        self.usage({"Indexed": 10, "Value": 10}, {"Indexed.init()": 10})
+                  symbol("Indexed", "struct", area="Kit/TypeIndex", compileProbe=probe),
+                  symbol("Indexed.member", "property", area="Kit/TypeIndex", compileProbe=probe))
+        self.usage({"Indexed": 10, "Value": 10}, {"Indexed.init()": 10, "Indexed.member": 10})
+        verdicts = self.put("verdicts.json", json.dumps({"probes": [
+            {"id": name, "result": "PASS"} for name in (PROBE, probe)
+        ]}))
         reason = "its passing compile probe only establishes a TypeIndex declaration"
         index_gap = dict(area="Kit/TypeIndex", reason=reason)
         for listed in (True, False):
-            with self.subTest(listed=listed):
-                self.put(TARGETS, "Kit/Main\n" + ("Kit/TypeIndex\n" if listed else ""))
-                result = self.cli("--complete", status=1)
-                self.assertEqual(result["total"], 30)
-                self.assertEqual(result["top95Count"], 30)
-                self.assertEqual(result["unimplemented"], [
-                    dict(name="Indexed", count=10, kind="types", gaps=[index_gap] if listed else [
-                        dict(area="Kit/TypeIndex", reason=f"area is not listed in {TARGETS}"), index_gap]),
-                    dict(name="Indexed.init()", count=10, kind="members", gaps=[index_gap] if listed else [
-                        dict(area=None, reason="no api-docs entry")]),
-                ])
-                self.assertFalse(result["complete"])
+            self.put(TARGETS, "Kit/Main\n" + ("Kit/TypeIndex\n" if listed else ""))
+            gaps = [index_gap] if listed else [
+                dict(area="Kit/TypeIndex", reason=f"area is not listed in {TARGETS}"), index_gap]
+            for arguments in ((), ("--verdicts", verdicts)):
+                with self.subTest(listed=listed, arguments=arguments):
+                    result = self.cli("--complete", *arguments, status=1)
+                    self.assertEqual(result["total"], 40)
+                    self.assertEqual(result["top95Count"], 40)
+                    self.assertEqual(result["unimplemented"], [
+                        dict(name="Indexed", count=10, kind="types", gaps=gaps),
+                        dict(name="Indexed.init()", count=10, kind="members", gaps=[index_gap] if listed else [
+                            dict(area=None, reason="no api-docs entry")]),
+                        dict(name="Indexed.member", count=10, kind="members", gaps=gaps),
+                    ])
+                    self.assertFalse(result["complete"])
 
     def test_shortest_prefix_stops_at_exact_boundary_and_breaks_ties_by_name(self):
         self.docs(symbol("Value", "struct"), symbol("Value.a", "property"))
