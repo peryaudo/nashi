@@ -6,8 +6,9 @@ was a baseline area. The target declaration pass adds the types whose members ha
 transcribed in `Sources/Foundation/TypeIndex/Declarations.swift`. It gives `api-docs/Foundation.json` one entry for each
 class, structure, enumeration, protocol, type alias and global function that the Foundation topic
 pages list and that `api-docs` did not hold before this item. With those entries, any Foundation
-name an app writes can be attributed to an entry. Members are not transcribed: each entry of a
-class, structure, enumeration or protocol carries `"membersTranscribed": false`. The later item
+name an app writes can be attributed to an entry. Members are generally not transcribed: each entry of a
+class, structure, enumeration or protocol carries `"membersTranscribed": false`. Seven
+`Progress` members used by this area’s behavior probes are the limited exception. The later item
 that implements a name moves its entry to its own area and transcribes the members there.
 
 Its claim about Apple is that each name below is declared, with the kind, declaration,
@@ -51,7 +52,7 @@ that the documentation site renders
   in this index. ADR-0131 already queues `Foundation/URLProtocol` as an area of its own. Any
   other such name gets its entry from the item that implements it.
 
-Counts: 330 entries (163 classes, 51 structures, 16 enumerations, 42 protocols, 8 type aliases,
+Original top-level and nested type/function inventory: 330 entries (163 classes, 51 structures, 16 enumerations, 42 protocols, 8 type aliases,
 50 functions). 265 name an iOS version, and 7 of those are deprecated. 65 name no iOS version
 (macOS-only names such as `NSAppleScript`, `Host`, `NSUserNotification`, `NSPoint`), and those
 have `compileProbe: null`.
@@ -645,7 +646,7 @@ The entries of this section have since moved to `Foundation/ByteOrder`.
 
 ## Probes
 
-One compile probe per entry with an iOS version, at the path that the entry's `compileProbe`
+One compile probe per original index entry with an iOS version, at the path that the entry's `compileProbe`
 gives: `Foundation/TypeIndex/compile_<name>`. In `<name>`, every run of characters other than
 letters and digits becomes `_`, with none at the ends. Examples:
 `compile_NSLocalizedString_tableName_bundle_value_comment`, `compile_Decimal_FormatStyle`.
@@ -693,15 +694,61 @@ letters and digits becomes `_`, with none at the ends. Examples:
   `compile_ProgressReporter` and `compile_Subprogress` observe the Foundation `Progress` class
   instead (weighted child fraction, partial fraction, indeterminate state), not the three names;
   `compile_ProgressReporter_previous` records the fraction of a finished `Progress`. Their goldens
-  are rewritten by the oracle.
+  were written by the oracle.
 
-These seven probes are stand-ins, not observations of the six names: they own no behavior of
-`Progress`, no class registry and no symbol table, and the memo gives no domain or rules for the
-values they record. A later item that implements `ProgressManager`, `ProgressReporter`,
-`Subprogress`, `NSArchiver`, `NSUnarchiver` or `NSRealMemoryAvailable()` takes nothing from them.
-`tools/conform --discard` refused all seven because goldens exist under their ids, and a probe
-with a golden is not deleted by hand (§2.3.3); they stay unless §7.2 applies. The six names
-stay unprobed, `compileProbe` null.
+The six names stay without a compile probe (`compileProbe: null`). The original public
+compile sources in commit `7cac2a1999` tried `NSArchiver.self` and `NSUnarchiver.self`
+as `AnyObject.Type`, and inferred a function reference with `let ref = NSRealMemoryAvailable`.
+The documented declaration forms in the inventory are `class NSArchiver`, `class NSUnarchiver`
+and `func NSRealMemoryAvailable() -> Int`, respectively. Their reference pages are
+<https://developer.apple.com/documentation/foundation/nsarchiver>,
+<https://developer.apple.com/documentation/foundation/nsunarchiver> and
+<https://developer.apple.com/documentation/foundation/nsrealmemoryavailable()>.
+The recorded oracle outcome was failure to build these original sources. Neither the committed
+result nor the repair commit `5910648097` preserves the compiler's diagnostic text. No alternative
+Swift declaration form accepted by that compiler is established. Runtime lookup of the documented
+names establishes only runtime presence. Replacing those golden-bearing probes with another
+unverified compile attempt would lose that observation; a fresh compiler diagnostic would require
+an oracle request of the original compile uses. The existing sources and their goldens remain.
+
+## Progress behavior sampled by this area
+
+The four historical behavior probes named for the iOS 27 types exercise the already indexed
+`Progress` class. These seven documented members are entered in `api-docs` for that class;
+the class's full member inventory and remaining behavior belong to `Foundation/Progress`.
+Apple's member references, read 2026-12-18, give the following declarations and rules:
+
+- `init(totalUnitCount:)` accepts an `Int64` count and creates a progress object
+  (<https://developer.apple.com/documentation/foundation/progress/init(totalunitcount:)>).
+- `totalUnitCount` and `completedUnitCount` are mutable `Int64` quantities for planned and
+  finished work (<https://developer.apple.com/documentation/foundation/progress/totalunitcount>,
+  <https://developer.apple.com/documentation/foundation/progress/completedunitcount>).
+- `fractionCompleted` is a read-only `Double` describing completion including subordinate work
+  (<https://developer.apple.com/documentation/foundation/progress/fractioncompleted>).
+- `isIndeterminate` is a read-only Boolean indicating whether progress cannot be quantified
+  (<https://developer.apple.com/documentation/foundation/progress/isindeterminate>).
+- `becomeCurrent(withPendingUnitCount:)` associates a pending portion of the parent's work with
+  the next child on the current thread. `resignCurrent()` restores the previous current object
+  (<https://developer.apple.com/documentation/foundation/progress/becomecurrent(withpendingunitcount:)>,
+  <https://developer.apple.com/documentation/foundation/progress/resigncurrent()>).
+
+Oracle observations from the existing public goldens:
+
+- `compile_ProgressReporter`: total 8, completed 2 gives fraction 0.25.
+- `compile_ProgressReporter_previous`: total 3, completed 3 gives fraction 1.0.
+- `compile_Subprogress`: total -1 gives `isIndeterminate` true.
+- `compile_ProgressManager`: a parent of total 10 assigns 4 pending units to a child of total 2;
+  completion of both child units gives parent fraction 0.4. The current progress is restored
+  immediately after construction of the child.
+
+Additional public probes awaiting the oracle distinguish the initial completed count and stored
+total (`compile_Progress_init_totalUnitCount`), whether changing the total preserves the completed
+count and recalculates the fraction (`compile_Progress_unitCounts`), whether a partially completed
+child contributes proportionally before it finishes (`compile_Progress_weightedPartial`), and
+whether a positive total is determinate (`compile_Progress_isIndeterminate`). These observations
+are limited to the finite inputs in the probes. Zero totals, negative completed counts, counts
+exceeding the total, cancellation and other members remain for the full Progress area.
+The protected set samples the count-mutation behavior with different inputs.
 
 ## Printed type names
 
@@ -748,8 +795,8 @@ the rest of the domain is not recorded, and the memo states no rule for it beyon
 
 ## Probe files
 
-- Public: 321 files `conformance/probes/Foundation/TypeIndex/compile_<name>.swift`. Most record
-  `compiled` = true, one per entry with an iOS version; 52 record a printed type name, 7 record
-  runtime presence or version reached. The current count includes three redundant declaration
+- Public: 325 files `conformance/probes/Foundation/TypeIndex/compile_<name>.swift`. Most record
+  `compiled` = true, one per entry with an iOS version; 52 record a printed type name, 3 record
+  runtime presence, 8 record Progress behavior. The current count includes three redundant declaration
   probes for the stream classes indexed in Foundation/PropertyList.
 - Holdout: files under the protected holdout path.

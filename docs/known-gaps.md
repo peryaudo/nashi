@@ -874,9 +874,12 @@ Left open under PROMPT.md §4.4 (a process item is queued only when a judge is w
 - As recorded in the TypeIndex memo's "Not probed" section, `compile_NSArchiver`,
   `compile_NSUnarchiver` and `compile_NSRealMemoryAvailable` observe runtime presence
   instead of compiling those names. The target lacks those runtime entries; the oracle's
-  compiler did not accept their names and no golden gives the compiler diagnostic.
+  compiler did not accept the original compile uses and no committed result gives the diagnostic.
+  The memo records the original uses and the documented declarations. No supported
+  alternative Swift form is established.
 - `compile_ProgressManager`, `compile_ProgressReporter`,
   `compile_ProgressReporter_previous` and `compile_Subprogress` instead exercise
-  `Progress` members that are absent from the target and the TypeIndex API inventory.
-  All four are on the passing list. Their goldens do not establish behavior of the names
-  in their filenames. The memo expressly assigns no `Progress` behavior to this area.
+  `Progress` members now entered in the TypeIndex API inventory. All four are on the passing
+  list. Their goldens establish the limited Progress behavior recorded in the TypeIndex memo.
+  New public probes of counts, partial child completion and determinate state await the oracle.
+  The full member inventory and remaining Progress behavior are assigned to `Foundation/Progress`.
