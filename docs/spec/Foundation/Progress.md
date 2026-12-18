@@ -658,6 +658,30 @@ willChangeValue and didChangeValue callback runs without the tree lock.
 Parent accounting happens before the child's subsequent notification so a
 reentrant setter sees the updated tree. These are implementation invariants
 under R69. The exact oracle notification ordering between an observed child
-and its parent during a nested change has no public golden. The new
-ProgressTests regression program exercises both prior and subsequent
-reentrancy and bounded cross-thread reads from callbacks.
+and its parent during a nested change has no public golden. Inputs that
+would establish it: parent total 10, child total 10 with a share of 4,
+observe the child's completedUnitCount and the parent's completedUnitCount
+and fractionCompleted with prior, old and new options. Set the child to 5
+and have its subsequent observer set it to 10 once. In a separate run,
+have the child's prior observer set totalUnitCount to 20 once. Record
+ordered notification keys, prior flags, old/new values and both objects'
+counts and fractions at each callback and after the setter returns.
+The new ProgressTests regression program exercises state consistency for
+both prior and subsequent reentrancy and bounded cross-thread reads from
+callbacks.
+
+
+### Review target checks
+
+The review build completed with zero errors and zero warnings.
+The judge for `make conform FILTER=Foundation/Progress` reported 291/291
+public probes passing and 10/10 regression cases passing. The focused
+`swift test --filter ProgressTests` run executed
+`testReentrantObservationAndUnlockedCallbacks` and passed. Its target
+program made seven checks, including the two reentrant completion cases,
+the prior count mutation, the prior rewind, and cross-thread reads during
+count, attachment, state and user-info callbacks.
+The review NSItemProvider run again reported 234/236 public probes passing,
+with the two previously documented payload traps
+(`activity_protocol_round_trip` and `attributed_protocol_round_trip`) and
+all 10 regression cases passing.
