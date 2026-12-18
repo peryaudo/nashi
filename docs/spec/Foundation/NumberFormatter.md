@@ -1613,15 +1613,24 @@ returns the computed result. Overflow and division by zero stop the process as
 observed above. The NaN preparation probe establishes "NaN" as the string and
 decimal representation of notANumber.
 
-### Not probed
+### Rounding and division boundary observations pending oracle
 
 - The rounding mode used by the default reference-type arithmetic when
-  discarded digits distinguish modes. Nashi uses plain rounding, as in the
-  vendored Decimal arithmetic for operators. Inputs that settle it include
-  adding 0.5 to 99999999999999999999999999999999999999 and adding -0.5
-  to its negative, recording both result representations.
+  discarded digits distinguish modes. The four
+  `decimalnumber_adding_half_*` probes add 0.5 to
+  99999999999999999999999999999999999999 and its even predecessor, and
+  add -0.5 to their negative counterparts. The even coefficient
+  distinguishes ties-to-even from ties-away-from-zero, while the two
+  signs distinguish directed rounding. Each records the two result
+  representations and operand preservation under the standing default
+  arithmetic behavior. The 38-digit coefficients are parsed as Decimal
+  with the POSIX locale and bridged to NSDecimalNumber.
 - A direct dividing(by:) call that produces a Decimal underflow status.
   Nashi stops the process on that status, consistent with the
   NSDecimalNumberUnderflowException observed in KVC.md for the small-decimal
-  average. Direct divisions of 1e-100, 1e-91 and 1e-90 by 1, each
-  isolated, would distinguish the reference-method exponent boundary.
+  average. The three `decimalnumber_dividing_tiny_exponent_minus_*` probes
+  divide 1e-100, 1e-91 and 1e-90 by 1, each isolated, to distinguish the
+  reference-method exponent boundary. They record the same representations
+  and operand preservation when the call returns.
+
+All seven cases are outside the fuzzer's generated operand domain.

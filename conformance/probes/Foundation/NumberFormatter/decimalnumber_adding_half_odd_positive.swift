@@ -1,0 +1,14 @@
+// SPDX-License-Identifier: Apache-2.0
+import Foundation
+import ProbeKit
+
+func probe_Foundation_NumberFormatter_decimalnumber_adding_half_odd_positive(_ r: Recorder) {
+    let lhs = Decimal(string: "99999999999999999999999999999999999999", locale: Locale(identifier: "en_US_POSIX"))! as NSDecimalNumber
+    let rhs = NSDecimalNumber(mantissa: 5, exponent: -1, isNegative: false)
+    let before = [lhs.stringValue, lhs.decimalValue.description, rhs.stringValue, rhs.decimalValue.description]
+    let result = lhs.adding(rhs)
+    r.record("resultString", result.stringValue)
+    r.record("resultDecimal", result.decimalValue.description)
+    r.record("operandsBefore", before)
+    r.record("operandsAfter", [lhs.stringValue, lhs.decimalValue.description, rhs.stringValue, rhs.decimalValue.description])
+}
