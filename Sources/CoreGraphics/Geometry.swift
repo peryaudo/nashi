@@ -3,7 +3,7 @@
 // The geometry types of Core Graphics (docs/spec/CoreGraphics/Geometry.md).
 
 @frozen
-public struct CGPoint: Sendable, BitwiseCopyable {
+public struct CGPoint: Hashable, Sendable, BitwiseCopyable {
     public var x: CGFloat
     public var y: CGFloat
 
@@ -30,19 +30,6 @@ public struct CGPoint: Sendable, BitwiseCopyable {
 
     public func equalTo(_ point2: CGPoint) -> Bool {
         self == point2
-    }
-}
-
-extension CGPoint: Equatable {
-    public static func == (lhs: CGPoint, rhs: CGPoint) -> Bool {
-        lhs.x == rhs.x && lhs.y == rhs.y
-    }
-}
-
-extension CGPoint: Hashable {
-    public func hash(into hasher: inout Hasher) {
-        hasher.combine(x)
-        hasher.combine(y)
     }
 }
 
@@ -73,7 +60,7 @@ extension CGPoint: Codable {
 }
 
 @frozen
-public struct CGSize: Sendable, BitwiseCopyable {
+public struct CGSize: Hashable, Sendable, BitwiseCopyable {
     public var width: CGFloat
     public var height: CGFloat
 
@@ -100,19 +87,6 @@ public struct CGSize: Sendable, BitwiseCopyable {
 
     public func equalTo(_ size2: CGSize) -> Bool {
         self == size2
-    }
-}
-
-extension CGSize: Equatable {
-    public static func == (lhs: CGSize, rhs: CGSize) -> Bool {
-        lhs.width == rhs.width && lhs.height == rhs.height
-    }
-}
-
-extension CGSize: Hashable {
-    public func hash(into hasher: inout Hasher) {
-        hasher.combine(width)
-        hasher.combine(height)
     }
 }
 
@@ -143,7 +117,7 @@ extension CGSize: Codable {
 }
 
 @frozen
-public struct CGVector: Sendable, BitwiseCopyable {
+public struct CGVector: Hashable, Sendable, BitwiseCopyable {
     public var dx: CGFloat
     public var dy: CGFloat
 
@@ -166,19 +140,6 @@ public struct CGVector: Sendable, BitwiseCopyable {
 
     public static var zero: CGVector {
         CGVector()
-    }
-}
-
-extension CGVector: Equatable {
-    public static func == (lhs: CGVector, rhs: CGVector) -> Bool {
-        lhs.dx == rhs.dx && lhs.dy == rhs.dy
-    }
-}
-
-extension CGVector: Hashable {
-    public func hash(into hasher: inout Hasher) {
-        hasher.combine(dx)
-        hasher.combine(dy)
     }
 }
 
