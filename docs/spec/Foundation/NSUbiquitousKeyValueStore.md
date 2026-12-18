@@ -208,3 +208,24 @@ removes them first and last, and compares only those keys.
   app would show which answers come from the missing entitlement and which from the missing account.
 - Where the content is stored on disk.
 - Concurrent use from several threads. No page calls the class thread-safe.
+
+## Probe coverage
+
+The public probes exercise the documented signatures and constants, typed storage and
+conversion, removal, synchronization, singleton and inherited initialization, snapshot
+and object copying, property-list and non-property-list inputs, key spelling and length,
+bounded quota writes, notification payload and local-change observations, and separation
+from standard defaults.
+
+The holdout samples the same behaviors with alternate values for typed storage and
+conversion, optional setters, snapshot and object copying, initialization, synchronization,
+key spelling, separation from defaults, local notifications and combined quota writes.
+
+The run-loop observations use bounded intervals below one second so that setup and
+cleanup have time to complete. Local-notification probes record sender, reason, and
+changed keys, with changed keys sorted because no ordering is specified. They do not
+record delivery thread, as the probe host decides its execution context. The initial
+dictionary observation is under the process's standing store state, since probes share
+one process and the harness does not establish a fresh installation for that individual
+probe. The independent exact-length keys necessarily omit the ordinary probe prefix
+when the prefix would change the tested length.

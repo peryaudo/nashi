@@ -1,0 +1,12 @@
+// SPDX-License-Identifier: Apache-2.0
+import Foundation
+import ProbeKit
+
+func probe_Foundation_NSUbiquitousKeyValueStore_data_boundary(_ r: Recorder) {
+    let s = NSUbiquitousKeyValueStore.default
+    let key = "nashi.kvs.data_boundary"
+    s.removeObject(forKey: key)
+    defer { s.removeObject(forKey: key) }
+    s.set(Data(), forKey: key)
+    r.record("boundary", s.data(forKey: key).map { Array($0) })
+}
