@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/prairie_foxglove_parasol",
+  "records": [
+    {
+      "key": "contained",
+      "kind": "value",
+      "value": [false, false, false, false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2fcf2090986dc03237099d4a100b3724e5681b82a6efa2eda6e931a553b24b5a"
+}

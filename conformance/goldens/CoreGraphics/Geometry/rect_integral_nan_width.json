@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_integral_nan_width",
+  "records": [
+    {
+      "key": "integral",
+      "kind": "value",
+      "value": ["4000000000000000", "4008000000000000", "7ff8000000000000", "401c000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d163813907cff7367ac135fcca478c861998e36ba5522318408d3fcdc4dfb3d4"
+}

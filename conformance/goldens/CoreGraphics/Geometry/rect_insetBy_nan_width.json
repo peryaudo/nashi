@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_insetBy_nan_width",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": ["4008000000000000", "4014000000000000", "7ff8000000000000", "4000000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "da35efdcabac3690aa441a132e3d1b7cbf3a6d87741d6b04d2119f1bc717abab"
+}

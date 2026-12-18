@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_point_contains_nan_width",
+  "records": [
+    {
+      "key": "contained",
+      "kind": "value",
+      "value": [false, false, false, false, false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2045fa5f5a1263af0c4a3e4412f68f1fa3cfcb58721473e1f3c565883ca93fd7"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_offsetBy_nan_width",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": ["4010000000000000", "0", "7ff8000000000000", "4018000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ee923d1a240254237d0fb3ddd76e906440bca2b7366044e23d4709c985cdabb1"
+}
