@@ -824,3 +824,20 @@ guard on kind, and the existing user-info setter already implements it.
 
 The target judge reported 323/323 public Progress probes passing and
 10/10 regression cases passing. No public Progress probe remains failing.
+
+### Precision across completion of many children
+
+Q3 also asks how a weighted sum behaves when the product of the
+denominators exceeds the capacity of the rational representation.
+Two public probes use a seven-unit parent with seven children, each
+assigned one pending unit, of totals 1000003 through 1000015 in odd
+increments. Each child is first advanced to its integer half-total;
+then the children finish in forward order in one probe and reverse order
+in the other. A third public probe extends the two-child denominator
+product case with totals 3037000501 and 3037000503 through completion
+of both children. Each step records the parent's fraction bit pattern,
+completed count, finished flag and localized description, including the
+initial state and each attachment. The recorded bit patterns will
+distinguish the sum representations at intermediate counts and establish
+whether the final fraction is exactly 1.0 in each order. The three probes
+await the oracle.
