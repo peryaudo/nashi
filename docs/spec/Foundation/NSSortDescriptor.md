@@ -207,7 +207,12 @@ These observations come from the public goldens for this area.
 - U14. An exposed Swift key path provides its KVC name and remains attached to the
   initialized descriptor and its copy. It is absent after reversal or keyed decoding
   (`properties_key_path`, `properties_key_path_comparator`, `copy_key_path`,
-  `reverse_key_path`, `secure_archive_key_path`).
+  `reverse_key_path`, `secure_archive_key_path`). The default initializer yields key `name`,
+  the original key path, ascending `true`, and selector `compare:`. Comparing names `a` and `b`
+  gives `.orderedAscending` (`properties_key_path`, `compare_key_path`). The comparator
+  initializer yields key `age`, the original key path, ascending `false`, and a nil selector.
+  Comparing ages 1 and 2 with the numeric comparator gives `.orderedDescending`
+  (`properties_key_path_comparator`, `compare_key_path_comparator`).
 - U15. Converting the tested Swift descriptors uses `localizedStandardCompare:` for a
   default string order and `compare:` for an integer. Direction carries over in both cases
   and the collection order matches Swift for the tested inputs

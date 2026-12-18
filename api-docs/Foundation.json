@@ -80788,7 +80788,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nssortdescriptor/init(keypath:ascending:)",
-      "area": "Foundation/NSSortDescriptor"
+      "area": "Foundation/NSSortDescriptor",
+      "compileProbe": "Foundation/NSSortDescriptor/compile_NSSortDescriptor_init_keyPath_ascending"
     },
     {
       "name": "NSSortDescriptor.init(key:ascending:comparator:)",
@@ -80822,7 +80823,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nssortdescriptor/init(keypath:ascending:comparator:)",
-      "area": "Foundation/NSSortDescriptor"
+      "area": "Foundation/NSSortDescriptor",
+      "compileProbe": "Foundation/NSSortDescriptor/compile_NSSortDescriptor_init_keyPath_ascending_comparator"
     },
     {
       "name": "NSSortDescriptor.init(coder:)",
