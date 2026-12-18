@@ -2,8 +2,7 @@
 # CoreGraphics/Geometry
 
 Spec memo for `CGPoint`, `CGSize`, `CGVector`, `CGRect` and `CGRectEdge`. Statements are own-words
-summaries of the cited page or source. No oracle run has been made for this area yet, so nothing
-below is an oracle answer. Probe inputs are suggestions; the probe author names the probes.
+summaries of the cited page or source. Oracle answers below refer to the public goldens of this area.
 
 ## Sources
 
@@ -128,7 +127,7 @@ Equality
 - [CL]: `offsetBy` standardizes; `isNull` looks for an infinite `x` or `y` only; `divided` limits
   the distance to the rectangle's extent; touching rectangles intersect in one of zero width.
 
-## Unspecified: confirm with a probe
+## Questions from the specification and oracle answers
 
 Record every component with its bits where a signed zero, a rounding or a non-finite value matters.
 
@@ -214,9 +213,67 @@ text and mirrors, JSON coding and malformed input, edge raw values, and the rect
 with ordinary, reversed, empty, null, infinite and non-finite inputs. Component bits are recorded
 as hexadecimal strings where the numerical representation matters. Text probes observe the process's standing locale, without changing shared settings. Holdout coverage for this area samples
 construction, mutation, equality, text, mirrors, coding and rectangle operations with alternate
-inputs. Oracle answers remain pending.
+inputs. Oracle answers are summarized below.
 
 The first and second oracle compile results establish that `formattedDescription` is unavailable
 in the tested geometry API imports. The existing text probes cover the available debug and
 reflective string conversions. The second oracle run confirmed the corrected initializer and
 bit-encoding probe sources.
+
+## Oracle answers used in the implementation
+
+- U1 and U2: the compile probes for stored properties, initializer overloads and Hashable
+  establish the CGFloat declarations and usable conformance.
+- U3 and U5: the five layout probes record the imported names under `__C`. Point,
+  size and vector are 16-byte values with alignment 8, rectangle is 32 bytes and edge
+  is 4 bytes with alignment 4.
+- U4: `rect_edge_raw_cases` and `rect_edge_raw_invalid` record all four cases in
+  order and successful reconstruction of 4, 5 and UInt32.max.
+- U6: `rect_constant_3` and `rect_constant_4` confirm [CL]'s sentinel components.
+- U7 and U8: `rect_classification_0` through `rect_classification_8` establish that
+  either positive-infinite origin coordinate makes a rectangle null, even with nonzero
+  size. Negative infinity and NaN do not do so. The infinite sentinel is recognized
+  from its components, but not with a reduced width or reversed sizes.
+- U9, U10 and U12: `rect_derived_1` through `rect_derived_9` show that negative extents
+  are standardized, NaN width is preserved, negative zero is preserved, and
+  negative nonzero and NaN extents alone do not make the rectangle empty. The center
+  remains finite in the large-origin case.
+- U11: `rect_integral_0` through `rect_integral_7` record outward rounding, including
+  tiny excess, very large coordinates, and preservation of the two sentinels.
+- U13: `rect_offsetBy_1` through `rect_offsetBy_5` show standardization before translation,
+  preservation of the sentinels, and an infinite translated origin. This differs from
+  the documentation's description of keeping the stored size.
+- U14: `rect_insetBy_1`, `rect_insetBy_2`, `rect_insetBy_4` through
+  `rect_insetBy_6` show zero extent surviving, negative resulting extent producing null,
+  source standardization, and the two sentinels surviving.
+- U15: `rect_union_5` through `rect_union_11` establish that the ordinary empty rectangle
+  contributes to the union, null is ignored and the other rectangle returned with its original sizes, and
+  infinite dominates.
+- U16: `rect_intersection_1`, `rect_intersection_2`, `rect_intersection_4`,
+  `rect_intersection_12` establish zero-width and corner intersections, ordinary empty
+  rectangles inside, and computation by subtracting edges.
+- U17 and U18: `rect_point_contains_0` through `rect_point_contains_4` establish the
+  half-open point bounds, reversed sizes, null, infinite and NaN width cases.
+  `rect_contains_4` through `rect_contains_13` establish containment of an inside
+  empty rectangle, of null by a non-null rectangle, of null by null, of the same
+  standardized area, and rejection of the tested NaN-width argument.
+- U19: `rect_divide_0_minXEdge` and `rect_divide_0_maxXEdge` show clamping
+  distances to the extent, zero for negative distance, and NaN propagating to the
+  cut coordinate and extents. `rect_divide_4_minXEdge` shows the same rules for infinite.
+- U20 and U21: `rect_equality_special`, `rect_hash_components` establish equal null-like
+  values, equal signed zeros, and hashing of the standardized rather than stored
+  rectangle components when the sizes are negative.
+- U22: the text probes record [OV]'s component descriptions and dump output.
+- U24: the mirror probes record [OV]'s child labels and struct display style, with
+  the imported subject names.
+- U25: the coding and coding-shapes probes record unkeyed arrays, nested arrays
+  for rectangles, extra elements ignored, and typeMismatch for keyed objects.
+  Missing elements and null give valueNotFound.
+
+## Not probed
+
+- Custom Encoder and Decoder call sequences for the four geometry types, including
+  whether CGFloat or Double is passed to a generic container.
+- Derived values and operations on a null-like rectangle with only one infinite
+  origin component and nonzero size.
+- Division using an unrecognized CGRectEdge raw value.
