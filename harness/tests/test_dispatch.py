@@ -552,9 +552,10 @@ class ConsoleNameTests(unittest.TestCase):
 
 class CommitFormTest(unittest.TestCase):
     def test_worker_definitions_state_the_accepted_commit_form(self):
-        guidance = ("The one accepted form is `git commit -m <message> -- <each file written out>`. "
-                    "The hook refuses a wildcard, a directory, or a commit of the index alone after "
-                    "`git add`: workers commit only literal files by explicit path after `--`.")
+        guidance = ("Use `git commit -m <message> -- <each file written out>` for every commit. "
+                    "The refusal says “workers commit only literal files by explicit path after `--`.” "
+                    "Wildcards and directory paths are refused, as is committing staged changes "
+                    "without paths after `git add`.")
         for role in ("probe-author", "implementer", "spec-author"):
             with self.subTest(role=role):
                 definition = Path(ROOT, ".claude", "agents", f"nashi-{role}.md")
