@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Progress/constant_decompressingAfterDownloading",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": "NSProgressFileOperationKindDecompressingAfterDownloading"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6ff29c5b8eb018d39d9254d51eb3e06f8ea1a353d7913e3434b091f539f1e629"
+}

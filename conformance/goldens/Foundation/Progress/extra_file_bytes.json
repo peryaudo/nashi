@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/Progress/extra_file_bytes",
+  "records": [
+    {
+      "key": "locale_0",
+      "kind": "value",
+      "value": "en_US_POSIX"
+    },
+    {
+      "key": "languages_1",
+      "kind": "value",
+      "value": ["en"]
+    },
+    {
+      "key": "text_2",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "text_3",
+      "kind": "value",
+      "value": "1 byte of 2 bytes"
+    },
+    {
+      "key": "text_4",
+      "kind": "value",
+      "value": "999 bytes of 2 KB"
+    },
+    {
+      "key": "text_5",
+      "kind": "value",
+      "value": "1 KB of 2 KB"
+    },
+    {
+      "key": "text_6",
+      "kind": "value",
+      "value": "123 KB of 246 KB"
+    },
+    {
+      "key": "text_7",
+      "kind": "value",
+      "value": "789.1 MB of 1.58 GB"
+    },
+    {
+      "key": "text_8",
+      "kind": "value",
+      "value": "103.92 GB of 207.84 GB"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "96d83c5b442cf6bd482b1151827d0ca84e45f0fb2dd21eaab429d590dae77548"
+}

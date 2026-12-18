@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Progress/handler_cancel_late",
+  "records": [
+    {
+      "key": "deliveredAtReturn",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "received",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameCaller",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "flags",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "handlerPresent",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3244ac4d59f688dc8958cd66432bdcf65a0ed323c493f5c33239fbcab0dbd64d"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Progress/compile_async_parent",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "59c51a8d5858e06cf71b74f5bf4a16bfb5f55fe0cf158bbd31a7ea1bc184da45"
+}

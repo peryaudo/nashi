@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Progress/kvc_localizedDescription",
+  "records": [
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "__NSCFString"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "Copying 3 files…"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6cda9964699659f2f401aaca4f6f644eb84798a8b90a374d3c5921b727905d65"
+}

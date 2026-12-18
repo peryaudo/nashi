@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Progress/compile_ProgressKind_Hashable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6ecb396e26f65b3327b81d7aeb645da0752f928d853fad9c88eb114f51afff95"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Progress/discarded_ancestor_still_usable",
+  "records": [
+    {
+      "key": "retained",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fraction",
+      "kind": "value",
+      "value": 0.6
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bd928c45ef6eb7e35e43deaba6e1573dcf1f35ebb62c4f856e79b55933026a78"
+}

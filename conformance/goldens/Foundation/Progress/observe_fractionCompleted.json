@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Progress/observe_fractionCompleted",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["Optional(0.0)|nil|true", "Optional(0.0)|Optional(0.5)|false", "Optional(0.5)|nil|true", "Optional(0.5)|Optional(1.0)|false"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5de833e1498d6fa1f23ef825e4b528709d4db478b0bdcbc0c93768bf9a9383b6"
+}

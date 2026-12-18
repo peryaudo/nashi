@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Progress/compile_ProgressUserInfoKey_rawValue",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cb283d58bb3754ed67a0e5e106b68007d9423625d96c86ac08c33438a08dc9e6"
+}

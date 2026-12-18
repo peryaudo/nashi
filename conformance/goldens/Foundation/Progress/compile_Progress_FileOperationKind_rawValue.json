@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Progress/compile_Progress_FileOperationKind_rawValue",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cea20d4ec9e6777f609545e976c5fc025cb70b73c0da38a9e58c4b69a7dcf48c"
+}

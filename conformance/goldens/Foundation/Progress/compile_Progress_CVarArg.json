@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Progress/compile_Progress_CVarArg",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "49285fcf2cdcb5774b7fcea109c8b476f88ddb6994e4a37a241a647853d4c1dc"
+}

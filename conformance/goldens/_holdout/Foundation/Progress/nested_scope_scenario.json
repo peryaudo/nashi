@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Progress/nested_scope_scenario",
+  "records": [
+    {
+      "key": "inside",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "result",
+      "kind": "value",
+      "value": 17
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "completed",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "fraction",
+      "kind": "value",
+      "value": 0.179487
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "843553a75e5d7a5e64b59815ecb91e6a2038a88c6906a8e5c2a3f4e723b04d92"
+}

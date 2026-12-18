@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Progress/reporting_conformance",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fraction",
+      "kind": "value",
+      "value": 0.4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "59693890efc27dab35d2ddbbeb30dbed47968bfe6a22c9bdc0c589a71ae80782"
+}

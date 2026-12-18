@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Progress/stage_reverts_after_completion",
+  "records": [
+    {
+      "key": "fraction_0",
+      "kind": "value",
+      "value": 0.5
+    },
+    {
+      "key": "completed_1",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "fraction_2",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "completed_3",
+      "kind": "value",
+      "value": 6
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "046ac8959ba36331ad6766a656423b90549a50df26dceebb60da43a1b356f59c"
+}

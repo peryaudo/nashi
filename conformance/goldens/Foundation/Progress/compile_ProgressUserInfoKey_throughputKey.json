@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Progress/compile_ProgressUserInfoKey_throughputKey",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4d9db01e12c089f3451d77220b083ca6187c5cd63966c9c474a3865fcf8d70d0"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Progress/child_state_propagation",
+  "records": [
+    {
+      "key": "paused",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "resumed",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "childCancelled",
+      "kind": "value",
+      "value": [false, true, true]
+    },
+    {
+      "key": "allCancelled",
+      "kind": "value",
+      "value": [true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fdefaf0beb294dfc1017548fe558ef9021a5a0e03417c38ce04eb49ce4ee7a8c"
+}

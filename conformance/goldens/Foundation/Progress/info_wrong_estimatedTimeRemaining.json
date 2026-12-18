@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Progress/info_wrong_estimatedTimeRemaining",
+  "records": [
+    {
+      "key": "property",
+      "kind": "value",
+      "value": 0.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "70427d1b17823ca14335d4df0f59817c068792977f25900a0b9dc18e0356d078"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Progress/parent_observe_fractionCompleted",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["Optional(0.0)|nil|true", "Optional(0.0)|Optional(0.2)|false", "first return", "Optional(0.2)|nil|true", "Optional(0.2)|Optional(0.4)|false", "second return"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3c1d990ae91c0ab0189ca9c2ba90609aff95d080850b5d2719d1e49c7855e36a"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Progress/compile_Progress_fileTotalCount",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ab12d8cac25affc5313993d2bb1c191778867bc2349409a425a8f2ba2ecbbd03"
+}

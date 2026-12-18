@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Progress/bad_self_child",
+  "records": [
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e3593ace491f87fe918e24b104efe9d24f59667bb0aaf7c2292c7b92b87b7513"
+}

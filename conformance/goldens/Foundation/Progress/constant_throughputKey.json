@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Progress/constant_throughputKey",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": "NSProgressThroughputKey"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a3d5a2fd063b294db3e8481cd07e7094e21f99f9134f33d5fb6625212727fa7e"
+}

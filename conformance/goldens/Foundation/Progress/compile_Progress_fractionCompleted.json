@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Progress/compile_Progress_fractionCompleted",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8071bb3c64fa07bbc0370e6fcdfb6e95d0c3b3507dca3aeb406af1332d444f98"
+}

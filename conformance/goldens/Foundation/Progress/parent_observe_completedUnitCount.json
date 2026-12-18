@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Progress/parent_observe_completedUnitCount",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["first return", "Optional(0)|nil|true", "Optional(0)|Optional(4)|false", "second return"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2d88ce5282d4e1b84233109db141e4c7f5849d33d1f8519deb48f82f7a26134d"
+}

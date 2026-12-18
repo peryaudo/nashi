@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Progress/released_parent",
+  "records": [
+    {
+      "key": "retained",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fraction",
+      "kind": "value",
+      "value": 0.5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e3a51aa16bf297645f9d25b7b6cb0e786a9454063f2985e013e8c9d30884074c"
+}

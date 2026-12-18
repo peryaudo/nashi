@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Progress/implicit_two_children",
+  "records": [
+    {
+      "key": "secondFraction",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "secondCompleted",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "bothFraction",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "bothCompleted",
+      "kind": "value",
+      "value": 100
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "44d9cc022ac7e159873c55676ae84866fbabf3de392b46a438d3333e9cf510c4"
+}

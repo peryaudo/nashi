@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Progress/add_finished",
+  "records": [
+    {
+      "key": "fraction",
+      "kind": "value",
+      "value": 0.4
+    },
+    {
+      "key": "completed",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "finishedFraction",
+      "kind": "value",
+      "value": 0.4
+    },
+    {
+      "key": "finishedCompleted",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5bb75d97d8cf0c8daecfad0d00556a98f19a47170307afed93a07f8e3be5daa4"
+}

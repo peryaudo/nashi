@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Progress/compile_ProgressUserInfoKey_estimatedTimeRemainingKey",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "912c55bf5c4e8a1403e3d5853fb079d66ad32114d1ca1f04f187afe1b069e900"
+}

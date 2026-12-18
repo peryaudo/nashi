@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Progress/constant_estimatedTimeRemainingKey",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": "NSProgressEstimatedTimeRemainingKey"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fa84d9c2a17dc5c1799d1d8513d837d7736fab1b01102a3719b15296c6cf1a1d"
+}

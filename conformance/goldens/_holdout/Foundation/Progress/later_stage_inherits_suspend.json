@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Progress/later_stage_inherits_suspend",
+  "records": [
+    {
+      "key": "child",
+      "kind": "value",
+      "value": [false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "74a5638f2fe24b52c2c3924b8a0832af9051b931601c418d8b5cc6d1e18b8bf5"
+}

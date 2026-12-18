@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Progress/zero_weight_stage",
+  "records": [
+    {
+      "key": "fraction",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "completed",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "finishedFraction",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "finishedCompleted",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2c471c6773b8dfc1cb6085fb4ef7f5cc711f4b52d38c0cc23bf5c6e1b86ce1cb"
+}

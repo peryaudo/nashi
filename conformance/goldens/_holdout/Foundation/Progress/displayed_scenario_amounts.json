@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Progress/displayed_scenario_amounts",
+  "records": [
+    {
+      "key": "locale_0",
+      "kind": "value",
+      "value": "en_US_POSIX"
+    },
+    {
+      "key": "languages_1",
+      "kind": "value",
+      "value": ["en"]
+    },
+    {
+      "key": "text_2",
+      "kind": "value",
+      "value": ["28% completed", "2 of 7"]
+    },
+    {
+      "key": "text_3",
+      "kind": "value",
+      "value": ["80% completed", "4 of 5"]
+    },
+    {
+      "key": "text_4",
+      "kind": "value",
+      "value": ["50% completed", "101 of 200"]
+    },
+    {
+      "key": "text_5",
+      "kind": "value",
+      "value": ["1% completed", "12 of 1,000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0af3705ba498fa9fb22e59f600963ee1a23fff6c537fa9b9d886e14f0906c789"
+}

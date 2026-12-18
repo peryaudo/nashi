@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Progress/dictionary_previous_version",
+  "records": [
+    {
+      "key": "old",
+      "kind": "value",
+      "value": "original"
+    },
+    {
+      "key": "current",
+      "kind": "value",
+      "value": "xy"
+    },
+    {
+      "key": "removed",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "598be36f6f02048a23ff521ee7cdc9337b735c298911eb87b5c507b4db973ae6"
+}

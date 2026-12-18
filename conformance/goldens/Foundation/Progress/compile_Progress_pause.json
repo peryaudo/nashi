@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Progress/compile_Progress_pause",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dbdbe26819c030b85df099f84e65f85be762b6b2b623115a17c5ee3e23f64b44"
+}

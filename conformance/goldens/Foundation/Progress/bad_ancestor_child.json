@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Progress/bad_ancestor_child",
+  "records": [
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9f962f43fe2feaf7f58aed0ff35d3036391c85727f30763ce8b0ab0d1ecfa839"
+}

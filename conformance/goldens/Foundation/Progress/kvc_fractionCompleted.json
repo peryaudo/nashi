@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Progress/kvc_fractionCompleted",
+  "records": [
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "__NSCFNumber"
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": "0.2"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b2e9c734a1982fdb6be566771cbfcc0903db145fc12a23ecc7aa9aa959576983"
+}

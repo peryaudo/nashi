@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Progress/constant_fileURLKey",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": "NSProgressFileURLKey"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1763199fe9f4c1cf2cc3c020e76a7b8abd2468edb1daedfdf2ba99233748838d"
+}

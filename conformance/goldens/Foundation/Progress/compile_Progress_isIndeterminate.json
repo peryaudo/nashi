@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Progress/compile_Progress_isIndeterminate",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "47ca08e9d388f719108400c1ae0507cd193cd4104d6b13af64451ebfe0025c18"
+}

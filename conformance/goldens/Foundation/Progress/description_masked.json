@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Progress/description_masked",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "<NSProgress: <address>> : Parent: <address> (portion: 0) / Fraction completed: 0.1600 / Completed: 0 of 10  \n  <NSProgress: <address>> : Parent: <address> (portion: 4) / Fraction completed: 0.4000 / Completed: 2 of 5  "
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "81dc4d12fd3e83388b3c6c98c25e78a3bd23922fd2375e4ae327e2822891fa58"
+}

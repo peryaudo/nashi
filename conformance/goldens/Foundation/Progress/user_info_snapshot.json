@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Progress/user_info_snapshot",
+  "records": [
+    {
+      "key": "old",
+      "kind": "value",
+      "value": "first"
+    },
+    {
+      "key": "current",
+      "kind": "value",
+      "value": "ab"
+    },
+    {
+      "key": "removed",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "07c0eda281d1744f2c559f47bc6604e641a52dbdab1d67b3522d74de0d3a799c"
+}

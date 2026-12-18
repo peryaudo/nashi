@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Progress/compile_Progress_FileOperationKind_Sendable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2f5df51d2c8dbb7ac0b217f7c12f8dad00f64d9f08bf303d50eedf0f3039a707"
+}

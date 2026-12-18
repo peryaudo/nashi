@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Progress/observed_budget_steps",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["first return", "Optional(0)|nil|true", "Optional(0)|Optional(6)|false", "second return"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5cfcd79252411e2952b5798aa80a0606d2b80a0aa61a5b8a1794334b4a651899"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Progress/discrete_constructor",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "parent",
+      "kind": "value",
+      "value": 0.35
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7649cb19a3e1009a664c8f3e22df6a7f5b53cdcde0f0396a9a9a420d30865cc8"
+}

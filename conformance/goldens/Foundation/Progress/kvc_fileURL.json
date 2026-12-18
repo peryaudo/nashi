@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Progress/kvc_fileURL",
+  "records": [
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "NSURL"
+    },
+    {
+      "key": "url",
+      "kind": "value",
+      "value": "file:///example/a.txt"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f6994c8de27b24a51ef322e1ece2b45c2432cb0821337ab5cc12747c37f12d00"
+}

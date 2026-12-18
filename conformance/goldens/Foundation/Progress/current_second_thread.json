@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Progress/current_second_thread",
+  "records": [
+    {
+      "key": "received",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "otherEmpty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "own",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9ffd3d597992a8b69d1c3dfe17192d08c6c02f76dccfc8923c8149bad4e4f0ad"
+}

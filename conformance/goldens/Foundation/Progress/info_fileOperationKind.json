@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Progress/info_fileOperationKind",
+  "records": [
+    {
+      "key": "setter",
+      "kind": "value",
+      "value": "NSProgressFileOperationKindCopying"
+    },
+    {
+      "key": "entryValue",
+      "kind": "value",
+      "value": "NSProgressFileOperationKindCopying"
+    },
+    {
+      "key": "entryType",
+      "kind": "value",
+      "value": "__NSCFConstantString"
+    },
+    {
+      "key": "dictSetter",
+      "kind": "value",
+      "value": "NSProgressFileOperationKindReceiving"
+    },
+    {
+      "key": "removed",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "entryRemoved",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c712efe3af6cf6baf83a0777908998a8b30b77f5321d20182dbe2973135cc0e8"
+}

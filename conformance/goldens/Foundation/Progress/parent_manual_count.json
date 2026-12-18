@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Progress/parent_manual_count",
+  "records": [
+    {
+      "key": "fraction",
+      "kind": "value",
+      "value": 0.38
+    },
+    {
+      "key": "completed",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5a5c0f8cf287a45aa19b326d416fff478cac494c08390bef72b189588b65af86"
+}

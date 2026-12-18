@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Progress/tree_large_ratio",
+  "records": [
+    {
+      "key": "fraction_0",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "completed_1",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "fraction_2",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "completed_3",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "fraction_4",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "completed_5",
+      "kind": "value",
+      "value": 9223372036854775806
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "efdc809ffc4bb032f33a3daeab7077df0694462d7317c3589e0ec55ba3ba2dc4"
+}

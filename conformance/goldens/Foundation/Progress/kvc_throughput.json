@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Progress/kvc_throughput",
+  "records": [
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "__NSCFNumber"
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": "2000"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cb3d854055663d8b27ca0f547d9ca8afe2df079114798d4a8f9585087245b3a2"
+}

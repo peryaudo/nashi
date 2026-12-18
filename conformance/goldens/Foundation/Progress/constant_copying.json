@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Progress/constant_copying",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": "NSProgressFileOperationKindCopying"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6681e2f55d651b7e85a107745a4abc7d2f3457a268d9668e33905c8fbfd175ae"
+}

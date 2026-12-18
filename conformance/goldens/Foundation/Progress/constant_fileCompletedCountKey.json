@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Progress/constant_fileCompletedCountKey",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": "NSProgressFileCompletedCountKey"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a106822073b9427c45d6c521bb09aafc5bb3e0c1405d67f3a8abb27b7f84a13d"
+}

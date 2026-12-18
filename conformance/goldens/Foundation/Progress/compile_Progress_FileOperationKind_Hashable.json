@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Progress/compile_Progress_FileOperationKind_Hashable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a4a859d2428d3077acbf1c21889cdba0461a8e1d48469565db33a9d532e79dd2"
+}

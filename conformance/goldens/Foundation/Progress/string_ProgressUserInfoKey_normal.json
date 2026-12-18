@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Progress/string_ProgressUserInfoKey_normal",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": "custom"
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dictionary",
+      "kind": "value",
+      "value": 5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1c0305bebf36682bc9e82920d6234a4e7f3e6378bd316b6de86cdef9be67d3ab"
+}

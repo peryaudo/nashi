@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Progress/stage_resize_midway",
+  "records": [
+    {
+      "key": "fraction",
+      "kind": "value",
+      "value": 0.041667
+    },
+    {
+      "key": "completed",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2eb5726fec1c574f16c54a59ba6bc78ff48588ae991b82abfba45dee302d5857"
+}

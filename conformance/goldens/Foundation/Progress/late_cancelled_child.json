@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Progress/late_cancelled_child",
+  "records": [
+    {
+      "key": "child",
+      "kind": "value",
+      "value": [true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e4ba66f5917b7e1b4abf8c438c7cb5357b137cf1e37764e2c5f91f9c255656a6"
+}

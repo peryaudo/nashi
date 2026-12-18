@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Progress/compile_Progress_init_totalUnitCount_parent_pendingUnitCount",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "13e63470efafb6cf0043a078e7bc1403a8baa1800944a196e44eb83129ba1a08"
+}

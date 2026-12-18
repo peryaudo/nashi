@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Progress/constant_file",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": "NSProgressKindFile"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8799044ef514365a3b58c224cac5b73c3d8838d7daf782be5a4e61f9fcf779e7"
+}

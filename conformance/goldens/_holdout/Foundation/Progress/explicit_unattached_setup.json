@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Progress/explicit_unattached_setup",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "parent",
+      "kind": "value",
+      "value": 0.3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7f11917409e890077e50ec90de13a7a8a16d2ec9835e31b18b31574e77baa95b"
+}

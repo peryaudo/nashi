@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Progress/add_excess_pending",
+  "records": [
+    {
+      "key": "fraction",
+      "kind": "value",
+      "value": 0.6
+    },
+    {
+      "key": "completed",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "finishedFraction",
+      "kind": "value",
+      "value": 2.0
+    },
+    {
+      "key": "finishedCompleted",
+      "kind": "value",
+      "value": 20
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "59bb7ccb0bc83150093d4adcfb26598453beb1bde8a1a64e2917d8672d0ae9c9"
+}

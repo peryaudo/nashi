@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Progress/kvc_fileCompletedCount",
+  "records": [
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "__NSCFNumber"
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": "1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e9ae6ffa93f0afdf90fd5a485656421e456d9a771a6768596b2484dd0636b5ba"
+}

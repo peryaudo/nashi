@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Progress/compile_Progress_NSObjectProtocol",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bf0d526bf01796d409344c9bf47088b657fe8dc6a5ce0df7174b74b94d6bf063"
+}

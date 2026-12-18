@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Progress/family_signal_branch",
+  "records": [
+    {
+      "key": "paused",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "resumed",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "childCancelled",
+      "kind": "value",
+      "value": [false, true, true]
+    },
+    {
+      "key": "allCancelled",
+      "kind": "value",
+      "value": [true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "73de2634026dc24a5098e17152fee7212ff328c0965dc8a0bbbce6719e8dc698"
+}

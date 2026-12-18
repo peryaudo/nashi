@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Progress/extra_file_rates",
+  "records": [
+    {
+      "key": "locale_0",
+      "kind": "value",
+      "value": "en_US_POSIX"
+    },
+    {
+      "key": "languages_1",
+      "kind": "value",
+      "value": ["en"]
+    },
+    {
+      "key": "text_2",
+      "kind": "value",
+      "value": "20 bytes of 100 bytes"
+    },
+    {
+      "key": "text_3",
+      "kind": "value",
+      "value": "20 bytes of 100 bytes"
+    },
+    {
+      "key": "text_4",
+      "kind": "value",
+      "value": "20 bytes of 100 bytes"
+    },
+    {
+      "key": "text_5",
+      "kind": "value",
+      "value": "20 bytes of 100 bytes"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1acd4cbce0cc200fb96dcadb378c52858ce280b5b7174b2043a962247ca2a1f0"
+}

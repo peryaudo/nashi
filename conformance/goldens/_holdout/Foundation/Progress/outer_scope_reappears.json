@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Progress/outer_scope_reappears",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "outer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "inner",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "restored",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "counts",
+      "kind": "value",
+      "value": [4, 6]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a77aacf9439a79ed0a78ebb5f5617bac1bfdcb5e3fc24d6cb415f85f9aa0051c"
+}

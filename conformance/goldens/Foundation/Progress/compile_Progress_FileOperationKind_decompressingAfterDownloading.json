@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Progress/compile_Progress_FileOperationKind_decompressingAfterDownloading",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4764c3a50211f4663037a50648fd35778dd23a9adef1e2118950184549c7b86f"
+}

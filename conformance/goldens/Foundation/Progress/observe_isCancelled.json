@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Progress/observe_isCancelled",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["Optional(false)|nil|true", "Optional(false)|Optional(true)|false"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dff309fb91db025d9324ad6982eedd9063251da9816e4d777ac5e43487e70564"
+}

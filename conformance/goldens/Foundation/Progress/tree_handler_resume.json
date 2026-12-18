@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Progress/tree_handler_resume",
+  "records": [
+    {
+      "key": "parent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "child",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "grandchild",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dc858791883ed610d817c7f060f04ffea70036c8563c3d17089cb6ee6e71e0c3"
+}

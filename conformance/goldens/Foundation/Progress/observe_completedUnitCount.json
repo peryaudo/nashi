@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Progress/observe_completedUnitCount",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["Optional(0)|nil|true", "Optional(0)|Optional(5)|false", "Optional(5)|nil|true", "Optional(5)|Optional(10)|false"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1467568779924239b2b4d7cbb57be213ab9067a5ea4909b3b41a6d32941c1053"
+}

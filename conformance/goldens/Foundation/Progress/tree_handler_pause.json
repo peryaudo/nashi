@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Progress/tree_handler_pause",
+  "records": [
+    {
+      "key": "parent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "child",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "grandchild",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "936ea37fefee337d41c4786f230de5e3d6d6cecb9e27fbc7243300e37e989694"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Progress/designated_current_constructor",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "parent",
+      "kind": "value",
+      "value": 0.175
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f3c07f95bd37643c08366fe4a8439d7d7e9cb565a787caa12dbd928013999e96"
+}

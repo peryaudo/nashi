@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Progress/initial_empty_allocation",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "parent",
+      "kind": "value",
+      "value": 0.3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "66afed8c6024a5e27d93ea452d9ba9e0a16d18a994bd3ada5905d22d5a03f393"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Progress/compile_Progress_UnpublishingHandler",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1ef359a4f13f306da5c84b12b72bf8388e1f11fbd709ffd8c0c86da4b22e039e"
+}

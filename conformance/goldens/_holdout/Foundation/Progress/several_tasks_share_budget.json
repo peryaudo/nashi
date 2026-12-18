@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Progress/several_tasks_share_budget",
+  "records": [
+    {
+      "key": "secondFraction",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "secondCompleted",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "bothFraction",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "bothCompleted",
+      "kind": "value",
+      "value": 80
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a8135adf22d41504e6ed4c6136c353430973e24143695a80b0b2dbd02ee297b9"
+}

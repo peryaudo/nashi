@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Progress/reported_scenario_identity",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fraction",
+      "kind": "value",
+      "value": 0.428571
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5eb24b8b0e28de221c22dae35b56038d832b05cf707d59980232d44c6b1f2447"
+}

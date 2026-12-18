@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Progress/resume_unpaused",
+  "records": [
+    {
+      "key": "handler",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "paused",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c9864ce16ba494aa39e45c7b9255fced91bd78d2cea16eae260d621c8e22447c"
+}

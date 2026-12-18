@@ -1,0 +1,488 @@
+{
+  "probe": "Foundation/Progress/count_grid",
+  "records": [
+    {
+      "key": "counts_0",
+      "kind": "value",
+      "value": [-1, -1]
+    },
+    {
+      "key": "fraction_1",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "flags_2",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "counts_3",
+      "kind": "value",
+      "value": [-1, -1]
+    },
+    {
+      "key": "fraction_4",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "flags_5",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "counts_6",
+      "kind": "value",
+      "value": [-1, 0]
+    },
+    {
+      "key": "fraction_7",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "flags_8",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "counts_9",
+      "kind": "value",
+      "value": [-1, 0]
+    },
+    {
+      "key": "fraction_10",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "flags_11",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "counts_12",
+      "kind": "value",
+      "value": [-1, 1]
+    },
+    {
+      "key": "fraction_13",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "flags_14",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "counts_15",
+      "kind": "value",
+      "value": [-1, 1]
+    },
+    {
+      "key": "fraction_16",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "flags_17",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "counts_18",
+      "kind": "value",
+      "value": [-1, 2]
+    },
+    {
+      "key": "fraction_19",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "flags_20",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "counts_21",
+      "kind": "value",
+      "value": [-1, 2]
+    },
+    {
+      "key": "fraction_22",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "flags_23",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "counts_24",
+      "kind": "value",
+      "value": [0, -1]
+    },
+    {
+      "key": "fraction_25",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "flags_26",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "counts_27",
+      "kind": "value",
+      "value": [0, -1]
+    },
+    {
+      "key": "fraction_28",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "flags_29",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "counts_30",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "fraction_31",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "flags_32",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "counts_33",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "fraction_34",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "flags_35",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "counts_36",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "fraction_37",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "flags_38",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "counts_39",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "fraction_40",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "flags_41",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "counts_42",
+      "kind": "value",
+      "value": [0, 2]
+    },
+    {
+      "key": "fraction_43",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "flags_44",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "counts_45",
+      "kind": "value",
+      "value": [0, 2]
+    },
+    {
+      "key": "fraction_46",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "flags_47",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "counts_48",
+      "kind": "value",
+      "value": [1, -1]
+    },
+    {
+      "key": "fraction_49",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "flags_50",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "counts_51",
+      "kind": "value",
+      "value": [1, -1]
+    },
+    {
+      "key": "fraction_52",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "flags_53",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "counts_54",
+      "kind": "value",
+      "value": [1, 0]
+    },
+    {
+      "key": "fraction_55",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "flags_56",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "counts_57",
+      "kind": "value",
+      "value": [1, 0]
+    },
+    {
+      "key": "fraction_58",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "flags_59",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "counts_60",
+      "kind": "value",
+      "value": [1, 1]
+    },
+    {
+      "key": "fraction_61",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "flags_62",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "counts_63",
+      "kind": "value",
+      "value": [1, 1]
+    },
+    {
+      "key": "fraction_64",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "flags_65",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "counts_66",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "fraction_67",
+      "kind": "value",
+      "value": 2.0
+    },
+    {
+      "key": "flags_68",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "counts_69",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "fraction_70",
+      "kind": "value",
+      "value": 2.0
+    },
+    {
+      "key": "flags_71",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "counts_72",
+      "kind": "value",
+      "value": [2, -1]
+    },
+    {
+      "key": "fraction_73",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "flags_74",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "counts_75",
+      "kind": "value",
+      "value": [2, -1]
+    },
+    {
+      "key": "fraction_76",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "flags_77",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "counts_78",
+      "kind": "value",
+      "value": [2, 0]
+    },
+    {
+      "key": "fraction_79",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "flags_80",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "counts_81",
+      "kind": "value",
+      "value": [2, 0]
+    },
+    {
+      "key": "fraction_82",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "flags_83",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "counts_84",
+      "kind": "value",
+      "value": [2, 1]
+    },
+    {
+      "key": "fraction_85",
+      "kind": "value",
+      "value": 0.5
+    },
+    {
+      "key": "flags_86",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "counts_87",
+      "kind": "value",
+      "value": [2, 1]
+    },
+    {
+      "key": "fraction_88",
+      "kind": "value",
+      "value": 0.5
+    },
+    {
+      "key": "flags_89",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "counts_90",
+      "kind": "value",
+      "value": [2, 2]
+    },
+    {
+      "key": "fraction_91",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "flags_92",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "counts_93",
+      "kind": "value",
+      "value": [2, 2]
+    },
+    {
+      "key": "fraction_94",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "flags_95",
+      "kind": "value",
+      "value": [false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7fbe6b3d6b4ee6a68d7cccc931c5023569dfc4959949f2aca1d602f87b9428f2"
+}

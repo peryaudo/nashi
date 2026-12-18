@@ -1,0 +1,128 @@
+{
+  "probe": "Foundation/Progress/large_ratios",
+  "records": [
+    {
+      "key": "counts_0",
+      "kind": "value",
+      "value": [2, 3]
+    },
+    {
+      "key": "fraction_1",
+      "kind": "value",
+      "value": 1.5
+    },
+    {
+      "key": "flags_2",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "counts_3",
+      "kind": "value",
+      "value": [2, 3]
+    },
+    {
+      "key": "fraction_4",
+      "kind": "value",
+      "value": 1.5
+    },
+    {
+      "key": "flags_5",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "counts_6",
+      "kind": "value",
+      "value": [3, 1]
+    },
+    {
+      "key": "fraction_7",
+      "kind": "value",
+      "value": 0.333333
+    },
+    {
+      "key": "flags_8",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "counts_9",
+      "kind": "value",
+      "value": [3, 1]
+    },
+    {
+      "key": "fraction_10",
+      "kind": "value",
+      "value": 0.333333
+    },
+    {
+      "key": "flags_11",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "counts_12",
+      "kind": "value",
+      "value": [9223372036854775807, 9223372036854775807]
+    },
+    {
+      "key": "fraction_13",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "flags_14",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "counts_15",
+      "kind": "value",
+      "value": [9223372036854775807, 9223372036854775807]
+    },
+    {
+      "key": "fraction_16",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "flags_17",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "counts_18",
+      "kind": "value",
+      "value": [9223372036854775807, 9223372036854775806]
+    },
+    {
+      "key": "fraction_19",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "flags_20",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "counts_21",
+      "kind": "value",
+      "value": [9223372036854775807, 9223372036854775806]
+    },
+    {
+      "key": "fraction_22",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "flags_23",
+      "kind": "value",
+      "value": [false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "389c3209f97a2367cab7283f325677c840875d043484074532e6aff353431bde"
+}

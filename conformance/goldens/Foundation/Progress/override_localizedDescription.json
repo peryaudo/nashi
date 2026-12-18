@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Progress/override_localizedDescription",
+  "records": [
+    {
+      "key": "locale",
+      "kind": "value",
+      "value": "en_US_POSIX"
+    },
+    {
+      "key": "languages",
+      "kind": "value",
+      "value": ["en"]
+    },
+    {
+      "key": "overridden",
+      "kind": "value",
+      "value": ["custom", "5 of 10"]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "reset",
+      "kind": "value",
+      "value": "50% completed"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ae79e901b86082f33b23532126522f74320c41618cbebeea32332daf0243fda5"
+}

@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Progress/tree_fraction",
+  "records": [
+    {
+      "key": "fraction_0",
+      "kind": "value",
+      "value": 0.233333
+    },
+    {
+      "key": "completed_1",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "fraction_2",
+      "kind": "value",
+      "value": 0.466667
+    },
+    {
+      "key": "completed_3",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "fraction_4",
+      "kind": "value",
+      "value": 0.7
+    },
+    {
+      "key": "completed_5",
+      "kind": "value",
+      "value": 7
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "efdfeb479c8561f4dbbb0dadf15c55a9938830db5b5e0f8984835c8446a0bb32"
+}

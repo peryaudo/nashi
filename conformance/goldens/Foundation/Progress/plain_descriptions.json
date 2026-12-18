@@ -1,0 +1,98 @@
+{
+  "probe": "Foundation/Progress/plain_descriptions",
+  "records": [
+    {
+      "key": "locale_0",
+      "kind": "value",
+      "value": "en_US_POSIX"
+    },
+    {
+      "key": "languages_1",
+      "kind": "value",
+      "value": ["en"]
+    },
+    {
+      "key": "text_2",
+      "kind": "value",
+      "value": ["", ""]
+    },
+    {
+      "key": "text_3",
+      "kind": "value",
+      "value": ["0% completed", "0 of 10"]
+    },
+    {
+      "key": "text_4",
+      "kind": "value",
+      "value": ["10% completed", "1 of 10"]
+    },
+    {
+      "key": "text_5",
+      "kind": "value",
+      "value": ["30% completed", "3 of 10"]
+    },
+    {
+      "key": "text_6",
+      "kind": "value",
+      "value": ["100% completed", "10 of 10"]
+    },
+    {
+      "key": "text_7",
+      "kind": "value",
+      "value": ["100% completed", "1 of 1"]
+    },
+    {
+      "key": "text_8",
+      "kind": "value",
+      "value": ["", ""]
+    },
+    {
+      "key": "text_9",
+      "kind": "value",
+      "value": ["", ""]
+    },
+    {
+      "key": "text_10",
+      "kind": "value",
+      "value": ["33% completed", "1 of 3"]
+    },
+    {
+      "key": "text_11",
+      "kind": "value",
+      "value": ["66% completed", "2 of 3"]
+    },
+    {
+      "key": "text_12",
+      "kind": "value",
+      "value": ["99% completed", "999 of 1,000"]
+    },
+    {
+      "key": "text_13",
+      "kind": "value",
+      "value": ["120% completed", "12 of 10"]
+    },
+    {
+      "key": "text_14",
+      "kind": "value",
+      "value": ["9% completed", "1,234,567 of 12,345,678"]
+    },
+    {
+      "key": "text_15",
+      "kind": "value",
+      "value": ["0% completed", "1 of 200"]
+    },
+    {
+      "key": "text_16",
+      "kind": "value",
+      "value": ["0% completed", "1 of 1,000"]
+    },
+    {
+      "key": "text_17",
+      "kind": "value",
+      "value": ["99% completed", "995 of 1,000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3d2d60c30aa5cb336d133486198a5aafc4c80bb106db491900562ce43af0f490"
+}

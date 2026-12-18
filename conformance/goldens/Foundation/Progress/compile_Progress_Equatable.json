@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Progress/compile_Progress_Equatable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7f6e359860dfd08a0283ff4b945404a6f3c194dd909a1e3623d318c6359185e5"
+}

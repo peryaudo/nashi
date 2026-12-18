@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Progress/info_wrong_fileOperationKind",
+  "records": [
+    {
+      "key": "property",
+      "kind": "value",
+      "value": "wrong"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1f4a7952c8af1ffc8c15a7bfa9a3c55f3e8f1663a36bc62cd377dfaa76f6558c"
+}

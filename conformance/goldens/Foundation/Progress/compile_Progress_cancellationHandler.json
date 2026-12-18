@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Progress/compile_Progress_cancellationHandler",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "36a804302aba189cc9b35032d14a158c8502621f73fe989fe9facddbfbefb771"
+}

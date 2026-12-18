@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Progress/already_started_stage",
+  "records": [
+    {
+      "key": "fraction",
+      "kind": "value",
+      "value": 0.243056
+    },
+    {
+      "key": "completed",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "finishedFraction",
+      "kind": "value",
+      "value": 0.583333
+    },
+    {
+      "key": "finishedCompleted",
+      "kind": "value",
+      "value": 7
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2eb29206821226ff5dfcc014e36ae0046ab43b70baf32724a751696da97ea9f6"
+}

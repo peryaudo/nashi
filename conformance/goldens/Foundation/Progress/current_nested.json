@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Progress/current_nested",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "outer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "inner",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "restored",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "counts",
+      "kind": "value",
+      "value": [3, 5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "53cbf9ad6bd710845075ee335266c16a8f32130f1025ee6ef9ac1f5b8c8a7cf7"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Progress/child_total_change",
+  "records": [
+    {
+      "key": "fraction",
+      "kind": "value",
+      "value": 0.04
+    },
+    {
+      "key": "completed",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "833ad676573779cc8d19fbab63ef14ad96a1f9bc17213a1f75c58b0d573f2cde"
+}

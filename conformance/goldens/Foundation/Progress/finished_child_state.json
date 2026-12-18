@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Progress/finished_child_state",
+  "records": [
+    {
+      "key": "child",
+      "kind": "value",
+      "value": [false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "25a5bf698d79beb8ca62c40c8bc9951bcca84b0c3421be269c4754407545575c"
+}

@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/Progress/extra_nil_bytes",
+  "records": [
+    {
+      "key": "locale_0",
+      "kind": "value",
+      "value": "en_US_POSIX"
+    },
+    {
+      "key": "languages_1",
+      "kind": "value",
+      "value": ["en"]
+    },
+    {
+      "key": "text_2",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "text_3",
+      "kind": "value",
+      "value": "1 of 2"
+    },
+    {
+      "key": "text_4",
+      "kind": "value",
+      "value": "999 of 1,998"
+    },
+    {
+      "key": "text_5",
+      "kind": "value",
+      "value": "1,000 of 2,000"
+    },
+    {
+      "key": "text_6",
+      "kind": "value",
+      "value": "123,000 of 246,000"
+    },
+    {
+      "key": "text_7",
+      "kind": "value",
+      "value": "789,100,000 of 1,578,200,000"
+    },
+    {
+      "key": "text_8",
+      "kind": "value",
+      "value": "103,920,000,000 of 207,840,000,000"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "74f6af0b0347ce1ba4b9197eaa0998360c5e09107e10c1ef4bfb74be7f24974c"
+}

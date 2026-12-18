@@ -1,0 +1,20 @@
+{
+  "probe": "Foundation/Progress/kvo_multiple_keys",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": [
+        ["fractionCompleted", "true", "0", "0.0", "false"],
+        ["completedUnitCount", "true", "0", "0.0", "false"],
+        ["finished", "true", "0", "0.0", "false"],
+        ["finished", "false", "10", "1.0", "true"],
+        ["completedUnitCount", "false", "10", "1.0", "true"],
+        ["fractionCompleted", "false", "10", "1.0", "true"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "044714267183c8a158c828b12469df8f40bdcaa3e4732dcfb8f8704a6ee5173e"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Progress/background_parent_observation",
+  "records": [
+    {
+      "key": "received",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "onWorker",
+      "kind": "value",
+      "value": [true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e6360a67d9ba99acdb89b2a747938de7489d2f394dcadd8569198936df035fb9"
+}

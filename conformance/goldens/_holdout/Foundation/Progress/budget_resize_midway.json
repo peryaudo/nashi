@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Progress/budget_resize_midway",
+  "records": [
+    {
+      "key": "fraction",
+      "kind": "value",
+      "value": 0.05
+    },
+    {
+      "key": "completed",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ea07cbd4aab539cdefe597d592666df0913d2bf7b85bea3420b13d67c7e3b233"
+}

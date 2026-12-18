@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Progress/extra_nil_rates",
+  "records": [
+    {
+      "key": "locale_0",
+      "kind": "value",
+      "value": "en_US_POSIX"
+    },
+    {
+      "key": "languages_1",
+      "kind": "value",
+      "value": ["en"]
+    },
+    {
+      "key": "text_2",
+      "kind": "value",
+      "value": "20 of 100"
+    },
+    {
+      "key": "text_3",
+      "kind": "value",
+      "value": "20 of 100"
+    },
+    {
+      "key": "text_4",
+      "kind": "value",
+      "value": "20 of 100"
+    },
+    {
+      "key": "text_5",
+      "kind": "value",
+      "value": "20 of 100"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "35dc9e09e72425898170c001f54449e8489ab6da893d28c0743c2864e6e50dca"
+}

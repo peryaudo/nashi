@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Progress/kvc_estimatedTimeRemaining",
+  "records": [
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "__NSCFNumber"
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": "60"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1ef79f94b5a7ca40d26e30fd1cd4b84bf4ea4db6a10d5b8879037fb6fa70db3d"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Progress/unstarted_scope_scenario",
+  "records": [
+    {
+      "key": "inside",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "result",
+      "kind": "value",
+      "value": 17
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "completed",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "fraction",
+      "kind": "value",
+      "value": 0.583333
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "019a059c5abc2c9ca1eea522125ddf318ffaca0a7d75e1f79d9b1829b213a859"
+}

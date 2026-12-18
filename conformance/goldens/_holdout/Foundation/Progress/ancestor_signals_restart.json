@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Progress/ancestor_signals_restart",
+  "records": [
+    {
+      "key": "parent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "child",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "grandchild",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e7cd697813630a95886f60aa16198490f461f5ec259f4e89864984005c4bfacc"
+}

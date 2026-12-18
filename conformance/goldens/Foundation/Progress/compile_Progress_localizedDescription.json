@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Progress/compile_Progress_localizedDescription",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2214ebb33eff215f13f9e48c9b0d6cde62e24fb1f36578867ba5fc241ebc019b"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Progress/child_indeterminate_return",
+  "records": [
+    {
+      "key": "fraction_0",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "completed_1",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "fraction_2",
+      "kind": "value",
+      "value": 0.12
+    },
+    {
+      "key": "completed_3",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "39c456caa5f4dcbf56c6d6af169c62491379d43f494fb9a024c6d4499b0205c7"
+}

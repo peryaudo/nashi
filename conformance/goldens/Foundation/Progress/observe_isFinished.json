@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Progress/observe_isFinished",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["Optional(false)|nil|true", "Optional(false)|Optional(true)|false"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1b586c709b84c639fea92e47e896655d3382da7780f9f519e6432c2106401f65"
+}

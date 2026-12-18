@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Progress/compile_Progress_PublishingHandler",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "729112275196f99ff0908c439dd658061f37263141979d2ae3a687950a83ff98"
+}

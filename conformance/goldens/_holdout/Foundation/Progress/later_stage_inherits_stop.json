@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Progress/later_stage_inherits_stop",
+  "records": [
+    {
+      "key": "child",
+      "kind": "value",
+      "value": [true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a5a45adf69fd04110d4abd5e05b035909e4ec51c522d84fc769b7b2b189a2929"
+}

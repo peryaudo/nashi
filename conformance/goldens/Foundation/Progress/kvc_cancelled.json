@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Progress/kvc_cancelled",
+  "records": [
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "__NSCFBoolean"
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": "0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6d6912c24d8faf3eaee52b22bf5cef5783c9face256715406d081f64bb85c575"
+}

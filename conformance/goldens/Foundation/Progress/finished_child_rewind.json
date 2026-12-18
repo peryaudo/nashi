@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Progress/finished_child_rewind",
+  "records": [
+    {
+      "key": "fraction_0",
+      "kind": "value",
+      "value": 0.4
+    },
+    {
+      "key": "completed_1",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "fraction_2",
+      "kind": "value",
+      "value": 0.08
+    },
+    {
+      "key": "completed_3",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ae9d46852db6f8a4acf985e27b0e7884cece6c500374fce1b5810ff3c2f0dd6f"
+}

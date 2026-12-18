@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Progress/perform_throw",
+  "records": [
+    {
+      "key": "inside",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "caught",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "completed",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "fraction",
+      "kind": "value",
+      "value": 0.4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fb7af1df266771dbdc64648adef9b9f9f7bdc7022d9fc524539b4bf16ea3c1fb"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Progress/observed_ratio_steps",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["Optional(0.0)|nil|true", "Optional(0.0)|Optional(0.3)|false", "first return", "Optional(0.3)|nil|true", "Optional(0.3)|Optional(0.5)|false", "second return"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f4c4246e9caa138a00c8829100825430df41ac32364ef88b4cfe891e0fcdc1bd"
+}

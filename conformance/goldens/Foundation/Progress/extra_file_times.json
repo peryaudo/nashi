@@ -1,0 +1,78 @@
+{
+  "probe": "Foundation/Progress/extra_file_times",
+  "records": [
+    {
+      "key": "locale_0",
+      "kind": "value",
+      "value": "en_US_POSIX"
+    },
+    {
+      "key": "languages_1",
+      "kind": "value",
+      "value": ["en"]
+    },
+    {
+      "key": "text_2",
+      "kind": "value",
+      "value": "20 bytes of 100 bytes — About 0 seconds remaining"
+    },
+    {
+      "key": "text_3",
+      "kind": "value",
+      "value": "20 bytes of 100 bytes — About 0 seconds remaining"
+    },
+    {
+      "key": "text_4",
+      "kind": "value",
+      "value": "20 bytes of 100 bytes — About 1 second remaining"
+    },
+    {
+      "key": "text_5",
+      "kind": "value",
+      "value": "20 bytes of 100 bytes — About 59 seconds remaining"
+    },
+    {
+      "key": "text_6",
+      "kind": "value",
+      "value": "20 bytes of 100 bytes — About 1 minute remaining"
+    },
+    {
+      "key": "text_7",
+      "kind": "value",
+      "value": "20 bytes of 100 bytes — About 1 minute, 1 second remaining"
+    },
+    {
+      "key": "text_8",
+      "kind": "value",
+      "value": "20 bytes of 100 bytes — About 1 minute, 30 seconds remaining"
+    },
+    {
+      "key": "text_9",
+      "kind": "value",
+      "value": "20 bytes of 100 bytes — About 1 hour remaining"
+    },
+    {
+      "key": "text_10",
+      "kind": "value",
+      "value": "20 bytes of 100 bytes — About 2 hours remaining"
+    },
+    {
+      "key": "text_11",
+      "kind": "value",
+      "value": "20 bytes of 100 bytes — About 1 day remaining"
+    },
+    {
+      "key": "text_12",
+      "kind": "value",
+      "value": "20 bytes of 100 bytes — About 1 day, 3 hours, 46 minutes, 40 seconds remaining"
+    },
+    {
+      "key": "text_13",
+      "kind": "value",
+      "value": "20 bytes of 100 bytes — About -1 second remaining"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1b73d758111fe0bd47107cfed8a22b1cfbeffe46f89e2d9421687a846574ef95"
+}

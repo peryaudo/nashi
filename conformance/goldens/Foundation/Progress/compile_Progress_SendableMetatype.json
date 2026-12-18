@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Progress/compile_Progress_SendableMetatype",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ee81a8903f26f404f8193b7166d93bd729a48f42accf0196a88ff98a0f56df6a"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Progress/compile_Progress_resumingHandler",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b550c5acd88f521f4ac9a29b29225c3010c4450bf577df60aa6c92ba14fbc2b0"
+}

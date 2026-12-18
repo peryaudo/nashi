@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Progress/pause_after_cancel",
+  "records": [
+    {
+      "key": "handler",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "flags",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ded8dfa57fc026d2b07b9c5c5f37527d572cd536f2add7f3c7dca9aa6a439af7"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Progress/constant_downloading",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": "NSProgressFileOperationKindDownloading"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1b2522df89a4e3e771176b207acc52c324138f2cadb13ef272c1a9fbb7791f87"
+}

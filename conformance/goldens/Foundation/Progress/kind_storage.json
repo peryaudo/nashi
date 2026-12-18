@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Progress/kind_storage",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "file",
+      "kind": "value",
+      "value": "NSProgressKindFile"
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "custom",
+      "kind": "value",
+      "value": "custom"
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "20% completed"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "687f30a7a36d8044b6d087b5204f8b4367c6e72959d6ed27309865c9fa51ba50"
+}

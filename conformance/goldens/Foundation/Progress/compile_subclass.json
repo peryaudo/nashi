@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Progress/compile_subclass",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "24b12f0cc0b3d525d8eefa0c549bc00397fa97d2985765924f9e3948bea957db"
+}

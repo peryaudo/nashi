@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Progress/uneven_batch_weight",
+  "records": [
+    {
+      "key": "fraction_0",
+      "kind": "value",
+      "value": 0.082707
+    },
+    {
+      "key": "completed_1",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "fraction_2",
+      "kind": "value",
+      "value": 0.165414
+    },
+    {
+      "key": "completed_3",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "fraction_4",
+      "kind": "value",
+      "value": 0.578947
+    },
+    {
+      "key": "completed_5",
+      "kind": "value",
+      "value": 11
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1918dcdf11d8a1dd70c6617b315babb00bc790f2ea913325c065b3093ee52479"
+}

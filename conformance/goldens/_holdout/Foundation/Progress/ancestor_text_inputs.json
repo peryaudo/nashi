@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Progress/ancestor_text_inputs",
+  "records": [
+    {
+      "key": "locale",
+      "kind": "value",
+      "value": "en_US_POSIX"
+    },
+    {
+      "key": "languages",
+      "kind": "value",
+      "value": ["en"]
+    },
+    {
+      "key": "parent",
+      "kind": "value",
+      "value": ["30% completed", "0 of 120"]
+    },
+    {
+      "key": "child",
+      "kind": "value",
+      "value": ["Processing 4 files…", "6 bytes of 10 bytes"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e1a9114f41ad953b80b781cfda5f3da5becf5a9d672bb109e86945a4a8a930d0"
+}

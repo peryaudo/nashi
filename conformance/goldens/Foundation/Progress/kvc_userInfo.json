@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Progress/kvc_userInfo",
+  "records": [
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "NSOwnedDictionaryProxy"
+    },
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["NSProgressEstimatedTimeRemainingKey", "NSProgressFileCompletedCountKey", "NSProgressFileOperationKindKey", "NSProgressFileTotalCountKey", "NSProgressFileURLKey", "NSProgressThroughputKey"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ea3910855d53fc9e061a8e397b7a949f2ff5b790681f69349ba451f2525cb65a"
+}

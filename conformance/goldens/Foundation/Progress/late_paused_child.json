@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Progress/late_paused_child",
+  "records": [
+    {
+      "key": "child",
+      "kind": "value",
+      "value": [false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3446735e6043fff47a5932198a29afbf243da1340c722f0d007e05c837838bdb"
+}

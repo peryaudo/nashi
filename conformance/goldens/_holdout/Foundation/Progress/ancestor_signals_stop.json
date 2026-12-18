@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Progress/ancestor_signals_stop",
+  "records": [
+    {
+      "key": "parent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "child",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "grandchild",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "36a8681236e8e3d1fdd000ba73c7e6b4ac91f9adaff52beacc44a167b7837229"
+}

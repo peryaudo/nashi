@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Progress/string_Progress_FileOperationKind_empty",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dictionary",
+      "kind": "value",
+      "value": 5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9fca599d523d0efdc69768b738b936173a4c7b95662c9bbda166e95d4542c519"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Progress/kvc_localizedAdditionalDescription",
+  "records": [
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "__NSCFString"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "2 bytes of 10 bytes — About 1 minute remaining"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3bf01fd8a8dd40eb6f32fb3989cce2a45f9647135d4cd0069bc45f5f8cf83880"
+}

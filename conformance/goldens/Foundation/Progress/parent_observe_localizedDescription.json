@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Progress/parent_observe_localizedDescription",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["Optional(Optional(\"0% completed\"))|Optional(nil)|true", "Optional(Optional(\"0% completed\"))|Optional(Optional(\"20% completed\"))|false", "first return", "Optional(Optional(\"20% completed\"))|Optional(nil)|true", "Optional(Optional(\"20% completed\"))|Optional(nil)|true", "Optional(Optional(\"20% completed\"))|Optional(Optional(\"40% completed\"))|false", "Optional(Optional(\"20% completed\"))|Optional(Optional(\"40% completed\"))|false", "second return"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ff3dd8198339b3bbb43da906e95c02f7265188a229bcedae4ac545db514cd46f"
+}

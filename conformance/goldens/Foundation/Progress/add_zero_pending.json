@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Progress/add_zero_pending",
+  "records": [
+    {
+      "key": "fraction",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "completed",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "finishedFraction",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "finishedCompleted",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "07c24569e96a9b263f65264d86be6cf38b9b7ba74aca59179f917001b93acbe5"
+}

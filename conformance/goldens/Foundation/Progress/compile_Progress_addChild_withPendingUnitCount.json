@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Progress/compile_Progress_addChild_withPendingUnitCount",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fd88f149bb00323a18867fd2a856c99e7ebd989a35442ba2e268c3d0fe1c87a1"
+}

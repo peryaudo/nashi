@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Progress/info_estimatedTimeRemaining",
+  "records": [
+    {
+      "key": "setter",
+      "kind": "value",
+      "value": 1.5
+    },
+    {
+      "key": "entryValue",
+      "kind": "value",
+      "value": "1.5"
+    },
+    {
+      "key": "entryType",
+      "kind": "value",
+      "value": "__NSCFNumber"
+    },
+    {
+      "key": "dictSetter",
+      "kind": "value",
+      "value": 2.25
+    },
+    {
+      "key": "removed",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "entryRemoved",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e25c1e634ef6e2d348d458d092bf591d6df750effbfca98cd9b1e1192e6817fe"
+}

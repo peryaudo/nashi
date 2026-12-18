@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Progress/constant_uploading",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": "NSProgressFileOperationKindUploading"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "caa4c8bdec297e902c7208bab2aa5e51b276cd8bd31d2afd408bacab66174b56"
+}

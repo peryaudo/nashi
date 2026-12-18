@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Progress/kvc_kind",
+  "records": [
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "__NSCFConstantString"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "NSProgressKindFile"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4ba706a84914dce59bc643765b3830eeebb01a40d4378e0d002c28969594b576"
+}

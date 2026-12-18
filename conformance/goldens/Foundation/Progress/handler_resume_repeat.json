@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Progress/handler_resume_repeat",
+  "records": [
+    {
+      "key": "deliveredAtReturn",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "received",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameCaller",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "flags",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "handlerPresent",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a902f24ffc264da01e75a659c2fe360b2c4824f42392b269c205be2095645923"
+}

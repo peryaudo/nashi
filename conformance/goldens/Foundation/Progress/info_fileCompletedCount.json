@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Progress/info_fileCompletedCount",
+  "records": [
+    {
+      "key": "setter",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "entryValue",
+      "kind": "value",
+      "value": "2"
+    },
+    {
+      "key": "entryType",
+      "kind": "value",
+      "value": "__NSCFNumber"
+    },
+    {
+      "key": "dictSetter",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "removed",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "entryRemoved",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dcefb2ef3c85e01cfbcc370b0f8b4887aacf428957e73955281327c16e7e8159"
+}

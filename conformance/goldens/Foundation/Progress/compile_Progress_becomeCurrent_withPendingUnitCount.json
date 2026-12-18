@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Progress/compile_Progress_becomeCurrent_withPendingUnitCount",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "13d6368e7c9abeeeecdae2a948eb6a55645bd3bcc3c42806041e53564ce31083"
+}

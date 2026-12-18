@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Progress/info_fileURL",
+  "records": [
+    {
+      "key": "setter",
+      "kind": "value",
+      "value": "file:///example/a.txt"
+    },
+    {
+      "key": "entryValue",
+      "kind": "value",
+      "value": "file:///example/a.txt"
+    },
+    {
+      "key": "entryType",
+      "kind": "value",
+      "value": "NSURL"
+    },
+    {
+      "key": "dictSetter",
+      "kind": "value",
+      "value": "file:///example/b.txt"
+    },
+    {
+      "key": "removed",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "entryRemoved",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c3c1f7b1fb5a27d06d0078cd14ae957d5c8100b3b7fd48da3dd5c05629b9b8e3"
+}

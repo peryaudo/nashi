@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Progress/kvc_finished",
+  "records": [
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "__NSCFBoolean"
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": "0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ab3800c049791db3ff871ac9c8f8b3ded439bb1934bf2f037a42f94e36169113"
+}

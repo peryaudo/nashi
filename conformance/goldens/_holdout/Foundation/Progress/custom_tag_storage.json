@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Progress/custom_tag_storage",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "file",
+      "kind": "value",
+      "value": "NSProgressKindFile"
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "other",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "25% completed"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e21533a4a3f3802a9b58947b8aef17b66ff3b78f3ed05b0bcf069307ffcb6c26"
+}

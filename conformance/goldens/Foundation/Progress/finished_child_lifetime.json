@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Progress/finished_child_lifetime",
+  "records": [
+    {
+      "key": "retained",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fraction",
+      "kind": "value",
+      "value": 0.4
+    },
+    {
+      "key": "completed",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2e0d421f476a12cf317baf4f07557c7ae90c469b97d8ee01cbeb787f8a904874"
+}

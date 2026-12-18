@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Progress/compile_Progress_CustomStringConvertible",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9c75726de54afa076de1c8d5deff73455350b55d65859099ed77aa587e3545a8"
+}

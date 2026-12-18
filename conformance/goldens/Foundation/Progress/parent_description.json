@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Progress/parent_description",
+  "records": [
+    {
+      "key": "locale",
+      "kind": "value",
+      "value": "en_US_POSIX"
+    },
+    {
+      "key": "languages",
+      "kind": "value",
+      "value": ["en"]
+    },
+    {
+      "key": "parent",
+      "kind": "value",
+      "value": ["25% completed", "0 of 100"]
+    },
+    {
+      "key": "child",
+      "kind": "value",
+      "value": ["Processing 3 files…", "5 bytes of 10 bytes"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f7359483a55d9a1f5d57705ad21bf89c7d6e0a53c903927d870e76021d4918be"
+}

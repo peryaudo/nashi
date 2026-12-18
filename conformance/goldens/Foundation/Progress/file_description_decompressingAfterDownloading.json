@@ -1,0 +1,168 @@
+{
+  "probe": "Foundation/Progress/file_description_decompressingAfterDownloading",
+  "records": [
+    {
+      "key": "locale_0",
+      "kind": "value",
+      "value": "en_US_POSIX"
+    },
+    {
+      "key": "languages_1",
+      "kind": "value",
+      "value": ["en"]
+    },
+    {
+      "key": "text_2",
+      "kind": "value",
+      "value": "Decompressing files…"
+    },
+    {
+      "key": "text_3",
+      "kind": "value",
+      "value": "Decompressing 1 file…"
+    },
+    {
+      "key": "text_4",
+      "kind": "value",
+      "value": "Decompressing files…"
+    },
+    {
+      "key": "text_5",
+      "kind": "value",
+      "value": "Decompressing 1 file…"
+    },
+    {
+      "key": "text_6",
+      "kind": "value",
+      "value": "Decompressing 1 file…"
+    },
+    {
+      "key": "text_7",
+      "kind": "value",
+      "value": "Decompressing 1 file…"
+    },
+    {
+      "key": "text_8",
+      "kind": "value",
+      "value": "Decompressing 2 files…"
+    },
+    {
+      "key": "text_9",
+      "kind": "value",
+      "value": "Decompressing 2 files…"
+    },
+    {
+      "key": "text_10",
+      "kind": "value",
+      "value": "Decompressing 10 files…"
+    },
+    {
+      "key": "text_11",
+      "kind": "value",
+      "value": "Decompressing 10 files…"
+    },
+    {
+      "key": "text_12",
+      "kind": "value",
+      "value": "Decompressing files…"
+    },
+    {
+      "key": "text_13",
+      "kind": "value",
+      "value": "Decompressing 1 file…"
+    },
+    {
+      "key": "text_14",
+      "kind": "value",
+      "value": "Decompressing files…"
+    },
+    {
+      "key": "text_15",
+      "kind": "value",
+      "value": "Decompressing 1 file…"
+    },
+    {
+      "key": "text_16",
+      "kind": "value",
+      "value": "Decompressing 1 file…"
+    },
+    {
+      "key": "text_17",
+      "kind": "value",
+      "value": "Decompressing 1 file…"
+    },
+    {
+      "key": "text_18",
+      "kind": "value",
+      "value": "Decompressing 2 files…"
+    },
+    {
+      "key": "text_19",
+      "kind": "value",
+      "value": "Decompressing 2 files…"
+    },
+    {
+      "key": "text_20",
+      "kind": "value",
+      "value": "Decompressing 10 files…"
+    },
+    {
+      "key": "text_21",
+      "kind": "value",
+      "value": "Decompressing 10 files…"
+    },
+    {
+      "key": "text_22",
+      "kind": "value",
+      "value": "Decompressing files…"
+    },
+    {
+      "key": "text_23",
+      "kind": "value",
+      "value": "Decompressing 1 file…"
+    },
+    {
+      "key": "text_24",
+      "kind": "value",
+      "value": "Decompressing files…"
+    },
+    {
+      "key": "text_25",
+      "kind": "value",
+      "value": "Decompressing 1 file…"
+    },
+    {
+      "key": "text_26",
+      "kind": "value",
+      "value": "Decompressing 1 file…"
+    },
+    {
+      "key": "text_27",
+      "kind": "value",
+      "value": "Decompressing 1 file…"
+    },
+    {
+      "key": "text_28",
+      "kind": "value",
+      "value": "Decompressing 2 files…"
+    },
+    {
+      "key": "text_29",
+      "kind": "value",
+      "value": "Decompressing 2 files…"
+    },
+    {
+      "key": "text_30",
+      "kind": "value",
+      "value": "Decompressing 10 files…"
+    },
+    {
+      "key": "text_31",
+      "kind": "value",
+      "value": "Decompressing 10 files…"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7d9c7377c4eed15a839da09a3eb4783c277d1dcd3d99f037bd5d07ff471e11d9"
+}

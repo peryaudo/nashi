@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Progress/default_constructor",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "parent",
+      "kind": "value",
+      "value": 0.35
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "730ef44043d4186dfe38b62dc672e577664f562fedf4e13abad3d49ca4cf0e94"
+}

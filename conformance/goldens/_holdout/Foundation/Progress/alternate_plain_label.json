@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Progress/alternate_plain_label",
+  "records": [
+    {
+      "key": "locale",
+      "kind": "value",
+      "value": "en_US_POSIX"
+    },
+    {
+      "key": "languages",
+      "kind": "value",
+      "value": ["en"]
+    },
+    {
+      "key": "overridden",
+      "kind": "value",
+      "value": ["alternate", "6 of 12"]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "reset",
+      "kind": "value",
+      "value": "50% completed"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c110de9c2feccb44a5b0ffd801404528caa4323c7e77d804962941787a9a8c57"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Progress/perform_child",
+  "records": [
+    {
+      "key": "inside",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "result",
+      "kind": "value",
+      "value": 42
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "completed",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "fraction",
+      "kind": "value",
+      "value": 0.2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "91a60470a921f69a33e8df7ed55758025b20c2344f9f6d87a63d279c64ee5bdc"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Progress/disabled_controls_still_act",
+  "records": [
+    {
+      "key": "defaults",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "cancelled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "paused",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "resumed",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2e58d77681ed71928ce2af22d9ab4720d4cadb1f0bbce9aba55450be4df8d278"
+}

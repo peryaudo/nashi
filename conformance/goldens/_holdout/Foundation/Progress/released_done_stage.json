@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Progress/released_done_stage",
+  "records": [
+    {
+      "key": "retained",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fraction",
+      "kind": "value",
+      "value": 0.583333
+    },
+    {
+      "key": "completed",
+      "kind": "value",
+      "value": 7
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d67139577df1946261a3594761fb396286bd5f718477a0e0b540d2dec8b30ee2"
+}

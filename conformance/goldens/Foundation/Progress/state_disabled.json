@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Progress/state_disabled",
+  "records": [
+    {
+      "key": "defaults",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "cancelled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "paused",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "resumed",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "21251834f10e437ffc266802c663a515d560612e3564ed532150cc801f3c1bb4"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Progress/kvc_pausable",
+  "records": [
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "__NSCFBoolean"
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": "0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "439b0d962b8ea54dd099e7fbf262c11055b04c169c1d3e87cf5d78b2b5746d16"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Progress/add_negative_pending",
+  "records": [
+    {
+      "key": "fraction",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "completed",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "finishedFraction",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "finishedCompleted",
+      "kind": "value",
+      "value": -2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1491fb772e5b69f0b58b8d4d33abbd7e8ccc9daaf7ff31ee7f980cb086f3a125"
+}

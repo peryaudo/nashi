@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Progress/compile_Progress_setUserInfoObject_forKey",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e558a67d3d6171e438758c99e9068f89618a92765c75131c0013a5899076b704"
+}

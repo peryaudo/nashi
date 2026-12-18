@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Progress/info_wrong_throughput",
+  "records": [
+    {
+      "key": "property",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1c751ae40a4f791a32cc3084dbee21d27b69dcfe919e9250240518c0141d1dd6"
+}

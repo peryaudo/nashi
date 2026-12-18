@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Progress/info_throughput",
+  "records": [
+    {
+      "key": "setter",
+      "kind": "value",
+      "value": 15
+    },
+    {
+      "key": "entryValue",
+      "kind": "value",
+      "value": "15"
+    },
+    {
+      "key": "entryType",
+      "kind": "value",
+      "value": "__NSCFNumber"
+    },
+    {
+      "key": "dictSetter",
+      "kind": "value",
+      "value": 25
+    },
+    {
+      "key": "removed",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "entryRemoved",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bbf6eca22c91e4c3ef394e9733f8be22f433e735dfa8730fa198a4149bc5d9b9"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Progress/constant_receiving",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": "NSProgressFileOperationKindReceiving"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1b0433e4e0f5e2e3c3fb842dc2f530dca9cf10b8f20ce14398c9487e5e04b1ae"
+}

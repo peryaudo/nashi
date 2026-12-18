@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Progress/compile_Progress_init_parent_userInfo",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d66cf21b8b5954bff1041b8d67da3543e4032c4bdea417da83937629e0876fd2"
+}

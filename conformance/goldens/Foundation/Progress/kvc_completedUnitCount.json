@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Progress/kvc_completedUnitCount",
+  "records": [
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "__NSCFNumber"
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": "2"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cc4d07115bcff14896bc30e232d034a39b70b4c4e4a4d9e921894484fbc045a1"
+}

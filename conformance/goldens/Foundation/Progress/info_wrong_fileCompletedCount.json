@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Progress/info_wrong_fileCompletedCount",
+  "records": [
+    {
+      "key": "property",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0ccb3fc1bf7dacd9bd1919b3b1d47164a51ac51965d5248c8478eab10ba91917"
+}
