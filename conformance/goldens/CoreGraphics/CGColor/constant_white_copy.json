@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/CGColor/constant_white_copy",
+  "records": [
+    {
+      "key": "spaceEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [1.0, 0.4]
+    },
+    {
+      "key": "bits",
+      "kind": "value",
+      "value": ["3ff0000000000000", "3fd999999999999a"]
+    },
+    {
+      "key": "alpha",
+      "kind": "value",
+      "value": 0.4
+    },
+    {
+      "key": "originalAlpha",
+      "kind": "value",
+      "value": 1.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5fff03c12b8306057d8eb0bf8d893bf2abcf24ea2cc3e46adb80aefccbd1b803"
+}

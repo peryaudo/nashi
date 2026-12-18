@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/CGColor/constant_white_conversion",
+  "records": [
+    {
+      "key": "present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "bits",
+      "kind": "value",
+      "value": ["3ff0000000000000", "3ff0000000000000", "3ff0000000000000", "3ff0000000000000"]
+    },
+    {
+      "key": "spaceName",
+      "kind": "value",
+      "value": "kCGColorSpaceSRGB"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "594294b9f3a638c602e4f913daceb1ac55d8e58ab734030d48ddaa3e6cab0ecc"
+}

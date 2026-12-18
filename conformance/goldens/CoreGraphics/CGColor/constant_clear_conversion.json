@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/CGColor/constant_clear_conversion",
+  "records": [
+    {
+      "key": "present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "bits",
+      "kind": "value",
+      "value": ["0", "0", "0", "0"]
+    },
+    {
+      "key": "spaceName",
+      "kind": "value",
+      "value": "kCGColorSpaceSRGB"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "382b571ccbb221c5dee24fdf7929d8e1ac95f115fc24f4b7fd12530841d1c3f2"
+}

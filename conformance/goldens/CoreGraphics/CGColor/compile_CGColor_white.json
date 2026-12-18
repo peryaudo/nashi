@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/CGColor/compile_CGColor_white",
+  "records": [
+    {
+      "key": "present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "bits",
+      "kind": "value",
+      "value": ["3ff0000000000000", "3ff0000000000000", "3ff0000000000000", "3ff0000000000000"]
+    },
+    {
+      "key": "alpha",
+      "kind": "value",
+      "value": 1.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d986fae0b886cb685c502ddb3e625046b6897fe62e3aab469d89c3d135465c1c"
+}

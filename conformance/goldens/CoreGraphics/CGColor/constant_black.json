@@ -1,0 +1,68 @@
+{
+  "probe": "CoreGraphics/CGColor/constant_black",
+  "records": [
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "genericEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "gammaEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "constant.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "constant.components",
+      "kind": "value",
+      "value": [0.0, 1.0]
+    },
+    {
+      "key": "constant.bits",
+      "kind": "value",
+      "value": ["0", "3ff0000000000000"]
+    },
+    {
+      "key": "constant.alpha",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "constant.alphaBits",
+      "kind": "value",
+      "value": "3ff0000000000000"
+    },
+    {
+      "key": "constant.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "constant.spaceName",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericGray"
+    },
+    {
+      "key": "constant.spaceModel",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "constant.spaceCount",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "36b16ad9e70be729d6f7caa22ba30024ef39f50b388d61961e8a8b3a3f6f9cb9"
+}
