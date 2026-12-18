@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/compile_async_PowerStateDidChangeMessage",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8117f297c914db3bdb73a987a737717eb205f5873b00dc7831a10e26bf70626e"
+}

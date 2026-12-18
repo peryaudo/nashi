@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/compile_hasPerformanceProfile",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "93498ef1be672d54a22d8bf7fd2240ef8934f94866043bcae15d68470a137e64"
+}

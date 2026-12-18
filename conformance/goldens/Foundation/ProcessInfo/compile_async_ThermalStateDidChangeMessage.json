@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/compile_async_ThermalStateDidChangeMessage",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "39e70c7166daa9c5d365437f8444c0078c3d2edb534c7156407f698a2bc09dd2"
+}

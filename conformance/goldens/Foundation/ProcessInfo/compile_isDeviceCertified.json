@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/compile_isDeviceCertified",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "90a041c9af4fe0e5228f9280301cad9820ea44a964fbad44e94fad46d95abba7"
+}
