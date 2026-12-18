@@ -8,6 +8,28 @@ Foundation and KVC/KVO. The simulator builds the same interpreter source. Run th
 self-check with `tools/conform --fuzz Foundation --check`. The full conformance ratchet
 discovers the self-check through `check.py`.
 
+## Coverage of M4 (PROMPT.md §9.1)
+
+| Scope area | Generated operations or reason for omission |
+|---|---|
+| Root class and protocols (`NSObject`, copying, equality, hashing) | The model and observers are `NSObject` subclasses. KVC/KVO dispatch exercises the root class indirectly. There are no direct root-class or protocol operations. |
+| Strings | `stringSet`, `stringAppend`, `stringFind`, `stringUnit` exercise mutable strings, UTF-16 indexing and search. |
+| Collections | `arrayAdd`, `arrayRemove`, `arrayFind`, `arrayGet`, `dictSet`, `dictRemove`, `dictGet` exercise mutable arrays and dictionaries. Other collection types are outside the current operation set. |
+| Numbers | No direct number creation, conversion or arithmetic operations. Counts, indices and observation flags are recorded as numbers. |
+| `NSCoding` and archivers | No encoding, decoding or archive round-trip operations yet. |
+| KVC/KVO | `kvcSet`, `kvcGet`, `observe`, `unobserve` exercise string-valued properties and synchronous change delivery, including observer order. |
+| Notifications | KVO change delivery is covered by `observe`, `kvcSet`, `unobserve`. There are no `NotificationCenter` registration or posting operations yet. |
+| RunLoop and timers | Omitted because real run-loop scheduling and timer firing depend on timing. No virtual-time operations yet. |
+| Errors | No `NSError` construction, propagation or user-info operations yet. |
+| `NSPredicate` and `NSSortDescriptor` | No predicate evaluation or descriptor-based sorting operations yet. |
+| Bridging | The collection operations bridge Swift strings to `NSString`, and collection and KVC lookups bridge results back. Other bridging types have no dedicated operations. |
+| Value-type Foundation (§6.1) | The existing M1 conformance probes cover types such as `Date`, `URL` and `Data`. There are no dedicated value-type operations in this ObjC-layer fuzzer. |
+
+Threads and their scheduling, run loops and timer firing, the network, and the current time
+are excluded from generated cases because their real execution is not deterministic. The current
+fuzzer operates synchronously with fresh objects for each case. Deterministic scope areas without
+operations in the table are coverage gaps for future extensions.
+
 ## Case operations
 
 Each case starts with an empty mutable array, dictionary, and string and a fresh observable
@@ -64,3 +86,22 @@ Foundation API behavior used by the fixed self-check is documented in
 The KVO expectations use the public goldens named in `check.py`. Generated cases preserve
 the callback order delivered by Foundation, including when two observers watch the same key.
 The first differential run will measure which generated interactions match the simulator.
+
+## Coverage self-check
+
+`check.py` checks seeds 0 through 199 inclusive, including an overlapping seed range to
+check reproducibility. It compares the actual generated operation names with the interpreter's
+compiled operation enum and requires every name to occur. The interpreter accepts an optional
+case field `"operationInventory": true` in format 1 for this self-check. Such a case must
+have empty `ops` and records the sorted list of operation names as its value. Ordinary cases
+omit the field and retain their usual log, including the empty sequence's empty log.
+
+Each of the seven boundary kinds must occur in the fixed seed range: empty `arrayFind` text,
+empty `stringFind` text, nil `kvcSet` text, and each of index -1 and signed 64-bit maximum
+for both `arrayGet` and `stringUnit`. The share is measured by cases containing a boundary or
+invalid input, with exactly one such operation in every fifth case and none in the others.
+The check requires exactly 20 percent of cases, as specified by §7.7. Indices outside the
+interpreter's valid lookup range are safe invalid inputs under the case format above. Malformed
+requests are separately checked for explicit refusal. The fixed interpreter checks and regression
+case format retain their existing expected logs. The existing `make check` fuzzer discovery runs
+this self-check for changes under `fuzz/` and in full checks.

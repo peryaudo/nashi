@@ -77,8 +77,22 @@ REFUSED = [
     op("stringUnit", index=1 << 63),
 ]
 
-TASKS = [{"batch": FIXED}, {"seeds": (0, 100)}, {"seeds": (31, 20)}] + [
-    {"batch": batch(check_case("invalid", invalid)), "refused": True} for invalid in REFUSED
+SEED_COUNT = 200
+INVENTORY = batch(dict(check_case("inventory"), operationInventory=True))
+BOUNDARY_KINDS = {
+    ("arrayFind", ""), ("stringFind", ""), ("kvcSet", None),
+    ("arrayGet", -1), ("arrayGet", (1 << 63) - 1),
+    ("stringUnit", -1), ("stringUnit", (1 << 63) - 1),
+}
+
+REFUSED_CASES = [check_case("invalid", invalid) for invalid in REFUSED] + [
+    dict(check_case("invalid", op("arrayGet", index=0)), operationInventory=True),
+    dict(check_case("invalid"), operationInventory=1),
+]
+
+TASKS = [{"batch": FIXED}, {"seeds": (0, SEED_COUNT)}, {"seeds": (31, 20)},
+         {"batch": INVENTORY}] + [
+    {"batch": batch(case), "refused": True} for case in REFUSED_CASES
 ]
 
 
@@ -86,6 +100,12 @@ def is_boundary(step):
     return ((step["op"] in ("arrayFind", "stringFind") and step["text"] == "")
             or (step["op"] == "kvcSet" and step["text"] is None)
             or (step["op"] in ("arrayGet", "stringUnit") and step["index"] != 0))
+
+
+def boundary_kind(step):
+    if is_boundary(step):
+        return step["op"], step.get("index", step.get("text"))
+    return None
 
 
 def verify(answers):
@@ -107,15 +127,22 @@ def verify(answers):
     repeated, repeat_outcomes = answers[2]
     if repeated["cases"] != generated["cases"][31:51]:
         yield "overlapping seed ranges generated different cases"
-    if len(generated["cases"]) != 100:
-        yield "the generator did not produce 100 cases"
-    if len({repr(case["ops"]) for case in generated["cases"]}) != 100:
+    if len(generated["cases"]) != SEED_COUNT:
+        yield f"the generator did not produce {SEED_COUNT} cases"
+    if len({repr(case["ops"]) for case in generated["cases"]}) != SEED_COUNT:
         yield "different seeds produced identical sequences in the check range"
+    seen_names = set()
+    seen_boundaries = set()
+    boundary_cases = 0
     for seed, case in enumerate(generated["cases"]):
         identifier, steps = case["id"], case["ops"]
-        if identifier != f"s{seed}" or sum(map(is_boundary, steps)) != (seed % 5 == 4):
+        boundaries = [boundary_kind(step) for step in steps if is_boundary(step)]
+        boundary_cases += bool(boundaries)
+        seen_boundaries.update(boundaries)
+        if identifier != f"s{seed}" or len(boundaries) != (seed % 5 == 4):
             yield f"incorrect seed or boundary operation count for seed {seed}"
         names = {step["op"] for step in steps}
+        seen_names.update(names)
         if not {"observe", "kvcSet", "kvcGet", "arrayAdd", "arrayGet", "stringUnit", "stringSet"} <= names:
             yield f"{identifier} lacks required operations"
         outcome = outcomes.get(identifier, {})
@@ -124,6 +151,25 @@ def verify(answers):
         elif 31 <= seed < 51 and repeat_outcomes.get(identifier) != outcome:
             yield f"{identifier} produced different results when run again"
 
-    for invalid, (_, outcome) in zip(REFUSED, answers[3:], strict=True):
+    if boundary_cases * 5 != len(generated["cases"]):
+        yield f"{boundary_cases} of {len(generated['cases'])} cases contain boundary inputs, expected 20 percent"
+    for kind in sorted(BOUNDARY_KINDS - seen_boundaries, key=repr):
+        yield f"no generated case contains boundary kind {kind!r}"
+    for kind in sorted(seen_boundaries - BOUNDARY_KINDS, key=repr):
+        yield f"unexpected generated boundary kind {kind!r}"
+
+    _, inventory_outcomes = answers[3]
+    inventory = inventory_outcomes.get("inventory", {})
+    names = inventory.get("record", {}).get("value")
+    if (inventory.get("status") != "ok" or not isinstance(names, list) or not names
+            or not all(isinstance(name, str) for name in names) or len(set(names)) != len(names)):
+        yield f"invalid interpreter operation inventory: {inventory!r}"
+    else:
+        for name in sorted(set(names) - seen_names):
+            yield f"interpreter operation {name} is never generated in seeds 0...{SEED_COUNT - 1}"
+        for name in sorted(seen_names - set(names)):
+            yield f"generator produced unknown interpreter operation {name}"
+
+    for invalid, (_, outcome) in zip(REFUSED_CASES, answers[4:], strict=True):
         if not outcome or "NashiFuzz: unusable input:" not in outcome.get("refused", ""):
             yield f"the interpreter did not explicitly refuse {invalid!r}"

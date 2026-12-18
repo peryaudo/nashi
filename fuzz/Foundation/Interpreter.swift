@@ -32,6 +32,7 @@ private struct FoundationFuzzBatch: Decodable {
     struct Case: Decodable {
         let id: String
         let ops: [FoundationFuzzOperation]
+        let operationInventory: Bool?
     }
 
     let fuzz: Int
@@ -40,7 +41,7 @@ private struct FoundationFuzzBatch: Decodable {
 }
 
 private struct FoundationFuzzOperation: Decodable {
-    enum Name: String, Decodable {
+    enum Name: String, Decodable, CaseIterable {
         case arrayAdd, arrayRemove, arrayFind, arrayGet
         case dictSet, dictRemove, dictGet
         case stringSet, stringAppend, stringFind, stringUnit
@@ -239,6 +240,9 @@ func probe_Foundation_Fuzz_Interpreter(_ r: Recorder) {
     }
     var ids = Set<String>()
     for item in batch.cases {
+        guard item.operationInventory != true || item.ops.isEmpty else {
+            FoundationFuzzInput.refuse("operation inventory requires empty ops")
+        }
         guard foundationFuzzValidID(item.id),
               ids.insert(item.id).inserted else {
             FoundationFuzzInput.refuse("invalid or duplicate case id")
@@ -251,6 +255,10 @@ func probe_Foundation_Fuzz_Interpreter(_ r: Recorder) {
         guard written == marker.count - 1 else {
             FoundationFuzzInput.refuse("could not write the case marker")
         }
-        r.record("case " + item.id, interpretFoundationFuzzCase(item.ops))
+        if item.operationInventory == true {
+            r.record("case " + item.id, FoundationFuzzOperation.Name.allCases.map(\.rawValue).sorted())
+        } else {
+            r.record("case " + item.id, interpretFoundationFuzzCase(item.ops))
+        }
     }
 }
