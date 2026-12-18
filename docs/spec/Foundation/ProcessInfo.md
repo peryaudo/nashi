@@ -343,9 +343,9 @@ for an asynchronous block (`performExpiringActivity`), and bounds that wait.
   submits this work asynchronously to a concurrent queue, where callback entry can
   race with the caller's return. In `a5_expiring_entry_gate`, the caller observed entry
   within the wait, the callback observed the gate open and finished, and the recorded
-  entry count was one. The revised `a5_expiring_entry_order` records whether the callback
-  for reason `probe` entered within a bounded wait and the Boolean argument at its first
-  entry. These observations await a fresh oracle run.
+  entry count was one. The revised `a5_expiring_entry_order` records that the callback
+  for reason `probe` entered within a 600 ms wait and that its first Boolean argument
+  was `false`.
 
 ## Ended the process
 
