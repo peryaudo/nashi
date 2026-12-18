@@ -245,3 +245,55 @@ range handling, copies and alpha changes, color and space equality, invalid name
 and raw-value lookup, conversion between spaces, extended-range round trips,
 rounding, rendering intent and conversion from the generic initializers. The
 compile probes and reflected-name checks are public.
+
+## Oracle answers used by the implementation
+
+- U2–U5: `reflect_CGColor`, `reflect_CGColorSpace` and `reflect_CFString` record
+  `__C.CGColorRef`, `__C.CGColorSpaceRef` and `__C.CFStringRef`; the two enum
+  reflection probes record their names under `__C`. The Sendable compile probes
+  succeed. The raw-domain probes record -1 through 7 in model case order and 0
+  through 4 in intent case order. The invalid-raw probes return the input
+  unchanged even outside the enumerated cases.
+- U6–U11: the six space descriptor probes give the `kCGColorSpace` names,
+  including DeviceRGB and DeviceGray. The name probes accept their literal
+  spellings, while `space_invalid_names` rejects each of its three inputs.
+  `space_device_name_lookup` accepts the two device names. The generic
+  initializer precision probes give GenericGray and GenericRGB, distinct from
+  Gamma2_2 and sRGB in `initializer_space_comparison`. All grayscale spaces have
+  model 0 and one component; RGB spaces have model 1 and three. The six
+  space equality probes record identical and equal objects and equal hashes.
+  The cross-space equality probes distinguish the spaces.
+- U12–U14: the precision probes preserve Double precision. The range probes
+  clamp ordinary components and alpha, and preserve extended components.
+  The nonfinite probes preserve NaN and signed zero; infinities clamp in
+  bounded channels and remain infinite in extended channels.
+- U15: `copy_gray` and `copy_rgb` return the original object. The alpha-copy
+  probes return it for unchanged alpha; otherwise the alpha is stored verbatim,
+  including out-of-range values and NaN, contrary to [CopyA].
+- U16–U17: the equality probes distinguish spaces, alpha, fully transparent
+  colors with different components, signed zero and sub-Float differences.
+  `equality_nan` records equality with self and its identity-preserving copy.
+  Equal colors have equal hashes and collapse in the set in `equality_same_values`.
+- U18–U22: conversion to device RGB or gray returns sRGB or Gamma2_2 respectively
+  (the corresponding same-device conversion probes), contrary to [Conv]'s
+  destination-space description. Conversion to the same named non-device space
+  returns the original object. The gray-to-RGB probes repeat the gray component
+  with Float precision, while device-to-standard spaces of equal model preserve
+  Double precision. Extended-to-bounded conversions clamp and carry Float values;
+  the extended round trip retains the clipped result. RGB-to-gray conversion
+  records Float components consistent with nonlinear luminance, but the exact
+  coefficients and intermediate rounding remain unresolved. Alpha is preserved.
+- U23: `convert_initializer_generic_gray` records 0.236546 in all RGB channels
+  for a generic gray of 0.18. `convert_initializer_generic_rgb` records
+  0.227213, 0.480085 and 0.664917 for (0.18, 0.4, 0.6). These observations
+  distinguish the generic profiles from the named standard spaces but do not
+  uniquely determine their transfer functions and matrix.
+
+## Not probed
+
+The exact generic profile curves and RGB matrix require conversion of all
+primaries at several intensities, neutral ramps, and mixtures to and from the
+generic spaces. The RGB-to-gray conversion needs additional mixed colors and
+near-neutral values to distinguish the transfer function, luminance coefficients
+and arithmetic precision. Independent NaN colors and conversion of nonfinite
+components also need observations.

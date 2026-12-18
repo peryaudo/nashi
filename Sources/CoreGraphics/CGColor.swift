@@ -1,174 +1,183 @@
 // SPDX-License-Identifier: Apache-2.0
 
 // Solid colors and their color spaces (docs/spec/CoreGraphics/CGColor.md).
-import NashiRuntime
+import Glibc
 
-public final class CGColor: @unchecked Sendable {
-    public init?(colorSpace space: CGColorSpace, components: UnsafePointer<CGFloat>) {
-        nashiUnimplemented("CGColor.init(colorSpace:components:)")
+public final class CGColor: @unchecked Sendable, Hashable {
+    private let space: CGColorSpace
+    private let values: [CGFloat]
+
+    private static func clamp(_ value: CGFloat) -> CGFloat {
+        if value < 0 { return 0 }
+        if value > 1 { return 1 }
+        return value
     }
 
-    public init(gray: CGFloat, alpha: CGFloat) {
-        nashiUnimplemented("CGColor.init(gray:alpha:)")
+    private init(space: CGColorSpace, values: [CGFloat], clamp: Bool = true) {
+        self.space = space
+        self.values = clamp ? values.enumerated().map { index, value in
+            space.extended && index < space.numberOfComponents ? value : Self.clamp(value)
+        } : values
     }
 
-    public init(genericGrayGamma2_2Gray gray: CGFloat, alpha: CGFloat) {
-        nashiUnimplemented("CGColor.init(genericGrayGamma2_2Gray:alpha:)")
+    public convenience init?(colorSpace space: CGColorSpace, components: UnsafePointer<CGFloat>) {
+        self.init(space: space, values: Array(UnsafeBufferPointer(start: components, count: space.numberOfComponents + 1)))
     }
 
-    public init(red: CGFloat, green: CGFloat, blue: CGFloat, alpha: CGFloat) {
-        nashiUnimplemented("CGColor.init(red:green:blue:alpha:)")
+    public convenience init(gray: CGFloat, alpha: CGFloat) {
+        self.init(space: CGColorSpace.genericGray, values: [gray, alpha])
     }
 
-    public init(srgbRed red: CGFloat, green: CGFloat, blue: CGFloat, alpha: CGFloat) {
-        nashiUnimplemented("CGColor.init(srgbRed:green:blue:alpha:)")
+    public convenience init(genericGrayGamma2_2Gray gray: CGFloat, alpha: CGFloat) {
+        self.init(space: CGColorSpace(name: CGColorSpace.genericGrayGamma2_2)!, values: [gray, alpha])
     }
 
-    public class var black: CGColor {
-        nashiUnimplemented("CGColor.black")
+    public convenience init(red: CGFloat, green: CGFloat, blue: CGFloat, alpha: CGFloat) {
+        self.init(space: CGColorSpace.genericRGB, values: [red, green, blue, alpha])
     }
 
-    public class var white: CGColor {
-        nashiUnimplemented("CGColor.white")
+    public convenience init(srgbRed red: CGFloat, green: CGFloat, blue: CGFloat, alpha: CGFloat) {
+        self.init(space: CGColorSpace(name: CGColorSpace.sRGB)!, values: [red, green, blue, alpha])
     }
 
-    public class var clear: CGColor {
-        nashiUnimplemented("CGColor.clear")
-    }
+    public var alpha: CGFloat { values[values.count - 1] }
+    public var colorSpace: CGColorSpace? { space }
+    public var components: [CGFloat]? { values }
+    public var numberOfComponents: Int { values.count }
 
-    public var alpha: CGFloat {
-        nashiUnimplemented("CGColor.alpha")
-    }
-
-    public var colorSpace: CGColorSpace? {
-        nashiUnimplemented("CGColor.colorSpace")
-    }
-
-    public var components: [CGFloat]? {
-        nashiUnimplemented("CGColor.components")
-    }
-
-    public var numberOfComponents: Int {
-        nashiUnimplemented("CGColor.numberOfComponents")
-    }
-
-    public func copy() -> CGColor? {
-        nashiUnimplemented("CGColor.copy()")
-    }
+    public func copy() -> CGColor? { self }
 
     public func copy(alpha: CGFloat) -> CGColor? {
-        nashiUnimplemented("CGColor.copy(alpha:)")
+        if alpha == self.alpha { return self }
+        return CGColor(space: space, values: Array(values.dropLast()) + [alpha], clamp: false)
+    }
+
+    private static func linear(_ value: Double) -> Double {
+        let magnitude = abs(value)
+        let result = magnitude <= 0.04045 ? magnitude / 12.92 : pow((magnitude + 0.055) / 1.055, 2.4)
+        return copysign(result, value)
+    }
+
+    private static func encoded(_ value: Double) -> Double {
+        let magnitude = abs(value)
+        let result = magnitude <= 0.0031308 ? 12.92 * magnitude : 1.055 * pow(magnitude, 1 / 2.4) - 0.055
+        return copysign(result, value)
     }
 
     public func converted(
-        to _: CGColorSpace, intent: CGColorRenderingIntent, options: CFDictionary?
+        to requested: CGColorSpace, intent: CGColorRenderingIntent, options: CFDictionary?
     ) -> CGColor? {
-        nashiUnimplemented("CGColor.converted(to:intent:options:)")
+        let destination: CGColorSpace
+        if requested == CGColorSpace.deviceRGB {
+            destination = CGColorSpace(name: CGColorSpace.sRGB)!
+        } else if requested == CGColorSpace.deviceGray {
+            destination = CGColorSpace(name: CGColorSpace.genericGrayGamma2_2)!
+        } else {
+            destination = requested
+        }
+        if space == requested && requested == destination { return self }
+        var components = Array(values.dropLast())
+        let sourceGray = space.model == .monochrome
+        let destinationGray = destination.model == .monochrome
+        if space == CGColorSpace.genericGray || space == CGColorSpace.genericRGB {
+            components = components.map { CGFloat(Self.encoded(pow(Double($0), 1.8))) }
+        }
+        if sourceGray && !destinationGray {
+            components = Array(repeating: components[0], count: 3)
+        } else if !sourceGray && destinationGray {
+            let linear = components.map { Self.linear(Double($0)) }
+            components = [CGFloat(Self.encoded(0.2225 * linear[0] + 0.7169 * linear[1] + 0.0606 * linear[2]))]
+        }
+        if sourceGray != destinationGray || space.extended != destination.extended ||
+            (requested == CGColorSpace.deviceRGB && space != CGColorSpace.deviceRGB) ||
+            space == CGColorSpace.genericRGB || space == CGColorSpace.genericGray {
+            components = components.map { CGFloat(Float($0)) }
+        }
+        if !destination.extended { components = components.map(Self.clamp) }
+        return CGColor(space: destination, values: components + [alpha], clamp: false)
     }
-}
 
-extension CGColor: Equatable {
     public static func == (lhs: CGColor, rhs: CGColor) -> Bool {
-        nashiUnimplemented("CGColor.==(_:_:)")
+        lhs === rhs || (lhs.space == rhs.space &&
+            lhs.values.map { Double($0).bitPattern } == rhs.values.map { Double($0).bitPattern })
     }
-}
 
-extension CGColor: Hashable {
     public func hash(into hasher: inout Hasher) {
-        nashiUnimplemented("CGColor.hash(into:)")
+        hasher.combine(space)
+        for value in values { hasher.combine(Double(value).bitPattern) }
     }
 }
 
-public final class CGColorSpace: @unchecked Sendable {
-    public init?(name: CFString) {
-        nashiUnimplemented("CGColorSpace.init(name:)")
+public final class CGColorSpace: @unchecked Sendable, Hashable {
+    private let identifier: String
+    fileprivate let extended: Bool
+    public let model: CGColorSpaceModel
+
+    private init(identifier: String, model: CGColorSpaceModel, extended: Bool = false) {
+        self.identifier = identifier
+        self.model = model
+        self.extended = extended
     }
 
-    public class var sRGB: CFString {
-        nashiUnimplemented("CGColorSpace.sRGB")
+    fileprivate static let deviceRGB = CGColorSpace(identifier: "kCGColorSpaceDeviceRGB", model: .rgb)
+    fileprivate static let deviceGray = CGColorSpace(identifier: "kCGColorSpaceDeviceGray", model: .monochrome)
+    fileprivate static let genericRGB = CGColorSpace(identifier: "kCGColorSpaceGenericRGB", model: .rgb)
+    fileprivate static let genericGray = CGColorSpace(identifier: "kCGColorSpaceGenericGray", model: .monochrome)
+
+    public convenience init?(name: CFString) {
+        switch name {
+        case Self.sRGB, Self.deviceRGB.identifier, Self.genericRGB.identifier:
+            self.init(identifier: name, model: .rgb)
+        case Self.extendedSRGB:
+            self.init(identifier: name, model: .rgb, extended: true)
+        case Self.genericGrayGamma2_2, Self.deviceGray.identifier, Self.genericGray.identifier:
+            self.init(identifier: name, model: .monochrome)
+        case Self.extendedGray:
+            self.init(identifier: name, model: .monochrome, extended: true)
+        default:
+            return nil
+        }
     }
 
-    public class var extendedSRGB: CFString {
-        nashiUnimplemented("CGColorSpace.extendedSRGB")
-    }
+    public class var sRGB: CFString { "kCGColorSpaceSRGB" }
+    public class var extendedSRGB: CFString { "kCGColorSpaceExtendedSRGB" }
+    public class var genericGrayGamma2_2: CFString { "kCGColorSpaceGenericGrayGamma2_2" }
+    public class var extendedGray: CFString { "kCGColorSpaceExtendedGray" }
+    public var name: CFString? { identifier }
+    public var numberOfComponents: Int { model == .rgb ? 3 : 1 }
 
-    public class var genericGrayGamma2_2: CFString {
-        nashiUnimplemented("CGColorSpace.genericGrayGamma2_2")
-    }
-
-    public class var extendedGray: CFString {
-        nashiUnimplemented("CGColorSpace.extendedGray")
-    }
-
-    public var name: CFString? {
-        nashiUnimplemented("CGColorSpace.name")
-    }
-
-    public var model: CGColorSpaceModel {
-        nashiUnimplemented("CGColorSpace.model")
-    }
-
-    public var numberOfComponents: Int {
-        nashiUnimplemented("CGColorSpace.numberOfComponents")
-    }
-}
-
-extension CGColorSpace: Equatable {
     public static func == (lhs: CGColorSpace, rhs: CGColorSpace) -> Bool {
-        nashiUnimplemented("CGColorSpace.==(_:_:)")
-    }
-}
-
-extension CGColorSpace: Hashable {
-    public func hash(into hasher: inout Hasher) {
-        nashiUnimplemented("CGColorSpace.hash(into:)")
-    }
-}
-
-public func CGColorSpaceCreateDeviceRGB() -> CGColorSpace {
-    nashiUnimplemented("CGColorSpaceCreateDeviceRGB()")
-}
-
-public func CGColorSpaceCreateDeviceGray() -> CGColorSpace {
-    nashiUnimplemented("CGColorSpaceCreateDeviceGray()")
-}
-
-public enum CGColorSpaceModel: Equatable, Hashable, Sendable, BitwiseCopyable {
-    case unknown
-    case monochrome
-    case rgb
-    case cmyk
-    case lab
-    case deviceN
-    case indexed
-    case pattern
-    case XYZ
-}
-
-extension CGColorSpaceModel: RawRepresentable {
-    public init?(rawValue: Int32) {
-        nashiUnimplemented("CGColorSpaceModel.init(rawValue:)")
+        lhs.identifier == rhs.identifier
     }
 
-    public var rawValue: Int32 {
-        nashiUnimplemented("CGColorSpaceModel.rawValue")
-    }
+    public func hash(into hasher: inout Hasher) { hasher.combine(identifier) }
 }
 
-public enum CGColorRenderingIntent: Equatable, Hashable, Sendable, BitwiseCopyable {
-    case defaultIntent
-    case absoluteColorimetric
-    case relativeColorimetric
-    case perceptual
-    case saturation
+public func CGColorSpaceCreateDeviceRGB() -> CGColorSpace { CGColorSpace.deviceRGB }
+public func CGColorSpaceCreateDeviceGray() -> CGColorSpace { CGColorSpace.deviceGray }
+
+public struct CGColorSpaceModel: RawRepresentable, Equatable, Hashable, Sendable, BitwiseCopyable {
+    public let rawValue: Int32
+    public init?(rawValue: Int32) { self.rawValue = rawValue }
+
+    public static let unknown = Self(rawValue: -1)!
+    public static let monochrome = Self(rawValue: 0)!
+    public static let rgb = Self(rawValue: 1)!
+    public static let cmyk = Self(rawValue: 2)!
+    public static let lab = Self(rawValue: 3)!
+    public static let deviceN = Self(rawValue: 4)!
+    public static let indexed = Self(rawValue: 5)!
+    public static let pattern = Self(rawValue: 6)!
+    public static let XYZ = Self(rawValue: 7)!
 }
 
-extension CGColorRenderingIntent: RawRepresentable {
-    public init?(rawValue: Int32) {
-        nashiUnimplemented("CGColorRenderingIntent.init(rawValue:)")
-    }
+public struct CGColorRenderingIntent: RawRepresentable, Equatable, Hashable, Sendable, BitwiseCopyable {
+    public let rawValue: Int32
+    public init?(rawValue: Int32) { self.rawValue = rawValue }
 
-    public var rawValue: Int32 {
-        nashiUnimplemented("CGColorRenderingIntent.rawValue")
-    }
+    public static let defaultIntent = Self(rawValue: 0)!
+    public static let absoluteColorimetric = Self(rawValue: 1)!
+    public static let relativeColorimetric = Self(rawValue: 2)!
+    public static let perceptual = Self(rawValue: 3)!
+    public static let saturation = Self(rawValue: 4)!
 }
