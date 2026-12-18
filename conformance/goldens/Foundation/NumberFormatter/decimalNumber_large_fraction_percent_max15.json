@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/decimalNumber_large_fraction_percent_max15",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "1,234,567,890,123,456,712.3456%"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cc0c05695a35c09e0b7c967a8fcc68471f835599ae255d8eaa5d2bd47c3ef90a"
+}

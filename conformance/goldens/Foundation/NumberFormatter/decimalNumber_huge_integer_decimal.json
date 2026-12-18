@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/decimalNumber_huge_integer_decimal",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "123,456,789,012,345,678,901,234,567,890,123,456"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "48f96c845c1963a82aa66226721f1befe4f74b50f295fbaf3ab00fd955de46d1"
+}
