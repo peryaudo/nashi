@@ -5,8 +5,9 @@
       "key": "object0",
       "kind": "value",
       "value": {
-        "boolean": "nil",
         "encoding": "nil",
+        "sameAsFalse": "false",
+        "sameAsTrue": "false",
         "value": "nil"
       }
     },
@@ -14,8 +15,9 @@
       "key": "dictionary0",
       "kind": "value",
       "value": {
-        "boolean": "nil",
         "encoding": "nil",
+        "sameAsFalse": "false",
+        "sameAsTrue": "false",
         "value": "nil"
       }
     },
@@ -23,8 +25,9 @@
       "key": "object1",
       "kind": "value",
       "value": {
-        "boolean": "nil",
         "encoding": "nil",
+        "sameAsFalse": "false",
+        "sameAsTrue": "false",
         "value": "nil"
       }
     },
@@ -32,8 +35,9 @@
       "key": "dictionary1",
       "kind": "value",
       "value": {
-        "boolean": "nil",
         "encoding": "nil",
+        "sameAsFalse": "false",
+        "sameAsTrue": "false",
         "value": "nil"
       }
     },
@@ -41,8 +45,9 @@
       "key": "object2",
       "kind": "value",
       "value": {
-        "boolean": "nil",
         "encoding": "nil",
+        "sameAsFalse": "false",
+        "sameAsTrue": "false",
         "value": "nil"
       }
     },
@@ -50,8 +55,9 @@
       "key": "dictionary2",
       "kind": "value",
       "value": {
-        "boolean": "nil",
         "encoding": "nil",
+        "sameAsFalse": "false",
+        "sameAsTrue": "false",
         "value": "nil"
       }
     },
@@ -59,8 +65,9 @@
       "key": "object3",
       "kind": "value",
       "value": {
-        "boolean": "nil",
         "encoding": "nil",
+        "sameAsFalse": "false",
+        "sameAsTrue": "false",
         "value": "nil"
       }
     },
@@ -68,8 +75,9 @@
       "key": "dictionary3",
       "kind": "value",
       "value": {
-        "boolean": "nil",
         "encoding": "nil",
+        "sameAsFalse": "false",
+        "sameAsTrue": "false",
         "value": "nil"
       }
     },
@@ -77,8 +85,9 @@
       "key": "object4",
       "kind": "value",
       "value": {
-        "boolean": "nil",
         "encoding": "nil",
+        "sameAsFalse": "false",
+        "sameAsTrue": "false",
         "value": "nil"
       }
     },
@@ -86,13 +95,14 @@
       "key": "dictionary4",
       "kind": "value",
       "value": {
-        "boolean": "nil",
         "encoding": "nil",
+        "sameAsFalse": "false",
+        "sameAsTrue": "false",
         "value": "nil"
       }
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "bf194162905663621ca9bf2dc18d1f16a9f875ea90d152b89d1a507f2e46cd04"
+  "source_sha256": "571d301c441c2af5cd26e344f7da45fb7686d4c1ffaee47210c81d78d9848355"
 }
