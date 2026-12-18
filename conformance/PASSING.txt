@@ -27292,6 +27292,7 @@ Foundation/ProcessInfo/a4_perform_nested
 Foundation/ProcessInfo/a4_perform_sync
 Foundation/ProcessInfo/a4_perform_user_initiated
 Foundation/ProcessInfo/a5_expiring_entry_gate
+Foundation/ProcessInfo/a5_expiring_entry_order
 Foundation/ProcessInfo/a5_expiring_not_synchronous
 Foundation/ProcessInfo/a5_expiring_sequence
 Foundation/ProcessInfo/a5_expiring_thread

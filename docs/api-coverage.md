@@ -10,7 +10,7 @@ Unattributed member references excluded: 716367.
 | Module | Attributed references | Top 95% references | Implemented references | Reference share | Implemented rows | Row share |
 |---|---:|---:|---:|---:|---:|---:|
 | Combine | 3070 | 2921 | 0 | 0.0% | 0/28 | 0.0% |
-| Foundation | 84026 | 79849 | 78873 | 98.7% | 175/183 | 95.6% |
+| Foundation | 84026 | 79849 | 78998 | 98.9% | 177/183 | 96.7% |
 
 ## Combine
 
@@ -49,15 +49,13 @@ Unimplemented rows in the top 95% (28).
 
 ## Foundation
 
-Unimplemented rows in the top 95% (8).
+Unimplemented rows in the top 95% (6).
 
 | Reference | Kind | Count | Cause |
 |---|---|---:|---|
 | HTTPURLResponse | types | 335 | Foundation/URLResponse: its compile probe Foundation/TypeIndex/compile_HTTPURLResponse is not listed in conformance/PASSING.txt |
 | LocalizedStringResource | types | 225 | Foundation/LocalizedStrings: its compile probe Foundation/TypeIndex/compile_LocalizedStringResource is not listed in conformance/PASSING.txt |
 | URLResponse | types | 167 | Foundation/URLResponse: its compile probe Foundation/TypeIndex/compile_URLResponse is not listed in conformance/PASSING.txt |
-| JSONSerialization.jsonObject(with:) | members | 67 | Foundation/JSONSerialization: an unimplemented trap names JSONSerialization.jsonObject(with:options:) |
-| JSONSerialization.jsonObject(with:options:) | members | 58 | Foundation/JSONSerialization: an unimplemented trap names JSONSerialization.jsonObject(with:options:) |
 | NSKeyValueObservation | types | 55 | Foundation/KVO: its compile probe Foundation/TypeIndex/compile_NSKeyValueObservation is not listed in conformance/PASSING.txt |
 | URLCache | types | 36 | Foundation/URLCache: its compile probe Foundation/TypeIndex/compile_URLCache is not listed in conformance/PASSING.txt |
 | NSUbiquitousKeyValueStore | types | 33 | Foundation/TypeIndex: area is not listed in conformance/TARGET_AREAS.txt<br>Foundation/TypeIndex: its compile probe Foundation/TypeIndex/compile_NSUbiquitousKeyValueStore is not listed in conformance/PASSING.txt |
