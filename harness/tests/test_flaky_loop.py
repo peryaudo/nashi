@@ -338,7 +338,7 @@ class ProbeLoopTest(dispatch_tests.Scratch):
         answer = self.dispatch("status", "--json")
         self.assertEqual(answer.returncode, 0, answer.stderr)
         self.assertEqual(json.loads(answer.stdout)["flaky_probes"],
-                         [dict(area=AREA, kind="varying", repair=AREA + "Varying", line=line)])
+                         [dict(area=AREA, kind="varying", repair=AREA + "Varying", line=line, state="actionable")])
 
     def test_landed_repair_is_deferred_until_confirmation_and_restored_only_if_still_varying(self):
         for still_varying in (False, True):
@@ -659,6 +659,39 @@ class ProbeLoopTest(dispatch_tests.Scratch):
         self.assertEqual(self.git("rev-parse", "HEAD^"), measured)
         self.git("worktree", "remove", str(worktree))
 
+    def assert_probe_status(self, suffix, state, line=None):
+        repair = AREA + suffix
+        answer = self.dispatch("status", "--json")
+        self.assertEqual(answer.returncode, 0, answer.stderr)
+        self.assertEqual(json.loads(answer.stdout)["flaky_probes"], [
+            dict(area=AREA, kind=suffix.lower(), repair=repair, line=line, state=state)])
+        answer = self.dispatch("status")
+        self.assertEqual(answer.returncode, 0, answer.stderr)
+        label = {"explained": " (explained)", "awaiting_judgment": " (awaiting judgment)",
+                 "actionable": " (no backlog line)" if line is None else ""}[state]
+        self.assertIn(f"  {AREA} → {line or repair}{label}", answer.stdout.splitlines())
+
+    def test_status_distinguishes_explained_pending_and_actionable_areas(self):
+        for suffix, path, entry in (
+            ("Varying", VARYING, " 2026-12-14 2 3\n"),
+            ("Quarantined", QUARANTINE, " oracle: 3 runs did not agree\n"),
+        ):
+            with self.subTest(suffix=suffix):
+                other = AREA + "/unexplained"
+                self.commit(path, PROBE + entry + other + entry)
+                self.assert_probe_status(suffix, "actionable")
+                self.land_repair(suffix, explanation=f"- `{PROBE}`: {suffix} observations disagree.\n")
+                self.assert_probe_status(suffix, "awaiting_judgment")
+                self.commit(path, PROBE + entry)
+                self.assert_probe_status(suffix, "explained")
+                self.commit(path, PROBE + entry + AREA + "/new_probe" + entry)
+                self.assert_probe_status(suffix, "actionable")
+                self.sync_probes()
+                line, = self.repair_lines(suffix)
+                self.assert_probe_status(suffix, "actionable", line)
+                self.commit(path, "")
+                self.commit("BACKLOG.md", self.backlog().replace(line + "\n", ""))
+
     def test_explained_varying_probe_stays_out_after_two_nightlies_and_requeues_on_source_change(self):
         source = f"conformance/probes/{PROBE}.swift"
         self.commit(source, "// original fixture\n")
@@ -667,7 +700,9 @@ class ProbeLoopTest(dispatch_tests.Scratch):
         for _ in range(2):
             self.record_nightly()
             self.assert_no_requeue("Varying")
+            self.assert_probe_status("Varying", "explained")
         self.commit(source, "// changed fixture\n")
+        self.assert_probe_status("Varying", "actionable")
         head = self.git("rev-parse", "HEAD")
         for _ in range(2):
             self.sync_probes()
@@ -694,7 +729,9 @@ class ProbeLoopTest(dispatch_tests.Scratch):
         landed, line = self.land_repair("Quarantined", explanation=f"- `{PROBE}`: Runs disagree.\n")
         self.record_oracle(PROBE, landed)
         self.assert_no_requeue("Quarantined")
+        self.assert_probe_status("Quarantined", "explained")
         self.commit(f"conformance/goldens/{PROBE}.json", "{}\n")
+        self.assert_probe_status("Quarantined", "actionable")
         self.sync_probes()
         self.assertEqual(self.repair_lines("Quarantined"), [line])
 

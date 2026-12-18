@@ -180,7 +180,8 @@ def flaky_records(mode, *areas):
             return fields(row, "repair", "command", "case")
         if mode == "probe-status":
             return (fields(row, "area", "kind", "repair") and row["kind"] in ("varying", "quarantined")
-                    and (row.get("line") is None or isinstance(row["line"], str)))
+                    and row.get("state") in ("actionable", "explained", "awaiting_judgment")
+                    and "line" in row and (row["line"] is None or isinstance(row["line"], str)))
         if fields(row, "area"):
             return PROBE_AREA.fullmatch(row["area"]) and type(row.get("time_ns")) is int and 0 < row["time_ns"] < 2**63
         return (fields(row, "repair") and isinstance(row.get("tests"), list) and row["tests"]
@@ -1810,7 +1811,14 @@ def status(as_json):
         rows = [row for row in probe_repairs if row["kind"] == kind]
         print(kind + " probes:" + ("" if rows else " none"))
         for row in rows:
-            print(f'  {row["area"]} → {row["line"] or row["repair"] + " (no backlog line)"}')
+            line = row["line"] or row["repair"]
+            if row["state"] == "explained":
+                line += " (explained)"
+            elif row["state"] == "awaiting_judgment":
+                line += " (awaiting judgment)"
+            elif row["line"] is None:
+                line += " (no backlog line)"
+            print(f'  {row["area"]} → {line}')
     print("standing alarms:" + ("" if answer["alarms"] else " none"))
     for alarm in answer["alarms"]:
         print("  " + json.dumps(alarm))

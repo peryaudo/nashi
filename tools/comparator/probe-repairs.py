@@ -264,7 +264,7 @@ def probe_goals(tip, status=False):
     public, holdout = probe_lists(tip)
     landings, explanations, judgments = {}, defaultdict(list), []
     keys = public.keys() | holdout.keys()
-    if keys and not status:
+    if keys:
         for revision, record in records(tip):
             if "landed" in record:
                 landings.setdefault(record["landed"], (revision, record["scope"], len(judgments)))
@@ -277,12 +277,13 @@ def probe_goals(tip, status=False):
         key = area, suffix
         landing, repair_scope, count = landings.get(repair, (None, None, 0))
         current = probes_at(tip, key)
-        actionable = current
-        if not status:
-            explained, changed = explained_probes(tip, key, public.get(key, ()), explanations[repair])
-            actionable = changed | actionable_probes(landing, repair_scope, judgments[:count], key,
-                                                    current - explained - changed)
+        explained, changed = explained_probes(tip, key, public.get(key, ()), explanations[repair])
+        actionable = changed | actionable_probes(landing, repair_scope, judgments[:count], key,
+                                                current - explained - changed)
         if not actionable:
+            if status:
+                state = "explained" if current == explained else "awaiting_judgment"
+                goals.append(dict(area=area, kind=suffix.lower(), repair=repair, line=None, state=state))
             continue
         scope = ", ".join(f"`{probe}`" for probe in public.get(key, ()) if probe in actionable)
         if actionable.intersection(holdout.get(key, ())):
@@ -298,6 +299,8 @@ def probe_goals(tip, status=False):
                     "by §7.2, or explain why it cannot in `docs/known-gaps.md`.")
         goals.append(dict(area=area, kind=suffix.lower(), repair=repair,
                           line=f"- [ ] fix {repair} -- {goal}"))
+        if status:
+            goals[-1]["state"] = "actionable"
     return goals
 
 

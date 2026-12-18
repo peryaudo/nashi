@@ -183,7 +183,13 @@ New repair lines follow the last item. Any existing line with the repair ID
 keeps its mark, dependencies, wording and position. After a varying repair
 lands, the dispatcher schedules a confirmation. `harness/flaky probe-status`
 returns all currently listed areas, kinds, repair IDs, and committed repair
-lines (null if absent).
+lines (null if absent). The comparator's `--status` mode includes all listed
+areas, with a `state` of `actionable`, `explained` (every remaining probe has
+an applicable explanation), or `awaiting_judgment` (some remaining probes
+await fresh judgment and none is actionable). It returns the proposed line
+only for actionable areas and null otherwise. `harness/flaky probe-status`
+uses the same state and replaces the proposed line with the committed line.
+The dispatcher displays a missing backlog line only for actionable areas.
 
 ### Probe repair records (version 2)
 

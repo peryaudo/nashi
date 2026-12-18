@@ -145,7 +145,10 @@ the product items and deletion belongs to the loop's repair workflow.
 
 - `flaky_probes` lists varying and quarantined areas and their repairs.
   Each row has `area`, `kind` (`varying` or `quarantined`), `repair`
-  (the item ID), and `line` (the committed backlog line or null).
+  (the item ID), `line` (the committed backlog line or null), and `state`
+  as defined in [failure-origin.md](failure-origin.md). The text status
+  labels explained areas and areas awaiting judgment, and reports a missing
+  backlog line only for actionable areas.
   Quarantined areas here are those with disagreeing simulator runs.
 - An active `varying-confirm` run confirms one observed area on main alongside
   item runs. It is exclusive with the nightly and other confirmations,
