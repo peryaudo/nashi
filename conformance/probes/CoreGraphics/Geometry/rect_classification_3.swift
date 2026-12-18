@@ -1,0 +1,9 @@
+// SPDX-License-Identifier: Apache-2.0
+import CoreGraphics
+import Foundation
+import ProbeKit
+
+func probe_CoreGraphics_Geometry_rect_classification_3(_ r: Recorder) {
+    let value = CGRect(x: CGFloat.nan, y: 0, width: 0, height: 0)
+    r.record("classification", [value.isNull, value.isInfinite, value.isEmpty])
+}

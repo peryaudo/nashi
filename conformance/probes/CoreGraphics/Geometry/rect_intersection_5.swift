@@ -1,0 +1,16 @@
+// SPDX-License-Identifier: Apache-2.0
+import CoreGraphics
+import Foundation
+import ProbeKit
+
+func probe_CoreGraphics_Geometry_rect_intersection_5(_ r: Recorder) {
+    func bits(_ values: [CGFloat]) -> [String] {
+        values.map { String(Double($0).bitPattern, radix: 16) }
+    }
+    func components(_ value: CGRect) -> [String] {
+        bits([value.origin.x, value.origin.y, value.size.width, value.size.height])
+    }
+    let lhs: CGRect = CGRect(x: 2, y: 3, width: 8, height: 6)
+    let rhs: CGRect = .zero
+    r.record("result", components(lhs.intersection(rhs)))
+}

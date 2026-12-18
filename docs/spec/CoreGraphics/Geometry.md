@@ -204,3 +204,14 @@ Equality, hashing, text and coding
 - `Foundation/KVCGeometryValues`, the item after this one, needs the point, the size and the
   rectangle in Objective-C accessors. This memo declares Swift structures and does not decide how
   that is reached.
+
+## Probe coverage
+
+The public compile probes bind the declarations listed in the API inventory. Value probes cover
+component construction and mutation, layout and reflected names, equality and hash comparisons,
+text and mirrors, JSON coding and malformed input, edge raw values, and the rectangle operations
+with ordinary, reversed, empty, null, infinite and non-finite inputs. Component bits are recorded
+as hexadecimal strings where the numerical representation matters. Formatting probes observe the
+process's standing locale, without changing shared settings. Holdout coverage for this area samples
+construction, mutation, equality, text, mirrors, coding and rectangle operations with alternate
+inputs. Oracle answers remain pending.

@@ -1,0 +1,10 @@
+// SPDX-License-Identifier: Apache-2.0
+import CoreGraphics
+import Foundation
+import ProbeKit
+
+func probe_CoreGraphics_Geometry_rect_contains_7(_ r: Recorder) {
+    let lhs: CGRect = .null
+    let rhs: CGRect = CGRect(x: 10, y: 9, width: -8, height: -6)
+    r.record("result", lhs.contains(rhs))
+}
