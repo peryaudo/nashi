@@ -1225,12 +1225,16 @@ fact of the compiler, not of the pages, and the compiler decides what source can
   the key `"n"`: whether the result is an `NSArray` (`is`), its count (3), the first two as
   integers and whether the third `is NSNull` (`true` by D52). On an empty array: an array of
   count 0. On the strings `a`, `bb`, `ccc` with the key `"length"`: the three integers.
+  The golden `v1_value_forKey_dictionaries` confirms the array of count 3, the integers 1 and 2,
+  and the third element being `NSNull`.
 - V2. `value(forKey:)` with keys the array itself could answer, on an array of the arrays `[1]`,
   `[1, 2]`: the key `"count"` (the elements' counts, 1 and 2, by D52, or the receiver's own
   count); the key `"@count"` (recorded; for `NSDictionary` a key that starts with `@` is
   answered by the receiver itself). Each alone; may end the process. The key `"count"` ended it
   ("Ended the process"); bounded by `"@count"` on the same receiver and by the key `"length"` on
   an array of the string arrays `["a"]`, `["a", "bb"]`, a key that the inner elements answer.
+  The golden `v2_value_forKey_at_count` records a non-array result with integer value 2;
+  `v2_value_forKey_nested_length` records two inner arrays with values `[1]` and `[1, 2]`.
 - V3. `setValue(_:forKey:)` on an array of two `NSMutableDictionary` objects: after
   `setValue(5, forKey: "k")`, `"k"` of each (5 and 5 by D52); after `setValue(nil, forKey: "k")`,
   whether each still has the key (for `NSMutableDictionary`, setting `nil` removes). On an

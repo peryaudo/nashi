@@ -24,6 +24,8 @@
 
 #import <Foundation/NSArray.h>
 #import <Foundation/NSEnumerator.h>
+#import <Foundation/NSKeyValueCoding.h>
+#import <Foundation/NSNull.h>
 #import <Foundation/NSRange.h>
 #import "../Bridge/Collections.h"
 #import "../Root/NashiUnimplemented.h"
@@ -657,17 +659,6 @@ extern NSString *_NashiArrayDebugDescription(NSArray *array, const char *name);
 
 #pragma mark Key-value coding
 
-// The value of the root class's key-value coding for `key` (D16 of
-// docs/spec/Foundation/NSDictionary.md for the form of a key that starts with "@").
-static id rootValue(id object, NSString *key) {
-    Class root = class_getSuperclass([NSArray class]);
-    if (!class_respondsToSelector(root, @selector(valueForKey:))) {
-        NASHI_UNIMPLEMENTED("NSObject.value(forKey:)");
-    }
-    struct objc_super parent = {object, root};
-    return ((id (*)(struct objc_super *, SEL, id))(void *)objc_msgSendSuper)(&parent, @selector(valueForKey:), key);
-}
-
 // D52: what each element answers for the key, NSNull in the place of nil. A key that starts with
 // "@" is the key of the rest for the receiver itself (V2).
 - (id)valueForKey:(NSString *)key {
@@ -677,7 +668,7 @@ static id rootValue(id object, NSString *key) {
         [key getCharacters:units range:(NSRange){1, length - 1}];
         NSString *rest = [[NSString alloc] initWithCharacters:units length:length - 1];
         free(units);
-        id value = rootValue(self, rest);
+        id value = [super valueForKey:rest];
         [rest release];
         return value;
     }
@@ -685,17 +676,7 @@ static id rootValue(id object, NSString *key) {
     id *values = allocated(count, sizeof(id));
     for (NSUInteger index = 0; index < count; index++) {
         id element = [self objectAtIndex:index];
-        if (![element respondsToSelector:@selector(valueForKey:)]) {
-            NASHI_UNIMPLEMENTED("NSObject.value(forKey:)");
-        }
-        id value = [element valueForKey:key];
-        if (value == nil) {
-            Class null = objc_getClass("NSNull");
-            if (null == Nil) {
-                NASHI_UNIMPLEMENTED("NSNull");
-            }
-            value = ((id (*)(Class, SEL))(void *)objc_msgSend)(null, sel_registerName("null"));
-        }
+        id value = [element valueForKey:key] ?: [NSNull null];
         values[index] = [value retain];
     }
     NSArray *array = newArrayOf(values, count);
