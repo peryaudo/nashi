@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/TypeIndex/compile_Progress_completedChildCounts",
+  "records": [
+    {
+      "key": "parent_total",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "parent_completed",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "parent_fraction",
+      "kind": "value",
+      "value": 0.5
+    },
+    {
+      "key": "parent_isIndeterminate",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "child_total",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "child_completed",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "child_fraction",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "child_isIndeterminate",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b539f136c87de601f2253ed0f41a47a6e866de618f667f6bf7e4d5c4c673370"
+}

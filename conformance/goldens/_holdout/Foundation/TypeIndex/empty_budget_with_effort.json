@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/TypeIndex/empty_budget_with_effort",
+  "records": [
+    {
+      "key": "total",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "completed",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "fraction",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "isIndeterminate",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7c23918a516e4725b22b06e67be0feb106dcebcf5e842259318db9febd5d0027"
+}

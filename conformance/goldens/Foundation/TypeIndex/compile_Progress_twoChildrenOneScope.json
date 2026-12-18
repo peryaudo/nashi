@@ -1,0 +1,88 @@
+{
+  "probe": "Foundation/TypeIndex/compile_Progress_twoChildrenOneScope",
+  "records": [
+    {
+      "key": "afterFirst_total",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "afterFirst_completed",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "afterFirst_fraction",
+      "kind": "value",
+      "value": 0.4
+    },
+    {
+      "key": "afterFirst_isIndeterminate",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "afterSecond_total",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "afterSecond_completed",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "afterSecond_fraction",
+      "kind": "value",
+      "value": 0.4
+    },
+    {
+      "key": "afterSecond_isIndeterminate",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "first_total",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "first_completed",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "first_fraction",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "first_isIndeterminate",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "second_total",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "second_completed",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "second_fraction",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "second_isIndeterminate",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "65d3ef028f091eb764e64bfc697cd4e503183cef89fffe70f92102a4d83bddad"
+}

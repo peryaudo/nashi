@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/TypeIndex/compile_Progress_currentScopeWithoutChild",
+  "records": [
+    {
+      "key": "total",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "completed",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "fraction",
+      "kind": "value",
+      "value": 0.5
+    },
+    {
+      "key": "isIndeterminate",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "585e6ebcda73d3c904b14c51451acd39450645a995a52c3873a56b599fabd63f"
+}

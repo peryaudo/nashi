@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/TypeIndex/surplus_tally_beyond_plan",
+  "records": [
+    {
+      "key": "total",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "completed",
+      "kind": "value",
+      "value": 13
+    },
+    {
+      "key": "fraction",
+      "kind": "value",
+      "value": 1.625
+    },
+    {
+      "key": "isIndeterminate",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "031c0168a3a045150424303677020fcf9f8ffa99b62928c57b333c7e7b3ea553"
+}

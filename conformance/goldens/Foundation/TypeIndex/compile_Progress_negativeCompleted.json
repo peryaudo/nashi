@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/TypeIndex/compile_Progress_negativeCompleted",
+  "records": [
+    {
+      "key": "total",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "completed",
+      "kind": "value",
+      "value": -2
+    },
+    {
+      "key": "fraction",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "isIndeterminate",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9ab837493332f5f3dcbbcb3ed19845db563e91ecaf7a060919bef706a4a79a15"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/TypeIndex/vacant_allocation_returns_work",
+  "records": [
+    {
+      "key": "total",
+      "kind": "value",
+      "value": 20
+    },
+    {
+      "key": "completed",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "fraction",
+      "kind": "value",
+      "value": 0.45
+    },
+    {
+      "key": "isIndeterminate",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bcaab1f6facb3a6cb9a910793df9e56631540c782afceba08b7ec04abf4d9067"
+}

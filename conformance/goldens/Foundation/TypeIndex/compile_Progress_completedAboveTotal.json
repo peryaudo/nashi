@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/TypeIndex/compile_Progress_completedAboveTotal",
+  "records": [
+    {
+      "key": "total",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "completed",
+      "kind": "value",
+      "value": 14
+    },
+    {
+      "key": "fraction",
+      "kind": "value",
+      "value": 1.4
+    },
+    {
+      "key": "isIndeterminate",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2dee4961396b492fac98b78a340fb821a3feab9cf55354a22d5d5b970a9d3c09"
+}
