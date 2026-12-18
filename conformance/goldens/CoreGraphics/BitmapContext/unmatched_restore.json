@@ -1,0 +1,29 @@
+{
+  "probe": "CoreGraphics/BitmapContext/unmatched_restore",
+  "records": [
+    {
+      "key": "ctm",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0, 20.0, 20.0]
+    },
+    {
+      "key": "clip",
+      "kind": "value",
+      "value": [0.0, 0.0, 24.0, 24.0]
+    },
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [1.0, 0.25098, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "37a331cb29d796c5273b1fc12161ab438e959f29bf96a228e18d1fea0a5e93f9"
+}

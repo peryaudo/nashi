@@ -1,0 +1,24 @@
+{
+  "probe": "CoreGraphics/BitmapContext/woven_thread_pattern",
+  "records": [
+    {
+      "key": "ctm",
+      "kind": "value",
+      "value": [2.0, 0.0, 0.0, 2.0, 20.0, 20.0]
+    },
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.25098, 1.0, 0.501961, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "13af71c320bd6bc5ef64cb1b8832776f59e02b20c238fe2079073cea8aa39971"
+}

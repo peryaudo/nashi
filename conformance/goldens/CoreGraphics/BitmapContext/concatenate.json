@@ -1,0 +1,24 @@
+{
+  "probe": "CoreGraphics/BitmapContext/concatenate",
+  "records": [
+    {
+      "key": "ctm",
+      "kind": "value",
+      "value": [2.0, 0.0, 0.0, 2.0, 20.0, 20.0]
+    },
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [1.0, 0.25098, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "155210f561ffeccc44af5e8fb95f3c11f9f09f68801c8de6827243ef56cf06f0"
+}

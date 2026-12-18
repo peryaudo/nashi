@@ -1,0 +1,24 @@
+{
+  "probe": "CoreGraphics/BitmapContext/clip_intersection",
+  "records": [
+    {
+      "key": "clip",
+      "kind": "value",
+      "value": [20.0, 20.0, 24.0, 24.0]
+    },
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.501961, 0.74902, 1.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4610b691694049d8100b6bc184340b2ea0b287549b5eed5fe3d5ae0a9ffbaaee"
+}

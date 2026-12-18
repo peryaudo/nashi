@@ -1,0 +1,34 @@
+{
+  "probe": "CoreGraphics/BitmapContext/clip_bounds_transformed",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": [0.0, 0.0, 64.0, 64.0]
+    },
+    {
+      "key": "scaled",
+      "kind": "value",
+      "value": [0.0, 0.0, 32.0, 32.0]
+    },
+    {
+      "key": "rotated",
+      "kind": "value",
+      "value": [0.0, -32.0, 32.0, 32.0]
+    },
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.25098, 0.0, 1.0],
+        [1.0, 0.25098, 0.0, 1.0],
+        [1.0, 0.25098, 0.0, 1.0],
+        [1.0, 0.25098, 0.0, 1.0],
+        [1.0, 0.25098, 0.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "21abdcb63c5670404ca2ef19b0d703ab89dce64d865c25b2d0dfbf40f89969cb"
+}
