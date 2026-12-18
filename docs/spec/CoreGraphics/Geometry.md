@@ -367,11 +367,12 @@ bit-encoding probe sources.
   despite the documentation's description of infinite as without bounds.
   The existing numerical-edge intersection calculation gives this result.
 
-### Not probed
+### Additional observations awaiting oracle answers
 
-- U16 and U18: `intersects` and rectangle `contains` with the same finite rectangle
-  beyond the infinite sentinel's numerical bounds, in both receiver orders. The
-  intersection result alone does not decide these predicates. The implementation
-  retains its infinite shortcut for `intersects` and compares edges for `contains`.
+- U16 and U18: `rect_intersects_infinite_outside_bounds`,
+  `rect_intersects_outside_bounds_infinite`, `rect_contains_infinite_outside_bounds`
+  and `rect_contains_outside_bounds_infinite` record the two predicates in both
+  receiver orders with the same finite rectangle beyond the sentinel's numerical
+  bounds. Each records its Boolean result independently of the confirmed null intersection.
 - Holdout coverage in this area also samples the binary operations with alternate infinite and
   NaN-width receiver pairs, non-finite inset distance, edge text and edge mirror structure.
