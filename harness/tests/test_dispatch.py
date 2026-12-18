@@ -117,6 +117,15 @@ if refusal := how.get("hookRefusal"):
 
 if raw := os.environ.get("NASHI_REBASE_PATHS"):
     paths = json.loads(raw)
+    inputs = json.loads(os.environ["NASHI_REBASE_INPUTS"])
+    assert os.path.basename(inputs[0]) == "main.diff", inputs
+    assert inputs[0] in task, task
+    with open(inputs[0]) as stream:
+        main_diff = stream.read()
+    if expected := how.get("mainDiff"):
+        assert expected in main_diff, main_diff
+        assert len(task.encode("utf-8")) < 65536, len(task)
+        assert expected not in task, len(task)
     stopped = subprocess.check_output(["git", "-C", wt, "rev-parse", "REBASE_HEAD"], text=True).strip()
     unmerged = subprocess.check_output(["git", "-C", wt, "diff", "--name-only", "--diff-filter=U"],
                                        text=True).splitlines()
@@ -136,13 +145,10 @@ if raw := os.environ.get("NASHI_REBASE_PATHS"):
             event = dict(cwd=wt, agent_type="nashi-" + role, tool_name=tool, tool_input=tool_input)
             result = subprocess.run([sys.executable, hook], input=json.dumps(event), capture_output=True, text=True)
             assert result.returncode == 2 and "paths assigned to this role" in result.stderr, result
-    if "sides" in how or "diffSize" in how:
-        inputs = json.loads(os.environ["NASHI_REBASE_INPUTS"])
+    if "sides" in how or "diffSize" in how or "diffSHA256" in how:
         assert len(inputs) == (4 if "sides" in how else 1), inputs
         assert inputs[0] in task, task
         assert os.stat(inputs[0]).st_mode & 0o777 == 0o400, inputs[0]
-        with open(inputs[0]) as stream:
-            main_diff = stream.read()
         assert main_diff.startswith("diff --git "), main_diff
         if "diffSize" in how:
             assert len(main_diff) >= how["diffSize"], len(main_diff)
@@ -2122,6 +2128,17 @@ exit $code
 
     def test_start_probe_only_uses_probe_author(self):
         self.owner_paths_case(["conformance/probes/Foundation/Demo/compile.swift"], "probe-author", landing=False)
+
+    def test_large_main_diff_is_readable_by_the_rebase_owner(self):
+        main = "main" * 260000
+        self.advance(conflict=self.source, contents=("item\n", main + "\n"))
+        self.scenario({"implementer": {"turns": [{"resolve": "owned", "mainDiff": main}, {}]}})
+        result = self.run_kind("fix")
+        self.assertEqual(result["status"], "landed", result)
+        owner, = [call for call in self.calls() if call["task"].startswith("Resolve this rebase stop")]
+        match = re.search(r"Changes on the main side for your paths: read (.+)", owner["task"])
+        self.assertIsNotNone(match)
+        self.assertFalse(Path(match[1]).exists())
 
     def test_land_probe_only_uses_probe_author(self):
         self.owner_paths_case(["conformance/probes/Foundation/Demo/compile.swift"], "probe-author", landing=True)
@@ -4659,6 +4676,22 @@ sys.exit(0 if result == "PASS" else 1)
         saved = signature.with_name(signature.name.removesuffix(".units.json") + ".out")
         self.assertIn(f"saved judge output at {saved}", retry["task"])
         self.assertIn(f"RATCHET {ITEM}/demo is listed", saved.read_text())
+
+    def test_large_landing_failure_list_is_readable_without_an_oversized_task(self):
+        names = [f"test_{index:04d}_" + "x" * 50 for index in range(1000)]
+        result = self.run_item([dict(self.check, probes=names)])
+        self.assertEqual(result["status"], "landed", result)
+        _, repair = [call for call in self.calls() if call["role"] == "implementer"]
+        expected = [["tools/conform --changed Foundation", f"{ITEM}/{name}"] for name in names]
+        self.assertGreater(len(json.dumps(expected).encode("utf-8")), 65536)
+        for task in (repair["task"], repair["handoff"]):
+            self.assertLess(len(task.encode("utf-8")), 65536)
+            match = re.search(r"Read the JSON failure list at (.+?) using cat or sed -n\.", task)
+            self.assertIsNotNone(match)
+            path = Path(match[1])
+            self.assertEqual(json.loads(path.read_text()), expected)
+            self.assertEqual(path.stat().st_mode & 0o777, 0o400)
+            self.assertFalse(path.is_relative_to(self.run_dir))
 
     def test_holdout_repair_requests_goldens_after_passing_coverage_and_a_new_probe(self):
         name = Path(HELD).stem

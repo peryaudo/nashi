@@ -789,11 +789,11 @@ class Item(ItemStart):
                     f"{output} for context.")
         else:
             lead = f"`make check` failed at landing. Its output is {output}; read it for context."
-        task = f"{lead} Fix only the following item failures in the item worktree and commit.\n{compact(units)}"
+        task = f"{lead} Fix only the following item failures in the item worktree and commit.\n{self.steps.repair_units(units)}"
         if origin.get("unavailable"):
             task += f"\nharness/failure-origin could not judge ({origin['unavailable']}). All failures count as the item's."
         if origin["main"] or origin["varying"]:
-            task += "\nThese failures are not yours. Leave them alone.\n" + compact(dict(main=origin["main"], varying=origin["varying"]))
+            task += "\nThese failures are not yours. Leave them alone.\n" + self.steps.repair_units(dict(main=origin["main"], varying=origin["varying"]))
         return task
 
     def owns_name_collision(self, unit):
@@ -829,7 +829,7 @@ class Item(ItemStart):
     def repair_landing(self, output, origin, reports, *, replay=False, preland_task=None):
         def prompt(units):
             if preland_task is not None:
-                return preland_task + "\n" + compact(units)
+                return preland_task + "\n" + self.steps.repair_units(units)
             return self.landing_repair_prompt(output, origin, units, replay=replay)
 
         holdouts = {}

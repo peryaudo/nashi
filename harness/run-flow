@@ -544,6 +544,25 @@ class Driver:
     def step_output(self, name):
         return self.run_dir / (re.sub(r"[^A-Za-z0-9._-]", "_", name) + ".out")
 
+    def repair_units(self, units):
+        """Keep large failure lists readable across a parked item's next run."""
+        payload = self.common.compact(units)
+        if len(payload.encode("utf-8")) <= 4096:
+            return payload
+        directory = (self.state_dir / "task-inputs").absolute()
+        try:
+            directory.mkdir(parents=True, exist_ok=True)
+            if directory.is_symlink() or not directory.is_dir():
+                raise HarnessDefect("invalid task-inputs directory")
+            with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=directory,
+                                             prefix="repair-", suffix=".json", delete=False) as stream:
+                stream.write(payload + "\n")
+                path = Path(stream.name)
+            path.chmod(0o400)
+        except OSError as error:
+            raise HarnessDefect(f"could not save repair task inputs: {error}") from error
+        return f"Read the JSON failure list at {path} using cat or sed -n."
+
     def command(self, name, directory, command, capture):
         path = self.step_output(name)
         # Direct runs can reuse their output directory and step numbers.

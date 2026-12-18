@@ -301,15 +301,22 @@ def resolve(driver, root, item, error, report):
                         "To take a whole side, use git checkout or git restore with --ours or "
                         "--theirs and -- <paths>. "
                         "Run no git rebase command yourself. Answer with a summary and an empty unmet if "
-                        "resolved, or explain in unmet why you cannot resolve the paths.\n\n"
-                        "Changes on the main side for your paths:")
+                        "resolved, or explain in unmet why you cannot resolve the paths.\n\n")
                 driver_paths = {path: diagnostics[path] for path in owned if path in diagnostics}
-                with tempfile.TemporaryDirectory(prefix="rebase-sides-", dir=driver.run_dir) as directory:
-                    diff = Path(directory) / "main.diff"
-                    diff.write_bytes(change)
-                    diff.chmod(0o400)
-                    inputs = [str(diff)]
-                    task += f"\nRead the main-side diff at {diff}.\n"
+                # A probe author's diff can contain holdout names. Keep the
+                # temporary inputs inside the protected tree in that case.
+                parent = driver.run_dir
+                if role == "probe-author":
+                    parent = worktree / "conformance/holdout"
+                    if parent.resolve() != parent:
+                        raise error("invalid directory for protected rebase inputs")
+                    parent.mkdir(parents=True, exist_ok=True)
+                with tempfile.TemporaryDirectory(prefix="rebase-sides-", dir=parent) as directory:
+                    snapshot = Path(directory) / "main.diff"
+                    snapshot.write_bytes(change)
+                    snapshot.chmod(0o400)
+                    inputs = [str(snapshot)]
+                    task += f"Changes on the main side for your paths: read {snapshot}\n"
                     for number, (path, detail) in enumerate(driver_paths.items()):
                         task += driver_task(driver, item, Path(directory), number, path, detail, inputs, error)
 

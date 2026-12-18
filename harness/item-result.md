@@ -160,7 +160,8 @@ A missing stage 1 is represented by a labelled empty file when both sides
 added the path. The task tells the owner when the driver did not leave
 markers. The owner writes the entire merged document. Both hooks scope
 reads and writes to the assignment, with the diff and merge-side snapshots
-available only for reading. The flow passes the assigned paths as a JSON array in
+available only for reading and removed after the resolution step. The flow
+passes the assigned paths as a JSON array in
 `NASHI_REBASE_PATHS` and the absolute snapshot paths as a JSON array in
 `NASHI_REBASE_INPUTS`. The worker continues its session of this run when
 available, leaves the resolution unstaged and answers with a summary or
@@ -436,6 +437,10 @@ phase end. Incomplete, ambiguous or later evidence starts at the first phase.
 After an item-owned landing check failure, the fix flow remembers the patch-id
 and its saved judge output for the run. If that patch-id returns,
 the flow sends the saved output back for repair before another landing.
+Failure-unit lists of more than 4,096 UTF-8 bytes are passed by path to
+read-only JSON files in `harness/state/task-inputs/`. Smaller lists are
+included directly in the task. The files stay available when a run is
+archived and its terminal failure text is reused by a later run.
 Before entering Land again, it judges the public probes supplied for holdout
 repairs using the [filtered public JSON verdict](../tools/comparator/README.md).
 A failing verdict returns to Work with the output.
