@@ -133679,42 +133679,6 @@
       "compileProbe": "Foundation/Progress/compile_Progress_init_totalUnitCount_parent_pendingUnitCount"
     },
     {
-      "name": "Progress.current()",
-      "kind": "method",
-      "declaration": "class func current() -> Progress?",
-      "availability": {
-        "iOS": "7.0",
-        "iPadOS": "7.0",
-        "macCatalyst": "13.1",
-        "macOS": "10.9",
-        "tvOS": "9.0",
-        "visionOS": "1.0",
-        "watchOS": "2.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/foundation/progress/current()",
-      "area": "Foundation/Progress",
-      "compileProbe": "Foundation/Progress/compile_Progress_current"
-    },
-    {
-      "name": "Progress.becomeCurrent(withPendingUnitCount:)",
-      "kind": "method",
-      "declaration": "func becomeCurrent(withPendingUnitCount unitCount: Int64)",
-      "availability": {
-        "iOS": "7.0",
-        "iPadOS": "7.0",
-        "macCatalyst": "13.1",
-        "macOS": "10.9",
-        "tvOS": "9.0",
-        "visionOS": "1.0",
-        "watchOS": "2.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/foundation/progress/becomecurrent(withpendingunitcount:)",
-      "area": "Foundation/Progress",
-      "compileProbe": "Foundation/Progress/compile_Progress_becomeCurrent_withPendingUnitCount"
-    },
-    {
       "name": "Progress.addChild(_:withPendingUnitCount:)",
       "kind": "method",
       "declaration": "func addChild(_ child: Progress, withPendingUnitCount inUnitCount: Int64)",
@@ -133749,24 +133713,6 @@
       "url": "https://developer.apple.com/documentation/foundation/progress/performascurrent(withpendingunitcount:using:)",
       "area": "Foundation/Progress",
       "compileProbe": "Foundation/Progress/compile_Progress_performAsCurrent_withPendingUnitCount_using"
-    },
-    {
-      "name": "Progress.resignCurrent()",
-      "kind": "method",
-      "declaration": "func resignCurrent()",
-      "availability": {
-        "iOS": "7.0",
-        "iPadOS": "7.0",
-        "macCatalyst": "13.1",
-        "macOS": "10.9",
-        "tvOS": "9.0",
-        "visionOS": "1.0",
-        "watchOS": "2.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/foundation/progress/resigncurrent()",
-      "area": "Foundation/Progress",
-      "compileProbe": "Foundation/Progress/compile_Progress_resignCurrent"
     },
     {
       "name": "Progress.totalUnitCount",
@@ -135228,6 +135174,60 @@
       "url": "https://developer.apple.com/documentation/foundation/progress/fileoperationkind-swift.struct",
       "area": "Foundation/Progress",
       "compileProbe": "Foundation/Progress/compile_Progress_FileOperationKind_SendableMetatype"
+    },
+    {
+      "name": "Progress.current()",
+      "kind": "method",
+      "declaration": "@available(*, noasync) class func current() -> Progress?",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progress/current()",
+      "area": "Foundation/Progress",
+      "compileProbe": "Foundation/Progress/compile_Progress_current"
+    },
+    {
+      "name": "Progress.becomeCurrent(withPendingUnitCount:)",
+      "kind": "method",
+      "declaration": "@available(*, noasync) func becomeCurrent(withPendingUnitCount unitCount: Int64)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progress/becomecurrent(withpendingunitcount:)",
+      "area": "Foundation/Progress",
+      "compileProbe": "Foundation/Progress/compile_Progress_becomeCurrent_withPendingUnitCount"
+    },
+    {
+      "name": "Progress.resignCurrent()",
+      "kind": "method",
+      "declaration": "@available(*, noasync) func resignCurrent()",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progress/resigncurrent()",
+      "area": "Foundation/Progress",
+      "compileProbe": "Foundation/Progress/compile_Progress_resignCurrent"
     }
   ]
 }

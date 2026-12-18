@@ -361,3 +361,36 @@ and detailed coverage are under the protected conformance/holdout/ tree.
 Description probes record the locale and bundle's preferred localizations under the
 oracle process's standing language and locale. These values are fixed by the process
 configuration; the probes do not modify user defaults or the argument domain.
+
+## First oracle observations
+
+The compiler rejects direct calls to `current()`, `becomeCurrent(withPendingUnitCount:)`
+and `resignCurrent()` in asynchronous functions. The declaration index records their
+noasync availability. The repaired compile probes name these calls in a synchronous
+helper invoked from an async function.
+
+### Ended the process
+
+The first oracle run reported uncaught exceptions or a runtime trap for these public
+calls. The nearby valid forms and the states immediately before the failing calls
+are exercised by the repaired probes.
+
+- Calling `becomeCurrent(withPendingUnitCount: 1)` on a Progress with total 10 already
+  current on the calling thread raised an invalid argument exception. A receiver
+  must not already be current on that thread. The valid form resigns before becoming
+  current again.
+- `Progress(parent: p)`, where p has total 10 and is not current, raised an invalid
+  argument exception. A nonnil designated-initializer parent must be current.
+- Calling `q.addChild(c, withPendingUnitCount: 1)` when c already has a parent raised
+  an invalid argument exception. A child must have no parent before attachment.
+- Calling `p.resignCurrent()` on a Progress with total 10 when no progress is current,
+  or when a different Progress is current, raised an invalid argument exception.
+  The receiver must be the current progress of the calling thread.
+- Reading `p.fileURL` after storing the string "wrong" at .fileURLKey on a Progress
+  with total 10 raised an invalid argument exception during URL bridging. Use a URL
+  value or remove the entry before reading the typed getter. The bounding probe
+  records the dictionary entry before reading the typed getter with a valid URL.
+- Registering a typed observer of `\.throughput` on a Progress with total 10 trapped
+  because Foundation could not obtain a string key from the computed Swift key path.
+  The nearby probe uses string-key observation of throughput; the other typed
+  observation probes exercise key paths of Objective-C-visible properties.

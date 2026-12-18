@@ -4,7 +4,12 @@ import ProbeKit
 
 func probe_Foundation_Progress_bad_resign_other(_ r: Recorder) {
     let p = Progress.discreteProgress(totalUnitCount: 10)
-    let c = Progress(totalUnitCount: 10, parent: p, pendingUnitCount: 2)
-    c.becomeCurrent(withPendingUnitCount: 1); p.resignCurrent(); c.resignCurrent()
-    r.record("returned", true)
+    let c = Progress.discreteProgress(totalUnitCount: 10)
+    p.becomeCurrent(withPendingUnitCount: 2)
+    c.becomeCurrent(withPendingUnitCount: 1)
+    r.record("inner", Progress.current() === c)
+    c.resignCurrent()
+    r.record("outer", Progress.current() === p)
+    p.resignCurrent()
+    r.record("after", Progress.current() == nil)
 }

@@ -2,16 +2,19 @@
 import Foundation
 import ProbeKit
 
+private final class Observer: NSObject {
+    var events: [[String]] = []
+    override func observeValue(forKeyPath keyPath: String?, of object: Any?, change: [NSKeyValueChangeKey: Any]?, context: UnsafeMutableRawPointer?) {
+        events.append([(change?[.oldKey] as? NSNumber)?.stringValue ?? "nil", (change?[.newKey] as? NSNumber)?.stringValue ?? "nil"])
+    }
+}
+
 func probe_Foundation_Progress_observe_throughput(_ r: Recorder) {
     let p = Progress.discreteProgress(totalUnitCount: 10)
-    var log: [String] = []
-    let token = p.observe(\.throughput, options: [.old, .new, .prior]) { _, change in
-        log.append(String(describing: change.oldValue) + "|" + String(describing: change.newValue) + "|" + String(change.isPrior))
-    }
-    p.completedUnitCount = 5
-    p.completedUnitCount = 10
-    p.cancel()
+    let observer = Observer()
+    p.addObserver(observer, forKeyPath: "throughput", options: [.old, .new], context: nil)
     p.throughput = 2000
-    token.invalidate()
-    r.record("log", log)
+    p.throughput = nil
+    p.removeObserver(observer, forKeyPath: "throughput")
+    r.record("events", observer.events)
 }

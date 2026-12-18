@@ -5,8 +5,8 @@ import ProbeKit
 private final class Observer: NSObject {
     var events: [String] = []
     override func observeValue(forKeyPath keyPath: String?, of object: Any?, change: [NSKeyValueChangeKey: Any]?, context: UnsafeMutableRawPointer?) {
-        let old = change?[.old]
-        let new = change?[.new]
+        let old = change?[.oldKey]
+        let new = change?[.newKey]
         func show(_ value: Any?) -> String {
             if let n = value as? NSNumber { return n.stringValue }
             if let s = value as? String { return s }
