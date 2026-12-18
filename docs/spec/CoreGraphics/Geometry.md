@@ -141,7 +141,8 @@ Declarations
 - U3. The module in the qualified names (`CoreGraphics.CGPoint`, `CoreFoundation.CGPoint` or
   `__C.CGPoint`): `String(reflecting:)` of each type, of `CGRectEdge`, and of an array of one.
 - U4. Raw values of the four edges, and `CGRectEdge(rawValue:)` for 4 and `UInt32.max`: nil, or a
-  value outside the cases.
+  value outside the cases. Does a switch covering just the four documented cases compile without
+  a default even though raw-value reconstruction admits other values?
 - U5. Memory size, stride and alignment of each structure.
 
 Constants
@@ -165,7 +166,8 @@ Operations
 - U13. `offsetBy` of a rectangle with negative size: whether the result is standardized. Also by
   zero, by an infinite distance, and of `infinite`.
 - U14. `insetBy` down to exactly zero width (empty at the center, or null), one side negative and
-  one not, negative source sizes, null with negative distances, `infinite`.
+  one not, negative source sizes, null with negative distances, `infinite`. With NaN and positive
+  and negative infinity as either distance on an ordinary rectangle, record all components by bits.
 - U15. `union` with an empty rectangle that is not null, such as `zero`: whether it still extends
   the result. With `infinite`, with both null, with null as either operand and a negative-size other
   one: whether that comes back standardized.
@@ -186,13 +188,16 @@ Equality, hashing, text and coding
   hash against that of its components fed to a `Hasher`. Record only comparisons, never a hash.
 - U22. `debugDescription`, `String(describing:)`, interpolation, `print` and `dump` of each type,
   with whole, fractional, exponent-size and non-finite components, and of `null` and `infinite`.
+  For CGRectEdge, record description, reflection, interpolation and dump for all four documented
+  cases and raw values 4 and UInt32.max.
 - U23. The documentation lists `formattedDescription` for the point, size and rectangle. Both
   oracle builds reject the member as absent, including with `CoreFoundation` explicitly imported.
   The three inventory entries retain the documentation URLs with unavailable platform values and
   no compile probe association. Its implementation and behavior await an SDK that declares it.
   The repaired probes observe `String(reflecting:)` of the original input values instead.
 - U24. The mirrors: child labels, child types, display style, subject type; for `CGVector` the
-  default mirror.
+  default mirror. For CGRectEdge, record display style, child labels and descriptions, and
+  subject metatype equality for the four documented cases and the two unknown values of U22.
 - U25. JSON text of each type; the calls a probe's own encoder and decoder see; and decoding an
   array that is too short, too long, a flat array of four for a rectangle, a keyed object, and
   `null`: the error case, its coding path, or the value.
@@ -315,3 +320,19 @@ bit-encoding probe sources.
   sizes and vectors equal CGFloat.self. The rectangle's first child has
   metatype CGPoint.self and its second has metatype CGSize.self.
   All these independent layout and mirror structure probes pass on the target.
+
+## Additional observations awaiting oracle answers
+
+- U15–U18 and U20: the five binary rectangle operations (`union`, `intersection`, `intersects`,
+  `contains`, `equalTo`) have public probes for an infinite receiver with ordinary, reversed,
+  empty, infinite and NaN-width arguments, and a NaN-width receiver with ordinary, NaN-width
+  and infinite arguments. The ordinary and NaN-width inputs use the same components as the
+  earlier opposite-order probes. Rectangle results are recorded component by component in bits;
+  equality records both `equalTo` and `==`.
+- U14: the new `rect_insetBy_*` distance probes isolate NaN, positive infinity and negative
+  infinity on each axis of an ordinary rectangle.
+- U4, U22 and U24: `compile_CGRectEdge_exhaustive_switch` asks whether the compiler accepts a
+  switch over the four documented cases alone. The `rect_edge_text_*` and `rect_edge_mirror_*`
+  probes ask how both documented and unknown raw values describe themselves and reflect.
+- Holdout coverage in this area also samples the binary operations with alternate infinite and
+  NaN-width receiver pairs, non-finite inset distance, edge text and edge mirror structure.
