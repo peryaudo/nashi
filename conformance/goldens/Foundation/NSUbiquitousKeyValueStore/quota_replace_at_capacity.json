@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSUbiquitousKeyValueStore/quota_replace_at_capacity",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "replacement",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3b36651621cf85c7acfb35defb00c1410abfcb65c91dd3bc6d176ae7032039be"
+}

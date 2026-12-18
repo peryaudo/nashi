@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSUbiquitousKeyValueStore/quota_dictionary_bytes",
+  "records": [
+    {
+      "key": "atLimit",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterExcess",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cb66648d83ef7fd2b648ef965cc0ea0a1169900281bac0da12daa09795b46b59"
+}

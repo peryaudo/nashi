@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSUbiquitousKeyValueStore/nested_payload_threshold",
+  "records": [
+    {
+      "key": "atLimit",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterExcess",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5d2d126f0bf7a6b9d1292b331e6d8f57df015b097353c16b315fd34c4d94196b"
+}

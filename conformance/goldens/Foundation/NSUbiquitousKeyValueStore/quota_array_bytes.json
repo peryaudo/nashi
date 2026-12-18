@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSUbiquitousKeyValueStore/quota_array_bytes",
+  "records": [
+    {
+      "key": "atLimit",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterExcess",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "52b521eb600c8b8e7bdbf7ae214842fb02eae67dfd6cf6b61cbad758cf67fb95"
+}
