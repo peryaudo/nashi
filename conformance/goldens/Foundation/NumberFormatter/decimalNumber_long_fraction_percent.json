@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/decimalNumber_long_fraction_percent",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "12.3456789012346%"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eb5be8f011223943d1fc208e9f505ce1fd662f713874c8c07060f143fc871906"
+}
