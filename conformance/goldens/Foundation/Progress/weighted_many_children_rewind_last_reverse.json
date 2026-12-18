@@ -1,0 +1,198 @@
+{
+  "probe": "Foundation/Progress/weighted_many_children_rewind_last_reverse",
+  "records": [
+    {
+      "key": "locale",
+      "kind": "value",
+      "value": "en_US_POSIX"
+    },
+    {
+      "key": "languages",
+      "kind": "value",
+      "value": ["en"]
+    },
+    {
+      "key": "beforeLastFinish_bits",
+      "kind": "value",
+      "value": "3fedb6db471d9728"
+    },
+    {
+      "key": "beforeLastFinish_completed",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "beforeLastFinish_finished",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "beforeLastFinish_indeterminate",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "beforeLastFinish_description",
+      "kind": "value",
+      "value": "92% completed"
+    },
+    {
+      "key": "beforeLastFinish_additionalDescription",
+      "kind": "value",
+      "value": "6 of 7"
+    },
+    {
+      "key": "beforeLastFinish_childCompleted",
+      "kind": "value",
+      "value": 500001
+    },
+    {
+      "key": "beforeLastFinish_childBits",
+      "kind": "value",
+      "value": "3fdffffde7217577"
+    },
+    {
+      "key": "beforeLastFinish_childFinished",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "afterLastFinish_bits",
+      "kind": "value",
+      "value": "3fefffffffc00001"
+    },
+    {
+      "key": "afterLastFinish_completed",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "afterLastFinish_finished",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterLastFinish_indeterminate",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "afterLastFinish_description",
+      "kind": "value",
+      "value": "99% completed"
+    },
+    {
+      "key": "afterLastFinish_additionalDescription",
+      "kind": "value",
+      "value": "7 of 7"
+    },
+    {
+      "key": "afterLastFinish_childCompleted",
+      "kind": "value",
+      "value": 1000003
+    },
+    {
+      "key": "afterLastFinish_childBits",
+      "kind": "value",
+      "value": "3ff0000000000000"
+    },
+    {
+      "key": "afterLastFinish_childFinished",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rewound_bits",
+      "kind": "value",
+      "value": "3fedb6db471dd189"
+    },
+    {
+      "key": "rewound_completed",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "rewound_finished",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rewound_indeterminate",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "rewound_description",
+      "kind": "value",
+      "value": "92% completed"
+    },
+    {
+      "key": "rewound_additionalDescription",
+      "kind": "value",
+      "value": "7 of 7"
+    },
+    {
+      "key": "rewound_childCompleted",
+      "kind": "value",
+      "value": 500001
+    },
+    {
+      "key": "rewound_childBits",
+      "kind": "value",
+      "value": "3fdffffde7217577"
+    },
+    {
+      "key": "rewound_childFinished",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "refinished_bits",
+      "kind": "value",
+      "value": "3fefffffffc00001"
+    },
+    {
+      "key": "refinished_completed",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "refinished_finished",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "refinished_indeterminate",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "refinished_description",
+      "kind": "value",
+      "value": "99% completed"
+    },
+    {
+      "key": "refinished_additionalDescription",
+      "kind": "value",
+      "value": "8 of 7"
+    },
+    {
+      "key": "refinished_childCompleted",
+      "kind": "value",
+      "value": 1000003
+    },
+    {
+      "key": "refinished_childBits",
+      "kind": "value",
+      "value": "3ff0000000000000"
+    },
+    {
+      "key": "refinished_childFinished",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a1d71f99ba7d149ab28e44cecee082d8b57591a5dfb32d2e9c6a0f3f65b24fbe"
+}
