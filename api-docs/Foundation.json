@@ -60944,9 +60944,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsubiquitouskeyvaluestore",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_NSUbiquitousKeyValueStore",
-      "membersTranscribed": false
+      "area": "Foundation/NSUbiquitousKeyValueStore",
+      "compileProbe": "Foundation/TypeIndex/compile_NSUbiquitousKeyValueStore"
     },
     {
       "name": "NSMetadataQuery",
@@ -134739,6 +134738,600 @@
       "url": "https://developer.apple.com/documentation/foundation/nsswappedfloat",
       "area": "Foundation/ByteOrder",
       "compileProbe": "Foundation/ByteOrder/compile_NSSwappedFloat_conforms_sendablemetatype"
+    },
+    {
+      "name": "NSUbiquitousKeyValueStore:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension NSUbiquitousKeyValueStore : CVarArg",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsubiquitouskeyvaluestore",
+      "area": "Foundation/NSUbiquitousKeyValueStore",
+      "compileProbe": "Foundation/NSUbiquitousKeyValueStore/compile_conforms_CVarArg"
+    },
+    {
+      "name": "NSUbiquitousKeyValueStore:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NSUbiquitousKeyValueStore : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsubiquitouskeyvaluestore",
+      "area": "Foundation/NSUbiquitousKeyValueStore",
+      "compileProbe": "Foundation/NSUbiquitousKeyValueStore/compile_conforms_CustomDebugStringConvertible"
+    },
+    {
+      "name": "NSUbiquitousKeyValueStore:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NSUbiquitousKeyValueStore : CustomStringConvertible",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsubiquitouskeyvaluestore",
+      "area": "Foundation/NSUbiquitousKeyValueStore",
+      "compileProbe": "Foundation/NSUbiquitousKeyValueStore/compile_conforms_CustomStringConvertible"
+    },
+    {
+      "name": "NSUbiquitousKeyValueStore:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NSUbiquitousKeyValueStore : Equatable",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsubiquitouskeyvaluestore",
+      "area": "Foundation/NSUbiquitousKeyValueStore",
+      "compileProbe": "Foundation/NSUbiquitousKeyValueStore/compile_conforms_Equatable"
+    },
+    {
+      "name": "NSUbiquitousKeyValueStore:Hashable",
+      "kind": "conformance",
+      "declaration": "extension NSUbiquitousKeyValueStore : Hashable",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsubiquitouskeyvaluestore",
+      "area": "Foundation/NSUbiquitousKeyValueStore",
+      "compileProbe": "Foundation/NSUbiquitousKeyValueStore/compile_conforms_Hashable"
+    },
+    {
+      "name": "NSUbiquitousKeyValueStore:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension NSUbiquitousKeyValueStore : NSObjectProtocol",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsubiquitouskeyvaluestore",
+      "area": "Foundation/NSUbiquitousKeyValueStore",
+      "compileProbe": "Foundation/NSUbiquitousKeyValueStore/compile_conforms_NSObjectProtocol"
+    },
+    {
+      "name": "NSUbiquitousKeyValueStore.default",
+      "kind": "property",
+      "declaration": "class var `default`: NSUbiquitousKeyValueStore { get }",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsubiquitouskeyvaluestore/default",
+      "area": "Foundation/NSUbiquitousKeyValueStore",
+      "compileProbe": "Foundation/NSUbiquitousKeyValueStore/compile_default"
+    },
+    {
+      "name": "NSUbiquitousKeyValueStore.bool(forKey:)",
+      "kind": "method",
+      "declaration": "func bool(forKey aKey: String) -> Bool",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsubiquitouskeyvaluestore/bool(forkey:)",
+      "area": "Foundation/NSUbiquitousKeyValueStore",
+      "compileProbe": "Foundation/NSUbiquitousKeyValueStore/compile_bool"
+    },
+    {
+      "name": "NSUbiquitousKeyValueStore.double(forKey:)",
+      "kind": "method",
+      "declaration": "func double(forKey aKey: String) -> Double",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsubiquitouskeyvaluestore/double(forkey:)",
+      "area": "Foundation/NSUbiquitousKeyValueStore",
+      "compileProbe": "Foundation/NSUbiquitousKeyValueStore/compile_double"
+    },
+    {
+      "name": "NSUbiquitousKeyValueStore.longLong(forKey:)",
+      "kind": "method",
+      "declaration": "func longLong(forKey aKey: String) -> Int64",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsubiquitouskeyvaluestore/longlong(forkey:)",
+      "area": "Foundation/NSUbiquitousKeyValueStore",
+      "compileProbe": "Foundation/NSUbiquitousKeyValueStore/compile_longLong"
+    },
+    {
+      "name": "NSUbiquitousKeyValueStore.string(forKey:)",
+      "kind": "method",
+      "declaration": "func string(forKey aKey: String) -> String?",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsubiquitouskeyvaluestore/string(forkey:)",
+      "area": "Foundation/NSUbiquitousKeyValueStore",
+      "compileProbe": "Foundation/NSUbiquitousKeyValueStore/compile_string"
+    },
+    {
+      "name": "NSUbiquitousKeyValueStore.data(forKey:)",
+      "kind": "method",
+      "declaration": "func data(forKey aKey: String) -> Data?",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsubiquitouskeyvaluestore/data(forkey:)",
+      "area": "Foundation/NSUbiquitousKeyValueStore",
+      "compileProbe": "Foundation/NSUbiquitousKeyValueStore/compile_data"
+    },
+    {
+      "name": "NSUbiquitousKeyValueStore.object(forKey:)",
+      "kind": "method",
+      "declaration": "func object(forKey aKey: String) -> Any?",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsubiquitouskeyvaluestore/object(forkey:)",
+      "area": "Foundation/NSUbiquitousKeyValueStore",
+      "compileProbe": "Foundation/NSUbiquitousKeyValueStore/compile_object"
+    },
+    {
+      "name": "NSUbiquitousKeyValueStore.array(forKey:)",
+      "kind": "method",
+      "declaration": "func array(forKey aKey: String) -> [Any]?",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsubiquitouskeyvaluestore/array(forkey:)",
+      "area": "Foundation/NSUbiquitousKeyValueStore",
+      "compileProbe": "Foundation/NSUbiquitousKeyValueStore/compile_array"
+    },
+    {
+      "name": "NSUbiquitousKeyValueStore.dictionary(forKey:)",
+      "kind": "method",
+      "declaration": "func dictionary(forKey aKey: String) -> [String : Any]?",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsubiquitouskeyvaluestore/dictionary(forkey:)",
+      "area": "Foundation/NSUbiquitousKeyValueStore",
+      "compileProbe": "Foundation/NSUbiquitousKeyValueStore/compile_dictionary"
+    },
+    {
+      "name": "NSUbiquitousKeyValueStore.dictionaryRepresentation",
+      "kind": "property",
+      "declaration": "var dictionaryRepresentation: [String : Any] { get }",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsubiquitouskeyvaluestore/dictionaryrepresentation",
+      "area": "Foundation/NSUbiquitousKeyValueStore",
+      "compileProbe": "Foundation/NSUbiquitousKeyValueStore/compile_dictionaryRepresentation"
+    },
+    {
+      "name": "NSUbiquitousKeyValueStore.set(_:forKey:)",
+      "kind": "method",
+      "declaration": "func set(_ value: Bool, forKey aKey: String)",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsubiquitouskeyvaluestore/set(_:forkey:)-8o8mq",
+      "area": "Foundation/NSUbiquitousKeyValueStore",
+      "compileProbe": "Foundation/NSUbiquitousKeyValueStore/compile_set_Bool"
+    },
+    {
+      "name": "NSUbiquitousKeyValueStore.set(_:forKey:)",
+      "kind": "method",
+      "declaration": "func set(_ value: Double, forKey aKey: String)",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsubiquitouskeyvaluestore/set(_:forkey:)-1xml0",
+      "area": "Foundation/NSUbiquitousKeyValueStore",
+      "compileProbe": "Foundation/NSUbiquitousKeyValueStore/compile_set_Double"
+    },
+    {
+      "name": "NSUbiquitousKeyValueStore.set(_:forKey:)",
+      "kind": "method",
+      "declaration": "func set(_ value: Int64, forKey aKey: String)",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsubiquitouskeyvaluestore/set(_:forkey:)-7tt20",
+      "area": "Foundation/NSUbiquitousKeyValueStore",
+      "compileProbe": "Foundation/NSUbiquitousKeyValueStore/compile_set_Int64"
+    },
+    {
+      "name": "NSUbiquitousKeyValueStore.set(_:forKey:)",
+      "kind": "method",
+      "declaration": "func set(_ aString: String?, forKey aKey: String)",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsubiquitouskeyvaluestore/set(_:forkey:)-2rlp",
+      "area": "Foundation/NSUbiquitousKeyValueStore",
+      "compileProbe": "Foundation/NSUbiquitousKeyValueStore/compile_set_String"
+    },
+    {
+      "name": "NSUbiquitousKeyValueStore.set(_:forKey:)",
+      "kind": "method",
+      "declaration": "func set(_ aData: Data?, forKey aKey: String)",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsubiquitouskeyvaluestore/set(_:forkey:)-3ga7z",
+      "area": "Foundation/NSUbiquitousKeyValueStore",
+      "compileProbe": "Foundation/NSUbiquitousKeyValueStore/compile_set_Data"
+    },
+    {
+      "name": "NSUbiquitousKeyValueStore.set(_:forKey:)",
+      "kind": "method",
+      "declaration": "func set(_ anObject: Any?, forKey aKey: String)",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsubiquitouskeyvaluestore/set(_:forkey:)-9e3de",
+      "area": "Foundation/NSUbiquitousKeyValueStore",
+      "compileProbe": "Foundation/NSUbiquitousKeyValueStore/compile_set_Any"
+    },
+    {
+      "name": "NSUbiquitousKeyValueStore.set(_:forKey:)",
+      "kind": "method",
+      "declaration": "func set(_ anArray: [Any]?, forKey aKey: String)",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsubiquitouskeyvaluestore/set(_:forkey:)-40a8f",
+      "area": "Foundation/NSUbiquitousKeyValueStore",
+      "compileProbe": "Foundation/NSUbiquitousKeyValueStore/compile_set_Array"
+    },
+    {
+      "name": "NSUbiquitousKeyValueStore.set(_:forKey:)",
+      "kind": "method",
+      "declaration": "func set(_ aDictionary: [String : Any]?, forKey aKey: String)",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsubiquitouskeyvaluestore/set(_:forkey:)-9vmlm",
+      "area": "Foundation/NSUbiquitousKeyValueStore",
+      "compileProbe": "Foundation/NSUbiquitousKeyValueStore/compile_set_Dictionary"
+    },
+    {
+      "name": "NSUbiquitousKeyValueStore.synchronize()",
+      "kind": "method",
+      "declaration": "func synchronize() -> Bool",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsubiquitouskeyvaluestore/synchronize()",
+      "area": "Foundation/NSUbiquitousKeyValueStore",
+      "compileProbe": "Foundation/NSUbiquitousKeyValueStore/compile_synchronize"
+    },
+    {
+      "name": "NSUbiquitousKeyValueStore.removeObject(forKey:)",
+      "kind": "method",
+      "declaration": "func removeObject(forKey aKey: String)",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsubiquitouskeyvaluestore/removeobject(forkey:)",
+      "area": "Foundation/NSUbiquitousKeyValueStore",
+      "compileProbe": "Foundation/NSUbiquitousKeyValueStore/compile_removeObject"
+    },
+    {
+      "name": "NSUbiquitousKeyValueStore.didChangeExternallyNotification",
+      "kind": "property",
+      "declaration": "class let didChangeExternallyNotification: NSNotification.Name",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsubiquitouskeyvaluestore/didchangeexternallynotification",
+      "area": "Foundation/NSUbiquitousKeyValueStore",
+      "compileProbe": "Foundation/NSUbiquitousKeyValueStore/compile_didChangeExternallyNotification"
+    },
+    {
+      "name": "NSUbiquitousKeyValueStoreChangeReasonKey",
+      "kind": "property",
+      "declaration": "let NSUbiquitousKeyValueStoreChangeReasonKey: String",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsubiquitouskeyvaluestorechangereasonkey",
+      "area": "Foundation/NSUbiquitousKeyValueStore",
+      "compileProbe": "Foundation/NSUbiquitousKeyValueStore/compile_NSUbiquitousKeyValueStoreChangeReasonKey"
+    },
+    {
+      "name": "NSUbiquitousKeyValueStoreChangedKeysKey",
+      "kind": "property",
+      "declaration": "let NSUbiquitousKeyValueStoreChangedKeysKey: String",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsubiquitouskeyvaluestorechangedkeyskey",
+      "area": "Foundation/NSUbiquitousKeyValueStore",
+      "compileProbe": "Foundation/NSUbiquitousKeyValueStore/compile_NSUbiquitousKeyValueStoreChangedKeysKey"
+    },
+    {
+      "name": "NSUbiquitousKeyValueStoreServerChange",
+      "kind": "property",
+      "declaration": "var NSUbiquitousKeyValueStoreServerChange: Int { get }",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsubiquitouskeyvaluestoreserverchange",
+      "area": "Foundation/NSUbiquitousKeyValueStore",
+      "compileProbe": "Foundation/NSUbiquitousKeyValueStore/compile_NSUbiquitousKeyValueStoreServerChange"
+    },
+    {
+      "name": "NSUbiquitousKeyValueStoreInitialSyncChange",
+      "kind": "property",
+      "declaration": "var NSUbiquitousKeyValueStoreInitialSyncChange: Int { get }",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsubiquitouskeyvaluestoreinitialsyncchange",
+      "area": "Foundation/NSUbiquitousKeyValueStore",
+      "compileProbe": "Foundation/NSUbiquitousKeyValueStore/compile_NSUbiquitousKeyValueStoreInitialSyncChange"
+    },
+    {
+      "name": "NSUbiquitousKeyValueStoreQuotaViolationChange",
+      "kind": "property",
+      "declaration": "var NSUbiquitousKeyValueStoreQuotaViolationChange: Int { get }",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsubiquitouskeyvaluestorequotaviolationchange",
+      "area": "Foundation/NSUbiquitousKeyValueStore",
+      "compileProbe": "Foundation/NSUbiquitousKeyValueStore/compile_NSUbiquitousKeyValueStoreQuotaViolationChange"
+    },
+    {
+      "name": "NSUbiquitousKeyValueStoreAccountChange",
+      "kind": "property",
+      "declaration": "var NSUbiquitousKeyValueStoreAccountChange: Int { get }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsubiquitouskeyvaluestoreaccountchange",
+      "area": "Foundation/NSUbiquitousKeyValueStore",
+      "compileProbe": "Foundation/NSUbiquitousKeyValueStore/compile_NSUbiquitousKeyValueStoreAccountChange"
     }
   ]
 }

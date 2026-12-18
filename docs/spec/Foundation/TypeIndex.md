@@ -403,7 +403,8 @@ version. Its URL is in `api-docs/Foundation.json`.
 
 <https://developer.apple.com/documentation/foundation/settings>
 
-- `NSUbiquitousKeyValueStore` (class, iOS 5.0, also on iCloud)
+- `NSUbiquitousKeyValueStore` (class, iOS 5.0, also on iCloud; its entry has since moved to
+  `Foundation/NSUbiquitousKeyValueStore`)
 - `UserDefaults` (class, iOS 2.0)
 
 ### Spotlight
