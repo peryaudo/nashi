@@ -223,7 +223,7 @@ inputs. Oracle answers are summarized below.
 
 Additional public probes cover memory layout for all five types and mirror structure and type
 identity for the four structures, using the original reflected-name probe inputs. Holdout mirror
-structure checks use alternate inputs. These additional observations await an oracle run.
+structure checks use alternate inputs. The public goldens confirm the observations below.
 
 The first and second oracle compile results establish that `formattedDescription` is unavailable
 in the tested geometry API imports. The existing text probes cover the available debug and
@@ -304,3 +304,14 @@ bit-encoding probe sources.
   `rect_divide_unrecognized_2` record division using raw edge values 4, 5 and
   UInt32.max. Each produces the same maximum-y slice and remainder as division
   from the maximum-y edge at the tested distance.
+- U5: the five `*_memory_layout` probes confirm size, stride and alignment of
+  (16, 16, 8) for CGPoint, CGSize and CGVector, (32, 32, 8) for CGRect,
+  and (4, 4, 4) for CGRectEdge.
+- U24: the `cgpoint_mirror_structure_0` through `_2`,
+  `cgsize_mirror_structure_0` through `_2`, `cgvector_mirror_structure_0`
+  through `_2`, and `rect_mirror_structure_0` through `_4` probes confirm
+  the struct display style, child labels, and equality of each subject
+  metatype with its declared type. Both component metatypes of points,
+  sizes and vectors equal CGFloat.self. The rectangle's first child has
+  metatype CGPoint.self and its second has metatype CGSize.self.
+  All these independent layout and mirror structure probes pass on the target.
