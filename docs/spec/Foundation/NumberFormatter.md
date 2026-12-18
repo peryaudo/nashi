@@ -1375,9 +1375,15 @@ formatted text and a parse of that text.
   when the product can resolve the requested fraction places, using
   [Decimal.ulp](https://github.com/swiftlang/swift-foundation/blob/5fa10afe2b806f979c8a888e8bdeef0b321bf33c/Sources/FoundationEssentials/Decimal/Decimal+Conformances.swift).
   Otherwise it uses the floating conversion. The three percent precision
-  probes above agree with this implementation. Cross the large percent
-  amount and the long fractional percent amount with both maxima (6 and
-  30) to distinguish the effect of magnitude from the requested precision.
+  probes above agree with this implementation. The complementary public
+  probes `decimalNumber_large_fraction_percent_max30` and
+  `decimalNumber_long_fraction_percent_max6` await oracle observations.
+  They use the same positive amounts as the percent probes above with
+  swapped fraction digit maxima (30 and 6, respectively), so each amount
+  is tested at both settings. The large amount at maximum 30 can reveal
+  whether the digit limit changes the preservation of its exact product.
+  The long fraction at maximum 6 tests the rounded result at the shorter
+  limit, where both arithmetic models can yield 12.345679%.
   Try an ISO currency multiplier
   of 0.5 and a product outside Decimal's range, such as 1e100 times 1e100.
 - To test the scope of pattern precedence, set grouping size, significant
