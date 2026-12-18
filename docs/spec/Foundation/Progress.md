@@ -794,3 +794,19 @@ observation and requires no further change.
 
 The target judge reported 311/311 public Progress probes passing and
 10/10 regression cases passing after these goldens were recorded.
+
+### Repeated file user-info values
+
+The suppression observed for repeated kind assignments leaves open whether
+equal file user-info values suppress dependent-description notifications.
+For each of fileOperationKind, fileURL, fileTotalCount, fileCompletedCount,
+throughput and estimatedTimeRemaining, two additional public probes observe
+both localized descriptions while setting a value twice and then removing it
+twice. One uses the typed property setter and the other uses setUserInfoObject
+for the corresponding key. Each stage records the property's value, both
+descriptions and separate prior/subsequent logs with old and new values and
+the descriptions read at delivery. Rate and remaining-time inputs use
+indeterminate file counts to expose the corresponding text. File count
+probes supply the complementary count. The question for each route and key
+is whether an equal assignment or removal of an absent entry emits a
+notification. These new observations await an oracle run.
