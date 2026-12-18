@@ -41,6 +41,26 @@ if CommandLine.arguments[1] == "unentitled" {
         precondition(store.longLong(forKey: "text") == integer)
         precondition(store.double(forKey: "text") == double)
     }
+    for (text, expected) in [("9223372036854775807", Int64.max),
+                             ("-9223372036854775808", Int64.min),
+                             ("-9223372036854775809", 0), ("7\t", 0)] {
+        store.set(text, forKey: "decimal")
+        precondition(store.longLong(forKey: "decimal") == expected)
+    }
+    for (text, expected) in [("true", true), ("1", true), (" YES", false),
+                             ("YES ", false), (" YES ", false), ("\ttrue\n", false), (" 1 ", false)] {
+        store.set(text, forKey: "boolean")
+        precondition(store.bool(forKey: "boolean") == expected)
+    }
+    let composed = "é"
+    let decomposed = "e\u{301}"
+    store.set(Int64(3), forKey: composed)
+    precondition(store.longLong(forKey: decomposed) == 3)
+    store.set(Int64(4), forKey: decomposed)
+    precondition(store.longLong(forKey: composed) == 4 && store.longLong(forKey: decomposed) == 4)
+    precondition(store.dictionaryRepresentation.keys.filter { $0 == composed }.count == 1)
+    store.removeObject(forKey: decomposed)
+    precondition(store.object(forKey: composed) == nil)
     let mutable = NSMutableArray()
     mutable.add("first")
     store.set(mutable as Any, forKey: "array")

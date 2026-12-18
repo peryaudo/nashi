@@ -209,15 +209,17 @@ not a statement about Apple's behavior. The matching question is under "Unspecif
 
 The documented results of D6-D10 hold. The rest is a choice: the conversions that the goldens of
 `UserDefaults` record for its getters, whose pages describe the same conversions in the same terms
-(`docs/spec/Foundation/UserDefaults.md`, U6, U8, U9 and U7), with the one exception in T14.
+(`docs/spec/Foundation/UserDefaults.md`, U6, U8, U9 and U7), with the rounding and whitespace
+choices specified below.
 
 - T13. `bool`: a number is `true` when it is not zero; a string is `true` for `true` and `yes` in
-  any case and for `1`; every other value gives `false`.
+  any case and for `1`; surrounding whitespace is not ignored, and every other value gives `false`.
 - T14. `longLong`: a fraction is rounded down, so 2.67 gives 2 and -2.67 gives -3, as the page
   says. (`UserDefaults` was observed to truncate against the same sentence on its own page; that is
   no observation of this class.) A whole number gives itself. Beyond the range of `Int64` the
   nearest end is given, and NaN gives 0. A string is read as a whole signed decimal integer after
-  optional leading space; any other string gives 0.
+  optional leading whitespace and within the Int64 range; trailing whitespace or any other
+  string gives 0.
 - T15. `double`: a string is read by its longest decimal prefix after optional leading space, with
   an optional exponent; without one, the answer is 0. `inf` and `nan` give 0.
 - T16. `string`: a number gives its `stringValue`, so a Boolean gives `"1"` or `"0"`; a date, data,
@@ -285,6 +287,9 @@ of local storage without an active account. T2 of "Target model" is this configu
   and both signs of the greatest finite magnitude complete, leave no object, and
   return positive zero (bit pattern 0) in `double_nan`, `double_positive_infinity`,
   `double_negative_infinity`, `double_greatest_finite` and `double_least_finite`.
+  `longLong_decimal_text_boundaries` records zero for all nine decimal text inputs,
+  including both Int64 endpoints, both overflowing values and whitespace variants.
+  `bool_padded_text` records false for all eight padded and unpadded spellings.
 - U10. `object_number_types`, `object_date_precision`, `object_nested`,
   `object_empty_data`, `object_boundary`, `object_array_copy` and
   `object_string_copy` record no stored objects. For every number input,
@@ -302,7 +307,9 @@ of local storage without an active account. T2 of "Target model" is this configu
   even beyond both documented limits, and the probes do not distinguish the limits
   of a writable store.
 - U13. `key_spelling` records zero for every spelling, including both canonical
-  spellings. It cannot establish equivalence of stored keys.
+  spellings. `key_canonical_equivalence` records zero for the three reads after
+  writes and zero matching dictionary entries. Neither probe establishes equivalence
+  of stored keys.
 - U14. `quota_key_count`, the four `quota_data_*` probes, and `quota_combined`
   show no retained values, false synchronization, and no posts where observed. D16's quota
   notification does not occur for these attempts; they do not establish the byte
@@ -343,9 +350,9 @@ of local storage without an active account. T2 of "Target model" is this configu
   whitespace. The target requires the whole integer after leading whitespace, returns zero
   for an overflowing text integer, and uses only the case-insensitive Boolean spellings of T13.
 
-These three public probes await oracle results. Their inputs distinguish the open answers
-only when writes are accepted. With the current unentitled oracle app they can establish
-the missing-key results, but cannot settle the writable-store choices. Establishing those
+These three public goldens record the missing-key results (U6–U9 and U13). Their inputs
+distinguish the open answers only when writes are accepted, so the current unentitled
+oracle app cannot settle the writable-store choices. Establishing those
 choices requires a separate oracle configuration with the entitlement from [E] in the
 app's code signature. A property list of the form T3 describes is a target fixture and does
 not grant that entitlement on the simulator.
