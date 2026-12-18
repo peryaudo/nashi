@@ -1,6 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
 """Shared flow decisions and helpers for the review findings check."""
-import hashlib
 import json
 import re
 
@@ -213,7 +212,7 @@ def oracle_probe_errors(ran, load_sealed, names_holdout):
         if probe["holdout"]:
             if not sealed:
                 raise ValueError("unsealed oracle probe entry")
-            key = "sealed:" + hashlib.sha256(identifier.encode()).hexdigest()
+            key = "sealed:" + digest(identifier)
             errors[key] = path
         else:
             detail = f"{identifier}: {probe['detail']}"
