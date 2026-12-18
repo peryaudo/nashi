@@ -19,8 +19,8 @@ is. <swiftc> is the swiftc of Nashi's toolchain, with the clang of the target be
     include/Foundation/      the headers of every <foundation>/<part>/include/Foundation, and
                              Foundation.h, written here: it includes each of them
     include/module.modulemap the module maps of the two (the *.modulemap files beside the headers)
-    include/<Module>.swiftmodule   NashiRuntime, ObjectiveC, Combine, Foundation, and the modules of the
-                             value types: _FoundationCollections, FoundationEssentials,
+    include/<Module>.swiftmodule   NashiRuntime, ObjectiveC, Combine, CoreGraphics, Foundation,
+                             and the modules of the value types: _FoundationCollections, FoundationEssentials,
                              FoundationInternationalization
     include/_FoundationCShims/, include/_foundation_unicode/   the C modules those two import
     lib/swift/               the Swift resource directory with this tree's libobjc and objcrt.o
@@ -29,6 +29,7 @@ is. <swiftc> is the swiftc of Nashi's toolchain, with the clang of the target be
     lib/libswiftObjectiveC.so      the module's own library: Sources/ObjCRuntime/*.swift, *.m and
                              the assembly of the machine, which hold what the root class needs
                              beyond the runtime library, libobjc
+    lib/libCoreGraphics.so   Sources/CoreGraphics and the derived code of the module
     lib/libFoundation.so     <foundation>/<part>/*.m, the assembly of the machine, and
                              <foundation>/<part>/*.swift, and the derived code of the module
     lib/lib_FoundationCollections.so, lib/libFoundationEssentials.so,
@@ -54,9 +55,9 @@ first swiftc on PATH.
 Code derived from another project lies in a directory of its own for each source
 repository, <third-party>/<name> for the names of DERIVED_DIRECTORIES, and is compiled into the
 module whose name the directory below its Sources/ carries, together with Nashi's own sources of
-that module: <third-party>/<name>/Sources/<Module>/**/*.swift, where <Module> is Foundation,
-FoundationEssentials or FoundationInternationalization, and, where it is Foundation, **/*.m, which
-name the headers Foundation's parts share by their path below <foundation>
+that module: <third-party>/<name>/Sources/<Module>/**/*.swift, where <Module> is CoreGraphics,
+Foundation, FoundationEssentials or FoundationInternationalization, and, where it is Foundation,
+**/*.m, which name the headers Foundation's parts share by their path below <foundation>
 (#import "Bridge/Collections.h"). A file there that is compiled into nothing fails the build. The
 same holds for <third-party>/swift-foundation/Sources/Foundation: what Nashi's changes
 to swift-foundation add for the module Foundation.
@@ -82,8 +83,8 @@ steps run at once only as far as what they hold adds up to no more, each in a th
 of its own. The steps that need nothing of each other may run at once: the value types (their C
 sources and _FoundationCollections, then each module after the one it imports, then each file or
 directory of them renamed into place whole), NashiRuntime and the
-Objective-C sources of ObjectiveC (then ObjectiveC and Combine, which import NashiRuntime), and the
-Objective-C sources of Foundation; FoundationEssentials, which holds Nashi's sources of
+Objective-C sources of ObjectiveC (then ObjectiveC and Combine, which import NashiRuntime),
+CoreGraphics, and the Objective-C sources of Foundation; FoundationEssentials, which holds Nashi's sources of
 <foundation>/ValueTypes/Essentials besides swift-foundation's and imports ObjectiveC, after
 ObjectiveC; Foundation is built last, against all of them. With one thread
 nothing runs at once and no compiler is given a number: that is the serial build, which
@@ -146,7 +147,7 @@ NASHI_VALUE_TYPE_SOURCES = {"FoundationInternationalization": ("Calendar", "Inte
 # source repository, and the modules their sources are compiled into (derived_sources).
 DERIVED_DIRECTORIES = ("icu", "llvm-project", "swift-corelibs-foundation", "swift-overlay", "ucd")
 # Of swift-foundation, whose other sources are those of the value types, only Sources/Foundation is.
-DERIVED_MODULES = ("Foundation", "FoundationEssentials", "FoundationInternationalization")
+DERIVED_MODULES = ("CoreGraphics", "Foundation", "FoundationEssentials", "FoundationInternationalization")
 ICU_HEADERS, SHIM_HEADERS = "_foundation_unicode", "_FoundationCShims"
 # Nashi's sources that are compiled into FoundationEssentials (value_type_steps), as directories
 # below <foundation>.
@@ -892,7 +893,10 @@ def build(out, swiftc, timeout, third_party, official, foundation_sources, earli
     combine_module = Step(lambda: swift_library("Combine", "Combine", combine_sources,
                                                ["-swift-version", "6", "-whole-module-optimization"]),
                           threads, runtime[:1])
-    steps = runtime + [objective_c_module, combine_module]
+    graphics_directory = os.path.join(SOURCES, "CoreGraphics")
+    graphics_sources = [os.path.join(graphics_directory, name) for name in tree_files(graphics_directory, ".swift")]
+    graphics_module = Step(lambda: swift_library("CoreGraphics", "CoreGraphics", graphics_sources + derived["CoreGraphics"], ["-lm"]), threads)
+    steps = runtime + [objective_c_module, combine_module, graphics_module]
     if earlier is not None:
         made_value_types = taken_value_types(out, earlier)
     else:

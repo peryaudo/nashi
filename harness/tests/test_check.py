@@ -52,6 +52,15 @@ class CheckOwners(unittest.TestCase):
             self.assertEqual(main(), 0)
         self.assertEqual(executed.count("tools/lint-integrity"), 1)
 
+    def test_coregraphics_change_checks_foundation_clients(self):
+        modules = CHECK["affected_modules"]
+        available = {"Combine", "CoreGraphics", "Foundation"}
+        for path in ("Sources/CoreGraphics/Geometry.swift",
+                     "ThirdParty/swift-corelibs-foundation/Sources/CoreGraphics/CGFloat.swift"):
+            self.assertEqual(modules([path], available), ["CoreGraphics", "Foundation"])
+            self.assertEqual(modules([path], {"Foundation"}), ["Foundation"])
+        self.assertEqual(modules(["Sources/Combine/Publisher.swift"], available), ["Combine"])
+
     def test_mode_check_requires_its_diagnostic(self):
         command = "tools/some-new-check"
         self.assertIsNone(check_owner(command))

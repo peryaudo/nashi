@@ -95,6 +95,15 @@ def apply_quarantine(results, entries):
             yield command, status, output
 
 
+def affected_modules(changed, with_probes):
+    modules = {m.group(1) for m in map(MODULE.match, changed) if m}
+    # Foundation exports CoreGraphics, so its clients can use graphics declarations
+    # without importing CoreGraphics themselves.
+    if "CoreGraphics" in modules or any(path.startswith("ThirdParty/swift-corelibs-foundation/Sources/CoreGraphics/") for path in changed):
+        modules.update(("CoreGraphics", "Foundation"))
+    return sorted(modules & with_probes)
+
+
 def fuzz_checks(root, changed, full):
     if not full and not any(path.startswith("fuzz/") or path == "tools/conform" for path in changed):
         return []
@@ -173,7 +182,7 @@ def main():
         return 1
     changed = sorted((set(tracked.split("\0")) | set(untracked.split("\0"))) - {""})
     with_probes = {name for name in os.listdir(os.path.join(WT, "conformance", "probes"))}
-    modules = sorted({m.group(1) for m in map(MODULE.match, changed) if m} & with_probes)
+    modules = affected_modules(changed, with_probes)
     smoke = full or any(FOUNDATIONAL.match(path) for path in changed)
     lint = LINT + (TOOL_TESTS if full or any(TOOL_PATHS.match(path) for path in changed) else []) \
         + (TOOLCHAIN_TESTS if full or any(path.startswith("toolchain/") for path in changed) else [])

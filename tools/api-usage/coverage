@@ -189,7 +189,7 @@ def report(root, module, tally, verdicts_path):
     data = coverage.read(root, judge.TARGET_AREAS_FILE, judge.TARGET_AREAS)
     if data is None:
         raise coverage.Unusable(f"{judge.TARGET_AREAS} is missing")
-    targets = set(judge.parse_target_areas(coverage.decoded(data, judge.TARGET_AREAS)))
+    targets = coverage.inventory_areas(judge.parse_target_areas(coverage.decoded(data, judge.TARGET_AREAS)))
     why_not_passing, verdicts = coverage.load_verdicts(root, verdicts_path)
     public = set(coverage.public_probes(root))
     calls, _ = coverage.find_traps(root, required=True)

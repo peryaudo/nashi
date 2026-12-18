@@ -68,6 +68,18 @@ class APIDocsCheckTests(unittest.TestCase):
         self.commit("existing listing")
         self.git("switch", "-q", "-C", "item/fixture")
 
+    def test_moved_coregraphics_inventory_is_checked_with_foundation_probes(self):
+        self.targets("Foundation/CGFloat")
+        foundation = self.root / "api-docs/Foundation.json"
+        foundation.write_text(json.dumps({"module": "Foundation", "symbols": []}))
+        graphics = self.root / "api-docs/CoreGraphics.json"
+        entry = symbol("CGFloat", "struct", "CoreGraphics/CGFloat",
+                       compileProbe="Foundation/CGFloat/compile_type_CGFloat")
+        graphics.write_text(json.dumps({"module": "CoreGraphics", "symbols": [entry]}))
+        self.judge(0)
+        graphics.write_text(json.dumps({"module": "CoreGraphics", "symbols": [dict(entry, compileProbe=None)]}))
+        self.judge(1, "api-docs-check: CoreGraphics/CGFloat: CGFloat has no compile probe")
+
     def test_new_listing_rejects_type_entry_left_in_index(self):
         self.targets(AREA)
         self.commit("list the feature")

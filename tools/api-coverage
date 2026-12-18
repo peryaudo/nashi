@@ -339,12 +339,27 @@ def public_probes(root):
         raise Unusable(str(error))
 
 
+def inventory_areas(probe_areas):
+    """API inventory areas validated by the listed public probe areas.
+
+    The CGFloat inventory moved to CoreGraphics while its existing probes retain
+    their Foundation paths and target listing.
+    """
+    areas = set(probe_areas)
+    if "Foundation/CGFloat" in areas:
+        areas.add("CoreGraphics/CGFloat")
+    return areas
+
+
 def probe_texts(root, module, compile_probes):
-    """The text of every public probe of the module that api-docs does not name as a compile probe."""
+    """The behavioral probes of the module and any legacy areas named by its compile probes."""
     ids = public_probes(root)
     texts = []
+    # An API can move modules while its public compile probes retain their IDs.
+    # The other probes in those areas remain evidence for that inventory.
+    areas = {probe.rsplit("/", 1)[0] for probe in compile_probes}
     for probe in ids:
-        if probe.split("/")[0] != module or probe in compile_probes:
+        if (probe.split("/")[0] != module and probe.rsplit("/", 1)[0] not in areas) or probe in compile_probes:
             continue
         parts = judge.PROBE_DIRS[judge.PUBLIC] + tuple(probe.split("/"))
         parts = parts[:-1] + (parts[-1] + judge.SUFFIX,)

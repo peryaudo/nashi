@@ -125,7 +125,7 @@ THIRD_PARTY_NOTICES.md:
   the cases of Formatter.Context (FormatterContext.swift of the directory
   of DateFormatterState.swift); Sources/Foundation/CGFloat.swift, for the
   structure CGFloat, its conformances and how it is encoded
-  (ThirdParty/swift-corelibs-foundation/Sources/Foundation/CGFloat.swift);
+  (ThirdParty/swift-corelibs-foundation/Sources/CoreGraphics/CGFloat.swift);
   Sources/CoreFoundation/CFPropertyList.c, CFBinaryPList.c and
   CFOldStylePList.c of the same directory, with what they use of
   CFDate.c, CFNumber.c, CFStringScanner.c, include/ForFoundationOnly.h,

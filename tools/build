@@ -53,7 +53,7 @@ LIMITED = os.path.join(WT, "harness", "limited")
 LOGS = os.path.join(WT, ".build", "logs")
 TARGET_OUT = os.path.join(WT, ".build", "nashi-target")
 # The entries of Sources/ and what builds each for the Nashi target.
-TARGET_TOOLS = ("NashiRuntime", "ObjCRuntime", "Foundation", "UIKit")
+TARGET_TOOLS = ("NashiRuntime", "ObjCRuntime", "CoreGraphics", "Foundation", "UIKit")
 TARGET_SWIFT_MODULES = ("Combine",)  # modules of Swift sources alone, in import order
 SWIFT_VERSION = "6"
 STAGE_TABLE = os.path.join("conformance", "holdout", "RegisteredProbes.swift")

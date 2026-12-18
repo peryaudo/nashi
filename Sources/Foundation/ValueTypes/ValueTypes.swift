@@ -5,6 +5,7 @@
 // modules beside the classes of the Objective-C layer, and the C library with them, as the
 // Foundation of every platform does.
 
+@_exported import CoreGraphics
 @_exported import FoundationEssentials
 @_exported import FoundationInternationalization
 // The option sets of NSData, which Data names (ThirdParty/swift-foundation/README.md).

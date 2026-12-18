@@ -56,8 +56,8 @@ class UsageCoverage(unittest.TestCase):
             apps.append(dict(name="Second", types=second, members={}))
         self.put(self.tally, json.dumps(dict(version=1, apps=apps, removed=[])))
 
-    def cli(self, *args, status=0, as_json=True):
-        command = [TOOL, "Kit", self.tally, "--root", self.root, *args]
+    def cli(self, *args, status=0, as_json=True, module="Kit"):
+        command = [TOOL, module, self.tally, "--root", self.root, *args]
         if as_json:
             command.append("--json")
         result = run(command)
@@ -187,6 +187,16 @@ class UsageCoverage(unittest.TestCase):
                         dict(name="Indexed.member", count=10, kind="members", gaps=gaps),
                     ])
                     self.assertFalse(result["complete"])
+
+    def test_coregraphics_inventory_retains_foundation_target_listing(self):
+        probe = "Foundation/CGFloat/compile_type_CGFloat"
+        self.put("conformance/probes/" + probe + ".swift", "public probe fixture\n")
+        self.put("conformance/PASSING.txt", probe + "\n")
+        self.put(TARGETS, "Foundation/CGFloat\n")
+        self.put("api-docs/CoreGraphics.json", json.dumps({"module": "CoreGraphics", "symbols": [
+            symbol("CGFloat", "struct", area="CoreGraphics/CGFloat", compileProbe=probe)]}))
+        self.usage({"CGFloat": 1})
+        self.assertTrue(self.cli("--complete", module="CoreGraphics")["complete"])
 
     def test_shortest_prefix_stops_at_exact_boundary_and_breaks_ties_by_name(self):
         self.docs(symbol("Value", "struct"), symbol("Value.a", "property"))

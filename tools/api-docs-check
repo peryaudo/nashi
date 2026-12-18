@@ -35,7 +35,7 @@ def git(*args):
 def listed(data, label):
     if data is None:
         raise coverage.Unusable(f"{label} is missing")
-    return set(judge.parse_target_areas(coverage.decoded(data, label)))
+    return coverage.inventory_areas(judge.parse_target_areas(coverage.decoded(data, label)))
 
 
 def json_value(value):

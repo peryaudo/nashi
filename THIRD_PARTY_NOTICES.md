@@ -134,7 +134,7 @@ without a row of a vendored kind holds recorded adaptations only. `tools/license
 - `ThirdParty/swift-corelibs-foundation/Sources/FoundationEssentials/ICUDateFormatter.swift`: adapted from swift-corelibs-foundation (CFDateFormatter): `Sources/CoreFoundation/CFDateFormatter.c`
 - `ThirdParty/swift-corelibs-foundation/Sources/FoundationEssentials/DateFormatterState.swift`: adapted from swift-corelibs-foundation (CFDateFormatter): `Sources/Foundation/DateFormatter.swift`, `Sources/CoreFoundation/CFDateFormatter.c`
 - `ThirdParty/swift-corelibs-foundation/Sources/FoundationEssentials/FormatterContext.swift`: adapted from swift-corelibs-foundation (CFDateFormatter): `Sources/Foundation/Formatter.swift`
-- `ThirdParty/swift-corelibs-foundation/Sources/Foundation/CGFloat.swift`: adapted from swift-corelibs-foundation (CGFloat): `Sources/Foundation/CGFloat.swift`
+- `ThirdParty/swift-corelibs-foundation/Sources/CoreGraphics/CGFloat.swift`: adapted from swift-corelibs-foundation (CGFloat): `Sources/Foundation/CGFloat.swift`
 - `ThirdParty/swift-corelibs-foundation/Sources/Foundation/CFError.swift`: adapted from swift-corelibs-foundation (CFError): `Sources/CoreFoundation/CFError.c`
 - `ThirdParty/swift-corelibs-foundation/Sources/Foundation/CFPropertyList.swift`: adapted from swift-corelibs-foundation (CFPropertyList): `Sources/CoreFoundation/CFPropertyList.c`, `Sources/CoreFoundation/CFNumber.c`, `Sources/CoreFoundation/CFDate.c`
 - `ThirdParty/swift-corelibs-foundation/Sources/Foundation/CFPropertyListXML.swift`: adapted from swift-corelibs-foundation (CFPropertyList): `Sources/CoreFoundation/CFPropertyList.c`, `Sources/CoreFoundation/CFStringScanner.c`, `Sources/CoreFoundation/include/ForFoundationOnly.h`

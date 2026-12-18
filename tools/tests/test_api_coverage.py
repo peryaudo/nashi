@@ -115,6 +115,19 @@ class CoverageTest(Tree):
                                      "its passing compile probe only establishes a TypeIndex declaration")
                     self.assertFalse(report["complete"])
 
+    def test_behavior_probes_count_after_an_inventory_moves_modules(self):
+        self.docs(symbol("T.a()", probe="Foreign/Area/compile"))
+        self.probe("Foreign/Area/compile")
+        self.passing("Foreign/Area/compile")
+        for index in range(3):
+            self.probe(f"Foreign/Area/behavior_{index}", "    _ = T.a()")
+        self.probe("Foreign/Other/unrelated", "    _ = T.a()")
+        report = self.report()
+        self.assertEqual(report["covered"], 1)
+        self.assertEqual(report["fewProbes"], [])
+        os.unlink(os.path.join(self.root, "conformance/probes/Foreign/Area/behavior_2.swift"))
+        self.assertEqual(self.report()["fewProbes"][0]["probes"], 2)
+
     def test_deprecated_symbols_and_symbols_ios_lacks_are_not_in_the_denominator(self):
         self.docs(symbol("T.a()"), symbol("T.old()", deprecated=True, probe=None),
                   symbol("T.mac()", availability={"iOS": None, "macOS": "10.15"}, probe=None))

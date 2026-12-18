@@ -46,8 +46,9 @@ them in `type_aliases`: `RawSignificand` and `RawExponent` `UInt`, `Exponent` `I
 
 ## Scope
 
-In this area: the 97 `api-docs` entries of `Foundation/CGFloat` (the struct, its conformances,
-type aliases, initializers, properties, operators and methods). Three were added with this memo
+In this area: the 97 `api-docs/CoreGraphics.json` entries of `CoreGraphics/CGFloat` (the struct, its conformances,
+type aliases, initializers, properties, operators and methods). The public probes retain their
+`Foundation/CGFloat` paths and target-area listing. Three were added with this memo
 because [C] and [H] name them: `CGFloat:CVarArg`, `CGFloat.hashValue`, and
 `CGFloat.init(nan:signaling:)`. Three more were added when `convert_implicit_double` got its
 golden: `Double.init(_:)` taking a `CGFloat`, which the page
@@ -188,18 +189,17 @@ golden named after each answer):
   type, in initializations, arguments and mixed arithmetic, without changing the bits
   (`convert_implicit_double`: `asDouble`, `argument`, `argumentBack` 4591870180066957722,
   `backBits` 4599075939470750515, `sumBits` and `mixedBits` 4599075939470750516, `equal` true).
-  On Linux the compiler applies the conversion to Nashi's `Foundation.CGFloat` too, but it
+  On Linux the compiler applies the conversion to Nashi's `CGFloat` too, but it
   builds it from a non-generic `Double.init(_: CGFloat)` and reports the standard library's
   `Double` as broken when that is missing; Nashi declares it, and the probe passes.
 
-Where Nashi differs from these answers:
+Implementation on the target:
 
-- The qualified name: Nashi declares `CGFloat` in its module `Foundation`, so it is
-  `Foundation.CGFloat` (`type_reflecting_name`, `type_reflecting_values` fail). Matching it
-  needs a module `CoreGraphics` that `Foundation` exports again, with its own `api-docs` file;
-  as assigned to M5 in ADR-0131. The current target run reports 207/209 public probes
-  passing. All 94 documentation-backed entries available on iOS name compile probes, and
-  those probes pass.
+- The qualified name was `Foundation.CGFloat` before the CoreGraphics module existed. The
+  build now compiles the existing structure into `CoreGraphics` and Foundation re-exports it.
+  `make conform FILTER=Foundation/CGFloat` on 2026-12-18 reported 209/209 public probes
+  passing and 10/10 regression cases passing, including the two reflected-name probes.
+  The 94 documentation-backed entries available on iOS retain their passing compile probes.
 
 ## Not probed
 

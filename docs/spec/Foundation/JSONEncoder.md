@@ -595,7 +595,7 @@ https://developer.apple.com/documentation/foundation/dateformatter and below it 
 - Not probed in this area: the getters before an assignment and after assigning `nil`. They give
   the documented defaults (the user's locale, the system's time zone [loc], [tz]) and the
   locale's calendar; `Foundation/DateFormatter` holds the probes that settle them.
-- T5 is settled by `ThirdParty/swift-corelibs-foundation/Sources/Foundation/CGFloat.swift`: a structure over its native
+- T5 is settled by `ThirdParty/swift-corelibs-foundation/Sources/CoreGraphics/CGFloat.swift`: a structure over its native
   `Double` (the native type of 64-bit architectures, the page's `NativeType`,
   https://developer.apple.com/documentation/corefoundation/cgfloat-swift.struct), with the page's
   `native`, `NativeType`, `init()`, `init(_:)` from a `CGFloat`, `init(bitPattern:)`,
@@ -604,7 +604,7 @@ https://developer.apple.com/documentation/foundation/dateformatter and below it 
   single-value container, as swift-corelibs-foundation's `Sources/Foundation/CGFloat.swift`
   (Apple's official OSS) does; that this reaches the float strategy is what the golden of
   `float_cgfloat_infinity` shows (`["+inf"]`, error `none`). Its entries are in
-  `api-docs/Foundation.json` under the area `Foundation/CGFloat`, whose memo
+  `api-docs/CoreGraphics.json` under the area `CoreGraphics/CGFloat`, whose memo
   (`docs/spec/Foundation/CGFloat.md`) and probes cover the rest of the type.
 - Not declared: the initializers from `NSNumber` and the conformances of other
   frameworks the page lists (`Animatable`, `VectorArithmetic`, `CVAttachmentValueRepresentable`).
