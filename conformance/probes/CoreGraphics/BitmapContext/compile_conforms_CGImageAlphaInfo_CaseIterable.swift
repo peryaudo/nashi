@@ -1,0 +1,9 @@
+// SPDX-License-Identifier: Apache-2.0
+import CoreGraphics
+import ProbeKit
+
+func probe_CoreGraphics_BitmapContext_compile_conforms_CGImageAlphaInfo_CaseIterable(_ r: Recorder) {
+    func need<T: CaseIterable>(_: T.Type) {}
+    need(CGImageAlphaInfo.self)
+    r.record("compiles", true)
+}

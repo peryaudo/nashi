@@ -251,3 +251,32 @@ Paths
 - `NaN` and infinite coordinates, sizes or angles.
 - A bitmap too large to allocate.
 - Drawing from more than one thread.
+
+## Probe coverage
+
+The compile probes cover the declarations listed by the memo. The public observations below
+address the open items (names relative to the public area):
+
+- U1–U4: `row_order`, `initial_memory`, `caller_memory`, `automatic_stride`.
+  The row samples are near the first and last rows, at interior positions.
+- U5: the eight `create_*` probes isolate the parameter combinations.
+- U6–U7: `enum_values` and the three `format_*` probes.
+- U8–U12: `default_fill`, `rgb_clamp`, `gray_fill`, `color_spaces`,
+  `color_device_to_srgb`, `alpha_replacement`, and `alpha_product`.
+- U13–U15: `negative_rect`, `clear_negative_rect`, `clip_negative_rect`,
+  `ellipse_negative`, `empty_rect`, `null_rect`, `infinite_rect`,
+  `empty_rect_array`, and `overlapping_rects`.
+- U16–U18: `clear_state`, `normal_blend`, `copy_blend`, and `empty_fill_path`.
+- U19–U21: `unmatched_restore`, `nested_state`, and `singular_scale`.
+- U22: `clip_rect_union`, `clip_empty_array`, `clip_empty_path`,
+  `clip_bounds_transformed`, and `reset_clip`.
+- U23–U24: `rounded_radii`, `rounded_half`, `rounded_zero`, `rounded_unequal`,
+  `rounded_above_half`, and `rounded_negative`.
+- U25–U27: the four nested rectangle/ellipse winding and even-odd probes,
+  `path_transform_order`, and `line_without_point`.
+
+The holdout covers RGB filling, combined alpha, normal and copy blend modes, rectangle clearing,
+translation, scaling, mirroring, rotation, concatenation, rectangle and ellipse-path clipping,
+rounded rectangle and ellipse paths, even-odd nested rectangles, the CTM at path addition,
+open triangular paths, and nested graphics state. It uses different component values or sample
+positions from the corresponding public observations.
