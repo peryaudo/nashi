@@ -7,12 +7,12 @@
       "value": true
     },
     {
-      "key": "events",
+      "key": "first_argument",
       "kind": "value",
-      "value": ["returned", "entered"]
+      "value": [false]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "356b68352f27ac65e6e3a14a94631ae6556d7caf9ff236872c5e09b98da30caa"
+  "source_sha256": "cde4fcd5fa39c6c1b97172114642ce51251bf3ea26d788d4d7cb78c497e30a6c"
 }
