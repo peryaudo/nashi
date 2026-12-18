@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Progress/numeric_ratio_encodings",
+  "records": [
+    {
+      "key": "bits0",
+      "kind": "value",
+      "value": "3fcc71c71c71c71c"
+    },
+    {
+      "key": "bits1",
+      "kind": "value",
+      "value": "3fd745d1745d1746"
+    },
+    {
+      "key": "bits2",
+      "kind": "value",
+      "value": "3fcd89d89d89d89e"
+    },
+    {
+      "key": "bits3",
+      "kind": "value",
+      "value": "3c00000000000000"
+    },
+    {
+      "key": "bits4",
+      "kind": "value",
+      "value": "3fd5555555555555"
+    },
+    {
+      "key": "bits5",
+      "kind": "value",
+      "value": "3ff0000000000000"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ab286d112d48231ce135e26eef11a1cf25dd38bec8a0ea34f9ded4516989e03f"
+}

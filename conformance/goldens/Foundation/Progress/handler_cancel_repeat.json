@@ -2,11 +2,6 @@
   "probe": "Foundation/Progress/handler_cancel_repeat",
   "records": [
     {
-      "key": "deliveredAtReturn",
-      "kind": "value",
-      "value": true
-    },
-    {
       "key": "received",
       "kind": "value",
       "value": true
@@ -15,6 +10,11 @@
       "key": "sameCaller",
       "kind": "value",
       "value": [false, false]
+    },
+    {
+      "key": "invocationCount",
+      "kind": "value",
+      "value": 2
     },
     {
       "key": "flags",
@@ -29,5 +29,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "ffe673e15891094c40a401ccbdb69912479f577a66c0aa14e9b0a3706f7e0e95"
+  "source_sha256": "f62235d098ea1efd635355666f9eba5bb7ec4c2c8543d1f98de70d90dff9054a"
 }

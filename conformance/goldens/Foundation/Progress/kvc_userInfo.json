@@ -4,7 +4,7 @@
     {
       "key": "type",
       "kind": "value",
-      "value": "NSOwnedDictionaryProxy"
+      "value": true
     },
     {
       "key": "keys",
@@ -14,5 +14,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "ea3910855d53fc9e061a8e397b7a949f2ff5b790681f69349ba451f2525cb65a"
+  "source_sha256": "31c7df0b7f284683acfefdda4f718ef7f8511851715fb3026305409791f30f59"
 }

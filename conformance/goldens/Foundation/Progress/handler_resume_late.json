@@ -2,11 +2,6 @@
   "probe": "Foundation/Progress/handler_resume_late",
   "records": [
     {
-      "key": "deliveredAtReturn",
-      "kind": "value",
-      "value": false
-    },
-    {
       "key": "received",
       "kind": "value",
       "value": false
@@ -15,6 +10,11 @@
       "key": "sameCaller",
       "kind": "value",
       "value": []
+    },
+    {
+      "key": "invocationCount",
+      "kind": "value",
+      "value": 0
     },
     {
       "key": "flags",
@@ -29,5 +29,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "f281142e8f293513f03f8609631efdabd70358e329260a51482b9bb5e69287b4"
+  "source_sha256": "458b43575c85388939090068b2fe5f1178a4479b79d6199fc177f3bab7d7eb32"
 }

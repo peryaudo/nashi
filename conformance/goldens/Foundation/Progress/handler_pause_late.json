@@ -2,11 +2,6 @@
   "probe": "Foundation/Progress/handler_pause_late",
   "records": [
     {
-      "key": "deliveredAtReturn",
-      "kind": "value",
-      "value": false
-    },
-    {
       "key": "received",
       "kind": "value",
       "value": true
@@ -15,6 +10,11 @@
       "key": "sameCaller",
       "kind": "value",
       "value": [false]
+    },
+    {
+      "key": "invocationCount",
+      "kind": "value",
+      "value": 1
     },
     {
       "key": "flags",
@@ -29,5 +29,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "7a58e6de4a459ec76318e7c7344fe17385599205fb7287071e95514e72afb886"
+  "source_sha256": "95f22225c1f7c6b83287fab87624e73c7687c918b387359f71a4926da88a27e9"
 }

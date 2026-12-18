@@ -14,7 +14,7 @@
     {
       "key": "entryType",
       "kind": "value",
-      "value": "__NSCFNumber"
+      "value": true
     },
     {
       "key": "dictSetter",
@@ -34,5 +34,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "e25c1e634ef6e2d348d458d092bf591d6df750effbfca98cd9b1e1192e6817fe"
+  "source_sha256": "13429c00b3a2dc767768a53373c24c0c97e47c1fa8a5b0c947ef80130f1933fa"
 }

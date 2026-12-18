@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Progress/plain_ratio_bit_patterns",
+  "records": [
+    {
+      "key": "bits0",
+      "kind": "value",
+      "value": "3fd5555555555555"
+    },
+    {
+      "key": "bits1",
+      "kind": "value",
+      "value": "3fd2492492492492"
+    },
+    {
+      "key": "bits2",
+      "kind": "value",
+      "value": "3fd3333333333333"
+    },
+    {
+      "key": "bits3",
+      "kind": "value",
+      "value": "3c00000000000000"
+    },
+    {
+      "key": "bits4",
+      "kind": "value",
+      "value": "3fd5555555555555"
+    },
+    {
+      "key": "bits5",
+      "kind": "value",
+      "value": "3ff0000000000000"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a567b350d4b7bc6519116b8b4907069993fea40068d1653cc3e9e7001685f0bf"
+}

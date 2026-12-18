@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Progress/numeric_capacity_boundary",
+  "records": [
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": "9223372036854775808"
+    },
+    {
+      "key": "property",
+      "kind": "value",
+      "value": "-9223372036854775808"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "15f0a8ec49d145efc6a8dbc43c6b2aca3a374a01545f22411e82de52f4d25735"
+}

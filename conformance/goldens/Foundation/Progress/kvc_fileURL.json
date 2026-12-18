@@ -4,7 +4,7 @@
     {
       "key": "type",
       "kind": "value",
-      "value": "NSURL"
+      "value": true
     },
     {
       "key": "url",
@@ -14,5 +14,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "f6994c8de27b24a51ef322e1ece2b45c2432cb0821337ab5cc12747c37f12d00"
+  "source_sha256": "8ed203cad653d5dce813516a7aa0a272cff046777c3f5ac604f7d99ef3b77202"
 }

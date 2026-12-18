@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Progress/large_rational_steps",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "both",
+      "kind": "value",
+      "value": "3fa8618618000000"
+    },
+    {
+      "key": "advanced",
+      "kind": "value",
+      "value": "3fc6186186000000"
+    },
+    {
+      "key": "last",
+      "kind": "value",
+      "value": "3fd1249249000000"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "25572073349e81ff22839e4795f8c6f3b9b705ea5933f0c5211e62d569146f42"
+}

@@ -4,7 +4,7 @@
     {
       "key": "type",
       "kind": "value",
-      "value": "__NSCFNumber"
+      "value": true
     },
     {
       "key": "number",
@@ -14,5 +14,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "e9ae6ffa93f0afdf90fd5a485656421e456d9a771a6768596b2484dd0636b5ba"
+  "source_sha256": "7144842a550ce6a0263142085cd63ebecce8ba9c1da4d50b8bd660b4fd7a1ae4"
 }

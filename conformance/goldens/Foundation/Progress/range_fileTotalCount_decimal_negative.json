@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Progress/range_fileTotalCount_decimal_negative",
+  "records": [
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": "-9223372036854775809"
+    },
+    {
+      "key": "property",
+      "kind": "value",
+      "value": "9223372036854775807"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "268118e15bb5b7679f9dfb64fc44f27c8960d7f4d75e4faedc8902f328a46b1a"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Progress/range_throughput_unsigned",
+  "records": [
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": "18446744073709551615"
+    },
+    {
+      "key": "property",
+      "kind": "value",
+      "value": "-1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "50e2a2f3fc7ac55516463502a9cad64822d522a9eb9d98b52d7fa678f302a5cf"
+}

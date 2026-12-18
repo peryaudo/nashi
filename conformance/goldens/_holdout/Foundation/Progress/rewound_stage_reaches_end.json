@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Progress/rewound_stage_reaches_end",
+  "records": [
+    {
+      "key": "completed0",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "fraction0",
+      "kind": "value",
+      "value": 0.583333
+    },
+    {
+      "key": "completed1",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "fraction1",
+      "kind": "value",
+      "value": 0.233333
+    },
+    {
+      "key": "completed2",
+      "kind": "value",
+      "value": 14
+    },
+    {
+      "key": "fraction2",
+      "kind": "value",
+      "value": 0.466667
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ca701b2f931d5ee3db6ed699edf5bdea647b77e66dce36acaabe3ed858159887"
+}

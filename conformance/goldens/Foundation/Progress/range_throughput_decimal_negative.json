@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Progress/range_throughput_decimal_negative",
+  "records": [
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": "-9223372036854775809"
+    },
+    {
+      "key": "property",
+      "kind": "value",
+      "value": "9223372036854775807"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d59d0a15ff1eaab3c33705c0c2ad82558ff1709cd2d08d09dc59029b20e1651f"
+}

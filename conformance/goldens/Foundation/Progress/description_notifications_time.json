@@ -1,0 +1,54 @@
+{
+  "probe": "Foundation/Progress/description_notifications_time",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": ["Processing files…", "25 bytes of 100 bytes"]
+    },
+    {
+      "key": "set",
+      "kind": "value",
+      "value": ["Processing files…", "25 bytes of 100 bytes — About 1 minute, 1 second remaining"]
+    },
+    {
+      "key": "mainSet",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "additionalSet",
+      "kind": "value",
+      "value": [
+        ["true", "25 bytes of 100 bytes", "<absent>", "Processing files…", "25 bytes of 100 bytes"],
+        ["false", "25 bytes of 100 bytes", "25 bytes of 100 bytes — About 1 minute, 1 second remaining", "Processing files…", "25 bytes of 100 bytes — About 1 minute, 1 second remaining"]
+      ]
+    },
+    {
+      "key": "removed",
+      "kind": "value",
+      "value": ["Processing files…", "25 bytes of 100 bytes"]
+    },
+    {
+      "key": "mainRemoved",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "additionalRemoved",
+      "kind": "value",
+      "value": [
+        ["true", "25 bytes of 100 bytes — About 1 minute, 1 second remaining", "<absent>", "Processing files…", "25 bytes of 100 bytes — About 1 minute, 1 second remaining"],
+        ["false", "25 bytes of 100 bytes — About 1 minute, 1 second remaining", "25 bytes of 100 bytes", "Processing files…", "25 bytes of 100 bytes"]
+      ]
+    },
+    {
+      "key": "locale",
+      "kind": "value",
+      "value": "en_US_POSIX"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c021210fcf4c41cee73dbe687871fe7394f20125be182cb68acce4a6e5c79866"
+}

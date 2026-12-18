@@ -1,0 +1,54 @@
+{
+  "probe": "Foundation/Progress/formatted_label_updates",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": ["Processing files…", "30 bytes of 120 bytes"]
+    },
+    {
+      "key": "set",
+      "kind": "value",
+      "value": ["Processing files…", "30 bytes of 120 bytes"]
+    },
+    {
+      "key": "mainSet",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "additionalSet",
+      "kind": "value",
+      "value": [
+        ["true", "30 bytes of 120 bytes", "<absent>", "Processing files…", "30 bytes of 120 bytes"],
+        ["false", "30 bytes of 120 bytes", "30 bytes of 120 bytes", "Processing files…", "30 bytes of 120 bytes"]
+      ]
+    },
+    {
+      "key": "removed",
+      "kind": "value",
+      "value": ["Processing files…", "30 bytes of 120 bytes"]
+    },
+    {
+      "key": "mainRemoved",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "additionalRemoved",
+      "kind": "value",
+      "value": [
+        ["true", "30 bytes of 120 bytes", "<absent>", "Processing files…", "30 bytes of 120 bytes"],
+        ["false", "30 bytes of 120 bytes", "30 bytes of 120 bytes", "Processing files…", "30 bytes of 120 bytes"]
+      ]
+    },
+    {
+      "key": "locale",
+      "kind": "value",
+      "value": "en_US_POSIX"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f7115c8d16a1a2246eca65c454222b0e1275d6777f5bba2f3a8dd3d6e78ee3f5"
+}

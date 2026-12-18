@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Progress/remaining_value_positive_infinity",
+  "records": [
+    {
+      "key": "nan",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "infinite",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "negative",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "present",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "33c9c97ab0154ce5286dc13fd73537e1f866b5fa0d57d64a91ed69e1061e7952"
+}

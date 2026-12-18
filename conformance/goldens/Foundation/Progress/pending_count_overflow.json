@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Progress/pending_count_overflow",
+  "records": [
+    {
+      "key": "beforeCount",
+      "kind": "value",
+      "value": 9223372036854775807
+    },
+    {
+      "key": "beforeFraction",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "afterCount",
+      "kind": "value",
+      "value": -9223372036854775808
+    },
+    {
+      "key": "afterFraction",
+      "kind": "value",
+      "value": 0.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3b0edd12e5a17ad03ea6c794ec2e93220ba9c62c45068d1012b69a9bca0e8ef9"
+}

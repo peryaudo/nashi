@@ -14,7 +14,7 @@
     {
       "key": "entryType",
       "kind": "value",
-      "value": "NSURL"
+      "value": true
     },
     {
       "key": "dictSetter",
@@ -34,5 +34,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "c3c1f7b1fb5a27d06d0078cd14ae957d5c8100b3b7fd48da3dd5c05629b9b8e3"
+  "source_sha256": "f3eb31ec400f1ea0e3023de8470ef8504eafdfb50943b2e758a6930129ecd846"
 }

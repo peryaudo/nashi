@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Progress/range_fileCompletedCount_unsigned",
+  "records": [
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": "18446744073709551615"
+    },
+    {
+      "key": "property",
+      "kind": "value",
+      "value": "-1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "41b759346d1bcc48f46ed205185644f84694cbbf4481869d2d27cdb680dbd72f"
+}

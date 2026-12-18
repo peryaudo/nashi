@@ -1,0 +1,54 @@
+{
+  "probe": "Foundation/Progress/description_notifications_url",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": ["Processing files…", "25 bytes of 100 bytes"]
+    },
+    {
+      "key": "set",
+      "kind": "value",
+      "value": ["Processing 1 file…", "25 bytes of 100 bytes"]
+    },
+    {
+      "key": "mainSet",
+      "kind": "value",
+      "value": [
+        ["true", "Processing files…", "<absent>", "Processing files…", "25 bytes of 100 bytes"],
+        ["false", "Processing files…", "Processing 1 file…", "Processing 1 file…", "25 bytes of 100 bytes"]
+      ]
+    },
+    {
+      "key": "additionalSet",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "removed",
+      "kind": "value",
+      "value": ["Processing files…", "25 bytes of 100 bytes"]
+    },
+    {
+      "key": "mainRemoved",
+      "kind": "value",
+      "value": [
+        ["true", "Processing 1 file…", "<absent>", "Processing 1 file…", "25 bytes of 100 bytes"],
+        ["false", "Processing 1 file…", "Processing files…", "Processing files…", "25 bytes of 100 bytes"]
+      ]
+    },
+    {
+      "key": "additionalRemoved",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "locale",
+      "kind": "value",
+      "value": "en_US_POSIX"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4aa94fbce1c8e2a9a1fe9b785acde9d7d7fc13a66cb7c8cfd710d7af7d53189e"
+}

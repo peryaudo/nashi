@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Progress/large_weighted_ratio_bit_patterns",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "both",
+      "kind": "value",
+      "value": "3fad41d41c000000"
+    },
+    {
+      "key": "advanced",
+      "kind": "value",
+      "value": "3fcca5ca5c000000"
+    },
+    {
+      "key": "last",
+      "kind": "value",
+      "value": "3fd5a35a35400000"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c65a1e6a045a4c6a695d5898f5de56942f744114500d80be5827124be99e660f"
+}

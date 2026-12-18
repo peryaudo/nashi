@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Progress/remaining_value_nan",
+  "records": [
+    {
+      "key": "nan",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "infinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "present",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "999a4a5dd977fa02b8df026c8a200eaf3dd9ff8e8778a42388bc141a9864fe8d"
+}
