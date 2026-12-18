@@ -52,7 +52,7 @@ A tick (every NASHI_DISPATCH_TICK_S seconds, default 20):
     Otherwise batch results with the stuck lines when the oldest result has waited three
     hours (NASHI_DISPATCH_PLANNER_BATCH_S). A runnable item waiting
     to retry still counts as work, a cancelled item does not. The failed planner hold still applies.
-    When starved with room for 30 minutes, ask the planner to refill from the milestone.
+    When starved with room for 30 minutes, ask the planner to refill from the current and, if needed, next milestone.
     Unchanged backlog after an underfilled run doubles the wait. Any backlog change resets it.
     The planner-started event records the cause, and status shows the planner schedules.
 
@@ -1050,7 +1050,8 @@ class Loop:
             meta["pause_review"] = pause_identity(pause)
         if cause == "underfilled":
             parts.append("The planner start cause is underfilled. Refill the backlog from the current milestone's "
-                         "unmet completion conditions under PROMPT.md §9.1.")
+                         "unmet completion conditions under PROMPT.md §9.1, and from the next milestone "
+                         "if the current one cannot fill the room (ADR-0251).")
             meta.update(underfilled_backlog=state["backlog_hash"], underfilled_wait=state["wait"])
             self.save()
         if requests:
@@ -1177,7 +1178,7 @@ class Loop:
                 load = read_json_text(tool("tools/load").stdout)
                 if not load.get("room"):
                     break
-                args = {"id": item["id"], "kind": item["kind"], "goal": item["goal"], "milestone": work["milestone"]}
+                args = {"id": item["id"], "kind": item["kind"], "goal": item["goal"], "milestone": item["milestone"]}
                 run_id = uuid.uuid4().hex
                 pid = start(slug, {"flow": FLOW_OF[item["kind"]], "id": item["id"],
                                    "kind": item["kind"], "run_id": run_id, "backlog_commit": tip},

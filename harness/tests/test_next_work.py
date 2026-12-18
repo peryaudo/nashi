@@ -59,7 +59,7 @@ class NextWorkTest(unittest.TestCase):
 
     def test_dispatch_snapshot_lists_blocked_and_stuck_ids_and_all_runnable_items(self):
         # harness/next-work.md, version 1
-        ready = [{"kind": "fix", "id": "A/task%d" % n, "goal": "Ready."} for n in range(21)]
+        ready = [{"kind": "fix", "id": "A/task%d" % n, "goal": "Ready.", "milestone": 4} for n in range(21)]
         self.backlog("- [!] area A/stuck -- First. -- stuck: dirty",
                      "- [ ] fix A/blocked after=A/stuck -- Second.", "- [x] fix A/done -- Done.",
                      *["- [ ] fix %s -- Ready." % item["id"] for item in ready])
@@ -223,6 +223,28 @@ class NextWorkTest(unittest.TestCase):
     def test_milestone_is_one_past_the_last_completed(self):
         self.backlog("- [ ] fix A/one -- First.")
         self.assertEqual(self.queue()["milestone"], 4)
+
+    def test_milestone_follows_the_item_section(self):
+        self.backlog("- [ ] fix A/one -- First.", "## M5 Next",
+                     "- [ ] fix A/two -- Second.", "### Details",
+                     "- [ ] fix A/three -- Third.", "## Miscellaneous",
+                     "- [ ] fix A/four -- Fourth.")
+        expected = [("A/one", 4), ("A/two", 5), ("A/three", 5), ("A/four", 4)]
+        snapshot = subprocess.run(["tools/next-work", "--stdin"], cwd=self.dir, input=self.read(),
+                                  capture_output=True, text=True, check=True)
+        for work in (self.queue(), json.loads(snapshot.stdout)):
+            self.assertEqual(work["milestone"], 4)
+            self.assertEqual([(row["id"], row["milestone"]) for row in work["runnable"]], expected)
+        for item, number in expected:
+            with self.subTest(item=item):
+                stuck = self.run_tool("--stuck", item, "blocked")
+                self.assertEqual(stuck.returncode, 0, stuck.stderr)
+                self.assertEqual(self.git("log", "-1", "--format=%s").strip(),
+                                 f"[M{number}][backlog] Mark stuck {item}")
+                done = self.run_tool("--done", item)
+                self.assertEqual(done.returncode, 0, done.stderr)
+                self.assertEqual(self.git("log", "-1", "--format=%s").strip(),
+                                 f"[M{number}][backlog] Close {item}")
 
 
 if __name__ == "__main__":

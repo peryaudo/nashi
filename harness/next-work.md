@@ -10,8 +10,11 @@ a diagnostic and a nonzero exit. On success stdout contains one JSON object.
 - `item_lines` maps all item IDs, including completed lines, to zero-based
   line indexes in the input.
 - `running` contains the sorted slugs of item branches with worktrees.
-- `runnable` contains objects with string fields `id`, `kind` and `goal` in
-  backlog order. It includes every open item without a worktree or a listed
+- `runnable` contains objects with string fields `id`, `kind` and `goal`
+  and integer field `milestone` in backlog order. The item milestone is the
+  number of its enclosing `## M<n> ...` section, or the current milestone
+  if it has no such section. The same rule governs close and stuck commits.
+  It includes every open item without a worktree or a listed
   prerequisite. Only the dispatcher knows which of these items are held,
   so the command's usual 20-item limit does not apply to this snapshot.
 

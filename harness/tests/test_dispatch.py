@@ -7204,6 +7204,17 @@ class CommittedBacklogTest(Scratch):
         self.commit_backlog()
         self.assertEqual(self.starts(), [ARGS])
 
+    def test_flow_uses_the_milestone_of_its_item_line(self):
+        backlog = Path(self.root, "BACKLOG.md")
+        header = "## Completed milestones: M0, M1, M2, M3\n"
+        next_line = LINE.replace(ITEM, "Foundation/Next")
+        backlog.write_text(header + LINE + "\n## M5 Next\n" + next_line + "\n")
+        self.commit_backlog()
+        self.assertEqual(self.starts(), [ARGS])
+        backlog.write_text(header + "## M5 Next\n" + next_line + "\n")
+        self.commit_backlog()
+        self.assertEqual(self.starts(), [dict(ARGS, id="Foundation/Next", milestone=5)])
+
     def test_deleted_prerequisite_still_blocks_until_commit(self):
         backlog = Path(self.root, "BACKLOG.md")
         dependent = LINE.replace(" -- ", " after=Foundation/First -- ") + "\n"
@@ -7562,6 +7573,8 @@ class PlannerBatchTest(Scratch):
                 start = self.plan(idle=True, worker_running=worker_running)
                 self.assert_plan(start, "underfilled")
                 self.assertIn("The planner start cause is underfilled.", start.call_args.kwargs["stdin"])
+                self.assertIn("from the next milestone if the current one cannot fill the room (ADR-0251).",
+                              start.call_args.kwargs["stdin"])
 
     def test_underfilled_needs_continuous_room_and_no_runnable_work(self):
         d = self.dispatcher

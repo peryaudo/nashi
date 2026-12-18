@@ -93,7 +93,13 @@ def main():
             lines = f.read().split("\n")
     items = []
     seen = set()
+    current = milestone(lines)
+    number = current
+    item_milestones = {}
     for index, line in enumerate(lines):
+        if re.match(r"^#{1,2}\s", line):
+            heading = re.match(r"^## M(\d+)(?:\s|$)", line)
+            number = int(heading[1]) if heading else current
         match = LINE.match(line)
         if not match:
             if (snapshot or update) and re.match(r"^\s*-\s*\[[ xX!*~-]*\]", line):
@@ -103,6 +109,7 @@ def main():
             sys.exit("next-work: BACKLOG.md:%d: duplicate item %s" % (index + 1, match.group(3)))
         seen.add(match.group(3))
         items.append((index, match))
+        item_milestones[index] = number
     if update:
         found = [index for index, m in items if m.group(3) == args[1] and m.group(1) != "x"]
         if not found:
@@ -111,7 +118,7 @@ def main():
             del lines[found[0]]
         else:
             lines[found[0]] = "- [!]" + STUCK.sub("", lines[found[0]][5:]) + " -- stuck: %s" % " ".join(args[2].split())
-        number = milestone(lines)
+        number = item_milestones[found[0]]
         action = "Close" if args[0] == "--done" else "Mark stuck"
         subject = f"[M{number}][backlog] {action} {args[1]}"
         if len(subject) > 72 or subject.endswith("."):
@@ -124,10 +131,11 @@ def main():
     worktrees = subprocess.run(["git", "-C", ROOT, "worktree", "list", "--porcelain"], check=True, stdout=subprocess.PIPE, text=True).stdout
     running = set(re.findall(r"^branch refs/heads/item/(\S+)$", worktrees, re.M))
     live = {m.group(3) for _, m in items if m.group(1) != "x"}
-    runnable = [{"kind": m.group(2), "id": m.group(3), "goal": m.group(5)} for _, m in items
+    runnable = [{"kind": m.group(2), "id": m.group(3), "goal": m.group(5),
+                 "milestone": item_milestones[index]} for index, m in items
                 if m.group(1) == " " and m.group(3).replace("/", "_") not in running
                 and not set(filter(None, (m.group(4) or "").split(","))) & live]
-    work = {"milestone": milestone(lines), "runnable": runnable if snapshot else runnable[:limit], "running": sorted(running)}
+    work = {"milestone": current, "runnable": runnable if snapshot else runnable[:limit], "running": sorted(running)}
     pause = planner_pause(lines)
     if pause is not None:
         work["planner_pause"] = pause
