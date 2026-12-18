@@ -347,7 +347,8 @@ progress has a fraction of 1.0 (`compile_ProgressReporter_previous`).
 - Exact transition between reduced rational arithmetic and the fixed-point
   representation: vary the reduced weighted numerator and denominator around
   the signed 64-bit limit, recording fraction bit patterns. The current
-  implementation uses that representation's limit as the transition.
+  implementation uses that representation's limit as the transition, and
+  retains the approximation when combining derived weighted ratios.
 - Count overflow when a finished child is attached to a parent with
   Int64.max completed units. Pending unit credit on resign wraps; child
   completion uses the same addition.
@@ -559,4 +560,16 @@ and `attributed_protocol_round_trip`).
   insertion and removal, including unchanged text. `description_notifications_url`
   reports only the main description. `description_notifications_rate` and
   `description_notifications_time` report only the additional description.
-  The old and new values are captured on the mutating thread.
+  Both prior and subsequent notifications record the old and new values.
+
+
+### Follow-up target checks
+
+The follow-up build completed with zero errors and zero warnings.
+The judge for `make conform FILTER=Foundation/Progress` reported 278/281
+public probes passing and 10/10 regression cases passing. All three failures
+are build errors in the decimal-negative range probes: their setup calls
+`NSDecimalNumber.init(string:locale:)`, which has no target declaration or
+API index entry. The declared `NSDecimalNumber.init(mantissa:exponent:isNegative:)`
+can construct the same decimal without that initializer. The probe author
+needs to confirm this setup on the oracle.

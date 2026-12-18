@@ -778,23 +778,13 @@ Left open under PROMPT.md §4.4 (a process item is queued only when a judge is w
 
 - 2026-12-18 (spec): `OperationQueue.progress` (https://developer.apple.com/documentation/foundation/operationqueue/progress), `URLSessionTask.progress` (https://developer.apple.com/documentation/foundation/urlsessiontask/progress) and the conformances of `OperationQueue`, the `URLSession` tasks and `NSBundleResourceRequest` to `ProgressReporting` are not declared; they are members of those classes, and `Progress` itself no longer blocks them.
 - 2026-12-18 (spec): `Progress.addChild(_:withPendingUnitCount:)` with a `ProgressReporter` and `Progress.subprogress(assigningCount:)` (both iOS 27.0, above the oracle's iOS version) have no entry and no declaration; they name `ProgressReporter` and `Subprogress`, which no area declares.
-- 2026-12-18 (implementation): the second target run of the public Progress
-  probes passed 231 of 255, with all 10 regression cases passing. The remaining
-  24 probes are left unskipped and unedited. They compare the reflected names
-  of Foundation's private class-cluster and bridge objects; all their value
-  records matched:
-  `info_estimatedTimeRemaining`, `info_fileCompletedCount`,
-  `info_fileOperationKind`, `info_fileTotalCount`, `info_throughput`,
-  `kvc_cancellable`, `kvc_cancelled`, `kvc_completedUnitCount`,
-  `kvc_estimatedTimeRemaining`, `kvc_fileCompletedCount`,
-  `kvc_fileOperationKind`, `kvc_fileTotalCount`, `kvc_finished`,
-  `kvc_fractionCompleted`, `kvc_indeterminate`, `kvc_isFinished`,
-  `kvc_kind`, `kvc_localizedAdditionalDescription`,
-  `kvc_localizedDescription`, `kvc_pausable`, `kvc_paused`,
-  `kvc_throughput`, `kvc_totalUnitCount`, and `kvc_userInfo`.
-  They await public representation checks or the corresponding class-cluster
-  representation work in the NSNumber, NSString and NSDictionary areas.
-- `handler_pause_delivery` observed asynchronous delivery before its immediate
-  post-call check in the first target run and passed in the second. That check
-  races the dispatched handler; eventual delivery and delivery on a different
-  thread matched on both runs.
+- 2026-12-18 (follow-up implementation): the target judge reported 278 of
+  281 public Progress probes passing, and 10 of 10 regression cases passing.
+  The three remaining probes, `range_fileCompletedCount_decimal_negative`,
+  `range_fileTotalCount_decimal_negative`, and
+  `range_throughput_decimal_negative`, fail to compile because they use
+  `NSDecimalNumber.init(string:locale:)`, which has no API index entry or
+  declaration in the target. They await an oracle run using the declared
+  `NSDecimalNumber.init(mantissa:exponent:isNegative:)` initializer to
+  construct the same decimal. The repaired class-membership and handler probes
+  now pass.
