@@ -462,6 +462,9 @@ Probe names below are under `Foundation/URLSession`.
   zero bytes before suspension and through the resume snapshot, when the task still
   reads suspended. It then delivers the three bytes together in state running before
   completing with three bytes received. The protocol records one start and one stop.
+  Both `suspend_resume_between_chunks` and `suspend_resume_between_chunks_without_length`
+  retain their original wait bounds because the oracle did not reproduce their existing
+  golden observations with the extended bounds.
 - `async_data_delegates`, `async_upload_delegates` and `async_download_delegates` each
   record creation on the explicit task delegate. The session delegate receives invalidation.
   Both logs record the async return and neither records a transfer-completion delegate call.
