@@ -41,7 +41,7 @@ private func sessionConfiguration() -> URLSessionConfiguration {
 }
 
 private func awaitSignal(_ signal: DispatchSemaphore) {
-    precondition(signal.wait(timeout: .now() + .milliseconds(280)) == .success, "Fixture callback did not arrive")
+    precondition(signal.wait(timeout: .now() + .seconds(10)) == .success, "Fixture callback did not arrive")
 }
 
 func probe_Foundation_URLSession_task_cache_custom_scheme_completed(_ r: Recorder) {

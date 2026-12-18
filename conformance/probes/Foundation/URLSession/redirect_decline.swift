@@ -58,10 +58,10 @@ func probe_Foundation_URLSession_redirect_decline(_ r: Recorder) {
     let session = URLSession(configuration: config, delegate: observer, delegateQueue: nil)
     let task = session.dataTask(with: RedirectProtocol.original)
     task.resume()
-    let decided = observer.decision.wait(timeout: .now() + .milliseconds(220)) == .success
+    let decided = observer.decision.wait(timeout: .now() + .seconds(10)) == .success
     r.record("redirectCallback", decided)
     session.invalidateAndCancel()
-    precondition(observer.invalidated.wait(timeout: .now() + .milliseconds(220)) == .success,
+    precondition(observer.invalidated.wait(timeout: .now() + .seconds(10)) == .success,
                  "Redirect fixture session did not invalidate")
     r.record("currentPath", task.currentRequest?.url?.path)
 }

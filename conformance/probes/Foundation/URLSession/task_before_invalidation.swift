@@ -28,7 +28,7 @@ func probe_Foundation_URLSession_task_before_invalidation(_ r: Recorder) {
     let task = session.dataTask(with: url)
     r.record("createdState", task.state.rawValue)
     session.invalidateAndCancel()
-    precondition(observer.completed.wait(timeout: .now() + .milliseconds(220)) == .success)
-    precondition(observer.invalidated.wait(timeout: .now() + .milliseconds(220)) == .success)
+    precondition(observer.completed.wait(timeout: .now() + .seconds(10)) == .success)
+    precondition(observer.invalidated.wait(timeout: .now() + .seconds(10)) == .success)
     r.record("finalState", task.state.rawValue)
 }

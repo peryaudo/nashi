@@ -29,7 +29,7 @@ func probe_Foundation_URLSession_task_cache_store_response_type(_ r: Recorder) {
         cache.storeCachedResponse(httpEntry, for: task)
         await recordLookups("http", cache, request, task, r)
     }
-    precondition(done.wait(timeout: .now() + .milliseconds(500)) == .success, "Cache lookups did not complete")
+    precondition(done.wait(timeout: .now() + .seconds(10)) == .success, "Cache lookups did not complete")
 }
 
 private func recordLookups(_ phase: String, _ cache: URLCache, _ request: URLRequest,

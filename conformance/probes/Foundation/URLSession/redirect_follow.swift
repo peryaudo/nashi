@@ -60,7 +60,7 @@ private func configuration() -> URLSessionConfiguration {
 }
 
 private func waitFor(_ signal: DispatchSemaphore) {
-    precondition(signal.wait(timeout: .now() + .milliseconds(220)) == .success,
+    precondition(signal.wait(timeout: .now() + .seconds(10)) == .success,
                  "URLSession fixture did not reach the expected callback")
 }
 

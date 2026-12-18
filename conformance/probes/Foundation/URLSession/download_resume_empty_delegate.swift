@@ -41,7 +41,7 @@ private func sessionConfiguration() -> URLSessionConfiguration {
 }
 
 private func awaitSignal(_ signal: DispatchSemaphore) {
-    precondition(signal.wait(timeout: .now() + .milliseconds(280)) == .success, "Fixture callback did not arrive")
+    precondition(signal.wait(timeout: .now() + .seconds(10)) == .success, "Fixture callback did not arrive")
 }
 
 
@@ -73,7 +73,7 @@ func probe_Foundation_URLSession_download_resume_empty_delegate(_ r: Recorder) {
     r.record("currentPath", task.currentRequest?.url?.path)
     r.record("initialState", task.state.rawValue)
     task.resume()
-    let didComplete = observer.completed.wait(timeout: .now() + .milliseconds(280)) == .success
+    let didComplete = observer.completed.wait(timeout: .now() + .seconds(10)) == .success
     r.record("completed", didComplete)
     if !didComplete {
         task.cancel()

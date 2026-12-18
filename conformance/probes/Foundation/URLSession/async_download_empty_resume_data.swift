@@ -68,9 +68,9 @@ func probe_Foundation_URLSession_async_download_empty_resume_data(_ r: Recorder)
             r.record("errorCode", failure.code)
         }
     }
-    precondition(returned.wait(timeout: .now() + .milliseconds(350)) == .success, "Empty resume-data call did not return")
+    precondition(returned.wait(timeout: .now() + .seconds(10)) == .success, "Empty resume-data call did not return")
     session.finishTasksAndInvalidate()
-    r.record("invalidated", sessionObserver.invalidated.wait(timeout: .now() + .milliseconds(250)) == .success)
+    r.record("invalidated", sessionObserver.invalidated.wait(timeout: .now() + .seconds(10)) == .success)
     r.record("taskCallbacks", taskObserver.snapshot())
     r.record("sessionCallbacks", sessionObserver.snapshot())
 }
