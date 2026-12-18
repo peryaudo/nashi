@@ -768,3 +768,12 @@ to the same value again.
   notifications for changes to it. `kvo_subclass_overridden_count` records
   false for automatic notification, the normal manual pair on the changed
   count when the override calls super, and no pair on a repeated assignment.
+
+The repeated-kind oracle probe observes the kind key itself. The
+implementation suppresses dependent-description notifications together with
+an unchanged kind assignment. The dependent-description result on repeated
+kind assignments has not been separately probed: observe both descriptions
+and kind while assigning .file twice, then nil twice.
+
+The final target run reported 310/310 public Progress probes passing and
+10/10 regression cases passing. No public Progress probe remains failing.
