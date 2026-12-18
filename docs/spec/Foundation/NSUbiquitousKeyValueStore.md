@@ -3,9 +3,11 @@
 
 Spec memo for the class `NSUbiquitousKeyValueStore`: the default store, the typed getters and
 setters, removal, `dictionaryRepresentation`, `synchronize()`, the change notification, and the
-constants for its user info. The target is what the iOS simulator shows an app that has no iCloud
-account. "Documented behavior" summarizes the cited pages. The oracle observations below
-describe the public probes run in an app without the entitlement or an iCloud account.
+constants for its user info. The target is a real store in memory whose writes are accepted only in
+an app that carries the iCloud key-value entitlement (ADR-0244). "Documented behavior" summarizes
+the cited pages. "Target model" says what Nashi implements. The oracle observations describe the
+public probes run in an app without the entitlement or an iCloud account; nothing has been observed
+of an app that has the entitlement.
 
 ## Sources
 
@@ -31,6 +33,9 @@ pages read 2026-12-18.)
   https://developer.apple.com/documentation/foundation/synchronizing-app-preferences-with-icloud
 - [E] The entitlement `com.apple.developer.ubiquity-kvstore-identifier`:
   https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.ubiquity-kvstore-identifier
+- [N] The entitlements overview: an app's entitlements are key-value pairs in the code signature of
+  its binary; Xcode keeps a target's own in a property list with the extension `.entitlements`:
+  https://developer.apple.com/documentation/bundleresources/entitlements
 - [G] iCloud Design Guide (archived, 2015), "Designing for Key-Value Data in iCloud":
   https://developer.apple.com/library/archive/documentation/General/Conceptual/iCloudDesignGuide/Chapters/DesigningForKey-ValueDataIniCloud.html
 
@@ -45,8 +50,9 @@ from `NSObject`; [K] lists no initializer of its own and no `Sendable` conforman
 Everything is from iOS 5.0, except `NSUbiquitousKeyValueStoreAccountChange`, from iOS 6.0. Nothing
 is deprecated.
 
-`Sources/Foundation/UbiquitousKeyValueStore/NSUbiquitousKeyValueStore.swift` implements the
-unentitled, account-less configuration. The Objective-C names, from the identifiers in the page
+The public declarations are in
+`Sources/Foundation/UbiquitousKeyValueStore/NSUbiquitousKeyValueStore.swift`, one for each entry.
+What their bodies must do is "Target model". The Objective-C names, from the identifiers in the page
 data, are
 `defaultStore` for `default`; `boolForKey:`, `doubleForKey:`, `longLongForKey:` and so on for the
 getters; and `setBool:forKey:`, `setDouble:forKey:`, `setLongLong:forKey:`, `setString:forKey:`,
@@ -107,7 +113,9 @@ notifications of `UserDefaults` (Foundation/UserDefaults).
 - D15. [K] puts the longest key at 128 characters in UTF-16; the older [G] says 64 bytes in UTF-8.
   U12 tells them apart.
 - D16. A write over a limit fails and stores nothing. A key that is too long raises an exception
-  (P1). A write over the quota posts the notification with the quota reason ([K]).
+  (P1). A write over the quota posts the notification with the quota reason ([K]). The page of the
+  quota reason counts all three limits of D14, the number of keys among them, as quota limits
+  (...quotaviolationchange).
 
 ### The notification
 
@@ -131,12 +139,130 @@ notifications of `UserDefaults` (Foundation/UserDefaults).
 - P2. Values given to `set(_:forKey:)` must be property-list objects (D4). What another value does is
   U11.
 
+## Target model
+
+A *choice* below is Nashi's answer to a point that neither a page nor an observation settles; it is
+not a statement about Apple's behavior. The matching question is under "Unspecified".
+
+### The entitlement
+
+- T1. An app is entitled when its entitlements hold the key
+  `com.apple.developer.ubiquity-kvstore-identifier` [E] with a nonempty string as the value. A
+  missing key, an empty string or a value of another type is not entitled (choice: no page gives
+  the form of the value's check). The content of the string does not matter, since no other app
+  shares the store.
+- T2. An app that is not entitled has an empty store that takes no writes: every setter and
+  `removeObject(forKey:)` returns without effect, for any value, key length and size, with no post
+  and no exception; `synchronize()` answers `false`. The getters have no branch for this case: they
+  look the key up in the empty content and answer as for any missing key (U3–U17).
+- T3. Where entitlements are found (choice). On Apple's systems they are in the code signature [N],
+  which an app of Nashi does not have. Nashi reads a property list, XML or binary, whose root is a
+  dictionary, named `<executable>.entitlements` and lying directly in the app bundle's
+  `bundlePath`. `<executable>` is the last path component of the bundle's `executablePath`. This
+  is the file Xcode keeps for a target [N], copied into the bundle. A missing or unreadable file,
+  or one that is not such a list, means no entitlements; it is not an error.
+- T4. The lookup is a function from a `Bundle` to its entitlements, kept apart from this class so
+  that other areas can ask for other keys. The store asks it about `Bundle.main`, once, at first
+  use: a signature cannot change while the app runs. No environment variable, no launch argument
+  and no constant decides the answer.
+
+### The store of an entitled app
+
+- T5. The content is a dictionary in memory, empty at launch. All instances of the class in the
+  process share it (choice; D1 gives an app one store, and U2 shows that `init()` makes a distinct
+  object). Nothing is written to disk or sent, which falls short of D3; see `docs/known-gaps.md`.
+- T6. A setter checks in this order, and the first that applies decides (the order is a choice):
+  1. the app is not entitled: T2;
+  2. the key is longer than 128 UTF-16 code units: P1's exception, which ends the process. [K] is
+     the newer page and the one the API belongs to, so D15's 64 bytes are not used;
+  3. the value is `nil`: the key is removed, as by `removeObject(forKey:)` (choice; the pages give
+     the parameter as optional and say nothing of `nil`. `UserDefaults` was observed to remove,
+     `docs/spec/Foundation/UserDefaults.md` U12);
+  4. the value is not a property-list object: the process ends (choice, as observed for
+     `UserDefaults`, its memo, "Ended the process");
+  5. the write would break a limit (T8): T9;
+  6. otherwise the value replaces the old one.
+- T7. The stored value is an immutable deep copy; a mutable object changed after the write does not
+  change the store (choice). The getters and `dictionaryRepresentation` hand out immutable values,
+  and a dictionary already returned does not follow later writes. Numbers keep their `NSNumber`
+  kind, so `object(forKey:)` after `set(true, ...)` is a Boolean number (D5).
+- T8. Limits of D14, judged on the content as it would be after the write, so that replacing a value
+  frees the old one's size and needs no new key. At most 1024 keys. At most 1,048,576 bytes for all
+  values together, which also bounds each value. Exactly the limit is accepted: [K] speaks of one
+  key holding a full megabyte. Choice of how a value is measured: `Data`, its byte count; a string,
+  its UTF-8 bytes; a Boolean, 1; any other number, 8; a `Date`, 8; an array, the sum of its
+  elements; a dictionary, the sum of its values and of the UTF-8 bytes of its keys. The keys of the
+  store itself do not count (D14).
+- T9. A write over a limit of T8 leaves the content as it was, the old value of that key included,
+  and posts `didChangeExternallyNotification` once, with the store that was written to as the
+  object and `NSUbiquitousKeyValueStoreChangeReasonKey` holding the quota reason, 2 (U1). Choices:
+  the post is synchronous, on the writing thread; the changed-keys entry is left out, because D18
+  says it names keys that changed, and none did.
+- T10. No other call posts (D17): not a successful write, a removal or `synchronize()`. The server,
+  first-download and account reasons exist as constants only, as Nashi has no iCloud.
+- T11. `removeObject(forKey:)` takes the pair out and does nothing for a missing key, whatever the
+  length of the key (choice; [K] speaks of length only for writes). The getters do not check the
+  length either.
+- T12. `synchronize()` answers `true` in an entitled app: there is no pending change and no error.
+
+### Conversions in the getters
+
+The documented results of D6-D10 hold. The rest is a choice: the conversions that the goldens of
+`UserDefaults` record for its getters, whose pages describe the same conversions in the same terms
+(`docs/spec/Foundation/UserDefaults.md`, U6, U8, U9 and U7), with the one exception in T14.
+
+- T13. `bool`: a number is `true` when it is not zero; a string is `true` for `true` and `yes` in
+  any case and for `1`; every other value gives `false`.
+- T14. `longLong`: a fraction is rounded down, so 2.67 gives 2 and -2.67 gives -3, as the page
+  says. (`UserDefaults` was observed to truncate against the same sentence on its own page; that is
+  no observation of this class.) A whole number gives itself. Beyond the range of `Int64` the
+  nearest end is given, and NaN gives 0. A string is read as a whole signed decimal integer after
+  optional leading space; any other string gives 0.
+- T15. `double`: a string is read by its longest decimal prefix after optional leading space, with
+  an optional exponent; without one, the answer is 0. `inf` and `nan` give 0.
+- T16. `string`: a number gives its `stringValue`, so a Boolean gives `"1"` or `"0"`; a date, data,
+  array or dictionary gives `nil`.
+- T17. `data`, `array` and `dictionary` convert nothing (D6).
+
+### What can judge the entitled store
+
+The probe app has no entitlement, so the oracle and `make conform` judge only T2 and the constants.
+T1 and T3-T17 are judged by unit tests of the implementer. They need two ways in that are not
+public: the lookup of T4 called with a fixture bundle made in a temporary directory, and a store
+created with a given answer of that lookup and a content of its own. No probe, test or environment
+name may appear in either (PROMPT.md 2.3.1). At least one test must go through a running app bundle
+with the file of T3 and `NSUbiquitousKeyValueStore.default`, and one through the same bundle without
+the file, so that the gate itself is shown to decide.
+
+## Unspecified: confirm with a probe
+
+These need an app signed with the entitlement, which the probe app is not; until then T5-T17 stand.
+Each names the open answers.
+
+- V1. Entitled, no account: after `set("v", forKey:)` is the value readable at once, and is
+  `synchronize()` `true` or `false`? D3 suggests readable.
+- V2. `set(nil, ...)` for a stored key, for each optional setter: removed, kept, or process ended.
+- V3. `NSObject()`, `NSNull()`, a URL, an array holding an `NSObject()`, a dictionary with an integer
+  key: ignored, stored, or process ended.
+- V4. A key of 128 and of 129 ASCII characters, of 64 and 65 emoji (128 and 130 UTF-16 units), of 65
+  ASCII characters (over [G]'s limit), for write, read and removal: which end the process.
+- V5. One `Data` of 1,000,000, 1,000,001, 1,048,576 and 1,048,577 bytes: which is the largest stored.
+  Then a string, an array of data and a dictionary near that limit: what counts as size.
+- V6. The 1025th key, and replacing a value while 1024 keys exist: refused or stored; a post or none.
+- V7. The quota post: synchronous or after a run-loop turn, on which thread, its object, and whether
+  the changed keys are missing, empty, or name the refused key.
+- V8. `longLong` for stored -2.67, 1e30, NaN, `"12abc"`, `"1.5"`, `" 7"`: -3 or -2, and so on;
+  `bool` for `"y"`, `"TRUE"`, `"on"`, 2, -1, 0.5; `double` for `"1e3"`, `"0x10"`, `"12abc"`;
+  `string` for `true`, 0.1, a `Date`.
+- V9. A value written through `default` and read through an instance from `init()`: visible or `nil`.
+- V10. A mutable array changed after the write: the stored value follows it or not.
+
 ## Oracle observations
 
 The public goldens establish that the unentitled app has no writable store. All writes
 are ineffective, and reads always return the missing-key result, including after
 synchronization and the observed run-loop interval. This differs from D3's description
-of local storage without an active account. The target models the observed configuration.
+of local storage without an active account. T2 of "Target model" is this configuration.
 
 - U1. The notification raw name is `NSUbiquitousKeyValueStoreDidChangeExternallyNotification`
   (`notification_name`). The user-info keys are `NSUbiquitousKeyValueStoreChangeReasonKey`
@@ -196,11 +322,11 @@ of local storage without an active account. The target models the observed confi
   account changes, conflict resolution, and upload timing.
 - Persistence across a relaunch. It needs a writer run and a later reader run in the same sandbox,
   with a fresh marker each time; one launch cannot show it.
-- An app signed with the entitlement [E] but without an account. Running U3, U4 and U14 in such an
-  app would show which answers come from the missing entitlement and which from the missing account.
+- An app signed with the entitlement [E] but without an account. Running V1-V10 in such an app would
+  show which answers come from the missing entitlement and which from the missing account.
 - Where the content is stored on disk.
-- Numeric and key conversion behavior, copying and quotas in a writable store. The U6–U14
-  probes above would need to run with a working entitlement and account.
+- Numeric and string conversion, copying, key length and quotas in a writable store: the public
+  probes of U6–U14 ask for them, and an app with a working entitlement would have to run them.
 - Concurrent use from several threads. No page calls the class thread-safe.
 
 ## Probe coverage
