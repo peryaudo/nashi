@@ -215,6 +215,10 @@ Equality, hashing, text and coding
 - `CoreGraphics/GeometryCTypes` later declares the types in a C header of the module, which also lets
   them pass by value through Objective-C methods. `Foundation/KVCGeometryValues` waits for that item
   (ADR-0248).
+  Its verification includes `compile_CGRectEdge_exhaustive_switch`, `rect_edge_mirror_0`
+  through `_5` and `rect_edge_text_0` through `_5`. The oracle observations below and the
+  corresponding known-gap entries establish the C enum import behavior, including formatting
+  UInt32.max as -1. These probes stay unchanged for the representation change to satisfy.
 
 ## Probe coverage
 
@@ -353,11 +357,13 @@ bit-encoding probe sources.
   `CoreGraphics/GeometryCTypes` (ADR-0248). The temporary Swift struct retains
   the raw values but cannot supply enum exhaustiveness or default enum reflection.
 
-### Not probed
+### Additional observations awaiting oracle answers
 
-- U16: intersection with `infinite` and an ordinary finite rectangle entirely
-  beyond the sentinel's numerical bounds, for example x = 1.6e308, y = 0,
-  width = 1e307 and height = 1. Record both receiver orders. The implementation
-  uses the numerical edges, as in the NaN-width intersection probes.
+- U16: `rect_intersection_infinite_outside_bounds` and
+  `rect_intersection_outside_bounds_infinite` record all result component bits for
+  intersection in both receiver orders with the finite rectangle x = 1.6e308,
+  y = 0, width = 1e307 and height = 1. Its x interval is entirely beyond the
+  sentinel's numerical bounds, distinguishing clipping by those bounds from
+  treating infinite as an identity for intersection.
 - Holdout coverage in this area also samples the binary operations with alternate infinite and
   NaN-width receiver pairs, non-finite inset distance, edge text and edge mirror structure.
