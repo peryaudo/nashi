@@ -145,9 +145,11 @@ class OracleSteps(Steps):
                 raise AssertionError("unbounded request loop")
             self.requests += 1
             job = f"job-{self.requests}"
-            result = dict(id=job, probes=[])
+            result = dict(id=job, probes=[], error=scenario.get("runError"))
             if not scenario.get("publicOnly"):
                 result["holdout_result"] = f"oracle/results/conformance/holdout/{job}.json"
+                if scenario.get("runError") is not None:
+                    result["error"] = "the job stopped; why is in the result " + result["holdout_result"]
             elif "probeErrors" in scenario:
                 result["probes"] = scenario["probeErrors"][self.requests - 1]
             output = json.dumps(scenario.get("oracleReply", result), indent=1)
@@ -172,7 +174,8 @@ class OracleSteps(Steps):
             if path != f"oracle/results/conformance/holdout/{job}.json":
                 raise AssertionError("unexpected sealed result path")
             reports = self.scenario.get("probeErrors")
-            return dict(id=job, exit=ran["exit"], probes=reports[self.requests - 1] if reports else [])
+            return dict(id=job, exit=ran["exit"], error=self.scenario.get("runError"),
+                        probes=reports[self.requests - 1] if reports else [])
 
         return oracle_probe_errors(ran, load_sealed, lambda detail: "sealedExample" in detail)
 
@@ -357,6 +360,46 @@ class MissingGoldensTest(unittest.TestCase):
                 self.assertEqual(result["status"], "stuck")
                 self.assertIn("oracle-refused (exit 4)", result["reason"])
                 self.assertIn("the run itself failed", result["reason"])
+
+    def test_stopped_run_with_undecided_probes_keeps_its_diagnostic(self):
+        error = "the run itself failed"
+        for kind in ("area", "fix"):
+            for held in (False, True):
+                with self.subTest(kind=kind, held=held):
+                    probe = dict(id=self.area + "/example", holdout=held, status="error",
+                                 detail="the run stopped before this probe was decided")
+                    result, steps, prompts = self.run_item(kind, [], publicOnly=not held, exits=[4],
+                        probeErrors=[[probe]], runError=error)
+                    self.assertEqual(steps, [self.author, ORACLE + self.area])
+                    self.assertEqual(len(prompts), 1)
+                    self.assertEqual(result["status"], "stuck")
+                    self.assertEqual(result["_end_kind"], "outside")
+                    self.assertIn("oracle-refused (exit 4)", result["reason"])
+                    if held:
+                        self.assertIn("the job stopped; why is in the result oracle/results/conformance/holdout/job-1.json",
+                                      result["reason"])
+                        self.assertNotIn(probe["id"], result["reason"])
+                        self.assertNotIn(probe["detail"], result["reason"])
+                    else:
+                        self.assertIn(error, result["reason"])
+
+    def test_stopped_sealed_result_with_null_printed_error_remains_a_run_failure(self):
+        path = "oracle/results/conformance/holdout/job-1.json"
+        probe = dict(id=self.area + "/example", holdout=True, status="error",
+                     detail="the run stopped before this probe was decided")
+        for kind in ("area", "fix"):
+            with self.subTest(kind=kind):
+                result, steps, prompts = self.run_item(kind, [], exits=[4], probeErrors=[[probe]],
+                    runError="the run itself failed", oracleReply=dict(id="job-1", probes=[], error=None,
+                                                                         holdout_result=path))
+                self.assertEqual(steps, [self.author, ORACLE + self.area])
+                self.assertEqual(len(prompts), 1)
+                self.assertEqual(result["status"], "stuck")
+                self.assertEqual(result["_end_kind"], "outside")
+                self.assertIn("oracle-refused (exit 4)", result["reason"])
+                self.assertIn(path, result["reason"])
+                self.assertNotIn(probe["id"], result["reason"])
+                self.assertNotIn(probe["detail"], result["reason"])
 
     def run_item(self, kind, missing, **options):
         scenario = dict(oracleExit=1, commitExit=0, areas=[self.area], follow=True,

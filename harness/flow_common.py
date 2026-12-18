@@ -171,12 +171,16 @@ def oracle_path(ran):
 
 
 def oracle_probe_errors(ran, load_sealed, names_holdout):
-    """Result v1 (oracle/README.md). Keep sealed identities only as comparison keys."""
+    """Result v1 (oracle/README.md). Keep sealed identities only as comparison keys.
+
+    A stopped run marks undecided probes as errors, but its top-level error
+    identifies the run failure and takes precedence over those entries.
+    """
     try:
         reply = parse_json(ran.get("output") or ran.get("json") or ran.get("tail"))
     except (TypeError, ValueError):
         return {}
-    if not isinstance(reply, dict) or "probes" not in reply:
+    if not isinstance(reply, dict) or "probes" not in reply or reply.get("error") is not None:
         return {}
     path = oracle_path(ran)
     if not path:
@@ -190,6 +194,8 @@ def oracle_probe_errors(ran, load_sealed, names_holdout):
         reply = load_sealed(path)
         if not isinstance(reply, dict) or reply.get("id") != identifier or reply.get("exit") != ran["exit"]:
             raise ValueError("invalid sealed oracle result")
+        if reply.get("error") is not None:
+            return {}
     probes = reply.get("probes")
     if not isinstance(probes, list):
         raise ValueError("invalid oracle probe list")

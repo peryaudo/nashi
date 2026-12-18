@@ -232,12 +232,13 @@ a new streak. Goal findings have the separate stopping rule below.
 - Editable `dirty` reports go to the implementer. Compare the exact
   path sets from Start and both landing commands, ignoring order.
 - For each probe missing a golden, compare its [repair key](repair-sources.md).
-  For an oracle result with exit 4, return every probe marked `error` to the
+  For an oracle result with exit 4 and a null top-level `error`, return every probe marked `error` to the
   probe author and retry its area. Give public probe ids and their detail,
   and give only the sealed result path for holdout probes or a diagnostic
   naming one. Repeat detection compares probe ids within the area's retry loop.
   A repeated probe error stops with its latest public diagnostic or sealed
-  result path. An exit 4 result without probe errors remains a run failure.
+  result path. An exit 4 result without probe errors or with a non-null top-level
+  `error` in either the printed or the sealed result remains a run failure.
   For an exit 2 oracle refusal, compare the two committed probe trees of the
   refused area. After one unchanged repair the next probe author must
   change each named probe, discard it with `tools/conform --discard`
