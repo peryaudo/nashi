@@ -107,7 +107,7 @@ func probe_Foundation_URLSession_suspend_resume_between_chunks_without_length(_ 
     r.record("stateBeforeRelease", task.state.rawValue)
     r.record("bytesBeforeRelease", task.countOfBytesReceived)
     Fixture_suspend_resume_between_chunks_without_length.log.release()
-    let completed = observer.complete.wait(timeout: .now() + .seconds(10)) == .success
+    let completed = observer.complete.wait(timeout: .now() + .milliseconds(220)) == .success
     r.record("completedAfterRelease", completed)
     if !completed {
         task.cancel()

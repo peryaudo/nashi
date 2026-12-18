@@ -104,7 +104,7 @@ func probe_Foundation_URLSession_suspend_resume_between_chunks(_ r: Recorder) {
     task.resume()
     r.record("stateBeforeRelease", task.state.rawValue)
     Fixture_suspend_resume_between_chunks.log.release()
-    let completed = observer.complete.wait(timeout: .now() + .seconds(10)) == .success
+    let completed = observer.complete.wait(timeout: .now() + .milliseconds(220)) == .success
     r.record("completedAfterRelease", completed)
     if !completed {
         task.cancel()
