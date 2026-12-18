@@ -74,6 +74,12 @@ alarm also carries the waiting results and stuck lines if it reports
 starvation or includes an `item-ended` event for a run with a waiting result.
 The inbox records the run ID on the result and the evidence's run IDs on the
 alarm request. A successful planner run removes the entries it received.
+If the assembled planner task exceeds the UTF-8 byte budget in
+[agent-step.md](agent-step.md), the dispatcher saves the complete selected
+task in a read-only `planner-task.txt` in the planner's run directory and
+sends a short task naming that file. This snapshot excludes later arrivals
+and is archived with the run. The inbox acknowledgement remains based on
+the entries selected for that start.
 When starved, the dispatcher
 starts the planner if results are waiting or the committed backlog changed since
 the last backlog pass, even while other runs are active. A starvation run gets

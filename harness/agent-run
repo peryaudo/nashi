@@ -74,7 +74,7 @@ from stat import S_IMODE, S_ISREG
 sys.dont_write_bytecode = True
 
 from checkout_env import checkout_env, may_read_transcripts, transcript_roots
-from flow_common import RESUMABLE_GIT_OPERATIONS, parse_json
+from flow_common import RESUMABLE_GIT_OPERATIONS, TASK_LIMIT_BYTES, parse_json
 from long_run_client import MAX_REQUEST, SOCKET_ENV  # harness/agent-step.md, long-run protocol v1
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -103,8 +103,6 @@ try:
 except ValueError:
     sys.exit("agent-run: NASHI_AGENT_STEP_CAP_S must be an integer from 1 to 21600")
 MAX_CONTINUATIONS = 3
-# Budget for each task before harness instructions are added (agent-step.md v1).
-TASK_LIMIT_BYTES = 64 * 1024
 
 
 def codex_writable_roots():

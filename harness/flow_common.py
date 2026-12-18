@@ -3,6 +3,9 @@
 import json
 import re
 
+# Budget for each task before harness instructions are added (agent-step.md v1).
+TASK_LIMIT_BYTES = 64 * 1024
+
 # Git markers shared by the agent-step.md runner and driver.
 RESUMABLE_GIT_OPERATIONS = {
     "rebase-merge": "rebase", "rebase-apply": "rebase", "MERGE_HEAD": "merge",

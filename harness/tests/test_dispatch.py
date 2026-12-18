@@ -8178,6 +8178,53 @@ class PlannerBatchTest(Scratch):
             self.loop.prune_holds(self.work)
         self.assert_plan(self.plan(), "request", requests=[request])
 
+    def test_large_planner_batch_uses_a_snapshot_and_acknowledges_only_selected_entries(self):
+        d = self.dispatcher
+        units = [["tools/build --build-tests", f"DemoTests.test_{index:04d}_" + "x" * 50]
+                 for index in range(1000)]
+        result = self.queue({"from": ITEM, "forPlanner": {"failures": {"main": units, "varying": []}}},
+                            self.batch_age)
+        self.assertGreater(len(json.dumps(result).encode("utf-8")), 65536)
+        other = self.queue({"from": "nightly", "forPlanner": {"status": "failed"}})
+        write(Path(self.root, "harness/agent-run"), """#!/usr/bin/env python3
+import json, os, sys
+from pathlib import Path
+assert sys.argv[1:] == ["planner"]
+task = sys.stdin.read()
+snapshot = Path(os.environ["NASHI_RUN_DIR"], "planner-task.txt")
+assert len(task.encode("utf-8")) <= 65536
+assert str(snapshot) in task
+assert task.endswith("ITEM: backlog\\n")
+assert snapshot.stat().st_mode & 0o777 == 0o400
+received = [json.loads(line) for line in snapshot.read_text().splitlines() if line.startswith("{")]
+Path(os.environ["NASHI_RUN_DIR"], "received.json").write_text(json.dumps(received))
+print(json.dumps("done"))
+""", 0o755)
+        children = []
+        popen = subprocess.Popen
+
+        def capture_child(*args, **kwargs):
+            child = popen(*args, **kwargs)
+            children.append(child)
+            return child
+
+        with patch.dict(os.environ, scratch_env(), clear=True), patch.object(d.time, "time", return_value=self.now), \
+                patch.object(d.subprocess, "Popen", side_effect=capture_child):
+            self.loop.plan({"worker"}, self.work)
+        late = self.queue({"request": "later request"})
+        run = d.runs()[d.PLANNER]
+        self.assertEqual(run["meta"]["inbox_upto"], other["n"])
+        child, = [child for child in children if child.pid == run["meta"]["pid"]]
+        self.assertEqual(child.wait(timeout=5), 0)
+        planner = Path(run["dir"])
+        self.assertEqual((planner / "exit").read_text().strip(), "0", (planner / "out").read_text())
+        self.assertEqual(json.loads((planner / "received.json").read_text()), [result, other])
+        self.assertEqual(self.loop.inbox(), [result, other, late])
+        with patch.object(d.time, "time", return_value=self.now):
+            self.assertTrue(self.loop.record(d.PLANNER, run))
+        self.assertEqual(self.loop.inbox(), [late])
+        self.assertNotIn(d.PLANNER, self.loop.memory["hold"])
+
     def test_status_shows_the_oldest_result_deadline_with_an_environment_override(self):
         self.queue({"from": "nightly", "forPlanner": {"status": "failed"}}, 1)
         self.queue({"from": "stuck", "forPlanner": {"status": "stuck"}})

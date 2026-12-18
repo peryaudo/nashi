@@ -87,6 +87,7 @@ from check_details import AREA
 import dispatch_watch
 from dispatch_journal import append_event
 from flaky_observations import record_areas
+from flow_common import TASK_LIMIT_BYTES
 
 MAIN_LOCK = os.path.join(ROOT, ".git", "nashi-main.lock")
 STATE = os.environ.get("NASHI_STATE_DIR") or os.path.join(ROOT, "harness", "state")
@@ -231,6 +232,14 @@ def start(slug, meta, argv, stdin=None):
     where = os.path.join(RUNS, slug)
     shutil.rmtree(where, ignore_errors=True)
     os.makedirs(where)
+    if slug == PLANNER and stdin is not None and len(stdin.encode("utf-8")) > TASK_LIMIT_BYTES:
+        # Keep the exact selected batch, independent of later inbox arrivals.
+        task_path = Path(where, "planner-task.txt").absolute()
+        with task_path.open("x", encoding="utf-8") as stream:
+            stream.write(stdin)
+        task_path.chmod(0o400)
+        stdin = (f"Read the complete planner task at {task_path} in sections as needed. "
+                 "Follow its instructions and process all the selected entries before answering.\nITEM: backlog\n")
     env = dict(os.environ, NASHI_RUN_DIR=where, NASHI_STATE_DIR=STATE)
     if run_id := meta.get("run_id"):
         env["NASHI_DISPATCH_RUN_ID"] = run_id
