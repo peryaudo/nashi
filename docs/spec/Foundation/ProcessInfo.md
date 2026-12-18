@@ -343,10 +343,9 @@ for an asynchronous block (`performExpiringActivity`), and bounds that wait.
   submits this work asynchronously to a concurrent queue, where callback entry can
   race with the caller's return. In `a5_expiring_entry_gate`, the caller observed entry
   within the wait, the callback observed the gate open and finished, and the recorded
-  entry count was one. In `a5_expiring_entry_order`, the callback entered within the
-  wait and the return marker preceded the entry marker in the recorded run. The caller
-  writes its marker after the method returns. The worker and caller can acquire the
-  recorder lock in either order, even if the callback starts after the return.
+  entry count was one. The revised `a5_expiring_entry_order` records whether the callback
+  for reason `probe` entered within a bounded wait and the Boolean argument at its first
+  entry. These observations await a fresh oracle run.
 
 ## Ended the process
 
@@ -370,10 +369,9 @@ for an asynchronous block (`performExpiringActivity`), and bounds that wait.
 - Whether a particular UUID field can repeat on successive reads is unsettled. The target
   generates independent UUIDs, which can share a field. Whole-string uniqueness can be
   checked without requiring every UUID field to change.
-- Whether callback entry can precede the caller's return remains open. The entry-order
-  probe appends its return marker after the call returns and acquires the event lock.
-  An entry marker recorded first could mean that the callback entered before return or
-  during the gap between return and appending the marker.
+- Whether callback entry can precede the caller's return remains open. The documentation
+  does not specify their relative order. The revised entry-order probe uses a semaphore
+  to observe callback entry and its first argument without recording that relative order.
 - The description of the agent and of an activity token (they hold an address).
 - The values of the identifier, host name, uptime, counts, memory and environment: they differ
   between runs or hosts; only the relations above are probed.
