@@ -899,4 +899,44 @@ flags and descriptions; restoring the original count is also recorded before
 the next replacement. Fresh trees keep changes at an earlier checkpoint from
 altering the state at a later one. Separate runs record the parent and last
 child at the final half-completion, finish, rewind to half and refinish.
-The new probes await the oracle.
+The oracle answered the new probes as follows.
+
+- `weighted_many_children_parent_override_forward` and
+  `weighted_many_children_parent_override_reverse` have identical
+  observations at the first and third finish checkpoints. With the
+  parent's count set to zero, the first checkpoint records
+  3fdb6db50f3fffff and the third records 3fd249235f400000. In each
+  checkpoint the values for counts one, six and seven and the restored
+  counts are recorded separately.
+- At the final forward checkpoint the fraction remains zero through
+  every direct completed-count override; the flags still follow the
+  actual counts. `weighted_many_children_rewind_last_forward` also
+  leaves the fraction zero after rewinding and re-finishing the last
+  child, even though the parent count increases to eight.
+- At the final reverse checkpoint `weighted_many_children_parent_override_reverse`
+  records zero with completed count zero, 3fc2492491492492 with count
+  one, 3feb6db6db2db6dc with count six, and 3fefffffffc00001 with count
+  seven. `weighted_many_children_rewind_last_reverse` records
+  3fedb6db471dd189 when the last child is rewound and
+  3fefffffffc00001 after it finishes again.
+
+These bit patterns support retaining a representable common denominator
+rather than reducing every arithmetic result immediately before conversion
+to Double. The implementation stores a partial fraction in the normalized
+parent domain (or units when the parent total is nonpositive), retains
+the denominator of each representable child share, and applies each
+reserved update as removal of the previous share, addition of the
+current share, then removal of the current share if it is credited as
+completed units. When a representation boundary is exceeded, the
+arithmetic first reduces the ratio and then uses the observed fixed-point
+grid if reduction is insufficient. Completed-count assignments combine
+the stored partial ratio with the new direct count. This interpretation
+explains the reverse completion and the intermediate override bit
+patterns in an arithmetic model.
+
+The forward final completion produces a persistent zero fraction even
+with nonzero completed counts and subsequent child mutations. The
+oracle records the state but has not established the arithmetic condition
+that makes this order invalid; it is not an ordinary negative partial
+ratio like the reverse case.
+

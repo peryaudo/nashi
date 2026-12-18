@@ -13,18 +13,16 @@ import FoundationEssentials
 import Dispatch
 internal import NashiRuntime
 
-// Exact reduced ratios preserve the rounding of the count and weighted-fraction
-// observations. The large weighted ratios use a 32-bit fractional grid when
-// their reduced numerator or denominator exceeds the unsigned 64-bit representation.
+// Retain the common denominator of weighted sums while it fits the
+// representation. Progress's observed bit patterns distinguish this from
+// reducing every representable result before conversion to Double.
 private struct ProgressRatio: Sendable {
     private let terms: (numerator: Int128, denominator: Int128)?
     let value: Double
+
     init(_ numerator: Int128, _ denominator: Int128 = 1) {
-        let divisor = Self.gcd(numerator, denominator)
-        let n = numerator / divisor
-        let d = denominator / divisor
-        terms = (n, d)
-        value = Double(n) / Double(d)
+        terms = (numerator, denominator)
+        value = Double(numerator) / Double(denominator)
     }
 
     private init(approximate: Double) {
@@ -83,6 +81,11 @@ private struct ProgressRatio: Sendable {
         guard let l = terms, let r = other.terms else {
             return Self.quantized(value * other.value)
         }
+        let (rawNumerator, rawNOverflow) = l.numerator.multipliedReportingOverflow(by: r.numerator)
+        let (rawDenominator, rawDOverflow) = l.denominator.multipliedReportingOverflow(by: r.denominator)
+        if !rawNOverflow && !rawDOverflow {
+            return Self(rawNumerator, rawDenominator)
+        }
         let leftDivisor = Self.gcd(l.numerator, r.denominator)
         let rightDivisor = Self.gcd(r.numerator, l.denominator)
         let (n, nOverflow) = (l.numerator / leftDivisor).multipliedReportingOverflow(by: r.numerator / rightDivisor)
@@ -96,7 +99,9 @@ private struct ProgressRatio: Sendable {
     var clampedToUnit: Self {
         if let terms {
             if terms.numerator <= 0 { return .zero }
-            if terms.numerator >= terms.denominator { return .one }
+            if terms.numerator > terms.denominator {
+                return Self(terms.denominator, terms.denominator)
+            }
             return self
         }
         if value <= 0 { return .zero }
@@ -105,12 +110,17 @@ private struct ProgressRatio: Sendable {
 
     func fittingCountRange(signed: Bool = false) -> Self {
         let limit = signed ? UInt128(Int64.max) : UInt128(UInt64.max)
-        if let terms,
-           terms.numerator.magnitude <= limit,
-           UInt128(terms.denominator) <= limit {
-            return self
-        }
         if let terms {
+            if terms.numerator.magnitude <= limit && UInt128(terms.denominator) <= limit {
+                return self
+            }
+            let common = Self.gcd(terms.numerator, terms.denominator)
+            let reduced = Self(terms.numerator / common, terms.denominator / common)
+            if let reducedTerms = reduced.terms,
+               reducedTerms.numerator.magnitude <= limit,
+               UInt128(reducedTerms.denominator) <= limit {
+                return reduced
+            }
             let numerator = terms.numerator.magnitude.multipliedFullWidth(by: UInt128(Self.gridDenominator))
             let divisor = UInt128(terms.denominator)
             if numerator.high < divisor,
@@ -120,7 +130,6 @@ private struct ProgressRatio: Sendable {
         }
         return Self.quantized(value)
     }
-
 }
 
 @objc(NSProgress)
@@ -162,7 +171,7 @@ open class Progress: NSObject, @unchecked Sendable {
     private final class ParentLink {
         weak var parent: Progress?
         let portion: Int64
-        var scheduled = ProgressRatio.zero
+        var scheduled: WeightedContribution?
 
         init(parent: Progress, portion: Int64) {
             self.parent = parent
@@ -170,10 +179,25 @@ open class Progress: NSObject, @unchecked Sendable {
         }
     }
 
+    // A partial fraction is normalized by the parent's positive total.
+    // While that total is nonpositive, retain the corresponding units.
+    private struct WeightedContribution {
+        let ratio: ProgressRatio
+        let total: Int64
+
+        func rescaled(to newTotal: Int64) -> ProgressRatio {
+            if total == newTotal { return ratio }
+            let units = total > 0 ? ratio.multiplied(by: ProgressRatio(Int128(total))) : ratio
+            if newTotal <= 0 { return units }
+            return units.multiplied(by: ProgressRatio(1, Int128(newTotal))).fittingCountRange()
+        }
+    }
+
     private struct ParentUpdate {
         let parent: Progress
         let child: Progress
-        let partialDelta: ProgressRatio
+        let previous: WeightedContribution
+        let current: WeightedContribution
         let completedDelta: Int64
         let finishes: Bool
 
@@ -364,30 +388,33 @@ open class Progress: NSObject, @unchecked Sendable {
     private func changeCounts(_ change: (inout Counts) -> Void) {
         updateCounts {
             var state = countState
+            let previous = state.total
             change(&state)
+            if previous != state.total {
+                state.partial = WeightedContribution(ratio: state.partial, total: previous).rescaled(to: state.total)
+            }
             return CountUpdate(state: state)
         }
     }
 
-    private func contribution(_ ratio: ProgressRatio, portion: Int64) -> ProgressRatio {
-        guard portion > 0, ratio.value > 0 else { return .zero }
+    private func contribution(_ ratio: ProgressRatio, portion: Int64) -> WeightedContribution {
+        guard portion > 0, ratio.value > 0 else { return WeightedContribution(ratio: .zero, total: total) }
         let units = ratio.clampedToUnit.multiplied(by: ProgressRatio(Int128(portion)))
-        guard total > 0 else { return units }
-        let normalized = units.multiplied(by: ProgressRatio(1, Int128(total))).fittingCountRange()
-        return normalized.multiplied(by: ProgressRatio(Int128(total)))
+        let fraction = total > 0 ? units.multiplied(by: ProgressRatio(1, Int128(total))).fittingCountRange() : units
+        return WeightedContribution(ratio: fraction, total: total)
     }
 
-    // Reserve an immutable delta for this transition under treeLock. A
-    // reentrant setter starts from the scheduled gross contribution, even
-    // though the preceding delta has yet to reach the parent.
+    // Reserve the immutable incoming and outgoing shares under treeLock.
+    // Reentrant setters reserve their own transitions before their callbacks
+    // even while an earlier update has not yet reached the parent.
     private func scheduleParentUpdate(_ state: Counts, finishes: Bool) -> ParentUpdate? {
         guard let link = parentLink, let parent = link.parent else { return nil }
         let gross = parent.contribution(state.ratio, portion: link.portion)
-        guard gross.value != link.scheduled.value || finishes else { return nil }
-        let delta = gross - link.scheduled
+        let previous = link.scheduled ?? WeightedContribution(ratio: .zero, total: gross.total)
+        guard gross.ratio.value != previous.rescaled(to: gross.total).value || finishes else { return nil }
         link.scheduled = gross
         return ParentUpdate(parent: parent, child: self,
-                            partialDelta: finishes ? delta - gross : delta,
+                            previous: previous, current: gross,
                             completedDelta: finishes ? link.portion : 0,
                             finishes: finishes)
     }
@@ -395,17 +422,19 @@ open class Progress: NSObject, @unchecked Sendable {
     private func childChanged(_ update: ParentUpdate) {
         updateCounts {
             var state = countState
-            if state.total > 0 {
-                // The oracle truncates the normalized running partial sum at
-                // representation overflow, then permits exact ratios on later
-                // additions. Keep that boundary in the parent fraction domain.
-                let inverse = ProgressRatio(1, Int128(state.total))
-                let previous = state.partial.multiplied(by: inverse)
-                let delta = update.partialDelta.multiplied(by: inverse)
-                let sum = (previous + delta).fittingCountRange(signed: delta.value < 0)
-                state.partial = sum.multiplied(by: ProgressRatio(Int128(state.total)))
-            } else {
-                state.partial = state.partial + update.partialDelta
+            let previous = update.previous.rescaled(to: state.total)
+            let current = update.current.rescaled(to: state.total)
+            // Removing the old share and adding the new one retain the
+            // common denominator until a representation overflow. Finishing
+            // then transfers the full share from partial work to unit counts.
+            if previous.value != 0 {
+                state.partial = (state.partial - previous).fittingCountRange(signed: true)
+            }
+            if current.value != 0 {
+                state.partial = (state.partial + current).fittingCountRange()
+                if update.finishes {
+                    state.partial = (state.partial - current).fittingCountRange(signed: true)
+                }
             }
             state.completed &+= update.completedDelta
             return CountUpdate(state: state, account: {
@@ -597,7 +626,7 @@ open class Progress: NSObject, @unchecked Sendable {
     private static func fraction(total: Int64, completed: Int64, partial: ProgressRatio) -> ProgressRatio {
         guard total >= 0, completed >= 0 else { return .zero }
         if total == 0 { return completed > 0 ? .one : .zero }
-        let result = (ProgressRatio(Int128(completed)) + partial).multiplied(by: ProgressRatio(1, Int128(total)))
+        let result = ProgressRatio(Int128(completed), Int128(total)) + partial
         return result.value > 0 ? result.fittingCountRange() : .zero
     }
 
