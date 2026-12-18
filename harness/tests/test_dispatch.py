@@ -3270,6 +3270,8 @@ if [ -n "$names" ]; then echo "conform: Foundation/Demo: summary; FAILED"; fi
     def test_early_case_and_probe_reach_the_archived_landing_and_signature(self):
         # Run the real reporting paths with just the two failing commands in the scratch repository.
         suites = "conformance/ProbeKit/check-suites"
+        similarity = "harness/tests/test_thirdparty_similarity.py"
+        write(self.path / similarity, "# SPDX-License-Identifier: Apache-2.0\npass\n")
         (self.path / suites).parent.mkdir()
         shutil.copy2(Path(ROOT, suites), self.path / suites)
         write(self.path / "harness/git-hooks/.keep", "")
@@ -3310,7 +3312,7 @@ print("discarded context")
 print(("x" * 600 + "\n") * 45 + "last line")
 sys.exit(1)
 ''', 0o755)
-        git(self.root, "add", "--", suites, "Makefile", "harness/git-hooks/.keep", "harness/flaky-tests.txt", "tools/build", "tools/conform", *lints)
+        git(self.root, "add", "--", suites, similarity, "Makefile", "harness/git-hooks/.keep", "harness/flaky-tests.txt", "tools/build", "tools/conform", *lints)
         git(self.root, "commit", "-qm", "fail early in both logs")
         self.tip = git(self.root, "rev-parse", "main").strip()
         self.scenario({"implementer": {"write": "Sources/Foundation/demo.txt"}})
