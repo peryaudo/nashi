@@ -227,7 +227,7 @@ final class NumberFormat {
         }
         guard product.isFinite else { return nil }
         switch settings.style {
-        case .currency, .currencyISOCode, .currencyAccounting, .currencyPlural:
+        case .currency, .currencyISOCode, .currencyAccounting, .currencyPlural, .percent:
             return product
         case .decimal:
             // Use fixed point when Decimal can resolve the requested places.

@@ -1062,7 +1062,8 @@ The names below use the abbreviations in the public probe index above.
   and negative infinity are "+big" and "-big" after assigning those
   symbols in percent style. In `combo_string_from_decimal_number_percent_de_DE`,
   a maximum of twelve fraction digits gives "12,345678901234 %" for
-  the decimal input 0.123456789012345.
+  the decimal input 0.123456789012345. This agrees with multiplying in
+  decimal arithmetic before rounding the scaled value to twelve places.
 - With six fraction digits allowed in en_US,
   `decimalNumber_large_fraction_decimal_style` writes
   "12,345,678,901,234,567.123456" for 12345678901234567.123456.
@@ -1361,8 +1362,8 @@ formatted text and a parse of that text.
 - What separates the exact digits in `decimalNumber_large_fraction_decimal_style`
   from the rounded result in `string_from_decimal_number`? Cross the two
   amounts with both maxima (6 and 30) in decimal style. The target uses
-  decimal arithmetic for currencies and for decimal style when the product
-  can resolve the requested fraction places, using
+  decimal arithmetic for currencies and percent, and for decimal style
+  when the product can resolve the requested fraction places, using
   [Decimal.ulp](https://github.com/swiftlang/swift-foundation/blob/5fa10afe2b806f979c8a888e8bdeef0b321bf33c/Sources/FoundationEssentials/Decimal/Decimal+Conformances.swift).
   Otherwise it uses the floating conversion. Try an ISO currency multiplier
   of 0.5 and a product outside Decimal's range, such as 1e100 times 1e100.

@@ -216,6 +216,16 @@ do {
     }
 }
 
+// NumberFormatter.md, combo_string_from_decimal_number_percent_de_DE.
+do {
+    let f = NumberFormatter()
+    f.locale = Locale(identifier: "de_DE")
+    f.numberStyle = .percent
+    f.maximumFractionDigits = 12
+    let amount = NSDecimalNumber(string: "0.123456789012345")
+    check(f.string(from: amount) == "12,345678901234\u{a0}%", "exact decimal percent rounding")
+}
+
 // NumberFormatter.md, Core Foundation scaling and decimal parsing.
 do {
     let f = NumberFormatter()
