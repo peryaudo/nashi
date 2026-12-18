@@ -98,6 +98,23 @@ class UsageCoverage(unittest.TestCase):
         self.assertIn("version 1", self.report_cli(status=3))
         self.assertEqual(output.read_text(), report)
 
+    def test_markdown_report_includes_coregraphics_from_foundation_target_area(self):
+        probe = "Foundation/CGFloat/compile_type_CGFloat"
+        self.put("conformance/probes/" + probe + ".swift", "public probe fixture\n")
+        self.put("conformance/PASSING.txt", probe + "\n")
+        self.put(TARGETS, "Foundation/CGFloat\n")
+        self.put("api-docs/Foundation.json", json.dumps(dict(module="Foundation", symbols=[])))
+        self.put("api-docs/CoreGraphics.json", json.dumps(dict(module="CoreGraphics", symbols=[
+            symbol("CGFloat", "struct", area="CoreGraphics/CGFloat", compileProbe=probe),
+            symbol("CGFloat.native", "property", area="CoreGraphics/CGFloat", compileProbe=probe)])))
+        self.usage({"CGFloat": 90}, {"CGFloat.native": 10})
+        output = self.put("docs/api-coverage.md", "old report\n")
+        self.assertEqual(self.report_cli(), "")
+        report = output.read_text()
+        self.assertIn("| CoreGraphics | 100 | 100 | 100 | 100.0% | 2/2 | 100.0% |\n", report)
+        self.assertIn("| Foundation | 0 | 0 | 0 | N/A | 0/0 | N/A |\n", report)
+        self.assertIn("## CoreGraphics\n", report)
+
     def test_markdown_report_empty_population_and_missing_module(self):
         self.usage({"Foreign": 1})
         output = self.put("docs/api-coverage.md", "old report\n")

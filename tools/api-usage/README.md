@@ -149,7 +149,8 @@ exits 4. Run the CLI tests with `python3 -B tools/api-usage/Tests/test_coverage.
     tools/api-usage/report tally.json
 
 Writes `docs/api-coverage.md` atomically using the same version 1 tally and cumulative
-coverage rules above. For every module listed in `conformance/TARGET_AREAS.txt`, it
+coverage rules above. For every module in `conformance/TARGET_AREAS.txt` or its
+mapped API inventory areas (such as CoreGraphics for the Foundation/CGFloat probes), it
 reports the implemented share of both the rows and the reference counts in the 95%
 prefix, and every unimplemented row with its count and all causes. A module without
 attributed references has an undefined share (N/A). `--root <tree>` selects another
