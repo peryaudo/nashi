@@ -141,8 +141,22 @@ floating-point results as the hexadecimal text of their bits, since NaN does not
   the 35 functions (as a function reference) and both structures (as a type): the goldens
   `Foundation/TypeIndex/compile_<name>` each record `compiled` = true. They record no value.
 
+## Probe coverage
+
+- Compile probes follow the 52 `api-docs` entries, including the typed function references,
+  constant types, structure initializers, writable fields and three conformances of each structure.
+- Public value probes cover all eight unspecified items. Integer conversions use distinct bytes,
+  high-bit patterns, zero, one, maximum and round trips. Floating conversions record hexadecimal
+  bits for normal values, signed zero, infinity, finite extremes, NaN payloads and round trips;
+  the reverse conversions take both plain and byte-reversed inputs. Structure probes cover
+  initialization, mutation and copying, layout, descriptions and mirror children. The host-order
+  probes record the constant domain and compare the reported order with native bytes.
+- The holdout repeats integer reversal, order conversions and big-order round trips, floating
+  reversal and conversions (including NaN payloads), mutation of copied structures and mirror
+  children with other inputs. Each of those behaviors is observed in the public set.
+
 ## Not probed
 
-- U1 to U8: no golden of this area exists yet. The inputs are those listed in each item.
+- U1 to U8: the probes are written, and their oracle goldens are pending.
 - A big-endian machine. Neither the simulator nor a Nashi target is one, so what the functions do
   there stays with the pages.
