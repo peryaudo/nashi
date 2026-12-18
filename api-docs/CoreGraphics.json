@@ -1833,6 +1833,1472 @@
       "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/setallowsantialiasing(_:)",
       "area": "CoreGraphics/EdgeCoverage",
       "compileProbe": "CoreGraphics/EdgeCoverage/compile_CGContext_setAllowsAntialiasing"
+    },
+    {
+      "name": "CGContext",
+      "kind": "class",
+      "declaration": "class CGContext",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_type_CGContext",
+      "membersTranscribed": false
+    },
+    {
+      "name": "CGContext:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CGContext : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_conformances_CGContext"
+    },
+    {
+      "name": "CGContext:Hashable",
+      "kind": "conformance",
+      "declaration": "extension CGContext : Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_conformances_CGContext"
+    },
+    {
+      "name": "CGContext.init(data:width:height:bitsPerComponent:bytesPerRow:space:bitmapInfo:)",
+      "kind": "init",
+      "declaration": "init?(data: UnsafeMutableRawPointer?, width: Int, height: Int, bitsPerComponent: Int, bytesPerRow: Int, space: CGColorSpace, bitmapInfo: UInt32)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "27.3",
+        "iPadOS": "27.3",
+        "macCatalyst": "27.3",
+        "macOS": "27.3",
+        "tvOS": "27.3",
+        "visionOS": "27.3",
+        "watchOS": "27.3"
+      },
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/init(data:width:height:bitspercomponent:bytesperrow:space:bitmapinfo:)-4fkaf",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_CGContext_init_data_uint32"
+    },
+    {
+      "name": "CGContext.data",
+      "kind": "property",
+      "declaration": "var data: UnsafeMutableRawPointer? { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/data",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_CGContext_data"
+    },
+    {
+      "name": "CGContext.width",
+      "kind": "property",
+      "declaration": "var width: Int { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/width",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_CGContext_width"
+    },
+    {
+      "name": "CGContext.height",
+      "kind": "property",
+      "declaration": "var height: Int { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/height",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_CGContext_height"
+    },
+    {
+      "name": "CGContext.bitsPerComponent",
+      "kind": "property",
+      "declaration": "var bitsPerComponent: Int { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/bitspercomponent",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_CGContext_bitsPerComponent"
+    },
+    {
+      "name": "CGContext.bitsPerPixel",
+      "kind": "property",
+      "declaration": "var bitsPerPixel: Int { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/bitsperpixel",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_CGContext_bitsPerPixel"
+    },
+    {
+      "name": "CGContext.bytesPerRow",
+      "kind": "property",
+      "declaration": "var bytesPerRow: Int { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/bytesperrow",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_CGContext_bytesPerRow"
+    },
+    {
+      "name": "CGContext.colorSpace",
+      "kind": "property",
+      "declaration": "var colorSpace: CGColorSpace? { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/colorspace",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_CGContext_colorSpace"
+    },
+    {
+      "name": "CGContext.bitmapInfo",
+      "kind": "property",
+      "declaration": "var bitmapInfo: CGBitmapInfo { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/bitmapinfo",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_CGContext_bitmapInfo"
+    },
+    {
+      "name": "CGContext.alphaInfo",
+      "kind": "property",
+      "declaration": "var alphaInfo: CGImageAlphaInfo { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/alphainfo",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_CGContext_alphaInfo"
+    },
+    {
+      "name": "CGContext.setFillColor(_:)",
+      "kind": "method",
+      "declaration": "func setFillColor(_ color: CGColor)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.3",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/setfillcolor(_:)-8lhn8",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_CGContext_setFillColor_color"
+    },
+    {
+      "name": "CGContext.setFillColor(gray:alpha:)",
+      "kind": "method",
+      "declaration": "func setFillColor(gray: CGFloat, alpha: CGFloat)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/setfillcolor(gray:alpha:)",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_CGContext_setFillColor_gray_alpha"
+    },
+    {
+      "name": "CGContext.setFillColor(red:green:blue:alpha:)",
+      "kind": "method",
+      "declaration": "func setFillColor(red: CGFloat, green: CGFloat, blue: CGFloat, alpha: CGFloat)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/setfillcolor(red:green:blue:alpha:)",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_CGContext_setFillColor_red_green_blue_alpha"
+    },
+    {
+      "name": "CGContext.setAlpha(_:)",
+      "kind": "method",
+      "declaration": "func setAlpha(_ alpha: CGFloat)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/setalpha(_:)",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_CGContext_setAlpha"
+    },
+    {
+      "name": "CGContext.setBlendMode(_:)",
+      "kind": "method",
+      "declaration": "func setBlendMode(_ mode: CGBlendMode)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/setblendmode(_:)",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_CGContext_setBlendMode"
+    },
+    {
+      "name": "CGContext.fill(_:)",
+      "kind": "method",
+      "declaration": "func fill(_ rect: CGRect)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/fill(_:)-7a0rk",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_CGContext_fill_rect"
+    },
+    {
+      "name": "CGContext.fill(_:)",
+      "kind": "method",
+      "declaration": "func fill(_ rects: [CGRect])",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/fill(_:)-6jc4y",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_CGContext_fill_rects"
+    },
+    {
+      "name": "CGContext.clear(_:)",
+      "kind": "method",
+      "declaration": "func clear(_ rect: CGRect)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/clear(_:)",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_CGContext_clear"
+    },
+    {
+      "name": "CGContext.fillEllipse(in:)",
+      "kind": "method",
+      "declaration": "func fillEllipse(in rect: CGRect)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/fillellipse(in:)",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_CGContext_fillEllipse_in"
+    },
+    {
+      "name": "CGContext.saveGState()",
+      "kind": "method",
+      "declaration": "func saveGState()",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/savegstate()",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_CGContext_saveGState"
+    },
+    {
+      "name": "CGContext.restoreGState()",
+      "kind": "method",
+      "declaration": "func restoreGState()",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/restoregstate()",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_CGContext_restoreGState"
+    },
+    {
+      "name": "CGContext.ctm",
+      "kind": "property",
+      "declaration": "var ctm: CGAffineTransform { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/ctm",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_CGContext_ctm"
+    },
+    {
+      "name": "CGContext.translateBy(x:y:)",
+      "kind": "method",
+      "declaration": "func translateBy(x tx: CGFloat, y ty: CGFloat)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/translateby(x:y:)",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_CGContext_translateBy_x_y"
+    },
+    {
+      "name": "CGContext.scaleBy(x:y:)",
+      "kind": "method",
+      "declaration": "func scaleBy(x sx: CGFloat, y sy: CGFloat)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/scaleby(x:y:)",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_CGContext_scaleBy_x_y"
+    },
+    {
+      "name": "CGContext.rotate(by:)",
+      "kind": "method",
+      "declaration": "func rotate(by angle: CGFloat)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/rotate(by:)",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_CGContext_rotate_by"
+    },
+    {
+      "name": "CGContext.concatenate(_:)",
+      "kind": "method",
+      "declaration": "func concatenate(_ transform: CGAffineTransform)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/concatenate(_:)",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_CGContext_concatenate"
+    },
+    {
+      "name": "CGContext.clip(to:)",
+      "kind": "method",
+      "declaration": "func clip(to rect: CGRect)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/clip(to:)-7cbwq",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_CGContext_clip_to_rect"
+    },
+    {
+      "name": "CGContext.clip(to:)",
+      "kind": "method",
+      "declaration": "func clip(to rects: [CGRect])",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/clip(to:)-2eg0",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_CGContext_clip_to_rects"
+    },
+    {
+      "name": "CGContext.clip(using:)",
+      "kind": "method",
+      "declaration": "func clip(using rule: CGPathFillRule = .winding)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/clip(using:)",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_CGContext_clip_using"
+    },
+    {
+      "name": "CGContext.resetClip()",
+      "kind": "method",
+      "declaration": "func resetClip()",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/resetclip()",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_CGContext_resetClip"
+    },
+    {
+      "name": "CGContext.boundingBoxOfClipPath",
+      "kind": "property",
+      "declaration": "var boundingBoxOfClipPath: CGRect { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.3",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/boundingboxofclippath",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_CGContext_boundingBoxOfClipPath"
+    },
+    {
+      "name": "CGContext.beginPath()",
+      "kind": "method",
+      "declaration": "func beginPath()",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/beginpath()",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_CGContext_beginPath"
+    },
+    {
+      "name": "CGContext.move(to:)",
+      "kind": "method",
+      "declaration": "func move(to point: CGPoint)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/move(to:)",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_CGContext_move_to"
+    },
+    {
+      "name": "CGContext.addLine(to:)",
+      "kind": "method",
+      "declaration": "func addLine(to point: CGPoint)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/addline(to:)",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_CGContext_addLine_to"
+    },
+    {
+      "name": "CGContext.addRect(_:)",
+      "kind": "method",
+      "declaration": "func addRect(_ rect: CGRect)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/addrect(_:)",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_CGContext_addRect"
+    },
+    {
+      "name": "CGContext.addEllipse(in:)",
+      "kind": "method",
+      "declaration": "func addEllipse(in rect: CGRect)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/addellipse(in:)",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_CGContext_addEllipse_in"
+    },
+    {
+      "name": "CGContext.addPath(_:)",
+      "kind": "method",
+      "declaration": "func addPath(_ path: CGPath)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/addpath(_:)",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_CGContext_addPath"
+    },
+    {
+      "name": "CGContext.closePath()",
+      "kind": "method",
+      "declaration": "func closePath()",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/closepath()",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_CGContext_closePath"
+    },
+    {
+      "name": "CGContext.isPathEmpty",
+      "kind": "property",
+      "declaration": "var isPathEmpty: Bool { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/ispathempty",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_CGContext_isPathEmpty"
+    },
+    {
+      "name": "CGContext.fillPath(using:)",
+      "kind": "method",
+      "declaration": "func fillPath(using rule: CGPathFillRule = .winding)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/fillpath(using:)",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_CGContext_fillPath_using"
+    },
+    {
+      "name": "CGPath",
+      "kind": "class",
+      "declaration": "class CGPath",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpath",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_type_CGPath",
+      "membersTranscribed": false
+    },
+    {
+      "name": "CGPath:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CGPath : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpath",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_conformances_CGPath"
+    },
+    {
+      "name": "CGPath:Hashable",
+      "kind": "conformance",
+      "declaration": "extension CGPath : Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpath",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_conformances_CGPath"
+    },
+    {
+      "name": "CGPath.init(rect:transform:)",
+      "kind": "init",
+      "declaration": "init(rect: CGRect, transform: UnsafePointer<CGAffineTransform>?)",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpath/init(rect:transform:)",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_CGPath_init_rect_transform"
+    },
+    {
+      "name": "CGPath.init(ellipseIn:transform:)",
+      "kind": "init",
+      "declaration": "init(ellipseIn rect: CGRect, transform: UnsafePointer<CGAffineTransform>?)",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpath/init(ellipsein:transform:)",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_CGPath_init_ellipseIn_transform"
+    },
+    {
+      "name": "CGPath.init(roundedRect:cornerWidth:cornerHeight:transform:)",
+      "kind": "init",
+      "declaration": "init(roundedRect rect: CGRect, cornerWidth: CGFloat, cornerHeight: CGFloat, transform: UnsafePointer<CGAffineTransform>?)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpath/init(roundedrect:cornerwidth:cornerheight:transform:)",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_CGPath_init_roundedRect_cornerWidth_cornerHeight_transform"
+    },
+    {
+      "name": "CGMutablePath",
+      "kind": "class",
+      "declaration": "class CGMutablePath",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgmutablepath",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_type_CGMutablePath",
+      "membersTranscribed": false
+    },
+    {
+      "name": "CGMutablePath:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CGMutablePath : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgmutablepath",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_conformances_CGMutablePath"
+    },
+    {
+      "name": "CGMutablePath:Hashable",
+      "kind": "conformance",
+      "declaration": "extension CGMutablePath : Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgmutablepath",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_conformances_CGMutablePath"
+    },
+    {
+      "name": "CGMutablePath.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgmutablepath/init()",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_CGMutablePath_init"
+    },
+    {
+      "name": "CGMutablePath.addRoundedRect(in:cornerWidth:cornerHeight:transform:)",
+      "kind": "method",
+      "declaration": "func addRoundedRect(in rect: CGRect, cornerWidth: CGFloat, cornerHeight: CGFloat, transform: CGAffineTransform = .identity)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgmutablepath/addroundedrect(in:cornerwidth:cornerheight:transform:)",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_CGMutablePath_addRoundedRect_in_cornerWidth_cornerHeight_transform"
+    },
+    {
+      "name": "CGMutablePath.addRect(_:transform:)",
+      "kind": "method",
+      "declaration": "func addRect(_ rect: CGRect, transform: CGAffineTransform = .identity)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgmutablepath/addrect(_:transform:)",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_CGMutablePath_addRect_transform"
+    },
+    {
+      "name": "CGMutablePath.addEllipse(in:transform:)",
+      "kind": "method",
+      "declaration": "func addEllipse(in rect: CGRect, transform: CGAffineTransform = .identity)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgmutablepath/addellipse(in:transform:)",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_CGMutablePath_addEllipse_in_transform"
+    },
+    {
+      "name": "CGPathFillRule",
+      "kind": "enum",
+      "declaration": "enum CGPathFillRule",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpathfillrule",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_type_CGPathFillRule"
+    },
+    {
+      "name": "CGPathFillRule:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CGPathFillRule : Equatable",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpathfillrule",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_conformances_CGPathFillRule"
+    },
+    {
+      "name": "CGPathFillRule:Hashable",
+      "kind": "conformance",
+      "declaration": "extension CGPathFillRule : Hashable",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpathfillrule",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_conformances_CGPathFillRule"
+    },
+    {
+      "name": "CGPathFillRule:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension CGPathFillRule : RawRepresentable",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpathfillrule",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_conformances_CGPathFillRule"
+    },
+    {
+      "name": "CGPathFillRule.winding",
+      "kind": "case",
+      "declaration": "case winding",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpathfillrule/winding",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_CGPathFillRule_winding"
+    },
+    {
+      "name": "CGPathFillRule.evenOdd",
+      "kind": "case",
+      "declaration": "case evenOdd",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpathfillrule/evenodd",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_CGPathFillRule_evenOdd"
+    },
+    {
+      "name": "CGBlendMode",
+      "kind": "enum",
+      "declaration": "enum CGBlendMode",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgblendmode",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_type_CGBlendMode",
+      "membersTranscribed": false
+    },
+    {
+      "name": "CGBlendMode:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension CGBlendMode : BitwiseCopyable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgblendmode",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_conformances_CGBlendMode"
+    },
+    {
+      "name": "CGBlendMode:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CGBlendMode : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgblendmode",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_conformances_CGBlendMode"
+    },
+    {
+      "name": "CGBlendMode:Hashable",
+      "kind": "conformance",
+      "declaration": "extension CGBlendMode : Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgblendmode",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_conformances_CGBlendMode"
+    },
+    {
+      "name": "CGBlendMode:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension CGBlendMode : RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgblendmode",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_conformances_CGBlendMode"
+    },
+    {
+      "name": "CGBlendMode:Sendable",
+      "kind": "conformance",
+      "declaration": "extension CGBlendMode : Sendable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgblendmode",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_conformances_CGBlendMode"
+    },
+    {
+      "name": "CGBlendMode.normal",
+      "kind": "case",
+      "declaration": "case normal",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgblendmode/normal",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_CGBlendMode_normal"
+    },
+    {
+      "name": "CGBlendMode.copy",
+      "kind": "case",
+      "declaration": "case copy",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgblendmode/copy",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_CGBlendMode_copy"
+    },
+    {
+      "name": "CGImageAlphaInfo",
+      "kind": "enum",
+      "declaration": "enum CGImageAlphaInfo",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgimagealphainfo",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_type_CGImageAlphaInfo",
+      "membersTranscribed": false
+    },
+    {
+      "name": "CGImageAlphaInfo:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension CGImageAlphaInfo : BitwiseCopyable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgimagealphainfo",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_conformances_CGImageAlphaInfo"
+    },
+    {
+      "name": "CGImageAlphaInfo:CaseIterable",
+      "kind": "conformance",
+      "declaration": "extension CGImageAlphaInfo : CaseIterable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgimagealphainfo",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_conforms_CGImageAlphaInfo_CaseIterable"
+    },
+    {
+      "name": "CGImageAlphaInfo:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension CGImageAlphaInfo : CustomDebugStringConvertible",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgimagealphainfo",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_conforms_CGImageAlphaInfo_CustomDebugStringConvertible"
+    },
+    {
+      "name": "CGImageAlphaInfo:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CGImageAlphaInfo : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgimagealphainfo",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_conformances_CGImageAlphaInfo"
+    },
+    {
+      "name": "CGImageAlphaInfo:Hashable",
+      "kind": "conformance",
+      "declaration": "extension CGImageAlphaInfo : Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgimagealphainfo",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_conformances_CGImageAlphaInfo"
+    },
+    {
+      "name": "CGImageAlphaInfo:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension CGImageAlphaInfo : RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgimagealphainfo",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_conformances_CGImageAlphaInfo"
+    },
+    {
+      "name": "CGImageAlphaInfo:Sendable",
+      "kind": "conformance",
+      "declaration": "extension CGImageAlphaInfo : Sendable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgimagealphainfo",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_conformances_CGImageAlphaInfo"
+    },
+    {
+      "name": "CGImageAlphaInfo.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: UInt32)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgimagealphainfo/init(rawvalue:)",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_CGImageAlphaInfo_init_rawValue"
+    },
+    {
+      "name": "CGImageAlphaInfo.premultipliedLast",
+      "kind": "case",
+      "declaration": "case premultipliedLast",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgimagealphainfo/premultipliedlast",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_CGImageAlphaInfo_premultipliedLast"
+    },
+    {
+      "name": "CGImageAlphaInfo.premultipliedFirst",
+      "kind": "case",
+      "declaration": "case premultipliedFirst",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgimagealphainfo/premultipliedfirst",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_CGImageAlphaInfo_premultipliedFirst"
+    },
+    {
+      "name": "CGImageAlphaInfo.noneSkipLast",
+      "kind": "case",
+      "declaration": "case noneSkipLast",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgimagealphainfo/noneskiplast",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_CGImageAlphaInfo_noneSkipLast"
+    },
+    {
+      "name": "CGImageAlphaInfo.last",
+      "kind": "case",
+      "declaration": "case last",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgimagealphainfo/last",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_CGImageAlphaInfo_last"
+    },
+    {
+      "name": "CGImageAlphaInfo.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: UInt32 { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_CGImageAlphaInfo_rawValue"
+    },
+    {
+      "name": "CGBitmapInfo",
+      "kind": "struct",
+      "declaration": "struct CGBitmapInfo",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgbitmapinfo",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_type_CGBitmapInfo",
+      "membersTranscribed": false
+    },
+    {
+      "name": "CGBitmapInfo:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension CGBitmapInfo : BitwiseCopyable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgbitmapinfo",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_conformances_CGBitmapInfo"
+    },
+    {
+      "name": "CGBitmapInfo:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension CGBitmapInfo : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgbitmapinfo",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_conforms_CGBitmapInfo_CustomDebugStringConvertible"
+    },
+    {
+      "name": "CGBitmapInfo:CustomReflectable",
+      "kind": "conformance",
+      "declaration": "extension CGBitmapInfo : CustomReflectable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgbitmapinfo",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_conforms_CGBitmapInfo_CustomReflectable"
+    },
+    {
+      "name": "CGBitmapInfo:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CGBitmapInfo : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgbitmapinfo",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_conformances_CGBitmapInfo"
+    },
+    {
+      "name": "CGBitmapInfo:ExpressibleByArrayLiteral",
+      "kind": "conformance",
+      "declaration": "extension CGBitmapInfo : ExpressibleByArrayLiteral",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgbitmapinfo",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_conformances_CGBitmapInfo"
+    },
+    {
+      "name": "CGBitmapInfo:OptionSet",
+      "kind": "conformance",
+      "declaration": "extension CGBitmapInfo : OptionSet",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgbitmapinfo",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_conformances_CGBitmapInfo"
+    },
+    {
+      "name": "CGBitmapInfo:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension CGBitmapInfo : RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgbitmapinfo",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_conformances_CGBitmapInfo"
+    },
+    {
+      "name": "CGBitmapInfo:Sendable",
+      "kind": "conformance",
+      "declaration": "extension CGBitmapInfo : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgbitmapinfo",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_conformances_CGBitmapInfo"
+    },
+    {
+      "name": "CGBitmapInfo:SetAlgebra",
+      "kind": "conformance",
+      "declaration": "extension CGBitmapInfo : SetAlgebra",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgbitmapinfo",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_conformances_CGBitmapInfo"
+    },
+    {
+      "name": "CGBitmapInfo.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: UInt32)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgbitmapinfo/init(rawvalue:)",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_CGBitmapInfo_init_rawValue"
+    },
+    {
+      "name": "CGBitmapInfo.byteOrder32Big",
+      "kind": "property",
+      "declaration": "static var byteOrder32Big: CGBitmapInfo { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "27.3",
+        "iPadOS": "27.3",
+        "macCatalyst": "27.3",
+        "macOS": "27.3",
+        "tvOS": "27.3",
+        "visionOS": "27.3",
+        "watchOS": "27.3"
+      },
+      "url": "https://developer.apple.com/documentation/coregraphics/cgbitmapinfo/byteorder32big",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_CGBitmapInfo_byteOrder32Big"
+    },
+    {
+      "name": "CGBitmapInfo.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: UInt32 { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_CGBitmapInfo_rawValue"
     }
   ]
 }

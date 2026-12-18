@@ -819,3 +819,7 @@ Left open under PROMPT.md §4.4 (a process item is queued only when a judge is w
     No supported condition for making the accumulator permanently invalid was found.
     The fix item's public judge reported 336/360 PASS (24 FAIL) and 10/10 regression
     cases PASS, with the 24 persistent-zero failures named above.
+
+## CoreGraphics/BitmapContext
+
+- 2026-12-18 (spec): `CGContext.init(data:width:height:bitsPerComponent:bytesPerRow:space:bitmapInfo:)` with a `CGBitmapInfo` (https://developer.apple.com/documentation/coregraphics/cgcontext/init(data:width:height:bitspercomponent:bytesperrow:space:bitmapinfo:)-10b3i) has no entry: it replaces the `UInt32` form, deprecated from iOS 27.3, and the pinned Xcode 26.3 is not expected to declare it, so no compile probe of it could get a golden. Whether it is absent there has not been tried.
