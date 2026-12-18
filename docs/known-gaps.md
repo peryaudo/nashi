@@ -498,8 +498,8 @@ Public probes whose golden the toolchain's Foundation does not match on Linux (F
   `bytes(for:delegate:)`, `bytes(from:delegate:)` and `URLSession.AsyncBytes`; stream and
   WebSocket tasks with their factories, delegates and `ResponseDisposition.becomeStream`'s
   `dataTask:didBecome:` stream overload; `URLSessionTaskMetrics` and
-  `urlSession(_:task:didFinishCollecting:)`; `URLSessionTask.progress` and `ProgressReporting`
-  (no `Progress` yet); `URLSessionConfiguration.urlCredentialStorage` (no
+  `urlSession(_:task:didFinishCollecting:)`; `URLSessionTask.progress` and its `ProgressReporting`
+  conformance (see "Foundation/Progress" below); `URLSessionConfiguration.urlCredentialStorage` (no
   `URLCredentialStorage` yet); the TLS-version, multipath and `proxyConfigurations` properties;
   and the deprecated members. `URLCredential` is an empty class, so its members are not
   declared either. The delegate requirements are declared only in their completion-handler form.
@@ -773,3 +773,8 @@ Left open under PROMPT.md §4.4 (a process item is queued only when a judge is w
 
 - 2026-12-18 The store of an entitled app is in memory only: nothing survives a relaunch and nothing is sent to iCloud, so the server, first-download and account changes are never posted. Its behavior follows the documentation and Nashi's own choices, since no oracle run had the entitlement (`docs/spec/Foundation/NSUbiquitousKeyValueStore.md`, "Target model").
 - 2026-12-18 An app's entitlements are read from `<executable>.entitlements` at the top of its bundle, because a Nashi app has no code signature. No build step copies a target's `.entitlements` file there yet, so an app has to carry it as a resource.
+
+## Foundation/Progress
+
+- 2026-12-18 (spec): `OperationQueue.progress` (https://developer.apple.com/documentation/foundation/operationqueue/progress), `URLSessionTask.progress` (https://developer.apple.com/documentation/foundation/urlsessiontask/progress) and the conformances of `OperationQueue`, the `URLSession` tasks and `NSBundleResourceRequest` to `ProgressReporting` are not declared; they are members of those classes, and `Progress` itself no longer blocks them.
+- 2026-12-18 (spec): `Progress.addChild(_:withPendingUnitCount:)` with a `ProgressReporter` and `Progress.subprogress(assigningCount:)` (both iOS 27.0, above the oracle's iOS version) have no entry and no declaration; they name `ProgressReporter` and `Subprogress`, which no area declares.

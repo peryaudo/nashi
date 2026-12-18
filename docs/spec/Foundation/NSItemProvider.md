@@ -118,10 +118,8 @@ Notes on the shapes:
 - `NSExtensionItem` restates `init()` (the inherited initializer of `NSObject`, no page of its own)
   because declaring `init(coder:)` would otherwise hide it. `NSItemProvider` and `NSExtensionItem`
   declare `copy(with:)` and `NSExtensionItem` the `NSSecureCoding` members for the conformances.
-- The load and registration methods return or take `Progress`, which Nashi did not declare.
-  `Sources/Foundation/ItemProvider/Progress.swift` declares the class `Progress` (Objective-C name
-  `NSProgress`) without members; its entry stays in `Foundation/TypeIndex` and its members belong to
-  a later area. Probes of this area must not read members of the returned `Progress`.
+- The load and registration methods return or take `Progress`, the class of the area
+  `Foundation/Progress` (`docs/spec/Foundation/Progress.md`). Probes of this area must not read members of the returned `Progress`.
 
 ### Not in this area
 

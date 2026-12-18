@@ -1,0 +1,346 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+# Foundation/Progress
+
+This memo covers the class `Progress`, its string types `ProgressKind`, `ProgressUserInfoKey` and
+`Progress.FileOperationKind`, and the protocol `ProgressReporting`: unit counts and the fraction,
+the tree of parents and children, the current progress of a thread, cancelling, pausing and
+resuming, the user info dictionary, the localized descriptions, and key-value observing.
+
+Everything under "Documented behavior" is my own summary of the cited source. Nothing is quoted.
+"Unspecified: confirm with a probe" marks what the sources leave open; each such item names the
+inputs that tell the possible answers apart (R59). When the oracle disagrees with a documented
+statement, the oracle decides (PROMPT.md §3). The oracle has not run for this area yet.
+
+## Sources
+
+Fetched 2026-12-18, one documentation page at a time, more than one second apart, as the page data
+the site renders (`https://developer.apple.com/tutorials/data/documentation/<path>.json` for the
+page `https://developer.apple.com/documentation/<path>`). `api-docs/Foundation.json` gives each
+symbol's exact URL under `url`.
+
+| Tag | Source |
+|---|---|
+| [P] | https://developer.apple.com/documentation/foundation/progress (overview, topic lists, conformances) |
+| [P.x] | the page of the member `x` under the same path, for example https://developer.apple.com/documentation/foundation/progress/fractioncompleted |
+| [PR] | https://developer.apple.com/documentation/foundation/progressreporting and its page `progress` |
+| [K] | https://developer.apple.com/documentation/foundation/progresskind and its member pages |
+| [U] | https://developer.apple.com/documentation/foundation/progressuserinfokey and its member pages |
+| [F] | https://developer.apple.com/documentation/foundation/progress/fileoperationkind-swift.struct and its member pages |
+| [RN] | the section on `NSProgress` of the archived Foundation release notes of OS X 10.9: https://developer.apple.com/library/archive/releasenotes/Foundation/RN-Foundation-older-but-post-10.8/index.html |
+| [Ov] | Apple's Swift overlay of Foundation as last published: https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/Foundation/Progress.swift |
+| [CL] | swift-corelibs-foundation, tag `swift-6.4.3-RELEASE`: `Sources/Foundation/Progress.swift` and `Sources/Foundation/ProgressFraction.swift` (https://github.com/swiftlang/swift-corelibs-foundation) |
+| [CLT] | the same repository, tag `swift-6.2-RELEASE`: `Tests/Foundation/TestProgress.swift` |
+
+[CL] is Apple's code for Linux, not the code of iOS. It is cited as the likely answer to points
+the pages leave open, and each such point is also listed as Unspecified. It has no key-value
+observing and answers an empty string for both descriptions, so it says nothing about either.
+
+## Scope
+
+### The declarations
+
+96 entries of `api-docs/Foundation.json` have `"area": "Foundation/Progress"`. `Progress` and
+`ProgressReporting` moved here from `Foundation/TypeIndex` (their compile probes stay the
+TypeIndex ones); the others are new.
+
+- 8 entries have no iOS version on their page (macOS only), so they are recorded with a null
+  `iOS`, are not declared and need no probe: `publish()`, `unpublish()`,
+  `addSubscriber(forFileURL:withPublishingHandler:)`, `removeSubscriber(_:)`, `isOld`,
+  `ProgressUserInfoKey.fileAnimationImageKey`, `fileAnimationImageOriginalRectKey` and
+  `fileIconKey`. The two aliases `PublishingHandler` and `UnpublishingHandler` do name iOS and are
+  declared.
+- `Progress.init()` has no page of its own: it is `NSObject`'s initializer, inherited. It is an
+  entry because a Swift class with a designated initializer of its own must restate it.
+- `rawValue` of the three string types is on no page under them; the entries record the
+  requirement of `RawRepresentable` with the type that `init(rawValue: String)` gives.
+
+### What Nashi declares
+
+- `Sources/Foundation/Progress/Progress.swift`: the class (Objective-C name `NSProgress`), the
+  protocol (`NSProgressReporting`), and the constants. The class was declared without members in
+  `Sources/Foundation/ItemProvider/`, which `NSItemProvider` uses; the declaration moved here.
+- `Sources/Foundation/Progress/include/Foundation/NSProgress.h`: the string types as
+  `swift_newtype(struct)` of `NSString *`, which gives `init(_:)`, `init(rawValue:)`, `rawValue`
+  and the conformances. `Progress.FileOperationKind` is an alias in the class of a private
+  spelling, as `Operation.QueuePriority` is (`docs/spec/Foundation/Threading.md`).
+- Selectors, from the Objective-C side of the pages: `initWithParent:userInfo:`,
+  `discreteProgressWithTotalUnitCount:`, `currentProgress`, `becomeCurrentWithPendingUnitCount:`,
+  `resignCurrent`, `addChild:withPendingUnitCount:`, `setUserInfoObject:forKey:`, `cancel`,
+  `pause`, `resume`. The initializers `init(totalUnitCount:)` and
+  `init(totalUnitCount:parent:pendingUnitCount:)` are class methods there
+  (`progressWithTotalUnitCount:`, `progressWithTotalUnitCount:parent:pendingUnitCount:`), which a
+  Swift initializer cannot carry.
+- The Boolean properties have Objective-C property names without `is`: `cancellable`, `pausable`,
+  `cancelled`, `paused`, `indeterminate`, `finished`, with getters `isCancellable` and so on.
+  Those names are the keys of key-value observing and of Swift key paths.
+- `estimatedTimeRemaining`, `throughput`, `fileTotalCount` and `fileCompletedCount` are optional
+  numbers in Swift and nullable `NSNumber` properties in Objective-C ([P.x], both languages).
+  [Ov] implements the Swift form over the Objective-C one, so the Swift members have no selector.
+  The Objective-C properties are not declared as separate public members: in Swift they have no
+  page. Whether key-value coding reaches them is Q27.
+- The constants are read-only static computed properties for now; their pages show `static let`.
+
+### Not in this area
+
+- `addChild(_:withPendingUnitCount:)` with a `ProgressReporter` and `subprogress(assigningCount:)`
+  ([P]) are iOS 27.0 members that name `ProgressReporter` and `Subprogress`, which no area
+  declares and the oracle's SDK does not have. They belong to the item that brings
+  `ProgressManager`; recorded in `docs/known-gaps.md`.
+- `OperationQueue.progress`, `URLSessionTask.progress` and the conformances to
+  `ProgressReporting` that [PR] lists (`OperationQueue`, the `URLSession` tasks,
+  `NSBundleResourceRequest`): members of other classes; recorded in `docs/known-gaps.md`.
+- Progress that other Foundation APIs report when there is a current progress (for example
+  reading a file into `Data`, which [RN] mentions for `NSData`).
+
+## Documented behavior
+
+### Creating
+
+- D1. `init(parent:userInfo:)` is the designated initializer. Its parent must be either the
+  current progress or `nil`; the user info defaults to `nil` [P.init(parent:userInfo:)].
+- D2. `init(totalUnitCount:)` makes a progress with that total; when the thread has a current
+  progress, the new one becomes its child [P.init(totalUnitCount:)] [RN] [CL].
+- D3. `discreteProgress(totalUnitCount:)` makes a progress with no parent whatever the current
+  progress is; the caller may add it to a tree later with `addChild` [P.discreteProgress].
+- D4. `init(totalUnitCount:parent:pendingUnitCount:)` makes a progress with that total and adds it
+  to the given parent for that share of the parent's units
+  [P.init(totalUnitCount:parent:pendingUnitCount:)]. The parent need not be current [CL].
+- D5. A progress may be created on one thread and updated on another [P.init(totalUnitCount:)].
+
+### Counts and the fraction
+
+- D6. `totalUnitCount` and `completedUnitCount` are settable 64-bit counts. Their unit is the
+  caller's, except for the kind `.file`, where it is bytes [P.totalUnitCount]. `completedUnitCount`
+  starts at 0 [P].
+- D7. `isIndeterminate` is true when either count is negative or both are zero; then
+  `fractionCompleted` is 0.0 and `isFinished` is false [P.isIndeterminate]. The page of
+  `fractionCompleted` says of two zero counts that `isIndeterminate` is false, against the worked
+  example on the page of `isIndeterminate`; [CLT] agrees with the example. Q1 settles it.
+- D8. Without children, `fractionCompleted` is in general completed divided by total
+  [P.fractionCompleted]. With children it adds the partial work of unfinished children to the
+  receiver's own completed units [P.fractionCompleted].
+- D9. `isFinished` is true once the completed count is at least the total [P.isFinished], subject
+  to D7. [CL] gives, for a completed count above 0 and a total of 0, finished, determinate, and a
+  fraction of 1.0.
+
+### The tree
+
+- D10. A progress has at most one parent and any number of children [RN]. A child is given a
+  portion of its parent's units, the pending unit count [P].
+- D11. The parent's `completedUnitCount` grows by the whole portion when the child finishes, and
+  not before; the parent's `fractionCompleted` follows the child continuously [P]. The effective
+  addition of an unfinished child is its own fraction times portion over the parent's total [CLT].
+- D12. `addChild(_:withPendingUnitCount:)` adds a child explicitly [P.addChild]. In [CLT] a child
+  that has begun or finished before it is added counts at once.
+- D13. `becomeCurrent(withPendingUnitCount:)` makes the receiver the current progress of the
+  calling thread with a portion for the child made next; `resignCurrent()` restores what was
+  current before, so the calls nest [P.becomeCurrent] [P.resignCurrent]. `current()` answers the
+  calling thread's current progress or `nil` [P.current].
+- D14. When no child was made between the two calls, `resignCurrent()` adds the pending units to
+  the receiver's `completedUnitCount` [P] [RN].
+- D15. [P] and [RN] say that several children made in one period share the pending units equally.
+  [CLT] says this held before iOS 9 only, and that since then the first child gets all of them and
+  the others are not attached. Q5 settles it.
+- D16. `performAsCurrent(withPendingUnitCount:using:)` is the pair of calls around a closure whose
+  result it returns [P.performAsCurrent]; [Ov] resigns in a `defer`, so also when the closure
+  throws, and rethrows the error.
+
+### Cancelling, pausing, resuming
+
+- D17. `cancel()` invokes `cancellationHandler` if there is one, makes `isCancelled` true from then
+  on, and cancels the children [P.cancel]. `pause()` does the same with `pausingHandler` and
+  `isPaused` [P.pause]; `resume()` invokes `resumingHandler`, makes `isPaused` false, and resumes
+  the children [P.resume]. The page of `resumingHandler` says that the handler of a child runs when
+  the containing progress is paused, which I read as a slip for resumed (Q15).
+- D18. A child of a cancelled or paused progress reports itself cancelled or paused
+  [P.isCancelled] [P.isPaused].
+- D19. The handlers may be invoked on any queue [P.cancellationHandler]. In [CL] they run
+  asynchronously on a global queue, and a cancellation or pausing handler that is set on a progress
+  already cancelled or paused runs at once in the same way.
+- D20. `isCancellable` is true by default and `isPausable` is false by default
+  [P.isCancellable] [P.isPausable]; [CL] starts both at false, against the pages. Both are
+  settable at any time and only informative: `Progress` itself does nothing with them.
+
+### User info
+
+- D21. `userInfo` is a read-only dictionary that starts as the one given to the initializer and
+  changes through `setUserInfoObject(_:forKey:)`, where `nil` removes the entry
+  [P.userInfo] [P.setUserInfoObject]. It may hold any keys of the program's own [RN].
+- D22. `fileOperationKind`, `fileURL`, `fileTotalCount`, `fileCompletedCount`,
+  `estimatedTimeRemaining` (seconds) and `throughput` (bytes per second) set a value in the user
+  info dictionary [the pages of the six properties], the one of the key of the same name [U].
+- D23. Values of the constants in [CL]: each is its Objective-C name, for example
+  `NSProgressKindFile`, `NSProgressEstimatedTimeRemainingKey`,
+  `NSProgressFileOperationKindDownloading`. [CL] has no `uploading`; the Objective-C side of its
+  page names it `NSProgressFileOperationKindUploading` [F].
+
+### The localized descriptions
+
+- D24. `localizedDescription` and `localizedAdditionalDescription` answer the value the program
+  set, or else text computed from `kind`, the counts and the user info; when nothing can be
+  computed they answer an empty string. The second is the more specific one
+  [P.localizedDescription] [P.localizedAdditionalDescription]. Their Objective-C property is
+  `null_resettable`: the getter is never nil, and setting `nil` brings the default back.
+- D25. Parts the default text is made of, by the examples of the two pages: a percentage of the
+  work completed; for files, a verb for the operation with the number of files or the name of the
+  file; a count out of a total; for files, byte sizes out of byte sizes, the time remaining, the
+  throughput in bytes per second, or the last two alone. The exact text for any input is
+  unspecified.
+- D26. With the kind `.file` the counts are taken for bytes, and the file counts of the user info
+  for the number of files [K]. The keys `estimatedTimeRemainingKey`, `throughputKey`,
+  `fileCompletedCountKey` and `fileTotalCountKey` add to the additional description [U];
+  `fileURLKey` adds to the localized description [U].
+
+### Key-value observing
+
+- D27. The properties of a progress can be observed [P]: the pages say so for the two
+  descriptions, `isCancellable`, `isCancelled`, `isPausable`, `isPaused`, `isIndeterminate`,
+  `isFinished` and `userInfo`, and [P] for the two counts and `fractionCompleted`. Notifications
+  are sent on the thread that changes the property.
+- D28. `setUserInfoObject(_:forKey:)` also notifies of properties whose value may depend on the
+  user info, such as `localizedDescription` [P.setUserInfoObject].
+
+### ProgressReporting
+
+- D29. A class-bound protocol (over `NSObjectProtocol`) with one requirement, the read-only
+  `progress`, which a conforming object sets once and then updates [PR].
+
+## Unspecified: confirm with a probe
+
+Counts and the fraction:
+
+- Q1. `isIndeterminate`, `isFinished` and `fractionCompleted` (exact `Double`) for every pair of
+  completed and total in {-1, 0, 1, 2} and both orders of setting them. Tells apart the two pages
+  of D7 and, for a total of 0 with completed above 0, D9's reading of [CL] from the others.
+- Q2. The exact fraction when completed exceeds the total (3 of 2): above 1.0 or held at 1.0; and
+  for `Int64.max` of `Int64.max`, 1 of 3, and `Int64.max` - 1 of `Int64.max`.
+- Q3. The exact `Double` of a parent's fraction for children whose share does not divide: totals
+  3 and 7 with completed 1 and 2, and totals near `Int64.max`, where [CL] leaves exact fractions
+  for a multiple of 1/131072. Tells rational arithmetic from the sum of `Double`s.
+- Q4. The effect on the parent of changing a child's or its own `totalUnitCount` midway; of a child
+  that becomes indeterminate (completed -1) and returns; of a finished child whose completed count
+  is lowered again (does the parent's `completedUnitCount` fall back?); of a parent whose total is
+  0 or -1 while a child advances; and of setting the parent's `completedUnitCount` by hand with a
+  child attached.
+
+The tree:
+
+- Q5. Two children made in one period with 100 pending units of 100: finish the second alone, then
+  the first, and read the parent's fraction and completed count after each. Equal shares give 0.5
+  then 1.0; first-child-only gives 0.0 then 1.0 (D15).
+- Q6. `current()` before any call, within nested `becomeCurrent` of two objects, after each
+  `resignCurrent()`, and on a second thread while the first has a current progress.
+- Q7. Whether `init()` attaches to the current progress or stands alone as with a `nil` parent, and
+  which total it has (0 or 1); the same total for `init(parent: nil)`.
+- Q8. `addChild` with a child already partly done, already finished, with 0 or a negative pending
+  count, and portions that add up to more than the total.
+- Q9. Whether a parent keeps an unfinished child alive, whether a finished child is released, and
+  whether a released parent leaves the child usable: a `weak` reference read after the last strong
+  one is dropped. When the child is released unfinished, whether the parent counts its portion.
+- Q10. Preconditions, each in a probe of its own: `addChild` of a child that has a parent;
+  `addChild` of the receiver itself or of an ancestor; `init(parent:)` with a progress that is not
+  current; `resignCurrent()` of a progress that is not current, with and without another one
+  current; `becomeCurrent` of the progress already current. [CL] ends the process for the first,
+  third, fourth (none current) and fifth. Record only whether the process ended, beside a bounding
+  probe of the valid form.
+- Q11. `performAsCurrent` with a closure that makes no child, one that makes a child, and one that
+  throws: the result, `current()` within and after, and the completed count after.
+- Q12. Whether `current()`, `becomeCurrent`, `resignCurrent` and `init(parent:userInfo:)` may be
+  named in an `async` function: [CL] marks them `noasync`, no page shows it. A compile probe of
+  each in an `async` function.
+
+Cancelling, pausing, resuming:
+
+- Q13. The thread and time of each handler: whether it has run when `cancel()`, `pause()` or
+  `resume()` returns, and whether it runs on the calling thread. Wait with a bound, never by a
+  fixed delay alone.
+- Q14. Repeated calls: how often the handler runs for two `cancel()` calls, two `pause()` calls,
+  `resume()` without a `pause()`, and `pause()` after `cancel()`; the flags after each.
+- Q15. Children: the handlers that run on a parent's `cancel()`, `pause()` and `resume()`, each
+  recorded by name; whether a grandchild follows; whether a child's `cancel()` leaves the parent
+  alone; whether a child added to a cancelled or paused parent takes the state and runs its
+  handler, implicitly and explicitly; whether a child cancelled on its own stays paused or
+  cancelled after the parent's `resume()`; whether a finished child is still reached.
+- Q16. Handlers set after the state: whether a cancellation or pausing handler set on a cancelled
+  or paused progress runs, and whether a resuming handler set on one not paused does (D19). Whether
+  reading the property back after `cancel()` gives a handler or `nil`.
+- Q17. The defaults of `isCancellable` and `isPausable` (D20), and whether `cancel()` and `pause()`
+  act when they are false.
+
+User info:
+
+- Q18. The raw values of all 12 constants available on iOS (D23), each recorded.
+- Q19. For each of the six properties of D22: the entry its setter writes and its dynamic type,
+  the property after `setUserInfoObject` for its key with a value of the right type, of a wrong
+  type (a string), and `nil`, and the entry after the property is set to `nil`.
+- Q20. Whether `kind` is kept in the user info (compare `userInfo.keys` before and after), and
+  whether a custom `ProgressKind` is kept and what descriptions it gives.
+- Q21. Whether a user info value that can be copied is copied (an `NSMutableString` changed after
+  it was set), and whether the returned dictionary is a snapshot.
+
+The localized descriptions. The text follows no rule a source gives, so the domain must be
+recorded whole (R68) in the simulator's language, with the locale recorded beside it:
+
+- Q22. Kind `nil`: both descriptions for counts 0 of 0, 0 of 10, 1 of 10, 3 of 10, 10 of 10, 1 of 1,
+  -1 of 10, 5 of -1, 1 of 3, 2 of 3, 999 of 1000, 12 of 10, 1234567 of 12345678; the rounding of
+  the percentage at 1 of 200, 1 of 1000 and 995 of 1000; and grouping separators.
+- Q23. Kind `.file`: `localizedDescription` for each operation kind (none, the five, and a custom
+  string) crossed with: no file entries; a `fileURL`; `fileTotalCount` 0, 1, 2 and 10; both a URL
+  and a count; each at unfinished, finished, and indeterminate counts. Whether the file name shows
+  its extension and is percent-decoded.
+- Q24. `localizedAdditionalDescription`: kind `.file` and kind `nil`, each crossed with no entry,
+  `throughput` alone, `estimatedTimeRemaining` alone, both, and file counts (total alone, completed
+  alone, both) at determinate and indeterminate byte counts. Byte sizes at 0, 1, 999, 1000,
+  123000, 789100000 and 103920000000 (against `docs/spec/Foundation/ByteCountFormatter.md`); times
+  at 0, 0.4, 1, 59, 60, 61, 90, 3600, 7200, 86400, 100000 and -1 seconds; throughput at 0, 1, 2000
+  and 3300000.
+- Q25. Setting a description: that it stays when counts change; that `nil` brings the default
+  back; that an empty string is kept; and that setting one leaves the other at its default.
+- Q26. Whether the text follows the bundle's language or the current locale, and whether a child's
+  entries reach the parent's text. Texts in languages other than the
+  one recorded stay under "Not probed".
+
+Key-value observing:
+
+- Q27. For each key (`totalUnitCount`, `completedUnitCount`, `fractionCompleted`, `finished`,
+  `indeterminate`, `cancelled`, `paused`, `cancellable`, `pausable`, `localizedDescription`,
+  `localizedAdditionalDescription`, `userInfo`, `kind`, `fileURL`, `fileOperationKind`,
+  `estimatedTimeRemaining`, `throughput`, `fileTotalCount`, `fileCompletedCount`): the value
+  `value(forKey:)` gives and its type, and the number of notifications with their old and new
+  values for each of these changes: the completed count, the total count, the same value set again,
+  a user info entry, `kind`, `cancel()`, `pause()`, `resume()`. Whether the spelling `isFinished`
+  observes too.
+- Q28. The notifications an observer of the parent gets for `fractionCompleted`,
+  `completedUnitCount` and `localizedDescription` while a child goes from 0 to 10 in steps of 5,
+  and whether they arrive before the child's setter returns.
+- Q29. The order in which one observer registered for several keys is called, with the values read
+  from the object at each call, and `.prior` notifications.
+- Q30. The thread of the notification when the property changes on a background thread (D27), for
+  the object itself and for a parent observed from the main thread.
+- Q31. `observe(_:options:changeHandler:)` with the key paths `\.fractionCompleted`,
+  `\.isFinished`, `\.isCancelled` and `\.completedUnitCount`; and whether the Swift-only optional
+  numbers (`\.throughput`) can be observed by key path. The last may end the process; if so record
+  only that.
+
+Declarations:
+
+- Q32. Compile probes of every entry available on iOS; that `Progress` can be subclassed and its
+  `cancel()` and `completedUnitCount` overridden; and that a class conforms to
+  `ProgressReporting` with a stored `let progress`.
+- Q33. The text of `description` of an unfinished progress, with its address masked: whether it
+  names the fraction and the children.
+
+## Oracle observations that exist already
+
+Goldens of `Foundation/TypeIndex` record four facts about this class. They are stand-ins of that
+area (`docs/spec/Foundation/TypeIndex.md`, "Not probed"), so this area probes the same points
+again: a child with 4 of its parent's 10 units that finishes after the parent resigned leaves the
+parent at a fraction of 0.4 (`compile_ProgressManager`); a total of -1 is indeterminate
+(`compile_Subprogress`); the type prints as `NSProgress` (`compile_Progress_name`); and a finished
+progress has a fraction of 1.0 (`compile_ProgressReporter_previous`).
+
+## Not probed
+
+- Texts of the descriptions in languages other than the simulator's. Inputs that would settle
+  them: Q22 to Q24 with the app's language set to each one.
+- Behavior of the macOS-only members.

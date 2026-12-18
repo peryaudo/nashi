@@ -57590,9 +57590,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/progressreporting",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_ProgressReporting",
-      "membersTranscribed": false
+      "area": "Foundation/Progress",
+      "compileProbe": "Foundation/TypeIndex/compile_ProgressReporting"
     },
     {
       "name": "Progress",
@@ -57609,9 +57608,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/progress",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_Progress",
-      "membersTranscribed": false
+      "area": "Foundation/Progress",
+      "compileProbe": "Foundation/TypeIndex/compile_Progress"
     },
     {
       "name": "NSUserActivity",
@@ -133535,6 +133533,1701 @@
       "url": "https://developer.apple.com/documentation/foundation/nsubiquitouskeyvaluestoreaccountchange",
       "area": "Foundation/NSUbiquitousKeyValueStore",
       "compileProbe": "Foundation/NSUbiquitousKeyValueStore/compile_NSUbiquitousKeyValueStoreAccountChange"
+    },
+    {
+      "name": "ProgressKind",
+      "kind": "struct",
+      "declaration": "struct ProgressKind",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progresskind",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "ProgressUserInfoKey",
+      "kind": "struct",
+      "declaration": "struct ProgressUserInfoKey",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progressuserinfokey",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "Progress.FileOperationKind",
+      "kind": "struct",
+      "declaration": "struct FileOperationKind",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progress/fileoperationkind-swift.struct",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "Progress.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "Progress.init(parent:userInfo:)",
+      "kind": "init",
+      "declaration": "init(parent parentProgressOrNil: Progress?, userInfo userInfoOrNil: [ProgressUserInfoKey : Any]? = nil)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progress/init(parent:userinfo:)",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "Progress.discreteProgress(totalUnitCount:)",
+      "kind": "method",
+      "declaration": "class func discreteProgress(totalUnitCount unitCount: Int64) -> Progress",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progress/discreteprogress(totalunitcount:)",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "Progress.init(totalUnitCount:)",
+      "kind": "init",
+      "declaration": "init(totalUnitCount unitCount: Int64)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progress/init(totalunitcount:)",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "Progress.init(totalUnitCount:parent:pendingUnitCount:)",
+      "kind": "init",
+      "declaration": "init(totalUnitCount unitCount: Int64, parent: Progress, pendingUnitCount portionOfParentTotalUnitCount: Int64)",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progress/init(totalunitcount:parent:pendingunitcount:)",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "Progress.current()",
+      "kind": "method",
+      "declaration": "class func current() -> Progress?",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progress/current()",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "Progress.becomeCurrent(withPendingUnitCount:)",
+      "kind": "method",
+      "declaration": "func becomeCurrent(withPendingUnitCount unitCount: Int64)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progress/becomecurrent(withpendingunitcount:)",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "Progress.addChild(_:withPendingUnitCount:)",
+      "kind": "method",
+      "declaration": "func addChild(_ child: Progress, withPendingUnitCount inUnitCount: Int64)",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progress/addchild(_:withpendingunitcount:)-9yrs3",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "Progress.performAsCurrent(withPendingUnitCount:using:)",
+      "kind": "method",
+      "declaration": "func performAsCurrent<ReturnType>(withPendingUnitCount unitCount: Int64, using work: () throws -> ReturnType) rethrows -> ReturnType",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progress/performascurrent(withpendingunitcount:using:)",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "Progress.resignCurrent()",
+      "kind": "method",
+      "declaration": "func resignCurrent()",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progress/resigncurrent()",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "Progress.totalUnitCount",
+      "kind": "property",
+      "declaration": "var totalUnitCount: Int64 { get set }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progress/totalunitcount",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "Progress.completedUnitCount",
+      "kind": "property",
+      "declaration": "var completedUnitCount: Int64 { get set }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progress/completedunitcount",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "Progress.localizedDescription",
+      "kind": "property",
+      "declaration": "var localizedDescription: String! { get set }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progress/localizeddescription",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "Progress.localizedAdditionalDescription",
+      "kind": "property",
+      "declaration": "var localizedAdditionalDescription: String! { get set }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progress/localizedadditionaldescription",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "Progress.isCancellable",
+      "kind": "property",
+      "declaration": "var isCancellable: Bool { get set }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progress/iscancellable",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "Progress.isCancelled",
+      "kind": "property",
+      "declaration": "var isCancelled: Bool { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progress/iscancelled",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "Progress.cancellationHandler",
+      "kind": "property",
+      "declaration": "var cancellationHandler: (@Sendable () -> Void)? { get set }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progress/cancellationhandler",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "Progress.isPausable",
+      "kind": "property",
+      "declaration": "var isPausable: Bool { get set }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progress/ispausable",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "Progress.isPaused",
+      "kind": "property",
+      "declaration": "var isPaused: Bool { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progress/ispaused",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "Progress.pausingHandler",
+      "kind": "property",
+      "declaration": "var pausingHandler: (@Sendable () -> Void)? { get set }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progress/pausinghandler",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "Progress.isIndeterminate",
+      "kind": "property",
+      "declaration": "var isIndeterminate: Bool { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progress/isindeterminate",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "Progress.fractionCompleted",
+      "kind": "property",
+      "declaration": "var fractionCompleted: Double { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progress/fractioncompleted",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "Progress.isFinished",
+      "kind": "property",
+      "declaration": "var isFinished: Bool { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progress/isfinished",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "Progress.cancel()",
+      "kind": "method",
+      "declaration": "func cancel()",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progress/cancel()",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "Progress.pause()",
+      "kind": "method",
+      "declaration": "func pause()",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progress/pause()",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "Progress.resume()",
+      "kind": "method",
+      "declaration": "func resume()",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progress/resume()",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "Progress.resumingHandler",
+      "kind": "property",
+      "declaration": "var resumingHandler: (@Sendable () -> Void)? { get set }",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progress/resuminghandler",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "Progress.kind",
+      "kind": "property",
+      "declaration": "var kind: ProgressKind? { get set }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progress/kind",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "Progress.estimatedTimeRemaining",
+      "kind": "property",
+      "declaration": "var estimatedTimeRemaining: TimeInterval? { get set }",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "11.0",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progress/estimatedtimeremaining",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "Progress.throughput",
+      "kind": "property",
+      "declaration": "var throughput: Int? { get set }",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "11.0",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progress/throughput",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "Progress.setUserInfoObject(_:forKey:)",
+      "kind": "method",
+      "declaration": "func setUserInfoObject(_ objectOrNil: Any?, forKey key: ProgressUserInfoKey)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progress/setuserinfoobject(_:forkey:)",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "Progress.userInfo",
+      "kind": "property",
+      "declaration": "var userInfo: [ProgressUserInfoKey : Any] { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progress/userinfo",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "Progress.fileOperationKind",
+      "kind": "property",
+      "declaration": "var fileOperationKind: Progress.FileOperationKind? { get set }",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progress/fileoperationkind-swift.property",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "Progress.fileURL",
+      "kind": "property",
+      "declaration": "var fileURL: URL? { get set }",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progress/fileurl",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "Progress.fileTotalCount",
+      "kind": "property",
+      "declaration": "var fileTotalCount: Int? { get set }",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "11.0",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progress/filetotalcount",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "Progress.fileCompletedCount",
+      "kind": "property",
+      "declaration": "var fileCompletedCount: Int? { get set }",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "11.0",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progress/filecompletedcount",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "Progress.publish()",
+      "kind": "method",
+      "declaration": "func publish()",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
+        "macOS": "10.9",
+        "tvOS": null,
+        "visionOS": null,
+        "watchOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progress/publish()",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "Progress.unpublish()",
+      "kind": "method",
+      "declaration": "func unpublish()",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
+        "macOS": "10.9",
+        "tvOS": null,
+        "visionOS": null,
+        "watchOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progress/unpublish()",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "Progress.addSubscriber(forFileURL:withPublishingHandler:)",
+      "kind": "method",
+      "declaration": "class func addSubscriber(forFileURL url: URL, withPublishingHandler publishingHandler: @escaping Progress.PublishingHandler) -> Any",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
+        "macOS": "10.9",
+        "tvOS": null,
+        "visionOS": null,
+        "watchOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progress/addsubscriber(forfileurl:withpublishinghandler:)",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "Progress.removeSubscriber(_:)",
+      "kind": "method",
+      "declaration": "class func removeSubscriber(_ subscriber: Any)",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
+        "macOS": "10.9",
+        "tvOS": null,
+        "visionOS": null,
+        "watchOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progress/removesubscriber(_:)",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "Progress.isOld",
+      "kind": "property",
+      "declaration": "var isOld: Bool { get }",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
+        "macOS": "10.9",
+        "tvOS": null,
+        "visionOS": null,
+        "watchOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progress/isold",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "Progress.PublishingHandler",
+      "kind": "typealias",
+      "declaration": "typealias PublishingHandler = @Sendable (Progress) -> Progress.UnpublishingHandler?",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progress/publishinghandler",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "Progress.UnpublishingHandler",
+      "kind": "typealias",
+      "declaration": "typealias UnpublishingHandler = @Sendable () -> Void",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progress/unpublishinghandler",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "ProgressReporting.progress",
+      "kind": "property",
+      "declaration": "var progress: Progress { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progressreporting/progress",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "ProgressKind.init(_:)",
+      "kind": "init",
+      "declaration": "init(_ rawValue: String)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progresskind/init(_:)",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "ProgressKind.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: String)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progresskind/init(rawvalue:)",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "ProgressKind.file",
+      "kind": "property",
+      "declaration": "static let file: ProgressKind",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progresskind/file",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "ProgressUserInfoKey.init(_:)",
+      "kind": "init",
+      "declaration": "init(_ rawValue: String)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progressuserinfokey/init(_:)",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "ProgressUserInfoKey.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: String)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progressuserinfokey/init(rawvalue:)",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "ProgressUserInfoKey.estimatedTimeRemainingKey",
+      "kind": "property",
+      "declaration": "static let estimatedTimeRemainingKey: ProgressUserInfoKey",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progressuserinfokey/estimatedtimeremainingkey",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "ProgressUserInfoKey.throughputKey",
+      "kind": "property",
+      "declaration": "static let throughputKey: ProgressUserInfoKey",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progressuserinfokey/throughputkey",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "ProgressUserInfoKey.fileAnimationImageKey",
+      "kind": "property",
+      "declaration": "static let fileAnimationImageKey: ProgressUserInfoKey",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
+        "macOS": "10.9",
+        "tvOS": null,
+        "visionOS": null,
+        "watchOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progressuserinfokey/fileanimationimagekey",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "ProgressUserInfoKey.fileAnimationImageOriginalRectKey",
+      "kind": "property",
+      "declaration": "static let fileAnimationImageOriginalRectKey: ProgressUserInfoKey",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
+        "macOS": "10.9",
+        "tvOS": null,
+        "visionOS": null,
+        "watchOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progressuserinfokey/fileanimationimageoriginalrectkey",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "ProgressUserInfoKey.fileCompletedCountKey",
+      "kind": "property",
+      "declaration": "static let fileCompletedCountKey: ProgressUserInfoKey",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progressuserinfokey/filecompletedcountkey",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "ProgressUserInfoKey.fileIconKey",
+      "kind": "property",
+      "declaration": "static let fileIconKey: ProgressUserInfoKey",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
+        "macOS": "10.9",
+        "tvOS": null,
+        "visionOS": null,
+        "watchOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progressuserinfokey/fileiconkey",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "ProgressUserInfoKey.fileOperationKindKey",
+      "kind": "property",
+      "declaration": "static let fileOperationKindKey: ProgressUserInfoKey",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progressuserinfokey/fileoperationkindkey",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "ProgressUserInfoKey.fileTotalCountKey",
+      "kind": "property",
+      "declaration": "static let fileTotalCountKey: ProgressUserInfoKey",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progressuserinfokey/filetotalcountkey",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "ProgressUserInfoKey.fileURLKey",
+      "kind": "property",
+      "declaration": "static let fileURLKey: ProgressUserInfoKey",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progressuserinfokey/fileurlkey",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "Progress.FileOperationKind.init(_:)",
+      "kind": "init",
+      "declaration": "init(_ rawValue: String)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progress/fileoperationkind-swift.struct/init(_:)",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "Progress.FileOperationKind.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: String)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progress/fileoperationkind-swift.struct/init(rawvalue:)",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "Progress.FileOperationKind.copying",
+      "kind": "property",
+      "declaration": "static let copying: Progress.FileOperationKind",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progress/fileoperationkind-swift.struct/copying",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "Progress.FileOperationKind.decompressingAfterDownloading",
+      "kind": "property",
+      "declaration": "static let decompressingAfterDownloading: Progress.FileOperationKind",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progress/fileoperationkind-swift.struct/decompressingafterdownloading",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "Progress.FileOperationKind.downloading",
+      "kind": "property",
+      "declaration": "static let downloading: Progress.FileOperationKind",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progress/fileoperationkind-swift.struct/downloading",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "Progress.FileOperationKind.uploading",
+      "kind": "property",
+      "declaration": "static let uploading: Progress.FileOperationKind",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progress/fileoperationkind-swift.struct/uploading",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "Progress.FileOperationKind.receiving",
+      "kind": "property",
+      "declaration": "static let receiving: Progress.FileOperationKind",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progress/fileoperationkind-swift.struct/receiving",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "ProgressKind.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: String { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "ProgressUserInfoKey.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: String { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "Progress.FileOperationKind.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: String { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "Progress:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension Progress : CVarArg",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progress",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "Progress:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension Progress : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progress",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "Progress:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension Progress : CustomStringConvertible",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progress",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "Progress:Equatable",
+      "kind": "conformance",
+      "declaration": "extension Progress : Equatable",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progress",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "Progress:Hashable",
+      "kind": "conformance",
+      "declaration": "extension Progress : Hashable",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progress",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "Progress:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension Progress : NSObjectProtocol",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progress",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "Progress:Sendable",
+      "kind": "conformance",
+      "declaration": "extension Progress : Sendable",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progress",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "Progress:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension Progress : SendableMetatype",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progress",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "ProgressKind:Equatable",
+      "kind": "conformance",
+      "declaration": "extension ProgressKind : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progresskind",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "ProgressKind:Hashable",
+      "kind": "conformance",
+      "declaration": "extension ProgressKind : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progresskind",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "ProgressKind:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension ProgressKind : RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progresskind",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "ProgressKind:Sendable",
+      "kind": "conformance",
+      "declaration": "extension ProgressKind : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progresskind",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "ProgressKind:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension ProgressKind : SendableMetatype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progresskind",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "ProgressUserInfoKey:Equatable",
+      "kind": "conformance",
+      "declaration": "extension ProgressUserInfoKey : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progressuserinfokey",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "ProgressUserInfoKey:Hashable",
+      "kind": "conformance",
+      "declaration": "extension ProgressUserInfoKey : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progressuserinfokey",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "ProgressUserInfoKey:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension ProgressUserInfoKey : RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progressuserinfokey",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "ProgressUserInfoKey:Sendable",
+      "kind": "conformance",
+      "declaration": "extension ProgressUserInfoKey : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progressuserinfokey",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "ProgressUserInfoKey:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension ProgressUserInfoKey : SendableMetatype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progressuserinfokey",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "Progress.FileOperationKind:Equatable",
+      "kind": "conformance",
+      "declaration": "extension Progress.FileOperationKind : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progress/fileoperationkind-swift.struct",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "Progress.FileOperationKind:Hashable",
+      "kind": "conformance",
+      "declaration": "extension Progress.FileOperationKind : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progress/fileoperationkind-swift.struct",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "Progress.FileOperationKind:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension Progress.FileOperationKind : RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progress/fileoperationkind-swift.struct",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "Progress.FileOperationKind:Sendable",
+      "kind": "conformance",
+      "declaration": "extension Progress.FileOperationKind : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progress/fileoperationkind-swift.struct",
+      "area": "Foundation/Progress",
+      "compileProbe": null
+    },
+    {
+      "name": "Progress.FileOperationKind:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension Progress.FileOperationKind : SendableMetatype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/progress/fileoperationkind-swift.struct",
+      "area": "Foundation/Progress",
+      "compileProbe": null
     }
   ]
 }
