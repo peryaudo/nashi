@@ -261,14 +261,14 @@ bit-encoding probe sources.
 - U11: `rect_integral_0` through `rect_integral_7` record outward rounding, including
   tiny excess, very large coordinates, and preservation of the two sentinels.
 - U13: `rect_offsetBy_1` through `rect_offsetBy_5` show standardization before translation,
-  preservation of the sentinels, and an infinite translated origin. This differs from
+  preservation of the sentinels for the tested small distances, and an infinite translated origin. This differs from
   the documentation's description of keeping the stored size.
 - U14: `rect_insetBy_1`, `rect_insetBy_2`, `rect_insetBy_4` through
   `rect_insetBy_6` show zero extent surviving, negative resulting extent producing null,
-  source standardization, and the two sentinels surviving.
+  source standardization, and the two sentinels surviving the tested small distances.
 - U15: `rect_union_5` through `rect_union_11` establish that the ordinary empty rectangle
   contributes to the union, null is ignored and the other rectangle returned with its original sizes, and
-  infinite dominates.
+  infinite is returned in the tested unions.
 - U16: `rect_intersection_1`, `rect_intersection_2`, `rect_intersection_4`,
   `rect_intersection_12` establish zero-width and corner intersections, ordinary empty
   rectangles inside, and computation by subtracting edges.
@@ -333,8 +333,8 @@ bit-encoding probe sources.
   the inset axis. The other axis follows the ordinary inset calculation. The four
   `rect_insetBy_*infinity*` probes record canonical null for positive infinity and
   negative-infinite origin with positive-infinite extent for negative infinity.
-- U15: the `rect_union_infinite_*` and `rect_union_nan_infinite` probes confirm
-  that infinite dominates even a NaN-width operand. `rect_union_nan_receiver` and
+- U15: the original `rect_union_infinite_*` and `rect_union_nan_infinite` probes return
+  infinite with arguments within its numerical bounds or with a NaN width. `rect_union_nan_receiver` and
   `rect_union_nan_pair` show that a numeric far edge wins over a NaN far edge,
   while two NaN far edges produce a NaN width.
 - U16: `rect_intersection_infinite_nan` and `rect_intersection_nan_infinite`
@@ -395,3 +395,18 @@ bit-encoding probe sources.
   maximum edge the slice x is NaN and the remainder retains its original x.
 - Holdout coverage also samples point containment and maximum-x division with
   alternate NaN-width receiver inputs.
+
+### Infinite receiver arithmetic observations awaiting oracle answers
+
+- U15: `rect_union_infinite_outside_bounds` and `rect_union_outside_bounds_infinite`
+  record both operand orders with the same finite rectangle beyond the sentinel's
+  bounds used in the earlier intersection and predicate probes. Returning the
+  sentinel and computing the numerical union give distinct width bits here.
+- U13 and U14: `rect_offsetBy_infinite_*` and `rect_insetBy_infinite_*` use positive
+  and negative distances of magnitude 1e307 on the x axis, both signs of infinity,
+  and NaN. The inset also tests 1e308, beyond half the sentinel width. These inputs
+  distinguish unchanged sentinel components from translated origins, modified
+  extents, null, or non-finite results. Earlier small distances are lost in rounding
+  at the sentinel's magnitude and cannot settle this distinction.
+- Holdout coverage includes alternate outside-bound union inputs and large-distance
+  inset and offset inputs on the y axis.
