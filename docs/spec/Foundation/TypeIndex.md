@@ -754,47 +754,50 @@ For the positive totals and nonnegative completed counts observed so far, the fr
 consistent with division of completed work by the total, including child work weighted by its
 pending units. The member references describe thread-local current progress and the next child.
 
-### Unspecified count and current-scope behavior
+### Count and current-scope behavior
 
-These public probes await oracle answers. Each records the total and completed counts, fraction,
-and indeterminate flag of the object whose behavior is in question. The child and nesting probes
-also record the relevant children's state. This distinguishes retained counts from their effect
-on fractions and flags; the sign combinations sample the rule-generated `Int64` count domain
-with bounded values.
+The following public oracle goldens record the total and completed counts, fraction, and
+indeterminate flag. In all the count-only probes the total and completed count are retained.
 
-- `compile_Progress_zeroTotalZeroCompleted`, `compile_Progress_zeroTotalPositiveCompleted`, and
-  `compile_Progress_zeroTotalNegativeCompleted`: total 0 and completed count 0, 2, and -2.
-  Determine whether the fraction is always zero, depends on the completed count, or is nonfinite,
-  and whether the indeterminate flag depends on the completed count.
+- `compile_Progress_zeroTotalZeroCompleted`: total 0, completed 0, fraction 0, indeterminate true.
+- `compile_Progress_zeroTotalPositiveCompleted`: total 0, completed 2, fraction 1, indeterminate false.
+- `compile_Progress_zeroTotalNegativeCompleted`: total 0, completed -2, fraction 0, indeterminate true.
 - `compile_Progress_negativeTotalZeroCompleted`, `compile_Progress_negativeTotalPositiveCompleted`,
-  and `compile_Progress_negativeTotalNegativeCompleted`: total -1 and completed count 0, 2,
-  and -2. Determine whether an unknown total retains the completed count and whether its
-  fraction or indeterminate flag depends on that count.
-- `compile_Progress_negativeCompleted`: total 10 and completed count -2. Determine whether the
-  original count is retained and whether the fraction is negative, zero or indeterminate.
-- `compile_Progress_completedAboveTotal`: total 10 and completed count 14. Determine whether
-  the completed count is retained, whether fraction is clamped to 1 or reports a ratio above 1,
-  and whether the progress stays determinate.
-- `compile_Progress_currentScopeWithoutChild`: parent total 10, completed 1, pending 4, with
-  a matched current scope that creates no child. Determine whether resigning adds pending work
-  or leaves the parent as it was.
-- `compile_Progress_completedChildCounts`: parent total 10, completed 1, pending 4, child total 2,
-  completed 2. Determine whether the finished child increments the parent's completed count,
-  contributes only to fraction, or has another effect.
-- `compile_Progress_twoChildrenOneScope`: parent total 10, pending 4, two children of total 2
-  and 5 in one scope. Record the parent after the first child finishes and again after the
-  second finishes, distinguishing consumption by the first child from sharing or reassignment.
-- `compile_Progress_nestedCurrentScopes`: independent outer and inner progress objects of totals
-  20 and 10, with pending amounts 8 and 3. Create a child in the inner scope and another after
-  resigning the inner scope, then resign the outer scope. Complete both children and observe
-  which parent receives each pending portion, distinguishing restoration from loss of the outer
-  current scope.
+  and `compile_Progress_negativeTotalNegativeCompleted`: total -1, completed 0, 2, and -2,
+  respectively. In each case fraction 0 and indeterminate true.
+- `compile_Progress_negativeCompleted`: total 10, completed -2, fraction 0, indeterminate true.
+- `compile_Progress_completedAboveTotal`: total 10, completed 14, fraction 1.4, indeterminate false.
+- `compile_Progress_currentScopeWithoutChild`: parent total 10, completed 1, pending 4, no child.
+  Resigning yields completed 5, fraction 0.5, indeterminate false.
+- `compile_Progress_completedChildCounts`: parent total 10, completed 1, pending 4, child total 2.
+  Completing the child yields parent completed 5, fraction 0.5, and child completed 2,
+  fraction 1. Both remain determinate.
+- `compile_Progress_twoChildrenOneScope`: parent total 10, pending 4, children with totals 2 and 5.
+  The parent has completed 4 and fraction 0.4 after the first finishes and after the second
+  finishes. Both children finish with fraction 1 and all objects are determinate.
+- `compile_Progress_nestedCurrentScopes`: outer total 20, pending 8, inner total 10, pending 3.
+  Creating an inner child of total 2, resigning the inner scope, then creating an outer child
+  of total 4 and resigning the outer scope gives final outer completed 8 and fraction 0.4,
+  inner completed 3 and fraction 0.3, and both children completed with fraction 1. All are determinate.
 
-All current scopes are balanced before the probes return. An unmatched or wrong-receiver
-`resignCurrent()` has no safe observation here and stays a trap. Cancellation and other members
-remain for the full Progress area. The protected set also samples count boundaries and a current
-scope without a child. Oracle answers to these new probes will settle the finite cases above;
-the memo cannot yet assign numeric results or general rules to them.
+The count-only observations agree with Apple's official OSS
+[ProgressFraction.swift](https://github.com/swiftlang/swift-corelibs-foundation/blob/main/Sources/Foundation/ProgressFraction.swift):
+negative totals or completed counts, and two zero counts, are indeterminate. An indeterminate
+fraction is zero; zero total with a positive completed count has fraction one. Positive totals
+and nonnegative completed counts yield the ratio, including ratios greater than one.
+Apple's official OSS [Progress.swift](https://github.com/swiftlang/swift-corelibs-foundation/blob/main/Sources/Foundation/Progress.swift)
+(`resignCurrent`, `_updateChild`) credits unconsumed pending units when a scope ends and transfers
+finished children's pending units to the parent's completed count, removing the child relation.
+The corresponding public goldens above establish the credit and the one-child-per-scope rule.
+The implementation removes the finished relation so later changes of that child do not change
+its former parent's fraction, as in the cited OSS; this subsequent mutation is unprobed.
+
+Not probed: completing a child, then reducing its completed count or increasing its total;
+record both its former parent's completed count and fraction after each mutation. Negative
+pending units, addition overflowing the Int64 count domain, and the precision of weighted
+fraction comparisons immediately below one at the Int64 limits remain for the full Progress
+area. All observed current scopes are balanced. An unmatched or wrong-receiver `resignCurrent()`
+remains a trap. Cancellation and other members belong to the full Progress area.
 
 The original name-lookup probes establish only the presence of
 the three obsolete runtime entries; the target exports their runtime names with trapping unimplemented entry points. The
