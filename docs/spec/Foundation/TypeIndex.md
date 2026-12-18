@@ -789,13 +789,16 @@ Apple's official OSS [Progress.swift](https://github.com/swiftlang/swift-corelib
 (`resignCurrent`, `_updateChild`) credits unconsumed pending units when a scope ends and transfers
 finished children's pending units to the parent's completed count, removing the child relation.
 The corresponding public goldens above establish the credit and the one-child-per-scope rule.
-The implementation removes the finished relation so later changes of that child do not change
-its former parent's fraction, as in the cited OSS. The simulator's subsequent mutation behavior
-awaits the oracle for `compile_Progress_completedChildMutation`: parent total 10, completed 1,
-pending 4, and child total 4. The probe records the parent's completed count and fraction after
-completing all four child units, after reducing the child's completed count to 2, and after
-increasing the child's total to 8. Constant parent results would support detachment. Changed
-results would establish that some aspect of the subsequent child changes still affects the parent.
+The simulator differs from the cited OSS on subsequent child mutation:
+`compile_Progress_completedChildMutation` starts with parent total 10, completed 1, pending 4,
+and child total 4. Completing the child gives parent completed 5 and fraction 0.5. Reducing
+the child's completed count to 2 leaves parent completed 5 but reduces its fraction to 0.3.
+Increasing the child's total to 8 leaves parent completed 5 but reduces its fraction to 0.2.
+The completed count retains the credited units, while the fraction continues to reflect the
+child's current weighted fraction. The implementation retains the child relation and subtracts
+already credited work from the fraction calculation before including the child's current work.
+Whether the same child finishing again credits the completed count a second time is unprobed;
+the implementation credits its assigned units once.
 
 Not probed: negative pending units, addition overflowing the Int64 count domain, and the precision of weighted
 fraction comparisons immediately below one at the Int64 limits remain for the full Progress
