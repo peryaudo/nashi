@@ -965,6 +965,23 @@ def mask_python_reads(source, legacy_write):
     return (data.decode("utf-8") if legacy_write else ""), paths, directories
 
 
+def python_only_reads(source):
+    """Whether nothing in the source looks like a write once its read-only open() calls are set aside."""
+    try:
+        tree = ast.parse(source)
+    except (SyntaxError, ValueError, RecursionError):
+        return False
+    data = bytearray(source, "utf-8")
+    offsets = [0, *(m.end() for m in re.finditer(rb"\r\n?|\n", data))]
+    for call in ast.walk(tree):
+        if (isinstance(call, ast.Call) and isinstance(call.func, ast.Name) and call.func.id == "open"
+                and call.args and read_mode(call, 1)):
+            start = offsets[call.func.lineno - 1] + call.func.col_offset
+            data[start:start + 4] = b"    "
+    source = data.decode("utf-8")
+    return not INLINE_WRITES.search(source) and not PYTHON_FILE_CALLS.search(source)
+
+
 def inline_writes(prog, args, harness_rule):
     if harness_rule and prog == "time":
         try:
@@ -1021,6 +1038,8 @@ def paths_written(words, start, cwd, deleting_counts, harness_rule=False):
         if sub in {"checkout", "restore", "rm", "mv", "update-index"} and (deleting_counts or sub != "rm"):
             out += [a for a in rest if not a.startswith("-")]
     for i, a in enumerate(args[:-1]):
+        if a == "-o" and prog == "find":
+            continue  # find's "or", not an output file
         if a in {"-o", "-O", "--output", "--out", "--output-document"}:
             out.append(args[i + 1])
     out += [a.split("=", 1)[1] for a in args if re.match(r"^--(output|out|output-document)=.", a)]
@@ -1039,7 +1058,11 @@ def planner_may_write(path):
 
 def check_bash_writes(words, start, cwd, role, write_rules):
     if role == PLANNER:
-        paths, _ = paths_written(words, start, cwd, True)
+        command = words
+        if start < len(words) and os.path.basename(words[start]) in {"python", "python3"}:
+            command = [word for i, word in enumerate(words)
+                       if not (i > start and words[i - 1] == "-c" and python_only_reads(word))]
+        paths, _ = paths_written(command, start, cwd, True)
         for path in paths:
             if rel(path, cwd) not in PLANNER_DISCARD and not planner_may_write(path):
                 deny(PLANNER_MESSAGE)
