@@ -581,3 +581,11 @@ needs to confirm this setup on the oracle.
  The follow-up NSItemProvider judge again reported 234/236 public probes
 passing, with only the two documented payload traps and all 10 regression
 cases passing.
+
+Two additional public precision probes distinguish the transition from exact
+rational arithmetic to the fixed-point representation observed in the earlier
+oracle run. The first compares parent totals Int64.max / 2 and Int64.max / 2 + 2
+with pending 2305843009213693951 and a half-completed child. The second combines
+1518500250 of 3037000501 and 1518500251 of 3037000503, each assigned one unit of
+a two-unit parent. The intermediate and combined fraction bit patterns are
+recorded as hexadecimal strings.
