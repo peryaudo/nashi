@@ -62900,8 +62900,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsconverthostdoubletoswapped(_:)",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_NSConvertHostDoubleToSwapped"
+      "area": "Foundation/ByteOrder",
+      "compileProbe": "Foundation/ByteOrder/compile_func_NSConvertHostDoubleToSwapped"
     },
     {
       "name": "NSConvertHostFloatToSwapped(_:)",
@@ -62918,8 +62918,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsconverthostfloattoswapped(_:)",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_NSConvertHostFloatToSwapped"
+      "area": "Foundation/ByteOrder",
+      "compileProbe": "Foundation/ByteOrder/compile_func_NSConvertHostFloatToSwapped"
     },
     {
       "name": "NSConvertSwappedDoubleToHost(_:)",
@@ -62936,8 +62936,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsconvertswappeddoubletohost(_:)",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_NSConvertSwappedDoubleToHost"
+      "area": "Foundation/ByteOrder",
+      "compileProbe": "Foundation/ByteOrder/compile_func_NSConvertSwappedDoubleToHost"
     },
     {
       "name": "NSConvertSwappedFloatToHost(_:)",
@@ -62954,8 +62954,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsconvertswappedfloattohost(_:)",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_NSConvertSwappedFloatToHost"
+      "area": "Foundation/ByteOrder",
+      "compileProbe": "Foundation/ByteOrder/compile_func_NSConvertSwappedFloatToHost"
     },
     {
       "name": "NSHostByteOrder()",
@@ -62972,8 +62972,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nshostbyteorder()",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_NSHostByteOrder"
+      "area": "Foundation/ByteOrder",
+      "compileProbe": "Foundation/ByteOrder/compile_func_NSHostByteOrder"
     },
     {
       "name": "NSSwapBigDoubleToHost(_:)",
@@ -62990,8 +62990,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsswapbigdoubletohost(_:)",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_NSSwapBigDoubleToHost"
+      "area": "Foundation/ByteOrder",
+      "compileProbe": "Foundation/ByteOrder/compile_func_NSSwapBigDoubleToHost"
     },
     {
       "name": "NSSwapBigFloatToHost(_:)",
@@ -63008,8 +63008,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsswapbigfloattohost(_:)",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_NSSwapBigFloatToHost"
+      "area": "Foundation/ByteOrder",
+      "compileProbe": "Foundation/ByteOrder/compile_func_NSSwapBigFloatToHost"
     },
     {
       "name": "NSSwapBigIntToHost(_:)",
@@ -63026,8 +63026,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsswapbiginttohost(_:)",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_NSSwapBigIntToHost"
+      "area": "Foundation/ByteOrder",
+      "compileProbe": "Foundation/ByteOrder/compile_func_NSSwapBigIntToHost"
     },
     {
       "name": "NSSwapBigLongLongToHost(_:)",
@@ -63044,8 +63044,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsswapbiglonglongtohost(_:)",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_NSSwapBigLongLongToHost"
+      "area": "Foundation/ByteOrder",
+      "compileProbe": "Foundation/ByteOrder/compile_func_NSSwapBigLongLongToHost"
     },
     {
       "name": "NSSwapBigLongToHost(_:)",
@@ -63062,8 +63062,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsswapbiglongtohost(_:)",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_NSSwapBigLongToHost"
+      "area": "Foundation/ByteOrder",
+      "compileProbe": "Foundation/ByteOrder/compile_func_NSSwapBigLongToHost"
     },
     {
       "name": "NSSwapBigShortToHost(_:)",
@@ -63080,8 +63080,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsswapbigshorttohost(_:)",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_NSSwapBigShortToHost"
+      "area": "Foundation/ByteOrder",
+      "compileProbe": "Foundation/ByteOrder/compile_func_NSSwapBigShortToHost"
     },
     {
       "name": "NSSwapDouble(_:)",
@@ -63098,8 +63098,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsswapdouble(_:)",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_NSSwapDouble"
+      "area": "Foundation/ByteOrder",
+      "compileProbe": "Foundation/ByteOrder/compile_func_NSSwapDouble"
     },
     {
       "name": "NSSwapFloat(_:)",
@@ -63116,8 +63116,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsswapfloat(_:)",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_NSSwapFloat"
+      "area": "Foundation/ByteOrder",
+      "compileProbe": "Foundation/ByteOrder/compile_func_NSSwapFloat"
     },
     {
       "name": "NSSwapHostDoubleToBig(_:)",
@@ -63134,8 +63134,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsswaphostdoubletobig(_:)",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_NSSwapHostDoubleToBig"
+      "area": "Foundation/ByteOrder",
+      "compileProbe": "Foundation/ByteOrder/compile_func_NSSwapHostDoubleToBig"
     },
     {
       "name": "NSSwapHostDoubleToLittle(_:)",
@@ -63152,8 +63152,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsswaphostdoubletolittle(_:)",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_NSSwapHostDoubleToLittle"
+      "area": "Foundation/ByteOrder",
+      "compileProbe": "Foundation/ByteOrder/compile_func_NSSwapHostDoubleToLittle"
     },
     {
       "name": "NSSwapHostFloatToBig(_:)",
@@ -63170,8 +63170,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsswaphostfloattobig(_:)",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_NSSwapHostFloatToBig"
+      "area": "Foundation/ByteOrder",
+      "compileProbe": "Foundation/ByteOrder/compile_func_NSSwapHostFloatToBig"
     },
     {
       "name": "NSSwapHostFloatToLittle(_:)",
@@ -63188,8 +63188,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsswaphostfloattolittle(_:)",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_NSSwapHostFloatToLittle"
+      "area": "Foundation/ByteOrder",
+      "compileProbe": "Foundation/ByteOrder/compile_func_NSSwapHostFloatToLittle"
     },
     {
       "name": "NSSwapHostIntToBig(_:)",
@@ -63206,8 +63206,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsswaphostinttobig(_:)",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_NSSwapHostIntToBig"
+      "area": "Foundation/ByteOrder",
+      "compileProbe": "Foundation/ByteOrder/compile_func_NSSwapHostIntToBig"
     },
     {
       "name": "NSSwapHostIntToLittle(_:)",
@@ -63224,8 +63224,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsswaphostinttolittle(_:)",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_NSSwapHostIntToLittle"
+      "area": "Foundation/ByteOrder",
+      "compileProbe": "Foundation/ByteOrder/compile_func_NSSwapHostIntToLittle"
     },
     {
       "name": "NSSwapHostLongLongToBig(_:)",
@@ -63242,8 +63242,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsswaphostlonglongtobig(_:)",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_NSSwapHostLongLongToBig"
+      "area": "Foundation/ByteOrder",
+      "compileProbe": "Foundation/ByteOrder/compile_func_NSSwapHostLongLongToBig"
     },
     {
       "name": "NSSwapHostLongLongToLittle(_:)",
@@ -63260,8 +63260,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsswaphostlonglongtolittle(_:)",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_NSSwapHostLongLongToLittle"
+      "area": "Foundation/ByteOrder",
+      "compileProbe": "Foundation/ByteOrder/compile_func_NSSwapHostLongLongToLittle"
     },
     {
       "name": "NSSwapHostLongToBig(_:)",
@@ -63278,8 +63278,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsswaphostlongtobig(_:)",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_NSSwapHostLongToBig"
+      "area": "Foundation/ByteOrder",
+      "compileProbe": "Foundation/ByteOrder/compile_func_NSSwapHostLongToBig"
     },
     {
       "name": "NSSwapHostLongToLittle(_:)",
@@ -63296,8 +63296,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsswaphostlongtolittle(_:)",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_NSSwapHostLongToLittle"
+      "area": "Foundation/ByteOrder",
+      "compileProbe": "Foundation/ByteOrder/compile_func_NSSwapHostLongToLittle"
     },
     {
       "name": "NSSwapHostShortToBig(_:)",
@@ -63314,8 +63314,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsswaphostshorttobig(_:)",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_NSSwapHostShortToBig"
+      "area": "Foundation/ByteOrder",
+      "compileProbe": "Foundation/ByteOrder/compile_func_NSSwapHostShortToBig"
     },
     {
       "name": "NSSwapHostShortToLittle(_:)",
@@ -63332,8 +63332,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsswaphostshorttolittle(_:)",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_NSSwapHostShortToLittle"
+      "area": "Foundation/ByteOrder",
+      "compileProbe": "Foundation/ByteOrder/compile_func_NSSwapHostShortToLittle"
     },
     {
       "name": "NSSwapInt(_:)",
@@ -63350,8 +63350,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsswapint(_:)",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_NSSwapInt"
+      "area": "Foundation/ByteOrder",
+      "compileProbe": "Foundation/ByteOrder/compile_func_NSSwapInt"
     },
     {
       "name": "NSSwapLittleDoubleToHost(_:)",
@@ -63368,8 +63368,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsswaplittledoubletohost(_:)",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_NSSwapLittleDoubleToHost"
+      "area": "Foundation/ByteOrder",
+      "compileProbe": "Foundation/ByteOrder/compile_func_NSSwapLittleDoubleToHost"
     },
     {
       "name": "NSSwapLittleFloatToHost(_:)",
@@ -63386,8 +63386,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsswaplittlefloattohost(_:)",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_NSSwapLittleFloatToHost"
+      "area": "Foundation/ByteOrder",
+      "compileProbe": "Foundation/ByteOrder/compile_func_NSSwapLittleFloatToHost"
     },
     {
       "name": "NSSwapLittleIntToHost(_:)",
@@ -63404,8 +63404,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsswaplittleinttohost(_:)",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_NSSwapLittleIntToHost"
+      "area": "Foundation/ByteOrder",
+      "compileProbe": "Foundation/ByteOrder/compile_func_NSSwapLittleIntToHost"
     },
     {
       "name": "NSSwapLittleLongLongToHost(_:)",
@@ -63422,8 +63422,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsswaplittlelonglongtohost(_:)",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_NSSwapLittleLongLongToHost"
+      "area": "Foundation/ByteOrder",
+      "compileProbe": "Foundation/ByteOrder/compile_func_NSSwapLittleLongLongToHost"
     },
     {
       "name": "NSSwapLittleLongToHost(_:)",
@@ -63440,8 +63440,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsswaplittlelongtohost(_:)",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_NSSwapLittleLongToHost"
+      "area": "Foundation/ByteOrder",
+      "compileProbe": "Foundation/ByteOrder/compile_func_NSSwapLittleLongToHost"
     },
     {
       "name": "NSSwapLittleShortToHost(_:)",
@@ -63458,8 +63458,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsswaplittleshorttohost(_:)",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_NSSwapLittleShortToHost"
+      "area": "Foundation/ByteOrder",
+      "compileProbe": "Foundation/ByteOrder/compile_func_NSSwapLittleShortToHost"
     },
     {
       "name": "NSSwapLong(_:)",
@@ -63476,8 +63476,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsswaplong(_:)",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_NSSwapLong"
+      "area": "Foundation/ByteOrder",
+      "compileProbe": "Foundation/ByteOrder/compile_func_NSSwapLong"
     },
     {
       "name": "NSSwapLongLong(_:)",
@@ -63494,8 +63494,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsswaplonglong(_:)",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_NSSwapLongLong"
+      "area": "Foundation/ByteOrder",
+      "compileProbe": "Foundation/ByteOrder/compile_func_NSSwapLongLong"
     },
     {
       "name": "NSSwapShort(_:)",
@@ -63512,8 +63512,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsswapshort(_:)",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_NSSwapShort"
+      "area": "Foundation/ByteOrder",
+      "compileProbe": "Foundation/ByteOrder/compile_func_NSSwapShort"
     },
     {
       "name": "NSSwappedDouble",
@@ -63530,9 +63530,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsswappeddouble",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_NSSwappedDouble",
-      "membersTranscribed": false
+      "area": "Foundation/ByteOrder",
+      "compileProbe": "Foundation/ByteOrder/compile_struct_NSSwappedDouble"
     },
     {
       "name": "NSSwappedFloat",
@@ -63549,9 +63548,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsswappedfloat",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_NSSwappedFloat",
-      "membersTranscribed": false
+      "area": "Foundation/ByteOrder",
+      "compileProbe": "Foundation/ByteOrder/compile_struct_NSSwappedFloat"
     },
     {
       "name": "UUID:Comparable",
@@ -134471,6 +134469,276 @@
       "url": "https://developer.apple.com/documentation/foundation/processinfo/thermalstatedidchangemessage",
       "area": "Foundation/ProcessInfo",
       "compileProbe": "Foundation/ProcessInfo/compile_sendable_ThermalStateDidChangeMessage"
+    },
+    {
+      "name": "NS_UnknownByteOrder",
+      "kind": "property",
+      "declaration": "var NS_UnknownByteOrder: Int { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/ns_unknownbyteorder",
+      "area": "Foundation/ByteOrder",
+      "compileProbe": "Foundation/ByteOrder/compile_constant_NS_UnknownByteOrder"
+    },
+    {
+      "name": "NS_LittleEndian",
+      "kind": "property",
+      "declaration": "var NS_LittleEndian: Int { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/ns_littleendian",
+      "area": "Foundation/ByteOrder",
+      "compileProbe": "Foundation/ByteOrder/compile_constant_NS_LittleEndian"
+    },
+    {
+      "name": "NS_BigEndian",
+      "kind": "property",
+      "declaration": "var NS_BigEndian: Int { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/ns_bigendian",
+      "area": "Foundation/ByteOrder",
+      "compileProbe": "Foundation/ByteOrder/compile_constant_NS_BigEndian"
+    },
+    {
+      "name": "NSSwappedDouble.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsswappeddouble/init()",
+      "area": "Foundation/ByteOrder",
+      "compileProbe": "Foundation/ByteOrder/compile_NSSwappedDouble_init"
+    },
+    {
+      "name": "NSSwappedDouble.init(v:)",
+      "kind": "init",
+      "declaration": "init(v: UInt64)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsswappeddouble/init(v:)",
+      "area": "Foundation/ByteOrder",
+      "compileProbe": "Foundation/ByteOrder/compile_NSSwappedDouble_init_v"
+    },
+    {
+      "name": "NSSwappedDouble.v",
+      "kind": "property",
+      "declaration": "var v: UInt64",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsswappeddouble/v",
+      "area": "Foundation/ByteOrder",
+      "compileProbe": "Foundation/ByteOrder/compile_NSSwappedDouble_v"
+    },
+    {
+      "name": "NSSwappedDouble:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension NSSwappedDouble : BitwiseCopyable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsswappeddouble",
+      "area": "Foundation/ByteOrder",
+      "compileProbe": "Foundation/ByteOrder/compile_NSSwappedDouble_conforms_bitwisecopyable"
+    },
+    {
+      "name": "NSSwappedDouble:Sendable",
+      "kind": "conformance",
+      "declaration": "extension NSSwappedDouble : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsswappeddouble",
+      "area": "Foundation/ByteOrder",
+      "compileProbe": "Foundation/ByteOrder/compile_NSSwappedDouble_conforms_sendable"
+    },
+    {
+      "name": "NSSwappedDouble:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension NSSwappedDouble : SendableMetatype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsswappeddouble",
+      "area": "Foundation/ByteOrder",
+      "compileProbe": "Foundation/ByteOrder/compile_NSSwappedDouble_conforms_sendablemetatype"
+    },
+    {
+      "name": "NSSwappedFloat.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsswappedfloat/init()",
+      "area": "Foundation/ByteOrder",
+      "compileProbe": "Foundation/ByteOrder/compile_NSSwappedFloat_init"
+    },
+    {
+      "name": "NSSwappedFloat.init(v:)",
+      "kind": "init",
+      "declaration": "init(v: UInt32)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsswappedfloat/init(v:)",
+      "area": "Foundation/ByteOrder",
+      "compileProbe": "Foundation/ByteOrder/compile_NSSwappedFloat_init_v"
+    },
+    {
+      "name": "NSSwappedFloat.v",
+      "kind": "property",
+      "declaration": "var v: UInt32",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsswappedfloat/v",
+      "area": "Foundation/ByteOrder",
+      "compileProbe": "Foundation/ByteOrder/compile_NSSwappedFloat_v"
+    },
+    {
+      "name": "NSSwappedFloat:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension NSSwappedFloat : BitwiseCopyable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsswappedfloat",
+      "area": "Foundation/ByteOrder",
+      "compileProbe": "Foundation/ByteOrder/compile_NSSwappedFloat_conforms_bitwisecopyable"
+    },
+    {
+      "name": "NSSwappedFloat:Sendable",
+      "kind": "conformance",
+      "declaration": "extension NSSwappedFloat : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsswappedfloat",
+      "area": "Foundation/ByteOrder",
+      "compileProbe": "Foundation/ByteOrder/compile_NSSwappedFloat_conforms_sendable"
+    },
+    {
+      "name": "NSSwappedFloat:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension NSSwappedFloat : SendableMetatype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsswappedfloat",
+      "area": "Foundation/ByteOrder",
+      "compileProbe": "Foundation/ByteOrder/compile_NSSwappedFloat_conforms_sendablemetatype"
     }
   ]
 }

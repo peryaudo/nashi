@@ -601,6 +601,8 @@ version. Its URL is in `api-docs/Foundation.json`.
 
 <https://developer.apple.com/documentation/foundation/byte-order-utilities>
 
+The entries of this section have since moved to `Foundation/ByteOrder`.
+
 - `NSConvertHostDoubleToSwapped(_:)` (function, iOS 2.0)
 - `NSConvertHostFloatToSwapped(_:)` (function, iOS 2.0)
 - `NSConvertSwappedDoubleToHost(_:)` (function, iOS 2.0)
