@@ -74,8 +74,9 @@ structure's pages declares them. Their compile probes are those of the Swift spe
 type.
 
 The class entry carries the area `Foundation/ProcessInfo` along with its 90 member and
-related entries, marks its members transcribed, and names the compile probe
-`Foundation/ProcessInfo/compile_class_ProcessInfo`, whose oracle golden records `compiled: true`.
+related entries and names the compile probe `Foundation/ProcessInfo/compile_class_ProcessInfo`,
+whose oracle golden records `compiled: true`. Its transcription remains incomplete until
+the missing current members listed below have entries and compile probes (ADR-0186).
 
 Seven members are macOS only; their entries say iOS lacks them (`availability.iOS` null):
 `userName`, `fullUserName`, `disableSuddenTermination()`, `enableSuddenTermination()`,
@@ -98,15 +99,19 @@ original command-line arguments. The latter has mutable version components as do
 The Foundation extension supplies the iOS flags, thermal and power properties, notifications
 and activity APIs, including the deprecated operating system queries (O5).
 
-### Not in this area
+### Members awaiting transcription
 
-On the class's page but left to later areas, because their types belong elsewhere:
+The class's page also lists the following members, whose transcription belongs to this area:
 `isDeviceCertified(for:)` and `hasPerformanceProfile(_:)` (iOS 18.0; they name
 `NSDeviceCertification` and `NSProcessPerformanceProfile`), `ProcessInfo.PowerStateDidChangeMessage`
 and `ProcessInfo.ThermalStateDidChangeMessage` (iOS 26.0, the typed messages of
-`NotificationCenter`), and the operating system constants that `operatingSystem()` answers with
-(https://developer.apple.com/documentation/foundation/1552984-anonymous). They are not in
-`api-docs` and not declared.
+`NotificationCenter`). Their declarations, conformances and compile probes must be transcribed
+before the class's `membersTranscribed` flag can be true. The referenced types belonging to
+other areas will need their own declarations. None of these four members has an `api-docs`
+entry or target declaration yet.
+
+The operating system constants that `operatingSystem()` answers with
+(https://developer.apple.com/documentation/foundation/1552984-anonymous) are outside this class.
 
 ## Documented behavior
 
