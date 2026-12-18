@@ -7,6 +7,27 @@ Things Nashi does not do, with the reason. Entries are added by the decision rul
 | HEIC / HEVC image decoding | Patent-royalty codec; never bundled. Available only as an optional external library when one is installed (PROMPT.md §2.3a, ADR-0012); absent otherwise. Not yet implemented. | 2026-11-23 |
 | `String.LocalizationValue.StringInterpolation` interpolation members (`appendInterpolation` overloads) | No documentation page gives a declaration. Checked 2026-12-14: the type page and both member pages that Apple's old numeric URLs redirect to (`appendInterpolation(_:options:)`, `appendInterpolation(_:format:)`) answer HTTP 404, and swift-foundation does not declare the type. The Swift compiler requires at least one public, non-static `appendInterpolation` for the documented `StringInterpolationProtocol` conformance. Under ADR-0225 (corrected 2026-12-14) the type carries only the compiler's witness `appendInterpolation(_ values: Never...)`, `@available(*, unavailable)`, with a `nashiUnimplemented` body and an api-docs entry that cites the `StringInterpolationProtocol` page; it is not Apple's API. So `String(localized: "…\(x)…")` and interpolated `LocalizedStringResource` literals are unsupported until a documented declaration is available (docs/spec/Foundation/LocalizedStrings.md, "The interpolation type"). | 2026-12-14 |
 
+## CoreGraphics/EdgeCoverage
+
+- 2026-12-18 (baseline): `make conform FILTER=CoreGraphics/EdgeCoverage` reported
+  `public 0/29 PASS (29 FAIL)`. All public probes failed with `build_error`
+  (`no such module 'CoreGraphics'`). They await the later bitmap drawing area
+  supplying `CGContext` and, where used, `CGPath`. The affected public probes
+  are B1–B17, A1–A10 and both compile probes in
+  [the memo](spec/CoreGraphics/EdgeCoverage.md):
+
+  - `b1_rect_quarters_opaque`, `b2_rect_quarters_half`, `b3_rect_tenths_opaque`,
+    `b4_rect_tenths_path`, `b5_rotated_rect_opaque`, `b6_rotated_rect_half`,
+    `b7_rounded_rect_opaque`, `b8_rounded_rect_half`, `b9_circle_opaque`,
+    `b10_circle_half`, `b11_rounded_clip_opaque`, `b12_rounded_clip_half`,
+    `b13_rounded_clip_shared_edge`, `b14_half_circle_over_rect`,
+    `b15_half_over_same_circle`, `b16_half_circle_over_full`,
+    `b17_rounded_clip_reference`.
+  - `a1_default`, `a2_should_true`, `a3_should_false`, `a4_allows_true`,
+    `a5_allows_false`, `a6_allows_false_should_true`, `a7_should_restored`,
+    `a8_allows_not_restored`, `a9_should_false_tie`, `a10_should_false_clip`.
+  - `compile_CGContext_setShouldAntialias`, `compile_CGContext_setAllowsAntialiasing`.
+
 ## Foundation/NumberFormatter
 
 The currency probes below require `NSDecimalNumber.multiplying(by:)` to

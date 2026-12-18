@@ -2,7 +2,7 @@
 # CoreGraphics/EdgeCoverage
 
 Spec memo for the antialiased edges of shapes filled into a bitmap `CGContext` (PROMPT.md §7.6
-step 2). Every statement is an own-words summary of the cited page; nothing is quoted.
+step 2). Documentation statements are own-words summaries of the cited pages.
 "Unspecified" marks what the pages do not say. Probe names are relative to
 `conformance/probes/CoreGraphics/EdgeCoverage/`.
 
@@ -11,7 +11,8 @@ table "Bitmaps" with two candidate libraries and compares every pixel with them 
 purpose, against the advice of PROMPT.md §7.1 for other drawing probes. Drawing away from edges
 belongs to `CoreGraphics/BitmapContext`.
 
-State of this memo: no golden of the area exists yet. Nothing below is an oracle answer.
+State of this memo (2026-12-18): all 29 public probes have oracle goldens, including the two
+compile probes. The oracle answers below cite the public goldens by their table IDs.
 
 ## Sources
 
@@ -47,9 +48,11 @@ Fetched 2026-12-18, one page at a time (for the reference pages, their DocC data
 probes call are entered by `CoreGraphics/BitmapContext` and the color, geometry and transform
 areas; this memo cites their pages only for what the bitmaps rest on.
 
-This is a baseline area: nothing is declared under `Sources/`. `CGContext` exists neither on the
-target nor in the official Linux toolchain, so the probes are expected to fail to build on Linux
-until a later item implements the drawing.
+This is a baseline area: nothing is declared under `Sources/` by this item.
+On 2026-12-18, `make conform FILTER=CoreGraphics/EdgeCoverage` reported
+`public 0/29 PASS (29 FAIL)`, with build errors because the CoreGraphics module
+is absent on the target. The probes await `CGContext` and, where used, `CGPath`
+from the later bitmap drawing implementation. See `docs/known-gaps.md`.
 
 Out of scope: strokes, line caps and joins, text, images, gradients, shadows, blend modes other
 than normal, the even-odd rule, `setFlatness(_:)` [FL], other pixel formats.
@@ -123,7 +126,7 @@ added with `addPath(_:)`. The steps of a row are done in order.
 | B16 | `b16_half_circle_over_full` | 16×16 | B; `fill` (0, 0, 16, 16); H; `fillEllipse` (2.5, 1.75, 11, 11) |
 | B17 | `b17_rounded_clip_reference` | 16×16 | O; rounded 5 of (2, 2, 12, 12); `fillPath()` |
 
-## Unspecified: confirm with a probe
+## Unspecified: questions and oracle answers
 
 Each item names the bitmaps whose values tell its answers apart. "Coverage" is the share of a
 pixel's square that the shape covers. The numbers given are arithmetic on the inputs, not
@@ -164,6 +167,52 @@ expectations.
   applied to each fill in turn gives alpha 1 - (1 - c)(1 - 0.5c); treating them as one outline
   would give c.
 
+### Oracle observations (U1–U14)
+
+All coordinates below are zero-based memory row and column indices, and values are recovered
+bytes from the indicated public golden.
+
+- U1 (B1). The rectangle touches rows 4 through 9, establishing top-first memory order.
+- U2 (B1). The left, right, bottom and top edge alpha bytes are 191, 31, 127 and 95,
+  respectively, consistent with truncation of exact coverage times 255 for these offsets.
+- U3 (B1). The bottom-left, top-left, bottom-right and top-right alpha bytes are 95, 71, 15
+  and 11, consistent with truncating the exact products times 255.
+- U4 (B3). Left, right, bottom and top alpha bytes are 229, 222, 178 and 86.
+  The right byte exceeds truncation of exact coverage times 255 by one. The coordinate
+  quantization grid and general edge rounding rule remain open.
+- U5 (B3, B4). Direct and path rectangle fills differ: left edge 229 versus 230, top
+  86 versus 87, bottom 178 versus 179. The right edge is 222 in both.
+- U6 (B5). The slanted outline has many intermediate alpha values, including 1, 3, 17,
+  145, 245 and 254. The sampling or area algorithm remains open.
+- U7 (B7). Each horizontal outer row has exactly four fully covered pixels, columns 6
+  through 9, consistent with radius 4. The curve approximation remains open.
+- U8 (B9). The top nonempty row records 36, 131, 179, 179, 131, 36 in columns 5
+  through 10. Left and right need not be byte-identical: row 6, columns 2 and 13 have
+  alpha 14 and 13. The curve subdivision or approximation rule remains open.
+- U9 (B1/B2, B5/B6, B7/B8, B9/B10, B11/B12). In all five pairs every half-opaque alpha
+  equals the corresponding opaque alpha divided by two and rounded up at ties. Full
+  coverage stores 128. Internal multiplication and quantization steps giving the same
+  bytes are not distinguished by these pairs.
+- U10 (B2, B6, B8, B10, B12). Red equals alpha in every half-opaque pixel. B2 records
+  [128, 51, 0, 128] at full coverage and [6, 2, 0, 6] at the top-right corner.
+  B6 records [1, 0, 0, 1] at row 6, column 13. Green's ratio to alpha is approximate
+  after quantization. The general color rounding sequence remains open.
+- U11 (B11, B17). Every RGBA pixel agrees between filling the clipped bitmap and
+  directly filling the rounded path.
+- U12 (B13). Column 2, rows 6 through 9 have alpha 63, consistent with the product
+  of the two half-pixel coverages. Other overlapping fractions and their rounding remain open.
+- U13 (B14, B16). B14 records [110, 58, 72, 182] at row 5, column 5 over the
+  partly covered rectangle, [125, 76, 130, 255] at row 6, column 5 over the opaque
+  rectangle, and [128, 51, 0, 128] at row 5, column 11 over empty memory.
+  B16 keeps alpha 255 everywhere, recording [18, 54, 237, 255] at row 3, column 5
+  and [128, 76, 127, 255] at row 5, column 5. These support source-over compositing
+  with intermediate edge coverage. The exact integer rounding sequence remains open.
+- U14 (B9, B10, B15). At row 3, column 5, the single opaque and half-opaque circle
+  alphas are 36 and 18, and the repeated outline alpha is 51. At row 3, column 7
+  the respective values are 179, 90 and 206. The increased alpha agrees with drawing
+  each fill in turn rather than treating the repeated outline as one coverage. The
+  exact integer rounding sequence remains open.
+
 ## Controls of antialiasing
 
 Each draws the opaque O into an 8×8 bitmap made as above and records `alpha`, the rows of alpha
@@ -193,9 +242,20 @@ edges lie on both sides of a half.
 - U17. Whether the setting also governs the edge of a clip made while it is off. A10 holds
   intermediate values or it does not.
 
+### Oracle observations (U15–U17 and D1–D4)
+
+- U15 (A3, A5). Both paint rows 1 through 5 and columns 1 through 5 with alpha 255,
+  every pixel touched by the tested rectangle. All other pixels are zero.
+- U16 (A9). The tie rectangle paints rows 2 through 5 and columns 1 through 5,
+  including pixels with centers on any of its edges. Every painted byte is 255.
+- U17 (A10). The clip made with antialiasing off yields exactly the A3 mask, with
+  no intermediate byte. Changing the setting between clipping and filling remains open.
+- A1, A2, A4 and A7 agree at every pixel, supporting D1 and D2. A3, A5, A6 and A8
+  agree at every pixel, supporting D3 and D4.
+
 Compile probes, which reference the members with their types:
 `compile_CGContext_setShouldAntialias` and `compile_CGContext_setAllowsAntialiasing`, each a
-`(CGContext) -> (Bool) -> Void`.
+`(CGContext) -> (Bool) -> Void`. Both public goldens record `compiles: true`.
 
 ## Holdout coverage
 
@@ -206,6 +266,17 @@ the persistence of the context-wide setting across graphics-state restoration.
 
 ## Not probed
 
+- Edge quantization (U2–U4): direct and path rectangle fills with left edges displaced
+  in steps of 1/1024 around x = 2.1, recording all four channels.
+- Slanted edges (U6): B5 translated by 1/64 pixel increments along x, recording all pixels.
+- Curve approximation (U7–U8): B7 with unequal corner radii 2 and 4, and B9 drawn as
+  an explicit ellipse path, recording all pixels for comparison.
+- Alpha and color rounding (U9–U10): B1 at fill alpha 0.25, 0.3 and 0.75 with RGB
+  (0.3, 0.6, 0.9), recording all four channels.
+- Mask multiplication (U12): a B13 variant with left edge x = 2.25 for the clip
+  and x = 2.625 for the shape, recording the shared edge and the full bitmap.
+- Compositing rounding (U13–U14): B15 at fill alpha 0.3 and 0.75 over the same opaque
+  circle and its edge, recording RGBA for each pixel.
 - Whether a curve's approximation depends on the flatness [FL]: would need B9 at several values.
 - A clip made with antialiasing on and filled with it off, and the reverse: A10 with the setting
   changed between `clip()` and `fill`.
