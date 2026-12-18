@@ -155,10 +155,15 @@ of local storage without an active account. The target models the observed confi
   `string_conversion` record only missing-key values, including after storing
   numeric strings, booleans, NaN, infinity and large numbers in the conversion probes.
   Thus the stored-value conversions of D7–D10 cannot be observed. The three
-  `*_wrong_kind` probes return nil.
+  `*_wrong_kind` probes return nil. Direct Double writes of NaN, both infinities
+  and both signs of the greatest finite magnitude complete, leave no object, and
+  return positive zero (bit pattern 0) in `double_nan`, `double_positive_infinity`,
+  `double_negative_infinity`, `double_greatest_finite` and `double_least_finite`.
 - U10. `object_number_types`, `object_date_precision`, `object_nested`,
   `object_empty_data`, `object_boundary`, `object_array_copy` and
-  `object_string_copy` record no stored objects. The mutable-array probe records
+  `object_string_copy` record no stored objects. For every number input,
+  `object_number_types` records nil encodings and values and false identity
+  with both Boolean singletons, through both lookup paths. The mutable-array probe records
   neither a mutable array nor a shared returned object. No copying rule is established
   for a writable store.
 - U11. All five `nil_*` probes return nil. The five `invalid_*` probes (NSObject,
@@ -194,9 +199,6 @@ of local storage without an active account. The target models the observed confi
 - An app signed with the entitlement [E] but without an account. Running U3, U4 and U14 in such an
   app would show which answers come from the missing entitlement and which from the missing account.
 - Where the content is stored on disk.
-- Direct use of the Double setter with NaN, positive and negative infinity and the largest
-  finite magnitude. Record completion, object presence and the Double getter bit pattern
-  after each input. The Any setter has separate nonfinite and large-number observations.
 - Numeric and key conversion behavior, copying and quotas in a writable store. The U6–U14
   probes above would need to run with a working entitlement and account.
 - Concurrent use from several threads. No page calls the class thread-safe.
