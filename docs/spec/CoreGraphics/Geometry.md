@@ -403,10 +403,10 @@ bit-encoding probe sources.
 - Holdout coverage also samples point containment and maximum-x division with
   alternate NaN-width receiver inputs.
 
-### Not probed: arithmetic on the infinite receiver
+### Awaiting oracle answers: arithmetic on the infinite receiver
 
-The 13 public probes of this section have no golden yet, so nothing here states an answer. They are
-the last probes of non-finite operands in this area. Once their goldens exist, each answer is
+The 13 public probes of this section are committed and have no golden yet, so nothing here states an answer.
+They are the last probes of non-finite operands in this area. Once their goldens exist, each answer is
 recorded here; a probe that then fails on the target is named in `docs/known-gaps.md`.
 
 - U15: `rect_union_infinite_outside_bounds` and `rect_union_outside_bounds_infinite`
