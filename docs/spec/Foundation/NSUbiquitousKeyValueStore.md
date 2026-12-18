@@ -4,9 +4,8 @@
 Spec memo for the class `NSUbiquitousKeyValueStore`: the default store, the typed getters and
 setters, removal, `dictionaryRepresentation`, `synchronize()`, the change notification, and the
 constants for its user info. The target is what the iOS simulator shows an app that has no iCloud
-account. "Documented behavior" summarizes the cited pages. "Unspecified" names the inputs whose
-observed answers tell the open possibilities apart. The oracle has not run for this area, so
-nothing here is an oracle answer.
+account. "Documented behavior" summarizes the cited pages. The oracle observations below
+describe the public probes run in an app without the entitlement or an iCloud account.
 
 ## Sources
 
@@ -46,8 +45,9 @@ from `NSObject`; [K] lists no initializer of its own and no `Sendable` conforman
 Everything is from iOS 5.0, except `NSUbiquitousKeyValueStoreAccountChange`, from iOS 6.0. Nothing
 is deprecated.
 
-`Sources/Foundation/UbiquitousKeyValueStore/NSUbiquitousKeyValueStore.swift` declares them all with
-unimplemented bodies. The Objective-C names, from the identifiers in the page data, are
+`Sources/Foundation/UbiquitousKeyValueStore/NSUbiquitousKeyValueStore.swift` implements the
+unentitled, account-less configuration. The Objective-C names, from the identifiers in the page
+data, are
 `defaultStore` for `default`; `boolForKey:`, `doubleForKey:`, `longLongForKey:` and so on for the
 getters; and `setBool:forKey:`, `setDouble:forKey:`, `setLongLong:forKey:`, `setString:forKey:`,
 `setData:forKey:`, `setObject:forKey:`, `setArray:forKey:` and `setDictionary:forKey:` for the
@@ -124,79 +124,66 @@ notifications of `UserDefaults` (Foundation/UserDefaults).
 - D20. No page gives the strings of the two keys and of the notification's name, or the integers of
   the four reasons (U1).
 
-## Preconditions (documented; not yet observed)
+## Documented preconditions
 
 - P1. A key no longer than the limit of D15. A longer one raises an exception, which ends a Swift
   process. Which length is the limit, and which methods check it, is U12.
 - P2. Values given to `set(_:forKey:)` must be property-list objects (D4). What another value does is
   U11.
 
-## Unspecified: confirm with a probe
+## Oracle observations
 
-The store may keep its content between launches. Each probe uses keys with a prefix of its own,
-removes them first and last, and compares only those keys.
+The public goldens establish that the unentitled app has no writable store. All writes
+are ineffective, and reads always return the missing-key result, including after
+synchronization and the observed run-loop interval. This differs from D3's description
+of local storage without an active account. The target models the observed configuration.
 
-- U1. The exact strings of `NSUbiquitousKeyValueStoreChangeReasonKey`,
-  `NSUbiquitousKeyValueStoreChangedKeysKey` and `didChangeExternallyNotification.rawValue`, and the
-  integers of the four reason constants. No rule generates these seven values: record all of them.
-- U2. Identity: `default === default`, and the class name of the object. `NSUbiquitousKeyValueStore()`
-  made through the inherited initializer: the same object as `default` or not, and whether a value
-  set on one is read through the other.
-- U3. Whether the store works at all for the probe app: after each of the eight setters, does the
-  getter of the same type read the value back at once, or answer the missing-key value? All later
-  points depend on this. Repeat the read after `synchronize()`, and after the run loop has run for a
-  second, to see whether the content is dropped later.
-- U4. What `synchronize()` answers: with nothing written, after a write, after a removal, and on a
-  second call in a row. D13 suggests `false` without the entitlement.
-- U5. Missing key: all eight getters (`false`, 0.0, 0 and `nil` are documented), and `removeObject`
-  of a missing key.
-- U6. `bool(forKey:)` for stored `"true"`, `"YES"`, `"1"`, `"yes"`, `"TRUE"`, `"Y"`, `"t"`, `"no"`,
-  `"0"`, `"2"`, `"abc"`, `""`, `" 1"`, the numbers 2, -1, 0, 0.5, 0.0 and NaN, a `Date`, a `Data`, an
-  array and a dictionary. Record the Bool per input.
-- U7. `longLong(forKey:)` for stored 2.67, -2.67 (the floor gives -3, truncation -2), 1e30, -1e30,
-  NaN, infinity, `Int64.max`, `Int64.min`, `UInt64.max`, `true`, `"123"`, `" 123"`, `"123 "`,
-  `"+5"`, `"123abc"`, `"12.7"`, `"1e3"`, `"0x10"`, `"9223372036854775808"`, `"abc"`, `""`, a `Date`, a
-  `Data` and an array. Record the integer per input.
-- U8. `double(forKey:)` for stored `"123.4"`, `"1e3"`, `" 1.5"`, `"1.5x"`, `"0x10"`, `"inf"`, `"nan"`,
-  `"abc"`, `""`, `Int64.max`, `Float(0.1)`, `true`, a `Date`, a `Data` and an array. Record the bit
-  patterns.
-- U9. `string(forKey:)` for stored 123, -0.0, 1.5, 0.1, `Float(0.1)`, 1e30, `Int64.min`, `true`,
-  `false`, a `Date`, a `Data` holding the UTF-8 bytes of `abc`, an array and a dictionary: `nil` or the exact
-  string. Cross-kind reads of D6: `data` of a string, `array` of a dictionary, `dictionary` of an array.
-- U10. Values through `object(forKey:)` and `dictionaryRepresentation`: the Swift casts that succeed
-  after storing a `Bool`, an `Int64`, a `Double`, a `Float` and a `UInt64.max`; a `Date` with
-  sub-microsecond digits (compare `timeIntervalSinceReferenceDate` exactly); nested arrays and dictionaries,
-  an empty array, dictionary, string and `Data`. Copying: store an `NSMutableArray` and an
-  `NSMutableString`, mutate them, read back (old or new content); are two reads of one key the same
-  object; is the answer an `NSMutableArray`?
-- U11. `nil` given to each of the five optional setters on a present key: is the key removed, left
-  alone, or does the process end? And non-property-list values through the `Any?` setter:
-  `NSObject()`, `NSNull()`, a `URL`, an array holding an `NSObject()`, a dictionary with an integer
-  key. For each one: stored and read back, ignored with the previous value kept, or process ended.
-  One input per probe, each with a property-list counterpart that completes.
-- U12. Key length. Set ASCII keys of 64, 65, 128 and 129 characters. Failure from 65 means the limit
-  of [G], failure from 129 the limit of [K], and no failure means no check in this state. Then 64
-  and 65 times `é` (one UTF-16 unit, two UTF-8 bytes), and 64 and 65 times an emoji of two UTF-16 units
-  (four UTF-8 bytes), to tell units from characters and bytes. For a length that fails: do
-  `object(forKey:)` and `removeObject(forKey:)` fail too? One key per probe.
-- U13. Other keys: `""`, a key with `.`, `/` or a space, and a key starting with `@`. Canonically equivalent
-  spellings (`é` composed and decomposed): one key or two?
-- U14. The quota. (a) 1024 keys, then one more; (b) one `Data` of 1,000,000 bytes, of 1,048,576
-  bytes and of 1,048,577 bytes; (c) two values of 600,000 bytes. After each write, and again after
-  `synchronize()` and one second of run loop: is the last value readable, is the previous value of that
-  key kept, and did the notification arrive? Record its reason and changed keys. Which of the
-  two byte counts is the megabyte follows from (b). Remove all keys at the end.
-- U15. The notification for local changes, observed with `object: nil` over one second of run loop:
-  a new value, the same value again, a removal, and `synchronize()`. Per action record the number of
-  posts, and for any post whether `object` is `default`, the reason, the changed keys, and whether it was
-  delivered on the main thread. No post is what D17 suggests.
-- U16. `dictionaryRepresentation`: does it follow a `set` and a `removeObject` at once, without
-  `synchronize()`? Is an earlier answer unchanged by a later write? Does the content of a fresh install
-  hold any key the app did not write (record the count and key names on first launch)?
-- U17. Separation from `UserDefaults`: is a key set here visible through
-  `UserDefaults.standard.object(forKey:)`, or the reverse?
-- U18. `description` of the store: is it the `NSObject` form (class name and address), or does it show
-  the content? Record the text with the address replaced.
+- U1. The notification raw name is `NSUbiquitousKeyValueStoreDidChangeExternallyNotification`
+  (`notification_name`). The user-info keys are `NSUbiquitousKeyValueStoreChangeReasonKey`
+  and `NSUbiquitousKeyValueStoreChangedKeysKey` (`value_ChangeReasonKey`,
+  `value_ChangedKeysKey`). Server, initial sync, quota violation, and account change
+  reasons are respectively 0, 1, 2, 3 (the four corresponding `value_*` probes).
+- U2. `default_identity` records a singleton of Objective-C class
+  `NSUbiquitousKeyValueStore`; `inherited_initializer` records a distinct instance,
+  with no values readable from either instance.
+- U3–U5. All eight `*_round_trip` probes record missing-key values immediately,
+  after synchronization and later. `synchronize_states` records false in all four
+  states, consistent with D2 and D13. All eight `*_missing` and `*_removal` probes
+  record absence: nil for object and optional typed getters, false for Bool, integer
+  zero for Int64, and positive floating-point zero for Double.
+- U6–U9. `bool_conversion`, `longLong_conversion`, `double_conversion` and
+  `string_conversion` record only missing-key values, including after storing
+  numeric strings, booleans, NaN, infinity and large numbers in the conversion probes.
+  Thus the stored-value conversions of D7–D10 cannot be observed. The three
+  `*_wrong_kind` probes return nil.
+- U10. `object_number_types`, `object_date_precision`, `object_nested`,
+  `object_empty_data`, `object_boundary`, `object_array_copy` and
+  `object_string_copy` record no stored objects. The mutable-array probe records
+  neither a mutable array nor a shared returned object. No copying rule is established
+  for a writable store.
+- U11. All five `nil_*` probes return nil. The five `invalid_*` probes (NSObject,
+  NSNull, URL, unsupported array element, non-string dictionary key) complete with
+  no readable value, as do their five `valid_*` counterparts. P2 does not cause a
+  process-ending failure for these inputs in this configuration.
+- U12. All 24 `key_*` length probes complete for ASCII lengths 64, 65, 128 and 129,
+  and accented and emoji lengths of 64 and 65 characters, for write, read and
+  removal. No written value appears. P1/D16's documented exception is not observed
+  even beyond both documented limits, and the probes do not distinguish the limits
+  of a writable store.
+- U13. `key_spelling` records zero for every spelling, including both canonical
+  spellings. It cannot establish equivalence of stored keys.
+- U14. `quota_key_count`, the three `quota_data_*` probes, and `quota_combined`
+  show no retained values, false synchronization, and no posts. D16's quota
+  notification does not occur for these attempts; they do not establish the byte
+  limit of a writable store.
+- U15. `notification_write`, `notification_repeat`, `notification_remove`, and
+  `notification_sync` each record no posts. The four `notification_payload_*`
+  probes demonstrate the constants in manually constructed notifications only.
+- U16. `dictionary_initial` records zero keys and `dictionary_snapshot` records
+  absence before and after writes and removal.
+- U17. `defaults_separation` records nil in each direction.
+- U18. `description_shape` records the inherited NSObject-style description,
+  `<NSUbiquitousKeyValueStore: <address>>`.
 
 ## Not probed
 
@@ -207,6 +194,11 @@ removes them first and last, and compares only those keys.
 - An app signed with the entitlement [E] but without an account. Running U3, U4 and U14 in such an
   app would show which answers come from the missing entitlement and which from the missing account.
 - Where the content is stored on disk.
+- Direct use of the Double setter with NaN, positive and negative infinity and the largest
+  finite magnitude. Record completion, object presence and the Double getter bit pattern
+  after each input. The Any setter has separate nonfinite and large-number observations.
+- Numeric and key conversion behavior, copying and quotas in a writable store. The U6–U14
+  probes above would need to run with a working entitlement and account.
 - Concurrent use from several threads. No page calls the class thread-safe.
 
 ## Probe coverage

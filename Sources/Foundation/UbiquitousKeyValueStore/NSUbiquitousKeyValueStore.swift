@@ -1,115 +1,121 @@
 // SPDX-License-Identifier: Apache-2.0
-// The declarations of the area Foundation/NSUbiquitousKeyValueStore
+// The account-less, unentitled store described in the area Foundation/NSUbiquitousKeyValueStore
 // (docs/spec/Foundation/NSUbiquitousKeyValueStore.md), from
 // https://developer.apple.com/documentation/foundation/nsubiquitouskeyvaluestore and the pages
 // of its members.
 
 import ObjectiveC
 import FoundationEssentials
-internal import NashiRuntime
 
-public let NSUbiquitousKeyValueStoreChangeReasonKey: String = { nashiUnimplemented("NSUbiquitousKeyValueStoreChangeReasonKey") }()
-public let NSUbiquitousKeyValueStoreChangedKeysKey: String = { nashiUnimplemented("NSUbiquitousKeyValueStoreChangedKeysKey") }()
+public let NSUbiquitousKeyValueStoreChangeReasonKey: String = "NSUbiquitousKeyValueStoreChangeReasonKey"
+public let NSUbiquitousKeyValueStoreChangedKeysKey: String = "NSUbiquitousKeyValueStoreChangedKeysKey"
 
 public var NSUbiquitousKeyValueStoreServerChange: Int {
-    nashiUnimplemented("NSUbiquitousKeyValueStoreServerChange")
+    0
 }
 
 public var NSUbiquitousKeyValueStoreInitialSyncChange: Int {
-    nashiUnimplemented("NSUbiquitousKeyValueStoreInitialSyncChange")
+    1
 }
 
 public var NSUbiquitousKeyValueStoreQuotaViolationChange: Int {
-    nashiUnimplemented("NSUbiquitousKeyValueStoreQuotaViolationChange")
+    2
 }
 
 public var NSUbiquitousKeyValueStoreAccountChange: Int {
-    nashiUnimplemented("NSUbiquitousKeyValueStoreAccountChange")
+    3
 }
 
+// The target has no iCloud entitlement or account. The simulator in this
+// configuration accepts writes without retaining anything, even for a newly
+// initialized store. Reads therefore always have missing-key semantics,
+// synchronization fails, and no external-change notification is generated.
+// See the oracle observations in docs/spec/Foundation/NSUbiquitousKeyValueStore.md.
 @objc(NSUbiquitousKeyValueStore)
 open class NSUbiquitousKeyValueStore: NSObject {
+    private nonisolated(unsafe) static let defaultStore = NSUbiquitousKeyValueStore()
+
     open class var `default`: NSUbiquitousKeyValueStore {
-        nashiUnimplemented("NSUbiquitousKeyValueStore.default")
+        defaultStore
     }
 
     public class var didChangeExternallyNotification: NSNotification.Name {
-        nashiUnimplemented("NSUbiquitousKeyValueStore.didChangeExternallyNotification")
+        NSNotification.Name("NSUbiquitousKeyValueStoreDidChangeExternallyNotification")
     }
 
     open var dictionaryRepresentation: [String: Any] {
-        nashiUnimplemented("NSUbiquitousKeyValueStore.dictionaryRepresentation")
+        [:]
     }
 
     open func object(forKey aKey: String) -> Any? {
-        nashiUnimplemented("NSUbiquitousKeyValueStore.object(forKey:)")
+        nil
     }
 
     open func string(forKey aKey: String) -> String? {
-        nashiUnimplemented("NSUbiquitousKeyValueStore.string(forKey:)")
+        nil
     }
 
     open func array(forKey aKey: String) -> [Any]? {
-        nashiUnimplemented("NSUbiquitousKeyValueStore.array(forKey:)")
+        nil
     }
 
     open func dictionary(forKey aKey: String) -> [String: Any]? {
-        nashiUnimplemented("NSUbiquitousKeyValueStore.dictionary(forKey:)")
+        nil
     }
 
     open func data(forKey aKey: String) -> Data? {
-        nashiUnimplemented("NSUbiquitousKeyValueStore.data(forKey:)")
+        nil
     }
 
     open func longLong(forKey aKey: String) -> Int64 {
-        nashiUnimplemented("NSUbiquitousKeyValueStore.longLong(forKey:)")
+        0
     }
 
     open func double(forKey aKey: String) -> Double {
-        nashiUnimplemented("NSUbiquitousKeyValueStore.double(forKey:)")
+        0
     }
 
     open func bool(forKey aKey: String) -> Bool {
-        nashiUnimplemented("NSUbiquitousKeyValueStore.bool(forKey:)")
+        false
     }
 
     open func set(_ anObject: Any?, forKey aKey: String) {
-        nashiUnimplemented("NSUbiquitousKeyValueStore.set(_:forKey:)")
+        // There is no writable store in this configuration.
     }
 
     open func set(_ aString: String?, forKey aKey: String) {
-        nashiUnimplemented("NSUbiquitousKeyValueStore.set(_:forKey:)")
+        // There is no writable store in this configuration.
     }
 
     open func set(_ aData: Data?, forKey aKey: String) {
-        nashiUnimplemented("NSUbiquitousKeyValueStore.set(_:forKey:)")
+        // There is no writable store in this configuration.
     }
 
     open func set(_ anArray: [Any]?, forKey aKey: String) {
-        nashiUnimplemented("NSUbiquitousKeyValueStore.set(_:forKey:)")
+        // There is no writable store in this configuration.
     }
 
     open func set(_ aDictionary: [String: Any]?, forKey aKey: String) {
-        nashiUnimplemented("NSUbiquitousKeyValueStore.set(_:forKey:)")
+        // There is no writable store in this configuration.
     }
 
     open func set(_ value: Int64, forKey aKey: String) {
-        nashiUnimplemented("NSUbiquitousKeyValueStore.set(_:forKey:)")
+        // There is no writable store in this configuration.
     }
 
     open func set(_ value: Double, forKey aKey: String) {
-        nashiUnimplemented("NSUbiquitousKeyValueStore.set(_:forKey:)")
+        // There is no writable store in this configuration.
     }
 
     open func set(_ value: Bool, forKey aKey: String) {
-        nashiUnimplemented("NSUbiquitousKeyValueStore.set(_:forKey:)")
+        // There is no writable store in this configuration.
     }
 
     open func removeObject(forKey aKey: String) {
-        nashiUnimplemented("NSUbiquitousKeyValueStore.removeObject(forKey:)")
+        // There is no stored value to remove.
     }
 
     open func synchronize() -> Bool {
-        nashiUnimplemented("NSUbiquitousKeyValueStore.synchronize()")
+        false
     }
 }

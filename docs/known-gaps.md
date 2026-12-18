@@ -20,6 +20,13 @@ negative decimal amounts constructed directly from strings.
 - `decimalNumber_large_fraction_currencyISOCode`
 - `decimalNumber_large_fraction_currencyPlural`
 
+## Foundation/NSUbiquitousKeyValueStore
+
+The target judge reported 144/145 public probes passing. `object_number_types`
+fails to compile because its setup imports CoreFoundation, which the target
+does not have. The probe can use identity with the two Boolean NSNumber
+singletons instead of CF type IDs; this awaits the probe author's change.
+
 ## Foundation/KVC
 
 The following public probes require `CGPoint`, `CGSize` or `CGRect` through
