@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_insetBy_infinite_nan",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": ["7ff8000000000000", "ffdfffffffffffff", "7ff8000000000000", "7fefffffffffffff"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dd7ae128812c7f07ecd4df0f78d6d0e941c496b121e79affa3d751e75cad9e18"
+}

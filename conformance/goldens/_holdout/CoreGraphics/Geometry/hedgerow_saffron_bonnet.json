@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/hedgerow_saffron_bonnet",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": ["ffec7b1f3cac7433", "ffdfffffffffffff", "7ff0000000000000", "7fefffffffffffff"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "94896e27ed78edad6732a2be10a9a5b547b7f08f438452984ce074174ddfbb65"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/hedgerow_aster_bonnet",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": ["ffdfffffffffffff", "ffe38f63e7958e86", "7fefffffffffffff", "7ff0000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "593a8f618305973091e77a8e4369074416240897564d3e246c26e899e5963017"
+}

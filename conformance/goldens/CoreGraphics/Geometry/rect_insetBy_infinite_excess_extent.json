@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_insetBy_infinite_excess_extent",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": ["7ff0000000000000", "7ff0000000000000", "0", "0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "857b3371dd0a0cf6a08515fc1c5ae55687ed368c099f2363713cd333c81253aa"
+}

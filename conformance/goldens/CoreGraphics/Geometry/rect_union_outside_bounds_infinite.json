@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_union_outside_bounds_infinite",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": ["ffdfffffffffffff", "ffdfffffffffffff", "7ff0000000000000", "7fefffffffffffff"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "04c3c39e45b5c41593dc9ef898c1da56de38192b6a2b70da5c72fc60a3a21e1d"
+}

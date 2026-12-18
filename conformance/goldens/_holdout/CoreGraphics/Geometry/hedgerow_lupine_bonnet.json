@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/hedgerow_lupine_bonnet",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": ["ffdfffffffffffff", "ffd8e13830d4e2f2", "7fefffffffffffff", "7fefffffffffffff"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "272f29d09f047648a2c58d811bc56dedc694ebef9806721b73f983eb6c0a8c4c"
+}

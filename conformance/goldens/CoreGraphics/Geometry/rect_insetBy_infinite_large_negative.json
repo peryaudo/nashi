@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_insetBy_infinite_large_negative",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": ["ffe1c7b1f3cac743", "ffdfffffffffffff", "7ff0000000000000", "7fefffffffffffff"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "55159190ff16936736b11be6f704c98a0c746ce974e3f5d5efb405fd7d4f7648"
+}
