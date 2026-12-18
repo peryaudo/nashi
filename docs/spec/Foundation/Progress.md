@@ -1057,6 +1057,20 @@ eight, 3fefffffffc00000 with total seven again (the last bit is not
 restored) and after the new child is added, 3ff1249249049249 at its half
 and 3ff2492492492492 when it is full.
 
+The first target run of all 360 public probes passed 335. Besides the
+24 persistent-zero discrepancies, `weighted_last_child_zero_7_reverse`
+gave 3feb6db6db2db6db at the zero transition and 3fefffffffc00000
+when temporarily assigning the parent's total count as completed.
+Keeping only the parent's denominator for the zero contribution yielded
+the same mismatches. Retaining the child's denominator in a determinate
+zero ratio and adding the weighted zero contribution preserves the
+common denominator in the same way as for a nonzero contribution.
+This accounts for both one-bit differences. The target judge now reports
+336/360 public probes passing and 10/10 regression cases passing,
+including both last-child reverse transitions and reverse recovery.
+All 24 remaining failures are the persistent-zero discrepancies listed
+with their target bits in `docs/known-gaps.md`.
+
 ### State of the question
 
 The condition that starts the persistent zero is unresolved. By ADR-0245

@@ -98,7 +98,7 @@ private struct ProgressRatio: Sendable {
 
     var clampedToUnit: Self {
         if let terms {
-            if terms.numerator <= 0 { return .zero }
+            if terms.numerator < 0 { return .zero }
             if terms.numerator > terms.denominator {
                 return Self(terms.denominator, terms.denominator)
             }
@@ -398,7 +398,7 @@ open class Progress: NSObject, @unchecked Sendable {
     }
 
     private func contribution(_ ratio: ProgressRatio, portion: Int64) -> WeightedContribution {
-        guard portion > 0, ratio.value > 0 else { return WeightedContribution(ratio: .zero, total: total) }
+        guard portion > 0 else { return WeightedContribution(ratio: .zero, total: total) }
         let units = ratio.clampedToUnit.multiplied(by: ProgressRatio(Int128(portion)))
         let fraction = total > 0 ? units.multiplied(by: ProgressRatio(1, Int128(total))).fittingCountRange() : units
         return WeightedContribution(ratio: fraction, total: total)
@@ -430,11 +430,9 @@ open class Progress: NSObject, @unchecked Sendable {
             if previous.value != 0 {
                 state.partial = (state.partial - previous).fittingCountRange(signed: true)
             }
-            if current.value != 0 {
-                state.partial = (state.partial + current).fittingCountRange()
-                if update.finishes {
-                    state.partial = (state.partial - current).fittingCountRange(signed: true)
-                }
+            state.partial = (state.partial + current).fittingCountRange()
+            if update.finishes && current.value != 0 {
+                state.partial = (state.partial - current).fittingCountRange(signed: true)
             }
             state.completed &+= update.completedDelta
             return CountUpdate(state: state, account: {
@@ -627,7 +625,7 @@ open class Progress: NSObject, @unchecked Sendable {
         guard total >= 0, completed >= 0 else { return .zero }
         if total == 0 { return completed > 0 ? .one : .zero }
         let result = ProgressRatio(Int128(completed), Int128(total)) + partial
-        return result.value > 0 ? result.fittingCountRange() : .zero
+        return result.value >= 0 ? result.fittingCountRange() : .zero
     }
 
     @objc(fractionCompleted)

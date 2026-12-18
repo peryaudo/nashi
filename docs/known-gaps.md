@@ -788,20 +788,41 @@ Left open under PROMPT.md §4.4 (a process item is queued only when a judge is w
     `weighted_completion_4_children_forward`, `weighted_completion_5_children_reverse`,
     `weighted_completion_6_children_forward`, `weighted_completion_6_children_reverse`,
     `weighted_completion_alternating_ends`, `weighted_completion_reverse_swap_final_pair`.
-  - Their goldens record the same zero, and the target has not been judged on them yet:
-    `weighted_last_child_zero_*` and `weighted_last_child_almost_full_*`, each with the endings
-    `4_forward`, `5_reverse`, `6_forward`, `6_reverse`, `7_forward`, `7_alternating` and
-    `7_reverse_final_swap`, and `weighted_completed_parent_recovery_forward`.
+  - Also judged failing: `weighted_last_child_zero_4_forward`,
+    `weighted_last_child_zero_5_reverse`, `weighted_last_child_zero_6_forward`,
+    `weighted_last_child_zero_6_reverse`, `weighted_last_child_zero_7_forward`,
+    `weighted_last_child_zero_7_alternating`, `weighted_last_child_zero_7_reverse_final_swap`,
+    `weighted_last_child_almost_full_4_forward`, `weighted_last_child_almost_full_5_reverse`,
+    `weighted_last_child_almost_full_6_forward`, `weighted_last_child_almost_full_6_reverse`,
+    `weighted_last_child_almost_full_7_forward`, `weighted_last_child_almost_full_7_alternating`,
+    `weighted_last_child_almost_full_7_reverse_final_swap` and
+    `weighted_completed_parent_recovery_forward`.
   - The oracle records fraction bits 0 from the last child's first change after its half-total, with
     the parent's counts and flags still following the children. The zero lasts through direct count
     assignments, rewinding and refinishing, a changed total and a new child.
   - The target gives a nonzero fraction just under one: 3fefffffffc00001 at the last finish of the
-    three `weighted_many_children_*_forward` probes. For the six `weighted_completion_*` probes the
-    record says only that a finite partial ratio remains; their bits are not written down. All
-    records before the last finish agree.
+    three `weighted_many_children_*_forward` probes. The judge reports the following target
+    fraction bits, with oracle bits zero in every table cell. Each row identifies the suffix
+    of `weighted_last_child_zero_*`, `weighted_last_child_almost_full_*` and the corresponding
+    completion-order probe. The records before the last child's change agree.
+
+    | Configuration | Last child set to zero | Last child set to total minus one | Direct final completion |
+    | --- | --- | --- | --- |
+    | 4_forward | 3fe7ffffffe00000 | 3fefffff79a89224 | 3fefffffffe00000 |
+    | 5_reverse | 3fe9999999799999 | 3fefffff94804ab1 | 3fefffffffe00000 |
+    | 6_forward | 3feaaaaaaa8aaaaa | 3fefffffa665ce37 | 3fefffffffdfffff |
+    | 6_reverse | 3feaaaaaaa8aaaab | 3fefffffa6659394 | 3fefffffffe00001 |
+    | 7_forward | 3feb6db6db2db6dc | 3fefffffb30e2887 | 3fefffffffc00001 |
+    | 7_alternating | 3feb6db6db2db6db | 3fefffffb30e0a5d | 3fefffffffbfffff |
+    | 7_reverse_final_swap | 3feb6db6db2db6db | 3fefffffb30df642 | 3fefffffffbfffff |
+
+    The recovery-forward probe gives 3fefffffffc00001 at completion,
+    3febffffffc80000 when the total increases to eight, 3fefffffffc00000 when the total
+    returns to seven and after the new child is added, and 3ff1249249049249 at its half-total.
   - Tried: partial sums reduced after every step (wrong last bits at the first and third finishes
     also); a retained common denominator with each update as remove, add, remove, reduced and then put
-    on a 2^-32 grid when it does not fit (the present rule; matches every nonzero case judged); the rules
+    on a 2^-32 grid when it does not fit (the present rule; matches every nonzero case judged
+    after retaining the denominator of zero contributions as well); the rules
     of swift-corelibs-foundation, whose overflow marker and zero for a negative ratio do not separate
     the finish orders that fail from those that do not.
   - Observations, sources and what they leave open: `docs/spec/Foundation/Progress.md`, from
