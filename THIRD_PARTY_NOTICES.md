@@ -382,11 +382,13 @@ swift-foundation, the row above, the vendored release. Adapted from it in
 
 swift-corelibs-foundation, tag swift-6.4.3-RELEASE as above, the files
 `Sources/Foundation/CGFloat.swift` and `Sources/CoreFoundation/CFError.c`. Nothing of it is vendored
-or linked. Adapted from it, in `ThirdParty/swift-corelibs-foundation/Sources/Foundation/`:
+or linked. Adapted from it:
 
-* `CGFloat.swift`, from the file of that name: the structure over its native value and its
-  conformances, with the coding of the native value through a single-value container.
-* `CFError.swift`, from `CFError.c`, rewritten in Swift: the lookup of a key in the user info and then
+* `ThirdParty/swift-corelibs-foundation/Sources/CoreGraphics/CGFloat.swift`, from the file of that
+  name: the structure over its native value and its conformances, with the coding of the native
+  value through a single-value container.
+* `ThirdParty/swift-corelibs-foundation/Sources/Foundation/CFError.swift`, from `CFError.c`,
+  rewritten in Swift: the lookup of a key in the user info and then
   at the provider of the domain (`_CFErrorCopyUserInfoKey`), the steps of the localized description
   (`_CFErrorCreateLocalizedDescription`), the failure reason and the recovery suggestion
   (`_CFErrorCreateLocalizedFailureReason`, `_CFErrorCreateLocalizedRecoverySuggestion`), the

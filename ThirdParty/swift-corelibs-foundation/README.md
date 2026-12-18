@@ -92,9 +92,9 @@ Of the row CFDateFormatter, the ICU date formats behind the two date formatters:
 
 Of the row CGFloat:
 
-- `CGFloat.swift`, from `CGFloat.swift` of upstream's `Sources/Foundation/`: the structure over its
-  native value and its conformances, each member the native value's own, and its coding through a
-  single-value container.
+- `CGFloat.swift` in `Sources/CoreGraphics/`, from `CGFloat.swift` of upstream's
+  `Sources/Foundation/`: the structure over its native value and its conformances, each member the
+  native value's own, and its coding through a single-value container.
 
 Of the row CFError, what `NSError` answers:
 
