@@ -87,3 +87,4 @@ Foundation/CharacterSet
 Foundation/NSPredicate
 Foundation/ByteOrder
 Foundation/NSUbiquitousKeyValueStore
+Foundation/Progress

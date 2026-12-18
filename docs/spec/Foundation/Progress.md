@@ -9,7 +9,7 @@ resuming, the user info dictionary, the localized descriptions, and key-value ob
 Everything under "Documented behavior" is my own summary of the cited source. Nothing is quoted.
 "Unspecified: confirm with a probe" marks what the sources leave open; each such item names the
 inputs that tell the possible answers apart (R59). When the oracle disagrees with a documented
-statement, the oracle decides (PROMPT.md §3). The oracle has not run for this area yet.
+statement, the oracle decides (PROMPT.md §3). The oracle observations below resolve the tested cases.
 
 ## Sources
 
@@ -78,7 +78,7 @@ TypeIndex ones); the others are new.
   [Ov] implements the Swift form over the Objective-C one, so the Swift members have no selector.
   The Objective-C properties are not declared as separate public members: in Swift they have no
   page. Whether key-value coding reaches them is Q27.
-- The constants are read-only static computed properties for now; their pages show `static let`.
+- The constants are read-only static stored properties matching their pages.
 
 ### Not in this area
 
@@ -344,6 +344,27 @@ progress has a fraction of 1.0 (`compile_ProgressReporter_previous`).
 - Texts of the descriptions in languages other than the simulator's. Inputs that would settle
   them: Q22 to Q24 with the app's language set to each one.
 - Behavior of the macOS-only members.
+- Fraction precision beyond the recorder's decimal values (Q3): record
+  `fractionCompleted.bitPattern` for a plain 1 of 3, for the same ratio
+  contributed through children with portions 3 and 7, and for the first two
+  intermediate values of a child with total Int64.max and portion Int64.max - 1.
+- Re-finishing a child after a rewind (Q4): complete, rewind to half, and finish
+  again, recording both parent counts and fraction after each step.
+- Whether the user-info number properties retain nonfinite values (Q19, Q24):
+  set estimatedTimeRemaining to NaN, positive infinity and negative infinity,
+  then record the typed getter, dictionary number and additional description.
+  For the integer properties store a number outside Int's range through userInfo
+  and record the getter or process result.
+- Notification dependencies of the individual user-info keys (Q27): observe
+  both descriptions while setting and removing a file operation, URL, file
+  counts, rate and remaining time, recording prior and subsequent values.
+- Handler timing (Q13): the immediate observation after an asynchronous call
+  races delivery on an unrelated thread. The observed delivery thread and
+  eventual delivery can establish asynchronous behavior without fixing the
+  scheduling outcome of that observation.
+- The tree after a self or ancestor attachment returns (Q10): record counts and
+  fractions after the call and after advancing either object. The implementation
+  preserves an acyclic tree for now.
 
 ## Probe coverage
 
@@ -394,3 +415,61 @@ are exercised by the repaired probes.
   because Foundation could not obtain a string key from the computed Swift key path.
   The nearby probe uses string-key observation of throughput; the other typed
   observation probes exercise key paths of Objective-C-visible properties.
+
+
+## Oracle answers used in implementation
+
+- Q1–Q2: `count_grid` and `large_ratios` establish D7, including two zero
+  counts. A zero total with positive completed count has fraction 1 and is finished.
+  A fraction above one is preserved. Finished compares integer counts, even when
+  the fraction rounds to one.
+- Q3–Q4: `tree_fraction`, `tree_large_ratio`, `child_total_change`,
+  `parent_total_change`, `parent_manual_count`, `child_indeterminate_return`,
+  `parent_zero_total`, `parent_negative_total`, and `finished_child_rewind`
+  establish weighted partial contributions. Rewinding a finished child changes
+  the parent fraction but leaves its credited completed count intact.
+- Q5–Q8: `implicit_two_children` contradicts D15's equal-share description:
+  the first child receives the portion and the second receives none.
+  `current_nested` and `current_second_thread` establish a per-thread stack.
+  `default_constructor` and `nil_parent_constructor` establish a zero initial
+  total and no attachment. `designated_current_constructor` establishes attachment.
+  `add_finished`, `add_partial`, `add_negative_pending`, `add_zero_pending`,
+  `add_excess_pending` establish immediate partial or finished credit, negative
+  pending credit only at finish, and portions exceeding the total.
+- Q9–Q12: `unfinished_child_lifetime`, `finished_child_lifetime`,
+  `released_parent` establish strong ownership until finish and weak parent
+  ownership. `bad_self_child` and `bad_ancestor_child` return without ending
+  the process. They do not record the resulting tree. `perform_empty`, `perform_child` and
+  `perform_throw` establish restoration on return or throw.
+- Q13–Q17: the `handler_*_delivery`, `handler_*_repeat` and
+  `handler_*_late` public goldens establish asynchronous delivery on a different
+  thread, repeated delivery for each call, late cancel and pause delivery, and
+  retained handlers. The immediate post-return observation of delivery is
+  scheduling-dependent. `resume_unpaused` establishes delivery even without pause.
+  `child_state_propagation`, `tree_handler_cancel`, `tree_handler_pause`,
+  `tree_handler_resume`, `late_cancelled_child`, `late_paused_child` and
+  `finished_child_state` establish propagation to unfinished descendants.
+  `state_defaults` and `state_disabled` agree with D20.
+- Q18–Q21: the `constant_*` goldens agree with D23. The `info_*` goldens
+  establish dictionary storage, nil removal, numeric string conversion (a
+  nonnumeric string gives zero), and raw string operation kinds. `kind_storage`
+  establishes separate kind storage. `user_info_snapshot` establishes dictionary
+  snapshots retaining the original value objects, including mutable strings.
+- Q22–Q26: `plain_descriptions` establishes integer percent truncation,
+  grouping, and empty text when indeterminate. The `file_description_*` grids
+  establish the operation verbs, plural file count, and generic file wording
+  when count is absent. The `extra_*_bytes`, `extra_*_rates`,
+  `extra_*_times` and `extra_*_combinations` goldens establish byte formatting,
+  count/rate/remaining-time precedence and the duration components for en_US_POSIX.
+  The `override_localizedDescription` and
+  `override_localizedAdditionalDescription` goldens establish nil reset and
+  retained empty strings. `parent_description` establishes separate child text.
+- Q27–Q31: the `kvc_*` and `kvo_*` goldens establish observable count,
+  fraction, description, kind and state changes. The `kvo_multiple_keys` golden
+  establishes prior order fraction, completed, finished, and reverse order after
+  mutation. `parent_observe_*` and `background_*_observation` establish
+  synchronous notifications on the changing thread, including for parents.
+- Q32: the public compile probes compiled on the target in the first conformance
+  run, including the string types, protocol, and subclass overrides.
+- Q33: `description_masked` establishes a tree description with parent address,
+  portion, fraction to four places, and counts on each line.
