@@ -780,13 +780,13 @@ Left open under PROMPT.md §4.4 (a process item is queued only when a judge is w
 - 2026-12-18 (spec): `Progress.addChild(_:withPendingUnitCount:)` with a `ProgressReporter` and `Progress.subprogress(assigningCount:)` (both iOS 27.0, above the oracle's iOS version) have no entry and no declaration; they name `ProgressReporter` and `Subprogress`, which no area declares.
 
 - 2026-12-18 (implementation, unresolved oracle arithmetic):
-  `weighted_many_children_finish_forward` and
-  `weighted_many_children_finish_reverse` remain failing. The target
-  matches every half-completion record, but differs by one bit at the
-  first and third finishes and gives a final fraction bit pattern of
-  3fefffffffc00000 in both orders. The oracle records zero forward and
-  3fefffffffc00001 in reverse, with completedUnitCount seven and
-  isFinished true in both cases. They await the partial-accumulator and
-  completed-count conversion observations described in
-  `docs/spec/Foundation/Progress.md`. The two-child completion probe
-  passes, including an exact final fraction of one.
+  `weighted_many_children_finish_forward`,
+  `weighted_many_children_parent_override_forward`, and
+  `weighted_many_children_rewind_last_forward` remain failing. The target
+  matches the intermediate fractions and the reverse completion order.
+  At the final forward completion, the oracle records a persistent zero
+  fraction and "0% completed" even after completed-count assignments and
+  child rewind/refinish. The target retains a finite partial ratio and
+  records 3fefffffffc00001 at completion. The condition that invalidates
+  the forward fraction awaits further observations, as described in
+  `docs/spec/Foundation/Progress.md`.

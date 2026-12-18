@@ -940,3 +940,21 @@ oracle records the state but has not established the arithmetic condition
 that makes this order invalid; it is not an ordinary negative partial
 ratio like the reverse case.
 
+The target judge now reports 327/330 public probes and 10/10 regression
+cases passing. The remaining discrepancies are confined to
+`weighted_many_children_finish_forward`,
+`weighted_many_children_parent_override_forward`, and
+`weighted_many_children_rewind_last_forward`. The reverse finish,
+parent overrides and rewind/refinish all match. The forward intermediate
+checkpoints match as well. The target records 3fefffffffc00001 at the
+last forward finish, while the oracle records zero.
+
+Not probed: the condition that produces the persistent zero fraction.
+With the same seven children initialized and advanced to half in the
+original order, finish children in orders [0,1,2,3,4,6,5],
+[6,5,4,3,2,0,1], [1,2,3,4,5,6,0], and [0,6,1,5,2,4,3]
+(indices are insertion order). Record each parent's fraction bits,
+completed count and flags after each finish and after overriding the
+final completed count to zero and seven, restoring it, and rewinding
+and re-finishing the last child. This would help identify which
+intermediate arithmetic condition causes the persistent zero.
