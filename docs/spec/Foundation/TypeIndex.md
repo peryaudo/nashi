@@ -790,11 +790,14 @@ Apple's official OSS [Progress.swift](https://github.com/swiftlang/swift-corelib
 finished children's pending units to the parent's completed count, removing the child relation.
 The corresponding public goldens above establish the credit and the one-child-per-scope rule.
 The implementation removes the finished relation so later changes of that child do not change
-its former parent's fraction, as in the cited OSS; this subsequent mutation is unprobed.
+its former parent's fraction, as in the cited OSS. The simulator's subsequent mutation behavior
+awaits the oracle for `compile_Progress_completedChildMutation`: parent total 10, completed 1,
+pending 4, and child total 4. The probe records the parent's completed count and fraction after
+completing all four child units, after reducing the child's completed count to 2, and after
+increasing the child's total to 8. Constant parent results would support detachment. Changed
+results would establish that some aspect of the subsequent child changes still affects the parent.
 
-Not probed: completing a child, then reducing its completed count or increasing its total;
-record both its former parent's completed count and fraction after each mutation. Negative
-pending units, addition overflowing the Int64 count domain, and the precision of weighted
+Not probed: negative pending units, addition overflowing the Int64 count domain, and the precision of weighted
 fraction comparisons immediately below one at the Int64 limits remain for the full Progress
 area. All observed current scopes are balanced. An unmatched or wrong-receiver `resignCurrent()`
 remains a trap. Cancellation and other members belong to the full Progress area.
@@ -849,8 +852,8 @@ the rest of the domain is not recorded, and the memo states no rule for it beyon
 
 ## Probe files
 
-- Public: 337 files `conformance/probes/Foundation/TypeIndex/compile_<name>.swift`. Most record
+- Public: 338 files `conformance/probes/Foundation/TypeIndex/compile_<name>.swift`. Most record
   `compiled` = true, one per entry with an iOS version; 52 record a printed type name, 3 record
-  runtime presence, 20 record Progress behavior. The current count includes three redundant declaration
+  runtime presence, 21 record Progress behavior. The current count includes three redundant declaration
   probes for the stream classes indexed in Foundation/PropertyList.
 - Holdout: files under the protected holdout path.
