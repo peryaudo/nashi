@@ -727,6 +727,8 @@ open class Progress: NSObject, @unchecked Sendable {
     @objc(fileTotalCount) private var objcFileTotalCount: NSNumber? { number(.fileTotalCountKey) }
     @objc(fileCompletedCount) private var objcFileCompletedCount: NSNumber? { number(.fileCompletedCountKey) }
 
+    // docs/spec/Foundation/Progress.md Q34: the oracle disables automatic KVO
+    // for every queried key, including unknown and subclass-defined keys.
     open override class func automaticallyNotifiesObservers(forKey key: String) -> Bool { false }
 
     open override var description: String {
