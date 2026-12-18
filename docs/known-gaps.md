@@ -779,17 +779,30 @@ Left open under PROMPT.md §4.4 (a process item is queued only when a judge is w
 - 2026-12-18 (spec): `OperationQueue.progress` (https://developer.apple.com/documentation/foundation/operationqueue/progress), `URLSessionTask.progress` (https://developer.apple.com/documentation/foundation/urlsessiontask/progress) and the conformances of `OperationQueue`, the `URLSession` tasks and `NSBundleResourceRequest` to `ProgressReporting` are not declared; they are members of those classes, and `Progress` itself no longer blocks them.
 - 2026-12-18 (spec): `Progress.addChild(_:withPendingUnitCount:)` with a `ProgressReporter` and `Progress.subprogress(assigningCount:)` (both iOS 27.0, above the oracle's iOS version) have no entry and no declaration; they name `ProgressReporter` and `Subprogress`, which no area declares.
 
-- 2026-12-18 (implementation, unresolved oracle arithmetic):
-  `weighted_many_children_finish_forward`,
-  `weighted_many_children_parent_override_forward`,
-  `weighted_many_children_rewind_last_forward`,
-  `weighted_completion_4_children_forward`,
-  `weighted_completion_5_children_reverse`,
-  `weighted_completion_6_children_forward`,
-  `weighted_completion_6_children_reverse`,
-  `weighted_completion_alternating_ends`, and
-  `weighted_completion_reverse_swap_final_pair` remain failing. Their
-  intermediate fractions agree. The oracle records a persistent zero
-  fraction after the final completion, while the target retains a finite
-  partial ratio. These are unresolved oracle discrepancies requiring
-  further observations, described in `docs/spec/Foundation/Progress.md`.
+- 2026-12-18 (unresolved oracle arithmetic, ADR-0245; taken by `fix Foundation/ProgressWeightedFraction`):
+  the fraction of a parent whose weighted children, one pending unit each with totals 1000003,
+  1000005, ..., were advanced to half and then finished. These probes stay unchanged and failing;
+  no further probe is added for the condition in the area item.
+  - Judged failing on the target: `weighted_many_children_finish_forward`,
+    `weighted_many_children_parent_override_forward`, `weighted_many_children_rewind_last_forward`,
+    `weighted_completion_4_children_forward`, `weighted_completion_5_children_reverse`,
+    `weighted_completion_6_children_forward`, `weighted_completion_6_children_reverse`,
+    `weighted_completion_alternating_ends`, `weighted_completion_reverse_swap_final_pair`.
+  - Their goldens record the same zero, and the target has not been judged on them yet:
+    `weighted_last_child_zero_*` and `weighted_last_child_almost_full_*`, each with the endings
+    `4_forward`, `5_reverse`, `6_forward`, `6_reverse`, `7_forward`, `7_alternating` and
+    `7_reverse_final_swap`, and `weighted_completed_parent_recovery_forward`.
+  - The oracle records fraction bits 0 from the last child's first change after its half-total, with
+    the parent's counts and flags still following the children. The zero lasts through direct count
+    assignments, rewinding and refinishing, a changed total and a new child.
+  - The target gives a nonzero fraction just under one: 3fefffffffc00001 at the last finish of the
+    three `weighted_many_children_*_forward` probes. For the six `weighted_completion_*` probes the
+    record says only that a finite partial ratio remains; their bits are not written down. All
+    records before the last finish agree.
+  - Tried: partial sums reduced after every step (wrong last bits at the first and third finishes
+    also); a retained common denominator with each update as remove, add, remove, reduced and then put
+    on a 2^-32 grid when it does not fit (the present rule; matches every nonzero case judged); the rules
+    of swift-corelibs-foundation, whose overflow marker and zero for a negative ratio do not separate
+    the finish orders that fail from those that do not.
+  - Observations, sources and what they leave open: `docs/spec/Foundation/Progress.md`, from
+    "Many-child oracle answers and remaining precision question" on.

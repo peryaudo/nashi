@@ -965,9 +965,9 @@ pattern, completed count and finished and indeterminate flags at half
 completion and after each finish. At the end they record those values
 with the direct completed count set to zero and to the parent total,
 after restoring the original count, and after rewinding and refinishing
-the last child. These observations will establish which finish orders
-produce persistent zero, and the smallest tested child count for which
-it occurs. The results await the oracle.
+the last child. They tell which finish orders produce persistent zero,
+and the smallest tested child count for which it occurs; the answers are
+in the next section.
 
 ### Completion-order boundaries
 
@@ -1025,4 +1025,43 @@ seven-child trees record the parent after completion, changing its total
 to eight and back to seven, adding a new child with pending count one,
 and advancing the new child from zero to half and full. This tests
 whether new work or a changed total can recover a persistent-zero state.
-These probe results await the oracle.
+
+### Last-child transitions and recovery: oracle answers
+
+The goldens of `weighted_last_child_zero_*` and
+`weighted_last_child_almost_full_*` (sixteen probes, eight
+configurations each) record:
+
+- In the seven configurations that end in zero after a direct finish, the
+  fraction is already zero after the last child's first change from its
+  half-total, whether that change is to zero or to total minus one. It
+  stays zero after the child finishes and through every assignment of the
+  parent's completed count. Just before the change the fraction is the
+  same nonzero value as in the completion probes.
+- In the seven-child reverse configuration the same change gives
+  3feb6db6db2db6dc (last child at zero) and 3fefffffb30dec36 (at total
+  minus one). Both runs reach 3fefffffffc00001 when the child finishes.
+
+Inference, not an observation: what the failing transitions share is the
+removal of the child's former half share, so the zero state probably
+begins there and not in adding the new share or in crediting the parent's
+completed units. Nothing recorded tells which property of the stored sum
+makes that removal fail in one finish order and succeed in another.
+
+`weighted_completed_parent_recovery_forward` records zero at every step:
+after the parent's total goes to eight and back to seven, after a new
+child is added, and as that child reaches half and full. No tested change
+leaves the zero state. `weighted_completed_parent_recovery_reverse`
+records 3fefffffffc00001 at completion, 3febffffffc80000 with total
+eight, 3fefffffffc00000 with total seven again (the last bit is not
+restored) and after the new child is added, 3ff1249249049249 at its half
+and 3ff2492492492492 when it is full.
+
+### State of the question
+
+The condition that starts the persistent zero is unresolved. By ADR-0245
+this area adds no further probe for it; the item
+`Foundation/ProgressWeightedFraction` takes it alone.
+`docs/known-gaps.md` names the probes, both values and the rules tried.
+An implementation must not test for a finish order, a child count or
+these totals to reproduce it.
