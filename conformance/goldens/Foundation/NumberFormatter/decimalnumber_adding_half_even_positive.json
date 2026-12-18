@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NumberFormatter/decimalnumber_adding_half_even_positive",
+  "records": [
+    {
+      "key": "resultString",
+      "kind": "value",
+      "value": "99999999999999999999999999999999999998"
+    },
+    {
+      "key": "resultDecimal",
+      "kind": "value",
+      "value": "99999999999999999999999999999999999998"
+    },
+    {
+      "key": "operandsBefore",
+      "kind": "value",
+      "value": ["99999999999999999999999999999999999998", "99999999999999999999999999999999999998", "0.5", "0.5"]
+    },
+    {
+      "key": "operandsAfter",
+      "kind": "value",
+      "value": ["99999999999999999999999999999999999998", "99999999999999999999999999999999999998", "0.5", "0.5"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "408e5c742c871925e44e7997486ac26e50c0ee0569f2b3b0cd3f9e0729946aef"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NumberFormatter/decimalnumber_adding_half_odd_positive",
+  "records": [
+    {
+      "key": "resultString",
+      "kind": "value",
+      "value": "99999999999999999999999999999999999999"
+    },
+    {
+      "key": "resultDecimal",
+      "kind": "value",
+      "value": "99999999999999999999999999999999999999"
+    },
+    {
+      "key": "operandsBefore",
+      "kind": "value",
+      "value": ["99999999999999999999999999999999999999", "99999999999999999999999999999999999999", "0.5", "0.5"]
+    },
+    {
+      "key": "operandsAfter",
+      "kind": "value",
+      "value": ["99999999999999999999999999999999999999", "99999999999999999999999999999999999999", "0.5", "0.5"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "35465800bcf81b9b00e2a7eb51ee988848e3124b5a4c6fccf7a1c1e4852a989f"
+}
