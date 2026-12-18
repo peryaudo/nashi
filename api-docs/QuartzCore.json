@@ -1,0 +1,16 @@
+{
+  "module": "QuartzCore",
+  "symbols": [
+    {
+      "name": "CATransform3D",
+      "kind": "struct",
+      "declaration": "struct CATransform3D",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/catransform3d",
+      "area": "QuartzCore/CATransform3D",
+      "membersTranscribed": false,
+      "compileProbe": null
+    }
+  ]
+}

@@ -102,7 +102,9 @@ def affected_modules(changed, with_probes):
     # Foundation exports CoreGraphics, so its clients can use graphics declarations
     # without importing CoreGraphics themselves.
     if "CoreGraphics" in modules or any(path.startswith("ThirdParty/swift-corelibs-foundation/Sources/CoreGraphics/") for path in changed):
-        modules.update(("CoreGraphics", "Foundation"))
+        modules.update(("CoreGraphics", "Foundation", "QuartzCore", "UIKit"))
+    if modules & {"Foundation", "QuartzCore"}:
+        modules.add("UIKit")
     return sorted(modules & with_probes)
 
 

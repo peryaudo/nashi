@@ -20,16 +20,18 @@ class BuildToolsSilentTests(unittest.TestCase):
         self.addCleanup(scratch.cleanup)
         self.tree = Path(scratch.name)
         subprocess.run(["git", "init", "-q"], cwd=self.tree, check=True, timeout=10)
-        for name in ("tools/build", "harness/checkout_env.py", "toolchain/SWIFT_VERSION"):
+        for name in ("tools/build", "harness/checkout_env.py", "harness/target_modules.py", "toolchain/SWIFT_VERSION"):
             destination = self.tree / name
             destination.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / name, destination)
         (self.tree / "ThirdParty").mkdir()
-        (self.tree / "Sources/Combine").mkdir(parents=True)
+        for module in ("Combine", "QuartzCore", "NashiHost", "nashi"):
+            (self.tree / "Sources" / module).mkdir(parents=True)
+        self.script("fake-swiftc", 'for arg in "$@"; do if [ "${output:-}" = yes ]; then touch "$arg"; exit 0; fi; if [ "$arg" = -o ]; then output=yes; fi; done; exit 1\n')
         self.script("harness/limited", 'printf "limiter notice\\n" >&2\n'
                     'if [ "$1" = swift ]; then exit 0; fi\nexec "$@"\n')
         self.script(FRAMEWORKS, "exit 0\n")
-        flags = dict(version=1, triple="stand-in", swiftc="/bin/true", clang="/bin/true",
+        flags = dict(version=1, triple="stand-in", swiftc=str(self.tree / "fake-swiftc"), clang="/bin/true",
                      swiftc_flags=[], clang_flags=[], link_flags=[])
         self.script(UIKIT, 'mkdir -p "$4"\n'
                     f"""printf '%s\\n' '{json.dumps(flags)}' > "$4/flags.json"\n""")
@@ -57,6 +59,12 @@ class BuildToolsSilentTests(unittest.TestCase):
         self.assertIn(f"$ {self.tree / FRAMEWORKS} --out ".encode(), log)
         self.assertIn(f"$ {self.tree / UIKIT} --frameworks ".encode(), log)
         self.assertIn(b"\nlimiter notice\n", log)
+        commands = [line for line in log.splitlines() if line.startswith(b"$ ")]
+        ordered = [next(i for i, line in enumerate(commands) if marker in line) for marker in (
+            FRAMEWORKS.encode(), b"--module QuartzCore", b"--frameworks " + str(self.tree / ".build/nashi-target/QuartzCore").encode(),
+            b"-module-name NashiHost", b"-module-name nashi ")]
+        self.assertEqual(ordered, sorted(set(ordered)))
+        self.assertTrue((self.tree / ".build/nashi-target/bin/nashi").is_file())
         _, log = self.build(0)
         self.assertNotIn(FRAMEWORKS.encode(), log)
         self.assertNotIn(UIKIT.encode(), log)

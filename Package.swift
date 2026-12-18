@@ -42,8 +42,9 @@ let package = Package(
         // depends on is no longer run.
         .testTarget(name: "ObjCFrameworkTests", path: "Sources/ObjCRuntime/Tests", exclude: ["Programs"]),
         .testTarget(name: "FoundationBridgeTests", path: "Sources/Foundation/Bridge/Tests", exclude: ["Programs"]),
-        // UIKit (Sources/UIKit) is built for the Nashi target in the same way, by Sources/UIKit/build-module on
-        // top of that build; the package holds its tests.
+        // QuartzCore and UIKit are built for the Nashi target by Sources/UIKit/build-module on
+        // top of that build. tools/build then builds NashiHost and the nashi command.
+        // The package holds the framework import tests.
         .testTarget(name: "UIKitTests", path: "Sources/UIKit/Tests"),
         .target(name: "ProbeKit", path: "conformance/ProbeKit/Sources"),
         .testTarget(name: "ProbeKitTests", dependencies: ["ProbeKit"], path: "conformance/ProbeKit/Tests"),

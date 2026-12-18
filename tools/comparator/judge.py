@@ -16,9 +16,13 @@ import shutil
 import stat
 import subprocess
 import tempfile
+import sys
 import time
 
 import compare
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "harness"))
+from target_modules import TARGET_TOOLS, TARGET_SWIFT_MODULES, TARGET_EXECUTABLES
 
 PASS, FAIL, NO_GOLDEN, QUARANTINED, TRAP = "PASS", "FAIL", "NO_GOLDEN", "QUARANTINED", "TRAP"
 RESULTS = (PASS, FAIL, NO_GOLDEN, QUARANTINED, TRAP)
@@ -662,7 +666,7 @@ def package_targets(root):
 
 def check_baseline(root, prefix):
     """An area is judged as a baseline area (PROMPT.md §7.6) only while its module has no target
-    in Package.swift. Raises ConformError for any other request."""
+    in Package.swift or the Nashi target inventory. Raises ConformError for any other request."""
     prefix = prefix[:-1] if prefix is not None and prefix.endswith("/") else prefix
     if prefix is None or not AREA.match(prefix):
         raise ConformError("the baseline gate judges one area including its holdout: --gate --holdout --baseline --filter <Module>/<Area>")
@@ -670,6 +674,9 @@ def check_baseline(root, prefix):
     if module in package_targets(root):
         raise ConformError("--baseline is refused: %s has a target named %s, so %s is judged by the gate without --baseline "
                            "(--baseline is refused for a module that has a target there)" % (PACKAGE_FILE, module, prefix))
+
+    if module in (*TARGET_TOOLS, *TARGET_SWIFT_MODULES, *TARGET_EXECUTABLES):
+        raise ConformError("--baseline is refused: %s is built for the Nashi target, so %s is judged by the gate without --baseline" % (module, prefix))
 
 
 def empty_counts():
@@ -763,7 +770,7 @@ def run(root, prefix=None, holdout=False, results_dir=None, mode="plain", write=
         require_observed=False):
     """Judge the probes under `prefix`. mode is "plain", "ratchet" (only the listed probes, all of
     them) or "gate" (PROMPT.md §4.2, §7.4; with `baseline`, the gate of §7.6 for an area
-    whose module has no target in Package.swift). Only a plain run writes STATUS.json and the
+    whose module has no target in Package.swift or the Nashi target inventory). Only a plain run writes STATUS.json and the
     lists of passing probes; the judging modes leave the tree untouched. `target_areas` are the
     areas whose results were written, in the run that is judged, by the build for the Nashi
     target (PROMPT.md §6.3): a run that writes marks exactly those of them it judged

@@ -277,8 +277,8 @@ exit 1. Any other outcome leaves the claimed coverage unverified.
   within 10 points, and the ratchet holds over the whole tree. A set whose probes are all
   quarantined verifies nothing and has no pass rate to compare, so it closes the gate too.
 - **`--gate --holdout --baseline --filter <Module>/<Area>`** (PROMPT.md §7.6): the gate
-  of an area whose module has no target in `Package.swift`, so that nothing under `Sources/` can
-  change what its probes observe. It differs from the gate above in one condition: instead of
+  of an area whose module has no target in `Package.swift` or in the Nashi target build
+  inventory (`harness/target_modules.py`). It differs from the gate above in one condition: instead of
   "every non-quarantined probe passes", every non-quarantined probe must have a golden and a
   Linux result. `FAIL` and `TRAP` do not close it when both documents are there, are well-formed,
   and are of this version of the probe source (a run that did not build, crashed, or timed out
@@ -286,6 +286,7 @@ exit 1. Any other outcome leaves the claimed coverage unverified.
   Linux result that is missing or unusable. The probe in each set, the 10 points, the ratchet,
   and the set that is all quarantined are as above. The request is refused with exit code 2, before
   anything is built or judged, when `Package.swift` has a target of any kind named `<Module>`,
+  when the Nashi target inventory names the module,
   when there is no `Package.swift` or it is not a regular file, or when its targets cannot be
   read. They are read by `swift package dump-package`, never from the text of the manifest.
   `--baseline` without `--gate --holdout` is refused too. A probe that fails behind an open

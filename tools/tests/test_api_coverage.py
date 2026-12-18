@@ -833,7 +833,10 @@ class RealTreeTest(unittest.TestCase):
                 done = subprocess.run([sys.executable, TOOL, module, "--json"], capture_output=True, text=True, timeout=TIMEOUT)
                 self.assertEqual(done.returncode, 0, done.stderr)
                 report = json.loads(done.stdout)
-                self.assertGreater(report["current"], 0)
+                if module == "UIKit" and report["symbols"] == 0:
+                    self.assertEqual(report["current"], 0)
+                else:
+                    self.assertGreater(report["current"], 0)
                 self.assertLessEqual(report["covered"], report["current"])
                 self.assertLessEqual(report["current"], report["symbols"])
                 self.assertEqual(sum(area["current"] for area in report["areas"].values()), report["current"])

@@ -37,7 +37,7 @@ from unittest.mock import Mock, call, patch
 HARNESS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(HARNESS)
 COPIED = ["tools/dispatch", "harness/dispatch_watch.py", "harness/dispatch_journal.py", "harness/dispatch-alarm-phrases.txt", "tools/next-work", "tools/check", "harness/run-flow", "harness/flow_common.py",
-          "harness/checkout_env.py", "harness/check_worker.py", "harness/phase_resume.py",
+          "harness/checkout_env.py", "harness/target_modules.py", "harness/check_worker.py", "harness/phase_resume.py",
           "harness/item", "harness/land", "harness/commit-main", "harness/commit-goldens",
           "harness/check-signature", "harness/check_details.py", "harness/adr-purpose",
           "harness/flaky_tests.py", "harness/flaky_observations.py", "harness/flaky",

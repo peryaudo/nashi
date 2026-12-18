@@ -38,6 +38,12 @@ struct SymbolGraph: Decodable {
     }
 
     struct Symbol: Decodable {
+        struct Identifier: Decodable {
+            var precise: String
+        }
+
+        var identifier: Identifier
+
         struct Names: Decodable {
             var title: String
         }
@@ -62,6 +68,7 @@ nonisolated(unsafe) private var workDirectory: String?
 final class ModuleBuild: @unchecked Sendable {
     let directory: URL
     let frameworks: URL
+    let baseFrameworks: URL
     let module: URL
     /// The flags of the modules below UIKit alone, and of all the modules with UIKit.
     let below: Flags
@@ -77,19 +84,26 @@ final class ModuleBuild: @unchecked Sendable {
         do {
             try FileManager.default.createDirectory(at: work, withIntermediateDirectories: true)
             let frameworks: URL
+            let baseFrameworks: URL
             let module: URL
             if let output = try TargetTestBuild.existing("UIKit", in: repository) {
-                guard let below = try TargetTestBuild.existing("frameworks", in: repository) else {
-                    throw TestFailure(description: "the UIKit build at \(output.path) has no sibling frameworks build")
+                guard let below = try TargetTestBuild.existing("QuartzCore", in: repository) else {
+                    throw TestFailure(description: "the UIKit build at \(output.path) has no sibling QuartzCore build")
                 }
                 frameworks = below
+                guard let base = try TargetTestBuild.existing("frameworks", in: repository) else {
+                    throw TestFailure(description: "the QuartzCore build has no sibling frameworks build")
+                }
+                baseFrameworks = base
                 module = output
             } else {
-                frameworks = try TargetTestBuild.frameworks(in: repository, scratch: work)
+                baseFrameworks = try TargetTestBuild.frameworks(in: repository, scratch: work)
+                frameworks = work.appendingPathComponent("QuartzCore")
+                try TargetTestBuild.build([moduleTool, "--frameworks", baseFrameworks.path, "--out", frameworks.path, "--module", "QuartzCore"])
                 module = work.appendingPathComponent("UIKit")
                 try TargetTestBuild.build([moduleTool, "--frameworks", frameworks.path, "--out", module.path])
             }
-            return .success(ModuleBuild(directory: work, frameworks: frameworks, module: module,
+            return .success(ModuleBuild(directory: work, frameworks: frameworks, baseFrameworks: baseFrameworks, module: module,
                                         below: try Flags.read(frameworks), flags: try Flags.read(module)))
         } catch {
             return .failure(TestFailure(description: "the module builds could not be loaded: \(error)"))
@@ -100,9 +114,10 @@ final class ModuleBuild: @unchecked Sendable {
         try shared.get()
     }
 
-    private init(directory: URL, frameworks: URL, module: URL, below: Flags, flags: Flags) {
+    private init(directory: URL, frameworks: URL, baseFrameworks: URL, module: URL, below: Flags, flags: Flags) {
         self.directory = directory
         self.frameworks = frameworks
+        self.baseFrameworks = baseFrameworks
         self.module = module
         self.below = below
         self.flags = flags
@@ -129,7 +144,7 @@ final class ModuleBuild: @unchecked Sendable {
 
     /// Runs the acceptance tests of M2 with `flags`; the runner's lines and how it ended.
     func acceptance(with flags: Flags) throws -> (lines: [String], ended: Ended) {
-        var command = [acceptanceRunner, "--toolchain", frameworks.appendingPathComponent("toolchain").path, "--target", flags.triple]
+        var command = [acceptanceRunner, "--toolchain", baseFrameworks.appendingPathComponent("toolchain").path, "--target", flags.triple]
         command += flags.swiftc_flags.map { "--swiftc-flag=" + $0 }
         command += flags.clang_flags.map { "--clang-flag=" + $0 }
         command += flags.link_flags.map { "--link-flag=" + $0 }
@@ -195,6 +210,18 @@ final class UIKitImportTests: XCTestCase {
         XCTAssertTrue(without.ended.errors.contains("error: no such module 'UIKit'"), without.ended.errors)
     }
 
+    func testUIKitReexportsQuartzCoreAndFoundation() throws {
+        let build = try ModuleBuild.made()
+        let source = """
+            import UIKit
+            let _: CATransform3D.Type = CATransform3D.self
+            let _: NSObject.Type = NSObject.self
+            """
+        let compiled = try build.compile(source, name: "reexports", with: build.flags)
+        XCTAssertTrue(compiled.ended.silentSuccess, compiled.ended.everything)
+        XCTAssertTrue(try execute([compiled.program.path]).silentSuccess)
+    }
+
     /// The flags the tool states are those of the modules below it with its own search paths added.
     func testFlagsExtendThoseOfTheModulesBelow() throws {
         let build = try ModuleBuild.made()
@@ -237,13 +264,28 @@ final class UIKitAcceptanceTests: XCTestCase {
 }
 
 final class UIKitPublicSymbolTests: XCTestCase {
-    /// The module has no public symbol yet: the compiler's symbol graph of it is empty, and there
-    /// is no second graph, which is where members added to another module's types are written.
+    /// UIKit's graph contains the declarations of its re-exported modules. Compare every graph
+    /// with a build containing just those imports to detect any additional declaration or extension.
     func testTheModuleDeclaresNoPublicSymbol() throws {
-        let (files, graph) = try SymbolGraph.read(try ModuleBuild.made().module)
-        XCTAssertEqual(files, ["UIKit.symbols.json"])
+        let build = try ModuleBuild.made()
+        let imports = try build.build(["Imports.swift": "@_exported import Foundation\n@_exported import QuartzCore\n"], name: "reexports-graph")
+        XCTAssertTrue(imports.ended.silentSuccess, imports.ended.everything)
+        let (files, graph) = try SymbolGraph.read(build.module)
+        let expected = try SymbolGraph.read(imports.out)
+        XCTAssertEqual(files, expected.files)
         XCTAssertEqual(graph.module.name, "UIKit")
-        XCTAssertEqual(graph.symbols.map(\.names.title), [])
+        for file in files {
+            func identifiers(in output: URL) throws -> [String] {
+                let path = output.appendingPathComponent("symbols").appendingPathComponent(file)
+                let graph = try JSONDecoder().decode(SymbolGraph.self, from: Data(contentsOf: path))
+                return graph.symbols.map(\.identifier.precise).sorted()
+            }
+            let actual = try identifiers(in: build.module)
+            let baseline = try identifiers(in: imports.out)
+            XCTAssertEqual(actual.count, baseline.count, file)
+            XCTAssertEqual(Set(actual).subtracting(baseline), [], file)
+            XCTAssertEqual(Set(baseline).subtracting(actual), [], file)
+        }
     }
 
     /// The graph does show a public declaration when there is one, and an extension of a type of

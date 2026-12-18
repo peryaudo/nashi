@@ -10,8 +10,8 @@ A build of the worktree is four steps, good only when all that are run are (1 ru
 1. the package (Package.swift) with the official toolchain: `swift build`;
 2. every module of Sources/ for the Nashi target with Nashi's compilers, into .build/nashi-target/
    (Sources/ObjCRuntime/build-frameworks, which also builds Foundation's CNashiPSL dependency,
-   Sources/UIKit/build-module, and one compiler command for
-   each module of Swift alone), which leaves .build/nashi-target/flags.json; like a rule of make,
+   Sources/UIKit/build-module for QuartzCore and UIKit, and one compiler command for
+   each remaining Swift module and the nashi executable), which leaves .build/nashi-target/flags.json; like a rule of make,
    it is not made again while that file is newer than everything below Sources/, ThirdParty/ and
    toolchain/, and neither is step 3 while its flags.json is newer than step 2's and ProbeKit;
 3. ProbeKit and the probe host for the Nashi target, and the self-probes in that host
@@ -48,13 +48,11 @@ WT = subprocess.check_output(["git", "rev-parse", "--show-toplevel"], text=True)
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "harness"))
 from checkout_env import checkout_env
+from target_modules import TARGET_TOOLS, TARGET_SWIFT_MODULES, TARGET_EXECUTABLES
 
 LIMITED = os.path.join(WT, "harness", "limited")
 LOGS = os.path.join(WT, ".build", "logs")
 TARGET_OUT = os.path.join(WT, ".build", "nashi-target")
-# The entries of Sources/ and what builds each for the Nashi target.
-TARGET_TOOLS = ("NashiRuntime", "ObjCRuntime", "CoreGraphics", "Foundation", "UIKit")
-TARGET_SWIFT_MODULES = ("Combine",)  # modules of Swift sources alone, in import order
 SWIFT_VERSION = "6"
 STAGE_TABLE = os.path.join("conformance", "holdout", "RegisteredProbes.swift")
 HOST_SOURCE = os.path.join(WT, "conformance", "ProbeKit", "Linux", "Host", "main.swift")
@@ -186,18 +184,22 @@ def target_modules(log_path, threads):
     """Step 2: every module of Sources/ for the Nashi target, unless what it made is newer than every source."""
     sources = os.path.join(WT, "Sources")
     final = os.path.join(TARGET_OUT, "flags.json")
-    if up_to_date(final, "Sources", "ThirdParty", "toolchain", os.path.join("tools", "build")) and os.path.isfile(read_flags(final)["swiftc"]):
+    if (up_to_date(final, "Sources", "ThirdParty", "toolchain", os.path.join("tools", "build"),
+                   os.path.join("harness", "target_modules.py"))
+            and os.path.isfile(read_flags(final)["swiftc"])
+            and all(os.path.isfile(os.path.join(TARGET_OUT, "bin", name)) for name in TARGET_EXECUTABLES)):
         return
     for earlier in (final, os.path.join(TARGET_OUT, "ProbeKit", "flags.json")):
         if os.path.lexists(earlier):
             os.remove(earlier)
-    unbuilt = sorted(set(os.listdir(sources)) - set(TARGET_TOOLS) - set(TARGET_SWIFT_MODULES))
+    unbuilt = sorted(set(os.listdir(sources)) - set(TARGET_TOOLS) - set(TARGET_SWIFT_MODULES) - set(TARGET_EXECUTABLES))
     if unbuilt:
         raise Failed("nothing builds Sources/%s for the Nashi target; name it in tools/build" % ", Sources/".join(unbuilt))
     files = {module: swift_sources(os.path.join(sources, module)) for module in TARGET_SWIFT_MODULES}
-    frameworks, uikit = os.path.join(TARGET_OUT, "frameworks"), os.path.join(TARGET_OUT, "UIKit")
+    frameworks, quartz, uikit = (os.path.join(TARGET_OUT, name) for name in ("frameworks", "QuartzCore", "UIKit"))
     for command in ([os.path.join(sources, "ObjCRuntime", "build-frameworks"), "--out", frameworks],
-                    [os.path.join(sources, "UIKit", "build-module"), "--frameworks", frameworks, "--out", uikit]):
+                    [os.path.join(sources, "UIKit", "build-module"), "--frameworks", frameworks, "--out", quartz, "--module", "QuartzCore"],
+                    [os.path.join(sources, "UIKit", "build-module"), "--frameworks", quartz, "--out", uikit]):
         tool = os.path.relpath(command[0], WT)
         with open(log_path, "ab") as log, tempfile.NamedTemporaryFile() as output:
             log.write(("$ " + " ".join(command) + "\n").encode())
@@ -219,6 +221,16 @@ def target_modules(log_path, threads):
     flags = read_flags(os.path.join(uikit, "flags.json"))
     for module in TARGET_SWIFT_MODULES:
         swift_module(module, files[module], os.path.join(TARGET_OUT, module), flags, threads, log_path)
+    for executable in TARGET_EXECUTABLES:
+        output = os.path.join(TARGET_OUT, "bin", executable)
+        os.makedirs(os.path.dirname(output), exist_ok=True)
+        if os.path.lexists(output):
+            os.remove(output)
+        status = run([flags["swiftc"], "-target", flags["triple"], "-swift-version", SWIFT_VERSION,
+                      "-module-name", executable, *flags["swiftc_flags"], *flags["link_flags"],
+                      *swift_sources(os.path.join(sources, executable)), "-o", output], log_path)
+        if status != 0 or not os.path.isfile(output):
+            raise Failed("the executable %s was not built for %s (compiler status %d)" % (executable, flags["triple"], status))
     with open(final + ".tmp", "w") as f:
         json.dump(flags, f, indent=1)
         f.write("\n")

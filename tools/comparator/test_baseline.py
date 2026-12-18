@@ -254,6 +254,12 @@ class Refuses(Baseline):
             judge.run(self.tree.root, prefix="M/A", holdout=True, mode="gate", baseline=True, write=False)
         self.assertIn(REFUSED, str(raised.exception))
 
+    def test_nashi_target_frameworks_refuse_baseline(self):
+        for module in ("CoreGraphics", "QuartzCore", "UIKit", "NashiHost", "nashi"):
+            with self.subTest(module=module):
+                with self.assertRaisesRegex(judge.ConformError, f"{module} is built for the Nashi target"):
+                    judge.check_baseline(self.tree.root, f"{module}/A")
+
     def test_a_target_of_another_name_refuses_nothing(self):
         # Neither a name in another letter case, nor a longer one, nor one that only a comment
         # or a product spells: the module of the area is M.

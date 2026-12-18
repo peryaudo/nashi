@@ -1,23 +1,21 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""Builds the module UIKit for the Nashi target, beside the modules it rests on.
+"""Builds UIKit or QuartzCore for the Nashi target, beside the modules it rests on.
 
-    Sources/UIKit/build-module --frameworks <dir> --out <dir> [--sources <dir>] [--timeout <seconds>]
+    Sources/UIKit/build-module --frameworks <dir> --out <dir> [--module UIKit|QuartzCore] [--sources <dir>] [--timeout <seconds>]
 
---frameworks is a directory Sources/ObjCRuntime/build-frameworks made: its flags.json (version 1)
+--frameworks is the directory of the preceding framework build: its flags.json (version 1)
 names the compilers, the triple, and the flags to compile against and link with the modules
-below UIKit. The package (Package.swift) is still built with the official toolchain, so UIKit is
-built here, with Nashi's compilers, until the package is.
+below the module being built. The package (Package.swift) is still built with the official
+toolchain, so these frameworks are built here with Nashi's compilers.
 
-The sources are the regular files *.swift directly in --sources, by default the directory of this
-tool; there must be at least one.
+The sources are the regular files *.swift directly in --sources, by default Sources/<module>; there must be at least one.
 
 --out is created, or emptied of what an earlier run of this tool made, and afterwards holds
 
-    include/UIKit.swiftmodule       the module: with it on the search path, `canImport(UIKit)`
-                                    is true and `import UIKit` resolves
-    lib/libUIKit.so                 its library, linked by name through the module
-    symbols/UIKit.symbols.json      the public declarations of the module as the compiler states
+    include/<Module>.swiftmodule    the module, available to `canImport` and `import`
+    lib/lib<Module>.so              its library, linked by name through the module
+    symbols/<Module>.symbols.json   the public declarations of the module as the compiler states
                                     them (its symbol graph, format 0.6): "symbols" is empty while
                                     the module declares nothing
     flags.json                      the flags.json of --frameworks with the search paths of this
@@ -39,9 +37,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FAILED = 1
-MODULE = "UIKit"
 MADE = ("include", "lib", "symbols", "flags.json")
-MARKER = ".nashi-uikit-module"
 FLAGS_VERSION = 1
 FLAGS_LIMIT = 1 << 20
 TIMEOUT_LIMIT = 86400
@@ -129,7 +125,7 @@ def read_flags(frameworks):
     return flags
 
 
-def swift_sources(directory):
+def swift_sources(directory, module):
     """The files *.swift directly in `directory`, sorted. Anything of that name that is not a
     regular file (a link, a directory) is an error: it would be built or left out unseen."""
     try:
@@ -145,17 +141,18 @@ def swift_sources(directory):
             raise Failed("%s is not a regular file named *.swift" % path)
         found.append(path)
     if not found:
-        raise Failed("no source of %s (*.swift) is in %s" % (MODULE, directory))
+        raise Failed("no source of %s (*.swift) is in %s" % (module, directory))
     return found
 
 
-def empty(out):
+def empty(out, module):
     """Make `out` an empty directory of this tool's: one that does not exist yet, is empty, or
     carries the marker of an earlier run, of which everything this tool makes is removed."""
+    marker = ".nashi-%s-module" % module.lower()
     if os.path.lexists(out):
         if not stat.S_ISDIR(os.lstat(out).st_mode):
             raise Failed("%s is not a directory" % out)
-        if os.listdir(out) and not os.path.lexists(os.path.join(out, MARKER)):
+        if os.listdir(out) and not os.path.lexists(os.path.join(out, marker)):
             raise Failed("%s holds something this tool did not make; name an empty directory" % out)
         for name in MADE:
             path = os.path.join(out, name)
@@ -164,28 +161,28 @@ def empty(out):
             elif os.path.isdir(path):
                 shutil.rmtree(path)
     os.makedirs(out, exist_ok=True)
-    with open(os.path.join(out, MARKER), "w") as f:
+    with open(os.path.join(out, marker), "w") as f:
         f.write("made by Sources/UIKit/build-module\n")
 
 
-def build(frameworks, out, sources_directory, timeout):
+def build(frameworks, out, sources_directory, timeout, module):
     flags = read_flags(frameworks)
-    sources = swift_sources(sources_directory)
+    sources = swift_sources(sources_directory, module)
     if os.path.realpath(out) == os.path.realpath(frameworks):
         raise Failed("--out and --frameworks are the same directory, %s" % out)
-    empty(out)
+    empty(out, module)
     include, lib, symbols = (os.path.join(out, name) for name in ("include", "lib", "symbols"))
     for directory in (include, lib, symbols):
         os.makedirs(directory)
-    library = os.path.join(lib, "lib%s.so" % MODULE)
+    library = os.path.join(lib, "lib%s.so" % module)
     # Built with library evolution, as the modules below it are (Sources/ObjCRuntime/build-frameworks).
-    run([flags["swiftc"], "-target", flags["triple"], "-module-name", MODULE, "-parse-as-library", "-O", "-enable-library-evolution",
-         "-emit-module", "-emit-module-path", os.path.join(include, MODULE + ".swiftmodule"),
+    run([flags["swiftc"], "-target", flags["triple"], "-module-name", module, "-parse-as-library", "-O", "-enable-library-evolution",
+         "-emit-module", "-emit-module-path", os.path.join(include, module + ".swiftmodule"),
          "-emit-symbol-graph", "-emit-symbol-graph-dir", symbols,
-         "-emit-library", "-module-link-name", MODULE, *flags["swiftc_flags"], *flags["link_flags"],
-         "-Xlinker", "-soname", "-Xlinker", "lib%s.so" % MODULE, "-Xlinker", "--no-undefined",
+         "-emit-library", "-module-link-name", module, *flags["swiftc_flags"], *flags["link_flags"],
+         "-Xlinker", "-soname", "-Xlinker", "lib%s.so" % module, "-Xlinker", "--no-undefined",
          *sources, "-o", library], timeout)
-    for made in (os.path.join(include, MODULE + ".swiftmodule"), library, os.path.join(symbols, MODULE + ".symbols.json")):
+    for made in (os.path.join(include, module + ".swiftmodule"), library, os.path.join(symbols, module + ".symbols.json")):
         if not os.path.isfile(made):
             raise Failed("the compiler ended with status 0 and did not write %s" % made)
     flags["swiftc_flags"] = flags["swiftc_flags"] + ["-I", include]
@@ -196,16 +193,17 @@ def build(frameworks, out, sources_directory, timeout):
 
 
 def main():
-    parser = argparse.ArgumentParser(prog="build-module", description="Build the module UIKit for the Nashi target.")
-    parser.add_argument("--frameworks", required=True, help="a directory Sources/ObjCRuntime/build-frameworks made")
+    parser = argparse.ArgumentParser(prog="build-module", description="Build UIKit or QuartzCore for the Nashi target.")
+    parser.add_argument("--frameworks", required=True, help="the directory of the preceding framework build")
     parser.add_argument("--out", required=True, help="the directory to build into")
-    parser.add_argument("--sources", default=HERE, help="the directory of the sources (default: the directory of this tool)")
+    parser.add_argument("--module", choices=("UIKit", "QuartzCore"), default="UIKit")
+    parser.add_argument("--sources", help="the directory of the sources (default: Sources/<module>)")
     parser.add_argument("--timeout", type=int, default=900, help="seconds the compiler may take")
     args = parser.parse_args()
     if not 1 <= args.timeout <= TIMEOUT_LIMIT:
         parser.error("--timeout must be from 1 to %d" % TIMEOUT_LIMIT)
     try:
-        build(os.path.abspath(args.frameworks), os.path.abspath(args.out), os.path.abspath(args.sources), args.timeout)
+        build(os.path.abspath(args.frameworks), os.path.abspath(args.out), os.path.abspath(args.sources or os.path.join(HERE, "..", args.module)), args.timeout, args.module)
     except Failed as error:
         print("build-module: %s" % error, file=sys.stderr)
         return FAILED
