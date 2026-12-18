@@ -142,9 +142,7 @@ internal struct DurationText {
     }
 
     private func number(_ value: Int, minimumDigits: Int) -> String? {
-        let padding = minimumDigits > 1
-            ? " integer-width/+\(String(repeating: "0", count: minimumDigits)) group-off" : ""
-        return formatInteger(value, skeleton: "precision-integer" + (padding.isEmpty ? " group-on-aligned" : padding))
+        localeInteger(value, clockWidth: minimumDigits)
     }
 
     private func spellOutNumbers(in parts: inout [String], amounts: [DurationAmount]) {
@@ -217,7 +215,7 @@ internal struct DurationText {
 
     // The decimal pattern and symbols come from the same Apple locale data
     // as the labels. ICU supplies the digits for the selected numbering system.
-    private func localeInteger(_ value: Int) -> String? {
+    private func localeInteger(_ value: Int, clockWidth: Int? = nil) -> String? {
         let explicit = locale.identifier.split(separator: "@").dropFirst().first?
             .split(separator: ";").first(where: { $0.hasPrefix("numbers=") })?
             .dropFirst("numbers=".count)
@@ -240,7 +238,14 @@ internal struct DurationText {
             let symbols = Array(group.utf16)
             swift_unum_setSymbol(formatter, UNUM_GROUPING_SEPARATOR_SYMBOL, symbols, Int32(symbols.count), &status)
         }
-        if let minimum = AppleICULocaleData.localeString(locale: locale.identifier, path: "NumberElements/minimumGroupingDigits"),
+        if let clockWidth {
+            swift_unum_setAttribute(formatter, UNUM_MIN_INTEGER_DIGITS, Int32(clockWidth))
+            swift_unum_setAttribute(formatter, UNUM_GROUPING_USED, clockWidth == 1 ? 1 : 0)
+            if swift_unum_getAttribute(formatter, UNUM_GROUPING_SIZE) == 0 {
+                swift_unum_setAttribute(formatter, UNUM_GROUPING_SIZE, 3)
+            }
+            swift_unum_setAttribute(formatter, UNUM_MINIMUM_GROUPING_DIGITS, 1)
+        } else if let minimum = AppleICULocaleData.localeString(locale: locale.identifier, path: "NumberElements/minimumGroupingDigits"),
            let count = Int32(minimum) {
             swift_unum_setAttribute(formatter, UNUM_MINIMUM_GROUPING_DIGITS, count)
         }

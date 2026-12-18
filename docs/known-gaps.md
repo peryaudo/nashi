@@ -587,11 +587,12 @@ Left open under PROMPT.md §4.4 (a process item is queued only when a judge is w
 - 2026-12-13 `Foundation/UUID` (spec): `UUID.random(using:)` (iOS 26.4) is not declared by the SDK of the iOS 26.2 oracle, so neither its signature nor its behavior is observed; its compile probe `compile_random_using_guarded` names it on Darwin only when built by Swift 6.3 or later (Xcode 26.4), so the golden of Xcode 26.3 attests nothing about the signature; only an oracle pinned to the iOS 26.4 SDK or later can (`docs/spec/Foundation/UUID.md`, "Not probed").
 - 2026-12-13 `Foundation/KVO` (spec): the observer overrides of the collections (`NSArray.addObserver(_:toObjectsAt:forKeyPath:options:context:)` and its removal and plain-observer members, and the corresponding members of `NSOrderedSet` and `NSSet`) are not in `api-docs` or declared; they belong to the collection areas. The methods `willChange(_:valuesAt:forKey:)`/`didChange(_:valuesAt:forKey:)` cannot be overridden while `IndexSet` has no Objective-C bridge.
 - 2026-12-18 `Foundation/DateComponentsFormatter`: `make conform
-  FILTER=Foundation/DateComponentsFormatter` reported 760/858 public probes
+  FILTER=Foundation/DateComponentsFormatter` reported 764/862 public probes
   passing and 98 failing, with all 10 regression cases passing and no ratchet
   failures. The Apple locale resources now supply list patterns, decimal patterns,
   default numbering systems and regional grouping symbols. The earlier failures in
-  abbreviated, short, full and positional style are resolved. Brief still applies
+  abbreviated, short, full and positional style are resolved, and all four
+  numbering-system override probes pass. Brief still applies
   a compact-spacing heuristic to the short unit labels. It removes spaces too
   eagerly in some plural forms and retains them in others (for example, Irish
   month and Arabic year). Spell-out still selects a rule set that can inherit

@@ -623,7 +623,14 @@ with their explicit `@numbers=latn` and `@numbers=arab` variants. They record
 complete strings from both interval and component overloads, for 1234 seconds
 alone and for 1234 hours, 5 minutes and 6 seconds. These inputs distinguish
 the choice of digits, grouping separators, unit labels and padding of clock
-fields. Oracle answers for these new probes are pending.
+fields. Both overloads agree in all four goldens. Saudi Arabic defaults to
+Arabic digits with U+066C grouping and Swiss French to Latin digits with U+2019
+grouping. An explicit `latn` override in Saudi Arabic uses Latin digits and a
+comma, and an explicit `arab` override in Swiss French uses Arabic digits and
+U+066C. Explicitly selecting the default system preserves the default text.
+The overrides leave the unit labels unchanged. For positional clock output the
+leading field uses the same grouping as the positional single field, and the
+remaining fields are padded to two digits in the selected system.
 
 ## Not probed
 
